@@ -1,0 +1,210 @@
+{
+  "stage": "short",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "training": "3ee61c1aa427c179714b4f3b0e4bdd7684815ecabd23bd43e04a9f56e399c9c4",
+  "predictions": "f77b5e28406b54039516e6afdd12ab402a4e1232545f5e79f8f568251358e0de",
+  "table": "79618ddd3a11b8aa98c13213be7364816af92f5650b1bb945bc65d0e8ad3a314",
+  "software": {
+    "field_export.py": "74507cf9907d84f6b44bc7ff99cec1d4a4a438ffbffac215118a00e7acf795b6",
+    "field_records.py": "810a0d4d56363bdde2a553acd6b9b2363e0cdca8d47f9f3c32457c959e75ab4a",
+    "field_picker.py": "97083ac8dbafbe5fd8fb4b853c818bd00fc7d503ffcefb03feff706475edefce",
+    "coordinate_picker.py": "d8dd41bc1bd8fd82051f3986984ecd9ca2e9cdb8b497dc9cbf8d1cee8da4712c",
+    "contact_fields.py": "3819f6ef2aa28776be9affcd2cea094acbf3199a45bf109b929ea306c21343bc"
+  },
+  "tolerance": 2e-05,
+  "policies": {
+    "field.sft": {
+      "file": "turn-short-field-sft.safetensors",
+      "sha256": "ca143f7773d0fe0d4e28bb731ca5adc6b2ea45e018a33e6d5fbab63097a889d9",
+      "bytes": 2351064,
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "selections": "15ad79caab0366489025310d161ae9bf8052467f12af5097b4436e69f88d806f",
+          "probabilities": 28800
+        },
+        "test": {
+          "requests": 960,
+          "selections": "8cc31e0e86943e9dbea721d84b7cf5b73e6078c6dea8b8a3e394c629f92e2d22",
+          "probabilities": 72000
+        },
+        "disjoint": {
+          "requests": 336,
+          "selections": "22c10a6ba6a78eb76fb08db8174d8bc0b5a1093acf8d7ff99a811ac2aa21ac34"
+        }
+      }
+    },
+    "field.league": {
+      "file": "turn-short-field-league.safetensors",
+      "sha256": "e5293ec5a2168176732eb338b22b1436f3d0eaf66cd8b929e44062ed303667f6",
+      "bytes": 2351064,
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "selections": "0be11baf8a3158a85a7686c9119843b3538e7221307d13f7eb87f968271d295c",
+          "probabilities": 28800
+        },
+        "test": {
+          "requests": 960,
+          "selections": "606d6c131b6dcf9238779639b34c772c91a40ba62390ae494a9de76c63c50136",
+          "probabilities": 72000
+        },
+        "disjoint": {
+          "requests": 336,
+          "selections": "fd58baa86221cd4a6893a408b1df1a0444b440f63b9f6a5540cee5ccd91c00af"
+        }
+      }
+    },
+    "field.direct": {
+      "file": "turn-short-field-direct.safetensors",
+      "sha256": "8f101d860ed2da57856171e7317c1364b394dee418a2d99cd46b22d0b3cd0faf",
+      "bytes": 2351064,
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "selections": "3d83b5ce4e3e47c16f1b5b3bc44f9c84b3eeed4c2fab95f75cb678ff2d78f6b0",
+          "probabilities": 28800
+        },
+        "test": {
+          "requests": 960,
+          "selections": "d3e79494e8380d9339d3fde3726663944d0e08e85ea49b3d828de2b23d129417",
+          "probabilities": 72000
+        },
+        "disjoint": {
+          "requests": 336,
+          "selections": "08d7f28ff8e6103f2a59f9cd23f5244fd06b431a9fb7a29ac9e124cc34d24948"
+        }
+      }
+    },
+    "mean.sft": {
+      "file": "turn-short-mean-sft.safetensors",
+      "sha256": "51b21a28a4707d836098e02d35fe0def84a639a33392d9aac4187c88f578313a",
+      "bytes": 2351064,
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "selections": "c1bba1f1fa57b44cd5d04d088f11cf4591ae49b0380b2cbb1b6c80fc942fe1f1",
+          "probabilities": 28800
+        },
+        "test": {
+          "requests": 960,
+          "selections": "b17aaf44995bb3a6c6d9ccad4dc083cfa285f8d93f7abf99214c2ae7aeada554",
+          "probabilities": 72000
+        },
+        "disjoint": {
+          "requests": 336,
+          "selections": "2991cbe3ed9ec0afa4af59f68277d681afc80d6ca622d63e106db242d11c5e47"
+        }
+      }
+    },
+    "mean.league": {
+      "file": "turn-short-mean-league.safetensors",
+      "sha256": "de5e8bd6de60907655cb3b7d3e06bd1bbf991ec06c9e97a8486b908c0b19666a",
+      "bytes": 2351064,
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "selections": "02ff2beb3dbc219d5ba8643e05ec99596e7b12eada7473151fad338cbc022290",
+          "probabilities": 28800
+        },
+        "test": {
+          "requests": 960,
+          "selections": "785c7c7b16c43bfa592ac18f8299cb7a5d713d477c27138996c623f0c400e6a7",
+          "probabilities": 72000
+        },
+        "disjoint": {
+          "requests": 336,
+          "selections": "ce423f88dd056df1cf577c3212f32550824cf964964cab934d281aa6b189f5e5"
+        }
+      }
+    },
+    "mean.direct": {
+      "file": "turn-short-mean-direct.safetensors",
+      "sha256": "523629a4323703aeea5709c251a8ad0caf60c129f863778ee426af88413991ab",
+      "bytes": 2351064,
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "selections": "81134fcad794254198aca5ecbfbb77aa18d61fa58b3381168d2450b31b604ffb",
+          "probabilities": 28800
+        },
+        "test": {
+          "requests": 960,
+          "selections": "77e17a43d622780921b2879e4c065562bf752498fa581ad2bcd3ee96b8ef5f05",
+          "probabilities": 72000
+        },
+        "disjoint": {
+          "requests": 336,
+          "selections": "0df7bad9ffb0435186d5cc6eec49b177a6ea8f2bcbb48dd03dcecfda392df69b"
+        }
+      }
+    },
+    "contact.sft": {
+      "file": "turn-short-contact-sft.safetensors",
+      "sha256": "ee5400b7434c31ed4c2acec2a9c6451c458f01f20a5dfe509e84b2fd0ecc23f9",
+      "bytes": 104420,
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "selections": "9228b4e52deead07f3f94be5543628a526d61ea5c8fb31100bd68ae053d7be6d",
+          "probabilities": 28800
+        },
+        "test": {
+          "requests": 960,
+          "selections": "a5d5c5f15e9fe54eb8ca8113b3e6eb1c2c02f78e860c540c97732eb435a6695e",
+          "probabilities": 72000
+        },
+        "disjoint": {
+          "requests": 336,
+          "selections": "be5b6325891f0704ca5019defa73666a7e4ced5969eda49d23d1c4432d4d4c7f"
+        }
+      }
+    },
+    "contact.league": {
+      "file": "turn-short-contact-league.safetensors",
+      "sha256": "53f123df1d74a87f842d4b0ce04154f5d67382794e22205ffde9c15b9a18283f",
+      "bytes": 104420,
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "selections": "f0073cf31a2806f3cecc8608779a78f7ab54e712b919bdf5c56561e1d3678860",
+          "probabilities": 28800
+        },
+        "test": {
+          "requests": 960,
+          "selections": "420854d5b6afcffbabd6b39a86e8f1f2ce6aea7e274c106c73167aa0d6eb149c",
+          "probabilities": 72000
+        },
+        "disjoint": {
+          "requests": 336,
+          "selections": "bc5fe18d52d69d2a5821bef65eeabc279084790c8df9e6212bc6197ad5a3e80c"
+        }
+      }
+    },
+    "contact.direct": {
+      "file": "turn-short-contact-direct.safetensors",
+      "sha256": "9a4a76c8ba750160ded5bd19db52b021c94a046244d621ea118782173dcb9812",
+      "bytes": 104420,
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "selections": "9eb63ef8d2b4491d208335581f1b2a417f77e9193a6a95abe84678887c537540",
+          "probabilities": 28800
+        },
+        "test": {
+          "requests": 960,
+          "selections": "b2bbc9c4b6a457b66d5fad176619315300c84e59736436aae4739d96c9c735c4",
+          "probabilities": 72000
+        },
+        "disjoint": {
+          "requests": 336,
+          "selections": "4b9933983467ba6e079ed677a4e90e8ad03d8bdd8810f7e07a074b6911db4985"
+        }
+      }
+    }
+  }
+}

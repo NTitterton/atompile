@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import coordinate_export as export
+import field_export as contacts
 import fit_turns
 import numpy as np
 import pyarrow.parquet as pq
@@ -18,7 +19,7 @@ from atompile.fetch import atomic_json, digest
 from atompile.snapshot import Snapshot
 from nanollm.gears import coordinate_inputs as features
 from nanollm.gears import coordinate_picker as pick
-from nanollm.gears import machine_turns
+from nanollm.gears import field_picker, machine_turns
 from nanollm.gears import turn_arrays as ta
 from nanollm.gears.tournament import fingerprint
 from nanollm.posttrain import coordinate_policy as model
@@ -26,6 +27,8 @@ from nanollm.posttrain import coordinate_policy as model
 MACHINES = machine_turns.MACHINES
 CONFIG = "042684cabe170489fd41d07abe2471dcd7f039519aa5db9d3e6c119ed73b23c1"
 V1 = Path("artifacts/snapshots/v1/machines")
+MODES = (*pick.MODES, *field_picker.VARIANTS)
+TABLE = "79618ddd3a11b8aa98c13213be7364816af92f5650b1bb945bc65d0e8ad3a314"
 
 
 def read_prompts(archive, role):
@@ -55,7 +58,7 @@ def machines_feedback(archive, role, rows):
     return machine_turns.feedback(archive, role, rows)[0]
 
 
-def inputs(archive, role, mode, seen):
+def inputs(archive, role, mode, seen, *, fields=None):
     if archive.sha256 == MACHINES and mode["states"]:
         raise ValueError("GPT-OSS states require Full Turns")
     rows, ids = read_prompts(archive, role)
@@ -65,17 +68,21 @@ def inputs(archive, role, mode, seen):
     hidden = None
     if mode["states"]:
         hidden = model.game.Inputs.read(ta.read(archive, role, "states"), ids).hidden
+    if fields is not None:
+        return rows, ids, contacts.fit.model.Batch.read(rows, hidden, mode, fields)
+    if "centroid" in mode:
+        raise ValueError("Contact policies require the static observations")
     return rows, ids, model.Batch.read(rows, hidden, mode)
 
 
 def syllabus(archive, variant, step, horizon):
     if archive.sha256 == MACHINES:
-        if variant != "geometry" or horizon != "short":
+        if variant not in ("geometry", "contact") or horizon != "short":
             raise ValueError("Machines contains short tests and printed briefs only")
     else:
         fit_turns.protocol(archive)
     if (
-        variant not in pick.MODES
+        variant not in MODES
         or step not in ("sft", "direct", "league")
         or horizon not in ("short", "full")
     ):
@@ -83,13 +90,13 @@ def syllabus(archive, variant, step, horizon):
     return {"train": "sft"} if step == "sft" else {"train": "sft", "play": step}
 
 
-def prepare(archive, mode, schedule, horizon, seen):
+def prepare(archive, mode, schedule, horizon, seen, *, fields=None):
     training, sources = {}, {}
     kind = "short" if horizon == "short" else "cycles"
     for role in schedule:
         if role not in ("train", "play"):
             raise ValueError("Only train and play supply feedback")
-        rows, ids, x = inputs(archive, role, mode, seen)
+        rows, ids, x = inputs(archive, role, mode, seen, fields=fields)
         if archive.sha256 == MACHINES:
             d = machines_feedback(archive, role, rows)
         else:
@@ -104,8 +111,9 @@ def prepare(archive, mode, schedule, horizon, seen):
 
 def play(cfg, variant, training, schedule):
     nets, history = {}, {}
+    network = contacts.fit.model.Network if variant in field_picker.VARIANTS else model.Network
     for seed in cfg["seeds"]:
-        net = model.Network(cfg, variant, seed)
+        net = network(cfg, variant, seed)
         log = {}
         for role, stage in schedule.items():
             x, feedback = training[role]
@@ -119,7 +127,7 @@ def play(cfg, variant, training, schedule):
 def freeze(archive, mode, seen, path, player, nets):
     choices = {}
     for role in ("validation", "test"):
-        rows, ids, x = inputs(archive, role, mode, seen)
+        rows, ids, x = inputs(archive, role, mode, seen, fields=getattr(player, "fields", None))
         prompts = [r["prompt"] for r in rows]
         p = player.predict(prompts, hidden=None if x.hidden is None else x.hidden.numpy())
         expected = np.mean(
@@ -145,11 +153,16 @@ def fit(archive, out, variant, step, horizon):
     config = export.fit.checks.CONFIG
     if digest(config) != CONFIG:
         raise ValueError("Changed coordinate protocol")
-    cfg = json.loads(config.read_bytes())
     schedule = syllabus(archive, variant, step, horizon)
+    fields = None
+    if variant in field_picker.VARIANTS:
+        cfg = contacts.fit.settings()
+        fields = field_picker.cf.Fields.load(contacts.fit.source.DEST, sha256=TABLE)
+    else:
+        cfg = json.loads(config.read_bytes())
     mode = cfg["variants"][variant]
     seen = set()
-    training, sources = prepare(archive, mode, schedule, horizon, seen)
+    training, sources = prepare(archive, mode, schedule, horizon, seen, fields=fields)
     nets, history = play(cfg, variant, training, schedule)
     del training
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -157,9 +170,17 @@ def fit(archive, out, variant, step, horizon):
         path = Path(tmp) / "trial"
         path.mkdir()
         weights = path / "policy.safetensors"
-        weights.write_bytes(export.combine(variant, nets).serialize())
+        if fields is not None:
+            compiled = contacts.combine(variant, nets, fields)
+            reader = field_picker.FieldPicker
+            options = dict(variant=variant, fields=fields)
+        else:
+            compiled = export.combine(variant, nets)
+            reader = pick.CoordinatePicker
+            options = dict(mode=variant)
+        weights.write_bytes(compiled.serialize())
         sha = digest(weights)
-        player = pick.CoordinatePicker.open(weights, mode=variant, sha256=sha)
+        player = reader.open(weights, sha256=sha, **options)
         decisions = freeze(archive, mode, seen, path, player, nets)
         epochs = [e for stages in history.values() for seq in stages.values() for e in seq]
         log = dict(
@@ -190,6 +211,17 @@ def fit(archive, out, variant, step, horizon):
             duels=sum(e["duels"] for e in epochs),
             decisions=decisions,
         )
+        if fields is not None:
+            log.update(contact_protocol=contacts.fit.source.PIN, table=TABLE)
+            for module in (
+                contacts,
+                contacts.fit,
+                contacts.fit.model,
+                field_picker,
+                field_picker.cf,
+            ):
+                f = Path(module.__file__)
+                log["code"][f.name] = digest(f)
         atomic_json(path / "training.json", log)
         path.rename(out)
     print(sha, log["updates"], "updates", log["duels"], "duels", flush=True)
@@ -204,7 +236,7 @@ if __name__ == "__main__":
         "--sha256", default=MACHINES, help="Trusted manifest digest, defaults to Machines v1"
     )
     parser.add_argument("--feedback", choices=("short", "full"), default="short")
-    parser.add_argument("--variant", choices=pick.MODES, default="geometry")
+    parser.add_argument("--variant", choices=MODES, default="geometry")
     parser.add_argument("--objective", choices=("sft", "league", "direct"), default="league")
     opt = parser.parse_args()
     torch.set_num_threads(1)

@@ -256,7 +256,7 @@ To reproduce the questions from the two frozen inputs in the checkout, run `pyth
 
 ## Test a new mounting under load
 
-Run a fresh match with unedited gears. The only files supplied are the six original [CAD parts](../../third_party/Diamond_Machine_Parts.LICENSE), the operating conditions and small trained geometry policies. A C11 compiler builds the simulator in a temporary directory. No GPU, model server, data download or existing native build is needed. With the core package installed, use new output directories.
+Run a fresh match with unedited gears. The package includes six original [CAD parts](../../third_party/Diamond_Machine_Parts.LICENSE), the operating conditions, small trained policies and a grid of static contacts. A C11 compiler builds the simulator in a temporary directory. No GPU, model server, data download or existing native build is needed. With the core package installed, use new output directories.
 
 ```sh
 nanollm turns simulate runs/cold-start --request examples/briefs/cycle-placement.json \
@@ -266,6 +266,8 @@ nanollm turns simulate runs/five --request examples/briefs/cycle-placement.json 
   --left short-league+mean --right short-league+league
 nanollm turns simulate runs/hard --refine
 ```
+
+Try [the contact policy](../../docs/contact-fields.md#use-a-trained-contact-policy-on-cpu) with `--left short-contact-league`. It examines unloaded forces and torques for each position before choosing. The geometry-only players use the printed brief. All players see the same initial trial at the center of the grid.
 
 To use the new [screen-only policy](../../docs/robust.md#did-complete-cycle-self-play-help) on **fresh** observations, append `+screen`. It accepts five placements from any of the trained geometry policies. The joint version requires a prompt state from the base model and is available for the 96-question comparison above.
 

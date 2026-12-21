@@ -100,7 +100,7 @@ def player(spec):
     if spec in ta.CODES:
         return spec, None
     name, sep, rule = spec.partition("+")
-    if name not in models.POLICIES or (sep and rule not in ("league", "mean", "screen")):
+    if name not in models.PLAYERS or (sep and rule not in ("league", "mean", "screen")):
         raise ValueError(
             "Give a three-character code or a trained policy with optional +league, +mean or +screen"
         )
@@ -126,6 +126,8 @@ def commit(brief, text, spec, bench):
         decision = models.design(encoded, name, limit=5 if rule else 1)
         info = dict(source=name, sha256=decision["sha256"], center_masked=encoded != text)
         ranked = {p["code"]: p["probability"] for p in decision["ranked"]}
+        if name in models.FIELD_POLICIES:
+            info["contact_sha256"] = models.FIELD_SHA
         if rule:
             if rule == "screen":
                 from . import cycle_models
@@ -315,10 +317,16 @@ def simulate(out, *, path=EXAMPLE, left="short-league", right="220", workers=2, 
                 raise ValueError("Different five-way selector")
             (work / "weights").mkdir(exist_ok=True)
             shutil.copyfile(source, work / "weights" / source.name)
-        for name in names & models.POLICIES.keys():
-            stage, method = name.split("-", 1)
-            source = resources.GEAR_LOOKUP.with_name(f"turn-{stage}-geometry-{method}.safetensors")
-            if digest(source) != models.POLICIES[name]:
+        if names & models.FIELD_POLICIES.keys():
+            source = models.FIELD_PATH
+            if digest(source) != models.FIELD_SHA:
+                raise ValueError("Different contact table")
+            dest = work / "examples" / "drive"
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, dest / source.name)
+        for name in names & models.PLAYERS.keys():
+            source = models.path(name)
+            if digest(source) != models.PLAYERS[name]:
                 raise ValueError("Different policy file")
             (work / "weights").mkdir(exist_ok=True)
             shutil.copyfile(source, work / "weights" / source.name)

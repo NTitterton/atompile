@@ -104,3 +104,53 @@ python scripts/field_fit.py short
 python scripts/field_fit.py short --verify
 python scripts/field_choices.py short
 ```
+
+## Use a trained contact policy on CPU
+
+The checkout and wheel include all three short-horizon policies that run without a prompt vector, the static contact grid and the 960 printed test requests. Run these from a fresh directory with `nanollm` installed. The first three commands use only the core dependencies. The fourth builds a private copy of the simulator with a C11 compiler.
+
+```sh
+nanollm turns design --index 43 --policy short-contact-league --top 5
+nanollm turns choose contact.json --policy short-contact-league
+nanollm turns choose seven.json --policy short-contact-direct --disjoint
+nanollm turns simulate runs/first-duel --left short-contact-league --right short-conditional
+```
+
+The policy ranked code `102` highest on request 43. The probability is a preference over the 75 actions. It does not estimate the chance of passing a test. The fresh simulation uses a separate [S8–S16 request](../examples/briefs/placement.json) at 360 pN nm and 54 ps per tooth. The contact policy chose `142` at 80.5 Å. The other player chose `242` at 81.0 Å. Both used a 4 Å offset. All eight simulations ended in collisions.
+
+Use `short-contact-sft` for supervision alone or `short-contact-direct` for the direct reward control. As with [other CPU policies](full-turns.md), you can also compare a manual code or append `+screen` to try five candidate mountings. Further short probes cost extra simulations.
+
+The [export check](../reports/field-short-export.json) compared the nine ensembles with all 907,200 probabilities from the training code. One preliminary NumPy calculation changed a near tie on one computer. Matching the row order of the linear layers and using log-softmax restored the choice. With the same weights, both hosts reproduced all 15,120 choices across the 384 validation, 960 test and 336 restricted requests. Each export contains a digest of the grid and the order of the three seeds.
+
+## Train from the public files
+
+Use the 758 MB [Machines snapshot](../RELEASE.md#recover-the-exact-v1-files) and the compact field table bundled with the source. Run the following from the repository root with a fresh output directory. No larger model, external service or earlier training checkpoint is needed for this arm.
+
+```sh
+uv sync --frozen --extra train --extra hub
+. .venv/bin/activate
+python scripts/download_v1.py machines
+python scripts/fit_coordinates.py runs/contact-league --variant contact
+```
+
+This uses the printed prompts and 25,920,000 short trials. The [trainer](../scripts/fit_coordinates.py) fits three seeds, first by supervision and then by playing each seed against earlier versions of itself. Expect 2,400 updates and 1,843,200 games. The output directory contains the weights, a training receipt and two answer files. You can restore the policy independently.
+
+```python
+import json
+from pathlib import Path
+from nanollm.gears import contact_fields, field_picker, turn_exam
+
+run = Path("runs/contact-league")
+log = json.loads((run / "training.json").read_text())
+fields = contact_fields.Fields.load("examples/drive/contact-fields.parquet", sha256=log["table"])
+player = field_picker.FieldPicker.open(
+    run / "policy.safetensors", variant="contact", fields=fields, sha256=log["sha256"]
+)
+q = turn_exam.questions()[42]
+answer = player.choose(q["prompt"])
+print(answer.code, answer.span_angstrom, answer.axial_angstrom, answer.tooth_offset)
+```
+
+On the Spark the new fit reproduced the released `short-contact-league` weights, all 48 epoch summaries and all 1,344 decisions. Independently retraining on the Mac gave 381 of the same 384 validation choices and 941 of 960 test choices. These are agreement rates between fits. The only grades read during this reproduction were those for supervision and play. Use the published weights to reproduce the exact registered policy.
+
+With the separate [Full Turns snapshot](full-turns.md), the same trainer accepts `--variant field` or `--variant mean` to add the frozen GPT-OSS state. Choose `--feedback full` to train from four complete cycles per placement.

@@ -21,12 +21,34 @@ POLICIES = {
 }
 
 
-def load(name):
-    if name not in POLICIES:
-        raise ValueError("Choose a registered geometry policy")
+FIELD_POLICIES = {
+    "short-contact-sft": "ee5400b7434c31ed4c2acec2a9c6451c458f01f20a5dfe509e84b2fd0ecc23f9",
+    "short-contact-league": "53f123df1d74a87f842d4b0ce04154f5d67382794e22205ffde9c15b9a18283f",
+    "short-contact-direct": "9a4a76c8ba750160ded5bd19db52b021c94a046244d621ea118782173dcb9812",
+}
+PLAYERS = {**POLICIES, **FIELD_POLICIES}
+FIELD_PATH = resources.DRIVE_PREVIEW.with_name("contact-fields.parquet")
+FIELD_SHA = "79618ddd3a11b8aa98c13213be7364816af92f5650b1bb945bc65d0e8ad3a314"
+
+
+def path(name):
+    if name not in PLAYERS:
+        raise ValueError("Choose a registered geometry or contact policy")
     stage, method = name.split("-", 1)
-    path = resources.GEAR_LOOKUP.with_name(f"turn-{stage}-geometry-{method}.safetensors")
-    return CoordinatePicker.open(path, mode="geometry", sha256=POLICIES[name])
+    if name in POLICIES:
+        method = "geometry-" + method
+    return resources.GEAR_LOOKUP.with_name(f"turn-{stage}-{method}.safetensors")
+
+
+def load(name):
+    source = path(name)
+    if name in FIELD_POLICIES:
+        from .contact_fields import Fields
+        from .field_picker import FieldPicker
+
+        table = Fields.load(FIELD_PATH, sha256=FIELD_SHA)
+        return FieldPicker.open(source, variant="contact", sha256=PLAYERS[name], fields=table)
+    return CoordinatePicker.open(source, mode="geometry", sha256=PLAYERS[name])
 
 
 def decisions(rows, name):
@@ -63,7 +85,7 @@ def design(text, name, limit=3):
         mesh=request.mesh,
         prompt=text,
         policy=name,
-        sha256=POLICIES[name],
+        sha256=PLAYERS[name],
         ranked=[chosen(i) for i in indices],
     )
 

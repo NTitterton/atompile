@@ -162,13 +162,13 @@ def configure(parser):
     )
     strategy.add_argument(
         "--policy",
-        choices=models.POLICIES,
-        help="Run one trained geometry policy on each printed brief",
+        choices=models.PLAYERS,
+        help="Run a trained geometry or contact policy on each printed brief",
     )
     single = sub.add_parser(
         "design", help="Rank physical mounting positions from one printed request"
     )
-    single.add_argument("--policy", choices=models.POLICIES, required=True)
+    single.add_argument("--policy", choices=models.PLAYERS, required=True)
     source = single.add_mutually_exclusive_group()
     source.add_argument("--index", type=int, default=1, help="Request number, from 1 to 960")
     source.add_argument("--prompt", type=Path, help="Plain text of a single placement request")
