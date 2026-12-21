@@ -1880,3 +1880,7 @@ The [PettingZoo interface](bevel-control.md#play-a-training-round) opens only th
 ## 2026-12-21 · Compare submitted answers before opening full-turn outcomes
 
 Verified 201,600 [short and interpolated submissions](full-turns.md#recover-a-committed-entry) on the large menu and 20,160 on the smaller one. The 210 large-menu columns included 173 distinct answer vectors. The small menu had 60 distinct vectors. Added a check of shared controls across experiments and an exporter for the exact submitted codes. This compares the choices alone.
+
+## 2026-12-21 · Check all validation placements
+
+Verified [all 28,800 displayed positions](full-turns.md#inspect-the-75-possible-mountings) from 115,200 validation grades. The JavaScript work means and pass counts matched the full-precision arrays exactly. Tested all 75 cells on the opening brief, keyboard movement, matching players, switches of method and request, and wraparound in the request order. In a separate fresh checkout of the preceding release, 1,338 tests passed and 92 skipped, including checks that require local data or future results.

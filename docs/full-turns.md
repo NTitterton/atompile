@@ -201,6 +201,19 @@ python scripts/variation_choices.py short
 pytest -q tests/test_turn_records.py
 ```
 
+## Inspect the 75 possible mountings
+
+Open [the validation comparison](../examples/drive/turns-validation.html) from a local checkout. Compare the short-trained geometry policies on full turns for 384 validation requests. The default switches from supervision to self-play. Delivery fell by 0.40 percentage points, with a paired 90% interval from −1.37 to +0.52. The number passing all four fell from 38 to 33. These two examples use just the printed geometry and the central trial. No language-model state enters their predictions.
+
+Read the overall comparison first. The request list puts the largest absolute differences first so you can investigate where the changes come from. These examples are deliberately extreme. Each grid shows one follower orientation. The columns and rows give the actual shaft spacing and axial offset. **Select any code** for its four trials, including support peaks, clearance, tracking and all reasons for zero credit. Try a neighboring placement with the arrow keys or switch orientations with Page Up and Page Down. Hindsight selects the highest mean over all four motions. Sometimes that still includes a failure.
+
+The [builder](../scripts/turn_view.py) checks the geometries, operating conditions and credits against the motion and score tables. It embeds the work fractions in double precision. The separate display of forces and timing uses single precision. Pass flags come from the original full-precision calculations. To reconstruct the validation comparison from the cache, use the first command. Add `--dataset artifacts/experiments/full-turns` to read a published snapshot in place of the cache.
+
+```sh
+python scripts/turn_view.py --practice --out examples/drive/turns-validation.html --verify
+pytest -q tests/test_turn_view.py
+```
+
 ## Recover a committed entry
 
 The [entry reader](../scripts/turn_entries.py) joins the saved decisions by prompt ID without loading any test rewards. Exporting a player from this record needs only the checkout and its basic dependencies. It requires no model download. To see the short-feedback and interpolated-reward entries that were available while the long runs were still in progress, use the preview.

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Full Turns · AtomPile</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --paper:light-dark(#f7f8f6,#101918);--surface:light-dark(#fff,#172322);
+ --ink:light-dark(#162c2a,#ecf3ef);--sub:light-dark(#4a6261,#acc2bd);
+ --key:light-dark(#005d62,#79d9d0);--a:light-dark(#924012,#ffb587);
+ --b:light-dark(#005b8f,#82cdfb);--rule:light-dark(#c9d6d4,#415351);
+ --pale:light-dark(#e9efed,#263634);--down:light-dark(#a22d25,#ffa4a0);
+ --up:light-dark(#006346,#84dabc);--top:light-dark(#075f59,#9bdfc6);
+ --ring:light-dark(#162724,#e3ebe9);
+ font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body{max-width:1120px;margin:auto;padding:24px clamp(12px,3.5vw,40px) 40px}
+header,section,details{min-width:0}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(24px,3.7vw,37px);line-height:1.14;letter-spacing:-.035em;margin:7px 0}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.015em}
+h3{font-size:14px;font-weight:600}
+small,.note{font-size:13px;color:var(--sub)}
+.kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--key)}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+button,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:7px;padding:7px 10px;min-height:40px;max-width:100%}
+button:enabled,select,summary{cursor:pointer}
+button:enabled:hover,select:hover{border-color:var(--key)}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+select{width:100%;text-overflow:ellipsis}
+label{display:grid;min-width:0;gap:5px;font-size:14px;font-weight:600}
+label select{font-weight:400}
+.control{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 10px}
+.a{color:var(--a)}.b{color:var(--b)}
+.up{color:var(--up)}.down{color:var(--down)}
+.tableWrap{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right}
+th,td{padding:8px 7px;vertical-align:middle}
+th{font-weight:600}th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead{font-size:12px;color:var(--sub)}
+tbody tr{border-top:1px solid var(--rule)}
+#summary{font-size:14px}
+#summary tbody tr:first-child{font-weight:700}
+#summary th[scope=row]{white-space:nowrap}
+#summary .plot{width:32%;padding:0 14px}
+.scale{width:100%;display:flex;justify-content:space-between;font-weight:400}
+.track{position:relative;height:3px;background:var(--pale)}
+.track i{position:absolute;background:var(--sub);height:3px}
+.track b{display:block;position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--b);width:8px;height:8px;border-radius:50%}
+.track b:first-of-type{width:14px;height:14px;background:var(--paper);border:2px solid var(--a)}
+#difference{padding:10px 0 0;border-top:1px solid var(--rule)}
+.lab{border-top:2px solid var(--key);margin-top:24px;padding-top:18px}
+.choose{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:8px;margin:11px 0}
+.choose button{font-size:20px;line-height:1;min-width:44px}
+#requestInfo{font-size:14px}
+#requestInfo strong{color:var(--key)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.choices button{flex:1 1 194px;display:flex;align-items:center;gap:10px;text-align:left}
+.choices small{margin-left:auto;white-space:nowrap}
+.choices b{font:600 16px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.choices button[aria-pressed=true]{background:var(--pale);border-color:var(--ink)}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px}
+.grid{min-width:0}
+.grid h3{text-align:center;margin:0 0 5px 28px}
+.axes{display:grid;grid-template-columns:27px repeat(5,minmax(0,1fr));gap:5px;align-items:center}
+.axes .num{color:var(--sub);font-size:12px;text-align:center}
+.axes .y{text-align:right;padding-right:3px}
+.tile{display:grid;place-items:center;min-width:0;padding:0;width:100%;height:clamp(35px,4vw,47px);position:relative;
+ font:500 14px ui-monospace,SFMono-Regular,Consolas,monospace;
+ border:0;border-radius:5px;min-height:0;
+ background:color-mix(in srgb,var(--top) var(--pct),var(--pale));color:var(--fg)}
+.tile[aria-pressed=true]{box-shadow:0 0 0 2px var(--ring);font-weight:800}
+.tile:focus-visible{z-index:2}
+.tile:enabled:hover{text-decoration:underline}
+.tile span{position:absolute;top:2px;right:2px;font-size:9px;line-height:1}
+.legend{display:flex;gap:9px 14px;justify-content:center;flex-wrap:wrap;margin:14px 0;color:var(--sub);font-size:13px;align-items:center}
+.ramp{display:inline-block;height:9px;width:92px;background:linear-gradient(to right,var(--pale),var(--top));border-radius:6px;margin:0 6px}
+#detail{margin-top:20px;padding:17px;background:var(--surface);border-radius:11px;box-shadow:0 1px 4px color-mix(in srgb,var(--ink) 11%,transparent)}
+#detail h2{font-size:19px}
+#detail table{font-size:14px}
+#detail table td:last-child,#detail table th:last-child{text-align:left;padding-left:16px;width:29%}
+#detail td:last-child{font-size:13px}
+#detail p{margin:5px 0}
+#detail table td,#detail table th{white-space:nowrap}
+#detail table td:last-child{white-space:normal;min-width:110px}
+details{margin:16px 0;color:var(--sub);font-size:13px}
+summary{font-weight:600;color:var(--ink);padding:6px 0}
+details p{margin:7px 0}
+code{word-break:break-all;font-size:.93em}
+[hidden]{display:none!important}
+@media(max-width:920px){.charts{gap:12px}.axes{gap:4px;grid-template-columns:22px repeat(5,minmax(0,1fr))}.axes .num{font-size:11px}.tile{font-size:12px}.axes .y{padding-right:1px}.grid h3{margin-left:21px}}
+@media(max-width:775px){.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}.grid{max-width:410px;width:100%;justify-self:center}.axes{gap:5px;grid-template-columns:29px repeat(5,minmax(0,1fr))}.tile{height:42px;font-size:14px}.grid h3{margin-left:29px}.axes .num{font-size:12px}#summary .plot{display:none}#detail{padding:11px}}
+@media(max-width:625px){.control{grid-template-columns:1fr;gap:9px}.choices button{flex-basis:100%;padding:5px 9px}th,td{padding:7px 4px}#scope{width:100%}header{gap:10px}#summary{font-size:13px}.wide{display:none}.choose{gap:6px}#question{font-size:14px}}
+@media(max-width:440px){body{padding:16px 10px}.count{display:none}#summary th[scope=row]{font-size:12px}.axes{grid-template-columns:22px repeat(5,minmax(0,1fr))}.axes .num{font-size:11px}.tile{font-size:13px}#detail h2{font-size:17px}.choices small{font-size:12px}}
+@media(pointer:coarse){select,button,.tile{min-height:44px}select{font-size:16px}.charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,278px),1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="kicker" id="slug">AtomPile · Full Turns</div>
+  <h1>How much work reaches the load?</h1>
+  <p class="note">One mounting per request. Four operating conditions. Failed trials earn zero.</p>
+ </div>
+ <label id="scope">Requests<select id="cohort"></select></label>
+</header>
+<main>
+ <section aria-label="Policy comparison">
+  <div class="control">
+   <label class="a">○ Reference<select id="first"></select></label>
+   <label class="b">● Challenger<select id="second"></select></label>
+  </div>
+  <table id="summary">
+   <thead><tr><th scope="col">Gear pair</th><th class="count" scope="col">Count</th><th class="plot"><div class="scale"><span>0%</span><span>Mean work</span><span>100%</span></div></th><th scope="col" class="a">○ Work</th><th scope="col" class="b">● Work</th><th scope="col">Change</th><th class="wide" scope="col">All four · ○ → ●</th></tr></thead>
+   <tbody id="summaryBody"></tbody>
+  </table>
+  <p id="difference" aria-live="polite"></p>
+  <p class="note">Change in percentage points. Paired 90% interval from 8,192 resamples within each gear pair, load and speed.</p>
+ </section>
+ <section class="lab">
+  <h2>Inspect the 75 possible mountings</h2>
+  <div class="choose">
+   <button type="button" id="previous" aria-label="Previous request">←</button>
+   <label>Request, largest absolute difference first<select id="question"></select></label>
+   <button type="button" id="next" aria-label="Next request">→</button>
+  </div>
+  <p id="requestInfo"></p>
+  <div class="choices" id="positions">
+   <button type="button" id="left"></button>
+   <button type="button" id="right"></button>
+   <button type="button" id="best"></button>
+  </div>
+  <figure aria-labelledby="caption">
+   <figcaption class="note" id="caption">Each code sets shaft spacing across the top and axial offset down the side, both in Å. The last digit sets the follower orientation.</figcaption>
+   <div class="charts" id="maps"></div>
+   <div class="legend"><span>0%<i class="ramp"></i>100% work</span><span>○ Reference</span><span>● Challenger</span><span>◆ Both</span></div>
+  </figure>
+  <section id="detail" aria-label="Selected mounting and four trials">
+   <h2 id="mount" aria-live="polite"></h2>
+   <p id="performance"></p>
+   <div class="tableWrap">
+    <table>
+     <thead><tr><th>Trial</th><th>Work</th><th>Reaction<br>nN</th><th>Clearance<br>r/σ</th><th>Travel<br>ratio</th><th>Phase<br>teeth</th><th>Time<br>ps</th><th>Result</th></tr></thead>
+     <tbody id="cases"></tbody>
+    </table>
+   </div>
+   <p class="note" id="limits"></p>
+  </section>
+ </section>
+ <details>
+  <summary>Read the measurements and assumptions</summary>
+  <p>The input speed is prescribed. The follower responds to contact forces and a viscous load. Both gears are rigid. The score is the mean fraction of charged input work reaching the load, with a zero for each failed trial. A placement that maximizes this mean can fail one or more trials. The best code here uses hindsight over just these 75 options.</p>
+  <p>Nominal uses the requested pitch and load. Near moves the centers 0.19 Å closer and adds 0.71 Å axial offset. Far makes the opposite shifts. Both use 1.35 times the load, 36 ps per pitch and a 0.5% change in contact diameter, up for near and down for far. Reverse starts at rest, flips the load and uses 36 ps per pitch.</p>
+  <p>Reaction is the largest support force. Clearance is the shortest separation divided by the pair contact diameter. Travel is normalized to the intended ratio. Phase is peak tracking error in teeth. The table reports time reached even on early stops. Values are rounded after grading.</p>
+  <p id="studies">Each named entry is a fixed submission. The first two test entries compare three-seed GPT-OSS-120B ensembles after supervision and after self-play on full cycles. Geometry-only and probe policies have different inputs and simulation budgets. Only the original paired contrasts have prospective status. Treat other comparisons as exploratory. Earlier requests were also used in previous full-cycle studies. Some physical trajectories occur in more than one request.</p>
+  <p>Use the arrow keys on a placement to move within a grid, or Page Up and Page Down to switch follower offsets.</p>
+  <p id="source"></p>
+ </details>
+</main>
+<noscript>Enable JavaScript to inspect the precomputed simulations.</noscript>
+<script type="application/json" id="payload"><!-- TURN_PAYLOAD --></script>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const data=JSON.parse($("payload").textContent), questions=data.questions;
+function unpack(b64,Type) {
+ const raw=atob(b64),buf=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
+ if(new Uint8Array(new Uint16Array([1]).buffer)[0]!==1) {
+  const size=Type.BYTES_PER_ELEMENT;
+  for(let j=0;j<buf.length;j+=size)buf.subarray(j,j+size).reverse();
+ }
+ return new Type(buf.buffer);
+}
+const refs=unpack(data.motion,Uint16Array), flags=unpack(data.flags,Uint8Array);
+const delivery=unpack(data.delivery,Float64Array),signals=unpack(data.metrics,Float32Array);
+const programs=data.methods.map(m=>({...m,pick:unpack(m.codes,Uint8Array)}));
+const practice=data.split==="validation",n=questions.length;
+const values=new Float64Array(n*75), passes=new Uint8Array(n*75);
+const best=new Uint8Array(n),solved=new Uint8Array(n);
+const trNames=["Nominal","Near","Far","Reverse"],offsets=[0,1,3];
+const code=i=>String(Math.floor(i/15))+Math.floor(i/3)%5+i%3;
+const pct=v=>(v*100).toFixed(2)+"%";
+function signed(v) {
+ const d=(Math.abs(v)*100).toFixed(2);
+ return (Number(d)===0?"":v>0?"+":"−")+d;
+}
+const changeClass=v=>Math.abs(v)<.00005?"":v>0?"up":"down";
+const num=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace("-","−"):"—";
+const nice=name=>name.replace("-","–");
+function el(tag,text,cls) {
+ const item=document.createElement(tag);
+ if(text!==undefined)item.textContent=text;
+ if(cls)item.className=cls;
+ return item;
+}
+for(let q=0;q<n;q++){
+ for(let a=0;a<75;a++) {
+  const j=q*75+a;
+  for(let k=4*j;k<4*j+4;k++){
+   if(!flags[k]){
+    values[j]+=delivery[refs[k]]/4;
+    passes[j]++;
+   }
+  }
+  if(passes[j]===4)solved[q]++;
+  if(values[j]>values[q*75+best[q]])best[q]=a;
+ }
+}
+const grids=[],tiles=[];
+let shown,searchOrder=[];
+const first=$("first"),second=$("second"),cohort=$("cohort"),question=$("question");
+const p1=()=>programs[+first.value],p2=()=>programs[+second.value];
+const score=(q,i)=>values[q*75+i];
+const delta=q=>score(q,p2().pick[q])-score(q,p1().pick[q]);
+const list=(id,items)=>{const e=$(id);e.replaceChildren(...items.map(([v,t])=>new Option(t,String(v))))};
+list("cohort",practice?[["validation","384 validation"]]:[["reserved","336 reserved"],["all","All 960"]]);
+for(const k of ["first","second"])list(k,programs.map((p,i)=>[i,p.label]));
+second.value="1";
+if(practice){$("slug").textContent+=" · Validation only";$("scope").hidden=true;$("studies").textContent="This preview uses validation only. Its first two players see geometric inputs. Compare short supervision and self-play on the same validation requests measured over full cycles."}
+function overview(ids,label){
+ let a=0,b=0,okA=0,okB=0;
+ for(const q of ids){
+  const x=q*75+p1().pick[q],y=q*75+p2().pick[q];
+  a+=values[x];b+=values[y];okA+=passes[x]===4;okB+=passes[y]===4;
+ }
+ a/=ids.length;b/=ids.length;
+ const tr=el("tr"),name=el("th",label);name.scope="row";
+ const plot=el("td",undefined,"plot"),track=el("div",undefined,"track");
+ track.setAttribute("aria-hidden","true");
+ const seg=el("i");seg.style.left=100*Math.min(a,b)+"%";seg.style.width=100*Math.abs(a-b)+"%";track.append(seg);
+ for(const v of [a,b]){const dot=el("b");dot.style.left=100*v+"%";track.append(dot)}
+ plot.append(track);
+ tr.append(name,el("td",String(ids.length),"count"),plot,el("td",pct(a),"a"),el("td",pct(b),"b"),
+   el("td",signed(b-a),changeClass(b-a)),el("td",okA+" → "+okB,"wide"));
+ $("summaryBody").append(tr);
+ return {a,b,okA,okB};
+}
+function initialize(){
+ for(let z=0;z<3;z++){
+  const panel=el("div",undefined,"grid"),axes=el("div",undefined,"axes");
+  const caption=el("h3","Follower +"+offsets[z]+(z===1?" tooth":" teeth"));
+  panel.append(caption,axes);$("maps").append(panel);
+  axes.append(el("span"));
+  let xTicks=[],yTicks=[];
+  for(let x=0;x<5;x++){xTicks.push(el("span","","num"));axes.append(xTicks[x])}
+  for(let y=0;y<5;y++){
+   yTicks.push(el("span","","num y"));axes.append(yTicks[y]);
+   for(let x=0;x<5;x++){
+    const i=15*x+3*y+z;
+    const v=el("button",code(i),"tile"),mark=el("span");
+    v.type="button";v.id="m"+code(i);mark.setAttribute("aria-hidden","true");v.append(mark);
+    v.onclick=()=>inspect(i);
+    v.onkeydown=e=>{
+      const steps={ArrowLeft:[-1,0,0],ArrowRight:[1,0,0],ArrowUp:[0,-1,0],ArrowDown:[0,1,0],PageUp:[0,0,-1],PageDown:[0,0,1]};
+      if(!Object.hasOwn(steps,e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+      e.preventDefault();
+      const [dx,dy,dz]=steps[e.key],xx=x+dx,yy=y+dy,zz=z+dz;
+      if(xx<0||xx>4||yy<0||yy>4||zz<0||zz>2)return;
+      const next=15*xx+3*yy+zz;
+      tiles[next].focus();inspect(next);
+    };
+    tiles[i]=v;axes.append(v);
+   }
+  }
+  grids.push({xTicks,yTicks});
+ }
+}
+function refresh(keep){
+ const ids=[];
+ for(let q=0;q<n;q++)if(cohort.value==="all"||questions[q].cohort===cohort.value)ids.push(q);
+ $("summaryBody").replaceChildren();
+ const group=data.groups[cohort.value];
+ if(ids.length!==group.size)throw Error("Different request panel");
+ const {a,b,okA,okB}=overview(ids,"Overall");
+ for(const gear of [...new Set(ids.map(q=>questions[q].mesh))].sort()){
+   overview(ids.filter(q=>questions[q].mesh===gear),nice(gear));
+ }
+ const ci=group.pair[+first.value][+second.value];
+ $("difference").replaceChildren(el("strong",signed(b-a)+" points",changeClass(b-a)),
+   " ("+signed(ci[0])+" to "+signed(ci[1])+"). Passed all four on "+okB+" of "+ids.length+" requests, compared with "+okA+" for the reference.");
+ searchOrder=ids.sort((i,j)=>Math.abs(delta(j))-Math.abs(delta(i))||i-j);
+ list("question",searchOrder.map(q=>[q,"#"+q+"  ·  "+nice(questions[q].mesh)+"  ·  "+signed(delta(q))+" pts"]));
+ const target=keep&&ids.includes(shown)?shown:ids[0];
+ question.value=String(target);
+ showRequest(target);
+}
+function option(id,i,title,cls){
+ const btn=$(id),p=passes[shown*75+i];
+ btn.replaceChildren(el("span",title,cls),el("b",code(i)),el("small",pct(score(shown,i))+" · "+p+"/4"));
+ btn.onclick=()=>inspect(i);
+ btn.dataset.move=String(i);
+}
+function showRequest(q){
+ shown=q;
+ const d=questions[q],i=p1().pick[q],j=p2().pick[q];
+ $("requestInfo").replaceChildren(el("strong",nice(d.mesh)+" · "+d.cohort), "  /  "+d.pitch+" ps per tooth  /  "+num(d.load,0)+" pN nm  /  "+d.limit+" nN support limit.  "+solved[q]+" of 75 pass all four.");
+ option("left",i,"○ Reference","a");
+ option("right",j,"● Challenger","b");
+ option("best",best[q],"Hindsight","");
+ grids.forEach(({xTicks,yTicks})=>{
+   xTicks.forEach((tick,x)=>tick.textContent=num(d.span+d.step*x));
+   yTicks.forEach((tick,y)=>tick.textContent=num(d.axial+d.rise*y,0));
+ });
+ for(let a=0;a<75;a++){
+   const node=tiles[a],v=score(q,a),isA=i===a,isB=j===a;
+   node.style.setProperty("--pct",Math.min(100,v*100)+"%");
+   node.style.setProperty("--fg","light-dark("+(v>.765?"white":"black")+","+(v>.42?"black":"white")+")");
+   node.lastChild.textContent=isA&&isB?"◆":isA?"○":isB?"●":"";
+   node.setAttribute("aria-label",code(a)+", "+pct(v)+" work, "+passes[q*75+a]+" of four pass"+(isA?", reference":"")+(isB?", challenger":""));
+ }
+ inspect(j);
+ $("source").replaceChildren("Request "+q+" in the zero-based "+data.split+" order. The brief asks the designer to "+d.goal+". Displayed comparisons use the same work score for every request.",el("br"),
+    "ID ",el("code",d.id),el("br"),"Grade receipt ",el("code",data.grade),el("br"),"Entry receipt ",el("code",data.entries));
+}
+function inspect(i){
+ const d=questions[shown],x=Math.floor(i/15),y=Math.floor(i/3)%5,z=i%3;
+ const j=shown*75+i;
+ tiles.forEach((node,k)=>node.setAttribute("aria-pressed",String(i===k)));
+ for(const btn of $("positions").children)btn.setAttribute("aria-pressed",String(+btn.dataset.move===i));
+ $("mount").textContent=code(i)+"  ·  "+num(d.span+x*d.step)+" Å spacing  ·  "+num(d.axial+y*d.rise,0)+" Å axial  ·  +"+offsets[z]+(z===1?" tooth":" teeth");
+ $("performance").replaceChildren(el("strong",pct(values[j])+" mean work"),"  /  "+passes[j]+" of 4 pass");
+ $("cases").replaceChildren();
+ for(let t=0;t<4;t++){
+    const pos=4*j+t,ref=refs[pos],a=ref*6;
+    const [force,gap,ratio,phase,elapsed]=signals.subarray(a,a+5);
+    const bad=flags[pos];
+    const reasons=data.reasons.filter((_,k)=>bad&(1<<k)).map(x=>x.replaceAll("_"," "));
+    const row=el("tr"),label=el("th",trNames[t]);label.scope="row";
+    row.append(label,el("td",bad?"0%":pct(delivery[ref])),el("td",num(force)),el("td",num(gap,3)),
+      el("td",num(ratio,3)),el("td",num(phase,3)),el("td",num(elapsed,1)),el("td",bad?reasons.join(", "):"Pass",bad?"down":"up"));
+    $("cases").append(row);
+ }
+ $("limits").textContent="Pass limits include reaction ≤ "+d.limit+" nN, clearance ≥ 0.68, travel ratio 0.95 to 1.05, phase ≤ 0.30 tooth and energy error ≤ 0.5%.";
+}
+for(const node of [first,second])node.onchange=()=>refresh(true);
+cohort.onchange=()=>refresh(false);
+question.onchange=()=>showRequest(+question.value);
+function move(n){question.selectedIndex=(question.selectedIndex+n+searchOrder.length)%searchOrder.length;showRequest(+question.value)}
+$("previous").onclick=()=>move(-1);
+$("next").onclick=()=>move(1);
+initialize();refresh(false);
+</script>
+</body>
+</html>
