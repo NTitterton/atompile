@@ -124,7 +124,22 @@ Every measurement here concerns a single rigid assembly. The shaft energy approx
 
 The other four all passed 6/6 in both directions. The worst tester can put half the weight on its choice of two cases. These are training scores. Each averages a combination of work fractions and failure penalties. They measure service under the specified conditions, including the ability of the ideal drive to supply large torque peaks.
 
-After 4,096 rounds the average designer guaranteed 89.46% against the worst tester. The average tester held the best reply to 91.08%. A fixed choice of 1885 already beats the guarantee of the average strategy on this panel. The next step compares the seven builds on 12 different installations.
+After 4,096 rounds the average designer guaranteed 89.46% against the worst tester. The average tester held the best reply to 91.08%. A fixed choice of 1885 already beats the guarantee of the average strategy on this panel. We then compared the seven builds on 12 different installations.
+
+### Which installation goes forward?
+
+**Build 1858** won the [validation comparison](../reports/bevel-selection.json). The drive shaft moves outward 1.625 Å and the output shaft 1.125 Å. Leave the lateral offset and output tube angle unchanged. Turn the stationary drive tube by 2/32 revolution (22.5°).
+
+The seven candidates faced the same 12 fresh installations at 5 fs. All six alternatives to the pilot passed 23 of 24 launches, with 11 installations passing both signs. The pilot passed 22, with ten passing both. The choice among challengers depended on paired work fractions. The table shows the highest and second highest scores, the earlier mean leader and the pilot.
+
+| Build | Mean paired score | Worst four mean | Selection score |
+| --- | ---: | ---: | ---: |
+| 1858 | 84.86% | 69.08% | **76.97%** |
+| 1885 | 84.68% | 68.71% | 76.70% |
+| 1789 | 84.70% | 68.23% | 76.47% |
+| 1280 | 72.68% | 44.44% | 58.56% |
+
+The selection margin is only 0.27 percentage point. Keep 1858 regardless of the outcome on the next 32 installations. Compare it to 1280, 1789, and 1856, which differs from the selection only in the angular setting of the input tube. Use `nanollm bevel artifacts/selected --index 1858 --refine` for a nominal run with this design.
 
 ## Reproduce the design game
 

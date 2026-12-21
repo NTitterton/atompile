@@ -1826,3 +1826,7 @@ Both processors recovered the same seven builds from [31,104 scores](bevel.md#wh
 ## 2026-12-21 · Rebuild every contact summary from CAD
 
 Starting with the six rotor drawings, the [exhaustive check](contact-fields.md#rebuild-from-the-raw-fields-or-cad) evaluated 8,307,000 poses over ten gear pairs. All 585,000 stored values agreed at six decimal places, including the contacts later used for fast estimates. This verifies the reduction from the rigid geometry. The estimates still approximate the forces between sampled angles.
+
+## 2026-12-21 · Freeze the right-angle build
+
+[Build 1858](bevel.md#which-installation-goes-forward) led the other six candidates after 168 validation launches. The original pilot met the limits in both directions on ten installations. Each alternative did so on eleven. Both hosts reproduced the selected build. The test compares 1858 with 1280, 1789 and 1856 on the same 32 installations at both step sizes.
