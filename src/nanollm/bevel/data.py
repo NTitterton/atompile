@@ -97,14 +97,19 @@ def path_id(row):
     )
 
 
-def encode(rows, stage, *, gear=None):
-    """Only the finite-torque experiment uses a single design specified per study."""
-    motor = gear is not None
+def encode(rows, stage, *, gear=None, transfer=False):
+    """The motor study has one shared design. The transfer study logs each design index."""
+    if transfer and gear is not None:
+        raise ValueError("Choose one motor protocol")
+    motor = gear is not None or transfer
     schema = MOTORS if motor else BEARINGS
     output = []
     for row in rows:
         data = dict(row)
-        if motor:
+        if transfer:
+            if data["stage"] != stage or type(data.get("index")) is not int:
+                raise ValueError("Expected an indexed torque launch")
+        elif motor:
             if data["stage"] != stage or "index" in data:
                 raise ValueError("Unexpected torque run")
             data["index"] = gear
@@ -120,8 +125,10 @@ def encode(rows, stage, *, gear=None):
     return table
 
 
-def decode(table, stage, *, gear=None):
-    if not table.schema.equals(MOTORS if gear is not None else BEARINGS):
+def decode(table, stage, *, gear=None, transfer=False):
+    if transfer and gear is not None:
+        raise ValueError("Choose one motor protocol")
+    if not table.schema.equals(MOTORS if gear is not None or transfer else BEARINGS):
         raise ValueError("Wrong launch schema")
     rows = table.to_pylist()
     for row in rows:
@@ -134,7 +141,7 @@ def decode(table, stage, *, gear=None):
         if gear is not None:
             if row.pop("index") != gear:
                 raise ValueError("Changed motor gear")
-        else:
+        elif not transfer:
             del row["stage"]
     return rows
 

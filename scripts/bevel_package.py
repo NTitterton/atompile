@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import bevel_play as play
+import bevel_transfer as transfer
 import bounded_bevel as bounded
 import pyarrow.parquet as pq
 
@@ -23,6 +24,7 @@ FILES = {
     "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
     "bevel.json": study.CONFIG,
     "bevel-motor.json": bounded.PLAN,
+    "bevel-transfer.json": transfer.PLAN,
     "bevel-checks.json": REPORTS / "bevel-checks.json",
     "bevel-motor-check.json": REPORTS / "bevel-motor-check.json",
 }
@@ -71,11 +73,21 @@ def build(dest):
         for stage in bounded.STAGES:
             rows = [r for r in book["rows"] if r["stage"] == stage]
             add(pkg, "motors", stage, data.encode(rows, stage, gear=cfg["gear"]))
+        changes = transfer.read()
+        if changes["plan"]["build"] != book["plan"]["build"]:
+            raise ValueError("Mixed solver builds in torque comparison")
+        for stage in transfer.settings()[0]["panels"]:
+            rows = [r for r in changes["rows"] if r["stage"] == stage]
+            add(pkg, "transfer", stage, data.encode(rows, stage, transfer=True))
         receipt = scratch / "sources.json"
         atomic_json(
             receipt,
             dict(
                 bearings=source,
+                transfer=dict(
+                    archive=digest(transfer.OUT),
+                    **{k: v for k, v in changes.items() if k != "rows"},
+                ),
                 motors=dict(
                     archive=digest(bounded.OUT), **{k: v for k, v in book.items() if k != "rows"}
                 ),

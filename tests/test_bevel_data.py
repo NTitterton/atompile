@@ -106,6 +106,13 @@ def test_portable_geometry_and_energy(tmp_path, audit):
         audit.bounded.check(cfg, base, job, row)
         audit.check_pose(drawing, row)
     assert audit.fingerprint(restored) == book["sha256"]
+    alternatives = [dict(row, index=1280 + i) for i, row in enumerate(restored)]
+    portable = data.encode(alternatives, "examples", transfer=True)
+    assert data.decode(portable, "examples", transfer=True) == alternatives
+    with pytest.raises(ValueError):
+        data.encode(restored, "examples", transfer=True)
+    with pytest.raises(ValueError):
+        data.decode(portable, "examples", gear=1280)
     moved = deepcopy(restored[0])
     moved["design"].update(phase=-0.04, input_tube=0.375, output_tube=-1 / 24)
     moved["design"]["mount"]["lateral"] = 0.1
@@ -124,6 +131,7 @@ def test_complete_snapshot(audit):
     # Avoid the independent training repeat in the ordinary test suite.
     db = Snapshot(path, sha256=log["sha256"])
     assert db.counts["bearings"]["train"] == 31104 and sum(db.counts["motors"].values()) == 506
+    assert sum(db.counts["transfer"].values()) == 512
     sheet = audit.table(db, "bearings")
     assert len(set(sheet["path_id"].to_pylist())) == 900
     assert pq.ParquetFile(path / "data/supports/train/shafts.parquet").metadata.num_rows == 8192

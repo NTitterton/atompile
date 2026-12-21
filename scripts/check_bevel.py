@@ -9,6 +9,7 @@ from pathlib import Path
 import bevel_measure as sim
 import bevel_package as package
 import bevel_play as play
+import bevel_transfer as transfer
 import bounded_bevel as bounded
 import numpy as np
 import pyarrow as pa
@@ -87,6 +88,30 @@ def motors(cfg, base, db, spec):
     return rows
 
 
+def transferred(db, spec):
+    ctx = transfer.settings()
+    jobs = list(transfer.schedule(*ctx))
+    if spec["plan"] != dict(transfer.plan(jobs), build=spec["plan"]["build"]):
+        raise ValueError("Different transfer schedule")
+    batches = {
+        s: iter(data.decode(table(db, "transfer", s), s, transfer=True)) for s in ctx[0]["panels"]
+    }
+    rows = []
+    for k, t in jobs:
+        row = next(batches[t.stage], None)
+        if row is None or row["index"] != k:
+            raise ValueError("Different transfer settings")
+        data.restore(row, trial=t.trial, design=t.design, motor=t.setting)
+        rows.append(row)
+    if (
+        any(next(it, None) is not None for it in batches.values())
+        or fingerprint(rows) != spec["results"]
+        or transfer.review(ctx, rows) != spec["continuation"]
+    ):
+        raise ValueError("Unmatched transfer rows")
+    return rows
+
+
 def physical_groups(rows):
     """A positive error on one drawing may coincide with a negative error on another."""
     paths = Counter()
@@ -162,7 +187,17 @@ def audit(folder, sha):
         split = data.SPLIT.get(r["stage"], r["stage"])
         sizes["motors"][split] = sizes["motors"].get(split, 0) + 1
     n = len({data.path_id(r) for r in runs})
-    if n != len(runs) or sizes != db.counts:
+    more = transferred(db, records["transfer"])
+    sizes["transfer"] = dict(Counter(r["stage"] for r in more))
+    for r in more:
+        check_pose(drawing, r)
+    transfer.baseline(transfer.settings(), runs)
+    if (
+        n != len(runs)
+        or sizes != db.counts
+        or len({data.path_id(r) for r in more + runs}) != 1018
+        or records["transfer"]["plan"]["build"] != records["motors"]["plan"]["build"]
+    ):
         raise ValueError("Repeated torque launch or unexpected dataset table")
     return dict(
         **receipt,
@@ -170,6 +205,7 @@ def audit(folder, sha):
         registrations=sum(sizes["bearings"].values()),
         winner=previous["winner"],
         motors=n,
+        transfer=len(more),
         sources=digest(src / "sources.json"),
         script=digest(Path(__file__)),
     )
