@@ -1,0 +1,154 @@
+"""Check opposed track orientation, free seats and the fixed build for both commands."""
+
+import importlib
+from collections import Counter
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+import pytest
+from test_stacked_rotors import assembly
+
+from nanollm.gears import turnover
+from nanollm.gears.parts import LIBRARY
+
+
+@pytest.fixture
+def study(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    return importlib.import_module("bidirectional")
+
+
+def test_proper_rotation_and_clearance():
+    gear = assembly()
+    gear.follower.atoms.xyz[:, 2] = [0.6, 0.8]
+    model = turnover.Tracks("opposed", 3.5, 0.5, 0.25)
+    mesh = model.assemble(gear)
+    assert np.linalg.det(np.diag(turnover.HALF_TURN)) == 1
+    assert model.gap(gear) == pytest.approx(100 - 2 * (3.5 + 1 + 0.8))
+    for a, b in [(gear.driver, mesh.driver), (gear.follower, mesh.follower)]:
+        assert b.inertia == pytest.approx(2 * a.inertia)
+        np.testing.assert_array_equal(b.bonds, [[0, 1], [2, 3]])
+        new = np.linalg.norm(np.diff(b.atoms.xyz[b.bonds], axis=1), axis=2)
+        assert np.allclose(new, np.linalg.norm(a.atoms.xyz[0] - a.atoms.xyz[1]))
+    assert mesh.follower.atoms.xyz[2, 2] == pytest.approx(100 - 7 - 0.6)
+    gear.driver.atoms.xyz[0, 2] = 49
+    with pytest.raises(ValueError, match="clearance"):
+        model.assemble(gear)
+    for field, bad in (
+        ("orientation", "mirrored"),
+        ("height", 20),
+        ("stagger", np.inf),
+        ("parking", np.nan),
+    ):
+        with pytest.raises(ValueError):
+            replace(model, **{field: bad})
+
+
+@pytest.mark.skipif(not LIBRARY.is_file(), reason="Build contact library first")
+@pytest.mark.parametrize("face", turnover.LAYOUTS)
+@pytest.mark.parametrize("p", [0, -0.23, 0.25])
+def test_isolated_contact_sum_and_conjugacy(face, p):
+    ref = assembly()
+    ref.follower.atoms.xyz[1] = [3.12, -0.23, 0.85]
+    model = turnover.Tracks(face, 0.5, 0.46, p)
+    whole = model.assemble(ref)
+    pose = whole.poses(0.13, 0.02, 9.6, 0.7)
+    full = whole.contacts(pose, scale=1.01)
+    np.testing.assert_allclose(full, model.independent(ref, pose, scale=1.01), atol=1e-10)
+    if face == "opposed":
+        other = whole.poses(-0.13 - 0.46 - 2 * p, -0.02, 9.6, 0.3)
+        np.testing.assert_allclose(
+            full * turnover.CONJUGATE, whole.contacts(other, scale=1.01), atol=1e-10
+        )
+        center = whole.contacts(whole.poses(-0.23 - p, 0.0, 9.6, 0.5))
+        assert np.allclose(center[2:6], 0, atol=1e-12)
+        assert abs(center[1]) > 1e-5
+    with pytest.raises(ValueError):
+        model.independent(ref, (*pose[:3], 1.51))
+
+
+def test_matched_starts_and_no_test_leakage(study):
+    cfg = study.settings()
+    order = list(study.jobs(cfg, "development"))
+    assert len(order) == len({study.fingerprint(j.contract()) for j in order}) == 2916
+    for a, b in zip(order[::2], order[1::2], strict=True):
+        assert a.policy == b.policy and a.task[:2] == b.task[:2]
+        assert a.task[2] == replace(b.task[2], setup=0)
+        assert a.task[2].request().loads == (1620,)
+        assert b.task[2].request().loads == (-1620,)
+
+    def key(t):
+        return t.start, t.dx, t.dz, t.scale
+
+    train, val, test, dur = [
+        study.cases(cfg, k) for k in ("development", "validation", "test", "duration")
+    ]
+    assert [len(domain) for domain in (train, val, test, dur)] == [9, 17, 32, 8]
+    assert set(dur.values()) == set(list(test.values())[:8])
+    assert Counter(t.start for t in test.values()) == {1: 8, 3: 8, 5: 8, 7: 8}
+    used = {
+        key(t)
+        for t in [*train.values(), *val.values(), *study.park.frames(study.park.settings(), "test")]
+    }
+    for old in (study.base.setup(), dict(study.fb.settings(), base="B", wheel="S32")):
+        for stage in ("validation", "test"):
+            used.update(key(t) for t in study.base.frames(old, stage).values())
+    assert not used.intersection(map(key, test.values()))
+    with pytest.raises(ValueError):
+        list(study.jobs(cfg, "test"))
+    with pytest.raises(ValueError):
+        study.decide(cfg, "selection", dict(plan=dict(stage="test")))
+
+
+def test_subsets_flip_only_the_orientation(study):
+    cfg = study.settings()
+    proto = study.digest(study.PLAN)
+    top = {face: [list(x) for x in study.menu(cfg) if x[0] == face][:3] for face in study.ARMS}
+    prior = dict(protocol=proto, phase="shortlist", choices=top)
+    assert len(list(study.jobs(cfg, "validation", prior))) == 204
+    chosen = {"parallel": [top["parallel"][0]], "opposed": [top["opposed"][1]]}
+    best = dict(protocol=proto, phase="selection", winner=chosen["parallel"][0], choices=chosen)
+    test = list(study.jobs(cfg, "test", best))
+    assert len(test) == 640
+    assert len(list(study.jobs(cfg, "duration", best))) == 96
+    policies = {j.policy for j in test}
+    assert tuple(cfg["reference"]) in policies
+    for row in chosen.values():
+        for face in study.ARMS:
+            assert (face, *row[0][1:]) in policies
+    assert study.objective(0.8, 0.8) == pytest.approx(0.8)
+    assert study.objective(0.8, 0) == study.objective(0, 0.8) == pytest.approx(0.1)
+    with pytest.raises(ValueError):
+        study.layouts(cfg, "test", dict(best, winner=cfg["reference"]))
+
+
+def test_real_trimmed_pair(study):
+    if not (study.fb.SNAPSHOT.exists() and LIBRARY.is_file()):
+        pytest.skip("Needs the v1 snapshot and native contacts")
+    cfg = study.settings()
+    bench = study.base.drive.fw.Bench(study.fb.SNAPSHOT, cfg["snapshot"])
+    mesh = bench.meshes[15]
+    for s in cfg["grid"]["stagger_teeth"]:
+        for z in cfg["grid"]["axial_angstrom"]:
+            tracks = turnover.Tracks("opposed", z, s, -s / 2)
+            p = tracks.assemble(mesh)
+            assert tracks.gap(mesh) > 10.71
+            poses = p.poses([0, 0.08, -0.08], [0, 0.03, -0.03], 121.55, [z, z + 0.8, z - 0.8])
+            result = p.contacts(poses)
+            assert np.allclose(result[0, 2:6], 0, atol=1e-11)
+            np.testing.assert_allclose(result[1] * turnover.CONJUGATE, result[2], atol=1e-9)
+            for row, pose in zip(result, poses, strict=True):
+                np.testing.assert_allclose(row, tracks.independent(mesh, pose), atol=1e-9)
+    for job in study.jobs(cfg, "development"):
+        if job.policy != tuple(cfg["reference"]) or job.task[2].setup:
+            continue
+        t = job.task[2]
+        expected = bench.machine(replace(t, design=replace(t.design, stagger=job.policy[3])))
+        actual = study.machine(bench, job)
+        for want, got in zip(expected[:2], actual[:2], strict=True):
+            for a, b in [(want.driver, got.driver), (want.follower, got.follower)]:
+                assert a.inertia == b.inertia
+                np.testing.assert_array_equal(a.atoms.xyz, b.atoms.xyz)
+                np.testing.assert_array_equal(a.bonds, b.bonds)
+        assert expected[2:] == actual[2:]

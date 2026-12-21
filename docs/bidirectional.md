@@ -1,0 +1,41 @@
+# Can the same 4:1 gear start in either direction?
+
+The [feedback controller](feedback.md) reads shaft speeds. The [starting study](starting-speed.md) isolates the disadvantages of starting from rest. Here a single physical layout must accept either sign of the command. The controller and gearing stay fixed. Each trial begins with zero shaft speed, zero spring displacement and zero translational speed. Seat the output for zero applied torque. Require both trials to start at the same contact, with the same manufacturing and installation errors. There is no opportunity to reclock the gears between the commands.
+
+## Turn over the upper track
+
+Both designs use the same 198,230 sites. The small input gears and large output gears share two parallel shafts. On the lower track the S32 output is `h` Å higher than the S8 input. On the upper track it is `h` Å lower. The input planes are 100 Å apart. A passive S32 disk sits 100 Å below the lower input. It contributes its full polar inertia. Each gear is rigid and the output shaft translates radially against the same spring and damper in every trial. Shafts, fasteners, sensors and a motor are ideal constraints and controls. These are computational designs.
+
+- **Parallel** keeps both copies upright. Stagger the upper copy by `s` tooth pitches on the input and `−s` on the output.
+- **Opposed** turns both upper gears 180° about the line of centers. This rotates every atom by `(x, y, z) → (x, −y, −z)` and preserves handedness. Next rotate by `s` pitches on the input and `−(1 + s)` on the output. The extra pitch accounts for the half-tooth offset in the nominal engagement.
+
+Let `t` be the input angle in pitches including its start tooth, `p` the parked offset and `e` the output phase error. The lower pair sees `(t + p, e, h + dz)`. In coordinates fixed to the turned-over track, the upper pair sees `(−t − p − s, −e, h − dz)`. The two energies add. Transform the upper forces and torques back by reversing the tangential and axial forces and both torques. Check that this sum matches all-site contact at startup and at the largest contact force during each motion. Verify the interplane clearances against the full interaction range including mounting errors.
+
+With `p = −s/2`, zero phase error and no axial error at tooth zero, these torques cancel. Away from that symmetry point the contacts can differ considerably. The symmetry alone predicts neither a stable seat nor good delivery.
+
+## Lock the game
+
+The [plan](../configs/bidirectional.json) uses ±1,620 pN nm at 150 ps per pitch, 100 N/m stiffness, 0.3 damping ratio, gain 1.4 for both signs and the same speed controller at 1 ps intervals. One nominal output turn takes 32 pitches, or 4.8 ns. Keep the [previous mechanical and work limits](feedback.md#lock-the-comparison) including the peak support limit of 8 nN. The load is viscous. Either sign denotes a separate cold launch. This experiment does not reverse an already moving machine.
+
+1. For each orientation cross spans 121.25, 121.55 and 121.85 Å, heights 0, 3.5 and 6 Å, staggers 0.46, 0.50 and 0.54 and parked offsets 0, `−s/2` and +0.25. Use the nine familiar installations from the support game. Measure both signs at 10 fs. This gives 2,916 one-turn motions. Repeat the overlapping reference conditions of the starting study as a check.
+2. Let `C` be load work divided by the charged energy on a mechanically acceptable run and zero on a failure. Give each pair of launches 75% weight on its lower `C` and 25% on its mean. In two separate games a designer chooses one of 81 builds while a tester chooses one of 84 triples of installations. Average the mean over all nine and the mean on the chosen triple. Use 16,384 rounds of self-play with a linear program to check the value. Take the best pure strategy and the two remaining builds with highest average play probability for each orientation.
+3. Compare the six builds on one nominal and sixteen fresh installations at 5 fs. Select by half the mean and half the mean of the six lowest paired scores. Break ties by the larger mean, then the ascending tuple of orientation, span, height, stagger and parking offset. Freeze one winner per orientation and the overall winner before evaluation.
+4. Use 32 new installations, eight per initial tooth 1, 3, 5 and 7. Vary span by ±0.25 Å, axial offset by ±0.9 Å and contact scale by ±1% independently and uniformly. Compare the two winners and each winner with only its upper orientation changed. Include the [prior layout](starting-speed.md) as a reference. Count identical builds once per installation. The **primary measure** is the change from the reference to the overall winner in the lower of the two credited deliveries, averaged over the 32 installations at 5 fs. A failed direction makes this value zero. Resample matched installations 8,192 times within tooth, keeping both directions together. Report the 5th and 95th percentiles. Report the optimized comparison and the two orientation changes separately.
+5. Repeat every evaluation at 2.5 fs. Also run the reference and both winners on the first eight installations for 96 pitches at both time steps and recover reaction peaks independently in each third. Treat these as sensitivity checks on the same starts.
+
+## Reproduce
+
+Use a [v1 snapshot](../RELEASE.md) at `artifacts/snapshots/v1/atompile` with the native contact and dynamics libraries built. Run each measurement step with `--workers N`. Jobs claim individual motions using file locks. Restarting after interruption rechecks saved records. Run the matching `--verify` after all workers exit. It requires every signed command and stores the complete ordered table used in the next decision.
+
+```sh
+python scripts/bidirectional.py development --workers 5
+python scripts/bidirectional.py development --verify
+python scripts/bidirectional.py shortlist
+python scripts/bidirectional.py validation --workers 5
+python scripts/bidirectional.py validation --verify
+python scripts/bidirectional.py selection
+python scripts/bidirectional.py test --workers 5
+python scripts/bidirectional.py test --verify
+python scripts/bidirectional.py duration --workers 4
+python scripts/bidirectional.py duration --verify
+```

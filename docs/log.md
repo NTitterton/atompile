@@ -1606,3 +1606,8 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 
 - Exported all [four learned challenge policies](stress-play.md#play-against-the-trained-opponent) for CPU readers. Tested all 100,800 combinations of validation or test question and mount, each with 36 test probabilities, on both computers. Used no held-out outcomes.
 - Repeated 1,843,200 proposals from the public Machines archive and the released supervised geometry weights. Matched both learned players, their training histories and every frozen choice. A fresh supervised fit on the Mac gave 69 different choices out of 1,344.
+
+## 2026-12-21 · Lock a two-direction design game
+
+- [One motor, two command signs](bidirectional.md) asks for a single layout that can start from the same free seat either way. Compare 81 parallel and 81 opposed layouts in separate games against a mounting adversary.
+- Checked the opposed pair by independent contact calculations on the trimmed S8 and S32 parts. At zero phase with centered parking, the nominal torques canceled to within 10⁻¹² eV in the three heights tested. Reserve the 32 fresh installations for the selected builds and orientation controls.
