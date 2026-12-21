@@ -7,3 +7,5 @@ Training uses AtomPile Machines and the associated motion experiments, including
 The two five-way selectors `cycle-joint.safetensors` and `cycle-screen.safetensors` are Apache 2.0 models. The first uses frozen states from [GPT-OSS-120B](https://huggingface.co/openai/gpt-oss-120b) with short measurements. The second uses only short measurements. The [five-way study](../docs/robust.md#can-gpt-oss-learn-from-the-consequences-of-full-turns) describes the training data and the original proposal model.
 
 Each `turn-*-contact-*.safetensors` file holds three [contact policies](../docs/contact-fields.md) under Apache 2.0. They use the compact `examples/drive/contact-fields.parquet` table of static measurements under CC BY 4.0, subject to the same CAD attribution as the other gear data. No GPT-OSS state is required for these policies.
+
+The compact [motion estimates](../docs/fast-turns.md) in `examples/drive/fast-turns.parquet` and `examples/drive/log-turns.parquet` use CC BY 4.0 for the new measurements. Credit Nick Titterton, 2026, and retain the [Diamond Machine Parts notice](../third_party/Diamond_Machine_Parts.LICENSE) for Tom Moore’s original designs.

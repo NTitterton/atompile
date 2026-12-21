@@ -18,8 +18,20 @@ PIN = "92311f52a9cbe701d62351b1c5653521a37cb94b0d6bcfd6b0d2373c22e66d77"
 WARNING = "Approximate motion on static fields. Check promising mounts with a direct simulation."
 
 
-def grid():
-    return fe.Estimates.load(TABLE, sha256=PIN)
+SCREENS = {
+    "interpolated": (TABLE, PIN),
+    "log-energy": (
+        TABLE.with_name("log-turns.parquet"),
+        "511f737a4622c7990f499ff38f8a63314e23800a89a9397b79bb1f113feea3d6",
+    ),
+}
+
+
+def grid(method="interpolated"):
+    if method not in SCREENS:
+        raise ValueError("Unknown contact interpolation")
+    table, pin = SCREENS[method]
+    return fe.Estimates.load(table, sha256=pin)
 
 
 @dataclass(frozen=True)
@@ -37,9 +49,9 @@ class Mounting:
         return cls(brief.mesh, brief.load, brief.pitch, brief.support, data)
 
 
-def decisions(rows):
+def decisions(rows, method="interpolated"):
     questions = [fe.encoding.parse(r["prompt"]) for r in rows]
-    idx = grid().choose(questions)
+    idx = grid(method).choose(questions)
     return {r["id"]: ta.CODES[int(j)] for r, j in zip(rows, idx, strict=True)}
 
 
@@ -75,10 +87,10 @@ def detail(z, limit):
     )
 
 
-def rank(q, *, code=None, top=3):
+def rank(q, *, code=None, top=3, method="interpolated"):
     if type(top) is not int or not 1 <= top <= ta.N or (code is not None and code not in ta.CODES):
         raise ValueError("Choose a legal code or a number of results from 1 to 75")
-    table = grid()
+    table = grid(method)
     z, limit = table.lookup([q])
     ok = fe.passed(z, limit)[0]
     scores = (z[0, ..., -1] * ok).mean(-1)
@@ -108,7 +120,8 @@ def rank(q, *, code=None, top=3):
         load_pn_nm=q.load,
         pitch_ps=q.pitch,
         support_nn=q.support,
-        estimates=PIN,
+        method=method,
+        estimates=SCREENS[method][1],
         menu_size=ta.N,
         any_credit=int((scores > 0).sum()),
         all_pass=int(ok.all(-1).sum()),
@@ -124,6 +137,12 @@ def configure(sub):
     source.add_argument("--request", type=Path, help="Placement JSON as in turns simulate")
     source.add_argument("--index", type=int, default=1, help="Printed request number from 1 to 960")
     source.add_argument("--prompt", type=Path, help="One printed placement request")
+    command.add_argument(
+        "--method",
+        choices=tuple(SCREENS),
+        default="interpolated",
+        help="Use the original field or interpolate logarithmic energy with force derivatives",
+    )
     select = command.add_mutually_exclusive_group()
     select.add_argument(
         "--top", type=int, default=3, help="Number of ranked estimates from 1 to 75"
@@ -147,11 +166,12 @@ def run(args):
         if not 1 <= args.index <= ta.SIZES["test"]:
             raise ValueError("Choose a request number between 1 and 960")
         q = fe.encoding.parse(turn_exam.questions()[args.index - 1]["prompt"])
-    out = rank(q, code=args.code, top=args.top)
+    out = rank(q, code=args.code, top=args.top, method=args.method)
     if args.json:
         print(json.dumps(out, ensure_ascii=False, indent=2, allow_nan=False))
         return
     print(WARNING)
+    print("Field interpolation", args.method)
     print(f"{q.mesh}    {q.load:+d} pN nm    {q.pitch} ps/tooth    {q.support} nN limit")
     print(
         f"{out['any_credit']} of 75 with some predicted credit. {out['all_pass']} passing all four cases."

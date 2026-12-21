@@ -1,0 +1,773 @@
+{
+  "plan": "1611cb3b313ee8c43c60edd065e34aa81fde22664a7057e8152c52dcc4605533",
+  "source": "a92971f2337ad3523a2ff1ed1aac27149e7357c5080f05314baa2b49775baf48",
+  "estimates": "69518f6f4efcb0b6943387b6dcaaccf0164b9da71f650284950805afd8dbd5a8",
+  "script": "d0df68ee884eb9a988be158a7f7944cac69d1c14089519d8b867431ae3f97aa9",
+  "all": {
+    "total": {
+      "trials": 96000,
+      "estimated": 44478,
+      "direct": 44916,
+      "both_passed": 40401,
+      "both_failed": 47007,
+      "false_pass": 4077,
+      "false_rejection": 4515,
+      "estimated_delivery": 0.3302780370104167,
+      "direct_delivery": 0.3325496128697584,
+      "bias": -0.002271575859341788,
+      "mae": 0.06545645319669484,
+      "contributions": {
+        "joint": -0.0010698269013956886,
+        "false_pass": 0.027240256781250003,
+        "false_rejection": -0.0284420057391961
+      },
+      "on_common_passes": {
+        "estimated": 0.7200719512388307,
+        "direct": 0.7226140512495727,
+        "delta": -0.002542100010741965,
+        "mae": 0.023225224744929048
+      }
+    },
+    "conditions": {
+      "nominal": {
+        "trials": 24000,
+        "estimated": 9961,
+        "direct": 10034,
+        "both_passed": 8949,
+        "both_failed": 12954,
+        "false_pass": 1012,
+        "false_rejection": 1085,
+        "estimated_delivery": 0.310887930375,
+        "direct_delivery": 0.30979030489532183,
+        "bias": 0.0010976254796781716,
+        "mae": 0.054211371043948596,
+        "contributions": {
+          "joint": 0.0015297375675645995,
+          "false_pass": 0.022928414374999997,
+          "false_rejection": -0.023360526462886427
+        },
+        "on_common_passes": {
+          "estimated": 0.7722682292993631,
+          "direct": 0.7681656813474634,
+          "delta": 0.004102547951899697,
+          "mae": 0.02124687953352242
+        }
+      },
+      "near": {
+        "trials": 24000,
+        "estimated": 11391,
+        "direct": 11956,
+        "both_passed": 10411,
+        "both_failed": 11064,
+        "false_pass": 980,
+        "false_rejection": 1545,
+        "estimated_delivery": 0.34496873854166665,
+        "direct_delivery": 0.36067372195294767,
+        "bias": -0.015704983411280973,
+        "mae": 0.08169653016806751,
+        "contributions": {
+          "joint": -0.0019271255524106377,
+          "false_pass": 0.028692544541666667,
+          "false_rejection": -0.042470402400537004
+        },
+        "on_common_passes": {
+          "estimated": 0.7290969797329747,
+          "direct": 0.733539493733345,
+          "delta": -0.00444251400037031,
+          "mae": 0.02428258547889081
+        }
+      },
+      "far": {
+        "trials": 24000,
+        "estimated": 10455,
+        "direct": 10508,
+        "both_passed": 9497,
+        "both_failed": 12534,
+        "false_pass": 958,
+        "false_rejection": 1011,
+        "estimated_delivery": 0.3182574095416667,
+        "direct_delivery": 0.31846349139418767,
+        "bias": -0.0002060818525210131,
+        "mae": 0.06413857941674381,
+        "contributions": {
+          "joint": -0.002315840790848784,
+          "false_pass": 0.02847955854166667,
+          "false_rejection": -0.0263697996033389
+        },
+        "on_common_passes": {
+          "estimated": 0.7323016135621775,
+          "direct": 0.7381540068421998,
+          "delta": -0.005852393280022198,
+          "mae": 0.023474919503181858
+        }
+      },
+      "reverse": {
+        "trials": 24000,
+        "estimated": 12671,
+        "direct": 12418,
+        "both_passed": 11544,
+        "both_failed": 10455,
+        "false_pass": 1127,
+        "false_rejection": 874,
+        "estimated_delivery": 0.3469980695833333,
+        "direct_delivery": 0.34127093323657665,
+        "bias": 0.005727136346756659,
+        "mae": 0.06177933215801941,
+        "contributions": {
+          "joint": -0.0015660788298879327,
+          "false_pass": 0.028860509666666673,
+          "false_rejection": -0.02156729449002208
+        },
+        "on_common_passes": {
+          "estimated": 0.6614086484753985,
+          "direct": 0.6646645296186167,
+          "delta": -0.003255881143218155,
+          "mae": 0.02359985031461677
+        }
+      }
+    }
+  },
+  "meshes": {
+    "B8-B8": {
+      "total": {
+        "trials": 19200,
+        "estimated": 12632,
+        "direct": 12659,
+        "both_passed": 11432,
+        "both_failed": 5341,
+        "false_pass": 1200,
+        "false_rejection": 1227,
+        "estimated_delivery": 0.44827873124999995,
+        "direct_delivery": 0.4491509621929807,
+        "bias": -0.0008722309429807525,
+        "mae": 0.09406453116452111,
+        "contributions": {
+          "joint": -3.6371488032515484e-05,
+          "false_pass": 0.039438004114583335,
+          "false_rejection": -0.040273863569531575
+        },
+        "on_common_passes": {
+          "estimated": 0.6866464276592023,
+          "direct": 0.6867075134333646,
+          "delta": -6.10857741623773e-05,
+          "mae": 0.02410524307416019
+        }
+      },
+      "conditions": {
+        "nominal": {
+          "trials": 4800,
+          "estimated": 2604,
+          "direct": 2626,
+          "both_passed": 2319,
+          "both_failed": 1889,
+          "false_pass": 285,
+          "false_rejection": 307,
+          "estimated_delivery": 0.3894519277083334,
+          "direct_delivery": 0.3868584878771016,
+          "bias": 0.0025934398312317075,
+          "mae": 0.07581151818167615,
+          "contributions": {
+            "joint": 0.006494410024648695,
+            "false_pass": 0.03003376,
+            "false_rejection": -0.033934730193416994
+          },
+          "on_common_passes": {
+            "estimated": 0.743944460974558,
+            "direct": 0.730501956395725,
+            "delta": 0.013442504578833005,
+            "mae": 0.024513382640639927
+          }
+        },
+        "near": {
+          "trials": 4800,
+          "estimated": 3247,
+          "direct": 3339,
+          "both_passed": 2922,
+          "both_failed": 1136,
+          "false_pass": 325,
+          "false_rejection": 417,
+          "estimated_delivery": 0.4695568635416667,
+          "direct_delivery": 0.4825875681024644,
+          "bias": -0.013030704560797721,
+          "mae": 0.12055312037790081,
+          "contributions": {
+            "joint": -0.0014922278829758975,
+            "false_pass": 0.04746104604166666,
+            "false_rejection": -0.058999522719488495
+          },
+          "on_common_passes": {
+            "estimated": 0.6933812197125256,
+            "direct": 0.6958325180829174,
+            "delta": -0.002451298370391618,
+            "mae": 0.02314998212196412
+          }
+        },
+        "far": {
+          "trials": 4800,
+          "estimated": 3072,
+          "direct": 3053,
+          "both_passed": 2788,
+          "both_failed": 1463,
+          "false_pass": 284,
+          "false_rejection": 265,
+          "estimated_delivery": 0.4466501941666667,
+          "direct_delivery": 0.4456401228333481,
+          "bias": 0.0010100713333185474,
+          "mae": 0.09222748654261104,
+          "contributions": {
+            "joint": -0.003477658424404353,
+            "false_pass": 0.04169486583333333,
+            "false_rejection": -0.03720713607561043
+          },
+          "on_common_passes": {
+            "estimated": 0.6971971219512195,
+            "direct": 0.703184482222791,
+            "delta": -0.005987360271571339,
+            "mae": 0.02294201084705984
+          }
+        },
+        "reverse": {
+          "trials": 4800,
+          "estimated": 3709,
+          "direct": 3641,
+          "both_passed": 3403,
+          "both_failed": 853,
+          "false_pass": 306,
+          "false_rejection": 238,
+          "estimated_delivery": 0.48745593958333333,
+          "direct_delivery": 0.48151766995900885,
+          "bias": 0.00593826962432446,
+          "mae": 0.08766599955589646,
+          "contributions": {
+            "joint": -0.001670009669398507,
+            "false_pass": 0.038562344583333324,
+            "false_rejection": -0.030954065289610366
+          },
+          "on_common_passes": {
+            "estimated": 0.6331734516602999,
+            "direct": 0.6355290339151081,
+            "delta": -0.0023555822548083556,
+            "mae": 0.025600361586298345
+          }
+        }
+      }
+    },
+    "P6-P6": {
+      "total": {
+        "trials": 19200,
+        "estimated": 8436,
+        "direct": 7865,
+        "both_passed": 7737,
+        "both_failed": 10636,
+        "false_pass": 699,
+        "false_rejection": 128,
+        "estimated_delivery": 0.4254358499479167,
+        "direct_delivery": 0.3966698300783328,
+        "bias": 0.02876601986958386,
+        "mae": 0.042690497191341784,
+        "contributions": {
+          "joint": 7.727193291090392e-05,
+          "false_pass": 0.03496596541666667,
+          "false_rejection": -0.00627721747999371
+        },
+        "on_common_passes": {
+          "estimated": 0.9689830403257077,
+          "direct": 0.9687912836872317,
+          "delta": 0.00019175663847607023,
+          "mae": 0.003591629114370313
+        }
+      },
+      "conditions": {
+        "nominal": {
+          "trials": 4800,
+          "estimated": 2357,
+          "direct": 2235,
+          "both_passed": 2194,
+          "both_failed": 2402,
+          "false_pass": 163,
+          "false_rejection": 41,
+          "estimated_delivery": 0.4637196847916667,
+          "direct_delivery": 0.4394686242311743,
+          "bias": 0.024251060560492338,
+          "mae": 0.04196360133353412,
+          "contributions": {
+            "joint": 2.288007020722902e-05,
+            "false_pass": 0.03190137520833334,
+            "false_rejection": -0.007673194718048221
+          },
+          "on_common_passes": {
+            "estimated": 0.9447255633546036,
+            "direct": 0.9446755066832294,
+            "delta": 5.0056671374065306e-05,
+            "mae": 0.0052266867613182805
+          }
+        },
+        "near": {
+          "trials": 4800,
+          "estimated": 2067,
+          "direct": 1937,
+          "both_passed": 1894,
+          "both_failed": 2690,
+          "false_pass": 173,
+          "false_rejection": 43,
+          "estimated_delivery": 0.4207274316666667,
+          "direct_delivery": 0.3946951138461212,
+          "bias": 0.026032317820545447,
+          "mae": 0.04423123745999317,
+          "contributions": {
+            "joint": 0.000247940510719848,
+            "false_pass": 0.034383455416666674,
+            "false_rejection": -0.00859907810684107
+          },
+          "on_common_passes": {
+            "estimated": 0.9791188416050687,
+            "direct": 0.9784904812822306,
+            "delta": 0.0006283603228380521,
+            "mae": 0.0031646139889810166
+          }
+        },
+        "far": {
+          "trials": 4800,
+          "estimated": 1660,
+          "direct": 1516,
+          "both_passed": 1496,
+          "both_failed": 3120,
+          "false_pass": 164,
+          "false_rejection": 20,
+          "estimated_delivery": 0.34196854562499995,
+          "direct_delivery": 0.31235060926843466,
+          "bias": 0.029617936356565303,
+          "mae": 0.03847884733935355,
+          "contributions": {
+            "joint": 0.0001346107557113952,
+            "false_pass": 0.033617625208333335,
+            "false_rejection": -0.004134299607479426
+          },
+          "on_common_passes": {
+            "estimated": 0.9893612419786095,
+            "direct": 0.9889293358105515,
+            "delta": 0.0004319061680579525,
+            "mae": 0.0023323717332859547
+          }
+        },
+        "reverse": {
+          "trials": 4800,
+          "estimated": 2352,
+          "direct": 2177,
+          "both_passed": 2153,
+          "both_failed": 2424,
+          "false_pass": 199,
+          "false_rejection": 24,
+          "estimated_delivery": 0.4753277377083333,
+          "direct_delivery": 0.44016497296760093,
+          "bias": 0.035162764740732357,
+          "mae": 0.046088302632486325,
+          "contributions": {
+            "joint": -9.634360499485656e-05,
+            "false_pass": 0.03996140583333334,
+            "false_rejection": -0.004702297487606119
+          },
+          "on_common_passes": {
+            "estimated": 0.9706262856479332,
+            "direct": 0.9708410786363099,
+            "delta": -0.00021479298837682838,
+            "mae": 0.0031760690642939926
+          }
+        }
+      }
+    },
+    "S16-S16": {
+      "total": {
+        "trials": 19200,
+        "estimated": 12897,
+        "direct": 13291,
+        "both_passed": 11954,
+        "both_failed": 4966,
+        "false_pass": 943,
+        "false_rejection": 1337,
+        "estimated_delivery": 0.419936579375,
+        "direct_delivery": 0.436049807810986,
+        "bias": -0.01611322843598596,
+        "mae": 0.08005002363664271,
+        "contributions": {
+          "joint": -0.0037948545994894146,
+          "false_pass": 0.022694916197916668,
+          "false_rejection": -0.03501329003441322
+        },
+        "on_common_passes": {
+          "estimated": 0.638032452149908,
+          "direct": 0.6441275841818802,
+          "delta": -0.00609513203197229,
+          "mae": 0.035884464962590464
+        }
+      },
+      "conditions": {
+        "nominal": {
+          "trials": 4800,
+          "estimated": 2706,
+          "direct": 2677,
+          "both_passed": 2416,
+          "both_failed": 1833,
+          "false_pass": 290,
+          "false_rejection": 261,
+          "estimated_delivery": 0.372645621875,
+          "direct_delivery": 0.3750092810831594,
+          "bias": -0.0023636592081593653,
+          "mae": 0.05799877472725497,
+          "contributions": {
+            "joint": -0.0040666690225291385,
+            "false_pass": 0.02201914958333333,
+            "false_rejection": -0.02031613976896356
+          },
+          "on_common_passes": {
+            "estimated": 0.6966088853476822,
+            "direct": 0.7046883602268791,
+            "delta": -0.008079474879196963,
+            "mae": 0.031119507367466385
+          }
+        },
+        "near": {
+          "trials": 4800,
+          "estimated": 3413,
+          "direct": 3596,
+          "both_passed": 3228,
+          "both_failed": 1019,
+          "false_pass": 185,
+          "false_rejection": 368,
+          "estimated_delivery": 0.465889936875,
+          "direct_delivery": 0.49106098895932415,
+          "bias": -0.02517105208432413,
+          "mae": 0.08846627222412556,
+          "contributions": {
+            "joint": -0.004409848586660561,
+            "false_pass": 0.02091326625,
+            "false_rejection": -0.04167446974766356
+          },
+          "on_common_passes": {
+            "estimated": 0.6616753466542751,
+            "direct": 0.6682327423221719,
+            "delta": -0.0065573956678967454,
+            "mae": 0.03848109476053828
+          }
+        },
+        "far": {
+          "trials": 4800,
+          "estimated": 3378,
+          "direct": 3629,
+          "both_passed": 3191,
+          "both_failed": 984,
+          "false_pass": 187,
+          "false_rejection": 438,
+          "estimated_delivery": 0.47634344958333336,
+          "direct_delivery": 0.5112048657341546,
+          "bias": -0.03486141615082122,
+          "mae": 0.09730222435237804,
+          "contributions": {
+            "joint": -0.004357409707314545,
+            "false_pass": 0.021933779999999996,
+            "false_rejection": -0.05243778644350667
+          },
+          "on_common_passes": {
+            "estimated": 0.683536952052648,
+            "direct": 0.6900915012833311,
+            "delta": -0.006554549230683114,
+            "mae": 0.034492998421367146
+          }
+        },
+        "reverse": {
+          "trials": 4800,
+          "estimated": 3400,
+          "direct": 3389,
+          "both_passed": 3119,
+          "both_failed": 1130,
+          "false_pass": 281,
+          "false_rejection": 270,
+          "estimated_delivery": 0.36486730916666665,
+          "direct_delivery": 0.36692409546730576,
+          "bias": -0.002056786300639132,
+          "mae": 0.07643282324281225,
+          "contributions": {
+            "joint": -0.0023454910814534134,
+            "false_pass": 0.02591346895833334,
+            "false_rejection": -0.02562476417751905
+          },
+          "on_common_passes": {
+            "estimated": 0.5216346370631614,
+            "direct": 0.5252442418053788,
+            "delta": -0.0036096047422175003,
+            "mae": 0.038311648769928625
+          }
+        }
+      }
+    },
+    "S8-S16": {
+      "total": {
+        "trials": 19200,
+        "estimated": 127,
+        "direct": 286,
+        "both_passed": 44,
+        "both_failed": 18831,
+        "false_pass": 83,
+        "false_rejection": 242,
+        "estimated_delivery": 0.003789894166666667,
+        "direct_delivery": 0.008776265638603913,
+        "bias": -0.004986371471937247,
+        "mae": 0.010098664347833802,
+        "contributions": {
+          "joint": 1.0783623928235496e-05,
+          "false_pass": 0.002532731770833333,
+          "false_rejection": -0.007529886866698815
+        },
+        "on_common_passes": {
+          "estimated": 0.5485799545454545,
+          "direct": 0.5438743731949517,
+          "delta": 0.004705581350502763,
+          "mae": 0.01572903722254
+        }
+      },
+      "conditions": {
+        "nominal": {
+          "trials": 4800,
+          "estimated": 86,
+          "direct": 194,
+          "both_passed": 37,
+          "both_failed": 4557,
+          "false_pass": 49,
+          "false_rejection": 157,
+          "estimated_delivery": 0.009874912916666666,
+          "direct_delivery": 0.023408505553888712,
+          "bias": -0.013533592637222043,
+          "mae": 0.0250906012588195,
+          "contributions": {
+            "joint": 2.2846685848005126e-05,
+            "false_pass": 0.0057215145833333335,
+            "false_rejection": -0.01927795390640338
+          },
+          "on_common_passes": {
+            "estimated": 0.5388192432432433,
+            "direct": 0.5358553488629614,
+            "delta": 0.002963894380281746,
+            "mae": 0.011822629502631658
+          }
+        },
+        "near": {
+          "trials": 4800,
+          "estimated": 6,
+          "direct": 29,
+          "both_passed": 1,
+          "both_failed": 4766,
+          "false_pass": 5,
+          "false_rejection": 28,
+          "estimated_delivery": 0.0007567641666666667,
+          "direct_delivery": 0.003715009604369214,
+          "bias": -0.002958245437702547,
+          "mae": 0.0042440479377025475,
+          "contributions": {
+            "joint": -4.543104693643917e-06,
+            "false_pass": 0.0006429012500000001,
+            "false_rejection": -0.0035966035830089036
+          },
+          "on_common_passes": {
+            "estimated": 0.546542,
+            "direct": 0.5683489025294908,
+            "delta": -0.0218069025294908,
+            "mae": 0.0218069025294908
+          }
+        },
+        "far": {
+          "trials": 4800,
+          "estimated": 21,
+          "direct": 46,
+          "both_passed": 6,
+          "both_failed": 4739,
+          "false_pass": 15,
+          "false_rejection": 40,
+          "estimated_delivery": 0.002816482916666667,
+          "direct_delivery": 0.006041832177602339,
+          "bias": -0.0032253492609356726,
+          "mae": 0.007408876309591107,
+          "contributions": {
+            "joint": 2.4830914558580778e-05,
+            "false_pass": 0.0020550945833333334,
+            "false_rejection": -0.005305274758827587
+          },
+          "on_common_passes": {
+            "estimated": 0.6091106666666667,
+            "direct": 0.5892459350198022,
+            "delta": 0.019864731646864624,
+            "mae": 0.03880557394414965
+          }
+        },
+        "reverse": {
+          "trials": 4800,
+          "estimated": 14,
+          "direct": 17,
+          "both_passed": 0,
+          "both_failed": 4769,
+          "false_pass": 14,
+          "false_rejection": 17,
+          "estimated_delivery": 0.0017114166666666666,
+          "direct_delivery": 0.0019397152185553913,
+          "bias": -0.00022829855188872427,
+          "mae": 0.0036511318852220577,
+          "contributions": {
+            "joint": 0.0,
+            "false_pass": 0.0017114166666666666,
+            "false_rejection": -0.0019397152185553909
+          },
+          "on_common_passes": {
+            "estimated": null,
+            "direct": null,
+            "delta": null,
+            "mae": null
+          }
+        }
+      }
+    },
+    "S8-S8": {
+      "total": {
+        "trials": 19200,
+        "estimated": 10386,
+        "direct": 10815,
+        "both_passed": 9234,
+        "both_failed": 7233,
+        "false_pass": 1152,
+        "false_rejection": 1581,
+        "estimated_delivery": 0.3539491303125,
+        "direct_delivery": 0.3721011986278888,
+        "bias": -0.018152068315388844,
+        "mae": 0.10037854964313475,
+        "contributions": {
+          "joint": -0.0016059639762956532,
+          "false_pass": 0.03656966640624999,
+          "false_rejection": -0.05311577074534319
+        },
+        "on_common_passes": {
+          "estimated": 0.6599183135152697,
+          "direct": 0.6632575498532463,
+          "delta": -0.003339236337976667,
+          "mae": 0.022233892120164394
+        }
+      },
+      "conditions": {
+        "nominal": {
+          "trials": 4800,
+          "estimated": 2208,
+          "direct": 2302,
+          "both_passed": 1983,
+          "both_failed": 2273,
+          "false_pass": 225,
+          "false_rejection": 319,
+          "estimated_delivery": 0.31874750458333334,
+          "direct_delivery": 0.3242066257312851,
+          "bias": -0.005459121147951785,
+          "mae": 0.07019235971845826,
+          "contributions": {
+            "joint": 0.005175220079648205,
+            "false_pass": 0.0249662725,
+            "false_rejection": -0.03560061372759999
+          },
+          "on_common_passes": {
+            "estimated": 0.7111194725163893,
+            "direct": 0.6985924647592984,
+            "delta": 0.012527007757090966,
+            "mae": 0.023299179402985214
+          }
+        },
+        "near": {
+          "trials": 4800,
+          "estimated": 2658,
+          "direct": 3055,
+          "both_passed": 2366,
+          "both_failed": 1453,
+          "false_pass": 292,
+          "false_rejection": 689,
+          "estimated_delivery": 0.36791269645833335,
+          "direct_delivery": 0.4313099292524593,
+          "bias": -0.0633972327941259,
+          "mae": 0.15098797284061546,
+          "contributions": {
+            "joint": -0.003976948698442933,
+            "false_pass": 0.04006205375000001,
+            "false_rejection": -0.09948233784568297
+          },
+          "on_common_passes": {
+            "estimated": 0.6651238736263737,
+            "direct": 0.673192070478667,
+            "delta": -0.008068196852293355,
+            "mae": 0.02321605662539137
+          }
+        },
+        "far": {
+          "trials": 4800,
+          "estimated": 2324,
+          "direct": 2264,
+          "both_passed": 2016,
+          "both_failed": 2228,
+          "false_pass": 308,
+          "false_rejection": 248,
+          "estimated_delivery": 0.32350837541666666,
+          "direct_delivery": 0.3170800269573987,
+          "bias": 0.006428348459267979,
+          "mae": 0.08527546253978535,
+          "contributions": {
+            "joint": -0.0039035774927949993,
+            "false_pass": 0.043096427083333326,
+            "false_rejection": -0.03276450113127036
+          },
+          "on_common_passes": {
+            "estimated": 0.667647496031746,
+            "direct": 0.6769417281574485,
+            "delta": -0.009294232125702379,
+            "mae": 0.022415557917099198
+          }
+        },
+        "reverse": {
+          "trials": 4800,
+          "estimated": 3196,
+          "direct": 3194,
+          "both_passed": 2869,
+          "both_failed": 1279,
+          "false_pass": 327,
+          "false_rejection": 325,
+          "estimated_delivery": 0.40562794479166664,
+          "direct_delivery": 0.41580821257041234,
+          "bias": -0.01018026777874566,
+          "mae": 0.09505840347367993,
+          "contributions": {
+            "joint": -0.003718549793592886,
+            "false_pass": 0.03815391229166667,
+            "false_rejection": -0.044615630276819446
+          },
+          "on_common_passes": {
+            "estimated": 0.614804934123388,
+            "direct": 0.6210262791945784,
+            "delta": -0.006221345071190608,
+            "mae": 0.02055996247644837
+          }
+        }
+      }
+    }
+  },
+  "settings": 27724,
+  "selection": {
+    "first": {
+      "estimates": 0.33926077703125,
+      "delivery": 0.3394717995251456,
+      "actual": 9237,
+      "perfect": 1136
+    },
+    "estimated": {
+      "estimates": 0.40980344843750005,
+      "delivery": 0.3733177750129929,
+      "actual": 9879,
+      "perfect": 1299
+    },
+    "oracle": {
+      "estimates": 0.3682555889583333,
+      "delivery": 0.4101745839287973,
+      "actual": 10939,
+      "perfect": 1722
+    }
+  }
+}

@@ -24,7 +24,7 @@ from atompile.fetch import atomic_json, digest
 from nanollm import demo, reference
 from nanollm.posttrain.moving_arena import MovingBrief, grid_for
 
-from . import kinetic, moving, parts, tandem, turn_trials
+from . import fast_command, kinetic, moving, parts, tandem, turn_trials
 from . import turn_arrays as ta
 from . import turn_models as models
 from .mount_report import verify_trial
@@ -97,7 +97,7 @@ def center(brief):
 
 def player(spec):
     """Accept a manual action or a policy, optionally with a five-proposal decision rule."""
-    if spec in ta.CODES or spec == "interpolated":
+    if spec in ta.CODES or spec in fast_command.SCREENS:
         return spec, None
     name, sep, rule = spec.partition("+")
     if name not in models.PLAYERS or (sep and rule not in ("league", "mean", "screen")):
@@ -121,14 +121,12 @@ def commit(brief, text, spec, bench):
     if name in ta.CODES:
         code = name
         info = dict(source="manual")
-    elif name == "interpolated":
-        from . import fast_command
-
-        row = fast_command.rank(fast_command.Mounting.read(brief), top=1)["ranked"][0]
+    elif name in fast_command.SCREENS:
+        row = fast_command.rank(fast_command.Mounting.read(brief), top=1, method=name)["ranked"][0]
         code = row["code"]
         info = dict(
             source=name,
-            estimates=fast_command.PIN,
+            estimates=fast_command.SCREENS[name][1],
             estimated_delivery=row["estimated_delivery"],
             estimated_passes=row["estimated_passes"],
         )
@@ -328,14 +326,13 @@ def simulate(out, *, path=EXAMPLE, left="short-league", right="220", workers=2, 
                 raise ValueError("Different five-way selector")
             (work / "weights").mkdir(exist_ok=True)
             shutil.copyfile(source, work / "weights" / source.name)
-        if "interpolated" in names:
-            from . import fast_command
-
-            if digest(fast_command.TABLE) != fast_command.PIN:
+        for method in names & fast_command.SCREENS.keys():
+            table, pin = fast_command.SCREENS[method]
+            if digest(table) != pin:
                 raise ValueError("Different motion estimates")
             dest = work / "examples" / "drive"
             dest.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(fast_command.TABLE, dest / fast_command.TABLE.name)
+            shutil.copyfile(table, dest / table.name)
         if names & models.FIELD_POLICIES.keys():
             source = models.FIELD_PATH
             if digest(source) != models.FIELD_SHA:

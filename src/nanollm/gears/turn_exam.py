@@ -164,7 +164,7 @@ def configure(parser):
     )
     strategy.add_argument(
         "--policy",
-        choices=(*models.PLAYERS, "interpolated"),
+        choices=(*models.PLAYERS, *fast_command.SCREENS),
         help="Use a trained player or rank by the interpolated motion estimates",
     )
     single = sub.add_parser(
@@ -205,7 +205,7 @@ def run(a):
         if a.operation == "export":
             disjoint.write(a.out, prompts=True)
         else:
-            if a.policy == "interpolated":
+            if a.policy in fast_command.SCREENS:
                 raise ValueError("The fast screen uses a separate full-menu budget")
             if a.code is not None:
                 raise ValueError(
@@ -218,8 +218,8 @@ def run(a):
         export(a.out)
     elif a.operation == "choose":
         rows = questions()
-        if a.policy == "interpolated":
-            choices = fast_command.decisions(rows)
+        if a.policy in fast_command.SCREENS:
+            choices = fast_command.decisions(rows, a.policy)
         elif a.policy:
             choices = models.decisions(rows, a.policy)
         else:

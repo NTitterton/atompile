@@ -143,3 +143,40 @@ The two off-grid stress cases shift the shaft spacing and axial position. Moving
 The [registered comparison](../configs/scan-rewards.json) uses the [same GPT-OSS-120B policy](full-turns.md#which-part-of-training-benefits-from-longer-runs) for both sets of approximate rewards. Fit three seeds with supervision, then continue each in self-play with the same approximation. At deployment, give the network only its printed request. Separately, let an analytical player consult all 300 estimates at prediction time and maximize their mean delivery.
 
 The primary comparison is the difference in direct mean delivery between the two self-play ensembles on the 336 reserved prompts. Keep the original paired resampling procedure, including the zero for every failure. Also report each starting model, the original short and full feedback policies, the analytical players and the comparison on all 960 prompts. These experiments cannot change the main checkpoint selection.
+
+### Did the forecasts reproduce?
+
+The first independent builds differed in 5,616 of the 151,800 approximate trajectories. Of the 96,000 earlier training comparisons, six pass flags and five choices among 4,800 sets of proposals changed. Tiny differences in the logarithm and exponential can grow during integration. Keep this sensitivity in mind when interpreting a rounded result.
+
+The [portable calculation](../scripts/log_surface.py) uses the same order of operations for the logarithm and exponential on both processors. It range-reduces inputs by powers of two, then evaluates short power series in double precision. The [numerical tests](../tests/test_log_surface.py) compare the functions at 20,001 arguments, check agreement with the untransformed measurements at grid points, and differentiate the reconstructed energy independently to check both torques. Both processors produced the same [5.06 MB file](../examples/drive/log-turns.parquet) over [590,405,934 steps](../reports/log-turns.json). Rebuilding the table from the original static fields on one Spark CPU took 152 seconds. This checks reproducibility. Validation still requires the direct simulations.
+
+Only this version supplied rewards. It made [4,077 false passes and 4,515 false rejections](../reports/log-cycle-play.json) in the 96,000 training comparisons. The average absolute delivery error was 6.55 points. Ranking five proposals raised the realized mean from the original estimate's 36.18% to **37.33%**. The number passing all four cases rose from 1,229 to **1,299**. The same games informed the design of this approximation.
+
+### Inspect a case where the support load matters
+
+```sh
+nanollm turns estimate --request examples/briefs/cycle-placement.json --method log-energy
+nanollm turns choose runs/log.json --policy log-energy
+nanollm turns simulate runs/log-example --left log-energy --right interpolated \
+  --request examples/briefs/cycle-placement.json --refine
+```
+
+On the same S8–S8 example, the logarithmic method chose `131` and predicted four passes with 87.75% delivery. The [direct run](../reports/scan-example.json) passed three and delivered **66.49%** counting the failure as zero. Bringing the two gears closer raised the support reaction to 6.158 nN against a 6 nN limit. The screen predicted only 4.815 nN. Both 5 fs and 2.5 fs tests rejected that case. The original interpolation chose `212` and passed none. Both choices here come from ranking estimates directly. No trained policy participated.
+
+### Reproduce the two training runs
+
+Use the [full-turn prompt states](full-turns.md#build-or-check-a-local-snapshot), the two small tables included with the code, and the training extra. The [training script](../scripts/scan_fit.py) reads only the prompts and states from Full Turns. It recomputes the payoffs from each local table. The optimizer, initialization and three seeds come from the original experiment. Supply a fresh directory for each fit.
+
+```sh
+python scripts/scan_fit.py runs/scan-fits --dataset artifacts/experiments/full-turns --sha256 "$TURN_SHA"
+python scripts/scan_fit.py runs/scan-fits --dataset artifacts/experiments/full-turns --sha256 "$TURN_SHA" --verify
+```
+
+With the original research cache at `runs/full-inputs`, omit the dataset and digest. The two optional checks below also need the [static field shards](contact-fields.md#rebuild-from-the-raw-fields-or-cad) and [Cycle Play](data.md#learn-from-the-five-proposals), respectively.
+
+```sh
+python scripts/log_surface.py --verify
+python scripts/scan_results.py --training
+```
+
+Across the [twelve checkpoints](../reports/scan-fit.json), the fits used 4,800 optimizer updates and 3,686,400 duels. Replaying the saved weights recovered all [24,192 choices](../reports/scan-choices.csv.gz) on both hosts. There are 384 validation prompts, 960 test prompts and 18 decision rules including individual seeds, ensembles and analytical controls. The two self-play ensembles agreed on just 507 of 960 test prompts. Both favored code `101`. It was chosen 454 times with original scan feedback and 685 times with the transformed feedback. The direct grades will determine whether the different proposals help.

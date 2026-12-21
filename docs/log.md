@@ -1750,3 +1750,9 @@ Released [Governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/
 ## 2026-12-21 · Register a comparison of training rewards from static measurements
 
 A [training pilot](fast-turns.md#why-change-the-interpolation) with a logarithmic energy scale and force derivatives cut mean delivery error from 14.27 to 6.54 percentage points but made 1,680 more false passes in 96,000 grades. Test whether that tradeoff helps a GPT-OSS policy trained with supervision and self-play on the estimated rewards. Freeze those decisions before joining any new full-cycle test grades. Keep the original training study and export independent.
+
+## 2026-12-21 · Train GPT-OSS on approximate cycle rewards
+
+The first two builds of the [logarithmic interpolation](fast-turns.md#did-the-forecasts-reproduce) disagreed on six of 96,000 training grades. After matching the floating-point operations, both hosts produced identical tables and all 151,800 estimated motions agree. Measured 4,077 false passes and 4,515 false rejections on the original development games. In a fresh wheel, the [analytical choice](../reports/scan-example.json) passed three of four direct trials at both resolutions. It missed the overload in the remaining case.
+
+Trained two matched sets of rank-64 output adapters on the fixed GPT-OSS-120B states using only estimated supervision and estimated self-play rewards. Recovered all 24,192 decisions on both hosts. The two league ensembles disagreed on 453 of 960 test prompts. Wait for the original direct training runs and commitments before scoring these choices.

@@ -95,7 +95,7 @@ def test_command_separates_ranking_and_a_direct_pass(grid, monkeypatch, capsys):
 
     assert command.PIN == KEY
     assert digest(command.TABLE) == KEY
-    monkeypatch.setattr(command, "grid", lambda: grid)
+    monkeypatch.setattr(command, "grid", lambda method: grid)
     p = argparse.ArgumentParser()
     exam.configure(p)
     brief = Path("examples/briefs/cycle-placement.json")
