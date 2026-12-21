@@ -143,6 +143,14 @@ uv run --isolated --frozen --no-dev nanollm turns simulate artifacts/placement \
   --request examples/briefs/cycle-placement.json --left short-league --right 121
 ```
 
+## Turn a corner
+
+Try a [pair of bevel gears on crossed nanotube shafts](docs/bevel.md#run-a-launch-on-a-cpu). The command runs both directions and saves the 10,092-atom structure, bonds, loads and motion. Add `--original` with a new output folder to compare with the original drawing.
+
+```sh
+uv run --isolated --frozen --no-dev nanollm bevel artifacts/corner
+```
+
 ## Design for a new load on a CPU
 
 The [eight-neighbor control](docs/library.md#build-a-gear-pair-from-nearby-training-examples) can choose and simulate a new assembly offline. Copy the [request](examples/briefs/lookup.json) and change the signed load, pitch time, alignment, goal or gear order. Choose a support limit of 6 or 10 nN. From the checkout root, run

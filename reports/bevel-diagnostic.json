@@ -1,0 +1,43 @@
+{
+  "context": "39abee1ed0d8dd6a3f1d63e279ecbd8f72886d6a306032ef8fa9556814a6d346",
+  "plan": {
+    "stage": "diagnostic",
+    "protocol": "b1da0efc5541866a3a99b3afeaadb8d3b247089e944ff42db9543f30b85d6846",
+    "control": {
+      "bevel_measure.py": "e3846d1cbd16444ae65b9045d261214bda7af274f5ad56989cefae42f2688bc6",
+      "right_angle.c": "b9180ebac96a37bffd5ae7554f17f77f332d58c5add1b7dc38aeb0b1dd7a6359",
+      "geometry.py": "9e1c3663eea4dbb8104f21c561544560509a206da6fe1b6611a807d2ce1b50aa",
+      "contact.py": "fe988d91590b3cd8c6188698030c155b0b1654c2876c3079b309c42a64b83b57",
+      "dynamics.py": "63cf67cfa306b1ef75f8f60ce3817df2be75ad0ed81a063c95d851ad43488e8a",
+      "shafts.py": "f651ed6022a56a10c395d5c985930ac2289d27b17c25abbc14db138a813db95f",
+      "service.py": "501e262748dd8530034722dca24737c5fb333ea9faf484a0a1eea4a3f82106d7",
+      "study.py": "ce2f8514d00bee8c3b0f3aa912ffc7f7899e432637912e6a63bdffb966132087"
+    },
+    "decision": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "launches": 16,
+    "scores": 16,
+    "roles": {
+      "original": -1,
+      "reference": 1280
+    },
+    "order": "7b955bb461433d8b88e903339bb8aa5d6c86113c5e6deeb549c24512e99c3066",
+    "build": {
+      "machine": "arm64",
+      "os": "Darwin",
+      "python": "3.11.15",
+      "cc": "Apple clang version 15.0.0 (clang-1500.3.9.4)",
+      "numpy": "2.4.6",
+      "flags": [
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    }
+  },
+  "results": "226d2e80b9de20ededc00929299f2209a135140b2ed61aea48d5b5887df69eec"
+}

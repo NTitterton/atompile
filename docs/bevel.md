@@ -2,6 +2,36 @@
 
 Can the same mounting transmit power in **both directions** when the shafts meet at nearly 90°? This test uses [Tom Moore’s right-angle assembly](https://github.com/mooreth/Diamond_Machine_Parts/blob/31d160c0a70598eb1a60697d1df93352579ee3c3/spur%20gears/90_deg_spur_gear_sing_sup.mmp), a separate design from the parallel drives. The [source file](../examples/bevel/right-angle.mmp.gz) preserves the original atoms, bonds and groups under [Moore’s license](../third_party/Diamond_Machine_Parts.LICENSE). The [experiment](../configs/bevel.json) changes positions and orientations only.
 
+## Run a launch on a CPU
+
+From the checkout, the following command needs a C11 compiler. It uses the two 1.375 Å outward adjustments from the pilot, a 36 ps tooth period, 810 pN nm in each direction and one warm turn. Add `--refine` to repeat at 5 fs. Set `--original` to compare with the drawing at the same speed.
+
+```sh
+uv run --isolated --frozen --no-dev nanollm bevel artifacts/corner
+uv run --isolated --frozen --no-dev nanollm bevel artifacts/drawing --original
+```
+
+With the package installed, try your own offsets in Å. Use `--drive-tube` and `--output-tube` to rotate a fixed shaft in fractions of a turn. `--start` and `--phase` give the common starting angle and additional follower rotation in teeth. Each command needs a new destination.
+
+```sh
+nanollm bevel artifacts/custom --drive 1.5 --output 1.25 --lateral 0.1 --drive-tube 0.03125
+nanollm bevel artifacts/backward --index 41 --single --load -810 --cold --refine
+```
+
+`result.json` distinguishes the measured work fraction from the credit after all checks. `start.xyz` shows the installed launch pose. `assembly.npz` includes the original zero-based bonds, component numbers, axes and center positions. Components 0 and 1 are the stationary tubes. Components 2 and 3 are the input and output gears. To inspect the first run, load the measurements without Python objects.
+
+```python
+import numpy as np
+
+with np.load("artifacts/corner/launch-1.npz", allow_pickle=False) as run:
+    phase = (run["output_rad"] - run["input_rad"]) / (np.pi / 4)
+    load = np.linalg.norm(run["mesh_nn"], axis=1)
+    i = load.argmax()
+    print(run["time_ps"][i], load[i], phase[i])
+```
+
+Both angles are relative to the drawing. Subtract their initial values to animate `start.xyz`. Use `mesh_nn` for the force on the output gear. `shaft_a_nn` and `shaft_b_nn` give each tube’s force on its rotor in world coordinates. `guide_a_nn` and `guide_b_nn` give the extra constraints. The raw `tube_frame` columns use the original tube frames and eV/Å.
+
 ## How is it mounted?
 
 The drawing contains 10,092 atoms and 14,810 bonds. Each gear has 4,794 atoms and an eight-tooth rim. Both nanotubes have 252 atoms. The original drawing marks 56 atoms on each tube as anchors and 435 atoms on the first gear for motion. Here both tubes are fixed and each intact gear has one rotational degree of freedom.
@@ -43,6 +73,21 @@ Stop at 0.45 tooth tracking error or a mesh clearance below 0.62 contact diamete
 ## Why change the mounting?
 
 Exploratory trials at 18 ps per pitch and 360 pN nm stopped for close contact in both directions at the original setting. Moving both shafts outward 1 Å let them turn through a full revolution but still violated the clearance bound. A pilot with 1.375 Å shifts, 36 ps per pitch and 810 pN nm delivered about 86% forward and 85% in reverse. These settings helped choose the following experiment. They have no independent test status.
+
+### Did the pilot survive a smaller time step?
+
+Yes for this pair of launches. The [16 measurements](../reports/bevel-diagnostic.json.gz) use both 5 fs and 10 fs. The table gives the 5 fs results. Positive and negative loads refer to opposite directions. A dash means the run stopped for close contact. Values shown for the faster shifted launches are the measured fractions before their credit was set to zero.
+
+| Mount | Tooth time | Load in pN nm | Forward | Reverse | Forward and reverse peak mesh forces | Passes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Drawing | 18 ps | 360 | — | — | 44.13, 40.33 nN | 0/2 |
+| Drawing | 36 ps | 810 | — | — | 31.50, 39.92 nN | 0/2 |
+| 1.375 Å out | 18 ps | 360 | 34.67% | 36.19% | 17.82, 10.36 nN | 0/2 |
+| 1.375 Å out | 36 ps | 810 | **86.42%** | **84.62%** | 6.09, 5.71 nN | 2/2 |
+
+At 36 ps, dropping the step from 10 fs to 5 fs changed the two passing work fractions by less than 0.0001 percentage point. The 5 fs pair had peak guide forces of 14.95 and 15.18 nN, close to the 16 nN threshold. Peak drive torques reached 16,186 and 15,187 pN nm, around twenty times the nominal load. At 18 ps the shifted gears finished but failed clearance, mesh and guide checks in both directions. Load and speed changed together. These diagnostics cannot identify a speed effect alone.
+
+The default installation is design `1280`. A fresh CPU wheel reproduced both 10 fs summaries exactly, including all quantities used for scoring. To read the compact archive against the [receipt](../reports/bevel-diagnostic.json), run `python scripts/bevel_play.py diagnostic --verify`.
 
 ## Can the bearings and gears improve together?
 

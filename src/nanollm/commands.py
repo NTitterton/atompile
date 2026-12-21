@@ -33,6 +33,7 @@ COMMANDS = {
     "match": "Compare two complete programs under the same randomized disturbances",
     "cycles": "Pick from five GPT-OSS placements on 96 held-out drive requests",
     "turns": "Choose among all 75 mounting positions on 960 drive requests",
+    "bevel": "Rotate 10,092 atoms on crossed shafts and measure work in both directions",
 }
 
 
@@ -373,6 +374,10 @@ def configure(parser, mode):
         p.add_argument("folders", type=Path, nargs="+")
         p.add_argument("--workers", type=int, default=2)
         p.add_argument("--plan", type=Path, default=Path("configs/beam.json"))
+    elif mode == "bevel":
+        from .bevel import command
+
+        command.configure(p)
     elif mode == "turns":
         from .gears import turn_exam
 
@@ -928,6 +933,12 @@ def view(args):
     print(args.output, len(rows), "designs")
 
 
+def bevel(args):
+    from .bevel import command
+
+    command.run(args)
+
+
 def turns(args):
     from .gears import turn_exam
 
@@ -1022,6 +1033,7 @@ def run(args):
         "match": match,
         "cycles": cycles,
         "turns": turns,
+        "bevel": bevel,
     }[args.cmd](args)
 
 
