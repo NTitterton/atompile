@@ -1692,3 +1692,7 @@ The new [public WIP branch](https://huggingface.co/datasets/nicktitterton/atompi
 On [96 questions](robust.md#did-complete-cycle-self-play-help) the joint selector gained 0.54 percentage point of mean credited delivery over the linear predictor (+0.14 to +0.94). Only H16–S16 improved. On [192 separate revision questions](revision.md#did-the-reviser-generate-better-options) replacing the five initial proposals with those of the self-play reviser gained 0.36 point under the same selector (−0.47 to +1.20). Counts are paired within each comparison. The two experiments can share individual trajectories.
 
 The two portable refits on the Mac agreed with the Spark fits on 96 of 96 choices each. Fitted parameter files differed between processors. Both hosts passed the 84 relevant tests. A clean wheel with no Torch reproduced every decision, the primary difference and both interval endpoints. In the live S8–S16 example, the two rules chose different placements and neither passed any full cycle. The 75-option training and test simulations are still running.
+
+## 2026-12-21 · Check every placement in the interactive comparison
+
+The [offline comparison](../examples/drive/cycles.html) includes the training example and all 96 held-out questions. Both hosts recovered the same choices, 1,920 scored readings and summary measures. Exercised all five practice choices and the 20 trial controls on each request, including the work and failure details.

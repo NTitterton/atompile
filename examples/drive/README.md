@@ -206,6 +206,10 @@ The two players see the same proposal list, conditional log probabilities and 50
 
 ## Pick one of five on 96 unseen requests
 
+[**Play all 96 requests offline**](cycles.html). Start with the S8–S8 practice run or choose a numbered request. Select a mounting before seeing the full cycles. Check the joint model’s choice and select any trial to inspect the clearance, work and support readings. The page includes all the answers for inspection. Use a separate export for a blind evaluation.
+
+Rebuild and compare the file with `python scripts/cycle_view.py examples/drive/cycles.html --test --verify`.
+
 The [questions](cycle-questions.jsonl.gz) are a compact export of the [Cycle Inputs](../../docs/data.md#start-from-the-prompt-states) test split. The program reads only the public test inputs. The five proposals for each prompt include conditional log probabilities, 50 short-test measurements and a rank starting at one. They omit GPT-OSS states, other available moves, long-run outcomes and grades. Use the core installation in a fresh directory.
 
 ```sh

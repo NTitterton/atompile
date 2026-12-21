@@ -39,3 +39,25 @@ def test_all_practice_measurements_and_work(monkeypatch):
     ]
     with pytest.raises(ValueError, match="outside"):
         view.compact(trial, motions, "999")
+
+
+def test_full_panel_scores_and_released_policy(monkeypatch):
+    from nanollm.gears import cycle_models
+
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    view = importlib.import_module("cycle_view")
+    rows = view.test_panel(Path("reports"))
+    assert view.render([view.practice(), *rows]) == Path("examples/drive/cycles.html").read_text()
+    assert len(rows) == 96
+    assert {r["id"]: r["chosen"] for r in rows} == cycle_models.submit("joint")
+    chosen = [next(o for o in r["options"] if o["code"] == r["chosen"]) for r in rows]
+    assert sum(len(o["readings"]) for r in rows for o in r["options"]) == 1920
+    report = json.loads(Path("reports/league-evaluation.json").read_bytes())
+    expected = report["results"]["summary"]["joint.duel"]["overall"]
+    assert sum(o["score"] for o in chosen) / len(rows) == pytest.approx(
+        expected["delivery"], abs=5.01e-11
+    )
+    assert sum(not trial[0] for o in chosen for trial in o["readings"]) == expected["passed"]
+    assert (
+        sum(all(not trial[0] for trial in o["readings"]) for o in chosen) == expected["all_passed"]
+    )

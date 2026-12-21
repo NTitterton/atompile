@@ -211,7 +211,7 @@ For placement alone, `nanollm design drive configs/beam.json artifacts/mount --o
 | Offline viewer or example | What to look for |
 | --- | --- |
 | [Gear placement lab](examples/drive/lab.html) | Try five placements and compare with five policies on 72 requests. |
-| [Pick one of five](examples/drive/practice.html) | Compare short tests with full cycles. Inspect all 20 trials or [export 96 more requests](examples/drive/README.md#pick-one-of-five-on-96-unseen-requests). |
+| [Pick one of five](examples/drive/practice.html) | Compare short tests with full cycles. Inspect all 20 practice trials, [play the 96 test requests](examples/drive/cycles.html) or [export the questions](examples/drive/README.md#pick-one-of-five-on-96-unseen-requests). |
 | [Eight into sixteen](examples/beam/gears.html) | Scrub a force trace. Completing one rotation can still count as a failure. |
 | [Editing the teeth](examples/assembly/teeth.html) | Choose **Peak force** to see the closest two atoms. New hydrogen caps appear in pink. |
 | [Search and controls](examples/assembly/search.html) | Compare [25 passes with one](docs/motion.md#measured-tooth-changes) for edited and unedited teeth at the same mount. |

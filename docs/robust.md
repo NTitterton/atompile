@@ -440,7 +440,7 @@ The two hosts agreed on all 24,000 proposed training actions and their feature v
 
 **On H16–S16 it did.** On that gear pair the joint policy raised average credited delivery from 49.76% for the linear rule to 51.38%. Both rules passed only 2 of 128 individual trials on S8–H16 and none on S16–S32. The gain over all three meshes was **0.54 percentage point**, with a paired 90% interval of +0.14 to +0.94. This measures variation across requests within the 24 cells. It gives little information about performance on a new type of gear.
 
-The two hosts [committed the choices](https://github.com/NTitterton/atompile/commit/5efd893fd3cb183c52ae8c08511c0c9592f69202) before scoring. Read the [96-request comparison](../reports/league-evaluation.json) or [run the policies](../examples/drive/README.md#pick-one-of-five-on-96-unseen-requests) from a CPU installation. Each delivery entry counts failures as zero. The worst column averages the lowest delivery in each group of four.
+The two hosts [committed the choices](https://github.com/NTitterton/atompile/commit/5efd893fd3cb183c52ae8c08511c0c9592f69202) before scoring. [Try the same placements](../examples/drive/cycles.html), read the [96-request comparison](../reports/league-evaluation.json) or [run the policies](../examples/drive/README.md#pick-one-of-five-on-96-unseen-requests) from a CPU installation. Each delivery entry counts failures as zero. The worst column averages the lowest delivery in each group of four.
 
 | Choice from the same five proposals | Delivery | Worst | Passes / 384 | All four / 96 |
 | --- | ---: | ---: | ---: | ---: |
