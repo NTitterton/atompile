@@ -112,6 +112,20 @@ Use the [fixed schedule](../configs/bevel.json) before scoring the new mounts. T
 
 Every measurement here concerns a single rigid assembly. The shaft energy approximation, guided rotation and force limits are separate assumptions. This study cannot establish fabrication, wear, the behavior of flexible teeth or performance outside the tested loads.
 
+### Which designs survived training?
+
+**250 of 2,592 builds passed all 12 launches.** Across all builds and cases, 17,621 of 31,104 scores were passes. The [shortlist](../reports/bevel-shortlist.json) selected two different moving systems among its six challengers. Every challenger moved the drive shaft outward 1.625 Å, moved the output shaft outward 1.125 Å and retained the original output tube angle. Three shifted the output laterally by −0.25 Å. The others left it centered.
+
+| Build | Reason for inclusion | Drive tube angle in turns | Both directions pass | Mean paired score | Worst tester score |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1280 | Pilot reference | 0 | 4/6 | 60.49% | 35.41% |
+| 1789 | Highest mean | 29/32 | 6/6 | **91.42%** | 90.78% |
+| 1885 | Highest worst-case score | 29/32 | 6/6 | 91.38% | **90.92%** |
+
+The other four all passed 6/6 in both directions. The worst tester can put half the weight on its choice of two cases. These are training scores. Each averages a combination of work fractions and failure penalties. They measure service under the specified conditions, including the ability of the ideal drive to supply large torque peaks.
+
+After 4,096 rounds the average designer guaranteed 89.46% against the worst tester. The average tester held the best reply to 91.08%. A fixed choice of 1885 already beats the guarantee of the average strategy on this panel. The next step compares the seven builds on 12 different installations.
+
 ## Reproduce the design game
 
 Use `scripts/bevel_measure.py` for new physical launches. It uses a separate folder for each build, schedule and selection. The verification pass checks the complete ordered set and writes the study receipt. Each stage must finish before its archive is built. `scripts/bevel_play.py` reads an archive or constructs it from the verified runs. This is the complete sequence for an independent rebuild.

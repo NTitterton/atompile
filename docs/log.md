@@ -1818,3 +1818,7 @@ The [physical grouping check](bevel.md#read-the-bearing-game-as-data) found 72 t
 ## 2026-12-21 · Count feasible full-turn validation requests
 
 The Spark integrated 1,518,937,924 steps on 27,510 settings. The Mac rebuilt all 115,200 grades from the archived validation readings. A [constraint analysis](full-turns.md#where-is-the-grid-too-restrictive) using both the local cache and the portable tables agreed with the Spark. A single placement can pass all four conditions in 89 of 384 requests. Even allowing a different placement per condition adds only 35 requests. All 89 feasible requests involve B8–S8. The frozen training and selection protocols are unchanged.
+
+## 2026-12-21 · Shortlist right-angle assemblies
+
+Both processors recovered the same seven builds from [31,104 scores](bevel.md#which-designs-survived-training). The tables also reproduced the original archive and all 2,304 repeated installed launches matched exactly across drawings and mounting errors. Builds 1789 and 1885 shared shaft extensions and tube positions, differing in lateral placement by 0.25 Å. They led on mean score and worst tester respectively. Both passed every training launch.
