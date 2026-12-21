@@ -19,6 +19,7 @@ SUPPLEMENTS = (
     "matched",
     "cycle-inputs",
     "cycle-play",
+    "screens",
 )
 HEADS = {"placement-head": "placement-labels-v1", "cycle-head": "drive-teaching-v1"}
 HEAD_FILES = {

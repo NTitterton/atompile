@@ -1728,3 +1728,7 @@ The Mac and Spark independently reduced the 2.48 GB static fields to the same [5
 ## 2026-12-21 · Test the training path with estimated motion
 
 [Rehearsed the complete training loop](fast-turns.md#train-with-estimated-motion) from the public Machines files using approximate motion as input and short direct trials for feedback. Recovered a portable policy and 1,344 unscored choices. In a separate live example on S8–S8 the analytical choice passed none of four direct trials. The short contact policy passed two with 45.40% mean delivery. The verdicts were unchanged at half the time step. The registered training comparison still needs the full-cycle feedback.
+
+## 2026-12-21 · Publish the observation tables
+
+Released [Gear Screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens). Both machines built the same 7,560,160 bytes, including the original v1 source hashes and Tom Moore’s CAD notice. Verified every file on the public branch, recovered the archive without credentials and joined an estimated motion with its static readings using the example in the card. Both raw and published tables match the files used by the CPU players. The [research registry](../reports/hub-experiments.json) now has eight datasets and two adapters. The v1 files are unchanged.

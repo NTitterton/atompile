@@ -395,7 +395,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers seven additional datasets and two experimental adapters. Both hosts verified all 109 files, 366,713,729 bytes. These folders live under `artifacts/experiments`. The datasets occupy 261,944,872 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers eight additional datasets and two experimental adapters. Both hosts verified all 123 files, 374,273,889 bytes. These folders live under `artifacts/experiments`. The datasets occupy 269,505,032 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -403,6 +403,7 @@ The [research index](../reports/experiments.json) covers seven additional datase
 | [robust-cycles](robust.md#use-the-drive-cycles-training-supplement) | 1,414 requests, 6,714 simulations, 25,452 grades | Compare short tests with a complete turn on training machines |
 | [cycle-inputs](#start-from-the-prompt-states) | 4,896 frozen GPT-OSS states, 24,480 proposed placements with short measurements | Run selection policies on a CPU without generating the proposals again |
 | [cycle-play](#learn-from-the-five-proposals) | 4,800 complete games, 24,000 placements, 27,724 distinct full-cycle motions | Learn from all four outcomes per action or compare proposals in self-play |
+| [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [contact-training](#train-on-the-contact-sites) | 2,445 frames, 2,446 sites, 2,141 force questions | Study C/H contacts resembling a rim hydrogen and a bushing |
 | [matched](#matched-science) | 129,210 questions and answer keys, 121,670 supervised rows | Separate structural evidence from element and answer frequencies |
 | [moving-contacts](#read-a-moving-contact) | 4,908 capped fragments, 5,008 observations, 29,760 attempted calculations, 9,822 questions | Compare force and energy models on the same instantaneous structures, diagnostic only |
@@ -458,6 +459,19 @@ python scripts/check_league.py artifacts/experiments/cycle-play --sha256 a92971f
 python scripts/fit_cycles.py runs/my-screen --branch screen --objective duel
 nanollm cycles score runs/my-screen/choices.json
 ```
+
+### Inspect a mounting
+
+[Gear Screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) compresses a 2.48 GB scan of 8,307,000 static poses into a 7.56 MB download for scoring placements. The [card](../cards/screens.md) shows how to join the two tables on a mounting and how to read units. Join `meshes` by gear pair for the original train, validation and test partitions. The single `grid` split contains all three.
+
+```sh
+python scripts/download_experiments.py screens
+atompile verify artifacts/experiments/screens --index reports/experiments.json
+```
+
+The first completed estimate on the training pairs in file order is instructive. It predicts 80.40% delivery on B8–B8 in the `far` setting with −810 pN nm nominal load. It also predicts **25.38 nN** of peak reaction. A request with a 10 nN support limit would give that estimate zero credit. A direct test is still necessary. Of 151,800 estimates, 55,989 completed, 85,381 collided, 10,263 left the scanned phase range and 167 had no seat.
+
+The two Parquet tables in `examples/drive` are byte-identical to the copies in the download. See [static observations](contact-fields.md#use-the-contact-data) and [approximation errors](fast-turns.md#why-were-the-estimates-too-pessimistic). After [downloading the original scan](contact-fields.md#rebuild-from-the-raw-fields-or-cad), use `python scripts/package_screens.py --verify` to check the [receipt](../reports/screens.json), the source shard list and all 30 mesh and register combinations.
 
 ### Read a moving contact
 

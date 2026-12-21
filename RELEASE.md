@@ -134,6 +134,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [robust-cycles](https://huggingface.co/datasets/nicktitterton/atompile/tree/robust-cycles) | Follow two teachers over a full cycle on 1,414 training requests |
 | [cycle-inputs](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-inputs) | Use saved GPT-OSS states and short tests of five proposals on a CPU |
 | [cycle-play](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-play) | Train a five-way selector on 4,800 games with full-cycle outcomes |
+| [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [contact-training](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-training) | Train on 2,141 local force questions near selected hydrocarbon contacts |
 | [moving-contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/moving-contacts) | Inspect force estimates for the same fragments during motion |
 | [matched](https://huggingface.co/datasets/nicktitterton/atompile/tree/matched) | Compare questions with the same element patterns and different correct answers |

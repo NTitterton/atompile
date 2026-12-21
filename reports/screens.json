@@ -1,0 +1,21 @@
+{
+  "kind": "dataset",
+  "sha256": "52f69334c4e55398c1ee36a24ef4c511662903cb3009df56e7a05e273338dc3f",
+  "files": 14,
+  "bytes": 7560160,
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "poses": 8307000,
+  "measurements": 585000,
+  "positions": 7590,
+  "states": {
+    "unseated": 167,
+    "collision": 85381,
+    "slipped": 10263,
+    "completed": 55989
+  },
+  "tables": {
+    "contacts": "79618ddd3a11b8aa98c13213be7364816af92f5650b1bb945bc65d0e8ad3a314",
+    "estimates": "92311f52a9cbe701d62351b1c5653521a37cb94b0d6bcfd6b0d2373c22e66d77"
+  },
+  "builder": "660fafe4a0152b5e49a31e06856ada9fb97a45653621b2681d74a06eb73bf027"
+}

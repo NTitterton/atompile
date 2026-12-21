@@ -45,6 +45,7 @@ def index(root, reports):
         "matched": read(reports / "matched.json"),
         "cycle-inputs": read(reports / "cycle-inputs.json"),
         "cycle-play": read(reports / "cycle-play.json"),
+        "screens": read(reports / "screens.json"),
     }
     out = {}
     for k, record in records.items():
@@ -78,6 +79,25 @@ def index(root, reports):
         or read(episodes / "conditions.json")["machines"] != machines
     ):
         raise ValueError("Different Cycle Play proposals, rewards or audit")
+    screen = records["screens"]
+    contact = read(reports / "contact-fields.json")
+    estimates = read(reports / "fast-turns.json")
+    provenance = root / "screens/provenance"
+    if (
+        screen["parent"] != base["atompile"]["sha256"]
+        or screen["parent"] != contact["parent"]
+        or screen["parent"] != estimates["source"]
+        or screen["builder"] != digest(Path("scripts/package_screens.py"))
+        or screen["tables"] != {"contacts": contact["sha256"], "estimates": estimates["sha256"]}
+        or (screen["positions"], screen["poses"], sum(screen["states"].values()))
+        != (7590, 8307000, 151800)
+        or read(provenance / "contacts.json") != contact
+        or read(provenance / "estimates.json") != estimates
+        or digest(provenance / "contacts.json") != estimates["fields"]
+        or digest(root / "screens/data/contacts/grid/contact-fields.parquet") != contact["sha256"]
+        or digest(root / "screens/data/estimates/grid/fast-turns.parquet") != estimates["sha256"]
+    ):
+        raise ValueError("Different contact or motion observations")
     controls = read(root / "robust-cycles/provenance/protocol.json")
     if (
         robust["machines"] != machines

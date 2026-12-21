@@ -44,7 +44,7 @@ Treat the other comparisons, results for all 960 requests, the short-training ar
 
 ## Use the contact data
 
-The [compressed observations](../examples/drive/contact-fields.parquet) occupy 1,403,145 bytes. Each row gives the gear pair, center spacing and axial offset in Å, tooth register and a list of 60 signed 32-bit integers. The five blocks of 12 follow the phase order above. Divide by one million. The file stores the measure names and phase errors as schema metadata. The data use [CC BY 4.0](../RELEASE.md#licensing-and-attribution) for new measurements and retain the [CAD credits](../third_party/Diamond_Machine_Parts.LICENSE).
+The [Gear Screens download](data.md#inspect-a-mounting) pairs every interior mounting with twenty approximate motions. The [compressed observations](../examples/drive/contact-fields.parquet) occupy 1,403,145 bytes. Each row gives the gear pair, center spacing and axial offset in Å, tooth register and a list of 60 signed 32-bit integers. The five blocks of 12 follow the phase order above. Divide by one million. The file stores the measure names and phase errors as schema metadata. The data use [CC BY 4.0](../RELEASE.md#licensing-and-attribution) for new measurements and retain the [CAD credits](../third_party/Diamond_Machine_Parts.LICENSE).
 
 ```python
 from nanollm.gears import contact_fields as fields, turn_exam
