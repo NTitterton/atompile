@@ -48,3 +48,5 @@ done
 ```
 
 Use a new working directory for a fresh campaign, keeping the configuration files and the reports from the earlier bearing study. Each archive binds the simulator sources, schedule, choice, compiler settings and ordered measurements. With the archives in hand, use `--read` alone to recover the grades and selections on another CPU.
+
+After all five stages, run `python scripts/bevel_control_results.py` and then repeat with `--verify`. The output CSV has a row per measured launch on the three test panels. A space-separated list records every role played by that program. The four rows at one installation share one utility and one complete-success flag. Keep them together when estimating uncertainty.

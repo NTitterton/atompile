@@ -119,3 +119,54 @@ def test_motor_receipt_and_long_prefix(study):
     assert study.continuation([sample], [long]) == dict(count=1, steps=sample["steps"])
     with pytest.raises(ValueError):
         study.continuation([sample], [dict(long, endpoint={"sha256": "0" * 64})])
+
+
+def mock_panel(study, ctx, label, stage):
+    """Use fabricated summaries to test bookkeeping without reading any locked outcome."""
+    pilots = json.loads(Path("reports/bounded-bevel-examples.json").read_bytes())["rows"]
+    good = [r for r in pilots if not r["violations"]][0]
+    rows = []
+    for i, t in study.agenda(ctx, stage, label):
+        r = dict(
+            good,
+            index=i,
+            case=t.case,
+            stage=stage,
+            controller=t.controller,
+            design=asdict(t.design),
+            trial=asdict(t.trial),
+            motor=asdict(t.setting),
+            dt_ps=t.trial.dt,
+            endpoint=good["first_turn"],
+            credit=0.8,
+            delivery=0.8,
+        )
+        if i == 40 and t.case == 0 and t.trial.cold and t.trial.load > 0:
+            r.update(violations=["mesh"], credit=0)
+        rows.append(r)
+    return rows
+
+
+def test_four_launch_comparison(study):
+    import bevel_control_results as results
+
+    ctx = study.settings()
+    choices = dict(game=75, mean=75)
+    lock = dict(winners=choices, roles=study.roles(ctx, choices))
+    cfg = ctx[0]
+    sets = {stage: mock_panel(study, ctx, lock, stage) for stage in study.STAGES[2:]}
+    r, table = results.evaluate(ctx, lock["roles"], sets)
+    assert len(table.splitlines()) == 1 + sum(map(len, sets.values()))
+    assert r["primary"]["change"] == pytest.approx((0.8 - 0.15) / 64)
+    assert r["primary"]["gained"] == 1 and r["primary"]["common"] == 63
+    assert r["primary"]["common_launches"]["count"] == 255
+    assert r["panels"]["test"]["game_minus"]["mean"]["change"] == 0
+    assert r["panels"]["test"]["measurements"]["40"]["complete"] == 63
+    assert r["resolution"]["40"]["changed_complete"] == 0
+    assert r["continuation"]["count"] == 64
+    with pytest.raises(ValueError):
+        results.group(cfg, "test", lock["roles"], sets["test"][:-1])
+    examples = sets["test"].copy()
+    examples[2] = dict(examples[2], design=examples[-1]["design"])
+    with pytest.raises(ValueError):
+        results.group(cfg, "test", lock["roles"], examples)

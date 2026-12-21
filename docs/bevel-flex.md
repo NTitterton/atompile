@@ -10,6 +10,17 @@ For each of the 32 installations, reproduce both directions of the pilot and sel
 
 Place **all three designs** at each pair of angles. Keep the installation errors fixed. The selected build (1858) changes the shaft positions and drive tube angle relative to the pilot (1280). Resetting that tube to its original angle gives the control (1856). The control has the same rigid trajectory as the selection. On top of these 128 poses, include the single cold failure of 1858 to diagnose that contact separately. There are 774 scheduled relaxations across the two support conditions.
 
+### Which peaks were recorded?
+
+The two readers recovered all [129 peak positions](../reports/bevel-peaks.json) from the schedule. The warm comparison covers 7,763,328 time samples. The median peaks differed by only 0.027 nN. The largest peaks separated the builds more clearly. An early peak here can follow an immediate start at operating speed.
+
+| Peak source | Warm launches | Peak in the first 10 ps | Median in nN | Largest in nN |
+| --- | ---: | ---: | ---: | ---: |
+| Pilot 1280 | 64 | 53 | 5.818 | 10.798 |
+| Selected 1858 | 64 | 60 | 5.791 | 7.892 |
+
+For a separate cold launch, the recorded peak was at 31.595 ps. Both angular velocities are stored for replay. The static minimization discards those velocities.
+
 ## What moves?
 
 Use all 10,092 sites of the original assembly. Rotate the tubes and gears to the measured angles before placing the constraints. The drawing designates 435 motor sites, exactly the drive sites more than 10 Å outward of the tube center along its axis. Apply the same geometric rule at the other end. It finds 435 sites there too.

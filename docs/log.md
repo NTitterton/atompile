@@ -1868,3 +1868,7 @@ The two builds of the [whole-tooth comparison](tooth-index.md#which-teeth-go-int
 ## 2026-12-21 · Register joint motor and shaft design
 
 Registered the [2× motor study](bevel-control.md) before measuring the randomized finite-torque cases. The two learners see the same 5,184 training launches, get four validation slots each and use separate installations for testing. Build 1858 with gain 5 and bias 1.25 is the baseline. The initial tests checked the 96 distinct installations, the game on artificial rewards, duplicate programs and continuation hashes.
+
+## 2026-12-21 · Recompute the locations of peak force
+
+Both hosts verified [129 recorded poses](bevel-flex.md#which-peaks-were-recorded). Of 128 warm launches, 113 reached peak net mesh force in the first 10 ps. The pilot's largest peak was 10.798 nN and the selected build's was 7.892 nN. Started the comparison of two supports at each fixed pose. Added a separate analysis of the four-launch torque experiment and checked the treatment of programs that serve several roles.
