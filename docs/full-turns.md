@@ -286,6 +286,14 @@ The original league proposed `100` on 147 of the 336 requests. Repeating this mo
 
 ## Inspect the 75 possible mountings
 
+Open [all 960 test requests](../examples/drive/turns.html) from a local checkout. Start with the 336 reserved requests to see how full-turn self-play changed the first proposal after supervision. The 26 choices of policy include the individual GPT-OSS export, the v1 adapter, the two five-proposal games and three models combining language with estimated motion. Switch the challenger to **Motion and language · direct reward** to find failures that a model with a scan could avoid. Inspect both proposed placements before choosing the best result with hindsight.
+
+The panel is ordered by the absolute difference in delivery. The largest examples illustrate how a change happens. The top table includes every request in the selected group. The paired interval is computed over requests, including all zeros. Comparing many policies after seeing the scores does not give a new independent test.
+
+```sh
+python scripts/turn_view.py --verify --dataset artifacts/experiments/full-turns
+```
+
 Open [the validation comparison](../examples/drive/turns-validation.html) from a local checkout. Compare the short-trained geometry policies on full turns for 384 validation requests. The default switches from supervision to self-play. Delivery fell by 0.40 percentage points, with a paired 90% interval from −1.37 to +0.52. The number passing all four fell from 38 to 33. These two examples use just the printed geometry and the central trial. No language-model state enters their predictions.
 
 Read the overall comparison first. The request list puts the largest absolute differences first so you can investigate where the changes come from. These examples are deliberately extreme. Each grid shows one follower orientation. The columns and rows give the actual shaft spacing and axial offset. **Select any code** for its four trials, including support peaks, clearance, tracking and all reasons for zero credit. Try a neighboring placement with the arrow keys or switch orientations with Page Up and Page Down. Hindsight selects the highest mean over all four motions. Sometimes that still includes a failure.

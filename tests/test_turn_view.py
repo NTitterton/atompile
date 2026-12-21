@@ -55,7 +55,7 @@ def test_view(viewer, split):
     per_trial = np.where(passes, raw[ix], 0.0)
     info = ref["roles"][split]
     assert np.isfinite(per_trial).all()
-    assert len(data["methods"]) == (4 if own else 18)
+    assert len(data["methods"]) == (4 if own else 26)
     if own:
         assert passes.sum() == 13968
         assert data["groups"]["validation"]["size"] == 384

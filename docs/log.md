@@ -1918,3 +1918,7 @@ Both hosts passed 56 checks of the tournament, tables and score reader. A fresh 
 On the [336 reserved requests](full-turns.md#did-the-physical-positions-help-on-the-reserved-requests), the GPT-OSS league with physical coordinates trailed the same league with grid indices. [Static contacts](contact-fields.md#did-the-contact-at-the-proposed-position-matter) raised the physical selector's credited delivery from 13.54% to 19.38%. [Approximate motion](fast-turns.md#did-the-approximations-help-the-policy) raised it further to 20.87%. Neither result demonstrates that self-play was necessary. A supervised motion model reached 21.00%.
 
 The [adversarial tester](stress-play.md#did-the-learned-tester-improve-the-final-design) missed the predeclared thresholds for a joint gain. [Adapting the five proposals](five-probes.md#did-adapting-the-experiments-improve-the-result) gave no clear advantage to the joint league over naming all five before testing. Both findings hold within a grid that limited complete passes to 101 of 336 requests.
+
+## 2026-12-21 · Inspect every first proposal
+
+Compared [26 players](../examples/drive/turns.html) side by side. Generated the same comparison independently on the two hosts and from the standalone Full Turns package. The offline reader recovered all 72,000 mean deliveries without rounding error and all 55,485 passes in 288,000 condition records. Exercised the two panels, policy controls, navigation and placement selection in a local DOM test. The initial comparison matches the paired result before rounding.
