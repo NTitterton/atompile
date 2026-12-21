@@ -1842,3 +1842,13 @@ The Mac and Spark agreed on the [bidirectional selection](bidirectional.md#which
 ## 2026-12-21 · Check the free idler at finer resolution and longer duration
 
 [Layout 6](free-idler.md#which-results-held-up) passed ten of 32 one-turn tests at 1.25 fs. Three cases passed all three resolutions. Repeating to three turns at 2.5 fs left the total pass count at six, with five gains and five losses. Only case 19 passed every check. Both hosts reconstructed the complete graded archive and checked the saved peak contacts.
+
+## 2026-12-21 · Recheck the right-angle support game
+
+Selected design 1858 passed both signs of [all 32 new installations](bevel.md#did-the-selected-machine-improve-on-fresh-installations) at both 5 and 10 fs. Relative to the pilot, the mean paired service gain was 32.42 percentage points with a 90% interval from 22.98 to 42.24. The Mac and Spark recovered the same 608 grades and paired estimates. On the first eight installations the selected build passed 16 of 16 three-turn launches and 15 of 16 cold starts. Refining the single cold failure to 1.25 fs left it over the force limit.
+
+[Compare the builds](../examples/bevel/selected.html) at the exact recorded times of all extrema on the first two installations. The checks covered 18,825 synchronized frames across twelve replayed launches. All three replays worked at both tested widths, including changes of direction, camera and measured quantity.
+
+## 2026-12-21 · Register a matched force comparison
+
+At a single diagnostic peak on the 10,092-site assembly, the static reaction fell from 6.09 to 0.43 nN under AIREBO minimization. The rim angles moved by up to 0.48°. Both systems checked the unrelaxed force against independent atom sums. The [comparison plan](bevel-flex.md) keeps the gear angles fixed across the three builds, accounts for two boundary choices and separates the cold failure from the installation estimates.

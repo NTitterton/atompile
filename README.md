@@ -46,6 +46,8 @@ These are pass counts. The [weighted score](docs/training.md#held-out-placement-
 
 **A longer motor test caught a failure.** With a torque source and a movable shaft on that larger pair, [keeping the mount unchanged](docs/commission.md#what-happened-over-three-turns) passed 52 of 64 fresh installations. The model selected after a one-turn validation passed 41 and the best self-play checkpoint passed 40. The adjustments helped some slow drives but introduced 18 tracking failures.
 
+**The [right-angle gears](docs/bevel.md#did-the-selected-machine-improve-on-fresh-installations) worked in both directions on 32 of 32 installations**, up from 21 for the pilot. In a separate game a designer picked shaft positions and tube angles against a tester choosing mounting errors. On the 53 launches both designs passed, the work fraction rose from 85.00% to 91.31%. The selected assembly passed 16 of 16 longer launches and 15 of 16 cold starts. At prescribed speed, its peak torque still reached 24 times the load. [Inspect two installations](examples/bevel/selected.html) and compare the same instant on three builds.
+
 **The [4:1 reduction test](docs/four-to-one.md#where-did-the-output-stop) exposed a limit of the available designs.** The frozen motor policy chose the same two cuts at all 64 installations. None of the 16 choices passed any of the 4,096 trials. Even the best full-duration run achieved only 70% of the requested rotation. This test cannot separate policies by work credit. A separate [engineering study with a flywheel](docs/four-to-one.md#did-the-extra-inertia-help) reached nearly one turn at the nominal load. Its three-turn test exceeded the support limit on both computers at the finest integration step. A [softer support](docs/four-to-one.md#did-the-softer-support-help) brought that nominal peak under 8 nN but missed the required speed. Both supports failed every new overload.
 
 **A [speed controller](docs/feedback.md#did-live-feedback-improve-the-drive) improved a separate 4:1 design.** With two gear tracks and a flywheel, the controller passed 20 of 32 fresh starts, compared with 15 for scheduled torque and 11 for replay of an earlier run. Assigning zero to failures, delivery rose from 39.8% to 53.0% over scheduled torque. On 13 common successes it fell from 84.8% to 84.3%. All eight reverse starts failed. Inspect the [contact between the two gears](examples/large/governor.html) in 144 recorded launches or change torque every picosecond in the [live control environment](docs/starting-speed.md#try-a-new-controller).
@@ -148,7 +150,7 @@ uv run --isolated --frozen --no-dev nanollm turns simulate artifacts/placement \
 Try a [pair of bevel gears inside crossed nanotube bearings](docs/bevel.md#run-a-launch-on-a-cpu). The command runs both directions and saves the 10,092-atom structure, bonds, loads, motion and an offline replay in `drive.html`. Add `--original` with a new output folder to compare with the original drawing.
 
 ```sh
-uv run --isolated --frozen --no-dev nanollm bevel artifacts/corner
+uv run --isolated --frozen --no-dev nanollm bevel artifacts/corner --index 1858 --refine
 uv run --isolated --frozen --no-dev nanollm bevel artifacts/controlled --motor feedback --dt-fs 5
 ```
 

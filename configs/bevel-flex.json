@@ -1,0 +1,71 @@
+{
+  "version": "bevel-flex-v1",
+  "protocol": "b1da0efc5541866a3a99b3afeaadb8d3b247089e944ff42db9543f30b85d6846",
+  "selection": "21320dcb4182c1e24741a9908076aae4061b1ee604b9fdaa504b695a787aaeb9",
+  "archives": {
+    "testing": "64ab1d7c0c79c9929ef8645ea58ade9d61ed591fc1aa837204db1dc8f6814b3d",
+    "cold": "eb53d9691dddc4deec69e2830d921cf6b020b6f576111a18e4ecb0f72059117a"
+  },
+  "question": "Does moving the shafts still reduce the net reaction at the rigid model's largest tooth loads if the structure can relax?",
+  "status": "Follow-up after the speed test. Use no new results to select designs. One diagnostic at the forward pilot peak established the time and convergence budget.",
+  "reference": 1280,
+  "selected": 1858,
+  "unrotated": 1856,
+  "poses": {
+    "source": [
+      1280,
+      1858
+    ],
+    "stage": "testing",
+    "cases": 32,
+    "directions": [
+      1,
+      -1
+    ],
+    "dt_ps": 0.005,
+    "location": "First sample attaining the largest norm of the resultant force on the output at the mesh. Reproduce the archived launches before using either angle.",
+    "extra": {
+      "stage": "cold",
+      "case": 5,
+      "direction": 1,
+      "index": 1858,
+      "reason": "Only cold failure of the validation choice. Use for diagnosis alone."
+    }
+  },
+  "replay": {
+    "designs": [
+      1280,
+      1858,
+      1856
+    ],
+    "supports": [
+      "anchors",
+      "tubes"
+    ],
+    "control": "At each pose keep both gear angles, lateral error, load and installation errors fixed across all three designs. Cross the pilot and selected peak angles.",
+    "core": "Hold all rotor sites more than 10 angstroms beyond the tube center along the outward direction. This is the 435-site CAD motor set and the opposite end.",
+    "anchors": "Hold 56 marked atoms on each tube.",
+    "tubes": "Hold all sites on each tube.",
+    "min_r_over_sigma": 0.62,
+    "omit": "Keep a row for each excluded pose. Exclude gaps below 0.62 contact diameters, contacts in the reactive cutoff between pieces, or unexpected contacts between opposite tubes and gears. Check before and after relaxation."
+  },
+  "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+  "version_lammps": 20250722,
+  "solver": {
+    "max_iterations": 1200,
+    "force_norm_ev_per_angstrom": 0.005,
+    "energy": "AIREBO 3.0 1 1, free boundaries. Minimize the full assembly starting at each rigid pose independently with the existing graph preconditioner.",
+    "record": "Keep failed convergence, altered original edge cutoffs and intercomponent contacts in the audit. Validate the net force at raw and relaxed positions independently. Use a fresh neighbor list on the relaxed position."
+  },
+  "outcome": "Net mesh reaction in nN from the norm of the force sum over the output rotor and its tube. Compare selected minus pilot, averaging the two pose sources and both signs for each complete installation. Primary support uses the marked tube anchors.",
+  "secondary": "Use entire fixed tubes. Compare own peaks separately. Compare selected with unrotated on the same angles. Report support forces, lost original edges, REBO cutoff entries and rigid motion of the rims. No pass or efficiency reinterpretation.",
+  "bootstrap": {
+    "unit": "installation",
+    "draws": 8192,
+    "seed": 679301,
+    "interval": [
+      5,
+      95
+    ]
+  }
+}

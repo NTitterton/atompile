@@ -1,0 +1,1491 @@
+{
+  "protocol": "b1da0efc5541866a3a99b3afeaadb8d3b247089e944ff42db9543f30b85d6846",
+  "analysis": "ee538a78f178c60060c0f7251888e8a7963990c0d7a893e1b9a960fba4c6e429",
+  "winner": 1858,
+  "selection": "21320dcb4182c1e24741a9908076aae4061b1ee604b9fdaa504b695a787aaeb9",
+  "panels": {
+    "testing": {
+      "roles": {
+        "selected": 1858,
+        "reference": 1280,
+        "mean": 1789,
+        "zero_input": 1856
+      },
+      "panels": {
+        "10": {
+          "designs": {
+            "1280": {
+              "cases": 32,
+              "both": 21,
+              "passes": 53,
+              "paired_service": 0.5860865829004724,
+              "lowest_service": 0.09595455457159698,
+              "credited_delivery": 0.7039307753152604,
+              "mean_on_passes": 0.8500296154750314,
+              "work_ratio_on_passes": 0.849193904553702,
+              "direction": {
+                "forward": {
+                  "passes": 21,
+                  "mean_credit": 0.5707889439485299,
+                  "failures": {
+                    "clearance": 7,
+                    "guide": 11,
+                    "mesh": 7
+                  }
+                },
+                "reverse": {
+                  "passes": 32,
+                  "mean_credit": 0.8370726066819907,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 10.79768506325345,
+                "worst_shaft_nn": 14.997762272909029,
+                "worst_guide_nn": 20.62373422297871,
+                "minimum_clearance": 0.6612702351628595,
+                "worst_phase_teeth": 0.14367347163549982,
+                "worst_motor_pn_nm": 29834.178135015416,
+                "median_peak_over_load": 19.791716115136353,
+                "worst_peak_over_load": 40.41526280716092
+              },
+              "passing_peaks": {
+                "launches": 53,
+                "worst_mesh_nn": 6.91743793297683,
+                "worst_shaft_nn": 14.997762272909029,
+                "worst_guide_nn": 15.800982747688847,
+                "minimum_clearance": 0.6866879533803383,
+                "worst_phase_teeth": 0.14367347163549982,
+                "worst_motor_pn_nm": 19420.85387173809,
+                "median_peak_over_load": 19.60334063505189,
+                "worst_peak_over_load": 24.18537219394532
+              },
+              "max_energy_error": 9.600571984859257e-07
+            },
+            "1789": {
+              "cases": 32,
+              "both": 27,
+              "passes": 59,
+              "paired_service": 0.787478371837008,
+              "lowest_service": 0.11104858561363709,
+              "credited_delivery": 0.8444595463793019,
+              "mean_on_passes": 0.9160239147165306,
+              "work_ratio_on_passes": 0.9155752852006014,
+              "direction": {
+                "forward": {
+                  "passes": 27,
+                  "mean_credit": 0.7780424991421436,
+                  "failures": {
+                    "mesh": 5
+                  }
+                },
+                "reverse": {
+                  "passes": 32,
+                  "mean_credit": 0.91087659361646,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 8.48593763482256,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.221277070443488,
+                "minimum_clearance": 0.6801900605226436,
+                "worst_phase_teeth": 0.15480210259335903,
+                "worst_motor_pn_nm": 19028.722754265975,
+                "median_peak_over_load": 18.419770900375283,
+                "worst_peak_over_load": 25.645178914105088
+              },
+              "passing_peaks": {
+                "launches": 59,
+                "worst_mesh_nn": 7.897537851069809,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.221277070443488,
+                "minimum_clearance": 0.6801900605226436,
+                "worst_phase_teeth": 0.15480210259335903,
+                "worst_motor_pn_nm": 18252.625931040642,
+                "median_peak_over_load": 18.061376697539995,
+                "worst_peak_over_load": 23.74290373884932
+              },
+              "max_energy_error": 5.80331195274321e-07
+            },
+            "1856": {
+              "cases": 32,
+              "both": 32,
+              "passes": 64,
+              "paired_service": 0.8473821356661113,
+              "lowest_service": 0.7877772639159732,
+              "credited_delivery": 0.8657866357495465,
+              "mean_on_passes": 0.8657866357495465,
+              "work_ratio_on_passes": 0.864842112976877,
+              "direction": {
+                "forward": {
+                  "passes": 32,
+                  "mean_credit": 0.8903259691941265,
+                  "failures": {}
+                },
+                "reverse": {
+                  "passes": 32,
+                  "mean_credit": 0.8412473023049665,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 7.891797489896952,
+                "worst_shaft_nn": 14.997762272909029,
+                "worst_guide_nn": 15.377007262810784,
+                "minimum_clearance": 0.6831829883382763,
+                "worst_phase_teeth": 0.14336890716778197,
+                "worst_motor_pn_nm": 20241.41163149739,
+                "median_peak_over_load": 18.724641246287394,
+                "worst_peak_over_load": 25.20723739912502
+              },
+              "passing_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 7.891797489896952,
+                "worst_shaft_nn": 14.997762272909029,
+                "worst_guide_nn": 15.377007262810784,
+                "minimum_clearance": 0.6831829883382763,
+                "worst_phase_teeth": 0.14336890716778197,
+                "worst_motor_pn_nm": 20241.41163149739,
+                "median_peak_over_load": 18.724641246287394,
+                "worst_peak_over_load": 25.20723739912502
+              },
+              "max_energy_error": 5.636478886150691e-07
+            },
+            "1858": {
+              "cases": 32,
+              "both": 32,
+              "passes": 64,
+              "paired_service": 0.9102692691425446,
+              "lowest_service": 0.857328906560615,
+              "credited_delivery": 0.9134825848651317,
+              "mean_on_passes": 0.9134825848651317,
+              "work_ratio_on_passes": 0.913229055858305,
+              "direction": {
+                "forward": {
+                  "passes": 32,
+                  "mean_credit": 0.9132315311151379,
+                  "failures": {}
+                },
+                "reverse": {
+                  "passes": 32,
+                  "mean_credit": 0.9137336386151256,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 7.891797489896952,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.029503066385377,
+                "minimum_clearance": 0.6831829883382763,
+                "worst_phase_teeth": 0.14336890716778197,
+                "worst_motor_pn_nm": 19589.610554032257,
+                "median_peak_over_load": 17.762765039324364,
+                "worst_peak_over_load": 24.39552995520829
+              },
+              "passing_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 7.891797489896952,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.029503066385377,
+                "minimum_clearance": 0.6831829883382763,
+                "worst_phase_teeth": 0.14336890716778197,
+                "worst_motor_pn_nm": 19589.610554032257,
+                "median_peak_over_load": 17.762765039324364,
+                "worst_peak_over_load": 24.39552995520829
+              },
+              "max_energy_error": 6.183217830953751e-07
+            }
+          },
+          "selected_minus": {
+            "reference": {
+              "cases": 32,
+              "change": 0.3241826862420721,
+              "more": 32,
+              "less": 0,
+              "ties": 0,
+              "sign_gains": 11,
+              "sign_losses": 0,
+              "pair_gains": 11,
+              "pair_losses": 0,
+              "common_launches": {
+                "count": 53,
+                "selected": 0.9130566782954774,
+                "control": 0.8500296154750314,
+                "change": 0.06302706282044612
+              },
+              "common_installations": {
+                "count": 21,
+                "selected": 0.9119359479136064,
+                "control": 0.8515002890494526,
+                "change": 0.060435658864154015
+              },
+              "per_case": [
+                0.06973175707169077,
+                0.8371071575657927,
+                0.761374351989018,
+                0.07003391417863769,
+                0.0656431315614503,
+                0.07173220479043207,
+                0.08034847025595626,
+                0.821078247127599,
+                0.06994132419268251,
+                0.06908656002474034,
+                0.7837502556195354,
+                0.07250047085887412,
+                0.7843708923551412,
+                0.8097757629374984,
+                0.8103657882337658,
+                0.0671374017652665,
+                0.0548503454411885,
+                0.834720265677939,
+                0.07548705202382344,
+                0.8027840627781029,
+                0.8115685104272081,
+                0.08369003566719868,
+                0.06072446775478324,
+                0.08459263656906402,
+                0.07682961023555568,
+                0.06443292852825311,
+                0.08244598478691245,
+                0.06121895087830398,
+                0.06806167672712105,
+                0.06812395415825445,
+                0.08142040605556689,
+                0.81891738150895
+              ]
+            },
+            "mean": {
+              "cases": 32,
+              "change": 0.12279089730553648,
+              "more": 18,
+              "less": 14,
+              "ties": 0,
+              "sign_gains": 5,
+              "sign_losses": 0,
+              "pair_gains": 5,
+              "pair_losses": 0,
+              "common_launches": {
+                "count": 59,
+                "selected": 0.9142719312066679,
+                "control": 0.9160239147165306,
+                "change": -0.001751983509862688
+              },
+              "common_installations": {
+                "count": 27,
+                "selected": 0.9152426769505688,
+                "control": 0.9171143228956811,
+                "change": -0.0018716459451123156
+              },
+              "per_case": [
+                0.004277207545257622,
+                -0.0004459060147767868,
+                0.0018136798322042624,
+                -0.00010865294951289961,
+                -0.006382534251074601,
+                0.776758914590616,
+                -0.0021737585857416475,
+                0.0049146203316650094,
+                0.8104788695391083,
+                -0.0064616277977077585,
+                0.0006257365365393008,
+                0.7775772110890008,
+                0.7726845945620839,
+                -0.008273004751616742,
+                0.0004082418298757551,
+                0.00023796102325879254,
+                -0.0003962823015118966,
+                -0.002635827213903541,
+                0.004287729234726978,
+                -0.0046467154193394755,
+                -0.0055767514104911875,
+                0.012428622213194074,
+                0.0021711849095531477,
+                0.003763920319366454,
+                -0.0008311714834943196,
+                -0.007232606165624267,
+                0.8016610155453678,
+                -0.006335513753053079,
+                0.012916843195765138,
+                -0.013584905339305342,
+                0.006689737761884418,
+                0.0006978811548530306
+              ]
+            },
+            "zero_input": {
+              "cases": 32,
+              "change": 0.06288713347643314,
+              "more": 32,
+              "less": 0,
+              "ties": 0,
+              "sign_gains": 0,
+              "sign_losses": 0,
+              "pair_gains": 0,
+              "pair_losses": 0,
+              "common_launches": {
+                "count": 64,
+                "selected": 0.9134825848651317,
+                "control": 0.8657866357495465,
+                "change": 0.04769594911558522
+              },
+              "common_installations": {
+                "count": 32,
+                "selected": 0.9134825848651317,
+                "control": 0.8657866357495465,
+                "change": 0.04769594911558522
+              },
+              "per_case": [
+                0.06111715478165791,
+                0.04789986237461408,
+                0.06955164264464175,
+                0.06855565297470045,
+                0.05770300024874642,
+                0.06123616619559202,
+                0.0725177819306344,
+                0.052069076016895366,
+                0.05873418219399151,
+                0.0660412979241547,
+                0.05419700575387054,
+                0.05682972021984778,
+                0.06218422898834197,
+                0.06933674980277138,
+                0.05863938821693604,
+                0.06596254828237946,
+                0.05163963351744949,
+                0.04812065834777357,
+                0.06767404486479078,
+                0.06714759206062837,
+                0.07566946467307212,
+                0.0706323682861828,
+                0.05625154806973798,
+                0.07843889142479954,
+                0.07074369668769542,
+                0.06185678714399401,
+                0.07029839286645234,
+                0.05870915385983633,
+                0.06357230524996538,
+                0.06765555950055335,
+                0.075802174401702,
+                0.04560054174145134
+              ]
+            }
+          }
+        },
+        "5": {
+          "designs": {
+            "1280": {
+              "cases": 32,
+              "both": 21,
+              "passes": 53,
+              "paired_service": 0.5860865951143049,
+              "lowest_service": 0.09595458952830074,
+              "credited_delivery": 0.7039306470265174,
+              "mean_on_passes": 0.8500294605603229,
+              "work_ratio_on_passes": 0.849193761080896,
+              "direction": {
+                "forward": {
+                  "passes": 21,
+                  "mean_credit": 0.5707885632936087,
+                  "failures": {
+                    "clearance": 7,
+                    "guide": 11,
+                    "mesh": 7
+                  }
+                },
+                "reverse": {
+                  "passes": 32,
+                  "mean_credit": 0.8370727307594263,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 10.79839481689125,
+                "worst_shaft_nn": 14.997763623023024,
+                "worst_guide_nn": 20.624862691706657,
+                "minimum_clearance": 0.6612745932369393,
+                "worst_phase_teeth": 0.14367361467016326,
+                "worst_motor_pn_nm": 29831.45944207784,
+                "median_peak_over_load": 19.791262966985528,
+                "worst_peak_over_load": 40.4205662805807
+              },
+              "passing_peaks": {
+                "launches": 53,
+                "worst_mesh_nn": 6.91718081542323,
+                "worst_shaft_nn": 14.997763623023024,
+                "worst_guide_nn": 15.800476367630544,
+                "minimum_clearance": 0.6866894937427587,
+                "worst_phase_teeth": 0.14367361467016326,
+                "worst_motor_pn_nm": 19420.990489384174,
+                "median_peak_over_load": 19.60233325296031,
+                "worst_peak_over_load": 24.185542328000217
+              },
+              "max_energy_error": 2.4005657076812224e-07
+            },
+            "1789": {
+              "cases": 32,
+              "both": 27,
+              "passes": 59,
+              "paired_service": 0.7874786141187438,
+              "lowest_service": 0.11104849853941028,
+              "credited_delivery": 0.8444596641829963,
+              "mean_on_passes": 0.9160240425035892,
+              "work_ratio_on_passes": 0.9155754240907116,
+              "direction": {
+                "forward": {
+                  "passes": 27,
+                  "mean_credit": 0.778042400164226,
+                  "failures": {
+                    "mesh": 5
+                  }
+                },
+                "reverse": {
+                  "passes": 32,
+                  "mean_credit": 0.9108769282017667,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 8.48614572467326,
+                "worst_shaft_nn": 14.997763623023026,
+                "worst_guide_nn": 15.221297257629995,
+                "minimum_clearance": 0.6801923047122851,
+                "worst_phase_teeth": 0.15480216153250448,
+                "worst_motor_pn_nm": 19029.409826352832,
+                "median_peak_over_load": 18.42125670935646,
+                "worst_peak_over_load": 25.646104887267967
+              },
+              "passing_peaks": {
+                "launches": 59,
+                "worst_mesh_nn": 7.897522017723299,
+                "worst_shaft_nn": 14.997763623023026,
+                "worst_guide_nn": 15.221297257629995,
+                "minimum_clearance": 0.6801923047122851,
+                "worst_phase_teeth": 0.15480216153250448,
+                "worst_motor_pn_nm": 18254.86692232744,
+                "median_peak_over_load": 18.061928768745357,
+                "worst_peak_over_load": 23.74184436932742
+              },
+              "max_energy_error": 1.4505669297281815e-07
+            },
+            "1856": {
+              "cases": 32,
+              "both": 32,
+              "passes": 64,
+              "paired_service": 0.8473823702182824,
+              "lowest_service": 0.7877781899887023,
+              "credited_delivery": 0.8657865775416029,
+              "mean_on_passes": 0.8657865775416029,
+              "work_ratio_on_passes": 0.864842093271891,
+              "direction": {
+                "forward": {
+                  "passes": 32,
+                  "mean_credit": 0.8903255206393637,
+                  "failures": {}
+                },
+                "reverse": {
+                  "passes": 32,
+                  "mean_credit": 0.8412476344438422,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 7.891947828391421,
+                "worst_shaft_nn": 14.997763623023024,
+                "worst_guide_nn": 15.377012350120149,
+                "minimum_clearance": 0.6831830109060824,
+                "worst_phase_teeth": 0.14336893325027883,
+                "worst_motor_pn_nm": 20243.832578097346,
+                "median_peak_over_load": 18.72399697008533,
+                "worst_peak_over_load": 25.21025227658449
+              },
+              "passing_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 7.891947828391421,
+                "worst_shaft_nn": 14.997763623023024,
+                "worst_guide_nn": 15.377012350120149,
+                "minimum_clearance": 0.6831830109060824,
+                "worst_phase_teeth": 0.14336893325027883,
+                "worst_motor_pn_nm": 20243.832578097346,
+                "median_peak_over_load": 18.72399697008533,
+                "worst_peak_over_load": 25.21025227658449
+              },
+              "max_energy_error": 1.409825940459795e-07
+            },
+            "1858": {
+              "cases": 32,
+              "both": 32,
+              "passes": 64,
+              "paired_service": 0.9102696472878835,
+              "lowest_service": 0.8573306980949831,
+              "credited_delivery": 0.9134826838998513,
+              "mean_on_passes": 0.9134826838998513,
+              "work_ratio_on_passes": 0.9132291709961917,
+              "direction": {
+                "forward": {
+                  "passes": 32,
+                  "mean_credit": 0.9132313069075595,
+                  "failures": {}
+                },
+                "reverse": {
+                  "passes": 32,
+                  "mean_credit": 0.9137340608921428,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 7.891947828391421,
+                "worst_shaft_nn": 14.997763623023026,
+                "worst_guide_nn": 15.029514363082802,
+                "minimum_clearance": 0.6831830109060824,
+                "worst_phase_teeth": 0.14336893325027883,
+                "worst_motor_pn_nm": 19591.598606638676,
+                "median_peak_over_load": 17.762643315995533,
+                "worst_peak_over_load": 24.3980057367854
+              },
+              "passing_peaks": {
+                "launches": 64,
+                "worst_mesh_nn": 7.891947828391421,
+                "worst_shaft_nn": 14.997763623023026,
+                "worst_guide_nn": 15.029514363082802,
+                "minimum_clearance": 0.6831830109060824,
+                "worst_phase_teeth": 0.14336893325027883,
+                "worst_motor_pn_nm": 19591.598606638676,
+                "median_peak_over_load": 17.762643315995533,
+                "worst_peak_over_load": 24.3980057367854
+              },
+              "max_energy_error": 1.5465807773804752e-07
+            }
+          },
+          "selected_minus": {
+            "reference": {
+              "cases": 32,
+              "change": 0.3241830521735785,
+              "more": 32,
+              "less": 0,
+              "ties": 0,
+              "sign_gains": 11,
+              "sign_losses": 0,
+              "pair_gains": 11,
+              "pair_losses": 0,
+              "common_launches": {
+                "count": 53,
+                "selected": 0.9130568368887655,
+                "control": 0.8500294605603229,
+                "change": 0.06302737632844238
+              },
+              "common_installations": {
+                "count": 21,
+                "selected": 0.9119360728407919,
+                "control": 0.8515000440156261,
+                "change": 0.060436028825165584
+              },
+              "per_case": [
+                0.0697313737693751,
+                0.8371072700039077,
+                0.7613761085666824,
+                0.07003509074430925,
+                0.06564337137910226,
+                0.0717335351684164,
+                0.08034833772513228,
+                0.8210791811192768,
+                0.06994042626758457,
+                0.06908759203517956,
+                0.7837512122219219,
+                0.07250258062281267,
+                0.7843706672111735,
+                0.8097757182139353,
+                0.8103673343225487,
+                0.06713721065688949,
+                0.054851138077878,
+                0.8347202574455722,
+                0.07548721816017501,
+                0.8027845542953842,
+                0.8115686419734908,
+                0.08369067724107515,
+                0.060722577760450536,
+                0.08459228640274696,
+                0.07682999287710846,
+                0.06443383447926931,
+                0.08244647838096775,
+                0.0612196350958325,
+                0.06806212990738847,
+                0.06812397090960576,
+                0.08141989592338661,
+                0.8189173705959332
+              ],
+              "bootstrap": {
+                "unit": "installation",
+                "seed": 7236,
+                "repeats": 8192,
+                "interval": [
+                  5,
+                  95
+                ],
+                "bounds": [
+                  0.22975928658873204,
+                  0.4224399359379021
+                ]
+              }
+            },
+            "mean": {
+              "cases": 32,
+              "change": 0.12279103316913968,
+              "more": 18,
+              "less": 14,
+              "ties": 0,
+              "sign_gains": 5,
+              "sign_losses": 0,
+              "pair_gains": 5,
+              "pair_losses": 0,
+              "common_launches": {
+                "count": 59,
+                "selected": 0.9142720535965155,
+                "control": 0.9160240425035892,
+                "change": -0.0017519889070737166
+              },
+              "common_installations": {
+                "count": 27,
+                "selected": 0.9152427988562922,
+                "control": 0.9171144399912838,
+                "change": -0.0018716411349914831
+              },
+              "per_case": [
+                0.004276144331008647,
+                -0.0004455734584325466,
+                0.0018153665811544428,
+                -0.0001106749442842947,
+                -0.006382122431253023,
+                0.7767576477534351,
+                -0.0021731960529759453,
+                0.004915474265070441,
+                0.8104788072358348,
+                -0.0064601607606745715,
+                0.0006257163043015268,
+                0.7775777080844457,
+                0.7726843877182671,
+                -0.00827295236572212,
+                0.0004092507023395475,
+                0.00023933162388234397,
+                -0.0003952417707695499,
+                -0.002636185472422503,
+                0.004288153763070568,
+                -0.004645517124683973,
+                -0.005576833151421101,
+                0.01242929766132883,
+                0.002169731982738954,
+                0.003763937260998773,
+                -0.0008305437254022552,
+                -0.007232475667467209,
+                0.8016624153641255,
+                -0.006336128783197004,
+                0.012917255255094684,
+                -0.013586256406425079,
+                0.0066893926790616565,
+                0.0006969049614421463
+              ]
+            },
+            "zero_input": {
+              "cases": 32,
+              "change": 0.06288727706960104,
+              "more": 32,
+              "less": 0,
+              "ties": 0,
+              "sign_gains": 0,
+              "sign_losses": 0,
+              "pair_gains": 0,
+              "pair_losses": 0,
+              "common_launches": {
+                "count": 64,
+                "selected": 0.9134826838998513,
+                "control": 0.8657865775416029,
+                "change": 0.04769610635824826
+              },
+              "common_installations": {
+                "count": 32,
+                "selected": 0.9134826838998513,
+                "control": 0.8657865775416029,
+                "change": 0.04769610635824826
+              },
+              "per_case": [
+                0.0611155106414879,
+                0.047900774483127795,
+                0.06955250810628077,
+                0.06855625766410678,
+                0.05770324294831086,
+                0.06123726188274059,
+                0.07251775616907974,
+                0.0520697159711101,
+                0.058732912529994796,
+                0.06604150312812807,
+                0.05419666927833655,
+                0.05683038216123715,
+                0.06218462125274182,
+                0.06933780343619667,
+                0.05864038239105551,
+                0.06596243016370762,
+                0.051640401781780976,
+                0.048121011541616854,
+                0.06767437623469996,
+                0.06714768539387506,
+                0.07566875045563326,
+                0.07063223663214357,
+                0.05624965488456679,
+                0.07843838219981392,
+                0.07074405683129481,
+                0.06185799212724441,
+                0.07029900348128959,
+                0.058709619855302986,
+                0.06357198409418863,
+                0.06765549174332086,
+                0.07580171032589589,
+                0.04560077643692306
+              ]
+            }
+          }
+        }
+      },
+      "invariance": {
+        "10": 64,
+        "5": 64
+      },
+      "source": {
+        "source": "bb12ccbadc3ba78e2c4245be031fd68249e3f4660330a721c382452624adb32e",
+        "archive": "64ab1d7c0c79c9929ef8645ea58ade9d61ed591fc1aa837204db1dc8f6814b3d"
+      }
+    },
+    "cold": {
+      "roles": {
+        "selected": 1858,
+        "reference": 1280
+      },
+      "panels": {
+        "5": {
+          "designs": {
+            "1280": {
+              "cases": 8,
+              "both": 5,
+              "passes": 13,
+              "paired_service": 0.5611783571184201,
+              "lowest_service": 0.09918375481471985,
+              "credited_delivery": 0.6851977820282843,
+              "mean_on_passes": 0.8433203471117345,
+              "work_ratio_on_passes": 0.8429039644644862,
+              "direction": {
+                "forward": {
+                  "passes": 5,
+                  "mean_credit": 0.528760999004511,
+                  "failures": {
+                    "clearance": 2,
+                    "guide": 3,
+                    "mesh": 2
+                  }
+                },
+                "reverse": {
+                  "passes": 8,
+                  "mean_credit": 0.8416345650520576,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 16,
+                "worst_mesh_nn": 10.236293475850358,
+                "worst_shaft_nn": 14.997762272909029,
+                "worst_guide_nn": 19.990456875171624,
+                "minimum_clearance": 0.6760963415581069,
+                "worst_phase_teeth": 0.14281141128770058,
+                "worst_motor_pn_nm": 28508.742763848608,
+                "median_peak_over_load": 15.644798658207868,
+                "worst_peak_over_load": 37.96104229540427
+              },
+              "passing_peaks": {
+                "launches": 13,
+                "worst_mesh_nn": 7.983860329392632,
+                "worst_shaft_nn": 14.997762272909029,
+                "worst_guide_nn": 15.761617738138963,
+                "minimum_clearance": 0.6950936895655818,
+                "worst_phase_teeth": 0.14281141128770058,
+                "worst_motor_pn_nm": 22344.51728559156,
+                "median_peak_over_load": 11.503447942292706,
+                "worst_peak_over_load": 26.07294899135538
+              },
+              "max_energy_error": 2.3143100803422967e-07
+            },
+            "1858": {
+              "cases": 8,
+              "both": 7,
+              "passes": 15,
+              "paired_service": 0.8126663653972974,
+              "lowest_service": 0.11398986410329072,
+              "credited_delivery": 0.8656896907517225,
+              "mean_on_passes": 0.9234023368018375,
+              "work_ratio_on_passes": 0.923386000671572,
+              "direction": {
+                "forward": {
+                  "passes": 7,
+                  "mean_credit": 0.794991923612489,
+                  "failures": {
+                    "mesh": 1
+                  }
+                },
+                "reverse": {
+                  "passes": 8,
+                  "mean_credit": 0.936387457890956,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 16,
+                "worst_mesh_nn": 8.04562792143721,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.012324237166474,
+                "minimum_clearance": 0.6911367901470719,
+                "worst_phase_teeth": 0.14284303592240274,
+                "worst_motor_pn_nm": 18706.037893667282,
+                "median_peak_over_load": 14.700111449648126,
+                "worst_peak_over_load": 22.764947737952923
+              },
+              "passing_peaks": {
+                "launches": 15,
+                "worst_mesh_nn": 7.816824821448401,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.012324237166474,
+                "minimum_clearance": 0.7003548214530304,
+                "worst_phase_teeth": 0.14284303592240274,
+                "worst_motor_pn_nm": 17204.7420471456,
+                "median_peak_over_load": 12.126832324281782,
+                "worst_peak_over_load": 22.764947737952923
+              },
+              "max_energy_error": 1.2418636991719394e-07
+            }
+          },
+          "selected_minus": {
+            "reference": {
+              "cases": 8,
+              "change": 0.25148800827887735,
+              "more": 7,
+              "less": 1,
+              "ties": 0,
+              "sign_gains": 3,
+              "sign_losses": 1,
+              "pair_gains": 3,
+              "pair_losses": 1,
+              "common_launches": {
+                "count": 12,
+                "selected": 0.9263933363034891,
+                "control": 0.8448684691253989,
+                "change": 0.0815248671780901
+              },
+              "common_installations": {
+                "count": 4,
+                "selected": 0.9220536224637784,
+                "control": 0.843734637888892,
+                "change": 0.07831898457488644
+              },
+              "per_case": [
+                0.061442047548885825,
+                0.830301115558981,
+                0.7650952224014055,
+                0.08038991047589761,
+                0.07548680640940608,
+                -0.7075759153916305,
+                0.07701813731538465,
+                0.8297467419126887
+              ]
+            }
+          }
+        }
+      },
+      "source": {
+        "source": "a51e2755f4d98786ba1939979cea9203eed372c903962347ec564d2c7a43097b",
+        "archive": "eb53d9691dddc4deec69e2830d921cf6b020b6f576111a18e4ecb0f72059117a"
+      }
+    },
+    "duration": {
+      "roles": {
+        "selected": 1858,
+        "reference": 1280
+      },
+      "panels": {
+        "5": {
+          "designs": {
+            "1280": {
+              "cases": 8,
+              "both": 5,
+              "passes": 13,
+              "paired_service": 0.5689938116459929,
+              "lowest_service": 0.09887851638686151,
+              "credited_delivery": 0.6994337063324536,
+              "mean_on_passes": 0.8608414847168662,
+              "work_ratio_on_passes": 0.8602391489691433,
+              "direction": {
+                "forward": {
+                  "passes": 5,
+                  "mean_credit": 0.5515005057344251,
+                  "failures": {
+                    "clearance": 2,
+                    "guide": 3,
+                    "mesh": 2
+                  }
+                },
+                "reverse": {
+                  "passes": 8,
+                  "mean_credit": 0.8473669069304822,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 16,
+                "worst_mesh_nn": 10.239516669180295,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 19.99349468376811,
+                "minimum_clearance": 0.6760809860300758,
+                "worst_phase_teeth": 0.14281138484337363,
+                "worst_motor_pn_nm": 28516.951379456532,
+                "median_peak_over_load": 19.7842952251032,
+                "worst_peak_over_load": 37.971972542551974
+              },
+              "passing_peaks": {
+                "launches": 13,
+                "worst_mesh_nn": 6.719434525863736,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.800476367630544,
+                "minimum_clearance": 0.6885871441957586,
+                "worst_phase_teeth": 0.14281138484337363,
+                "worst_motor_pn_nm": 17655.8042433244,
+                "median_peak_over_load": 19.743368236359558,
+                "worst_peak_over_load": 22.707227744295
+              },
+              "max_energy_error": 1.726975381941123e-07
+            },
+            "1858": {
+              "cases": 8,
+              "both": 8,
+              "passes": 16,
+              "paired_service": 0.9336113054603339,
+              "lowest_service": 0.8942305408512548,
+              "credited_delivery": 0.9350755172967493,
+              "mean_on_passes": 0.9350755172967493,
+              "work_ratio_on_passes": 0.9352033250582731,
+              "direction": {
+                "forward": {
+                  "passes": 8,
+                  "mean_credit": 0.9338407831442321,
+                  "failures": {}
+                },
+                "reverse": {
+                  "passes": 8,
+                  "mean_credit": 0.9363102514492665,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 16,
+                "worst_mesh_nn": 7.048718209890114,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.012324308624514,
+                "minimum_clearance": 0.6831830109060824,
+                "worst_phase_teeth": 0.14284303592241518,
+                "worst_motor_pn_nm": 17615.99444802494,
+                "median_peak_over_load": 17.5641871859942,
+                "worst_peak_over_load": 23.45671697473361
+              },
+              "passing_peaks": {
+                "launches": 16,
+                "worst_mesh_nn": 7.048718209890114,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.012324308624514,
+                "minimum_clearance": 0.6831830109060824,
+                "worst_phase_teeth": 0.14284303592241518,
+                "worst_motor_pn_nm": 17615.99444802494,
+                "median_peak_over_load": 17.5641871859942,
+                "worst_peak_over_load": 23.45671697473361
+              },
+              "max_energy_error": 8.782858860071181e-08
+            }
+          },
+          "selected_minus": {
+            "reference": {
+              "cases": 8,
+              "change": 0.3646174938143409,
+              "more": 8,
+              "less": 0,
+              "ties": 0,
+              "sign_gains": 3,
+              "sign_losses": 0,
+              "pair_gains": 3,
+              "pair_losses": 0,
+              "common_launches": {
+                "count": 13,
+                "selected": 0.934417161677138,
+                "control": 0.8608414847168662,
+                "change": 0.07357567696027185
+              },
+              "common_installations": {
+                "count": 5,
+                "selected": 0.9329505704785485,
+                "control": 0.8616114819879449,
+                "change": 0.07133908849060339
+              },
+              "per_case": [
+                0.07901552312275606,
+                0.8552088137298532,
+                0.7953520244643932,
+                0.08617501082869461,
+                0.08155145661784469,
+                0.08284454629290527,
+                0.09490477112829232,
+                0.8418878043299879
+              ]
+            }
+          }
+        }
+      },
+      "source": {
+        "source": "8a1d79fc3e6df3d9437f09bac660b9b440192920a3aaade72917651c9c7c8c9e",
+        "archive": "017fae33ffa02b687ebd512d21230c8399eece0ab282c6a07cdd0c8cb9df1891"
+      }
+    },
+    "refinement": {
+      "roles": {
+        "selected": 1858,
+        "reference": 1280
+      },
+      "panels": {
+        "2.5": {
+          "designs": {
+            "1280": {
+              "cases": 8,
+              "both": 5,
+              "passes": 13,
+              "paired_service": 0.5623886671525158,
+              "lowest_service": 0.09595459347157785,
+              "credited_delivery": 0.6907137617365382,
+              "mean_on_passes": 0.8501092452142008,
+              "work_ratio_on_passes": 0.8491752703345408,
+              "direction": {
+                "forward": {
+                  "passes": 5,
+                  "mean_credit": 0.5451204213674654,
+                  "failures": {
+                    "clearance": 2,
+                    "guide": 3,
+                    "mesh": 2
+                  }
+                },
+                "reverse": {
+                  "passes": 8,
+                  "mean_credit": 0.836307102105611,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 16,
+                "worst_mesh_nn": 10.239268643010499,
+                "worst_shaft_nn": 14.997762272909029,
+                "worst_guide_nn": 19.993271368793437,
+                "minimum_clearance": 0.6760818009134656,
+                "worst_phase_teeth": 0.14281139773851276,
+                "worst_motor_pn_nm": 28516.27763190295,
+                "median_peak_over_load": 19.784186608396652,
+                "worst_peak_over_load": 37.971075408659054
+              },
+              "passing_peaks": {
+                "launches": 13,
+                "worst_mesh_nn": 6.719547594778033,
+                "worst_shaft_nn": 14.997762272909029,
+                "worst_guide_nn": 15.800362325332703,
+                "minimum_clearance": 0.6885867790823568,
+                "worst_phase_teeth": 0.14281139773851276,
+                "worst_motor_pn_nm": 17656.040809624505,
+                "median_peak_over_load": 19.743082785011318,
+                "worst_peak_over_load": 22.70705331796249
+              },
+              "max_energy_error": 5.220325153357796e-08
+            },
+            "1858": {
+              "cases": 8,
+              "both": 8,
+              "passes": 16,
+              "paired_service": 0.909520606661675,
+              "lowest_service": 0.8573310713513578,
+              "credited_delivery": 0.9126622101483981,
+              "mean_on_passes": 0.9126622101483981,
+              "work_ratio_on_passes": 0.912727962880277,
+              "direction": {
+                "forward": {
+                  "passes": 8,
+                  "mean_credit": 0.9133988910716277,
+                  "failures": {}
+                },
+                "reverse": {
+                  "passes": 8,
+                  "mean_credit": 0.9119255292251683,
+                  "failures": {}
+                }
+              },
+              "all_peaks": {
+                "launches": 16,
+                "worst_mesh_nn": 7.048908542915146,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.012323058130976,
+                "minimum_clearance": 0.6831826196295054,
+                "worst_phase_teeth": 0.14284303750880348,
+                "worst_motor_pn_nm": 17616.04797184609,
+                "median_peak_over_load": 17.564171603448834,
+                "worst_peak_over_load": 23.456788244801714
+              },
+              "passing_peaks": {
+                "launches": 16,
+                "worst_mesh_nn": 7.048908542915146,
+                "worst_shaft_nn": 14.99776227290903,
+                "worst_guide_nn": 15.012323058130976,
+                "minimum_clearance": 0.6831826196295054,
+                "worst_phase_teeth": 0.14284303750880348,
+                "worst_motor_pn_nm": 17616.04797184609,
+                "median_peak_over_load": 17.564171603448834,
+                "worst_peak_over_load": 23.456788244801714
+              },
+              "max_energy_error": 3.866633128972052e-08
+            }
+          },
+          "selected_minus": {
+            "reference": {
+              "cases": 8,
+              "change": 0.34713193950915927,
+              "more": 8,
+              "less": 0,
+              "ties": 0,
+              "sign_gains": 3,
+              "sign_losses": 0,
+              "pair_gains": 3,
+              "pair_losses": 0,
+              "common_launches": {
+                "count": 13,
+                "selected": 0.911275889196937,
+                "control": 0.8501092452142008,
+                "change": 0.06116664398273605
+              },
+              "common_installations": {
+                "count": 5,
+                "selected": 0.9111639734086916,
+                "control": 0.8517872455935789,
+                "change": 0.059376727815112586
+              },
+              "per_case": [
+                0.06973125523780133,
+                0.8371073717043563,
+                0.7613764778797799,
+                0.0700353403784939,
+                0.0656433693519286,
+                0.07173400721918655,
+                0.08034829170622826,
+                0.8210794025954994
+              ]
+            }
+          }
+        }
+      },
+      "source": {
+        "source": "2d363f71889097a79d4c7af9d08693c88311859566a278c6fa238e2e05eb46ed",
+        "archive": "623a8c1efea0665f3f7f1b3d9d1cb98e77a4c90bf007d0af396e2495427ee36e"
+      }
+    }
+  },
+  "options": {
+    "1858": [
+      1.625,
+      1.125,
+      0,
+      0,
+      2
+    ],
+    "1280": [
+      1.375,
+      1.375,
+      0,
+      0,
+      0
+    ],
+    "1789": [
+      1.625,
+      1.125,
+      -0.25,
+      0,
+      29
+    ],
+    "1856": [
+      1.625,
+      1.125,
+      0,
+      0,
+      0
+    ]
+  },
+  "resolution": {
+    "10_to_5": {
+      "1280": {
+        "launches": 64,
+        "changed_pass": 0,
+        "different_failures": 0,
+        "completed_both": 64,
+        "service_change": 1.2213832441525935e-08,
+        "max_abs_service_change": 2.7183706889921666e-06,
+        "metrics": {
+          "credit": {
+            "all_max": 3.0897965436205155e-06,
+            "both_complete_max": 3.0897965436205155e-06
+          },
+          "delivery": {
+            "all_max": 6.131631383854419e-06,
+            "both_complete_max": 6.131631383854419e-06
+          },
+          "load_ev": {
+            "all_max": 0.00039503654606676264,
+            "both_complete_max": 0.00039503654606676264
+          },
+          "ratio": {
+            "all_max": 3.8745833652598094e-08,
+            "both_complete_max": 3.8745833652598094e-08
+          },
+          "phase_teeth": {
+            "all_max": 2.185641975571695e-06,
+            "both_complete_max": 2.185641975571695e-06
+          },
+          "r_over_sigma": {
+            "all_max": 9.506677729365087e-06,
+            "both_complete_max": 9.506677729365087e-06
+          },
+          "peak_input_pn_nm": {
+            "all_max": 3.8874460167025973,
+            "both_complete_max": 3.8874460167025973
+          },
+          "relative_error": {
+            "all_max": 7.200006277178035e-07,
+            "both_complete_max": 7.200006277178035e-07
+          }
+        }
+      },
+      "1789": {
+        "launches": 64,
+        "changed_pass": 0,
+        "different_failures": 0,
+        "completed_both": 64,
+        "service_change": 2.4228173569175795e-07,
+        "max_abs_service_change": 1.7359990940324366e-06,
+        "metrics": {
+          "credit": {
+            "all_max": 2.384683615463956e-06,
+            "both_complete_max": 2.384683615463956e-06
+          },
+          "delivery": {
+            "all_max": 2.384683615463956e-06,
+            "both_complete_max": 2.384683615463956e-06
+          },
+          "load_ev": {
+            "all_max": 4.417979795334759e-05,
+            "both_complete_max": 4.417979795334759e-05
+          },
+          "ratio": {
+            "all_max": 2.79672125458319e-08,
+            "both_complete_max": 2.79672125458319e-08
+          },
+          "phase_teeth": {
+            "all_max": 6.689747451132932e-07,
+            "both_complete_max": 6.689747451132932e-07
+          },
+          "r_over_sigma": {
+            "all_max": 6.6952036507084145e-06,
+            "both_complete_max": 6.6952036507084145e-06
+          },
+          "peak_input_pn_nm": {
+            "all_max": 2.240991286798817,
+            "both_complete_max": 2.240991286798817
+          },
+          "relative_error": {
+            "all_max": 4.3527450230150284e-07,
+            "both_complete_max": 4.3527450230150284e-07
+          }
+        }
+      },
+      "1856": {
+        "launches": 64,
+        "changed_pass": 0,
+        "different_failures": 0,
+        "completed_both": 64,
+        "service_change": 2.3455217098775072e-07,
+        "max_abs_service_change": 2.5431012680154907e-06,
+        "metrics": {
+          "credit": {
+            "all_max": 2.994041381487733e-06,
+            "both_complete_max": 2.994041381487733e-06
+          },
+          "delivery": {
+            "all_max": 2.994041381487733e-06,
+            "both_complete_max": 2.994041381487733e-06
+          },
+          "load_ev": {
+            "all_max": 4.143674680534559e-05,
+            "both_complete_max": 4.143674680534559e-05
+          },
+          "ratio": {
+            "all_max": 2.708003032925177e-08,
+            "both_complete_max": 2.708003032925177e-08
+          },
+          "phase_teeth": {
+            "all_max": 7.197037877743062e-07,
+            "both_complete_max": 7.197037877743062e-07
+          },
+          "r_over_sigma": {
+            "all_max": 6.051218793601265e-06,
+            "both_complete_max": 6.051218793601265e-06
+          },
+          "peak_input_pn_nm": {
+            "all_max": 2.4209465999556414,
+            "both_complete_max": 2.4209465999556414
+          },
+          "relative_error": {
+            "all_max": 4.226652945690896e-07,
+            "both_complete_max": 4.226652945690896e-07
+          }
+        }
+      },
+      "1858": {
+        "launches": 64,
+        "changed_pass": 0,
+        "different_failures": 0,
+        "completed_both": 64,
+        "service_change": 3.781453388855549e-07,
+        "max_abs_service_change": 2.4114472287894984e-06,
+        "metrics": {
+          "credit": {
+            "all_max": 2.8313708378968627e-06,
+            "both_complete_max": 2.8313708378968627e-06
+          },
+          "delivery": {
+            "all_max": 2.8313708378968627e-06,
+            "both_complete_max": 2.8313708378968627e-06
+          },
+          "load_ev": {
+            "all_max": 4.143674680534559e-05,
+            "both_complete_max": 4.143674680534559e-05
+          },
+          "ratio": {
+            "all_max": 2.708003032925177e-08,
+            "both_complete_max": 2.708003032925177e-08
+          },
+          "phase_teeth": {
+            "all_max": 7.197037877743062e-07,
+            "both_complete_max": 7.197037877743062e-07
+          },
+          "r_over_sigma": {
+            "all_max": 6.051218793601265e-06,
+            "both_complete_max": 6.051218793601265e-06
+          },
+          "peak_input_pn_nm": {
+            "all_max": 1.9880526064189326,
+            "both_complete_max": 1.9880526064189326
+          },
+          "relative_error": {
+            "all_max": 4.636637053573276e-07,
+            "both_complete_max": 4.636637053573276e-07
+          }
+        }
+      }
+    },
+    "5_to_2.5": {
+      "1280": {
+        "launches": 16,
+        "changed_pass": 0,
+        "different_failures": 0,
+        "completed_both": 16,
+        "service_change": -1.3079860315158565e-07,
+        "max_abs_service_change": 7.963647726816347e-07,
+        "metrics": {
+          "credit": {
+            "all_max": 9.024801913559699e-07,
+            "both_complete_max": 9.024801913559699e-07
+          },
+          "delivery": {
+            "all_max": 9.024801913559699e-07,
+            "both_complete_max": 9.024801913559699e-07
+          },
+          "load_ev": {
+            "all_max": 1.2543906983353281e-05,
+            "both_complete_max": 1.2543906983353281e-05
+          },
+          "ratio": {
+            "all_max": 7.4121274673544235e-09,
+            "both_complete_max": 7.4121274673544235e-09
+          },
+          "phase_teeth": {
+            "all_max": 1.1191247979713825e-07,
+            "both_complete_max": 1.1191247979713825e-07
+          },
+          "r_over_sigma": {
+            "all_max": 1.6873108494852573e-06,
+            "both_complete_max": 1.6873108494852573e-06
+          },
+          "peak_input_pn_nm": {
+            "all_max": 0.6737475535810518,
+            "both_complete_max": 0.6737475535810518
+          },
+          "relative_error": {
+            "all_max": 1.5663863267439195e-07,
+            "both_complete_max": 1.5663863267439195e-07
+          }
+        }
+      },
+      "1858": {
+        "launches": 16,
+        "changed_pass": 0,
+        "different_failures": 0,
+        "completed_both": 16,
+        "service_change": 2.5151030855208312e-08,
+        "max_abs_service_change": 3.732563746972062e-07,
+        "metrics": {
+          "credit": {
+            "all_max": 4.903899026853509e-07,
+            "both_complete_max": 4.903899026853509e-07
+          },
+          "delivery": {
+            "all_max": 4.903899026853509e-07,
+            "both_complete_max": 4.903899026853509e-07
+          },
+          "load_ev": {
+            "all_max": 8.867627244057985e-06,
+            "both_complete_max": 8.867627244057985e-06
+          },
+          "ratio": {
+            "all_max": 6.767084448355831e-09,
+            "both_complete_max": 6.767084448355831e-09
+          },
+          "phase_teeth": {
+            "all_max": 1.1780094057167734e-07,
+            "both_complete_max": 1.1780094057167734e-07
+          },
+          "r_over_sigma": {
+            "all_max": 1.4612183277806778e-06,
+            "both_complete_max": 1.4612183277806778e-06
+          },
+          "peak_input_pn_nm": {
+            "all_max": 0.23590838144446025,
+            "both_complete_max": 0.23590838144446025
+          },
+          "relative_error": {
+            "all_max": 1.15991746448327e-07,
+            "both_complete_max": 1.15991746448327e-07
+          }
+        }
+      }
+    }
+  },
+  "csv_sha256": "37f8bfadf9e5f1efad1140428806c31ce63bd6d18508b5744fe6432daea61348"
+}

@@ -141,6 +141,46 @@ The seven candidates faced the same 12 fresh installations at 5 fs. All six alte
 
 The selection margin is only 0.27 percentage point. Keep 1858 regardless of the outcome on the next 32 installations. Compare it to 1280, 1789, and 1856, which differs from the selection only in the angular setting of the input tube. Use `nanollm bevel artifacts/selected --index 1858 --refine` for a nominal run with this design.
 
+### Did the selected machine improve on fresh installations?
+
+**All 32 installations passed in both directions**, up from 21 for the pilot. The selected design earned a higher paired service score on every installation. The mean score went from 58.61% to 91.03%, a gain of 32.42 percentage points. The 5th and 95th percentiles across 8,192 paired resamples were +22.98 and +42.24 points.
+
+| Build | Both ways | Passing launches | Paired service | Mean work fraction on its passes |
+| --- | ---: | ---: | ---: | ---: |
+| Pilot (1280) | 21/32 | 53/64 | 58.61% | 85.00% |
+| Highest training mean (1789) | 27/32 | 59/64 | 78.75% | **91.60%** |
+| Selected shifts, tube at zero (1856) | 32/32 | 64/64 | 84.74% | 86.58% |
+| Selected (1858) | **32/32** | **64/64** | **91.03%** | 91.35% |
+
+These [measurements](../reports/bevel-results.csv) use 5 fs integration and a prescribed input speed. All 11 failed pilot launches were forward. In every one the guide force was too large. Seven also failed clearance and mesh force. The highest guide force fell from 20.62 to 15.03 nN and the highest mesh force from 10.80 to 7.89 nN. The selected design came close to the limits of 16 nN and 8 nN. Minimum clearance was 0.683 contact diameters against a requirement of 0.68.
+
+Compare work only where both designs passed the same launch. The [paired results](../reports/bevel-results.json) separate two effects.
+
+- On the 53 common passes with the pilot, the work fraction rose from 85.00% to **91.31%**. Restricting the comparison further to the 21 common installations that passed both ways gave 85.15% and 91.19%.
+- The unrotated control 1856 passed every launch. The selected shaft shifts therefore sufficed for reliability here. Rotating the stationary drive tube by 22.5° raised the work fraction from 86.58% to 91.35% on the same 64 output paths. The measured output work, phase, travel, mesh forces, clearance and output reactions matched exactly. The cost of driving the input changed.
+
+The training mean winner 1789 delivered slightly more on the 59 launches it shared with 1858, 91.60% versus 91.43%. Five other launches exceeded the mesh force limit. The game and validation selected a more reliable point in this comparison. These four designs alone cannot measure the benefit of the game over every possible search rule.
+
+[Inspect the first two installations](../examples/bevel/selected.html) with these shaft shifts. Start at the 894 pN nm load and choose **Pilot**, **Teeth**, then **Go to peak**. Switching builds preserves the exact time. The 851 pN nm installation passed both ways on all three builds. Every replay includes all five extrema for each of the three builds at the same timestamps. Rebuild with `python scripts/selected_bevel.py --measure --out selected.html`.
+
+### Did the result depend on the launch?
+
+The largest instantaneous torque still reached 24.4 times the nominal load on 1858, down from 40.4 on the pilot. This requires a powerful ideal actuator. The [finite-torque experiment](bevel-motor.md#does-the-chosen-mounting-still-help-with-a-smaller-motor) tests whether the ordering holds when the motor has a cap. The [internal relaxation check](bevel-flex.md) tests the rigid assumption separately.
+
+The following comparisons share the first eight installations. The selected build's only cold failure was case 5 in the forward direction, at 857 pN nm and 33 ps per tooth. Its peak force between the gears reached **8.046 nN** at 31.595 ps. Even this small overshoot earns zero credit.
+
+| Check | Pilot launches | Selected launches | Pilot both ways | Selected both ways |
+| --- | ---: | ---: | ---: | ---: |
+| One turn at 2.5 fs | 13/16 | 16/16 | 5/8 | 8/8 |
+| From rest at 5 fs | 13/16 | 15/16 | 5/8 | 7/8 |
+| Three uninterrupted turns at 5 fs | 13/16 | 16/16 | 5/8 | 8/8 |
+
+All 16 selected launches also passed three full turns without a reset. The work fraction on the 13 common passes rose from 86.08% to 93.44%. This subset is small. It reuses the first eight installations and gives no additional independent samples of manufacturing errors.
+
+Halving the step from 10 to 5 fs changed none of the 256 main launch verdicts. The largest change in a paired score was below 0.0003 percentage point. The 32 finer comparisons at 2.5 fs likewise preserved the 5 fs verdicts.
+
+For the one cold failure we checked the [peak again](../reports/bevel-cold-peak.json) at smaller steps after seeing the overshoot. At 5, 2.5 and 1.25 fs we measured 8.04563, 8.04553 and 8.04551 nN at the same time. An independent sum over the atoms agreed at that pose each time. Use `python scripts/bevel_cold_peak.py --verify` for this separate check.
+
 ## Reproduce the design game
 
 Use `scripts/bevel_measure.py` for new physical launches. It uses a separate folder for each build, schedule and selection. The verification pass checks the complete ordered set and writes the study receipt. Each stage must finish before its archive is built. `scripts/bevel_play.py` reads an archive or constructs it from the verified runs. This is the complete sequence for an independent rebuild.

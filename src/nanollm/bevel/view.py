@@ -44,8 +44,8 @@ def bodies():
     return pieces
 
 
-def sample(file, r):
-    """Preserve the exact extrema and include evenly spaced source frames."""
+def sample(file, r, *, include=()):
+    """Preserve exact extrema, requested steps and evenly spaced source frames."""
     with np.load(file, allow_pickle=False) as raw:
         t = raw["time_ps"]
         alpha, beta = raw["input_rad"], raw["output_rad"]
@@ -117,7 +117,10 @@ def sample(file, r):
         ]
     )
     step = max(1, int(np.ceil(len(t) / (1600 - len(action_frames)))))
-    ids = np.unique(np.r_[np.arange(0, len(t), step), len(t) - 1, key, action_frames])
+    extra = np.asarray(tuple(include), dtype=np.intp)
+    if extra.ndim != 1 or ((extra < 0) | (extra >= len(t))).any():
+        raise ValueError("Frame outside launch")
+    ids = np.unique(np.r_[np.arange(0, len(t), step), len(t) - 1, key, action_frames, extra])
     series = np.column_stack([t, alpha, beta, force, torque, clearance, work, guide])
     return dict(
         **info,
