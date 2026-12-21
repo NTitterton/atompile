@@ -51,6 +51,7 @@ def sample(file, r):
         alpha, beta = raw["input_rad"], raw["output_rad"]
         force = np.linalg.norm(raw["mesh_nn"], axis=1)
         ta = raw["input_interaction_torque_ev"]
+        applied = raw["motor_torque_ev"] if "motor" in r else None
         work = raw["load_work_ev"]
         clearance = raw["mesh_r_over_sigma"]
         phase = (beta - alpha) / geometry.PITCH
@@ -65,7 +66,7 @@ def sample(file, r):
     trial = r["trial"]
     rotor = geometry.assembly().drive
     # Use adjacent time intervals for the acceleration change at the end of a ramp.
-    if trial["cold"]:
+    if trial["cold"] and applied is None:
         ramp = trial["pitch_ps"]
         speed = np.copysign(geometry.PITCH / ramp, trial["load"]) * np.minimum(1, t / ramp)
         dk = 0.5 * rotor.inertia * np.diff(speed * speed)
@@ -77,6 +78,24 @@ def sample(file, r):
         before = np.r_[0.0, intervals] - ta
         after = np.r_[intervals, intervals[-1]] - ta
         torque = np.where(abs(before) > abs(after), before, after)
+    action_frames = np.empty(0, dtype=int)
+    info = {}
+    if applied is not None:
+        if applied.shape != t.shape or not np.isfinite(applied).all() or applied[-1] != 0:
+            raise ValueError("Invalid applied commands")
+        torque = applied.copy()
+        if len(torque) > 1:
+            torque[-1] = torque[-2]
+        actions = np.flatnonzero(np.diff(torque) != 0) + 1
+        info = dict(
+            motor=r["motor"],
+            stepwise=len(actions) <= 900,
+            interval=r["dt_ps"] * r["stride"],
+            output_fraction=r["output_fraction"],
+            input_fraction=r["input_fraction"],
+        )
+        if info["stepwise"]:
+            action_frames = actions
     torque *= EV_TO_PN_NM
     checks = (
         (t[-1], r["elapsed_ps"]),
@@ -97,10 +116,11 @@ def sample(file, r):
             abs(phase).argmax(),
         ]
     )
-    step = max(1, int(np.ceil(len(t) / 1600)))
-    ids = np.unique(np.r_[np.arange(0, len(t), step), len(t) - 1, key])
+    step = max(1, int(np.ceil(len(t) / (1600 - len(action_frames)))))
+    ids = np.unique(np.r_[np.arange(0, len(t), step), len(t) - 1, key, action_frames])
     series = np.column_stack([t, alpha, beta, force, torque, clearance, work, guide])
     return dict(
+        **info,
         count=len(ids),
         values=encode(series[ids], "<f4"),
         marks=np.searchsorted(ids, key).tolist(),
@@ -139,6 +159,7 @@ def session(path, label, record=None):
         if (
             trial["trace"] != name
             or trial["design"] != m
+            or trial.get("motor") != r.get("motor")
             or file.is_symlink()
             or digest(file) != r["files"][name]
         ):

@@ -1,0 +1,786 @@
+{
+  "plan": {
+    "protocol": "5bf7773f8b514b37680e7c4cc307ae1a3599169d901ce069de100cd47d993075",
+    "count": 506,
+    "agenda": "9f52c87a80d8956582b451e77b0f371236c60540f5c6b2781622804d6cb3cfde",
+    "sources": {
+      "bevel_measure.py": "e3846d1cbd16444ae65b9045d261214bda7af274f5ad56989cefae42f2688bc6",
+      "right_angle.c": "b9180ebac96a37bffd5ae7554f17f77f332d58c5add1b7dc38aeb0b1dd7a6359",
+      "geometry.py": "9e1c3663eea4dbb8104f21c561544560509a206da6fe1b6611a807d2ce1b50aa",
+      "contact.py": "fe988d91590b3cd8c6188698030c155b0b1654c2876c3079b309c42a64b83b57",
+      "dynamics.py": "63cf67cfa306b1ef75f8f60ce3817df2be75ad0ed81a063c95d851ad43488e8a",
+      "shafts.py": "f651ed6022a56a10c395d5c985930ac2289d27b17c25abbc14db138a813db95f",
+      "service.py": "501e262748dd8530034722dca24737c5fb333ea9faf484a0a1eea4a3f82106d7",
+      "study.py": "ce2f8514d00bee8c3b0f3aa912ffc7f7899e432637912e6a63bdffb966132087",
+      "motor.c": "24f7e0f301e7041d1efb753ff06028207e79c78c19f38d2b098bf59f5034e5a4",
+      "motor.py": "7ebe7ac629b5eebaa44d28e28dc5d7c413daf496e06df14062451c125fc1f11f",
+      "bounded_bevel.py": "037e42880d45c0321dd5ee5cb66015d53b26869a7eac35f2ca8d7ddeb87a184f"
+    },
+    "build": {
+      "machine": "aarch64",
+      "os": "Linux",
+      "python": "3.12.3",
+      "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "numpy": "2.4.6",
+      "flags": [
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-shared"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "stage": "examples",
+      "case": 0,
+      "controller": "nominal",
+      "first_turn": {
+        "steps": 57600,
+        "sha256": "41bd84233593bc09b00051a246ab9dff5ddf8a02e3424903b567d7876bd047a0"
+      },
+      "design": {
+        "mount": {
+          "drive": 1.375,
+          "output": 1.375,
+          "lateral": 0
+        },
+        "phase": 0,
+        "input_tube": 0.0,
+        "output_tube": 0.0
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": 810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 8,
+        "start": 0
+      },
+      "motor": {
+        "bias": 1,
+        "gain": 0,
+        "limit": 1,
+        "inertia": 1,
+        "interval_ps": 0.5
+      },
+      "status": "completed",
+      "steps": 57600,
+      "dt_ps": 0.005,
+      "stride": 100,
+      "elapsed_ps": 288.0,
+      "ratio": 0.7421560262649458,
+      "input_fraction": 0.04657634506522726,
+      "output_fraction": 0.03456691517155398,
+      "late_input": 4.445618556816574e-05,
+      "late_output": 3.4340784328110726e-05,
+      "phase_teeth": 0.10876056136513873,
+      "r_over_sigma": 0.6983067180521174,
+      "bearing_ratio_bound": 0.7061329464711109,
+      "peak_nn": {
+        "mesh": 5.768675552774589,
+        "shaft_a": 8.08826416525393,
+        "shaft_b": 2.6636304033279585,
+        "guide_a": 8.818190000783707,
+        "guide_b": 8.027695537382023
+      },
+      "peak_input_pn_nm": 810.0,
+      "peak_input_speed": 1.602889291853578,
+      "peak_output_speed": 1.4953045520209811,
+      "fraction_at_limit": 1.0,
+      "fraction_zero": 0.0,
+      "load_ev": 1.058131373161852,
+      "motor_positive_ev": 1.849692416484476,
+      "net_ev": 1.4795167937178237,
+      "change_ev": 0.4213884983138073,
+      "residual_ev": -3.077757835590056e-06,
+      "initial_ke_ev": 0.6148768083803817,
+      "final_ke_ev": 7.803857078031623e-13,
+      "initial_pe_ev": -12.638464727156041,
+      "final_pe_ev": -11.602199420462632,
+      "relative_error": 1.663929531289121e-06,
+      "delivery": 0.5720580155553299,
+      "violations": [
+        "ratio",
+        "input_fraction",
+        "output_fraction",
+        "late_input",
+        "late_output"
+      ],
+      "credit": 0.0
+    },
+    {
+      "stage": "examples",
+      "case": 0,
+      "controller": "nominal",
+      "first_turn": {
+        "steps": 57600,
+        "sha256": "28b41a1b67b062c28d6d54abd82e9a01219db20586b26a6668d4674a2098549c"
+      },
+      "design": {
+        "mount": {
+          "drive": 1.375,
+          "output": 1.375,
+          "lateral": 0
+        },
+        "phase": 0,
+        "input_tube": 0.0,
+        "output_tube": 0.0
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": -810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 8,
+        "start": 0
+      },
+      "motor": {
+        "bias": 1,
+        "gain": 0,
+        "limit": 1,
+        "inertia": 1,
+        "interval_ps": 0.5
+      },
+      "status": "completed",
+      "steps": 57600,
+      "dt_ps": 0.005,
+      "stride": 100,
+      "elapsed_ps": 288.0,
+      "ratio": 0.3861393537927807,
+      "input_fraction": 0.013140523409326591,
+      "output_fraction": 0.005074073217776278,
+      "late_input": 4.953009922611891e-05,
+      "late_output": 3.567937507548759e-05,
+      "phase_teeth": 0.08386460102033261,
+      "r_over_sigma": 0.7450851621429523,
+      "bearing_ratio_bound": 0.7061329464711109,
+      "peak_nn": {
+        "mesh": 5.9610193291064,
+        "shaft_a": 7.099785402815145,
+        "shaft_b": 3.618939200144054,
+        "guide_a": 9.565595834243625,
+        "guide_b": 4.262979279054888
+      },
+      "peak_input_pn_nm": 810.0,
+      "peak_input_speed": 1.8398097678629168,
+      "peak_output_speed": 1.6965654745356264,
+      "fraction_at_limit": 1.0,
+      "fraction_zero": 0.0,
+      "load_ev": 1.1545560162830826,
+      "motor_positive_ev": 1.3207165918448418,
+      "net_ev": 0.41741414091453727,
+      "change_ev": -0.7371388601485321,
+      "residual_ev": -3.0152200131139395e-06,
+      "initial_ke_ev": 0.6148768083803817,
+      "final_ke_ev": 4.781381491133679e-12,
+      "initial_pe_ev": -12.638464727156041,
+      "final_pe_ev": -12.760726778928973,
+      "relative_error": 2.283018197645365e-06,
+      "delivery": 0.5610481606784888,
+      "violations": [
+        "ratio",
+        "input_fraction",
+        "output_fraction",
+        "late_input",
+        "late_output"
+      ],
+      "credit": 0.0
+    },
+    {
+      "stage": "examples",
+      "case": 0,
+      "controller": "fixed",
+      "first_turn": {
+        "steps": 57600,
+        "sha256": "cae6bbcca1b875cf2d1dda067659de1ed80babfe5612c68b321769386cf20734"
+      },
+      "design": {
+        "mount": {
+          "drive": 1.375,
+          "output": 1.375,
+          "lateral": 0
+        },
+        "phase": 0,
+        "input_tube": 0.0,
+        "output_tube": 0.0
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": 810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 8,
+        "start": 0
+      },
+      "motor": {
+        "bias": 1.25,
+        "gain": 0,
+        "limit": 3,
+        "inertia": 1,
+        "interval_ps": 0.5
+      },
+      "status": "completed",
+      "steps": 57600,
+      "dt_ps": 0.005,
+      "stride": 100,
+      "elapsed_ps": 288.0,
+      "ratio": 0.9849445832926043,
+      "input_fraction": 0.9090046740710822,
+      "output_fraction": 0.8953192299139715,
+      "late_input": 1.0246492941096037,
+      "late_output": 1.015365107369766,
+      "phase_teeth": 0.13994073132274282,
+      "r_over_sigma": 0.6797575431329019,
+      "bearing_ratio_bound": 0.7061329464711109,
+      "peak_nn": {
+        "mesh": 7.400273243868739,
+        "shaft_a": 14.997719546023026,
+        "shaft_b": 4.147655135338028,
+        "guide_a": 16.97430379048919,
+        "guide_b": 8.69782028557553
+      },
+      "peak_input_pn_nm": 1012.5,
+      "peak_input_speed": 2.3646431253873295,
+      "peak_output_speed": 2.3170656234405906,
+      "fraction_at_limit": 0.0,
+      "fraction_zero": 0.0,
+      "load_ev": 34.13391523991171,
+      "motor_positive_ev": 36.13359808241521,
+      "net_ev": 36.09363505693533,
+      "change_ev": 1.9597291508805788,
+      "residual_ev": -9.333856960447307e-06,
+      "initial_ke_ev": 0.6148768083803817,
+      "final_ke_ev": 0.313808068213401,
+      "initial_pe_ev": -12.638464727156041,
+      "final_pe_ev": -10.377666836108482,
+      "relative_error": 2.583151818747252e-07,
+      "delivery": 0.9446586294024046,
+      "violations": [
+        "clearance",
+        "guide",
+        "input_fraction",
+        "output_fraction"
+      ],
+      "credit": 0.0
+    },
+    {
+      "stage": "examples",
+      "case": 0,
+      "controller": "fixed",
+      "first_turn": {
+        "steps": 57600,
+        "sha256": "e17ae90a326f8a5240aef31fda3843d72bd450128f28706497f4532708993329"
+      },
+      "design": {
+        "mount": {
+          "drive": 1.375,
+          "output": 1.375,
+          "lateral": 0
+        },
+        "phase": 0,
+        "input_tube": 0.0,
+        "output_tube": 0.0
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": -810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 8,
+        "start": 0
+      },
+      "motor": {
+        "bias": 1.25,
+        "gain": 0,
+        "limit": 3,
+        "inertia": 1,
+        "interval_ps": 0.5
+      },
+      "status": "completed",
+      "steps": 57600,
+      "dt_ps": 0.005,
+      "stride": 100,
+      "elapsed_ps": 288.0,
+      "ratio": 0.4876394610843566,
+      "input_fraction": 0.015818118616617687,
+      "output_fraction": 0.0077135388375758765,
+      "late_input": -4.7732914121669205e-05,
+      "late_output": -6.082177261626418e-05,
+      "phase_teeth": 0.08447359936422198,
+      "r_over_sigma": 0.7323085880501264,
+      "bearing_ratio_bound": 0.7061329464711109,
+      "peak_nn": {
+        "mesh": 6.377030595836835,
+        "shaft_a": 7.261376749547056,
+        "shaft_b": 3.62066158093222,
+        "guide_a": 9.849643099851187,
+        "guide_b": 4.26614167700717
+      },
+      "peak_input_pn_nm": 1012.5,
+      "peak_input_speed": 1.9298554740532254,
+      "peak_output_speed": 1.8044040587583174,
+      "fraction_at_limit": 0.0,
+      "fraction_zero": 0.0,
+      "load_ev": 1.2695179957473062,
+      "motor_positive_ev": 1.7983735287830174,
+      "net_ev": 0.6280863200389526,
+      "change_ev": -0.6414282039148356,
+      "residual_ev": -3.4717935180061943e-06,
+      "initial_ke_ev": 0.6148768083803817,
+      "final_ke_ev": 8.924523123075351e-13,
+      "initial_pe_ev": -12.638464727156041,
+      "final_pe_ev": -12.665016122691387,
+      "relative_error": 1.9305185838425913e-06,
+      "delivery": 0.5203365415859078,
+      "violations": [
+        "ratio",
+        "input_fraction",
+        "output_fraction",
+        "late_input",
+        "late_output"
+      ],
+      "credit": 0.0
+    },
+    {
+      "stage": "examples",
+      "case": 0,
+      "controller": "feedback",
+      "first_turn": {
+        "steps": 57600,
+        "sha256": "f4893e88226138b4420b22b84dd2af0056297166d44815b00638e775acd48997"
+      },
+      "design": {
+        "mount": {
+          "drive": 1.375,
+          "output": 1.375,
+          "lateral": 0
+        },
+        "phase": 0,
+        "input_tube": 0.0,
+        "output_tube": 0.0
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": 810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 8,
+        "start": 0
+      },
+      "motor": {
+        "bias": 1.25,
+        "gain": 5,
+        "limit": 3,
+        "inertia": 1,
+        "interval_ps": 0.5
+      },
+      "status": "completed",
+      "steps": 57600,
+      "dt_ps": 0.005,
+      "stride": 100,
+      "elapsed_ps": 288.0,
+      "ratio": 0.9891782828600096,
+      "input_fraction": 1.0226286855717077,
+      "output_fraction": 1.0115620871972106,
+      "late_input": 1.0295259449104193,
+      "late_output": 1.027000563645054,
+      "phase_teeth": 0.13795236696262123,
+      "r_over_sigma": 0.7123603600314982,
+      "bearing_ratio_bound": 0.7061329464711109,
+      "peak_nn": {
+        "mesh": 4.282998022050905,
+        "shaft_a": 14.997742640154755,
+        "shaft_b": 4.147654386444652,
+        "guide_a": 14.70327911229055,
+        "guide_b": 6.516715580616867
+      },
+      "peak_input_pn_nm": 2430.0,
+      "peak_input_speed": 1.7665935092819687,
+      "peak_output_speed": 1.6674212704368443,
+      "fraction_at_limit": 0.012152777777777778,
+      "fraction_zero": 0.09722222222222222,
+      "load_ev": 33.75978784027032,
+      "motor_positive_ev": 33.885116314938045,
+      "net_ev": 33.885116314938045,
+      "change_ev": 0.1253344189018737,
+      "residual_ev": -5.944234148458349e-06,
+      "initial_ke_ev": 0.6148768083803817,
+      "final_ke_ev": 0.5011640614193842,
+      "initial_pe_ev": -12.638464727156041,
+      "final_pe_ev": -12.39941756129317,
+      "relative_error": 1.754231590415958e-07,
+      "delivery": 0.9963013709764816,
+      "violations": [],
+      "credit": 0.9963013709764816
+    },
+    {
+      "stage": "examples",
+      "case": 0,
+      "controller": "feedback",
+      "first_turn": {
+        "steps": 57600,
+        "sha256": "4063de21f31cb114db7a705af43e8073a4b7904a5ad44cb1a5ee706e6ecb3776"
+      },
+      "design": {
+        "mount": {
+          "drive": 1.375,
+          "output": 1.375,
+          "lateral": 0
+        },
+        "phase": 0,
+        "input_tube": 0.0,
+        "output_tube": 0.0
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": -810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 8,
+        "start": 0
+      },
+      "motor": {
+        "bias": 1.25,
+        "gain": 5,
+        "limit": 3,
+        "inertia": 1,
+        "interval_ps": 0.5
+      },
+      "status": "completed",
+      "steps": 57600,
+      "dt_ps": 0.005,
+      "stride": 100,
+      "elapsed_ps": 288.0,
+      "ratio": 0.9918141010236059,
+      "input_fraction": 1.018100824058128,
+      "output_fraction": 1.0097667535646047,
+      "late_input": 1.0293790823539386,
+      "late_output": 1.027174375896793,
+      "phase_teeth": 0.08238108962689795,
+      "r_over_sigma": 0.7313003263709932,
+      "bearing_ratio_bound": 0.7061329464711109,
+      "peak_nn": {
+        "mesh": 4.482061845667798,
+        "shaft_a": 14.997763114386752,
+        "shaft_b": 4.147656637463972,
+        "guide_a": 15.274063859788233,
+        "guide_b": 5.558191658377712
+      },
+      "peak_input_pn_nm": 2430.0,
+      "peak_input_speed": 1.6282136686427633,
+      "peak_output_speed": 1.6509027733317376,
+      "fraction_at_limit": 0.029513888888888888,
+      "fraction_zero": 0.11458333333333333,
+      "load_ev": 33.71458680706338,
+      "motor_positive_ev": 33.654900933793684,
+      "net_ev": 33.654900933793684,
+      "change_ev": -0.059679458480700665,
+      "residual_ev": -6.414788992326059e-06,
+      "initial_ke_ev": 0.6148768083803817,
+      "final_ke_ev": 0.48157732276772214,
+      "initial_pe_ev": -12.638464727156041,
+      "final_pe_ev": -12.564844700024082,
+      "relative_error": 1.9026746580154226e-07,
+      "delivery": 1.000000190267502,
+      "violations": [],
+      "credit": 1.000000190267502
+    },
+    {
+      "stage": "examples",
+      "case": 0,
+      "controller": "limited",
+      "first_turn": {
+        "steps": 57600,
+        "sha256": "11b0204602ecd0daedd54ce295d42e75e6f01d1589c8021ce544db239e4369e7"
+      },
+      "design": {
+        "mount": {
+          "drive": 1.375,
+          "output": 1.375,
+          "lateral": 0
+        },
+        "phase": 0,
+        "input_tube": 0.0,
+        "output_tube": 0.0
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": 810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 8,
+        "start": 0
+      },
+      "motor": {
+        "bias": 1.25,
+        "gain": 5,
+        "limit": 2,
+        "inertia": 1,
+        "interval_ps": 0.5
+      },
+      "status": "completed",
+      "steps": 57600,
+      "dt_ps": 0.005,
+      "stride": 100,
+      "elapsed_ps": 288.0,
+      "ratio": 0.9885650969963926,
+      "input_fraction": 0.9908330453517504,
+      "output_fraction": 0.9795029655853842,
+      "late_input": 1.018264044498222,
+      "late_output": 1.0075942394640378,
+      "phase_teeth": 0.13795436317140342,
+      "r_over_sigma": 0.7123603600314982,
+      "bearing_ratio_bound": 0.7061329464711109,
+      "peak_nn": {
+        "mesh": 4.282998022050905,
+        "shaft_a": 14.997737617972875,
+        "shaft_b": 4.147655785492821,
+        "guide_a": 14.703372056703149,
+        "guide_b": 6.516715580616867
+      },
+      "peak_input_pn_nm": 1620.0,
+      "peak_input_speed": 1.7665637919203965,
+      "peak_output_speed": 1.6669308955168305,
+      "fraction_at_limit": 0.2361111111111111,
+      "fraction_zero": 0.08854166666666667,
+      "load_ev": 32.1145111488079,
+      "motor_positive_ev": 32.749309587210135,
+      "net_ev": 32.749309587210135,
+      "change_ev": 0.6348040023243733,
+      "residual_ev": -5.563922137907795e-06,
+      "initial_ke_ev": 0.6148768083803817,
+      "final_ke_ev": 0.9941802785588671,
+      "initial_pe_ev": -12.638464727156041,
+      "final_pe_ev": -12.382964195010153,
+      "relative_error": 1.6989433389706392e-07,
+      "delivery": 0.9806164329445849,
+      "violations": [],
+      "credit": 0.9806164329445849
+    },
+    {
+      "stage": "examples",
+      "case": 0,
+      "controller": "limited",
+      "first_turn": {
+        "steps": 57600,
+        "sha256": "d9c7a7c3ec6576ada38a56c0bcaf9a93a6dd687f450f035694e275afa9cc7ec9"
+      },
+      "design": {
+        "mount": {
+          "drive": 1.375,
+          "output": 1.375,
+          "lateral": 0
+        },
+        "phase": 0,
+        "input_tube": 0.0,
+        "output_tube": 0.0
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": -810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 8,
+        "start": 0
+      },
+      "motor": {
+        "bias": 1.25,
+        "gain": 5,
+        "limit": 2,
+        "inertia": 1,
+        "interval_ps": 0.5
+      },
+      "status": "completed",
+      "steps": 57600,
+      "dt_ps": 0.005,
+      "stride": 100,
+      "elapsed_ps": 288.0,
+      "ratio": 0.9919421592502733,
+      "input_fraction": 0.9368962925725978,
+      "output_fraction": 0.9293469314480384,
+      "late_input": 1.0092942907757227,
+      "late_output": 1.0059479645431813,
+      "phase_teeth": 0.08237527455008911,
+      "r_over_sigma": 0.7313058168257665,
+      "bearing_ratio_bound": 0.7061329464711109,
+      "peak_nn": {
+        "mesh": 4.482061845667798,
+        "shaft_a": 14.997757740896521,
+        "shaft_b": 4.147651698622974,
+        "guide_a": 15.347130747046617,
+        "guide_b": 5.557392975629502
+      },
+      "peak_input_pn_nm": 1620.0,
+      "peak_input_speed": 1.6278711524838188,
+      "peak_output_speed": 1.6539950890232002,
+      "fraction_at_limit": 0.3559027777777778,
+      "fraction_zero": 0.09375,
+      "load_ev": 29.803946955599027,
+      "motor_positive_ev": 32.04115874386721,
+      "net_ev": 32.033805442868,
+      "change_ev": 2.2298642894373337,
+      "residual_ev": -5.8021683599918106e-06,
+      "initial_ke_ev": 0.6148768083803817,
+      "final_ke_ev": 0.7869458017158784,
+      "initial_pe_ev": -12.638464727156041,
+      "final_pe_ev": -10.580669431054204,
+      "relative_error": 1.8108484797237136e-07,
+      "delivery": 0.930176938788258,
+      "violations": [
+        "input_fraction",
+        "output_fraction"
+      ],
+      "credit": 0.0
+    },
+    {
+      "stage": "examples",
+      "case": 0,
+      "controller": "pilot_inertia",
+      "first_turn": {
+        "steps": 57600,
+        "sha256": "c20ec31595cf878a7badc7f5ef6f7cd6f2da150969e798d6e3e738a466b58d2c"
+      },
+      "design": {
+        "mount": {
+          "drive": 1.375,
+          "output": 1.375,
+          "lateral": 0
+        },
+        "phase": 0,
+        "input_tube": 0.0,
+        "output_tube": 0.0
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": 810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 8,
+        "start": 0
+      },
+      "motor": {
+        "bias": 1,
+        "gain": 5,
+        "limit": 2,
+        "inertia": 8,
+        "interval_ps": 0.5
+      },
+      "status": "completed",
+      "steps": 57600,
+      "dt_ps": 0.005,
+      "stride": 100,
+      "elapsed_ps": 288.0,
+      "ratio": 0.987214912819504,
+      "input_fraction": 0.9803939794037839,
+      "output_fraction": 0.9678595569058731,
+      "late_input": 0.9916977331070307,
+      "late_output": 0.9770433851993736,
+      "phase_teeth": 0.13726301103075286,
+      "r_over_sigma": 0.7001228490061623,
+      "bearing_ratio_bound": 0.7061329464711109,
+      "peak_nn": {
+        "mesh": 5.9309156585746905,
+        "shaft_a": 14.997752367803812,
+        "shaft_b": 4.147656190223203,
+        "guide_a": 14.878422777219901,
+        "guide_b": 8.185052318732932
+      },
+      "peak_input_pn_nm": 1620.0,
+      "peak_input_speed": 1.214215212036472,
+      "peak_output_speed": 1.7890815321100277,
+      "fraction_at_limit": 0.003472222222222222,
+      "fraction_zero": 0.012152777777777778,
+      "load_ev": 31.128037423189927,
+      "motor_positive_ev": 32.545523914458855,
+      "net_ev": 32.545523914458855,
+      "change_ev": 1.4174902268025527,
+      "residual_ev": -3.735533624649179e-06,
+      "initial_ke_ev": 2.7667367494662116,
+      "final_ke_ev": 3.515098850739477,
+      "initial_pe_ev": -12.638464727156041,
+      "final_pe_ev": -11.969336601626754,
+      "relative_error": 1.1477872147541646e-07,
+      "delivery": 0.956446038632084,
+      "violations": [],
+      "credit": 0.956446038632084
+    },
+    {
+      "stage": "examples",
+      "case": 0,
+      "controller": "pilot_inertia",
+      "first_turn": {
+        "steps": 57600,
+        "sha256": "6631dad60076d5f2cfc39eebe48f57223f5b81355eebbc844e0794eccdb92492"
+      },
+      "design": {
+        "mount": {
+          "drive": 1.375,
+          "output": 1.375,
+          "lateral": 0
+        },
+        "phase": 0,
+        "input_tube": 0.0,
+        "output_tube": 0.0
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": -810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 8,
+        "start": 0
+      },
+      "motor": {
+        "bias": 1,
+        "gain": 5,
+        "limit": 2,
+        "inertia": 8,
+        "interval_ps": 0.5
+      },
+      "status": "completed",
+      "steps": 57600,
+      "dt_ps": 0.005,
+      "stride": 100,
+      "elapsed_ps": 288.0,
+      "ratio": 0.9915646777632583,
+      "input_fraction": 0.9753517338842831,
+      "output_fraction": 0.9671243277148044,
+      "late_input": 0.9911335127776352,
+      "late_output": 0.9918005178537962,
+      "phase_teeth": 0.08339360660572788,
+      "r_over_sigma": 0.7315409711316647,
+      "bearing_ratio_bound": 0.7061329464711109,
+      "peak_nn": {
+        "mesh": 5.652548566444078,
+        "shaft_a": 14.997750447829915,
+        "shaft_b": 4.147651529270937,
+        "guide_a": 15.25205420214939,
+        "guide_b": 5.492358451008612
+      },
+      "peak_input_pn_nm": 1620.0,
+      "peak_input_speed": 1.2283020561249598,
+      "peak_output_speed": 1.951156367144234,
+      "fraction_at_limit": 0.03125,
+      "fraction_zero": 0.008680555555555556,
+      "load_ev": 31.160161234510923,
+      "motor_positive_ev": 32.65950146062252,
+      "net_ev": 32.65950146062252,
+      "change_ev": 1.4993446674876685,
+      "residual_ev": -4.441376069586056e-06,
+      "initial_ke_ev": 2.7667367494662116,
+      "final_ke_ev": 3.5413605147537366,
+      "initial_pe_ev": -12.638464727156041,
+      "final_pe_ev": -11.913743824955898,
+      "relative_error": 1.3599032045669807e-07,
+      "delivery": 0.9540917601599231,
+      "violations": [],
+      "credit": 0.9540917601599231
+    }
+  ],
+  "sha256": "f916d3a78f0ea0a26ed7c9039d4b07a90644be7e3c9d01972337097c6e740fee"
+}

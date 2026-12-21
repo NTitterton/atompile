@@ -149,7 +149,10 @@ Try a [pair of bevel gears inside crossed nanotube bearings](docs/bevel.md#run-a
 
 ```sh
 uv run --isolated --frozen --no-dev nanollm bevel artifacts/corner
+uv run --isolated --frozen --no-dev nanollm bevel artifacts/controlled --motor feedback --dt-fs 5
 ```
+
+The second run lets both gears move freely and caps torque at three times the nominal load. On this one mounting, the output reached 101.16% of its target travel forward and 100.98% in reverse. [Compare five controllers](examples/bevel/motor.html) or [adjust the torque and cadence](docs/bevel-motor.md#try-the-motor-on-a-cpu).
 
 ## Design for a new load on a CPU
 

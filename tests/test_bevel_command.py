@@ -150,3 +150,58 @@ def test_replay_instant_contact(tmp_path):
     launch = record["launches"][0]
     assert launch["steps"] == 0 and launch["status"] == "collision"
     assert (dest / "drive.html").stat().st_size > 1000
+
+
+def test_torque_presets_and_sampled_trial(tmp_path):
+    import base64
+    import re
+
+    from nanollm.bevel import motor
+
+    assert command.choose_motor(args()) is None
+    m = command.choose_motor(args("--motor", "feedback"))
+    assert m == motor.Motor(1.25, 5, 3)
+    assert command.choose_motor(args("--motor", "inertia")).inertia == 8
+    assert command.choose_motor(
+        args("--motor", "limited", "--cap", "1.5", "--gain", "2.7")
+    ) == motor.Motor(1.25, 2.7, 1.5)
+    with pytest.raises(ValueError):
+        command.choose_motor(args("--cap", "1.5"))
+    with pytest.raises(ValueError):
+        command.choose_motor(args("--motor", "feedback", "--cap", "nan"))
+    with pytest.raises(ValueError):
+        command.controller("unavailable")
+
+    folder = tmp_path / "motor"
+    design = dynamics.Design(geometry.Mount(1.375, 1.375, 0.0))
+    q = dynamics.Run(12, -810, True, 0.01, 1, 0.01)
+    record = command.measure(folder, design, q, drive=m, both=False, refine=True)
+    assert record["motor"]["gain"] == 5 and record["travel_tolerance"] == 0.05
+    assert len(record["launches"]) == 2
+    page = (folder / "drive.html").read_text()
+    (content,) = re.findall(r'<script type="application/json" id="data">(.*?)</script>', page)
+    items = json.loads(content)["trials"]
+    for r, s in zip(record["launches"], items, strict=True):
+        assert s["motor"] == record["motor"] == r["motor"]
+        assert s["output_fraction"] == r["output_fraction"] and s["stepwise"]
+        assert s["interval"] == 0.5
+        points = np.frombuffer(base64.b64decode(s["values"]), "<f4").reshape(-1, 8)
+        with np.load(folder / r["trace"], allow_pickle=False) as data:
+            assert set(data.files) == {
+                *command.COLUMNS,
+                *command.MOTOR_COLUMNS,
+                "shaft_a_nn",
+                "shaft_b_nn",
+                "guide_a_nn",
+                "guide_b_nn",
+                "mesh_nn",
+            }
+            assert abs(data["motor_torque_ev"]).max() * dynamics.TORQUE == pytest.approx(s["peak"])
+            t = data["time_ps"]
+            angles = data["input_rad"]
+            torque = data["motor_torque_ev"]
+            assert torque[-1] == 0
+            assert np.diff(angles) @ torque[:-1] == pytest.approx(r["net_ev"])
+            actual = np.where(np.diff(torque[:-1]) != 0)[0] + 1
+            assert set(t[actual].astype("f4")) <= set(points[:, 0])
+            assert points[s["marks"][1], 4] == pytest.approx(-s["peak"])

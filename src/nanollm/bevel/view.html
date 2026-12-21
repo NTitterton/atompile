@@ -109,7 +109,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:85ch}
 <main>
 <header>
 <div class="kicker">AtomPile &nbsp; / &nbsp; Rigid motion study</div>
-<h1>Power around a corner</h1>
+<h1 id="title">Power around a corner</h1>
 <p id="intro">Two eight-tooth gears turn inside nearly perpendicular nanotubes. The motor sets the speed of the blue gear. The orange gear moves in response to the teeth, its bearing and the load.</p>
 </header>
 <nav aria-label="Recorded experiments">
@@ -137,9 +137,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:85ch}
 </section>
 <aside>
 <section aria-live="polite" aria-atomic="true">
-<div class="row"><span class="key">Work reaching the load</span><span id="verdict"></span></div>
+<div class="row"><span class="key" id="resultLabel">Work reaching the load</span><span id="verdict"></span></div>
 <div id="result"></div>
-<p id="outcome"></p>
+<p id="outcome"></p><p class="small key" style="margin-top:6px" id="control"></p>
 </section>
 <section id="history">
 <div class="row"><h2 id="chartTitle">During the turn</h2><button id="jump" type="button">Go to peak</button></div>
@@ -167,7 +167,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:85ch}
 </div>
 <footer>
 <p><strong>10,092 atoms · 14,810 bonds</strong><br>Light sites are hydrogen. Colored sites are carbon. The close-ups show slices of the assembly. The launch uses the complete assembly. All dimensions are in the original CAD units converted to Å.</p>
-<p><strong>What the numbers mean</strong><br>The work fraction counts positive motor work and depletion of stored energy. A failed launch earns zero. These rigid-body simulations assume an ideal drive and guides. They do not demonstrate that a physical device would work.</p>
+<p id="assumptions"><strong>What the numbers mean</strong><br>The work fraction counts positive motor work and depletion of stored energy. A failed launch earns zero. These rigid-body simulations assume an ideal drive and guides. They do not demonstrate that a physical device would work.</p>
 </footer>
 <details><summary>Source and measurement details</summary>
 <p id="details"></p>
@@ -418,7 +418,10 @@ function drawChart(){
   for(let i=0;i<trial.count;i++){
     const n=valueAt(i,v);
     if(name==="gap"&&n>=999){start=true;continue}
-    if(start)g.moveTo(X(i),Y(n));else g.lineTo(X(i),Y(n));
+    if(start)g.moveTo(X(i),Y(n));else{
+      if(name==="torque"&&trial.stepwise)g.lineTo(X(i),Y(valueAt(i-1,v)));
+      g.lineTo(X(i),Y(n));
+    }
     start=false;
   }
   g.stroke();g.lineWidth=1;
@@ -434,6 +437,7 @@ function drawChart(){
   set("jump",name==="gap"?"Go to minimum":"Go to peak");
   let summary=(name==="gap"?"Minimum ":"Peak ")+format(v,valueAt(peak,v))+" at "+timeAt(peak)+".";
   if(name==="torque")summary+=" The peak magnitude is "+fixed(trial.peak/Math.abs(trial.goal),1)+"× the nominal load.";
+  if(name==="torque"&&trial.motor)summary+=trial.stepwise?" Every change of command is shown.":" Sampled commands only.";
   if(name==="gap")summary+=" Each distance is divided by that pair’s contact diameter.";
   if(name==="guide")summary+=" The larger reaction of the two guides is shown.";
   if(name==="phase")summary+=" Positive means the output angle exceeds the drive angle.";
@@ -546,17 +550,25 @@ function choose(group,label){
   }
   $("condition").value=setting;
   const done=trial.status==="completed",passed=!trial.failures.length;
-  const checks={mesh:"mesh force",guide:"guide reaction",clearance:"clearance",ratio:"speed ratio",phase:"phase",energy:"energy",bearing:"bearing gap",shaft:"shaft force"};
+  const checks={input_fraction:"drive travel",output_fraction:"output travel",late_input:"late drive speed",late_output:"late output speed",mesh:"mesh force",guide:"guide reaction",clearance:"clearance",ratio:"speed ratio",phase:"phase",energy:"energy",bearing:"bearing gap",shaft:"shaft force"};
   const misses=trial.failures.filter(x=>x!==trial.status).map(x=>checks[x]||x).join(", ");
   const intro=trial.cold?"From rest":"At speed";
   set("verdict",passed?"Passed":done?"Failed":trial.status==="slipped"?"Slipped":"Collision");
   $("verdict").className=passed?"good":"bad";
-  set("result",done?fixed(100*trial.delivery,2)+"%":"—");
+  const powered=trial.motor;
+  set("resultLabel",powered?"Output travel vs target":"Work reaching the load");
+  set("result",done?fixed(100*(powered?trial.output_fraction:trial.delivery),2)+"%":"—");
   let outcome=done?intro+". "+fixed(trial.load,2)+" eV out of "+fixed(trial.supply,2)+" eV supplied.":
                    "Stopped at "+timeAt(trial.count-1)+" before completing "+trial.input_teeth+" teeth.";
+  if(powered){
+    const duration=Number(trial.interval.toPrecision(5));
+    set("control",powered.gain===0? "Steady torque of "+fixed(trial.goal*Math.min(powered.bias,powered.limit),1)+" pN nm.":
+      "Bias "+powered.bias+" · Gain "+powered.gain+" · Limit "+powered.limit+"× load · Update "+duration+" ps · Inertia "+powered.inertia+"×");
+    if(done)outcome=intro+". "+fixed(100*trial.input_fraction,2)+"% of target input travel. "+fixed(trial.load,2)+" eV delivered from "+fixed(trial.supply,2)+" eV.";
+  }
   if(!trial.steps)outcome="The initial pose overlaps. Forces at this separation have no physical interpretation.";
   if(!passed)outcome+=" Zero credit."+(misses?" Failed checks include "+misses+".":"");
-  else outcome+=" All "+trial.input_teeth+" teeth completed within the limits.";
+  else outcome+=powered?" Both gears met the travel, speed and mechanical limits.":" All "+trial.input_teeth+" teeth completed within the limits.";
   set("outcome",outcome);
   const m=trial.design.mount;
   set("details","Outward shifts of "+m.drive+" Å on the drive and "+m.output+" Å on the output, lateral shift of "+m.lateral+
@@ -572,6 +584,14 @@ buttons("mount",mounts);buttons("direction",directions);
 $("mounts").hidden=mounts.length<2;
 for(const setting of uniq(trials.map(x=>x.setting)))$("condition").add(new Option(setting,setting));
 $("condition").onchange=e=>choose("condition",e.target.value);
+if(trial.motor){
+  document.title="A motor with a torque limit · AtomPile";
+  set("title","A motor with a torque limit");
+  set("mountLabel","Drive control");
+  set("intro","Both gears move freely. The motor applies torque to the blue gear and the orange gear works against a viscous load. A pass requires both shafts to reach the requested travel and sustain their speed within 5%.");
+  set("assumptions","Guides and bearings have no dissipative losses in this model. Supplied energy includes positive motor work and any net drop in stored energy. A high work fraction can coexist with a stalled gear. These are rigid-body simulations.");
+  $("chartKind").value="torque";
+}
 view("whole");prepareCanvas();choose("mount",trial.label);
 function resize(){prepareCanvas();drawScene();drawChart()}
 window.addEventListener("resize",resize);

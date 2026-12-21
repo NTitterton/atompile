@@ -15,9 +15,12 @@ from atompile import resources
 from atompile.fetch import atomic_json, digest
 from nanollm import reference
 
-from . import contact, dynamics, geometry, service, shafts, study, view
+from . import contact, dynamics, geometry, motor, service, shafts, study, view
 
 PLAN = resources.SOURCES.parent / "configs" / "bevel.json"
+MOTOR_PLAN = PLAN.with_name("bevel-motor.json")
+MOTOR_PIN = "5bf7773f8b514b37680e7c4cc307ae1a3599169d901ce069de100cd47d993075"
+MOTOR_COLUMNS = ("input_rad_ps", "motor_torque_ev")
 COLUMNS = (
     "time_ps",
     "input_rad",
@@ -69,11 +72,25 @@ def initial(path, d, start):
     shutil.copyfile(resources.MOORE_NOTICE, path / resources.MOORE_NOTICE.name)
 
 
-def measure(destination, design, trial, *, both=True, refine=False, progress=False):
+def controller(name):
+    if name == "prescribed":
+        return None
+    if digest(MOTOR_PLAN) != MOTOR_PIN:
+        raise ValueError("Changed motor presets")
+    cfg = json.loads(MOTOR_PLAN.read_bytes())
+    presets = {**cfg["examples"]["settings"], **cfg["controllers"]}
+    if cfg["base"] != study.PIN or name not in presets:
+        raise ValueError("Unknown motor setting")
+    return motor.Motor(*presets[name])
+
+
+def measure(destination, design, trial, *, both=True, refine=False, progress=False, drive=None):
     target = Path(destination)
     if target.is_symlink() or target.exists():
         raise FileExistsError("Choose a new output folder")
     plan = settings()
+    if drive is not None and not isinstance(drive, motor.Motor):
+        raise ValueError("Expected finite motor settings")
     body = geometry.assembly()
     body.meshing(design.mount)
     support = shafts.load()
@@ -96,13 +113,21 @@ def measure(destination, design, trial, *, both=True, refine=False, progress=Fal
                     file=sys.stderr,
                     flush=True,
                 )
-            sim = dynamics.solve(design, condition, support)
-            row = service.grade(dynamics.summarize(sim), plan["gates"])
+            if drive is None:
+                sim = dynamics.solve(design, condition, support)
+                row = service.grade(dynamics.summarize(sim), plan["gates"])
+                columns = COLUMNS
+                forces = dynamics.loads(sim)
+            else:
+                sim = motor.solve(design, condition, support, drive)
+                row = motor.grade(motor.summarize(sim), plan["gates"])
+                columns = (*COLUMNS, *MOTOR_COLUMNS)
+                forces = motor.loads(sim)
             filename = f"launch-{i + 1}.npz"
             np.savez_compressed(
                 root / filename,
-                **dict(zip(COLUMNS, sim.trace.T, strict=True)),
-                **{f"{name}_nn": f * dynamics.NN for name, f in dynamics.loads(sim).items()},
+                **dict(zip(columns, sim.trace.T, strict=True)),
+                **{f"{name}_nn": f * dynamics.NN for name, f in forces.items()},
             )
             runs.append(dict(row, trace=filename))
         pairs = []
@@ -130,6 +155,11 @@ def measure(destination, design, trial, *, both=True, refine=False, progress=Fal
             paired=pairs,
             files={f.name: digest(f) for f in sorted(root.iterdir())},
         )
+        if drive is not None:
+            record["motor_source"] = digest(motor.SOURCE)
+            record["motor_protocol"] = MOTOR_PIN
+            record["travel_tolerance"] = 0.05
+            record["motor"] = asdict(drive)
         view.render(view.session(root, "Installation", record), root / "drive.html")
         record["files"]["drive.html"] = digest(root / "drive.html")
         atomic_json(root / "result.json", record)
@@ -154,6 +184,32 @@ def configure(p):
     p.add_argument("--pitch-ps", type=float, default=36.0, help="Nominal time per tooth in ps")
     p.add_argument(
         "--load", type=float, default=810.0, help="Signed torque at target speed in pN nm"
+    )
+    p.add_argument(
+        "--motor",
+        choices=(
+            "prescribed",
+            "nominal",
+            "fixed",
+            "feedback",
+            "limited",
+            "slow",
+            "inertia",
+            "pilot_inertia",
+        ),
+        default="prescribed",
+        help="Prescribed speed or a bounded torque controller",
+    )
+    p.add_argument(
+        "--bias", type=float, help="Torque at target speed as a fraction of the nominal load"
+    )
+    p.add_argument("--gain", type=float, help="Motor gain on fractional speed error")
+    p.add_argument("--cap", type=float, help="Maximum torque as a multiple of the nominal load")
+    p.add_argument(
+        "--inertia", type=float, help="Total input inertia relative to the bare shaft and gear"
+    )
+    p.add_argument(
+        "--interval-ps", type=float, help="Sample the motor speed approximately this often, in ps"
     )
     p.add_argument("--single", action="store_true", help="Only try the requested direction")
     p.add_argument("--cold", action="store_true", help="Start both rotors from rest")
@@ -187,10 +243,34 @@ def parse(args):
     return replace(d, phase=args.phase), trial
 
 
+def choose_motor(args):
+    drive = controller(args.motor)
+    opts = dict(
+        bias=args.bias,
+        gain=args.gain,
+        limit=args.cap,
+        inertia=args.inertia,
+        interval_ps=args.interval_ps,
+    )
+    opts = {k: v for k, v in opts.items() if v is not None}
+    if not opts:
+        return drive
+    if drive is None:
+        raise ValueError("Set --motor feedback or another torque preset to override motor settings")
+    return replace(drive, **opts)
+
+
 def run(args):
     design, trial = parse(args)
+    drive = choose_motor(args)
     record = measure(
-        args.dest, design, trial, both=not args.single, refine=args.refine, progress=not args.json
+        args.dest,
+        design,
+        trial,
+        both=not args.single,
+        refine=args.refine,
+        progress=not args.json,
+        drive=drive,
     )
     if args.json:
         print(json.dumps(record, indent=2, allow_nan=False))
@@ -201,6 +281,12 @@ def run(args):
         print(
             f"{r['trial']['load']:12.1f}    {r['dt_ps'] * 1000:9.4f}  {r['delivery']:12.2%}  {r['peak_nn']['mesh']:14.3f}  {r['r_over_sigma']:7.3f}   {check}"
         )
+    if drive is not None:
+        print("Load (pN nm)    Step (fs)    Input travel    Output travel     Peak torque (pN nm)")
+        for r in record["launches"]:
+            print(
+                f"{r['trial']['load']:12.1f}    {r['dt_ps'] * 1000:9.4f}    {r['input_fraction']:12.2%}     {r['output_fraction']:12.2%}    {r['peak_input_pn_nm']:20.2f}"
+            )
     for pair in record["paired"]:
         print(f"Paired service at {pair['dt_ps'] * 1000:g} fs   {pair['paired_service']:.2%}")
     print("Measurements and assembly saved to", args.dest)

@@ -43,6 +43,7 @@ packages = ["src/atompile", "src/nanollm"]
 "examples/briefs/cycle-placement.json" = "atompile/_assets/examples/briefs/cycle-placement.json"
 "examples/briefs/placement.json" = "atompile/_assets/examples/briefs/placement.json"
 "configs/bevel.json" = "atompile/_assets/configs/bevel.json"
+"configs/bevel-motor.json" = "atompile/_assets/configs/bevel-motor.json"
 "configs/robust.json" = "atompile/_assets/configs/robust.json"
 "sources/catalog.json" = "atompile/_assets/sources/catalog.json"
 "sources/objects.csv" = "atompile/_assets/sources/objects.csv"

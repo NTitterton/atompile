@@ -2,13 +2,13 @@
 
 The [bevel pilot](bevel.md#did-the-pilot-survive-a-smaller-time-step) held the input gear to an exact speed. Maintaining that speed for one of the successful launches required peak torque nearly **20 times the load**. Could a weaker motor let the gear slow down briefly, get through the same contact and still hit a useful rate?
 
-Keep the 10,092-atom reference installation with both bearings shifted outward 1.375 Å. Let **both angles** respond to the forces. Use a rotationally symmetric inertia on the drive only where specified. A multiplier of one means the stock assembly. Larger values stand in for an ideal balanced flywheel. The support model still guides both shafts perfectly.
+Keep the 10,092-atom reference installation with both bearings shifted outward 1.375 Å. Let **both angles** respond to the forces. Add an ideal balanced flywheel to the drive only where specified. A multiplier of one means the stock assembly. Larger values multiply the drive’s moment of inertia. The support model still guides both shafts perfectly.
 
 ## Bound the motor
 
-The [motor](../src/nanollm/bevel/motor.c) measures its own angular speed and holds constant torque between readings. Divide speed by the signed nominal rate. Subtract this fraction from the target and multiply by the gain. Add the bias, clamp the result between zero and the limit, then multiply by the signed nominal load. The target is one in a warm launch. In a cold launch it rises linearly from zero to one over the first pitch. The bias is always present. The load opposes the output velocity with viscous torque. The controller cannot brake or recover energy.
+The [motor](../src/nanollm/bevel/motor.c) measures its own angular speed and holds constant torque between readings. Divide speed by the signed nominal rate. Subtract this fraction from the target and multiply by the gain. Add the bias, clamp the result between zero and the limit, then multiply by the signed nominal load. The target is one in a warm launch. In a cold launch it rises linearly from zero to one over the first pitch. The bias is always present. The load opposes the output velocity with viscous torque. The controller can reduce its command to zero. It cannot command torque in the other direction. There is no energy recovery during backward motion.
 
-Use the same [mesh and bearings](bevel.md#which-interactions-matter) as in the prescribed-speed measurement. Split each step into two angular kicks with a drift between them. Apply the viscous decay exactly at the midpoint of the output drift and charge the kinetic energy removed to the load. Use the same motor command for both kicks within a step. For each guide reaction take the more demanding of the two accelerations at a change of command. Extra balanced inertia adds no eccentric force.
+Use the same [mesh and bearings](bevel.md#which-interactions-matter) as in the prescribed-speed measurement. Split each step into two angular kicks with a drift between them. Apply the viscous decay exactly at the midpoint of the output drift and charge the kinetic energy removed to the load. Use the same motor command for both kicks within a step. At each change of command, take the larger input guide reaction from just before and just after the change. Extra balanced inertia adds no eccentric force.
 
 The [independent integration](../scripts/bevel_motor_check.py) uses direct rotor and tube contacts in place of the bearing interpolants. Across four 100-step prefixes with both signs, cold and warm starts and a 0.05 ps update interval, the [largest angle discrepancy](../reports/bevel-motor-check.json) was below 7.2 × 10⁻¹¹ radian. Both macOS and Linux passed. This short check does not establish long-run convergence.
 
@@ -38,6 +38,46 @@ For a pass require [all original mechanical checks](bevel.md) and add four speed
 - Repeat the first eight installations at 2.5 fs. Test cold starts and three consecutive warm turns separately at 5 fs for fixed, feedback and extra inertia. Check that the one-turn trajectory is the exact prefix of its three-turn continuation, including every applied command through that interval.
 
 This is a test of a simple control law on one pair of rigid gears. Actual bearings, flexure, temperature, actuator bandwidth and achievable torque remain open questions.
+
+## Try the motor on a CPU
+
+The following command runs one warm turn in each direction. Open `drive.html` in the output folder and switch to **Motor torque**. At the beginning the drive supplies 1.25 times the nominal load. It increases torque when the input slows and reduces it, sometimes to zero, when the input runs fast. The gear itself can still reverse under the contact forces.
+
+```sh
+nanollm bevel artifacts/feedback --motor feedback --dt-fs 5
+nanollm bevel artifacts/constant --motor fixed --dt-fs 5
+nanollm bevel artifacts/custom --motor feedback --cap 2.5 --gain 4 --interval-ps 1 --cold --refine
+```
+
+Choose `fixed`, `feedback`, `limited`, `slow` or `inertia` from the experiment, or `nominal` and `pilot_inertia` from the pilots. The [presets](../configs/bevel-motor.json) give the exact settings. Override any of `--bias`, `--gain`, `--cap`, `--inertia` and `--interval-ps` when a torque preset is active. The default is still prescribed speed. The update interval rounds to the nearest whole step with at least one step. Read the actual stride and step from `result.json`.
+
+Each `launch-N.npz` has the same fields as the [speed experiment](bevel.md#run-a-launch-on-a-cpu) and two additional arrays. `input_rad_ps` gives the measured angular rate. At row `i`, `motor_torque_ev` gives the command from that sample to the next, measured in eV per radian. The endpoint stores zero. The replay shows the last applied command at the endpoint. It preserves every change for these examples and flags downsampling when more than 900 changes occur.
+
+```python
+import numpy as np
+
+with np.load("artifacts/feedback/launch-1.npz", allow_pickle=False) as run:
+    drive = run["motor_torque_ev"][:-1] * np.diff(run["input_rad"])
+    net = drive.sum()
+    positive = np.maximum(drive, 0).sum()
+    print(net, positive, run["load_work_ev"][-1])
+```
+
+## What happened at the pilot mounting?
+
+[Compare the ten launches](../examples/bevel/motor.html) offline. Each starts at speed and runs for 288 ps with a nominal load of 810 pN nm. The table shows **output travel as a fraction of a turn** and the highest magnitude of the applied torque across the pair. The [numbers](../reports/bounded-bevel-examples.json) use 5 fs steps, 57,600 per launch.
+
+| Controller | Forward | Reverse | Peak torque, pN nm | Passes |
+| --- | ---: | ---: | ---: | ---: |
+| Steady nominal torque | 3.46% | 0.51% | 810 | 0/2 |
+| Steady 1.25× bias | 89.53% | 0.77% | 1,012.5 | 0/2 |
+| Feedback at stock inertia | 101.16% | 100.98% | 2,430 | 2/2 |
+| Feedback with a 2× cap | 97.95% | 92.93% | 1,620 | 1/2 |
+| Pilot with 8× inertia | 96.79% | 96.71% | 1,620 | 2/2 |
+
+The 2× cap illustrates the importance of counting the whole run. The reverse launch ended at a mean speed of **100.59%** of target over the second half, but it fell behind early and never made up the distance. The 8× pilot uses a bias of one, a gain of five and a cap at twice the load. It differs from the extra-inertia control in the 32-installation test.
+
+Run `python scripts/bevel_motor_view.py --measure --out motion.html` from the checkout to rebuild the comparison. The script checks the new trajectories against the nominal record.
 
 ## Reproduce the measurements
 

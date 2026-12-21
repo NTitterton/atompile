@@ -1798,3 +1798,7 @@ Replayed a nominal 10 fs development launch on the Spark. Both hosts reached the
 ## 2026-12-21 · Register the finite-torque corner test
 
 Explored a [bounded motor](bevel-motor.md) on the nominal right-angle installation. Steady torque at the specified load stalled. Adjusting the control or adding ideal inertia improved travel. Locked the five control settings and a fresh [32-installation comparison](../configs/bevel-motor.json) after the pilot launches. Both CPU builds passed the independent contact check on four short prefixes. The main outcome is the fraction passing in both directions at the target travel and rate.
+
+## 2026-12-21 · Recover a turn with finite torque
+
+Ran all [ten nominal examples](bevel-motor.md#what-happened-at-the-pilot-mounting) on both hosts at 5 fs. On the reference mounting, steady nominal torque moved the output just 3.46% of a turn forward and 0.51% backward. A speed controller capped at three times the load recovered 101.16% and 100.98% of a turn and passed the mechanical checks without extra inertia. The largest cross-host difference in fractional travel was below 6 × 10⁻¹⁵. One fresh CPU wheel also recovered the feedback pair. The [replay](../examples/bevel/motor.html) keeps all changes in applied torque. These are exploratory examples used to select the control settings.
