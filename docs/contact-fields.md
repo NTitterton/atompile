@@ -70,7 +70,9 @@ python scripts/download_tables.py --table gear_fields train --table gear_fields 
 python scripts/field_summary.py --snapshot artifacts/tables/atompile --verify
 ```
 
-Both machines obtained the [same 585,000 values](../reports/contact-fields.json) from **8,307,000 fixed poses**. With the native contact kernel built, a separate [CAD check](../scripts/field_cad.py) reads the original rotor files and recomputes the interactions. The default check takes the center and two opposite corners for every mesh and register. Both computers reproduced the 5,400 values for these 90 placements exactly. The table is a compact description of the prescribed rigid contact model. It cannot certify the forces against electronic structure calculations.
+Both machines obtained the [same 585,000 values](../reports/contact-fields.json) from **8,307,000 fixed poses**. With the native contact kernel built, a separate [CAD check](../scripts/field_cad.py) reads the original rotor files and recomputes the interactions. The default check takes the center and two opposite corners for every mesh and register. Both computers reproduced the 5,400 values for these 90 placements exactly.
+
+The [exhaustive run](../reports/contact-rebuilt.json) on the Mac rebuilt all 9,750 placements from the six rotor drawings. All 585,000 summaries matched the released table at its stored precision of one millionth. A [portable check](../tests/test_contact_fields.py) on both hosts reconstructed the ten mesh digests from the public data. The table is a compact description of the prescribed rigid contact model. It cannot certify the forces against electronic structure calculations.
 
 ```sh
 sh scripts/build-contacts.sh

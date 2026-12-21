@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib
+import json
 import math
 import statistics as st
 from dataclasses import replace
@@ -11,9 +12,11 @@ import numpy as np
 import pyarrow.parquet as pq
 import pytest
 
+from atompile.fetch import digest
 from nanollm.gears import contact_fields as fields
 from nanollm.gears import coordinate_inputs as coords
 from nanollm.gears import turn_exam
+from nanollm.gears.tournament import fingerprint
 from nanollm.mechanics import EV_PER_ANGSTROM_TO_NN, EV_TO_PN_NM
 
 
@@ -133,3 +136,39 @@ def test_grid_integrity_and_earlier_shards(release, tmp_path):
         s.consume(batch, "train")
     with pytest.raises(ValueError):
         s.consume(batch.slice(1), "test")
+
+
+def test_every_rebuilt_contact_matches_the_released_table(release):
+    source, grid = release
+    receipt = json.loads(Path("reports/contact-rebuilt.json").read_bytes())
+    assert receipt["table"] == digest(source.DEST)
+    assert receipt["parent"] == digest(source.REPORT)
+    assert receipt["script"] == digest(Path("scripts/field_cad.py"))
+    assert receipt["exhaustive"] and receipt["changed"] == receipt["max_delta"] == 0
+    pins = {k: receipt[k] for k in ("table", "parent", "kernel", "script", "source", "cad")}
+    context = fingerprint(pins)
+    assert context == receipt["context"]
+    assert set(receipt["meshes"]) == set(fields.PAIRS)
+    assert (receipt["rows"], receipt["poses"], receipt["scalars"]) == (9750, 8307000, 585000)
+    for field in ("rows", "poses", "scalars", "changed"):
+        assert sum(r[field] for r in receipt["meshes"].values()) == receipt[field]
+    for i, key in enumerate(fields.PAIRS):
+        expected = receipt["meshes"][key]
+        hashes = []
+        for x, y, j in np.ndindex(fields.SHAPE[1:]):
+            values = grid.data[i, x, y, j].tolist()
+            hashes.append(
+                fingerprint(
+                    dict(
+                        context=context,
+                        mesh=key,
+                        span_id=x,
+                        axial_id=y,
+                        register_id=j,
+                        millionths=values,
+                    )
+                )
+            )
+        assert len(hashes) == expected["rows"] == 975
+        assert len(hashes) * fields.WIDTH == expected["scalars"]
+        assert expected["sha256"] == fingerprint(hashes)

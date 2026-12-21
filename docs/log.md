@@ -1822,3 +1822,7 @@ The Spark integrated 1,518,937,924 steps on 27,510 settings. The Mac rebuilt all
 ## 2026-12-21 · Shortlist right-angle assemblies
 
 Both processors recovered the same seven builds from [31,104 scores](bevel.md#which-designs-survived-training). The tables also reproduced the original archive and all 2,304 repeated installed launches matched exactly across drawings and mounting errors. Builds 1789 and 1885 shared shaft extensions and tube positions, differing in lateral placement by 0.25 Å. They led on mean score and worst tester respectively. Both passed every training launch.
+
+## 2026-12-21 · Rebuild every contact summary from CAD
+
+Starting with the six rotor drawings, the [exhaustive check](contact-fields.md#rebuild-from-the-raw-fields-or-cad) evaluated 8,307,000 poses over ten gear pairs. All 585,000 stored values agreed at six decimal places, including the contacts later used for fast estimates. This verifies the reduction from the rigid geometry. The estimates still approximate the forces between sampled angles.
