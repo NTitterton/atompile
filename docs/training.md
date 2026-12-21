@@ -191,7 +191,7 @@ Selected 0.10 for the attention league. This preserves the original data, oppone
 
 ## Run one design on the Spark
 
-On a prepared Spark, start in the checkout with a free GPU, the pinned GPT-OSS checkpoint under `.local/checkpoints`, the [GPU environment](#execution), the reference parts and the [motor adapter](#private-adapter-snapshots). The 120B checkpoint uses much of the Spark’s unified memory. Run it separately from other large model servers. A [timed session](../reports/session.json) spent about six minutes loading the backbone. For a quick test, [replay the existing prediction on a CPU](library.md#watch-both-motors-on-the-same-clock).
+On a prepared Spark, start in the checkout with a free GPU, the pinned GPT-OSS checkpoint under `.local/checkpoints`, the [GPU environment](#execution), the reference parts and the [motor adapter](#v1-adapter-snapshots). The 120B checkpoint uses much of the Spark’s unified memory. Run it separately from other large model servers. A [timed session](../reports/session.json) spent about six minutes loading the backbone. For a quick test, [replay the existing prediction on a CPU](library.md#watch-both-motors-on-the-same-clock).
 
 ```sh
 . .models/bin/activate
@@ -269,7 +269,7 @@ python scripts/check_session.py artifacts/snapshots/v1 \
     --examples artifacts/mixed-session --report artifacts/session-check.json
 ```
 
-On the Spark the [seven-policy run](../reports/session.json) took 512.2 seconds, including 377.8 seconds to load the backbone and first adapter. All 15 comparisons matched the separately loaded **native** readers exactly on the recorded probabilities. Revisiting a policy gave zero change across all 201,088 logits. The final placement call also reproduced the opening logits after the intervening feedback, geometry and commissioning examples. This checks one prompt per policy. The [independent PEFT loads](#private-adapter-snapshots) can differ slightly because of output precision.
+On the Spark the [seven-policy run](../reports/session.json) took 512.2 seconds, including 377.8 seconds to load the backbone and first adapter. All 15 comparisons matched the separately loaded **native** readers exactly on the recorded probabilities. Revisiting a policy gave zero change across all 201,088 logits. The final placement call also reproduced the opening logits after the intervening feedback, geometry and commissioning examples. This checks one prompt per policy. The [independent PEFT loads](#v1-adapter-snapshots) can differ slightly because of output precision.
 
 The revision example opened with `302`, tried `421`, `441`, `432` and `321`, then retained `441`. The adjusted assembly reproduced the published example's XYZ and MOL. On that same request the two program adapters chose the same geometry as each other. The [motor trial](library.md#watch-both-motors-on-the-same-clock) failed the speed test. The [large-drive adjustment](commission.md#export-the-atoms-and-bonds) chose `021` for the first commissioning case. The [offline tests](../tests/test_session.py) verify the session order, check the hashes and decisions against all seven independent records and recover the installation change.
 
@@ -321,7 +321,9 @@ The [record](../reports/restarts.json) matched byte for byte on the Spark and Ma
 
 Epoch 0 means the supervised policy retained the best validation result. These six policies preserve optimizer state. [Commissioning](commission.md#reproduce-the-study) saves inference weights at each epoch and has its own checks for the fitting history, duels and sealed choices. It has no mid-epoch optimizer restart. The small restart regression also compares interrupted and uninterrupted runs. Both hosts produced bitwise equal final weights.
 
-## Private adapter snapshots
+## V1 adapter snapshots
+
+The [public repository](https://huggingface.co/nicktitterton/nanollm) has seven branches. See the [download guide](../RELEASE.md#recover-the-exact-v1-files) for immutable revisions and the license for the new weights.
 
 Once each held-out evaluation and adapter export is complete, compare the project's exact readout with a standard PEFT forward pass. Run `check_adapter.py` in the GPU environment with PEFT 0.22.0 importable. For a separate PEFT installation on the Spark, use `export PYTHONPATH="$PWD/.local/peft:$PYTHONPATH"` in the shell that runs these checks. It loads a single pinned MXFP4 model, scores the furnished example with PEFT, unloads the low-rank layers without merging and attaches the project reader to the same underlying weights. The readout checks the last hidden vector, action distribution and maximum logit change, including the change after rounding to the standard output dtype.
 
@@ -352,7 +354,7 @@ do
 done
 ```
 
-Each folder under `artifacts/snapshots/v1/` includes an example, model card, unmodified adapter files, the selected test report, training curves, upstream notices and hashes. The audit compares every exported tensor with the selected sparse checkpoint. Non-action rows of the output update must be exactly zero. Each card includes both supervised and self-play measurements even if the chosen checkpoint predates the league. The builder opens both the Hub card and PEFT configuration locally. Nothing is uploaded. The base license is scoped to the parent model. Decide the terms for new weights and review training-data permissions before publishing.
+Each folder under `artifacts/snapshots/v1/` includes an example, model card, unmodified adapter files, the selected test report, training curves, upstream notices and hashes. The audit compares every exported tensor with the selected sparse checkpoint. Non-action rows of the output update must be exactly zero. Each card includes both supervised and self-play measurements even if the chosen checkpoint predates the league. The builder opens both the Hub card and PEFT configuration locally. The builder runs offline. New v1 adapters are released under Apache 2.0. The base checkpoint and third-party sources retain their own terms.
 
 The [placement export](../reports/reader-placement.json) was checked on the complete model with PEFT 0.22.0. On the 270-token mounted-gear request the final hidden vectors matched exactly. Both readouts gave the same first five proposals in order. PEFT's BF16 output assigned the best move a conditional probability of 0.1674 versus 0.1753 for the project reader. Total variation over legal moves was 0.01298. This single prompt checks interoperability. Other requests can have closer ties.
 
@@ -391,7 +393,7 @@ nanollm design gear examples/briefs/gear.json artifacts/replay-gear --recorded e
 nanollm design bearing examples/briefs/bearing.json artifacts/replay-bearing --recorded examples/recordings/bearing.json
 ```
 
-Each replay reconstructs the observation, checks the prompt and all actions, then runs the requested physical evaluation. The same observation can support a change of search budget, with no additional model calls. Attempts to reuse the file for a changed load, gear or measurement fail. The embedded digest checks file integrity. It cannot authenticate the recorded inference by itself. The [adapter reader check](#private-adapter-snapshots) runs the underlying model independently.
+Each replay reconstructs the observation, checks the prompt and all actions, then runs the requested physical evaluation. The same observation can support a change of search budget, with no additional model calls. Attempts to reuse the file for a changed load, gear or measurement fail. The embedded digest checks file integrity. It cannot authenticate the recorded inference by itself. The [adapter reader check](#v1-adapter-snapshots) runs the underlying model independently.
 
 ### Check the release in a clean directory
 

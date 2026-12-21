@@ -98,7 +98,7 @@ Use higher fidelity where disagreements affect decisions. In the [mobile-atom ex
 | Can two pair proposals share one idler? | Nine-field policy trained in the coupled environment | Odd initial teeth with new loads and periods |
 | Do local axes help? | Force-specific checkpoint on new frame IDs | Held-out compositions and finite energy steps |
 
-The single-mesh search and small sequential editor have their own learned parameters. Attribute the designs to the method that actually proposed them. The late [complete-cycle check](docs/motion.md#complete-cycles-on-held-out-meshes) and the [reader comparison](docs/training.md#private-adapter-snapshots) assess deployment. They cannot change the chosen language model. Use a fresh held-out split to evaluate a change prompted by those results.
+The single-mesh search and small sequential editor have their own learned parameters. Attribute the designs to the method that actually proposed them. The late [complete-cycle check](docs/motion.md#complete-cycles-on-held-out-meshes) and the [reader comparison](docs/training.md#v1-adapter-snapshots) assess deployment. They cannot change the chosen language model. Use a fresh held-out split to evaluate a change prompted by those results.
 
 ## Operational boundaries
 

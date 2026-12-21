@@ -38,6 +38,46 @@ The two example downloads total about 76 MB. Choose any names printed by the fir
 
 The archived cards originally described a private candidate. Publication added the [licenses](#licensing-and-attribution), navigation and new card checksums without changing weights or data tables. The published terms apply to the original v1 contributions as well. For the byte-exact original files needed by a reproduction script, use the downloader above.
 
+## Stream a few rows first
+
+The public branch names work as Hugging Face revisions. This example reads three comparisons from the Preferences branch, without a local checkout or full download. It requires `datasets`.
+
+```python
+from contextlib import closing
+from itertools import islice
+
+from datasets import load_dataset
+
+data = load_dataset(
+    "nicktitterton/atompile",
+    name="assembly",
+    revision="preferences",
+    split="train",
+    streaming=True,
+    token=False,
+)
+with closing(iter(data)) as rows:
+    for row in islice(rows, 3):
+        print(row["id"])
+```
+
+| Revision | Example configuration | Split | What you can inspect |
+| --- | --- | --- | --- |
+| `preferences` | `assembly` | `train` | Two alternative programs with their measurements |
+| `sft` | `machines` | `train` | Design requests and worked completions |
+| `machines` | `machine_prompts` | `test` | Held-out design requests |
+| `carbon` | `carbon_forces` | `test` | Geometries with aligned force labels |
+
+Names and columns vary across tables. Use `print(row.keys())` after switching configurations. The [full table index](reports/tables.csv) lists the schemas and sizes of all five datasets.
+
+## Verify the published copies
+
+The [Hub checker](scripts/check_hub_v1.py) uses the v1 copies on disk, public repository metadata and small manifest and card downloads. It compares both revisions of each branch, checks each large file's content digest and checks ordinary Git blobs against the local bytes. It rejects any change to a data table or weight file. Use the archive revision for the exact experiment files. The default branch carries the current cards and notices.
+
+```sh
+python scripts/check_hub_v1.py preferences nanollm
+```
+
 ## Licensing and attribution
 
 - **Code** is released under the [MIT license](LICENSE), copyright 2026 Nick Titterton.

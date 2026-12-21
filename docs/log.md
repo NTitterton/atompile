@@ -164,7 +164,7 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 
 ## 2026-12-19 · Model packaging checks
 
-- Prepared [two local model card layouts and an export audit](training.md#private-adapter-snapshots). Verified the prompt templates and legal menus with the pinned GPT-OSS tokenizer. Checked the archive path and the standard PEFT and sparse readers on a small synthetic Transformer. Deliberate extra weights and changed epochs failed verification. Full-size forward comparisons require the validation locks and final exports.
+- Prepared [two local model card layouts and an export audit](training.md#v1-adapter-snapshots). Verified the prompt templates and legal menus with the pinned GPT-OSS tokenizer. Checked the archive path and the standard PEFT and sparse readers on a small synthetic Transformer. Deliberate extra weights and changed epochs failed verification. Full-size forward comparisons require the validation locks and final exports.
 - At 13:48 UTC both new warm runs showed one or more cutoff crossings during the initial heat bath. In the manual pair, edge 4606–4607 stretched to 2.28 and 2.25 Å by 0.2 ps. This bushing bond adjoins one of the two short extra H–C contacts. Check an alternative initial geometry with the same topology. Keep this targeted experiment separate from the selected machine and existing tests.
 
 ## 2026-12-19 · A different interface minimum
@@ -754,7 +754,7 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 
 ## 2026-12-20 · One program under both drive conditions
 
-- Extended [the adapter release checks](training.md#private-adapter-snapshots) to the paired motor study. For each program policy the PEFT comparison now checks the 16 complete designs as well as five fields. The session can load either policy from the common assembly parent.
+- Extended [the adapter release checks](training.md#v1-adapter-snapshots) to the paired motor study. For each program policy the PEFT comparison now checks the 16 complete designs as well as five fields. The session can load either policy from the common assembly parent.
 - Added [constant-torque evaluation to compose](library.md#measure-the-same-proposal-under-both-drives) and tested it on the adjusted five-field proposal with the same initial pose, including an independent run from the exported coordinates. All 31 publication, session, replay and motor deployment tests passed on each CPU host. The six-policy GPU and recorded examples still await the selection runs.
 
 ## 2026-12-20 · Extending the 32-tooth trial to free angular speeds

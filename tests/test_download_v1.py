@@ -72,3 +72,33 @@ def test_atomic_restore(installer, tmp_path, monkeypatch):
     with pytest.raises(ValueError):
         installer.obtain("preferences", root)
     assert len(logs) == 2
+
+
+@pytest.mark.parametrize("model", [False, True])
+def test_only_license_and_card_may_change(installer, monkeypatch, model):
+    import copy
+
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    audit = importlib.import_module("check_hub_v1")
+    ref = dict(repo_type="model" if model else "dataset")
+    old = dict(files={"data": {"sha256": "abc", "bytes": 123}})
+    lic = "LICENSE" if model else "LICENSE.md"
+    if model:
+        old["files"]["README.md"] = dict(sha256="d")
+    else:
+        old["readme_sha256"] = "d"
+        old["counts"] = {"frames": 100}
+    new = copy.deepcopy(old)
+    new["files"][lic] = dict(sha256="l")
+    a = {k: SimpleNamespace(blob_id=k, size=100) for k in ("data", "README.md", "manifest.json")}
+    b = copy.deepcopy(a)
+    b[lic] = SimpleNamespace(blob_id="l", size=12)
+    b["README.md"].blob_id = "e"
+    assert audit.compare(ref, old, new, a, b) == lic
+    with pytest.raises(ValueError):
+        audit.compare(ref, old, new, a, a)
+    with pytest.raises(ValueError):
+        audit.compare(ref, old, dict(new, counts={"frames": 5}), a, b)
+    b["data"].blob_id = "bad"
+    with pytest.raises(ValueError):
+        audit.compare(ref, old, new, a, b)

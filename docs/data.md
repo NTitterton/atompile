@@ -1,5 +1,7 @@
 # Working with AtomPile
 
+[Stream examples from Hugging Face](../RELEASE.md#stream-a-few-rows-first) or [download an exact v1 snapshot](../RELEASE.md#recover-the-exact-v1-files). The published card and license notices are recorded separately from the original manifest.
+
 [**Explore the v1 breakdown**](../examples/data/breakdown.html) to see where the data came from, find frames with several labels, compare the science tasks used for fitting, inspect how many machines have solutions or find a table by its fields. It runs offline without the raw corpus. Open a source family to see individual collections and their citations. The [pair lookup](../examples/data/pairs.html) links minimum distances to physical frames and the text the models saw.
 
 | Goal | Where to start |
@@ -402,7 +404,7 @@ The [research index](../reports/experiments.json) covers six additional datasets
 | [matched](#matched-science) | 129,210 questions and answer keys, 121,670 supervised rows | Separate structural evidence from element and answer frequencies |
 | [moving-contacts](#read-a-moving-contact) | 4,908 capped fragments, 5,008 observations, 29,760 attempted calculations, 9,822 questions | Compare force and energy models on the same instantaneous structures, diagnostic only |
 
-The two experimental adapters, [placement-head](../cards/placement-head.md) and [cycle-head](../cards/cycle-head.md), fit new output layers to cached GPT-OSS states. Keep their parent network and inputs with them. They are separate from the [seven v1 adapters](training.md#private-adapter-snapshots).
+The two experimental adapters, [placement-head](../cards/placement-head.md) and [cycle-head](../cards/cycle-head.md), fit new output layers to cached GPT-OSS states. Keep their parent network and inputs with them. They are separate from the [seven v1 adapters](training.md#v1-adapter-snapshots).
 
 ```sh
 atompile verify artifacts/experiments --all --index reports/experiments.json
@@ -620,7 +622,7 @@ python scripts/check_release.py artifacts/snapshots/v1/atompile
 
 The offline reader accepts `--sha256` with that digest. It hashes every listed payload, checks the Parquet schema and number of rows in each shard, validates every stored `split` label against its documented source partition, rejects extra Parquet files in `data/` and streams the first record from each configuration and split through Datasets. This checks packaging and access. The separate [bundle verification](training.md#match-model-snapshots-to-atompile) also links the trained adapters to their actual prompt files.
 
-The private v1 dataset contains **98 configurations with 190 configuration and split combinations**. Its [manifest, card and 5,004 payloads](../reports/snapshots.json) occupy 42,847,694,600 bytes. The row counts per split appear under `dataset.counts` in the [combined check](../reports/v1.json). Configurations include indexes, views of earlier observations and multiple calculations on the same geometry. Do not sum across configurations to estimate the number of structures.
+The v1 dataset contains **98 configurations with 190 configuration and split combinations**. Its [manifest, card and 5,004 payloads](../reports/snapshots.json) occupy 42,847,694,600 bytes. The row counts per split appear under `dataset.counts` in the [combined check](../reports/v1.json). Configurations include indexes, views of earlier observations and multiple calculations on the same geometry. Do not sum across configurations to estimate the number of structures.
 
 The Mac and Spark independently built the [machine](../reports/machines.json), [carbon](../reports/carbon.json), [supervised](../reports/sft.json) and [preference](../reports/preferences.json) editions from this same snapshot. All 322 files matched, including each manifest and dataset card.
 
