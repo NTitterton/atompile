@@ -143,8 +143,9 @@ def compare(measured, left, right, *, interval=INTERVAL):
 
 def configure(parser):
     sub = parser.add_subparsers(dest="operation", required=True)
-    from . import turn_head
+    from . import turn_grader, turn_head
 
+    turn_grader.configure(sub)
     fast_command.configure(sub)
     turn_head.configure(sub)
     command = sub.add_parser("export", help="Write blind prompts and 75 legal choices per line")
@@ -200,6 +201,10 @@ def configure(parser):
 
 
 def run(a):
+    if a.operation == "score":
+        from . import turn_grader
+
+        return turn_grader.run(a)
     if a.operation in ("replay", "expand"):
         from . import turn_head
 

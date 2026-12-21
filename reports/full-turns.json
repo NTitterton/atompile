@@ -1,0 +1,38 @@
+{
+  "sha256": "bf0468f972f1904f70d16c3661a0ca7a56b2fc2f4a0bfee7290822ae2c8417fb",
+  "files": 34,
+  "bytes": 132875019,
+  "counts": {
+    "prompts": {
+      "train": 4800,
+      "play": 4800,
+      "validation": 384,
+      "test": 960
+    },
+    "states": {
+      "train": 4800,
+      "play": 4800,
+      "validation": 384,
+      "test": 960
+    },
+    "short": {
+      "train": 4800,
+      "play": 4800,
+      "validation": 384,
+      "test": 960
+    },
+    "cycles": {
+      "train": 4800,
+      "play": 4800,
+      "validation": 384,
+      "test": 960
+    },
+    "motions": {
+      "train": 75897,
+      "validation": 27510,
+      "test": 43665
+    }
+  },
+  "schedule": "9b7336e4e30d86dbc37a03bb57ac8ac2e358d466822312cef7a74abc57b36d9e",
+  "machines": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737"
+}

@@ -74,6 +74,7 @@ packages = ["src/atompile", "src/nanollm"]
 "examples/drive/turn-tokens.json" = "atompile/_assets/examples/drive/turn-tokens.json"
 "examples/drive/turn-states.parquet" = "atompile/_assets/examples/drive/turn-states.parquet"
 "examples/drive/turn-questions.parquet" = "atompile/_assets/examples/drive/turn-questions.parquet"
+"examples/drive/turn-grades.parquet" = "atompile/_assets/examples/drive/turn-grades.parquet"
 "examples/drive/preview.json.gz" = "atompile/_assets/examples/drive/preview.json.gz"
 "examples/drive/preview.json.gz.receipt.json" = "atompile/_assets/examples/drive/preview.json.gz.receipt.json"
 "examples/drive/policies.json" = "atompile/_assets/examples/drive/policies.json"

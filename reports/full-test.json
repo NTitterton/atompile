@@ -1,0 +1,257 @@
+{
+  "plan": {
+    "schedule": "9b7336e4e30d86dbc37a03bb57ac8ac2e358d466822312cef7a74abc57b36d9e",
+    "split": "test",
+    "summary": {
+      "roles": {
+        "test": {
+          "requests": 960,
+          "placements": 72000,
+          "grades": 288000,
+          "motions": 43665,
+          "order": "92b41ab8d83b8ac48e880cd83a218e366110c7166ca63b86d3c50804054215c8"
+        }
+      },
+      "motions": 43665,
+      "meshes": {
+        "S8-H16": 14634,
+        "S16-S32": 14583,
+        "H16-S16": 14448
+      },
+      "settings": "47b761641cddee86dd33dddf2de0ee6d996381d5341d214a9a7f33632f2f3465",
+      "links": "c59cbbf162d14b68f436474a2b3b0f066334ca9f8d3fd4fcb52defe44ca95956",
+      "final": "0c537dc19d56a0982fb2034b3e1210c5336e7881d419cc9d69b3b038d440805b",
+      "counts": [
+        [
+          "H16-S16",
+          -810,
+          18,
+          21
+        ],
+        [
+          "H16-S16",
+          -810,
+          54,
+          12
+        ],
+        [
+          "H16-S16",
+          -360,
+          18,
+          15
+        ],
+        [
+          "H16-S16",
+          -360,
+          54,
+          30
+        ],
+        [
+          "H16-S16",
+          360,
+          18,
+          6
+        ],
+        [
+          "H16-S16",
+          360,
+          54,
+          1
+        ],
+        [
+          "H16-S16",
+          810,
+          18,
+          12
+        ],
+        [
+          "H16-S16",
+          810,
+          54,
+          15
+        ],
+        [
+          "S16-S32",
+          -810,
+          18,
+          7
+        ],
+        [
+          "S16-S32",
+          -810,
+          54,
+          19
+        ],
+        [
+          "S16-S32",
+          -360,
+          18,
+          22
+        ],
+        [
+          "S16-S32",
+          -360,
+          54,
+          12
+        ],
+        [
+          "S16-S32",
+          360,
+          18,
+          12
+        ],
+        [
+          "S16-S32",
+          360,
+          54,
+          13
+        ],
+        [
+          "S16-S32",
+          810,
+          18,
+          15
+        ],
+        [
+          "S16-S32",
+          810,
+          54,
+          12
+        ],
+        [
+          "S8-H16",
+          -810,
+          18,
+          12
+        ],
+        [
+          "S8-H16",
+          -810,
+          54,
+          11
+        ],
+        [
+          "S8-H16",
+          -360,
+          18,
+          16
+        ],
+        [
+          "S8-H16",
+          -360,
+          54,
+          24
+        ],
+        [
+          "S8-H16",
+          360,
+          18,
+          11
+        ],
+        [
+          "S8-H16",
+          360,
+          54,
+          15
+        ],
+        [
+          "S8-H16",
+          810,
+          18,
+          6
+        ],
+        [
+          "S8-H16",
+          810,
+          54,
+          17
+        ]
+      ]
+    },
+    "compiled": {
+      "os": "Linux",
+      "arch": "aarch64",
+      "contact": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+      "trajectory": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+    },
+    "solver": {
+      "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+      "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+      "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+      "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+      "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+      "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+      "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+      "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc"
+    },
+    "files": {
+      "full_motions.py": "33ac86ee3274388abffffbdfe7260cd1040949d7d3754a5b06d45ecb5be38e34",
+      "full_menu.py": "0e086e6a996ca48121a790a04fbf8875318724582e1b919b0d4b3222001d3a71",
+      "robust_turns.py": "014eb260fabc6750b8fadab39c96e54b4b547b4d1d5e8911ead3a6e16ab7f549",
+      "cycle_panel.py": "c9256f6313e7e40e53db922662b572a5c1ea15288da7e9e1edf476a0bae837d0"
+    },
+    "reuse": {
+      "ec1c670316188e5ca47a76af23f56b4a62677c26c695824711723112d0c0fe93": {
+        "matches": 9581,
+        "selected": 9581,
+        "settings": "544b9d0cb9879775c57d6756406390a0f635129e10da0353a2b698d5a246cbee"
+      },
+      "0f4c4347feb7c01286a2e7c0bff03cf9c7df0f1bbe128fde6b5deb4370120e39": {
+        "matches": 4088,
+        "selected": 2848,
+        "settings": "7430e4c8b44aba5fd9466f30efe23479ada9dd23732ddb39bdd5657cc4eff638"
+      },
+      "3d06858d8e8ac16137b7c10926d1eeff1c0cfdbf3baf2e4e97270a9c824659b0": {
+        "matches": 8339,
+        "selected": 5070,
+        "settings": "6404701371b1e7b6cadf33cf8fa98f61802e1792a60feec4d53ef52f790a38fb"
+      }
+    },
+    "context": "0e1969b6cefcfce797c2eb64b08e287fe052f7dabd7d9e287c25a7a0b89f480c"
+  },
+  "csv": "1999d7ac7f6948fe75caab9f6a310f9490c5f83fe3c2fee6aa06abda2fdc1f88",
+  "steps": 3209556017,
+  "statuses": {
+    "collision": 26040,
+    "completed": 17526,
+    "slipped": 23,
+    "unseated": 76
+  },
+  "protocol": "903ff2acc5f06f17f98a97b675fbfb88724be1e35fb5cd7324bbdc8c0b86b12c",
+  "script": "a9592f64cd2a88a88d4cb14ad9d732caef8d70135b964c7d64cc849a2104b729",
+  "motions": {
+    "rows": 43665,
+    "sha256": "fab515d33c5f21009881b5caf4a9fb47e249f7c4919d9637dd833f8f2ba04a91",
+    "bytes": 7461615
+  },
+  "roles": {
+    "test": {
+      "cycles": {
+        "rows": 960,
+        "sha256": "5d782193994c97bf7e10b301a604d4578c44fcc2b0e20842356c5b03ebb448cb",
+        "bytes": 632850,
+        "order": "92b41ab8d83b8ac48e880cd83a218e366110c7166ca63b86d3c50804054215c8",
+        "columns": {
+          "delivery": "e209474d26757f180a0e6af8808a43986cb0aae15f30dac601f4573f0b5c7090",
+          "passed": "4c931915477bceb81b251bd9e0f752c71bbee3e67c43def88cc114e161dc507f",
+          "motion": "c59cbbf162d14b68f436474a2b3b0f066334ca9f8d3fd4fcb52defe44ca95956"
+        }
+      },
+      "grades": 288000,
+      "passes": 55485,
+      "placements": 6588,
+      "feasible": 268,
+      "any_pass": 467,
+      "placements_by_pass_count": [
+        51386,
+        4643,
+        3659,
+        5724,
+        6588
+      ],
+      "credited": 0.11462252593313425,
+      "best_mean": 0.23835955748972928
+    }
+  }
+}

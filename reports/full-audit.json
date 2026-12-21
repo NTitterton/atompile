@@ -1,0 +1,106 @@
+{
+  "dataset": "bf0468f972f1904f70d16c3661a0ca7a56b2fc2f4a0bfee7290822ae2c8417fb",
+  "questions": 10944,
+  "motions": 147072,
+  "grades": 3283200,
+  "steps": 8966172130,
+  "splits": {
+    "train": {
+      "motions": 75897,
+      "steps": 4237678189,
+      "statuses": {
+        "completed": 38541,
+        "collision": 35950,
+        "slipped": 1406
+      },
+      "roles": {
+        "train": {
+          "grades": 1440000,
+          "passes": 357414,
+          "placements": 35575,
+          "feasible": 2300,
+          "any_pass": 3899,
+          "placements_by_pass_count": [
+            220179,
+            35712,
+            26200,
+            42334,
+            35575
+          ],
+          "credited": 0.16627339201607347,
+          "best_mean": 0.4809108538316148
+        },
+        "play": {
+          "grades": 1440000,
+          "passes": 359639,
+          "placements": 35063,
+          "feasible": 2275,
+          "any_pass": 3913,
+          "placements_by_pass_count": [
+            218759,
+            36348,
+            26451,
+            43379,
+            35063
+          ],
+          "credited": 0.16684829531022274,
+          "best_mean": 0.47777215772049836
+        }
+      }
+    },
+    "validation": {
+      "motions": 27510,
+      "steps": 1518937924,
+      "statuses": {
+        "collision": 15954,
+        "completed": 11556
+      },
+      "roles": {
+        "validation": {
+          "grades": 115200,
+          "passes": 13968,
+          "placements": 1079,
+          "feasible": 89,
+          "any_pass": 249,
+          "placements_by_pass_count": [
+            22604,
+            2225,
+            1249,
+            1643,
+            1079
+          ],
+          "credited": 0.08021593925197953,
+          "best_mean": 0.29453382081038254
+        }
+      }
+    },
+    "test": {
+      "motions": 43665,
+      "steps": 3209556017,
+      "statuses": {
+        "collision": 26040,
+        "completed": 17526,
+        "slipped": 23,
+        "unseated": 76
+      },
+      "roles": {
+        "test": {
+          "grades": 288000,
+          "passes": 55485,
+          "placements": 6588,
+          "feasible": 268,
+          "any_pass": 467,
+          "placements_by_pass_count": [
+            51386,
+            4643,
+            3659,
+            5724,
+            6588
+          ],
+          "credited": 0.11462252593313425,
+          "best_mean": 0.23835955748972928
+        }
+      }
+    }
+  }
+}

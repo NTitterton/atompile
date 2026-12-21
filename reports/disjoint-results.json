@@ -1,0 +1,2135 @@
+{
+  "submissions": "ecb949f3b5673d9648d3ffbf38860eb31206db74190d87833eb64580a058b0eb",
+  "test": "59d846d9dce9a9c03b4e83e57898091bc6c551d043b65142851b1229b4c4f691",
+  "script": "142892d9d5c878e7c3ca4aa69e086aa0df3ab5ecb1e1cc1f9c7dd61596c66b2b",
+  "metrics": "fe344511ae435b59da77bb21f50d91fb2139c6784e4bd271cb65a7e8f221e8e8",
+  "requests": 336,
+  "settings": 9408,
+  "resampling": {
+    "draws": 8192,
+    "seed": 183672,
+    "percentiles": [
+      5,
+      95
+    ]
+  },
+  "attainable": {
+    "requests": 336,
+    "actions": 7,
+    "conditions": 4,
+    "possible": 49,
+    "any_pass": 140,
+    "none": 196,
+    "possible_per_request": [
+      287,
+      23,
+      6,
+      5,
+      10,
+      2,
+      0,
+      3
+    ],
+    "best_pass_count": [
+      196,
+      36,
+      19,
+      36,
+      49
+    ],
+    "uniform": {
+      "delivery": 0.08616443333733673,
+      "expected_perfect": 17.285714285714285,
+      "expected_passes": 200.57142857142858
+    },
+    "oracle": {
+      "delivery": 0.17031411305401067,
+      "perfect": 47,
+      "passes": 376
+    },
+    "pass_first_oracle": {
+      "delivery": 0.17020879293064445,
+      "perfect": 49
+    }
+  },
+  "primary": {
+    "single": {
+      "left": "full.league",
+      "right": "full.sft",
+      "n": 336,
+      "same_code": 178,
+      "delivery": {
+        "requests": 0.019784468343544824,
+        "cells": 0.018154061039081116,
+        "interval": [
+          0.01109111696868125,
+          0.02911788584339686
+        ]
+      },
+      "contributions": {
+        "joint": 0.001988481905732861,
+        "gained": 0.02339550037546791,
+        "lost": -0.0055995139376559516
+      },
+      "perfect": {
+        "delta": 5,
+        "gained": 10,
+        "lost": 5,
+        "fraction": {
+          "requests": 0.01488095238095238,
+          "cells": 0.010317460317460317,
+          "interval": [
+            -0.002976190476190476,
+            0.03273809523809524
+          ]
+        }
+      },
+      "cases": {
+        "common": 221,
+        "gained": 57,
+        "lost": 17,
+        "delivery": {
+          "left": 0.642906229248454,
+          "right": 0.63081338001178,
+          "delta": 0.012092849236674051
+        }
+      }
+    },
+    "search": {
+      "left": "joint.league.adaptive",
+      "right": "joint.league.fixed",
+      "n": 336,
+      "same_code": 314,
+      "delivery": {
+        "requests": 0.0009907660412558676,
+        "cells": 0.0009119729255447611,
+        "interval": [
+          -0.001344300810537735,
+          0.003667233715057045
+        ]
+      },
+      "contributions": {
+        "joint": -4.4658474474697045e-05,
+        "gained": 0.001951861953448269,
+        "lost": -0.0009164374377177041
+      },
+      "perfect": {
+        "delta": 1,
+        "gained": 1,
+        "lost": 0,
+        "fraction": {
+          "requests": 0.002976190476190476,
+          "cells": 0.002777777777777778,
+          "interval": [
+            0.0,
+            0.008928571428571428
+          ]
+        }
+      },
+      "cases": {
+        "common": 291,
+        "gained": 4,
+        "lost": 2,
+        "delivery": {
+          "left": 0.6269466388835796,
+          "right": 0.6271528965801226,
+          "delta": -0.0002062576965429307
+        }
+      }
+    }
+  },
+  "players": {
+    "base": {
+      "requests": 336,
+      "distinct": 35,
+      "mode": "300",
+      "frequency": 43,
+      "passed": 233,
+      "perfect": 19,
+      "pass_distribution": [
+        236,
+        30,
+        26,
+        25,
+        19
+      ],
+      "delivery": {
+        "requests": 0.10042333334376352,
+        "cells": 0.09634843968955091
+      },
+      "perfect_fraction": {
+        "requests": 0.05654761904761905,
+        "cells": 0.04146825396825397
+      },
+      "worst": 0.026616639732068053,
+      "conditional": 0.5792659228069449,
+      "utility": 0.08197165994083966,
+      "by_condition": [
+        61,
+        64,
+        60,
+        48
+      ]
+    },
+    "full.direct": {
+      "requests": 336,
+      "distinct": 51,
+      "mode": "100",
+      "frequency": 28,
+      "passed": 287,
+      "perfect": 34,
+      "pass_distribution": [
+        236,
+        14,
+        19,
+        33,
+        34
+      ],
+      "delivery": {
+        "requests": 0.13186911898236667,
+        "cells": 0.12581901478399482
+      },
+      "perfect_fraction": {
+        "requests": 0.10119047619047619,
+        "cells": 0.07807539682539681
+      },
+      "worst": 0.04730404410279729,
+      "conditional": 0.6175334352344976,
+      "utility": 0.11072785026247432,
+      "by_condition": [
+        66,
+        73,
+        77,
+        71
+      ]
+    },
+    "full.league": {
+      "requests": 336,
+      "distinct": 47,
+      "mode": "100",
+      "frequency": 31,
+      "passed": 278,
+      "perfect": 31,
+      "pass_distribution": [
+        235,
+        18,
+        20,
+        32,
+        31
+      ],
+      "delivery": {
+        "requests": 0.129111480036114,
+        "cells": 0.12410583917435587
+      },
+      "perfect_fraction": {
+        "requests": 0.09226190476190477,
+        "cells": 0.07113095238095238
+      },
+      "worst": 0.045164966562467414,
+      "conditional": 0.6241936301026518,
+      "utility": 0.10812485166770236,
+      "by_condition": [
+        63,
+        68,
+        75,
+        72
+      ]
+    },
+    "full.sft": {
+      "requests": 336,
+      "distinct": 56,
+      "mode": "030",
+      "frequency": 20,
+      "passed": 238,
+      "perfect": 26,
+      "pass_distribution": [
+        248,
+        17,
+        18,
+        27,
+        26
+      ],
+      "delivery": {
+        "requests": 0.10932701169256917,
+        "cells": 0.10595177813527477
+      },
+      "perfect_fraction": {
+        "requests": 0.07738095238095238,
+        "cells": 0.06081349206349206
+      },
+      "worst": 0.03655673247952999,
+      "conditional": 0.6173760660286259,
+      "utility": 0.09113444188930936,
+      "by_condition": [
+        59,
+        58,
+        64,
+        57
+      ]
+    },
+    "geometry.direct.adaptive": {
+      "requests": 336,
+      "distinct": 73,
+      "mode": "042",
+      "frequency": 13,
+      "passed": 305,
+      "perfect": 31,
+      "pass_distribution": [
+        218,
+        28,
+        24,
+        35,
+        31
+      ],
+      "delivery": {
+        "requests": 0.14076211433224545,
+        "cells": 0.1372066767645393
+      },
+      "perfect_fraction": {
+        "requests": 0.09226190476190477,
+        "cells": 0.07470238095238095
+      },
+      "worst": 0.04449922486441159,
+      "conditional": 0.6202763333197963,
+      "utility": 0.11669639196528699,
+      "by_condition": [
+        75,
+        71,
+        87,
+        72
+      ]
+    },
+    "geometry.direct.fixed": {
+      "requests": 336,
+      "distinct": 73,
+      "mode": "042",
+      "frequency": 13,
+      "passed": 302,
+      "perfect": 31,
+      "pass_distribution": [
+        220,
+        27,
+        23,
+        35,
+        31
+      ],
+      "delivery": {
+        "requests": 0.1399005915298788,
+        "cells": 0.13650249854872673
+      },
+      "perfect_fraction": {
+        "requests": 0.09226190476190477,
+        "cells": 0.07470238095238095
+      },
+      "worst": 0.04449922486441159,
+      "conditional": 0.6226039570071427,
+      "utility": 0.11605024986351198,
+      "by_condition": [
+        73,
+        71,
+        86,
+        72
+      ]
+    },
+    "geometry.full-league": {
+      "requests": 336,
+      "distinct": 64,
+      "mode": "242",
+      "frequency": 17,
+      "passed": 299,
+      "perfect": 31,
+      "pass_distribution": [
+        224,
+        22,
+        24,
+        35,
+        31
+      ],
+      "delivery": {
+        "requests": 0.14097590129723903,
+        "cells": 0.13621003855426972
+      },
+      "perfect_fraction": {
+        "requests": 0.09226190476190477,
+        "cells": 0.07142857142857144
+      },
+      "worst": 0.046278468011550646,
+      "conditional": 0.633684318874546,
+      "utility": 0.11730154297581692,
+      "by_condition": [
+        67,
+        81,
+        77,
+        74
+      ]
+    },
+    "geometry.full-sft": {
+      "requests": 336,
+      "distinct": 71,
+      "mode": "300",
+      "frequency": 17,
+      "passed": 301,
+      "perfect": 32,
+      "pass_distribution": [
+        223,
+        25,
+        20,
+        36,
+        32
+      ],
+      "delivery": {
+        "requests": 0.1424063836602857,
+        "cells": 0.1367426499147476
+      },
+      "perfect_fraction": {
+        "requests": 0.09523809523809523,
+        "cells": 0.07281746031746032
+      },
+      "worst": 0.04721405721141117,
+      "conditional": 0.6358610619249966,
+      "utility": 0.11860830204806708,
+      "by_condition": [
+        69,
+        84,
+        74,
+        74
+      ]
+    },
+    "geometry.league.adaptive": {
+      "requests": 336,
+      "distinct": 69,
+      "mode": "042",
+      "frequency": 15,
+      "passed": 303,
+      "perfect": 31,
+      "pass_distribution": [
+        216,
+        33,
+        22,
+        34,
+        31
+      ],
+      "delivery": {
+        "requests": 0.14225396779009988,
+        "cells": 0.13939312364093728
+      },
+      "perfect_fraction": {
+        "requests": 0.09226190476190477,
+        "cells": 0.07331349206349207
+      },
+      "worst": 0.04523254324359956,
+      "conditional": 0.6309878967323241,
+      "utility": 0.11799861165347479,
+      "by_condition": [
+        73,
+        73,
+        85,
+        72
+      ]
+    },
+    "geometry.league.fixed": {
+      "requests": 336,
+      "distinct": 68,
+      "mode": "140",
+      "frequency": 15,
+      "passed": 295,
+      "perfect": 31,
+      "pass_distribution": [
+        221,
+        30,
+        21,
+        33,
+        31
+      ],
+      "delivery": {
+        "requests": 0.1392382398977876,
+        "cells": 0.13600178360506676
+      },
+      "perfect_fraction": {
+        "requests": 0.09226190476190477,
+        "cells": 0.07331349206349207
+      },
+      "worst": 0.04523254324359956,
+      "conditional": 0.6343599810936492,
+      "utility": 0.11573681573424058,
+      "by_condition": [
+        69,
+        73,
+        84,
+        69
+      ]
+    },
+    "geometry.short-league": {
+      "requests": 336,
+      "distinct": 67,
+      "mode": "100",
+      "frequency": 16,
+      "passed": 293,
+      "perfect": 29,
+      "pass_distribution": [
+        227,
+        20,
+        23,
+        37,
+        29
+      ],
+      "delivery": {
+        "requests": 0.13828247994017695,
+        "cells": 0.1335302727654179
+      },
+      "perfect_fraction": {
+        "requests": 0.08630952380952381,
+        "cells": 0.06716269841269841
+      },
+      "worst": 0.043903267473225704,
+      "conditional": 0.6343059830702997,
+      "utility": 0.11468767682343914,
+      "by_condition": [
+        67,
+        74,
+        77,
+        75
+      ]
+    },
+    "geometry.short-sft": {
+      "requests": 336,
+      "distinct": 70,
+      "mode": "100",
+      "frequency": 16,
+      "passed": 298,
+      "perfect": 31,
+      "pass_distribution": [
+        225,
+        22,
+        22,
+        36,
+        31
+      ],
+      "delivery": {
+        "requests": 0.13974297119928322,
+        "cells": 0.13570199929628676
+      },
+      "perfect_fraction": {
+        "requests": 0.09226190476190477,
+        "cells": 0.07549603174603174
+      },
+      "worst": 0.045292653322559974,
+      "conditional": 0.6302501788316667,
+      "utility": 0.11613039173010241,
+      "by_condition": [
+        68,
+        74,
+        81,
+        75
+      ]
+    },
+    "geometry.supervised.adaptive": {
+      "requests": 336,
+      "distinct": 73,
+      "mode": "042",
+      "frequency": 16,
+      "passed": 304,
+      "perfect": 31,
+      "pass_distribution": [
+        218,
+        28,
+        25,
+        34,
+        31
+      ],
+      "delivery": {
+        "requests": 0.1406646810967843,
+        "cells": 0.13674391510164594
+      },
+      "perfect_fraction": {
+        "requests": 0.09226190476190477,
+        "cells": 0.07470238095238095
+      },
+      "worst": 0.044433582338980995,
+      "conditional": 0.6218859585331515,
+      "utility": 0.11660690640733347,
+      "by_condition": [
+        74,
+        73,
+        85,
+        72
+      ]
+    },
+    "geometry.supervised.fixed": {
+      "requests": 336,
+      "distinct": 74,
+      "mode": "042",
+      "frequency": 16,
+      "passed": 301,
+      "perfect": 31,
+      "pass_distribution": [
+        220,
+        27,
+        24,
+        34,
+        31
+      ],
+      "delivery": {
+        "requests": 0.13964660060124132,
+        "cells": 0.13594899209945113
+      },
+      "perfect_fraction": {
+        "requests": 0.09226190476190477,
+        "cells": 0.07470238095238095
+      },
+      "worst": 0.044433582338980995,
+      "conditional": 0.6235383096613566,
+      "utility": 0.11584334603567623,
+      "by_condition": [
+        72,
+        73,
+        85,
+        71
+      ]
+    },
+    "joint.direct.adaptive": {
+      "requests": 336,
+      "distinct": 69,
+      "mode": "441",
+      "frequency": 15,
+      "passed": 290,
+      "perfect": 27,
+      "pass_distribution": [
+        220,
+        30,
+        25,
+        34,
+        27
+      ],
+      "delivery": {
+        "requests": 0.13579524290320327,
+        "cells": 0.13542683615163464
+      },
+      "perfect_fraction": {
+        "requests": 0.08035714285714286,
+        "cells": 0.06716269841269841
+      },
+      "worst": 0.04159305055126521,
+      "conditional": 0.6293407119376041,
+      "utility": 0.11224469481521875,
+      "by_condition": [
+        68,
+        69,
+        85,
+        68
+      ]
+    },
+    "joint.direct.fixed": {
+      "requests": 336,
+      "distinct": 67,
+      "mode": "300",
+      "frequency": 12,
+      "passed": 291,
+      "perfect": 26,
+      "pass_distribution": [
+        220,
+        29,
+        25,
+        36,
+        26
+      ],
+      "delivery": {
+        "requests": 0.13670341034927147,
+        "cells": 0.13671099534289124
+      },
+      "perfect_fraction": {
+        "requests": 0.07738095238095238,
+        "cells": 0.06438492063492063
+      },
+      "worst": 0.03986158142045401,
+      "conditional": 0.6313724519224083,
+      "utility": 0.11249295311706711,
+      "by_condition": [
+        68,
+        71,
+        84,
+        68
+      ]
+    },
+    "joint.league.adaptive": {
+      "requests": 336,
+      "distinct": 68,
+      "mode": "441",
+      "frequency": 18,
+      "passed": 295,
+      "perfect": 28,
+      "pass_distribution": [
+        218,
+        32,
+        23,
+        35,
+        28
+      ],
+      "delivery": {
+        "requests": 0.13769700474743762,
+        "cells": 0.13707138415977718
+      },
+      "perfect_fraction": {
+        "requests": 0.08333333333333333,
+        "cells": 0.0685515873015873
+      },
+      "worst": 0.04257608808345102,
+      "conditional": 0.6273382182391734,
+      "utility": 0.11391677558144098,
+      "by_condition": [
+        70,
+        72,
+        84,
+        69
+      ]
+    },
+    "joint.league.fixed": {
+      "requests": 336,
+      "distinct": 69,
+      "mode": "441",
+      "frequency": 16,
+      "passed": 293,
+      "perfect": 27,
+      "pass_distribution": [
+        217,
+        34,
+        23,
+        35,
+        27
+      ],
+      "delivery": {
+        "requests": 0.13670623870618176,
+        "cells": 0.13615941123423245
+      },
+      "perfect_fraction": {
+        "requests": 0.08035714285714286,
+        "cells": 0.06577380952380953
+      },
+      "worst": 0.04084461895263983,
+      "conditional": 0.6270757161129974,
+      "utility": 0.11274083376779627,
+      "by_condition": [
+        71,
+        71,
+        84,
+        67
+      ]
+    },
+    "joint.supervised.adaptive": {
+      "requests": 336,
+      "distinct": 68,
+      "mode": "441",
+      "frequency": 18,
+      "passed": 293,
+      "perfect": 27,
+      "pass_distribution": [
+        217,
+        33,
+        25,
+        34,
+        27
+      ],
+      "delivery": {
+        "requests": 0.13714072932800173,
+        "cells": 0.13617929722132552
+      },
+      "perfect_fraction": {
+        "requests": 0.08035714285714286,
+        "cells": 0.06716269841269841
+      },
+      "worst": 0.04159305055126521,
+      "conditional": 0.629068737941414,
+      "utility": 0.11325380963381762,
+      "by_condition": [
+        72,
+        70,
+        84,
+        67
+      ]
+    },
+    "joint.supervised.fixed": {
+      "requests": 336,
+      "distinct": 69,
+      "mode": "441",
+      "frequency": 16,
+      "passed": 291,
+      "perfect": 26,
+      "pass_distribution": [
+        220,
+        29,
+        25,
+        36,
+        26
+      ],
+      "delivery": {
+        "requests": 0.13670279832349608,
+        "cells": 0.13642058423051553
+      },
+      "perfect_fraction": {
+        "requests": 0.07738095238095238,
+        "cells": 0.06438492063492063
+      },
+      "worst": 0.03986158142045401,
+      "conditional": 0.6313696252466623,
+      "utility": 0.11249249409773557,
+      "by_condition": [
+        69,
+        71,
+        83,
+        68
+      ]
+    },
+    "short.league": {
+      "requests": 336,
+      "distinct": 49,
+      "mode": "000",
+      "frequency": 30,
+      "passed": 260,
+      "perfect": 28,
+      "pass_distribution": [
+        240,
+        18,
+        20,
+        30,
+        28
+      ],
+      "delivery": {
+        "requests": 0.12214841357359651,
+        "cells": 0.10730080215720535
+      },
+      "perfect_fraction": {
+        "requests": 0.08333333333333333,
+        "cells": 0.06924603174603174
+      },
+      "worst": 0.03994281665423336,
+      "conditional": 0.6314133378573604,
+      "utility": 0.1015970143437557,
+      "by_condition": [
+        58,
+        64,
+        73,
+        65
+      ]
+    },
+    "short.sft": {
+      "requests": 336,
+      "distinct": 58,
+      "mode": "000",
+      "frequency": 23,
+      "passed": 240,
+      "perfect": 27,
+      "pass_distribution": [
+        245,
+        19,
+        22,
+        23,
+        27
+      ],
+      "delivery": {
+        "requests": 0.11004666083402687,
+        "cells": 0.09651324573755411
+      },
+      "perfect_fraction": {
+        "requests": 0.08035714285714286,
+        "cells": 0.0623015873015873
+      },
+      "worst": 0.038883777735851485,
+      "conditional": 0.6162613006705506,
+      "utility": 0.09225594005948302,
+      "by_condition": [
+        56,
+        61,
+        64,
+        59
+      ]
+    },
+    "short.transfer": {
+      "requests": 336,
+      "distinct": 47,
+      "mode": "100",
+      "frequency": 30,
+      "passed": 284,
+      "perfect": 31,
+      "pass_distribution": [
+        235,
+        15,
+        20,
+        35,
+        31
+      ],
+      "delivery": {
+        "requests": 0.1311055265531277,
+        "cells": 0.12562124190418097
+      },
+      "perfect_fraction": {
+        "requests": 0.09226190476190477,
+        "cells": 0.07113095238095238
+      },
+      "worst": 0.0447826148100622,
+      "conditional": 0.6204430552373368,
+      "utility": 0.10952479861736134,
+      "by_condition": [
+        63,
+        72,
+        77,
+        72
+      ]
+    },
+    "short_delivery": {
+      "requests": 336,
+      "distinct": 73,
+      "mode": "440",
+      "frequency": 12,
+      "passed": 290,
+      "perfect": 28,
+      "pass_distribution": [
+        223,
+        27,
+        23,
+        35,
+        28
+      ],
+      "delivery": {
+        "requests": 0.13483736622118853,
+        "cells": 0.1205561100920316
+      },
+      "perfect_fraction": {
+        "requests": 0.08333333333333333,
+        "cells": 0.07063492063492062
+      },
+      "worst": 0.04171987068116259,
+      "conditional": 0.6249014489699221,
+      "utility": 0.11155799233618209,
+      "by_condition": [
+        66,
+        71,
+        84,
+        69
+      ]
+    },
+    "short_league": {
+      "requests": 336,
+      "distinct": 72,
+      "mode": "441",
+      "frequency": 11,
+      "passed": 250,
+      "perfect": 23,
+      "pass_distribution": [
+        233,
+        32,
+        18,
+        30,
+        23
+      ],
+      "delivery": {
+        "requests": 0.11012917716058085,
+        "cells": 0.09866291294917666
+      },
+      "perfect_fraction": {
+        "requests": 0.06845238095238096,
+        "cells": 0.05694444444444444
+      },
+      "worst": 0.03265667408194518,
+      "conditional": 0.5920544564152825,
+      "utility": 0.09076105139092192,
+      "by_condition": [
+        62,
+        61,
+        68,
+        59
+      ]
+    }
+  },
+  "search": {
+    "geometry.supervised.adaptive": {
+      "possible": 46,
+      "oracle": {
+        "requests": 336,
+        "distinct": 70,
+        "mode": "300",
+        "frequency": 18,
+        "passed": 367,
+        "perfect": 45,
+        "pass_distribution": [
+          199,
+          36,
+          17,
+          39,
+          45
+        ],
+        "delivery": {
+          "requests": 0.16723925384376712,
+          "cells": 0.16207294165184152
+        },
+        "perfect_fraction": {
+          "requests": 0.13392857142857142,
+          "cells": 0.1056547619047619
+        },
+        "worst": 0.06250939411711927,
+        "conditional": 0.6124511094442043,
+        "utility": 0.14105678891210513,
+        "by_condition": [
+          95,
+          90,
+          92,
+          90
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.026574572746982807,
+        "cells": 0.025329026550195626
+      },
+      "change_from_opening": {
+        "requests": 0.005436474433551266,
+        "cells": 0.0033630537484107014
+      }
+    },
+    "geometry.supervised.fixed": {
+      "possible": 47,
+      "oracle": {
+        "requests": 336,
+        "distinct": 67,
+        "mode": "100",
+        "frequency": 17,
+        "passed": 365,
+        "perfect": 46,
+        "pass_distribution": [
+          203,
+          31,
+          18,
+          38,
+          46
+        ],
+        "delivery": {
+          "requests": 0.16612603029182654,
+          "cells": 0.16066879250631097
+        },
+        "perfect_fraction": {
+          "requests": 0.13690476190476192,
+          "cells": 0.10843253968253969
+        },
+        "worst": 0.06398169714288562,
+        "conditional": 0.6117079033211367,
+        "utility": 0.14058994700459132,
+        "by_condition": [
+          93,
+          90,
+          92,
+          90
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.026479429690585244,
+        "cells": 0.024719800406859838
+      },
+      "change_from_opening": {
+        "requests": 0.004418393938008282,
+        "cells": 0.002568130746215919
+      }
+    },
+    "geometry.direct.adaptive": {
+      "possible": 47,
+      "oracle": {
+        "requests": 336,
+        "distinct": 70,
+        "mode": "100",
+        "frequency": 18,
+        "passed": 369,
+        "perfect": 46,
+        "pass_distribution": [
+          199,
+          35,
+          18,
+          38,
+          46
+        ],
+        "delivery": {
+          "requests": 0.1676244769780619,
+          "cells": 0.16243498401282588
+        },
+        "perfect_fraction": {
+          "requests": 0.13690476190476192,
+          "cells": 0.10843253968253969
+        },
+        "worst": 0.06393676961915055,
+        "conditional": 0.61053468037538,
+        "utility": 0.14170255013833405,
+        "by_condition": [
+          96,
+          90,
+          92,
+          91
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.026862362645816457,
+        "cells": 0.0252283072482866
+      },
+      "change_from_opening": {
+        "requests": 0.0037589072890266673,
+        "cells": 0.002588707105710672
+      }
+    },
+    "geometry.direct.fixed": {
+      "possible": 47,
+      "oracle": {
+        "requests": 336,
+        "distinct": 67,
+        "mode": "100",
+        "frequency": 18,
+        "passed": 366,
+        "perfect": 46,
+        "pass_distribution": [
+          202,
+          32,
+          18,
+          38,
+          46
+        ],
+        "delivery": {
+          "requests": 0.1665247807013226,
+          "cells": 0.16099717519648418
+        },
+        "perfect_fraction": {
+          "requests": 0.13690476190476192,
+          "cells": 0.10843253968253969
+        },
+        "worst": 0.06398169714288562,
+        "conditional": 0.6115008340507584,
+        "utility": 0.14088900981171337,
+        "by_condition": [
+          94,
+          90,
+          92,
+          90
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.026624189171443803,
+        "cells": 0.024494676647757452
+      },
+      "change_from_opening": {
+        "requests": 0.0028973844866600155,
+        "cells": 0.0018845288898981162
+      }
+    },
+    "geometry.league.adaptive": {
+      "possible": 47,
+      "oracle": {
+        "requests": 336,
+        "distinct": 71,
+        "mode": "140",
+        "frequency": 14,
+        "passed": 369,
+        "perfect": 45,
+        "pass_distribution": [
+          198,
+          36,
+          18,
+          39,
+          45
+        ],
+        "delivery": {
+          "requests": 0.168141931833859,
+          "cells": 0.16378062164148047
+        },
+        "perfect_fraction": {
+          "requests": 0.13392857142857142,
+          "cells": 0.1056547619047619
+        },
+        "worst": 0.06250939411711927,
+        "conditional": 0.6124193939964947,
+        "utility": 0.14173379740467407,
+        "by_condition": [
+          96,
+          90,
+          92,
+          91
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.02588796404375914,
+        "cells": 0.0243874980005432
+      },
+      "change_from_opening": {
+        "requests": 0.006156138508114821,
+        "cells": 0.005683083193889947
+      }
+    },
+    "geometry.league.fixed": {
+      "possible": 46,
+      "oracle": {
+        "requests": 336,
+        "distinct": 68,
+        "mode": "140",
+        "frequency": 15,
+        "passed": 362,
+        "perfect": 45,
+        "pass_distribution": [
+          204,
+          31,
+          17,
+          39,
+          45
+        ],
+        "delivery": {
+          "requests": 0.16522389381882713,
+          "cells": 0.15995501611534343
+        },
+        "perfect_fraction": {
+          "requests": 0.13392857142857142,
+          "cells": 0.1056547619047619
+        },
+        "worst": 0.06255432164085432,
+        "conditional": 0.6134279372721095,
+        "utility": 0.13955650077433393,
+        "by_condition": [
+          92,
+          90,
+          90,
+          90
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.025985653921039527,
+        "cells": 0.023953232510276673
+      },
+      "change_from_opening": {
+        "requests": 0.0031404106158025354,
+        "cells": 0.0022917431580194306
+      }
+    },
+    "joint.supervised.adaptive": {
+      "possible": 41,
+      "oracle": {
+        "requests": 336,
+        "distinct": 69,
+        "mode": "042",
+        "frequency": 20,
+        "passed": 352,
+        "perfect": 41,
+        "pass_distribution": [
+          204,
+          32,
+          21,
+          38,
+          41
+        ],
+        "delivery": {
+          "requests": 0.16044053306095438,
+          "cells": 0.15782206067791443
+        },
+        "perfect_fraction": {
+          "requests": 0.12202380952380952,
+          "cells": 0.09742063492063491
+        },
+        "worst": 0.05770618068670898,
+        "conditional": 0.6125911262327348,
+        "utility": 0.13475694496739302,
+        "by_condition": [
+          89,
+          86,
+          92,
+          85
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.023299803732952647,
+        "cells": 0.021642763456588887
+      },
+      "change_from_opening": {
+        "requests": 0.033804605754324014,
+        "cells": 0.04564856495159767
+      }
+    },
+    "joint.supervised.fixed": {
+      "possible": 42,
+      "oracle": {
+        "requests": 336,
+        "distinct": 70,
+        "mode": "042",
+        "frequency": 19,
+        "passed": 355,
+        "perfect": 41,
+        "pass_distribution": [
+          204,
+          31,
+          20,
+          40,
+          41
+        ],
+        "delivery": {
+          "requests": 0.16202883174997446,
+          "cells": 0.15864893012914913
+        },
+        "perfect_fraction": {
+          "requests": 0.12202380952380952,
+          "cells": 0.09742063492063491
+        },
+        "worst": 0.05770618068670898,
+        "conditional": 0.6134274644280723,
+        "utility": 0.13594816898415804,
+        "by_condition": [
+          90,
+          87,
+          92,
+          86
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.02532603342647837,
+        "cells": 0.022228345898633567
+      },
+      "change_from_opening": {
+        "requests": 0.03336667474981836,
+        "cells": 0.04588985196078768
+      }
+    },
+    "joint.direct.adaptive": {
+      "possible": 42,
+      "oracle": {
+        "requests": 336,
+        "distinct": 73,
+        "mode": "042",
+        "frequency": 16,
+        "passed": 354,
+        "perfect": 41,
+        "pass_distribution": [
+          203,
+          33,
+          20,
+          39,
+          41
+        ],
+        "delivery": {
+          "requests": 0.1612753751573062,
+          "cells": 0.15851337879429828
+        },
+        "perfect_fraction": {
+          "requests": 0.12202380952380952,
+          "cells": 0.09742063492063491
+        },
+        "worst": 0.05770618068670898,
+        "conditional": 0.6122997294107896,
+        "utility": 0.1353830765396569,
+        "by_condition": [
+          89,
+          87,
+          92,
+          86
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.02548013225410294,
+        "cells": 0.023086542642663604
+      },
+      "change_from_opening": {
+        "requests": 0.030008731276401458,
+        "cells": 0.04268405184658113
+      }
+    },
+    "joint.direct.fixed": {
+      "possible": 42,
+      "oracle": {
+        "requests": 336,
+        "distinct": 72,
+        "mode": "042",
+        "frequency": 16,
+        "passed": 355,
+        "perfect": 41,
+        "pass_distribution": [
+          204,
+          31,
+          20,
+          40,
+          41
+        ],
+        "delivery": {
+          "requests": 0.16210496455291612,
+          "cells": 0.15870088940861718
+        },
+        "perfect_fraction": {
+          "requests": 0.12202380952380952,
+          "cells": 0.09742063492063491
+        },
+        "worst": 0.057791967094248525,
+        "conditional": 0.6137156967862514,
+        "utility": 0.13602671518824921,
+        "by_condition": [
+          90,
+          87,
+          92,
+          86
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.025401554203644656,
+        "cells": 0.021989894065725924
+      },
+      "change_from_opening": {
+        "requests": 0.03091689872246965,
+        "cells": 0.043968211037837705
+      }
+    },
+    "joint.league.adaptive": {
+      "possible": 43,
+      "oracle": {
+        "requests": 336,
+        "distinct": 68,
+        "mode": "042",
+        "frequency": 19,
+        "passed": 359,
+        "perfect": 42,
+        "pass_distribution": [
+          202,
+          33,
+          19,
+          40,
+          42
+        ],
+        "delivery": {
+          "requests": 0.16332201338098132,
+          "cells": 0.15956078150610145
+        },
+        "perfect_fraction": {
+          "requests": 0.125,
+          "cells": 0.0994047619047619
+        },
+        "worst": 0.058659032668289035,
+        "conditional": 0.6114339442452336,
+        "utility": 0.13715626820280824,
+        "by_condition": [
+          93,
+          87,
+          92,
+          87
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.025625008633543677,
+        "cells": 0.022489397346324245
+      },
+      "change_from_opening": {
+        "requests": 0.03452106587613685,
+        "cells": 0.04633981688580352
+      }
+    },
+    "joint.league.fixed": {
+      "possible": 43,
+      "oracle": {
+        "requests": 336,
+        "distinct": 67,
+        "mode": "042",
+        "frequency": 18,
+        "passed": 358,
+        "perfect": 42,
+        "pass_distribution": [
+          203,
+          31,
+          21,
+          39,
+          42
+        ],
+        "delivery": {
+          "requests": 0.1630824063696567,
+          "cells": 0.15904927140814565
+        },
+        "perfect_fraction": {
+          "requests": 0.125,
+          "cells": 0.0994047619047619
+        },
+        "worst": 0.058659032668289035,
+        "conditional": 0.6122423300581525,
+        "utility": 0.1369765629443148,
+        "by_condition": [
+          92,
+          89,
+          91,
+          86
+        ]
+      },
+      "missed_delivery": {
+        "requests": 0.02637616766347497,
+        "cells": 0.022889860173913226
+      },
+      "change_from_opening": {
+        "requests": 0.03353029983488098,
+        "cells": 0.045427843960258764
+      }
+    }
+  },
+  "secondary": [
+    {
+      "left": "full.league",
+      "right": "short.sft",
+      "n": 336,
+      "same_code": 196,
+      "delivery": {
+        "requests": 0.019064819202087115,
+        "cells": 0.02759259343680176,
+        "interval": [
+          0.010299834716486123,
+          0.028764296701853462
+        ]
+      },
+      "contributions": {
+        "joint": 0.001230706172490632,
+        "gained": 0.024250062246586292,
+        "lost": -0.006415949216989815
+      },
+      "perfect": {
+        "delta": 4,
+        "gained": 7,
+        "lost": 3,
+        "fraction": {
+          "requests": 0.011904761904761904,
+          "cells": 0.008829365079365077,
+          "interval": [
+            -0.002976190476190476,
+            0.026785714285714284
+          ]
+        }
+      },
+      "cases": {
+        "common": 221,
+        "gained": 57,
+        "lost": 19,
+        "delivery": {
+          "left": 0.6377092556973991,
+          "right": 0.6302247801506689,
+          "delta": 0.00748447554673036
+        }
+      }
+    },
+    {
+      "left": "full.league",
+      "right": "short.league",
+      "n": 336,
+      "same_code": 226,
+      "delivery": {
+        "requests": 0.00696306646251748,
+        "cells": 0.01680503701715053,
+        "interval": [
+          -0.00011851861493146514,
+          0.014450554599751093
+        ]
+      },
+      "contributions": {
+        "joint": 0.0002888656023263921,
+        "gained": 0.013543313347846189,
+        "lost": -0.006869112487655104
+      },
+      "perfect": {
+        "delta": 3,
+        "gained": 5,
+        "lost": 2,
+        "fraction": {
+          "requests": 0.008928571428571428,
+          "cells": 0.001884920634920634,
+          "interval": [
+            -0.002976190476190476,
+            0.020833333333333332
+          ]
+        }
+      },
+      "cases": {
+        "common": 242,
+        "gained": 36,
+        "lost": 18,
+        "delivery": {
+          "left": 0.6418331240869088,
+          "right": 0.6402288457004349,
+          "delta": 0.001604278386473847
+        }
+      }
+    },
+    {
+      "left": "full.league",
+      "right": "short.transfer",
+      "n": 336,
+      "same_code": 274,
+      "delivery": {
+        "requests": -0.001994046517013727,
+        "cells": -0.0015154027298250915,
+        "interval": [
+          -0.004542512691273399,
+          0.000398945837252592
+        ]
+      },
+      "contributions": {
+        "joint": 6.203302267107482e-05,
+        "gained": 0.0022154647229430187,
+        "lost": -0.00427154426262782
+      },
+      "perfect": {
+        "delta": 0,
+        "gained": 1,
+        "lost": 1,
+        "fraction": {
+          "requests": 0.0,
+          "cells": 0.0,
+          "interval": [
+            -0.005952380952380952,
+            0.005952380952380952
+          ]
+        }
+      },
+      "cases": {
+        "common": 273,
+        "gained": 5,
+        "lost": 11,
+        "delivery": {
+          "left": 0.6247188446186879,
+          "right": 0.6244134512763072,
+          "delta": 0.00030539334238067605
+        }
+      }
+    },
+    {
+      "left": "full.league",
+      "right": "full.direct",
+      "n": 336,
+      "same_code": 258,
+      "delivery": {
+        "requests": -0.0027576389462526676,
+        "cells": -0.0017131756096389502,
+        "interval": [
+          -0.007086109205450734,
+          0.0012302556950746543
+        ]
+      },
+      "contributions": {
+        "joint": 0.0007871298767099828,
+        "gained": 0.002937153825731796,
+        "lost": -0.006481922648694447
+      },
+      "perfect": {
+        "delta": -3,
+        "gained": 1,
+        "lost": 4,
+        "fraction": {
+          "requests": -0.008928571428571428,
+          "cells": -0.006944444444444445,
+          "interval": [
+            -0.020833333333333332,
+            0.0
+          ]
+        }
+      },
+      "cases": {
+        "common": 271,
+        "gained": 7,
+        "lost": 16,
+        "delivery": {
+          "left": 0.6257501639363603,
+          "right": 0.6218464644740053,
+          "delta": 0.0039036994623550445
+        }
+      }
+    },
+    {
+      "left": "full.league",
+      "right": "base",
+      "n": 336,
+      "same_code": 78,
+      "delivery": {
+        "requests": 0.028688146692350477,
+        "cells": 0.02775739948480496,
+        "interval": [
+          0.01838223933305161,
+          0.03928274955463122
+        ]
+      },
+      "contributions": {
+        "joint": 0.006654639035709094,
+        "gained": 0.035832071242024865,
+        "lost": -0.01379856358538348
+      },
+      "perfect": {
+        "delta": 12,
+        "gained": 16,
+        "lost": 4,
+        "fraction": {
+          "requests": 0.03571428571428571,
+          "cells": 0.029662698412698408,
+          "interval": [
+            0.01488095238095238,
+            0.05654761904761905
+          ]
+        }
+      },
+      "cases": {
+        "common": 194,
+        "gained": 84,
+        "lost": 39,
+        "delivery": {
+          "left": 0.6462243578312153,
+          "right": 0.6001221162642411,
+          "delta": 0.04610224156697434
+        }
+      }
+    },
+    {
+      "left": "full.league",
+      "right": "geometry.short-sft",
+      "n": 336,
+      "same_code": 117,
+      "delivery": {
+        "requests": -0.010631491163169226,
+        "cells": -0.011596160121930885,
+        "interval": [
+          -0.017589553968588304,
+          -0.003727590391095505
+        ]
+      },
+      "contributions": {
+        "joint": -0.0016334085600686274,
+        "gained": 0.00820713781343608,
+        "lost": -0.017205220416536677
+      },
+      "perfect": {
+        "delta": 0,
+        "gained": 4,
+        "lost": 4,
+        "fraction": {
+          "requests": 0.0,
+          "cells": -0.004365079365079364,
+          "interval": [
+            -0.01488095238095238,
+            0.01488095238095238
+          ]
+        }
+      },
+      "cases": {
+        "common": 258,
+        "gained": 20,
+        "lost": 40,
+        "delivery": {
+          "left": 0.6298272711134849,
+          "right": 0.6383361901240749,
+          "delta": -0.008508919010590059
+        }
+      }
+    },
+    {
+      "left": "full.league",
+      "right": "geometry.short-league",
+      "n": 336,
+      "same_code": 119,
+      "delivery": {
+        "requests": -0.009170999904062963,
+        "cells": -0.009424433591062018,
+        "interval": [
+          -0.01611602041301527,
+          -0.0021796059510849172
+        ]
+      },
+      "contributions": {
+        "joint": -0.0017121927711299012,
+        "gained": 0.009266787287703759,
+        "lost": -0.01672559442063682
+      },
+      "perfect": {
+        "delta": 2,
+        "gained": 5,
+        "lost": 3,
+        "fraction": {
+          "requests": 0.005952380952380952,
+          "cells": 0.003968253968253968,
+          "interval": [
+            -0.005952380952380952,
+            0.020833333333333332
+          ]
+        }
+      },
+      "cases": {
+        "common": 254,
+        "gained": 24,
+        "lost": 39,
+        "delivery": {
+          "left": 0.6341388466687532,
+          "right": 0.643198638339614,
+          "delta": -0.00905979167086058
+        }
+      }
+    },
+    {
+      "left": "full.league",
+      "right": "geometry.full-sft",
+      "n": 336,
+      "same_code": 86,
+      "delivery": {
+        "requests": -0.013294903624171713,
+        "cells": -0.012636810740391712,
+        "interval": [
+          -0.01964707029535815,
+          -0.007190116422214964
+        ]
+      },
+      "contributions": {
+        "joint": -0.001979144750669727,
+        "gained": 0.006279622744324496,
+        "lost": -0.01759538161782648
+      },
+      "perfect": {
+        "delta": -1,
+        "gained": 5,
+        "lost": 6,
+        "fraction": {
+          "requests": -0.002976190476190476,
+          "cells": -0.0016865079365079368,
+          "interval": [
+            -0.017857142857142856,
+            0.011904761904761904
+          ]
+        }
+      },
+      "cases": {
+        "common": 260,
+        "gained": 18,
+        "lost": 41,
+        "delivery": {
+          "left": 0.6349462161544811,
+          "right": 0.6451768720964045,
+          "delta": -0.010230655941923511
+        }
+      }
+    },
+    {
+      "left": "full.league",
+      "right": "geometry.full-league",
+      "n": 336,
+      "same_code": 116,
+      "delivery": {
+        "requests": -0.011864421261125049,
+        "cells": -0.012104199379913845,
+        "interval": [
+          -0.018426707288451732,
+          -0.00570642015110868
+        ]
+      },
+      "contributions": {
+        "joint": -0.0019747042560635756,
+        "gained": 0.007442568893812161,
+        "lost": -0.01733228589887363
+      },
+      "perfect": {
+        "delta": 0,
+        "gained": 5,
+        "lost": 5,
+        "fraction": {
+          "requests": 0.0,
+          "cells": -0.0002976190476190477,
+          "interval": [
+            -0.01488095238095238,
+            0.01488095238095238
+          ]
+        }
+      },
+      "cases": {
+        "common": 258,
+        "gained": 20,
+        "lost": 41,
+        "delivery": {
+          "left": 0.633810141764549,
+          "right": 0.6440969732379965,
+          "delta": -0.010286831473447463
+        }
+      }
+    },
+    {
+      "left": "full.league",
+      "right": "short_delivery",
+      "n": 336,
+      "same_code": 76,
+      "delivery": {
+        "requests": -0.005725886185074571,
+        "cells": 0.0035497290823242674,
+        "interval": [
+          -0.013401822510209644,
+          0.001968638125006827
+        ]
+      },
+      "contributions": {
+        "joint": -0.00031920210581215774,
+        "gained": 0.014247835918689302,
+        "lost": -0.019654519997951717
+      },
+      "perfect": {
+        "delta": 3,
+        "gained": 9,
+        "lost": 6,
+        "fraction": {
+          "requests": 0.008928571428571428,
+          "cells": 0.0004960317460317465,
+          "interval": [
+            -0.008928571428571428,
+            0.026785714285714284
+          ]
+        }
+      },
+      "cases": {
+        "common": 242,
+        "gained": 36,
+        "lost": 48,
+        "delivery": {
+          "left": 0.637920403693466,
+          "right": 0.6396931624959932,
+          "delta": -0.001772758802527025
+        }
+      }
+    },
+    {
+      "left": "full.league",
+      "right": "short_league",
+      "n": 336,
+      "same_code": 62,
+      "delivery": {
+        "requests": 0.01898230287553316,
+        "cells": 0.025442926225179217,
+        "interval": [
+          0.00760130693262229,
+          0.031096610212119853
+        ]
+      },
+      "contributions": {
+        "joint": 0.001808724092886785,
+        "gained": 0.035340802820742236,
+        "lost": -0.018167224038095866
+      },
+      "perfect": {
+        "delta": 8,
+        "gained": 13,
+        "lost": 5,
+        "fraction": {
+          "requests": 0.023809523809523808,
+          "cells": 0.014186507936507936,
+          "interval": [
+            0.002976190476190476,
+            0.044642857142857144
+          ]
+        }
+      },
+      "cases": {
+        "common": 202,
+        "gained": 76,
+        "lost": 48,
+        "delivery": {
+          "left": 0.6238999513735625,
+          "right": 0.6118656683000979,
+          "delta": 0.012034283073464548
+        }
+      }
+    },
+    {
+      "left": "geometry.direct.adaptive",
+      "right": "geometry.direct.fixed",
+      "n": 336,
+      "same_code": 281,
+      "delivery": {
+        "requests": 0.0008615228023666517,
+        "cells": 0.0007041782158125559,
+        "interval": [
+          -0.0003131153863526645,
+          0.002137534481288829
+        ]
+      },
+      "contributions": {
+        "joint": 2.4898580190574906e-05,
+        "gained": 0.0014869857960464377,
+        "lost": -0.0006503615738703608
+      },
+      "perfect": {
+        "delta": 0,
+        "gained": 0,
+        "lost": 0,
+        "fraction": {
+          "requests": 0.0,
+          "cells": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cases": {
+        "common": 300,
+        "gained": 5,
+        "lost": 2,
+        "delivery": {
+          "left": 0.6239525758421716,
+          "right": 0.6238410302029177,
+          "delta": 0.00011154563925377558
+        }
+      }
+    },
+    {
+      "left": "geometry.league.adaptive",
+      "right": "geometry.league.fixed",
+      "n": 336,
+      "same_code": 298,
+      "delivery": {
+        "requests": 0.003015727892312286,
+        "cells": 0.0033913400358705163,
+        "interval": [
+          0.001038958681105834,
+          0.005292958628674069
+        ]
+      },
+      "contributions": {
+        "joint": 6.324824742217625e-05,
+        "gained": 0.003492254007320265,
+        "lost": -0.0005397743624301548
+      },
+      "perfect": {
+        "delta": 0,
+        "gained": 0,
+        "lost": 0,
+        "fraction": {
+          "requests": 0.0,
+          "cells": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cases": {
+        "common": 294,
+        "gained": 9,
+        "lost": 1,
+        "delivery": {
+          "left": 0.6343392630069925,
+          "right": 0.634050128161634,
+          "delta": 0.00028913484535852
+        }
+      }
+    },
+    {
+      "left": "geometry.supervised.adaptive",
+      "right": "geometry.supervised.fixed",
+      "n": 336,
+      "same_code": 293,
+      "delivery": {
+        "requests": 0.001018080495542984,
+        "cells": 0.0007949230021947826,
+        "interval": [
+          0.00028549743434964133,
+          0.0020361609910859685
+        ]
+      },
+      "contributions": {
+        "joint": 7.536445215722974e-05,
+        "gained": 0.0009427160433857543,
+        "lost": -0.0
+      },
+      "perfect": {
+        "delta": 0,
+        "gained": 0,
+        "lost": 0,
+        "fraction": {
+          "requests": 0.0,
+          "cells": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cases": {
+        "common": 301,
+        "gained": 3,
+        "lost": 0,
+        "delivery": {
+          "left": 0.6238748207035469,
+          "right": 0.6235383096613566,
+          "delta": 0.0003365110421904212
+        }
+      }
+    },
+    {
+      "left": "joint.direct.adaptive",
+      "right": "joint.direct.fixed",
+      "n": 336,
+      "same_code": 291,
+      "delivery": {
+        "requests": -0.0009081674460681933,
+        "cells": -0.0012841591912565757,
+        "interval": [
+          -0.00334802297427797,
+          0.0014327417676113406
+        ]
+      },
+      "contributions": {
+        "joint": -0.00012701985737008188,
+        "gained": 0.0011695604584244447,
+        "lost": -0.0019507080471225565
+      },
+      "perfect": {
+        "delta": 1,
+        "gained": 1,
+        "lost": 0,
+        "fraction": {
+          "requests": 0.002976190476190476,
+          "cells": 0.002777777777777778,
+          "interval": [
+            0.0,
+            0.008928571428571428
+          ]
+        }
+      },
+      "cases": {
+        "common": 287,
+        "gained": 3,
+        "lost": 4,
+        "delivery": {
+          "left": 0.630442220229208,
+          "right": 0.6310370449271363,
+          "delta": -0.0005948246979281883
+        }
+      }
+    },
+    {
+      "left": "joint.supervised.adaptive",
+      "right": "joint.supervised.fixed",
+      "n": 336,
+      "same_code": 297,
+      "delivery": {
+        "requests": 0.000437931004505651,
+        "cells": -0.0002412870091900097,
+        "interval": [
+          -0.002289585060605096,
+          0.003099839361260914
+        ]
+      },
+      "contributions": {
+        "joint": -0.00012701985737008188,
+        "gained": 0.002736600216595895,
+        "lost": -0.002171649354720162
+      },
+      "perfect": {
+        "delta": 1,
+        "gained": 1,
+        "lost": 0,
+        "fraction": {
+          "requests": 0.002976190476190476,
+          "cells": 0.002777777777777778,
+          "interval": [
+            0.0,
+            0.008928571428571428
+          ]
+        }
+      },
+      "cases": {
+        "common": 286,
+        "gained": 7,
+        "lost": 5,
+        "delivery": {
+          "left": 0.6316054179221308,
+          "right": 0.6322023224266952,
+          "delta": -0.0005969045045643009
+        }
+      }
+    }
+  ]
+}

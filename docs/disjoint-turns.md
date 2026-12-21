@@ -16,6 +16,29 @@ nanollm turns choose --disjoint runs/seven-first.json
 
 The last command always chooses the first allowed code. Every request has its own menu. A valid code for one can be invalid on the next.
 
+## Did the gain survive removing repeated trajectories?
+
+Yes for **average delivery** on this restricted menu. The [committed choices](../reports/disjoint-choices.json) yielded a [paired change](../reports/disjoint-results.json) of **+1.98 percentage points** from full-turn supervision to league play. The 90% interval was +1.11 to +2.91. Both proposed the same placement on 178 of 336 requests. The league gained ten four-pass requests and lost five. The interval for the change in their fraction ranged from −0.30 to +3.27 percentage points.
+
+| Policy on seven options | Mean delivery | Passed all four / 336 |
+| --- | ---: | ---: |
+| Uniform expectation | 8.62% | 17.3 |
+| Full supervision | 10.93% | 26 |
+| Full league | 12.91% | 31 |
+| Full direct reward | 13.19% | 34 |
+| Geometry supervision | 14.24% | 32 |
+| Joint league, five fixed tests | 13.67% | 27 |
+| Joint league, five adaptive tests | 13.77% | 28 |
+| Best mean with hindsight | 17.03% | 47 |
+
+There were **49** requests with an eligible all-pass choice. Maximizing mean delivery with hindsight passed all four on 47. Joint adaptive search gained 0.10 points of mean delivery relative to fixing its five choices in advance. Its 90% interval of −0.13 to +0.37 includes zero.
+
+```sh
+nanollm turns score runs/seven-league.json --disjoint --against runs/seven-first.json
+```
+
+This example compares the geometry league trained with short rewards to taking the first legal position. To score another submission, use the [entry reader](full-turns.md#recover-a-committed-entry) and select a name beginning with `seven/`.
+
 ## How much physics is familiar?
 
 The 336 requests contain 25,200 possible placements. They refer to 35,046 distinct simulations at 5 fs. Check the identity of all four settings for each placement. The nominal run depends on the requested pitch period. The near, far and reverse trials use a common period, so changing only the nominal period can leave three matches. Two different requests can also lead to the same four settings.

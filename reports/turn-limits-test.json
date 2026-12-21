@@ -1,0 +1,358 @@
+{
+  "role": "test",
+  "source": "59d846d9dce9a9c03b4e83e57898091bc6c551d043b65142851b1229b4c4f691",
+  "script": "7cd1209a6bbcadb1df1b979d611f298fcee46b12ec428289da1e125882d9e32a",
+  "grading": "f1cf77713e185ce6bba66954c726c39b7793c9e9eb0aa6672be37b0e2a7316a7",
+  "all": {
+    "total": {
+      "requests": 960,
+      "feasible": 268,
+      "impossible_alone": 668,
+      "incompatible": 24,
+      "smallest_block_by_size": [
+        668,
+        24,
+        0,
+        0
+      ],
+      "minimal_blocks": {
+        "nominal": 569,
+        "near": 586,
+        "far": 568,
+        "reverse": 601,
+        "nominal+near": 20,
+        "nominal+far": 33,
+        "nominal+reverse": 17,
+        "near+far": 33,
+        "near+reverse": 29,
+        "far+reverse": 38,
+        "nominal+near+far": 0,
+        "nominal+near+reverse": 0,
+        "nominal+far+reverse": 1,
+        "near+far+reverse": 2,
+        "nominal+near+far+reverse": 0
+      },
+      "additional_without": {
+        "support": 53,
+        "clearance": 14,
+        "ratio": 0,
+        "phase": 0,
+        "support+clearance": 195,
+        "support+ratio": 53,
+        "support+phase": 53,
+        "clearance+ratio": 14,
+        "clearance+phase": 14,
+        "ratio+phase": 0,
+        "support+clearance+ratio+phase": 196
+      },
+      "no_completed_balanced_move": 496
+    },
+    "by_mesh": {
+      "H16-S16": {
+        "requests": 320,
+        "feasible": 267,
+        "impossible_alone": 38,
+        "incompatible": 15,
+        "smallest_block_by_size": [
+          38,
+          15,
+          0,
+          0
+        ],
+        "minimal_blocks": {
+          "nominal": 34,
+          "near": 1,
+          "far": 3,
+          "reverse": 9,
+          "nominal+near": 5,
+          "nominal+far": 4,
+          "nominal+reverse": 7,
+          "near+far": 11,
+          "near+reverse": 4,
+          "far+reverse": 13,
+          "nominal+near+far": 0,
+          "nominal+near+reverse": 0,
+          "nominal+far+reverse": 0,
+          "near+far+reverse": 2,
+          "nominal+near+far+reverse": 0
+        },
+        "additional_without": {
+          "support": 51,
+          "clearance": 2,
+          "ratio": 0,
+          "phase": 0,
+          "support+clearance": 53,
+          "support+ratio": 51,
+          "support+phase": 51,
+          "clearance+ratio": 2,
+          "clearance+phase": 2,
+          "ratio+phase": 0,
+          "support+clearance+ratio+phase": 53
+        },
+        "no_completed_balanced_move": 0
+      },
+      "S16-S32": {
+        "requests": 320,
+        "feasible": 0,
+        "impossible_alone": 320,
+        "incompatible": 0,
+        "smallest_block_by_size": [
+          320,
+          0,
+          0,
+          0
+        ],
+        "minimal_blocks": {
+          "nominal": 320,
+          "near": 320,
+          "far": 320,
+          "reverse": 320,
+          "nominal+near": 0,
+          "nominal+far": 0,
+          "nominal+reverse": 0,
+          "near+far": 0,
+          "near+reverse": 0,
+          "far+reverse": 0,
+          "nominal+near+far": 0,
+          "nominal+near+reverse": 0,
+          "nominal+far+reverse": 0,
+          "near+far+reverse": 0,
+          "nominal+near+far+reverse": 0
+        },
+        "additional_without": {
+          "support": 0,
+          "clearance": 0,
+          "ratio": 0,
+          "phase": 0,
+          "support+clearance": 0,
+          "support+ratio": 0,
+          "support+phase": 0,
+          "clearance+ratio": 0,
+          "clearance+phase": 0,
+          "ratio+phase": 0,
+          "support+clearance+ratio+phase": 0
+        },
+        "no_completed_balanced_move": 320
+      },
+      "S8-H16": {
+        "requests": 320,
+        "feasible": 1,
+        "impossible_alone": 310,
+        "incompatible": 9,
+        "smallest_block_by_size": [
+          310,
+          9,
+          0,
+          0
+        ],
+        "minimal_blocks": {
+          "nominal": 215,
+          "near": 265,
+          "far": 245,
+          "reverse": 272,
+          "nominal+near": 15,
+          "nominal+far": 29,
+          "nominal+reverse": 10,
+          "near+far": 22,
+          "near+reverse": 25,
+          "far+reverse": 25,
+          "nominal+near+far": 0,
+          "nominal+near+reverse": 0,
+          "nominal+far+reverse": 1,
+          "near+far+reverse": 0,
+          "nominal+near+far+reverse": 0
+        },
+        "additional_without": {
+          "support": 2,
+          "clearance": 12,
+          "ratio": 0,
+          "phase": 0,
+          "support+clearance": 142,
+          "support+ratio": 2,
+          "support+phase": 2,
+          "clearance+ratio": 12,
+          "clearance+phase": 12,
+          "ratio+phase": 0,
+          "support+clearance+ratio+phase": 143
+        },
+        "no_completed_balanced_move": 176
+      }
+    }
+  },
+  "reserved": {
+    "total": {
+      "requests": 336,
+      "feasible": 101,
+      "impossible_alone": 228,
+      "incompatible": 7,
+      "smallest_block_by_size": [
+        228,
+        7,
+        0,
+        0
+      ],
+      "minimal_blocks": {
+        "nominal": 192,
+        "near": 204,
+        "far": 196,
+        "reverse": 207,
+        "nominal+near": 6,
+        "nominal+far": 13,
+        "nominal+reverse": 5,
+        "near+far": 10,
+        "near+reverse": 10,
+        "far+reverse": 13,
+        "nominal+near+far": 0,
+        "nominal+near+reverse": 0,
+        "nominal+far+reverse": 1,
+        "near+far+reverse": 0,
+        "nominal+near+far+reverse": 0
+      },
+      "additional_without": {
+        "support": 11,
+        "clearance": 7,
+        "ratio": 0,
+        "phase": 0,
+        "support+clearance": 66,
+        "support+ratio": 11,
+        "support+phase": 11,
+        "clearance+ratio": 7,
+        "clearance+phase": 7,
+        "ratio+phase": 0,
+        "support+clearance+ratio+phase": 67
+      },
+      "no_completed_balanced_move": 168
+    },
+    "by_mesh": {
+      "H16-S16": {
+        "requests": 112,
+        "feasible": 101,
+        "impossible_alone": 8,
+        "incompatible": 3,
+        "smallest_block_by_size": [
+          8,
+          3,
+          0,
+          0
+        ],
+        "minimal_blocks": {
+          "nominal": 7,
+          "near": 0,
+          "far": 0,
+          "reverse": 2,
+          "nominal+near": 0,
+          "nominal+far": 0,
+          "nominal+reverse": 1,
+          "near+far": 3,
+          "near+reverse": 0,
+          "far+reverse": 5,
+          "nominal+near+far": 0,
+          "nominal+near+reverse": 0,
+          "nominal+far+reverse": 0,
+          "near+far+reverse": 0,
+          "nominal+near+far+reverse": 0
+        },
+        "additional_without": {
+          "support": 11,
+          "clearance": 0,
+          "ratio": 0,
+          "phase": 0,
+          "support+clearance": 11,
+          "support+ratio": 11,
+          "support+phase": 11,
+          "clearance+ratio": 0,
+          "clearance+phase": 0,
+          "ratio+phase": 0,
+          "support+clearance+ratio+phase": 11
+        },
+        "no_completed_balanced_move": 0
+      },
+      "S16-S32": {
+        "requests": 112,
+        "feasible": 0,
+        "impossible_alone": 112,
+        "incompatible": 0,
+        "smallest_block_by_size": [
+          112,
+          0,
+          0,
+          0
+        ],
+        "minimal_blocks": {
+          "nominal": 112,
+          "near": 112,
+          "far": 112,
+          "reverse": 112,
+          "nominal+near": 0,
+          "nominal+far": 0,
+          "nominal+reverse": 0,
+          "near+far": 0,
+          "near+reverse": 0,
+          "far+reverse": 0,
+          "nominal+near+far": 0,
+          "nominal+near+reverse": 0,
+          "nominal+far+reverse": 0,
+          "near+far+reverse": 0,
+          "nominal+near+far+reverse": 0
+        },
+        "additional_without": {
+          "support": 0,
+          "clearance": 0,
+          "ratio": 0,
+          "phase": 0,
+          "support+clearance": 0,
+          "support+ratio": 0,
+          "support+phase": 0,
+          "clearance+ratio": 0,
+          "clearance+phase": 0,
+          "ratio+phase": 0,
+          "support+clearance+ratio+phase": 0
+        },
+        "no_completed_balanced_move": 112
+      },
+      "S8-H16": {
+        "requests": 112,
+        "feasible": 0,
+        "impossible_alone": 108,
+        "incompatible": 4,
+        "smallest_block_by_size": [
+          108,
+          4,
+          0,
+          0
+        ],
+        "minimal_blocks": {
+          "nominal": 73,
+          "near": 92,
+          "far": 84,
+          "reverse": 93,
+          "nominal+near": 6,
+          "nominal+far": 13,
+          "nominal+reverse": 4,
+          "near+far": 7,
+          "near+reverse": 10,
+          "far+reverse": 8,
+          "nominal+near+far": 0,
+          "nominal+near+reverse": 0,
+          "nominal+far+reverse": 1,
+          "near+far+reverse": 0,
+          "nominal+near+far+reverse": 0
+        },
+        "additional_without": {
+          "support": 0,
+          "clearance": 7,
+          "ratio": 0,
+          "phase": 0,
+          "support+clearance": 55,
+          "support+ratio": 0,
+          "support+phase": 0,
+          "clearance+ratio": 7,
+          "clearance+phase": 7,
+          "ratio+phase": 0,
+          "support+clearance+ratio+phase": 56
+        },
+        "no_completed_balanced_move": 56
+      }
+    }
+  }
+}

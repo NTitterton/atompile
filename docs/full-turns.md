@@ -2,6 +2,48 @@
 
 Can a long-horizon reward change the model’s **first proposal** when every placement is available? A policy choosing between five moves can only reorder the proposals it sees. This study expands the [five-action training game](robust.md#can-gpt-oss-learn-from-the-consequences-of-full-turns) to all **75** legal actions. It also measures how much room there is to improve within the current mounting grid, including on difficult gear pairs.
 
+**[Replay the comparison on a CPU](#score-two-players-offline)** · [All decisions before scoring](https://github.com/NTitterton/atompile/tree/979e5ce4968827a10b7f582ea5446c7cda53b25e) · [Paired measurements](../reports/full-evaluation.json) · [Physical limits](../reports/turn-limits-test.json)
+
+## What did full-turn self-play improve?
+
+**The average fraction of work delivered rose from 14.83% to 15.58%.** This is the [primary comparison](../configs/full-policy.json) on 336 reserved requests. Average the three players’ probabilities, take their first choice, and give zero credit for each failed condition. The paired gain was **0.75 percentage points** with a 90% interval of **0.18 to 1.35**. Giving equal weight to each of the 24 combinations of mesh, load and speed yields a gain of 1.00 point. These intervals capture resampling variation within the same meshes.
+
+| First proposal | Mean delivery | Passed / 1,344 | All four / 336 |
+| --- | ---: | ---: | ---: |
+| Uniform random, expectation | 11.82% | 267.4 | 31.0 |
+| Center | 12.58% | 294 | 35 |
+| Original GPT-OSS | 12.31% | 270 | 23 |
+| v1 attention adapter | 17.92% | 372 | 58 |
+| Short supervision and short duels | 16.45% | 341 | 48 |
+| Full supervision | 14.83% | 328 | 49 |
+| Full supervision and direct reward | 15.18% | 333 | 47 |
+| Full supervision and duels | **15.58%** | **335** | **47** |
+| Individual exported checkpoint | 15.52% | 328 | 44 |
+| Best mean over 2,700 short trials | 19.20% | 389 | 68 |
+| Best long mean with hindsight | 24.73% | 505 | 101 |
+
+The [individual deployment choice](../reports/turn-export.json) was fixed on validation. The v1 adapter still outperformed the new output-only league ensemble by 2.34 points. The league gained 0.41 points over direct reward with the same feedback. That interval just includes zero. The earlier attention adapter, the output-only policies and the exhaustive short simulation control have different training or inference budgets.
+
+**Reliability depends on the unit counted.** Self-play gained 30 individual passes and lost 23. It gained nine installations passing all four conditions and lost eleven. The change in that stricter rate was −0.60 percentage points, with a 90% interval of −2.68 to +1.49. Across all 960 requests, including earlier tests, delivery rose from 14.10% to 14.94% while the number passing all four went from 129 to 124.
+
+On the 305 conditions both passed, credited delivery increased from 62.20% to 63.21%. Mean positive motor work fell from 50.35 to 49.09 eV, with mean load work nearly unchanged at 30.04 and 29.99 eV. Those shared cases account for 0.23 points of the overall gain, added passes for +1.24 and lost passes for −0.72. The changes in delivery by mesh were 44.21% to 46.45% on H16–S16, 0% to 0% on S16–S32 and 0.30% to 0.30% on S8–H16. Almost the entire gain came from the first pair.
+
+The [seven-placement check](disjoint-turns.md#did-the-gain-survive-removing-repeated-trajectories) removes exact physical repeats while keeping the same requests. [Static contact information](contact-fields.md), [fast motion estimates](fast-turns.md) and [asking for five tests](five-probes.md) give the designer different sources of information. These comparisons share a test set. The largest number among them is exploratory.
+
+## Score two players offline
+
+A base installation contains the 960 prompts, frozen states, output adapters and four grades for each move. From an empty working directory, run the following to reproduce the primary result. Use new file names for each run.
+
+```sh
+nanollm turns replay --policy full.sft --out sft.json
+nanollm turns replay --policy full.league --out league.json
+nanollm turns score league.json --against sft.json --trials duel.csv
+nanollm turns choose motion.json --policy full-fast-direct
+nanollm turns score motion.json --against league.json
+```
+
+The CSV contains both choices and their outcomes on every condition. Add `--json` for paired scores. Omitting `--against` uses `220` on the full menu or the first allowed option on the [restricted menu](disjoint-turns.md). The motion policy sees a table of cheap estimates. It scored 20.90% with 76 requests passing all four on the reserved set. That result illustrates the value of giving a model more mechanical information at inference.
+
 ## What is fixed?
 
 Use the [frozen schedule](../configs/full-turns.json), the original v1 prompts and the unedited rotors in [AtomPile Machines](data.md#build-atompile-machines). Keep the 5 fs step and the same [four operating conditions](../configs/robust.json) used in the earlier transfer tests. For each placement, run until both gears have covered their joint tooth cycle or until the simulation stops early. A reverse start includes half a pitch for acceleration. Measure work, ratio, phase, reaction, clearance and energy balance. Preserve every failure, including collisions and failed seating. Grade the four conditions with a **single** choice of placement.
@@ -153,6 +195,21 @@ python scripts/turn_limits.py validation --verify
 python scripts/turn_limits.py validation --dataset artifacts/experiments/full-turns --sha256 "$TURN_SHA" --verify
 ```
 
+### Which failures could a better policy fix?
+
+In the [held-out runs](../reports/full-test.json), 17,526 of the 43,665 trajectories completed, 26,040 stopped on collision, 76 could not seat and 23 slipped. Completion alone does not ensure a pass. Of 288,000 grades, 55,485 passed. Of 72,000 placements on 960 requests, 6,588 passed all four. These were concentrated in 268 requests. Applying the [same test](../reports/turn-limits-test.json) to the 336 reserved requests gives the following breakdown.
+
+| Pair | At least one condition impossible | Each possible, no common choice | One placement passes all four |
+| --- | ---: | ---: | ---: |
+| H16–S16 | 8 | 3 | 101 |
+| S16–S32 | 112 | 0 | 0 |
+| S8–H16 | 108 | 4 | 0 |
+| Total | 228 | 7 | 101 |
+
+On H16–S16 all 11 remaining requests would become feasible without the support limit. On S8–H16, seven requests would become feasible without the minimum separation check, and 55 without both minimum separation and support limits. Removing the gates can identify a mechanism to improve. The reported grades keep every gate.
+
+On S16–S32 **every** reserved request lacked even a placement that completed all four trajectories with valid energy accounts. The same was true of 56 requests on S8–H16. Selecting more carefully among the same choices cannot solve these 168 requests. A change in the range of allowed installations, the parts or the commanded operating point would require a new test.
+
 ## Does short self-play concentrate on too few moves?
 
 The [first six fits](../reports/full-fits-short.json) used the original 36 short tests. Each supervised run made 400 updates. Each continuation made 400 more with 614,400 matches. Together the three seeds used 2,400 updates and 1,843,200 matches. Only the rank-64 output update changed. The original forward passes through GPT-OSS supplied the prompt states.
@@ -220,6 +277,12 @@ python scripts/variation_fit.py short --verify
 python scripts/variation_choices.py short
 pytest -q tests/test_turn_records.py
 ```
+
+### Did emphasizing the changing part of the prompt help?
+
+The [three planned comparisons](../reports/full-evaluation.json) under `cohorts.reserved.variation.full_to_full` use all four passes as their main endpoint. Exchanging the relative power of the two components moved complete coverage from 47 to 46 and delivery from 15.58% to 15.90%. Emphasizing passes at that scale exchanged seven successful requests for seven others, leaving coverage at 46 with 15.89% delivery. Its own supervised starting point passed 53 at 16.04%. All three paired intervals for the change in complete coverage include zero.
+
+The original league proposed `100` on 147 of the 336 requests. Repeating this most frequent training code on **every** request scored 16.01% and passed 51. The comparison gives little evidence that varying the proposed code with the prompt helped the original league on these three meshes.
 
 ## Inspect the 75 possible mountings
 

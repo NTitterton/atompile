@@ -127,3 +127,40 @@ def describe(result):
         )
         lines.append("")
     return "\n".join(lines).rstrip()
+
+
+GRADES = exam.FILE.with_name("turn-grades.parquet")
+SHA256 = "5d782193994c97bf7e10b301a604d4578c44fcc2b0e20842356c5b03ebb448cb"
+
+
+def configure(sub):
+    cmd = sub.add_parser("score", help="Compare committed answers on all four complete-cycle tests")
+    cmd.add_argument("candidate", type=Path, help="JSON object of IDs and three-digit answers")
+    cmd.add_argument(
+        "--against",
+        type=Path,
+        help="Opponent answers, default 220 or first legal restricted choice",
+    )
+    cmd.add_argument(
+        "--disjoint",
+        action="store_true",
+        help="Use the seven-option panel of 336 reserved requests",
+    )
+    cmd.add_argument(
+        "--trials", type=Path, help="New CSV with both players' codes and individual outcomes"
+    )
+    cmd.add_argument(
+        "--json", action="store_true", help="Print scores and paired differences as JSON"
+    )
+
+
+def run(a):
+    result = score(
+        a.candidate, a.against, table=GRADES, sha256=SHA256, disjoint=a.disjoint, trials=a.trials
+    )
+    if a.json:
+        print(json.dumps(result, allow_nan=False, indent=2))
+    else:
+        print(describe(result))
+        if a.trials:
+            print("\nSaved individual trials to", a.trials)

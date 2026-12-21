@@ -76,3 +76,40 @@ def test_only_seven_allowed(tmp_path):
     path.write_text("{}")
     with pytest.raises(ValueError, match="one unique"):
         ref.score(path, table=tmp_path / "absent", sha256=pin)
+
+
+def test_command_grades_only_after_commit(tmp_path, monkeypatch, capsys):
+    from nanollm.cli import parser
+
+    path = tmp_path / "policy.json"
+    other = tmp_path / "other.json"
+    table, pin = synthetic(tmp_path)
+    monkeypatch.setattr(ref, "GRADES", table)
+    monkeypatch.setattr(ref, "SHA256", pin)
+    rows = dj.questions()
+    path.write_text(json.dumps({q["id"]: q["codes"][1] for q in rows}))
+    other.write_text(json.dumps(dj.decisions(rows)))
+    out = tmp_path / "choices.csv"
+    command = parser().parse_args(
+        [
+            "turns",
+            "score",
+            str(path),
+            "--against",
+            str(other),
+            "--disjoint",
+            "--trials",
+            str(out),
+            "--json",
+        ]
+    )
+    exam.run(command)
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["reserved"]["opponent"]["perfect"] == 336
+    assert summary["reserved"]["candidate"]["passed"] == 0
+    assert summary["distinct_motions"] == 9408
+    assert len(out.read_text().splitlines()) == 1345
+    command.disjoint = False
+    monkeypatch.setattr(ref, "GRADES", tmp_path / "absent")
+    with pytest.raises(ValueError, match="one unique"):
+        exam.run(command)

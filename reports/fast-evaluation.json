@@ -1,0 +1,4680 @@
+{
+  "configuration": "df463301376ee90cb920a8f5bb4667da3ffdd7dcd041ac9816f9eeca8c6c0f06",
+  "choices": "47dd714864aa3bf6de8493e4e80e366a39a8176438af3daac15eb7d84a959af9",
+  "test": "59d846d9dce9a9c03b4e83e57898091bc6c551d043b65142851b1229b4c4f691",
+  "primary": [
+    "fast_gpt.league",
+    "field.league"
+  ],
+  "metrics": {
+    "fast_results.py": "afa1427ab98729ec1bf13a359fc88793342e1109e3d51b396087584677c090c4",
+    "fast_errors.py": "a3f47050c43b90cebb217d772209fe3741df536a552a619f7efe5c1593737210",
+    "turn_results.py": "f1cf77713e185ce6bba66954c726c39b7793c9e9eb0aa6672be37b0e2a7316a7",
+    "turn_metrics.py": "fe344511ae435b59da77bb21f50d91fb2139c6784e4bd271cb65a7e8f221e8e8"
+  },
+  "results": {
+    "reserved": {
+      "baselines": {
+        "requests": 336,
+        "actions": 75,
+        "conditions": 4,
+        "possible": 101,
+        "any_pass": 165,
+        "none": 171,
+        "possible_per_request": [
+          235,
+          5,
+          4,
+          6,
+          2,
+          5,
+          4,
+          3,
+          0,
+          3,
+          3,
+          2,
+          5,
+          2,
+          1,
+          2,
+          3,
+          0,
+          1,
+          4,
+          2,
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          4,
+          2,
+          0,
+          1,
+          2,
+          3,
+          0,
+          4,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "best_pass_count": [
+          171,
+          39,
+          13,
+          12,
+          101
+        ],
+        "uniform": {
+          "delivery": 0.11815463012134918,
+          "expected_perfect": 31.04,
+          "expected_passes": 267.4266666666667
+        },
+        "oracle": {
+          "delivery": 0.24727580691129888,
+          "perfect": 101,
+          "passes": 505
+        },
+        "pass_first_oracle": {
+          "delivery": 0.24727580691129888,
+          "perfect": 101
+        }
+      },
+      "cells": [
+        [
+          "H16-S16",
+          -810,
+          18,
+          21
+        ],
+        [
+          "H16-S16",
+          -810,
+          54,
+          12
+        ],
+        [
+          "H16-S16",
+          -360,
+          18,
+          15
+        ],
+        [
+          "H16-S16",
+          -360,
+          54,
+          30
+        ],
+        [
+          "H16-S16",
+          360,
+          18,
+          6
+        ],
+        [
+          "H16-S16",
+          360,
+          54,
+          1
+        ],
+        [
+          "H16-S16",
+          810,
+          18,
+          12
+        ],
+        [
+          "H16-S16",
+          810,
+          54,
+          15
+        ],
+        [
+          "S16-S32",
+          -810,
+          18,
+          7
+        ],
+        [
+          "S16-S32",
+          -810,
+          54,
+          19
+        ],
+        [
+          "S16-S32",
+          -360,
+          18,
+          22
+        ],
+        [
+          "S16-S32",
+          -360,
+          54,
+          12
+        ],
+        [
+          "S16-S32",
+          360,
+          18,
+          12
+        ],
+        [
+          "S16-S32",
+          360,
+          54,
+          13
+        ],
+        [
+          "S16-S32",
+          810,
+          18,
+          15
+        ],
+        [
+          "S16-S32",
+          810,
+          54,
+          12
+        ],
+        [
+          "S8-H16",
+          -810,
+          18,
+          12
+        ],
+        [
+          "S8-H16",
+          -810,
+          54,
+          11
+        ],
+        [
+          "S8-H16",
+          -360,
+          18,
+          16
+        ],
+        [
+          "S8-H16",
+          -360,
+          54,
+          24
+        ],
+        [
+          "S8-H16",
+          360,
+          18,
+          11
+        ],
+        [
+          "S8-H16",
+          360,
+          54,
+          15
+        ],
+        [
+          "S8-H16",
+          810,
+          18,
+          6
+        ],
+        [
+          "S8-H16",
+          810,
+          54,
+          17
+        ]
+      ],
+      "scores": {
+        "interpolated": {
+          "requests": 336,
+          "distinct": 44,
+          "mode": "000",
+          "frequency": 221,
+          "passed": 403,
+          "perfect": 75,
+          "pass_distribution": [
+            218,
+            12,
+            2,
+            29,
+            75
+          ],
+          "delivery": {
+            "requests": 0.20285486238812026,
+            "cells": 0.20175781561886644
+          },
+          "perfect_fraction": {
+            "requests": 0.22321428571428573,
+            "cells": 0.22093253968253967
+          },
+          "worst": 0.11080944165914243,
+          "conditional": 0.6765184492546742,
+          "utility": 0.17984350720587583,
+          "by_condition": [
+            88,
+            107,
+            107,
+            101
+          ]
+        },
+        "fast_gpt.sft": {
+          "requests": 336,
+          "distinct": 68,
+          "mode": "400",
+          "frequency": 21,
+          "passed": 420,
+          "perfect": 75,
+          "pass_distribution": [
+            205,
+            22,
+            4,
+            30,
+            75
+          ],
+          "delivery": {
+            "requests": 0.21001330670910062,
+            "cells": 0.21056237782102238
+          },
+          "perfect_fraction": {
+            "requests": 0.22321428571428573,
+            "cells": 0.2278769841269841
+          },
+          "worst": 0.1121435117771941,
+          "conditional": 0.672042581469122,
+          "utility": 0.18554585797612402,
+          "by_condition": [
+            100,
+            107,
+            110,
+            103
+          ]
+        },
+        "fast_gpt.league": {
+          "requests": 336,
+          "distinct": 51,
+          "mode": "441",
+          "frequency": 51,
+          "passed": 421,
+          "perfect": 72,
+          "pass_distribution": [
+            204,
+            21,
+            5,
+            34,
+            72
+          ],
+          "delivery": {
+            "requests": 0.2086836841126225,
+            "cells": 0.21043638629208558
+          },
+          "perfect_fraction": {
+            "requests": 0.21428571428571427,
+            "cells": 0.2183531746031746
+          },
+          "worst": 0.10695839354667999,
+          "conditional": 0.6662015948868517,
+          "utility": 0.18325236147113685,
+          "by_condition": [
+            100,
+            106,
+            109,
+            106
+          ]
+        },
+        "fast_gpt.direct": {
+          "requests": 336,
+          "distinct": 66,
+          "mode": "401",
+          "frequency": 28,
+          "passed": 421,
+          "perfect": 79,
+          "pass_distribution": [
+            210,
+            15,
+            6,
+            26,
+            79
+          ],
+          "delivery": {
+            "requests": 0.20877914755331753,
+            "cells": 0.20865243743447923
+          },
+          "perfect_fraction": {
+            "requests": 0.23511904761904762,
+            "cells": 0.23412698412698416
+          },
+          "worst": 0.11476560326901424,
+          "conditional": 0.666506352284225,
+          "utility": 0.1852757614822417,
+          "by_condition": [
+            98,
+            109,
+            110,
+            104
+          ]
+        },
+        "fast.sft": {
+          "requests": 336,
+          "distinct": 69,
+          "mode": "000",
+          "frequency": 15,
+          "passed": 415,
+          "perfect": 77,
+          "pass_distribution": [
+            212,
+            15,
+            4,
+            28,
+            77
+          ],
+          "delivery": {
+            "requests": 0.2077931346603082,
+            "cells": 0.20713790981590172
+          },
+          "perfect_fraction": {
+            "requests": 0.22916666666666666,
+            "cells": 0.23402777777777775
+          },
+          "worst": 0.11539985469743495,
+          "conditional": 0.6729493324902512,
+          "utility": 0.18469481466958987,
+          "by_condition": [
+            97,
+            106,
+            108,
+            104
+          ]
+        },
+        "fast.league": {
+          "requests": 336,
+          "distinct": 64,
+          "mode": "441",
+          "frequency": 38,
+          "passed": 409,
+          "perfect": 67,
+          "pass_distribution": [
+            207,
+            18,
+            9,
+            35,
+            67
+          ],
+          "delivery": {
+            "requests": 0.2026515169454926,
+            "cells": 0.2021044979489106
+          },
+          "perfect_fraction": {
+            "requests": 0.19940476190476192,
+            "cells": 0.1976190476190476
+          },
+          "worst": 0.09966717509024275,
+          "conditional": 0.6659257671754085,
+          "utility": 0.17690543148168017,
+          "by_condition": [
+            92,
+            105,
+            109,
+            103
+          ]
+        },
+        "fast.direct": {
+          "requests": 336,
+          "distinct": 71,
+          "mode": "041",
+          "frequency": 14,
+          "passed": 419,
+          "perfect": 76,
+          "pass_distribution": [
+            208,
+            19,
+            3,
+            30,
+            76
+          ],
+          "delivery": {
+            "requests": 0.20900926860606361,
+            "cells": 0.20834345303565796
+          },
+          "perfect_fraction": {
+            "requests": 0.2261904761904762,
+            "cells": 0.22589285714285715
+          },
+          "worst": 0.11457367890282429,
+          "conditional": 0.670425911710142,
+          "utility": 0.1854003711802538,
+          "by_condition": [
+            98,
+            108,
+            108,
+            105
+          ]
+        },
+        "field.league": {
+          "requests": 336,
+          "distinct": 23,
+          "mode": "441",
+          "frequency": 78,
+          "passed": 396,
+          "perfect": 67,
+          "pass_distribution": [
+            213,
+            17,
+            6,
+            33,
+            67
+          ],
+          "delivery": {
+            "requests": 0.19375184866391418,
+            "cells": 0.19382033689015696
+          },
+          "perfect_fraction": {
+            "requests": 0.19940476190476192,
+            "cells": 0.19156746031746033
+          },
+          "worst": 0.09495594713253387,
+          "conditional": 0.6575820318290421,
+          "utility": 0.16905287328106905,
+          "by_condition": [
+            84,
+            106,
+            108,
+            98
+          ]
+        },
+        "contact.league": {
+          "requests": 336,
+          "distinct": 31,
+          "mode": "041",
+          "frequency": 34,
+          "passed": 407,
+          "perfect": 65,
+          "pass_distribution": [
+            204,
+            23,
+            8,
+            36,
+            65
+          ],
+          "delivery": {
+            "requests": 0.19836228314415214,
+            "cells": 0.19834288164814243
+          },
+          "perfect_fraction": {
+            "requests": 0.19345238095238096,
+            "cells": 0.18531746031746033
+          },
+          "worst": 0.09218564554259376,
+          "conditional": 0.6550341733310575,
+          "utility": 0.1718181237437625,
+          "by_condition": [
+            91,
+            106,
+            108,
+            102
+          ]
+        }
+      },
+      "paired": [
+        {
+          "left": "fast_gpt.league",
+          "right": "field.league",
+          "n": 336,
+          "same_code": 121,
+          "delivery": {
+            "requests": 0.014931835448708337,
+            "cells": 0.016616049401928592,
+            "interval": [
+              0.009238780522857162,
+              0.020779421419013885
+            ]
+          },
+          "contributions": {
+            "joint": 0.005928283642464749,
+            "gained": 0.015442232397078568,
+            "lost": -0.0064386805908349795
+          },
+          "perfect": {
+            "delta": 5,
+            "gained": 10,
+            "lost": 5,
+            "fraction": {
+              "requests": 0.01488095238095238,
+              "cells": 0.026785714285714284,
+              "interval": [
+                -0.002976190476190476,
+                0.03273809523809524
+              ]
+            }
+          },
+          "cases": {
+            "common": 381,
+            "gained": 40,
+            "lost": 15,
+            "delivery": {
+              "left": 0.681670632823336,
+              "right": 0.6607582621790508,
+              "delta": 0.0209123706442851
+            },
+            "load_work_ev": {
+              "left": 29.267243708832442,
+              "right": 29.42140232746125,
+              "delta": -0.15415861862880936
+            },
+            "positive_work_ev": {
+              "left": 43.81079960109045,
+              "right": 45.44731434710365,
+              "delta": -1.6365147460131948
+            },
+            "net_work_ev": {
+              "left": 29.395804979983406,
+              "right": 29.55951268700742,
+              "delta": -0.16370770702401435
+            }
+          }
+        },
+        {
+          "left": "fast.league",
+          "right": "contact.league",
+          "n": 336,
+          "same_code": 77,
+          "delivery": {
+            "requests": 0.004289233801340523,
+            "cells": 0.0037616163007681606,
+            "interval": [
+              -0.0009905331406036872,
+              0.009553056077184341
+            ]
+          },
+          "contributions": {
+            "joint": 0.004806125479389945,
+            "gained": 0.010603953255104612,
+            "lost": -0.011120844933154033
+          },
+          "perfect": {
+            "delta": 2,
+            "gained": 7,
+            "lost": 5,
+            "fraction": {
+              "requests": 0.005952380952380952,
+              "cells": 0.0123015873015873,
+              "interval": [
+                -0.008928571428571428,
+                0.020833333333333332
+              ]
+            }
+          },
+          "cases": {
+            "common": 381,
+            "gained": 28,
+            "lost": 26,
+            "delivery": {
+              "left": 0.6774591223094002,
+              "right": 0.6605052308545443,
+              "delta": 0.016953891454855867
+            },
+            "load_work_ev": {
+              "left": 29.181897979744544,
+              "right": 29.261162112128673,
+              "delta": -0.0792641323841337
+            },
+            "positive_work_ev": {
+              "left": 43.976905359119186,
+              "right": 45.21827381716489,
+              "delta": -1.241368458045713
+            },
+            "net_work_ev": {
+              "left": 29.33204020940336,
+              "right": 29.38654062830388,
+              "delta": -0.054500418900521985
+            }
+          }
+        },
+        {
+          "left": "fast_gpt.league",
+          "right": "fast.league",
+          "n": 336,
+          "same_code": 140,
+          "delivery": {
+            "requests": 0.0060321671671298505,
+            "cells": 0.00833188834317492,
+            "interval": [
+              0.00197099796115797,
+              0.010262378602536825
+            ]
+          },
+          "contributions": {
+            "joint": 0.0007927710579990159,
+            "gained": 0.008521317908085847,
+            "lost": -0.0032819217989550117
+          },
+          "perfect": {
+            "delta": 5,
+            "gained": 6,
+            "lost": 1,
+            "fraction": {
+              "requests": 0.01488095238095238,
+              "cells": 0.020734126984126983,
+              "interval": [
+                0.002976190476190476,
+                0.026785714285714284
+              ]
+            }
+          },
+          "cases": {
+            "common": 401,
+            "gained": 20,
+            "lost": 8,
+            "delivery": {
+              "left": 0.6708683794984968,
+              "right": 0.6682113114138318,
+              "delta": 0.002657068084665031
+            },
+            "load_work_ev": {
+              "left": 29.081419899310877,
+              "right": 29.114661463120395,
+              "delta": -0.03324156380952374
+            },
+            "positive_work_ev": {
+              "left": 44.43476482947413,
+              "right": 44.61274338051913,
+              "delta": -0.17797855104498578
+            },
+            "net_work_ev": {
+              "left": 29.218171008956524,
+              "right": 29.267372141811276,
+              "delta": -0.04920113285475046
+            }
+          }
+        },
+        {
+          "left": "fast_gpt.league",
+          "right": "fast_gpt.sft",
+          "n": 336,
+          "same_code": 155,
+          "delivery": {
+            "requests": -0.0013296225964781827,
+            "cells": -0.00012599152893680472,
+            "interval": [
+              -0.004339541513541912,
+              0.0017654127794207602
+            ]
+          },
+          "contributions": {
+            "joint": -0.0013994178088590113,
+            "gained": 0.004286155265421362,
+            "lost": -0.0042163600530405335
+          },
+          "perfect": {
+            "delta": -3,
+            "gained": 3,
+            "lost": 6,
+            "fraction": {
+              "requests": -0.008928571428571428,
+              "cells": -0.009523809523809523,
+              "interval": [
+                -0.023809523809523808,
+                0.005952380952380952
+              ]
+            }
+          },
+          "cases": {
+            "common": 408,
+            "gained": 13,
+            "lost": 12,
+            "delivery": {
+              "left": 0.6733095067907802,
+              "right": 0.677919353690551,
+              "delta": -0.00460984689977086
+            },
+            "load_work_ev": {
+              "left": 29.576436325990098,
+              "right": 29.497662030877475,
+              "delta": 0.07877429511262436
+            },
+            "positive_work_ev": {
+              "left": 45.00598835241062,
+              "right": 44.64564753127039,
+              "delta": 0.36034082114022936
+            },
+            "net_work_ev": {
+              "left": 29.70138188501721,
+              "right": 29.62078509049664,
+              "delta": 0.08059679452057733
+            }
+          }
+        },
+        {
+          "left": "fast_gpt.league",
+          "right": "fast_gpt.direct",
+          "n": 336,
+          "same_code": 179,
+          "delivery": {
+            "requests": -9.546344069504989e-05,
+            "cells": 0.0017839488576062948,
+            "interval": [
+              -0.0033095894703287746,
+              0.0032191170006780523
+            ]
+          },
+          "contributions": {
+            "joint": -0.00043853726710544233,
+            "gained": 0.00566130236152266,
+            "lost": -0.005318228535112266
+          },
+          "perfect": {
+            "delta": -7,
+            "gained": 2,
+            "lost": 9,
+            "fraction": {
+              "requests": -0.020833333333333332,
+              "cells": -0.015773809523809523,
+              "interval": [
+                -0.03571428571428571,
+                -0.005952380952380952
+              ]
+            }
+          },
+          "cases": {
+            "common": 406,
+            "gained": 15,
+            "lost": 15,
+            "delivery": {
+              "left": 0.6720740913139857,
+              "right": 0.673525800887852,
+              "delta": -0.001451709573866292
+            },
+            "load_work_ev": {
+              "left": 29.27415877773206,
+              "right": 29.221010556700932,
+              "delta": 0.05314822103112784
+            },
+            "positive_work_ev": {
+              "left": 44.67139124875154,
+              "right": 44.760381509827354,
+              "delta": -0.08899026107581907
+            },
+            "net_work_ev": {
+              "left": 29.39935803533501,
+              "right": 29.34540180619286,
+              "delta": 0.05395622914215194
+            }
+          }
+        },
+        {
+          "left": "fast_gpt.league",
+          "right": "interpolated",
+          "n": 336,
+          "same_code": 43,
+          "delivery": {
+            "requests": 0.005828821724502173,
+            "cells": 0.008678570673219093,
+            "interval": [
+              0.0008145188536684907,
+              0.011146559700828727
+            ]
+          },
+          "contributions": {
+            "joint": -0.001580050864497674,
+            "gained": 0.014370245355644436,
+            "lost": -0.006961372766644589
+          },
+          "perfect": {
+            "delta": -3,
+            "gained": 5,
+            "lost": 8,
+            "fraction": {
+              "requests": -0.008928571428571428,
+              "cells": -0.002579365079365079,
+              "interval": [
+                -0.026785714285714284,
+                0.008928571428571428
+              ]
+            }
+          },
+          "cases": {
+            "common": 385,
+            "gained": 36,
+            "lost": 18,
+            "delivery": {
+              "left": 0.6783305498425415,
+              "right": 0.6838463637695152,
+              "delta": -0.005515813926973699
+            },
+            "load_work_ev": {
+              "left": 29.057603674151594,
+              "right": 28.989943959194996,
+              "delta": 0.0676597149565945
+            },
+            "positive_work_ev": {
+              "left": 43.87648779149072,
+              "right": 43.40009326156669,
+              "delta": 0.4763945299240291
+            },
+            "net_work_ev": {
+              "left": 29.18147656440611,
+              "right": 29.113747280977343,
+              "delta": 0.06772928342876586
+            }
+          }
+        },
+        {
+          "left": "fast.league",
+          "right": "interpolated",
+          "n": 336,
+          "same_code": 33,
+          "delivery": {
+            "requests": -0.0002033454426276795,
+            "cells": 0.0003466823300441741,
+            "interval": [
+              -0.0054596179017697925,
+              0.005050762232252712
+            ]
+          },
+          "contributions": {
+            "joint": -0.0024068139261825584,
+            "gained": 0.011693638050405849,
+            "lost": -0.009490169566850972
+          },
+          "perfect": {
+            "delta": -8,
+            "gained": 4,
+            "lost": 12,
+            "fraction": {
+              "requests": -0.023809523809523808,
+              "cells": -0.023313492063492064,
+              "interval": [
+                -0.041666666666666664,
+                -0.005952380952380952
+              ]
+            }
+          },
+          "cases": {
+            "common": 379,
+            "gained": 30,
+            "lost": 24,
+            "delivery": {
+              "left": 0.6771698924406244,
+              "right": 0.6857048737514141,
+              "delta": -0.008534981310789865
+            },
+            "load_work_ev": {
+              "left": 29.038674712241463,
+              "right": 28.9454760031089,
+              "delta": 0.09319870913256094
+            },
+            "positive_work_ev": {
+              "left": 43.796775573881106,
+              "right": 43.15262993374773,
+              "delta": 0.6441456401333727
+            },
+            "net_work_ev": {
+              "left": 29.183210568247343,
+              "right": 29.0708706869863,
+              "delta": 0.11233988126104871
+            }
+          }
+        },
+        {
+          "left": "fast.league",
+          "right": "fast.sft",
+          "n": 336,
+          "same_code": 138,
+          "delivery": {
+            "requests": -0.005141617714815576,
+            "cells": -0.005033411866991079,
+            "interval": [
+              -0.008835540860752507,
+              -0.0016490128562963002
+            ]
+          },
+          "contributions": {
+            "joint": -0.0025573640652249807,
+            "gained": 0.004323655786601303,
+            "lost": -0.006907909436191899
+          },
+          "perfect": {
+            "delta": -10,
+            "gained": 3,
+            "lost": 13,
+            "fraction": {
+              "requests": -0.02976190476190476,
+              "cells": -0.036408730158730154,
+              "interval": [
+                -0.047619047619047616,
+                -0.011904761904761904
+              ]
+            }
+          },
+          "cases": {
+            "common": 395,
+            "gained": 14,
+            "lost": 20,
+            "delivery": {
+              "left": 0.6748168237912657,
+              "right": 0.6835183359524363,
+              "delta": -0.008701512161170566
+            },
+            "load_work_ev": {
+              "left": 29.47037310516089,
+              "right": 29.37325782635377,
+              "delta": 0.09711527880712169
+            },
+            "positive_work_ev": {
+              "left": 44.61244977053248,
+              "right": 43.72547400841528,
+              "delta": 0.8869757621172004
+            },
+            "net_work_ev": {
+              "left": 29.615903377221418,
+              "right": 29.506697326787155,
+              "delta": 0.10920605043425924
+            }
+          }
+        },
+        {
+          "left": "fast.league",
+          "right": "fast.direct",
+          "n": 336,
+          "same_code": 145,
+          "delivery": {
+            "requests": -0.006357751660571009,
+            "cells": -0.006238955086747322,
+            "interval": [
+              -0.010136450276569457,
+              -0.0027040658344753025
+            ]
+          },
+          "contributions": {
+            "joint": -0.0025974321611794728,
+            "gained": 0.0038694422514358425,
+            "lost": -0.00762976175082738
+          },
+          "perfect": {
+            "delta": -9,
+            "gained": 2,
+            "lost": 11,
+            "fraction": {
+              "requests": -0.026785714285714284,
+              "cells": -0.02827380952380952,
+              "interval": [
+                -0.044642857142857144,
+                -0.011904761904761904
+              ]
+            }
+          },
+          "cases": {
+            "common": 398,
+            "gained": 11,
+            "lost": 21,
+            "delivery": {
+              "left": 0.6712640914291768,
+              "right": 0.6800353196317523,
+              "delta": -0.008771228202575908
+            },
+            "load_work_ev": {
+              "left": 29.252234571080553,
+              "right": 29.16321604182804,
+              "delta": 0.08901852925251226
+            },
+            "positive_work_ev": {
+              "left": 44.551578256797455,
+              "right": 43.686877983930735,
+              "delta": 0.8647002728667234
+            },
+            "net_work_ev": {
+              "left": 29.39775547016047,
+              "right": 29.298113124037016,
+              "delta": 0.09964234612345269
+            }
+          }
+        }
+      ],
+      "by_mesh": {
+        "H16-S16": {
+          "baselines": {
+            "requests": 112,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 101,
+            "any_pass": 112,
+            "none": 0,
+            "possible_per_request": [
+              11,
+              5,
+              4,
+              6,
+              2,
+              5,
+              4,
+              3,
+              0,
+              3,
+              3,
+              2,
+              5,
+              2,
+              1,
+              2,
+              3,
+              0,
+              1,
+              4,
+              2,
+              0,
+              1,
+              2,
+              1,
+              0,
+              0,
+              0,
+              4,
+              2,
+              0,
+              1,
+              2,
+              3,
+              0,
+              4,
+              0,
+              0,
+              1,
+              2,
+              0,
+              0,
+              2,
+              1,
+              0,
+              0,
+              3,
+              1,
+              1,
+              2,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              2,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "best_pass_count": [
+              0,
+              1,
+              2,
+              8,
+              101
+            ],
+            "uniform": {
+              "delivery": 0.3465649475627554,
+              "expected_perfect": 31.04,
+              "expected_passes": 260.82666666666665
+            },
+            "oracle": {
+              "delivery": 0.6548357222147982,
+              "perfect": 101,
+              "passes": 433
+            },
+            "pass_first_oracle": {
+              "delivery": 0.6548357222147982,
+              "perfect": 101
+            }
+          },
+          "policies": {
+            "interpolated": {
+              "n": 112,
+              "passes": 397,
+              "perfect": 75,
+              "mean": 0.6001430387388511,
+              "conditional": 0.6772394996347741,
+              "failures": {
+                "collision": 3,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 19,
+                "support": 41,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast_gpt.sft": {
+              "n": 112,
+              "passes": 397,
+              "perfect": 75,
+              "mean": 0.6020977154853636,
+              "conditional": 0.6794452809507378,
+              "failures": {
+                "collision": 2,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 18,
+                "support": 45,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast_gpt.league": {
+              "n": 112,
+              "passes": 398,
+              "perfect": 72,
+              "mean": 0.5978517168015861,
+              "conditional": 0.6729587163997752,
+              "failures": {
+                "collision": 3,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 20,
+                "support": 42,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast_gpt.direct": {
+              "n": 112,
+              "passes": 406,
+              "perfect": 79,
+              "mean": 0.6089892671107572,
+              "conditional": 0.6719881568118701,
+              "failures": {
+                "collision": 2,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 13,
+                "support": 36,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast.sft": {
+              "n": 112,
+              "passes": 402,
+              "perfect": 77,
+              "mean": 0.6078149931974975,
+              "conditional": 0.6773659625683552,
+              "failures": {
+                "collision": 3,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 12,
+                "support": 38,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast.league": {
+              "n": 112,
+              "passes": 390,
+              "perfect": 67,
+              "mean": 0.5850532716182153,
+              "conditional": 0.6720611940640011,
+              "failures": {
+                "collision": 3,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 23,
+                "support": 45,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast.direct": {
+              "n": 112,
+              "passes": 403,
+              "perfect": 76,
+              "mean": 0.6093549428448408,
+              "conditional": 0.6773970580508404,
+              "failures": {
+                "collision": 2,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 14,
+                "support": 37,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "field.league": {
+              "n": 112,
+              "passes": 383,
+              "perfect": 67,
+              "mean": 0.5640359375960043,
+              "conditional": 0.6597600523316187,
+              "failures": {
+                "collision": 4,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 30,
+                "support": 55,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "contact.league": {
+              "n": 112,
+              "passes": 385,
+              "perfect": 65,
+              "mean": 0.5667329490587892,
+              "conditional": 0.6594710679956821,
+              "failures": {
+                "collision": 5,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 29,
+                "support": 52,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        },
+        "S16-S32": {
+          "baselines": {
+            "requests": 112,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 0,
+            "any_pass": 0,
+            "none": 112,
+            "possible_per_request": [
+              112
+            ],
+            "best_pass_count": [
+              112,
+              0,
+              0,
+              0,
+              0
+            ],
+            "uniform": {
+              "delivery": 0.0,
+              "expected_perfect": 0.0,
+              "expected_passes": 0.0
+            },
+            "oracle": {
+              "delivery": 0.0,
+              "perfect": 0,
+              "passes": 0
+            },
+            "pass_first_oracle": {
+              "delivery": 0.0,
+              "perfect": 0
+            }
+          },
+          "policies": {
+            "interpolated": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 445,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 3,
+                "support": 3,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast_gpt.sft": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 442,
+                "slipped": 0,
+                "unseated": 5,
+                "balance": 0,
+                "clearance": 1,
+                "support": 1,
+                "ratio": 0,
+                "phase": 1
+              }
+            },
+            "fast_gpt.league": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 441,
+                "slipped": 1,
+                "unseated": 5,
+                "balance": 0,
+                "clearance": 1,
+                "support": 1,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast_gpt.direct": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 441,
+                "slipped": 0,
+                "unseated": 5,
+                "balance": 0,
+                "clearance": 2,
+                "support": 2,
+                "ratio": 0,
+                "phase": 1
+              }
+            },
+            "fast.sft": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 444,
+                "slipped": 1,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 3,
+                "support": 3,
+                "ratio": 0,
+                "phase": 3
+              }
+            },
+            "fast.league": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 442,
+                "slipped": 1,
+                "unseated": 3,
+                "balance": 0,
+                "clearance": 2,
+                "support": 2,
+                "ratio": 0,
+                "phase": 2
+              }
+            },
+            "fast.direct": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 445,
+                "slipped": 0,
+                "unseated": 3,
+                "balance": 0,
+                "clearance": 0,
+                "support": 0,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "field.league": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 442,
+                "slipped": 3,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 3,
+                "support": 3,
+                "ratio": 0,
+                "phase": 2
+              }
+            },
+            "contact.league": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 446,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 2,
+                "support": 2,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        },
+        "S8-H16": {
+          "baselines": {
+            "requests": 112,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 0,
+            "any_pass": 53,
+            "none": 59,
+            "possible_per_request": [
+              112
+            ],
+            "best_pass_count": [
+              59,
+              38,
+              11,
+              4,
+              0
+            ],
+            "uniform": {
+              "delivery": 0.007898942801292153,
+              "expected_perfect": 0.0,
+              "expected_passes": 6.6
+            },
+            "oracle": {
+              "delivery": 0.08699169851909845,
+              "perfect": 0,
+              "passes": 72
+            },
+            "pass_first_oracle": {
+              "delivery": 0.08699169851909845,
+              "perfect": 0
+            }
+          },
+          "policies": {
+            "interpolated": {
+              "n": 112,
+              "passes": 6,
+              "perfect": 0,
+              "mean": 0.00842154842550975,
+              "conditional": 0.628808949104728,
+              "failures": {
+                "collision": 315,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 124,
+                "support": 106,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast_gpt.sft": {
+              "n": 112,
+              "passes": 23,
+              "perfect": 0,
+              "mean": 0.0279422046419384,
+              "conditional": 0.5442655512864523,
+              "failures": {
+                "collision": 250,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 166,
+                "support": 140,
+                "ratio": 0,
+                "phase": 1
+              }
+            },
+            "fast_gpt.league": {
+              "n": 112,
+              "passes": 23,
+              "perfect": 0,
+              "mean": 0.02819933553628134,
+              "conditional": 0.5492740139240887,
+              "failures": {
+                "collision": 244,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 174,
+                "support": 141,
+                "ratio": 0,
+                "phase": 5
+              }
+            },
+            "fast_gpt.direct": {
+              "n": 112,
+              "passes": 15,
+              "perfect": 0,
+              "mean": 0.017348175549195387,
+              "conditional": 0.5181321764026355,
+              "failures": {
+                "collision": 243,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 183,
+                "support": 151,
+                "ratio": 0,
+                "phase": 5
+              }
+            },
+            "fast.sft": {
+              "n": 112,
+              "passes": 13,
+              "perfect": 0,
+              "mean": 0.015564410783427154,
+              "conditional": 0.5363735408442589,
+              "failures": {
+                "collision": 263,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 161,
+                "support": 137,
+                "ratio": 0,
+                "phase": 2
+              }
+            },
+            "fast.league": {
+              "n": 112,
+              "passes": 19,
+              "perfect": 0,
+              "mean": 0.022901279218262623,
+              "conditional": 0.5399880573569291,
+              "failures": {
+                "collision": 237,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 187,
+                "support": 146,
+                "ratio": 0,
+                "phase": 2
+              }
+            },
+            "fast.direct": {
+              "n": 112,
+              "passes": 16,
+              "perfect": 0,
+              "mean": 0.01767286297335011,
+              "conditional": 0.4948401632538031,
+              "failures": {
+                "collision": 240,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 182,
+                "support": 156,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "field.league": {
+              "n": 112,
+              "passes": 13,
+              "perfect": 0,
+              "mean": 0.017219608395737964,
+              "conditional": 0.5934141970223545,
+              "failures": {
+                "collision": 250,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 173,
+                "support": 146,
+                "ratio": 0,
+                "phase": 4
+              }
+            },
+            "contact.league": {
+              "n": 112,
+              "passes": 22,
+              "perfect": 0,
+              "mean": 0.028353900373667036,
+              "conditional": 0.5773885167001287,
+              "failures": {
+                "collision": 217,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 194,
+                "support": 168,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        }
+      },
+      "seeds": {
+        "fast_gpt.sft.617": {
+          "n": 336,
+          "passes": 421,
+          "perfect": 76,
+          "mean": 0.21035522731795842,
+          "conditional": 0.6715378278274017
+        },
+        "fast_gpt.sft.1279": {
+          "n": 336,
+          "passes": 421,
+          "perfect": 77,
+          "mean": 0.2099080514410508,
+          "conditional": 0.670110263982832
+        },
+        "fast_gpt.sft.8029": {
+          "n": 336,
+          "passes": 418,
+          "perfect": 73,
+          "mean": 0.2092027240752497,
+          "conditional": 0.6726518209500852
+        },
+        "fast_gpt.league.617": {
+          "n": 336,
+          "passes": 420,
+          "perfect": 72,
+          "mean": 0.20864054996986062,
+          "conditional": 0.667649759903554
+        },
+        "fast_gpt.league.1279": {
+          "n": 336,
+          "passes": 416,
+          "perfect": 70,
+          "mean": 0.20656258446222553,
+          "conditional": 0.6673560421087288
+        },
+        "fast_gpt.league.8029": {
+          "n": 336,
+          "passes": 414,
+          "perfect": 70,
+          "mean": 0.2054797029396363,
+          "conditional": 0.6670645428765005
+        },
+        "fast_gpt.direct.617": {
+          "n": 336,
+          "passes": 417,
+          "perfect": 78,
+          "mean": 0.2070860486489168,
+          "conditional": 0.6674428042785233
+        },
+        "fast_gpt.direct.1279": {
+          "n": 336,
+          "passes": 419,
+          "perfect": 81,
+          "mean": 0.20810818080533217,
+          "conditional": 0.6675355489316622
+        },
+        "fast_gpt.direct.8029": {
+          "n": 336,
+          "passes": 417,
+          "perfect": 76,
+          "mean": 0.2061425726007712,
+          "conditional": 0.6644019606125575
+        },
+        "fast.sft.617": {
+          "n": 336,
+          "passes": 413,
+          "perfect": 72,
+          "mean": 0.20674030245967445,
+          "conditional": 0.6727820012247034
+        },
+        "fast.sft.1279": {
+          "n": 336,
+          "passes": 410,
+          "perfect": 74,
+          "mean": 0.2059336095304154,
+          "conditional": 0.67506041758263
+        },
+        "fast.sft.8029": {
+          "n": 336,
+          "passes": 412,
+          "perfect": 77,
+          "mean": 0.20775767968654638,
+          "conditional": 0.677733790045433
+        },
+        "fast.league.617": {
+          "n": 336,
+          "passes": 403,
+          "perfect": 67,
+          "mean": 0.19971207760381263,
+          "conditional": 0.666037300991375
+        },
+        "fast.league.1279": {
+          "n": 336,
+          "passes": 405,
+          "perfect": 67,
+          "mean": 0.20074527214397694,
+          "conditional": 0.6661769031148272
+        },
+        "fast.league.8029": {
+          "n": 336,
+          "passes": 409,
+          "perfect": 69,
+          "mean": 0.20424711446515853,
+          "conditional": 0.6711690020566579
+        },
+        "fast.direct.617": {
+          "n": 336,
+          "passes": 421,
+          "perfect": 78,
+          "mean": 0.20938292913229692,
+          "conditional": 0.6684338640232947
+        },
+        "fast.direct.1279": {
+          "n": 336,
+          "passes": 416,
+          "perfect": 76,
+          "mean": 0.207242553091813,
+          "conditional": 0.6695528638350882
+        },
+        "fast.direct.8029": {
+          "n": 336,
+          "passes": 416,
+          "perfect": 77,
+          "mean": 0.208921641541696,
+          "conditional": 0.6749776111347103
+        }
+      },
+      "approximation": {
+        "all": {
+          "total": {
+            "trials": 100800,
+            "estimated": 17250,
+            "direct": 20057,
+            "both_passed": 15755,
+            "both_failed": 79248,
+            "false_pass": 1495,
+            "false_rejection": 4302,
+            "estimated_delivery": 0.10474965385912699,
+            "direct_delivery": 0.11815463012134918,
+            "bias": -0.013404976262222201,
+            "mae": 0.034111430004623036,
+            "contributions": {
+              "joint": 0.0007255520446743816,
+              "false_pass": 0.007110795208333333,
+              "false_rejection": -0.021241323515229917
+            },
+            "on_common_passes": {
+              "estimated": 0.624690380958426,
+              "direct": 0.6200483215421658,
+              "delta": 0.004642059416260087,
+              "mae": 0.03684789445451134
+            }
+          },
+          "conditions": {
+            "nominal": {
+              "trials": 25200,
+              "estimated": 4096,
+              "direct": 4683,
+              "both_passed": 3831,
+              "both_failed": 20252,
+              "false_pass": 265,
+              "false_rejection": 852,
+              "estimated_delivery": 0.10591387043650795,
+              "direct_delivery": 0.12065682580871132,
+              "bias": -0.014742955372203381,
+              "mae": 0.02666853853280976,
+              "contributions": {
+                "joint": -0.0014405227210080558,
+                "false_pass": 0.004246295674603175,
+                "false_rejection": -0.017548728325798502
+              },
+              "on_common_passes": {
+                "estimated": 0.6687608676585748,
+                "direct": 0.6782365065438275,
+                "delta": -0.009475638885252678,
+                "mae": 0.0320575740581268
+              }
+            },
+            "near": {
+              "trials": 25200,
+              "estimated": 4628,
+              "direct": 5462,
+              "both_passed": 4269,
+              "both_failed": 19379,
+              "false_pass": 359,
+              "false_rejection": 1193,
+              "estimated_delivery": 0.11964320003968254,
+              "direct_delivery": 0.13550345147559387,
+              "bias": -0.015860251435911327,
+              "mae": 0.03931662474947147,
+              "contributions": {
+                "joint": 0.0018293584701856607,
+                "false_pass": 0.007682044761904761,
+                "false_rejection": -0.02537165466800175
+              },
+              "on_common_passes": {
+                "estimated": 0.6609091386741627,
+                "direct": 0.650110395772153,
+                "delta": 0.010798742902009523,
+                "mae": 0.03697018459897793
+              }
+            },
+            "far": {
+              "trials": 25200,
+              "estimated": 4516,
+              "direct": 5234,
+              "both_passed": 4069,
+              "both_failed": 19519,
+              "false_pass": 447,
+              "false_rejection": 1165,
+              "estimated_delivery": 0.11545644876984126,
+              "direct_delivery": 0.1269092768792195,
+              "bias": -0.011452828109378239,
+              "mae": 0.04013285545912537,
+              "contributions": {
+                "joint": 0.002457498289804747,
+                "false_pass": 0.009915019365079365,
+                "false_rejection": -0.02382534576426235
+              },
+              "on_common_passes": {
+                "estimated": 0.653635787908577,
+                "direct": 0.6384160884976456,
+                "delta": 0.015219699410931339,
+                "mae": 0.03958976562068032
+              }
+            },
+            "reverse": {
+              "trials": 25200,
+              "estimated": 4010,
+              "direct": 4678,
+              "both_passed": 3586,
+              "both_failed": 20098,
+              "false_pass": 424,
+              "false_rejection": 1092,
+              "estimated_delivery": 0.0779850961904762,
+              "direct_delivery": 0.08954896632187205,
+              "bias": -0.011563870131395856,
+              "mae": 0.03032770127708553,
+              "contributions": {
+                "joint": 5.587413971517436e-05,
+                "false_pass": 0.0065998210317460325,
+                "false_rejection": -0.018219565302857062
+              },
+              "on_common_passes": {
+                "estimated": 0.5016477785833798,
+                "direct": 0.501255132648962,
+                "delta": 0.00039264593441784546,
+                "mae": 0.03870873858074662
+              }
+            }
+          }
+        },
+        "meshes": {
+          "H16-S16": {
+            "total": {
+              "trials": 33600,
+              "estimated": 17239,
+              "direct": 19562,
+              "both_passed": 15753,
+              "both_failed": 12552,
+              "false_pass": 1486,
+              "false_rejection": 3809,
+              "estimated_delivery": 0.31409601690476185,
+              "direct_delivery": 0.3465649475627554,
+              "bias": -0.0324689306579935,
+              "mae": 0.09431731956376742,
+              "contributions": {
+                "joint": 0.0021794585878041517,
+                "false_pass": 0.021196899464285716,
+                "false_rejection": -0.05584528871008337
+              },
+              "on_common_passes": {
+                "estimated": 0.6247324538818003,
+                "direct": 0.6200838276804278,
+                "delta": 0.004648626201372405,
+                "mae": 0.03684659523162473
+              }
+            },
+            "conditions": {
+              "nominal": {
+                "trials": 8400,
+                "estimated": 4091,
+                "direct": 4339,
+                "both_passed": 3829,
+                "both_failed": 3799,
+                "false_pass": 262,
+                "false_rejection": 510,
+                "estimated_delivery": 0.3174879836904762,
+                "direct_delivery": 0.3403679662955365,
+                "bias": -0.02287998260506026,
+                "mae": 0.05828914494402226,
+                "contributions": {
+                  "joint": -0.0043103583479001395,
+                  "false_pass": 0.012555093452380954,
+                  "false_rejection": -0.03112471770954107
+                },
+                "on_common_passes": {
+                  "estimated": 0.6689569804126404,
+                  "direct": 0.6784129767882897,
+                  "delta": -0.0094559963756493,
+                  "mae": 0.03204972676146302
+                }
+              },
+              "near": {
+                "trials": 8400,
+                "estimated": 4626,
+                "direct": 5422,
+                "both_passed": 4269,
+                "both_failed": 2621,
+                "false_pass": 357,
+                "false_rejection": 1153,
+                "estimated_delivery": 0.3587666519047619,
+                "direct_delivery": 0.40386026946244113,
+                "bias": -0.0450936175576792,
+                "mae": 0.11513684106978818,
+                "contributions": {
+                  "joint": 0.005488075410556983,
+                  "false_pass": 0.022883186071428575,
+                  "false_rejection": -0.07346487903966477
+                },
+                "on_common_passes": {
+                  "estimated": 0.6609091386741627,
+                  "direct": 0.650110395772153,
+                  "delta": 0.010798742902009523,
+                  "mae": 0.03697018459897793
+                }
+              },
+              "far": {
+                "trials": 8400,
+                "estimated": 4514,
+                "direct": 5158,
+                "both_passed": 4069,
+                "both_failed": 2797,
+                "false_pass": 445,
+                "false_rejection": 1089,
+                "estimated_delivery": 0.34628303940476185,
+                "direct_delivery": 0.37546160198001727,
+                "bias": -0.029178562575255338,
+                "mae": 0.11504603081497294,
+                "contributions": {
+                  "joint": 0.00737249486941424,
+                  "false_pass": 0.02965875119047619,
+                  "false_rejection": -0.06620980863514576
+                },
+                "on_common_passes": {
+                  "estimated": 0.653635787908577,
+                  "direct": 0.6384160884976456,
+                  "delta": 0.015219699410931339,
+                  "mae": 0.03958976562068032
+                }
+              },
+              "reverse": {
+                "trials": 8400,
+                "estimated": 4008,
+                "direct": 4643,
+                "both_passed": 3586,
+                "both_failed": 3335,
+                "false_pass": 422,
+                "false_rejection": 1057,
+                "estimated_delivery": 0.23384639261904763,
+                "direct_delivery": 0.26656995251302684,
+                "bias": -0.03272355989397918,
+                "mae": 0.0887972614262863,
+                "contributions": {
+                  "joint": 0.00016762241914552306,
+                  "false_pass": 0.019690567142857142,
+                  "false_rejection": -0.05258174945598185
+                },
+                "on_common_passes": {
+                  "estimated": 0.5016477785833798,
+                  "direct": 0.501255132648962,
+                  "delta": 0.00039264593441784546,
+                  "mae": 0.03870873858074662
+                }
+              }
+            }
+          },
+          "S16-S32": {
+            "total": {
+              "trials": 33600,
+              "estimated": 0,
+              "direct": 0,
+              "both_passed": 0,
+              "both_failed": 33600,
+              "false_pass": 0,
+              "false_rejection": 0,
+              "estimated_delivery": 0.0,
+              "direct_delivery": 0.0,
+              "bias": 0.0,
+              "mae": 0.0,
+              "contributions": {
+                "joint": 0.0,
+                "false_pass": 0.0,
+                "false_rejection": -0.0
+              },
+              "on_common_passes": {
+                "estimated": null,
+                "direct": null,
+                "delta": null,
+                "mae": null
+              }
+            },
+            "conditions": {
+              "nominal": {
+                "trials": 8400,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 8400,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "near": {
+                "trials": 8400,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 8400,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "far": {
+                "trials": 8400,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 8400,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "reverse": {
+                "trials": 8400,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 8400,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              }
+            }
+          },
+          "S8-H16": {
+            "total": {
+              "trials": 33600,
+              "estimated": 11,
+              "direct": 495,
+              "both_passed": 2,
+              "both_failed": 33096,
+              "false_pass": 9,
+              "false_rejection": 493,
+              "estimated_delivery": 0.00015294467261904764,
+              "direct_delivery": 0.007898942801292153,
+              "bias": -0.0077459981286731065,
+              "mae": 0.008016970450101678,
+              "contributions": {
+                "joint": -2.802453781007224e-06,
+                "false_pass": 0.00013548616071428572,
+                "false_rejection": -0.007878681835606383
+              },
+              "on_common_passes": {
+                "estimated": 0.293303,
+                "direct": 0.34038422352092135,
+                "delta": -0.04708122352092137,
+                "mae": 0.04708122352092137
+              }
+            },
+            "conditions": {
+              "nominal": {
+                "trials": 8400,
+                "estimated": 5,
+                "direct": 344,
+                "both_passed": 2,
+                "both_failed": 8053,
+                "false_pass": 3,
+                "false_rejection": 342,
+                "estimated_delivery": 0.0002536276190476191,
+                "direct_delivery": 0.021602511130597506,
+                "bias": -0.02134888351154989,
+                "mae": 0.02171647065440703,
+                "contributions": {
+                  "joint": -1.1209815124028897e-05,
+                  "false_pass": 0.00018379357142857142,
+                  "false_rejection": -0.02152146726785443
+                },
+                "on_common_passes": {
+                  "estimated": 0.293303,
+                  "direct": 0.34038422352092135,
+                  "delta": -0.04708122352092137,
+                  "mae": 0.04708122352092137
+                }
+              },
+              "near": {
+                "trials": 8400,
+                "estimated": 2,
+                "direct": 40,
+                "both_passed": 0,
+                "both_failed": 8358,
+                "false_pass": 2,
+                "false_rejection": 40,
+                "estimated_delivery": 0.00016294821428571428,
+                "direct_delivery": 0.002650084964340501,
+                "bias": -0.0024871367500547865,
+                "mae": 0.0028130331786262153,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.00016294821428571428,
+                  "false_rejection": -0.002650084964340501
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "far": {
+                "trials": 8400,
+                "estimated": 2,
+                "direct": 76,
+                "both_passed": 0,
+                "both_failed": 8322,
+                "false_pass": 2,
+                "false_rejection": 76,
+                "estimated_delivery": 8.630690476190476e-05,
+                "direct_delivery": 0.005266228657641278,
+                "bias": -0.005179921752879373,
+                "mae": 0.0053525355624031825,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 8.630690476190476e-05,
+                  "false_rejection": -0.005266228657641279
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "reverse": {
+                "trials": 8400,
+                "estimated": 2,
+                "direct": 35,
+                "both_passed": 0,
+                "both_failed": 8363,
+                "false_pass": 2,
+                "false_rejection": 35,
+                "estimated_delivery": 0.00010889595238095237,
+                "direct_delivery": 0.002076946452589334,
+                "bias": -0.0019680505002083815,
+                "mae": 0.002185842404970286,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.00010889595238095237,
+                  "false_rejection": -0.0020769464525893337
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "all": {
+      "baselines": {
+        "requests": 960,
+        "actions": 75,
+        "conditions": 4,
+        "possible": 268,
+        "any_pass": 467,
+        "none": 493,
+        "possible_per_request": [
+          692,
+          13,
+          10,
+          12,
+          4,
+          10,
+          11,
+          7,
+          3,
+          7,
+          8,
+          7,
+          10,
+          8,
+          8,
+          7,
+          4,
+          6,
+          2,
+          7,
+          3,
+          0,
+          3,
+          5,
+          4,
+          1,
+          0,
+          2,
+          5,
+          7,
+          0,
+          1,
+          3,
+          4,
+          3,
+          5,
+          3,
+          0,
+          1,
+          6,
+          2,
+          1,
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          5,
+          4,
+          4,
+          0,
+          5,
+          1,
+          3,
+          1,
+          5,
+          2,
+          1,
+          3,
+          0,
+          2,
+          1,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          2,
+          1
+        ],
+        "best_pass_count": [
+          493,
+          118,
+          38,
+          43,
+          268
+        ],
+        "uniform": {
+          "delivery": 0.11462252593313425,
+          "expected_perfect": 87.84,
+          "expected_passes": 739.8
+        },
+        "oracle": {
+          "delivery": 0.23835955748972928,
+          "perfect": 267,
+          "passes": 1394
+        },
+        "pass_first_oracle": {
+          "delivery": 0.23832082102153596,
+          "perfect": 268
+        }
+      },
+      "cells": [
+        [
+          "H16-S16",
+          -810,
+          18,
+          47
+        ],
+        [
+          "H16-S16",
+          -810,
+          54,
+          38
+        ],
+        [
+          "H16-S16",
+          -360,
+          18,
+          41
+        ],
+        [
+          "H16-S16",
+          -360,
+          54,
+          56
+        ],
+        [
+          "H16-S16",
+          360,
+          18,
+          32
+        ],
+        [
+          "H16-S16",
+          360,
+          54,
+          27
+        ],
+        [
+          "H16-S16",
+          810,
+          18,
+          38
+        ],
+        [
+          "H16-S16",
+          810,
+          54,
+          41
+        ],
+        [
+          "S16-S32",
+          -810,
+          18,
+          33
+        ],
+        [
+          "S16-S32",
+          -810,
+          54,
+          45
+        ],
+        [
+          "S16-S32",
+          -360,
+          18,
+          48
+        ],
+        [
+          "S16-S32",
+          -360,
+          54,
+          38
+        ],
+        [
+          "S16-S32",
+          360,
+          18,
+          38
+        ],
+        [
+          "S16-S32",
+          360,
+          54,
+          39
+        ],
+        [
+          "S16-S32",
+          810,
+          18,
+          41
+        ],
+        [
+          "S16-S32",
+          810,
+          54,
+          38
+        ],
+        [
+          "S8-H16",
+          -810,
+          18,
+          38
+        ],
+        [
+          "S8-H16",
+          -810,
+          54,
+          37
+        ],
+        [
+          "S8-H16",
+          -360,
+          18,
+          42
+        ],
+        [
+          "S8-H16",
+          -360,
+          54,
+          50
+        ],
+        [
+          "S8-H16",
+          360,
+          18,
+          37
+        ],
+        [
+          "S8-H16",
+          360,
+          54,
+          41
+        ],
+        [
+          "S8-H16",
+          810,
+          18,
+          32
+        ],
+        [
+          "S8-H16",
+          810,
+          54,
+          43
+        ]
+      ],
+      "scores": {
+        "interpolated": {
+          "requests": 960,
+          "distinct": 58,
+          "mode": "000",
+          "frequency": 637,
+          "passed": 1108,
+          "perfect": 204,
+          "pass_distribution": [
+            638,
+            22,
+            18,
+            78,
+            204
+          ],
+          "delivery": {
+            "requests": 0.19442601632404652,
+            "cells": 0.19289793942640596
+          },
+          "perfect_fraction": {
+            "requests": 0.2125,
+            "cells": 0.20872872550569566
+          },
+          "worst": 0.10782623485480232,
+          "conditional": 0.6738230168631215,
+          "utility": 0.17277607095673547,
+          "by_condition": [
+            236,
+            297,
+            291,
+            284
+          ]
+        },
+        "fast_gpt.sft": {
+          "requests": 960,
+          "distinct": 75,
+          "mode": "401",
+          "frequency": 66,
+          "passed": 1145,
+          "perfect": 199,
+          "pass_distribution": [
+            598,
+            61,
+            18,
+            84,
+            199
+          ],
+          "delivery": {
+            "requests": 0.2001623974578975,
+            "cells": 0.1985149550858519
+          },
+          "perfect_fraction": {
+            "requests": 0.20729166666666668,
+            "cells": 0.2047766190215949
+          },
+          "worst": 0.10738414615875637,
+          "conditional": 0.6712869923478832,
+          "utility": 0.17696783463311222,
+          "by_condition": [
+            263,
+            300,
+            297,
+            285
+          ]
+        },
+        "fast_gpt.league": {
+          "requests": 960,
+          "distinct": 66,
+          "mode": "441",
+          "frequency": 138,
+          "passed": 1135,
+          "perfect": 192,
+          "pass_distribution": [
+            602,
+            58,
+            15,
+            93,
+            192
+          ],
+          "delivery": {
+            "requests": 0.19685382749745098,
+            "cells": 0.19497131932873757
+          },
+          "perfect_fraction": {
+            "requests": 0.2,
+            "cells": 0.19632000309489775
+          },
+          "worst": 0.10261319816290379,
+          "conditional": 0.6660076630750764,
+          "utility": 0.1732936701638142,
+          "by_condition": [
+            257,
+            294,
+            293,
+            291
+          ]
+        },
+        "fast_gpt.direct": {
+          "requests": 960,
+          "distinct": 75,
+          "mode": "401",
+          "frequency": 84,
+          "passed": 1136,
+          "perfect": 197,
+          "pass_distribution": [
+            606,
+            52,
+            19,
+            86,
+            197
+          ],
+          "delivery": {
+            "requests": 0.19814572880350176,
+            "cells": 0.19628429742802048
+          },
+          "perfect_fraction": {
+            "requests": 0.20520833333333333,
+            "cells": 0.20073502331767837
+          },
+          "worst": 0.10611813006069085,
+          "conditional": 0.6697883790540904,
+          "utility": 0.17513882911779902,
+          "by_condition": [
+            255,
+            297,
+            298,
+            286
+          ]
+        },
+        "fast.sft": {
+          "requests": 960,
+          "distinct": 73,
+          "mode": "000",
+          "frequency": 40,
+          "passed": 1139,
+          "perfect": 203,
+          "pass_distribution": [
+            612,
+            45,
+            18,
+            82,
+            203
+          ],
+          "delivery": {
+            "requests": 0.19940760265534405,
+            "cells": 0.19770357501137947
+          },
+          "perfect_fraction": {
+            "requests": 0.21145833333333333,
+            "cells": 0.20913234486968682
+          },
+          "worst": 0.1078365483580956,
+          "conditional": 0.6722784848081835,
+          "utility": 0.1765148390810319,
+          "by_condition": [
+            256,
+            297,
+            301,
+            285
+          ]
+        },
+        "fast.league": {
+          "requests": 960,
+          "distinct": 72,
+          "mode": "441",
+          "frequency": 100,
+          "passed": 1127,
+          "perfect": 187,
+          "pass_distribution": [
+            602,
+            56,
+            22,
+            93,
+            187
+          ],
+          "delivery": {
+            "requests": 0.1948967353500259,
+            "cells": 0.19286299350613503
+          },
+          "perfect_fraction": {
+            "requests": 0.19479166666666667,
+            "cells": 0.19029792951435512
+          },
+          "worst": 0.09829024004251688,
+          "conditional": 0.6640669598439215,
+          "utility": 0.17074511152314867,
+          "by_condition": [
+            250,
+            296,
+            296,
+            285
+          ]
+        },
+        "fast.direct": {
+          "requests": 960,
+          "distinct": 74,
+          "mode": "401",
+          "frequency": 38,
+          "passed": 1138,
+          "perfect": 197,
+          "pass_distribution": [
+            606,
+            53,
+            15,
+            89,
+            197
+          ],
+          "delivery": {
+            "requests": 0.19839655672002923,
+            "cells": 0.1963262063485501
+          },
+          "perfect_fraction": {
+            "requests": 0.20520833333333333,
+            "cells": 0.20127243733143618
+          },
+          "worst": 0.10533603688697867,
+          "conditional": 0.6694576254876204,
+          "utility": 0.17513142676176657,
+          "by_condition": [
+            252,
+            300,
+            299,
+            287
+          ]
+        },
+        "field.league": {
+          "requests": 960,
+          "distinct": 36,
+          "mode": "441",
+          "frequency": 244,
+          "passed": 1092,
+          "perfect": 183,
+          "pass_distribution": [
+            618,
+            48,
+            21,
+            90,
+            183
+          ],
+          "delivery": {
+            "requests": 0.18688031483510315,
+            "cells": 0.18499420238292963
+          },
+          "perfect_fraction": {
+            "requests": 0.190625,
+            "cells": 0.18685449465393578
+          },
+          "worst": 0.09452790868065618,
+          "conditional": 0.6571615466728901,
+          "utility": 0.1637922132964914,
+          "by_condition": [
+            229,
+            293,
+            295,
+            275
+          ]
+        },
+        "contact.league": {
+          "requests": 960,
+          "distinct": 36,
+          "mode": "041",
+          "frequency": 109,
+          "passed": 1105,
+          "perfect": 180,
+          "pass_distribution": [
+            602,
+            62,
+            25,
+            91,
+            180
+          ],
+          "delivery": {
+            "requests": 0.18842399608021423,
+            "cells": 0.186341291947689
+          },
+          "perfect_fraction": {
+            "requests": 0.1875,
+            "cells": 0.18372548310066236
+          },
+          "worst": 0.09334342150926946,
+          "conditional": 0.6547947013104278,
+          "utility": 0.16465385243747802,
+          "by_condition": [
+            243,
+            292,
+            296,
+            274
+          ]
+        }
+      },
+      "paired": [
+        {
+          "left": "fast_gpt.league",
+          "right": "field.league",
+          "n": 960,
+          "same_code": 326,
+          "delivery": {
+            "requests": 0.00997351266234785,
+            "cells": 0.009977116945807945,
+            "interval": [
+              0.007046383880329268,
+              0.013014628528500915
+            ]
+          },
+          "contributions": {
+            "joint": 0.004554007597482714,
+            "gained": 0.013063407192891016,
+            "lost": -0.00764390212802588
+          },
+          "perfect": {
+            "delta": 9,
+            "gained": 23,
+            "lost": 14,
+            "fraction": {
+              "requests": 0.009375,
+              "cells": 0.009465508440962002,
+              "interval": [
+                -0.0010416666666666667,
+                0.019791666666666666
+              ]
+            }
+          },
+          "cases": {
+            "common": 1038,
+            "gained": 97,
+            "lost": 54,
+            "delivery": {
+              "left": 0.6799183178897017,
+              "right": 0.6630711221533493,
+              "delta": 0.016847195736352235
+            },
+            "load_work_ev": {
+              "left": 29.2373914775591,
+              "right": 29.3656654918737,
+              "delta": -0.12827401431459987
+            },
+            "positive_work_ev": {
+              "left": 43.833823416880335,
+              "right": 45.11580043785394,
+              "delta": -1.2819770209735997
+            },
+            "net_work_ev": {
+              "left": 29.359215588547436,
+              "right": 29.4975513532832,
+              "delta": -0.138335764735765
+            }
+          }
+        },
+        {
+          "left": "fast.league",
+          "right": "contact.league",
+          "n": 960,
+          "same_code": 219,
+          "delivery": {
+            "requests": 0.006472739269811682,
+            "cells": 0.006521701558446044,
+            "interval": [
+              0.003481316493572666,
+              0.009514176252887733
+            ]
+          },
+          "contributions": {
+            "joint": 0.0038523133505515487,
+            "gained": 0.011659184437158554,
+            "lost": -0.009038758517898423
+          },
+          "perfect": {
+            "delta": 7,
+            "gained": 19,
+            "lost": 12,
+            "fraction": {
+              "requests": 0.007291666666666667,
+              "cells": 0.006572446413692749,
+              "interval": [
+                -0.0020833333333333333,
+                0.016666666666666666
+              ]
+            }
+          },
+          "cases": {
+            "common": 1041,
+            "gained": 86,
+            "lost": 64,
+            "delivery": {
+              "left": 0.6759194961627384,
+              "right": 0.661709233659263,
+              "delta": 0.014210262503475454
+            },
+            "load_work_ev": {
+              "left": 29.28336209048277,
+              "right": 29.370714054334034,
+              "delta": -0.08735196385126165
+            },
+            "positive_work_ev": {
+              "left": 44.197120695289456,
+              "right": 45.26137297102112,
+              "delta": -1.0642522757316657
+            },
+            "net_work_ev": {
+              "left": 29.418705340536306,
+              "right": 29.502946521543922,
+              "delta": -0.08424118100761185
+            }
+          }
+        },
+        {
+          "left": "fast_gpt.league",
+          "right": "fast.league",
+          "n": 960,
+          "same_code": 415,
+          "delivery": {
+            "requests": 0.001957092147425045,
+            "cells": 0.002108325822602553,
+            "interval": [
+              3.8244414684124646e-05,
+              0.00396747515712881
+            ]
+          },
+          "contributions": {
+            "joint": 0.0008233331354905528,
+            "gained": 0.004909376660146941,
+            "lost": -0.00377561764821245
+          },
+          "perfect": {
+            "delta": 5,
+            "gained": 10,
+            "lost": 5,
+            "fraction": {
+              "requests": 0.005208333333333333,
+              "cells": 0.00602207358054268,
+              "interval": [
+                -0.0010416666666666667,
+                0.011458333333333333
+              ]
+            }
+          },
+          "cases": {
+            "common": 1101,
+            "gained": 34,
+            "lost": 26,
+            "delivery": {
+              "left": 0.669452035617845,
+              "right": 0.6665804650090498,
+              "delta": 0.002871570608795388
+            },
+            "load_work_ev": {
+              "left": 29.165617252027737,
+              "right": 29.187838723733893,
+              "delta": -0.02222147170615551
+            },
+            "positive_work_ev": {
+              "left": 44.582123212460985,
+              "right": 44.7882329916926,
+              "delta": -0.20610977923162288
+            },
+            "net_work_ev": {
+              "left": 29.296225162176427,
+              "right": 29.32960696219476,
+              "delta": -0.03338180001832943
+            }
+          }
+        },
+        {
+          "left": "fast_gpt.league",
+          "right": "fast_gpt.sft",
+          "n": 960,
+          "same_code": 454,
+          "delivery": {
+            "requests": -0.0033085699604465386,
+            "cells": -0.0035436357571143294,
+            "interval": [
+              -0.005240210403507141,
+              -0.0014146787288082585
+            ]
+          },
+          "contributions": {
+            "joint": -0.0018722282361305852,
+            "gained": 0.0034192048343095137,
+            "lost": -0.004855546558625467
+          },
+          "perfect": {
+            "delta": -7,
+            "gained": 10,
+            "lost": 17,
+            "fraction": {
+              "requests": -0.007291666666666667,
+              "cells": -0.008456615926697136,
+              "interval": [
+                -0.016666666666666666,
+                0.0015104166666664771
+              ]
+            }
+          },
+          "cases": {
+            "common": 1107,
+            "gained": 28,
+            "lost": 38,
+            "delivery": {
+              "left": 0.6709927290211952,
+              "right": 0.6774871792711876,
+              "delta": -0.006494450249992274
+            },
+            "load_work_ev": {
+              "left": 29.41682204272931,
+              "right": 29.327898346410286,
+              "delta": 0.08892369631902572
+            },
+            "positive_work_ev": {
+              "left": 44.862179094941126,
+              "right": 44.31482346319985,
+              "delta": 0.547355631741283
+            },
+            "net_work_ev": {
+              "left": 29.545261857503032,
+              "right": 29.447918772995113,
+              "delta": 0.09734308450791998
+            }
+          }
+        },
+        {
+          "left": "fast_gpt.league",
+          "right": "fast_gpt.direct",
+          "n": 960,
+          "same_code": 499,
+          "delivery": {
+            "requests": -0.001291901306050767,
+            "cells": -0.001312978099282887,
+            "interval": [
+              -0.003345784556659775,
+              0.0007283366720057023
+            ]
+          },
+          "contributions": {
+            "joint": -0.0013269184291944283,
+            "gained": 0.0047802318715085106,
+            "lost": -0.0047452147483648495
+          },
+          "perfect": {
+            "delta": -5,
+            "gained": 11,
+            "lost": 16,
+            "fraction": {
+              "requests": -0.005208333333333333,
+              "cells": -0.0044150202227806155,
+              "interval": [
+                -0.013541666666666667,
+                0.003125
+              ]
+            }
+          },
+          "cases": {
+            "common": 1099,
+            "gained": 36,
+            "lost": 37,
+            "delivery": {
+              "left": 0.6711215716138481,
+              "right": 0.6757579380998413,
+              "delta": -0.00463636648599327
+            },
+            "load_work_ev": {
+              "left": 29.29869023131644,
+              "right": 29.218726335745192,
+              "delta": 0.07996389557124614
+            },
+            "positive_work_ev": {
+              "left": 44.65843817885121,
+              "right": 44.378885624878045,
+              "delta": 0.2795525539731644
+            },
+            "net_work_ev": {
+              "left": 29.42669226566945,
+              "right": 29.336478353996263,
+              "delta": 0.09021391167318779
+            }
+          }
+        },
+        {
+          "left": "fast_gpt.league",
+          "right": "interpolated",
+          "n": 960,
+          "same_code": 122,
+          "delivery": {
+            "requests": 0.002427811173404451,
+            "cells": 0.0020733799023316653,
+            "interval": [
+              -0.0003939559567891222,
+              0.005342943710395959
+            ]
+          },
+          "contributions": {
+            "joint": -0.002170711924330662,
+            "gained": 0.011436846839565425,
+            "lost": -0.006838323741830311
+          },
+          "perfect": {
+            "delta": -12,
+            "gained": 13,
+            "lost": 25,
+            "fraction": {
+              "requests": -0.0125,
+              "cells": -0.012408722410797891,
+              "interval": [
+                -0.022916666666666665,
+                -0.0020833333333333333
+              ]
+            }
+          },
+          "cases": {
+            "common": 1052,
+            "gained": 83,
+            "lost": 56,
+            "delivery": {
+              "left": 0.6768072297778333,
+              "right": 0.6847307409845154,
+              "delta": -0.007923511206682264
+            },
+            "load_work_ev": {
+              "left": 29.07653586959087,
+              "right": 28.973190805410944,
+              "delta": 0.10334506417992573
+            },
+            "positive_work_ev": {
+              "left": 43.92087616308919,
+              "right": 43.23916751090758,
+              "delta": 0.6817086521816155
+            },
+            "net_work_ev": {
+              "left": 29.202172830511792,
+              "right": 29.090603168631525,
+              "delta": 0.11156966188026655
+            }
+          }
+        },
+        {
+          "left": "fast.league",
+          "right": "interpolated",
+          "n": 960,
+          "same_code": 100,
+          "delivery": {
+            "requests": 0.00047071902597940627,
+            "cells": -3.494592027088704e-05,
+            "interval": [
+              -0.002382572466476905,
+              0.0033474950056162746
+            ]
+          },
+          "contributions": {
+            "joint": -0.0030674970767717385,
+            "gained": 0.010982031362918844,
+            "lost": -0.007443815260167701
+          },
+          "perfect": {
+            "delta": -17,
+            "gained": 12,
+            "lost": 29,
+            "fraction": {
+              "requests": -0.017708333333333333,
+              "cells": -0.018430795991340572,
+              "interval": [
+                -0.028125,
+                -0.007291666666666667
+              ]
+            }
+          },
+          "cases": {
+            "common": 1048,
+            "gained": 79,
+            "lost": 60,
+            "delivery": {
+              "left": 0.6738859382733694,
+              "right": 0.6851256222187927,
+              "delta": -0.011239683945423164
+            },
+            "load_work_ev": {
+              "left": 29.056087749864222,
+              "right": 28.934912770723187,
+              "delta": 0.12117497914103142
+            },
+            "positive_work_ev": {
+              "left": 44.00900875713264,
+              "right": 43.11273389248471,
+              "delta": 0.8962748646479278
+            },
+            "net_work_ev": {
+              "left": 29.195928247989023,
+              "right": 29.05104424581387,
+              "delta": 0.14488400217515
+            }
+          }
+        },
+        {
+          "left": "fast.league",
+          "right": "fast.sft",
+          "n": 960,
+          "same_code": 416,
+          "delivery": {
+            "requests": -0.004510867305318104,
+            "cells": -0.0048405815052444635,
+            "interval": [
+              -0.006705509169290175,
+              -0.0023792268359655237
+            ]
+          },
+          "contributions": {
+            "joint": -0.00311173337798898,
+            "gained": 0.005204047484606665,
+            "lost": -0.00660318141193579
+          },
+          "perfect": {
+            "delta": -16,
+            "gained": 14,
+            "lost": 30,
+            "fraction": {
+              "requests": -0.016666666666666666,
+              "cells": -0.018834415355331768,
+              "interval": [
+                -0.028125,
+                -0.00625
+              ]
+            }
+          },
+          "cases": {
+            "common": 1085,
+            "gained": 42,
+            "lost": 54,
+            "delivery": {
+              "left": 0.6713547662702396,
+              "right": 0.6823677212669933,
+              "delta": -0.011012954996753626
+            },
+            "load_work_ev": {
+              "left": 29.397542785346815,
+              "right": 29.303240946603992,
+              "delta": 0.09430183874282091
+            },
+            "positive_work_ev": {
+              "left": 44.72910702917439,
+              "right": 43.67707697321864,
+              "delta": 1.0520300559557487
+            },
+            "net_work_ev": {
+              "left": 29.541793138653457,
+              "right": 29.427921772097125,
+              "delta": 0.11387136655633336
+            }
+          }
+        },
+        {
+          "left": "fast.league",
+          "right": "fast.direct",
+          "n": 960,
+          "same_code": 419,
+          "delivery": {
+            "requests": -0.0034998213700032617,
+            "cells": -0.0034632128424150724,
+            "interval": [
+              -0.005469051966103142,
+              -0.0015115939147873078
+            ]
+          },
+          "contributions": {
+            "joint": -0.002501656804979756,
+            "gained": 0.0045041015202898094,
+            "lost": -0.005502266085313315
+          },
+          "perfect": {
+            "delta": -10,
+            "gained": 13,
+            "lost": 23,
+            "fraction": {
+              "requests": -0.010416666666666666,
+              "cells": -0.010974507817081093,
+              "interval": [
+                -0.020833333333333332,
+                -0.0010416666666666667
+              ]
+            }
+          },
+          "cases": {
+            "common": 1092,
+            "gained": 35,
+            "lost": 46,
+            "delivery": {
+              "left": 0.6695125585221491,
+              "right": 0.6783095934407593,
+              "delta": -0.008797034918610131
+            },
+            "load_work_ev": {
+              "left": 29.325728325269985,
+              "right": 29.240133569096667,
+              "delta": 0.08559475617331848
+            },
+            "positive_work_ev": {
+              "left": 44.76330520259151,
+              "right": 44.05760838952677,
+              "delta": 0.705696813064744
+            },
+            "net_work_ev": {
+              "left": 29.468246066276276,
+              "right": 29.37168181553161,
+              "delta": 0.09656425074466476
+            }
+          }
+        }
+      ],
+      "by_mesh": {
+        "H16-S16": {
+          "baselines": {
+            "requests": 320,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 267,
+            "any_pass": 320,
+            "none": 0,
+            "possible_per_request": [
+              53,
+              12,
+              10,
+              12,
+              4,
+              10,
+              11,
+              7,
+              3,
+              7,
+              8,
+              7,
+              10,
+              8,
+              8,
+              7,
+              4,
+              6,
+              2,
+              7,
+              3,
+              0,
+              3,
+              5,
+              4,
+              1,
+              0,
+              2,
+              5,
+              7,
+              0,
+              1,
+              3,
+              4,
+              3,
+              5,
+              3,
+              0,
+              1,
+              6,
+              2,
+              1,
+              4,
+              2,
+              2,
+              2,
+              4,
+              2,
+              2,
+              5,
+              4,
+              4,
+              0,
+              5,
+              1,
+              3,
+              1,
+              5,
+              2,
+              1,
+              3,
+              0,
+              2,
+              1,
+              2,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              1,
+              2,
+              1
+            ],
+            "best_pass_count": [
+              0,
+              8,
+              9,
+              36,
+              267
+            ],
+            "uniform": {
+              "delivery": 0.33681587598464957,
+              "expected_perfect": 87.82666666666667,
+              "expected_passes": 723.1333333333333
+            },
+            "oracle": {
+              "delivery": 0.6312847102821223,
+              "perfect": 266,
+              "passes": 1201
+            },
+            "pass_first_oracle": {
+              "delivery": 0.6311685008775424,
+              "perfect": 267
+            }
+          },
+          "policies": {
+            "interpolated": {
+              "n": 320,
+              "passes": 1101,
+              "perfect": 204,
+              "mean": 0.5798175406417487,
+              "conditional": 0.6740839709549848,
+              "failures": {
+                "collision": 13,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 66,
+                "support": 152,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast_gpt.sft": {
+              "n": 320,
+              "passes": 1094,
+              "perfect": 199,
+              "mean": 0.5791305010215121,
+              "conditional": 0.6775932735900689,
+              "failures": {
+                "collision": 11,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 70,
+                "support": 163,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast_gpt.league": {
+              "n": 320,
+              "passes": 1089,
+              "perfect": 192,
+              "mean": 0.5705853957023878,
+              "conditional": 0.6706605202011535,
+              "failures": {
+                "collision": 11,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 82,
+                "support": 158,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast_gpt.direct": {
+              "n": 320,
+              "passes": 1096,
+              "perfect": 197,
+              "mean": 0.5779444318861033,
+              "conditional": 0.6749715992830405,
+              "failures": {
+                "collision": 11,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 66,
+                "support": 159,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast.sft": {
+              "n": 320,
+              "passes": 1104,
+              "perfect": 203,
+              "mean": 0.5824588197429788,
+              "conditional": 0.6753145736150479,
+              "failures": {
+                "collision": 9,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 65,
+                "support": 151,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast.league": {
+              "n": 320,
+              "passes": 1081,
+              "perfect": 187,
+              "mean": 0.5645910873096035,
+              "conditional": 0.6685259868235824,
+              "failures": {
+                "collision": 12,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 86,
+                "support": 159,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast.direct": {
+              "n": 320,
+              "passes": 1099,
+              "perfect": 197,
+              "mean": 0.5795034925320902,
+              "conditional": 0.6749449230583036,
+              "failures": {
+                "collision": 6,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 69,
+                "support": 156,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "field.league": {
+              "n": 320,
+              "passes": 1060,
+              "perfect": 183,
+              "mean": 0.5458960860089597,
+              "conditional": 0.6591952736711967,
+              "failures": {
+                "collision": 18,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 95,
+                "support": 178,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "contact.league": {
+              "n": 320,
+              "passes": 1058,
+              "perfect": 180,
+              "mean": 0.5445790708265537,
+              "conditional": 0.6588480251965867,
+              "failures": {
+                "collision": 16,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 99,
+                "support": 181,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        },
+        "S16-S32": {
+          "baselines": {
+            "requests": 320,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 0,
+            "any_pass": 0,
+            "none": 320,
+            "possible_per_request": [
+              320
+            ],
+            "best_pass_count": [
+              320,
+              0,
+              0,
+              0,
+              0
+            ],
+            "uniform": {
+              "delivery": 0.0,
+              "expected_perfect": 0.0,
+              "expected_passes": 0.0
+            },
+            "oracle": {
+              "delivery": 0.0,
+              "perfect": 0,
+              "passes": 0
+            },
+            "pass_first_oracle": {
+              "delivery": 0.0,
+              "perfect": 0
+            }
+          },
+          "policies": {
+            "interpolated": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1276,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 4,
+                "support": 4,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "fast_gpt.sft": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1250,
+                "slipped": 4,
+                "unseated": 22,
+                "balance": 0,
+                "clearance": 4,
+                "support": 4,
+                "ratio": 0,
+                "phase": 3
+              }
+            },
+            "fast_gpt.league": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1261,
+                "slipped": 5,
+                "unseated": 11,
+                "balance": 0,
+                "clearance": 3,
+                "support": 3,
+                "ratio": 0,
+                "phase": 1
+              }
+            },
+            "fast_gpt.direct": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1260,
+                "slipped": 4,
+                "unseated": 11,
+                "balance": 0,
+                "clearance": 5,
+                "support": 5,
+                "ratio": 0,
+                "phase": 2
+              }
+            },
+            "fast.sft": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1264,
+                "slipped": 1,
+                "unseated": 8,
+                "balance": 0,
+                "clearance": 7,
+                "support": 7,
+                "ratio": 0,
+                "phase": 5
+              }
+            },
+            "fast.league": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1236,
+                "slipped": 4,
+                "unseated": 34,
+                "balance": 0,
+                "clearance": 6,
+                "support": 6,
+                "ratio": 0,
+                "phase": 3
+              }
+            },
+            "fast.direct": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1251,
+                "slipped": 0,
+                "unseated": 29,
+                "balance": 0,
+                "clearance": 0,
+                "support": 0,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "field.league": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1270,
+                "slipped": 5,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 5,
+                "support": 5,
+                "ratio": 0,
+                "phase": 3
+              }
+            },
+            "contact.league": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1274,
+                "slipped": 2,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 4,
+                "support": 4,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        },
+        "S8-H16": {
+          "baselines": {
+            "requests": 320,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 1,
+            "any_pass": 147,
+            "none": 173,
+            "possible_per_request": [
+              319,
+              1
+            ],
+            "best_pass_count": [
+              173,
+              110,
+              29,
+              7,
+              1
+            ],
+            "uniform": {
+              "delivery": 0.007051701814753161,
+              "expected_perfect": 0.013333333333333334,
+              "expected_passes": 16.666666666666668
+            },
+            "oracle": {
+              "delivery": 0.0837939621870655,
+              "perfect": 1,
+              "passes": 193
+            },
+            "pass_first_oracle": {
+              "delivery": 0.0837939621870655,
+              "perfect": 1
+            }
+          },
+          "policies": {
+            "interpolated": {
+              "n": 320,
+              "passes": 7,
+              "perfect": 0,
+              "mean": 0.0034605083303908754,
+              "conditional": 0.6327786661286173,
+              "failures": {
+                "collision": 930,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 336,
+                "support": 284,
+                "ratio": 0,
+                "phase": 1
+              }
+            },
+            "fast_gpt.sft": {
+              "n": 320,
+              "passes": 51,
+              "perfect": 0,
+              "mean": 0.02135669135218047,
+              "conditional": 0.5360110770743333,
+              "failures": {
+                "collision": 716,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 489,
+                "support": 421,
+                "ratio": 0,
+                "phase": 7
+              }
+            },
+            "fast_gpt.league": {
+              "n": 320,
+              "passes": 46,
+              "perfect": 0,
+              "mean": 0.019976086789965174,
+              "conditional": 0.5558563280685961,
+              "failures": {
+                "collision": 718,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 494,
+                "support": 422,
+                "ratio": 0,
+                "phase": 11
+              }
+            },
+            "fast_gpt.direct": {
+              "n": 320,
+              "passes": 40,
+              "perfect": 0,
+              "mean": 0.01649275452440182,
+              "conditional": 0.5277681447808582,
+              "failures": {
+                "collision": 690,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 529,
+                "support": 461,
+                "ratio": 0,
+                "phase": 9
+              }
+            },
+            "fast.sft": {
+              "n": 320,
+              "passes": 35,
+              "perfect": 0,
+              "mean": 0.015763988223053322,
+              "conditional": 0.5765115693002357,
+              "failures": {
+                "collision": 720,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 492,
+                "support": 437,
+                "ratio": 0,
+                "phase": 3
+              }
+            },
+            "fast.league": {
+              "n": 320,
+              "passes": 46,
+              "perfect": 0,
+              "mean": 0.02009911874047417,
+              "conditional": 0.55927982582189,
+              "failures": {
+                "collision": 679,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 533,
+                "support": 452,
+                "ratio": 0,
+                "phase": 4
+              }
+            },
+            "fast.direct": {
+              "n": 320,
+              "passes": 39,
+              "perfect": 0,
+              "mean": 0.01568617762799731,
+              "conditional": 0.5148283939445271,
+              "failures": {
+                "collision": 663,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 544,
+                "support": 493,
+                "ratio": 0,
+                "phase": 2
+              }
+            },
+            "field.league": {
+              "n": 320,
+              "passes": 32,
+              "perfect": 0,
+              "mean": 0.014744858496349655,
+              "conditional": 0.5897943398539862,
+              "failures": {
+                "collision": 722,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 493,
+                "support": 419,
+                "ratio": 0,
+                "phase": 9
+              }
+            },
+            "contact.league": {
+              "n": 320,
+              "passes": 47,
+              "perfect": 0,
+              "mean": 0.020692917414089095,
+              "conditional": 0.5635517934049795,
+              "failures": {
+                "collision": 649,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 547,
+                "support": 473,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        }
+      },
+      "seeds": {
+        "fast_gpt.sft.617": {
+          "n": 960,
+          "passes": 1142,
+          "perfect": 200,
+          "mean": 0.1993463746266175,
+          "conditional": 0.6703065486569275
+        },
+        "fast_gpt.sft.1279": {
+          "n": 960,
+          "passes": 1139,
+          "perfect": 198,
+          "mean": 0.19956027340003757,
+          "conditional": 0.6727931956594769
+        },
+        "fast_gpt.sft.8029": {
+          "n": 960,
+          "passes": 1130,
+          "perfect": 191,
+          "mean": 0.19765098844410284,
+          "conditional": 0.6716635359516415
+        },
+        "fast_gpt.league.617": {
+          "n": 960,
+          "passes": 1137,
+          "perfect": 195,
+          "mean": 0.19701313814033722,
+          "conditional": 0.6653741868591864
+        },
+        "fast_gpt.league.1279": {
+          "n": 960,
+          "passes": 1131,
+          "perfect": 192,
+          "mean": 0.19619759165025205,
+          "conditional": 0.6661350591838796
+        },
+        "fast_gpt.league.8029": {
+          "n": 960,
+          "passes": 1127,
+          "perfect": 190,
+          "mean": 0.19534645280138832,
+          "conditional": 0.6655992713019798
+        },
+        "fast_gpt.direct.617": {
+          "n": 960,
+          "passes": 1138,
+          "perfect": 200,
+          "mean": 0.19825037006177718,
+          "conditional": 0.6689643418604784
+        },
+        "fast_gpt.direct.1279": {
+          "n": 960,
+          "passes": 1123,
+          "perfect": 194,
+          "mean": 0.19596739828089968,
+          "conditional": 0.6700933298296123
+        },
+        "fast_gpt.direct.8029": {
+          "n": 960,
+          "passes": 1131,
+          "perfect": 195,
+          "mean": 0.1968690598874265,
+          "conditional": 0.6684148452411298
+        },
+        "fast.sft.617": {
+          "n": 960,
+          "passes": 1139,
+          "perfect": 201,
+          "mean": 0.19862053365872806,
+          "conditional": 0.6696249773920245
+        },
+        "fast.sft.1279": {
+          "n": 960,
+          "passes": 1133,
+          "perfect": 202,
+          "mean": 0.1980481967032252,
+          "conditional": 0.6712313109800395
+        },
+        "fast.sft.8029": {
+          "n": 960,
+          "passes": 1136,
+          "perfect": 204,
+          "mean": 0.19964932610415262,
+          "conditional": 0.6748709614788256
+        },
+        "fast.league.617": {
+          "n": 960,
+          "passes": 1116,
+          "perfect": 186,
+          "mean": 0.19300887498822186,
+          "conditional": 0.6641165590992579
+        },
+        "fast.league.1279": {
+          "n": 960,
+          "passes": 1125,
+          "perfect": 187,
+          "mean": 0.19407971076880196,
+          "conditional": 0.662458746090844
+        },
+        "fast.league.8029": {
+          "n": 960,
+          "passes": 1127,
+          "perfect": 188,
+          "mean": 0.19630966989793588,
+          "conditional": 0.668881217753393
+        },
+        "fast.direct.617": {
+          "n": 960,
+          "passes": 1141,
+          "perfect": 200,
+          "mean": 0.19836936609027955,
+          "conditional": 0.6676059296991005
+        },
+        "fast.direct.1279": {
+          "n": 960,
+          "passes": 1133,
+          "perfect": 196,
+          "mean": 0.19734159728121176,
+          "conditional": 0.6688364815179639
+        },
+        "fast.direct.8029": {
+          "n": 960,
+          "passes": 1136,
+          "perfect": 201,
+          "mean": 0.1992031595441528,
+          "conditional": 0.6733627928253053
+        }
+      },
+      "approximation": {
+        "all": {
+          "total": {
+            "trials": 288000,
+            "estimated": 47408,
+            "direct": 55485,
+            "both_passed": 43187,
+            "both_failed": 228294,
+            "false_pass": 4221,
+            "false_rejection": 12298,
+            "estimated_delivery": 0.10088269403125,
+            "direct_delivery": 0.11462252593313425,
+            "bias": -0.013739831901884257,
+            "mae": 0.033856429648174195,
+            "contributions": {
+              "joint": 0.000656441571186284,
+              "false_pass": 0.006958549493055555,
+              "false_rejection": -0.021354822966126095
+            },
+            "on_common_passes": {
+              "estimated": 0.6263494483756686,
+              "direct": 0.6219718539027567,
+              "delta": 0.004377594472911982,
+              "mae": 0.03696483827146716
+            }
+          },
+          "conditions": {
+            "nominal": {
+              "trials": 72000,
+              "estimated": 11223,
+              "direct": 12825,
+              "both_passed": 10548,
+              "both_failed": 58500,
+              "false_pass": 675,
+              "false_rejection": 2277,
+              "estimated_delivery": 0.10340161531944445,
+              "direct_delivery": 0.11715607912540733,
+              "bias": -0.013754463805962895,
+              "mae": 0.02396966406942939,
+              "contributions": {
+                "joint": -0.0015029787924648887,
+                "false_pass": 0.003602841013888889,
+                "false_rejection": -0.015854326027386897
+              },
+              "on_common_passes": {
+                "estimated": 0.6812203024270004,
+                "direct": 0.6914795433311975,
+                "delta": -0.010259240904197192,
+                "mae": 0.030802027495929057
+              }
+            },
+            "near": {
+              "trials": 72000,
+              "estimated": 12809,
+              "direct": 15167,
+              "both_passed": 11747,
+              "both_failed": 55771,
+              "false_pass": 1062,
+              "false_rejection": 3420,
+              "estimated_delivery": 0.11500640272222222,
+              "direct_delivery": 0.1315301975016282,
+              "bias": -0.01652379477940599,
+              "mae": 0.03999481764281361,
+              "contributions": {
+                "joint": 0.0016108096511649335,
+                "false_pass": 0.007847566152777777,
+                "false_rejection": -0.025982170583348705
+              },
+              "on_common_passes": {
+                "estimated": 0.6568005646548055,
+                "direct": 0.6469275507036796,
+                "delta": 0.009873013951125838,
+                "mae": 0.03778716483199738
+              }
+            },
+            "far": {
+              "trials": 72000,
+              "estimated": 12459,
+              "direct": 14499,
+              "both_passed": 11196,
+              "both_failed": 56238,
+              "false_pass": 1263,
+              "false_rejection": 3303,
+              "estimated_delivery": 0.11079912652777778,
+              "direct_delivery": 0.12291110727405316,
+              "bias": -0.012111980746275397,
+              "mae": 0.04007042177873474,
+              "contributions": {
+                "joint": 0.0023649444050290003,
+                "false_pass": 0.009680433375,
+                "false_rejection": -0.0241573585263044
+              },
+              "on_common_passes": {
+                "estimated": 0.6502809849053233,
+                "direct": 0.6350723392138186,
+                "delta": 0.015208645691504824,
+                "mae": 0.04008122107672246
+              }
+            },
+            "reverse": {
+              "trials": 72000,
+              "estimated": 10917,
+              "direct": 12994,
+              "both_passed": 9696,
+              "both_failed": 57785,
+              "false_pass": 1221,
+              "false_rejection": 3298,
+              "estimated_delivery": 0.07432363155555556,
+              "direct_delivery": 0.0868927198314483,
+              "bias": -0.012569088275892742,
+              "mae": 0.03139081510171904,
+              "contributions": {
+                "joint": 0.00015299102101609164,
+                "false_pass": 0.006703357430555556,
+                "false_rejection": -0.01942543672746439
+              },
+              "on_common_passes": {
+                "estimated": 0.5021307484529703,
+                "direct": 0.500994676514732,
+                "delta": 0.001136071938238304,
+                "mae": 0.0390744129482606
+              }
+            }
+          }
+        },
+        "meshes": {
+          "H16-S16": {
+            "total": {
+              "trials": 96000,
+              "estimated": 47377,
+              "direct": 54235,
+              "both_passed": 43183,
+              "both_failed": 37571,
+              "false_pass": 4194,
+              "false_rejection": 11052,
+              "estimated_delivery": 0.30248819952083333,
+              "direct_delivery": 0.33681587598464957,
+              "bias": -0.03432767646381627,
+              "mae": 0.09438214647351943,
+              "contributions": {
+                "joint": 0.0019712864312055574,
+                "false_pass": 0.020727986864583332,
+                "false_rejection": -0.057026949759605164
+              },
+              "on_common_passes": {
+                "estimated": 0.6263802981497348,
+                "direct": 0.6219979370957152,
+                "delta": 0.004382361054019719,
+                "mae": 0.03696390120037442
+              }
+            },
+            "conditions": {
+              "nominal": {
+                "trials": 24000,
+                "estimated": 11213,
+                "direct": 11950,
+                "both_passed": 10544,
+                "both_failed": 11381,
+                "false_pass": 669,
+                "false_rejection": 1406,
+                "estimated_delivery": 0.310026551125,
+                "direct_delivery": 0.3319275097593366,
+                "bias": -0.021900958634336595,
+                "mae": 0.05228773742473608,
+                "contributions": {
+                  "joint": -0.004501089506807846,
+                  "false_pass": 0.010679112041666666,
+                  "false_rejection": -0.02807898116919541
+                },
+                "on_common_passes": {
+                  "estimated": 0.681367463770865,
+                  "direct": 0.6916127357893956,
+                  "delta": -0.010245272018530758,
+                  "mae": 0.030795851776647946
+                }
+              },
+              "near": {
+                "trials": 24000,
+                "estimated": 12803,
+                "direct": 15060,
+                "both_passed": 11747,
+                "both_failed": 7884,
+                "false_pass": 1056,
+                "false_rejection": 3313,
+                "estimated_delivery": 0.34484731933333335,
+                "direct_delivery": 0.3920979508733318,
+                "bias": -0.04725063153999853,
+                "mae": 0.11731992246355473,
+                "contributions": {
+                  "joint": 0.0048324289534948,
+                  "false_pass": 0.023370809625000002,
+                  "false_rejection": -0.07545387011849332
+                },
+                "on_common_passes": {
+                  "estimated": 0.6568005646548055,
+                  "direct": 0.6469275507036796,
+                  "delta": 0.009873013951125838,
+                  "mae": 0.03778716483199738
+                }
+              },
+              "far": {
+                "trials": 24000,
+                "estimated": 12455,
+                "direct": 14319,
+                "both_passed": 11196,
+                "both_failed": 8422,
+                "false_pass": 1259,
+                "false_rejection": 3123,
+                "estimated_delivery": 0.33231329341666666,
+                "direct_delivery": 0.3643787836715752,
+                "bias": -0.032065490254908555,
+                "mae": 0.11577264101895325,
+                "contributions": {
+                  "joint": 0.007094833215087,
+                  "false_pass": 0.028957213958333335,
+                  "false_rejection": -0.06811753742832889
+                },
+                "on_common_passes": {
+                  "estimated": 0.6502809849053233,
+                  "direct": 0.6350723392138186,
+                  "delta": 0.015208645691504824,
+                  "mae": 0.04008122107672246
+                }
+              },
+              "reverse": {
+                "trials": 24000,
+                "estimated": 10906,
+                "direct": 12906,
+                "both_passed": 9696,
+                "both_failed": 9884,
+                "false_pass": 1210,
+                "false_rejection": 3210,
+                "estimated_delivery": 0.2227656342083333,
+                "direct_delivery": 0.25885925963435474,
+                "bias": -0.03609362542602143,
+                "mae": 0.09214828498683365,
+                "contributions": {
+                  "joint": 0.0004589730630482749,
+                  "false_pass": 0.01990481183333333,
+                  "false_rejection": -0.056457410322403034
+                },
+                "on_common_passes": {
+                  "estimated": 0.5021307484529703,
+                  "direct": 0.500994676514732,
+                  "delta": 0.001136071938238304,
+                  "mae": 0.0390744129482606
+                }
+              }
+            }
+          },
+          "S16-S32": {
+            "total": {
+              "trials": 96000,
+              "estimated": 0,
+              "direct": 0,
+              "both_passed": 0,
+              "both_failed": 96000,
+              "false_pass": 0,
+              "false_rejection": 0,
+              "estimated_delivery": 0.0,
+              "direct_delivery": 0.0,
+              "bias": 0.0,
+              "mae": 0.0,
+              "contributions": {
+                "joint": 0.0,
+                "false_pass": 0.0,
+                "false_rejection": -0.0
+              },
+              "on_common_passes": {
+                "estimated": null,
+                "direct": null,
+                "delta": null,
+                "mae": null
+              }
+            },
+            "conditions": {
+              "nominal": {
+                "trials": 24000,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 24000,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "near": {
+                "trials": 24000,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 24000,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "far": {
+                "trials": 24000,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 24000,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "reverse": {
+                "trials": 24000,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 24000,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              }
+            }
+          },
+          "S8-H16": {
+            "total": {
+              "trials": 96000,
+              "estimated": 31,
+              "direct": 1250,
+              "both_passed": 4,
+              "both_failed": 94723,
+              "false_pass": 27,
+              "false_rejection": 1246,
+              "estimated_delivery": 0.00015988257291666666,
+              "direct_delivery": 0.0070517018147531595,
+              "bias": -0.006891819241836493,
+              "mae": 0.00718714247100316,
+              "contributions": {
+                "joint": -1.961717646705057e-06,
+                "false_pass": 0.00014766161458333333,
+                "false_rejection": -0.0070375191387731205
+              },
+              "on_common_passes": {
+                "estimated": 0.293303,
+                "direct": 0.34038422352092135,
+                "delta": -0.04708122352092137,
+                "mae": 0.04708122352092137
+              }
+            },
+            "conditions": {
+              "nominal": {
+                "trials": 24000,
+                "estimated": 10,
+                "direct": 875,
+                "both_passed": 4,
+                "both_failed": 23119,
+                "false_pass": 6,
+                "false_rejection": 871,
+                "estimated_delivery": 0.00017829483333333334,
+                "direct_delivery": 0.019540727616885425,
+                "bias": -0.01936243278355209,
+                "mae": 0.019621254783552092,
+                "contributions": {
+                  "joint": -7.846870586820229e-06,
+                  "false_pass": 0.000129411,
+                  "false_rejection": -0.019483996912965266
+                },
+                "on_common_passes": {
+                  "estimated": 0.293303,
+                  "direct": 0.34038422352092135,
+                  "delta": -0.04708122352092137,
+                  "mae": 0.04708122352092137
+                }
+              },
+              "near": {
+                "trials": 24000,
+                "estimated": 6,
+                "direct": 107,
+                "both_passed": 0,
+                "both_failed": 23887,
+                "false_pass": 6,
+                "false_rejection": 107,
+                "estimated_delivery": 0.0001718888333333333,
+                "direct_delivery": 0.002492641631552778,
+                "bias": -0.0023207527982194442,
+                "mae": 0.0026645304648861114,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.00017188883333333333,
+                  "false_rejection": -0.002492641631552778
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "far": {
+                "trials": 24000,
+                "estimated": 4,
+                "direct": 180,
+                "both_passed": 0,
+                "both_failed": 23816,
+                "false_pass": 4,
+                "false_rejection": 180,
+                "estimated_delivery": 8.408616666666667e-05,
+                "direct_delivery": 0.004354538150584306,
+                "bias": -0.004270451983917639,
+                "mae": 0.0044386243172509715,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 8.408616666666667e-05,
+                  "false_rejection": -0.004354538150584305
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "reverse": {
+                "trials": 24000,
+                "estimated": 11,
+                "direct": 88,
+                "both_passed": 0,
+                "both_failed": 23901,
+                "false_pass": 11,
+                "false_rejection": 88,
+                "estimated_delivery": 0.00020526045833333336,
+                "direct_delivery": 0.0018188998599901322,
+                "bias": -0.0016136394016567988,
+                "mae": 0.0020241603183234654,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.00020526045833333336,
+                  "false_rejection": -0.0018188998599901324
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

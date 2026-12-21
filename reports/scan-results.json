@@ -1,0 +1,5093 @@
+{
+  "plan": "1611cb3b313ee8c43c60edd065e34aa81fde22664a7057e8152c52dcc4605533",
+  "trained": "4f62d3f2527b8ab96890fe5b55a1649d5ef694ef2c0691650b2e91f21aeab3bc",
+  "comparator": "7b93c4e6b1cb33e7301160eb4ba4c891dcfe035692b55b98ea7eb801090166b8",
+  "test": "59d846d9dce9a9c03b4e83e57898091bc6c551d043b65142851b1229b4c4f691",
+  "code": {
+    "scan_results.py": "d0df68ee884eb9a988be158a7f7944cac69d1c14089519d8b867431ae3f97aa9",
+    "turn_results.py": "f1cf77713e185ce6bba66954c726c39b7793c9e9eb0aa6672be37b0e2a7316a7",
+    "fast_errors.py": "a3f47050c43b90cebb217d772209fe3741df536a552a619f7efe5c1593737210",
+    "turn_metrics.py": "fe344511ae435b59da77bb21f50d91fb2139c6784e4bd271cb65a7e8f221e8e8"
+  },
+  "primary": [
+    "log.league",
+    "original.league"
+  ],
+  "results": {
+    "reserved": {
+      "baselines": {
+        "requests": 336,
+        "actions": 75,
+        "conditions": 4,
+        "possible": 101,
+        "any_pass": 165,
+        "none": 171,
+        "possible_per_request": [
+          235,
+          5,
+          4,
+          6,
+          2,
+          5,
+          4,
+          3,
+          0,
+          3,
+          3,
+          2,
+          5,
+          2,
+          1,
+          2,
+          3,
+          0,
+          1,
+          4,
+          2,
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          4,
+          2,
+          0,
+          1,
+          2,
+          3,
+          0,
+          4,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          3,
+          1,
+          1,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "best_pass_count": [
+          171,
+          39,
+          13,
+          12,
+          101
+        ],
+        "uniform": {
+          "delivery": 0.11815463012134918,
+          "expected_perfect": 31.04,
+          "expected_passes": 267.4266666666667
+        },
+        "oracle": {
+          "delivery": 0.24727580691129888,
+          "perfect": 101,
+          "passes": 505
+        },
+        "pass_first_oracle": {
+          "delivery": 0.24727580691129888,
+          "perfect": 101
+        }
+      },
+      "cells": [
+        [
+          "H16-S16",
+          -810,
+          18,
+          21
+        ],
+        [
+          "H16-S16",
+          -810,
+          54,
+          12
+        ],
+        [
+          "H16-S16",
+          -360,
+          18,
+          15
+        ],
+        [
+          "H16-S16",
+          -360,
+          54,
+          30
+        ],
+        [
+          "H16-S16",
+          360,
+          18,
+          6
+        ],
+        [
+          "H16-S16",
+          360,
+          54,
+          1
+        ],
+        [
+          "H16-S16",
+          810,
+          18,
+          12
+        ],
+        [
+          "H16-S16",
+          810,
+          54,
+          15
+        ],
+        [
+          "S16-S32",
+          -810,
+          18,
+          7
+        ],
+        [
+          "S16-S32",
+          -810,
+          54,
+          19
+        ],
+        [
+          "S16-S32",
+          -360,
+          18,
+          22
+        ],
+        [
+          "S16-S32",
+          -360,
+          54,
+          12
+        ],
+        [
+          "S16-S32",
+          360,
+          18,
+          12
+        ],
+        [
+          "S16-S32",
+          360,
+          54,
+          13
+        ],
+        [
+          "S16-S32",
+          810,
+          18,
+          15
+        ],
+        [
+          "S16-S32",
+          810,
+          54,
+          12
+        ],
+        [
+          "S8-H16",
+          -810,
+          18,
+          12
+        ],
+        [
+          "S8-H16",
+          -810,
+          54,
+          11
+        ],
+        [
+          "S8-H16",
+          -360,
+          18,
+          16
+        ],
+        [
+          "S8-H16",
+          -360,
+          54,
+          24
+        ],
+        [
+          "S8-H16",
+          360,
+          18,
+          11
+        ],
+        [
+          "S8-H16",
+          360,
+          54,
+          15
+        ],
+        [
+          "S8-H16",
+          810,
+          18,
+          6
+        ],
+        [
+          "S8-H16",
+          810,
+          54,
+          17
+        ]
+      ],
+      "scores": {
+        "log.league": {
+          "requests": 336,
+          "distinct": 5,
+          "mode": "101",
+          "frequency": 248,
+          "passed": 321,
+          "perfect": 40,
+          "pass_distribution": [
+            228,
+            12,
+            19,
+            37,
+            40
+          ],
+          "delivery": {
+            "requests": 0.15020903867073274,
+            "cells": 0.15049597053367755
+          },
+          "perfect_fraction": {
+            "requests": 0.11904761904761904,
+            "cells": 0.1351190476190476
+          },
+          "worst": 0.05760068462056577,
+          "conditional": 0.6289126105092361,
+          "utility": 0.127056950158191,
+          "by_condition": [
+            63,
+            86,
+            89,
+            83
+          ]
+        },
+        "log.search": {
+          "requests": 336,
+          "distinct": 56,
+          "mode": "000",
+          "frequency": 184,
+          "passed": 402,
+          "perfect": 72,
+          "pass_distribution": [
+            213,
+            18,
+            3,
+            30,
+            72
+          ],
+          "delivery": {
+            "requests": 0.20376951014414302,
+            "cells": 0.20177373696644527
+          },
+          "perfect_fraction": {
+            "requests": 0.21428571428571427,
+            "cells": 0.21567460317460316
+          },
+          "worst": 0.10947016323338911,
+          "conditional": 0.6812592577953437,
+          "utility": 0.1801946734164545,
+          "by_condition": [
+            88,
+            104,
+            108,
+            102
+          ]
+        },
+        "log.sft": {
+          "requests": 336,
+          "distinct": 21,
+          "mode": "111",
+          "frequency": 69,
+          "passed": 312,
+          "perfect": 45,
+          "pass_distribution": [
+            233,
+            13,
+            16,
+            29,
+            45
+          ],
+          "delivery": {
+            "requests": 0.1443394516001636,
+            "cells": 0.12605511663447974
+          },
+          "perfect_fraction": {
+            "requests": 0.13392857142857142,
+            "cells": 0.10486111111111111
+          },
+          "worst": 0.061064843599610216,
+          "conditional": 0.6217699453545509,
+          "utility": 0.12352079960002525,
+          "by_condition": [
+            70,
+            82,
+            81,
+            79
+          ]
+        },
+        "original.league": {
+          "requests": 336,
+          "distinct": 8,
+          "mode": "101",
+          "frequency": 166,
+          "passed": 322,
+          "perfect": 41,
+          "pass_distribution": [
+            228,
+            13,
+            17,
+            37,
+            41
+          ],
+          "delivery": {
+            "requests": 0.1510043565209503,
+            "cells": 0.151484943617431
+          },
+          "perfect_fraction": {
+            "requests": 0.12202380952380952,
+            "cells": 0.13501984126984126
+          },
+          "worst": 0.05786435716296308,
+          "conditional": 0.6302790533048359,
+          "utility": 0.12771935668145348,
+          "by_condition": [
+            66,
+            87,
+            86,
+            83
+          ]
+        },
+        "original.search": {
+          "requests": 336,
+          "distinct": 44,
+          "mode": "000",
+          "frequency": 221,
+          "passed": 403,
+          "perfect": 75,
+          "pass_distribution": [
+            218,
+            12,
+            2,
+            29,
+            75
+          ],
+          "delivery": {
+            "requests": 0.20285486238812026,
+            "cells": 0.20175781561886644
+          },
+          "perfect_fraction": {
+            "requests": 0.22321428571428573,
+            "cells": 0.22093253968253967
+          },
+          "worst": 0.11080944165914243,
+          "conditional": 0.6765184492546742,
+          "utility": 0.17984350720587583,
+          "by_condition": [
+            88,
+            107,
+            107,
+            101
+          ]
+        },
+        "original.sft": {
+          "requests": 336,
+          "distinct": 19,
+          "mode": "101",
+          "frequency": 95,
+          "passed": 307,
+          "perfect": 43,
+          "pass_distribution": [
+            233,
+            13,
+            19,
+            28,
+            43
+          ],
+          "delivery": {
+            "requests": 0.14393481682468526,
+            "cells": 0.12772431605379778
+          },
+          "perfect_fraction": {
+            "requests": 0.12797619047619047,
+            "cells": 0.10297619047619049
+          },
+          "worst": 0.05852005179864171,
+          "conditional": 0.6301250612781011,
+          "utility": 0.12258112556817438,
+          "by_condition": [
+            67,
+            81,
+            79,
+            80
+          ]
+        },
+        "short.league": {
+          "requests": 336,
+          "distinct": 7,
+          "mode": "102",
+          "frequency": 280,
+          "passed": 341,
+          "perfect": 48,
+          "pass_distribution": [
+            221,
+            17,
+            18,
+            32,
+            48
+          ],
+          "delivery": {
+            "requests": 0.16451417587648517,
+            "cells": 0.16473580355707973
+          },
+          "perfect_fraction": {
+            "requests": 0.14285714285714285,
+            "cells": 0.16081349206349208
+          },
+          "worst": 0.07267698103674534,
+          "conditional": 0.6484077782345926,
+          "utility": 0.1415548771665502,
+          "by_condition": [
+            77,
+            96,
+            87,
+            81
+          ]
+        },
+        "full.league": {
+          "requests": 336,
+          "distinct": 7,
+          "mode": "100",
+          "frequency": 147,
+          "passed": 335,
+          "perfect": 47,
+          "pass_distribution": [
+            227,
+            12,
+            15,
+            35,
+            47
+          ],
+          "delivery": {
+            "requests": 0.15584419566669863,
+            "cells": 0.14873815206478805
+          },
+          "perfect_fraction": {
+            "requests": 0.13988095238095238,
+            "cells": 0.12817460317460316
+          },
+          "worst": 0.065841227702853,
+          "conditional": 0.6252376088837104,
+          "utility": 0.13334345367573724,
+          "by_condition": [
+            72,
+            89,
+            90,
+            84
+          ]
+        }
+      },
+      "paired": [
+        {
+          "left": "log.league",
+          "right": "original.league",
+          "n": 336,
+          "same_code": 188,
+          "delivery": {
+            "requests": -0.0007953178502175456,
+            "cells": -0.000988973083753413,
+            "interval": [
+              -0.0040738930859162996,
+              0.0027007323204938987
+            ]
+          },
+          "contributions": {
+            "joint": -0.0009080639219277059,
+            "gained": 0.0037214212534831237,
+            "lost": -0.0036086751817729643
+          },
+          "perfect": {
+            "delta": -1,
+            "gained": 4,
+            "lost": 5,
+            "fraction": {
+              "requests": -0.002976190476190476,
+              "cells": 9.920634920634914e-05,
+              "interval": [
+                -0.017857142857142856,
+                0.011904761904761904
+              ]
+            }
+          },
+          "cases": {
+            "common": 312,
+            "gained": 9,
+            "lost": 10,
+            "delivery": {
+              "left": 0.6310235827204599,
+              "right": 0.6349352426918408,
+              "delta": -0.003911659971380887
+            },
+            "load_work_ev": {
+              "left": 29.919681909623858,
+              "right": 29.88364934599889,
+              "delta": 0.03603256362497013
+            },
+            "positive_work_ev": {
+              "left": 48.81349536989343,
+              "right": 48.45130265347949,
+              "delta": 0.36219271641394035
+            },
+            "net_work_ev": {
+              "left": 30.050628032256093,
+              "right": 30.020951306094286,
+              "delta": 0.02967672616180696
+            }
+          }
+        },
+        {
+          "left": "log.league",
+          "right": "log.sft",
+          "n": 336,
+          "same_code": 84,
+          "delivery": {
+            "requests": 0.005869587070569136,
+            "cells": 0.024440853899197822,
+            "interval": [
+              -0.0006338010899487573,
+              0.012275063661214324
+            ]
+          },
+          "contributions": {
+            "joint": 0.0018144336706750507,
+            "gained": 0.013360303144786619,
+            "lost": -0.00930514974489253
+          },
+          "perfect": {
+            "delta": -5,
+            "gained": 8,
+            "lost": 13,
+            "fraction": {
+              "requests": -0.01488095238095238,
+              "cells": 0.03025793650793651,
+              "interval": [
+                -0.03571428571428571,
+                0.005952380952380952
+              ]
+            }
+          },
+          "cases": {
+            "common": 286,
+            "gained": 35,
+            "lost": 26,
+            "delivery": {
+              "left": 0.643093358555495,
+              "right": 0.634566789138057,
+              "delta": 0.008526569417438
+            },
+            "load_work_ev": {
+              "left": 30.29119069426935,
+              "right": 30.251550123589762,
+              "delta": 0.03964057067958277
+            },
+            "positive_work_ev": {
+              "left": 48.49671831308599,
+              "right": 49.43415897921817,
+              "delta": -0.9374406661321648
+            },
+            "net_work_ev": {
+              "left": 30.417698247955517,
+              "right": 30.367454359603666,
+              "delta": 0.050243888351854754
+            }
+          }
+        },
+        {
+          "left": "original.league",
+          "right": "original.sft",
+          "n": 336,
+          "same_code": 179,
+          "delivery": {
+            "requests": 0.007069539696265016,
+            "cells": 0.023760627563633206,
+            "interval": [
+              0.0011115920171880767,
+              0.01362655787611528
+            ]
+          },
+          "contributions": {
+            "joint": 0.0007151957947779384,
+            "gained": 0.01149490599180573,
+            "lost": -0.005140562090318652
+          },
+          "perfect": {
+            "delta": -2,
+            "gained": 6,
+            "lost": 8,
+            "fraction": {
+              "requests": -0.005952380952380952,
+              "cells": 0.03204365079365079,
+              "interval": [
+                -0.023809523809523808,
+                0.011904761904761904
+              ]
+            }
+          },
+          "cases": {
+            "common": 292,
+            "gained": 30,
+            "lost": 15,
+            "delivery": {
+              "left": 0.6421256901067476,
+              "right": 0.6388338300102354,
+              "delta": 0.003291860096512155
+            },
+            "load_work_ev": {
+              "left": 30.121541343643077,
+              "right": 30.08143480736407,
+              "delta": 0.04010653627900295
+            },
+            "positive_work_ev": {
+              "left": 48.33310322782856,
+              "right": 48.6005408637363,
+              "delta": -0.26743763590773617
+            },
+            "net_work_ev": {
+              "left": 30.26373656648866,
+              "right": 30.22056278927443,
+              "delta": 0.04317377721422801
+            }
+          }
+        },
+        {
+          "left": "log.league",
+          "right": "short.league",
+          "n": 336,
+          "same_code": 12,
+          "delivery": {
+            "requests": -0.014305137205752428,
+            "cells": -0.01423983302340214,
+            "interval": [
+              -0.019764703756783734,
+              -0.008849355639133723
+            ]
+          },
+          "contributions": {
+            "joint": -0.005033635548266298,
+            "gained": 0.0072688987210683875,
+            "lost": -0.016540400378554518
+          },
+          "perfect": {
+            "delta": -8,
+            "gained": 8,
+            "lost": 16,
+            "fraction": {
+              "requests": -0.023809523809523808,
+              "cells": -0.025694444444444447,
+              "interval": [
+                -0.047619047619047616,
+                0.0
+              ]
+            }
+          },
+          "cases": {
+            "common": 300,
+            "gained": 21,
+            "lost": 41,
+            "delivery": {
+              "left": 0.6403718269744962,
+              "right": 0.6629225142307293,
+              "delta": -0.022550687256233014
+            },
+            "load_work_ev": {
+              "left": 30.123374001051864,
+              "right": 30.013686006585353,
+              "delta": 0.10968799446650991
+            },
+            "positive_work_ev": {
+              "left": 48.289915136920555,
+              "right": 46.683216787093194,
+              "delta": 1.6066983498273646
+            },
+            "net_work_ev": {
+              "left": 30.24047676045889,
+              "right": 30.126449876302154,
+              "delta": 0.11402688415673093
+            }
+          }
+        },
+        {
+          "left": "log.league",
+          "right": "full.league",
+          "n": 336,
+          "same_code": 95,
+          "delivery": {
+            "requests": -0.005635156995965911,
+            "cells": 0.001757818468889535,
+            "interval": [
+              -0.009825270131729595,
+              -0.0015232119292151129
+            ]
+          },
+          "contributions": {
+            "joint": -0.0011653235158446294,
+            "gained": 0.0052515084859863885,
+            "lost": -0.009721341966107673
+          },
+          "perfect": {
+            "delta": -7,
+            "gained": 5,
+            "lost": 12,
+            "fraction": {
+              "requests": -0.020833333333333332,
+              "cells": 0.006944444444444444,
+              "interval": [
+                -0.03869047619047619,
+                -0.002976190476190476
+              ]
+            }
+          },
+          "cases": {
+            "common": 307,
+            "gained": 14,
+            "lost": 28,
+            "delivery": {
+              "left": 0.63460234712801,
+              "right": 0.6397039588716426,
+              "delta": -0.005101611743632515
+            },
+            "load_work_ev": {
+              "left": 30.090511991434003,
+              "right": 30.045077393683894,
+              "delta": 0.045434597750106775
+            },
+            "positive_work_ev": {
+              "left": 48.905329105567674,
+              "right": 48.542432462827044,
+              "delta": 0.3628966427406259
+            },
+            "net_work_ev": {
+              "left": 30.21204568709199,
+              "right": 30.191366095464286,
+              "delta": 0.020679591627700614
+            }
+          }
+        },
+        {
+          "left": "log.search",
+          "right": "original.search",
+          "n": 336,
+          "same_code": 200,
+          "delivery": {
+            "requests": 0.0009146477560227089,
+            "cells": 1.5921347578793196e-05,
+            "interval": [
+              -0.004368392050290415,
+              0.006130727848708374
+            ]
+          },
+          "contributions": {
+            "joint": 0.0008722882821628822,
+            "gained": 0.011449246455902336,
+            "lost": -0.011406886982042511
+          },
+          "perfect": {
+            "delta": -3,
+            "gained": 8,
+            "lost": 11,
+            "fraction": {
+              "requests": -0.008928571428571428,
+              "cells": -0.005257936507936506,
+              "interval": [
+                -0.02976190476190476,
+                0.011904761904761904
+              ]
+            }
+          },
+          "cases": {
+            "common": 373,
+            "gained": 29,
+            "lost": 30,
+            "delivery": {
+              "left": 0.692971673986583,
+              "right": 0.689828629881417,
+              "delta": 0.003143044105165988
+            },
+            "load_work_ev": {
+              "left": 28.995350774517192,
+              "right": 29.049350816683006,
+              "delta": -0.05400004216581202
+            },
+            "positive_work_ev": {
+              "left": 42.57106963284282,
+              "right": 43.008061871815215,
+              "delta": -0.43699223897239875
+            },
+            "net_work_ev": {
+              "left": 29.12110085909247,
+              "right": 29.16688273523388,
+              "delta": -0.045781876141405546
+            }
+          }
+        }
+      ],
+      "by_mesh": {
+        "H16-S16": {
+          "baselines": {
+            "requests": 112,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 101,
+            "any_pass": 112,
+            "none": 0,
+            "possible_per_request": [
+              11,
+              5,
+              4,
+              6,
+              2,
+              5,
+              4,
+              3,
+              0,
+              3,
+              3,
+              2,
+              5,
+              2,
+              1,
+              2,
+              3,
+              0,
+              1,
+              4,
+              2,
+              0,
+              1,
+              2,
+              1,
+              0,
+              0,
+              0,
+              4,
+              2,
+              0,
+              1,
+              2,
+              3,
+              0,
+              4,
+              0,
+              0,
+              1,
+              2,
+              0,
+              0,
+              2,
+              1,
+              0,
+              0,
+              3,
+              1,
+              1,
+              2,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              2,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "best_pass_count": [
+              0,
+              1,
+              2,
+              8,
+              101
+            ],
+            "uniform": {
+              "delivery": 0.3465649475627554,
+              "expected_perfect": 31.04,
+              "expected_passes": 260.82666666666665
+            },
+            "oracle": {
+              "delivery": 0.6548357222147982,
+              "perfect": 101,
+              "passes": 433
+            },
+            "pass_first_oracle": {
+              "delivery": 0.6548357222147982,
+              "perfect": 101
+            }
+          },
+          "policies": {
+            "log.league": {
+              "n": 112,
+              "passes": 321,
+              "perfect": 40,
+              "mean": 0.45062711601219824,
+              "conditional": 0.6289126105092361,
+              "failures": {
+                "collision": 11,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 52,
+                "support": 102,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.search": {
+              "n": 112,
+              "passes": 388,
+              "perfect": 72,
+              "mean": 0.5953445760940487,
+              "conditional": 0.6874081703353964,
+              "failures": {
+                "collision": 6,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 20,
+                "support": 51,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.sft": {
+              "n": 112,
+              "passes": 311,
+              "perfect": 45,
+              "mean": 0.43162875482190405,
+              "conditional": 0.6217674667530965,
+              "failures": {
+                "collision": 27,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 49,
+                "support": 99,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.league": {
+              "n": 112,
+              "passes": 320,
+              "perfect": 41,
+              "mean": 0.4499659857558937,
+              "conditional": 0.6299523800582512,
+              "failures": {
+                "collision": 19,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 46,
+                "support": 98,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.search": {
+              "n": 112,
+              "passes": 397,
+              "perfect": 75,
+              "mean": 0.6001430387388511,
+              "conditional": 0.6772394996347741,
+              "failures": {
+                "collision": 3,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 19,
+                "support": 41,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.sft": {
+              "n": 112,
+              "passes": 304,
+              "perfect": 43,
+              "mean": 0.4275999759122705,
+              "conditional": 0.630147332923346,
+              "failures": {
+                "collision": 34,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 48,
+                "support": 99,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "short.league": {
+              "n": 112,
+              "passes": 335,
+              "perfect": 48,
+              "mean": 0.48478515525363697,
+              "conditional": 0.6483097001600876,
+              "failures": {
+                "collision": 7,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 54,
+                "support": 89,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "full.league": {
+              "n": 112,
+              "passes": 333,
+              "perfect": 47,
+              "mean": 0.4645358219896071,
+              "conditional": 0.6249611058598917,
+              "failures": {
+                "collision": 11,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 43,
+                "support": 96,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        },
+        "S16-S32": {
+          "baselines": {
+            "requests": 112,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 0,
+            "any_pass": 0,
+            "none": 112,
+            "possible_per_request": [
+              112
+            ],
+            "best_pass_count": [
+              112,
+              0,
+              0,
+              0,
+              0
+            ],
+            "uniform": {
+              "delivery": 0.0,
+              "expected_perfect": 0.0,
+              "expected_passes": 0.0
+            },
+            "oracle": {
+              "delivery": 0.0,
+              "perfect": 0,
+              "passes": 0
+            },
+            "pass_first_oracle": {
+              "delivery": 0.0,
+              "perfect": 0
+            }
+          },
+          "policies": {
+            "log.league": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 445,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 3,
+                "support": 3,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.search": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 445,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 3,
+                "support": 3,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.sft": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 441,
+                "slipped": 0,
+                "unseated": 4,
+                "balance": 0,
+                "clearance": 3,
+                "support": 3,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.league": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 443,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 5,
+                "support": 5,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.search": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 445,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 3,
+                "support": 3,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.sft": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 446,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 2,
+                "support": 2,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "short.league": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 444,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 4,
+                "support": 4,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "full.league": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 447,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 1,
+                "support": 1,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        },
+        "S8-H16": {
+          "baselines": {
+            "requests": 112,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 0,
+            "any_pass": 53,
+            "none": 59,
+            "possible_per_request": [
+              112
+            ],
+            "best_pass_count": [
+              59,
+              38,
+              11,
+              4,
+              0
+            ],
+            "uniform": {
+              "delivery": 0.007898942801292153,
+              "expected_perfect": 0.0,
+              "expected_passes": 6.6
+            },
+            "oracle": {
+              "delivery": 0.08699169851909845,
+              "perfect": 0,
+              "passes": 72
+            },
+            "pass_first_oracle": {
+              "delivery": 0.08699169851909845,
+              "perfect": 0
+            }
+          },
+          "policies": {
+            "log.league": {
+              "n": 112,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 311,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 136,
+                "support": 117,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.search": {
+              "n": 112,
+              "passes": 14,
+              "perfect": 0,
+              "mean": 0.015963954338380392,
+              "conditional": 0.5108465388281725,
+              "failures": {
+                "collision": 288,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 142,
+                "support": 119,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.sft": {
+              "n": 112,
+              "passes": 1,
+              "perfect": 0,
+              "mean": 0.0013895999785867408,
+              "conditional": 0.6225407904068598,
+              "failures": {
+                "collision": 337,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 106,
+                "support": 103,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.league": {
+              "n": 112,
+              "passes": 2,
+              "perfect": 0,
+              "mean": 0.003047083806957128,
+              "conditional": 0.6825467727583967,
+              "failures": {
+                "collision": 309,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 137,
+                "support": 115,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.search": {
+              "n": 112,
+              "passes": 6,
+              "perfect": 0,
+              "mean": 0.00842154842550975,
+              "conditional": 0.628808949104728,
+              "failures": {
+                "collision": 315,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 124,
+                "support": 106,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.sft": {
+              "n": 112,
+              "passes": 3,
+              "perfect": 0,
+              "mean": 0.0042044745617852855,
+              "conditional": 0.6278682012266027,
+              "failures": {
+                "collision": 317,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 127,
+                "support": 114,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "short.league": {
+              "n": 112,
+              "passes": 6,
+              "perfect": 0,
+              "mean": 0.008757372375818532,
+              "conditional": 0.6538838040611171,
+              "failures": {
+                "collision": 299,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 139,
+                "support": 126,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "full.league": {
+              "n": 112,
+              "passes": 2,
+              "perfect": 0,
+              "mean": 0.0029967650104889,
+              "conditional": 0.6712753623495136,
+              "failures": {
+                "collision": 305,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 140,
+                "support": 123,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        }
+      },
+      "seeds": {
+        "log.league.1279": {
+          "n": 336,
+          "passes": 323,
+          "perfect": 35,
+          "mean": 0.15279852883093195,
+          "conditional": 0.6357932592841256
+        },
+        "log.league.617": {
+          "n": 336,
+          "passes": 321,
+          "perfect": 40,
+          "mean": 0.1501456328458341,
+          "conditional": 0.6286471356535858
+        },
+        "log.league.8029": {
+          "n": 336,
+          "passes": 323,
+          "perfect": 42,
+          "mean": 0.14992301013269468,
+          "conditional": 0.6238282526883643
+        },
+        "log.sft.1279": {
+          "n": 336,
+          "passes": 308,
+          "perfect": 46,
+          "mean": 0.14101078969052325,
+          "conditional": 0.615319809558647
+        },
+        "log.sft.617": {
+          "n": 336,
+          "passes": 311,
+          "perfect": 43,
+          "mean": 0.14326943680801305,
+          "conditional": 0.6191450902571368
+        },
+        "log.sft.8029": {
+          "n": 336,
+          "passes": 311,
+          "perfect": 42,
+          "mean": 0.145026512626119,
+          "conditional": 0.6267383696768615
+        },
+        "original.league.1279": {
+          "n": 336,
+          "passes": 330,
+          "perfect": 46,
+          "mean": 0.1544670604192079,
+          "conditional": 0.6291022097073194
+        },
+        "original.league.617": {
+          "n": 336,
+          "passes": 325,
+          "perfect": 44,
+          "mean": 0.15121956522082905,
+          "conditional": 0.6253510635593669
+        },
+        "original.league.8029": {
+          "n": 336,
+          "passes": 277,
+          "perfect": 36,
+          "mean": 0.1333587676164217,
+          "conditional": 0.647054814716501
+        },
+        "original.sft.1279": {
+          "n": 336,
+          "passes": 313,
+          "perfect": 47,
+          "mean": 0.14460304906879326,
+          "conditional": 0.620915328908812
+        },
+        "original.sft.617": {
+          "n": 336,
+          "passes": 305,
+          "perfect": 40,
+          "mean": 0.14275724522181502,
+          "conditional": 0.6290679920594078
+        },
+        "original.sft.8029": {
+          "n": 336,
+          "passes": 287,
+          "perfect": 35,
+          "mean": 0.13629007019451814,
+          "conditional": 0.6382364262767677
+        }
+      },
+      "estimates": {
+        "original": {
+          "all": {
+            "total": {
+              "trials": 100800,
+              "estimated": 17250,
+              "direct": 20057,
+              "both_passed": 15755,
+              "both_failed": 79248,
+              "false_pass": 1495,
+              "false_rejection": 4302,
+              "estimated_delivery": 0.10474965385912699,
+              "direct_delivery": 0.11815463012134918,
+              "bias": -0.013404976262222201,
+              "mae": 0.034111430004623036,
+              "contributions": {
+                "joint": 0.0007255520446743816,
+                "false_pass": 0.007110795208333333,
+                "false_rejection": -0.021241323515229917
+              },
+              "on_common_passes": {
+                "estimated": 0.624690380958426,
+                "direct": 0.6200483215421658,
+                "delta": 0.004642059416260087,
+                "mae": 0.03684789445451134
+              }
+            },
+            "conditions": {
+              "nominal": {
+                "trials": 25200,
+                "estimated": 4096,
+                "direct": 4683,
+                "both_passed": 3831,
+                "both_failed": 20252,
+                "false_pass": 265,
+                "false_rejection": 852,
+                "estimated_delivery": 0.10591387043650795,
+                "direct_delivery": 0.12065682580871132,
+                "bias": -0.014742955372203381,
+                "mae": 0.02666853853280976,
+                "contributions": {
+                  "joint": -0.0014405227210080558,
+                  "false_pass": 0.004246295674603175,
+                  "false_rejection": -0.017548728325798502
+                },
+                "on_common_passes": {
+                  "estimated": 0.6687608676585748,
+                  "direct": 0.6782365065438275,
+                  "delta": -0.009475638885252678,
+                  "mae": 0.0320575740581268
+                }
+              },
+              "near": {
+                "trials": 25200,
+                "estimated": 4628,
+                "direct": 5462,
+                "both_passed": 4269,
+                "both_failed": 19379,
+                "false_pass": 359,
+                "false_rejection": 1193,
+                "estimated_delivery": 0.11964320003968254,
+                "direct_delivery": 0.13550345147559387,
+                "bias": -0.015860251435911327,
+                "mae": 0.03931662474947147,
+                "contributions": {
+                  "joint": 0.0018293584701856607,
+                  "false_pass": 0.007682044761904761,
+                  "false_rejection": -0.02537165466800175
+                },
+                "on_common_passes": {
+                  "estimated": 0.6609091386741627,
+                  "direct": 0.650110395772153,
+                  "delta": 0.010798742902009523,
+                  "mae": 0.03697018459897793
+                }
+              },
+              "far": {
+                "trials": 25200,
+                "estimated": 4516,
+                "direct": 5234,
+                "both_passed": 4069,
+                "both_failed": 19519,
+                "false_pass": 447,
+                "false_rejection": 1165,
+                "estimated_delivery": 0.11545644876984126,
+                "direct_delivery": 0.1269092768792195,
+                "bias": -0.011452828109378239,
+                "mae": 0.04013285545912537,
+                "contributions": {
+                  "joint": 0.002457498289804747,
+                  "false_pass": 0.009915019365079365,
+                  "false_rejection": -0.02382534576426235
+                },
+                "on_common_passes": {
+                  "estimated": 0.653635787908577,
+                  "direct": 0.6384160884976456,
+                  "delta": 0.015219699410931339,
+                  "mae": 0.03958976562068032
+                }
+              },
+              "reverse": {
+                "trials": 25200,
+                "estimated": 4010,
+                "direct": 4678,
+                "both_passed": 3586,
+                "both_failed": 20098,
+                "false_pass": 424,
+                "false_rejection": 1092,
+                "estimated_delivery": 0.0779850961904762,
+                "direct_delivery": 0.08954896632187205,
+                "bias": -0.011563870131395856,
+                "mae": 0.03032770127708553,
+                "contributions": {
+                  "joint": 5.587413971517436e-05,
+                  "false_pass": 0.0065998210317460325,
+                  "false_rejection": -0.018219565302857062
+                },
+                "on_common_passes": {
+                  "estimated": 0.5016477785833798,
+                  "direct": 0.501255132648962,
+                  "delta": 0.00039264593441784546,
+                  "mae": 0.03870873858074662
+                }
+              }
+            }
+          },
+          "meshes": {
+            "H16-S16": {
+              "total": {
+                "trials": 33600,
+                "estimated": 17239,
+                "direct": 19562,
+                "both_passed": 15753,
+                "both_failed": 12552,
+                "false_pass": 1486,
+                "false_rejection": 3809,
+                "estimated_delivery": 0.31409601690476185,
+                "direct_delivery": 0.3465649475627554,
+                "bias": -0.0324689306579935,
+                "mae": 0.09431731956376742,
+                "contributions": {
+                  "joint": 0.0021794585878041517,
+                  "false_pass": 0.021196899464285716,
+                  "false_rejection": -0.05584528871008337
+                },
+                "on_common_passes": {
+                  "estimated": 0.6247324538818003,
+                  "direct": 0.6200838276804278,
+                  "delta": 0.004648626201372405,
+                  "mae": 0.03684659523162473
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 8400,
+                  "estimated": 4091,
+                  "direct": 4339,
+                  "both_passed": 3829,
+                  "both_failed": 3799,
+                  "false_pass": 262,
+                  "false_rejection": 510,
+                  "estimated_delivery": 0.3174879836904762,
+                  "direct_delivery": 0.3403679662955365,
+                  "bias": -0.02287998260506026,
+                  "mae": 0.05828914494402226,
+                  "contributions": {
+                    "joint": -0.0043103583479001395,
+                    "false_pass": 0.012555093452380954,
+                    "false_rejection": -0.03112471770954107
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6689569804126404,
+                    "direct": 0.6784129767882897,
+                    "delta": -0.0094559963756493,
+                    "mae": 0.03204972676146302
+                  }
+                },
+                "near": {
+                  "trials": 8400,
+                  "estimated": 4626,
+                  "direct": 5422,
+                  "both_passed": 4269,
+                  "both_failed": 2621,
+                  "false_pass": 357,
+                  "false_rejection": 1153,
+                  "estimated_delivery": 0.3587666519047619,
+                  "direct_delivery": 0.40386026946244113,
+                  "bias": -0.0450936175576792,
+                  "mae": 0.11513684106978818,
+                  "contributions": {
+                    "joint": 0.005488075410556983,
+                    "false_pass": 0.022883186071428575,
+                    "false_rejection": -0.07346487903966477
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6609091386741627,
+                    "direct": 0.650110395772153,
+                    "delta": 0.010798742902009523,
+                    "mae": 0.03697018459897793
+                  }
+                },
+                "far": {
+                  "trials": 8400,
+                  "estimated": 4514,
+                  "direct": 5158,
+                  "both_passed": 4069,
+                  "both_failed": 2797,
+                  "false_pass": 445,
+                  "false_rejection": 1089,
+                  "estimated_delivery": 0.34628303940476185,
+                  "direct_delivery": 0.37546160198001727,
+                  "bias": -0.029178562575255338,
+                  "mae": 0.11504603081497294,
+                  "contributions": {
+                    "joint": 0.00737249486941424,
+                    "false_pass": 0.02965875119047619,
+                    "false_rejection": -0.06620980863514576
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.653635787908577,
+                    "direct": 0.6384160884976456,
+                    "delta": 0.015219699410931339,
+                    "mae": 0.03958976562068032
+                  }
+                },
+                "reverse": {
+                  "trials": 8400,
+                  "estimated": 4008,
+                  "direct": 4643,
+                  "both_passed": 3586,
+                  "both_failed": 3335,
+                  "false_pass": 422,
+                  "false_rejection": 1057,
+                  "estimated_delivery": 0.23384639261904763,
+                  "direct_delivery": 0.26656995251302684,
+                  "bias": -0.03272355989397918,
+                  "mae": 0.0887972614262863,
+                  "contributions": {
+                    "joint": 0.00016762241914552306,
+                    "false_pass": 0.019690567142857142,
+                    "false_rejection": -0.05258174945598185
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.5016477785833798,
+                    "direct": 0.501255132648962,
+                    "delta": 0.00039264593441784546,
+                    "mae": 0.03870873858074662
+                  }
+                }
+              }
+            },
+            "S16-S32": {
+              "total": {
+                "trials": 33600,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 33600,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 8400,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 8400,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "near": {
+                  "trials": 8400,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 8400,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "far": {
+                  "trials": 8400,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 8400,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "reverse": {
+                  "trials": 8400,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 8400,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                }
+              }
+            },
+            "S8-H16": {
+              "total": {
+                "trials": 33600,
+                "estimated": 11,
+                "direct": 495,
+                "both_passed": 2,
+                "both_failed": 33096,
+                "false_pass": 9,
+                "false_rejection": 493,
+                "estimated_delivery": 0.00015294467261904764,
+                "direct_delivery": 0.007898942801292153,
+                "bias": -0.0077459981286731065,
+                "mae": 0.008016970450101678,
+                "contributions": {
+                  "joint": -2.802453781007224e-06,
+                  "false_pass": 0.00013548616071428572,
+                  "false_rejection": -0.007878681835606383
+                },
+                "on_common_passes": {
+                  "estimated": 0.293303,
+                  "direct": 0.34038422352092135,
+                  "delta": -0.04708122352092137,
+                  "mae": 0.04708122352092137
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 8400,
+                  "estimated": 5,
+                  "direct": 344,
+                  "both_passed": 2,
+                  "both_failed": 8053,
+                  "false_pass": 3,
+                  "false_rejection": 342,
+                  "estimated_delivery": 0.0002536276190476191,
+                  "direct_delivery": 0.021602511130597506,
+                  "bias": -0.02134888351154989,
+                  "mae": 0.02171647065440703,
+                  "contributions": {
+                    "joint": -1.1209815124028897e-05,
+                    "false_pass": 0.00018379357142857142,
+                    "false_rejection": -0.02152146726785443
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.293303,
+                    "direct": 0.34038422352092135,
+                    "delta": -0.04708122352092137,
+                    "mae": 0.04708122352092137
+                  }
+                },
+                "near": {
+                  "trials": 8400,
+                  "estimated": 2,
+                  "direct": 40,
+                  "both_passed": 0,
+                  "both_failed": 8358,
+                  "false_pass": 2,
+                  "false_rejection": 40,
+                  "estimated_delivery": 0.00016294821428571428,
+                  "direct_delivery": 0.002650084964340501,
+                  "bias": -0.0024871367500547865,
+                  "mae": 0.0028130331786262153,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.00016294821428571428,
+                    "false_rejection": -0.002650084964340501
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "far": {
+                  "trials": 8400,
+                  "estimated": 2,
+                  "direct": 76,
+                  "both_passed": 0,
+                  "both_failed": 8322,
+                  "false_pass": 2,
+                  "false_rejection": 76,
+                  "estimated_delivery": 8.630690476190476e-05,
+                  "direct_delivery": 0.005266228657641278,
+                  "bias": -0.005179921752879373,
+                  "mae": 0.0053525355624031825,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 8.630690476190476e-05,
+                    "false_rejection": -0.005266228657641279
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "reverse": {
+                  "trials": 8400,
+                  "estimated": 2,
+                  "direct": 35,
+                  "both_passed": 0,
+                  "both_failed": 8363,
+                  "false_pass": 2,
+                  "false_rejection": 35,
+                  "estimated_delivery": 0.00010889595238095237,
+                  "direct_delivery": 0.002076946452589334,
+                  "bias": -0.0019680505002083815,
+                  "mae": 0.002185842404970286,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.00010889595238095237,
+                    "false_rejection": -0.0020769464525893337
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "log": {
+          "all": {
+            "total": {
+              "trials": 100800,
+              "estimated": 18162,
+              "direct": 20057,
+              "both_passed": 16308,
+              "both_failed": 78889,
+              "false_pass": 1854,
+              "false_rejection": 3749,
+              "estimated_delivery": 0.10695410965277778,
+              "direct_delivery": 0.11815463012134918,
+              "bias": -0.011200520468571406,
+              "mae": 0.03201847601060763,
+              "contributions": {
+                "joint": -0.001253834834323621,
+                "false_pass": 0.008359860248015874,
+                "false_rejection": -0.01830654588226366
+              },
+              "on_common_passes": {
+                "estimated": 0.6094125791022812,
+                "direct": 0.6171625515881667,
+                "delta": -0.007749972485885516,
+                "mae": 0.033081226633374566
+              }
+            },
+            "conditions": {
+              "nominal": {
+                "trials": 25200,
+                "estimated": 4440,
+                "direct": 4683,
+                "both_passed": 4088,
+                "both_failed": 20165,
+                "false_pass": 352,
+                "false_rejection": 595,
+                "estimated_delivery": 0.1139557453968254,
+                "direct_delivery": 0.12065682580871132,
+                "bias": -0.006701080411885921,
+                "mae": 0.02152911075330145,
+                "contributions": {
+                  "joint": -0.001592198825889749,
+                  "false_pass": 0.005967097698412698,
+                  "false_rejection": -0.011075979284408873
+                },
+                "on_common_passes": {
+                  "estimated": 0.6656834447162426,
+                  "direct": 0.675498368985426,
+                  "delta": -0.009814924269183383,
+                  "mae": 0.02765363283172527
+                }
+              },
+              "near": {
+                "trials": 25200,
+                "estimated": 4514,
+                "direct": 5462,
+                "both_passed": 4166,
+                "both_failed": 19390,
+                "false_pass": 348,
+                "false_rejection": 1296,
+                "estimated_delivery": 0.11388577781746032,
+                "direct_delivery": 0.13550345147559387,
+                "bias": -0.02161767365813355,
+                "mae": 0.04045960507514565,
+                "contributions": {
+                  "joint": -0.0016355735035850738,
+                  "false_pass": 0.0072606096031746035,
+                  "false_rejection": -0.027242709757723083
+                },
+                "on_common_passes": {
+                  "estimated": 0.6449722129140663,
+                  "direct": 0.6548657444287911,
+                  "delta": -0.009893531514724883,
+                  "mae": 0.0360293807006838
+                }
+              },
+              "far": {
+                "trials": 25200,
+                "estimated": 4613,
+                "direct": 5234,
+                "both_passed": 4131,
+                "both_failed": 19484,
+                "false_pass": 482,
+                "false_rejection": 1103,
+                "estimated_delivery": 0.1122590276984127,
+                "direct_delivery": 0.1269092768792195,
+                "bias": -0.014650249180806811,
+                "mae": 0.03803822576551554,
+                "contributions": {
+                  "joint": -0.001371071766665536,
+                  "false_pass": 0.009794407817460318,
+                  "false_rejection": -0.02307358523160159
+                },
+                "on_common_passes": {
+                  "estimated": 0.6250565047204066,
+                  "direct": 0.6334203412055124,
+                  "delta": -0.008363836485105665,
+                  "mae": 0.03153954598272367
+                }
+              },
+              "reverse": {
+                "trials": 25200,
+                "estimated": 4595,
+                "direct": 4678,
+                "both_passed": 3923,
+                "both_failed": 19850,
+                "false_pass": 672,
+                "false_rejection": 755,
+                "estimated_delivery": 0.0877158876984127,
+                "direct_delivery": 0.08954896632187205,
+                "bias": -0.0018330786234593472,
+                "mae": 0.028046962448467896,
+                "contributions": {
+                  "joint": -0.00041649524115412533,
+                  "false_pass": 0.010417325873015873,
+                  "false_rejection": -0.011833909255321096
+                },
+                "on_common_passes": {
+                  "estimated": 0.4965393214376752,
+                  "direct": 0.49921474332834154,
+                  "delta": -0.002675421890666316,
+                  "mae": 0.03722975489862334
+                }
+              }
+            }
+          },
+          "meshes": {
+            "H16-S16": {
+              "total": {
+                "trials": 33600,
+                "estimated": 17960,
+                "direct": 19562,
+                "both_passed": 16247,
+                "both_failed": 12325,
+                "false_pass": 1713,
+                "false_rejection": 3315,
+                "estimated_delivery": 0.31777563008928567,
+                "direct_delivery": 0.3465649475627554,
+                "bias": -0.028789317473469685,
+                "mae": 0.08680916248708556,
+                "contributions": {
+                  "joint": -0.0037525437511543016,
+                  "false_pass": 0.022873060416666664,
+                  "false_rejection": -0.047909834138982046
+                },
+                "on_common_passes": {
+                  "estimated": 0.6098803681295009,
+                  "direct": 0.6176409066928531,
+                  "delta": -0.007760538563352282,
+                  "mae": 0.033143509724643215
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 8400,
+                  "estimated": 4306,
+                  "direct": 4339,
+                  "both_passed": 4041,
+                  "both_failed": 3796,
+                  "false_pass": 265,
+                  "false_rejection": 298,
+                  "estimated_delivery": 0.33394534583333335,
+                  "direct_delivery": 0.3403679662955365,
+                  "bias": -0.006422620462203117,
+                  "mae": 0.040083051054623356,
+                  "contributions": {
+                    "joint": -0.0047684127467453215,
+                    "false_pass": 0.012511641309523812,
+                    "false_rejection": -0.014165849024981607
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6681621177926257,
+                    "direct": 0.6780741858630687,
+                    "delta": -0.009912068070443132,
+                    "mae": 0.027866050494677223
+                  }
+                },
+                "near": {
+                  "trials": 8400,
+                  "estimated": 4506,
+                  "direct": 5422,
+                  "both_passed": 4165,
+                  "both_failed": 2637,
+                  "false_pass": 341,
+                  "false_rejection": 1257,
+                  "estimated_delivery": 0.3411403360714286,
+                  "direct_delivery": 0.40386026946244113,
+                  "bias": -0.06271993339101255,
+                  "mae": 0.11834324502300118,
+                  "contributions": {
+                    "joint": -0.004901853874877829,
+                    "false_pass": 0.0213305875,
+                    "false_rejection": -0.0791486670161347
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6449944509003601,
+                    "direct": 0.6548805427488532,
+                    "delta": -0.009886091848493102,
+                    "mae": 0.03602821614830219
+                  }
+                },
+                "far": {
+                  "trials": 8400,
+                  "estimated": 4580,
+                  "direct": 5158,
+                  "both_passed": 4118,
+                  "both_failed": 2780,
+                  "false_pass": 462,
+                  "false_rejection": 1040,
+                  "estimated_delivery": 0.3344914015476191,
+                  "direct_delivery": 0.37546160198001727,
+                  "bias": -0.0409702004323982,
+                  "mae": 0.10836863916837956,
+                  "contributions": {
+                    "joint": -0.004090422659531677,
+                    "false_pass": 0.02802026142857143,
+                    "false_rejection": -0.06490003920143796
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6251475417678484,
+                    "direct": 0.6334912888149749,
+                    "delta": -0.008343747047126298,
+                    "mae": 0.03151190959745254
+                  }
+                },
+                "reverse": {
+                  "trials": 8400,
+                  "estimated": 4568,
+                  "direct": 4643,
+                  "both_passed": 3923,
+                  "both_failed": 3112,
+                  "false_pass": 645,
+                  "false_rejection": 720,
+                  "estimated_delivery": 0.26152543690476193,
+                  "direct_delivery": 0.26656995251302684,
+                  "bias": -0.005044515608264898,
+                  "mae": 0.08044171470233816,
+                  "contributions": {
+                    "joint": -0.001249485723462376,
+                    "false_pass": 0.02962975142857143,
+                    "false_rejection": -0.03342478131337395
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.4965393214376752,
+                    "direct": 0.49921474332834154,
+                    "delta": -0.002675421890666316,
+                    "mae": 0.03722975489862334
+                  }
+                }
+              }
+            },
+            "S16-S32": {
+              "total": {
+                "trials": 33600,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 33600,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 8400,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 8400,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "near": {
+                  "trials": 8400,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 8400,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "far": {
+                  "trials": 8400,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 8400,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "reverse": {
+                  "trials": 8400,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 8400,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                }
+              }
+            },
+            "S8-H16": {
+              "total": {
+                "trials": 33600,
+                "estimated": 202,
+                "direct": 495,
+                "both_passed": 61,
+                "both_failed": 32964,
+                "false_pass": 141,
+                "false_rejection": 434,
+                "estimated_delivery": 0.0030866988690476196,
+                "direct_delivery": 0.007898942801292153,
+                "bias": -0.004812243932244535,
+                "mae": 0.009246265544737326,
+                "contributions": {
+                  "joint": -8.960751816561428e-06,
+                  "false_pass": 0.0022065203273809522,
+                  "false_rejection": -0.007009803507808926
+                },
+                "on_common_passes": {
+                  "estimated": 0.4848196557377049,
+                  "direct": 0.48975541411535184,
+                  "delta": -0.00493575837764695,
+                  "mae": 0.016492482635970394
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 8400,
+                  "estimated": 134,
+                  "direct": 344,
+                  "both_passed": 47,
+                  "both_failed": 7969,
+                  "false_pass": 87,
+                  "false_rejection": 297,
+                  "estimated_delivery": 0.007921890357142858,
+                  "direct_delivery": 0.021602511130597506,
+                  "bias": -0.013680620773454649,
+                  "mae": 0.024504281205280986,
+                  "contributions": {
+                    "joint": -8.183730923925273e-06,
+                    "false_pass": 0.005389651785714287,
+                    "false_rejection": -0.01906208882824501
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.4525702978723403,
+                    "direct": 0.4540329221225739,
+                    "delta": -0.0014626242502334531,
+                    "mae": 0.009390233342600607
+                  }
+                },
+                "near": {
+                  "trials": 8400,
+                  "estimated": 8,
+                  "direct": 40,
+                  "both_passed": 1,
+                  "both_failed": 8353,
+                  "false_pass": 7,
+                  "false_rejection": 39,
+                  "estimated_delivery": 0.000516997380952381,
+                  "direct_delivery": 0.002650084964340501,
+                  "bias": -0.00213308758338812,
+                  "mae": 0.003035570202435739,
+                  "contributions": {
+                    "joint": -4.866635877391532e-06,
+                    "false_pass": 0.00045124130952380954,
+                    "false_rejection": -0.002579462257034538
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.552351,
+                    "direct": 0.5932307413700889,
+                    "delta": -0.04087974137008887,
+                    "mae": 0.04087974137008887
+                  }
+                },
+                "far": {
+                  "trials": 8400,
+                  "estimated": 33,
+                  "direct": 76,
+                  "both_passed": 13,
+                  "both_failed": 8304,
+                  "false_pass": 20,
+                  "false_rejection": 63,
+                  "estimated_delivery": 0.0022856815476190472,
+                  "direct_delivery": 0.005266228657641278,
+                  "bias": -0.0029805471100222305,
+                  "mae": 0.005746038128167048,
+                  "contributions": {
+                    "joint": -2.2792640464928906e-05,
+                    "false_pass": 0.0013629620238095237,
+                    "false_rejection": -0.004320716493366825
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.5962187692307692,
+                    "direct": 0.6109463215311849,
+                    "delta": -0.014727552300415602,
+                    "mae": 0.04029390248629821
+                  }
+                },
+                "reverse": {
+                  "trials": 8400,
+                  "estimated": 27,
+                  "direct": 35,
+                  "both_passed": 0,
+                  "both_failed": 8338,
+                  "false_pass": 27,
+                  "false_rejection": 35,
+                  "estimated_delivery": 0.0016222261904761904,
+                  "direct_delivery": 0.002076946452589334,
+                  "bias": -0.0004547202621131433,
+                  "mae": 0.0036991726430655246,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0016222261904761904,
+                    "false_rejection": -0.0020769464525893337
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "all": {
+      "baselines": {
+        "requests": 960,
+        "actions": 75,
+        "conditions": 4,
+        "possible": 268,
+        "any_pass": 467,
+        "none": 493,
+        "possible_per_request": [
+          692,
+          13,
+          10,
+          12,
+          4,
+          10,
+          11,
+          7,
+          3,
+          7,
+          8,
+          7,
+          10,
+          8,
+          8,
+          7,
+          4,
+          6,
+          2,
+          7,
+          3,
+          0,
+          3,
+          5,
+          4,
+          1,
+          0,
+          2,
+          5,
+          7,
+          0,
+          1,
+          3,
+          4,
+          3,
+          5,
+          3,
+          0,
+          1,
+          6,
+          2,
+          1,
+          4,
+          2,
+          2,
+          2,
+          4,
+          2,
+          2,
+          5,
+          4,
+          4,
+          0,
+          5,
+          1,
+          3,
+          1,
+          5,
+          2,
+          1,
+          3,
+          0,
+          2,
+          1,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          2,
+          1
+        ],
+        "best_pass_count": [
+          493,
+          118,
+          38,
+          43,
+          268
+        ],
+        "uniform": {
+          "delivery": 0.11462252593313425,
+          "expected_perfect": 87.84,
+          "expected_passes": 739.8
+        },
+        "oracle": {
+          "delivery": 0.23835955748972928,
+          "perfect": 267,
+          "passes": 1394
+        },
+        "pass_first_oracle": {
+          "delivery": 0.23832082102153596,
+          "perfect": 268
+        }
+      },
+      "cells": [
+        [
+          "H16-S16",
+          -810,
+          18,
+          47
+        ],
+        [
+          "H16-S16",
+          -810,
+          54,
+          38
+        ],
+        [
+          "H16-S16",
+          -360,
+          18,
+          41
+        ],
+        [
+          "H16-S16",
+          -360,
+          54,
+          56
+        ],
+        [
+          "H16-S16",
+          360,
+          18,
+          32
+        ],
+        [
+          "H16-S16",
+          360,
+          54,
+          27
+        ],
+        [
+          "H16-S16",
+          810,
+          18,
+          38
+        ],
+        [
+          "H16-S16",
+          810,
+          54,
+          41
+        ],
+        [
+          "S16-S32",
+          -810,
+          18,
+          33
+        ],
+        [
+          "S16-S32",
+          -810,
+          54,
+          45
+        ],
+        [
+          "S16-S32",
+          -360,
+          18,
+          48
+        ],
+        [
+          "S16-S32",
+          -360,
+          54,
+          38
+        ],
+        [
+          "S16-S32",
+          360,
+          18,
+          38
+        ],
+        [
+          "S16-S32",
+          360,
+          54,
+          39
+        ],
+        [
+          "S16-S32",
+          810,
+          18,
+          41
+        ],
+        [
+          "S16-S32",
+          810,
+          54,
+          38
+        ],
+        [
+          "S8-H16",
+          -810,
+          18,
+          38
+        ],
+        [
+          "S8-H16",
+          -810,
+          54,
+          37
+        ],
+        [
+          "S8-H16",
+          -360,
+          18,
+          42
+        ],
+        [
+          "S8-H16",
+          -360,
+          54,
+          50
+        ],
+        [
+          "S8-H16",
+          360,
+          18,
+          37
+        ],
+        [
+          "S8-H16",
+          360,
+          54,
+          41
+        ],
+        [
+          "S8-H16",
+          810,
+          18,
+          32
+        ],
+        [
+          "S8-H16",
+          810,
+          54,
+          43
+        ]
+      ],
+      "scores": {
+        "log.league": {
+          "requests": 960,
+          "distinct": 5,
+          "mode": "101",
+          "frequency": 685,
+          "passed": 891,
+          "perfect": 112,
+          "pass_distribution": [
+            656,
+            41,
+            51,
+            100,
+            112
+          ],
+          "delivery": {
+            "requests": 0.1456908251299866,
+            "cells": 0.1438259696845596
+          },
+          "perfect_fraction": {
+            "requests": 0.11666666666666667,
+            "cells": 0.1156477064693437
+          },
+          "worst": 0.057544532805700634,
+          "conditional": 0.6278931184053295,
+          "utility": 0.12365425204891513,
+          "by_condition": [
+            177,
+            246,
+            241,
+            227
+          ]
+        },
+        "log.search": {
+          "requests": 960,
+          "distinct": 67,
+          "mode": "000",
+          "frequency": 543,
+          "passed": 1108,
+          "perfect": 190,
+          "pass_distribution": [
+            621,
+            40,
+            19,
+            90,
+            190
+          ],
+          "delivery": {
+            "requests": 0.1956249892271185,
+            "cells": 0.19323326207053712
+          },
+          "perfect_fraction": {
+            "requests": 0.19791666666666666,
+            "cells": 0.1937171385384722
+          },
+          "worst": 0.10305717539648841,
+          "conditional": 0.6779783020145623,
+          "utility": 0.17248303576946095,
+          "by_condition": [
+            233,
+            297,
+            299,
+            279
+          ]
+        },
+        "log.sft": {
+          "requests": 960,
+          "distinct": 27,
+          "mode": "111",
+          "frequency": 209,
+          "passed": 884,
+          "perfect": 126,
+          "pass_distribution": [
+            665,
+            40,
+            47,
+            82,
+            126
+          ],
+          "delivery": {
+            "requests": 0.14101919597300955,
+            "cells": 0.13883410312430375
+          },
+          "perfect_fraction": {
+            "requests": 0.13125,
+            "cells": 0.1284937730875436
+          },
+          "worst": 0.06042129436998869,
+          "conditional": 0.6125720730049284,
+          "utility": 0.12086972057225433,
+          "by_condition": [
+            189,
+            245,
+            232,
+            218
+          ]
+        },
+        "original.league": {
+          "requests": 960,
+          "distinct": 8,
+          "mode": "101",
+          "frequency": 454,
+          "passed": 882,
+          "perfect": 118,
+          "pass_distribution": [
+            660,
+            46,
+            44,
+            92,
+            118
+          ],
+          "delivery": {
+            "requests": 0.14459897264768748,
+            "cells": 0.14242894375779533
+          },
+          "perfect_fraction": {
+            "requests": 0.12291666666666666,
+            "cells": 0.1197393186361486
+          },
+          "worst": 0.05979466255335561,
+          "conditional": 0.6295465475817685,
+          "utility": 0.12339789512410451,
+          "by_condition": [
+            185,
+            238,
+            235,
+            224
+          ]
+        },
+        "original.search": {
+          "requests": 960,
+          "distinct": 58,
+          "mode": "000",
+          "frequency": 637,
+          "passed": 1108,
+          "perfect": 204,
+          "pass_distribution": [
+            638,
+            22,
+            18,
+            78,
+            204
+          ],
+          "delivery": {
+            "requests": 0.19442601632404652,
+            "cells": 0.19289793942640596
+          },
+          "perfect_fraction": {
+            "requests": 0.2125,
+            "cells": 0.20872872550569566
+          },
+          "worst": 0.10782623485480232,
+          "conditional": 0.6738230168631215,
+          "utility": 0.17277607095673547,
+          "by_condition": [
+            236,
+            297,
+            291,
+            284
+          ]
+        },
+        "original.sft": {
+          "requests": 960,
+          "distinct": 26,
+          "mode": "101",
+          "frequency": 269,
+          "passed": 854,
+          "perfect": 119,
+          "pass_distribution": [
+            673,
+            41,
+            44,
+            83,
+            119
+          ],
+          "delivery": {
+            "requests": 0.13933506310239643,
+            "cells": 0.13730553876792723
+          },
+          "perfect_fraction": {
+            "requests": 0.12395833333333334,
+            "cells": 0.12094893859439582
+          },
+          "worst": 0.0581099694728031,
+          "conditional": 0.626518316525998,
+          "utility": 0.11902878969499811,
+          "by_condition": [
+            179,
+            227,
+            225,
+            223
+          ]
+        },
+        "short.league": {
+          "requests": 960,
+          "distinct": 8,
+          "mode": "102",
+          "frequency": 789,
+          "passed": 923,
+          "perfect": 122,
+          "pass_distribution": [
+            645,
+            45,
+            54,
+            94,
+            122
+          ],
+          "delivery": {
+            "requests": 0.1548373979792407,
+            "cells": 0.15316445484305488
+          },
+          "perfect_fraction": {
+            "requests": 0.12708333333333333,
+            "cells": 0.12774667510590657
+          },
+          "worst": 0.0657788852533089,
+          "conditional": 0.6441772570317272,
+          "utility": 0.13257276979775776,
+          "by_condition": [
+            196,
+            266,
+            245,
+            216
+          ]
+        },
+        "full.league": {
+          "requests": 960,
+          "distinct": 9,
+          "mode": "100",
+          "frequency": 428,
+          "passed": 915,
+          "perfect": 124,
+          "pass_distribution": [
+            652,
+            46,
+            41,
+            97,
+            124
+          ],
+          "delivery": {
+            "requests": 0.14940595210835783,
+            "cells": 0.14741638747568328
+          },
+          "perfect_fraction": {
+            "requests": 0.12916666666666668,
+            "cells": 0.12617126622582905
+          },
+          "worst": 0.06317201401149797,
+          "conditional": 0.6270151432744197,
+          "utility": 0.12784746758414287,
+          "by_condition": [
+            201,
+            247,
+            239,
+            228
+          ]
+        }
+      },
+      "paired": [
+        {
+          "left": "log.league",
+          "right": "original.league",
+          "n": 960,
+          "same_code": 507,
+          "delivery": {
+            "requests": 0.0010918524822991422,
+            "cells": 0.0013970259267642544,
+            "interval": [
+              -0.0020820300483469084,
+              0.004360132574051611
+            ]
+          },
+          "contributions": {
+            "joint": -0.0010913378923591483,
+            "gained": 0.007337036029013629,
+            "lost": -0.005153845654355338
+          },
+          "perfect": {
+            "delta": -6,
+            "gained": 11,
+            "lost": 17,
+            "fraction": {
+              "requests": -0.00625,
+              "cells": -0.004091612166804893,
+              "interval": [
+                -0.015625,
+                0.0020833333333333333
+              ]
+            }
+          },
+          "cases": {
+            "common": 842,
+            "gained": 49,
+            "lost": 40,
+            "delivery": {
+              "left": 0.6309721498191642,
+              "right": 0.6359492727486882,
+              "delta": -0.004977122929523906
+            },
+            "load_work_ev": {
+              "left": 30.151294744852205,
+              "right": 30.079676658530694,
+              "delta": 0.07161808632151086
+            },
+            "positive_work_ev": {
+              "left": 49.06654155321531,
+              "right": 48.44713977899547,
+              "delta": 0.6194017742198444
+            },
+            "net_work_ev": {
+              "left": 30.288826432284047,
+              "right": 30.218768161778318,
+              "delta": 0.07005827050572598
+            }
+          }
+        },
+        {
+          "left": "log.league",
+          "right": "log.sft",
+          "n": 960,
+          "same_code": 252,
+          "delivery": {
+            "requests": 0.004671629156977071,
+            "cells": 0.0049918665602558315,
+            "interval": [
+              0.001077978058217937,
+              0.008289903459622853
+            ]
+          },
+          "contributions": {
+            "joint": 0.001960630863847355,
+            "gained": 0.012367317701533341,
+            "lost": -0.009656319408403623
+          },
+          "perfect": {
+            "delta": -14,
+            "gained": 18,
+            "lost": 32,
+            "fraction": {
+              "requests": -0.014583333333333334,
+              "cells": -0.012846066618199864,
+              "interval": [
+                -0.027083333333333334,
+                -0.003125
+              ]
+            }
+          },
+          "cases": {
+            "common": 804,
+            "gained": 87,
+            "lost": 80,
+            "delivery": {
+              "left": 0.6367689907030605,
+              "right": 0.6274047835921477,
+              "delta": 0.00936420711091274
+            },
+            "load_work_ev": {
+              "left": 30.33116195236493,
+              "right": 30.298260980613367,
+              "delta": 0.03290097175156403
+            },
+            "positive_work_ev": {
+              "left": 48.81532850791608,
+              "right": 49.801274693780385,
+              "delta": -0.9859461858643118
+            },
+            "net_work_ev": {
+              "left": 30.46140628878129,
+              "right": 30.422772633708437,
+              "delta": 0.03863365507285196
+            }
+          }
+        },
+        {
+          "left": "original.league",
+          "right": "original.sft",
+          "n": 960,
+          "same_code": 511,
+          "delivery": {
+            "requests": 0.005263909545291037,
+            "cells": 0.0051234049898681,
+            "interval": [
+              0.001222059058065808,
+              0.009431797693824578
+            ]
+          },
+          "contributions": {
+            "joint": 0.0009021874565832791,
+            "gained": 0.01216818603550177,
+            "lost": -0.007806463946794012
+          },
+          "perfect": {
+            "delta": -1,
+            "gained": 19,
+            "lost": 20,
+            "fraction": {
+              "requests": -0.0010416666666666667,
+              "cells": -0.0012096199582472102,
+              "interval": [
+                -0.011458333333333333,
+                0.009375
+              ]
+            }
+          },
+          "cases": {
+            "common": 799,
+            "gained": 83,
+            "lost": 55,
+            "delivery": {
+              "left": 0.6364633549321566,
+              "right": 0.6321274352409428,
+              "delta": 0.004335919691213757
+            },
+            "load_work_ev": {
+              "left": 30.112462374895372,
+              "right": 30.093216635764907,
+              "delta": 0.01924573913046179
+            },
+            "positive_work_ev": {
+              "left": 48.62107711706019,
+              "right": 48.9779279331489,
+              "delta": -0.3568508160887074
+            },
+            "net_work_ev": {
+              "left": 30.258649548157017,
+              "right": 30.24133520457071,
+              "delta": 0.017314343586302194
+            }
+          }
+        },
+        {
+          "left": "log.league",
+          "right": "short.league",
+          "n": 960,
+          "same_code": 38,
+          "delivery": {
+            "requests": -0.009146572849254088,
+            "cells": -0.009338485158495311,
+            "interval": [
+              -0.012571349314739232,
+              -0.0057429135470518046
+            ]
+          },
+          "contributions": {
+            "joint": -0.0041033474673956676,
+            "gained": 0.010532268658894008,
+            "lost": -0.01557549404075243
+          },
+          "perfect": {
+            "delta": -10,
+            "gained": 23,
+            "lost": 33,
+            "fraction": {
+              "requests": -0.010416666666666666,
+              "cells": -0.012098968636562865,
+              "interval": [
+                -0.022916666666666665,
+                0.0020833333333333333
+              ]
+            }
+          },
+          "cases": {
+            "common": 809,
+            "gained": 82,
+            "lost": 114,
+            "delivery": {
+              "left": 0.641543704386892,
+              "right": 0.6610206565189061,
+              "delta": -0.019476952132014044
+            },
+            "load_work_ev": {
+              "left": 30.38243419748455,
+              "right": 30.280480338856016,
+              "delta": 0.10195385862853418
+            },
+            "positive_work_ev": {
+              "left": 48.49019572860195,
+              "right": 47.07430428784509,
+              "delta": 1.4158914407568635
+            },
+            "net_work_ev": {
+              "left": 30.494574429783633,
+              "right": 30.397151261086588,
+              "delta": 0.09742316869704071
+            }
+          }
+        },
+        {
+          "left": "log.league",
+          "right": "full.league",
+          "n": 960,
+          "same_code": 251,
+          "delivery": {
+            "requests": -0.0037151269783712013,
+            "cells": -0.0035904177911237137,
+            "interval": [
+              -0.006424629428456206,
+              -0.0010210593705821897
+            ]
+          },
+          "contributions": {
+            "joint": -0.001384772568031603,
+            "gained": 0.008213726049009228,
+            "lost": -0.010544080459348825
+          },
+          "perfect": {
+            "delta": -12,
+            "gained": 19,
+            "lost": 31,
+            "fraction": {
+              "requests": -0.0125,
+              "cells": -0.010523559756485334,
+              "interval": [
+                -0.023958333333333335,
+                -0.0010416666666666667
+              ]
+            }
+          },
+          "cases": {
+            "common": 830,
+            "gained": 61,
+            "lost": 85,
+            "delivery": {
+              "left": 0.6360386270734374,
+              "right": 0.6424452857014392,
+              "delta": -0.0064066586280016324
+            },
+            "load_work_ev": {
+              "left": 30.175537554585837,
+              "right": 30.138955553146985,
+              "delta": 0.03658200143884974
+            },
+            "positive_work_ev": {
+              "left": 48.72388925791267,
+              "right": 48.211623461342256,
+              "delta": 0.5122657965704093
+            },
+            "net_work_ev": {
+              "left": 30.308879071004604,
+              "right": 30.28747155257239,
+              "delta": 0.02140751843221905
+            }
+          }
+        },
+        {
+          "left": "log.search",
+          "right": "original.search",
+          "n": 960,
+          "same_code": 585,
+          "delivery": {
+            "requests": 0.0011989729030719696,
+            "cells": 0.00033532264413119704,
+            "interval": [
+              -0.0015565101100839319,
+              0.00404343534919797
+            ]
+          },
+          "contributions": {
+            "joint": 0.00014544793479038206,
+            "gained": 0.010319514050258044,
+            "lost": -0.009265989081976457
+          },
+          "perfect": {
+            "delta": -14,
+            "gained": 17,
+            "lost": 31,
+            "fraction": {
+              "requests": -0.014583333333333334,
+              "cells": -0.015011586967223454,
+              "interval": [
+                -0.026041666666666668,
+                -0.003125
+              ]
+            }
+          },
+          "cases": {
+            "common": 1032,
+            "gained": 76,
+            "lost": 76,
+            "delivery": {
+              "left": 0.6895087448441318,
+              "right": 0.6889675432263072,
+              "delta": 0.0005412016178246774
+            },
+            "load_work_ev": {
+              "left": 29.07208419473035,
+              "right": 29.08745732366873,
+              "delta": -0.015373128938378168
+            },
+            "positive_work_ev": {
+              "left": 43.05482897579918,
+              "right": 43.123778261157355,
+              "delta": -0.0689492853581711
+            },
+            "net_work_ev": {
+              "left": 29.200427009845587,
+              "right": 29.205831748350192,
+              "delta": -0.0054047385046069015
+            }
+          }
+        }
+      ],
+      "by_mesh": {
+        "H16-S16": {
+          "baselines": {
+            "requests": 320,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 267,
+            "any_pass": 320,
+            "none": 0,
+            "possible_per_request": [
+              53,
+              12,
+              10,
+              12,
+              4,
+              10,
+              11,
+              7,
+              3,
+              7,
+              8,
+              7,
+              10,
+              8,
+              8,
+              7,
+              4,
+              6,
+              2,
+              7,
+              3,
+              0,
+              3,
+              5,
+              4,
+              1,
+              0,
+              2,
+              5,
+              7,
+              0,
+              1,
+              3,
+              4,
+              3,
+              5,
+              3,
+              0,
+              1,
+              6,
+              2,
+              1,
+              4,
+              2,
+              2,
+              2,
+              4,
+              2,
+              2,
+              5,
+              4,
+              4,
+              0,
+              5,
+              1,
+              3,
+              1,
+              5,
+              2,
+              1,
+              3,
+              0,
+              2,
+              1,
+              2,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              1,
+              2,
+              1
+            ],
+            "best_pass_count": [
+              0,
+              8,
+              9,
+              36,
+              267
+            ],
+            "uniform": {
+              "delivery": 0.33681587598464957,
+              "expected_perfect": 87.82666666666667,
+              "expected_passes": 723.1333333333333
+            },
+            "oracle": {
+              "delivery": 0.6312847102821223,
+              "perfect": 266,
+              "passes": 1201
+            },
+            "pass_first_oracle": {
+              "delivery": 0.6311685008775424,
+              "perfect": 267
+            }
+          },
+          "policies": {
+            "log.league": {
+              "n": 320,
+              "passes": 888,
+              "perfect": 112,
+              "mean": 0.4355984923239399,
+              "conditional": 0.6278897186651385,
+              "failures": {
+                "collision": 45,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 158,
+                "support": 303,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.search": {
+              "n": 320,
+              "passes": 1077,
+              "perfect": 190,
+              "mean": 0.5743463401365668,
+              "conditional": 0.6826028926414165,
+              "failures": {
+                "collision": 13,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 71,
+                "support": 178,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.sft": {
+              "n": 320,
+              "passes": 881,
+              "perfect": 126,
+              "mean": 0.4215559214692532,
+              "conditional": 0.6124762536670193,
+              "failures": {
+                "collision": 55,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 155,
+                "support": 313,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.league": {
+              "n": 320,
+              "passes": 879,
+              "perfect": 118,
+              "mean": 0.43224498268719724,
+              "conditional": 0.6294352421383533,
+              "failures": {
+                "collision": 60,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 164,
+                "support": 299,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.search": {
+              "n": 320,
+              "passes": 1101,
+              "perfect": 204,
+              "mean": 0.5798175406417487,
+              "conditional": 0.6740839709549848,
+              "failures": {
+                "collision": 13,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 66,
+                "support": 152,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.sft": {
+              "n": 320,
+              "passes": 849,
+              "perfect": 119,
+              "mean": 0.4155183167532944,
+              "conditional": 0.6264587107705735,
+              "failures": {
+                "collision": 80,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 162,
+                "support": 314,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "short.league": {
+              "n": 320,
+              "passes": 913,
+              "perfect": 122,
+              "mean": 0.459298013624904,
+              "conditional": 0.6439227354215522,
+              "failures": {
+                "collision": 29,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 166,
+                "support": 287,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "full.league": {
+              "n": 320,
+              "passes": 909,
+              "perfect": 124,
+              "mean": 0.4450714958165768,
+              "conditional": 0.6267233384435844,
+              "failures": {
+                "collision": 38,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 150,
+                "support": 295,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        },
+        "S16-S32": {
+          "baselines": {
+            "requests": 320,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 0,
+            "any_pass": 0,
+            "none": 320,
+            "possible_per_request": [
+              320
+            ],
+            "best_pass_count": [
+              320,
+              0,
+              0,
+              0,
+              0
+            ],
+            "uniform": {
+              "delivery": 0.0,
+              "expected_perfect": 0.0,
+              "expected_passes": 0.0
+            },
+            "oracle": {
+              "delivery": 0.0,
+              "perfect": 0,
+              "passes": 0
+            },
+            "pass_first_oracle": {
+              "delivery": 0.0,
+              "perfect": 0
+            }
+          },
+          "policies": {
+            "log.league": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1276,
+                "slipped": 0,
+                "unseated": 1,
+                "balance": 0,
+                "clearance": 3,
+                "support": 3,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.search": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1276,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 4,
+                "support": 4,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.sft": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1271,
+                "slipped": 0,
+                "unseated": 6,
+                "balance": 0,
+                "clearance": 3,
+                "support": 3,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.league": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1274,
+                "slipped": 0,
+                "unseated": 1,
+                "balance": 0,
+                "clearance": 5,
+                "support": 5,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.search": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1276,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 4,
+                "support": 4,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.sft": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1277,
+                "slipped": 0,
+                "unseated": 1,
+                "balance": 0,
+                "clearance": 2,
+                "support": 2,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "short.league": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1269,
+                "slipped": 0,
+                "unseated": 1,
+                "balance": 0,
+                "clearance": 10,
+                "support": 10,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "full.league": {
+              "n": 320,
+              "passes": 0,
+              "perfect": 0,
+              "mean": 0.0,
+              "conditional": null,
+              "failures": {
+                "collision": 1277,
+                "slipped": 0,
+                "unseated": 1,
+                "balance": 0,
+                "clearance": 2,
+                "support": 2,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        },
+        "S8-H16": {
+          "baselines": {
+            "requests": 320,
+            "actions": 75,
+            "conditions": 4,
+            "possible": 1,
+            "any_pass": 147,
+            "none": 173,
+            "possible_per_request": [
+              319,
+              1
+            ],
+            "best_pass_count": [
+              173,
+              110,
+              29,
+              7,
+              1
+            ],
+            "uniform": {
+              "delivery": 0.007051701814753161,
+              "expected_perfect": 0.013333333333333334,
+              "expected_passes": 16.666666666666668
+            },
+            "oracle": {
+              "delivery": 0.0837939621870655,
+              "perfect": 1,
+              "passes": 193
+            },
+            "pass_first_oracle": {
+              "delivery": 0.0837939621870655,
+              "perfect": 1
+            }
+          },
+          "policies": {
+            "log.league": {
+              "n": 320,
+              "passes": 3,
+              "perfect": 0,
+              "mean": 0.0014739830660199405,
+              "conditional": 0.6288994415018413,
+              "failures": {
+                "collision": 882,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 390,
+                "support": 349,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.search": {
+              "n": 320,
+              "passes": 31,
+              "perfect": 0,
+              "mean": 0.012528627544788663,
+              "conditional": 0.5173110728170801,
+              "failures": {
+                "collision": 849,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 383,
+                "support": 323,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "log.sft": {
+              "n": 320,
+              "passes": 3,
+              "perfect": 0,
+              "mean": 0.0015016664497754227,
+              "conditional": 0.640711018570847,
+              "failures": {
+                "collision": 924,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 348,
+                "support": 325,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.league": {
+              "n": 320,
+              "passes": 3,
+              "perfect": 0,
+              "mean": 0.0015519352558651517,
+              "conditional": 0.6621590425024647,
+              "failures": {
+                "collision": 883,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 389,
+                "support": 337,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "original.search": {
+              "n": 320,
+              "passes": 7,
+              "perfect": 0,
+              "mean": 0.0034605083303908754,
+              "conditional": 0.6327786661286173,
+              "failures": {
+                "collision": 930,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 336,
+                "support": 284,
+                "ratio": 0,
+                "phase": 1
+              }
+            },
+            "original.sft": {
+              "n": 320,
+              "passes": 5,
+              "perfect": 0,
+              "mean": 0.002486872553894913,
+              "conditional": 0.6366393737970977,
+              "failures": {
+                "collision": 915,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 354,
+                "support": 322,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "short.league": {
+              "n": 320,
+              "passes": 10,
+              "perfect": 0,
+              "mean": 0.005214180312818114,
+              "conditional": 0.6674150800407187,
+              "failures": {
+                "collision": 874,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 381,
+                "support": 353,
+                "ratio": 0,
+                "phase": 0
+              }
+            },
+            "full.league": {
+              "n": 320,
+              "passes": 6,
+              "perfect": 0,
+              "mean": 0.0031463605084966857,
+              "conditional": 0.6712235751459597,
+              "failures": {
+                "collision": 892,
+                "slipped": 0,
+                "unseated": 0,
+                "balance": 0,
+                "clearance": 376,
+                "support": 341,
+                "ratio": 0,
+                "phase": 0
+              }
+            }
+          }
+        }
+      },
+      "seeds": {
+        "log.league.1279": {
+          "n": 960,
+          "passes": 901,
+          "perfect": 115,
+          "mean": 0.1477505904786126,
+          "conditional": 0.6297028495425888
+        },
+        "log.league.617": {
+          "n": 960,
+          "passes": 889,
+          "perfect": 112,
+          "mean": 0.14539537322286075,
+          "conditional": 0.6280295086341792
+        },
+        "log.league.8029": {
+          "n": 960,
+          "passes": 900,
+          "perfect": 118,
+          "mean": 0.14618235253614023,
+          "conditional": 0.6237113708208649
+        },
+        "log.sft.1279": {
+          "n": 960,
+          "passes": 854,
+          "perfect": 126,
+          "mean": 0.13748642195325875,
+          "conditional": 0.6182059254104376
+        },
+        "log.sft.617": {
+          "n": 960,
+          "passes": 869,
+          "perfect": 121,
+          "mean": 0.1392389584594225,
+          "conditional": 0.6152791720186218
+        },
+        "log.sft.8029": {
+          "n": 960,
+          "passes": 886,
+          "perfect": 119,
+          "mean": 0.14163618702184852,
+          "conditional": 0.6138633839321652
+        },
+        "original.league.1279": {
+          "n": 960,
+          "passes": 891,
+          "perfect": 121,
+          "mean": 0.1458955808557019,
+          "conditional": 0.6287755673242371
+        },
+        "original.league.617": {
+          "n": 960,
+          "passes": 899,
+          "perfect": 122,
+          "mean": 0.14653572258545802,
+          "conditional": 0.6259145436353268
+        },
+        "original.league.8029": {
+          "n": 960,
+          "passes": 783,
+          "perfect": 106,
+          "mean": 0.12869361304179688,
+          "conditional": 0.6311410907796936
+        },
+        "original.sft.1279": {
+          "n": 960,
+          "passes": 860,
+          "perfect": 123,
+          "mean": 0.13960041827363387,
+          "conditional": 0.6233321001985513
+        },
+        "original.sft.617": {
+          "n": 960,
+          "passes": 867,
+          "perfect": 123,
+          "mean": 0.14114639199210682,
+          "conditional": 0.6251466496536221
+        },
+        "original.sft.8029": {
+          "n": 960,
+          "passes": 821,
+          "perfect": 109,
+          "mean": 0.13412832905962982,
+          "conditional": 0.6273480920694013
+        }
+      },
+      "estimates": {
+        "original": {
+          "all": {
+            "total": {
+              "trials": 288000,
+              "estimated": 47408,
+              "direct": 55485,
+              "both_passed": 43187,
+              "both_failed": 228294,
+              "false_pass": 4221,
+              "false_rejection": 12298,
+              "estimated_delivery": 0.10088269403125,
+              "direct_delivery": 0.11462252593313425,
+              "bias": -0.013739831901884257,
+              "mae": 0.033856429648174195,
+              "contributions": {
+                "joint": 0.000656441571186284,
+                "false_pass": 0.006958549493055555,
+                "false_rejection": -0.021354822966126095
+              },
+              "on_common_passes": {
+                "estimated": 0.6263494483756686,
+                "direct": 0.6219718539027567,
+                "delta": 0.004377594472911982,
+                "mae": 0.03696483827146716
+              }
+            },
+            "conditions": {
+              "nominal": {
+                "trials": 72000,
+                "estimated": 11223,
+                "direct": 12825,
+                "both_passed": 10548,
+                "both_failed": 58500,
+                "false_pass": 675,
+                "false_rejection": 2277,
+                "estimated_delivery": 0.10340161531944445,
+                "direct_delivery": 0.11715607912540733,
+                "bias": -0.013754463805962895,
+                "mae": 0.02396966406942939,
+                "contributions": {
+                  "joint": -0.0015029787924648887,
+                  "false_pass": 0.003602841013888889,
+                  "false_rejection": -0.015854326027386897
+                },
+                "on_common_passes": {
+                  "estimated": 0.6812203024270004,
+                  "direct": 0.6914795433311975,
+                  "delta": -0.010259240904197192,
+                  "mae": 0.030802027495929057
+                }
+              },
+              "near": {
+                "trials": 72000,
+                "estimated": 12809,
+                "direct": 15167,
+                "both_passed": 11747,
+                "both_failed": 55771,
+                "false_pass": 1062,
+                "false_rejection": 3420,
+                "estimated_delivery": 0.11500640272222222,
+                "direct_delivery": 0.1315301975016282,
+                "bias": -0.01652379477940599,
+                "mae": 0.03999481764281361,
+                "contributions": {
+                  "joint": 0.0016108096511649335,
+                  "false_pass": 0.007847566152777777,
+                  "false_rejection": -0.025982170583348705
+                },
+                "on_common_passes": {
+                  "estimated": 0.6568005646548055,
+                  "direct": 0.6469275507036796,
+                  "delta": 0.009873013951125838,
+                  "mae": 0.03778716483199738
+                }
+              },
+              "far": {
+                "trials": 72000,
+                "estimated": 12459,
+                "direct": 14499,
+                "both_passed": 11196,
+                "both_failed": 56238,
+                "false_pass": 1263,
+                "false_rejection": 3303,
+                "estimated_delivery": 0.11079912652777778,
+                "direct_delivery": 0.12291110727405316,
+                "bias": -0.012111980746275397,
+                "mae": 0.04007042177873474,
+                "contributions": {
+                  "joint": 0.0023649444050290003,
+                  "false_pass": 0.009680433375,
+                  "false_rejection": -0.0241573585263044
+                },
+                "on_common_passes": {
+                  "estimated": 0.6502809849053233,
+                  "direct": 0.6350723392138186,
+                  "delta": 0.015208645691504824,
+                  "mae": 0.04008122107672246
+                }
+              },
+              "reverse": {
+                "trials": 72000,
+                "estimated": 10917,
+                "direct": 12994,
+                "both_passed": 9696,
+                "both_failed": 57785,
+                "false_pass": 1221,
+                "false_rejection": 3298,
+                "estimated_delivery": 0.07432363155555556,
+                "direct_delivery": 0.0868927198314483,
+                "bias": -0.012569088275892742,
+                "mae": 0.03139081510171904,
+                "contributions": {
+                  "joint": 0.00015299102101609164,
+                  "false_pass": 0.006703357430555556,
+                  "false_rejection": -0.01942543672746439
+                },
+                "on_common_passes": {
+                  "estimated": 0.5021307484529703,
+                  "direct": 0.500994676514732,
+                  "delta": 0.001136071938238304,
+                  "mae": 0.0390744129482606
+                }
+              }
+            }
+          },
+          "meshes": {
+            "H16-S16": {
+              "total": {
+                "trials": 96000,
+                "estimated": 47377,
+                "direct": 54235,
+                "both_passed": 43183,
+                "both_failed": 37571,
+                "false_pass": 4194,
+                "false_rejection": 11052,
+                "estimated_delivery": 0.30248819952083333,
+                "direct_delivery": 0.33681587598464957,
+                "bias": -0.03432767646381627,
+                "mae": 0.09438214647351943,
+                "contributions": {
+                  "joint": 0.0019712864312055574,
+                  "false_pass": 0.020727986864583332,
+                  "false_rejection": -0.057026949759605164
+                },
+                "on_common_passes": {
+                  "estimated": 0.6263802981497348,
+                  "direct": 0.6219979370957152,
+                  "delta": 0.004382361054019719,
+                  "mae": 0.03696390120037442
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 24000,
+                  "estimated": 11213,
+                  "direct": 11950,
+                  "both_passed": 10544,
+                  "both_failed": 11381,
+                  "false_pass": 669,
+                  "false_rejection": 1406,
+                  "estimated_delivery": 0.310026551125,
+                  "direct_delivery": 0.3319275097593366,
+                  "bias": -0.021900958634336595,
+                  "mae": 0.05228773742473608,
+                  "contributions": {
+                    "joint": -0.004501089506807846,
+                    "false_pass": 0.010679112041666666,
+                    "false_rejection": -0.02807898116919541
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.681367463770865,
+                    "direct": 0.6916127357893956,
+                    "delta": -0.010245272018530758,
+                    "mae": 0.030795851776647946
+                  }
+                },
+                "near": {
+                  "trials": 24000,
+                  "estimated": 12803,
+                  "direct": 15060,
+                  "both_passed": 11747,
+                  "both_failed": 7884,
+                  "false_pass": 1056,
+                  "false_rejection": 3313,
+                  "estimated_delivery": 0.34484731933333335,
+                  "direct_delivery": 0.3920979508733318,
+                  "bias": -0.04725063153999853,
+                  "mae": 0.11731992246355473,
+                  "contributions": {
+                    "joint": 0.0048324289534948,
+                    "false_pass": 0.023370809625000002,
+                    "false_rejection": -0.07545387011849332
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6568005646548055,
+                    "direct": 0.6469275507036796,
+                    "delta": 0.009873013951125838,
+                    "mae": 0.03778716483199738
+                  }
+                },
+                "far": {
+                  "trials": 24000,
+                  "estimated": 12455,
+                  "direct": 14319,
+                  "both_passed": 11196,
+                  "both_failed": 8422,
+                  "false_pass": 1259,
+                  "false_rejection": 3123,
+                  "estimated_delivery": 0.33231329341666666,
+                  "direct_delivery": 0.3643787836715752,
+                  "bias": -0.032065490254908555,
+                  "mae": 0.11577264101895325,
+                  "contributions": {
+                    "joint": 0.007094833215087,
+                    "false_pass": 0.028957213958333335,
+                    "false_rejection": -0.06811753742832889
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6502809849053233,
+                    "direct": 0.6350723392138186,
+                    "delta": 0.015208645691504824,
+                    "mae": 0.04008122107672246
+                  }
+                },
+                "reverse": {
+                  "trials": 24000,
+                  "estimated": 10906,
+                  "direct": 12906,
+                  "both_passed": 9696,
+                  "both_failed": 9884,
+                  "false_pass": 1210,
+                  "false_rejection": 3210,
+                  "estimated_delivery": 0.2227656342083333,
+                  "direct_delivery": 0.25885925963435474,
+                  "bias": -0.03609362542602143,
+                  "mae": 0.09214828498683365,
+                  "contributions": {
+                    "joint": 0.0004589730630482749,
+                    "false_pass": 0.01990481183333333,
+                    "false_rejection": -0.056457410322403034
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.5021307484529703,
+                    "direct": 0.500994676514732,
+                    "delta": 0.001136071938238304,
+                    "mae": 0.0390744129482606
+                  }
+                }
+              }
+            },
+            "S16-S32": {
+              "total": {
+                "trials": 96000,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 96000,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 24000,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 24000,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "near": {
+                  "trials": 24000,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 24000,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "far": {
+                  "trials": 24000,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 24000,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "reverse": {
+                  "trials": 24000,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 24000,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                }
+              }
+            },
+            "S8-H16": {
+              "total": {
+                "trials": 96000,
+                "estimated": 31,
+                "direct": 1250,
+                "both_passed": 4,
+                "both_failed": 94723,
+                "false_pass": 27,
+                "false_rejection": 1246,
+                "estimated_delivery": 0.00015988257291666666,
+                "direct_delivery": 0.0070517018147531595,
+                "bias": -0.006891819241836493,
+                "mae": 0.00718714247100316,
+                "contributions": {
+                  "joint": -1.961717646705057e-06,
+                  "false_pass": 0.00014766161458333333,
+                  "false_rejection": -0.0070375191387731205
+                },
+                "on_common_passes": {
+                  "estimated": 0.293303,
+                  "direct": 0.34038422352092135,
+                  "delta": -0.04708122352092137,
+                  "mae": 0.04708122352092137
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 24000,
+                  "estimated": 10,
+                  "direct": 875,
+                  "both_passed": 4,
+                  "both_failed": 23119,
+                  "false_pass": 6,
+                  "false_rejection": 871,
+                  "estimated_delivery": 0.00017829483333333334,
+                  "direct_delivery": 0.019540727616885425,
+                  "bias": -0.01936243278355209,
+                  "mae": 0.019621254783552092,
+                  "contributions": {
+                    "joint": -7.846870586820229e-06,
+                    "false_pass": 0.000129411,
+                    "false_rejection": -0.019483996912965266
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.293303,
+                    "direct": 0.34038422352092135,
+                    "delta": -0.04708122352092137,
+                    "mae": 0.04708122352092137
+                  }
+                },
+                "near": {
+                  "trials": 24000,
+                  "estimated": 6,
+                  "direct": 107,
+                  "both_passed": 0,
+                  "both_failed": 23887,
+                  "false_pass": 6,
+                  "false_rejection": 107,
+                  "estimated_delivery": 0.0001718888333333333,
+                  "direct_delivery": 0.002492641631552778,
+                  "bias": -0.0023207527982194442,
+                  "mae": 0.0026645304648861114,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.00017188883333333333,
+                    "false_rejection": -0.002492641631552778
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "far": {
+                  "trials": 24000,
+                  "estimated": 4,
+                  "direct": 180,
+                  "both_passed": 0,
+                  "both_failed": 23816,
+                  "false_pass": 4,
+                  "false_rejection": 180,
+                  "estimated_delivery": 8.408616666666667e-05,
+                  "direct_delivery": 0.004354538150584306,
+                  "bias": -0.004270451983917639,
+                  "mae": 0.0044386243172509715,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 8.408616666666667e-05,
+                    "false_rejection": -0.004354538150584305
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "reverse": {
+                  "trials": 24000,
+                  "estimated": 11,
+                  "direct": 88,
+                  "both_passed": 0,
+                  "both_failed": 23901,
+                  "false_pass": 11,
+                  "false_rejection": 88,
+                  "estimated_delivery": 0.00020526045833333336,
+                  "direct_delivery": 0.0018188998599901322,
+                  "bias": -0.0016136394016567988,
+                  "mae": 0.0020241603183234654,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.00020526045833333336,
+                    "false_rejection": -0.0018188998599901324
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "log": {
+          "all": {
+            "total": {
+              "trials": 288000,
+              "estimated": 50292,
+              "direct": 55485,
+              "both_passed": 45123,
+              "both_failed": 227346,
+              "false_pass": 5169,
+              "false_rejection": 10362,
+              "estimated_delivery": 0.103842892125,
+              "direct_delivery": 0.11462252593313425,
+              "bias": -0.010779633808134256,
+              "mae": 0.031104772334400285,
+              "contributions": {
+                "joint": -0.001164820588883725,
+                "false_pass": 0.008193395770833334,
+                "false_rejection": -0.017808208990083865
+              },
+              "on_common_passes": {
+                "estimated": 0.6104881091682733,
+                "direct": 0.6179226398864994,
+                "delta": -0.007434530718226022,
+                "mae": 0.03257124440225891
+              }
+            },
+            "conditions": {
+              "nominal": {
+                "trials": 72000,
+                "estimated": 12165,
+                "direct": 12825,
+                "both_passed": 11230,
+                "both_failed": 58240,
+                "false_pass": 935,
+                "false_rejection": 1595,
+                "estimated_delivery": 0.1107293842361111,
+                "direct_delivery": 0.11715607912540733,
+                "bias": -0.006426694889296227,
+                "mae": 0.019896632364813042,
+                "contributions": {
+                  "joint": -0.0012953208240108545,
+                  "false_pass": 0.005382453749999999,
+                  "false_rejection": -0.010513827815285372
+                },
+                "on_common_passes": {
+                  "estimated": 0.6754211037399822,
+                  "direct": 0.6837259211334623,
+                  "delta": -0.0083048173934801,
+                  "mae": 0.02564784127925131
+                }
+              },
+              "near": {
+                "trials": 72000,
+                "estimated": 12709,
+                "direct": 15167,
+                "both_passed": 11662,
+                "both_failed": 55786,
+                "false_pass": 1047,
+                "false_rejection": 3505,
+                "estimated_delivery": 0.111496480875,
+                "direct_delivery": 0.1315301975016282,
+                "bias": -0.02003371662662821,
+                "mae": 0.039384538583243624,
+                "contributions": {
+                  "joint": -0.001872619536024848,
+                  "false_pass": 0.007659271333333334,
+                  "false_rejection": -0.0258203684239367
+                },
+                "on_common_passes": {
+                  "estimated": 0.6410803538844109,
+                  "direct": 0.6526417161373511,
+                  "delta": -0.011561362252940239,
+                  "mae": 0.03645624382353787
+                }
+              },
+              "far": {
+                "trials": 72000,
+                "estimated": 12732,
+                "direct": 14499,
+                "both_passed": 11414,
+                "both_failed": 56183,
+                "false_pass": 1318,
+                "false_rejection": 3085,
+                "estimated_delivery": 0.10840981818055555,
+                "direct_delivery": 0.12291110727405316,
+                "bias": -0.01450128909349762,
+                "mae": 0.0371090513882505,
+                "contributions": {
+                  "joint": -0.0012986993079116987,
+                  "false_pass": 0.009471293513888888,
+                  "false_rejection": -0.02267388329947481
+                },
+                "on_common_passes": {
+                  "estimated": 0.6241084436656736,
+                  "direct": 0.6323006944252358,
+                  "delta": -0.008192250759562144,
+                  "mae": 0.031312333046421024
+                }
+              },
+              "reverse": {
+                "trials": 72000,
+                "estimated": 12686,
+                "direct": 12994,
+                "both_passed": 10817,
+                "both_failed": 57137,
+                "false_pass": 1869,
+                "false_rejection": 2177,
+                "estimated_delivery": 0.08473588520833333,
+                "direct_delivery": 0.0868927198314483,
+                "bias": -0.0021568346231149644,
+                "mae": 0.02802886700129397,
+                "contributions": {
+                  "joint": -0.0001926426875874993,
+                  "false_pass": 0.010260564486111113,
+                  "false_rejection": -0.012224756421638576
+                },
+                "on_common_passes": {
+                  "estimated": 0.49572183525931407,
+                  "direct": 0.4970041014612462,
+                  "delta": -0.0012822662019321392,
+                  "mae": 0.036898892367124764
+                }
+              }
+            }
+          },
+          "meshes": {
+            "H16-S16": {
+              "total": {
+                "trials": 96000,
+                "estimated": 49777,
+                "direct": 54235,
+                "both_passed": 44983,
+                "both_failed": 36971,
+                "false_pass": 4794,
+                "false_rejection": 9252,
+                "estimated_delivery": 0.30868940348958335,
+                "direct_delivery": 0.33681587598464957,
+                "bias": -0.028126472495066276,
+                "mae": 0.08486196107500742,
+                "contributions": {
+                  "joint": -0.003491281304396986,
+                  "false_pass": 0.022470599739583336,
+                  "false_rejection": -0.047105790930252626
+                },
+                "on_common_passes": {
+                  "estimated": 0.6108308729964653,
+                  "direct": 0.6182817545566571,
+                  "delta": -0.007450881560191865,
+                  "mae": 0.032621540557465266
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 24000,
+                  "estimated": 11838,
+                  "direct": 11950,
+                  "both_passed": 11116,
+                  "both_failed": 11328,
+                  "false_pass": 722,
+                  "false_rejection": 834,
+                  "estimated_delivery": 0.32520759508333336,
+                  "direct_delivery": 0.3319275097593366,
+                  "bias": -0.006719914676003258,
+                  "mae": 0.0376637572125334,
+                  "contributions": {
+                    "joint": -0.0038854462083514675,
+                    "false_pass": 0.011439311249999999,
+                    "false_rejection": -0.014273779717651789
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6774414188557035,
+                    "direct": 0.685830291561752,
+                    "delta": -0.008388872706048508,
+                    "mae": 0.02580208617102901
+                  }
+                },
+                "near": {
+                  "trials": 24000,
+                  "estimated": 12677,
+                  "direct": 15060,
+                  "both_passed": 11660,
+                  "both_failed": 7923,
+                  "false_pass": 1017,
+                  "false_rejection": 3400,
+                  "estimated_delivery": 0.33373811075,
+                  "direct_delivery": 0.3920979508733318,
+                  "bias": -0.05835984012333186,
+                  "mae": 0.11500170074317809,
+                  "contributions": {
+                    "joint": -0.00561445196296037,
+                    "false_pass": 0.022272511375,
+                    "false_rejection": -0.0750178995353715
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6410955733276158,
+                    "direct": 0.6526519066990608,
+                    "delta": -0.011556333371445016,
+                    "mae": 0.03645548507610279
+                  }
+                },
+                "far": {
+                  "trials": 24000,
+                  "estimated": 12643,
+                  "direct": 14319,
+                  "both_passed": 11392,
+                  "both_failed": 8430,
+                  "false_pass": 1251,
+                  "false_rejection": 2927,
+                  "estimated_delivery": 0.32301451504166667,
+                  "direct_delivery": 0.3643787836715752,
+                  "bias": -0.04136426862990855,
+                  "mae": 0.10584326557542638,
+                  "contributions": {
+                    "joint": -0.0038922306147763414,
+                    "false_pass": 0.026758304333333333,
+                    "false_rejection": -0.06423034234846554
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6241352753686799,
+                    "direct": 0.6323351994166636,
+                    "delta": -0.008199924047983866,
+                    "mae": 0.031294843174777036
+                  }
+                },
+                "reverse": {
+                  "trials": 24000,
+                  "estimated": 12619,
+                  "direct": 12906,
+                  "both_passed": 10815,
+                  "both_failed": 9290,
+                  "false_pass": 1804,
+                  "false_rejection": 2091,
+                  "estimated_delivery": 0.2527973930833333,
+                  "direct_delivery": 0.25885925963435474,
+                  "bias": -0.006061866551021428,
+                  "mae": 0.08093912076889179,
+                  "contributions": {
+                    "joint": -0.0005729964314997664,
+                    "false_pass": 0.029412272000000003,
+                    "false_rejection": -0.03490114211952166
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.4957228761904762,
+                    "direct": 0.49699443553915806,
+                    "delta": -0.001271559348681867,
+                    "mae": 0.03689477203743717
+                  }
+                }
+              }
+            },
+            "S16-S32": {
+              "total": {
+                "trials": 96000,
+                "estimated": 0,
+                "direct": 0,
+                "both_passed": 0,
+                "both_failed": 96000,
+                "false_pass": 0,
+                "false_rejection": 0,
+                "estimated_delivery": 0.0,
+                "direct_delivery": 0.0,
+                "bias": 0.0,
+                "mae": 0.0,
+                "contributions": {
+                  "joint": 0.0,
+                  "false_pass": 0.0,
+                  "false_rejection": -0.0
+                },
+                "on_common_passes": {
+                  "estimated": null,
+                  "direct": null,
+                  "delta": null,
+                  "mae": null
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 24000,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 24000,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "near": {
+                  "trials": 24000,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 24000,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "far": {
+                  "trials": 24000,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 24000,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                },
+                "reverse": {
+                  "trials": 24000,
+                  "estimated": 0,
+                  "direct": 0,
+                  "both_passed": 0,
+                  "both_failed": 24000,
+                  "false_pass": 0,
+                  "false_rejection": 0,
+                  "estimated_delivery": 0.0,
+                  "direct_delivery": 0.0,
+                  "bias": 0.0,
+                  "mae": 0.0,
+                  "contributions": {
+                    "joint": 0.0,
+                    "false_pass": 0.0,
+                    "false_rejection": -0.0
+                  },
+                  "on_common_passes": {
+                    "estimated": null,
+                    "direct": null,
+                    "delta": null,
+                    "mae": null
+                  }
+                }
+              }
+            },
+            "S8-H16": {
+              "total": {
+                "trials": 96000,
+                "estimated": 515,
+                "direct": 1250,
+                "both_passed": 140,
+                "both_failed": 94375,
+                "false_pass": 375,
+                "false_rejection": 1110,
+                "estimated_delivery": 0.002839272885416667,
+                "direct_delivery": 0.0070517018147531595,
+                "bias": -0.004212428929336493,
+                "mae": 0.00845235592819344,
+                "contributions": {
+                  "joint": -3.180462254188806e-06,
+                  "false_pass": 0.002109587572916667,
+                  "false_rejection": -0.006318836039998971
+                },
+                "on_common_passes": {
+                  "estimated": 0.5003556428571428,
+                  "direct": 0.5025365312600152,
+                  "delta": -0.0021808884028723242,
+                  "mae": 0.016410730476207325
+                }
+              },
+              "conditions": {
+                "nominal": {
+                  "trials": 24000,
+                  "estimated": 327,
+                  "direct": 875,
+                  "both_passed": 114,
+                  "both_failed": 22912,
+                  "false_pass": 213,
+                  "false_rejection": 761,
+                  "estimated_delivery": 0.006980557625000001,
+                  "direct_delivery": 0.019540727616885425,
+                  "bias": -0.012560169991885424,
+                  "mae": 0.02202613988190573,
+                  "contributions": {
+                    "joint": -5.162636810955162e-07,
+                    "false_pass": 0.00470805,
+                    "false_rejection": -0.017267703728204326
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.4784226578947368,
+                    "direct": 0.4785313449854938,
+                    "delta": -0.00010868709075695078,
+                    "mae": 0.010607611305558696
+                  }
+                },
+                "near": {
+                  "trials": 24000,
+                  "estimated": 32,
+                  "direct": 107,
+                  "both_passed": 2,
+                  "both_failed": 23863,
+                  "false_pass": 30,
+                  "false_rejection": 105,
+                  "estimated_delivery": 0.000751331875,
+                  "direct_delivery": 0.002492641631552778,
+                  "bias": -0.0017413097565527776,
+                  "mae": 0.0031519150065527778,
+                  "contributions": {
+                    "joint": -3.406645114174073e-06,
+                    "false_pass": 0.000705302625,
+                    "false_rejection": -0.0024432057364386036
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.552351,
+                    "direct": 0.5932307413700889,
+                    "delta": -0.04087974137008887,
+                    "mae": 0.04087974137008887
+                  }
+                },
+                "far": {
+                  "trials": 24000,
+                  "estimated": 89,
+                  "direct": 180,
+                  "both_passed": 22,
+                  "both_failed": 23753,
+                  "false_pass": 67,
+                  "false_rejection": 158,
+                  "estimated_delivery": 0.0022149394999999997,
+                  "direct_delivery": 0.004354538150584306,
+                  "bias": -0.002139598650584305,
+                  "mae": 0.0054838885893251175,
+                  "contributions": {
+                    "joint": -3.867308958754048e-06,
+                    "false_pass": 0.0016555762083333336,
+                    "false_rejection": -0.0037913075499588847
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.6102145,
+                    "direct": 0.614433382500459,
+                    "delta": -0.004218882500458962,
+                    "mae": 0.040368906581345405
+                  }
+                },
+                "reverse": {
+                  "trials": 24000,
+                  "estimated": 67,
+                  "direct": 88,
+                  "both_passed": 2,
+                  "both_failed": 23847,
+                  "false_pass": 65,
+                  "false_rejection": 86,
+                  "estimated_delivery": 0.0014102625416666668,
+                  "direct_delivery": 0.0018188998599901322,
+                  "bias": -0.0004086373183234655,
+                  "mae": 0.0031474802349901326,
+                  "contributions": {
+                    "joint": -4.931631262731588e-06,
+                    "false_pass": 0.0013694214583333333,
+                    "false_rejection": -0.0017731271453940668
+                  },
+                  "on_common_passes": {
+                    "estimated": 0.490093,
+                    "direct": 0.549272575152779,
+                    "delta": -0.05917957515277905,
+                    "mae": 0.05917957515277905
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
