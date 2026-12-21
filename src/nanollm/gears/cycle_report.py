@@ -151,3 +151,35 @@ def compare(rows, measured, left, right):
             mean_duel_reward=fmean(rewards),
         ),
     )
+
+
+def submitted(rows, candidate, against, source, pin):
+    """Check the submissions, then open the test ledger once and grade both players."""
+    a = exam.parse(candidate.read_bytes(), rows)
+    b = exam.controls("first", rows) if against is None else exam.parse(against.read_bytes(), rows)
+    groups = readings(exam._read(source, pin), rows)
+    return dict(ledger=pin, **compare(rows, groups, a, b))
+
+
+def table(result):
+    """Show the principal work and reliability outcomes, with the paired uncertainty."""
+    lines = ["Player        Delivery    Passes    All four    Worst trial"]
+    for role in ("submission", "opponent"):
+        values = result[role]["overall"]
+        passed = f"{values['passed']}/{values['attempts']}"
+        four = f"{values['all_passed']}/{values['requests']}"
+        lines.append(
+            f"{role.title():12s} {values['delivery']:9.2%} {passed:>9s} {four:>11s} {values['worst_delivery']:14.2%}"
+        )
+    paired = result["paired"]
+    lo, hi = paired["percentiles"]
+    lines.extend(
+        [
+            f"Paired delivery difference {paired['difference'] * 100:+.2f} percentage points "
+            f"(90% interval {lo * 100:+.2f} to {hi * 100:+.2f})",
+            f"Per request the submission delivered more on {paired['better']}, the same on "
+            f"{paired['tied']} and less on {paired['worse']}.",
+            f"Mean duel reward {paired['mean_duel_reward']:+.5f}",
+        ]
+    )
+    return "\n".join(lines)

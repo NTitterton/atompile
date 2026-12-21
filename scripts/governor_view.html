@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Where the teeth slip out of phase · AtomPile</title>
+<style>
+:root{
+  --paper:#f5f6f2;--sheet:#ffffff;--ink:#162521;--sub:#48605a;--rule:#ced9d3;
+  --a:#005f99;--b:#a24b0b;--ok:#096750;--fail:#b32d42;--wash:#eaf2ed;--hot:#feece9;
+  --face:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --paper:#111816;--sheet:#19221f;--ink:#f4f7f4;--sub:#b3c8c1;--rule:#394d45;
+    --a:#78cbff;--b:#ffb77e;--ok:#74dfbc;--fail:#ff96a1;--wash:#21332d;--hot:#3b2627;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 var(--face)}
+main{width:min(1110px,100%);margin:auto;padding:26px clamp(12px,3.5vw,40px) 42px}
+header{max-width:800px;margin-bottom:22px}
+.kicker,.meta,small{font:600 12px/1.5 var(--mono);letter-spacing:.055em;color:var(--sub)}
+.kicker{text-transform:uppercase;letter-spacing:.14em}
+h1,h2,p,dl,dd,figure{margin:0}
+h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.044em;line-height:1.11;font-weight:620;margin:9px 0}
+h2{font-size:19px;letter-spacing:-.018em;font-weight:620;line-height:1.26}
+header p{font-size:16px;color:var(--sub);max-width:76ch}
+form{display:grid;grid-template-columns:1fr 1fr 1fr .8fr;gap:12px}
+form label{font-size:13px;font-weight:550;min-width:0}
+select,button,input{font:inherit;color:inherit}
+select,button{background:var(--sheet);border:1px solid var(--rule);border-radius:7px;padding:9px 10px;min-height:40px}
+select{margin-top:4px;width:100%;font-size:15px;display:block}
+button{font-weight:560;line-height:1.15}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#installation{font-size:13px;margin:10px 0 20px;color:var(--sub);font-variant-numeric:tabular-nums}
+.experiment{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+section{min-width:0;padding:20px clamp(12px,2.25vw,24px)}
+section+section{border-top:1px solid var(--rule)}
+.heading,.between,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;justify-content:space-between}
+.meta{font-weight:500;letter-spacing:0}
+.muted{font-size:13px;color:var(--sub)}
+.legend{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;margin:8px 0 12px;color:var(--sub);font-size:13px}
+.dash,.dot,.block,.sample{display:inline-block;vertical-align:middle;width:18px;margin-right:6px}
+.dash{border-top:2px dashed var(--fail)}
+.dot{border-radius:100%;width:9px;height:9px;background:var(--fail)}
+.block{height:10px;background:var(--rule)}
+.sample{height:2px;background:var(--ink)}
+canvas{display:block;width:100%;height:auto}
+.overview{display:grid;grid-template-columns:1fr 176px;gap:4px 25px;align-items:center}
+.overview+.overview{margin-top:11px}
+.side{font-size:14px;min-width:0}
+.side span,.side strong{display:block}
+.yes{color:var(--ok)}
+.no{color:var(--fail)}
+#pair{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}
+#pair strong{font-weight:620}
+.detail{display:grid;grid-template-columns:1fr 235px;gap:16px 26px;margin-top:12px;align-items:center}
+.pill{display:flex;gap:4px}
+.pill button{font-size:14px}
+.pill button[aria-pressed=true]{color:var(--sheet);background:var(--ink);border-color:var(--ink)}
+#summary{font-size:15px;margin-top:10px}
+#sample{background:var(--paper);padding:13px;border-radius:10px}
+.reading{font-size:19px;font-weight:620;line-height:1.2;margin-bottom:8px}
+dl{display:grid;grid-template-columns:auto auto;gap:6px 10px;font-size:13px}
+dt{color:var(--sub)}
+dd{text-align:right}
+#sample p{font-size:12px;color:var(--sub);margin-top:10px}
+#bar{width:100%;display:block;margin:0;accent-color:var(--a)}
+#limitNote{font-size:13px;margin-top:10px;color:var(--sub)}
+label[for=bar]{font-size:13px;color:var(--sub);display:block;margin:6px 0}
+.info{margin-top:16px}
+details{font-size:14px;color:var(--sub)}
+details summary{font-size:14px;color:var(--ink);font-weight:560}
+details p{max-width:90ch;margin:10px 0}
+code{font-size:12px;overflow-wrap:anywhere;font-family:var(--mono)}
+.data,dd,#summary,.side,#pair{font-variant-numeric:tabular-nums}
+@media(max-width:770px){
+  .overview,.detail{grid-template-columns:1fr;gap:6px}
+  .side{display:flex;gap:3px 13px;flex-wrap:wrap;padding-left:4px}
+  .overview+.overview{margin-top:18px}
+  .detail{gap:13px}
+  #sample dl{grid-template-columns:auto 1fr auto 1fr}
+  #sample dd:nth-child(4n+2){padding-right:10px}
+  form{grid-template-columns:1fr 1fr}
+}
+@media(max-width:510px){
+  main{padding-top:16px}
+  header{margin-bottom:15px}
+  header p{font-size:14px}
+  form{gap:8px}
+  select{font-size:14px;padding-inline:5px}
+  #sample dl{grid-template-columns:auto 1fr}
+  #sample dd:nth-child(4n+2){padding-right:0}
+  section{padding-block:15px}
+  .legend{gap:4px 12px;font-size:12px}
+  .pill{width:100%}
+  .pill button{flex-grow:1}
+  .side{font-size:13px;gap:2px 9px}
+}
+@media(pointer:coarse){select,button,input{min-height:44px}select{font-size:16px}}
+</style>
+<main>
+<header>
+<div class="kicker">AtomPile &nbsp; / &nbsp; 4:1 drive</div>
+<h1>When do the teeth fall out of phase?</h1>
+<p>Run the same pair of gears in both directions. A speed controller adjusts torque every picosecond. The contact must stay within 0.30 tooth of its target throughout one requested output turn.</p>
+</header>
+<form aria-label="Choose a pair of recorded launches">
+<label>Installation<select id="slot"></select></label>
+<label>Engagement<select id="seat"><option value="free">Unloaded</option><option value="loaded">Under load</option></select></label>
+<label>Starting speeds<select id="speed"><option value="at-rest">At rest</option><option value="moving">At target</option></select></label>
+<label>Step size<select id="dt"><option value="5">5 fs</option><option value="10">10 fs</option></select></label>
+</form>
+<p id="installation"></p>
+<div class="experiment">
+<section>
+  <div class="heading"><h2>Signed phase error in teeth</h2><span class="meta">0–4,800 ps &nbsp; / &nbsp; 32 pitches</span></div>
+  <div class="legend">
+    <span><i class="block"></i>Range in each 12 ps</span>
+    <span><i class="dash"></i>Limit</span>
+    <span><i class="dot"></i>First crossing</span>
+  </div>
+  <div class="overview">
+    <canvas id="forward" role="img" aria-label="Positive command"></canvas>
+    <div id="positive" class="side"></div>
+  </div>
+  <div class="overview">
+    <canvas id="reverse" role="img" aria-label="Negative command"></canvas>
+    <div id="negative" class="side"></div>
+  </div>
+  <p id="pair" aria-live="polite"></p>
+</section>
+<section>
+  <div class="heading">
+    <h2 id="focusHeading">First crossing</h2>
+    <div class="pill" role="group" aria-label="Direction to inspect">
+      <button id="pos" type="button" aria-pressed="false">Positive</button>
+      <button id="neg" type="button" aria-pressed="true">Negative</button>
+    </div>
+  </div>
+  <p id="summary" aria-live="polite"></p>
+  <div class="detail">
+    <figure>
+      <div class="legend"><span><i class="sample"></i>Phase at readings</span><span><i class="block"></i>Range between readings</span></div>
+      <canvas id="focus" role="img" aria-label="The selected 64 picosecond window"></canvas>
+      <label for="bar">Inspect a 1 ps interval <strong id="where"></strong></label>
+      <input type="range" id="bar" min="0" max="63" step="1" value="32">
+    </figure>
+    <aside id="sample">
+      <div class="reading" id="clock"></div>
+      <dl>
+        <dt>Driver speed</dt><dd id="speedNow"></dd>
+        <dt>Motor gain</dt><dd id="gainNow"></dd>
+        <dt>Starting phase</dt><dd id="readNow"></dd>
+        <dt>Ending phase</dt><dd id="endNow"></dd>
+        <dt>Minimum phase</dt><dd id="minNow"></dd>
+        <dt>Maximum phase</dt><dd id="maxNow"></dd>
+        <dt>Outside limit</dt><dd id="overNow"></dd>
+      </dl>
+      <p>Speed is a fraction of the signed target. The motor holds each command until the next reading.</p>
+    </aside>
+  </div>
+  <p id="limitNote"></p>
+</section>
+</div>
+<details class="info">
+  <summary>How to read these simulations</summary>
+  <p>Each of the nine installations uses the same 198,230-site assembly. Two gear tracks and a flywheel share the input shaft. The output can move radially. Each requested pitch lasts 150 ps. We vary the sign of the nominal 1,620 pN nm load, contact at engagement, starting speeds and integration step. The 144 recorded launches reuse development installations.</p>
+  <p>A pass requires all limits, including the speed, phase, load reaction and energy checks. Delivery counts failures as zero. The traces include the entire window even after a limit is breached. The shaded range preserves extrema over the integration steps. Display values are rounded to 0.0001 tooth, keeping over-limit values outside. Crossing times refer to the first over-limit step endpoint. Times marked in ps are picoseconds. A femtosecond is 0.001 ps.</p>
+  <p>The selected detail shows 64 ps around the first excursion, or around peak absolute error if phase stayed within tolerance. The chart connects 1 ps readings and shows the measured range between them. Motor gain ranges from 0 to 1.5. These are simulations of rigid hydrocarbon parts with an approximate contact model.</p>
+  <p>Designs derived from Tom Moore’s Diamond Machine Parts. New measurements under CC BY 4.0.</p>
+  <p>Governor manifest<br><code id="sha"></code></p>
+  <p>Selected launch<br><code id="key"></code></p>
+</details>
+</main>
+<script type="application/json" id="data">__GOVERNOR__</script>
+<script>
+"use strict";
+const {data,sha256,block,window:span,scale}=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const set=(id,text)=>{$(id).textContent=text};
+const signText=v=>v>0?"Positive":"Negative";
+const signed=(n,d=4)=>(n<0?"−":n>0?"+":"")+Math.abs(n).toFixed(d);
+const frac=n=>(n*100).toFixed(1)+"%";
+const time=n=>n.toFixed(3).replace(/\.?0+$/,"").replace(/\.$/,"")||"0";
+const clock=n=>Math.round(n).toLocaleString("en-US");
+const names={phase:"phase",support:"reaction",settled:"late speed",throughput:"speed",ratio:"ratio",energy:"energy",clearance:"clearance"};
+const unpack=s=>{
+  const binary=atob(s),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0)),view=new DataView(bytes.buffer);
+  return Int16Array.from({length:bytes.length/2},(_,i)=>view.getInt16(2*i,true));
+};
+for(const r of data){
+  r.bounds=unpack(r.envelope);r.fine=unpack(r.detail);
+  if(r.bounds.length!==9600/block||r.fine.length!==span*7)throw Error("Incomplete launch");
+}
+let pair,active,sign=-1;
+const color=k=>getComputedStyle(document.documentElement).getPropertyValue("--"+k).trim();
+function context(id,h){
+  const el=$(id), w=Math.round(el.getBoundingClientRect().width), d=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+  if(w<1)return null;
+  el.width=w*d;el.height=h*d;el.style.height=h+"px";
+  const c=el.getContext("2d");c.scale(d,d);c.fillStyle=color("sheet");c.fillRect(0,0,w,h);
+  c.font="12px system-ui, sans-serif";c.textBaseline="middle";
+  function text(s,x,y,align="left",ink="sub"){
+    c.fillStyle=color(ink);c.textAlign=align;c.fillText(s,x,y);
+  }
+  function line(x0,y0,x1,y1,ink,width=1,dash=[]){
+    c.beginPath();c.lineWidth=width;c.strokeStyle=color(ink);c.setLineDash(dash);
+    c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.setLineDash([]);
+  }
+  return {c,w,h,text,line};
+}
+function mark(c,x,y){
+  c.fillStyle=color("fail");c.beginPath();c.arc(x,y,4,0,Math.PI*2);c.fill();
+}
+function overview(row,id){
+  const g=context(id,148);if(!g)return;
+  const {c,w,h,text,line}=g, ink=row.sign===1?"a":"b";
+  const l=55, r=w-8, top=24, bottom=h-25;
+  const X=t=>l+(r-l)*t/4800,Y=p=>top+(bottom-top)*(.5-p/.9);
+  const tick=w>=435?[0,1200,2400,3600,4800]:[0,2400,4800];
+  text(signText(row.sign)+" command",l,8,"left",ink);
+  text("Time (ps)",r,8,"right");
+  for(const v of tick){
+    line(X(v),top,X(v),bottom,"rule");
+    text(clock(v),X(v),bottom+13,v===4800?"right":v===0?"left":"center");
+  }
+  for(const v of [-.30,0,.30]){
+    text(v?signed(v,2):"0",l-8,Y(v),"right");
+    line(l,Y(v),r,Y(v),v?"fail":"rule",1,v?[4,4]:[]);
+  }
+  const a=row.bounds;
+  c.fillStyle=color(ink);c.globalAlpha=.84;
+  for(let i=0;i<a.length;i+=2){
+    const high=Y(a[i+1]/scale),low=Y(a[i]/scale);
+    c.fillRect(X(i/2*block),high,Math.max(.8,X(block)-l),Math.max(low-high,1));
+  }
+  c.globalAlpha=1;
+  if(row.first!==null){
+    const bin=Math.max(0,Math.ceil(row.first/block)-1);
+    const y=Y(a[2*bin]<-3000?-.30:.30);
+    mark(c,X(row.first),y);
+  }
+  const status=row.passed?"passed":row.failures.map(f=>names[f]).join(", ");
+  $(id).setAttribute("aria-label",signText(row.sign)+" command, "+status+", peak phase "+signed(row.peak)+" tooth.");
+}
+function detail(){
+  const g=context("focus",194);if(!g)return;
+  const {c,w,h,text,line}=g;
+  const a=active.fine,l=55,r=w-8,top=14,bottom=h-27;
+  let mn=1,mx=-1;
+  for(let i=0;i<span;i++){mn=Math.min(mn,a[7*i+2]/scale);mx=Math.max(mx,a[7*i+3]/scale)}
+  let lo=Math.floor((mn-.014)*20)/20,hi=Math.ceil((mx+.014)*20)/20;
+  if(active.first!==null){if(mn<-.30)lo=Math.min(lo,-.35);if(mx>.30)hi=Math.max(hi,.35)}
+  const X=t=>l+t/span*(r-l),Y=v=>bottom-(bottom-top)*(v-lo)/(hi-lo);
+  const limits=[-.30,.30].filter(v=>v>=lo-1e-5&&v<=hi+1e-5);
+  const offset=Number($("bar").value);
+  c.fillStyle=color("wash");c.fillRect(X(offset),top,X(1)-l,bottom-top);
+  const ticks=w>448?4:2;
+  for(let i=0;i<=ticks;i++){
+    const dt=span*i/ticks;
+    line(X(dt),top,X(dt),bottom,"rule");
+    text(clock(active.start+dt),X(dt),bottom+14,i===0?"left":i===ticks?"right":"center");
+  }
+  const width=(r-l)/span;
+  for(let i=0;i<span;i++){
+    const ymin=Y(a[7*i+3]/scale), ymax=Y(a[7*i+2]/scale);
+    c.fillStyle=color(a[7*i+6]?"fail":active.sign>0?"a":"b");c.globalAlpha=a[7*i+6] ? .45 : .28;
+    c.fillRect(X(i),ymin,width,Math.max(1,ymax-ymin));
+  }
+  c.globalAlpha=1;
+  const used=[];
+  for(const v of [...limits,lo,hi,(lo+hi)/2]){
+    if(used.some(n=>Math.abs(Y(n)-Y(v))<18))continue;
+    used.push(v);
+    const isLimit=limits.includes(v);
+    line(l,Y(v),r,Y(v),isLimit?"fail":"rule",1,isLimit?[5,4]:[]);
+    text(signed(v,Math.abs(v*100-Math.round(v*100))<.01?2:3),l-6,Y(v),"right",isLimit?"fail":"sub");
+  }
+  c.beginPath();c.strokeStyle=color("ink");c.lineWidth=1.75;c.moveTo(l,Y(a[0]/scale));
+  for(let i=0;i<span;i++)c.lineTo(X(i+1),Y(a[7*i+1]/scale));
+  c.stroke();
+  line(X(offset),top,X(offset),bottom,"ink",1,[2,2]);
+  c.fillStyle=color("ink");c.beginPath();c.arc(X(offset),Y(a[7*offset]/scale),3.5,0,Math.PI*2);c.fill();
+  if(active.first!==null){
+    const bin=Math.max(0,Math.ceil(active.first-active.start)-1);
+    mark(c,X(active.first-active.start),Y(a[7*bin+2]<-3000?-.30:.30));
+  }
+}
+function inspect(){
+  const at=Number($("bar").value),t=active.start+at;
+  const [a,b,lo,hi,speed,gain,n]=active.fine.slice(at*7,at*7+7);
+  set("where","· "+clock(t)+"–"+clock(t+1)+" ps");
+  set("clock",clock(t)+" ps");
+  set("speedNow",frac(speed/scale));set("gainNow",(gain/scale).toFixed(4));
+  set("readNow",signed(a/scale));set("endNow",signed(b/scale));
+  set("minNow",signed(lo/scale));set("maxNow",signed(hi/scale));set("overNow",n*active.dt+" fs");
+  $("bar").setAttribute("aria-valuetext",clock(t)+" ps, "+n*active.dt+" fs outside the limit");
+  detail();
+}
+function focus(){
+  active=pair.find(d=>d.sign===sign);
+  $("pos").setAttribute("aria-pressed",String(sign>0));
+  $("neg").setAttribute("aria-pressed",String(sign<0));
+  const first=active.first,hit=first!==null;
+  set("focusHeading",signText(sign)+(hit?" · First crossing":" · Closest approach to limit"));
+  set("summary",hit
+    ?"The first phase violation came at "+time(first)+" ps. Total time outside the limit was "+time(active.duration)+" ps."
+    :"Phase stayed inside the limit. Peak error was "+signed(active.peak)+" tooth at "+time(active.at)+" ps.");
+  set("limitNote",hit
+    ?active.count+" separate excursion"+(active.count===1?"":"s")+". "+(active.unseen?active.unseen+" fell entirely between readings.":"Every excursion included a reading.")+" Peak error was "+signed(active.peak)+" tooth."
+    :"Peak reaction was "+active.support.toFixed(2)+" nN against the 8 nN limit. The other checks still apply.");
+  set("key",active.key);
+  $("focus").setAttribute("aria-label",$("summary").textContent+" Window starts at "+active.start+" ps.");
+  $("bar").value=Math.max(0,Math.min(span-1,Math.ceil((first??active.at)-active.start)-1));
+  inspect();
+}
+function outcome(id,row){
+  const p=$(id);p.replaceChildren();
+  for(const [label,name] of [
+    [row.passed?"Passed all checks":"Failed on "+row.failures.map(f=>names[f]||f).join(", "),row.passed?"yes":"no"],
+    ["Peak "+signed(row.peak)+" tooth","data"],
+    ["Delivery "+frac(row.delivery),"muted"]
+  ]){
+    const n=document.createElement(p.children.length?"span":"strong");n.textContent=label;n.className=name;p.append(n);
+  }
+}
+function update(){
+  const match=data.filter(r=>r.seat===$("seat").value&&r.speed===$("speed").value&&r.dt===+$("dt").value);
+  pair=match.filter(r=>r.slot===+$("slot").value);
+  if(pair.length!==2||match.length!==18)throw Error("Missing comparison");
+  const [pos,neg]=[1,-1].map(s=>pair.find(r=>r.sign===s));
+  const won=s=>match.filter(r=>r.sign===s&&r.passed).length;
+  set("installation","S8 and S32 gears · "+pos.span.toFixed(3)+" Å spacing · "+pos.axial.toFixed(3)+" Å axial offset · "+pos.scale.toFixed(4)+" contact scale");
+  outcome("positive",pos);outcome("negative",neg);
+  set("pair","Across these nine installations, "+won(1)+" passed the positive command and "+won(-1)+" passed the negative command.");
+  overview(pos,"forward");overview(neg,"reverse");focus();
+}
+for(let i=0;i<9;i++)$("slot").add(new Option(i?"Installation "+i:"Nominal",String(i)));
+for(const id of ["slot","seat","speed","dt"])$(id).addEventListener("change",update);
+$("bar").addEventListener("input",inspect);
+$("pos").addEventListener("click",()=>{sign=1;focus()});
+$("neg").addEventListener("click",()=>{sign=-1;focus()});
+$("focus").addEventListener("click",ev=>{
+  const box=$("focus").getBoundingClientRect();
+  $("bar").value=Math.floor(span*(ev.clientX-box.left-55)/(box.width-63));
+  inspect();
+});
+function redraw(){
+  overview(pair.find(q=>q.sign===1),"forward");overview(pair.find(q=>q.sign===-1),"reverse");detail();
+}
+window.addEventListener("resize",redraw);
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",redraw);
+set("sha",sha256);update();
+</script>
+</html>

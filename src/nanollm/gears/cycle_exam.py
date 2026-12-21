@@ -113,3 +113,42 @@ def draws(rows):
     return np.concatenate(
         [rng.choice(ix, (8192, len(ix))) for _, ix in sorted(groups.items())], axis=1
     )
+
+
+STATES = resources.DRIVE_PREVIEW.with_name("cycle-states.parquet")
+PUBLIC = "2ad8d77ca4ed084da18f832da4aaf268f2f51a8e0dd37340861a185a168450c7"
+
+
+def observations(rows):
+    """Read GPT-OSS states for the blind prompts. No measured long outcomes are present."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from . import cycle_inputs as ci
+
+    raw = STATES.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != PUBLIC:
+        raise ValueError("Unexpected prompt states")
+    batch = pq.ParquetFile(pa.BufferReader(raw)).read(use_threads=False)
+    if batch.schema != ci.SCHEMA or len(batch) != len(rows):
+        raise ValueError("Different question count or prompt state schema")
+    inputs = ci.Inputs(
+        tuple(ProposalSet.from_row(q) for q in rows),
+        tuple(q["mesh"] for q in rows),
+        batch.column("hidden").combine_chunks().values.to_numpy().reshape(len(batch), ci.WIDTH),
+    )
+    if not inputs.to_table().equals(batch):
+        raise ValueError("Question and state order disagree")
+    return inputs
+
+
+def learned(model, rows):
+    """Make one choice per request using the frozen three-seed ensemble."""
+    if model.branch == "joint":
+        data = observations(rows)
+        moves = [model.choose(q, hidden=h) for q, h in zip(data.requests, data.hidden, strict=True)]
+    elif model.branch == "screen":
+        moves = [model.choose(ProposalSet.from_row(q)) for q in rows]
+    else:
+        raise ValueError("Expected a joint or screen player")
+    return {r["id"]: m.code for r, m in zip(rows, moves, strict=True)}

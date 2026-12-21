@@ -55,6 +55,7 @@ packages = ["src/atompile", "src/nanollm"]
 "examples/drive/preview.json.gz.receipt.json" = "atompile/_assets/examples/drive/preview.json.gz.receipt.json"
 "examples/drive/policies.json" = "atompile/_assets/examples/drive/policies.json"
 "examples/drive/cycle-questions.jsonl.gz" = "atompile/_assets/examples/drive/cycle-questions.jsonl.gz"
+"examples/drive/cycle-states.parquet" = "atompile/_assets/examples/drive/cycle-states.parquet"
 "examples/drive/cycle-play.json" = "atompile/_assets/examples/drive/cycle-play.json"
 "examples/drive/S8.mmp.gz" = "atompile/_assets/examples/drive/S8.mmp.gz"
 "examples/drive/S16.mmp.gz" = "atompile/_assets/examples/drive/S16.mmp.gz"

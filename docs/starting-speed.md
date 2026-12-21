@@ -93,3 +93,9 @@ python scripts/governor_package.py
 export GOVERNOR_SHA="$(python -c 'import json; print(json.load(open("reports/governor.json"))["sha256"])')"
 python scripts/check_governor.py artifacts/experiments/governor --sha256 "$GOVERNOR_SHA"
 ```
+
+To inspect a complete archive offline, the [viewer builder](../scripts/governor_view.py) reads only the public tables. It groups 12 ps at a time and retains the lowest and highest phase values of every block. Use a slider to see individual controller readings within 64 ps of the first violation. For a launch within the limit, it centers that view on peak absolute error instead. The signed phase display keeps both limits exact when rounding.
+
+```sh
+python scripts/governor_view.py artifacts/experiments/governor --sha256 "$GOVERNOR_SHA"
+```

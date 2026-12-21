@@ -109,3 +109,29 @@ def test_reject_missing_extra_or_invalid_trials():
         assert raw != modified
         with pytest.raises(ValueError):
             ref.readings(modified, rows)
+
+
+def test_submitted_and_report(tmp_path):
+    import gzip
+    import hashlib
+
+    rows = exam.questions()
+    choices = [tmp_path / "a.json", tmp_path / "b.json"]
+    for j, path in enumerate(choices):
+        exam.save({r["id"]: r["proposals"][j]["code"] for r in rows}, path)
+    data = invented(rows)
+    pin = hashlib.sha256(data).hexdigest()
+    path = tmp_path / "marks.gz"
+    path.write_bytes(gzip.compress(data))
+    one = ref.submitted(rows, choices[1], None, path, pin)
+    two = ref.submitted(rows, choices[1], choices[0], path, pin)
+    assert one == two
+    assert one["paired"]["difference"] == pytest.approx(-0.1)
+    assert "-10.00 percentage points" in ref.table(one)
+    assert "384/384" in ref.table(one)
+    wrong = tmp_path / "wrong"
+    wrong.write_text("{}")
+    with pytest.raises(ValueError, match="one entry"):
+        ref.submitted(rows, choices[0], wrong, tmp_path / "absent", pin)
+    with pytest.raises(ValueError, match="Unexpected benchmark"):
+        ref.submitted(rows, choices[1], choices[0], path, "0" * 64)

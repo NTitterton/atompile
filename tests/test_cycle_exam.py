@@ -106,3 +106,31 @@ def test_training_game_included_but_outside_exam():
     assert q["id"] not in {row["id"] for row in exam.questions()}
     (reward, _), _ = Competition([q]).match(0, 0, 1)
     assert reward == pytest.approx(0.08180, abs=1e-5)
+
+
+def test_public_cycle_states_and_choices(monkeypatch, tmp_path):
+    from nanollm.gears import cycle_picker as picker
+
+    rows = exam.questions()
+    states = exam.observations(rows)
+    published = json.loads(Path("reports/cycle-inputs.json").read_bytes())
+    assert published["splits"]["test"]["sha256"] == states.sha256
+    assert states.hidden.shape == (96, 2880)
+    with pytest.raises(ValueError, match="order"):
+        exam.observations(rows[::-1])
+
+    def blank(branch):
+        return picker.CyclePicker(
+            branch,
+            {
+                k: np.ones(v) if k.endswith(".scale") else np.zeros(v)
+                for k, v in picker.shapes(branch).items()
+            },
+        )
+
+    assert exam.learned(blank("joint"), rows) == exam.controls("first", rows)
+    monkeypatch.setattr(exam, "STATES", tmp_path / "bad")
+    exam.STATES.write_bytes(b"corrupt")
+    assert exam.learned(blank("screen"), rows) == exam.controls("first", rows)
+    with pytest.raises(ValueError, match="Unexpected prompt"):
+        exam.learned(blank("joint"), rows)
