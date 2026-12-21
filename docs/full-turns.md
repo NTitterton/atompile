@@ -110,6 +110,29 @@ python scripts/turn_labels.py validation --raw runs/full-turns/validation/CONTEX
 python scripts/turn_labels.py validation
 ```
 
+## Where is the grid too restrictive?
+
+For each request, consider the 75 placements and list which ones pass each of the four conditions. The lists answer two different questions. Can the designer meet each condition on its own? Can it meet all four without changing the mounting? This is an analysis of the available choices. It uses no policy predictions.
+
+The [validation simulations](../reports/full-validation.json) covered 27,510 physical runs. Of these, 11,556 reached the end and 15,954 stopped on collision. Applying the limit in each request gave 13,968 passes in 115,200 grades. Only 1,079 of the 28,800 placements passed all four conditions.
+
+| Validation pair | Requests | At least one condition impossible | Each possible, no common choice | One placement passes all four |
+| --- | ---: | ---: | ---: | ---: |
+| B8–S8 | 192 | 73 | 30 | 89 |
+| B8–S16 | 192 | 187 | 5 | 0 |
+| Total | 384 | 260 | 35 | 89 |
+
+For **32** of the 35 conflicts, two conditions already have no placement in common. The other **three** require at least three conditions to expose the conflict. The [full breakdown](../reports/turn-limits-validation.json) counts every minimal set of conflicting conditions, so one request can appear in several sets. The table counts each request once.
+
+The two pairs also need different mechanical improvements. On B8–S8, setting aside the reaction limit alone would admit a common placement for 52 more requests. On B8–S16 it would admit just one. Setting aside both reaction and clearance would admit 71. In the other 121 cases on B8–S16 every placement still has at least one early stop or energy failure. These counts diagnose the limits on a fixed set of trajectories. All reported grades retain every requirement. Changing the support mechanics would require new simulations.
+
+Recompute these counts with the [analysis script](../scripts/turn_limits.py) and either the local training cache or the Full Turns snapshot. Set `TURN_SHA` to the trusted digest of the dataset manifest.
+
+```sh
+python scripts/turn_limits.py validation --verify
+python scripts/turn_limits.py validation --dataset artifacts/experiments/full-turns --sha256 "$TURN_SHA" --verify
+```
+
 ## Does short self-play concentrate on too few moves?
 
 The [first six fits](../reports/full-fits-short.json) used the original 36 short tests. Each supervised run made 400 updates. Each continuation made 400 more with 614,400 matches. Together the three seeds used 2,400 updates and 1,843,200 matches. Only the rank-64 output update changed. The original forward passes through GPT-OSS supplied the prompt states.

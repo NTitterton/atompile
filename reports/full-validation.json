@@ -1,0 +1,93 @@
+{
+  "plan": {
+    "schedule": "9b7336e4e30d86dbc37a03bb57ac8ac2e358d466822312cef7a74abc57b36d9e",
+    "split": "validation",
+    "summary": {
+      "roles": {
+        "validation": {
+          "requests": 384,
+          "placements": 28800,
+          "grades": 115200,
+          "motions": 27510,
+          "order": "f3c59e3e40e1fd5e70eb946ce7ab06c6a4d300d064686305ac3e7112536ad31e"
+        }
+      },
+      "motions": 27510,
+      "meshes": {
+        "B8-S8": 13704,
+        "B8-S16": 13806
+      },
+      "settings": "d62db7422b3a53e721ec560574b01f517e5fa1c016245f8d9806ee599e723d0f",
+      "links": "2eae3170d90b0ae3098cb4bccfe1719942c0b64ba7885c4694a0e3f8232b5a03",
+      "final": null,
+      "counts": []
+    },
+    "compiled": {
+      "os": "Linux",
+      "arch": "aarch64",
+      "contact": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+      "trajectory": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+    },
+    "solver": {
+      "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+      "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+      "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+      "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+      "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+      "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+      "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+      "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc"
+    },
+    "files": {
+      "full_motions.py": "33ac86ee3274388abffffbdfe7260cd1040949d7d3754a5b06d45ecb5be38e34",
+      "full_menu.py": "0e086e6a996ca48121a790a04fbf8875318724582e1b919b0d4b3222001d3a71",
+      "robust_turns.py": "014eb260fabc6750b8fadab39c96e54b4b547b4d1d5e8911ead3a6e16ab7f549",
+      "cycle_panel.py": "c9256f6313e7e40e53db922662b572a5c1ea15288da7e9e1edf476a0bae837d0"
+    },
+    "reuse": {},
+    "context": "a667dd9ca17a8c42f885b109b52b881372ad93d86d387e8578099bcbd31f66c4"
+  },
+  "csv": "6e25522438d1c47dbf1f9cc24925886e70fd19452bb261247d68de131c9cd039",
+  "steps": 1518937924,
+  "statuses": {
+    "collision": 15954,
+    "completed": 11556
+  },
+  "protocol": "903ff2acc5f06f17f98a97b675fbfb88724be1e35fb5cd7324bbdc8c0b86b12c",
+  "script": "a9592f64cd2a88a88d4cb14ad9d732caef8d70135b964c7d64cc849a2104b729",
+  "motions": {
+    "rows": 27510,
+    "sha256": "b629e042d36de0ec5b7331e96bbd0c96d599ad5aaca8f47c259b6e889e8dd9b0",
+    "bytes": 4716379
+  },
+  "roles": {
+    "validation": {
+      "cycles": {
+        "rows": 384,
+        "sha256": "093056988d08a91940231d7e09fc4bc640d706a98c9b20ca77d77255621b6985",
+        "bytes": 198532,
+        "order": "f3c59e3e40e1fd5e70eb946ce7ab06c6a4d300d064686305ac3e7112536ad31e",
+        "columns": {
+          "delivery": "61efb1ff8e3b8e8d70025396fb3a03c6360759dee008624bc28513b0ac8012d0",
+          "passed": "fab0ff25939f8db7285d57c566d2b0db58677ec8b52d53a17e4e9e57cd0bc2e9",
+          "motion": "2eae3170d90b0ae3098cb4bccfe1719942c0b64ba7885c4694a0e3f8232b5a03"
+        }
+      },
+      "grades": 115200,
+      "passes": 13968,
+      "placements": 1079,
+      "feasible": 89,
+      "any_pass": 249,
+      "placements_by_pass_count": [
+        22604,
+        2225,
+        1249,
+        1643,
+        1079
+      ],
+      "credited": 0.08021593925197953,
+      "best_mean": 0.29453382081038254
+    }
+  }
+}

@@ -1814,3 +1814,7 @@ An export of the public Git tree found two tests reading the research copy of `r
 ## 2026-12-21 · Identify repeated right-angle settings
 
 The [physical grouping check](bevel.md#read-the-bearing-game-as-data) found 72 training paths scheduled twice. Keep both choices in the game and compare repeated measurements field by field during the dataset audit. A local preview including 16 prescribed launches and ten motor examples opened through the Hugging Face reader in all six configurations. Both hosts recovered the nominal gear positions, an additional offset pose, and the original records from the tables. The complete data still require both studies.
+
+## 2026-12-21 · Count feasible full-turn validation requests
+
+The Spark integrated 1,518,937,924 steps on 27,510 settings. The Mac rebuilt all 115,200 grades from the archived validation readings. A [constraint analysis](full-turns.md#where-is-the-grid-too-restrictive) using both the local cache and the portable tables agreed with the Spark. A single placement can pass all four conditions in 89 of 384 requests. Even allowing a different placement per condition adds only 35 requests. All 89 feasible requests involve B8–S8. The frozen training and selection protocols are unchanged.
