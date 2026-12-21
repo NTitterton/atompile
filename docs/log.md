@@ -1876,3 +1876,7 @@ Both hosts verified [129 recorded poses](bevel-flex.md#which-peaks-were-recorded
 ## 2026-12-21 · Check the motor game reader
 
 The [PettingZoo interface](bevel-control.md#play-a-training-round) opens only the three training tables. Verified this by removing the other files from a test download. The 13 interface, scoring and reader tests passed on both systems. A fresh wheel replayed the original bearing strategies and ran a motor game with artificial scores. Both systems also rehearsed all five phases of the new export in disposable directories, with synthetic outcomes. No artificial measurements enter the experiment.
+
+## 2026-12-21 · Compare submitted answers before opening full-turn outcomes
+
+Verified 201,600 [short and interpolated submissions](full-turns.md#recover-a-committed-entry) on the large menu and 20,160 on the smaller one. The 210 large-menu columns included 173 distinct answer vectors. The small menu had 60 distinct vectors. Added a check of shared controls across experiments and an exporter for the exact submitted codes. This compares the choices alone.

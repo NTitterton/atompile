@@ -201,6 +201,23 @@ python scripts/variation_choices.py short
 pytest -q tests/test_turn_records.py
 ```
 
+## Recover a committed entry
+
+The [entry reader](../scripts/turn_entries.py) joins the saved decisions by prompt ID without loading any test rewards. Exporting a player from this record needs only the checkout and its basic dependencies. It requires no model download. To see the short-feedback and interpolated-reward entries that were available while the long runs were still in progress, use the preview.
+
+```sh
+python scripts/turn_entries.py --preview
+python scripts/turn_entries.py --preview --list
+python scripts/turn_entries.py --preview --entry all/coordinates-short/geometry.league --out runs/short-coordinate.json
+python scripts/turn_entries.py --preview --entry seven/field-short/contact.league --out runs/short-contact.json
+```
+
+The prefix `all/` covers 960 requests with 75 moves each. The prefix `seven/` covers 336 requests with seven allowed moves each. Each output is a JSON object from request ID to a three-character code. The exporter refuses to overwrite an earlier submission. The preview includes **210 named entries with 173 distinct choice vectors** on the large menu, and 60 distinct entries on the smaller menu. Repeated controls and different seeds can make identical choices. This counts whole vectors, so two entries that differ on just one request count separately.
+
+The full record adds every full-feedback arm, the five-probe histories and the separate seven-option controls. For each search, check the five probes for legality, distinctness and a shared opening between adaptive and fixed play. Verify that the submission came from those five and that shared controls give identical answers across experiments. For the deployment choice, recover the validation winner from the three individual full-league policies.
+
+Use `python scripts/turn_entries.py --write` once at the end of an original run after all of its proposals are committed. Verify a published record with `python scripts/turn_entries.py` and add `--list` to see its names. The record stores a digest of every decision file and every ordered answer vector. The [seven-option analysis](disjoint-turns.md) explains why these panels have different meanings.
+
 ## How to interpret a gain
 
 The [score report](../scripts/turn_results.py) reads the decision files for the original study and both follow-ups before joining any new test grade. Each row represents one request. A successful condition counts once, and a successful request requires passing every condition with the same chosen placement.
