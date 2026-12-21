@@ -21,9 +21,14 @@ SUPPLEMENTS = (
     "cycle-play",
     "screens",
     "governor",
+    "full-turns",
 )
-HEADS = {"placement-head": "placement-labels-v1", "cycle-head": "drive-teaching-v1"}
 FULL_HEAD = "full-turns-output-v1"
+HEADS = {
+    "placement-head": "placement-labels-v1",
+    "cycle-head": "drive-teaching-v1",
+    "full-head": FULL_HEAD,
+}
 HEAD_FILES = {
     "README.md",
     "adapter_config.json",

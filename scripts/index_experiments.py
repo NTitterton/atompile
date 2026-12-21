@@ -12,7 +12,105 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def full_adapter(folder, reports):
+    record = read(reports / "turn-export.json")
+    check = integrity.verify(folder, sha256=record["sha256"])
+    fields = {
+        "README.md": "card",
+        "settings.json": "config",
+        "selection.json": "selection",
+        "example.json": "example",
+        "replay.json": "replay",
+    }
+    refs = {key: record[field] for key, field in fields.items()}
+    selection = read(folder / "selection.json")
+    scores = read(reports / "full-choices.json")
+    opts = [f"full.league.{s}" for s in read(folder / "settings.json")["seeds"]]
+    winner = max(opts, key=lambda k: scores["validation_scores"][k]["mean"])
+    fits = read(reports / "full-fits.json")
+    if (
+        check["experiment"] != integrity.FULL_HEAD
+        or record["version"] != integrity.FULL_HEAD
+        or read(folder / "report.json") != {k: v for k, v in record.items() if k != "sha256"}
+        or record["script"] != digest(Path("scripts/turn_export.py"))
+        or record["card"] != digest(Path("cards/full-head.md"))
+        or record["config"] != digest(Path("configs/full-policy.json"))
+        or record["training"] != digest(reports / "full-fits.json")
+        or scores["fits"] != record["training"]
+        or scores["protocol"] != record["config"]
+        or scores["validation"] != digest(reports / "full-validation.json")
+        or selection["decisions"] != digest(reports / "full-choices.json")
+        or selection["trained"] != fits["fits"][winner]
+        or selection["supervised"] != fits["fits"][winner.replace("league", "sft")]
+        or not (record["name"] == selection["name"] == scores["selected"] == winner)
+        or set(record["files"]) != {"adapter_config.json", "adapter_model.safetensors"}
+        or any(digest(folder / k) != v for k, v in (refs | record["files"]).items())
+    ):
+        raise ValueError("Different Full Turns training or selected model")
+    policy = fits["plan"]
+    if (
+        policy["states"] != digest(reports / "full-states.json")
+        or policy["short"] != digest(reports / "full-short.json")
+        or policy["cycles"] != digest(reports / "full-train.json")
+        or policy["parent"] != digest(reports / "full-fits-short.json")
+        or policy["protocol"] != record["config"]
+    ):
+        raise ValueError("Different training observations")
+    replay = read(folder / "replay.json")
+    if (
+        (replay["rows"], replay["frozen"], replay["vocab"]) != (75, 201013, 201088)
+        or replay["states"] != policy["states"]
+        or {k: v["requests"] for k, v in replay["roles"].items()}
+        != {"train": 4800, "play": 4800, "validation": 384, "test": 960}
+        or any(row["changed"] or row["before"] != row["after"] for row in replay["roles"].values())
+    ):
+        raise ValueError("Changed Full Turns replay")
+    controls = {}
+    for group, n in (("short", 8), ("scans", 16), ("cycles", 16)):
+        report = read(reports / f"heads-{group}.json")
+        key = f"controls/turn-{group}-heads.safetensors"
+        if (
+            report["features"] != policy["states"]
+            or digest(Path("weights") / Path(key).name) != report["sha256"]
+            or digest(folder / key) != report["sha256"]
+            or report["comparisons"] != 960 * n
+        ):
+            raise ValueError("Changed compact control")
+        controls[key] = report["sha256"]
+    if controls != record["controls"]:
+        raise ValueError("Different control file list")
+    return check
+
+
+def full_dataset(folder, reports, machines, record, check):
+    audit = read(reports / "full-audit.json")
+    schedule = digest(reports / "full-menu.json")
+    origin = folder / "provenance"
+    counts = {"train": 4800, "play": 4800, "validation": 384, "test": 960}
+    expected = {k: counts for k in ("prompts", "states", "short", "cycles")}
+    motions = {"train": 75897, "validation": 27510, "test": 43665}
+    if (
+        audit["dataset"] != check["sha256"]
+        or (audit["questions"], audit["motions"], audit["grades"]) != (10944, 147072, 3283200)
+        or record["counts"] != dict(expected, motions=motions)
+        or {k: r["motions"] for k, r in audit["splits"].items()} != motions
+        or record["schedule"] != schedule
+        or record["machines"] != machines
+        or record["files"] != check["files"]
+        or digest(origin / "full-menu.json") != schedule
+        or digest(origin / "full-policy.json") != digest(Path("configs/full-policy.json"))
+        or digest(origin / "full-turns.json") != digest(Path("configs/full-turns.json"))
+        or any(
+            digest(origin / f"full-{s}.json") != digest(reports / f"full-{s}.json")
+            for s in ("states", "short", *motions)
+        )
+    ):
+        raise ValueError("Different Full Turns grades, schedule or parent")
+
+
 def adapter(folder, name, reports, machines, robust):
+    if name == "full-head":
+        return full_adapter(folder, reports)
     study = name.removesuffix("-head")
     ref = reports / (study + "-study.json")
     result = read(ref)
@@ -47,12 +145,14 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "full-turns": read(reports / "full-turns.json"),
     }
     out = {}
     for k, record in records.items():
         out[k] = integrity.verify(root / k, sha256=record["sha256"])
         if out[k]["bytes"] != record["bytes"]:
             raise ValueError("Wrong experiment size")
+    full_dataset(root / "full-turns", reports, machines, records["full-turns"], out["full-turns"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

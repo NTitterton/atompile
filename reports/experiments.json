@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "full-turns": {
+      "kind": "dataset",
+      "sha256": "bf0468f972f1904f70d16c3661a0ca7a56b2fc2f4a0bfee7290822ae2c8417fb",
+      "files": 34,
+      "bytes": 132875019
+    },
     "placement-head": {
       "kind": "adapter",
       "sha256": "87b9cb315cd3d75d925081fb724f21968355cd6af5f3c14d405831217c6e6449",
@@ -69,8 +75,15 @@
       "files": 9,
       "bytes": 52308453,
       "experiment": "drive-teaching-v1"
+    },
+    "full-head": {
+      "kind": "adapter",
+      "sha256": "bcf6cf7c8980cc03c7b03ba32db0ee2d54ac98ba1bbf500a47143965bf7923ff",
+      "files": 12,
+      "bytes": 74942336,
+      "experiment": "full-turns-output-v1"
     }
   },
-  "files": 138,
-  "bytes": 491909800
+  "files": 184,
+  "bytes": 699727155
 }

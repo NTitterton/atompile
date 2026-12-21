@@ -1922,3 +1922,9 @@ The [adversarial tester](stress-play.md#did-the-learned-tester-improve-the-final
 ## 2026-12-21 · Inspect every first proposal
 
 Compared [26 players](../examples/drive/turns.html) side by side. Generated the same comparison independently on the two hosts and from the standalone Full Turns package. The offline reader recovered all 72,000 mean deliveries without rounding error and all 55,485 passes in 288,000 condition records. Exercised the two panels, policy controls, navigation and placement selection in a local DOM test. The initial comparison matches the paired result before rounding.
+
+## 2026-12-21 · Publish the full-turn data and output adapter
+
+Published [Full Turns](https://huggingface.co/datasets/nicktitterton/atompile/tree/full-turns) and [the selected GPT-OSS adapter](https://huggingface.co/nicktitterton/nanollm/tree/full-head) as separate WIP branches. Both cards describe the test results. The adapter branch also includes the 30 compact weight sets. The v1 placement model stays on the main branch.
+
+Recovered the two exact archives with authentication disabled. All 13 follow-up archives now verify at 184 files and 699,727,155 bytes. Tested streaming the first three Full Turns training requests with the datasets library. PEFT loaded all three follow-up configurations and the anonymous weight downloads matched. The 31 release, integrity, tournament package and restore tests passed on both hosts.

@@ -1,5 +1,5 @@
 {
-  "registry": "c561c35c9410bbfb61ffea2e3d6105bf517ef78da18b12120de153fa0f38454d",
+  "registry": "fb394731930d1f9ca416242bde1ba91632ebacd63fdf6a0ee845ad859a8b32bd",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -92,6 +92,16 @@
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
       "license_file": "LICENSE.md"
     },
+    "full-turns": {
+      "archive": "57b100896093019894670d929b972d3344cacf00",
+      "public": "fdf13ac0e07d60e40023ce6e4b0b73a8e21471c8",
+      "files": 34,
+      "bytes": 132875019,
+      "git": 15,
+      "lfs": 19,
+      "manifest": "bf0468f972f1904f70d16c3661a0ca7a56b2fc2f4a0bfee7290822ae2c8417fb",
+      "license_file": "LICENSE.md"
+    },
     "placement-head": {
       "archive": "39dcbffe1c147c0e1e52fb3ba81b767ae44370c1",
       "public": "3f6e9dadcad68fe7354017e09b88bc8e2612179e",
@@ -110,6 +120,16 @@
       "git": 8,
       "lfs": 1,
       "manifest": "c09b25f50aead0b7c177a34f0dadf5a68f7d0b86b622c250b63a8845a034195e",
+      "license_file": "LICENSE"
+    },
+    "full-head": {
+      "archive": "c5df2cf90c63c71171d89d2c445235ad9d0ec851",
+      "public": "2b293b28cfd755d24a7fc448a28c81918f378bdf",
+      "files": 12,
+      "bytes": 74942336,
+      "git": 8,
+      "lfs": 4,
+      "manifest": "bcf6cf7c8980cc03c7b03ba32db0ee2d54ac98ba1bbf500a47143965bf7923ff",
       "license_file": "LICENSE"
     }
   }

@@ -395,7 +395,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers nine additional datasets and two experimental adapters. Both hosts verified all 138 files, 491,909,800 bytes. These folders live under `artifacts/experiments`. The datasets occupy 387,140,943 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 10 additional datasets and 3 experimental adapters. Both hosts verified all 184 files, 699,727,155 bytes. These folders live under `artifacts/experiments`. The datasets occupy 520,015,962 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -403,13 +403,14 @@ The [research index](../reports/experiments.json) covers nine additional dataset
 | [robust-cycles](robust.md#use-the-drive-cycles-training-supplement) | 1,414 requests, 6,714 simulations, 25,452 grades | Compare short tests with a complete turn on training machines |
 | [cycle-inputs](#start-from-the-prompt-states) | 4,896 frozen GPT-OSS states, 24,480 proposed placements with short measurements | Run selection policies on a CPU without generating the proposals again |
 | [cycle-play](#learn-from-the-five-proposals) | 4,800 complete games, 24,000 placements, 27,724 distinct full-cycle motions | Learn from all four outcomes per action or compare proposals in self-play |
+| [full-turns](full-turns.md) | 10,944 prompts and GPT-OSS states, 820,800 placements, 147,072 distinct motions and 3,283,200 grades | Fit policies with all 75 actions and evaluate a single proposal under four conditions |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |
 | [contact-training](#train-on-the-contact-sites) | 2,445 frames, 2,446 sites, 2,141 force questions | Study C/H contacts resembling a rim hydrogen and a bushing |
 | [matched](#matched-science) | 129,210 questions and answer keys, 121,670 supervised rows | Separate structural evidence from element and answer frequencies |
 | [moving-contacts](#read-a-moving-contact) | 4,908 capped fragments, 5,008 observations, 29,760 attempted calculations, 9,822 questions | Compare force and energy models on the same instantaneous structures, diagnostic only |
 
-The two experimental adapters, [placement-head](../cards/placement-head.md) and [cycle-head](../cards/cycle-head.md), fit new output layers to cached GPT-OSS states. Keep their parent network and inputs with them. They are separate from the [seven v1 adapters](training.md#v1-adapter-snapshots).
+The three experimental adapters, [placement-head](../cards/placement-head.md), [cycle-head](../cards/cycle-head.md) and [full-head](../cards/full-head.md), fit updates to the output layer using cached GPT-OSS states. Keep their parent network and inputs with them. They are separate from the [seven v1 adapters](training.md#v1-adapter-snapshots).
 
 ```sh
 atompile verify artifacts/experiments --all --index reports/experiments.json

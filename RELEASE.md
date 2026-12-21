@@ -134,6 +134,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [robust-cycles](https://huggingface.co/datasets/nicktitterton/atompile/tree/robust-cycles) | Follow two teachers over a full cycle on 1,414 training requests |
 | [cycle-inputs](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-inputs) | Use saved GPT-OSS states and short tests of five proposals on a CPU |
 | [cycle-play](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-play) | Train a five-way selector on 4,800 games with full-cycle outcomes |
+| [full-turns](https://huggingface.co/datasets/nicktitterton/atompile/tree/full-turns) | Train on [all 75 positions](docs/full-turns.md) with short measurements and four complete-cycle conditions for each |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |
 | [contact-training](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-training) | Train on 2,141 local force questions near selected hydrocarbon contacts |
@@ -142,6 +143,8 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 
 The [placement-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/placement-head) learned from placements that passed all short conditions. The [cycle-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/cycle-head) used a second comparison over complete cycles. Neither displaced the original [general placement model](https://huggingface.co/nicktitterton/nanollm) on the original tasks. Both fit the output layer on fixed GPT-OSS states.
 
+The [full-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/full-head) learned from full-turn supervision and then played other designers over the whole 75-position menu. It contains the rank-64 policy selected by validation and three files holding 30 compact sets of weights under `controls`. Read its [test results and limitations](docs/full-turns.md#what-did-full-turn-self-play-improve) before choosing a model. For the primary three-seed ensemble, use the [compact CPU replay](docs/full-turns.md#score-two-players-offline) in the package.
+
 The [five-choice selectors](weights/NOTICE.md) are small CPU models included with the code and Python package. Use the [example](examples/drive/README.md#pick-one-of-five-on-96-unseen-requests) to compare them on the 96 test questions. To retrain them, download `cycle-inputs` and `cycle-play` together.
 
 To download one, several or all of these folders with no sign-in, use the Hub extra and run the commands below. The last command also [checks the published cards and licenses](reports/hub-research-check.json) against the experiment files. Give this check a new receipt path each time.
@@ -149,6 +152,7 @@ To download one, several or all of these folders with no sign-in, use the Hub ex
 ```sh
 python scripts/download_experiments.py
 python scripts/download_experiments.py robust placement-head
+python scripts/download_experiments.py full-turns full-head
 atompile verify artifacts/experiments/robust --index reports/experiments.json
 python scripts/download_experiments.py --all --check-hub artifacts/checked-supplements.json
 ```
