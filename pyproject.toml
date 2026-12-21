@@ -34,6 +34,7 @@ atompile = "atompile.cli:main"
 packages = ["src/atompile", "src/nanollm"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"examples/bevel/credits.parquet" = "atompile/_assets/examples/bevel/credits.parquet"
 "examples/bevel/shafts.parquet" = "atompile/_assets/examples/bevel/shafts.parquet"
 "examples/bevel/right-angle.mmp.gz" = "atompile/_assets/examples/bevel/right-angle.mmp.gz"
 "examples/drive/P6.mmp.gz" = "atompile/_assets/examples/drive/P6.mmp.gz"

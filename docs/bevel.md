@@ -181,6 +181,42 @@ Halving the step from 10 to 5 fs changed none of the 256 main launch verdicts. T
 
 For the one cold failure we checked the [peak again](../reports/bevel-cold-peak.json) at smaller steps after seeing the overshoot. At 5, 2.5 and 1.25 fs we measured 8.04563, 8.04553 and 8.04551 nN at the same time. An independent sum over the atoms agreed at that pose each time. Use `python scripts/bevel_cold_peak.py --verify` for this separate check.
 
+## Play the bearing game
+
+Install the `rl` extra with `uv sync --frozen --extra rl` and run with `uv run --frozen --extra rl python`. The [170 kB training table](../examples/bevel/credits.parquet) ships in the wheel and needs no network access, compiler or motion solver.
+
+```python
+from nanollm.bevel.duel import BearingDuel
+from nanollm.bevel.game import Game
+
+game = Game()
+env = BearingDuel(game)
+obs, _ = env.reset(seed=567)
+moves = {"designer": 1858, "tester": 2}
+_, rewards, terminated, truncated, info = env.step(moves)
+print(rewards, info["designer"])
+print(game.design(1858, case=info["designer"]["case"]))
+```
+
+Each player submits one integer in a [PettingZoo](https://pettingzoo.farama.org/api/parallel/) parallel environment. Both see `cases`, the six training installations. Each row gives the drive, output and lateral errors in Å, relative phase and common starting angle in teeth, time per tooth in ps and nominal load in pN nm. The designer's `menu` has 2,592 rows, each with the three nominal displacements in Å followed by output and input tube angles in turns. The tester's 15 rows each name a pair of installation indices, starting at zero. Neither player sees scores in the observation.
+
+In this example the tester emphasizes installations 0 and 3. Each has probability 1/3 and the other four each have probability 1/12. The seed draws installation 3. Forward and reverse earn 0.91830 and 0.92098. The designer receives 0.91863, the tester receives its negative, and the episode ends. Reset before the next round. Use `BearingDuel(game, expected=True)` to average the six outcomes under the chosen distribution.
+
+Replay the full-information training rule without the RL extra. Both players update from the complete matrix on every round. Training stops after 4,096 rounds. The output consists of two average probability vectors.
+
+```python
+from nanollm.bevel.game import Game
+
+game = Game()
+designer, tester = game.self_play()
+print(game.bounds(designer, tester))
+print(game.game.min(axis=1).argmax())
+```
+
+The designer guarantees a score of 0.89464 against these 15 testers. Against the learned tester, the best possible designer scores 0.91080. The remaining gap is 0.01616. The best single worst-case choice is 1885. Validation selected 1858 from the shortlist. To train using only information available during play, use the observations and rewards from `BearingDuel`. Accessing `game.game` or the training table gives access to every counterfactual reward.
+
+Run `python scripts/bevel_credits.py --verify` from a checkout to regenerate the numbers in memory, recheck launch grades, and compare them with the bundled file. `Game.open("artifacts/experiments/bevel", sha256=pin)` can also read a pinned Bevel snapshot. It requests only `bearings/train` and checks each launch against the schedule and the bundled table.
+
 ## Reproduce the design game
 
 Use `scripts/bevel_measure.py` for new physical launches. It uses a separate folder for each build, schedule and selection. The verification pass checks the complete ordered set and writes the study receipt. Each stage must finish before its archive is built. `scripts/bevel_play.py` reads an archive or constructs it from the verified runs. This is the complete sequence for an independent rebuild.

@@ -1860,3 +1860,7 @@ A [three-state preview](bevel-flex.md#read-the-contact-pairs) kept one starting 
 ## 2026-12-21 · Lock a whole-tooth rotation
 
 The two builds of the [whole-tooth comparison](tooth-index.md#which-teeth-go-into-the-test) agreed on all three roles after 576 development and 102 validation launches. Register 9 led the training game. Register 3 led validation, passing forward on eight installations and reverse on nine but both on only three. Compare it to 0 and 4 at both time steps without using the later outcomes for selection.
+
+## 2026-12-21 · Replay the bearing game in PettingZoo
+
+[One hidden installation](bevel.md#play-the-bearing-game) now supplies rewards for both players. The alternate mode averages the six possible results. Checked all 31,104 training scores against the archived launches on both hosts. A fresh wheel recovered the average strategies' 0.01616 gap and reproduced the example draw. Both hosts passed the parallel API and seeding tests.
