@@ -33,6 +33,29 @@ Freeze the motor at its baseline setting while retaining the chosen geometry, th
 
 For the first eight test installations repeat all programs at 2.5 fs. Compare three uninterrupted turns at 5 fs for the game choice and baseline, matching the complete one-turn trajectory hash including the cold ramp. This comparison can include early stops.
 
+## Play a training round
+
+Use the RL extra and a pinned Bevel Control snapshot. The [reader](../src/nanollm/bevel/control_data.py) requests the `train` splits of `programs`, `installations` and `launches`. Those three tables and the manifest suffice. It verifies the action grid, assigned errors, signed requests and grade rules before opening the game.
+
+```python
+import json
+from nanollm.bevel.control_data import MotorGame
+from nanollm.bevel.duel import ControlDuel
+
+pin = json.load(open("reports/bevel-control-dataset.json"))["sha256"]
+game = MotorGame.open("artifacts/experiments/bevel-control", sha256=pin)
+env = ControlDuel(game)
+obs, _ = env.reset(seed=417)
+choice = {"designer": 40, "tester": 2}
+_, rewards, _, _, info = env.step(choice)
+print(obs["designer"]["menu"][40], info["designer"], rewards)
+print(game.program(40, case=info["designer"]["case"]))
+```
+
+The `menu` for each player gives either the 81 programs in the parameter order above or the 120 pairs of installation indices. The `cases` array gives the three displacement errors, phase error and starting position in teeth, time per tooth and unsigned load. Neither observation includes grades. After one move each, read the four credits in the order warm forward, warm reverse, cold forward, cold reverse. The tester receives the negative of the designer's reward. To average the draw under a tester action, use `ControlDuel(game, expected=True)`.
+
+To reproduce the full-information learner, call `designer, tester = game.self_play()` and inspect `game.bounds(designer, tester)`. The [checker](../scripts/check_bevel_control.py) compares the resulting strategies with the registered solver. These average strategies have probabilities over many programs. The qualification step commits to one for deployment.
+
 ## Reproduce the schedule
 
 Run from the repository in the project environment with a C compiler. A stage without options prints the plan without starting any simulation. The next stage reads the preceding choice. Validation and test use that choice verbatim.
@@ -50,3 +73,16 @@ done
 Use a new working directory for a fresh campaign, keeping the configuration files and the reports from the earlier bearing study. Each archive binds the simulator sources, schedule, choice, compiler settings and ordered measurements. With the archives in hand, use `--read` alone to recover the grades and selections on another CPU.
 
 After all five stages, run `python scripts/bevel_control_results.py` and then repeat with `--verify`. The output CSV has a row per measured launch on the three test panels. A space-separated list records every role played by that program. The four rows at one installation share one utility and one complete-success flag. Keep them together when estimating uncertainty.
+
+## Rebuild the five panels
+
+The [package](../scripts/bevel_control_package.py) stores the action menu and assigned errors separately from realized installation positions. It includes the original site coordinates, bonds and both bearing scans. To recover the atom positions for any launch record, pass it to `Drawing.launch` as in the [bearing reader](bevel.md#read-the-bearing-game-as-data). Program indices in this dataset refer to the 81 training options and one high-torque comparison. They have a different meaning from bearing indices in the earlier game.
+
+```sh
+python scripts/bevel_control_package.py
+CONTROL_DIR=artifacts/experiments/bevel-control
+CONTROL_SHA=$(python -c 'import json; print(json.load(open("reports/bevel-control-dataset.json"))["sha256"])')
+python scripts/check_bevel_control.py "$CONTROL_DIR" --sha256 "$CONTROL_SHA" --out reports/bevel-control-audit.json
+```
+
+The check reads the exported tables, restores the exact integer and float representations in each request and verifies every scheduled job. It replays the game, selects both entrants, checks the full one-turn endpoint of the longer runs and rebuilds the comparisons, including the CSV byte hash.

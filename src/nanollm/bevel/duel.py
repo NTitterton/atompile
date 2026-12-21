@@ -7,7 +7,8 @@ from gymnasium import spaces
 from gymnasium.utils import seeding
 from pettingzoo import ParallelEnv
 
-from .game import PAIR, SHAPE, Game, action
+from .control_data import MotorGame
+from .game import Game, action
 
 DESIGNER, TESTER = "designer", "tester"
 
@@ -17,28 +18,32 @@ class BearingDuel(ParallelEnv):
 
     metadata = {"name": "nanollm_bearing_duel_v1", "render_modes": [], "is_parallelizable": True}
 
+    backend = Game
+    limit = 2.0
+
     @classmethod
     def open(cls, folder, *, sha256, expected=False):
-        return cls(Game.open(folder, sha256=sha256), expected=expected)
+        return cls(cls.backend.open(folder, sha256=sha256), expected=expected)
 
     def __init__(self, game=None, *, expected=False):
         if game is None:
             game = Game()
-        if not isinstance(game, Game) or type(expected) is not bool:
+        if not isinstance(game, self.backend) or type(expected) is not bool:
             raise ValueError("Expected a measured bearing game and a boolean reward mode")
         self._game = game
         self.expected = expected
         self._rng = None
         self.possible_agents = [DESIGNER, TESTER]
         self.agents = []
-        self._actions = {DESIGNER: spaces.Discrete(SHAPE[0]), TESTER: spaces.Discrete(len(PAIR))}
+        n, m = game.game.shape
+        self._actions = {DESIGNER: spaces.Discrete(n), TESTER: spaces.Discrete(m)}
         self._spaces = {}
         for agent in self.possible_agents:
-            case_space = spaces.Box(-1000.0, 1000.0, (SHAPE[1], 7), dtype=np.float32)
+            case_space = spaces.Box(-1000.0, 1000.0, game.cases.shape, dtype=np.float32)
             menu = (
-                spaces.Box(-2.0, 2.0, (SHAPE[0], 5), dtype=np.float32)
+                spaces.Box(-self.limit, self.limit, game.designs.shape, dtype=np.float32)
                 if agent == DESIGNER
-                else spaces.Box(0, SHAPE[1] - 1, (len(PAIR), 2), dtype=np.int32)
+                else spaces.Box(0, len(game.cases) - 1, game.pairs.shape, dtype=np.int32)
             )
             self._spaces[agent] = spaces.Dict(dict(cases=case_space, menu=menu))
 
@@ -72,11 +77,11 @@ class BearingDuel(ParallelEnv):
             raise RuntimeError("Reset before selecting the next mounting")
         if set(actions) != set(self.agents):
             raise ValueError("Submit both moves at once")
-        i = action(actions[DESIGNER], SHAPE[0])
-        j = action(actions[TESTER], len(PAIR))
+        i = action(actions[DESIGNER], self._game.game.shape[0])
+        j = action(actions[TESTER], self._game.game.shape[1])
         if self.expected:
             reward = self._game.pay(i, j)
-            backend = dict(pair=PAIR[j])
+            backend = dict(pair=tuple(map(int, self._game.pairs[j])))
         else:
             reward, backend = self._game.play(i, j, self._rng)
         info = {agent: dict(design=i, tester=j, **backend) for agent in self.agents}
@@ -88,3 +93,16 @@ class BearingDuel(ParallelEnv):
 
     def close(self):
         self.agents = []
+
+
+class ControlDuel(BearingDuel):
+    """Choose a geometry and feedback law before drawing a four-launch installation."""
+
+    metadata = {"name": "nanollm_control_duel_v1", "render_modes": [], "is_parallelizable": True}
+    backend = MotorGame
+    limit = 10.0
+
+    def __init__(self, game, *, expected=False):
+        if game is None:
+            raise ValueError("Provide the measured control training table")
+        super().__init__(game, expected=expected)

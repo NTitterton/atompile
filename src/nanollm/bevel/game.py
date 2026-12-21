@@ -75,7 +75,64 @@ def recover(db):
     return credits, verdicts
 
 
-class Game:
+class Payoffs:
+    """Methods shared by the simultaneous designer and installation games."""
+
+    rounds = 4096
+
+    def pay(self, designer, tester):
+        return float(
+            self.game[action(designer, self.game.shape[0]), action(tester, self.game.shape[1])]
+        )
+
+    def bounds(self, designer, tester):
+        """A strategy is evaluated against its opponent's best pure reply."""
+
+        def distribution(x, n):
+            a = np.asarray(x, np.float64)
+            if (
+                a.shape != (n,)
+                or not np.isfinite(a).all()
+                or np.min(a) < 0
+                or not np.isclose(a.sum(), 1, rtol=0, atol=1.0e-7)
+            ):
+                raise ValueError("Expected a probability distribution")
+            return a / a.sum()
+
+        a = distribution(designer, self.game.shape[0])
+        b = distribution(tester, self.game.shape[1])
+        lower = float((a @ self.game).min())
+        upper = float((self.game @ b).max())
+        return dict(lower=lower, upper=upper, gap=upper - lower)
+
+    def self_play(self, *, rounds=None, rate=0.125):
+        """Return mean strategies from simultaneous full-information exponential weights."""
+        if rounds is None:
+            rounds = self.rounds
+        if (
+            type(rounds) is not int
+            or rounds < 1
+            or type(rate) not in (int, float)
+            or not 0 < rate <= 1
+        ):
+            raise ValueError("Use positive rounds and a learning rate in (0, 1]")
+
+        def weights(x):
+            raw = np.exp(x - x.max())
+            return raw / raw.sum()
+
+        x, y = map(np.zeros, self.game.shape)
+        avg_x, avg_y = x.copy(), y.copy()
+        for _ in range(rounds):
+            p, q = weights(x), weights(y)
+            avg_x += p
+            avg_y += q
+            x += rate * (self.game @ q)
+            y -= rate * (p @ self.game)
+        return avg_x / rounds, avg_y / rounds
+
+
+class Game(Payoffs):
     """The designer commits to a mounting and the tester names two hard installations."""
 
     @classmethod
@@ -121,9 +178,6 @@ class Game:
         setup = [0.0] * 7 if case is None else self.cases[action(case, SHAPE[1])].tolist()
         return study.candidate(self._cfg, self._grid[action(index, SHAPE[0])], setup)
 
-    def pay(self, designer, tester):
-        return float(self.game[action(designer, SHAPE[0]), action(tester, len(PAIR))])
-
     def play(self, designer, tester, rng):
         """A single draw reveals one installation, including both directions."""
         i, j = action(designer, SHAPE[0]), action(tester, len(PAIR))
@@ -136,47 +190,3 @@ class Game:
             passed=tuple(bool(x) for x in self.passed[i, k]),
         )
         return float(self.utility[i, k]), info
-
-    def bounds(self, designer, tester):
-        """A strategy is evaluated against its opponent's best pure reply."""
-
-        def distribution(x, n):
-            a = np.asarray(x, np.float64)
-            if (
-                a.shape != (n,)
-                or not np.isfinite(a).all()
-                or np.min(a) < 0
-                or not np.isclose(a.sum(), 1, rtol=0, atol=1.0e-7)
-            ):
-                raise ValueError("Expected a probability distribution")
-            return a / a.sum()
-
-        a = distribution(designer, SHAPE[0])
-        b = distribution(tester, len(PAIR))
-        lower = float((a @ self.game).min())
-        upper = float((self.game @ b).max())
-        return dict(lower=lower, upper=upper, gap=upper - lower)
-
-    def self_play(self, *, rounds=4096, rate=0.125):
-        """Return mean strategies from simultaneous full-information exponential weights."""
-        if (
-            type(rounds) is not int
-            or rounds < 1
-            or type(rate) not in (int, float)
-            or not 0 < rate <= 1
-        ):
-            raise ValueError("Use positive rounds and a learning rate in (0, 1]")
-
-        def weights(x):
-            raw = np.exp(x - x.max())
-            return raw / raw.sum()
-
-        x, y = map(np.zeros, self.game.shape)
-        avg_x, avg_y = x.copy(), y.copy()
-        for _ in range(rounds):
-            p, q = weights(x), weights(y)
-            avg_x += p
-            avg_y += q
-            x += rate * (self.game @ q)
-            y -= rate * (p @ self.game)
-        return avg_x / rounds, avg_y / rounds

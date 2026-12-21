@@ -1872,3 +1872,7 @@ Registered the [2× motor study](bevel-control.md) before measuring the randomiz
 ## 2026-12-21 · Recompute the locations of peak force
 
 Both hosts verified [129 recorded poses](bevel-flex.md#which-peaks-were-recorded). Of 128 warm launches, 113 reached peak net mesh force in the first 10 ps. The pilot's largest peak was 10.798 nN and the selected build's was 7.892 nN. Started the comparison of two supports at each fixed pose. Added a separate analysis of the four-launch torque experiment and checked the treatment of programs that serve several roles.
+
+## 2026-12-21 · Check the motor game reader
+
+The [PettingZoo interface](bevel-control.md#play-a-training-round) opens only the three training tables. Verified this by removing the other files from a test download. The 13 interface, scoring and reader tests passed on both systems. A fresh wheel replayed the original bearing strategies and ran a motor game with artificial scores. Both systems also rehearsed all five phases of the new export in disposable directories, with synthetic outcomes. No artificial measurements enter the experiment.
