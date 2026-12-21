@@ -1838,3 +1838,7 @@ With the ideal motor on the nominal launch at 36 ps per tooth and 810 pN nm, bui
 ## 2026-12-21 · Select a common layout for both signs
 
 The Mac and Spark agreed on the [bidirectional selection](bidirectional.md#which-layouts-reach-the-test). A parallel build with span 121.25 Å, height 6 Å, half-pitch stagger and a +0.25-pitch parked offset won. Keep the best opposed build and each layout with only its orientation changed. The final comparison uses minimum credited delivery over the two commands at each installation.
+
+## 2026-12-21 · Check the free idler at finer resolution and longer duration
+
+[Layout 6](free-idler.md#which-results-held-up) passed ten of 32 one-turn tests at 1.25 fs. Three cases passed all three resolutions. Repeating to three turns at 2.5 fs left the total pass count at six, with five gains and five losses. Only case 19 passed every check. Both hosts reconstructed the complete graded archive and checked the saved peak contacts.

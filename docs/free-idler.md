@@ -161,3 +161,23 @@ python scripts/idler_refine.py duration --verify
 python scripts/idler_stability.py --contacts --snapshot artifacts/tables/atompile
 python scripts/idler_stability.py --verify
 ```
+
+## Which results held up?
+
+**Only installation 19 passed all four checks.** The [refinement archive](../reports/idler-refinement.json) covers 96 additional trials and 405,544,398 steps. Both computers independently recovered the recorded contact forces and grades. Read the [per-launch measurements](../reports/idler-refinement.csv) together with the [first two resolutions](../reports/free-idler.csv). Every column below uses the same 32 installations of layout 6.
+
+| Measurement | One turn at 5 fs | One turn at 2.5 fs | One turn at 1.25 fs | Three turns at 2.5 fs |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary passes | 6/16 | 4/16 | 9/16 | 6/16 |
+| Overload passes | 0/8 | 0/8 | 1/8 | 0/8 |
+| Reverse passes | 3/8 | 2/8 | 0/8 | 0/8 |
+| Total passes | 9/32 | 6/32 | 10/32 | 6/32 |
+| Credited delivery | 26.61% | 17.76% | 30.09% | 18.08% |
+
+The control again exceeded the support limit on all 32 trials at 1.25 fs. The selected layout's mean gain at this step was 30.09 percentage points, with a paired 5th–95th percentile interval from +21.05 to +39.11. The original 5 fs comparison remains primary. These repeated measurements quantify numerical sensitivity within the original sample.
+
+**Resolution.** Cases 6, 16 and 19 passed at all three time steps. Thirteen others passed at some resolutions and sixteen failed at all three. Halving the step from 2.5 to 1.25 fs changed eight verdicts, five at the support limit and three at the late speed check. The mean absolute change in peak reaction was 1.14 nN. On the four common successes, mean work fraction changed by just −0.05 percentage point. The work fraction on successful starts was more stable than the identity of those starts.
+
+**Duration.** All 32 long runs reproduced the original first-turn statistics. Both durations gave six passes at 2.5 fs. Five gains and five losses left just one common success. Changes involved late speed in seven cases and support in three. The longer speed window can favor an initially slow drive. The peak force criterion includes the entire trajectory.
+
+Case 19 was an ordinary forward launch at 1,620 pN nm, 150 ps per pitch and starting tooth 7. It made 2.794 of three requested output turns with a 7.12 nN peak support reaction. This pass is within the declared travel tolerance. It provides little evidence for reliability on new installations.
