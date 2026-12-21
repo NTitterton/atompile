@@ -66,3 +66,22 @@ def design(text, name, limit=3):
         sha256=POLICIES[name],
         ranked=[chosen(i) for i in indices],
     )
+
+
+TESTERS = {
+    "short-spatial-global": "bc1e41a0b944aa1a4883dc1a27f9443aafc31c1537721454da4e5e8519426a60",
+    "short-spatial-conditional": "276a50f70ce2621380a029e632c9d4688b6c9b56334d00fe80af378b7f55fb6d",
+    "short-geometry-global": "ac3ab2e7863e6548405f8ebbe2d2abec0e2975d6655e999b773276f43dc3439d",
+    "short-geometry-conditional": "efdeb5bed693cbf63acc536209859b58a27b06e4db978fedc8c90b80f56004b4",
+}
+
+
+def tester(name):
+    """Choose an opponent by horizon, the designer it trained against, and its own inputs."""
+    from .stress_policy import SIZES, StressPolicy
+
+    if name not in TESTERS:
+        raise ValueError("Choose a learned tester")
+    stage, _, arm = name.split("-")
+    path = resources.GEAR_LOOKUP.with_name(f"tester-{name}.safetensors")
+    return StressPolicy.open(path, arm=arm, n=SIZES[stage], sha256=TESTERS[name])

@@ -1,0 +1,61 @@
+{
+  "stage": "short",
+  "protocol": "24e307696fb434edd09dafb3b1c72be9536a16642c109a89cef7d0a1b1136527",
+  "training": "7869d015ac0d4c1ae7708a2ab156a079255a344f3c98b41e7ef76111829f87d3",
+  "script": "a1bd8f3819c0651f32b89f05f7c42e79a4099cb99c16076019b4be15e5b3bab0",
+  "reader": "7306c3641dac0b9ab02aa41e634fe3d016cd8fb12e47425d6d57a27335a3cce2",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "tolerance": 2e-05,
+  "conditions": 36,
+  "placements": {
+    "validation": 28800,
+    "test": 72000
+  },
+  "probabilities": 14515200,
+  "policies": {
+    "spatial.global": {
+      "file": "tester-short-spatial-global.safetensors",
+      "sha256": "bc1e41a0b944aa1a4883dc1a27f9443aafc31c1537721454da4e5e8519426a60",
+      "bytes": 592,
+      "sources": [
+        "8838bd636bc4bc863243b92d7130509c573502db68415719bcfe930d9ad639ee",
+        "fe5787304053a9b61a46b383ad7b9dac1883421da4ff52ba2b0a031798cae31a",
+        "be475033845c90e874deec9e1c1f4935400ea8f15031f28341d07b9aa09b15bb"
+      ]
+    },
+    "spatial.conditional": {
+      "file": "tester-short-spatial-conditional.safetensors",
+      "sha256": "276a50f70ce2621380a029e632c9d4688b6c9b56334d00fe80af378b7f55fb6d",
+      "bytes": 72040,
+      "sources": [
+        "b031d00b1d5ff26f47cd95c5c4369ad1c42dcb2dc5dfb8ac6253c99cd4d59882",
+        "75e9f1aff76d93b5f282a1186956e3dbf6e4dd0c8d2d3410ea28c64987899f3f",
+        "18c6c1b819c6460eda7deb315af4125c248ef61f6ab2be4c2b85a7608802ea59"
+      ]
+    },
+    "geometry.global": {
+      "file": "tester-short-geometry-global.safetensors",
+      "sha256": "ac3ab2e7863e6548405f8ebbe2d2abec0e2975d6655e999b773276f43dc3439d",
+      "bytes": 592,
+      "sources": [
+        "e2a962b9f2d07115a603a9495c755f41efff5cd0287b9eb9bdc09925e61166d0",
+        "d3ca0ca755afcbcf949bbe6907593957c5bbf81c70dfd7f2653030ea2d491761",
+        "897ac8649fc20edea7cef94001ccd41ed11c157f640bb5611fffcfab0d6e5904"
+      ]
+    },
+    "geometry.conditional": {
+      "file": "tester-short-geometry-conditional.safetensors",
+      "sha256": "efdeb5bed693cbf63acc536209859b58a27b06e4db978fedc8c90b80f56004b4",
+      "bytes": 72040,
+      "sources": [
+        "ccb7a01163b236e5ce49d6c8f9eff61295339a2cf1755af39e79e64daabe04f9",
+        "35a72c787cf80553b0372013b8c24dcef3c95c89bd64ec131c532aa9b0f94f8c",
+        "6aa556b024a04b5e599cfcfb1fed61ba700fc3c051860414678b7bb53bb312da"
+      ]
+    }
+  }
+}

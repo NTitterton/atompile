@@ -18,7 +18,7 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 | --- | --- | --- |
 | **AtomPile** | Explore 36 million structures, train on worked designs or learn from duels | [Interactive breakdown](examples/data/breakdown.html) · [Reader and training guide](docs/data.md) · [After v1](docs/data.md#what-came-after-v1) |
 | **Designer** | Run GPT-OSS-120B with a trained adapter, or replay its saved predictions on a CPU | [Model comparison](docs/comparison.md) · [Training pipeline](docs/training.md#how-the-seven-adapters-fit-together) · [Run sizes](docs/training.md#how-much-training-ran-on-the-spark) · [Use the Spark](docs/training.md#run-one-design-on-the-spark) |
-| **Environment** | Play against frozen policies, revise a mounting after a failed test or design both rotors | [Live assembly game](examples/drive/README.md#simulate-your-own-assemblies-during-play) · [Gymnasium and PettingZoo](examples/drive/README.md#gymnasium-and-pettingzoo) · [Geometry programs](docs/synthesis.md) · [Motion tests](docs/motion.md) |
+| **Environment** | Play against frozen policies, revise a mounting after a failed test or design both rotors | [Live assembly game](examples/drive/README.md#simulate-your-own-assemblies-during-play) · [Gymnasium and PettingZoo](examples/drive/README.md#gymnasium-and-pettingzoo) · [Designer vs tester](docs/stress-play.md#play-the-training-game-from-machines-v1) · [Geometry programs](docs/synthesis.md) · [Motion tests](docs/motion.md) |
 
 ## What worked
 

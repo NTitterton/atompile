@@ -1596,3 +1596,13 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 
 - The [new WIP branches](../RELEASE.md#download-the-follow-up-experiments) contain six datasets and two experimental GPT-OSS output adapters. Checked source notices, ownership and the local tables before publication. Kept v1 and its checksums intact.
 - With authentication disabled, restored all 96 files (349,304,314 bytes) from their immutable archive revisions. Verified the card changes, license files, names and stored object digests on the public branches. PEFT opened both rank-64 configurations. Their weights matched. Streamed three rows on each dataset branch and matched the local rows field by field.
+
+## 2026-12-21 · Restore the design and disturbance game from public inputs
+
+- Added the [sequential stress game](stress-play.md#play-the-training-game-from-machines-v1) with separate observations, two Gymnasium roles and the PettingZoo AEC interface. The simultaneous design duel can use the same data.
+- From the verified Machines archive recovered 25,920,000 short grades across the two fitting partitions without a native build, Torch or a CAD cache. Matched the original pass flags and delivery arrays by digest. Refit the geometry league on the Mac with this reader. All 48 training records, weights and 1,344 choices were unchanged.
+
+## 2026-12-21 · Read the opponent and reproduce its training
+
+- Exported all [four learned challenge policies](stress-play.md#play-against-the-trained-opponent) for CPU readers. Tested all 100,800 combinations of validation or test question and mount, each with 36 test probabilities, on both computers. Used no held-out outcomes.
+- Repeated 1,843,200 proposals from the public Machines archive and the released supervised geometry weights. Matched both learned players, their training histories and every frozen choice. A fresh supervised fit on the Mac gave 69 different choices out of 1,344.

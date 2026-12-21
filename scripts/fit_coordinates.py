@@ -6,7 +6,6 @@ import argparse
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 
 import coordinate_export as export
 import fit_turns
@@ -19,11 +18,12 @@ from atompile.fetch import atomic_json, digest
 from atompile.snapshot import Snapshot
 from nanollm.gears import coordinate_inputs as features
 from nanollm.gears import coordinate_picker as pick
+from nanollm.gears import machine_turns
 from nanollm.gears import turn_arrays as ta
 from nanollm.gears.tournament import fingerprint
 from nanollm.posttrain import coordinate_policy as model
 
-MACHINES = "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737"
+MACHINES = machine_turns.MACHINES
 CONFIG = "042684cabe170489fd41d07abe2471dcd7f039519aa5db9d3e6c119ed73b23c1"
 V1 = Path("artifacts/snapshots/v1/machines")
 
@@ -51,23 +51,8 @@ def read_prompts(archive, role):
 
 
 def machines_feedback(archive, role, rows):
-    """Regenerate just the training delivery tensors from the short v1 motion tables."""
-    import portfolio
-
-    from nanollm.gears.kinetic import assess
-    from nanollm.posttrain.moving_arena import MovingBrief
-
-    if archive.sha256 != MACHINES or role not in ("train", "play"):
-        raise ValueError("Select a Machines fitting partition")
-    briefs = [MovingBrief(**json.loads(r["details"])) for r in rows]
-    meshes = sorted({b.mesh for b in briefs})
-    obs = portfolio.observations(SimpleNamespace(machines=archive.root), meshes)
-    deliveries = np.empty((len(rows), ta.N, 36), dtype=np.float64)
-    for i, b in enumerate(briefs):
-        v = b.outcomes(obs[b.mesh])
-        _, ok, _ = assess(v, b.support, b.goal)
-        deliveries[i] = np.where(ok, v["delivery_fraction"], 0)
-    return deliveries
+    """Recover matching short trials with the same public reader as the RL environments."""
+    return machine_turns.feedback(archive, role, rows)[0]
 
 
 def inputs(archive, role, mode, seen):
@@ -193,6 +178,7 @@ def fit(archive, out, variant, step, horizon):
                     model.__file__,
                     model.game.__file__,
                     features.__file__,
+                    machine_turns.__file__,
                     ta.__file__,
                     pick.__file__,
                     export.__file__,

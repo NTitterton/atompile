@@ -19,6 +19,18 @@ def real(shape):
     return spaces.Box(-limit, limit, shape, dtype=np.float32)
 
 
+def training_data(folder, sha256, horizon, role, states):
+    if role not in ("train", "play"):
+        raise ValueError("Use a fitting role for learning")
+    source = Snapshot(folder, sha256=sha256)
+    game = ta.Game.open(source, role, horizon=horizon)
+    hidden = None
+    if states:
+        table = ta.read(source, role, "states")
+        hidden = ta.unpack("states", table, [r["id"] for r in game.questions])["hidden"]
+    return game, hidden
+
+
 class TurnDuel(ParallelEnv):
     """Both agents choose from all 75 placements. A complete match takes one step."""
 
@@ -27,15 +39,15 @@ class TurnDuel(ParallelEnv):
     @classmethod
     def open(cls, folder, *, sha256, horizon="cycles", role="play", states=False):
         """Read prompts and rewards for a fitting role. No validation or test data is needed."""
-        if role not in ("train", "play"):
-            raise ValueError("Use a fitting role for learning")
-        source = Snapshot(folder, sha256=sha256)
-        game = ta.Game.open(source, role, horizon=horizon)
-        hidden = None
-        if states:
-            table = ta.read(source, role, "states")
-            hidden = ta.unpack("states", table, [r["id"] for r in game.questions])["hidden"]
+        game, hidden = training_data(folder, sha256, horizon, role, states)
         return cls(game, hidden=hidden)
+
+    @classmethod
+    def from_machines(cls, folder, *, role="play"):
+        """Play all 75 positions under the two-pitch conditions from the original Machines v1."""
+        from .gears.machine_turns import game
+
+        return cls(game(folder, role=role))
 
     def __init__(self, game, *, hidden=None):
         if not isinstance(game, ta.Game):
