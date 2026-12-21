@@ -1802,3 +1802,7 @@ Explored a [bounded motor](bevel-motor.md) on the nominal right-angle installati
 ## 2026-12-21 · Recover a turn with finite torque
 
 Ran all [ten nominal examples](bevel-motor.md#what-happened-at-the-pilot-mounting) on both hosts at 5 fs. On the reference mounting, steady nominal torque moved the output just 3.46% of a turn forward and 0.51% backward. A speed controller capped at three times the load recovered 101.16% and 100.98% of a turn and passed the mechanical checks without extra inertia. The largest cross-host difference in fractional travel was below 6 × 10⁻¹⁵. One fresh CPU wheel also recovered the feedback pair. The [replay](../examples/bevel/motor.html) keeps all changes in applied torque. These are exploratory examples used to select the control settings.
+
+## 2026-12-21 · Fix the bounded-motor comparison before testing
+
+Added an [analysis of matched launches](bevel-motor.md#reproduce-the-measurements) for the five controls, including torque saturation, travel, stored energy and step-size sensitivity. Both machines recovered a known paired change, interval and counts on synthetic results. These checks used only synthetic values and the ten nominal examples.

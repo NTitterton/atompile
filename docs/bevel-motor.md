@@ -89,3 +89,10 @@ python scripts/bounded_bevel.py --measure --workers 2
 python scripts/bounded_bevel.py --verify
 python scripts/bounded_bevel.py --read
 ```
+
+Use the [paired analysis](../scripts/bounded_results.py) after verification. Every controller receives both signs of each installation. The gain and loss counts refer to installations passing both directions under just one controller. Mean travel on the full panel includes the distance reached before any early stop, while late speeds are available only when the run reaches its endpoint.
+
+```sh
+python scripts/bounded_results.py
+python scripts/bounded_results.py --verify
+```
