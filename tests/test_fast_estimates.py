@@ -87,7 +87,7 @@ def test_does_not_hide_approximation_errors(monkeypatch):
     assert ae.errors(~p, 0 * x, p, x)["on_common_passes"]["mae"] is None
 
 
-def test_command_separates_ranking_and_a_direct_pass(grid, monkeypatch, capsys):
+def test_command_separates_ranking_and_a_direct_pass(grid, monkeypatch, capsys, mount_cad):
     import argparse
 
     from nanollm.gears import fast_command as command
@@ -106,6 +106,7 @@ def test_command_separates_ranking_and_a_direct_pass(grid, monkeypatch, capsys):
     assert out["ranked"][0]["estimated_passes"] == 1
     assert {r["code"] for r in out["ranked"]} == set(fe.ta.CODES)
     b = turn_live.request(brief.read_bytes())
+    mount_cad(b)
     for row in out["ranked"]:
         trial = row["trials"]
         assert list(trial) == list(fe.ta.CASES)
@@ -116,7 +117,9 @@ def test_command_separates_ranking_and_a_direct_pass(grid, monkeypatch, capsys):
         if row["code"] == "212":
             assert trial["nominal"]["failed"] == ["collision"]
             assert trial["near"]["failed"] == ["support"]
-        assert all(row[k] == v for k, v in b.physical(row["code"]).items() if k in row)
+        pose = b.physical(row["code"])
+        for key in ("span_angstrom", "axial_angstrom", "clock"):
+            assert row[key] == pose[key]
     committed = turn_live.commit(b, None, "interpolated", None)
     assert committed["code"] == "212" and committed["estimates"] == KEY
     exam.run(p.parse_args(["estimate", "--index", "247", "--top", "1"]))

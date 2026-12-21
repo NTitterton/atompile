@@ -1806,3 +1806,7 @@ Ran all [ten nominal examples](bevel-motor.md#what-happened-at-the-pilot-mountin
 ## 2026-12-21 · Fix the bounded-motor comparison before testing
 
 Added an [analysis of matched launches](bevel-motor.md#reproduce-the-measurements) for the five controls, including torque saturation, travel, stored energy and step-size sensitivity. Both machines recovered a known paired change, interval and counts on synthetic results. These checks used only synthetic values and the ten nominal examples.
+
+## 2026-12-21 · Test a fresh checkout
+
+An export of the public Git tree found two tests reading the research copy of `reference.parquet`. Both now build a private reference from the same bundled S8 rotor as the live command. Repeated the twelve affected checks on each computer and verified all 75 predicted positions against CAD. The fresh environment passed 1,303 checks and skipped 89 with additional requirements. Running [the two interpolation rules](fast-turns.md#inspect-a-case-where-the-support-load-matters) from an empty directory reproduced 0 and 3 passes out of 4.

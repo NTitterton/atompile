@@ -109,7 +109,7 @@ def test_reproducible_elementary_functions(api):
     np.testing.assert_allclose(decoded, values, rtol=6e-15, atol=0.0)
 
 
-def test_logged_arms_and_all_analytical_choices(api):
+def test_logged_arms_and_all_analytical_choices(api, mount_cad):
     import csv
     import gzip
     import json
@@ -139,6 +139,7 @@ def test_logged_arms_and_all_analytical_choices(api):
         answers = command.decisions(questions.questions(), name)
         assert answers == {r["id"]: r[role + ".search"] for r in rows if r["role"] == "test"}
     brief = turn_live.request(Path("examples/briefs/cycle-placement.json").read_bytes())
+    mount_cad(brief)
     v = turn_live.commit(brief, None, "log-energy", None)
     assert v["estimated_passes"] == 4 and v["code"] == "131"
     with pytest.raises(ValueError):
