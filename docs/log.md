@@ -1550,3 +1550,7 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 
 - Checked the [PettingZoo game and Gymnasium wrapper](full-turns.md#play-all-75-moves) on both machines. The game reveals a placement's measured outcomes only after both agents act. Checked all 4,800 short self-play requests with two fixed moves against the independent array calculation.
 - Tested [the 75-row PEFT export](full-turns.md#export-one-model-for-inference) on short league seed 617. No change of choice on any of the 10,944 prompts. The loader tests on both machines rejected a weight deliberately added outside the allowed vocabulary.
+## 2026-12-21 · Publish the v1 research checkpoint
+
+- Published the code in [a clean repository](https://github.com/NTitterton/atompile). Preserved the older work in separate private history. Applied MIT to original code, CC BY 4.0 to new AtomPile contributions and Apache 2.0 to new adapters. Checked upstream license records at 55 Hub revisions, three DOI records including the force alignment source, OC20 and the CAD archive. See [credits](../RELEASE.md#licensing-and-attribution).
+- Marked the public [models](https://huggingface.co/nicktitterton/nanollm) and [datasets](https://huggingface.co/datasets/nicktitterton/atompile) as work in progress. Opened all 12 cards anonymously, verified the seven models and four smaller datasets on the server, and started the full parent transfer. Downloaded Preferences and the placement adapter into an empty folder without credentials and compared all 57 files to the original records.

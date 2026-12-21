@@ -21,6 +21,23 @@ The release contains five dataset editions and seven trained adapters. Choose a 
 
 Use a single adapter at a time with [openai/gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a). The weights are LoRA updates. You need the original base to generate predictions on new prompts. The offline demos and recorded games work on CPU without those base weights. Results are from simulations. The [main evaluation](docs/training.md#held-out-placement-results) measures restricted choices on the specified tasks.
 
+## Recover the exact v1 files
+
+**Work in progress.** All seven adapters and four smaller editions are available. The full parent is uploading. Run the first command below to see the available archive revisions. The [Hub record](reports/hub-v1.json) pins an archive commit and a public card revision for each completed branch.
+
+```sh
+uv sync --frozen --extra hub
+. .venv/bin/activate
+python scripts/download_v1.py
+python scripts/download_v1.py preferences nanollm
+atompile verify artifacts/snapshots/v1/preferences --v1
+atompile verify artifacts/snapshots/v1/nanollm --v1
+```
+
+The two example downloads total about 76 MB. Choose any names printed by the first command, including `machines`, `sft`, `carbon` and `nanollm-motor`. Use `--out` for a different destination. The [downloader](scripts/download_v1.py) needs no credentials. It checks existing snapshots in place and downloads missing ones to a temporary location. Rerun the same command after an interruption. Each directory appears at its final path only after successful verification.
+
+The archived cards originally described a private candidate. Publication added the [licenses](#licensing-and-attribution), navigation and new card checksums without changing weights or data tables. The published terms apply to the original v1 contributions as well. For the byte-exact original files needed by a reproduction script, use the downloader above.
+
 ## Licensing and attribution
 
 - **Code** is released under the [MIT license](LICENSE), copyright 2026 Nick Titterton.

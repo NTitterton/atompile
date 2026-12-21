@@ -1,0 +1,115 @@
+{
+  "index": "2ca69b180210f846d83e59d0bd42fb960eabd5e724df458ffae33584a179f7a2",
+  "snapshots": {
+    "carbon": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "carbon",
+      "archive": "4a94d8dd128650e74bf8936c197cd2c5e3aa0087",
+      "revision": "a66afb251591d9b3e3e08eaf37b20717bfe045bd",
+      "manifest": "23df1c1a1f96b0a483b5202a9103b4e850f0f204ab40b7bfb6d54e6d13bb076e",
+      "files": 48,
+      "bytes": 3102159829
+    },
+    "machines": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "machines",
+      "archive": "7c26d9bc407961dafdae159d140a7b887925797e",
+      "revision": "92445b9e5dc3dc6a9abb6abaa137a5ee59b48db2",
+      "manifest": "fdc49fdd80283fed2f694d395c781f992c1c892fc70d6ca931df2c3bf9904f90",
+      "files": 130,
+      "bytes": 757921917
+    },
+    "nanollm-assembly": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "assembly",
+      "archive": "a644807565cd770612716beddb30eb1bc9fde073",
+      "revision": "d5efaddb3a6350c13d9b4c0e59ad4372a162a3d2",
+      "manifest": "95894103b83ac095acb0329ca1b6d1504ded6822f3786e6b1d373b5f8ed0f6db",
+      "files": 20,
+      "bytes": 63071758
+    },
+    "nanollm-commission": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "commission",
+      "archive": "7a2db98cb673839e2cbe4d0df8f274fe069e65f2",
+      "revision": "66e2bdfd44185edf621815ac71119bdea5708c69",
+      "manifest": "4f43bfd4a1ce6bf524bf1c79303f87102e4f9dff45f91178196b5562bcff19fa",
+      "files": 20,
+      "bytes": 74584289
+    },
+    "nanollm-force": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "force",
+      "archive": "56432d5d33e2c52a15f33f2fded8c6a8f9c92e3b",
+      "revision": "451fdb386b3f3b4d9d659bc96ce747de6c5b6520",
+      "manifest": "29ef9dab4b4a979bb657f9c415b5d312828f5f32b7d0482a25d11af2d3ae0da6",
+      "files": 20,
+      "bytes": 62939048
+    },
+    "nanollm-library": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "library",
+      "archive": "98efa04420a2bd9aac7247436a79693a841da482",
+      "revision": "c56822459c13dfd359ac0613ff27eeb4acc280da",
+      "manifest": "fea2700d217de694bd601b06330974e2d9e9be60c40967bf34dd52dd2e9605cc",
+      "files": 22,
+      "bytes": 63045469
+    },
+    "nanollm-motor": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "motor",
+      "archive": "f3487791d57ca0c7eabc72eb9219c90178b477c6",
+      "revision": "862f8416635f0067931ca60427037bd32481745a",
+      "manifest": "3e78e7a23b5bc898300fc40aac616a09af3010e870af8d46ab46446d769cc64d",
+      "files": 22,
+      "bytes": 63070073
+    },
+    "nanollm": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "main",
+      "archive": "cc1b98c7550bf9de18637674dba6aca5d0487288",
+      "revision": "4eb0e5817bf7f08c5203011922597c8f08ceb811",
+      "manifest": "f7b4a99202caa9cd56c481f8f99108634aeb2a4ee38a7764bf8098ddb1815f51",
+      "files": 24,
+      "bytes": 63397206
+    },
+    "nanollm-revision": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "revision",
+      "archive": "f937bb0ba6a94d736682ae0378a30323b9c16ac0",
+      "revision": "99682e969b815b9216a790ee10e2ebdfcd5bb0da",
+      "manifest": "0aca2c66f20dc5e30a8bb47a4d9d964e057f79f7c323bee13ce6f12be59c2ef2",
+      "files": 20,
+      "bytes": 62973649
+    },
+    "preferences": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "preferences",
+      "archive": "fb4d540e455d970a642be1a8ef8d7a37473bad28",
+      "revision": "c9a68ef84c19aff6a6074dbb236b8db995b75bf1",
+      "manifest": "f8a67e065e5fed6a106e16abbb4437d248db4ad021554a5e0d54b69457163fd0",
+      "files": 35,
+      "bytes": 12917310
+    },
+    "sft": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "sft",
+      "archive": "4c9369ccd5a77ed429d5e27b6f45b04dd1b60629",
+      "revision": "0ee60394ecc336ed75786c5aebeccee028762c9d",
+      "manifest": "b4c57f590a799a8376f7fdb4918225941470bb54329219d99fe59e7335b7a419",
+      "files": 113,
+      "bytes": 280481062
+    }
+  }
+}
