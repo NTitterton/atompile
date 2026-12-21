@@ -156,3 +156,98 @@ def test_policy_in_private_game():
             obs, r, done, _, _ = e.step(picks)
             assert all(v == 0 for v in r.values())
         assert all(done.values())
+
+
+def test_train_save_recover_and_freeze(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    import csv
+    import gzip
+    from types import SimpleNamespace
+
+    import fit_probes as fitter
+    import probe_choices as audit
+    import probe_inputs as work
+    import probe_results as evaluator
+
+    cfg = config()
+    data = {role: sample(role) for role in ("train", "play")}
+    fit = fitter.run(tmp_path, cfg, data)
+    assert len(fit["weights"]) == 6 and len(fit["fits"]) == 18
+    assert fit["total"]["duels"] == 6 * 12 * 4 * 2
+    assert fit["total"]["updates"] == 4 * 18
+    for i in range(0, 18, 3):
+        sft, direct, duel = fit["fits"][i : i + 3]
+        assert sft["parent"] is None
+        assert direct["parent"] == duel["parent"] == sft["sha256"]
+        assert len({r["sha256"] for r in (sft, direct, duel)}) == 3
+    assert fitter.run(tmp_path, cfg, data, verify=True) == fit
+    bank = {role: sample(role) for role in audit.ROLES}
+    source = SimpleNamespace(inputs=lambda role: bank[role][0])
+    out = tmp_path / "reports"
+    record = audit.record(tmp_path, out, source)
+    assert audit.record(tmp_path, out, source) == record
+    assert record["decisions"] == 24 * 6 * 4
+    monkeypatch.setitem(ta.SIZES, "validation", 12)
+    monkeypatch.setitem(ta.SIZES, "test", 12)
+    questions, histories = evaluator.load(out, source)
+    _, match = bank["test"]
+    assert questions == match.questions
+    assert set(histories) == set(evaluator.PLAYERS)
+    comparison = copy.deepcopy(cfg["compare"])
+    comparison["bootstrap"]["draws"] = 48
+    stats = evaluator.measure(match, histories, comparison)
+    row = stats["players"]["joint.league"]
+    assert row["shared_prefix"][0] == 12
+    assert sum(row["overlap_histogram"]) == 12
+    assert sum(row["adaptive"]["accepted_by_attempt"]) == 12
+    assert np.all(np.diff(row["adaptive"]["best_curve"]) >= 0)
+    assert stats["joint_league_minus"]["joint.league.best"]["delivery"]["requests"] <= 0
+    ours = stats["summaries"]["joint.league"]["delivery"]["requests"]
+    theirs = stats["summaries"]["joint.league.fixed"]["delivery"]["requests"]
+    assert row["adaptive_minus_fixed"]["delivery"]["requests"] == pytest.approx(ours - theirs)
+    a, b = histories["geometry.league"]
+    bad = b.copy()
+    bad[0, 5] = next(j for j in range(75) if j not in bad[0, :5])
+    with pytest.raises(ValueError, match="illegal"):
+        evaluator.validate(source.inputs("test"), a, bad)
+    with pytest.raises(ValueError, match="opener"):
+        evaluator.validate(source.inputs("test"), a, b[:, ::-1] * 0 + 76)
+    with gzip.open(out / "probe-choices.csv.gz", "rt") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == record["decisions"]
+    for row in rows:
+        assert row["adaptive_1"] == row["fixed_1"]
+        for style in audit.STYLES:
+            attempts = {row[f"{style}_{k}"] for k in range(1, 6)}
+            assert len(attempts) == 5
+            for name in ("selected", "short", "league_score"):
+                assert row[f"{style}_{name}"] in attempts
+    bad = tmp_path / "weights" / work.weight("joint", "league")
+    bad.write_bytes(b"bad")
+    with pytest.raises(ValueError, match="Unexpected designer"):
+        audit.agents(tmp_path)
+    with pytest.raises(ValueError, match="Different bytes"):
+        fitter.run(tmp_path, cfg, data, verify=True)
+
+
+def test_probes_limit_information_and_short_ties(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    import probe_choices as audit
+    import probe_inputs as work
+
+    source = work.Source(cache=Path("unused"))
+    for role in ("validation", "test"):
+        with pytest.raises(ValueError, match="No validation"):
+            source._table(role, "cycles")
+        with pytest.raises(ValueError, match="Use train"):
+            source.fitting(role)
+    x = sample("test")[0]
+    assert [len(b) for b in audit.batches(x, 5)] == [5, 5, 2]
+    x.signals[:] = 0
+    attempts = np.tile(np.array([10, 3, 2, 5, 6]), (len(x), 1))
+    result = cpu.Search(attempts, np.ones(len(x), int), ())
+    summary = audit.summarize(x, result)
+    assert (summary[:, -3:] == [3, 10, 10]).all()
+    attempts[:, -1] = 2
+    with pytest.raises(ValueError, match="Duplicate"):
+        audit.summarize(x, result)

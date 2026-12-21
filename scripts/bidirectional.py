@@ -8,10 +8,12 @@ import math
 import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, replace
+from fractions import Fraction
 from itertools import product
 from pathlib import Path
 from types import SimpleNamespace
 
+import numpy as np
 import parked_drive as park
 import stack_screen as screen
 import starting_speed as launch
@@ -157,6 +159,37 @@ def machine(bench, job):
     return screen.build(bench, t, tracks)
 
 
+def seated_angles(clock, phase):
+    """Valid binary64 results of b0 + period * phase in the C integrator."""
+    period = math.tau / 32
+    b0 = math.pi + period * (clock + 0.5)
+    separate = b0 + period * phase
+    fused = float(Fraction(b0) + Fraction(period) * Fraction(phase))
+    return separate, fused
+
+
+def initial(whole, m, trace):
+    if trace is None:
+        return {}
+    start = trace[0]
+    if (
+        whole.follower.teeth != 32
+        or any(start[k] != 0 for k in (0, 1, 3, 4, 14, 15))
+        or start[2] not in seated_angles(m["clock"], m["initial_phase_teeth"])
+    ):
+        raise ValueError("Wrong initial angle, translation or velocity")
+    full = whole.contacts(
+        [start[1], start[2], m["span_angstrom"], m["axial_angstrom"]], scale=m["request"]["scale"]
+    )
+    return dict(
+        initial_angle_rad=float(start[2]),
+        contact_error=float(np.max(np.abs(full[[0, 1, 2, 3, 4, 5, 7]] - start[6:13]))),
+        initial_contact_ev=float(start[6]),
+        initial_torque_ev=float(start[11]),
+        initial_motor_gain=float(start[-1]),
+    )
+
+
 def measure(bench, job, control):
     (k, z, g), _, t = job.task
     a, whole, gap, mount, q = machine(bench, job)
@@ -180,7 +213,7 @@ def measure(bench, job, control):
         wheel_gap=gap,
         track_gap=tracks.gap(base_pair),
         run=m,
-        **launch.initial(whole, m, tr),
+        **initial(whole, m, tr),
     )
     if tr is not None:
         row["isolation_error"] = screen.check(tracks, base_pair, whole, q, t, m, tr)
@@ -225,6 +258,7 @@ def check(job, row, control):
         if any(
             k in row
             for k in (
+                "initial_angle_rad",
                 "initial_contact_ev",
                 "initial_torque_ev",
                 "contact_error",
@@ -235,7 +269,8 @@ def check(job, row, control):
             raise ValueError("Unseated contact")
         return
     if (
-        not 0 <= row["contact_error"] < 1e-5
+        row["initial_angle_rad"] not in seated_angles(m["clock"], m["initial_phase_teeth"])
+        or not 0 <= row["contact_error"] < 1e-5
         or not 0 <= row["isolation_error"] < 1e-5
         or not abs(row["initial_torque_ev"]) < 1e-3
         or not math.isfinite(row["initial_contact_ev"])
@@ -258,6 +293,7 @@ def paired(rows):
                 for k in (
                     "policy",
                     "index",
+                    "initial_angle_rad",
                     "initial_contact_ev",
                     "initial_torque_ev",
                     "track_gap",

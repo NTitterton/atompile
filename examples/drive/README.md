@@ -235,6 +235,57 @@ All 96 requests belong to the [same comparison](../../docs/robust.md#prospective
 
 To reproduce the questions from the two frozen inputs in the checkout, run `python scripts/cycle_questions.py --verify`. The decompressed SHA-256 is `eeb2b2c406566522c964044768b7ef806d04990024152a1f5226a597d65cd5ab`.
 
+## Test a new mounting under load
+
+Run a fresh match with unedited gears. The only files supplied are the six original [CAD parts](../../third_party/Diamond_Machine_Parts.LICENSE), the operating conditions and small trained geometry policies. A C11 compiler builds the simulator in a temporary directory. No GPU, model server, data download or existing native build is needed. With the core package installed, use new output directories.
+
+```sh
+nanollm turns simulate runs/cold-start --request examples/briefs/cycle-placement.json \
+  --left short-league --right 121 --refine
+python scripts/check_live_turns.py runs/cold-start
+nanollm turns simulate runs/five --request examples/briefs/cycle-placement.json \
+  --left short-league+mean --right short-league+league
+nanollm turns simulate runs/hard --refine
+```
+
+Both players see the same real two-pitch simulation of the center position, `220`. Supply any legal three-character code or [trained placement policy](../../docs/full-turns.md#ask-a-trained-policy-for-a-physical-placement) for either side. By default each commits immediately. Add `+mean` or `+league` to a policy name to test its first five proposals in 36 short conditions each. The former chooses the highest mean credited delivery. The latter weighs the nominal score by 25%, the mean by 25% and the minimum by 50%. Both break ties in proposal order. The two players can independently ask for the same test and the physical result is reused. For an unavailable center reading the geometry policies use the same zero-valued features as a collision. The report retains the actual status and marks this fallback.
+
+After both commitments the solver runs [four complete cycles](../../docs/full-turns.md#what-is-fixed) per distinct choice. In each one the input speed is prescribed and the output responds to the contact forces and viscous load. A reverse launch starts from rest. Add `--refine` to repeat the suite at half the time step. The reward is zero sum. Its continuous half compares 75% mean and 25% worst delivery, including zeros for failed cases. Its other half uses the same weights to count which player led by more than one percentage point.
+
+### Read the result
+
+Open `result.json` for both players’ moves, the optional probes, each complete motion’s measurements, failures and the reward. The `short_trials` total counts the center once plus 36 per distinct probe. Each seated nominal installation also produces a directory named for its code. `pose.xyz` contains its initial coordinates in Å. `pose.npz` includes atomic numbers, coordinates, a driver atom count, zero-based intrarotor bonds and the two starting angles in radians followed by spacing and axial offset in Å. Retain the supplied notice if you share a design. Loaded coordinates can be available even for a failed run.
+
+```python
+import numpy as np
+
+with np.load("runs/cold-start/121/pose.npz", allow_pickle=False) as graph:
+    n = int(graph["driver_count"])
+    driver = graph["positions_angstrom"][:n]
+    follower = graph["positions_angstrom"][n:]
+    print(len(driver), len(follower), graph["bonds"].shape)
+```
+
+On the [9,036-atom training example](../briefs/cycle-placement.json), the recorded GPT-OSS first choice `121` passed three of four. It delivered 67.21% on average. The geometry policy proposed `101` and passed three at 66.54%. Both exceeded the support limit on the closer installation. Both counts survived the finer step. The first check above independently rebuilds the atom graph and compares all four cases of `121` with the [bundled training measurements](cycle-play.json).
+
+When the geometry policy tested five proposals, both short selectors chose `111`. That choice passed **28 of 36** short tests compared with **26** for `101`. But it overloaded the support in reverse as well as at closer spacing. Delivered work over the four longer runs fell to **45.40%**. With the Full Turns cache, `python scripts/check_live_turns.py runs/five --short runs/full-inputs` checks the 180 short trials and five scores against the original play table. The [default 15,824-atom example](../briefs/placement.json) is harder. Its center passed the nominal two-pitch test. Both the center and policy move `242` scored zero on all four long tests at both time steps. These [examples](../../reports/turn-lab.json) illustrate the mechanics. Use an independent test panel to compare policies.
+
+### Write another brief
+
+Change one of the example JSON files and pass the copy with `--request`. Use integers for physical quantities and grid indices. Set `--workers` from 1 to 4 to limit simultaneous integrations. A simulation can take several minutes.
+
+| Field | Values |
+| --- | --- |
+| `mesh` | P6-P6, B8-B8, S8-S8, S8-S16, S16-S16, B8-S16, B8-S8, S8-H16, H16-S16 or S16-S32 |
+| `load` | ±360 or ±810 pN nm |
+| `pitch` | 18 or 54 ps per tooth pitch |
+| `support` | Upper limit in nN, 1 to 499. Training used 4, 6, 8, 10, 12, 16, 20 and 24 |
+| `goal` | delivery, tracking or reaction |
+| `start` and `stride` | First spacing index and spacing step in the [mesh grid](../../src/nanollm/gears/surface.py). Choose a stride of 2, 3 or 4. Keep `start` at least 1 and `start + 4 × stride` at most 23 |
+| `axial_start` and `axial_stride` | Start index and step in the −6 through +6 Å grid. Use step 1 or 2, first index at least 1 and last index at most 11 |
+
+The printed brief gives the resulting physical conversion for that request. The controller can choose only among those 75 positions. It assumes ideal parallel shafts and rigid molecules. A simulated pass does not establish chemical stability or tell us how to fabricate the machine.
+
 ## Simulate your own assemblies during play
 
 Use [LiveDuel](../../src/nanollm/live.py) when a controller should invent a new combination of cuts and mounting settings. The [measured games](#gymnasium-and-pettingzoo) above are much faster for replay. Here each proposal builds two atomic surfaces, caps affected bonds with hydrogen and runs both rotors. Each player makes five discrete choices. With a 16-tooth follower the legal menus give 44 × 44 × 9 × 7 × 16 = **1,951,488** programs.

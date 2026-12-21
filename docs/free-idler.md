@@ -150,3 +150,14 @@ The [next protocol](../configs/idler-refinement.json) responds to the seven clas
 - At **1.25 fs** repeat all 64 one-turn measurements. Recompute the controlled difference and its paired interval. Identify changes across each neighboring pair of resolutions, counts of passes at all three resolutions, and sensitivity of peak support, speed and work. Keep the original 5 fs result as the primary comparison.
 - At **2.5 fs**, continue the selected design to 96 pitches on each of the 32 starts. Check the saved one-turn statistics against the first third of each new trajectory. Compute total energy and angular travel from the original launch and assess speed during the last half of the whole window. A speed failure can disappear over a longer observation window. Excess force in the first third rules out the whole run. The intact control already exceeded the support limit at every installation, so extend only the selected layout.
 - These are follow-up measurements on the same sample. No new fitting, changes to the limits or pooling of repeated measurements as independent evidence.
+
+The [continuation script](../scripts/idler_refine.py) requires the original numerical build to claim a continuation of these trajectories. It recomputes the first 32 pitches and compares the full measurement record with the previous one, including every peak and the endpoint. Rechecking the archive and individual contacts works across machines. Use the partial download for these checks or omit `--snapshot` to use the full copy.
+
+```sh
+python scripts/idler_refine.py fine --workers 2 --snapshot artifacts/tables/atompile
+python scripts/idler_refine.py duration --workers 2 --snapshot artifacts/tables/atompile
+python scripts/idler_refine.py fine --verify
+python scripts/idler_refine.py duration --verify
+python scripts/idler_stability.py --contacts --snapshot artifacts/tables/atompile
+python scripts/idler_stability.py --verify
+```

@@ -166,6 +166,22 @@ def configure(parser):
     source.add_argument("--prompt", type=Path, help="Plain text of a single placement request")
     single.add_argument("--top", type=int, default=3, help="Suggestions to return, from 1 to 75")
     single.add_argument("--json", action="store_true")
+    simulate = sub.add_parser(
+        "simulate", help="Play a new placement duel with fresh CPU simulations and a C11 compiler"
+    )
+    simulate.add_argument(
+        "out", type=Path, help="New directory for measurements and loaded structures"
+    )
+    simulate.add_argument(
+        "--request", type=Path, help="Placement brief JSON, default S8-S16 example"
+    )
+    simulate.add_argument(
+        "--left", default="short-league", help="A legal XYZ code or trained policy"
+    )
+    simulate.add_argument("--right", default="220", help="A legal XYZ code or trained policy")
+    simulate.add_argument("--workers", type=int, choices=range(1, 5), default=2)
+    simulate.add_argument("--refine", action="store_true", help="Repeat with a 2.5 fs step")
+    simulate.add_argument("--json", action="store_true")
 
 
 def run(a):
@@ -174,6 +190,49 @@ def run(a):
     elif a.operation == "choose":
         rows = questions()
         save(a.out, models.decisions(rows, a.policy) if a.policy else fixed(rows, a.code))
+    elif a.operation == "simulate":
+        from . import turn_live
+
+        result = turn_live.simulate(
+            a.out,
+            path=a.request or turn_live.EXAMPLE,
+            left=a.left,
+            right=a.right,
+            workers=a.workers,
+            refined=a.refine,
+        )
+        if a.json:
+            print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(result["prompt"])
+            print()
+            for side in ("left", "right"):
+                p = result[side]
+                if p.get("center_masked"):
+                    print(
+                        side.capitalize(), "used zero features for the unavailable center reading."
+                    )
+                if "probes" in p:
+                    print(
+                        side.capitalize(), "tested", ", ".join(p["order"]), "and chose", p["code"]
+                    )
+            print(result["short_trials"], "short trials and", result["trajectories"], "long trials")
+            print("Step     Player     Code    Passes    Mean delivery    Failed conditions")
+            for suite in result["measurements"]:
+                for name in ("left", "right"):
+                    key = result[name]["code"]
+                    y = suite["placements"][key]
+                    bad = [
+                        c + " (" + ", ".join(r["failed"]) + ")"
+                        for c, r in y["trials"].items()
+                        if r["failed"]
+                    ]
+                    print(
+                        f"{1000 * suite['dt_ps']:g} fs     {name:7s}    {key}     {y['passes']}/4       {y['mean']:7.2%}          {', '.join(bad) or 'None'}"
+                    )
+                print(f"Left player reward {suite['left_reward']:+.4f}")
+            print("Installation reports and available initial poses written to", a.out)
+        return
     elif a.operation == "design":
         if a.prompt is not None:
             text = a.prompt.read_text(encoding="utf8").rstrip("\r\n")

@@ -192,6 +192,7 @@ def flat(stage, rows, names):
                 peak_motor_pn_nm=m.get("peak_motor_pn_nm"),
                 mean_gain=m.get("mean_gain"),
                 contact_error=r.get("isolation_error"),
+                initial_angle_rad=r.get("initial_angle_rad"),
                 **{
                     f"peak_nn_{j + 1}": r["peaks"][j]["peak_reaction_nn"] if "peaks" in r else None
                     for j in range(3)
@@ -246,6 +247,12 @@ def summarize(cfg, records, reports, bench=None):
             rows[key] = data["rows"]
             result["stages"][key] = dict(
                 trials=len(rows[key]),
+                fused_only=sum(
+                    "initial_angle_rad" in r
+                    and r["initial_angle_rad"]
+                    != study.seated_angles(r["run"]["clock"], r["run"]["initial_phase_teeth"])[0]
+                    for r in rows[key]
+                ),
                 steps=sum(r["run"]["steps"] for r in rows[key]),
                 status=dict(Counter(r["run"]["status"] for r in rows[key])),
                 max_contact_error=max(

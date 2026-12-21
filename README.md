@@ -127,6 +127,13 @@ To [rank 75 mounts for one request](docs/full-turns.md#ask-a-trained-policy-for-
 uv run --isolated --frozen --no-dev nanollm turns design --index 413 --policy short-conditional
 ```
 
+To test an installation of unedited gears, give two players the same brief and run the [four-condition placement match](examples/drive/README.md#test-a-new-mounting-under-load). The command saves atom coordinates, bonds and measured work. Try `--left short-league+mean` to give the learned player five short tests before committing.
+
+```sh
+uv run --isolated --frozen --no-dev nanollm turns simulate artifacts/placement \
+  --request examples/briefs/cycle-placement.json --left short-league --right 121
+```
+
 ## Design for a new load on a CPU
 
 The [eight-neighbor control](docs/library.md#build-a-gear-pair-from-nearby-training-examples) can choose and simulate a new assembly offline. Copy the [request](examples/briefs/lookup.json) and change the signed load, pitch time, alignment, goal or gear order. Choose a support limit of 6 or 10 nN. From the checkout root, run

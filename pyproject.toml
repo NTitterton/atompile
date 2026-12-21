@@ -34,6 +34,13 @@ atompile = "atompile.cli:main"
 packages = ["src/atompile", "src/nanollm"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"examples/drive/P6.mmp.gz" = "atompile/_assets/examples/drive/P6.mmp.gz"
+"examples/drive/B8.mmp.gz" = "atompile/_assets/examples/drive/B8.mmp.gz"
+"examples/drive/H16.mmp.gz" = "atompile/_assets/examples/drive/H16.mmp.gz"
+"examples/drive/S32.mmp.gz" = "atompile/_assets/examples/drive/S32.mmp.gz"
+"examples/briefs/cycle-placement.json" = "atompile/_assets/examples/briefs/cycle-placement.json"
+"examples/briefs/placement.json" = "atompile/_assets/examples/briefs/placement.json"
+"configs/robust.json" = "atompile/_assets/configs/robust.json"
 "sources/catalog.json" = "atompile/_assets/sources/catalog.json"
 "sources/objects.csv" = "atompile/_assets/sources/objects.csv"
 "sources/v1.json" = "atompile/_assets/sources/v1.json"

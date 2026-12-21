@@ -235,3 +235,36 @@ def test_recover_completed_runs(study):
     assert result["stages"]["development"]["trials"] == 2916
     for sample in result["test"].values():
         assert sample["contrasts"]["overall_minus_reference"]["n"] == 32
+
+
+def test_exact_start_with_and_without_multiply_add_contraction(study):
+    from types import SimpleNamespace
+
+    phase = 0.18981732177734384
+    separate, fused = study.seated_angles(0, phase)
+    assert (separate, fused) == (3.2770379679907116, 3.277037967990711)
+    assert np.nextafter(separate, 0) == fused
+    trace = np.zeros((1, 18))
+    gear = SimpleNamespace(
+        follower=SimpleNamespace(teeth=32), contacts=lambda pose, scale: np.zeros(8)
+    )
+    m = dict(
+        clock=0,
+        initial_phase_teeth=phase,
+        span_angstrom=121.85,
+        axial_angstrom=0,
+        request=dict(scale=1),
+    )
+    for value in (separate, fused):
+        trace[0, 2] = value
+        assert study.initial(gear, m, trace)["initial_angle_rad"] == value
+    for value in (np.nextafter(separate, np.inf), np.nextafter(fused, 0), np.nan):
+        trace[0, 2] = value
+        with pytest.raises(ValueError, match="angle"):
+            study.initial(gear, m, trace)
+    trace[0, 2] = fused
+    for i in (0, 1, 3, 4, 14, 15):
+        trace[0, i] = 1e-16
+        with pytest.raises(ValueError, match="velocity"):
+            study.initial(gear, m, trace)
+        trace[0, i] = 0

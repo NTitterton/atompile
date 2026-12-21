@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
+import hashlib
 import json
+import tempfile
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -53,6 +56,27 @@ def save(path, record):
         atomic_json(path, record)
     if path.is_symlink() or read(path) != record:
         raise ValueError(f"Changed file at {path}")
+
+
+def store(path, data):
+    """Commit a complete binary once. Concurrent runs must agree byte for byte."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        with tempfile.NamedTemporaryFile(dir=path.parent) as tmp:
+            tmp.write(data)
+            tmp.flush()
+            with contextlib.suppress(FileExistsError):
+                path.hardlink_to(tmp.name)
+    pin = hashlib.sha256(data).hexdigest()
+    if path.is_symlink() or digest(path) != pin:
+        raise ValueError(f"Different bytes at {path}")
+    return pin
+
+
+def weight(mode, stage):
+    if mode not in pg.MODES or stage not in pg.STAGES:
+        raise ValueError("Unregistered searcher")
+    return f"probe-{mode}-{stage}.safetensors"
 
 
 class Source:

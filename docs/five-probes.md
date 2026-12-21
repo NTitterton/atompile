@@ -49,3 +49,20 @@ env.close()
 ```
 
 For each player, `remaining` counts probes only. An unused row of `attempts` is −1. Row `i` of `readings` belongs to attempt `i`. Its 75 values are the 36 pass flags, the 36 credited deliveries in the same order, the short league score, the pass fraction and the mean credited delivery. Untried actions are legal until the fifth result arrives. Then the mask flips to allow only those five tested actions. Both rewards are zero until the commitment. Use `nanollm.rl.Against(env)` with Gymnasium to train one player against a uniform opponent.
+
+## Reproduce a search
+
+With the Full Turns snapshot in `artifacts/experiments/full-turns` and the `train` extra installed, run the following from the repository root.
+
+```sh
+python scripts/probe_inputs.py --out runs/my-search/inputs.json
+python scripts/fit_probes.py runs/my-search
+python scripts/fit_probes.py runs/my-search --verify
+python scripts/probe_choices.py --base runs/my-search --out runs/my-search/reports
+```
+
+The simulation workspace can substitute for a snapshot with `--cache runs/full-inputs`. Both paths check the pinned observations. The trainer fits six supervised policies and makes two independent copies of each to optimize direct reward or league play. A completed fit is reused only if its inputs, software, parent checkpoint and file hashes match. The verifier checks all 18 histories and reconstructs the six bundles from individual fits. Keep each run in a separate directory. Floating point differences across hosts can change the samples during training.
+
+The last command needs NumPy, SciPy and safetensors for inference. It stores the five adaptive and five fixed attempts for each player, plus the chosen position and two short-score controls for each list. The raw CSV digest supports comparison across computers with different compression libraries. The `trials` count in this file is a budget of lookup calls, including repeated lookups of the same trajectory by different policies. It is separate from the number of unique simulator runs.
+
+When every search has finished, score all decisions with `python scripts/probe_results.py --choices runs/my-search/reports --dest runs/my-search/results.json`. The evaluator checks every question, the two openings, the attempts, which positions are eligible and how both short controls would have chosen. It then opens the long trajectories. In the resulting report, `players.joint.league.adaptive_minus_fixed` gives the primary comparison within the reserved panel. An increasing `best_curve` tracks the best long-run mean available as each attempt is added. This is a hindsight bound. The difference between the final bound and the chosen mean measures how much the designer left on the table when committing.

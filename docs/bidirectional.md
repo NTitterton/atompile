@@ -48,3 +48,9 @@ python scripts/two_way_results.py --verify
 ```
 
 The verification command reconstructs the game and its linear program, checks the initial seat for each sign, regrades every motion from the recorded work and mechanical quantities and repeats each paired comparison. The optional `--contacts` flag also evaluates the positions of all three interval peaks in each completed long motion. It checks the force on the input and compares the eight contact quantities between the whole assembly and the isolated pairs.
+
+## Checking a cold start
+
+The C kernel forms the initial follower angle by adding the measured phase in radians to the mounted angle. A processor can fuse the multiplication and addition. The verifier computes both legal results from the same binary inputs, including an exact rational evaluation rounded once for the fused result. It requires an exact match to one of these two numbers, records the angle and checks that the two directions agree. All six initially stationary coordinates and velocities checked at the first sample must equal zero. The two independent contact computations use that actual sample.
+
+The first development run stopped after saving 126 trials. With the opposed tracks at 121.85 Å, zero axial offset, stagger 0.54 and no parking offset, both signs gave an initial angle of 3.277037967990711 radians. The separate operations in Python gave 3.2770379679907116. That is one floating-point step. We restarted development from an empty directory after accounting for the two rounding paths. The kernel, integration settings, game, selection rule and acceptance limits are unchanged.

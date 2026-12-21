@@ -1640,3 +1640,15 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 ## 2026-12-21 · Lock the free-idler sensitivity checks
 
 - [Halve the step again and extend the window](free-idler.md#is-the-gain-stable-under-further-refinement). Repeat all 64 one-turn measurements at 1.25 fs. Extend the selected design at every installation to three nominal output turns at 2.5 fs, checking its first third against the one-turn run. Keep the same layout, motor settings and acceptance criteria.
+
+## 2026-12-21 · Save every decision in a five-test search
+
+Added a [reproducible runner](five-probes.md#reproduce-a-search). It binds each supervised or reinforcement learning stage to its own inputs and parent, exports all three seeds, and records both the fixed and adaptive sequences. Checked 18 small demonstration fits with synthetic scores on both hosts, including restoration, tamper detection, short-score tie handling and paired analysis. The real fits await the training rotations. The prospective test remains sealed.
+
+## 2026-12-21 · Resolve a one-step difference in a seated angle
+
+The [bidirectional study](bidirectional.md#checking-a-cold-start) stopped on an exact-equality assertion in the measurement code. Replayed the pair with both positive and negative commands and recovered its exact fused multiply-add result independently. Added a regression test rejecting the adjacent representable values on either side of the two admissible numbers and any nonzero starting velocity. The revised launch audit passed on both hosts. Restarted all 2,916 development trials with an empty run directory. Retained the incomplete earlier run for comparison.
+
+## 2026-12-21 · Put the placement policies on a live simulator
+
+Bundled all six unedited CAD files with the original notice and [wired the policy to fresh integrations](../examples/drive/README.md#test-a-new-mounting-under-load). Verified the six decompressed CAD digests on both machines and checked a two-rotor graph export. A clean installation without Torch replayed the four full turns of a 9,036-atom training example. All 180 new short runs of five alternate placements matched the original pass flags and credited deliveries exactly on the Mac. Checked both players’ initial coordinates against the independently read CAD. The [three examples](../reports/turn-lab.json) include a case where improving short delivery cost the designer a long pass, and an S8–S16 installation where both choices failed. None uses reserved Full Turns grades.

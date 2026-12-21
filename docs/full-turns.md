@@ -234,6 +234,8 @@ The first command proposes code `302`. In this request that puts the centers 81.
 
 The oracle policy trained against the recorded worst test for a sampled placement. Like all the others it sees only a prompt at inference. The [placement](../reports/coordinates-short-export.json) and [stress](../reports/stress-short-export.json) weight records pin each three-seed ensemble. To train a new designer from the public data, see [the Machines recipe](#train-directly-from-the-public-machines-edition).
 
+To put any of these policies on [fresh CPU simulations](../examples/drive/README.md#test-a-new-mounting-under-load), use `nanollm turns simulate`. This measures an installation directly from the bundled CAD files. It can also run 180 short trials to choose among five poses before measuring complete turns.
+
 ## Play all 75 moves
 
 Install the `rl` extra. The [parallel environment](../src/nanollm/turn_duel.py) lets both agents choose a placement before either receives feedback. The default split is `play`. Choose `role="train"` to use the supervised prompts. The learning API rejects held-out data. With a verified snapshot, one CPU can run either a full-cycle or short-feedback game without loading the transformer.
