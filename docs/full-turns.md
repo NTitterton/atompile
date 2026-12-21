@@ -419,3 +419,5 @@ The Spark produced all 27 reference fits. The Mac restored the trained policies 
 ## Can the policy use atomic structure directly?
 
 The [contact field study](contact-fields.md) adds energy, force, clearance and torque measurements at fixed poses to the coordinate network. Its controls include an average field that identifies a gear pair but cannot distinguish one of its mountings from another. It keeps the original comparison unchanged.
+
+The [Fast Turns study](fast-turns.md) instead uses the full static scan to estimate all four motions per placement. It has its own screening budget and evaluation.

@@ -1,0 +1,105 @@
+{
+  "version": "atompile-fast-turns-1",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "contact": "a4056c32f372ea224548193086e2271e72e01a0868cfdfed0fd7e8b5ba4c4e4d",
+  "schedule": "9b7336e4e30d86dbc37a03bb57ac8ac2e358d466822312cef7a74abc57b36d9e",
+  "physics": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+  "source": "Use only the original AtomPile v1 gear_fields grid, rotor CAD, and operating parameters for all approximate motions. Read no recorded grades, motion tables or learned parameters to compute the screens.",
+  "grid": {
+    "spacing_ids": [
+      1,
+      23
+    ],
+    "axial_ids": [
+      1,
+      11
+    ],
+    "clocks": [
+      0,
+      1,
+      3
+    ],
+    "loads": [
+      -810,
+      -360,
+      360,
+      810
+    ],
+    "pitches": [
+      18,
+      54
+    ],
+    "stress": [
+      "nominal",
+      "near",
+      "far",
+      "reverse"
+    ],
+    "placements": 7590,
+    "cases": 151800,
+    "steps_per_pitch": 512
+  },
+  "algorithm": "Interpolate the periodic energy with bicubic Hermite polynomials in input tooth count and relative phase. Use both contact torques as partial derivatives. Estimate the mixed derivatives by centered finite differences, one sided at phase edges. Bilinearly blend the enclosing spacing and axial grid points for offset cases, clamping coordinates outside the scan. Retain the reference potential width in forces and energy. Adjust only the clearance ratio for the width perturbation. Use interpolated radial and axial forces and recover transverse force from torque balance. Seat using an angular scan at 0.001 tooth and bisection in the stable bracket. Integrate the free output shaft at fixed speed on the input with the original viscous splitting and half-pitch extension for the reverse ramp. Stop on exit from the scanned phase range or below 0.62 clearance. No use of direct integration during evaluation except for final grading.",
+  "controls": "On the same four cases apply the complete-cycle gates to the estimated measurements. The interpolated policy maximizes mean estimated delivery including failures. Break ties by earlier code, including when every prediction is zero. Report false passes, false rejections, mean absolute credited delivery error and delivery on joint successes for all 75 placements by case and gear pair.",
+  "inputs": [
+    "unseated",
+    "collision",
+    "slipped",
+    "completed",
+    "completion",
+    "initial_phase",
+    "peak_phase",
+    "ratio_error",
+    "peak_reaction",
+    "support_use",
+    "gap",
+    "work_error",
+    "delivery",
+    "passed",
+    "credited"
+  ],
+  "variants": {
+    "fast_gpt": "field",
+    "fast": "contact"
+  },
+  "training": "Replace the 60 static features by 15 estimated measurements for each of four conditions. Retain the coordinate network, the same number of coefficients, optimizer, seeds, supervised initializations and all three objectives from contact-fields. Fit only against direct full-turn outcomes. Use the three final seed distributions averaged with ten-decimal tie resolution, preserving individual choices. Compare to the independently trained static policies.",
+  "primary": [
+    "fast_gpt.league",
+    "field.league"
+  ],
+  "secondary": [
+    [
+      "fast.league",
+      "contact.league"
+    ],
+    [
+      "fast_gpt.league",
+      "fast.league"
+    ],
+    [
+      "fast_gpt.league",
+      "fast_gpt.sft"
+    ],
+    [
+      "fast_gpt.league",
+      "fast_gpt.direct"
+    ],
+    [
+      "fast_gpt.league",
+      "interpolated"
+    ],
+    [
+      "fast.league",
+      "interpolated"
+    ],
+    [
+      "fast.league",
+      "fast.sft"
+    ],
+    [
+      "fast.league",
+      "fast.direct"
+    ]
+  ],
+  "evaluation": "Keep separate from the original first-proposal experiment. This one makes four approximate simulations for each action, shared by requests. No direct probe beyond the original printed trial. Score a single proposal on the direct 5 fs trials for each request. Use identical primary and secondary panels of 336 and 960 requests with the same paired bootstrap and failure credit as in contact-fields. Exclude the seven-option exam. Freeze choices before opening any new test grades."
+}

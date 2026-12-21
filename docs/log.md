@@ -1716,3 +1716,7 @@ With the contact projection set to zero, both CPUs verified identical prediction
 ## 2026-12-21 · Reproduce the contact model from public files
 
 The [portable runner](contact-fields.md#use-a-trained-contact-policy-on-cpu) now uses a static scan and three fitted policy networks without a model server. The first Mac implementation flipped one close decision. Aligning the linear layers and log-softmax with training restored agreement on all 15,120 decisions across both CPUs. In a clean wheel on S8–S16 both players lost all four tests to collisions. Repeating the full two-stage fit from the public Machines files on the Spark recovered the same weights and all 48 epoch summaries. The independently trained Mac policy agreed on 1,322 of 1,344 decisions.
+
+## 2026-12-21 · Register a fast simulation comparison
+
+The short contact policies saw an interaction summary at stationary poses. The [Fast Turns plan](fast-turns.md) replaces those 60 inputs with 60 estimates from approximate motion on the same field. Cost the 300 approximate trials per prompt separately. Retain the complete, direct simulations for training and grading. Check the errors in the physics as well as the policies' decisions.
