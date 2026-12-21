@@ -77,3 +77,30 @@ sh scripts/build-contacts.sh
 python scripts/field_cad.py
 python scripts/field_cad.py --all --out runs/rebuilt-fields.json
 ```
+
+## Did the contacts help in short validation?
+
+**Yes on both pairs, with qualifications.** All these policies saw the same initial trial. Using the actual contact values for each choice raised mean delivery for the GPT-OSS self-play model from 33.74% to **41.01%** on 384 validation requests. Assigning a single average field to every placement reached only 34.29%. The model with contact features and no prompt vector led on mean delivery. The same smaller architecture after supervision had the most requests passing all 36 checks.
+
+| Inputs and training | B8–S16 delivery | B8–S8 delivery | Overall | Passes / 13,824 | All 36 / 384 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-OSS and geometry, self-play | 19.00% | 48.49% | 33.74% | 6,182 | 2 |
+| GPT-OSS and average field, self-play | 19.57% | 49.00% | 34.29% | 6,289 | 2 |
+| GPT-OSS and contacts, supervised | 20.52% | 56.88% | 38.70% | 7,215 | 13 |
+| GPT-OSS and contacts, direct reward | 21.32% | 58.31% | 39.82% | 7,490 | 20 |
+| GPT-OSS and contacts, self-play | 23.69% | 58.34% | 41.01% | 7,732 | 17 |
+| Geometry alone, self-play | 19.64% | 54.11% | 36.87% | 6,697 | 3 |
+| Geometry and contacts, supervised | 22.11% | 61.12% | 41.62% | 7,804 | **35** |
+| Geometry and contacts, direct reward | 23.28% | 61.24% | 42.26% | 7,958 | 34 |
+| Geometry and contacts, self-play | 24.05% | 61.30% | **42.68%** | **8,027** | 30 |
+
+The GPT-OSS self-play policy used 47 distinct placements by code with contacts and nine without. The individual seeds with contacts delivered 41.02%, 40.37% and 40.93%. All perfect requests in every row were on B8–S8. A failed measurement gives zero delivery. These are **two-pitch validation results** on two known validation pairs. We kept all policies for the separate complete-cycle evaluation.
+
+The [27 training runs](../reports/field-short-fits.json) used 10,800 optimizer steps and 5,529,600 self-play games. The [receipt](../reports/field-short.json) includes every validation score. Both hosts reconstructed the same [100,800 decisions](../reports/field-short-choices.csv.gz) including the original controls, all seeds, the averages and the seven-choice subset. This count includes multiple decisions on each request. With the original prompt and state cache and the corresponding coordinate fits, reproduce them in this order.
+
+```sh
+python scripts/field_positions.py
+python scripts/field_fit.py short
+python scripts/field_fit.py short --verify
+python scripts/field_choices.py short
+```

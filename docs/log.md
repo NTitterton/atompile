@@ -1708,3 +1708,7 @@ The gain in the five-action game came from H16–S16. Added an [experiment](cont
 ## 2026-12-21 · Translate static atomistic fields into placement observations
 
 The Mac and Spark rebuilt [the same compact table](contact-fields.md#use-the-contact-data) from 8,307,000 poses. A reconstruction using only the selected v1 tables also matched. Independent checks recovered the locations for all 820,800 actions from the original settings and the printed menus. Both hosts regenerated all 5,400 values in a sample from the six original CAD files. Started checking the remaining locations from CAD on the Mac at background priority.
+
+## 2026-12-21 · Fit the contact policies on short trials
+
+With the contact projection set to zero, both CPUs verified identical predictions to the coordinate networks. After fitting the projection and the shared network, [short validation](contact-fields.md#did-the-contacts-help-in-short-validation) delivery rose from 33.74% to 41.01% for GPT-OSS self-play. The geometry and contact model reached 42.68% without a language state. It passed every condition on 30 validation requests, down from 35 after supervision. We froze all trained variants. Neither the full-turn fitting nor the reserved evaluations use these validation results to select a model.
