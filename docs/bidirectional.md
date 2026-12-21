@@ -23,6 +23,17 @@ The [plan](../configs/bidirectional.json) uses ±1,620 pN nm at 150 ps per pitch
 4. Use 32 new installations, eight per initial tooth 1, 3, 5 and 7. Vary span by ±0.25 Å, axial offset by ±0.9 Å and contact scale by ±1% independently and uniformly. Compare the two winners and each winner with only its upper orientation changed. Include the [prior layout](starting-speed.md) as a reference. Count identical builds once per installation. The **primary measure** is the change from the reference to the overall winner in the lower of the two credited deliveries, averaged over the 32 installations at 5 fs. A failed direction makes this value zero. Resample matched installations 8,192 times within tooth, keeping both directions together. Report the 5th and 95th percentiles. Report the optimized comparison and the two orientation changes separately.
 5. Repeat every evaluation at 2.5 fs. Also run the reference and both winners on the first eight installations for 96 pitches at both time steps and recover reaction peaks independently in each third. Treat these as sensitivity checks on the same starts.
 
+## Which layouts reach the test?
+
+The [frozen decision](../reports/bidirectional-choice.json) follows 2,916 development runs and 204 validation runs. The 18 overlapping reference launches matched the earlier starting study exactly. Separate games advanced three parallel and three opposed layouts. At validation the best parallel design had the higher selection score.
+
+| Validation leader | Span (Å) | Height (Å) | Stagger (teeth) | Park (teeth) | Mean paired score | Worst six mean | Selection score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Parallel | 121.25 | 6 | 0.50 | +0.25 | 45.41% | 10.55% | **27.98%** |
+| Opposed | 121.25 | 3.5 | 0.46 | −0.23 | 40.32% | 10.35% | 25.34% |
+
+The parallel winner earned positive credit in both directions on **8 of 17** validation installations and forward only on the other nine. The opposed winner did so in both directions on seven, forward only on three and reverse only on seven. Keep both winners and both orientation controls for the 32-installation test. Changing the orientation alone distinguishes a benefit from turning the upper track over from the effects of choosing different positions.
+
 ## Reproduce
 
 Build the native contact and dynamics libraries. Use a [v1 snapshot](../RELEASE.md) at `artifacts/snapshots/v1/atompile` or use the [41.59 MB rotor download](../RELEASE.md#download-selected-tables) and append `--snapshot artifacts/tables/atompile` to each measurement and contact check. Run each measurement step with `--workers N`. Jobs claim individual motions using file locks. Restarting after interruption rechecks saved records. Run the matching `--verify` after all workers exit. It requires every signed command and stores the complete ordered table used in the next decision.

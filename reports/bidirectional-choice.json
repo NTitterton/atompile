@@ -1,0 +1,154 @@
+{
+  "protocol": "6e36f0e29712b482057be97d22554ae8f141a7b7fb345bf172bbad4dc487b35a",
+  "static": null,
+  "sources": {
+    "development": "8ccd3ab1ed0ad0773894504b9fea83be22f8f855f373079ba2347d5723e0668b",
+    "shortlist": "68bf1d5471c6064c47ba0271f16ef841adc421c0ea9368a031c69b920b35a070",
+    "validation": "780a7f61f29ae7613cfc18cbbdba99db9f17ce6d5cb847703d5d33a0a72d97e4",
+    "selection": "e6f0e5485c18e2edbd00a059413ee653f0dedccaa8cd5ccc029818123f5f36c0"
+  },
+  "reference": {
+    "n": 18,
+    "identical": 18,
+    "changed_grades": 0,
+    "action_matches": 18,
+    "report": "fc63f34057fc3c6d89e248316c2550ccb6852cad1c43044539631e571646bc8b"
+  },
+  "stages": {
+    "development": {
+      "trials": 2916,
+      "fused_only": 6,
+      "steps": 1399246884,
+      "status": {
+        "completed": 2915,
+        "slipped": 1
+      },
+      "max_contact_error": 3.7050540413474664e-10,
+      "plan": "5a26cd1548616d2a39cb38179f2da213fad7bc8bf1db6d0cb7b090c3022e3da4"
+    },
+    "validation": {
+      "trials": 204,
+      "fused_only": 0,
+      "steps": 195840000,
+      "status": {
+        "completed": 204
+      },
+      "max_contact_error": 3.332729647809174e-10,
+      "plan": "b1ea2a2625c19368beb027a955e7d21034b79cb89e7d1a289898b5b1b4a66942"
+    }
+  },
+  "comparison": {
+    "reference": [
+      "parallel",
+      121.55,
+      3.5,
+      0.5,
+      0
+    ],
+    "overall": [
+      "parallel",
+      121.25,
+      6,
+      0.5,
+      0.25
+    ],
+    "parallel": [
+      "parallel",
+      121.25,
+      6,
+      0.5,
+      0.25
+    ],
+    "flipped_parallel": [
+      "opposed",
+      121.25,
+      6,
+      0.5,
+      0.25
+    ],
+    "opposed": [
+      "opposed",
+      121.25,
+      3.5,
+      0.46,
+      -0.23
+    ],
+    "flipped_opposed": [
+      "parallel",
+      121.25,
+      3.5,
+      0.46,
+      -0.23
+    ]
+  },
+  "shortlist": {
+    "parallel": [
+      [
+        "parallel",
+        121.25,
+        3.5,
+        0.46,
+        -0.23
+      ],
+      [
+        "parallel",
+        121.25,
+        6,
+        0.5,
+        0.25
+      ],
+      [
+        "parallel",
+        121.25,
+        6,
+        0.54,
+        -0.27
+      ]
+    ],
+    "opposed": [
+      [
+        "opposed",
+        121.25,
+        3.5,
+        0.46,
+        -0.23
+      ],
+      [
+        "opposed",
+        121.25,
+        3.5,
+        0.5,
+        -0.25
+      ],
+      [
+        "opposed",
+        121.55,
+        6,
+        0.5,
+        -0.25
+      ]
+    ]
+  },
+  "choices": {
+    "parallel": [
+      [
+        "parallel",
+        121.25,
+        6,
+        0.5,
+        0.25
+      ]
+    ],
+    "opposed": [
+      [
+        "opposed",
+        121.25,
+        3.5,
+        0.46,
+        -0.23
+      ]
+    ]
+  },
+  "solver": "e3ad5f8e783ae6e665e9e072f34e1503963e8f85ebab6f4356073475ac5bb45b",
+  "table_sha256": "95ed0b5fc68a8ca3e7b318755175a201e94cd7bbb432274414275aa68e93a6d7"
+}

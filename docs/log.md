@@ -1834,3 +1834,7 @@ Starting with the six rotor drawings, the [exhaustive check](contact-fields.md#r
 ## 2026-12-21 · Carry the chosen build into torque control
 
 With the ideal motor on the nominal launch at 36 ps per tooth and 810 pN nm, build 1858 passed both directions at both 10 and 5 fs. At 5 fs the predicted work fractions were 91.23% and 91.60%. Registered [a separate test](bevel-motor.md#does-the-chosen-mounting-still-help-with-a-smaller-motor) across four designs under bounded torque. The 512 additional launches have a fixed schedule of at most 38,530,000 steps. The test for the paired gain and controller interaction uses synthetic results.
+
+## 2026-12-21 · Select a common layout for both signs
+
+The Mac and Spark agreed on the [bidirectional selection](bidirectional.md#which-layouts-reach-the-test). A parallel build with span 121.25 Å, height 6 Å, half-pitch stagger and a +0.25-pitch parked offset won. Keep the best opposed build and each layout with only its orientation changed. The final comparison uses minimum credited delivery over the two commands at each installation.
