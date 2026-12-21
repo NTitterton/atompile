@@ -41,3 +41,39 @@ Use 4,800 training prompts for supervised fitting followed by the other 4,800 pl
 The primary estimate is the difference in mean delivery between `field` and `spatial` after full-cycle self-play on the **336 reserved requests**. One position must serve all four conditions. Count failures as zero delivery and weight requests equally. Resample within the same 24 gear, load and pitch cells in pairs 8,192 times and report the 5th and 95th percentiles. Include common successes, failures, changes by gear pair and sensitivity to equal cell weight.
 
 Treat the other comparisons, results for all 960 requests, the short-training arms and the [seven-option exam](disjoint-turns.md) as secondary. For the last one use the highest scoring eligible code with the same probabilities and tie order as the full menu. This removes earlier long trajectories from the measured actions. The static fields, machine families and earlier short trials remain familiar. Three held-out gear pairs cannot establish transfer to arbitrary structures.
+
+## Use the contact data
+
+The [compressed observations](../examples/drive/contact-fields.parquet) occupy 1,403,145 bytes. Each row gives the gear pair, center spacing and axial offset in Å, tooth register and a list of 60 signed 32-bit integers. The five blocks of 12 follow the phase order above. Divide by one million. The file stores the measure names and phase errors as schema metadata. The data use [CC BY 4.0](../RELEASE.md#licensing-and-attribution) for new measurements and retain the [CAD credits](../third_party/Diamond_Machine_Parts.LICENSE).
+
+```python
+from nanollm.gears import contact_fields as fields, turn_exam
+
+scan = fields.Fields.load(
+    "examples/drive/contact-fields.parquet",
+    sha256="79618ddd3a11b8aa98c13213be7364816af92f5650b1bb945bc65d0e8ad3a314",
+)
+question = turn_exam.questions()[0]
+features = scan.batch([question["prompt"]], centroid=False)
+print(question["mesh"], features.shape)
+print(dict(zip(fields.MEASURES, features[0, 0, 24:36], strict=True)))
+```
+
+The last line displays the twelve measurements for the first code at zero phase error. The [mapping audit](../reports/contact-addresses.json) recovered all 820,800 addresses from the printed questions. There are 7,590 distinct mountings across the menus. Supervision and play each use the same 3,795 mountings. Validation and test use 1,518 and 2,277 on different gear pairs.
+
+## Rebuild from the raw fields or CAD
+
+The 30 Parquet shards with static measurements are available independently of the full dataset. With the [Hub extra](../RELEASE.md#download-selected-tables), the three splits and associated manifests and notices take 2.483 GB. This downloads only the required tables.
+
+```sh
+python scripts/download_tables.py --table gear_fields train --table gear_fields validation --table gear_fields test --limit-mb 2500
+python scripts/field_summary.py --snapshot artifacts/tables/atompile --verify
+```
+
+Both machines obtained the [same 585,000 values](../reports/contact-fields.json) from **8,307,000 fixed poses**. With the native contact kernel built, a separate [CAD check](../scripts/field_cad.py) reads the original rotor files and recomputes the interactions. The default check takes the center and two opposite corners for every mesh and register. Both computers reproduced the 5,400 values for these 90 placements exactly. The table is a compact description of the prescribed rigid contact model. It cannot certify the forces against electronic structure calculations.
+
+```sh
+sh scripts/build-contacts.sh
+python scripts/field_cad.py
+python scripts/field_cad.py --all --out runs/rebuilt-fields.json
+```

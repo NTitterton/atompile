@@ -1,0 +1,58 @@
+{
+  "config": "a4056c32f372ea224548193086e2271e72e01a0868cfdfed0fd7e8b5ba4c4e4d",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "inputs": [
+    {
+      "config": "gear_fields",
+      "split": "test",
+      "rows": 2925,
+      "shards": 9,
+      "bytes": 1117231009
+    },
+    {
+      "config": "gear_fields",
+      "split": "train",
+      "rows": 4875,
+      "shards": 15,
+      "bytes": 943411679
+    },
+    {
+      "config": "gear_fields",
+      "split": "validation",
+      "rows": 1950,
+      "shards": 6,
+      "bytes": 419466332
+    }
+  ],
+  "cad": {
+    "B8": "moore-45fb74e1b6dcd96d08f6daa170d8afa01d12724f2e76505ae5bd93be7aea53ba",
+    "H16": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c",
+    "P6": "moore-d3768affab2446a95e770be71d2c0f59b8b46757b6331042073d25af08cae266",
+    "S16": "moore-73cacdc7cc85966575f46b2c9c94df401bf0b037178217829c8043fd6d57a825",
+    "S32": "moore-4cae418ca37a753ba7dd0e7e330f5b928ef6e66e379be70c8817148238f2677c",
+    "S8": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+  },
+  "counts": {
+    "train": {
+      "mountings": 4875,
+      "poses": 3159000
+    },
+    "validation": {
+      "mountings": 1950,
+      "poses": 1404000
+    },
+    "test": {
+      "mountings": 2925,
+      "poses": 3744000
+    }
+  },
+  "mountings": 9750,
+  "poses": 8307000,
+  "width": 60,
+  "files": {
+    "field_summary.py": "693bd39ac2728b1605d18145db0e2bdecaa23b846b7367b4bca6b4c6bf4465d6",
+    "contact_fields.py": "3819f6ef2aa28776be9affcd2cea094acbf3199a45bf109b929ea306c21343bc"
+  },
+  "bytes": 1403145,
+  "sha256": "79618ddd3a11b8aa98c13213be7364816af92f5650b1bb945bc65d0e8ad3a314"
+}

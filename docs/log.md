@@ -1704,3 +1704,7 @@ The [three-turn follow-up](four-to-one.md#did-the-quarter-tooth-advantage-last) 
 ## 2026-12-21 · Register an atomic contact comparison
 
 The gain in the five-action game came from H16–S16. Added an [experiment](contact-fields.md) that gives the designer measurements from the atomic interaction field for each possible mounting. Fixed the five sampled phase errors, reductions, fitting budget and controls before training with those inputs. The 75-action simulation continues. Existing scores on other panels and the short tests have already been reported.
+
+## 2026-12-21 · Translate static atomistic fields into placement observations
+
+The Mac and Spark rebuilt [the same compact table](contact-fields.md#use-the-contact-data) from 8,307,000 poses. A reconstruction using only the selected v1 tables also matched. Independent checks recovered the locations for all 820,800 actions from the original settings and the printed menus. Both hosts regenerated all 5,400 values in a sample from the six original CAD files. Started checking the remaining locations from CAD on the Mac at background priority.

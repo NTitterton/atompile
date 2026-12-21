@@ -1,0 +1,40 @@
+{
+  "script": "e28af53ca856a281551431934f2e9ca984a1200890d739f5622a24e7fdf29bbd",
+  "config": "a4056c32f372ea224548193086e2271e72e01a0868cfdfed0fd7e8b5ba4c4e4d",
+  "fields": "d2d6cbff3d6f49cd56e8272268eea3e80d21b47f61e789522b35f414e6a03fcd",
+  "inputs": "a095f2b8942e144c01bb2d3552d764867deaab8447d15b950dc7772ca8643b97",
+  "states": "0ab4dc1371f2d46e41f31324adfbebc7f964b3cbe2aa00e2af8facfe06677146",
+  "roles": {
+    "train": {
+      "requests": 4800,
+      "placements": 360000,
+      "mountings": 3795,
+      "keys": "f421e92328ce8aa9f7b2659610ba6c4dc8f23797acc7a3a92985a88b4dacdb47",
+      "millionths": "6904c79e88b6f82e0a28dcb140a119517b55097a994fff4c2cc2a10d0af54b54"
+    },
+    "play": {
+      "requests": 4800,
+      "placements": 360000,
+      "mountings": 3795,
+      "keys": "eaed628d858b3ace03cbbf4a611651acde2aeeb34cdc62fd5bb12a2c560eb118",
+      "millionths": "a8d18d2cfbb6e9ff9dc0516d5c66b42c34376c2c7e051c621b1a937132152b9b"
+    },
+    "validation": {
+      "requests": 384,
+      "placements": 28800,
+      "mountings": 1518,
+      "keys": "b40e4ce7463aa63a213878884383c974bc9da9823438488135894f0d8da74764",
+      "millionths": "a9869ca1c5dadbd69e03fc2f832bfcc663d41e3dd374777b114d948847646b30"
+    },
+    "test": {
+      "requests": 960,
+      "placements": 72000,
+      "mountings": 2277,
+      "keys": "29bac7ee638359ef26b3e32abed19b94bcf5cd40256bc95f6e14872de574074b",
+      "millionths": "1227ee13c647a73b99fa256b6d957fb58921cba084f9288b827d855d2f5c245b"
+    }
+  },
+  "placements": 820800,
+  "unique": 7590,
+  "shared_fitting": 3795
+}
