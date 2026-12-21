@@ -1,0 +1,27 @@
+{
+  "context": "a2f4e5cbfb6dc28d9dbbe69c974d4d5b47ed3504a3435490f98621d4fd376d74",
+  "inputs": "abc1973b815c9457459da74bd7b953343059e0cfcc5b2104579a0592832152f0",
+  "fits": "c666909222dffadf86ec563f65359e46387caa5a7455a6467b56345b4534dc09",
+  "predictions": "4b8b64b8fadf97b05ca70a760bba2eb61b34b383df07c6a4c383a0d71a68ab60",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "policies": {
+    "screen": {
+      "sha256": "34d55307d05678a4170e38ce67583b5823c00be52489d97b06945fca1f9e0287",
+      "bytes": 63976,
+      "requests": 96,
+      "scores": 1440,
+      "selections": "6976b00e6540b0970ea6ba588dd130d75f8f2db50b25bb9fbd9714ff292a6e2e"
+    },
+    "joint": {
+      "sha256": "bf0e35a9262f328a527ac6898eeb7b539e1f5f1fc9145be1c231ca0c7487ee38",
+      "bytes": 1339688,
+      "requests": 96,
+      "scores": 1440,
+      "selections": "5635e774dedbeab3a034d704b576dccba9c2f15c72e4f272b38256894fcce452"
+    }
+  }
+}

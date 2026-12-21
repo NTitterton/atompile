@@ -1,0 +1,336 @@
+{
+  "sha256": "a92971f2337ad3523a2ff1ed1aac27149e7357c5080f05314baa2b49775baf48",
+  "files": 13,
+  "bytes": 17409415,
+  "parent": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+  "summary": {
+    "overall": {
+      "requests": 4800,
+      "available": 1736,
+      "any_delivery": 3514,
+      "first": {
+        "placements": 4800,
+        "attempts": 19200,
+        "passed": 9237,
+        "all_passed": 1136,
+        "failures": {
+          "clearance": 2906,
+          "support": 4641,
+          "collision": 4838,
+          "slipped": 48,
+          "phase": 4
+        },
+        "delivery": 0.3394717995251456
+      },
+      "all": {
+        "placements": 24000,
+        "attempts": 96000,
+        "passed": 44916,
+        "all_passed": 5357,
+        "failures": {
+          "clearance": 15021,
+          "support": 23245,
+          "collision": 25194,
+          "slipped": 299,
+          "phase": 26
+        },
+        "delivery": 0.3325496128697584
+      },
+      "short_pass": {
+        "placements": 2903,
+        "attempts": 11612,
+        "passed": 10107,
+        "all_passed": 1812,
+        "failures": {
+          "clearance": 953,
+          "support": 1018,
+          "collision": 229
+        },
+        "delivery": 0.5966167281822702
+      },
+      "short_fail": {
+        "placements": 21097,
+        "attempts": 84388,
+        "passed": 34809,
+        "all_passed": 3545,
+        "failures": {
+          "clearance": 14068,
+          "support": 22227,
+          "collision": 24965,
+          "slipped": 299,
+          "phase": 26
+        },
+        "delivery": 0.29621331691525205
+      }
+    },
+    "gear": {
+      "P6-P6": {
+        "requests": 960,
+        "available": 221,
+        "any_delivery": 615,
+        "first": {
+          "placements": 960,
+          "attempts": 3840,
+          "passed": 1573,
+          "all_passed": 172,
+          "failures": {
+            "collision": 1729,
+            "clearance": 254,
+            "support": 442,
+            "slipped": 48
+          },
+          "delivery": 0.3969951518414573
+        },
+        "all": {
+          "placements": 4800,
+          "attempts": 19200,
+          "passed": 7865,
+          "all_passed": 809,
+          "failures": {
+            "collision": 8644,
+            "clearance": 1160,
+            "support": 2190,
+            "slipped": 299
+          },
+          "delivery": 0.3966698300783328
+        },
+        "short_pass": {
+          "placements": 296,
+          "attempts": 1184,
+          "passed": 1162,
+          "all_passed": 274,
+          "failures": {
+            "clearance": 12,
+            "support": 19
+          },
+          "delivery": 0.9371440292115546
+        },
+        "short_fail": {
+          "placements": 4504,
+          "attempts": 18016,
+          "passed": 6703,
+          "all_passed": 535,
+          "failures": {
+            "collision": 8644,
+            "clearance": 1148,
+            "support": 2171,
+            "slipped": 299
+          },
+          "delivery": 0.3611502113075882
+        }
+      },
+      "B8-B8": {
+        "requests": 960,
+        "available": 506,
+        "any_delivery": 923,
+        "first": {
+          "placements": 960,
+          "attempts": 3840,
+          "passed": 2524,
+          "all_passed": 304,
+          "failures": {
+            "clearance": 484,
+            "support": 1039,
+            "collision": 189
+          },
+          "delivery": 0.44641086176390166
+        },
+        "all": {
+          "placements": 4800,
+          "attempts": 19200,
+          "passed": 12659,
+          "all_passed": 1530,
+          "failures": {
+            "clearance": 2523,
+            "support": 4987,
+            "collision": 1029
+          },
+          "delivery": 0.4491509621929808
+        },
+        "short_pass": {
+          "placements": 161,
+          "attempts": 644,
+          "passed": 599,
+          "all_passed": 122,
+          "failures": {
+            "clearance": 32,
+            "support": 36,
+            "collision": 1
+          },
+          "delivery": 0.7633639318726316
+        },
+        "short_fail": {
+          "placements": 4639,
+          "attempts": 18556,
+          "passed": 12060,
+          "all_passed": 1408,
+          "failures": {
+            "clearance": 2491,
+            "support": 4951,
+            "collision": 1028
+          },
+          "delivery": 0.4382459636763988
+        }
+      },
+      "S8-S8": {
+        "requests": 960,
+        "available": 396,
+        "any_delivery": 881,
+        "first": {
+          "placements": 960,
+          "attempts": 3840,
+          "passed": 2334,
+          "all_passed": 268,
+          "failures": {
+            "support": 1051,
+            "clearance": 531,
+            "collision": 375
+          },
+          "delivery": 0.4020651459837513
+        },
+        "all": {
+          "placements": 4800,
+          "attempts": 19200,
+          "passed": 10815,
+          "all_passed": 1143,
+          "failures": {
+            "support": 5458,
+            "clearance": 3141,
+            "collision": 2360
+          },
+          "delivery": 0.3721011986278889
+        },
+        "short_pass": {
+          "placements": 178,
+          "attempts": 712,
+          "passed": 603,
+          "all_passed": 90,
+          "failures": {
+            "clearance": 91,
+            "support": 85,
+            "collision": 2
+          },
+          "delivery": 0.6742816173341215
+        },
+        "short_fail": {
+          "placements": 4622,
+          "attempts": 18488,
+          "passed": 10212,
+          "all_passed": 1053,
+          "failures": {
+            "support": 5373,
+            "clearance": 3050,
+            "collision": 2358
+          },
+          "delivery": 0.3604637874358271
+        }
+      },
+      "S8-S16": {
+        "requests": 960,
+        "available": 0,
+        "any_delivery": 152,
+        "first": {
+          "placements": 960,
+          "attempts": 3840,
+          "passed": 78,
+          "all_passed": 0,
+          "failures": {
+            "clearance": 1209,
+            "support": 1159,
+            "collision": 2459,
+            "phase": 4
+          },
+          "delivery": 0.012018053223489355
+        },
+        "all": {
+          "placements": 4800,
+          "attempts": 19200,
+          "passed": 286,
+          "all_passed": 0,
+          "failures": {
+            "clearance": 6002,
+            "support": 5790,
+            "collision": 12520,
+            "phase": 26
+          },
+          "delivery": 0.008776265638603913
+        },
+        "short_pass": {
+          "placements": 0,
+          "attempts": 0,
+          "passed": 0,
+          "all_passed": 0,
+          "failures": {},
+          "delivery": null
+        },
+        "short_fail": {
+          "placements": 4800,
+          "attempts": 19200,
+          "passed": 286,
+          "all_passed": 0,
+          "failures": {
+            "clearance": 6002,
+            "support": 5790,
+            "collision": 12520,
+            "phase": 26
+          },
+          "delivery": 0.008776265638603913
+        }
+      },
+      "S16-S16": {
+        "requests": 960,
+        "available": 613,
+        "any_delivery": 943,
+        "first": {
+          "placements": 960,
+          "attempts": 3840,
+          "passed": 2728,
+          "all_passed": 392,
+          "failures": {
+            "clearance": 428,
+            "support": 950,
+            "collision": 86
+          },
+          "delivery": 0.4398697848131284
+        },
+        "all": {
+          "placements": 4800,
+          "attempts": 19200,
+          "passed": 13291,
+          "all_passed": 1875,
+          "failures": {
+            "clearance": 2195,
+            "support": 4820,
+            "collision": 641
+          },
+          "delivery": 0.436049807810986
+        },
+        "short_pass": {
+          "placements": 2268,
+          "attempts": 9072,
+          "passed": 7743,
+          "all_passed": 1326,
+          "failures": {
+            "clearance": 818,
+            "support": 878,
+            "collision": 226
+          },
+          "delivery": 0.5342416262564122
+        },
+        "short_fail": {
+          "placements": 2532,
+          "attempts": 10128,
+          "passed": 5548,
+          "all_passed": 549,
+          "failures": {
+            "clearance": 1377,
+            "support": 3942,
+            "collision": 415
+          },
+          "delivery": 0.34809599887171794
+        }
+      }
+    }
+  },
+  "measurements": "51982c5f015a4d8c345533cab5c4e577e7113b5775437670553c03a8f0f88055"
+}

@@ -1,5 +1,7 @@
 # Portable placement policies
 
-Copyright 2026 Nick Titterton. The trained placement policies named `turn-*-geometry-*.safetensors` and disturbance testers named `tester-*.safetensors` use the [Apache License, Version 2.0](../third_party/Apache-2.0.txt). They are original reference models for the two sides of the placement game. Each contains three sets of parameters. They operate without a language model.
+Copyright 2026 Nick Titterton. The trained placement policies named `turn-*-geometry-*.safetensors` and disturbance testers named `tester-*.safetensors` use the [Apache License, Version 2.0](../third_party/Apache-2.0.txt). Each of these two families contains three sets of parameters per file. The linear selector `cycle-linear.json` also uses Apache 2.0. These models operate on geometry or short measurements without a language model.
 
 Training uses AtomPile Machines and the associated motion experiments, including designs derived from Tom Moore's Diamond Machine Parts. Retain the [CAD notice](../third_party/Diamond_Machine_Parts.LICENSE). The [training guide](https://github.com/NTitterton/atompile/blob/main/docs/full-turns.md) gives the data, scope, evaluation and limitations.
+
+The two five-way selectors `cycle-joint.safetensors` and `cycle-screen.safetensors` are Apache 2.0 models. The first uses frozen states from [GPT-OSS-120B](https://huggingface.co/openai/gpt-oss-120b) with short measurements. The second uses only short measurements. The [five-way study](../docs/robust.md#can-gpt-oss-learn-from-the-consequences-of-full-turns) describes the training data and the original proposal model.

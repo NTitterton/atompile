@@ -213,9 +213,10 @@ nanollm cycles export questions.jsonl
 nanollm cycles choose first.json --policy first
 nanollm cycles choose delivered.json --policy delivered
 nanollm cycles choose league.json --policy league
+nanollm cycles choose linear.json --policy linear
 ```
 
-The first rule takes the first v1 proposal. The second maximizes mean delivery over all short checks, counting failures as zero. The third maximizes the original short-test league reward. For your own policy, emit one JSON object mapping each question ID to its chosen code. Keep leading zeros. A valid answer uses one code for all four long-run conditions. For example, this rule maximizes the fraction of short checks that passed.
+The first rule takes the first v1 proposal. The second maximizes mean delivery over all short checks, counting failures as zero. The third maximizes the original short-test league reward. The fourth applies a [linear predictor](../../weights/cycle-linear.json) trained to relate these same short measurements to complete cycles. It serves as the reference in the five-way self-play comparison. For your own policy, emit one JSON object mapping each question ID to its chosen code. Keep leading zeros. A valid answer uses one code for all four long-run conditions. For example, this rule maximizes the fraction of short checks that passed.
 
 ```python
 import json

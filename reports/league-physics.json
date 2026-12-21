@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "requests": "96871233a15da69ccf3bab5e8e6ad495157effc15df1080b220e561933d944a5",
+    "keys": "dd9380a7ddb6f641ba790f792ff975835311ec6a5d6b6cb3678e4f3fc0592bd4",
+    "solver": {
+      "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+      "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+      "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+      "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+      "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+      "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+      "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+      "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc"
+    },
+    "code": {
+      "cycle_panel.py": "c9256f6313e7e40e53db922662b572a5c1ea15288da7e9e1edf476a0bae837d0",
+      "robust_turns.py": "014eb260fabc6750b8fadab39c96e54b4b547b4d1d5e8911ead3a6e16ab7f549",
+      "league_motions.py": "ec610cadd62797edaf4e99faa046c89d253499e7c916ff77d4f0f8673facc760",
+      "check_cycles.py": "c825620cb9ab4da2ed08cea9dd939571f4c98a4fb12a4a18ee12b14d57f945f9",
+      "league_moves.py": "df772942c17bc608c797de5b3b11606bfbd83ae2a895217a8aa6e32a51cb7859"
+    },
+    "compiled": {
+      "os": "Linux",
+      "arch": "aarch64",
+      "contact": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+      "trajectory": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+    },
+    "context": "15b9f11c874a3f303b11f45a15c18a572cc4ab9ded5527a31141bc09081b96e7",
+    "counts": {
+      "primary": 27724
+    },
+    "meshes": {
+      "B8-B8": 4948,
+      "P6-P6": 5827,
+      "S8-S16": 6467,
+      "S16-S16": 5644,
+      "S8-S8": 4838
+    }
+  },
+  "csv": "c3ac5f9d2b171261639a3c73c03da12d0d57567866932d02001e7ccebef78a7b",
+  "features": "bddab8b137d354bdd20010c809bebf3619fcedbbc227b1fea3fdb30c05e6be25",
+  "statuses": {
+    "completed": 18425,
+    "collision": 9129,
+    "slipped": 170
+  },
+  "steps": 1767538287
+}

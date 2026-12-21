@@ -72,6 +72,7 @@ packages = ["src/atompile", "src/nanollm"]
 "weights/tester-short-spatial-conditional.safetensors" = "atompile/_assets/weights/tester-short-spatial-conditional.safetensors"
 "weights/tester-short-geometry-global.safetensors" = "atompile/_assets/weights/tester-short-geometry-global.safetensors"
 "weights/tester-short-geometry-conditional.safetensors" = "atompile/_assets/weights/tester-short-geometry-conditional.safetensors"
+"weights/cycle-linear.json" = "atompile/_assets/weights/cycle-linear.json"
 "weights/NOTICE.md" = "atompile/_assets/weights/NOTICE.md"
 "third_party/Apache-2.0.txt" = "atompile/_assets/third_party/Apache-2.0.txt"
 "weights/gear-lookup.json.gz" = "atompile/_assets/weights/gear-lookup.json.gz"

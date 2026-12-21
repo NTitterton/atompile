@@ -32,8 +32,8 @@ def test_export_and_replay(tmp_path, monkeypatch):
             assert set(a) == {"rank", "code", "logp", "short"}
             assert set(a["short"]) == set(COLUMNS)
     assert sum(p["code"].startswith("0") for r in rows for p in r["proposals"]) == 164
-    for policy in ("first", "delivered", "league"):
-        role = "v1.rank1" if policy == "first" else "v1." + policy
+    for policy in exam.POLICIES:
+        role = {"first": "v1.rank1", "linear": "v1.learned"}.get(policy, "v1." + policy)
         key = {q["id"]: q["choices"][role] for q in panel}
         a = exam.controls(policy, rows)
         assert a == key

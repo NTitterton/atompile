@@ -14,11 +14,12 @@ import numpy as np
 from atompile import grade, resources
 
 from .cycle_game import COUNT, ProposalSet
-from .screen import COLUMNS
+from .screen import COLUMNS, Ranker
 
 QUESTIONS = "eeb2b2c406566522c964044768b7ef806d04990024152a1f5226a597d65cd5ab"
 MENUS = resources.DRIVE_PREVIEW.with_name("cycle-questions.jsonl.gz")
-POLICIES = ("first", "league", "delivered")
+POLICIES = ("first", "league", "delivered", "linear")
+LINEAR = "604b803561db77b8aa0cc5e19145860183d111dac1a98d788481f56ace3daaca"
 
 
 def _read(path, pin):
@@ -51,13 +52,25 @@ def export(path):
         f.write(raw)
 
 
+def ranker():
+    raw = resources.GEAR_LOOKUP.with_name("cycle-linear.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != LINEAR:
+        raise ValueError("Different linear selector")
+    return Ranker.from_dict(grade._load(raw))
+
+
 def controls(policy, rows):
     """Reproduce an inexpensive baseline using the same tie order as the study."""
     if policy not in POLICIES:
         raise ValueError("Unknown policy")
     answers = {}
+    model = ranker() if policy == "linear" else None
     for row in rows:
         q = ProposalSet.from_row(row)
+        if model is not None:
+            short = {r["code"]: r["short"] for r in row["proposals"]}
+            answers[q.id] = model.choose(q.codes, short)["learned"]
+            continue
         best = 0
         if policy != "first":
             j = COLUMNS.index("all_delivered" if policy == "delivered" else policy)
