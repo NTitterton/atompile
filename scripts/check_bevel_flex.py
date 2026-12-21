@@ -69,7 +69,7 @@ def audit(folder, pin):
     receipt = verify(folder, sha256=pin)
     db = Snapshot(folder, sha256=pin)
     for path in package.SOURCES:
-        if digest(path) != digest(db.root / "provenance" / path.name):
+        if digest(path) != digest(db.root / package.provenance(path)):
             raise ValueError("Different source file " + path.name)
     cfg, base, frames = study.inputs()
     book = study.archive(cfg, frames)

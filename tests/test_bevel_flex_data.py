@@ -94,3 +94,12 @@ def test_full_snapshot(monkeypatch):
     assert start.positions.shape == (10092, 3)
     assert start.info["state_id"] == edge["from_state"]
     assert (end is None) == (edge["to_state"] is None)
+
+
+def test_provenance_keeps_both_plan_and_outcomes(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    module = importlib.import_module("bevel_flex_package")
+    entries = {module.provenance(p): p for p in module.SOURCES}
+    assert len(entries) == len(module.SOURCES)
+    assert entries["provenance/bevel-flex-plan.json"] == Path("configs/bevel-flex.json")
+    assert entries["provenance/bevel-flex.json"] == Path("reports/bevel-flex.json")

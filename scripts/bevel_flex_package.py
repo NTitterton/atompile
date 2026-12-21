@@ -41,6 +41,11 @@ SOURCES = tuple(
 )
 
 
+def provenance(path):
+    name = "bevel-flex-plan.json" if path == experiment.peaks.CONFIG else path.name
+    return "provenance/" + name
+
+
 def batched(items, size):
     for i in range(0, len(items), size):
         yield items[i : i + size]
@@ -154,7 +159,7 @@ def build(dest):
         if info["starts"] != 387:
             raise ValueError("Incomplete peak coverage")
         for path in SOURCES:
-            pkg.add(path, "provenance/" + path.name)
+            pkg.add(path, provenance(path))
         pkg.finish(
             CARD,
             "AtomPile Bevel Flex",
