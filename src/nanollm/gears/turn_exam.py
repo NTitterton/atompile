@@ -143,7 +143,10 @@ def compare(measured, left, right, *, interval=INTERVAL):
 
 def configure(parser):
     sub = parser.add_subparsers(dest="operation", required=True)
+    from . import turn_head
+
     fast_command.configure(sub)
+    turn_head.configure(sub)
     command = sub.add_parser("export", help="Write blind prompts and 75 legal choices per line")
     command.add_argument("out", type=Path, help="New JSON Lines file")
     command.add_argument(
@@ -197,6 +200,10 @@ def configure(parser):
 
 
 def run(a):
+    if a.operation == "replay":
+        from . import turn_head
+
+        return turn_head.run(a)
     if a.operation == "estimate":
         return fast_command.run(a)
     if a.operation in {"export", "choose"} and a.disjoint:

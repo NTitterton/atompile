@@ -216,6 +216,29 @@ nanollm turns choose fixed.json --code 102
 
 Generate exactly one code for each of the 960 IDs, preserving zeros on the left. Use a JSON object mapping each digest to a string. Avoid changing a policy after inspecting evaluation results. The [five-choice exam](robust.md#can-gpt-oss-narrow-the-search) has 96 of these prompts and a smaller action set. It also gives each of its players the short-screen results of the five proposals.
 
+### Replay GPT-OSS on a CPU
+
+The [replay command](../src/nanollm/gears/turn_head.py) computes new probabilities from the 960 saved final hidden states of [GPT-OSS-120B](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a). Try changing the strength of a learned update. These commands run without Torch, a network connection or any simulation grades.
+
+```sh
+nanollm turns replay --index 3
+nanollm turns replay --index 3 --policy log.league --strength 0.5
+nanollm turns replay --index 3 --policy log.league --out answers.json
+nanollm turns replay --index 3 --policy short.sft --seed 617 --top 75 --json
+```
+
+On the third prompt the base picks `202` with 62.85% probability **conditional on drawing a legal action**. Only 2.43 × 10⁻¹⁴ of its next-token probability lies on those 75 tokens. The three `log.league` adapters put 99.40% there on average. Their top choice `101` has 21.40% conditional probability. That moves the centers 0.75 Å closer and changes the tooth offset from 3 to 1. Neither probability estimates the chance that the gears work.
+
+| Training feedback | After supervision | After self-play |
+| --- | --- | --- |
+| [Two pitches and 36 disturbances](#which-part-of-training-benefits-from-longer-runs) | `short.sft` | `short.league` |
+| [Stationary scans with linear interpolation](fast-turns.md) | `original.sft` | `original.league` |
+| [Stationary scans with log energy and derivatives](fast-turns.md#why-change-the-interpolation) | `log.sft` | `log.league` |
+
+Without `--seed` the command averages conditional distributions for 617, 1279 and 8029. Set `--strength` between 0 and 1 to multiply the LoRA update before adding it to the original 75 logits. At zero every adapter returns the original base distribution. The other 201,013 rows remain unchanged. Their log partition supplies the rest of the probability mass. The [saved states](../examples/drive/turn-states.parquet) and [menu](../examples/drive/turn-tokens.json) are bound to the questions and token IDs in the [feature record](../reports/full-states.json). Each output adapter updates 189,120 parameters.
+
+With the [short](../reports/heads-short.json) and [scan](../reports/heads-scans.json) checkpoints the CPU evaluator recovered all 23,040 decisions from 18 individual adapters and six ensembles on two different computers. From a checkout, verify the comparison with `python scripts/export_turn_heads.py short scans --verify`. Only these exact prompts can reuse the frozen states. For new requests or a model with attention updates, run the model on the [Spark](training.md#run-one-design-on-the-spark). For a new placement brief on CPU, try the geometry policies below.
+
 ### Ask a trained policy for a physical placement
 
 The seven geometry policies in the CPU installation read the printed request and score its 75 legal mounts. They require neither Torch nor a network connection. Try one of the bundled prompts, or pass a plain-text brief in the [same format](../src/nanollm/gears/coordinate_inputs.py) with `--prompt request.txt`. The rankings are conditional action probabilities, so a high probability does not certify a design.

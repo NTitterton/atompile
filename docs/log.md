@@ -1756,3 +1756,7 @@ A [training pilot](fast-turns.md#why-change-the-interpolation) with a logarithmi
 The first two builds of the [logarithmic interpolation](fast-turns.md#did-the-forecasts-reproduce) disagreed on six of 96,000 training grades. After matching the floating-point operations, both hosts produced identical tables and all 151,800 estimated motions agree. Measured 4,077 false passes and 4,515 false rejections on the original development games. In a fresh wheel, the [analytical choice](../reports/scan-example.json) passed three of four direct trials at both resolutions. It missed the overload in the remaining case.
 
 Trained two matched sets of rank-64 output adapters on the fixed GPT-OSS-120B states using only estimated supervision and estimated self-play rewards. Recovered all 24,192 decisions on both hosts. The two league ensembles disagreed on 453 of 960 test prompts. Wait for the original direct training runs and commitments before scoring these choices.
+
+## 2026-12-21 · Replay a language model update on a laptop
+
+Published [CPU replay](full-turns.md#replay-gpt-oss-on-a-cpu) for the 960 fixed test questions. Independently rebuilt the 18 short and estimated-reward adapters on macOS and Linux. Replaying their updates and the six ensembles matched 23,040 saved decisions on both machines. A fresh wheel without Torch matched the 960 choices of `log.league` and recovered the unmodified base at zero strength. This check uses no test grades.

@@ -1,0 +1,127 @@
+{
+  "features": "0ab4dc1371f2d46e41f31324adfbebc7f964b3cbe2aa00e2af8facfe06677146",
+  "requests": "d6e5c73e9e5c595213c38dc0fc69f79b077515153e022202c916be4f33a724e7",
+  "states": "0aca4cc938969731de093cbf0f4fa547b89248091b5bcce97a89870c7b8975ad",
+  "tokens": "1b3e892271ad131bd12447563e279f8e6a67fb548beacebd0222615c2486ed9b",
+  "group": "scans",
+  "training": "4f62d3f2527b8ab96890fe5b55a1649d5ef694ef2c0691650b2e91f21aeab3bc",
+  "script": "e3bc060ce12444334080bd3377876e13916e579cde82eae70293bf4550840b5b",
+  "choices": "7bbd512f4e3936a18f683ff919a0e49f46855e91ebd1b520b4922ff42081571c",
+  "models": {
+    "original.sft.617": {
+      "choices": "e2cc242450f3c3a4f161f513c1fb7a7d6c836563471f7e0bee161928a52ebc4e",
+      "distinct": 16,
+      "min_mass": 0.9249830384,
+      "mean_mass": 0.9799347227,
+      "mean_top": 0.0467777823
+    },
+    "original.sft.1279": {
+      "choices": "737315bbc0c07b39cf738898b8dbe9673725e849ca3fe3de1831135faa8dd8ad",
+      "distinct": 18,
+      "min_mass": 0.9206191785,
+      "mean_mass": 0.9789248027,
+      "mean_top": 0.0485191641
+    },
+    "original.sft.8029": {
+      "choices": "c5cf1a5dc83631fa52a977c047f5157da8013129ecec36d4bd14c9594a3915a5",
+      "distinct": 27,
+      "min_mass": 0.9348328448,
+      "mean_mass": 0.9818157507,
+      "mean_top": 0.0390745013
+    },
+    "original.sft": {
+      "choices": "dd579ff44f8f4be3864eb21ca5bea21f702482d208be04fc21913338f9ecc1a6",
+      "distinct": 26,
+      "min_mass": 0.9268116872,
+      "mean_mass": 0.980225092,
+      "mean_top": 0.0407681087
+    },
+    "original.league.617": {
+      "choices": "6934c623b1ffe2594948000ba5ea1fb65903d22dc0637a1e733c5a6551faa56e",
+      "distinct": 8,
+      "min_mass": 0.9850580628,
+      "mean_mass": 0.9964120181,
+      "mean_top": 0.1657550829
+    },
+    "original.league.1279": {
+      "choices": "a6e93ecd6b77b03a034a6105974dac5920a8b7e9babd49a1ae20e5657a81ff49",
+      "distinct": 8,
+      "min_mass": 0.9760924581,
+      "mean_mass": 0.9943519165,
+      "mean_top": 0.1355116797
+    },
+    "original.league.8029": {
+      "choices": "1eaefa273473e3e7cc660171de433bf5c47b1dd2d21428da18e0da7ca5a51378",
+      "distinct": 7,
+      "min_mass": 0.9685273102,
+      "mean_mass": 0.9928246485,
+      "mean_top": 0.1363501314
+    },
+    "original.league": {
+      "choices": "c747f8be3c3ea86475c25672983adff1dba04aa9c42a1f02fb3f669c4b31fa8f",
+      "distinct": 8,
+      "min_mass": 0.9765592771,
+      "mean_mass": 0.9945295277,
+      "mean_top": 0.1199278248
+    },
+    "log.sft.617": {
+      "choices": "66d823dc135c0345a38fc3dabc798fde16bada56b6ff2023bbacae82d328eb57",
+      "distinct": 23,
+      "min_mass": 0.9169575571,
+      "mean_mass": 0.9785193102,
+      "mean_top": 0.0476329088
+    },
+    "log.sft.1279": {
+      "choices": "6c5373834c82374a2db15599ecd7ce0226a8a090fd67d2f23498252d5dc73028",
+      "distinct": 30,
+      "min_mass": 0.9262580395,
+      "mean_mass": 0.9819229146,
+      "mean_top": 0.0402256424
+    },
+    "log.sft.8029": {
+      "choices": "1cffb0a50bb61d4945346c53ead5d73593f9c5a0f067349c507954113850a41c",
+      "distinct": 18,
+      "min_mass": 0.9217014282,
+      "mean_mass": 0.9796252771,
+      "mean_top": 0.0478759057
+    },
+    "log.sft": {
+      "choices": "8336c91dc3537b378ddf05ec79e296f63aec3bdc047202374a5042586fb86e52",
+      "distinct": 27,
+      "min_mass": 0.9216390083,
+      "mean_mass": 0.9800225006,
+      "mean_top": 0.0422716378
+    },
+    "log.league.617": {
+      "choices": "b6e07580c9d7c0d2277adad2b52172a224d44e7f98691084460d60935bbb13e1",
+      "distinct": 4,
+      "min_mass": 0.987493535,
+      "mean_mass": 0.9972300825,
+      "mean_top": 0.2839680313
+    },
+    "log.league.1279": {
+      "choices": "9b375258f8b80e717ea6fb408e92bcf6616e402f299faef02b412ceed142eac1",
+      "distinct": 9,
+      "min_mass": 0.9789685578,
+      "mean_mass": 0.9958783561,
+      "mean_top": 0.1572550907
+    },
+    "log.league.8029": {
+      "choices": "c75367170b479fc662240ad03d31f6b5e0df80a015f56817e66a5ead07452c2e",
+      "distinct": 7,
+      "min_mass": 0.9653885558,
+      "mean_mass": 0.9926825376,
+      "mean_top": 0.193653173
+    },
+    "log.league": {
+      "choices": "3fd98ea123cbde04c642db6413d4b9e4f74e8e648cab9fae60f71d168ae24642",
+      "distinct": 5,
+      "min_mass": 0.9772835495,
+      "mean_mass": 0.9952636588,
+      "mean_top": 0.1837822491
+    }
+  },
+  "comparisons": 15360,
+  "bytes": 9078504,
+  "sha256": "35ad4b72eacf9e20ca0ff79e751a29a61dcc050db75847c70327d92305cbeae7"
+}

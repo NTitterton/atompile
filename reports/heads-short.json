@@ -1,0 +1,71 @@
+{
+  "features": "0ab4dc1371f2d46e41f31324adfbebc7f964b3cbe2aa00e2af8facfe06677146",
+  "requests": "d6e5c73e9e5c595213c38dc0fc69f79b077515153e022202c916be4f33a724e7",
+  "states": "0aca4cc938969731de093cbf0f4fa547b89248091b5bcce97a89870c7b8975ad",
+  "tokens": "1b3e892271ad131bd12447563e279f8e6a67fb548beacebd0222615c2486ed9b",
+  "group": "short",
+  "training": "040b770e70d388bc9a5c3ca80a5a0a043317675a7da877f0699122b44696715f",
+  "script": "e3bc060ce12444334080bd3377876e13916e579cde82eae70293bf4550840b5b",
+  "choices": "83c207bff65497e45cd34c72aa4958eebe179c8f6ea64ced32b5de22b0cd1aba",
+  "models": {
+    "short.sft.617": {
+      "choices": "6122ef7b5d17b7159313d3144dfdeba079b6b9983369b5cd01d7ed40d9c708cd",
+      "distinct": 30,
+      "min_mass": 0.9563294363,
+      "mean_mass": 0.9891419366,
+      "mean_top": 0.0392015235
+    },
+    "short.sft.1279": {
+      "choices": "a32a97203af360f0a68ad982a40199586d90ecfed3efd819001ddfe2578824a2",
+      "distinct": 32,
+      "min_mass": 0.9479836199,
+      "mean_mass": 0.9875459224,
+      "mean_top": 0.0386646632
+    },
+    "short.sft.8029": {
+      "choices": "64a027e18bb4b43a4dbe2e0f7624071950005d0d2a7a653b21a6f5e4e74f6171",
+      "distinct": 35,
+      "min_mass": 0.9419159517,
+      "mean_mass": 0.9853707047,
+      "mean_top": 0.0379915029
+    },
+    "short.sft": {
+      "choices": "5f95757b3656407e275105d09d66b4311ac6ac5b89c3d2269eb4b0d2367ec04b",
+      "distinct": 38,
+      "min_mass": 0.948899002,
+      "mean_mass": 0.9873528546,
+      "mean_top": 0.036249848
+    },
+    "short.league.617": {
+      "choices": "77bbef8882ce866f52c25afbf1f30760becad0101aefbed31ffe4d3d8435e0be",
+      "distinct": 5,
+      "min_mass": 0.9832696161,
+      "mean_mass": 0.996762238,
+      "mean_top": 0.2201420264
+    },
+    "short.league.1279": {
+      "choices": "a7865650d132e136686a73fb7dd7551060c8189f6235349d20dbed3a5d4aafce",
+      "distinct": 9,
+      "min_mass": 0.9860762784,
+      "mean_mass": 0.9975854341,
+      "mean_top": 0.1407557723
+    },
+    "short.league.8029": {
+      "choices": "adfc9ffcac7e70092a1f170fcff73d94019ea1ac9fd34731133192e246048b77",
+      "distinct": 6,
+      "min_mass": 0.9877830316,
+      "mean_mass": 0.9978861761,
+      "mean_top": 0.1891442355
+    },
+    "short.league": {
+      "choices": "922564d7c03ac24bccafceda72b104b0c37b8edcbff269a9ecc933502930ff92",
+      "distinct": 8,
+      "min_mass": 0.985709642,
+      "mean_mass": 0.9974112828,
+      "mean_top": 0.1761277403
+    }
+  },
+  "comparisons": 7680,
+  "bytes": 4539288,
+  "sha256": "2318c9eedc7cb8f7fcc669cea8b70e51fe6de9dd96833e22662546e1718e08d7"
+}

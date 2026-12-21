@@ -123,6 +123,13 @@ uv run --isolated --frozen --no-dev nanollm match examples/briefs/assembly.json 
   --left 057 124 206 300 412 --right 060 159 200 303 400
 ```
 
+To [replay GPT-OSS on a CPU](docs/full-turns.md#replay-gpt-oss-on-a-cpu), apply a trained output adapter to any of 960 saved prompts. Change its strength or compare the updated ranking with the original base distribution.
+
+```sh
+uv run --isolated --frozen --no-dev nanollm turns replay --index 3
+uv run --isolated --frozen --no-dev nanollm turns replay --index 3 --policy log.league
+```
+
 To [rank 75 mounts for one request](docs/full-turns.md#ask-a-trained-policy-for-a-physical-placement), try a geometry policy trained against an opponent that looks for failures. This uses only the printed brief. The [other six policies](docs/full-turns.md#ask-a-trained-policy-for-a-physical-placement) include the supervised and self-play controls.
 
 ```sh
