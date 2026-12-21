@@ -152,3 +152,86 @@ def test_real_trimmed_pair(study):
                 np.testing.assert_array_equal(a.atoms.xyz, b.atoms.xyz)
                 np.testing.assert_array_equal(a.bonds, b.bonds)
         assert expected[2:] == actual[2:]
+
+
+def test_weaker_sign_determines_success(study):
+    score = importlib.import_module("two_way_results")
+    cfg = study.settings()
+    cases = list(study.cases(cfg, "test").values())
+
+    def point(i, x, y):
+        def entry(v):
+            return dict(
+                run=dict(admissible=v is not None, delivery_fraction=v),
+                trial=study.asdict(cases[i]),
+                index=i,
+            )
+
+        return score.pair(entry(x), entry(y))
+
+    baseline = [point(i, 0.96, 0.6) for i in range(32)]
+    improved = [point(i, 0.82, 0.8) for i in range(32)]
+    c = score.contrast(cfg, improved, baseline, interval=True)
+    assert c["difference"] == pytest.approx(0.2)
+    assert c["interval"] == pytest.approx([0.2, 0.2])
+    assert c["common"] == 32 and c["on_common"] == pytest.approx(0.2)
+    for i in range(0, 32, 4):
+        improved[i] = point(i, 0.96, None)
+        assert improved[i]["floor"] == 0
+        assert improved[i]["training"] == pytest.approx(0.12)
+    changed = score.contrast(cfg, improved, baseline, interval=True)
+    assert changed["lost"] == list(range(0, 32, 4)) and changed["common"] == 24
+    assert changed["difference"] == pytest.approx(0)
+    assert changed["interval"] == pytest.approx([0, 0], abs=1e-10)
+    assert changed["on_common"] == pytest.approx(0.2)
+    with pytest.raises(ValueError, match="installations"):
+        score.contrast(cfg, improved, baseline[::-1])
+
+
+def test_selection_uses_only_the_registered_decisions(study):
+    cfg = study.settings()
+    menu = list(study.menu(cfg))
+    face = {k: [list(p) for p in menu if p[0] == k][:3] for k in study.ARMS}
+    prior = dict(choices=face, phase="shortlist", protocol=study.digest(study.PLAN))
+    jobs = list(study.jobs(cfg, "validation", prior))
+    rows = []
+    for j in jobs:
+        k = j.policy[0]
+        g = face[k].index(list(j.policy))
+        v = [0.99, 0.85, 0.82][g]
+        if g == 0 and j.task[1] < 5 and j.task[2].setup == 7:
+            v = 0
+        if k == "parallel":
+            v *= 0.95
+        row = j.contract()
+        row.update(
+            run=dict(
+                request={"loads": list(j.task[2].request().loads)},
+                delivery_fraction=v,
+                admissible=v > 0,
+            )
+        )
+        rows.append(row)
+    data = dict(plan=dict(stage="validation"), rows=rows)
+    outcome = study.decide(cfg, "selection", data, prior)
+    assert outcome["winner"] == face["opposed"][1]
+    assert outcome["choices"] == {k: [face[k][1]] for k in study.ARMS}
+    rows[1]["initial_contact_ev"] = -7.0
+    with pytest.raises(ValueError, match="pair"):
+        study.decide(cfg, "selection", data, prior)
+    with pytest.raises(ValueError, match="pair"):
+        list(study.paired(rows[:2]))
+    with pytest.raises(ValueError):
+        list(study.paired(rows[:1]))
+
+
+def test_recover_completed_runs(study):
+    score = importlib.import_module("two_way_results")
+    p = Path("reports")
+    if not (p / score.ARCHIVE).exists():
+        pytest.skip("Full campaign has not been archived")
+    result = score.build(study.RUNS, p, p, "duration", True, False)
+    assert result["reference"]["n"] == 18
+    assert result["stages"]["development"]["trials"] == 2916
+    for sample in result["test"].values():
+        assert sample["contrasts"]["overall_minus_reference"]["n"] == 32

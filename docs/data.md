@@ -487,7 +487,7 @@ The four input commands `list`, `fetch`, `build` and `status` all accept `--v1` 
 
 ## Read a few rows before copying everything
 
-The [reader](../src/atompile/snapshot.py) works with the full dataset or any of its four smaller editions. Start with just `manifest.json` in the destination directory. These commands list configurations, splits, row counts, file counts and compressed sizes, then identify the exact files for one sample. Pass `--sha256` with a trusted manifest digest to check that the list belongs to the dataset you expect.
+The [reader](../src/atompile/snapshot.py) works with the full dataset or any of its four smaller editions. Use the [partial downloader](../RELEASE.md#download-selected-tables) to obtain selected rows and credits with no account, or start with just `manifest.json` in the destination directory. These commands list configurations, splits, row counts, file counts and compressed sizes, then identify the exact files for one sample. Pass `--sha256` with a trusted manifest digest to check that the list belongs to the dataset you expect.
 
 ```sh
 D=artifacts/snapshots/v1/atompile
@@ -1083,7 +1083,7 @@ Use `--split test` only after freezing your selection. The original adapters use
 
 The [v1 measurement](../reports/exam.json) includes **4,564 validation and 7,238 test prompts**. All 11,802 were absent from the 2,552,128 supervised rows and the 118,171 preference pairs, including a check of the shorter program briefs before appending menus. Replaying the selected checkpoints gave a placement and science score of 0.480018 on the aligned labels. The original test used three different ANI force answers.
 
-The example below scores the selected responses on a private build. Only the grading script, test folder, responses and standard Python library are needed. Use the new key digest if you make a different exam.
+The example below scores the selected responses on a local build. Only the grading script, test folder, responses and standard Python library are needed. Use the new key digest if you make a different exam.
 
 ```sh
 python3 -I -S src/atompile/grade.py artifacts/examples/exam/test \
@@ -1508,7 +1508,7 @@ python scripts/science_evidence.py --verify artifacts/atompile/evidence --report
 
 ### Try the science questions in a browser
 
-Use the validation version for 1,652 practice questions without predictions. The test version has 2,502 questions with the measured evidence and the three GPT-OSS prediction files. Both require the complete evidence folder and the private AtomPile snapshot to build. Once built, each works offline. The default checks every answer against the [aligned score key](#score-a-new-model) and reads the original ANI reference vectors from the matching shards. The historical version only needs the evidence and predictions.
+Use the validation version for 1,652 practice questions without predictions. The test version has 2,502 questions with the measured evidence and the three GPT-OSS prediction files. Both require the complete evidence folder and the full AtomPile snapshot to build. Once built, each works offline. The default checks every answer against the [aligned score key](#score-a-new-model) and reads the original ANI reference vectors from the matching shards. The historical version only needs the evidence and predictions.
 
 Choose **Label check → Changed keys** to find the three corrected test items or the single corrected validation item. Reveal the answer to inspect the original and aligned vectors, both site indices and the earlier answer. Open the file with `#corrected` to start on those questions, or append `#` and a prompt ID to start at that item.
 

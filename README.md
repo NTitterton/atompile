@@ -65,6 +65,8 @@ These are pass counts. The [weighted score](docs/training.md#held-out-placement-
 
 **Work in progress.** The [download guide](RELEASE.md#recover-the-exact-v1-files) lists ready editions and immutable revisions. After installing the Hub extra, run `python scripts/download_v1.py preferences nanollm` for a small dataset and the main adapter.
 
+To start with the gears, `python scripts/download_tables.py --rotors` retrieves all three rotor tables and 5,120 reducer trials in **41.59 MB**. The [same command](RELEASE.md#download-selected-tables) can retrieve a range of training questions or a single dataset split.
+
 The [release index](reports/snapshots.json) lists 5,469 files totaling 47.45 GB. The folders live under `artifacts/snapshots/v1/`, outside Git. Copy just the folder for the task you want. Each smaller dataset includes data derived from the parent, so the sizes overlap in content.
 
 | Folder | Size | Contents |

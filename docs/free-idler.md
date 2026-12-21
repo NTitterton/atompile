@@ -25,14 +25,17 @@ Of twelve further four-pitch runs varying cuts, spacing and gain, one passed. It
 | 80.25 and 141.20 | 1.3 | 0.908 | 0.889 | 8.326 | 0.677 | Late speed, support, clearance |
 | 80.00 and 140.95 | 1.2 | 0.812 | 0.736 | 7.288 | 0.686 | Late speed |
 
-Run any of the three cases from the private AtomPile snapshot after [building the kernels](../AGENTS.md#checks).
+Run any of the three cases from the [rotor download](../RELEASE.md#download-selected-tables) after [building the kernels](../AGENTS.md#checks).
 
 ```sh
+python scripts/download_tables.py --rotors
 PYTHONPATH=src:scripts python - <<'PY'
+from pathlib import Path
+
 import idler_fields as fields
 from nanollm.transmission import free_idler as drive
 
-parts = fields.Stock(fields.PARENT)
+parts = fields.Stock(Path("artifacts/tables/atompile"))
 layout = drive.Layout((0, 0, 0), (79.75, 140.7))
 machine = parts.machine(layout, drive.Start())
 for pitches in (4, 32):

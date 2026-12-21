@@ -1611,3 +1611,8 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 
 - [One motor, two command signs](bidirectional.md) asks for a single layout that can start from the same free seat either way. Compare 81 parallel and 81 opposed layouts in separate games against a mounting adversary.
 - Checked the opposed pair by independent contact calculations on the trimmed S8 and S32 parts. At zero phase with centered parking, the nominal torques canceled to within 10⁻¹² eV in the three heights tested. Reserve the 32 fresh installations for the selected builds and orientation controls.
+
+## 2026-12-21 · Reproduce gear experiments from selected tables
+
+- Restored the [gear tables](../RELEASE.md#download-selected-tables) from Hugging Face anonymously. The 13 files took 41,589,219 bytes including credits, the public license notice and both manifests. Rechecked the three rotor libraries, reconstructed the two-shaft and three-shaft fixtures and verified all 5,120 reducer motions without reading the full snapshot.
+- Requested seven aligned training questions spanning two shards. The two Parquet files held 50,000 rows. Confirmed that the reader returned only the requested seven.

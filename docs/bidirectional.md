@@ -25,7 +25,7 @@ The [plan](../configs/bidirectional.json) uses ±1,620 pN nm at 150 ps per pitch
 
 ## Reproduce
 
-Use a [v1 snapshot](../RELEASE.md) at `artifacts/snapshots/v1/atompile` with the native contact and dynamics libraries built. Run each measurement step with `--workers N`. Jobs claim individual motions using file locks. Restarting after interruption rechecks saved records. Run the matching `--verify` after all workers exit. It requires every signed command and stores the complete ordered table used in the next decision.
+Build the native contact and dynamics libraries. Use a [v1 snapshot](../RELEASE.md) at `artifacts/snapshots/v1/atompile` or use the [41.59 MB rotor download](../RELEASE.md#download-selected-tables) and append `--snapshot artifacts/tables/atompile` to each measurement and contact check. Run each measurement step with `--workers N`. Jobs claim individual motions using file locks. Restarting after interruption rechecks saved records. Run the matching `--verify` after all workers exit. It requires every signed command and stores the complete ordered table used in the next decision.
 
 ```sh
 python scripts/bidirectional.py development --workers 5
@@ -39,3 +39,12 @@ python scripts/bidirectional.py test --verify
 python scripts/bidirectional.py duration --workers 4
 python scripts/bidirectional.py duration --verify
 ```
+
+To recover the selections and measurements, the [starting study](starting-speed.md) supplies 18 overlapping reference motions. Recompute the archive and CSV once both campaigns are complete.
+
+```sh
+python scripts/two_way_results.py --contacts
+python scripts/two_way_results.py --verify
+```
+
+The verification command reconstructs the game and its linear program, checks the initial seat for each sign, regrades every motion from the recorded work and mechanical quantities and repeats each paired comparison. The optional `--contacts` flag also evaluates the positions of all three interval peaks in each completed long motion. It checks the force on the input and compares the eight contact quantities between the whole assembly and the isolated pairs.

@@ -40,6 +40,31 @@ Use `python scripts/download_v1.py --all` to recover all 5,469 original files (4
 
 The archived cards originally described a private candidate. Publication added the [licenses](#licensing-and-attribution), navigation and new card checksums without changing weights or data tables. The published terms apply to the original v1 contributions as well. For the byte-exact original files needed by a reproduction script, use the downloader above.
 
+## Download selected tables
+
+For the gear experiments, **41.59 MB** covers all 100 rotor records across the three parts tables, 5,120 reference reducer trials, their selection and grading records, both manifests, the data license and source notices. Some rotor shapes appear in several tables. With the Hub extra installed, run the following from the checkout.
+
+```sh
+python scripts/download_tables.py --rotors
+python scripts/download_tables.py --rotors --verify
+atompile inspect artifacts/tables/atompile reducer_motion test
+atompile reducer artifacts/tables/atompile artifacts/reduction.html
+```
+
+The final command checks the reference motions and writes an offline viewer. Use this same download for the [free idler](docs/free-idler.md) and [two-direction game](docs/bidirectional.md#reproduce). Both accept a partial snapshot when checking contacts.
+
+For other data, select a configuration and split. This example reads seven training questions across a file boundary. It transfers two whole Parquet files with 50,000 rows in total. A fresh download including metadata takes 10.32 MB.
+
+```sh
+python scripts/download_tables.py --table tasks_aligned train --offset 24997 --take 7 --plan
+python scripts/download_tables.py --table tasks_aligned train --offset 24997 --take 7
+atompile inspect artifacts/tables/atompile tasks_aligned train --offset 24997 --take 7 --columns source task prompt
+```
+
+- To select another dataset, supply its folder name before `--table`. For example, `python scripts/download_tables.py machines --table machine_prompts test`. When selecting complete splits, repeat `--table CONFIG SPLIT` for each.
+- `--plan` retrieves just the pinned manifests and lists the files and remaining bytes. The default transfer limit is 100 MB per invocation after the manifests. Use `--limit-mb` to change it. Rerunning a selection adds missing files and checks the originals. `--verify` uses only local files.
+- The [downloader](scripts/download_tables.py) keeps partial copies under `artifacts/tables/`. Use `--out` to change that parent directory. Keep complete editions separate. The original manifest lists every table in the edition even when only a few files are present. `HUB-MANIFEST.json` pins the published notice. All requested data files must match **both** manifests.
+
 ## Stream a few rows first
 
 This example reads three comparisons from Preferences without a checkout, a token or a full download. It needs `huggingface_hub` and `pyarrow`. The single batch avoids a shutdown problem seen on macOS with PyArrow 25 when stopping a `datasets` stream early.

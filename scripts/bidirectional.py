@@ -365,7 +365,7 @@ def audit(cfg, stage, data, decision):
         raise ValueError("Missing launch")
 
 
-def measured(cfg, stage, root, decision, workers, verify):
+def measured(cfg, stage, root, decision, workers, verify, snapshot=fb.SNAPSHOT):
     order = list(jobs(cfg, stage, decision))
     meta = dict(
         **protocol(stage, order, decision), **base.drive.context(cfg), governor=digest(gv.LIBRARY)
@@ -381,7 +381,7 @@ def measured(cfg, stage, root, decision, workers, verify):
         with (here / ".init").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             base.drive.store(here / "plan.json", meta)
-    bench = None if verify else base.drive.fw.Bench(fb.SNAPSHOT, cfg["snapshot"])
+    bench = None if verify else base.drive.fw.Bench(snapshot, cfg["snapshot"])
 
     def one(j):
         name = fingerprint(j.contract())
@@ -442,9 +442,12 @@ if __name__ == "__main__":
     p.add_argument("stage", choices=STAGES)
     p.add_argument("--workers", type=int, choices=range(1, 11), default=2)
     p.add_argument("--out", type=Path, default=RUNS)
+    p.add_argument(
+        "--snapshot", type=Path, default=fb.SNAPSHOT, help="Full v1 or the --rotors tables"
+    )
     p.add_argument("--verify", action="store_true")
     args = p.parse_args()
     cfg = settings()
     prior = previous(cfg, args.stage, args.out)
     if args.stage not in ("shortlist", "selection"):
-        measured(cfg, args.stage, args.out, prior, args.workers, args.verify)
+        measured(cfg, args.stage, args.out, prior, args.workers, args.verify, args.snapshot)
