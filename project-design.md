@@ -81,6 +81,10 @@ Use the same parts and mounting errors to separate three effects. [Changing the 
 
 Use higher fidelity where disagreements affect decisions. In the [mobile-atom experiments](docs/motion.md#short-flexible-transmission-test), hold selected axle atoms and heat the rest. Inspect alternative starting geometries to distinguish a bad tooth encounter from a trapped bearing. Check selected forces on [small fragments](docs/contacts.md) and compare against changes in electronic energy. None of the short tests measures sustained behavior under real wear.
 
+### What changes when the shafts cross?
+
+Use the [right-angle drive](docs/bevel.md) to test two independent nanotube reactions and a free follower on a different axis. Moving an entire shaft and rotating a stationary bearing affect different terms in the work balance. Require the same installation to transmit power in both senses. Hold out complete combinations of installation error and operating conditions.
+
 ### Which results can be used for selection?
 
 | Question | What can change | What stays out of training |

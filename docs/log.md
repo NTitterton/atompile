@@ -1768,3 +1768,9 @@ Added [single-seed PEFT export](full-turns.md#expand-one-checkpoint-for-peft) wi
 ## 2026-12-21 · Prepare the full comparison for distribution
 
 Extended the [Full Turns exporter](full-turns.md#export-one-model-for-inference) to carry the compact controls alongside a single PEFT model. Check that the selected control recreates both standard PEFT files byte for byte and that the three compact files appear only in this experiment. Verified this path using a previous short fit on both hosts. Direct full-cycle simulations are still running.
+
+## 2026-12-21 · A right-angle drive on fixed nanotube supports
+
+Recovered a separate [10,092-atom assembly](bevel.md) with both bearings in the original drawing. The first fast pilots at the CAD position stopped for close contact. The slower 1.375 Å outward adjustment gave a promising bidirectional reference. Verified the two periodic support curves, direct gear forces, torques and integration prefixes on both hosts. The commanded input can hide high instantaneous torque requirements. Record these alongside the work and clearance checks.
+
+Fixed the [bevel game](../configs/bevel.json) after the pilots and before the 2,592-design study. Both directions share one atomic installation. Compare with the pilot choice on separate installation errors, speeds and loads. Use extra launches from rest, finer time steps and sustained operation to test the limits of any improvement.

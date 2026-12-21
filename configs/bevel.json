@@ -1,0 +1,288 @@
+{
+  "version": "bevel-v1",
+  "source": "f0552ef71ab8a6cd96785b841b91042ba515eadefe4d6875b84516f2b2199c2f",
+  "checks": "267d0e133426831fb0f88de365d8cbf9b48aa9faa3db46e3feac4c7ea204edbe",
+  "supports": "ff7a5df50c5e2cae574ffcae7f8f091784ea6153a9c4a7cc19e449a0f6fd1ce1",
+  "use": "Both signs share a build and the same errors. Both start warm except the cold transfer panel. The input follows a prescribed path.",
+  "grid": {
+    "outward_angstrom": [
+      1.125,
+      1.375,
+      1.625
+    ],
+    "lateral_angstrom": [
+      -0.25,
+      0,
+      0.25
+    ],
+    "output_index": [
+      -1,
+      0,
+      1
+    ],
+    "output_denominator": 24,
+    "input_count": 32,
+    "order": [
+      "drive",
+      "output",
+      "lateral",
+      "output_index",
+      "input_index"
+    ]
+  },
+  "reference": [
+    1.375,
+    1.375,
+    0,
+    0,
+    0
+  ],
+  "original": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "gates": {
+    "max_mesh_nn": 8,
+    "max_shaft_nn": 16,
+    "max_guide_nn": 16,
+    "min_r_over_sigma": 0.68,
+    "max_phase_teeth": 0.3,
+    "max_ratio_deviation": 0.05,
+    "max_energy_error": 0.005,
+    "completion": true
+  },
+  "credits": "Viscous work divided by positive input work plus depletion of total stored energy, zero for any failure. For paired launches take 75% of the lower credit plus 25% of the mean.",
+  "fields": [
+    "drive_angstrom",
+    "output_angstrom",
+    "lateral_angstrom",
+    "phase_teeth",
+    "start_teeth",
+    "pitch_ps",
+    "load_pn_nm"
+  ],
+  "training": {
+    "dt_ps": [
+      0.01
+    ],
+    "pitches": 8,
+    "conditions": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        36,
+        810
+      ],
+      [
+        -0.125,
+        -0.125,
+        0,
+        0,
+        0,
+        36,
+        810
+      ],
+      [
+        0.125,
+        0.125,
+        0,
+        0,
+        0,
+        36,
+        810
+      ],
+      [
+        0.125,
+        -0.125,
+        0.125,
+        0.01,
+        0.03,
+        33,
+        900
+      ],
+      [
+        -0.125,
+        0.125,
+        -0.125,
+        -0.01,
+        -0.03,
+        39,
+        720
+      ],
+      [
+        0,
+        0,
+        0.125,
+        -0.01,
+        0.03,
+        42,
+        810
+      ]
+    ]
+  },
+  "play": {
+    "rounds": 4096,
+    "rate": 0.125,
+    "pair_size": 2,
+    "adversary_weight": 0.5,
+    "objective": "Each action of the adversary places half its mass uniformly over all cases and half uniformly over a pair. Run simultaneous exponential weights from uniform, playing exact expected payoffs. Average play distributions across rounds.",
+    "shortlist": "Best mean, best pure worst-case game payoff, then four remaining with highest average play probability. Always add the reference. Break ties by the earlier index, rounding comparisons to 12 decimal places."
+  },
+  "randomized": {
+    "rng": "PCG64",
+    "units": "Draw consecutive integers on inclusive bounds in field order for each case, then divide by the specified denominators. Do not redraw.",
+    "bounds": [
+      [
+        -125,
+        125
+      ],
+      [
+        -125,
+        125
+      ],
+      [
+        -125,
+        125
+      ],
+      [
+        -10,
+        10
+      ],
+      [
+        -30,
+        30
+      ],
+      [
+        33,
+        42
+      ],
+      [
+        720,
+        900
+      ]
+    ],
+    "denominators": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1,
+      1
+    ]
+  },
+  "validation": {
+    "seed": 907191,
+    "cases": 12,
+    "pitches": 8,
+    "dt_ps": [
+      0.01
+    ],
+    "selection": "Highest equal blend of mean and mean of the four lowest paired scores. Then larger mean, then earlier index. Round to 12 decimals."
+  },
+  "testing": {
+    "seed": 922917,
+    "cases": 32,
+    "pitches": 8,
+    "dt_ps": [
+      0.01,
+      0.005
+    ],
+    "controls": [
+      "reference",
+      "mean",
+      "zero_input"
+    ],
+    "primary": "Change in paired service from reference to validation choice at 5 fs. Resample paired installations as units. Also report pass counts, mean delivery, common passes, reactions, motor torque and convergence.",
+    "bootstrap": {
+      "seed": 7236,
+      "repeats": 8192,
+      "interval": [
+        5,
+        95
+      ]
+    }
+  },
+  "cold": {
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pitches": 8,
+    "dt_ps": [
+      0.005
+    ],
+    "controls": [
+      "reference"
+    ]
+  },
+  "duration": {
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pitches": 24,
+    "dt_ps": [
+      0.005
+    ],
+    "controls": [
+      "reference"
+    ]
+  },
+  "refinement": {
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pitches": 8,
+    "dt_ps": [
+      0.0025
+    ],
+    "controls": [
+      "reference"
+    ]
+  },
+  "diagnostic": {
+    "pitch_ps": [
+      18,
+      36
+    ],
+    "load_pn_nm": [
+      360,
+      810
+    ],
+    "controls": [
+      "original",
+      "reference"
+    ],
+    "dt_ps": [
+      0.01,
+      0.005
+    ],
+    "pitches": 8
+  }
+}
