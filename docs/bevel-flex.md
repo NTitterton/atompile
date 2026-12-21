@@ -53,3 +53,40 @@ python scripts/bevel_relax.py --read
 ```
 
 The [measurement script](../scripts/bevel_relax.py) stores an array file per pose. It contains starting and relaxed coordinates in Å, both complete force fields in eV/Å and the energy and free force norm at every evaluation. An excluded initial pose stores its coordinates only. Use `--measure --limit 1` to measure one new pose. The local verification recomputes the distances and forces from these arrays. The read-only mode checks the published schedule and report hashes without a simulator.
+
+## Read the contact pairs
+
+The [Bevel Flex tables](../cards/bevel-flex.md) separate common starting poses from the two endpoint calculations. One raw array appears once even though the fixed sites change. Every array has 10,092 rows in the drawing's original order. The two support choices select masks on the same sites.
+
+These positions come from the test installations in the bearing game. Preserve that boundary when comparing game policies. The `case` field is the grouping key for a separate training or validation split within this force dataset. Always keep both directions, the two peak sources, all designs and the cold repeat with the corresponding installation.
+
+```python
+import json
+import numpy as np
+from atompile.snapshot import Snapshot
+from nanollm.bevel.relaxed import pairs
+
+pin = json.load(open("reports/bevel-flex-dataset.json"))["sha256"]
+db = Snapshot("artifacts/experiments/bevel-flex", sha256=pin)
+for contact, start, end in pairs(db):
+    if contact["excluded"]:
+        continue
+    print(contact["from_state"], end.info["support"])
+    print("Max displacement in Å", np.linalg.norm(end.positions - start.positions, axis=1).max())
+    print("Force on the first atom in eV/Å", end.forces[0])
+    break
+```
+
+After the measurements, the first three commands build the results, verify them against the archive and package the data. The following check recovers every contact row and repeats the distance and force-sum calculations from Parquet. The last command needs a local LAMMPS library. It evaluates every force component and energy on each exported structure without running the optimizer.
+
+```sh
+python scripts/bevel_flex_results.py
+python scripts/bevel_flex_results.py --verify
+python scripts/bevel_flex_package.py
+FLEX_DIR=artifacts/experiments/bevel-flex
+FLEX_SHA=$(python -c 'import json; print(json.load(open("reports/bevel-flex-dataset.json"))["sha256"])')
+python scripts/check_bevel_flex.py "$FLEX_DIR" --sha256 "$FLEX_SHA" --out reports/bevel-flex-audit.json
+python scripts/recompute_flex.py "$FLEX_DIR" --sha256 "$FLEX_SHA"
+```
+
+A separate diagnostic checked one shared start and both endpoints before running the full comparison. Using all tube sites as constraints gave 0.450 nN at the same pose where the anchors alone gave 0.431 nN. The Hugging Face reader opened each of the four tables. With the Mac's coordinates and an independent build on Linux, the largest difference among 90,828 force components was 1.71 × 10⁻¹⁰ eV/Å or less.

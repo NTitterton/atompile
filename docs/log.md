@@ -1852,3 +1852,7 @@ Selected design 1858 passed both signs of [all 32 new installations](bevel.md#di
 ## 2026-12-21 · Register a matched force comparison
 
 At a single diagnostic peak on the 10,092-site assembly, the static reaction fell from 6.09 to 0.43 nN under AIREBO minimization. The rim angles moved by up to 0.48°. Both systems checked the unrelaxed force against independent atom sums. The [comparison plan](bevel-flex.md) keeps the gear angles fixed across the three builds, accounts for two boundary choices and separates the cold failure from the installation estimates.
+
+## 2026-12-21 · Test sharing one starting structure
+
+A [three-state preview](bevel-flex.md#read-the-contact-pairs) kept one starting pose and both constrained minima. Across 90,828 components the largest force difference from a second LAMMPS build was below 1.71 × 10⁻¹⁰ eV/Å. Only the earlier diagnostic went into this preview. All four tables opened in streaming mode. The tests cover changed coordinates, an excluded installation, two support conditions and a pair spanning two files.
