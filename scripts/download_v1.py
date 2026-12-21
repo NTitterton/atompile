@@ -19,19 +19,25 @@ DEFAULT = Path("artifacts/snapshots/v1")
 
 
 def inventory():
-    catalog = json.loads(HUB.read_bytes())
-    original = json.loads(INDEX.read_bytes())["snapshots"]
+    return checked_registry(HUB, INDEX)
+
+
+def checked_registry(hub, index, *, experiments=False):
+    """Validate all public revision pointers before a download."""
+    catalog = json.loads(hub.read_bytes())
+    original = json.loads(index.read_bytes())["snapshots"]
     available = catalog["snapshots"]
-    if catalog["index"] != digest(INDEX) or available.keys() != original.keys():
-        raise ValueError("The Hub record and the v1 inventory disagree")
+    if catalog["index"] != digest(index) or available.keys() != original.keys():
+        raise ValueError("The Hub record and the snapshot inventory disagree")
     for name, r in available.items():
         adapter = original[name]["kind"] == "adapter"
         repo = "nicktitterton/nanollm" if adapter else "nicktitterton/atompile"
+        branch = "main" if name in ("nanollm", "atompile") else name.removeprefix("nanollm-")
         if (
-            r["repo_id"] != repo
+            not re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*", name)
+            or r["repo_id"] != repo
             or r["repo_type"] != ("model" if adapter else "dataset")
-            or r["branch"]
-            != ("main" if name in ("nanollm", "atompile") else name.removeprefix("nanollm-"))
+            or r["branch"] != (name if experiments else branch)
             or not all(re.fullmatch("[a-f0-9]{40}", r[k]) for k in ("archive", "revision"))
             or not re.fullmatch("[a-f0-9]{64}", r["manifest"])
             or r["archive"] == r["revision"]
@@ -45,8 +51,11 @@ def inventory():
 
 def obtain(name, destination, *, workers=4):
     available, original = inventory()
-    record = available[name]
-    expected = original[name]
+    return restore(name, destination, available[name], original[name], workers=workers)
+
+
+def restore(name, destination, record, expected, *, workers):
+    """Install a single pinned snapshot and leave an incomplete transfer resumable."""
     path = destination / name
     if path.is_symlink():
         raise ValueError("Choose a regular output folder")

@@ -67,3 +67,43 @@ def test_unseated_is_paired(launch):
     m = dict(status="unseated", cold=False, steps=0, failures=["unseated"], profile_sha256=None)
     observed, x = launch.switch_speed(None, m)
     assert x is None and observed == dict(m, cold=True)
+
+
+def test_charge_for_initial_speed(launch):
+    rep = importlib.import_module("starting_results")
+    # At t=0 the driver and follower have 2 and 1 eV. Each retains 0.5 eV at the end.
+    m = dict(
+        status="completed",
+        cold=False,
+        target_driver_rad_ps=0.5,
+        ratio=0.5,
+        driver_inertia_ev_ps2=16.0,
+        follower_inertia_ev_ps2=32.0,
+        positive_work_ev=8.0,
+        delta_driver_ev=-1.5,
+        delta_follower_ev=-0.5,
+        delta_energy_ev=-3.0,
+    )
+    assert rep.cost(m) == (3.0, 12.0)
+    assert rep.cost(dict(m, delta_energy_ev=-1.0)) == (3.0, 11.0)
+    assert rep.cost(dict(status="unseated")) == (None, None)
+    with pytest.raises(ValueError):
+        rep.cost(dict(m, delta_driver_ev=-5.5, delta_energy_ev=-7.0))
+
+
+def test_compare_one_initial_condition_at_a_time(launch):
+    rep = importlib.import_module("starting_results")
+    left = [
+        dict(index=i, admissible=i != 1, delivery=v, including_spin=v * 0.8)
+        for i, v in enumerate((0.5, 0.0, 0.7))
+    ]
+    right = [
+        dict(index=i, admissible=i > 0, delivery=v, including_spin=v)
+        for i, v in enumerate((0.0, 0.3, 0.6))
+    ]
+    r = rep.pair(left, right)
+    assert r["gained"] == r["lost"] == 1 and r["n"] == 3
+    assert r["difference"] == pytest.approx(0.1)
+    assert r["including_spin"] == pytest.approx(0.02)
+    with pytest.raises(ValueError):
+        rep.pair(left, right[::-1])

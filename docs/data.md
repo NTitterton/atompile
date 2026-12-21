@@ -393,6 +393,8 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 ## What came after v1?
 
+Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
+
 The [research index](../reports/experiments.json) covers six additional datasets and two experimental adapters. Both hosts verified all 96 files, 349,304,314 bytes. These folders live under `artifacts/experiments`. The datasets occupy 244,535,457 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |

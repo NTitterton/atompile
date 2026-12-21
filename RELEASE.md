@@ -2,7 +2,7 @@
 
 [AtomPile on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile) · [GPT-OSS adapters](https://huggingface.co/nicktitterton/nanollm) · [Source code](https://github.com/NTitterton/atompile)
 
-The release contains five dataset editions and seven trained adapters. Choose a **branch** on the Hub for a smaller dataset or specialized adapter. Each branch has its own card, manifest and example or table descriptions. The [v1 audit](reports/snapshots.json) records the exact original files. The [data guide](docs/data.md) explains how they were selected. Experiments after v1 are tracked separately.
+The release contains five dataset editions and seven trained adapters. Choose a **branch** on the Hub for a smaller dataset or specialized adapter. Each branch has its own card, manifest and example or table descriptions. The [v1 audit](reports/snapshots.json) records the exact original files. The [data guide](docs/data.md) explains how they were selected. See [the additional datasets and adapters](#download-the-follow-up-experiments) for experiments after v1.
 
 | Repository | Revision | Intended use |
 | --- | --- | --- |
@@ -98,6 +98,32 @@ The [public audit](reports/hub-verification.json) covers all 12 branches. The [H
 ```sh
 python scripts/check_hub_v1.py preferences nanollm
 ```
+
+## Download the follow-up experiments
+
+The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches and an [independent registry](reports/hub-experiments.json). Their inputs overlap v1. Each adapter is a separate experiment on the same GPT-OSS base.
+
+| Dataset branch | What to use it for |
+| --- | --- |
+| [robust](https://huggingface.co/datasets/nicktitterton/atompile/tree/robust) | 14,008 placement problems, including grids that have no solution |
+| [robust-cycles](https://huggingface.co/datasets/nicktitterton/atompile/tree/robust-cycles) | Follow two teachers over a full cycle on 1,414 training requests |
+| [cycle-inputs](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-inputs) | Use saved GPT-OSS states and short tests of five proposals on a CPU |
+| [contact-training](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-training) | Train on 2,141 local force questions near selected hydrocarbon contacts |
+| [moving-contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/moving-contacts) | Inspect force estimates for the same fragments during motion |
+| [matched](https://huggingface.co/datasets/nicktitterton/atompile/tree/matched) | Compare questions with the same element patterns and different correct answers |
+
+The [placement-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/placement-head) learned from placements that passed all short conditions. The [cycle-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/cycle-head) used a second comparison over complete cycles. Neither displaced the original [general placement model](https://huggingface.co/nicktitterton/nanollm) on the original tasks. Both fit the output layer on fixed GPT-OSS states.
+
+To download one, several or all of these folders with no sign-in, use the Hub extra and run the commands below. The last command also [checks the published cards and licenses](reports/hub-research-check.json) against the experiment files. Give this check a new receipt path each time.
+
+```sh
+python scripts/download_experiments.py
+python scripts/download_experiments.py robust placement-head
+atompile verify artifacts/experiments/robust --index reports/experiments.json
+python scripts/download_experiments.py --all --check-hub artifacts/checked-supplements.json
+```
+
+As with v1, the original experiments are preserved byte for byte. Their archived cards refer to an earlier stage of the project. The following licenses apply to the new work in those files and on the WIP branches. Retain the source notices.
 
 ## Licensing and attribution
 

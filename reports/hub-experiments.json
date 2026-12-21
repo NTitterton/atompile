@@ -1,0 +1,85 @@
+{
+  "index": "f7928ec9d8d22041d730af4b77ea419d865e8ec4f8f390b730358d44f6d21466",
+  "snapshots": {
+    "robust": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "robust",
+      "archive": "f805d05e566ae51710ad0c3b94d54e9cf2482379",
+      "revision": "380aa1b66471175f096d0a281c55b8499ca68ebc",
+      "manifest": "94b900cc92feba8993cdfcce6f6e2c231fd76c7b68188c4e69b3a942a41c3306",
+      "files": 10,
+      "bytes": 95104261
+    },
+    "robust-cycles": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "robust-cycles",
+      "archive": "aaf6710bd3ec516fe869c9e5f2d2f59488d21a4f",
+      "revision": "8a3de585a1f208a5886b4ae3fe5133f480eb847f",
+      "manifest": "4b6213cd87419aa663742adb00ea9ddec45a628481439304da1b621a3a022285",
+      "files": 12,
+      "bytes": 3305854
+    },
+    "contact-training": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "contact-training",
+      "archive": "20adf58789aebe77f7ebc3e2348d3c869b4d4be9",
+      "revision": "cebfe785f8ce546fb76297682d397d8b3d79ed1f",
+      "manifest": "ad06df9f08fe23f6a4aa91e70bb43706eb6e692b195744e9a4b4e297cc7f03af",
+      "files": 16,
+      "bytes": 3773144
+    },
+    "moving-contacts": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "moving-contacts",
+      "archive": "a5f502ec285c6485e63c8d718622f965e0db6954",
+      "revision": "1c0497d94181f1dd366eee982d907d5cdb5d9d66",
+      "manifest": "d1cbcf9640a800ad3d9868c423984739afb1006a73afcb402e5046dd0cf3c79e",
+      "files": 16,
+      "bytes": 68296342
+    },
+    "matched": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "matched",
+      "archive": "6dd9af5586d6dc8b5d8e95fed6bf317d42a23c72",
+      "revision": "7e5274408efa7692d42f61e85ab17739c9e65ddb",
+      "manifest": "0a64d06199d579d7b68a8c1cc6969314f6cf1bb9fed955bb1b21ba45e3451471",
+      "files": 17,
+      "bytes": 47278198
+    },
+    "cycle-inputs": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "cycle-inputs",
+      "archive": "645dd93c41d8ffa0535a7f9851be7c9e37252038",
+      "revision": "65e537aa8057abae6686a8a627903d853e989cb3",
+      "manifest": "bd38eedc6492200cfd59bc36af3ccae280a0c7a458f768823cc43d51f7e0fce1",
+      "files": 13,
+      "bytes": 26795659
+    },
+    "placement-head": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "placement-head",
+      "archive": "39dcbffe1c147c0e1e52fb3ba81b767ae44370c1",
+      "revision": "3f6e9dadcad68fe7354017e09b88bc8e2612179e",
+      "manifest": "8adb00a227c4befeb9a4c27606b71ab7e9c3525383bf7b44bd5c32ca229a7762",
+      "files": 10,
+      "bytes": 52473306
+    },
+    "cycle-head": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "cycle-head",
+      "archive": "6ea928b3d1fa7cdc78bd8b2a33c529ed9a69aa2d",
+      "revision": "29169b4b7e5d56415cea4399df80b47f7c579e52",
+      "manifest": "111b83dcd82ba491068a423274055fe814e3ace91d56a6025baada150c43268b",
+      "files": 10,
+      "bytes": 52321379
+    }
+  }
+}

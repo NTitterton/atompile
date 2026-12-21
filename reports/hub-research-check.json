@@ -1,0 +1,86 @@
+{
+  "registry": "d1673fb90bd7ba0685ab5515141d1ffa0c8a89b1dafca10f27d4f49823919576",
+  "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
+  "checks": {
+    "robust": {
+      "archive": "f805d05e566ae51710ad0c3b94d54e9cf2482379",
+      "public": "380aa1b66471175f096d0a281c55b8499ca68ebc",
+      "files": 9,
+      "bytes": 95101347,
+      "git": 6,
+      "lfs": 3,
+      "manifest": "5e285633cefb83ddc09534aa7e4497b547470dd0b4c3a5433e4298d4bb13c90e",
+      "license_file": "LICENSE.md"
+    },
+    "robust-cycles": {
+      "archive": "aaf6710bd3ec516fe869c9e5f2d2f59488d21a4f",
+      "public": "8a3de585a1f208a5886b4ae3fe5133f480eb847f",
+      "files": 11,
+      "bytes": 3302811,
+      "git": 8,
+      "lfs": 3,
+      "manifest": "761fa1fc2e68d47fde9af5c5d31510adf9a796ee9d21f4ea82fb58ff29a92c6e",
+      "license_file": "LICENSE.md"
+    },
+    "contact-training": {
+      "archive": "20adf58789aebe77f7ebc3e2348d3c869b4d4be9",
+      "public": "cebfe785f8ce546fb76297682d397d8b3d79ed1f",
+      "files": 15,
+      "bytes": 3770062,
+      "git": 12,
+      "lfs": 3,
+      "manifest": "a0370b765f23951e19f6ad9bfefce020afcf19f5e80e2499471117d5c59b9c63",
+      "license_file": "LICENSE.md"
+    },
+    "moving-contacts": {
+      "archive": "a5f502ec285c6485e63c8d718622f965e0db6954",
+      "public": "1c0497d94181f1dd366eee982d907d5cdb5d9d66",
+      "files": 15,
+      "bytes": 68293318,
+      "git": 9,
+      "lfs": 6,
+      "manifest": "6dc046f429a8c367c2739d0a28b738e8b02438cd74c7d55962655bd658e5f7de",
+      "license_file": "LICENSE.md"
+    },
+    "matched": {
+      "archive": "6dd9af5586d6dc8b5d8e95fed6bf317d42a23c72",
+      "public": "7e5274408efa7692d42f61e85ab17739c9e65ddb",
+      "files": 16,
+      "bytes": 47275257,
+      "git": 9,
+      "lfs": 7,
+      "manifest": "1110f1fa4faefb2ba21bb52ef63506af5470d0351f75c89df2da164abf8cdbdf",
+      "license_file": "LICENSE.md"
+    },
+    "cycle-inputs": {
+      "archive": "645dd93c41d8ffa0535a7f9851be7c9e37252038",
+      "public": "65e537aa8057abae6686a8a627903d853e989cb3",
+      "files": 12,
+      "bytes": 26792662,
+      "git": 10,
+      "lfs": 2,
+      "manifest": "abc1973b815c9457459da74bd7b953343059e0cfcc5b2104579a0592832152f0",
+      "license_file": "LICENSE.md"
+    },
+    "placement-head": {
+      "archive": "39dcbffe1c147c0e1e52fb3ba81b767ae44370c1",
+      "public": "3f6e9dadcad68fe7354017e09b88bc8e2612179e",
+      "files": 9,
+      "bytes": 52460404,
+      "git": 8,
+      "lfs": 1,
+      "manifest": "87b9cb315cd3d75d925081fb724f21968355cd6af5f3c14d405831217c6e6449",
+      "license_file": "LICENSE"
+    },
+    "cycle-head": {
+      "archive": "6ea928b3d1fa7cdc78bd8b2a33c529ed9a69aa2d",
+      "public": "29169b4b7e5d56415cea4399df80b47f7c579e52",
+      "files": 9,
+      "bytes": 52308453,
+      "git": 8,
+      "lfs": 1,
+      "manifest": "c09b25f50aead0b7c177a34f0dadf5a68f7d0b86b622c250b63a8845a034195e",
+      "license_file": "LICENSE"
+    }
+  }
+}

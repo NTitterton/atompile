@@ -19,6 +19,8 @@ One output file holds all 8,563 supervised targets. The 3,752 pairwise compariso
 
 ## Read the supplement
 
+Download the [verified training folder](https://huggingface.co/datasets/nicktitterton/atompile/tree/robust) with `python scripts/download_experiments.py robust` from a checkout with the Hub extra installed. The [release guide](../RELEASE.md#download-the-follow-up-experiments) also lists the experiments using the new targets.
+
 The 95 MB folder `artifacts/experiments/robust` is self-contained and separate from the five v1 datasets. The [card](../cards/robust.md) describes the reward matrix, the bit order of the feasibility flags and the meaning of each disturbance. The [audit](../reports/robust.json) reconstructed every nominal and robust decision from the rewards. Rounding scores to float32 changed no robust argmax.
 
 ```python

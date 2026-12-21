@@ -76,6 +76,8 @@ The [release index](reports/snapshots.json) lists 5,469 files totaling 47.45 GB.
 | [`preferences`](docs/data.md#train-on-self-play-comparisons) | 12.9 MB | 118,171 comparisons of two designs on the same request |
 | [`nanollm` and six specialists](docs/training.md#how-the-seven-adapters-fit-together) | 453 MB | Seven GPT-OSS adapters with training records, evaluation reports and examples. The base weights are separate. |
 
+[Download the WIP supplements and experimental adapters](RELEASE.md#download-the-follow-up-experiments) separately. Their data include matched science questions, contacts during motion and GPT-OSS states for training on CPU.
+
 **A separate [training supplement](docs/robust.md) uses the same placement requests.** It contains 8,563 answers that pass every short stress test and 3,752 comparisons against nominal choices that fail under stress. The seven v1 adapters predate these labels. On [72 further requests](docs/robust.md#first-proposals-over-complete-cycles), a model trained on this subset passed 72 of 288 full-cycle trials. The nominal control passed 55 and the original v1 policy passed 88. The [Drive Cycles supplement](docs/robust.md#what-survived-a-complete-cycle) follows both answers on 1,414 training requests. A second [matched training experiment](docs/robust.md#what-changed-on-the-short-tests) changed 479 answers after comparing both placements over complete cycles.
 
 With the [reader](docs/data.md#install-just-the-reader) installed, verify a single dataset or the whole release offline. The last command reads one training question.

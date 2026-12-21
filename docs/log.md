@@ -1591,3 +1591,8 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 
 - Exported all eight designers trained against disturbance testers. The portable predictions recovered the frozen actions on both computers.
 - Bundled the seven geometry-only ensembles in the wheel. All 6,720 blind choices agreed with the records. Tested the [single-request command](full-turns.md#ask-a-trained-policy-for-a-physical-placement) and batch output in a fresh directory with no Torch installation.
+
+## 2026-12-21 · Publish the first follow-up data and two placement experiments
+
+- The [new WIP branches](../RELEASE.md#download-the-follow-up-experiments) contain six datasets and two experimental GPT-OSS output adapters. Checked source notices, ownership and the local tables before publication. Kept v1 and its checksums intact.
+- With authentication disabled, restored all 96 files (349,304,314 bytes) from their immutable archive revisions. Verified the card changes, license files, names and stored object digests on the public branches. PEFT opened both rank-64 configurations. Their weights matched. Streamed three rows on each dataset branch and matched the local rows field by field.
