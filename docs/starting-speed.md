@@ -16,7 +16,7 @@ The second seating method uses exactly the phase that balances the nominal load 
 
 Give all conditions the same 4.8 ns. Use the [published gates](radial.md#release-both-constraints), including the same clearance, phase, speed and energy checks. Count a stall when the magnitude of the average signed speed fraction in the second half falls below 1%. Charge every decrease in stored energy along with positive input work. For sensitivity, charge the full cost of starting kinetic energy in place of its net drawdown, with no additional credit for motion at the end. No energy recovery is assumed. Compare a 10 fs time step with 5 fs. Treat these as repeated measurements on a development panel.
 
-The [two-direction game](bidirectional.md) keeps both initial speeds at zero and changes the layout.
+The [two-direction game](bidirectional.md) keeps both initial speeds at zero and changes the layout. The [tooth alignment experiment](tooth-index.md) turns one output gear by whole teeth.
 
 ## What changed the outcome?
 

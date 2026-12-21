@@ -1,0 +1,114 @@
+{
+  "version": "tooth-index-v1",
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "base": "B",
+  "wheel": "S32",
+  "program": 15,
+  "span": 121.55,
+  "height": 3.5,
+  "stagger": 0.5,
+  "reference": [
+    0
+  ],
+  "registers": 32,
+  "support": [
+    100,
+    0.3
+  ],
+  "support_limit_nn": 8,
+  "gain": 1.4,
+  "feedback": [
+    1,
+    25,
+    0
+  ],
+  "loads": [
+    1620,
+    -1620
+  ],
+  "pitch_ps": 150,
+  "mechanism": "Rotate only the upper follower through k additional positive output pitches about its own shaft. Both upper rotors stay upright. k is fixed before seating and shared by both directions and all installations.",
+  "observations": "The failure sector was chosen after viewing the development traces. At each maximal absolute phase error take the closest 1 ps sample, using the earlier reading in a tie. Tabulate follower angle in pitches modulo 32 in whole-pitch bins. Include time in each bin. Do not count finer repeats as independent trials.",
+  "static": {
+    "steps_per_pitch": 32,
+    "phase": 0.3,
+    "quantile": 0.05,
+    "selection": "Take the fifth percentile of signed restoring output torque at each phase boundary over a joint repeat with fixed shafts at nominal spacing, axial offset and diameter. Choose the index with largest lower quantile across signs, then larger mean of the two quantiles, then smaller index. Use linear quantiles rounded to millionths of a pN nm before comparing all 32 options."
+  },
+  "development": {
+    "pitches": 32,
+    "dt_ps": [
+      0.01
+    ],
+    "cases": 9
+  },
+  "training": {
+    "rounds": 16384,
+    "rate": 1,
+    "utility": "0.75 times the lower credited delivery over both launches plus 0.25 times their mean",
+    "game": "half mean plus half mean over a triple of adversarial installations",
+    "shortlist": "Keep 0 for independent control. Among indices 1 through 31 take the best pure strategy and two others with highest average self-play probability."
+  },
+  "validation": {
+    "pitches": 32,
+    "dt_ps": [
+      0.005
+    ],
+    "seed": 1293151,
+    "blocks": 2,
+    "selection": "Use nominal plus two independent draws per input tooth. Maximize half mean plus half mean of the six worst out of 17. Break ties by larger overall mean then smaller index."
+  },
+  "starts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "mount": {
+    "span": 0.25,
+    "axial": 0.9,
+    "scale": 0.01
+  },
+  "test": {
+    "pitches": 32,
+    "dt_ps": [
+      0.005,
+      0.0025
+    ],
+    "seed": 1293152,
+    "draws_per_tooth": 4,
+    "primary": "Paired difference in lower credited delivery over opposite launches. Compare the validation winner with register zero at 5 fs.",
+    "secondary": "Compare the static selection against both layouts, report sign-specific failures and repeat all measurements at 2.5 fs. Count a common layout only once.",
+    "bootstrap": {
+      "seed": 1293153,
+      "draws": 8192,
+      "quantiles": [
+        0.05,
+        0.95
+      ],
+      "strata": "tooth"
+    }
+  },
+  "duration": {
+    "pitches": 96,
+    "dt_ps": [
+      0.005,
+      0.0025
+    ],
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "comparison": "First test installation for each input tooth. Validation winner and register zero, both signs, both step sizes. Verify the first 32 pitches against the short run."
+  }
+}

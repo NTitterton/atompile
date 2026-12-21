@@ -1732,3 +1732,7 @@ The Mac and Spark independently reduced the 2.48 GB static fields to the same [5
 ## 2026-12-21 · Publish the observation tables
 
 Released [Gear Screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens). Both machines built the same 7,560,160 bytes, including the original v1 source hashes and Tom Moore’s CAD notice. Verified every file on the public branch, recovered the archive without credentials and joined an estimated motion with its static readings using the example in the card. Both raw and published tables match the files used by the CPU players. The [research registry](../reports/hub-experiments.json) now has eight datasets and two adapters. The v1 files are unchanged.
+
+## 2026-12-21 · Register an experiment on tooth alignment
+
+Several cold reverse starts reached their largest phase error at roughly the same output angle. That observation comes from the [development traces](starting-speed.md). Registered a [separate comparison](tooth-index.md) that turns one copy of the output gear by whole teeth. Keep the launch, controller and installation unchanged within each pair. Compare a static torque calculation and an adversarial design game on new starts. The earlier studies keep their original measurements and selection rules.

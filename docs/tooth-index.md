@@ -1,0 +1,28 @@
+# Do two copies of the same gear need to line up?
+
+In the [starting study](starting-speed.md), most reverse failures missed the tracking bound. Looking at the available development traces, I noticed that the output shaft often reached its worst error between 11 and 12 tooth pitches of absolute rotation, modulo 32. This sector was identified after seeing the failures. Successive starts can hit the same contact at very different times. A shaft angle alone cannot tell us which part caused it.
+
+The two driven wheels on this shaft use identical atom coordinates. An ideal 32-fold gear would look identical after rotating it by a whole pitch. An atomistic rotor need not have that symmetry. Can we avoid a poor contact on both tracks at once by changing which teeth engage on the upper track?
+
+## Change just the upper output gear
+
+Keep the two tracks upright, with input planes 100 Å apart and a half-tooth stagger. The upper driver turns through an extra half pitch. The upper follower turns through `k − 0.5` pitches relative to the lower one, for a fixed integer `k` in 0 through 31. Both driver copies, both axes, the passive flywheel, tooth cuts, total atom count, load and controller stay fixed. There is no adjustment between directions. The [orientation experiment](bidirectional.md) changes different parameters and uses separate tests.
+
+Use the existing program 15 and its 198,230 sites, 121.55 Å spacing, axial offsets +3.5 and −3.5 Å, 100 N/m spring and 0.3 damping ratio. The target is ±1,620 pN nm at 150 ps per pitch, driven from rest with the same [speed feedback](feedback.md) every 1 ps, bias gain 1.4, speed coefficient 25, relative-speed coefficient zero and cap 1.5. A zero-torque seat and zero spring displacement must match for both launches. Apply all the [existing limits](radial.md#release-both-constraints) including 0.30 tooth maximum phase error and 8 nN maximum support reaction.
+
+## Two ways to pick a tooth
+
+The [protocol](../configs/tooth-index.json) locks two selection methods before simulating the new layouts.
+
+1. **Static torque.** Evaluate both tracks at the two tracking limits, ±0.30 tooth. Hold the axes fixed at the nominal spacing, offsets and interaction diameter. Sample 32 equally spaced driver angles per pitch over 32 pitches. Multiply output contact torque by the negative sign of the error so that positive torque tends to restore the ideal position. Use the fifth percentile across the repeat for each error. Maximize the smaller of these values, then their mean, then prefer the smaller `k`. This screen omits acceleration, support travel, work and clearance gates.
+2. **Self-play.** Run all 32 layouts on the same nine development installations at 10 fs. Reserve `k = 0` as a control. For each other layout and installation, calculate charged delivery in each direction with failures scored zero. Give 75% weight to the lower value and 25% to the mean. A player chooses the layout while an opponent chooses three difficult installations. The payoff gives equal weight to the mean on all nine and the mean on those three. Use the [same 16,384 rounds](feedback.md#lock-the-comparison) as the controller game. Check the resulting bounds against a linear program. Keep the best pure decision and the two other layouts with highest average play probability.
+
+Evaluate these three finalists at 5 fs on one nominal installation and two new draws per input tooth. Use equal weight on the overall mean and the mean of the six worst scores. Break ties by larger mean then smaller index. Freeze the selected gear before either test.
+
+## What would count as improvement?
+
+Reserve four new installations at each of the eight starting teeth. Independently vary spacing within ±0.25 Å, axial position within ±0.9 Å and interaction diameter within ±1%, uniformly. Measure the original, the self-play selection and the static choice at 5 and 2.5 fs. Merge identical designs. Each launch lasts 32 commanded pitches or 4.8 ns, unless it stops early.
+
+The primary outcome is the change from the original to the self-play selection in **lower credited delivery across both directions**, paired over installations at 5 fs. Bootstrap installations within the starting tooth in pairs, 8,192 times. Report the 5th and 95th percentiles. Report pass counts in each direction, the static comparison, phase failure locations and the finer repeat separately.
+
+For the first installation of each starting tooth, extend the original and self-play selection to 96 pitches without resetting. Compare the first 32 pitches with the one-turn measurement before interpreting a change in durability. These measurements reuse the installations. The entire study uses the same rigid bodies and contact model. An improvement would apply to this specific design and range of installations.
