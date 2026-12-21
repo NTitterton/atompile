@@ -1884,3 +1884,7 @@ Verified 201,600 [short and interpolated submissions](full-turns.md#recover-a-co
 ## 2026-12-21 · Check all validation placements
 
 Verified [all 28,800 displayed positions](full-turns.md#inspect-the-75-possible-mountings) from 115,200 validation grades. The JavaScript work means and pass counts matched the full-precision arrays exactly. Tested all 75 cells on the opening brief, keyboard movement, matching players, switches of method and request, and wraparound in the request order. In a separate fresh checkout of the preceding release, 1,338 tests passed and 92 skipped, including checks that require local data or future results.
+
+## 2026-12-21 · Reproduce the 4:1 games from paired observations
+
+Read [only the 1,746 training pairs](bidirectional.md#play-from-the-paired-launches) in a temporary export after removing every other shard. On each host the two players in each of the three games recovered both stored strategies within 10⁻¹⁰ after 16,384 rounds. Nine rows repeated the reference configuration across studies. The combined training panel had 193 distinct builds. Verified 30 tests of the studies and reader on the first computer, with three final checks waiting for complete measurements. The second computer passed all six available reader tests. The final export requires the test and extended durations.

@@ -67,3 +67,35 @@ The C kernel forms the initial follower angle by adding the measured phase in ra
 The first development run stopped after saving 126 trials. With the opposed tracks at 121.85 Å, zero axial offset, stagger 0.54 and no parking offset, both signs gave an initial angle of 3.277037967990711 radians. The separate operations in Python gave 3.2770379679907116. That is one floating-point step. We restarted development from an empty directory after accounting for the two rounding paths. The kernel, integration settings, game, selection rule and acceptance limits are unchanged.
 
 Run `python scripts/drive_handoff.py bidirectional freeze` after validation and selection to record the exact choices before further testing. Use the same [transfer procedure](tooth-index.md#resume-on-another-computer) with `bidirectional` as the study name and `scripts/two_way_results.py` as the result checker.
+
+## Play from the paired launches
+
+The `cold-starts` exporter joins both studies. From the **development data alone**, there are 1,746 pairs of opposite launches in the training split. The two experiments ran the same reference on the same nine installations. Their signs, credited deliveries and command hashes match. Deduplicating on `pair_id` leaves 1,737 pairs from 193 builds. The nominal installation occurs in training and both validation sets. Group by `installation` for a split with no repeated placements.
+
+| Game | Designer actions | Tester actions | Value from the linear program |
+| --- | ---: | ---: | ---: |
+| Parallel upper pair | 81 | 84 | 26.03% |
+| Opposed upper pair | 81 | 84 | 26.92% |
+| [Index the upper follower](tooth-index.md) | 31 | 84 | 20.98% |
+
+Each value is the expected paired training score when both sides mix optimally. It is neither a pass rate nor a prediction for a new installation. Running 16,384 rounds on just the training pairs reproduced both players’ average strategies to within 10⁻¹⁰ on the two computers.
+
+```python
+import os
+from nanollm.transmission.cold import ColdGame
+from nanollm.transmission.cold_env import ColdDuel  # optional rl dependencies
+
+game = ColdGame.open("cold-starts", sha256=os.environ["COLD_SHA"], arm="parallel")
+designer, tester = game.self_play()
+print(game.bounds(designer, tester))
+i = int(designer.argmax())
+print(game.designs[i])
+env = ColdDuel(game)
+obs, info = env.reset(seed=13)
+obs, reward, done, truncated, info = env.step({"designer": i, "tester": 5})
+print(reward, info["designer"])
+```
+
+Set `arm` to `parallel`, `opposed` or `index`. The designer sees separation, height, stagger, parking and register. In the index game action zero means register one. The control at register zero is excluded from play. The tester sees all triples of the nine rows, with columns for starting tooth, radial and axial errors in Å and diameter multiplier. The `pair` field in the shared interface contains **three** installation indices here. Each draw gives equal probability to the full set and to the selected triple. Use `expected=True` for the exact matrix payoff.
+
+The [exporter](../scripts/cold_package.py) requires both signed studies through the longer durations. The [check](../scripts/check_cold.py) reconstructs every recorded launch, all three games, the decisions, comparisons and CSV hashes. It also verifies the overlap between the two studies. The environment reads only `pairs/train` and its manifest.
