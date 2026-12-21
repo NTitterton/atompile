@@ -1790,3 +1790,7 @@ Reintegrated eight 5 fs launches. Checked their outcomes, loads, peak torque and
 ## 2026-12-21 · Specify the paired bearing report
 
 Locked the [paired analysis](bevel.md#compare-the-selected-installation-with-the-controls) while collecting development launches. The tests use controlled scores and the original 16 pilot launches. Both hosts reproduced the primary bootstrap on synthetic differences, handled coincident controls and detected a change in the output when resetting only the input bearing.
+
+## 2026-12-21 · Check the 4:1 control on a second CPU
+
+Replayed a nominal 10 fs development launch on the Spark. Both hosts reached their largest absolute tracking error at step 12,574. Both classified the drive the same way. Delivery differed by less than 4 × 10⁻¹⁴, while the binary trajectory hashes differed. [Keep a single saved selection](tooth-index.md#resume-on-another-computer) across hosts and run both time horizons together on the same numerical build.

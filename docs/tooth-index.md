@@ -67,3 +67,21 @@ python scripts/tooth_results.py --contacts --snapshot artifacts/tables/atompile
 ```
 
 In the longer trials, hash the first 4.8 ns of shaft positions, velocities, forces, work and commands, including the final state and excluding the next command. Compare with the trajectory computed for 4.8 ns alone. The [result checker](../scripts/tooth_results.py) also repeats the self-play choice and both-direction grades and checks the assembled contacts against the two individual tracks at each recorded reaction maximum.
+
+## Resume on another computer
+
+Use [the handoff script](../scripts/drive_handoff.py) after the selection step to keep one decision across CPU builds. It repeats the game calculation, checks the discrete choices and records hashes of all four earlier records, the paired row table and the study implementation. The verifier allows roundoff up to 10⁻¹⁰ in the recomputed game values. The saved probabilities and choices stay byte for byte the same.
+
+On the first computer, run `python scripts/drive_handoff.py tooth-index freeze`. Transfer `reports/tooth-index-choice.json` and the four files `development.json`, `shortlist.json`, `validation.json` and `selection.json` under `runs/tooth-index/` to a second checkout of the same code with the same inputs. Use a clean measurement directory. Run both test stages on the second computer.
+
+```sh
+python scripts/drive_handoff.py tooth-index check
+for stage in test duration
+do
+  python scripts/drive_handoff.py tooth-index "$stage" --workers 2 --snapshot artifacts/tables/atompile
+  python scripts/drive_handoff.py tooth-index "$stage" --verify
+done
+python scripts/tooth_results.py --contacts --snapshot artifacts/tables/atompile
+```
+
+To check an existing archive without a working folder, use `--from-archive reports/tooth-index-runs.json.gz` with `check`. Only the first four records enter the decision. Later runs carry their own binary hashes. The one-turn and three-turn checks require an identical shared prefix, so keep them together.
