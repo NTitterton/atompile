@@ -73,3 +73,58 @@ def test_both_panels_and_reward_directions():
         exam.game(rows[::-1], table)
     with pytest.raises(ValueError):
         exam.compare(measured, begin, begin - 1)
+
+
+@pytest.mark.parametrize("name", list(exam.models.POLICIES))
+def test_exported_geometry_models_choose_the_registered_actions(name):
+    import csv
+    import gzip
+
+    stage, objective = name.split("-")
+    key = "geometry." + objective
+    study = "coordinates" if objective in ("sft", "league", "direct") else "stress"
+    prefix = f"{study}-{stage}"
+    location = Path("reports")
+    log = json.loads((location / (prefix + "-export.json")).read_bytes())
+    assert log["policies"][key]["sha256"] == exam.models.POLICIES[name]
+    assert log["predictions"] == digest(location / (prefix + ".json"))
+    with gzip.open(location / (prefix + "-choices.csv.gz"), "rt") as f:
+        saved = {r["id"]: r[key] for r in csv.DictReader(f) if r["role"] == "test"}
+    rows = exam.questions()
+    assert exam.models.decisions(rows, name) == saved
+    q = rows[412]
+    result = exam.models.design(q["prompt"], name, 75)
+    ranked = result["ranked"]
+    assert result["id"] == q["id"] and result["mesh"] == q["mesh"]
+    assert ranked[0]["code"] == saved[q["id"]]
+    assert sorted(m["code"] for m in ranked) == list(ta.CODES)
+    assert sum(m["probability"] for m in ranked) == pytest.approx(1)
+    p = exam.parse_request(q["prompt"])
+    for m in ranked:
+        i = ta.CODES.index(m["code"])
+        observed = (m["span_angstrom"], m["axial_angstrom"], m["tooth_offset"])
+        assert np.allclose(observed, p.poses[i])
+
+
+def test_design_cli_and_bad_choices(tmp_path, capsys):
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    exam.configure(parser)
+    out = tmp_path / "decisions.json"
+    text = exam.questions()[415]["prompt"]
+    source = tmp_path / "brief.txt"
+    source.write_text(text + "\n", encoding="utf8")
+    for opts in (["--index", "416"], ["--prompt", str(source)]):
+        exam.run(parser.parse_args(["design", "--policy", "short-sft", "--json", *opts]))
+        assert json.loads(capsys.readouterr().out) == exam.models.design(text, "short-sft")
+    with pytest.raises(SystemExit):
+        parser.parse_args(["choose", str(out), "--policy", "short-league", "--code", "002"])
+    with pytest.raises(ValueError):
+        exam.models.decisions([dict(id="bad", prompt=text)], "short-sft")
+    with pytest.raises(ValueError):
+        exam.models.load("../sensitive")
+    for opt in (["--index", "0"], ["--top", "76"], ["--index", "961"]):
+        with pytest.raises(ValueError):
+            exam.run(parser.parse_args(["design", "--policy", "short-sft", *opt]))
+    assert not out.exists()

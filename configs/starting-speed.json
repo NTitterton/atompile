@@ -1,0 +1,40 @@
+{
+  "version": "starting-speed-v1",
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "frame": "reducer-game-v1 development",
+  "layout": [
+    121.55,
+    3.5,
+    0.5,
+    100,
+    0.3
+  ],
+  "wheel": "S32",
+  "program": 15,
+  "gain": 1.4,
+  "feedback": [
+    1,
+    25,
+    0
+  ],
+  "loads": [
+    1620,
+    -1620
+  ],
+  "starts": [
+    "at-rest",
+    "moving"
+  ],
+  "contacts": [
+    "free",
+    "loaded"
+  ],
+  "pitch_ps": 150,
+  "pitches": 32,
+  "steps_ps": [
+    0.01,
+    0.005
+  ],
+  "n": 9,
+  "goal": "Cross the command sign, initial angular speeds and seating on the same nine installations. Check repeated trials at half step. Diagnostic only."
+}

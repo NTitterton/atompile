@@ -1,0 +1,154 @@
+{
+  "stage": "short",
+  "protocol": "24e307696fb434edd09dafb3b1c72be9536a16642c109a89cef7d0a1b1136527",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "training": "7869d015ac0d4c1ae7708a2ab156a079255a344f3c98b41e7ef76111829f87d3",
+  "predictions": "d45fc671cd972c706e5cd0b74d6bef427ac32f9317fdd8403045d4a5e1b62e65",
+  "script": "e09ebfaae2fa87d2a18375ee345da1e45223048a64d1a3b05051743fd4327ba7",
+  "implementation": "35955ea9d7e65ad1c9cfb23b53d6aed2cdfcc7c57f0cee742e08644381d7eb17",
+  "reader": "d8dd41bc1bd8fd82051f3986984ecd9ca2e9cdb8b497dc9cbf8d1cee8da4712c",
+  "tolerance": 2e-05,
+  "policies": {
+    "spatial.uniform": {
+      "file": "turn-short-spatial-uniform.safetensors",
+      "bytes": 2304800,
+      "sha256": "74fe7791fda269b77a35bb9aaeef9ce7867284a43208e528f6daa7cb78ccc2bb",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "b5e6e9608db5b25994ccddc8d3ce7e757e10f6b95380e366fb67781fd645446c"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "ca5eccd02d6886bc9ba87a782bd1a43970c2e86b7c62f5071cb60f53eadc7703"
+        }
+      }
+    },
+    "spatial.global": {
+      "file": "turn-short-spatial-global.safetensors",
+      "bytes": 2304800,
+      "sha256": "5c05b1183d2b7d512999fe3696458ac9e8f2b0f0a8116a7de1655ea8bcee462d",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "b6c110ebb8535c2710bf37519587e71011bda0b4032dfbe3066f8c8ec70c52b0"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "07834f1c3b221d9a9fc37bfa76b367a21e34f8f13ce455ea5cfd6aeb97693468"
+        }
+      }
+    },
+    "spatial.conditional": {
+      "file": "turn-short-spatial-conditional.safetensors",
+      "bytes": 2304800,
+      "sha256": "098f6bff0c083665726290aacf412daa2d691041dc135eb71d9c20407dd121c1",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "7b676b4844a0bcaae374bb8d58d2f352120565bb0d255e59a6c0a5a61cb5afdb"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "a39c5555494a696f11a0956491662fb1a58d1edd085a30b7d9900f1b6733bbab"
+        }
+      }
+    },
+    "spatial.oracle": {
+      "file": "turn-short-spatial-oracle.safetensors",
+      "bytes": 2304800,
+      "sha256": "88a7798e70a1607edc57702aeb074fdad98f30f3c5dfb62557f91d9ac8a528cf",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "8e5d037af605766a86a17ea4bb3c3bb142b9c0133c6fc481d6956b400424d27d"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "39ed2d3995f198f307dc6d135705ff62013ac67ba4ffe933c76dcad29adfc85d"
+        }
+      }
+    },
+    "geometry.uniform": {
+      "file": "turn-short-geometry-uniform.safetensors",
+      "bytes": 58156,
+      "sha256": "5280feffc791c24e8764ffb8a55fa497e7bdc7ba9155e20a04338c775355a716",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "c6762b581ee220d16b4be84ec0b0ea278b81d7723f0c920d680ab8db0be67745"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "0a1ace4baa379b8d213fd22a3926fda23e9e4999fc03046a46a0c74b7507b1fb"
+        }
+      }
+    },
+    "geometry.global": {
+      "file": "turn-short-geometry-global.safetensors",
+      "bytes": 58156,
+      "sha256": "542d2cd94e8a5ee154be1d8c7f221d6ff8640d1545b38127f04841331adbaa02",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "d36f01a86f511c8f85737d0185fd7f22a1e3d47639ba704227fee371cf3b6baf"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "a98d213d7ed36db77f155848fa23713ebb730d5c8e2322f9f04d56361df9b634"
+        }
+      }
+    },
+    "geometry.conditional": {
+      "file": "turn-short-geometry-conditional.safetensors",
+      "bytes": 58156,
+      "sha256": "654954bc7b0a1523c77030cf4b363a9cb679bc3fa2958d141e68abd7da9694f4",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "1ff8fdf2a3e9365a1c953158d2a35e3fd72e618a67bd69353f4cf7d397796a93"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "7286c5e5b8d740f0cbe02ba3cf7b926a5ff1f57352dec59f4fa008c78e4b1e61"
+        }
+      }
+    },
+    "geometry.oracle": {
+      "file": "turn-short-geometry-oracle.safetensors",
+      "bytes": 58156,
+      "sha256": "2c23aa9276ee86853c43e4d9ac110567bed03ee7dab82dfe7db619baee774a08",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "57876d0aa89048c26a2b8b49174b4068ccaeb0550072ae7ca252a2fc23e47eef"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "5f230661d9c5c0a15c21ed62dd47e35c93275f22d3af4cb59ba3d5ae24cdb199"
+        }
+      }
+    }
+  },
+  "controls": "5aedeee73f37ccf88b6a68de7177cf69ee4befdb06fc18edda5ad37314848418"
+}

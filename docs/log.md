@@ -1570,3 +1570,24 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 
 - Ran [geometry self-play](full-turns.md#train-directly-from-the-public-machines-edition) directly from Machines. It reconstructed both training delivery tensors exactly. On the Mac, the saved three-seed policy, 48 epoch summaries and all 1,344 decisions matched the separate training run. The fit took 44 seconds on a single CPU thread and used 1,843,200 matches.
 - Repeated the spatial fit with the frozen GPT-OSS states from a temporary input-only Full Turns archive. All 48 summaries, the exported policy and all 1,344 decisions again matched the independent Mac training run. Both checks use short feedback.
+
+## 2026-12-21 · Register the designer and tester comparison
+
+- Locked [a second player that chooses the disturbance](stress-play.md) after the short coordinate trial and before any training of this player. Use the same supervised start in each comparison. Uniform tests, a single learned distribution and a perfect training-set tester provide controls for a player that can target the proposed mount.
+- Use the original long-test split and record every treatment before examining full test grades. The primary comparison requires evidence for both resilience and delivery.
+
+## 2026-12-21 · Check the controller against recorded and constant torque
+
+- The [active speed controller](feedback.md#did-live-feedback-improve-the-drive) passed 20 of 32 new starts, the scheduled control 15, the previously recorded sequence 11 and the maximum gain 10. The live gain in credited delivery over the schedule was 13.21 points. Delivery on the 13 common passes fell by 0.47 point. All four failed all eight reverse starts.
+- Halving the step preserved all 128 one-turn classifications. Three-turn checks were less stable for two of the controls. Recomputed the analysis on both hosts and checked 633 integrated trials and all three command profiles.
+
+## 2026-12-21 · Freeze the first placement and disturbance policies
+
+- Restored the 27 [short coordinate policies](full-turns.md#did-physical-coordinates-help-on-the-short-validation-panel) on both processors. All 48,384 choices matched. Coordinates alone beat the policies with GPT-OSS states on short validation after supervision. Each form of designer league training reduced the count of choices that survived all 36 tests.
+- Trained [24 policies with a second player choosing a test](stress-play.md#did-the-tester-find-the-weak-conditions). The designers sampled 14,745,600 moves over 9,600 updates. Learned opponents made 4,800 updates. A conditional tester found a failure with 76.1% probability on the spatial supervisor's mixed cases, compared with 54.9% under uniform testing.
+- Replayed the 43,008 decisions on the Spark. Identical choices on both hosts. Use the registered full-turn comparisons for the primary results.
+
+## 2026-12-21 · Make the seven geometry players usable offline
+
+- Exported all eight designers trained against disturbance testers. The portable predictions recovered the frozen actions on both computers.
+- Bundled the seven geometry-only ensembles in the wheel. All 6,720 blind choices agreed with the records. Tested the [single-request command](full-turns.md#ask-a-trained-policy-for-a-physical-placement) and batch output in a fresh directory with no Torch installation.

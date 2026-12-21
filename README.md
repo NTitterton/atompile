@@ -46,6 +46,8 @@ These are pass counts. The [weighted score](docs/training.md#held-out-placement-
 
 **The [4:1 reduction test](docs/four-to-one.md#where-did-the-output-stop) exposed a limit of the available designs.** The frozen motor policy chose the same two cuts at all 64 installations. None of the 16 choices passed any of the 4,096 trials. Even the best full-duration run achieved only 70% of the requested rotation. This test cannot separate policies by work credit. A separate [engineering study with a flywheel](docs/four-to-one.md#did-the-extra-inertia-help) reached nearly one turn at the nominal load. Its three-turn test exceeded the support limit on both computers at the finest integration step. A [softer support](docs/four-to-one.md#did-the-softer-support-help) brought that nominal peak under 8 nN but missed the required speed. Both supports failed every new overload.
 
+**A [speed controller](docs/feedback.md#did-live-feedback-improve-the-drive) improved a separate 4:1 design.** With two gear tracks and a flywheel, the controller passed 20 of 32 fresh starts, compared with 15 for scheduled torque and 11 for replay of an earlier run. Assigning zero to failures, delivery rose from 39.8% to 53.0% over scheduled torque. On 13 common successes it fell from 84.8% to 84.3%. All eight reverse starts failed.
+
 **AtomPile is larger than the training run.** We [verified 2.268 TB](docs/data.md) of inputs from 61 sources and kept 36,028,913 structures with 1,217,739,432 atom positions. The [model curricula](docs/training.md#data-boundaries) use subsets of the questions and simulated briefs. For new training, start with the 2,955,770 questions in `tasks_aligned`. The [ANI-2x audit](docs/data.md#independent-alignment-with-the-authors-archive) found 498,857 retained rows with different site ordering. The release keeps the original labels to reproduce earlier runs. A [search for compressed contacts](docs/data.md#what-the-search-found) found just 57 matching hydrogen sites in the Carbon training split. All 57 are in a separate [force training supplement](docs/data.md#train-on-the-contact-sites). Including structures with other elements raises the count to 282. None match the [eight neighbor distances](docs/data.md#how-close-is-the-rest-of-the-neighborhood) within 0.05 Å.
 
 [Research design](project-design.md) · [Experiment log](docs/log.md) · [Contributor guide](AGENTS.md) · [Source catalog](sources/catalog.json)
@@ -113,6 +115,12 @@ To [play two policies against each other](examples/drive/README.md#simulate-your
 uv run --isolated --frozen --no-dev nanollm match examples/briefs/assembly.json \
   --portable --motor --full-cycle --seed 1900 \
   --left 057 124 206 300 412 --right 060 159 200 303 400
+```
+
+To [rank 75 mounts for one request](docs/full-turns.md#ask-a-trained-policy-for-a-physical-placement), try a geometry policy trained against an opponent that looks for failures. This uses only the printed brief. The [other six policies](docs/full-turns.md#ask-a-trained-policy-for-a-physical-placement) include the supervised and self-play controls.
+
+```sh
+uv run --isolated --frozen --no-dev nanollm turns design --index 413 --policy short-conditional
 ```
 
 ## Design for a new load on a CPU

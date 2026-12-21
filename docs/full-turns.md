@@ -214,6 +214,26 @@ nanollm turns choose fixed.json --code 102
 
 Generate exactly one code for each of the 960 IDs, preserving zeros on the left. Use a JSON object mapping each digest to a string. Avoid changing a policy after inspecting evaluation results. The [five-choice exam](robust.md#can-gpt-oss-narrow-the-search) has 96 of these prompts and a smaller action set. It also gives each of its players the short-screen results of the five proposals.
 
+### Ask a trained policy for a physical placement
+
+The seven geometry policies in the CPU installation read the printed request and score its 75 legal mounts. They require neither Torch nor a network connection. Try one of the bundled prompts, or pass a plain-text brief in the [same format](../src/nanollm/gears/coordinate_inputs.py) with `--prompt request.txt`. The rankings are conditional action probabilities, so a high probability does not certify a design.
+
+```sh
+nanollm turns design --index 413 --policy short-conditional
+nanollm turns design --index 413 --policy short-sft --top 75 --json
+nanollm turns choose supervised.json --policy short-sft
+nanollm turns choose challenged.json --policy short-conditional
+```
+
+The first command proposes code `302`. In this request that puts the centers 81.35 Å apart, moves the follower by −4 Å along its axis and selects tooth offset 3. The last digit indexes the list 0, 1, 3. In another request the same code can select a different position.
+
+| Short training | Available policies |
+| --- | --- |
+| [Supervision, direct gradients and symmetric self-play](#did-physical-coordinates-help-on-the-short-validation-panel) | `short-sft`, `short-direct`, `short-league` |
+| [Training against disturbance testers](stress-play.md) | `short-uniform`, `short-global`, `short-conditional`, `short-oracle` |
+
+The oracle policy trained against the recorded worst test for a sampled placement. Like all the others it sees only a prompt at inference. The [placement](../reports/coordinates-short-export.json) and [stress](../reports/stress-short-export.json) weight records pin each three-seed ensemble. To train a new designer from the public data, see [the Machines recipe](#train-directly-from-the-public-machines-edition).
+
 ## Play all 75 moves
 
 Install the `rl` extra. The [parallel environment](../src/nanollm/turn_duel.py) lets both agents choose a placement before either receives feedback. The default split is `play`. Choose `role="train"` to use the supervised prompts. The learning API rejects held-out data. With a verified snapshot, one CPU can run either a full-cycle or short-feedback game without loading the transformer.
@@ -373,3 +393,17 @@ python scripts/fit_coordinates.py runs/spatial-league \
   --dataset artifacts/experiments/full-turns --sha256 "$TURN_SHA" \
   --variant spatial --objective league --feedback full
 ```
+
+### Did physical coordinates help on the short validation panel?
+
+The [27 short fits](../reports/coordinates-short-fits.json) used 10,800 parameter updates, including 5,529,600 matches for the designer league. Each entry below uses the three-seed average. All 384 requests have 75 legal proposals. Of those requests 61 have a placement that passes all 36 tests. Count the failures as zero when comparing average delivery.
+
+| Input | Supervised delivery | All 36 | League delivery | All 36 | Direct gradient delivery | All 36 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-OSS plus indices | 36.38% | 9 | 35.54% | 4 | 35.81% | 7 |
+| GPT-OSS plus coordinates | 33.26% | 8 | 33.74% | 2 | 33.85% | 7 |
+| Coordinates alone | **38.42%** | **26** | **36.87%** | 3 | **38.52%** | **22** |
+
+**The simpler control led on both measures after supervision.** Within the GPT-OSS pair, adding absolute physical information to the move features reduced average delivery. Using coordinates alone improved the results even though it removed the much larger projection of the prompt state. Both comparisons concern the [short runs on two validation meshes](../reports/coordinates-short.json). The league reduced the number of complete successes for every input choice. See [the separate test against a player that chooses disturbances](stress-play.md).
+
+The Spark produced all 27 reference fits. The Mac restored the trained policies and recovered all [48,384 choices](../reports/coordinates-short-choices.csv.gz), including each individual seed. The nine [portable ensembles](../reports/coordinates-short-export.json) were byte identical on both computers. Independent training can still yield different parameters. On each host the standalone Machines trainer reproduced that host's own geometry league weights and all 48 epoch summaries.

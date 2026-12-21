@@ -1,0 +1,169 @@
+{
+  "stage": "short",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "training": "3c84ee3aa96a716d95fe55e707adf17a8e0a73ae130451933cb8fa476441ac3f",
+  "predictions": "3f10113ff2f6f4f35c64aadfb159f34073c53789519cc2260a3890bee3de6dbc",
+  "encoder": "5f40fb5a19f95646f4236789a6a1097beee7b56f3282c531d0d969eb3509fbc8",
+  "reader": "d8dd41bc1bd8fd82051f3986984ecd9ca2e9cdb8b497dc9cbf8d1cee8da4712c",
+  "script": "35955ea9d7e65ad1c9cfb23b53d6aed2cdfcc7c57f0cee742e08644381d7eb17",
+  "tolerance": 2e-05,
+  "policies": {
+    "index.sft": {
+      "sha256": "c3a7643d4026585440e7537907ab089c7f1ec3c0be655b714607f037e7c833d4",
+      "bytes": 2304800,
+      "file": "turn-short-index-sft.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "20dde3df9b49351814be91c7acf3be063f842b9a90af8212c733e49830577a59"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "30e2f6cdc17e95ad11be8dcdfab646c117414506bdc62fb195e2203e78a81022"
+        }
+      }
+    },
+    "index.league": {
+      "sha256": "186da183422c1cb577bc9205d04803bcd70ab2bb71d4c70f8fe24cd5a23ed422",
+      "bytes": 2304800,
+      "file": "turn-short-index-league.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "fb1222fabfdea7e599de142344dc39a983696b08eb48202922afefe8bfe126e2"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "6c67138f84303356d4414742066a2fed9b31b74b18b97448659bdb61bbfa1e25"
+        }
+      }
+    },
+    "index.direct": {
+      "sha256": "9162cb3d5ad84279ef736385b8c4083ab45d3a3fd8502da04dfd7553b78b9ed4",
+      "bytes": 2304800,
+      "file": "turn-short-index-direct.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "94fc693efe796bc82e92fe699116389f42862df95bc2a740f04ed40733908009"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "e897278f1772aa8c0291cf2bd3cf21b06ac40724b4fde8e1e8f3f1d5e8d30e5f"
+        }
+      }
+    },
+    "spatial.sft": {
+      "sha256": "9bb001e5e223fbc98f237c998cfe61dcdf5baa2bb9fd930b72768be98049a6db",
+      "bytes": 2304800,
+      "file": "turn-short-spatial-sft.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "b798ab5901c146839fb9ad2c5bca7c62d13c37c90ba271c7756b036bed8b9edf"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "3897c013d287c05ce1768c221c6f99cddf3e90440a4f0303b4cbed870ae6369b"
+        }
+      }
+    },
+    "spatial.league": {
+      "sha256": "46b75664063f3e0721513b741e9fbad4fc8be71d734b8e4b97dc2c7c7e41d7a5",
+      "bytes": 2304800,
+      "file": "turn-short-spatial-league.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "7e685ab1682b79611b89188808cf77638332b068d6d29f4d866413c3ebe6a843"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "fbe69dd680d1e0ec9171894b910d0bda7d22c81dada11286db8dbf4807e91892"
+        }
+      }
+    },
+    "spatial.direct": {
+      "sha256": "ac0b800d8648b2b4a6b22dddc577ab6eca668c0453770b4ff45c84338779f800",
+      "bytes": 2304800,
+      "file": "turn-short-spatial-direct.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "52bd6ee493cbf3e83d5feae07d3c3175a0c71c14447aa0dcc5ea468920084353"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "ee0317e7f687f4c47ede91e4c911a32b8a736453dc0859d58978f039c1afab0c"
+        }
+      }
+    },
+    "geometry.sft": {
+      "sha256": "c3de211f636bbd81e10eafb36ee1c0d4bcbdd92ddb24dce6549c2939438b91c4",
+      "bytes": 58156,
+      "file": "turn-short-geometry-sft.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "b49af3ff2bbf64d5a8e3cb9f259878198c6dc5298de30bbc43edfd83dae789d6"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "bca030841ca2cca6446df7eac1fd4296deb2db52805c87ac683e4a151e7ac7ff"
+        }
+      }
+    },
+    "geometry.league": {
+      "sha256": "275f17c49c29cd6c678955c15c08892b5620c99a88511a276074fc75d1bcb809",
+      "bytes": 58156,
+      "file": "turn-short-geometry-league.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "6a54f97ccb523c17c86986175725e4a0be4e86159b17e69d9ff3903532c42155"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "60e9d65e1edd0b32ac778a8a39be72c1f3897364916aba731e6106d82d965179"
+        }
+      }
+    },
+    "geometry.direct": {
+      "sha256": "e4962111148fc38f6e4811a9891d7135d4d7ebe74f7066e8f987e65e1104dcaa",
+      "bytes": 58156,
+      "file": "turn-short-geometry-direct.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "f2e2687bf41a1b66c7328024787c38880a6ac3517c98f84b1fc4da2f6b982c89"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "c6388b02e1c847200e18fe4ca6a48414d840d1852ff6d6f55699c22c133f1797"
+        }
+      }
+    }
+  }
+}

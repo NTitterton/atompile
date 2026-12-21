@@ -1,0 +1,33 @@
+{
+  "version": "nanollm-stress-play-1",
+  "coordinate_protocol": "042684cabe170489fd41d07abe2471dcd7f039519aa5db9d3e6c119ed73b23c1",
+  "states": "0ab4dc1371f2d46e41f31324adfbebc7f964b3cbe2aa00e2af8facfe06677146",
+  "short": "324798836db3ffc223089526c35e03579c242ca112658f0cb9738a723ed90b85",
+  "stages": {"short": 36, "full": 4},
+  "designers": ["spatial", "geometry"],
+  "opponents": ["uniform", "global", "conditional", "oracle"],
+  "seeds": [617, 1279, 8029],
+  "initial": "Use the frozen, matching supervised coordinate model. No carryover between arms. The designer sees only the printed request and its legal menu, plus GPT-OSS states in spatial.",
+  "designer": {
+    "epochs": 8, "batch": 96, "proposals": 16, "lr": 0.0003,
+    "decay": 0.01, "kl": 0.03, "entropy": 0.005, "gradient_clip": 1.0,
+    "update": "AdamW, leave-one-out policy gradient, supervised anchor."
+  },
+  "tester": {
+    "width": 64, "inner": 32, "lr": 0.002, "decay": 0.01, "gradient_clip": 1.0, "kl": 0.02,
+    "input": "Observe the brief and the selected physical move in conditional. Use one common learned logit vector in global. No GPT state. Do not observe any payoff until after choosing.",
+    "architecture": "Conditional uses two linear layers with SiLU activations and a final linear layer per disturbance. Start the last weights and biases at zero. Both learned opponents start uniform.",
+    "update": "AdamW. Maximize reference credit minus opponent credit by sampled policy gradient with a KL penalty toward uniform. No update in uniform and oracle.",
+    "reference": "One independent random condition per proposal, uniform with replacement. Sample the rival after the proposal. For oracle take the first minimizing condition using only play grades for that proposal.",
+    "streams": {"shuffle": 2, "actor": 3, "reference": 9, "challenge": 10, "initialization": 11}
+  },
+  "payoff": "Designer receives half the uniform credit plus half the challenged credit. Credit is fraction of input work delivered to the brake, zero on failure. Update both policies from the same samples. Separate treatments and random streams.",
+  "training": "4,800 play requests and no validation or test grades. Each treatment draws 614,400 placements per seed. Oracle receives additional information. Use the final epoch, three-seed mean probabilities, ten decimal places and menu order for ties.",
+  "comparison": {
+    "primary": "For full feedback and the spatial designer, conditional minus uniform on 336 reserved requests. Measure mean full-turn delivery and count passing all four on the first choice. Claim a joint gain only if both paired lower endpoints exceed zero. Also compare efficiency on conditions both pass.",
+    "secondary": "Compare conditional against global, oracle, frozen supervision and symmetric designer league. Compare spatial to geometry under conditional. Report both horizons on the 336 and all 960, with single seeds and cell sensitivity.",
+    "checks": "On validation requests, measure expected challenged delivery and chance of finding a failure conditional on a placement with both passing and failing outcomes. Keep these measurements apart from test performance. No feedback to the designer.",
+    "weighting": "Reuse the Full Turns stratified paired bootstrap with 8,192 draws, seed 183672, percentile endpoints 5 and 95. These are pointwise descriptive intervals.",
+    "freeze": "Freeze the whole treatment table for short and full and require the earlier coordinate and output-layer decisions before reading any new full test grade."
+  }
+}

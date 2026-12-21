@@ -14,6 +14,7 @@ from atompile import grade, resources
 
 from . import turn_arrays as ta
 from . import turn_metrics as tm
+from . import turn_models as models
 from .coordinate_inputs import parse as parse_request
 
 FILE = resources.DRIVE_PREVIEW.with_name("turn-questions.parquet")
@@ -147,16 +148,53 @@ def configure(parser):
         "choose", help="Write a comparison policy without reading motion results"
     )
     command.add_argument("out", type=Path, help="New JSON object matching request IDs to codes")
-    command.add_argument(
+    strategy = command.add_mutually_exclusive_group()
+    strategy.add_argument(
         "--code", default="220", help="Same legal code on every request, default 220"
     )
+    strategy.add_argument(
+        "--policy",
+        choices=models.POLICIES,
+        help="Run one trained geometry policy on each printed brief",
+    )
+    single = sub.add_parser(
+        "design", help="Rank physical mounting positions from one printed request"
+    )
+    single.add_argument("--policy", choices=models.POLICIES, required=True)
+    source = single.add_mutually_exclusive_group()
+    source.add_argument("--index", type=int, default=1, help="Request number, from 1 to 960")
+    source.add_argument("--prompt", type=Path, help="Plain text of a single placement request")
+    single.add_argument("--top", type=int, default=3, help="Suggestions to return, from 1 to 75")
+    single.add_argument("--json", action="store_true")
 
 
 def run(a):
     if a.operation == "export":
         export(a.out)
     elif a.operation == "choose":
-        save(a.out, fixed(questions(), a.code))
+        rows = questions()
+        save(a.out, models.decisions(rows, a.policy) if a.policy else fixed(rows, a.code))
+    elif a.operation == "design":
+        if a.prompt is not None:
+            text = a.prompt.read_text(encoding="utf8").rstrip("\r\n")
+        else:
+            if not 1 <= a.index <= ta.SIZES["test"]:
+                raise ValueError("Choose a request number between 1 and 960")
+            text = questions()[a.index - 1]["prompt"]
+        result = models.design(text, a.policy, a.top)
+        if a.json:
+            print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(text)
+            print("\nCode   Spacing (Å)   Axial (Å)   Tooth offset   Policy probability")
+            for row in result["ranked"]:
+                print(
+                    f"{row['code']}    {row['span_angstrom']:11.2f}   {row['axial_angstrom']:9.2f}   {row['tooth_offset']:12d}   {row['probability']:17.2%}"
+                )
+            print(
+                "Probabilities describe model choices. Run a mechanical test to measure performance."
+            )
+        return
     else:
         raise ValueError("Unknown operation")
     print("960 requests across three gear pairs written to", a.out)

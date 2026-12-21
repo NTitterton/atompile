@@ -1,0 +1,3238 @@
+{
+  "protocol": "042684cabe170489fd41d07abe2471dcd7f039519aa5db9d3e6c119ed73b23c1",
+  "stage": "short",
+  "training": "3c84ee3aa96a716d95fe55e707adf17a8e0a73ae130451933cb8fa476441ac3f",
+  "script": "883547682e5517705af08cdf4450ffb7195181f449d4c9caf24adccd8842ade1",
+  "choices": "759216c0fbdb59d2c3f03a536a047534fc76be7640e177c89b8bb02bca8657f9",
+  "roles": {
+    "validation": {
+      "requests": 384,
+      "policies": 36,
+      "order": "f3c59e3e40e1fd5e70eb946ce7ab06c6a4d300d064686305ac3e7112536ad31e",
+      "poses": {
+        "index.sft.617": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 131,
+            "code_pose_pairs": 164,
+            "poses_with_multiple_codes": 28,
+            "codes_with_multiple_poses": 20,
+            "codes": 24,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "202",
+            "frequency": 50
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 122,
+            "code_pose_pairs": 171,
+            "poses_with_multiple_codes": 38,
+            "codes_with_multiple_poses": 22,
+            "codes": 29,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "142",
+            "frequency": 28
+          }
+        },
+        "index.sft.1279": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 109,
+            "code_pose_pairs": 149,
+            "poses_with_multiple_codes": 29,
+            "codes_with_multiple_poses": 16,
+            "codes": 20,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "202",
+            "frequency": 69
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 109,
+            "code_pose_pairs": 160,
+            "poses_with_multiple_codes": 36,
+            "codes_with_multiple_poses": 19,
+            "codes": 22,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "202",
+            "frequency": 37
+          }
+        },
+        "index.sft.8029": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 133,
+            "code_pose_pairs": 165,
+            "poses_with_multiple_codes": 27,
+            "codes_with_multiple_poses": 14,
+            "codes": 19,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "242",
+            "frequency": 41
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 118,
+            "code_pose_pairs": 166,
+            "poses_with_multiple_codes": 36,
+            "codes_with_multiple_poses": 22,
+            "codes": 25,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "042",
+            "frequency": 21
+          }
+        },
+        "index.sft": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 115,
+            "code_pose_pairs": 141,
+            "poses_with_multiple_codes": 23,
+            "codes_with_multiple_poses": 15,
+            "codes": 19,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "202",
+            "frequency": 87
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 115,
+            "code_pose_pairs": 163,
+            "poses_with_multiple_codes": 40,
+            "codes_with_multiple_poses": 17,
+            "codes": 20,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "202",
+            "frequency": 28
+          }
+        },
+        "index.league.617": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 116,
+            "code_pose_pairs": 134,
+            "poses_with_multiple_codes": 17,
+            "codes_with_multiple_poses": 10,
+            "codes": 12,
+            "most_frequent_pose": 11,
+            "most_frequent_code": "202",
+            "frequency": 93
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 102,
+            "code_pose_pairs": 144,
+            "poses_with_multiple_codes": 30,
+            "codes_with_multiple_poses": 15,
+            "codes": 20,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "202",
+            "frequency": 62
+          }
+        },
+        "index.league.1279": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 94,
+            "code_pose_pairs": 120,
+            "poses_with_multiple_codes": 25,
+            "codes_with_multiple_poses": 8,
+            "codes": 10,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "202",
+            "frequency": 114
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 91,
+            "code_pose_pairs": 134,
+            "poses_with_multiple_codes": 34,
+            "codes_with_multiple_poses": 12,
+            "codes": 18,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "202",
+            "frequency": 65
+          }
+        },
+        "index.league.8029": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 104,
+            "code_pose_pairs": 121,
+            "poses_with_multiple_codes": 15,
+            "codes_with_multiple_poses": 8,
+            "codes": 11,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "202",
+            "frequency": 99
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 95,
+            "code_pose_pairs": 138,
+            "poses_with_multiple_codes": 30,
+            "codes_with_multiple_poses": 14,
+            "codes": 15,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "202",
+            "frequency": 49
+          }
+        },
+        "index.league": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 100,
+            "code_pose_pairs": 121,
+            "poses_with_multiple_codes": 20,
+            "codes_with_multiple_poses": 8,
+            "codes": 9,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "202",
+            "frequency": 119
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 82,
+            "code_pose_pairs": 120,
+            "poses_with_multiple_codes": 28,
+            "codes_with_multiple_poses": 10,
+            "codes": 12,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "202",
+            "frequency": 77
+          }
+        },
+        "index.direct.617": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 124,
+            "code_pose_pairs": 151,
+            "poses_with_multiple_codes": 24,
+            "codes_with_multiple_poses": 18,
+            "codes": 27,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "202",
+            "frequency": 75
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 95,
+            "code_pose_pairs": 150,
+            "poses_with_multiple_codes": 39,
+            "codes_with_multiple_poses": 17,
+            "codes": 23,
+            "most_frequent_pose": 11,
+            "most_frequent_code": "222",
+            "frequency": 30
+          }
+        },
+        "index.direct.1279": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 107,
+            "code_pose_pairs": 131,
+            "poses_with_multiple_codes": 23,
+            "codes_with_multiple_poses": 11,
+            "codes": 19,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "202",
+            "frequency": 96
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 116,
+            "code_pose_pairs": 163,
+            "poses_with_multiple_codes": 38,
+            "codes_with_multiple_poses": 19,
+            "codes": 23,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "222",
+            "frequency": 22
+          }
+        },
+        "index.direct.8029": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 121,
+            "code_pose_pairs": 134,
+            "poses_with_multiple_codes": 12,
+            "codes_with_multiple_poses": 12,
+            "codes": 15,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "202",
+            "frequency": 67
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 102,
+            "code_pose_pairs": 160,
+            "poses_with_multiple_codes": 47,
+            "codes_with_multiple_poses": 22,
+            "codes": 22,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "222",
+            "frequency": 30
+          }
+        },
+        "index.direct": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 111,
+            "code_pose_pairs": 129,
+            "poses_with_multiple_codes": 17,
+            "codes_with_multiple_poses": 13,
+            "codes": 16,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "202",
+            "frequency": 110
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 106,
+            "code_pose_pairs": 155,
+            "poses_with_multiple_codes": 40,
+            "codes_with_multiple_poses": 15,
+            "codes": 19,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "222",
+            "frequency": 35
+          }
+        },
+        "spatial.sft.617": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 114,
+            "code_pose_pairs": 141,
+            "poses_with_multiple_codes": 22,
+            "codes_with_multiple_poses": 14,
+            "codes": 17,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "042",
+            "frequency": 61
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 124,
+            "code_pose_pairs": 151,
+            "poses_with_multiple_codes": 23,
+            "codes_with_multiple_poses": 18,
+            "codes": 26,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "042",
+            "frequency": 57
+          }
+        },
+        "spatial.sft.1279": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 114,
+            "code_pose_pairs": 123,
+            "poses_with_multiple_codes": 9,
+            "codes_with_multiple_poses": 7,
+            "codes": 15,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "042",
+            "frequency": 71
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 121,
+            "code_pose_pairs": 149,
+            "poses_with_multiple_codes": 25,
+            "codes_with_multiple_poses": 14,
+            "codes": 23,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "002",
+            "frequency": 48
+          }
+        },
+        "spatial.sft.8029": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 98,
+            "code_pose_pairs": 100,
+            "poses_with_multiple_codes": 2,
+            "codes_with_multiple_poses": 7,
+            "codes": 11,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "042",
+            "frequency": 111
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 115,
+            "code_pose_pairs": 137,
+            "poses_with_multiple_codes": 17,
+            "codes_with_multiple_poses": 10,
+            "codes": 11,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "042",
+            "frequency": 55
+          }
+        },
+        "spatial.sft": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 86,
+            "code_pose_pairs": 92,
+            "poses_with_multiple_codes": 6,
+            "codes_with_multiple_poses": 4,
+            "codes": 12,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "042",
+            "frequency": 96
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 117,
+            "code_pose_pairs": 141,
+            "poses_with_multiple_codes": 18,
+            "codes_with_multiple_poses": 11,
+            "codes": 14,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "002",
+            "frequency": 57
+          }
+        },
+        "spatial.league.617": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 110,
+            "code_pose_pairs": 133,
+            "poses_with_multiple_codes": 21,
+            "codes_with_multiple_poses": 11,
+            "codes": 15,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "042",
+            "frequency": 51
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 97,
+            "code_pose_pairs": 114,
+            "poses_with_multiple_codes": 14,
+            "codes_with_multiple_poses": 9,
+            "codes": 16,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "002",
+            "frequency": 88
+          }
+        },
+        "spatial.league.1279": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 99,
+            "code_pose_pairs": 99,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 6,
+            "codes": 6,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "002",
+            "frequency": 84
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 94,
+            "code_pose_pairs": 95,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 6,
+            "codes": 10,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 106
+          }
+        },
+        "spatial.league.8029": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 98,
+            "code_pose_pairs": 98,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 5,
+            "codes": 7,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "042",
+            "frequency": 85
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 99,
+            "code_pose_pairs": 100,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 5,
+            "codes": 9,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "002",
+            "frequency": 89
+          }
+        },
+        "spatial.league": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 95,
+            "code_pose_pairs": 95,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 4,
+            "codes": 6,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 85
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 88,
+            "code_pose_pairs": 91,
+            "poses_with_multiple_codes": 3,
+            "codes_with_multiple_poses": 7,
+            "codes": 8,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 109
+          }
+        },
+        "spatial.direct.617": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 108,
+            "code_pose_pairs": 131,
+            "poses_with_multiple_codes": 20,
+            "codes_with_multiple_poses": 14,
+            "codes": 17,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "042",
+            "frequency": 72
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 119,
+            "code_pose_pairs": 139,
+            "poses_with_multiple_codes": 15,
+            "codes_with_multiple_poses": 13,
+            "codes": 16,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "042",
+            "frequency": 62
+          }
+        },
+        "spatial.direct.1279": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 114,
+            "code_pose_pairs": 115,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 6,
+            "codes": 7,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "002",
+            "frequency": 53
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 122,
+            "code_pose_pairs": 138,
+            "poses_with_multiple_codes": 15,
+            "codes_with_multiple_poses": 11,
+            "codes": 12,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "002",
+            "frequency": 65
+          }
+        },
+        "spatial.direct.8029": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 102,
+            "code_pose_pairs": 107,
+            "poses_with_multiple_codes": 5,
+            "codes_with_multiple_poses": 6,
+            "codes": 9,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "042",
+            "frequency": 81
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 122,
+            "code_pose_pairs": 135,
+            "poses_with_multiple_codes": 12,
+            "codes_with_multiple_poses": 11,
+            "codes": 12,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "042",
+            "frequency": 50
+          }
+        },
+        "spatial.direct": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 99,
+            "code_pose_pairs": 100,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 6,
+            "codes": 7,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "002",
+            "frequency": 86
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 119,
+            "code_pose_pairs": 132,
+            "poses_with_multiple_codes": 12,
+            "codes_with_multiple_poses": 10,
+            "codes": 11,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "042",
+            "frequency": 51
+          }
+        },
+        "geometry.sft.617": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 76,
+            "code_pose_pairs": 108,
+            "poses_with_multiple_codes": 23,
+            "codes_with_multiple_poses": 11,
+            "codes": 16,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "402",
+            "frequency": 66
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 56,
+            "code_pose_pairs": 142,
+            "poses_with_multiple_codes": 29,
+            "codes_with_multiple_poses": 29,
+            "codes": 37,
+            "most_frequent_pose": 20,
+            "most_frequent_code": "001",
+            "frequency": 20
+          }
+        },
+        "geometry.sft.1279": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 53,
+            "code_pose_pairs": 106,
+            "poses_with_multiple_codes": 24,
+            "codes_with_multiple_poses": 12,
+            "codes": 17,
+            "most_frequent_pose": 15,
+            "most_frequent_code": "302",
+            "frequency": 42
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 47,
+            "code_pose_pairs": 121,
+            "poses_with_multiple_codes": 27,
+            "codes_with_multiple_poses": 18,
+            "codes": 24,
+            "most_frequent_pose": 19,
+            "most_frequent_code": "002",
+            "frequency": 29
+          }
+        },
+        "geometry.sft.8029": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 83,
+            "code_pose_pairs": 112,
+            "poses_with_multiple_codes": 24,
+            "codes_with_multiple_poses": 13,
+            "codes": 13,
+            "most_frequent_pose": 11,
+            "most_frequent_code": "402",
+            "frequency": 66
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 56,
+            "code_pose_pairs": 144,
+            "poses_with_multiple_codes": 27,
+            "codes_with_multiple_poses": 28,
+            "codes": 43,
+            "most_frequent_pose": 22,
+            "most_frequent_code": "021",
+            "frequency": 17
+          }
+        },
+        "geometry.sft": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 69,
+            "code_pose_pairs": 100,
+            "poses_with_multiple_codes": 20,
+            "codes_with_multiple_poses": 13,
+            "codes": 18,
+            "most_frequent_pose": 18,
+            "most_frequent_code": "402",
+            "frequency": 64
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 56,
+            "code_pose_pairs": 149,
+            "poses_with_multiple_codes": 37,
+            "codes_with_multiple_poses": 28,
+            "codes": 39,
+            "most_frequent_pose": 14,
+            "most_frequent_code": "002",
+            "frequency": 19
+          }
+        },
+        "geometry.league.617": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 77,
+            "code_pose_pairs": 119,
+            "poses_with_multiple_codes": 23,
+            "codes_with_multiple_poses": 14,
+            "codes": 17,
+            "most_frequent_pose": 12,
+            "most_frequent_code": "402",
+            "frequency": 35
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 61,
+            "code_pose_pairs": 118,
+            "poses_with_multiple_codes": 31,
+            "codes_with_multiple_poses": 19,
+            "codes": 23,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 26
+          }
+        },
+        "geometry.league.1279": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 46,
+            "code_pose_pairs": 99,
+            "poses_with_multiple_codes": 23,
+            "codes_with_multiple_poses": 13,
+            "codes": 15,
+            "most_frequent_pose": 21,
+            "most_frequent_code": "302",
+            "frequency": 37
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 58,
+            "code_pose_pairs": 112,
+            "poses_with_multiple_codes": 34,
+            "codes_with_multiple_poses": 16,
+            "codes": 20,
+            "most_frequent_pose": 16,
+            "most_frequent_code": "002",
+            "frequency": 58
+          }
+        },
+        "geometry.league.8029": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 61,
+            "code_pose_pairs": 93,
+            "poses_with_multiple_codes": 21,
+            "codes_with_multiple_poses": 12,
+            "codes": 14,
+            "most_frequent_pose": 19,
+            "most_frequent_code": "402",
+            "frequency": 54
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 61,
+            "code_pose_pairs": 118,
+            "poses_with_multiple_codes": 33,
+            "codes_with_multiple_poses": 21,
+            "codes": 25,
+            "most_frequent_pose": 13,
+            "most_frequent_code": "002",
+            "frequency": 43
+          }
+        },
+        "geometry.league": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 64,
+            "code_pose_pairs": 105,
+            "poses_with_multiple_codes": 20,
+            "codes_with_multiple_poses": 13,
+            "codes": 18,
+            "most_frequent_pose": 13,
+            "most_frequent_code": "402",
+            "frequency": 42
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 67,
+            "code_pose_pairs": 120,
+            "poses_with_multiple_codes": 33,
+            "codes_with_multiple_poses": 19,
+            "codes": 23,
+            "most_frequent_pose": 13,
+            "most_frequent_code": "002",
+            "frequency": 43
+          }
+        },
+        "geometry.direct.617": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 72,
+            "code_pose_pairs": 109,
+            "poses_with_multiple_codes": 25,
+            "codes_with_multiple_poses": 12,
+            "codes": 19,
+            "most_frequent_pose": 13,
+            "most_frequent_code": "402",
+            "frequency": 52
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 58,
+            "code_pose_pairs": 151,
+            "poses_with_multiple_codes": 35,
+            "codes_with_multiple_poses": 30,
+            "codes": 39,
+            "most_frequent_pose": 13,
+            "most_frequent_code": "001",
+            "frequency": 15
+          }
+        },
+        "geometry.direct.1279": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 49,
+            "code_pose_pairs": 98,
+            "poses_with_multiple_codes": 21,
+            "codes_with_multiple_poses": 11,
+            "codes": 16,
+            "most_frequent_pose": 21,
+            "most_frequent_code": "302",
+            "frequency": 38
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 47,
+            "code_pose_pairs": 124,
+            "poses_with_multiple_codes": 28,
+            "codes_with_multiple_poses": 19,
+            "codes": 28,
+            "most_frequent_pose": 19,
+            "most_frequent_code": "102",
+            "frequency": 24
+          }
+        },
+        "geometry.direct.8029": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 67,
+            "code_pose_pairs": 98,
+            "poses_with_multiple_codes": 22,
+            "codes_with_multiple_poses": 10,
+            "codes": 15,
+            "most_frequent_pose": 18,
+            "most_frequent_code": "402",
+            "frequency": 64
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 42,
+            "code_pose_pairs": 138,
+            "poses_with_multiple_codes": 26,
+            "codes_with_multiple_poses": 28,
+            "codes": 45,
+            "most_frequent_pose": 20,
+            "most_frequent_code": "102",
+            "frequency": 13
+          }
+        },
+        "geometry.direct": {
+          "B8-S16": {
+            "requests": 192,
+            "poses": 65,
+            "code_pose_pairs": 105,
+            "poses_with_multiple_codes": 22,
+            "codes_with_multiple_poses": 12,
+            "codes": 16,
+            "most_frequent_pose": 17,
+            "most_frequent_code": "402",
+            "frequency": 52
+          },
+          "B8-S8": {
+            "requests": 192,
+            "poses": 53,
+            "code_pose_pairs": 144,
+            "poses_with_multiple_codes": 31,
+            "codes_with_multiple_poses": 29,
+            "codes": 40,
+            "most_frequent_pose": 15,
+            "most_frequent_code": "022",
+            "frequency": 15
+          }
+        }
+      }
+    },
+    "test": {
+      "requests": 960,
+      "policies": 36,
+      "order": "92b41ab8d83b8ac48e880cd83a218e366110c7166ca63b86d3c50804054215c8",
+      "poses": {
+        "index.sft.617": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 180,
+            "code_pose_pairs": 229,
+            "poses_with_multiple_codes": 43,
+            "codes_with_multiple_poses": 19,
+            "codes": 24,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "000",
+            "frequency": 65
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 209,
+            "code_pose_pairs": 253,
+            "poses_with_multiple_codes": 38,
+            "codes_with_multiple_poses": 24,
+            "codes": 28,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "042",
+            "frequency": 55
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 212,
+            "code_pose_pairs": 255,
+            "poses_with_multiple_codes": 39,
+            "codes_with_multiple_poses": 23,
+            "codes": 32,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "202",
+            "frequency": 64
+          }
+        },
+        "index.sft.1279": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 138,
+            "code_pose_pairs": 181,
+            "poses_with_multiple_codes": 38,
+            "codes_with_multiple_poses": 12,
+            "codes": 16,
+            "most_frequent_pose": 12,
+            "most_frequent_code": "002",
+            "frequency": 158
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 172,
+            "code_pose_pairs": 238,
+            "poses_with_multiple_codes": 47,
+            "codes_with_multiple_poses": 24,
+            "codes": 31,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "202",
+            "frequency": 78
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 184,
+            "code_pose_pairs": 247,
+            "poses_with_multiple_codes": 47,
+            "codes_with_multiple_poses": 25,
+            "codes": 34,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "202",
+            "frequency": 72
+          }
+        },
+        "index.sft.8029": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 171,
+            "code_pose_pairs": 213,
+            "poses_with_multiple_codes": 36,
+            "codes_with_multiple_poses": 21,
+            "codes": 28,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 99
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 216,
+            "code_pose_pairs": 252,
+            "poses_with_multiple_codes": 35,
+            "codes_with_multiple_poses": 24,
+            "codes": 26,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "042",
+            "frequency": 59
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 202,
+            "code_pose_pairs": 255,
+            "poses_with_multiple_codes": 43,
+            "codes_with_multiple_poses": 19,
+            "codes": 24,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "202",
+            "frequency": 48
+          }
+        },
+        "index.sft": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 158,
+            "code_pose_pairs": 187,
+            "poses_with_multiple_codes": 27,
+            "codes_with_multiple_poses": 14,
+            "codes": 18,
+            "most_frequent_pose": 14,
+            "most_frequent_code": "002",
+            "frequency": 112
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 197,
+            "code_pose_pairs": 237,
+            "poses_with_multiple_codes": 33,
+            "codes_with_multiple_poses": 23,
+            "codes": 24,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "202",
+            "frequency": 80
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 182,
+            "code_pose_pairs": 231,
+            "poses_with_multiple_codes": 42,
+            "codes_with_multiple_poses": 20,
+            "codes": 25,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "202",
+            "frequency": 85
+          }
+        },
+        "index.league.617": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 146,
+            "code_pose_pairs": 192,
+            "poses_with_multiple_codes": 35,
+            "codes_with_multiple_poses": 11,
+            "codes": 15,
+            "most_frequent_pose": 15,
+            "most_frequent_code": "002",
+            "frequency": 119
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 195,
+            "code_pose_pairs": 227,
+            "poses_with_multiple_codes": 31,
+            "codes_with_multiple_poses": 15,
+            "codes": 18,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "202",
+            "frequency": 67
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 190,
+            "code_pose_pairs": 231,
+            "poses_with_multiple_codes": 38,
+            "codes_with_multiple_poses": 13,
+            "codes": 18,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "202",
+            "frequency": 79
+          }
+        },
+        "index.league.1279": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 140,
+            "code_pose_pairs": 176,
+            "poses_with_multiple_codes": 31,
+            "codes_with_multiple_poses": 10,
+            "codes": 12,
+            "most_frequent_pose": 17,
+            "most_frequent_code": "002",
+            "frequency": 150
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 200,
+            "code_pose_pairs": 234,
+            "poses_with_multiple_codes": 32,
+            "codes_with_multiple_poses": 19,
+            "codes": 20,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "202",
+            "frequency": 81
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 178,
+            "code_pose_pairs": 226,
+            "poses_with_multiple_codes": 42,
+            "codes_with_multiple_poses": 14,
+            "codes": 15,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "202",
+            "frequency": 79
+          }
+        },
+        "index.league.8029": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 161,
+            "code_pose_pairs": 203,
+            "poses_with_multiple_codes": 37,
+            "codes_with_multiple_poses": 12,
+            "codes": 17,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "102",
+            "frequency": 72
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 169,
+            "code_pose_pairs": 211,
+            "poses_with_multiple_codes": 39,
+            "codes_with_multiple_poses": 16,
+            "codes": 19,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "202",
+            "frequency": 121
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 170,
+            "code_pose_pairs": 207,
+            "poses_with_multiple_codes": 33,
+            "codes_with_multiple_poses": 15,
+            "codes": 16,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "202",
+            "frequency": 121
+          }
+        },
+        "index.league": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 137,
+            "code_pose_pairs": 180,
+            "poses_with_multiple_codes": 36,
+            "codes_with_multiple_poses": 11,
+            "codes": 13,
+            "most_frequent_pose": 14,
+            "most_frequent_code": "002",
+            "frequency": 121
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 180,
+            "code_pose_pairs": 217,
+            "poses_with_multiple_codes": 35,
+            "codes_with_multiple_poses": 17,
+            "codes": 18,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "202",
+            "frequency": 105
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 177,
+            "code_pose_pairs": 221,
+            "poses_with_multiple_codes": 35,
+            "codes_with_multiple_poses": 14,
+            "codes": 16,
+            "most_frequent_pose": 11,
+            "most_frequent_code": "202",
+            "frequency": 99
+          }
+        },
+        "index.direct.617": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 169,
+            "code_pose_pairs": 224,
+            "poses_with_multiple_codes": 48,
+            "codes_with_multiple_poses": 20,
+            "codes": 21,
+            "most_frequent_pose": 13,
+            "most_frequent_code": "002",
+            "frequency": 83
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 186,
+            "code_pose_pairs": 227,
+            "poses_with_multiple_codes": 37,
+            "codes_with_multiple_poses": 19,
+            "codes": 20,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "202",
+            "frequency": 96
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 203,
+            "code_pose_pairs": 237,
+            "poses_with_multiple_codes": 30,
+            "codes_with_multiple_poses": 18,
+            "codes": 22,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "202",
+            "frequency": 87
+          }
+        },
+        "index.direct.1279": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 142,
+            "code_pose_pairs": 178,
+            "poses_with_multiple_codes": 30,
+            "codes_with_multiple_poses": 13,
+            "codes": 19,
+            "most_frequent_pose": 17,
+            "most_frequent_code": "002",
+            "frequency": 151
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 172,
+            "code_pose_pairs": 214,
+            "poses_with_multiple_codes": 38,
+            "codes_with_multiple_poses": 18,
+            "codes": 21,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "202",
+            "frequency": 105
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 175,
+            "code_pose_pairs": 227,
+            "poses_with_multiple_codes": 44,
+            "codes_with_multiple_poses": 13,
+            "codes": 17,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "202",
+            "frequency": 88
+          }
+        },
+        "index.direct.8029": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 171,
+            "code_pose_pairs": 230,
+            "poses_with_multiple_codes": 47,
+            "codes_with_multiple_poses": 23,
+            "codes": 27,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "002",
+            "frequency": 60
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 192,
+            "code_pose_pairs": 225,
+            "poses_with_multiple_codes": 29,
+            "codes_with_multiple_poses": 19,
+            "codes": 20,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "202",
+            "frequency": 108
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 178,
+            "code_pose_pairs": 217,
+            "poses_with_multiple_codes": 33,
+            "codes_with_multiple_poses": 15,
+            "codes": 20,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "202",
+            "frequency": 114
+          }
+        },
+        "index.direct": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 146,
+            "code_pose_pairs": 186,
+            "poses_with_multiple_codes": 35,
+            "codes_with_multiple_poses": 13,
+            "codes": 18,
+            "most_frequent_pose": 15,
+            "most_frequent_code": "002",
+            "frequency": 121
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 172,
+            "code_pose_pairs": 207,
+            "poses_with_multiple_codes": 31,
+            "codes_with_multiple_poses": 16,
+            "codes": 16,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "202",
+            "frequency": 129
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 175,
+            "code_pose_pairs": 214,
+            "poses_with_multiple_codes": 34,
+            "codes_with_multiple_poses": 15,
+            "codes": 18,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "202",
+            "frequency": 124
+          }
+        },
+        "spatial.sft.617": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 153,
+            "code_pose_pairs": 156,
+            "poses_with_multiple_codes": 3,
+            "codes_with_multiple_poses": 9,
+            "codes": 13,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "002",
+            "frequency": 114
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 141,
+            "code_pose_pairs": 153,
+            "poses_with_multiple_codes": 12,
+            "codes_with_multiple_poses": 12,
+            "codes": 12,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 127
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 201,
+            "code_pose_pairs": 243,
+            "poses_with_multiple_codes": 34,
+            "codes_with_multiple_poses": 26,
+            "codes": 30,
+            "most_frequent_pose": 6,
+            "most_frequent_code": "002",
+            "frequency": 45
+          }
+        },
+        "spatial.sft.1279": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 145,
+            "code_pose_pairs": 160,
+            "poses_with_multiple_codes": 9,
+            "codes_with_multiple_poses": 9,
+            "codes": 13,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 109
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 148,
+            "code_pose_pairs": 149,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 6,
+            "codes": 7,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 130
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 143,
+            "code_pose_pairs": 170,
+            "poses_with_multiple_codes": 23,
+            "codes_with_multiple_poses": 14,
+            "codes": 22,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 107
+          }
+        },
+        "spatial.sft.8029": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 168,
+            "code_pose_pairs": 175,
+            "poses_with_multiple_codes": 7,
+            "codes_with_multiple_poses": 12,
+            "codes": 13,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "001",
+            "frequency": 98
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 129,
+            "code_pose_pairs": 136,
+            "poses_with_multiple_codes": 7,
+            "codes_with_multiple_poses": 9,
+            "codes": 12,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 157
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 186,
+            "code_pose_pairs": 211,
+            "poses_with_multiple_codes": 23,
+            "codes_with_multiple_poses": 17,
+            "codes": 22,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "002",
+            "frequency": 77
+          }
+        },
+        "spatial.sft": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 143,
+            "code_pose_pairs": 144,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 9,
+            "codes": 10,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "002",
+            "frequency": 130
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 109,
+            "code_pose_pairs": 112,
+            "poses_with_multiple_codes": 3,
+            "codes_with_multiple_poses": 5,
+            "codes": 9,
+            "most_frequent_pose": 12,
+            "most_frequent_code": "002",
+            "frequency": 170
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 159,
+            "code_pose_pairs": 186,
+            "poses_with_multiple_codes": 22,
+            "codes_with_multiple_poses": 17,
+            "codes": 22,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "002",
+            "frequency": 96
+          }
+        },
+        "spatial.league.617": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 138,
+            "code_pose_pairs": 138,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 6,
+            "codes": 6,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 129
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 139,
+            "code_pose_pairs": 140,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 6,
+            "codes": 7,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "002",
+            "frequency": 141
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 158,
+            "code_pose_pairs": 184,
+            "poses_with_multiple_codes": 25,
+            "codes_with_multiple_poses": 17,
+            "codes": 21,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "001",
+            "frequency": 90
+          }
+        },
+        "spatial.league.1279": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 136,
+            "code_pose_pairs": 136,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 6,
+            "codes": 6,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "002",
+            "frequency": 102
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 183,
+            "code_pose_pairs": 183,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 6,
+            "codes": 6,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "002",
+            "frequency": 91
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 151,
+            "code_pose_pairs": 158,
+            "poses_with_multiple_codes": 6,
+            "codes_with_multiple_poses": 8,
+            "codes": 12,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "001",
+            "frequency": 107
+          }
+        },
+        "spatial.league.8029": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 143,
+            "code_pose_pairs": 143,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 6,
+            "codes": 6,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "002",
+            "frequency": 101
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 142,
+            "code_pose_pairs": 142,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 6,
+            "codes": 6,
+            "most_frequent_pose": 13,
+            "most_frequent_code": "002",
+            "frequency": 144
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 142,
+            "code_pose_pairs": 142,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 5,
+            "codes": 6,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "002",
+            "frequency": 106
+          }
+        },
+        "spatial.league": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 132,
+            "code_pose_pairs": 132,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 6,
+            "codes": 6,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 118
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 153,
+            "code_pose_pairs": 153,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 6,
+            "codes": 6,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "002",
+            "frequency": 140
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 137,
+            "code_pose_pairs": 139,
+            "poses_with_multiple_codes": 2,
+            "codes_with_multiple_poses": 7,
+            "codes": 10,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "001",
+            "frequency": 108
+          }
+        },
+        "spatial.direct.617": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 151,
+            "code_pose_pairs": 152,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 8,
+            "codes": 9,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 127
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 147,
+            "code_pose_pairs": 148,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 6,
+            "codes": 7,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 132
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 197,
+            "code_pose_pairs": 232,
+            "poses_with_multiple_codes": 31,
+            "codes_with_multiple_poses": 28,
+            "codes": 32,
+            "most_frequent_pose": 5,
+            "most_frequent_code": "001",
+            "frequency": 57
+          }
+        },
+        "spatial.direct.1279": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 146,
+            "code_pose_pairs": 159,
+            "poses_with_multiple_codes": 10,
+            "codes_with_multiple_poses": 10,
+            "codes": 12,
+            "most_frequent_pose": 11,
+            "most_frequent_code": "002",
+            "frequency": 122
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 178,
+            "code_pose_pairs": 178,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 6,
+            "codes": 6,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 80
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 152,
+            "code_pose_pairs": 163,
+            "poses_with_multiple_codes": 11,
+            "codes_with_multiple_poses": 9,
+            "codes": 14,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "001",
+            "frequency": 94
+          }
+        },
+        "spatial.direct.8029": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 180,
+            "code_pose_pairs": 184,
+            "poses_with_multiple_codes": 3,
+            "codes_with_multiple_poses": 9,
+            "codes": 12,
+            "most_frequent_pose": 7,
+            "most_frequent_code": "002",
+            "frequency": 76
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 121,
+            "code_pose_pairs": 121,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 5,
+            "codes": 6,
+            "most_frequent_pose": 13,
+            "most_frequent_code": "002",
+            "frequency": 166
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 140,
+            "code_pose_pairs": 143,
+            "poses_with_multiple_codes": 3,
+            "codes_with_multiple_poses": 7,
+            "codes": 11,
+            "most_frequent_pose": 8,
+            "most_frequent_code": "002",
+            "frequency": 121
+          }
+        },
+        "spatial.direct": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 148,
+            "code_pose_pairs": 149,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 7,
+            "codes": 8,
+            "most_frequent_pose": 9,
+            "most_frequent_code": "002",
+            "frequency": 128
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 131,
+            "code_pose_pairs": 131,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 6,
+            "codes": 6,
+            "most_frequent_pose": 13,
+            "most_frequent_code": "002",
+            "frequency": 154
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 145,
+            "code_pose_pairs": 153,
+            "poses_with_multiple_codes": 8,
+            "codes_with_multiple_poses": 8,
+            "codes": 14,
+            "most_frequent_pose": 11,
+            "most_frequent_code": "001",
+            "frequency": 96
+          }
+        },
+        "geometry.sft.617": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 102,
+            "code_pose_pairs": 175,
+            "poses_with_multiple_codes": 47,
+            "codes_with_multiple_poses": 21,
+            "codes": 23,
+            "most_frequent_pose": 16,
+            "most_frequent_code": "102",
+            "frequency": 41
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 75,
+            "code_pose_pairs": 138,
+            "poses_with_multiple_codes": 37,
+            "codes_with_multiple_poses": 13,
+            "codes": 15,
+            "most_frequent_pose": 22,
+            "most_frequent_code": "002",
+            "frequency": 82
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 99,
+            "code_pose_pairs": 176,
+            "poses_with_multiple_codes": 45,
+            "codes_with_multiple_poses": 22,
+            "codes": 26,
+            "most_frequent_pose": 18,
+            "most_frequent_code": "402",
+            "frequency": 43
+          }
+        },
+        "geometry.sft.1279": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 97,
+            "code_pose_pairs": 131,
+            "poses_with_multiple_codes": 25,
+            "codes_with_multiple_poses": 8,
+            "codes": 10,
+            "most_frequent_pose": 22,
+            "most_frequent_code": "002",
+            "frequency": 113
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 143,
+            "code_pose_pairs": 143,
+            "poses_with_multiple_codes": 0,
+            "codes_with_multiple_poses": 5,
+            "codes": 6,
+            "most_frequent_pose": 10,
+            "most_frequent_code": "002",
+            "frequency": 112
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 71,
+            "code_pose_pairs": 148,
+            "poses_with_multiple_codes": 38,
+            "codes_with_multiple_poses": 16,
+            "codes": 22,
+            "most_frequent_pose": 24,
+            "most_frequent_code": "202",
+            "frequency": 66
+          }
+        },
+        "geometry.sft.8029": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 99,
+            "code_pose_pairs": 146,
+            "poses_with_multiple_codes": 35,
+            "codes_with_multiple_poses": 15,
+            "codes": 20,
+            "most_frequent_pose": 16,
+            "most_frequent_code": "002",
+            "frequency": 63
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 106,
+            "code_pose_pairs": 152,
+            "poses_with_multiple_codes": 34,
+            "codes_with_multiple_poses": 12,
+            "codes": 14,
+            "most_frequent_pose": 17,
+            "most_frequent_code": "000",
+            "frequency": 63
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 100,
+            "code_pose_pairs": 179,
+            "poses_with_multiple_codes": 47,
+            "codes_with_multiple_poses": 24,
+            "codes": 28,
+            "most_frequent_pose": 15,
+            "most_frequent_code": "402",
+            "frequency": 45
+          }
+        },
+        "geometry.sft": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 84,
+            "code_pose_pairs": 131,
+            "poses_with_multiple_codes": 31,
+            "codes_with_multiple_poses": 11,
+            "codes": 15,
+            "most_frequent_pose": 23,
+            "most_frequent_code": "002",
+            "frequency": 82
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 133,
+            "code_pose_pairs": 149,
+            "poses_with_multiple_codes": 15,
+            "codes_with_multiple_poses": 7,
+            "codes": 8,
+            "most_frequent_pose": 17,
+            "most_frequent_code": "002",
+            "frequency": 113
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 85,
+            "code_pose_pairs": 154,
+            "poses_with_multiple_codes": 38,
+            "codes_with_multiple_poses": 24,
+            "codes": 28,
+            "most_frequent_pose": 20,
+            "most_frequent_code": "402",
+            "frequency": 58
+          }
+        },
+        "geometry.league.617": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 104,
+            "code_pose_pairs": 172,
+            "poses_with_multiple_codes": 42,
+            "codes_with_multiple_poses": 20,
+            "codes": 25,
+            "most_frequent_pose": 14,
+            "most_frequent_code": "102",
+            "frequency": 32
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 85,
+            "code_pose_pairs": 111,
+            "poses_with_multiple_codes": 23,
+            "codes_with_multiple_poses": 7,
+            "codes": 7,
+            "most_frequent_pose": 20,
+            "most_frequent_code": "000",
+            "frequency": 128
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 99,
+            "code_pose_pairs": 186,
+            "poses_with_multiple_codes": 47,
+            "codes_with_multiple_poses": 27,
+            "codes": 30,
+            "most_frequent_pose": 14,
+            "most_frequent_code": "202",
+            "frequency": 34
+          }
+        },
+        "geometry.league.1279": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 90,
+            "code_pose_pairs": 138,
+            "poses_with_multiple_codes": 35,
+            "codes_with_multiple_poses": 13,
+            "codes": 15,
+            "most_frequent_pose": 15,
+            "most_frequent_code": "040",
+            "frequency": 60
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 126,
+            "code_pose_pairs": 127,
+            "poses_with_multiple_codes": 1,
+            "codes_with_multiple_poses": 5,
+            "codes": 7,
+            "most_frequent_pose": 11,
+            "most_frequent_code": "000",
+            "frequency": 119
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 80,
+            "code_pose_pairs": 171,
+            "poses_with_multiple_codes": 46,
+            "codes_with_multiple_poses": 22,
+            "codes": 24,
+            "most_frequent_pose": 19,
+            "most_frequent_code": "202",
+            "frequency": 35
+          }
+        },
+        "geometry.league.8029": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 99,
+            "code_pose_pairs": 146,
+            "poses_with_multiple_codes": 31,
+            "codes_with_multiple_poses": 16,
+            "codes": 18,
+            "most_frequent_pose": 23,
+            "most_frequent_code": "002",
+            "frequency": 65
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 117,
+            "code_pose_pairs": 137,
+            "poses_with_multiple_codes": 20,
+            "codes_with_multiple_poses": 8,
+            "codes": 9,
+            "most_frequent_pose": 18,
+            "most_frequent_code": "002",
+            "frequency": 97
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 83,
+            "code_pose_pairs": 171,
+            "poses_with_multiple_codes": 43,
+            "codes_with_multiple_poses": 21,
+            "codes": 24,
+            "most_frequent_pose": 17,
+            "most_frequent_code": "202",
+            "frequency": 42
+          }
+        },
+        "geometry.league": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 96,
+            "code_pose_pairs": 151,
+            "poses_with_multiple_codes": 37,
+            "codes_with_multiple_poses": 17,
+            "codes": 21,
+            "most_frequent_pose": 17,
+            "most_frequent_code": "040",
+            "frequency": 47
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 117,
+            "code_pose_pairs": 130,
+            "poses_with_multiple_codes": 13,
+            "codes_with_multiple_poses": 7,
+            "codes": 7,
+            "most_frequent_pose": 14,
+            "most_frequent_code": "040",
+            "frequency": 111
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 98,
+            "code_pose_pairs": 189,
+            "poses_with_multiple_codes": 52,
+            "codes_with_multiple_poses": 27,
+            "codes": 29,
+            "most_frequent_pose": 13,
+            "most_frequent_code": "202",
+            "frequency": 40
+          }
+        },
+        "geometry.direct.617": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 91,
+            "code_pose_pairs": 153,
+            "poses_with_multiple_codes": 38,
+            "codes_with_multiple_poses": 15,
+            "codes": 20,
+            "most_frequent_pose": 24,
+            "most_frequent_code": "002",
+            "frequency": 60
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 74,
+            "code_pose_pairs": 118,
+            "poses_with_multiple_codes": 31,
+            "codes_with_multiple_poses": 9,
+            "codes": 9,
+            "most_frequent_pose": 19,
+            "most_frequent_code": "002",
+            "frequency": 118
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 90,
+            "code_pose_pairs": 174,
+            "poses_with_multiple_codes": 46,
+            "codes_with_multiple_poses": 24,
+            "codes": 28,
+            "most_frequent_pose": 20,
+            "most_frequent_code": "402",
+            "frequency": 50
+          }
+        },
+        "geometry.direct.1279": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 85,
+            "code_pose_pairs": 126,
+            "poses_with_multiple_codes": 28,
+            "codes_with_multiple_poses": 11,
+            "codes": 13,
+            "most_frequent_pose": 24,
+            "most_frequent_code": "002",
+            "frequency": 89
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 132,
+            "code_pose_pairs": 136,
+            "poses_with_multiple_codes": 4,
+            "codes_with_multiple_poses": 5,
+            "codes": 7,
+            "most_frequent_pose": 11,
+            "most_frequent_code": "000",
+            "frequency": 99
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 86,
+            "code_pose_pairs": 165,
+            "poses_with_multiple_codes": 40,
+            "codes_with_multiple_poses": 23,
+            "codes": 28,
+            "most_frequent_pose": 22,
+            "most_frequent_code": "302",
+            "frequency": 52
+          }
+        },
+        "geometry.direct.8029": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 97,
+            "code_pose_pairs": 143,
+            "poses_with_multiple_codes": 30,
+            "codes_with_multiple_poses": 14,
+            "codes": 16,
+            "most_frequent_pose": 23,
+            "most_frequent_code": "002",
+            "frequency": 72
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 101,
+            "code_pose_pairs": 128,
+            "poses_with_multiple_codes": 22,
+            "codes_with_multiple_poses": 9,
+            "codes": 9,
+            "most_frequent_pose": 20,
+            "most_frequent_code": "002",
+            "frequency": 108
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 95,
+            "code_pose_pairs": 177,
+            "poses_with_multiple_codes": 45,
+            "codes_with_multiple_poses": 22,
+            "codes": 27,
+            "most_frequent_pose": 19,
+            "most_frequent_code": "402",
+            "frequency": 49
+          }
+        },
+        "geometry.direct": {
+          "H16-S16": {
+            "requests": 320,
+            "poses": 83,
+            "code_pose_pairs": 132,
+            "poses_with_multiple_codes": 32,
+            "codes_with_multiple_poses": 14,
+            "codes": 17,
+            "most_frequent_pose": 24,
+            "most_frequent_code": "002",
+            "frequency": 81
+          },
+          "S16-S32": {
+            "requests": 320,
+            "poses": 126,
+            "code_pose_pairs": 147,
+            "poses_with_multiple_codes": 20,
+            "codes_with_multiple_poses": 8,
+            "codes": 9,
+            "most_frequent_pose": 12,
+            "most_frequent_code": "002",
+            "frequency": 107
+          },
+          "S8-H16": {
+            "requests": 320,
+            "poses": 88,
+            "code_pose_pairs": 165,
+            "poses_with_multiple_codes": 41,
+            "codes_with_multiple_poses": 22,
+            "codes": 27,
+            "most_frequent_pose": 23,
+            "most_frequent_code": "302",
+            "frequency": 56
+          }
+        }
+      }
+    }
+  },
+  "validation": {
+    "labels": "324798836db3ffc223089526c35e03579c242ca112658f0cb9738a723ed90b85",
+    "all": {
+      "index.sft.617": {
+        "distinct": 31,
+        "popular": "202",
+        "frequency": 65,
+        "mean": 0.3536654585959523,
+        "utility": 0.2678865938098763,
+        "passes": 6673,
+        "perfect": 8,
+        "order": "ab7733ae851beb68e59e69f7ab75df6c6dd3d913f0cab1cc366372ecb7c7dc5c"
+      },
+      "index.sft.1279": {
+        "distinct": 29,
+        "popular": "202",
+        "frequency": 106,
+        "mean": 0.3615067079608724,
+        "utility": 0.2745266989173191,
+        "passes": 6789,
+        "perfect": 10,
+        "order": "b6977515b3b269bbcf64c0061e0c313168b610f33008f7b39e3d8fedb53422b0"
+      },
+      "index.sft.8029": {
+        "distinct": 31,
+        "popular": "242",
+        "frequency": 55,
+        "mean": 0.3534745796141389,
+        "utility": 0.2682078919217236,
+        "passes": 6657,
+        "perfect": 9,
+        "order": "1d5a045c6bb47e24f2338e3a14592ffa6c6f4fcc70a0ddb56c3a6c6fde9c2cd2"
+      },
+      "index.sft": {
+        "distinct": 25,
+        "popular": "202",
+        "frequency": 115,
+        "mean": 0.3638418420372194,
+        "utility": 0.2758605983472526,
+        "passes": 6830,
+        "perfect": 9,
+        "order": "d0fe04de0b80d8da9e7f84a6ce3bc7f9e9c6e58c4abee865e720423d6b454353"
+      },
+      "index.league.617": {
+        "distinct": 20,
+        "popular": "202",
+        "frequency": 155,
+        "mean": 0.3531874505421556,
+        "utility": 0.2662719569631529,
+        "passes": 6616,
+        "perfect": 4,
+        "order": "015d98c688d76e0ed5f389703f5b408f133350e48ec7aca4abe59118a5371f4b"
+      },
+      "index.league.1279": {
+        "distinct": 19,
+        "popular": "202",
+        "frequency": 179,
+        "mean": 0.35667860202872276,
+        "utility": 0.2685703162233062,
+        "passes": 6665,
+        "perfect": 3,
+        "order": "23e109ef3838e892afe518fd1ab9330b7a7bdc6926a20f271405cfeb59b1e2fb"
+      },
+      "index.league.8029": {
+        "distinct": 15,
+        "popular": "202",
+        "frequency": 148,
+        "mean": 0.3574420885043005,
+        "utility": 0.26942503207593965,
+        "passes": 6683,
+        "perfect": 4,
+        "order": "0d4fd13997e87b075f1e3e037cf469911a555a32f75dfcdfe04f9825e1a8ce50"
+      },
+      "index.league": {
+        "distinct": 13,
+        "popular": "202",
+        "frequency": 196,
+        "mean": 0.35538301029844327,
+        "utility": 0.26793810344251834,
+        "passes": 6626,
+        "perfect": 4,
+        "order": "33af48d4ff92c97ee0cf5abc94c7f4cd14dd6fcaa3fa1dde00ee560fca440a85"
+      },
+      "index.direct.617": {
+        "distinct": 29,
+        "popular": "202",
+        "frequency": 97,
+        "mean": 0.3587368198361183,
+        "utility": 0.2731199118324677,
+        "passes": 6784,
+        "perfect": 12,
+        "order": "698007cc8311de6b1e4b8565a55941fe537d196c98dffa047b188bd921e5b5fb"
+      },
+      "index.direct.1279": {
+        "distinct": 25,
+        "popular": "202",
+        "frequency": 116,
+        "mean": 0.3592289033565567,
+        "utility": 0.27276135456959033,
+        "passes": 6778,
+        "perfect": 10,
+        "order": "38fac721318dbfb957d01aeccb416b5c4b8271bb23e0316c75cd4dc72cf1fca0"
+      },
+      "index.direct.8029": {
+        "distinct": 22,
+        "popular": "242",
+        "frequency": 84,
+        "mean": 0.35355226459233324,
+        "utility": 0.2671732776519726,
+        "passes": 6706,
+        "perfect": 6,
+        "order": "da50dbb0dc0223a20b747895a05fbc5a2199828b8b3fd631b85b076a48c41350"
+      },
+      "index.direct": {
+        "distinct": 23,
+        "popular": "202",
+        "frequency": 130,
+        "mean": 0.3580951314521813,
+        "utility": 0.2709199088137804,
+        "passes": 6756,
+        "perfect": 7,
+        "order": "8963bef28468adbe284766f736a2a6bd2a5edc2a250f66af860e4e6f6de4cf90"
+      },
+      "spatial.sft.617": {
+        "distinct": 27,
+        "popular": "042",
+        "frequency": 118,
+        "mean": 0.3261338123134489,
+        "utility": 0.24715024019273887,
+        "passes": 6132,
+        "perfect": 8,
+        "order": "8a9b57a22348118b12426d36d9fa6faf7ad6438ba4388ad20627aec4f4283948"
+      },
+      "spatial.sft.1279": {
+        "distinct": 28,
+        "popular": "002",
+        "frequency": 109,
+        "mean": 0.3354884951139831,
+        "utility": 0.2545426758161467,
+        "passes": 6196,
+        "perfect": 9,
+        "order": "684adcccfa341fc7a02dd3129131b03feab2fa8a6de45d1839cc9b3749d8ba98"
+      },
+      "spatial.sft.8029": {
+        "distinct": 14,
+        "popular": "042",
+        "frequency": 166,
+        "mean": 0.3341873658390846,
+        "utility": 0.2525401202918172,
+        "passes": 6243,
+        "perfect": 6,
+        "order": "cde9798decc9cc469919f9ba9bcec8fc3619aa61c7a4ac24be39accfc460bd96"
+      },
+      "spatial.sft": {
+        "distinct": 18,
+        "popular": "042",
+        "frequency": 144,
+        "mean": 0.3325521448705681,
+        "utility": 0.25202240643243534,
+        "passes": 6166,
+        "perfect": 8,
+        "order": "b6d0cb90bbc6fe079554025a6826df846174889ff156a9f9edbc9b4f45395a30"
+      },
+      "spatial.league.617": {
+        "distinct": 18,
+        "popular": "002",
+        "frequency": 136,
+        "mean": 0.3426529694874165,
+        "utility": 0.25784979957980697,
+        "passes": 6309,
+        "perfect": 3,
+        "order": "b38d35581c5693d9ac12c2de104f57bc58c07c4d7dc1100eb9eebf05fbfc6afa"
+      },
+      "spatial.league.1279": {
+        "distinct": 11,
+        "popular": "002",
+        "frequency": 190,
+        "mean": 0.34023348551073807,
+        "utility": 0.25603413999018326,
+        "passes": 6238,
+        "perfect": 3,
+        "order": "3ee6ad0944fc5b5f6733d8b25309797c71713d4f14f0863f9f6aef2595bcba6d"
+      },
+      "spatial.league.8029": {
+        "distinct": 10,
+        "popular": "002",
+        "frequency": 171,
+        "mean": 0.33926545721652623,
+        "utility": 0.2553126305813877,
+        "passes": 6219,
+        "perfect": 3,
+        "order": "2f1dee31821a00a1903859aaefe27002d89bcc0d27afec020d15cee12c4b1ce6"
+      },
+      "spatial.league": {
+        "distinct": 9,
+        "popular": "002",
+        "frequency": 194,
+        "mean": 0.337437145321318,
+        "utility": 0.25358478982054716,
+        "passes": 6182,
+        "perfect": 2,
+        "order": "44aa8b7de0b3eec18ba3aa6c1f177fd1087bef15cec373118f0e19172dbb4908"
+      },
+      "spatial.direct.617": {
+        "distinct": 20,
+        "popular": "042",
+        "frequency": 134,
+        "mean": 0.33536776905323573,
+        "utility": 0.2531073124655634,
+        "passes": 6254,
+        "perfect": 5,
+        "order": "71cad42563fb928e8a9469cc23d944fa8f572d83017d65969c12f573981a7348"
+      },
+      "spatial.direct.1279": {
+        "distinct": 14,
+        "popular": "002",
+        "frequency": 118,
+        "mean": 0.34129281841129827,
+        "utility": 0.2580559418820148,
+        "passes": 6283,
+        "perfect": 6,
+        "order": "afa73a9dc6692aa2ef66f70d2ba4b8777b9c714da6a36d78f4951562a6a4dbbe"
+      },
+      "spatial.direct.8029": {
+        "distinct": 13,
+        "popular": "042",
+        "frequency": 131,
+        "mean": 0.3404315975882978,
+        "utility": 0.258108961845619,
+        "passes": 6310,
+        "perfect": 9,
+        "order": "2f001e21b8b2ce890d333df09c3d29f634c98d2123d11b560e139e044a432a69"
+      },
+      "spatial.direct": {
+        "distinct": 11,
+        "popular": "002",
+        "frequency": 132,
+        "mean": 0.33849424302733694,
+        "utility": 0.2561478424625067,
+        "passes": 6266,
+        "perfect": 7,
+        "order": "8ca347ee12313b48b3e83c5ec28c4c17f26111b059e6c93a125d60ec5e9b4466"
+      },
+      "geometry.sft.617": {
+        "distinct": 41,
+        "popular": "402",
+        "frequency": 68,
+        "mean": 0.40585241817117684,
+        "utility": 0.3193462260135132,
+        "passes": 7532,
+        "perfect": 43,
+        "order": "bb920d116c727370dc812f809222efc4f96f589170d2b26481c0fcaec1ebdb69"
+      },
+      "geometry.sft.1279": {
+        "distinct": 31,
+        "popular": "302",
+        "frequency": 49,
+        "mean": 0.35894573645788486,
+        "utility": 0.2723314474032217,
+        "passes": 6748,
+        "perfect": 9,
+        "order": "3157ee65313a6837c77ed9b7a4fe7408b225363ee70ab4e2fc48ec89deca351b"
+      },
+      "geometry.sft.8029": {
+        "distinct": 46,
+        "popular": "402",
+        "frequency": 67,
+        "mean": 0.4023872617710617,
+        "utility": 0.31514849971861664,
+        "passes": 7489,
+        "perfect": 39,
+        "order": "027e964092963347b76e0c8b548350c451c72e17099a1df8e79b3f69f9dfdf60"
+      },
+      "geometry.sft": {
+        "distinct": 44,
+        "popular": "402",
+        "frequency": 67,
+        "mean": 0.38416813836769453,
+        "utility": 0.29708362730931026,
+        "passes": 7157,
+        "perfect": 26,
+        "order": "0f99fb5bb8e8cac1a8079ffbb2f1b1ac67bdfa519d86cead2619ce7ebb295775"
+      },
+      "geometry.league.617": {
+        "distinct": 25,
+        "popular": "402",
+        "frequency": 39,
+        "mean": 0.3793275776897898,
+        "utility": 0.28588610121078367,
+        "passes": 6858,
+        "perfect": 4,
+        "order": "0a2b4c9f8ac883b45b890a1db33ffe596cb995a926da322fa00c24b4683faede"
+      },
+      "geometry.league.1279": {
+        "distinct": 26,
+        "popular": "002",
+        "frequency": 64,
+        "mean": 0.36367757684516266,
+        "utility": 0.275080362766078,
+        "passes": 6722,
+        "perfect": 7,
+        "order": "791e23c29f63251f57e2b29809f57281d00298b79c7e4b5490327140566904b2"
+      },
+      "geometry.league.8029": {
+        "distinct": 26,
+        "popular": "402",
+        "frequency": 60,
+        "mean": 0.371957761366789,
+        "utility": 0.28068925779075565,
+        "passes": 6753,
+        "perfect": 5,
+        "order": "0dc2f1889fc16401b301b7d7cbf83803a5a22e73921c89aa1012c6a7a51618db"
+      },
+      "geometry.league": {
+        "distinct": 26,
+        "popular": "402",
+        "frequency": 46,
+        "mean": 0.3687122226889525,
+        "utility": 0.27762994615717956,
+        "passes": 6697,
+        "perfect": 3,
+        "order": "9ceccd899ddbd101e3f953f9b1c2620b10773adae4964f3c75877ad85b14468c"
+      },
+      "geometry.direct.617": {
+        "distinct": 41,
+        "popular": "402",
+        "frequency": 57,
+        "mean": 0.3944182208216108,
+        "utility": 0.304663943332701,
+        "passes": 7373,
+        "perfect": 26,
+        "order": "0d84810f22bd930e1b2ea2763472fbc99e8e1bbbef0a2a5b395535ad8654c549"
+      },
+      "geometry.direct.1279": {
+        "distinct": 34,
+        "popular": "302",
+        "frequency": 44,
+        "mean": 0.36310802858136276,
+        "utility": 0.2771657254442461,
+        "passes": 6832,
+        "perfect": 14,
+        "order": "99d6e988ea16d232996ddfebb256f9f80237c54b42ba3ed26f7314f7e9c29609"
+      },
+      "geometry.direct.8029": {
+        "distinct": 45,
+        "popular": "402",
+        "frequency": 67,
+        "mean": 0.39779374765544345,
+        "utility": 0.3081158942009979,
+        "passes": 7506,
+        "perfect": 29,
+        "order": "64f57d5e068bf628870b68ebc3b9a2bb5dda31f8c3f4041a6bcc12b9194472e3"
+      },
+      "geometry.direct": {
+        "distinct": 42,
+        "popular": "402",
+        "frequency": 55,
+        "mean": 0.3852287545859003,
+        "utility": 0.29640333436653005,
+        "passes": 7216,
+        "perfect": 22,
+        "order": "1e44b0e9e6e82435610c6e7020c0e5b80562d267f1e7200f6b42fd488e5c235f"
+      }
+    },
+    "meshes": {
+      "B8-S16": {
+        "index.sft.617": {
+          "distinct": 24,
+          "popular": "202",
+          "frequency": 50,
+          "mean": 0.18510029169837766,
+          "utility": 0.13882521877378326,
+          "passes": 2020,
+          "perfect": 0,
+          "order": "c6b577cf775c99e0a2d43124815927b919a774b1b625606e9b73eed235b551c2"
+        },
+        "index.sft.1279": {
+          "distinct": 20,
+          "popular": "202",
+          "frequency": 69,
+          "mean": 0.19313345835058773,
+          "utility": 0.1448500937629408,
+          "passes": 2083,
+          "perfect": 0,
+          "order": "24748a36927709124bc6f57d4f32e2774871e299d75c9903df7ef6755de27590"
+        },
+        "index.sft.8029": {
+          "distinct": 19,
+          "popular": "242",
+          "frequency": 41,
+          "mean": 0.18252329668121486,
+          "utility": 0.13689247251091116,
+          "passes": 1963,
+          "perfect": 0,
+          "order": "5039f3a60a11c6dbf5206311ba06164dbda9048a2cae5aa963d91410cfb945be"
+        },
+        "index.sft": {
+          "distinct": 19,
+          "popular": "202",
+          "frequency": 87,
+          "mean": 0.18973306601065218,
+          "utility": 0.14229979950798913,
+          "passes": 2045,
+          "perfect": 0,
+          "order": "c10f4464a1e57cd930a629a56363f7e3a881cc77afad600fa423bdc762a06a73"
+        },
+        "index.league.617": {
+          "distinct": 12,
+          "popular": "202",
+          "frequency": 93,
+          "mean": 0.1843388818735727,
+          "utility": 0.1382541614051795,
+          "passes": 2009,
+          "perfect": 0,
+          "order": "d63421b0b2303947c6fec9ebe528e6ab31f5974b4e50e007f0ee4d047777fe7a"
+        },
+        "index.league.1279": {
+          "distinct": 10,
+          "popular": "202",
+          "frequency": 114,
+          "mean": 0.1943132029889876,
+          "utility": 0.1457349022417407,
+          "passes": 2083,
+          "perfect": 0,
+          "order": "c7d1a3da35c3ec3405e3dfe47c9a10b70bb7d3d6afd125081de6dfb93976e035"
+        },
+        "index.league.8029": {
+          "distinct": 11,
+          "popular": "202",
+          "frequency": 99,
+          "mean": 0.1956942967617967,
+          "utility": 0.1467707225713475,
+          "passes": 2083,
+          "perfect": 0,
+          "order": "20a341e56305b4d0a3d4f6424b97eebc67b0cbf6967c11cb49734c9e3d31ffce"
+        },
+        "index.league": {
+          "distinct": 9,
+          "popular": "202",
+          "frequency": 119,
+          "mean": 0.19090788534007455,
+          "utility": 0.14318091400505592,
+          "passes": 2042,
+          "perfect": 0,
+          "order": "58cd02928814ab1bd4dc06acf0a7288417207489d817c113696add5f6739d457"
+        },
+        "index.direct.617": {
+          "distinct": 27,
+          "popular": "202",
+          "frequency": 75,
+          "mean": 0.18510217885112362,
+          "utility": 0.13882663413834273,
+          "passes": 2016,
+          "perfect": 0,
+          "order": "03b2ac6d3788118a94d57bca900b7db2cc228b81fab5131fd66aac8e77a15b29"
+        },
+        "index.direct.1279": {
+          "distinct": 19,
+          "popular": "202",
+          "frequency": 96,
+          "mean": 0.18843667378088377,
+          "utility": 0.14132750533566285,
+          "passes": 2036,
+          "perfect": 0,
+          "order": "285ccf457be9a70a640d9e5cdb93fd6698ace1c1eca3855376289ae05b12c782"
+        },
+        "index.direct.8029": {
+          "distinct": 15,
+          "popular": "202",
+          "frequency": 67,
+          "mean": 0.1876857728488672,
+          "utility": 0.14076432963665042,
+          "passes": 2021,
+          "perfect": 0,
+          "order": "aada27fd4e94ee2bf41ddb9ad2ecc37d266a50314ed97103dec1cfe5066a4bc7"
+        },
+        "index.direct": {
+          "distinct": 16,
+          "popular": "202",
+          "frequency": 110,
+          "mean": 0.18880747031628517,
+          "utility": 0.1416056027372139,
+          "passes": 2033,
+          "perfect": 0,
+          "order": "c3226283683ad8d9a09ac16847946569099f16e1d35196df21819fd80268bb8a"
+        },
+        "spatial.sft.617": {
+          "distinct": 17,
+          "popular": "042",
+          "frequency": 61,
+          "mean": 0.18826329822954888,
+          "utility": 0.14119747367216165,
+          "passes": 1954,
+          "perfect": 0,
+          "order": "afc816ad5e7d84025d7ee9767670e1bac8db2247b433d34d2c01e959b3bb3e6e"
+        },
+        "spatial.sft.1279": {
+          "distinct": 15,
+          "popular": "042",
+          "frequency": 71,
+          "mean": 0.18358813798566562,
+          "utility": 0.1376911034892492,
+          "passes": 1867,
+          "perfect": 0,
+          "order": "47f3d6d35da0b31adef47218466aa133ad137e72e23434eee41dcf805c0dc039"
+        },
+        "spatial.sft.8029": {
+          "distinct": 11,
+          "popular": "042",
+          "frequency": 111,
+          "mean": 0.18247557601211817,
+          "utility": 0.13685668200908865,
+          "passes": 1881,
+          "perfect": 0,
+          "order": "292742ae60083c3ef8ee72eedf10a6cffa6047d38ea358700835cda67eae242a"
+        },
+        "spatial.sft": {
+          "distinct": 12,
+          "popular": "042",
+          "frequency": 96,
+          "mean": 0.18441615169068554,
+          "utility": 0.13831211376801414,
+          "passes": 1873,
+          "perfect": 0,
+          "order": "9988a2778758af160fe5cd607a6bfaa309af0e130d52339419065ff306e6e5b6"
+        },
+        "spatial.league.617": {
+          "distinct": 15,
+          "popular": "042",
+          "frequency": 51,
+          "mean": 0.1909265607940851,
+          "utility": 0.14319492059556385,
+          "passes": 1939,
+          "perfect": 0,
+          "order": "7da48b252810e52e1de59e748a671ec0c599dad8c10f08fe0f04c80106079377"
+        },
+        "spatial.league.1279": {
+          "distinct": 6,
+          "popular": "002",
+          "frequency": 84,
+          "mean": 0.19264783160263838,
+          "utility": 0.1444858737019788,
+          "passes": 1935,
+          "perfect": 0,
+          "order": "48ee73c876d60310fe810212d19d24d7a6aff32103cea1282a9eecabefa811ba"
+        },
+        "spatial.league.8029": {
+          "distinct": 7,
+          "popular": "042",
+          "frequency": 85,
+          "mean": 0.18796893238274565,
+          "utility": 0.14097669928705925,
+          "passes": 1902,
+          "perfect": 0,
+          "order": "780c802231033f3b114e5a6a0c768f41f33daf20b260168a15f46d8249c5412e"
+        },
+        "spatial.league": {
+          "distinct": 6,
+          "popular": "002",
+          "frequency": 85,
+          "mean": 0.18996845578950255,
+          "utility": 0.14247634184212693,
+          "passes": 1903,
+          "perfect": 0,
+          "order": "1bf7eb324f2dfeb73a44db9b19783b1ec677ce47af60bf9b50dfa4bf2c842673"
+        },
+        "spatial.direct.617": {
+          "distinct": 17,
+          "popular": "042",
+          "frequency": 72,
+          "mean": 0.18850121832283648,
+          "utility": 0.14137591374212735,
+          "passes": 1932,
+          "perfect": 0,
+          "order": "5ec8ee0565a1576ebc23311dd7c07d8511a61dd3e6d6839e430c500a3970428b"
+        },
+        "spatial.direct.1279": {
+          "distinct": 7,
+          "popular": "002",
+          "frequency": 53,
+          "mean": 0.1844801316975003,
+          "utility": 0.13836009877312525,
+          "passes": 1848,
+          "perfect": 0,
+          "order": "8c73d51fa8634db686053a5b002c730eb96464bb187267c08dec5f62670f4269"
+        },
+        "spatial.direct.8029": {
+          "distinct": 9,
+          "popular": "042",
+          "frequency": 81,
+          "mean": 0.1859165296038504,
+          "utility": 0.1394373972028878,
+          "passes": 1886,
+          "perfect": 0,
+          "order": "8ebf9f419cd1113527eaa4bed3e8dd11490d7a248045af96b753a40455664e2a"
+        },
+        "spatial.direct": {
+          "distinct": 7,
+          "popular": "002",
+          "frequency": 86,
+          "mean": 0.18759974677655716,
+          "utility": 0.1406998100824179,
+          "passes": 1892,
+          "perfect": 0,
+          "order": "d6bbb0b37cda0f922c3db80820b40ad1472673d836b50ccb996260385cc06ac6"
+        },
+        "geometry.sft.617": {
+          "distinct": 16,
+          "popular": "402",
+          "frequency": 66,
+          "mean": 0.21202110432539206,
+          "utility": 0.15901582824404406,
+          "passes": 2167,
+          "perfect": 0,
+          "order": "f270c67f718674cea807fc275e916d992c16a41216142cc4338a8165c74e5f0b"
+        },
+        "geometry.sft.1279": {
+          "distinct": 17,
+          "popular": "302",
+          "frequency": 42,
+          "mean": 0.1988359202306501,
+          "utility": 0.14912694017298758,
+          "passes": 2058,
+          "perfect": 0,
+          "order": "0a21b9567ee3b18324234156ba3e860d026b36bd1193c155db650f0d266dacf7"
+        },
+        "geometry.sft.8029": {
+          "distinct": 13,
+          "popular": "402",
+          "frequency": 66,
+          "mean": 0.21379198286743273,
+          "utility": 0.16034398715057455,
+          "passes": 2180,
+          "perfect": 0,
+          "order": "4f5f082eae5973d26e9bc4b0918f266180301e71af1d76e7ef56879d986fa17d"
+        },
+        "geometry.sft": {
+          "distinct": 18,
+          "popular": "402",
+          "frequency": 64,
+          "mean": 0.19873631377023435,
+          "utility": 0.14905223532767575,
+          "passes": 2017,
+          "perfect": 0,
+          "order": "fa2ccf2c1a5b90f6ca62261d3eb1e459dd5de5f43d722c4ce3bae679c02c55d7"
+        },
+        "geometry.league.617": {
+          "distinct": 17,
+          "popular": "402",
+          "frequency": 35,
+          "mean": 0.1926951555978288,
+          "utility": 0.14452136669837157,
+          "passes": 1970,
+          "perfect": 0,
+          "order": "63cb8804fdbc27524a569afe78f82a0aef9f2dc0334fdd7f3715a60ef119585b"
+        },
+        "geometry.league.1279": {
+          "distinct": 15,
+          "popular": "302",
+          "frequency": 37,
+          "mean": 0.20871995367854504,
+          "utility": 0.1565399652589088,
+          "passes": 2161,
+          "perfect": 0,
+          "order": "a62ca67665b01c2bff28499378905c74d6cec32a7e3d020a45ec7003b2eb6df9"
+        },
+        "geometry.league.8029": {
+          "distinct": 14,
+          "popular": "402",
+          "frequency": 54,
+          "mean": 0.1962191158394324,
+          "utility": 0.1471643368795743,
+          "passes": 1997,
+          "perfect": 0,
+          "order": "1ff28d4d481a441f85a9a1ded57f836a2392267a4f5cd7240a3628b52285edf9"
+        },
+        "geometry.league": {
+          "distinct": 18,
+          "popular": "402",
+          "frequency": 42,
+          "mean": 0.1963629615842303,
+          "utility": 0.1472722211881727,
+          "passes": 2009,
+          "perfect": 0,
+          "order": "305067ce521c4e9bea44de7b821c233f65512a9e0f956141c342eb7eff7ba8de"
+        },
+        "geometry.direct.617": {
+          "distinct": 19,
+          "popular": "402",
+          "frequency": 52,
+          "mean": 0.19607412151977413,
+          "utility": 0.1470555911398306,
+          "passes": 2010,
+          "perfect": 0,
+          "order": "1d5d82825b7c20e9882d7c89c1d5e9996491301dfd47c875aa63595490d08cd3"
+        },
+        "geometry.direct.1279": {
+          "distinct": 16,
+          "popular": "302",
+          "frequency": 38,
+          "mean": 0.20351093711588694,
+          "utility": 0.1526332028369152,
+          "passes": 2117,
+          "perfect": 0,
+          "order": "9d1013b712186c76c13585bac8725ecd3706bcb640308e467d1c7c76616e74cd"
+        },
+        "geometry.direct.8029": {
+          "distinct": 15,
+          "popular": "402",
+          "frequency": 64,
+          "mean": 0.1998892643965004,
+          "utility": 0.1499169482973753,
+          "passes": 2054,
+          "perfect": 0,
+          "order": "24f2c40ed76e54d0a5192bab4fdad633252ae8e1a054c3d265b44ddf457fd13e"
+        },
+        "geometry.direct": {
+          "distinct": 16,
+          "popular": "402",
+          "frequency": 52,
+          "mean": 0.20005039308534756,
+          "utility": 0.15003779481401064,
+          "passes": 2043,
+          "perfect": 0,
+          "order": "5f3a14a05449969054e1bcc0eaa5932ab22fefb66c04f2a7ea18f3f25e8552ff"
+        }
+      },
+      "B8-S8": {
+        "index.sft.617": {
+          "distinct": 29,
+          "popular": "142",
+          "frequency": 28,
+          "mean": 0.5222306254935271,
+          "utility": 0.39694796884596933,
+          "passes": 4653,
+          "perfect": 8,
+          "order": "93649d25532bcc2c19c17d14b3c7ec432193e1a626cf8da03bc69105e50be916"
+        },
+        "index.sft.1279": {
+          "distinct": 22,
+          "popular": "202",
+          "frequency": 37,
+          "mean": 0.529879957571157,
+          "utility": 0.4042033040716974,
+          "passes": 4706,
+          "perfect": 10,
+          "order": "47ff24a3adf3a7c0784f9e6b1c309d335fe440b171034264f832d797c4a4184b"
+        },
+        "index.sft.8029": {
+          "distinct": 25,
+          "popular": "042",
+          "frequency": 21,
+          "mean": 0.524425862547063,
+          "utility": 0.39952331133253605,
+          "passes": 4694,
+          "perfect": 9,
+          "order": "47540e5688cd394541c66339c3e13ec6340469e9785aaffd876f7f65a9bdca42"
+        },
+        "index.sft": {
+          "distinct": 20,
+          "popular": "202",
+          "frequency": 28,
+          "mean": 0.5379506180637866,
+          "utility": 0.409421397186516,
+          "passes": 4785,
+          "perfect": 9,
+          "order": "79845bba8b57ac200d716bb2f1658c87d35896997f6fb8dc580869e2cfa10191"
+        },
+        "index.league.617": {
+          "distinct": 20,
+          "popular": "202",
+          "frequency": 62,
+          "mean": 0.5220360192107386,
+          "utility": 0.3942897525211264,
+          "passes": 4607,
+          "perfect": 4,
+          "order": "099ccd05fcfbd35ce0fa12e2f0189a2057b98ad6b1a5ab531009a955d08c9a16"
+        },
+        "index.league.1279": {
+          "distinct": 18,
+          "popular": "202",
+          "frequency": 65,
+          "mean": 0.5190440010684578,
+          "utility": 0.3914057302048716,
+          "passes": 4582,
+          "perfect": 3,
+          "order": "c45a373f47fe5916755d0f6db24da0b0f3555cdc83dc63de92b9007dd1792cb1"
+        },
+        "index.league.8029": {
+          "distinct": 15,
+          "popular": "202",
+          "frequency": 49,
+          "mean": 0.5191898802468043,
+          "utility": 0.3920793415805317,
+          "passes": 4600,
+          "perfect": 4,
+          "order": "3a755cca124d0c7ca2823b3af5a4d7b72bc8d869bf79c1d1caf35d88f53d6152"
+        },
+        "index.league": {
+          "distinct": 12,
+          "popular": "202",
+          "frequency": 77,
+          "mean": 0.519858135256812,
+          "utility": 0.3926952928799808,
+          "passes": 4584,
+          "perfect": 4,
+          "order": "9a2d2b83af9ed779af7f3b4719572aed0c730b2675213c4e1d19b61e099d4d27"
+        },
+        "index.direct.617": {
+          "distinct": 23,
+          "popular": "222",
+          "frequency": 30,
+          "mean": 0.5323714608211131,
+          "utility": 0.40741318952659267,
+          "passes": 4768,
+          "perfect": 12,
+          "order": "4229af517e2b4f29e72a8386de82614d965a176fc147cf834274575a46a0bc04"
+        },
+        "index.direct.1279": {
+          "distinct": 23,
+          "popular": "222",
+          "frequency": 22,
+          "mean": 0.5300211329322297,
+          "utility": 0.40419520380351787,
+          "passes": 4742,
+          "perfect": 10,
+          "order": "151732df9c10f2ff60469379d74c6f51c6522c0c2846fa22a879d9f00bc6fe19"
+        },
+        "index.direct.8029": {
+          "distinct": 22,
+          "popular": "222",
+          "frequency": 30,
+          "mean": 0.5194187563357993,
+          "utility": 0.39358222566729467,
+          "passes": 4685,
+          "perfect": 6,
+          "order": "2a9335b9431a61511ecc7f34ec1ee86e5baa5fdd4bd4940395ae9d705eaae680"
+        },
+        "index.direct": {
+          "distinct": 19,
+          "popular": "222",
+          "frequency": 35,
+          "mean": 0.5273827925880774,
+          "utility": 0.4002342148903469,
+          "passes": 4723,
+          "perfect": 7,
+          "order": "1f91df6b46dd01aa24274a54eb7969f48f34b7603deb72a020e1e54d8d4dddcb"
+        },
+        "spatial.sft.617": {
+          "distinct": 26,
+          "popular": "042",
+          "frequency": 57,
+          "mean": 0.4640043263973489,
+          "utility": 0.35310300671331607,
+          "passes": 4178,
+          "perfect": 8,
+          "order": "c5a1578a41c4646808069b6471d089fd785acb158da8f1df6fdcca6b48c02a88"
+        },
+        "spatial.sft.1279": {
+          "distinct": 23,
+          "popular": "002",
+          "frequency": 48,
+          "mean": 0.48738885224230066,
+          "utility": 0.37139424814304417,
+          "passes": 4329,
+          "perfect": 9,
+          "order": "b2f4838a88d08af5b14a8cbf2cec1d93fd230c1ca89a4f34154ca3c48b4a64d2"
+        },
+        "spatial.sft.8029": {
+          "distinct": 11,
+          "popular": "042",
+          "frequency": 55,
+          "mean": 0.48589915566605096,
+          "utility": 0.36822355857454586,
+          "passes": 4362,
+          "perfect": 6,
+          "order": "a52b23e46e21fb64d849b479c9d759f3efe8face87780b27a6b9ce52af32b704"
+        },
+        "spatial.sft": {
+          "distinct": 14,
+          "popular": "002",
+          "frequency": 57,
+          "mean": 0.48068813805045063,
+          "utility": 0.3657326990968566,
+          "passes": 4293,
+          "perfect": 8,
+          "order": "2e1f73647e92724beefa19cb985854f7ba55ca087e65a683c1535cd5b413a7b2"
+        },
+        "spatial.league.617": {
+          "distinct": 16,
+          "popular": "002",
+          "frequency": 88,
+          "mean": 0.4943793781807479,
+          "utility": 0.37250467856405,
+          "passes": 4370,
+          "perfect": 3,
+          "order": "da7b2ce0eb73e0dce92329f30a80ffadb6ec828d26919165acdeb52514ef95d5"
+        },
+        "spatial.league.1279": {
+          "distinct": 10,
+          "popular": "002",
+          "frequency": 106,
+          "mean": 0.4878191394188377,
+          "utility": 0.3675824062783876,
+          "passes": 4303,
+          "perfect": 3,
+          "order": "471b550b1691bfafc1854312f33735e283f3ee45f087cc23e7446ae1dc1dc94a"
+        },
+        "spatial.league.8029": {
+          "distinct": 9,
+          "popular": "002",
+          "frequency": 89,
+          "mean": 0.4905619820503068,
+          "utility": 0.3696485618757162,
+          "passes": 4317,
+          "perfect": 3,
+          "order": "4f2262e4fd4380619a8408bb4c393ea366d6b89456dd4e8b02a634deb8fb9f2e"
+        },
+        "spatial.league": {
+          "distinct": 8,
+          "popular": "002",
+          "frequency": 109,
+          "mean": 0.48490583485313354,
+          "utility": 0.3646932377989675,
+          "passes": 4279,
+          "perfect": 2,
+          "order": "381a2f22243e12ab37d1e8689ff6acf5bd531e037a2324771864571e19f911e3"
+        },
+        "spatial.direct.617": {
+          "distinct": 16,
+          "popular": "042",
+          "frequency": 62,
+          "mean": 0.48223431978363496,
+          "utility": 0.3648387111889993,
+          "passes": 4322,
+          "perfect": 5,
+          "order": "94298c1e03e1bf0ec79296552be7e0e332c202db67691ea8a7c6a68af66718a9"
+        },
+        "spatial.direct.1279": {
+          "distinct": 12,
+          "popular": "002",
+          "frequency": 65,
+          "mean": 0.49810550512509616,
+          "utility": 0.3777517849909044,
+          "passes": 4435,
+          "perfect": 6,
+          "order": "577762cf857297916027f772398fff1d6d3dc016f0dbf86c36b3f899b94eed32"
+        },
+        "spatial.direct.8029": {
+          "distinct": 12,
+          "popular": "042",
+          "frequency": 50,
+          "mean": 0.4949466655727451,
+          "utility": 0.3767805264883502,
+          "passes": 4424,
+          "perfect": 9,
+          "order": "3be2054e16991fc66e75021ef525e5c877f3a1b7a1b3670631d3783f4600b63d"
+        },
+        "spatial.direct": {
+          "distinct": 11,
+          "popular": "042",
+          "frequency": 51,
+          "mean": 0.48938873927811666,
+          "utility": 0.37159587484259554,
+          "passes": 4374,
+          "perfect": 7,
+          "order": "0fb71f0869c816307687c1fb1c0e86ebf2551860fff7076ae896a142ea64a243"
+        },
+        "geometry.sft.617": {
+          "distinct": 37,
+          "popular": "001",
+          "frequency": 20,
+          "mean": 0.5996837320169617,
+          "utility": 0.4796766237829823,
+          "passes": 5365,
+          "perfect": 43,
+          "order": "6b70a35ae3901e6b49592b8e855778cfe93a97eaff9f5fa9e99e5dfb0ddf8403"
+        },
+        "geometry.sft.1279": {
+          "distinct": 24,
+          "popular": "002",
+          "frequency": 29,
+          "mean": 0.5190555526851197,
+          "utility": 0.39553595463345576,
+          "passes": 4690,
+          "perfect": 9,
+          "order": "1e94ca9040ca5e65dfdc02aa4e56959e2768b0ea45eadc8f59a9d47c69753183"
+        },
+        "geometry.sft.8029": {
+          "distinct": 43,
+          "popular": "021",
+          "frequency": 17,
+          "mean": 0.5909825406746907,
+          "utility": 0.4699530122866588,
+          "passes": 5309,
+          "perfect": 39,
+          "order": "f72f3b9ec0b0cb5798b9b1d323da11f3bedc49bc8e003eeba861b5d6fd2bdaa6"
+        },
+        "geometry.sft": {
+          "distinct": 39,
+          "popular": "002",
+          "frequency": 19,
+          "mean": 0.5695999629651547,
+          "utility": 0.44511501929094477,
+          "passes": 5140,
+          "perfect": 26,
+          "order": "f35eab0a0d6872a85208cfa38dfba359af6f982c963950785a9712fd95be2ab2"
+        },
+        "geometry.league.617": {
+          "distinct": 23,
+          "popular": "002",
+          "frequency": 26,
+          "mean": 0.5659599997817509,
+          "utility": 0.4272508357231957,
+          "passes": 4888,
+          "perfect": 4,
+          "order": "961964b03b6bcd435060b157ee195e8bf6116aa95a5d9afddd139fbfaa1fd37a"
+        },
+        "geometry.league.1279": {
+          "distinct": 20,
+          "popular": "002",
+          "frequency": 58,
+          "mean": 0.5186352000117801,
+          "utility": 0.3936207602732473,
+          "passes": 4561,
+          "perfect": 7,
+          "order": "39393d6bdc5c65a2ba87791a1ff3e78bd74dd4ce18d535f0b15991c2381a48d5"
+        },
+        "geometry.league.8029": {
+          "distinct": 25,
+          "popular": "002",
+          "frequency": 43,
+          "mean": 0.5476964068941454,
+          "utility": 0.4142141787019371,
+          "passes": 4756,
+          "perfect": 5,
+          "order": "f16f26a4286a8240a67ecfef0b2c97706d6103141b9b2c30241d044144b0f19e"
+        },
+        "geometry.league": {
+          "distinct": 23,
+          "popular": "002",
+          "frequency": 43,
+          "mean": 0.5410614837936746,
+          "utility": 0.40798767112618645,
+          "passes": 4688,
+          "perfect": 3,
+          "order": "6f8af05c5d0b8446798665fe6c9e0bcbffee9b46b05f10a9c7aa32f836056b3e"
+        },
+        "geometry.direct.617": {
+          "distinct": 39,
+          "popular": "001",
+          "frequency": 15,
+          "mean": 0.5927623201234474,
+          "utility": 0.4622722955255714,
+          "passes": 5363,
+          "perfect": 26,
+          "order": "9734d139049baa4dc9fd73fb8509f732d7b716192879ad075df0ff0d6f6dc71f"
+        },
+        "geometry.direct.1279": {
+          "distinct": 28,
+          "popular": "102",
+          "frequency": 24,
+          "mean": 0.5227051200468387,
+          "utility": 0.4016982480515771,
+          "passes": 4715,
+          "perfect": 14,
+          "order": "c5833e47ac2f6ce036ace4747c231cc3dd61940cbfb3557d0d1ebd8c27d4eea2"
+        },
+        "geometry.direct.8029": {
+          "distinct": 45,
+          "popular": "102",
+          "frequency": 13,
+          "mean": 0.5956982309143867,
+          "utility": 0.4663148401046204,
+          "passes": 5452,
+          "perfect": 29,
+          "order": "a78d82d71a49e57412e18c63a28fdd398f4202effcc39206e3389dc72d5301cb"
+        },
+        "geometry.direct": {
+          "distinct": 40,
+          "popular": "022",
+          "frequency": 15,
+          "mean": 0.5704071160864529,
+          "utility": 0.44276887391904945,
+          "passes": 5173,
+          "perfect": 22,
+          "order": "647efdb8b8181a0f7e5a19154173613c159021706b65d3249241f06c900a634b"
+        }
+      }
+    }
+  }
+}

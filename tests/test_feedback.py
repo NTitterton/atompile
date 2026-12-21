@@ -163,3 +163,33 @@ def test_controller_grader_on_every_published_support_trial(exp):
     results.verify_work(
         dict(status="unseated", admissible=False, credit=0, steps=0, failures=["unseated"])
     )
+
+
+def test_checked_controller_panel_and_replay(exp):
+    results = importlib.import_module("feedback_results")
+    record = results.replay(Path("reports"))
+    assert (record["through"], record["trials"], record["steps"]) == ("duration", 633, 653952000)
+    test = record["test"]["steps"]
+    selected = test["0.005"]["contrasts"]["active_minus_scheduled"]
+    assert (selected["n"], selected["gained"], selected["lost"], selected["common"]) == (
+        32,
+        7,
+        2,
+        13,
+    )
+    assert selected["difference"] == pytest.approx(0.13214919799837882)
+    assert (
+        selected["left_common"]["delivery_fraction"] < selected["right_common"]["delivery_fraction"]
+    )
+    for group in test.values():
+        for arm, passes in (("active", 20), ("scheduled", 15), ("tape", 11), ("maximum", 10)):
+            m = group["arms"][arm]
+            assert m["n"] == 32 and m["passed"] == passes
+            assert m["conditions"]["reverse"]["passed"] == 0
+            assert m["passed_ids"] == test["0.005"]["arms"][arm]["passed_ids"]
+        assert group["arms"]["active"]["conditions"]["overload"]["passed"] == 5
+    for trial in record["duration"]["steps"].values():
+        assert trial["arms"]["active"]["passed_ids"] == [0, 1]
+    for command in exp.settings()["commands"]:
+        rule, tape = results.controls(command)
+        assert rule.interval_ps == 1 and all(0 <= v <= 1.5 for v in tape)
