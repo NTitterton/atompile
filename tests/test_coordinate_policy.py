@@ -115,3 +115,42 @@ def test_numpy_selector(mode, tmp_path):
     stacked["common.bias"][1, 1] = np.nan
     with pytest.raises(ValueError):
         CoordinatePicker(mode, stacked)
+
+
+def test_portable_league_handles_observations_and_frozen_choices(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    import coordinate_export as export
+
+    rows, h, cfg = example()
+    for i, row in enumerate(rows):
+        row["id"] = str(i)
+    key = "geometry.league"
+    x = cp.Batch.read(rows, None, cfg["variants"]["geometry"])
+    nets = {s: cp.Network(cfg, "geometry", s) for s in export.pick.SEEDS}
+    player = export.combine("geometry", nets)
+    with pytest.raises(ValueError):
+        export.combine("geometry", dict(reversed(nets.items())))
+    with pytest.raises(ValueError):
+        export.combine("index", nets)
+    with pytest.raises(ValueError):
+        export.combine("geometry", {s: nets[617] for s in nets})
+    seen = {
+        "codes": np.array(cp.ta.CODES, np.int16)[:, None],
+        "action_mask": np.ones(75, np.int8),
+        "hidden": h[0].numpy(),
+        "observation": np.frombuffer(rows[0]["prompt"].encode() + bytes(64), np.uint8),
+    }
+    assert player.act(seen) == 0
+    bad = seen["action_mask"].copy()
+    bad[0] = 0
+    with pytest.raises(ValueError):
+        player.act(dict(seen, action_mask=bad))
+    with pytest.raises(ValueError):
+        player.act(dict(seen, codes=seen["codes"][::-1]))
+    saved = [{key: cp.ta.CODES[0]} for _ in rows]
+    stats, err = export.compare(player, key, nets, rows, saved, None, x)
+    assert stats["requests"] == len(rows) and stats["probabilities"] == 75 * len(rows)
+    assert err < 1e-7
+    saved[-1][key] = cp.ta.CODES[1]
+    with pytest.raises(ValueError, match="Changed"):
+        export.compare(player, key, nets, rows, saved, None, x)

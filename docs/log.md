@@ -1560,3 +1560,13 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 - Completed the 42.85 GB parent and rechecked all 5,469 original files across the 12 [archived snapshots and public branches](../reports/hub-verification.json). The public branches add the license files and revised cards and manifests. Every data table and learned weight matches v1.
 - Verified [the streaming examples](../RELEASE.md#stream-a-few-rows-first) anonymously. Read three complete rows per edition and streamed all 12,286 training comparisons for assembly. All 229,923 corrected science test rows in the main stream matched the local files in order and content. Checked the configurations and learned matrices of all seven adapters. The sample reader uses one direct Parquet batch to avoid an intermittent hang when a Mac stops a PyArrow 25 dataset stream early.
 - Rebuilt the worked assembly and tooth-cut example from a public checkout. Both sets of coordinates and bonds matched the published examples byte for byte.
+
+## 2026-12-21 · Check placement inference without Torch
+
+- Combined the three seeds of each of nine [placement selectors](full-turns.md#use-the-coordinate-policies-without-torch) from a separate Mac refit on the short measurements. All 12,096 validation and test choices agreed with Torch, both in batches and one request at a time. The largest absolute probability change was below 0.0000023. This checks deployment and uses no test scores.
+- Each geometry-only ensemble occupies 58,156 bytes. Each selector that also reads GPT-OSS uses 2,304,800 bytes. The paired seed and input checks passed on Mac and Linux. The Spark will supply the reference training runs.
+
+## 2026-12-21 · Retrain a placement policy from the public measurements
+
+- Ran [geometry self-play](full-turns.md#train-directly-from-the-public-machines-edition) directly from Machines. It reconstructed both training delivery tensors exactly. On the Mac, the saved three-seed policy, 48 epoch summaries and all 1,344 decisions matched the separate training run. The fit took 44 seconds on a single CPU thread and used 1,843,200 matches.
+- Repeated the spatial fit with the frozen GPT-OSS states from a temporary input-only Full Turns archive. All 48 summaries, the exported policy and all 1,344 decisions again matched the independent Mac training run. Both checks use short feedback.

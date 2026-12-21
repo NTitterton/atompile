@@ -298,3 +298,78 @@ All three get the same tooth offsets and the explicit trial reading at the cente
 Learn a separate 64-dimensional projection of each input, add the projections and use SiLU, a 32-unit layer with SiLU and a scalar score. Center the language states on the supervised mean and divide by one common RMS. Start with equal probability on the menu. Use short and full feedback separately, with the original soft targets and eight supervised epochs followed by either eight direct policy-gradient epochs or eight epochs of league play. Use the same seeds, utility and opponents as the original comparison. All actions are legal, so there is no vocabulary penalty. The three policies using a particular representation and feedback source share their supervised starting point for a given seed.
 
 Compare full-cycle delivery of the spatial league with each of the other two leagues, with supervision alone and with direct policy gradients. Use the same 336 reserved requests and paired uncertainty rule. Also report the 960-request panel, each seed, complete passes, work on shared passes and the earlier output-layer update. Keep short and long feedback separate. The input effect within this comparison is the difference between the two GPT-OSS selectors. Changing from the original output adapter also changes the architecture and optimizer.
+
+### Use the coordinate policies without Torch
+
+The [exporter](../scripts/coordinate_export.py) combines the three seeds of each treatment into a single file. It checks each weight against the training record. It also compares all 75 probabilities with the original network and requires identical choices on the validation and test requests before writing the export report. It does not read any test rewards. For one feedback horizon this covers nine policies, 12,096 choices and 907,200 probabilities.
+
+```sh
+python scripts/check_coordinates.py
+python scripts/coordinate_fit.py short
+python scripts/coordinate_choices.py short
+python scripts/coordinate_export.py short
+python scripts/coordinate_export.py short --verify
+```
+
+Run these commands in a training checkout with [the input cache](#what-information-does-each-player-get) and the [coordinate audit](../reports/placement-coordinates.json) in place. Each run uses the specified training split. Choose `full` for the second set of fits once the full training and validation measurements are available. The export command reads saved models and writes `artifacts/coordinate-policies/` and a record under `reports/`.
+
+The geometry control uses only the printed request. It takes about 58 kB for all three seeds. The other selectors also require the final GPT-OSS vector and take about 2.3 MB each. The [reader](../src/nanollm/gears/coordinate_picker.py) accepts NumPy inputs. With a recorded policy, pass `player.act` an observation from the [two-player environment](#play-all-75-moves).
+
+```python
+import json
+from pathlib import Path
+from nanollm.gears.coordinate_picker import CoordinatePicker
+from nanollm.gears.turn_exam import questions
+
+record = json.loads(Path("reports/coordinates-short-export.json").read_text())
+model = record["policies"]["geometry.sft"]
+player = CoordinatePicker.open(
+    Path("artifacts/coordinate-policies") / model["file"],
+    mode="geometry",
+    sha256=model["sha256"],
+)
+choice = player.choose(questions()[0]["prompt"])
+print(choice.code, choice.span_angstrom, choice.axial_angstrom, choice.tooth_offset)
+```
+
+The three digits describe the placement within that request's mounting window. Interpret the probabilities as how often the model would select each action under sampling. They do not estimate the chance of passing the mechanical tests.
+
+### Train directly from the public Machines edition
+
+A small experiment can start from just the 758 MB [Machines dataset](../RELEASE.md). The [standalone trainer](../scripts/fit_coordinates.py) learns a policy for all 75 mounting positions from the printed geometry, load and trial observation. No model weights, cached hidden states or new simulations are required. Use a new output folder for each fit.
+
+```sh
+uv sync --frozen --extra train --extra hub
+. .venv/bin/activate
+python scripts/download_v1.py machines
+python scripts/fit_coordinates.py runs/geometry-league
+python scripts/fit_coordinates.py runs/geometry-supervised --objective sft
+```
+
+The first fit uses eight supervised epochs followed by eight epochs of self-play. Each epoch uses 4,800 requests and 50 updates per seed. Supervision and play have separate requests. The second fit stops at supervision. Use `--objective direct` for the policy-gradient comparison with the same number of sampled moves as self-play. In the two-stage runs the short simulator provides 25,920,000 grades from 9,600 requests, 75 moves and 36 tests per move. Each grade gives zero for failure and the fraction of supplied work delivered to the load otherwise.
+
+```python
+from pathlib import Path
+import json
+from nanollm.gears.coordinate_picker import CoordinatePicker
+from nanollm.gears.turn_exam import questions
+
+run = Path("runs/geometry-league")
+fit = json.loads((run / "training.json").read_text())
+player = CoordinatePicker.open(
+    run / "policy.safetensors", mode=fit["variant"], sha256=fit["sha256"]
+)
+question = questions()[0]
+choice = player.choose(question["prompt"])
+print(choice.code, choice.span_angstrom, choice.axial_angstrom, choice.tooth_offset)
+```
+
+The `validation.json` and `test.json` in each run map request IDs to three-character codes. The trainer checks every decision with the exported model. The v1 path reads only the ID and prompt from each validation and test question. The 36 short tests are a training signal. They can miss failures that emerge after a complete turn.
+
+To add GPT-OSS states, use the separate [Full Turns snapshot](#build-or-check-a-local-snapshot) with a trusted manifest digest. Choose `--variant spatial` for physical coordinates or `--variant index` for menu indices. These fits read a frozen GPT-OSS representation and train the selector on top of it. For a trained language-model output adapter, [refit the output layer](#refit-from-the-snapshot).
+
+```sh
+python scripts/fit_coordinates.py runs/spatial-league \
+  --dataset artifacts/experiments/full-turns --sha256 "$TURN_SHA" \
+  --variant spatial --objective league --feedback full
+```
