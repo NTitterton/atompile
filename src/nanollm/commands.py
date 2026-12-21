@@ -378,7 +378,7 @@ def configure(parser, mode):
 
         turn_exam.configure(p)
     elif mode == "cycles":
-        from .gears.cycle_exam import POLICIES
+        from .gears import cycle_exam, cycle_models
 
         sub = p.add_subparsers(dest="operation", required=True)
         export = sub.add_parser("export", help="Write the 96 blind prompts and short measurements")
@@ -387,7 +387,15 @@ def configure(parser, mode):
             "choose", help="Write one choice per request without opening scores"
         )
         choose.add_argument("out", type=Path, help="New JSON file")
-        choose.add_argument("--policy", choices=POLICIES, required=True)
+        choose.add_argument(
+            "--policy", choices=cycle_exam.POLICIES + tuple(cycle_models.POLICIES), required=True
+        )
+        score = sub.add_parser("score", help="Evaluate two submissions on the four full turns")
+        score.add_argument("candidate", type=Path, help="Submitted choices JSON")
+        score.add_argument("--against", type=Path, help="Opponent choices, default first proposal")
+        score.add_argument(
+            "--json", action="store_true", help="Show paired scores and gear pair breakdowns"
+        )
     elif mode == "match":
         p.add_argument("request", type=Path)
         for name in ("left", "right"):
@@ -927,13 +935,22 @@ def turns(args):
 
 
 def cycles(args):
-    from .gears import cycle_exam
+    from .gears import cycle_exam, cycle_models
 
     if args.operation == "export":
         cycle_exam.export(args.out)
         print("96 requests, 480 placements written to", args.out)
+    elif args.operation == "score":
+        from .gears import cycle_report
+
+        result = cycle_models.score(args.candidate, args.against)
+        print(
+            json.dumps(result, allow_nan=False, indent=2)
+            if args.json
+            else cycle_report.table(result)
+        )
     else:
-        answers = cycle_exam.controls(args.policy, cycle_exam.questions())
+        answers = cycle_models.submit(args.policy)
         cycle_exam.save(answers, args.out)
         print(len(answers), "choices written to", args.out)
 

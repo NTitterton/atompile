@@ -402,3 +402,22 @@ python scripts/revision_choices.py --verify
 python scripts/revision_results.py "runs/revision-transfer/$digest"
 python scripts/revision_results.py
 ```
+
+### Did the reviser generate better options?
+
+**The evidence is inconclusive.** Under the same five-call budget and the same selector, switching from the top five to the self-play reviser changed average delivery by **+0.36 percentage point**. The paired 90% interval ran from −0.47 to +1.20. Both passed all four conditions on 25 of 192 requests. The reviser gained 16 individual passes and lost 18. Delivery on the 177 trials both passed rose from 63.92% to 65.85%.
+
+Here are the [full-cycle results](../reports/revision-generalization.json) with the short-test selector trained by self-play applied to every row. Hindsight shows the mean delivery from taking the single best action on each list after evaluating the full conditions.
+
+| Source of proposals | Delivery | Passes / 768 | All four / 192 | Hindsight delivery |
+| --- | ---: | ---: | ---: | ---: |
+| Original GPT-OSS ranking | 15.98% | 195 | 25 | 18.81% |
+| Small editor | 16.45% | 197 | 28 | 19.70% |
+| Editor with GPT-OSS opening | 16.57% | 196 | 28 | 19.60% |
+| Supervised reviser | 16.45% | 195 | 27 | 19.21% |
+| Self-play reviser | 16.34% | 193 | 25 | 19.14% |
+| Self-play reviser without feedback | 15.96% | 190 | 26 | 19.18% |
+
+The more useful intervention was **selecting from the existing sequence**. On the self-play reviser's five proposals, switching from its original recommendation to the trained selector gained 2.07 points (+1.07 to +3.19). With the linear score as the reference, the gain shrank to 0.71 point (−0.11 to +1.70). Among the measured combinations the linear predictor with the GPT-OSS opening and small editor delivered 17.15% and passed all four tests on 34 requests. These are secondary comparisons. They need a new panel before making a model selection claim.
+
+The [3,648 decisions](../reports/revision-choices.json) were [published before scoring](https://github.com/NTitterton/atompile/commit/5efd893fd3cb183c52ae8c08511c0c9592f69202). The [2,626 distinct request and placement pairs](../reports/revision-grades.csv.gz) yielded 10,834 grades, including finer repeats. Of [8,791 physical motions](../reports/revision-motion.csv.gz), 5,507 required new simulations. The Mac reproduced the aggregate comparison from the Spark measurements.

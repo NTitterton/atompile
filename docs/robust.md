@@ -367,12 +367,33 @@ Adding the six earlier checkpoints raised the number of requests with a working 
 
 ## Can GPT-OSS narrow the search?
 
-The [next test](../configs/shortlist.json) asks whether five placements proposed **by a single model** are worth the simulation cost. Use positions 23–26 inclusive in each of the 24 existing cells, counting the first position as one. These 96 requests exclude the 72, 72 and 384 from the other full-cycle panels. Their original short evaluations are known. No outcome from a full cycle on these requests may inform selection. Keep the same three test gear pairs. There are 336 further requests outside these panels.
+The [five-proposal test](../configs/shortlist.json) asks whether five placements proposed **by a single model** are worth the simulation cost. Use positions 23–26 inclusive in each of the 24 existing cells, counting the first position as one. These 96 requests exclude the 72, 72 and 384 from the other full-cycle panels. Their original short evaluations are known. No outcome from a full cycle on these requests may inform selection. Keep the same three test gear pairs. There are 336 further requests outside these panels.
 
 - Take the v1 placement model’s five highest probability positions. Compare with a uniform sample of five different codes per request and with all 75 legal codes. Sort by SHA-256 of `salt:id:code` for the random sample and by three-digit code for the 75. Use the fixed salt in the configuration.
 - For each list apply the same three rules from the previous comparison. Choose the highest league score, highest mean credited delivery over short runs or highest learned score. Resolve ties at ten decimal places by list order. Five positions require 180 short checks per request. The full search requires 2,700. The first model proposal requires none. These are counts of precomputed operating cases consulted, excluding model inference.
 - Freeze the inputs, choices and schedule before computing the full cycles. Run all distinct proposals from both short lists and the winners of each rule over the whole menu. Apply the same four complete-cycle tests and the same finer nominal check on the first request per cell. Two hindsight bounds choose once per request after seeing all four outcomes for either list of five. No bound for all 75 is available.
 - The primary contrast uses the learned score minus the league score on v1's five proposals. Secondary comparisons in the configuration address proposal quality, screening cost and the gap to hindsight. Score failures as zero, average within request and report the paired mean and sensitivity to resampling requests within cells as above. The uniform sample represents a single draw. Neither the resampling nor repeated cases increase the number of gear geometries.
+
+### Did five proposals save simulation work?
+
+**A better list helped more than changing the scoring rule.** The [primary comparison](../reports/shortlist-results.json) gave the learned linear score −0.06 percentage point against the short league rule. The paired 90% interval ran from −0.52 to +0.42. Seven requests improved, six got worse and 83 tied. Both rules passed 103 of 384 trials.
+
+| Proposals | Selector | Short checks per request | Delivery | Passes / 384 | All four / 96 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| First GPT-OSS choice | None | 0 | 16.56% | 101 | 15 |
+| GPT-OSS top five | Linear | 180 | 16.87% | 103 | 15 |
+| Uniform five | Linear | 180 | 14.27% | 89 | 12 |
+| All 75 | Linear | 2,700 | 15.73% | 97 | 14 |
+| GPT-OSS top five | League | 180 | 16.93% | 103 | 14 |
+| Uniform five | League | 180 | 12.72% | 79 | 9 |
+| All 75 | League | 2,700 | 14.00% | 87 | 13 |
+| GPT-OSS top five | Short delivery | 180 | 17.09% | 102 | 16 |
+| Uniform five | Short delivery | 180 | 14.69% | 92 | 14 |
+| All 75 | Short delivery | 2,700 | 17.19% | 102 | 15 |
+
+With the same linear rule, GPT-OSS improved on the uniform five by 2.61 points (+0.93 to +4.40). Its lead over searching all 75 was 1.14 points (−0.55 to +2.89). Even with the full measurements, the best single action per request in the uniform five averaged 17.29% delivery. With the model's five, the equivalent bound was 19.95%. These choices maximize delivery. They can differ from choices maximizing the number of passes.
+
+The [4,366 distinct motions](../reports/shortlist-motions.csv.gz) produced [4,706 grades](../reports/shortlist-grades.csv.gz), including the smaller time step. Replay with `python scripts/shortlist_results.py`. The separate [75-choice experiment](full-turns.md) measures all positions over full turns.
 
 ## Can GPT-OSS learn from the consequences of full turns?
 
@@ -414,6 +435,29 @@ python scripts/league_motions.py --pin "$pin" --verify
 The [short measurements](../reports/league-features.csv.gz) include only training proposals. Read codes as strings to preserve leading zeros. The first proposal passed all 36 checks on 722 training requests. Across the five choices there was at least one all-pass placement on 947 requests. The league rule picked one on all 947, the fitted linear score on 819 and average short delivery on 877. These comparisons cover 864,000 short checks read from Machines. Requests can share trajectories. The results do not measure sustained performance.
 
 The two hosts agreed on all 24,000 proposed training actions and their feature values. For [test confidence](../reports/league-test.json), use the five v1 conditional probabilities recorded in the original test file. Recompute all inputs with `python scripts/league_screen.py --extract` or inspect the saved tables with `python scripts/league_screen.py`. Neither command uses the new complete-cycle outcomes.
+
+### Did complete-cycle self-play help?
+
+**On H16–S16 it did.** On that gear pair the joint policy raised average credited delivery from 49.76% for the linear rule to 51.38%. Both rules passed only 2 of 128 individual trials on S8–H16 and none on S16–S32. The gain over all three meshes was **0.54 percentage point**, with a paired 90% interval of +0.14 to +0.94. This measures variation across requests within the 24 cells. It gives little information about performance on a new type of gear.
+
+The two hosts [committed the choices](https://github.com/NTitterton/atompile/commit/5efd893fd3cb183c52ae8c08511c0c9592f69202) before scoring. Read the [96-request comparison](../reports/league-evaluation.json) or [run the policies](../examples/drive/README.md#pick-one-of-five-on-96-unseen-requests) from a CPU installation. Each delivery entry counts failures as zero. The worst column averages the lowest delivery in each group of four.
+
+| Choice from the same five proposals | Delivery | Worst | Passes / 384 | All four / 96 |
+| --- | ---: | ---: | ---: | ---: |
+| First GPT-OSS proposal | 16.56% | 7.90% | 101 | 15 |
+| Linear predictor from short tests | 16.87% | 7.87% | 103 | 15 |
+| Imitation, both inputs | 16.59% | 7.68% | 102 | 16 |
+| Direct reward, both inputs | 16.71% | 7.82% | 101 | 16 |
+| Self-play, prompt alone | 17.12% | 8.10% | 105 | 16 |
+| Self-play, short tests alone | 17.07% | 7.88% | 103 | 16 |
+| **Self-play, both inputs** | **17.41%** | **7.86%** | **105** | **16** |
+| Best mean in hindsight | 19.95% | 11.07% | 123 | 24 |
+
+The joint policy changed 46 of the 96 choices. Eleven requests improved, seven got worse and 78 tied. It gained three passing trials and lost one. On the 102 trials passed by both policies, mean delivery rose from 63.02% to 64.84%. The gain came primarily from the closer-spacing overload case. The worst-condition mean barely changed. Halving the time step on the 24 designated nominal repeats changed one pass for the joint policy and none for the linear predictor.
+
+Using the same inputs, the self-play advantage was +0.70 point over direct reward (+0.28 to +1.18) and +0.82 over imitation (+0.40 to +1.28). Individual joint seeds delivered 17.44%, 17.41% and 17.41%. Against the prompt-only duel policy the difference was smaller and uncertain at +0.29 point (−0.61 to +1.21). That policy needs only the original prompt state and proposal probabilities. These are secondary comparisons with no multiplicity adjustment.
+
+The joint policy still encountered 206 collisions and five failures to seat. Among completed runs there were 52 clearance failures, 63 reaction failures and one phase failure, with overlapping reasons. [Reranking proposals from a different model](revision.md#did-the-reviser-generate-better-options) and [training on all 75 options](full-turns.md) address two different limitations of this result.
 
 ### Check the training pipeline
 

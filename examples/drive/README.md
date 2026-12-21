@@ -232,6 +232,20 @@ with Path("answers.json").open("x", encoding="utf-8") as f:
     json.dump(answers, f, indent=2)
 ```
 
+### Score an entry
+
+Compare the two frozen three-seed policies to the linear control. The `joint` selector uses the five short summaries and a [separate file of GPT-OSS prompt states](cycle-states.parquet). The `screen` selector sees only the short summaries. Neither opens the full-cycle results when choosing.
+
+```sh
+nanollm cycles choose joint.json --policy joint
+nanollm cycles choose screen.json --policy screen
+nanollm cycles score joint.json --against linear.json
+nanollm cycles score screen.json --against linear.json --json
+nanollm cycles score answers.json
+```
+
+With no opponent file, you play the first proposal. In the [published comparison](../../docs/robust.md#did-complete-cycle-self-play-help), `joint` passed 105 of 384 trials and `linear` passed 103. Mean delivery increased by 0.54 percentage point. The 90% interval was +0.14 to +0.94. The [grader](../../src/nanollm/gears/cycle_report.py) checks each entry before loading the measurements. It scores all failures at zero and resamples paired requests within each combination of mesh, load and pitch. Use `--json` to see the results by gear, condition and failure reason.
+
 All 96 requests belong to the [same comparison](../../docs/robust.md#prospective-comparison) used to test the full-turn league. Each of three test meshes occurs 32 times. Four requests share each signed load and speed on each mesh. To develop a rule, use the five other meshes in [Cycle Play](../../cards/cycle-play.md) instead of repeatedly fitting to this benchmark.
 
 To reproduce the questions from the two frozen inputs in the checkout, run `python scripts/cycle_questions.py --verify`. The decompressed SHA-256 is `eeb2b2c406566522c964044768b7ef806d04990024152a1f5226a597d65cd5ab`.
@@ -248,6 +262,14 @@ nanollm turns simulate runs/five --request examples/briefs/cycle-placement.json 
   --left short-league+mean --right short-league+league
 nanollm turns simulate runs/hard --refine
 ```
+
+To use the new [screen-only policy](../../docs/robust.md#did-complete-cycle-self-play-help) on **fresh** observations, append `+screen`. It accepts five placements from any of the trained geometry policies. The joint version requires a prompt state from the base model and is available for the 96-question comparison above.
+
+```sh
+nanollm turns simulate runs/compare --left short-league+screen --right short-league+league
+```
+
+With the default S8–S16 request the players chose `241` and `242`. They shared 181 short checks, including the center reading, then ran all eight full cycles. Both scored zero. Look in `runs/compare/result.json` for the individual reasons.
 
 Both players see the same real two-pitch simulation of the center position, `220`. Supply any legal three-character code or [trained placement policy](../../docs/full-turns.md#ask-a-trained-policy-for-a-physical-placement) for either side. By default each commits immediately. Add `+mean` or `+league` to a policy name to test its first five proposals in 36 short conditions each. The former chooses the highest mean credited delivery. The latter weighs the nominal score by 25%, the mean by 25% and the minimum by 50%. Both break ties in proposal order. The two players can independently ask for the same test and the physical result is reused. For an unavailable center reading the geometry policies use the same zero-valued features as a collision. The report retains the actual status and marks this fallback.
 

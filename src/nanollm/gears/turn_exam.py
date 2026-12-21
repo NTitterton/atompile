@@ -184,7 +184,9 @@ def configure(parser):
         "--request", type=Path, help="Placement brief JSON, default S8-S16 example"
     )
     simulate.add_argument(
-        "--left", default="short-league", help="A legal XYZ code or trained policy"
+        "--left",
+        default="short-league",
+        help="A legal XYZ code or trained policy, optionally followed by +screen, +league or +mean",
     )
     simulate.add_argument("--right", default="220", help="A legal XYZ code or trained policy")
     simulate.add_argument("--workers", type=int, choices=range(1, 5), default=2)

@@ -38,6 +38,12 @@
       "files": 12,
       "bytes": 26792662
     },
+    "cycle-play": {
+      "kind": "dataset",
+      "sha256": "a92971f2337ad3523a2ff1ed1aac27149e7357c5080f05314baa2b49775baf48",
+      "files": 13,
+      "bytes": 17409415
+    },
     "placement-head": {
       "kind": "adapter",
       "sha256": "87b9cb315cd3d75d925081fb724f21968355cd6af5f3c14d405831217c6e6449",
@@ -53,6 +59,6 @@
       "experiment": "drive-teaching-v1"
     }
   },
-  "files": 96,
-  "bytes": 349304314
+  "files": 109,
+  "bytes": 366713729
 }

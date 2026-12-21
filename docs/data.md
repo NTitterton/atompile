@@ -395,13 +395,14 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers six additional datasets and two experimental adapters. Both hosts verified all 96 files, 349,304,314 bytes. These folders live under `artifacts/experiments`. The datasets occupy 244,535,457 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers seven additional datasets and two experimental adapters. Both hosts verified all 109 files, 366,713,729 bytes. These folders live under `artifacts/experiments`. The datasets occupy 261,944,872 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
 | [robust](robust.md#read-the-supplement) | 14,008 placement grids, 8,563 worked choices, 3,752 contrasts | Train for mounting errors and different operating conditions |
 | [robust-cycles](robust.md#use-the-drive-cycles-training-supplement) | 1,414 requests, 6,714 simulations, 25,452 grades | Compare short tests with a complete turn on training machines |
 | [cycle-inputs](#start-from-the-prompt-states) | 4,896 frozen GPT-OSS states, 24,480 proposed placements with short measurements | Run selection policies on a CPU without generating the proposals again |
+| [cycle-play](#learn-from-the-five-proposals) | 4,800 complete games, 24,000 placements, 27,724 distinct full-cycle motions | Learn from all four outcomes per action or compare proposals in self-play |
 | [contact-training](#train-on-the-contact-sites) | 2,445 frames, 2,446 sites, 2,141 force questions | Study C/H contacts resembling a rim hydrogen and a bushing |
 | [matched](#matched-science) | 129,210 questions and answer keys, 121,670 supervised rows | Separate structural evidence from element and answer frequencies |
 | [moving-contacts](#read-a-moving-contact) | 4,908 capped fragments, 5,008 observations, 29,760 attempted calculations, 9,822 questions | Compare force and energy models on the same instantaneous structures, diagnostic only |
@@ -437,9 +438,26 @@ print(data.sha256)
 
 For the first B8–B8 request, the model lists `212`, `220`, `221`, `240` and `231` in that order. They passed 26, 27, 24, 20 and 23 short stresses out of 36. The [50 columns](../src/nanollm/gears/screen.py) summarize short tests. Full-cycle targets stay outside this package. Compare the proposal codes as strings, preserving leading zeros.
 
+The `id` links an observation to its five candidate placements. The 4,800 training rows join [Cycle Play](#learn-from-the-five-proposals) one to one. Keep the 96 test rows separate.
+
 The unmodified GPT-OSS-120B produced each 2,880-component final state. The trained placement adapter proposed the five programs. A saved state supports a new output layer. It cannot reproduce a change to an earlier attention layer. The Parquet reader gives float32 values. Checks on the discarded low 16 bits and the two [BF16 hashes](../reports/cycle-inputs.json) confirm an exact round trip for every component, including signed zeros. The Hugging Face streaming example in the card needs only the dataset directory.
 
 With the original boundary manifests, readout, Machines and state exports, use `python scripts/cycle_inputs.py --verify` to check the archive against the source tensors and design questions. Omit `--verify` and use a fresh `--out` path for a separate build.
+
+### Learn from the five proposals
+
+[Cycle Play](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-play) occupies 17.4 MB. The [card](../cards/cycle-play.md) explains how to stream it. Each row of `episodes` includes a design question, all five placements, their short checks and four full cycles per placement. This lets you score any choice against any rival without rerunning the simulator. Use `motions` for work, clearance, contact and phase measurements. Join by `token`. The same motion may occur under different support limits, so retain the per-request grades.
+
+The [independent audit](../reports/cycle-play-audit.json) checked all 96,000 grades and 120,000 ordered pairs, including each proposal against itself. Exactly 1,736 of the 4,800 requests offered a placement that passed all four conditions. The top proposal did so on 1,136. These are training counts. Split whole gear pairs and keep identical physical settings together when developing new predictors. A complete cycle uses prescribed drive speed, rigid gear bodies and one of four operating conditions. The [longer torque study](starting-speed.md) tests a different model of shaft motion.
+
+To [fit the three-seed ensemble](robust.md#refit-a-selector-without-running-gpt-oss) in a fresh checkout, install the training and Hub extras. The same two folders suffice for the selector that uses short measurements alone.
+
+```sh
+python scripts/download_experiments.py cycle-inputs cycle-play
+python scripts/check_league.py artifacts/experiments/cycle-play --sha256 a92971f2337ad3523a2ff1ed1aac27149e7357c5080f05314baa2b49775baf48
+python scripts/fit_cycles.py runs/my-screen --branch screen --objective duel
+nanollm cycles score runs/my-screen/choices.json
+```
 
 ### Read a moving contact
 

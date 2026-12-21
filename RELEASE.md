@@ -133,11 +133,14 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [robust](https://huggingface.co/datasets/nicktitterton/atompile/tree/robust) | 14,008 placement problems, including grids that have no solution |
 | [robust-cycles](https://huggingface.co/datasets/nicktitterton/atompile/tree/robust-cycles) | Follow two teachers over a full cycle on 1,414 training requests |
 | [cycle-inputs](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-inputs) | Use saved GPT-OSS states and short tests of five proposals on a CPU |
+| [cycle-play](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-play) | Train a five-way selector on 4,800 games with full-cycle outcomes |
 | [contact-training](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-training) | Train on 2,141 local force questions near selected hydrocarbon contacts |
 | [moving-contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/moving-contacts) | Inspect force estimates for the same fragments during motion |
 | [matched](https://huggingface.co/datasets/nicktitterton/atompile/tree/matched) | Compare questions with the same element patterns and different correct answers |
 
 The [placement-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/placement-head) learned from placements that passed all short conditions. The [cycle-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/cycle-head) used a second comparison over complete cycles. Neither displaced the original [general placement model](https://huggingface.co/nicktitterton/nanollm) on the original tasks. Both fit the output layer on fixed GPT-OSS states.
+
+The [five-choice selectors](weights/NOTICE.md) are small CPU models included with the code and Python package. Use the [example](examples/drive/README.md#pick-one-of-five-on-96-unseen-requests) to compare them on the 96 test questions. To retrain them, download `cycle-inputs` and `cycle-play` together.
 
 To download one, several or all of these folders with no sign-in, use the Hub extra and run the commands below. The last command also [checks the published cards and licenses](reports/hub-research-check.json) against the experiment files. Give this check a new receipt path each time.
 

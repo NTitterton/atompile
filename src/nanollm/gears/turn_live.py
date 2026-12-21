@@ -100,9 +100,9 @@ def player(spec):
     if spec in ta.CODES:
         return spec, None
     name, sep, rule = spec.partition("+")
-    if name not in models.POLICIES or (sep and rule not in ("league", "mean")):
+    if name not in models.POLICIES or (sep and rule not in ("league", "mean", "screen")):
         raise ValueError(
-            "Give a three-character code or a trained policy with optional +league or +mean"
+            "Give a three-character code or a trained policy with optional +league, +mean or +screen"
         )
     return name, rule or None
 
@@ -127,7 +127,14 @@ def commit(brief, text, spec, bench):
         info = dict(source=name, sha256=decision["sha256"], center_masked=encoded != text)
         ranked = {p["code"]: p["probability"] for p in decision["ranked"]}
         if rule:
-            code, inputs = turn_trials.shortlist(bench, list(ranked), rule)
+            if rule == "screen":
+                from . import cycle_models
+
+                selector = cycle_models.load(rule)
+                info["selector_sha256"] = cycle_models.POLICIES[rule]
+            else:
+                selector = rule
+            code, inputs = turn_trials.shortlist(bench, list(ranked), selector)
             info.update(selector=rule, order=list(ranked), probes=inputs)
         else:
             code = next(iter(ranked))
@@ -300,6 +307,14 @@ def simulate(out, *, path=EXAMPLE, left="short-league", right="220", workers=2, 
         work = Path(tmp)
         setup(work, brief.mesh)
         demo.kernels(work)
+        if any(player(s)[1] == "screen" for s in (left, right)):
+            from . import cycle_models
+
+            source = cycle_models.path("screen")
+            if digest(source) != cycle_models.POLICIES["screen"]:
+                raise ValueError("Different five-way selector")
+            (work / "weights").mkdir(exist_ok=True)
+            shutil.copyfile(source, work / "weights" / source.name)
         for name in names & models.POLICIES.keys():
             stage, method = name.split("-", 1)
             source = resources.GEAR_LOOKUP.with_name(f"turn-{stage}-geometry-{method}.safetensors")

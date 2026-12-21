@@ -44,6 +44,7 @@ def index(root, reports):
         "moving-contacts": read(reports / "moving-package.json"),
         "matched": read(reports / "matched.json"),
         "cycle-inputs": read(reports / "cycle-inputs.json"),
+        "cycle-play": read(reports / "cycle-play.json"),
     }
     out = {}
     for k, record in records.items():
@@ -59,6 +60,24 @@ def index(root, reports):
         != read(reports / "portfolio-choices.json")["weights"]
     ):
         raise ValueError("Different base states, proposals or training predictor")
+    episodes = root / "cycle-play/provenance"
+    audit = read(reports / "cycle-play-audit.json")
+    physics = read(episodes / "physics.json")
+    proposals = read(episodes / "proposals.json")
+    if (
+        records["cycle-play"]["parent"] != machines
+        or audit["sha256"] != out["cycle-play"]["sha256"]
+        or audit["motion_context"] != physics["plan"]["context"]
+        or audit["short"] != physics["features"]
+        or audit["requests"] != proposals["order"]
+        or (audit["episodes"], audit["motions"], audit["grades"], audit["matches"])
+        != (4800, 27724, 96000, 120000)
+        or read(reports / "league-physics.json") != physics
+        or read(reports / "league-moves.json") != proposals
+        or read(episodes / "summary.json") != records["cycle-play"]["summary"]
+        or read(episodes / "conditions.json")["machines"] != machines
+    ):
+        raise ValueError("Different Cycle Play proposals, rewards or audit")
     controls = read(root / "robust-cycles/provenance/protocol.json")
     if (
         robust["machines"] != machines
