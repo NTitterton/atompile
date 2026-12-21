@@ -204,3 +204,47 @@ def test_interval_replay_on_first_four(study):
     change = end.transition(dict(passed_ids=[1, 2], score=0.25), dict(passed_ids=[2, 3], score=0.3))
     assert (change["gained"], change["retained"], change["lost"]) == ([3], [2], [1])
     assert change["change"] == pytest.approx(0.05)
+
+
+def test_recover_three_turn_gains_from_flat_table(study):
+    import csv
+    import statistics
+
+    end = importlib.import_module("parking_endurance")
+    folder = Path("reports")
+    cert = end.verify(folder)
+    with (folder / end.TABLE).open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 128 and sum(r["reused"] == "True" for r in rows) == 16
+    assert sum(int(r["steps"]) for r in rows) == cert["steps"]
+    for dt, designs in cert["results"].items():
+        for rec in designs.values():
+            group = [
+                r
+                for r in rows
+                if float(r["dt_ps"]) == float(dt) and float(r["offset"]) == rec["offset"]
+            ]
+            assert sorted(int(r["index"]) for r in group) == list(range(32))
+            assert all(int(r["pitches"]) == 96 for r in group)
+            passed = {int(r["index"]) for r in group if r["admissible"] == "True"}
+            prior = {int(r["index"]) for r in group if r["previous_pass"] == "True"}
+            assert passed == set(rec["passed_ids"])
+            assert sorted(passed & prior) == rec["change_from_first"]["retained"]
+            assert sorted(prior - passed) == rec["change_from_first"]["lost"]
+            assert sorted(passed - prior) == rec["change_from_first"]["gained"]
+            values = [
+                float(r["delivery_fraction"]) if r["admissible"] == "True" else 0.0 for r in group
+            ]
+            assert statistics.fmean(values) == pytest.approx(rec["score"], abs=1e-12)
+            assert [float(r["delivery_with_failures"]) for r in group] == pytest.approx(values)
+            seen = set()
+            for j, indices in enumerate(rec["supports"]["first_overload_by_turn"], start=1):
+                overloaded = {
+                    int(r["index"])
+                    for r in group
+                    if r[f"peak_reaction_nn_{j}"]
+                    and float(r[f"peak_reaction_nn_{j}"]) > float(r["support_nn"])
+                }
+                assert indices == sorted(overloaded - seen)
+                seen.update(overloaded)
+            assert not passed & seen

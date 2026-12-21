@@ -415,3 +415,7 @@ The Spark produced all 27 reference fits. The Mac restored the trained policies 
 ## Can the model spend a budget of five tests?
 
 [Five probes](five-probes.md) extends the comparison to a player that receives 36 short readings on each of five chosen placements. Its opponent independently tests five placements. Each submits one position to the same full-turn referee.
+
+## Can the policy use atomic structure directly?
+
+The [contact field study](contact-fields.md) adds energy, force, clearance and torque measurements at fixed poses to the coordinate network. Its controls include an average field that identifies a gear pair but cannot distinguish one of its mountings from another. It keeps the original comparison unchanged.

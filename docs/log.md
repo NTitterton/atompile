@@ -1696,3 +1696,11 @@ The two portable refits on the Mac agreed with the Spark fits on 96 of 96 choice
 ## 2026-12-21 · Check every placement in the interactive comparison
 
 The [offline comparison](../examples/drive/cycles.html) includes the training example and all 96 held-out questions. Both hosts recovered the same choices, 1,920 scored readings and summary measures. Exercised all five practice choices and the 20 trial controls on each request, including the work and failure details.
+
+## 2026-12-21 · Extend every reverse start
+
+The [three-turn follow-up](four-to-one.md#did-the-quarter-tooth-advantage-last) removed the one-turn advantage. At 5 fs the original angle passed on one of 32 reverse installations. The quarter-tooth angle passed on none. It still avoided 13 stalls, but every shifted drive that moved exceeded the support limit at some point. At 2.5 fs one shifted installation passed. It had reached 8.202 nN at 5 fs. The two hosts independently recovered the results of all 128 runs, including when support overload first occurred.
+
+## 2026-12-21 · Register an atomic contact comparison
+
+The gain in the five-action game came from H16–S16. Added an [experiment](contact-fields.md) that gives the designer measurements from the atomic interaction field for each possible mounting. Fixed the five sampled phase errors, reductions, fitting budget and controls before training with those inputs. The 75-action simulation continues. Existing scores on other panels and the short tests have already been reported.

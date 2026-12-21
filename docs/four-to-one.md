@@ -486,6 +486,28 @@ Neither option passed any of the first four installations at three turns and any
 
 Recalculate the [summary](../reports/parked-drive.json) from the [compressed runs](../reports/parked-drive-runs.json.gz) with `python scripts/parking_results.py --verify`. This checks individual charges, gates and selection without running the simulator.
 
+### Did the quarter-tooth advantage last?
+
+**None of the six shifted starts that passed one turn at 5 fs passed three.** Five exceeded the 8 nN limit for the first time during the second turn and one during the third. At the original angle, installation 24 passed at both resolutions. Its three peak reactions at 5 fs were 7.798, 7.842 and 7.893 nN.
+
+| Time step | Offset | Passes at one turn | Passes at three | Three-turn delivery | First overload in turns 1 / 2 / 3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5 fs | 0 | 2 | 1 | 2.68% | 7 / 2 / 1 |
+| 5 fs | +0.25 | 6 | 0 | 0% | 13 / 10 / 1 |
+| 2.5 fs | 0 | 2 | 1 | 2.68% | 7 / 2 / 1 |
+| 2.5 fs | +0.25 | 7 | 1 | 2.69% | 12 / 10 / 1 |
+
+Each row covers the same 32 installations. The difference in mean delivery after three turns was **−2.68 percentage points** at 5 fs (paired 90% interval −8.05 to 0) and +0.01 at 2.5 fs (−5.36 to +5.40). With the smaller step, shifted installation 12 stayed under the support limit on its second turn at 7.613 nN. The 5 fs peak was 8.202 nN. There was no shifted success common to both steps. The run windows are fixed in time, so a stalled drive still contributes a record in every window.
+
+The shift reduced stalls from 21 to eight at both steps, just as at one turn. At 5 fs all 24 shifted drives that avoided a stall overloaded a support. The [128 runs](../reports/parked-duration-runs.json.gz) include the earlier 16 long measurements. The remaining 112 took 483,840,000 new integration steps. The [CSV](../reports/parked-duration.csv) records the previous verdict and the peaks in each third. Recompute the [results](../reports/parked-duration.json) without a simulator using the last command below.
+
+```sh
+python scripts/parking_duration.py --workers 3
+python scripts/parking_duration.py --verify
+python scripts/parking_endurance.py
+python scripts/parking_endurance.py --verify
+```
+
 ## Does sharing the torque across more tracks help?
 
 **None of 48 three- or four-track trials passed.** This [exploratory screen](../reports/stack-screen.json) used the same three familiar development starts for each setting. At the ordinary and overload starts every design exceeded the support limit. The four designs that stayed below it on reverse failed to get moving.

@@ -1,0 +1,88 @@
+{
+  "version": "atompile-contact-fields-1",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "coordinates": "042684cabe170489fd41d07abe2471dcd7f039519aa5db9d3e6c119ed73b23c1",
+  "full_turns": "6e6c34b72334e692e9cd5f2d1964d99505d17af50dfc91e7aca11b33951448c9",
+  "inputs": {
+    "table": "gear_fields",
+    "frames": "All 9750 static mountings from v1. Exactly 12 equally spaced input angles per tooth pitch across the joint repeat. No loaded equilibrium scores, moving outcomes, grading, fitted interpolation, or model-dependent selection.",
+    "phase_indices": [
+      8,
+      16,
+      24,
+      32,
+      40
+    ],
+    "phase_teeth": [
+      -0.24,
+      -0.12,
+      0,
+      0.12,
+      0.24
+    ],
+    "measures": [
+      "min_gap",
+      "mean_gap",
+      "fraction_below_068",
+      "mean_energy",
+      "std_energy",
+      "mean_force",
+      "peak_force",
+      "mean_output",
+      "std_output",
+      "rms_net",
+      "peak_abs_net",
+      "rms_change_net"
+    ],
+    "scaling": "Cap gaps at 1.5 contact diameters. Transform all energies, forces and torques as x/(s+abs(x)) before reducing. Use s = 1 eV for energy, 8 nN for net force magnitude and 810 pN nm for torque. The net torque along the ideal geared path is driver torque minus tooth ratio times follower torque. Use the circular first difference between adjacent angles for the last measure. Population standard deviations. Round only the 60 summaries to integer millionths.",
+    "ordering": "Increasing error first. Keep measures in the given order inside a phase. Map using gear pair, actual center spacing, axial offset and gear index from the prompt. Use no request grades for this mapping.",
+    "centroid": "Average the rounded features over all 975 fixed placements of one pair. Give each action in each request of this pair the identical average."
+  },
+  "variants": {
+    "field": {
+      "states": true,
+      "centroid": false
+    },
+    "mean": {
+      "states": true,
+      "centroid": true
+    },
+    "contact": {
+      "states": false,
+      "centroid": false
+    }
+  },
+  "model": "Use the physical variant of the original coordinate network. Add a linear map of 60 inputs to the 64 candidate units before the first activation. Initialize this bias-free map to zero. Preserve all original initial values and training settings. Reuse the coordinate comparison on the same split as the unmodified baseline.",
+  "stages": [
+    "short",
+    "full"
+  ],
+  "selection": "Same fixed 3 seeds and 8 epochs per stage. Include supervision, direct reward and self-play. Use the last epoch for all, average the three distributions, round to 10 places and favor earlier moves on ties. Save each seed and the mean for all requests before grading. Include the predeclared seven-option menus using the highest ranked eligible action without changing the other scores.",
+  "primary": [
+    "field.league",
+    "spatial.league"
+  ],
+  "secondary": [
+    [
+      "field.league",
+      "mean.league"
+    ],
+    [
+      "field.league",
+      "contact.league"
+    ],
+    [
+      "field.league",
+      "field.sft"
+    ],
+    [
+      "field.league",
+      "field.direct"
+    ],
+    [
+      "contact.league",
+      "geometry.league"
+    ]
+  ],
+  "test": "Primary comparison on 336 reserved requests, all 75 options, full-cycle feedback, four cases each, mean delivered work fraction with failures zero. Use 8192 paired bootstrap draws within the 24 original cells. Report 5th and 95th percentiles, equal-cell contrast, pass counts, failure reasons, common passes and results by mesh. Secondary analyses on 960 requests, the seven-option study and the counterpart trained on short feedback. No tuning on validation or test results. All use full-cycle outcomes at evaluation."
+}

@@ -1,0 +1,758 @@
+{
+  "script": "47f8960a4d0fae9c47ae983b381b7a3a9ca1c82c5671cb20bc64e4fd06f16791",
+  "design": "1ae392711b694ab65e3316f8e5768462cae8c049a01f634e31a7e3a40980b89e",
+  "parent": "5af55610c59926ba61f7b2e705e67aef9fa8d965a44d9ac0e4a2f9c6ec2ef9e3",
+  "plan": "99938955710d138741a14033da64b35bc0f23d1343bf6503fcd84334eec9dd75",
+  "rows": "ea234494c16229c5c54c5279c8282847b8089527b1f88571951484b5230b2033",
+  "count": 128,
+  "reused": 16,
+  "steps": 552960000,
+  "new_steps": 483840000,
+  "results": {
+    "0.005": {
+      "original": {
+        "offset": 0,
+        "n": 32,
+        "passed": 1,
+        "score": 0.026843879374279032,
+        "credit": 0.03125,
+        "failures": {
+          "support": 10,
+          "phase": 10,
+          "ratio": 21,
+          "throughput": 21,
+          "settled": 21
+        },
+        "passed_metrics": {
+          "n": 1,
+          "delivery_fraction": 0.859004139976929,
+          "mount_heat_ev": 33.159716725527005,
+          "positive_work_ev": 259.169251565341,
+          "net_work_ev": 259.169251565341,
+          "load_work_ev": 222.62746004935013,
+          "throughput": 0.9694014519223294,
+          "late_throughput": 1.013452814116561,
+          "peak_reaction_nn": 7.892681433399295,
+          "peak_driver_nn": 7.892681433399295,
+          "peak_follower_nn": 7.060435302561298,
+          "energy_error_fraction": 3.200296080477547e-08
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.48370190382607886,
+          "mount_heat_ev": 11.1265954300006,
+          "positive_work_ev": 88.31786665004408,
+          "net_work_ev": 87.71704740109597,
+          "load_work_ev": 75.48235034536226,
+          "throughput": 0.328709840028129,
+          "late_throughput": 0.34107179752790373,
+          "peak_reaction_nn": 4.814817249955904,
+          "peak_driver_nn": 4.760023441156929,
+          "peak_follower_nn": 4.522192871861058,
+          "energy_error_fraction": 1.2025438433704744e-08
+        },
+        "worst_peak_nn": 9.8923346097878,
+        "passed_ids": [
+          24
+        ],
+        "by_tooth": {
+          "1": [
+            1,
+            8
+          ],
+          "3": [
+            0,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 1,
+          "left_common": {
+            "n": 1,
+            "delivery_fraction": 0.859004139976929,
+            "mount_heat_ev": 33.159716725527005,
+            "positive_work_ev": 259.169251565341,
+            "net_work_ev": 259.169251565341,
+            "load_work_ev": 222.62746004935013,
+            "throughput": 0.9694014519223294,
+            "late_throughput": 1.013452814116561,
+            "peak_reaction_nn": 7.892681433399295,
+            "peak_driver_nn": 7.892681433399295,
+            "peak_follower_nn": 7.060435302561298,
+            "energy_error_fraction": 3.200296080477547e-08
+          },
+          "right_common": {
+            "n": 1,
+            "delivery_fraction": 0.859004139976929,
+            "mount_heat_ev": 33.159716725527005,
+            "positive_work_ev": 259.169251565341,
+            "net_work_ev": 259.169251565341,
+            "load_work_ev": 222.62746004935013,
+            "throughput": 0.9694014519223294,
+            "late_throughput": 1.013452814116561,
+            "peak_reaction_nn": 7.892681433399295,
+            "peak_driver_nn": 7.892681433399295,
+            "peak_follower_nn": 7.060435302561298,
+            "energy_error_fraction": 3.200296080477547e-08
+          },
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_surcharge_ev": 0.0,
+        "max_surcharge_ev": 0.0,
+        "scored_with_surcharge": 0.026843879374279032,
+        "contact_missing": 0,
+        "stalled": 21,
+        "mean_first_pitch_progress": 0.1842613743275497,
+        "change_from_first": {
+          "retained": [
+            24
+          ],
+          "lost": [
+            16
+          ],
+          "gained": [],
+          "change": -0.025094872900651335
+        },
+        "supports": {
+          "completed": 32,
+          "overload_by_turn": [
+            [
+              3,
+              4,
+              8,
+              14,
+              20,
+              27,
+              28
+            ],
+            [
+              0,
+              3,
+              14,
+              15,
+              27,
+              28
+            ],
+            [
+              0,
+              14,
+              15,
+              16,
+              20,
+              28
+            ]
+          ],
+          "first_overload_by_turn": [
+            [
+              3,
+              4,
+              8,
+              14,
+              20,
+              27,
+              28
+            ],
+            [
+              0,
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "peak_nn": [
+            9.8923346097878,
+            9.516125816300217,
+            8.839293953943914
+          ]
+        }
+      },
+      "quarter": {
+        "offset": 0.25,
+        "n": 32,
+        "passed": 0,
+        "score": 0.0,
+        "credit": 0.0,
+        "failures": {
+          "support": 24,
+          "phase": 21,
+          "ratio": 8,
+          "throughput": 8,
+          "settled": 8,
+          "clearance": 3
+        },
+        "passed_metrics": {
+          "n": 0
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.740175874731633,
+          "mount_heat_ev": 24.425289784814236,
+          "positive_work_ev": 188.59501148644313,
+          "net_work_ev": 188.27026406942147,
+          "load_work_ev": 161.32838397192768,
+          "throughput": 0.7058877813529681,
+          "late_throughput": 0.7304967600535436,
+          "peak_reaction_nn": 7.3551497524860645,
+          "peak_driver_nn": 7.325324407601812,
+          "peak_follower_nn": 6.788680660676637,
+          "energy_error_fraction": 2.5899105372668827e-08
+        },
+        "worst_peak_nn": 8.860253816246365,
+        "passed_ids": [],
+        "by_tooth": {
+          "1": [
+            0,
+            8
+          ],
+          "3": [
+            0,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": -0.026843879374279032,
+          "gained": 0,
+          "lost": 1,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          },
+          "interval": [
+            -0.08053163812283709,
+            0.0
+          ]
+        },
+        "mean_surcharge_ev": 0.1280943439419581,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.0,
+        "contact_missing": 0,
+        "stalled": 8,
+        "mean_first_pitch_progress": 0.21381253585618296,
+        "change_from_first": {
+          "retained": [],
+          "lost": [
+            12,
+            13,
+            17,
+            24,
+            25,
+            29
+          ],
+          "gained": [],
+          "change": -0.1553178578370575
+        },
+        "supports": {
+          "completed": 32,
+          "overload_by_turn": [
+            [
+              0,
+              1,
+              4,
+              5,
+              8,
+              9,
+              10,
+              16,
+              18,
+              20,
+              21,
+              22,
+              28
+            ],
+            [
+              0,
+              1,
+              5,
+              6,
+              7,
+              9,
+              10,
+              12,
+              13,
+              18,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              28,
+              29,
+              30
+            ],
+            [
+              1,
+              5,
+              6,
+              9,
+              10,
+              13,
+              16,
+              17,
+              18,
+              21,
+              22,
+              23,
+              25,
+              28,
+              29,
+              30
+            ]
+          ],
+          "first_overload_by_turn": [
+            [
+              0,
+              1,
+              4,
+              5,
+              8,
+              9,
+              10,
+              16,
+              18,
+              20,
+              21,
+              22,
+              28
+            ],
+            [
+              6,
+              7,
+              12,
+              13,
+              23,
+              24,
+              25,
+              26,
+              29,
+              30
+            ],
+            [
+              17
+            ]
+          ],
+          "peak_nn": [
+            8.694982126024414,
+            8.860253816246365,
+            8.831761329413343
+          ]
+        }
+      }
+    },
+    "0.0025": {
+      "original": {
+        "offset": 0,
+        "n": 32,
+        "passed": 1,
+        "score": 0.02681979924806582,
+        "credit": 0.03125,
+        "failures": {
+          "support": 10,
+          "phase": 10,
+          "ratio": 21,
+          "throughput": 21,
+          "settled": 21
+        },
+        "passed_metrics": {
+          "n": 1,
+          "delivery_fraction": 0.8582335759381062,
+          "mount_heat_ev": 33.23835038042691,
+          "positive_work_ev": 259.0295655972541,
+          "net_work_ev": 259.0295655972541,
+          "load_work_ev": 222.30787035622564,
+          "throughput": 0.9685133159878297,
+          "late_throughput": 1.0116409262442494,
+          "peak_reaction_nn": 7.890976496408351,
+          "peak_driver_nn": 7.890976496408351,
+          "peak_follower_nn": 7.061173590164145,
+          "energy_error_fraction": 8.03993548667362e-09
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.48358599586104334,
+          "mount_heat_ev": 11.084689475552109,
+          "positive_work_ev": 88.31794602074123,
+          "net_work_ev": 87.71712676982965,
+          "load_work_ev": 75.45156536217144,
+          "throughput": 0.32868339199096386,
+          "late_throughput": 0.3407063635287972,
+          "peak_reaction_nn": 4.78590344995989,
+          "peak_driver_nn": 4.73110973075929,
+          "peak_follower_nn": 4.489498149877208,
+          "energy_error_fraction": 2.9865279019679253e-09
+        },
+        "worst_peak_nn": 9.978504669557758,
+        "passed_ids": [
+          24
+        ],
+        "by_tooth": {
+          "1": [
+            1,
+            8
+          ],
+          "3": [
+            0,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 1,
+          "left_common": {
+            "n": 1,
+            "delivery_fraction": 0.8582335759381062,
+            "mount_heat_ev": 33.23835038042691,
+            "positive_work_ev": 259.0295655972541,
+            "net_work_ev": 259.0295655972541,
+            "load_work_ev": 222.30787035622564,
+            "throughput": 0.9685133159878297,
+            "late_throughput": 1.0116409262442494,
+            "peak_reaction_nn": 7.890976496408351,
+            "peak_driver_nn": 7.890976496408351,
+            "peak_follower_nn": 7.061173590164145,
+            "energy_error_fraction": 8.03993548667362e-09
+          },
+          "right_common": {
+            "n": 1,
+            "delivery_fraction": 0.8582335759381062,
+            "mount_heat_ev": 33.23835038042691,
+            "positive_work_ev": 259.0295655972541,
+            "net_work_ev": 259.0295655972541,
+            "load_work_ev": 222.30787035622564,
+            "throughput": 0.9685133159878297,
+            "late_throughput": 1.0116409262442494,
+            "peak_reaction_nn": 7.890976496408351,
+            "peak_driver_nn": 7.890976496408351,
+            "peak_follower_nn": 7.061173590164145,
+            "energy_error_fraction": 8.03993548667362e-09
+          },
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_surcharge_ev": 0.0,
+        "max_surcharge_ev": 0.0,
+        "scored_with_surcharge": 0.02681979924806582,
+        "contact_missing": 0,
+        "stalled": 21,
+        "mean_first_pitch_progress": 0.1842613743293749,
+        "change_from_first": {
+          "retained": [
+            24
+          ],
+          "lost": [
+            16
+          ],
+          "gained": [],
+          "change": -0.025118136396766567
+        },
+        "supports": {
+          "completed": 32,
+          "overload_by_turn": [
+            [
+              3,
+              4,
+              8,
+              14,
+              20,
+              27,
+              28
+            ],
+            [
+              0,
+              3,
+              14,
+              15,
+              28
+            ],
+            [
+              3,
+              15,
+              16,
+              20,
+              27
+            ]
+          ],
+          "first_overload_by_turn": [
+            [
+              3,
+              4,
+              8,
+              14,
+              20,
+              27,
+              28
+            ],
+            [
+              0,
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "peak_nn": [
+            9.978504669557758,
+            8.724413272211981,
+            9.4243414893332
+          ]
+        }
+      },
+      "quarter": {
+        "offset": 0.25,
+        "n": 32,
+        "passed": 1,
+        "score": 0.02693167795843877,
+        "credit": 0.03125,
+        "failures": {
+          "support": 23,
+          "phase": 20,
+          "ratio": 8,
+          "throughput": 8,
+          "settled": 8,
+          "clearance": 3
+        },
+        "passed_metrics": {
+          "n": 1,
+          "delivery_fraction": 0.8618136946700407,
+          "mount_heat_ev": 32.664076348686606,
+          "positive_work_ev": 259.7857463351315,
+          "net_work_ev": 259.7857463351315,
+          "load_work_ev": 223.88691387169362,
+          "throughput": 0.9730900605738988,
+          "late_throughput": 1.0135680655696087,
+          "peak_reaction_nn": 7.843427789309745,
+          "peak_driver_nn": 7.843427789309745,
+          "peak_follower_nn": 7.025465652836115,
+          "energy_error_fraction": 8.010904949760525e-09
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.739974575859928,
+          "mount_heat_ev": 24.482559586877457,
+          "positive_work_ev": 188.50313189711565,
+          "net_work_ev": 188.17838448352515,
+          "load_work_ev": 161.197605982316,
+          "throughput": 0.7056020721238454,
+          "late_throughput": 0.7311737290315966,
+          "peak_reaction_nn": 7.379739601314168,
+          "peak_driver_nn": 7.349914243427746,
+          "peak_follower_nn": 6.801390149126261,
+          "energy_error_fraction": 6.488098753734792e-09
+        },
+        "worst_peak_nn": 9.127740280817166,
+        "passed_ids": [
+          12
+        ],
+        "by_tooth": {
+          "1": [
+            1,
+            8
+          ],
+          "3": [
+            0,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.00011187871037295072,
+          "gained": 1,
+          "lost": 1,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          },
+          "interval": [
+            -0.05363959849613164,
+            0.05397523462725049
+          ]
+        },
+        "mean_surcharge_ev": 0.1280943439419581,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.026915021577163453,
+        "contact_missing": 0,
+        "stalled": 8,
+        "mean_first_pitch_progress": 0.21381253656689161,
+        "change_from_first": {
+          "retained": [
+            12
+          ],
+          "lost": [
+            13,
+            17,
+            24,
+            25,
+            28,
+            29
+          ],
+          "gained": [],
+          "change": -0.15471083666272115
+        },
+        "supports": {
+          "completed": 32,
+          "overload_by_turn": [
+            [
+              0,
+              1,
+              4,
+              5,
+              8,
+              9,
+              10,
+              16,
+              18,
+              20,
+              21,
+              22
+            ],
+            [
+              0,
+              1,
+              5,
+              6,
+              7,
+              9,
+              10,
+              13,
+              18,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              28,
+              29,
+              30
+            ],
+            [
+              0,
+              1,
+              5,
+              6,
+              7,
+              9,
+              10,
+              17,
+              18,
+              20,
+              21,
+              22,
+              25,
+              28,
+              30
+            ]
+          ],
+          "first_overload_by_turn": [
+            [
+              0,
+              1,
+              4,
+              5,
+              8,
+              9,
+              10,
+              16,
+              18,
+              20,
+              21,
+              22
+            ],
+            [
+              6,
+              7,
+              13,
+              23,
+              24,
+              25,
+              26,
+              28,
+              29,
+              30
+            ],
+            [
+              17
+            ]
+          ],
+          "peak_nn": [
+            8.6949746682525,
+            8.87349894217722,
+            9.127740280817166
+          ]
+        }
+      }
+    }
+  },
+  "agreement": {
+    "original": {
+      "pass_both": [
+        24
+      ],
+      "retained_both": [
+        24
+      ],
+      "switch": []
+    },
+    "quarter": {
+      "pass_both": [],
+      "retained_both": [],
+      "switch": [
+        12
+      ]
+    }
+  },
+  "csv": "0738d745409a850d6269efc3b7b745c34effa7de05901ad3abe13823cf72f713",
+  "archive": "daf55dd7024bb30c09ca6eb9486f0697036709b0848ee9bc004f740ced9f0d7e"
+}
