@@ -56,3 +56,40 @@ python scripts/governor_trace.py --verify
 ```
 
 This diagnostic requires the original compiler output for bitwise trajectory replay. Its [tests](../tests/test_governor_trace.py) include an excursion that begins and ends between controller readings and one that continues through a boundary. The recorded gain is deterministic given the input speed. These paths can illustrate what happened under the chosen controller. Testing a changed gain requires another integration.
+
+### How timing is counted
+
+In the [event analysis](../scripts/governor_events.py), the first crossing is the first **integration step endpoint** beyond 0.30 tooth in either direction. The early band ends at 150 ps, one requested pitch. The middle band extends through 1,200 ps, the first requested driver turn. The late band covers the remainder through 4,800 ps. These times use the commanded speed. Actual shaft travel may differ. This diagnostic was added after seeing the grades and the first few replays.
+
+An excursion is a continuous sequence of over-limit endpoints. It can cross a controller reading or be entirely invisible at the 1 ps sample interval. Count each onset, then subtract the number of intervals with an onset and an over-limit right boundary. At most the last new excursion in that interval can be visible there. Check this identity against the uncompressed step histories in [512 synthetic cases](../tests/test_governor_trace.py).
+
+```sh
+python scripts/governor_events.py
+python scripts/governor_events.py --verify
+```
+
+## Read one control trajectory
+
+The [Governor supplement](../cards/governor.md) is being built from these 144 launches. The index contains the installation, initial conditions and outcomes. A second table stores the boundary states plus the measurements from the next interval. All 4,800 commands have an observation on each side. The terminal observation has no command, indicated by a null value. The [reader](../src/nanollm/transmission/governor_data.py) verifies the signed speed fractions, sample times, action digest and feedback law. It only loads the selected paths into memory after verifying the file hashes.
+
+```python
+from nanollm.transmission.governor_data import Library
+import os
+
+trials = Library("artifacts/experiments/governor", sha256=os.environ["GOVERNOR_SHA"])
+reverse = trials.episodes(load_pn_nm=-1620, speed="at-rest", dt_ps=0.005)
+episode = trials[reverse[0]["id"]]
+before, action, after = episode.transitions()
+print(len(episode), before[0], action[0], after[0])
+print(episode.info["failures"], episode.interval["over_count"].sum())
+```
+
+`before` and `after` contain driver and follower speed divided by their respective signed targets. The columns of `episode.state` are also available as observations at the indicated times. A controller can only see those at or before its decision. `episode.interval` contains measurements taken **after** the action. Do not condition a proposal on them. Identical settings always produce the same gain under this controller. A different gain requires a new simulation.
+
+To build the local snapshot after the replay, use the [v1 rotor download](../RELEASE.md#download-selected-tables). The archive builder checks every value before and after serialization. The [independent reader](../scripts/check_governor.py) only needs a copy of the resulting dataset. It checks interval work using motor torque times angular displacement. It recalculates energy changes, reaction peaks, timing, seven failure criteria and both delivery measures without invoking the integrator.
+
+```sh
+python scripts/governor_package.py
+export GOVERNOR_SHA="$(python -c 'import json; print(json.load(open("reports/governor.json"))["sha256"])')"
+python scripts/check_governor.py artifacts/experiments/governor --sha256 "$GOVERNOR_SHA"
+```

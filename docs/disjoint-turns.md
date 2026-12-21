@@ -45,3 +45,20 @@ python scripts/disjoint_menu.py
 Use the same trained players and retain their original 75-way probabilities before restricting the eligible moves. For a single proposal compare the full-turn league to supervision. For [five probes](five-probes.md) compare a player that sees the last results before proposing again with a player that chooses all five up front. Both can spend five short tests and then keep one of those positions. Include the uniform expectation and best achievable delivery on the restricted menu.
 
 The metric is mean delivered work over four trials per request, counting failures as zero. Resample whole requests within gear pair, load and period. The intervals describe variation within the same set of gear pairs. All pairs appeared in v1 short trials, some support limits are closely related, and the same rotor models occur repeatedly. This checks exact trajectory reuse. Generalization to unfamiliar tooth profiles or different dynamics needs a separate study.
+
+### Reproduce the submissions
+
+The [selection script](../scripts/disjoint_choices.py) takes the fitted 75-way policies, the six [five-probe ensembles](five-probes.md), the question table, the prompt states and the short readings. It does not load any long test grades. Its `--short-only` mode needs only the supervised and self-play fits on short data plus the original GPT-OSS states. It is a check on model deployment, with two additional controls that can see the short measurements of every position. Both machines recovered all 2,352 choices from these seven policies exactly.
+
+```sh
+python scripts/disjoint_choices.py --short-only --dest runs/seven-short.json
+```
+
+The full comparison requires the completed training runs. Freeze it first, then use the [separate scoring program](../scripts/disjoint_results.py) after the referee has graded the full test set.
+
+```sh
+python scripts/disjoint_choices.py
+python scripts/disjoint_results.py
+```
+
+The [tests](../tests/test_disjoint_choices.py) replace every unobserved short reading with a nonfinite value to check that it cannot affect any proposal. A synthetic task gives all excluded choices perfect scores. The code must still measure uniform and best achievable delivery using only the seven eligible options.

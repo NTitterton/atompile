@@ -88,3 +88,45 @@ def write(path, policy=None, *, prompts=False):
     path.parent.mkdir(exist_ok=True, parents=True)
     with path.open("x", encoding="utf8") as f:
         f.write(content)
+
+
+def subset(measured, panel):
+    """Project onto the reserved requests while retaining the 75-way code coordinates."""
+    members = {q["id"]: i for i, q in enumerate(measured.questions)}
+    if measured.delivery.shape[-1] != 4 or not set(r["id"] for r in panel) <= set(members):
+        raise ValueError("Expected the full cycle tests")
+    idx = np.asarray([members[q["id"]] for q in panel])
+    if any(
+        q["cohort"] != "reserved"
+        or measured.questions[i] != {k: v for k, v in q.items() if k != "codes"}
+        for i, q in zip(idx, panel, strict=True)
+    ):
+        raise ValueError("Wrong set of test requests")
+    return ta.Game(tuple(panel), measured.delivery[idx], measured.passed[idx])
+
+
+def compare(game, left, right, *, interval=exam.INTERVAL):
+    allowed = mask(game.questions)
+    p = exam.tm.Panel.create(game, interval)
+    for pick in (left, right):
+        if not allowed[exam.tm.choices(game, pick)].all():
+            raise ValueError("Invalid placement for this menu")
+    _, x = p.outcome(left)
+    _, y = p.outcome(right)
+    reward = ta.duel(x, y)
+    return dict(
+        conditions=list(ta.CASES),
+        interval=interval,
+        reserved=dict(
+            candidate=p.summary(left),
+            opponent=p.summary(right),
+            difference=p.compare(left, right),
+            matches=dict(
+                wins=int((reward > 0).sum()),
+                ties=int((reward == 0).sum()),
+                losses=int((reward < 0).sum()),
+                mean_reward=float(reward.mean()),
+            ),
+            attainable=exam.tm.baseline(game, allowed=allowed),
+        ),
+    )

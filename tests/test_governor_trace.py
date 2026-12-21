@@ -105,3 +105,72 @@ def test_schedule_is_exactly_the_frozen_launch_grid(trace):
     assert {r["run"]["dt_ps"] for _, _, r in schedule} == {0.01, 0.005}
     assert {r["run"]["readings"] for _, _, r in schedule} == {4800}
     assert sum(r["run"]["steps"] for _, _, r in schedule) == 103680000
+
+
+def test_phase_timing_including_hidden_peaks(trace):
+    timing = importlib.import_module("governor_events")
+    t, m = sample()
+    d = trace.check_episode(trace.reduce_trace(t, m), m)
+    result = timing.events(d, 0.25, 0.5)
+    assert result["first_ps"] == 0.5
+    assert result["band"] == "first_pitch"
+    assert result["over_ps"] == 1.0
+    assert result["first_sample_ps"] == 2
+    assert result["peak_ps"] == 2.25
+    assert result["signed_peak_teeth"] == -0.34
+    assert result["sample_peak_teeth"] == 0.32
+    assert result["unseen"] == 1
+    assert result["excursions"] == 2
+    assert result["outside_readings"] == 1
+    assert timing.events(d, 0.25, 0.1)["band"] == "rest_of_first_driver_turn"
+    assert timing.events(d, 0.25, 0.05)["band"] == "later"
+    d["excursions"][0] = 0
+    with pytest.raises(ValueError, match="crossings"):
+        timing.events(d, 0.25, 0.5)
+
+
+def test_phase_counts_agree_with_raw_ticks(trace):
+    timing = importlib.import_module("governor_events")
+    t, m = sample()
+    # Exhaust all paths across two boundaries and the first step after the second.
+    for bits in range(512):
+        high = np.r_[False, (bits & (1 << np.arange(9))) > 0, np.zeros(3, bool)]
+        t[:, 13] = high * 0.305
+        d = dict(zip(trace.NAMES, trace.reduce_trace(t, m).T, strict=True))
+        r = timing.events(d, 0.25, 0.5)
+        groups = []
+        for i in np.flatnonzero(high):
+            if not high[i - 1]:
+                groups.append([])
+            groups[-1].append(i)
+        assert r["excursions"] == len(groups)
+        assert r["unseen"] == sum(all(i % 4 for i in g) for g in groups)
+        assert r["first_ps"] == (groups[0][0] / 4 if groups else None)
+        assert r["over_steps"] == high.sum()
+        assert r["over_ps"] == high.sum() / 4
+
+
+def test_resolution_comparison_is_paired(trace):
+    timing = importlib.import_module("governor_events")
+    rows = []
+    for _, job, entry in trace.paths(trace.inputs(Path("reports"))):
+        row = trace.measurements.flatten(timing.label(job, entry), entry)
+        hit = "phase" in row["failures"]
+        rows.append(
+            dict(
+                row,
+                excursions=int(hit),
+                band="later" if hit else None,
+                first_ps=1900 + 100 * row["dt_ps"] if hit else None,
+                over_ps=1 if hit else 0,
+                signed_peak_teeth=-row["peak_phase_teeth"],
+            )
+        )
+    result = timing.compare(rows[::-1])
+    assert result["crossings_both"] == result["same_sign"] == result["same_band"] == 26
+    assert result["max_first_difference_ps"] == 0.5
+    assert result["crossings_one"] == 0
+    with pytest.raises(ValueError, match="Missing paired"):
+        timing.compare(rows[1:])
+    with pytest.raises(ValueError, match="Duplicate"):
+        timing.compare(rows + [rows[0]])

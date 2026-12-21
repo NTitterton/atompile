@@ -54,11 +54,21 @@ def counts(x):
     return np.bincount(x.sum(-1).ravel(), minlength=x.shape[-1] + 1).tolist()
 
 
-def baseline(game):
+def baseline(game, *, allowed=None):
     """Expected outcome of choosing one random action. No fractional successes are observed."""
     p = game.passed
     credit = game.delivery.mean(-1)
     n = len(game)
+    if allowed is not None:
+        if (
+            allowed.shape != p.shape[:2]
+            or allowed.dtype != bool
+            or not allowed.any(-1).all()
+            or np.ptp(allowed.sum(-1)) != 0
+        ):
+            raise ValueError("Each request needs the same positive number of legal actions")
+        p = p[allowed].reshape(n, -1, p.shape[-1])
+        credit = credit[allowed].reshape(n, -1)
     good = p.all(-1)
     top = credit.argmax(-1)
     oracle = credit.max(-1)
@@ -74,8 +84,8 @@ def baseline(game):
         best_pass_count=np.bincount(p.sum(-1).max(-1), minlength=p.shape[-1] + 1).tolist(),
         uniform=dict(
             delivery=float(credit.mean()),
-            expected_perfect=float(good.sum() / ta.N),
-            expected_passes=float(p.sum() / ta.N),
+            expected_perfect=float(good.sum() / p.shape[1]),
+            expected_passes=float(p.sum() / p.shape[1]),
         ),
         oracle=dict(
             delivery=float(oracle.mean()),

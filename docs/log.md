@@ -1664,3 +1664,9 @@ Started the [launch replay](starting-speed.md#where-does-an-excursion-start) aft
 ## 2026-12-21 · Check what the reserved requests actually hold out
 
 Found 16,056 of 35,046 distinct physical settings in the 336 reserved requests already scheduled by six related experiments. Registered [a second test](disjoint-turns.md) before opening the new grades. Seven options fit every request with no shared long trajectories. A set of 39 requests prevents going to eight. The two hosts independently reconstructed the menu and its feasibility bound and passed all 15 exam tests. The restarted bidirectional trial also recovered all 126 records from the interrupted run exactly.
+
+## 2026-12-21 · Freeze the test menu and check the control archive reader
+
+Recovered all 2,352 short-policy decisions in the seven-way exam identically on the Mac and Spark. On synthetic labels both hosts passed all 28 tests including restricted scoring, hidden histories and full-menu reproduction. Finished and checked all 8,791 scheduled revision motions. Started the 43,665-motion Full Turns test run with 17,499 exact prior measurements available. Proposals are still being trained and the new test scores remain closed.
+
+The [controller archive](starting-speed.md#read-one-control-trajectory) passed both machines’ synthetic checks. Independently recomputed the energy balances, phase limits, support reactions and grades in the first 15 replays from the measurements stored in Parquet.
