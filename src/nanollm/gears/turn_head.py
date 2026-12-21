@@ -6,12 +6,14 @@ import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from safetensors import SafetensorError
-from safetensors.numpy import load
+from safetensors.numpy import load, save_file
 
 from atompile import grade, resources
+from atompile.fetch import atomic_json
 
 from . import turn_arrays as ta
 from .coordinate_inputs import parse
@@ -88,10 +90,8 @@ class Head:
         return states["native"] + (h @ self.a.T @ self.b.T) * (self.scale * strength)
 
 
-def peft(folder):
-    """Load the specific lm_head-only layout exported by this study, never executable code."""
-    cfg, _ = checked(Path(folder) / "adapter_config.json", 16384)
-    expected = dict(
+def config():
+    return dict(
         base_model_name_or_path="openai/gpt-oss-120b",
         revision=REVISION,
         peft_type="LORA",
@@ -104,7 +104,12 @@ def peft(folder):
         fan_in_fan_out=False,
         target_modules=["lm_head"],
     )
-    if grade._load(cfg) != expected:
+
+
+def peft(folder):
+    """Load the specific lm_head-only layout exported by this study, never executable code."""
+    cfg, _ = checked(Path(folder) / "adapter_config.json", 16384)
+    if grade._load(cfg) != config():
         raise ValueError("Expected a rank-64 GPT-OSS-120B placement adapter targeting only lm_head")
     raw, sha = checked(Path(folder) / "adapter_model.safetensors", 54_000_000)
     try:
@@ -138,7 +143,9 @@ def unpack(raw, group):
     return result
 
 
-def select(policy=None, seed=None, adapter=None):
+def select(policy=None, seed=None, adapter=None, *, controls=None):
+    if controls is not None and (adapter is not None or policy in (None, "base")):
+        raise ValueError("Choose a named trained policy for an external control file")
     if adapter is not None:
         if policy is not None or seed is not None:
             raise ValueError("Use one adapter on its own")
@@ -150,7 +157,10 @@ def select(policy=None, seed=None, adapter=None):
         return [], None
     for group, pin in WEIGHTS.items():
         if policy in GROUPS[group]:
-            data, sha = checked(source(group), 10000000, pin)
+            path = source(group)
+            if controls is not None:
+                path = Path(controls) / path.name
+            data, sha = checked(path, 10000000, pin)
             models = unpack(data, group)[policy]
             if seed is None:
                 return list(models.values()), sha
@@ -184,14 +194,56 @@ def states_for(rows):
     return ta.unpack("states", parquet(STATES, PIN), [q["id"] for q in rows])
 
 
+def expand(destination, policy, seed, *, controls=None):
+    """Restore one checkpoint with full vocabulary dimensions for PEFT inference."""
+    target = Path(destination)
+    if target.is_symlink() or target.exists():
+        raise FileExistsError(target)
+    if seed not in SEEDS:
+        raise ValueError("Expanding an ensemble into one adapter would change its predictions")
+    (model,), source_sha = select(policy, seed, controls=controls)
+    a = model.a * np.float32(model.scale)
+    b = np.zeros((VOCAB, RANK), dtype=np.float32)
+    b[tokens()] = model.b
+    weights = {
+        "base_model.model.lm_head.lora_A.weight": a,
+        "base_model.model.lm_head.lora_B.weight": b,
+    }
+    target.parent.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=target.parent) as root:
+        folder = Path(root) / "adapter"
+        folder.mkdir()
+        save_file(weights, folder / "adapter_model.safetensors")
+        atomic_json(folder / "adapter_config.json", config())
+        restored, sha = peft(folder)
+        if not np.array_equal(a, restored.a) or not np.array_equal(model.b, restored.b):
+            raise ValueError("Weights changed during export")
+        if target.is_symlink() or target.exists():
+            raise FileExistsError(target)
+        folder.rename(target)
+    return dict(policy=policy, seed=seed, control=source_sha, adapter=sha)
+
+
 def configure(sub):
+    choices = tuple(k for g in WEIGHTS for k in GROUPS[g])
+    expand_one = sub.add_parser(
+        "expand", help="Convert one compact checkpoint to a GPT-OSS-120B PEFT folder"
+    )
+    expand_one.add_argument("out", type=Path, help="New output directory")
+    expand_one.add_argument("--policy", choices=choices, required=True)
+    expand_one.add_argument("--seed", type=int, choices=SEEDS, required=True)
+    expand_one.add_argument(
+        "--controls",
+        type=Path,
+        help="Read matching weights from this directory instead of the installed copy",
+    )
     p = sub.add_parser(
         "replay", help="Apply a GPT-OSS output adapter to the saved states of 960 requests"
     )
     source = p.add_mutually_exclusive_group()
     source.add_argument(
         "--policy",
-        choices=("base", *(k for g in WEIGHTS for k in GROUPS[g])),
+        choices=("base", *choices),
         help="Use the base or the mean of three trained policies",
     )
     source.add_argument(
@@ -252,6 +304,12 @@ def replay(rows, policy, adapter, seed, strength, index, limit):
 
 def run(args):
     from . import turn_exam
+
+    if args.operation == "expand":
+        print(
+            json.dumps(expand(args.out, args.policy, args.seed, controls=args.controls), indent=2)
+        )
+        return
 
     result, answers = replay(
         turn_exam.questions(),

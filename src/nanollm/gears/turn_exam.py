@@ -200,7 +200,7 @@ def configure(parser):
 
 
 def run(a):
-    if a.operation == "replay":
+    if a.operation in ("replay", "expand"):
         from . import turn_head
 
         return turn_head.run(a)

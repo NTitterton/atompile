@@ -239,6 +239,28 @@ Without `--seed` the command averages conditional distributions for 617, 1279 an
 
 With the [short](../reports/heads-short.json) and [scan](../reports/heads-scans.json) checkpoints the CPU evaluator recovered all 23,040 decisions from 18 individual adapters and six ensembles on two different computers. From a checkout, verify the comparison with `python scripts/export_turn_heads.py short scans --verify`. Only these exact prompts can reuse the frozen states. For new requests or a model with attention updates, run the model on the [Spark](training.md#run-one-design-on-the-spark). For a new placement brief on CPU, try the geometry policies below.
 
+### Expand one checkpoint for PEFT
+
+Choose any individual training seed. A three-seed mean acts on probabilities, so loading a single adapter will give different rankings. The following commands write the two standard PEFT files to a new directory and then read them back to answer all 960 questions. No transformer weights are needed for either step.
+
+```sh
+nanollm turns expand my-adapter --policy short.league --seed 617
+nanollm turns replay --adapter my-adapter --out expanded.json
+nanollm turns replay --policy short.league --seed 617 --out compact.json
+cmp expanded.json compact.json
+```
+
+Expansion folds the training scale into the input matrix, restores the 201,088 output rows using the saved token IDs and checks the result. Use `--controls weights` to read the compact file from a directory. The command verifies its digest before use. The emitted 52 MB adapter has the same format as the [selected league adapter](#export-one-model-for-inference). Run a single adapter at a time with the specified GPT-OSS-120B revision and the original [prompt format](../src/nanollm/posttrain/text.py).
+
+With the training extra installed, [check PEFT itself](../scripts/check_turn_peft.py). This loads each expanded adapter with PEFT on the CPU. The frozen projection supplies the saved base logits for the 75 candidates and a constant for each other token. The check requires every excluded output to retain that constant. It compares the remaining scores with an independent double-precision calculation. This isolates the adapter from variations in the transformer’s inference kernels.
+
+```sh
+python scripts/check_turn_peft.py --groups short scans --out runs/peft-check.json
+python scripts/check_turn_peft.py --adapter my-adapter
+```
+
+The [18-adapter check](../reports/peft-replay.json) recovered all 17,280 individual choices with PEFT 0.22.0 on macOS and Linux. The largest absolute logit difference was 0.0000383 on both. A separate test compared the expanded files byte for byte with the training framework’s exporter.
+
 ### Ask a trained policy for a physical placement
 
 The seven geometry policies in the CPU installation read the printed request and score its 75 legal mounts. They require neither Torch nor a network connection. Try one of the bundled prompts, or pass a plain-text brief in the [same format](../src/nanollm/gears/coordinate_inputs.py) with `--prompt request.txt`. The rankings are conditional action probabilities, so a high probability does not certify a design.

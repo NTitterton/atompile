@@ -1,0 +1,155 @@
+{
+  "script": "dced09b83a189a2c2d5da5a01c65d69084888923ce3168d0dc54b7ff3328365e",
+  "states": "0aca4cc938969731de093cbf0f4fa547b89248091b5bcce97a89870c7b8975ad",
+  "tokens": "1b3e892271ad131bd12447563e279f8e6a67fb548beacebd0222615c2486ed9b",
+  "peft": "0.22.0",
+  "torch": "2.9.1",
+  "decisions": 17280,
+  "changed": 0,
+  "adapters": {
+    "short.sft.617": {
+      "weights": "d056023abc35adc56253cbd3001ecc5d4369ae24525fd55843f93295793e91f4",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.936514012930047e-05,
+      "choices": "6122ef7b5d17b7159313d3144dfdeba079b6b9983369b5cd01d7ed40d9c708cd"
+    },
+    "short.sft.1279": {
+      "weights": "5c96c2738f7ce3d8d0d9e7e3775a9719456cceaec19c8990f77497bd6053165c",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.2565299292741656e-05,
+      "choices": "a32a97203af360f0a68ad982a40199586d90ecfed3efd819001ddfe2578824a2"
+    },
+    "short.sft.8029": {
+      "weights": "fdc835503f5f7a052192e84e268e146221fa2e58b023f3de9a99f57631bd1030",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.732862976273509e-05,
+      "choices": "64a027e18bb4b43a4dbe2e0f7624071950005d0d2a7a653b21a6f5e4e74f6171"
+    },
+    "short.league.617": {
+      "weights": "581f97558aef96ff07e2af8b1473d1a3a17b50d31d87aa70f72e9a1f3f368718",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.0190277144015454e-05,
+      "choices": "77bbef8882ce866f52c25afbf1f30760becad0101aefbed31ffe4d3d8435e0be"
+    },
+    "short.league.1279": {
+      "weights": "a29fb5c3f7ad65030c39ef67a12bef28c04f9fa2e9b88ee7b2b0c2c1e56b9b46",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.9720119648857235e-05,
+      "choices": "a7865650d132e136686a73fb7dd7551060c8189f6235349d20dbed3a5d4aafce"
+    },
+    "short.league.8029": {
+      "weights": "b14595fb104156a25212136cfd1c933b83744be580c56612a0bed1d05dd1ffd4",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.436674468559886e-05,
+      "choices": "adfc9ffcac7e70092a1f170fcff73d94019ea1ac9fd34731133192e246048b77"
+    },
+    "original.sft.617": {
+      "weights": "41fba13525b73af8162932af9f02ef942aca926ebe8f1e53d204e8863eb7b48a",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.783037065512417e-05,
+      "choices": "e2cc242450f3c3a4f161f513c1fb7a7d6c836563471f7e0bee161928a52ebc4e"
+    },
+    "original.sft.1279": {
+      "weights": "e1ea06ef8aaa817cfd7895b749ae7a8ee4a06cf00eba8be8e38e4af23a58568c",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.9559329362882636e-05,
+      "choices": "737315bbc0c07b39cf738898b8dbe9673725e849ca3fe3de1831135faa8dd8ad"
+    },
+    "original.sft.8029": {
+      "weights": "c510dc9268b1f1449991faf050f1d00ae8c930e49659fced71ec121fdee75b6a",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.211728276397707e-05,
+      "choices": "c5cf1a5dc83631fa52a977c047f5157da8013129ecec36d4bd14c9594a3915a5"
+    },
+    "original.league.617": {
+      "weights": "a95a2c5cd866272b62c0244c0c8478db31601ae02987ab33aeaad5fdab694860",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.9568727988760202e-05,
+      "choices": "6934c623b1ffe2594948000ba5ea1fb65903d22dc0637a1e733c5a6551faa56e"
+    },
+    "original.league.1279": {
+      "weights": "c4cc4571814efdd558179222c4ad5699432c971efa507bbce1260092f3f2d01b",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.331149957830348e-05,
+      "choices": "a6e93ecd6b77b03a034a6105974dac5920a8b7e9babd49a1ae20e5657a81ff49"
+    },
+    "original.league.8029": {
+      "weights": "4f2570b8d9c1699ff1d4ab5ceffe5f3126f0262687f31891a8d2adbd2a08b7ee",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.760867047868487e-05,
+      "choices": "1eaefa273473e3e7cc660171de433bf5c47b1dd2d21428da18e0da7ca5a51378"
+    },
+    "log.sft.617": {
+      "weights": "b502b43e6d04e844f56992c2cf5df519aca560f933db303b627bb01170189e25",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.055950273989083e-05,
+      "choices": "66d823dc135c0345a38fc3dabc798fde16bada56b6ff2023bbacae82d328eb57"
+    },
+    "log.sft.1279": {
+      "weights": "6b5169b04e332b535771a3a89b8b278fbbfb6c71d821e8a73482cebeaf9e833a",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.8481743761687994e-05,
+      "choices": "6c5373834c82374a2db15599ecd7ce0226a8a090fd67d2f23498252d5dc73028"
+    },
+    "log.sft.8029": {
+      "weights": "e68a0e8988f42f0e92cec419a28656aeb66e2647d477f1a72728ba14755de5e9",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.0034912114729195e-05,
+      "choices": "1cffb0a50bb61d4945346c53ead5d73593f9c5a0f067349c507954113850a41c"
+    },
+    "log.league.617": {
+      "weights": "3ef6f1ada61f23aa3c4af40ba8b4035ac3abc4dfe03da6ce802f0d3e3651b425",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.7836139615544653e-05,
+      "choices": "b6e07580c9d7c0d2277adad2b52172a224d44e7f98691084460d60935bbb13e1"
+    },
+    "log.league.1279": {
+      "weights": "558c52be314c67c73d8fdc3390ba54ba44d5f063ed80138267114f3d623f27b0",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.191689367554318e-05,
+      "choices": "9b375258f8b80e717ea6fb408e92bcf6616e402f299faef02b412ceed142eac1"
+    },
+    "log.league.8029": {
+      "weights": "736aaf966ebc20a3184c4d4e5b316e76119e19e2dfd98b2a0ed3f186de3041d6",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.825602236418035e-05,
+      "choices": "c75367170b479fc662240ad03d31f6b5e0df80a015f56817e66a5ead07452c2e"
+    }
+  }
+}

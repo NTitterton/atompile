@@ -132,3 +132,86 @@ def test_cli_keeps_new_files_and_prompt_positions(tmp_path, capsys):
     for options in (["--index", "0"], ["--seed", "617"], ["--top", "76"], ["--strength", "0.5"]):
         with pytest.raises(ValueError):
             exam.run(p.parse_args(["replay", *options]))
+
+
+def test_expand_for_inference(tmp_path, capsys):
+    directory = tmp_path / "peft"
+    p = argparse.ArgumentParser()
+    exam.configure(p)
+    args = p.parse_args(
+        [
+            "expand",
+            str(directory),
+            "--policy",
+            "short.league",
+            "--seed",
+            "617",
+            "--controls",
+            str(heads.source("short").parent),
+        ]
+    )
+    exam.run(args)
+    receipt = json.loads(capsys.readouterr().out)
+    result, pin = heads.peft(directory)
+    head = heads.select("short.league", 617)[0][0]
+    assert receipt == dict(
+        policy="short.league", seed=617, control=heads.WEIGHTS["short"], adapter=pin
+    )
+    assert set(f.name for f in directory.iterdir()) == {
+        "adapter_model.safetensors",
+        "adapter_config.json",
+    }
+    np.testing.assert_array_equal(result.a, head.a * np.float32(head.scale))
+    np.testing.assert_array_equal(result.b, head.b)
+    with pytest.raises(FileExistsError):
+        exam.run(args)
+    other = tmp_path / "other"
+    with pytest.raises(ValueError, match="ensemble"):
+        heads.expand(other, "short.league", None)
+    with pytest.raises(ValueError, match="base"):
+        heads.expand(other, "base", 617)
+    with pytest.raises(ValueError, match="named"):
+        heads.select("base", controls=tmp_path)
+    (tmp_path / heads.source("short").name).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="checkpoint"):
+        heads.expand(other, "short.league", 617, controls=tmp_path)
+    assert not other.exists()
+
+
+def test_agrees_with_original_torch_export(tmp_path):
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("tokenizers")
+    from atompile.fetch import digest
+    from nanollm.posttrain import adapter
+
+    name = "log.sft"
+    seed = 1279
+    pin = heads.expand(tmp_path / "portable", name, seed)["adapter"]
+    head = heads.select(name, seed)[0][0]
+    native = adapter.SparseLoRA(heads.ta.WIDTH, heads.RANK, 0, scale=head.scale, outputs=heads.ta.N)
+    native.load_state_dict({"A": torch.tensor(head.a), "B": torch.tensor(head.b)}, strict=True)
+    readout = adapter.Readout(
+        torch.zeros((heads.ta.N, heads.ta.WIDTH)), torch.tensor(heads.tokens()), heads.VOCAB, 0
+    )
+    native.export(tmp_path / "native", "gpt-oss", readout)
+    for fn in ("adapter_config.json", "adapter_model.safetensors"):
+        assert digest(tmp_path / "portable" / fn) == digest(tmp_path / "native" / fn)
+    assert digest(tmp_path / "native" / "adapter_model.safetensors") == pin
+
+
+def test_replay_actual_peft_at_full_width(tmp_path, monkeypatch):
+    monkeypatch.setenv("HF_HUB_OFFLINE", "1")
+    pytest.importorskip("peft")
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    check = importlib.import_module("check_turn_peft")
+    states = heads.states_for(exam.questions())
+    data = {k: v[:3] for k, v in states.items()}
+    tag = "short.league"
+    head = heads.select(tag, 617)[0][0]
+    path = tmp_path / "adapter"
+    pin = heads.expand(path, tag, 617)["adapter"]
+    result = check.check(path, data, head)
+    assert result["requests"] == 3 and result["frozen"] == 201013
+    assert result["differences"] == 0 and result["weights"] == pin
+    with pytest.raises(ValueError, match="tolerance"):
+        check.check(path, data, heads.select("log.sft", 1279)[0][0])

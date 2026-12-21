@@ -1760,3 +1760,7 @@ Trained two matched sets of rank-64 output adapters on the fixed GPT-OSS-120B st
 ## 2026-12-21 · Replay a language model update on a laptop
 
 Published [CPU replay](full-turns.md#replay-gpt-oss-on-a-cpu) for the 960 fixed test questions. Independently rebuilt the 18 short and estimated-reward adapters on macOS and Linux. Replaying their updates and the six ensembles matched 23,040 saved decisions on both machines. A fresh wheel without Torch matched the 960 choices of `log.league` and recovered the unmodified base at zero strength. This check uses no test grades.
+
+## 2026-12-21 · Convert compact weights to standard adapters
+
+Added [single-seed PEFT export](full-turns.md#expand-one-checkpoint-for-peft) without Torch. Tested a fresh installation, then loaded all 18 expanded output adapters with PEFT 0.22.0 on both hosts. Every excluded logit stayed fixed. Both hosts recovered 17,280 of 17,280 recorded decisions. The [report](../reports/peft-replay.json) records the portable file digests and the per-model errors against the compact controls. This check covers the output layer only.
