@@ -99,6 +99,8 @@ At 36 ps, dropping the step from 10 fs to 5 fs changed the two passing work frac
 
 The default installation is design `1280`. A fresh CPU wheel reproduced both 10 fs summaries exactly, including all quantities used for scoring. To read the compact archive against the [receipt](../reports/bevel-diagnostic.json), run `python scripts/bevel_play.py diagnostic --verify`.
 
+The [finite torque comparison](bevel-motor.md) releases both gears and bounds the actuator. It tests the original reference position chosen in the pilot, separately from the design game below.
+
 ## Can the bearings and gears improve together?
 
 Use the [fixed schedule](../configs/bevel.json) before scoring the new mounts. Take three choices each for the two outward shifts, lateral position and output tube angle. For each of 81 assemblies, test 32 angular settings of the drive tube. The input path is prescribed. Changing only that tube leaves the complete gear interaction and output motion invariant. Recompute its torque, force, energy and drive work for each setting. Check against independently integrated rotations. This gives **2,592 designs** from 81 distinct moving systems per launch. The table includes correlated alternatives.

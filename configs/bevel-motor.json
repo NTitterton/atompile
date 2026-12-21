@@ -1,0 +1,59 @@
+{
+  "version": "bevel-motor-v1",
+  "base": "b1da0efc5541866a3a99b3afeaadb8d3b247089e944ff42db9543f30b85d6846",
+  "checks": "e0f17c236beecc6772a948e299c047039ce85d48c643af771c31c4463e34f1dd",
+  "choice": "Use the 1.375 Å pilot on both axes with the original tube angles. Independent of the bearing game. All controller settings follow exploration on this nominal mounting.",
+  "gear": 1280,
+  "feedback": "Every interval, command signed load times clip(bias + gain * (target - measured / nominal), 0, limit). Target is one, ramped from zero for the first pitch of a cold launch. No regeneration. Extra input inertia when present is balanced and ideal.",
+  "parameters": ["bias", "gain", "limit", "inertia", "interval_ps"],
+  "controllers": {
+    "fixed": [1.25, 0, 3, 1, 0.5],
+    "feedback": [1.25, 5, 3, 1, 0.5],
+    "limited": [1.25, 5, 2, 1, 0.5],
+    "slow": [1.25, 5, 3, 1, 2],
+    "inertia": [1.25, 5, 3, 8, 0.5]
+  },
+  "accept": "Apply all bevel-v1 checks and require both gears to complete the requested signed angular travel within 5 percent and to maintain nominal mean rates in the second half within 5 percent. Use ideal input travel of exactly the requested pitch count. No speed credit on an interrupted launch.",
+  "tolerance": 0.05,
+  "examples": {
+    "dt_ps": 0.005,
+    "cases": 1,
+    "pitches": 8,
+    "settings": {
+      "nominal": [1, 0, 1, 1, 0.5],
+      "fixed": [1.25, 0, 3, 1, 0.5],
+      "feedback": [1.25, 5, 3, 1, 0.5],
+      "limited": [1.25, 5, 2, 1, 0.5],
+      "pilot_inertia": [1, 5, 2, 8, 0.5]
+    }
+  },
+  "test": {
+    "dt_ps": 0.005,
+    "cases": 32,
+    "pitches": 8,
+    "seed": 4920711,
+    "sampling": "Use the bevel-v1 integer draws and denominators with this seed. Hold one installation fixed across all controls and both directions.",
+    "primary": "Difference in the fraction of installations passing both signs, feedback minus fixed. Resample installations as units.",
+    "secondary": "Also report paired service, failures, output travel, torque use, peak forces, positive motor work, stored energy change and delivery on common passes. Include interval, torque limit and ideal inertia controls.",
+    "bootstrap": {"seed": 4190551, "repeats": 8192, "interval": [5, 95]}
+  },
+  "repeat": {
+    "dt_ps": 0.0025,
+    "cases": 8,
+    "pitches": 8,
+    "controllers": ["fixed", "feedback", "limited", "slow", "inertia"]
+  },
+  "cold": {
+    "dt_ps": 0.005,
+    "cases": 8,
+    "pitches": 8,
+    "controllers": ["fixed", "feedback", "inertia"]
+  },
+  "duration": {
+    "dt_ps": 0.005,
+    "cases": 8,
+    "pitches": 24,
+    "controllers": ["fixed", "feedback", "inertia"]
+  },
+  "transfer": "For each extra panel reuse the first eight test installations. The 24-pitch launches must reproduce every state and preceding command through the first eight pitches of the matching one-turn run. Exclude only the command for the next interval at the boundary."
+}

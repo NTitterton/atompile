@@ -1,0 +1,122 @@
+{
+  "paths": [
+    {
+      "motor": {
+        "bias": 1.1,
+        "gain": 5,
+        "limit": 2,
+        "inertia": 1,
+        "interval_ps": 0.05
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": -810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 1,
+        "start": -0.025
+      },
+      "steps": 100,
+      "max_error": {
+        "angle_a": 2.4116680874541885e-12,
+        "angle_b": 3.0973244802279254e-12,
+        "speed_a": 2.5949881132802943e-11,
+        "speed_b": 3.739801177071733e-11,
+        "load_ev": 2.94024492253353e-11,
+        "motor_ev": 6.174370736911072e-11,
+        "torque_ev": 2.4479256843790154e-08
+      },
+      "balance": 9.582584879356619e-07
+    },
+    {
+      "motor": {
+        "bias": 1.1,
+        "gain": 5,
+        "limit": 2,
+        "inertia": 8,
+        "interval_ps": 0.05
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": 810,
+        "cold": true,
+        "dt": 0.005,
+        "pitches": 1,
+        "start": -0.025
+      },
+      "steps": 100,
+      "max_error": {
+        "angle_a": 2.9604409201855475e-12,
+        "angle_b": 7.106162186465426e-11,
+        "speed_a": 1.2516056116865237e-11,
+        "speed_b": 2.1328309756339647e-10,
+        "load_ev": 4.891960342129527e-11,
+        "motor_ev": 1.6062389374300878e-11,
+        "torque_ev": 1.276961114626829e-08
+      },
+      "balance": 1.3136795215241836e-07
+    },
+    {
+      "motor": {
+        "bias": 1.1,
+        "gain": 5,
+        "limit": 2,
+        "inertia": 2,
+        "interval_ps": 0.05
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": 810,
+        "cold": false,
+        "dt": 0.005,
+        "pitches": 1,
+        "start": -0.025
+      },
+      "steps": 100,
+      "max_error": {
+        "angle_a": 1.1588594667211183e-12,
+        "angle_b": 1.354246575990814e-12,
+        "speed_a": 1.7243189515125934e-11,
+        "speed_b": 1.9726480865456253e-11,
+        "load_ev": 1.3808933163605985e-11,
+        "motor_ev": 3.364754308510243e-11,
+        "torque_ev": 1.731021548323497e-08
+      },
+      "balance": 1.0651577527204378e-06
+    },
+    {
+      "motor": {
+        "bias": 1.1,
+        "gain": 5,
+        "limit": 2,
+        "inertia": 1,
+        "interval_ps": 0.05
+      },
+      "trial": {
+        "pitch_ps": 36,
+        "load": -810,
+        "cold": true,
+        "dt": 0.005,
+        "pitches": 1,
+        "start": -0.025
+      },
+      "steps": 100,
+      "max_error": {
+        "angle_a": 9.335379691499668e-12,
+        "angle_b": 7.097000070954707e-11,
+        "speed_a": 6.561685222949976e-11,
+        "speed_b": 2.1302459991302813e-10,
+        "load_ev": 4.901058039768168e-11,
+        "motor_ev": 3.0065643117499485e-11,
+        "torque_ev": 4.11290539403808e-08
+      },
+      "balance": 5.602882576020442e-07
+    }
+  ],
+  "protocol": "b1da0efc5541866a3a99b3afeaadb8d3b247089e944ff42db9543f30b85d6846",
+  "checks": "04b3582ec962aa9d0765880e1b628a547624225023cade6d8223f7572f12fa89",
+  "bounded": "24f7e0f301e7041d1efb753ff06028207e79c78c19f38d2b098bf59f5034e5a4",
+  "simulation": "7ebe7ac629b5eebaa44d28e28dc5d7c413daf496e06df14062451c125fc1f11f",
+  "mesh": "b9180ebac96a37bffd5ae7554f17f77f332d58c5add1b7dc38aeb0b1dd7a6359",
+  "support": "ff7a5df50c5e2cae574ffcae7f8f091784ea6153a9c4a7cc19e449a0f6fd1ce1"
+}

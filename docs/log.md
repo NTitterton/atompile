@@ -1794,3 +1794,7 @@ Locked the [paired analysis](bevel.md#compare-the-selected-installation-with-the
 ## 2026-12-21 · Check the 4:1 control on a second CPU
 
 Replayed a nominal 10 fs development launch on the Spark. Both hosts reached their largest absolute tracking error at step 12,574. Both classified the drive the same way. Delivery differed by less than 4 × 10⁻¹⁴, while the binary trajectory hashes differed. [Keep a single saved selection](tooth-index.md#resume-on-another-computer) across hosts and run both time horizons together on the same numerical build.
+
+## 2026-12-21 · Register the finite-torque corner test
+
+Explored a [bounded motor](bevel-motor.md) on the nominal right-angle installation. Steady torque at the specified load stalled. Adjusting the control or adding ideal inertia improved travel. Locked the five control settings and a fresh [32-installation comparison](../configs/bevel-motor.json) after the pilot launches. Both CPU builds passed the independent contact check on four short prefixes. The main outcome is the fraction passing in both directions at the target travel and rate.
