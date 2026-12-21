@@ -1,0 +1,51 @@
+# Can a designer learn which experiment to run next?
+
+A designer can afford five short simulations before committing to one mounting position. Where should the shafts go on the first attempt? If the teeth lose contact or the mount overloads, where should the next attempt go? The best choice after five attempts depends on **both the positions tested and the decision to keep one**.
+
+The [v1 reviser](revision.md) learned from fixed histories, using the change in short-test utility after a single proposal. A [full-cycle selector](robust.md#can-gpt-oss-learn-from-the-consequences-of-full-turns) chooses among five positions already proposed. Here the policy experiences all five of its own choices, then recommends one of them. Train the whole sequence on the outcome of that final choice over four complete rotations. The [protocol](../configs/five-probes.json) uses the existing [Full Turns schedule](full-turns.md#what-is-fixed), with decisions to be fixed before evaluating the remaining 336 requests.
+
+## The experiment
+
+Give each player the same printed request and all 75 legal coordinates. Each chooses five **different** positions in sequence. On each call the simulator reveals the 36 pass flags, 36 credited deliveries, the two means and the [original league score](comparison.md) for the selected position only. These are the short, two-pitch runs. Each player sees only its own experiments. On the sixth decision, choose one of the five positions for the whole mission. Only then score the two players on the four long trajectories. Both get the same commands and disturbances. Count a failed trial as zero.
+
+The **joint** model uses frozen GPT-OSS-120B prompt states and the printed [mechanical features](full-turns.md#what-if-each-code-is-converted-to-a-physical-position). Feed the 2,880-dimensional state through a trainable projection once per request. The **geometry** control sees the mechanical features alone. Both are shared neural policies over physical positions. This experiment adds a policy to the language representation. Its weights are separate from the v1 attention adapters.
+
+1. Encode each candidate with the same projection of the request and its own eight coordinate features. The joint policy adds a projection of the centered, normalized language state.
+2. For each earlier test, take the signed and absolute differences between the candidate's coordinates and the measured coordinates. Combine a projection of these differences with a projection of that test's observations. Apply SiLU and average over earlier tests. At the opening use zero for this term. Add the result to the candidate encoding and score the remaining actions. This gives a common rule for a first experiment and for changing course.
+3. A second score selects among the five measured positions using each one's encoding and its own short measurements. It does not use the order of the tests except to break ties. Both scores use 32 hidden units and SiLU.
+
+## Training and controls
+
+- **Supervision.** Use the 4,800 training requests. On each of the first five calls draw a move from the current policy mixed with 25% uniform exploration among untried actions. For each of those decisions, match a soft target over the remaining actions. For the final decision, match the corresponding target over the five observed positions. Targets are proportional to the exponential of long-run utility divided by 0.08. The utility is 75% of mean credited delivery plus 25% of the minimum across the four cases.
+- **Self-play.** On the separate 4,800 play requests, sample four complete searches per request. Draw an independent opponent for each search using the current or a uniformly chosen earlier policy, with equal probability of the two sources. Choose the source and version once per batch. Neither side sees the opponent's hidden choices. Split the terminal reward equally between the utility difference and a vote comparing the outcomes with margin 0.01, using the same mean and minimum weights. Apply this reward to **all six actions**. Use the other three rewards for the same brief as a baseline.
+- **Direct reward.** Initialize from the same supervised checkpoint and repeat the sampled updates using only the final design's utility. Both policy gradients use a KL penalty toward the supervised policy at each history and an entropy bonus. Retain the same number of searches by the updated player.
+- **Fixed ranking.** At evaluation, take the five leading moves of the league player's opening distribution. Give this list to the very same final selection rule. This control has the same opening, simulator budget and final decision rule. It measures the additional benefit of using observations when proposing moves.
+
+Use eight epochs for each stage, three seeds and both input types. Keep the last checkpoint. Average action probabilities across the three players at the **same** history before each decision. Round to eight decimal places before resolving ties by menu order for proposals and by attempt order for selection. Save each seed's own sequence separately. Both fixed and adaptive policies see 180 short trials per request, plus the center reading already in the brief. Full-turn grades never enter these observations. The training and play requests can share physical trajectories.
+
+## What would count as improvement?
+
+The primary comparison is **adaptive minus fixed ranking for the joint league player** in mean credited delivery on the [reserved 336 requests](full-turns.md#what-remains-reserved). Compare the two players on the same requests. Report all four cases and the 5th and 95th percentiles from 8,192 paired resamples within gear pair, load and pitch period. Count perfect four-case requests and examine the contribution of shared passes, gains and losses. Compare against supervision, direct reward, the geometry league, taking the opening position and selecting by short mean or short league score. Also report the best score available within each proposed list in hindsight. Repeat on all 960 requests as a secondary analysis. These are the same three test meshes as the other Full Turns studies.
+
+## Play both roles
+
+The [PettingZoo environment](../src/nanollm/probe_env.py) can read either fitting split of a Full Turns snapshot. Install the `rl` extra. Use a snapshot containing prompts, short readings and full-cycle labels for the role. A language-aware player also needs that split's `states` table.
+
+```python
+from pathlib import Path
+import json
+from nanollm.probe_env import ProbeDuel
+
+root = Path("artifacts/experiments/full-turns")
+pin = json.loads(Path("reports/full-turns.json").read_text())["sha256"]
+env = ProbeDuel.open(root, sha256=pin, role="play", states=False)
+views, info = env.reset(seed=617)
+for k in range(6):
+    actions = {p: env.action_space(p).sample(mask=v["action_mask"]) for p, v in views.items()}
+    views, rewards, done, cut, info = env.step(actions)
+    print(k + 1, info["left"]["code"], rewards["left"])
+print(info["left"]["probes"], info["left"]["delivery"])
+env.close()
+```
+
+For each player, `remaining` counts probes only. An unused row of `attempts` is −1. Row `i` of `readings` belongs to attempt `i`. Its 75 values are the 36 pass flags, the 36 credited deliveries in the same order, the short league score, the pass fraction and the mean credited delivery. Untried actions are legal until the fifth result arrives. Then the mask flips to allow only those five tested actions. Both rewards are zero until the commitment. Use `nanollm.rl.Against(env)` with Gymnasium to train one player against a uniform opponent.

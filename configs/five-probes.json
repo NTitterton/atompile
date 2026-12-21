@@ -1,0 +1,75 @@
+{
+  "version": "five-probe-league-v1",
+  "schedule": "9b7336e4e30d86dbc37a03bb57ac8ac2e358d466822312cef7a74abc57b36d9e",
+  "parent": "903ff2acc5f06f17f98a97b675fbfb88724be1e35fb5cd7324bbdc8c0b86b12c",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "inputs": [
+    "geometry",
+    "joint"
+  ],
+  "objectives": [
+    "supervised",
+    "direct",
+    "league"
+  ],
+  "decisions": 5,
+  "conditions": 36,
+  "outcomes": [
+    "nominal",
+    "near",
+    "far",
+    "reverse"
+  ],
+  "signal": "For each requested move expose its 36 pass flags, 36 credited deliveries, short league score and means of flags and deliveries. Do not expose the final evaluations.",
+  "architecture": {
+    "width": 32,
+    "activation": "silu",
+    "language": "optional 2880-dimensional GPT-OSS base state centered on the supervised mean and divided by one RMS",
+    "initial": "Shared per-move physical coordinates and request features from placement-coordinates",
+    "history": "Average a shared projection of each observed signal together with signed and absolute differences from the observed move in 8 physical features, before scoring alternatives",
+    "selection": "Score only the five measured moves with a second head conditioned on their own measurements"
+  },
+  "fit": {
+    "dtype": "float32",
+    "epochs": 8,
+    "batch": 96,
+    "optimizer": "AdamW",
+    "decay": 0.01,
+    "clip": 1,
+    "supervised_lr": 0.002,
+    "temperature": 0.08,
+    "explore": 0.25,
+    "rl_lr": 0.0003,
+    "group": 4,
+    "current": 0.5,
+    "kl": 0.03,
+    "entropy": 0.005,
+    "normalization_floor": 0.000001
+  },
+  "compare": {
+    "primary": "joint league adaptive search minus fixed ranking from its first move with identical acceptance head, on 336 reserved prompts",
+    "secondary": [
+      "joint.supervised",
+      "joint.direct",
+      "geometry.league",
+      "joint.league.first",
+      "joint.league.short",
+      "joint.league.league_score"
+    ],
+    "seeds": "Use final checkpoints only and average three action probability distributions at each common history. Round to eight decimal places with code order for probes and attempt order for selection.",
+    "conditions": "One selected placement per request. Average credited delivery over the four full turns. Keep shared successes, failures and equal choices.",
+    "bootstrap": {
+      "draws": 8192,
+      "seed": 183672,
+      "percentiles": [
+        5,
+        95
+      ]
+    },
+    "groups": "Resample complete requests within gear pair, load and period. Evaluate the 960 requests separately. Retain each individual seed."
+  }
+}

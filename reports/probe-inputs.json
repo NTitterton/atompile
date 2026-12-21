@@ -1,0 +1,94 @@
+{
+  "protocol": "82cdde34ef7146d41ee56633d9401153d3d97f96ac3795b6d60a8cf976b1925c",
+  "schedule": "9b7336e4e30d86dbc37a03bb57ac8ac2e358d466822312cef7a74abc57b36d9e",
+  "roles": {
+    "train": {
+      "requests": 4800,
+      "meshes": [
+        "B8-B8",
+        "P6-P6",
+        "S16-S16",
+        "S8-S16",
+        "S8-S8"
+      ],
+      "contexts": [
+        "train"
+      ],
+      "proposals": 360000,
+      "short_trials": 12960000,
+      "arrays": {
+        "order": "884d52921e9ee94a51b6e96a1d335f5e540c0b6e51836d0a16466213ef12654a",
+        "request": "4e283726af4fc889738d03080f1cb5e66f162f8a57594bc4489575341f83734d",
+        "moves": "2ced539019df9f895f9b6bca3c35230a7faac100d941f5db40b929513be42da6",
+        "signals": "60f9bec021769ae7b7f8ceb14c2da424bd8e788a64a6da3c773018adc6450b8f",
+        "hidden": "630c7df6a94a652d53f95a021e3e2b34e408c004a897bdcad2542e741400ab07"
+      },
+      "prompts": "5fdcdbd3ced9a0f159e9c9eb001c2330b2e61914ce0f2c4390de1bb60a6288cd"
+    },
+    "play": {
+      "requests": 4800,
+      "meshes": [
+        "B8-B8",
+        "P6-P6",
+        "S16-S16",
+        "S8-S16",
+        "S8-S8"
+      ],
+      "contexts": [
+        "play"
+      ],
+      "proposals": 360000,
+      "short_trials": 12960000,
+      "arrays": {
+        "order": "ebca3b1b7d47da4e2528a462144319424f63e22ba0258457e16748833b87a10f",
+        "request": "5c2f7c4584888f52c6deee81ab87b949ced98451e5d3c8bc53854a125059970b",
+        "moves": "16408fdf39baa0651990635969dd7b985a11ccebe0d472eb9a134331dd40131d",
+        "signals": "f476c208b8b285f44df593c1eecb0dba61b6adadd6530e848dfa4cfb8002e85f",
+        "hidden": "c02972ebe64062328663db10b9abbe5e28bb320bdcd9cf697fcf4e9ab9e8934d"
+      },
+      "prompts": "d1a484d22483abf1635eb79f8ba5fb5e2d18155fe8aefe3ab0544fd91f076463"
+    },
+    "validation": {
+      "requests": 384,
+      "meshes": [
+        "B8-S16",
+        "B8-S8"
+      ],
+      "contexts": [
+        "validation"
+      ],
+      "proposals": 28800,
+      "short_trials": 1036800,
+      "arrays": {
+        "order": "7cf9171f0798f66dfc3b8f68765322df512c3242889652aaba6a698cbca62e6e",
+        "request": "8a8934580f41683732bc9c834c6435452c1a5ba17d600190a67814c67e8a7508",
+        "moves": "cd636b2cb8ec9a7d39c3c42cece8483ad141a04dde9d8436793fc7d51f8ca3a8",
+        "signals": "6e09038f235d2cc78d7e45268b54449fcdccb6cb9c5467c62d17a70df5632577",
+        "hidden": "b8339e6aa6a5dc22a4b0afa96effbf2cdbe0bb7e7a2ffbf2fc25a2d48fe4c71b"
+      },
+      "prompts": "1dcd57e86ce03d1774b6b9459e5e90995b81f293b803e5ed5c386580b505ffd8"
+    },
+    "test": {
+      "requests": 960,
+      "meshes": [
+        "H16-S16",
+        "S16-S32",
+        "S8-H16"
+      ],
+      "contexts": [
+        "earlier",
+        "reserved"
+      ],
+      "proposals": 72000,
+      "short_trials": 2592000,
+      "arrays": {
+        "order": "4961045d3ba6c2452b8cf4e1dee18b6ecd73e55dbf38778f158614a811a99d1e",
+        "request": "64b01c06f6cb008db43785b9149351fffb753843f5352a4fa084d637bcca9d0f",
+        "moves": "7362af5d4be13d0833ac535fbbc88485a78520a3778e005a925ee7040c72a9f9",
+        "signals": "9d3821d28101c5b4692080d4818225890aa16177f21f4a888dac240e479c8a5a",
+        "hidden": "fca625032b9790e4602ae5c1e9c3c6dc1ae9de4017ca70ecc16e201b55eaf35d"
+      },
+      "prompts": "60a744bcb65256cc4784798cb37862991eb249ea1455f3ea691de5580620f839"
+    }
+  }
+}

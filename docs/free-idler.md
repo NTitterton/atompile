@@ -109,3 +109,44 @@ python scripts/idler_results.py --verify
 ```
 
 Use `--through nominal --out runs/idler-summary` for an interim report. The analysis checks each installation against its seed and the earlier decisions, reconstructs the energy changes from initial and final states and recalculates support reactions at the three peak samples. It also checks the midpoint-based speed test, final ratios, recorded extremes and credited delivery. The archive contains the endpoints, peak samples and summary measurements. Verifying that no other time has a larger peak requires re-integration. The optional `--contacts` flag reads the CAD parts and recomputes both mesh contacts at each saved pose.
+
+## What passed a full output turn?
+
+Three of 65 nominal trials passed. Two used layout 6 and one used layout 7. In validation layout 6 at gain 1.2 passed 6 of 16 starts and delivered 35.23% including failures. Layout 7 at gain 1.3 passed 5 and delivered 29.68%. The other three finalists, including the intact control, failed every start. We took layout 6 to the [paired test](../reports/free-idler.json).
+
+| Specification | Intact control | Selected layout |
+| --- | ---: | ---: |
+| Input, idler, output cut indices | 0, 0, 0 | 0, 28, 57 |
+| Nominal axis distances in Å | 79.75, 140.7 | 79.0, 140.2 |
+| Axial offsets in Å | 6, 4 | 6, 7 |
+| Motor gain | 1.5 | 1.2 |
+| Total atoms with the passive disk | 143,596 | 142,476 |
+
+The [273 runs](../reports/free-idler.csv) cover 242,784,000 integration steps. On the 32 new installations, the **intact control failed every test** at both step sizes. The middle shaft alone exceeded 8 nN each time. The selected layout exceeded this limit on 13 starts at each step size. Its other frequent problem was speed in the second half of the run. In 17 trials at 5 fs and 16 at 2.5 fs, this speed fell outside the permitted 90–110% range. A trial can fail several checks.
+
+| Selected design | 5 fs | 2.5 fs |
+| --- | ---: | ---: |
+| Ordinary passes | 6/16 | 4/16 |
+| Faster overload passes | 0/8 | 0/8 |
+| Cold reverse passes | 3/8 | 2/8 |
+| All passes | 9/32 | 6/32 |
+| Mean delivery including failures | 26.61% | 17.76% |
+| Paired gain over control, 5th–95th percentile | +17.61 to +35.63 points | +8.86 to +26.70 points |
+| Delivery on the selected layout's successes | 94.61% | 94.74% |
+
+**Only four installations passed at both step sizes.** On those same four starts mean delivery was 95.10% and 95.08%. Seven more passed at one step size only. Four classifications changed with the peak support reading and three with the speed check. For example, case 7 drew 6.10 nN at 5 fs and 8.41 nN at 2.5 fs. Its measured work fraction changed by less than 0.2 percentage point. Energy agreement alone does not establish convergence of the contact peaks.
+
+The gain combines different tooth edits, mounting positions and motor settings. There are no common successes on which to estimate a gain in mechanical efficiency over the control. The [compressed archive](../reports/free-idler-runs.json.gz) was checked on two computers, including all stored contact samples. This replay checks the calculation from the saved states. Both sets of trajectories came from the same computer.
+
+```sh
+python scripts/download_tables.py --rotors
+python scripts/idler_results.py --verify --contacts --snapshot artifacts/tables/atompile
+```
+
+## Is the gain stable under further refinement?
+
+The [next protocol](../configs/idler-refinement.json) responds to the seven classifications that changed. Keep both layouts, both gains and **all** the same paired installations, including the 21 that failed with both designs at both time steps.
+
+- At **1.25 fs** repeat all 64 one-turn measurements. Recompute the controlled difference and its paired interval. Identify changes across each neighboring pair of resolutions, counts of passes at all three resolutions, and sensitivity of peak support, speed and work. Keep the original 5 fs result as the primary comparison.
+- At **2.5 fs**, continue the selected design to 96 pitches on each of the 32 starts. Check the saved one-turn statistics against the first third of each new trajectory. Compute total energy and angular travel from the original launch and assess speed during the last half of the whole window. A speed failure can disappear over a longer observation window. Excess force in the first third rules out the whole run. The intact control already exceeded the support limit at every installation, so extend only the selected layout.
+- These are follow-up measurements on the same sample. No new fitting, changes to the limits or pooling of repeated measurements as independent evidence.

@@ -151,3 +151,17 @@ def test_resample_is_paired(t):
         m.compare([rows[0], result(replace(a[1], dt=0.0025)), *rows[2:]], cfg)
     with pytest.raises(ValueError, match="Repeated"):
         m.compare([*rows, rows[0]], cfg)
+
+
+def test_paired_archive_preserves_every_failure(t):
+    report = importlib.import_module("idler_results")
+    folder = Path("reports")
+    doc = report.analyze(t.RUNS, folder, folder, "test", True, None)
+    assert doc["steps"] == 242_784_000 and doc["trials"] == 273
+    assert doc["decision_changes"] == 7
+    assert doc["validation"]["next"] == [[0, 1.5], [6, 1.2]]
+    a, b = doc["test"].values()
+    for entry, count in [(a, 9), (b, 6)]:
+        assert entry["pair_counts"] == {"neither": 32 - count, "selected": count}
+        assert entry["arms"][1]["delivery"] == entry["delta"]
+        assert entry["common_delta"] is None

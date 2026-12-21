@@ -1,0 +1,49 @@
+{
+  "version": "free-idler-refinement-v1",
+  "parent": "f1770344ce036b1751a65d4d1778fdb50c4ebe7946bc79cbc3fe94cc0f467613",
+  "study": "All 32 earlier test installations, unchanged. No selection or extra independent evidence.",
+  "cases": 32,
+  "baseline": {
+    "dt_ps": [
+      0.005,
+      0.0025
+    ],
+    "pitches": 32,
+    "settings": [
+      [
+        0,
+        1.5
+      ],
+      [
+        6,
+        1.2
+      ]
+    ]
+  },
+  "fine": {
+    "dt_ps": 0.00125,
+    "pitches": 32,
+    "settings": [
+      [
+        0,
+        1.5
+      ],
+      [
+        6,
+        1.2
+      ]
+    ],
+    "compare": "Repeat the paired estimate at half the previous fine step. Assess changes in each gate, support, late speed and delivery from step to step."
+  },
+  "duration": {
+    "dt_ps": 0.0025,
+    "pitches": 96,
+    "settings": [
+      [
+        6,
+        1.2
+      ]
+    ],
+    "compare": "For the selected layout verify the 32-pitch prefix against the stored 2.5 fs trajectory statistics. Check if the same decision holds for three nominal turns without a reset. Keep the full 96-pitch test and its first 32-pitch grade separate."
+  }
+}

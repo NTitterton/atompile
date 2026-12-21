@@ -407,3 +407,7 @@ The [27 short fits](../reports/coordinates-short-fits.json) used 10,800 paramete
 **The simpler control led on both measures after supervision.** Within the GPT-OSS pair, adding absolute physical information to the move features reduced average delivery. Using coordinates alone improved the results even though it removed the much larger projection of the prompt state. Both comparisons concern the [short runs on two validation meshes](../reports/coordinates-short.json). The league reduced the number of complete successes for every input choice. See [the separate test against a player that chooses disturbances](stress-play.md).
 
 The Spark produced all 27 reference fits. The Mac restored the trained policies and recovered all [48,384 choices](../reports/coordinates-short-choices.csv.gz), including each individual seed. The nine [portable ensembles](../reports/coordinates-short-export.json) were byte identical on both computers. Independent training can still yield different parameters. On each host the standalone Machines trainer reproduced that host's own geometry league weights and all 48 epoch summaries.
+
+## Can the model spend a budget of five tests?
+
+[Five probes](five-probes.md) extends the comparison to a player that receives 36 short readings on each of five chosen placements. Its opponent independently tests five placements. Each submits one position to the same full-turn referee.

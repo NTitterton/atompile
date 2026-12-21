@@ -1616,3 +1616,27 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 
 - Restored the [gear tables](../RELEASE.md#download-selected-tables) from Hugging Face anonymously. The 13 files took 41,589,219 bytes including credits, the public license notice and both manifests. Rechecked the three rotor libraries, reconstructed the two-shaft and three-shaft fixtures and verified all 5,120 reducer motions without reading the full snapshot.
 - Requested seven aligned training questions spanning two shards. The two Parquet files held 50,000 rows. Confirmed that the reader returned only the requested seven.
+
+## 2026-12-21 · Register self-play over a complete search
+
+- The [five-probe policy](five-probes.md) learns which positions to test and which one to recommend. It will receive a terminal reward on its final choice. The primary control freezes the order after the opening and keeps the same final selector.
+- Use existing cached GPT-OSS prompt states and the same physical cases as Full Turns. No new GPU time. The 336 reserved requests stay out of training and decision making.
+
+## 2026-12-21 · Give each designer a private history
+
+- Added the six-decision [probe environment](five-probes.md#play-both-roles). The first five moves return only the selected short readings. The last move returns the outcome for the chosen mount and a signed reward.
+- Checked PettingZoo, Gymnasium, seeding, rejection of evaluation splits and independence of the two players' histories on both hosts with synthetic rewards. Full-turn training awaits the new fitting measurements.
+
+## 2026-12-21 · Check sampled histories and deployment before fitting
+
+- [The trainer](../src/nanollm/posttrain/probe_policy.py) draws all five moves and the final recommendation. It compares them to a separately sampled rival and scores the same six steps with the supervised reference for the KL penalty.
+- On synthetic rewards, the [portable reader](../src/nanollm/gears/probe_picker.py) matched all six Torch distributions in double precision. Changing all measurements outside the five queried actions left the history and probabilities unchanged. Both hosts passed the checks. These are software tests only.
+
+## 2026-12-21 · Check three-gear motion at two step sizes
+
+- Completed 273 [free-idler trials](free-idler.md#what-passed-a-full-output-turn). The selected train passed 9 of 32 new starts at 5 fs and 6 at 2.5 fs. The uncut control exceeded 8 nN on the middle shaft on all 32 starts at both resolutions.
+- Cases 6, 16, 19 and 31 passed at both steps. Seven decisions changed, four at the support limit and three at the speed limit. Rebuilt starting, final and peak contact readings from the saved states on the Mac and Spark, then repeated the check using the partial public download.
+
+## 2026-12-21 · Lock the free-idler sensitivity checks
+
+- [Halve the step again and extend the window](free-idler.md#is-the-gain-stable-under-further-refinement). Repeat all 64 one-turn measurements at 1.25 fs. Extend the selected design at every installation to three nominal output turns at 2.5 fs, checking its first third against the one-turn run. Keep the same layout, motor settings and acceptance criteria.
