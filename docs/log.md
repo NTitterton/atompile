@@ -1652,3 +1652,15 @@ The [bidirectional study](bidirectional.md#checking-a-cold-start) stopped on an 
 ## 2026-12-21 · Put the placement policies on a live simulator
 
 Bundled all six unedited CAD files with the original notice and [wired the policy to fresh integrations](../examples/drive/README.md#test-a-new-mounting-under-load). Verified the six decompressed CAD digests on both machines and checked a two-rotor graph export. A clean installation without Torch replayed the four full turns of a 9,036-atom training example. All 180 new short runs of five alternate placements matched the original pass flags and credited deliveries exactly on the Mac. Checked both players’ initial coordinates against the independently read CAD. The [three examples](../reports/turn-lab.json) include a case where improving short delivery cost the designer a long pass, and an S8–S16 installation where both choices failed. None uses reserved Full Turns grades.
+
+## 2026-12-21 · Compare direction, seating and speed over 144 launches
+
+The [4:1 launch study](starting-speed.md#what-changed-the-outcome) measured 103,680,000 steps at two time steps. At 5 fs the same hardware and gain passed 30 of 36 positive launches and six of 36 negative launches. Starting in motion changed which installations worked but left the total unchanged. The 0.30-tooth phase bound accounted for 24 of 30 negative failures on its own. All 72 grades survived step refinement. Both machines reconstructed the trial table and comparisons from the same records. The installations are repeated development cases.
+
+## 2026-12-21 · Replay the controller at each reading
+
+Started the [launch replay](starting-speed.md#where-does-an-excursion-start) after the phase-only failures. Preserve both the state read by the controller and extrema between readings. Require the same action digest, work, phase, speed and contact summary before accepting a trace. The first replays agree exactly. Both computers passed the sample ordering and interval tests.
+
+## 2026-12-21 · Check what the reserved requests actually hold out
+
+Found 16,056 of 35,046 distinct physical settings in the 336 reserved requests already scheduled by six related experiments. Registered [a second test](disjoint-turns.md) before opening the new grades. Seven options fit every request with no shared long trajectories. A set of 39 requests prevents going to eight. The two hosts independently reconstructed the menu and its feasibility bound and passed all 15 exam tests. The restarted bidirectional trial also recovered all 126 records from the interrupted run exactly.

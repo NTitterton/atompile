@@ -1,0 +1,498 @@
+{
+  "config": {
+    "version": "starting-speed-v1",
+    "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+    "frame": "reducer-game-v1 development",
+    "layout": [
+      121.55,
+      3.5,
+      0.5,
+      100,
+      0.3
+    ],
+    "wheel": "S32",
+    "program": 15,
+    "gain": 1.4,
+    "feedback": [
+      1,
+      25,
+      0
+    ],
+    "loads": [
+      1620,
+      -1620
+    ],
+    "starts": [
+      "at-rest",
+      "moving"
+    ],
+    "contacts": [
+      "free",
+      "loaded"
+    ],
+    "pitch_ps": 150,
+    "pitches": 32,
+    "steps_ps": [
+      0.01,
+      0.005
+    ],
+    "n": 9,
+    "goal": "Cross the command sign, initial angular speeds and seating on the same nine installations. Check repeated trials at half step. Diagnostic only."
+  },
+  "context": "3a7d3a134c1fe7ce66238a39510c3d49f93587b0e17c2600e8351fe410e92a59",
+  "data": "02ecc936ac9045bc88ef3a2ea12a5fd260a0daa3e322a5092f1f3c7ebf781171",
+  "trials": 144,
+  "steps": 103680000,
+  "groups": [
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": 1620,
+      "seating": "free",
+      "speed": "at-rest",
+      "passed": 7,
+      "indices": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "failures": {
+        "ratio": 2,
+        "throughput": 2,
+        "settled": 2
+      },
+      "stalls": 2,
+      "delivery": 0.62132030128367,
+      "including_spin": 0.62132030128367
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": 1620,
+      "seating": "free",
+      "speed": "moving",
+      "passed": 6,
+      "indices": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "failures": {
+        "support": 3,
+        "settled": 1,
+        "clearance": 1
+      },
+      "stalls": 0,
+      "delivery": 0.5554192884567188,
+      "including_spin": 0.5358085870457044
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": 1620,
+      "seating": "loaded",
+      "speed": "at-rest",
+      "passed": 9,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "failures": {},
+      "stalls": 0,
+      "delivery": 0.8024522243566429,
+      "including_spin": 0.8024434445143017
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": 1620,
+      "seating": "loaded",
+      "speed": "moving",
+      "passed": 8,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "failures": {
+        "settled": 1,
+        "support": 1,
+        "clearance": 1
+      },
+      "stalls": 0,
+      "delivery": 0.7486542600248381,
+      "including_spin": 0.7216029632179582
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": -1620,
+      "seating": "free",
+      "speed": "at-rest",
+      "passed": 0,
+      "indices": [],
+      "failures": {
+        "phase": 7,
+        "ratio": 2,
+        "throughput": 2,
+        "settled": 2
+      },
+      "stalls": 2,
+      "delivery": 0.0,
+      "including_spin": 0.0
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": -1620,
+      "seating": "free",
+      "speed": "moving",
+      "passed": 2,
+      "indices": [
+        5,
+        6
+      ],
+      "failures": {
+        "settled": 1,
+        "phase": 6,
+        "support": 1
+      },
+      "stalls": 0,
+      "delivery": 0.19223451987254747,
+      "including_spin": 0.18465588375497158
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": -1620,
+      "seating": "loaded",
+      "speed": "at-rest",
+      "passed": 2,
+      "indices": [
+        3,
+        8
+      ],
+      "failures": {
+        "phase": 7
+      },
+      "stalls": 0,
+      "delivery": 0.18395196223526775,
+      "including_spin": 0.18395196223526775
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": -1620,
+      "seating": "loaded",
+      "speed": "moving",
+      "passed": 2,
+      "indices": [
+        5,
+        6
+      ],
+      "failures": {
+        "settled": 1,
+        "phase": 6,
+        "support": 1
+      },
+      "stalls": 0,
+      "delivery": 0.19224982814404745,
+      "including_spin": 0.1846740135212519
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": 1620,
+      "seating": "free",
+      "speed": "at-rest",
+      "passed": 7,
+      "indices": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "failures": {
+        "ratio": 2,
+        "throughput": 2,
+        "settled": 2
+      },
+      "stalls": 2,
+      "delivery": 0.6213188862578352,
+      "including_spin": 0.6213188862578352
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": 1620,
+      "seating": "free",
+      "speed": "moving",
+      "passed": 6,
+      "indices": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "failures": {
+        "support": 3,
+        "settled": 1,
+        "clearance": 1
+      },
+      "stalls": 0,
+      "delivery": 0.5554196686775286,
+      "including_spin": 0.5358089283373644
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": 1620,
+      "seating": "loaded",
+      "speed": "at-rest",
+      "passed": 9,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "failures": {},
+      "stalls": 0,
+      "delivery": 0.8024533085682944,
+      "including_spin": 0.8024445290840087
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": 1620,
+      "seating": "loaded",
+      "speed": "moving",
+      "passed": 8,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "failures": {
+        "settled": 1,
+        "support": 1,
+        "clearance": 1
+      },
+      "stalls": 0,
+      "delivery": 0.7486550997757088,
+      "including_spin": 0.7216016582900586
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": -1620,
+      "seating": "free",
+      "speed": "at-rest",
+      "passed": 0,
+      "indices": [],
+      "failures": {
+        "phase": 7,
+        "ratio": 2,
+        "throughput": 2,
+        "settled": 2
+      },
+      "stalls": 2,
+      "delivery": 0.0,
+      "including_spin": 0.0
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": -1620,
+      "seating": "free",
+      "speed": "moving",
+      "passed": 2,
+      "indices": [
+        5,
+        6
+      ],
+      "failures": {
+        "settled": 1,
+        "phase": 6,
+        "support": 1
+      },
+      "stalls": 0,
+      "delivery": 0.19223454543895452,
+      "including_spin": 0.18465590820571104
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": -1620,
+      "seating": "loaded",
+      "speed": "at-rest",
+      "passed": 2,
+      "indices": [
+        3,
+        8
+      ],
+      "failures": {
+        "phase": 7
+      },
+      "stalls": 0,
+      "delivery": 0.18395199695500397,
+      "including_spin": 0.18395199695500397
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": -1620,
+      "seating": "loaded",
+      "speed": "moving",
+      "passed": 2,
+      "indices": [
+        5,
+        6
+      ],
+      "failures": {
+        "settled": 1,
+        "phase": 6,
+        "support": 1
+      },
+      "stalls": 0,
+      "delivery": 0.19224984505379902,
+      "including_spin": 0.18467403068856159
+    }
+  ],
+  "effects": [
+    {
+      "dt_ps": 0.01,
+      "contrast": "negative_minus_positive",
+      "n": 36,
+      "gained": 1,
+      "lost": 25,
+      "difference": -0.5398524409675018,
+      "including_spin": -0.5319733591375359
+    },
+    {
+      "dt_ps": 0.01,
+      "contrast": "loaded_minus_free",
+      "n": 36,
+      "gained": 6,
+      "lost": 0,
+      "difference": 0.139583541286965,
+      "including_spin": 0.1377219028511084
+    },
+    {
+      "dt_ps": 0.01,
+      "contrast": "moving_minus_rest",
+      "n": 36,
+      "gained": 4,
+      "lost": 4,
+      "difference": 0.020208352155642807,
+      "including_spin": 0.004756434876661698
+    },
+    {
+      "dt_ps": 0.005,
+      "contrast": "negative_minus_positive",
+      "n": 36,
+      "gained": 1,
+      "lost": 25,
+      "difference": -0.5398526439579023,
+      "including_spin": -0.5319730165299975
+    },
+    {
+      "dt_ps": 0.005,
+      "contrast": "loaded_minus_free",
+      "n": 36,
+      "gained": 6,
+      "lost": 0,
+      "difference": 0.139584287494622,
+      "including_spin": 0.13772212305418058
+    },
+    {
+      "dt_ps": 0.005,
+      "contrast": "moving_minus_rest",
+      "n": 36,
+      "gained": 4,
+      "lost": 4,
+      "difference": 0.020208741791214332,
+      "including_spin": 0.004756278306211957
+    }
+  ],
+  "refinement": [
+    {
+      "n": 9,
+      "gained": 0,
+      "lost": 0,
+      "difference": -1.4150258348142074e-06,
+      "including_spin": -1.4150258348142074e-06
+    },
+    {
+      "n": 9,
+      "gained": 0,
+      "lost": 0,
+      "difference": 3.802208096642051e-07,
+      "including_spin": 3.412916599209047e-07
+    },
+    {
+      "n": 9,
+      "gained": 0,
+      "lost": 0,
+      "difference": 1.0842116514463306e-06,
+      "including_spin": 1.0845697069698328e-06
+    },
+    {
+      "n": 9,
+      "gained": 0,
+      "lost": 0,
+      "difference": 8.397508706798401e-07,
+      "including_spin": -1.3049278996627816e-06
+    },
+    {
+      "n": 9,
+      "gained": 0,
+      "lost": 0,
+      "difference": 0.0,
+      "including_spin": 0.0
+    },
+    {
+      "n": 9,
+      "gained": 0,
+      "lost": 0,
+      "difference": 2.556640704081619e-08,
+      "including_spin": 2.4450739457806648e-08
+    },
+    {
+      "n": 9,
+      "gained": 0,
+      "lost": 0,
+      "difference": 3.471973620951098e-08,
+      "including_spin": 3.471973620951098e-08
+    },
+    {
+      "n": 9,
+      "gained": 0,
+      "lost": 0,
+      "difference": 1.6909751561951698e-08,
+      "including_spin": 1.7167309684928966e-08
+    }
+  ],
+  "changed": 0,
+  "max_contact_difference": 1.7763568394002505e-14,
+  "csv": "8d36c165b2778e0705bf8ebc6779384eb4067c2a293595881e0712f403b32e38",
+  "archive": "ecfc9439fe580987512f0c0d15dd2743feff4385fab6aad0aff20f91de49cbfd"
+}

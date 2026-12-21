@@ -1,0 +1,27 @@
+{
+  "version": "disjoint-turns-v1",
+  "parent": "903ff2acc5f06f17f98a97b675fbfb88724be1e35fb5cd7324bbdc8c0b86b12c",
+  "overlap": "91151f5eb0c1c1955d8672b4571146b5c566485ed8703ade27c7b07f5102c3d9",
+  "role": "secondary analysis on the original 336 reserved requests",
+  "exclude": ["transfer", "revision-cycles", "placement-panel", "cycle-evaluation", "shortlist", "revision-transfer"],
+  "rule": "Require four unseen 5 fs settings per placement and unique settings across the whole panel. Use the largest feasible common number of placements per request.",
+  "priority": "Use the minimum total edge cost. Cost is one plus the unsigned first 32 bits of SHA-256 of UTF-8 'disjoint-turns-v1/{request id}/{code}'. Sort assigned codes in menu order.",
+  "requests": 336,
+  "available": 10657,
+  "groups": 3691,
+  "size": 7,
+  "conditions": ["nominal","near","far","reverse"],
+  "single": {
+    "primary": ["full.league","full.sft"],
+    "controls": ["short.sft","short.league","short.transfer","full.direct","base","geometry.short-sft","geometry.short-league","geometry.full-sft","geometry.full-league","short_delivery","short_league"],
+    "ranking": "Keep scores from the 75-action task. Average the probabilities over the three seeds, restrict to allowed actions, round to ten decimal places, then break ties by code order."
+  },
+  "search": {
+    "primary": ["joint.league.adaptive","joint.league.fixed"],
+    "inputs": ["geometry","joint"],
+    "stages": ["supervised","direct","league"],
+    "ranking": "Restrict the opening and each proposal to untried allowed moves after averaging the three seed distributions on a common history. Use the acceptance rule and rounding of five-probes. The seven positions are known to both sides."
+  },
+  "metric": "Mean delivery over the four full cycles, counting every failure as zero. Also report optimal hindsight and expected uniform performance among the seven choices. Bootstrap paired whole requests within mesh, load and pitch period.",
+  "bootstrap": {"draws": 8192, "seed": 183672, "percentiles": [5,95]}
+}

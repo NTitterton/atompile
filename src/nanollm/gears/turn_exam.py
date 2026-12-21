@@ -144,13 +144,21 @@ def configure(parser):
     sub = parser.add_subparsers(dest="operation", required=True)
     command = sub.add_parser("export", help="Write blind prompts and 75 legal choices per line")
     command.add_argument("out", type=Path, help="New JSON Lines file")
+    command.add_argument(
+        "--disjoint", action="store_true", help="Seven options on each of 336 requests"
+    )
     command = sub.add_parser(
         "choose", help="Write a comparison policy without reading motion results"
     )
     command.add_argument("out", type=Path, help="New JSON object matching request IDs to codes")
+    command.add_argument(
+        "--disjoint",
+        action="store_true",
+        help="Use seven options per request, default first legal code",
+    )
     strategy = command.add_mutually_exclusive_group()
     strategy.add_argument(
-        "--code", default="220", help="Same legal code on every request, default 220"
+        "--code", help="Same legal code on every request, default 220 for the unrestricted exam"
     )
     strategy.add_argument(
         "--policy",
@@ -185,11 +193,29 @@ def configure(parser):
 
 
 def run(a):
+    if a.operation in {"export", "choose"} and a.disjoint:
+        from . import disjoint
+
+        if a.operation == "export":
+            disjoint.write(a.out, prompts=True)
+        else:
+            if a.code is not None:
+                raise ValueError(
+                    "Each disjoint menu differs. Omit --code to choose the first option."
+                )
+            disjoint.write(a.out, a.policy)
+        print("336 requests with seven placements each written to", a.out)
+        return
     if a.operation == "export":
         export(a.out)
     elif a.operation == "choose":
         rows = questions()
-        save(a.out, models.decisions(rows, a.policy) if a.policy else fixed(rows, a.code))
+        save(
+            a.out,
+            models.decisions(rows, a.policy)
+            if a.policy
+            else fixed(rows, "220" if a.code is None else a.code),
+        )
     elif a.operation == "simulate":
         from . import turn_live
 

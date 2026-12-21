@@ -24,6 +24,8 @@ Use equal weight for each remaining request. Resample whole requests in pairs wi
 
 All 960 had short tests in v1. The machine families and some individual trajectories are familiar. What is new is evaluating the selected designs on the final 336 combinations of request and mounting menu. Report performance on all 960 separately. Choose the models and freeze the decisions before opening any new test grades. Use only the two validation pairs to select a checkpoint.
 
+The [seven-option check](disjoint-turns.md) removes all long trajectories from six earlier test schedules and eliminates exact repeats within the reserved panel. The original 75-option comparison remains primary.
+
 S8–H16, H16–S16 and S16–S32 refer to existing rigid gear models. The driver follows prescribed motion. A perfect choice on this grid establishes a bound for these options and these operating conditions. It says nothing about the best achievable design after editing teeth, changing supports or allowing different speeds.
 
 ## Recover the schedule
