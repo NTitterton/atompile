@@ -142,3 +142,32 @@ python scripts/bevel_results.py --verify
 Use the 5 fs test launches to estimate how much paired service changed relative to the pilot. Each draw samples 32 installations with replacement. Keep both directions and both designs together at every draw. Report the mean paired difference and the 5th and 95th percentiles across 8,192 resamples. This interval describes the tested mounting errors, loads and speeds for the given assembly. The run at 10 fs and the eight finer checks measure numerical sensitivity.
 
 A **common launch** passes in both designs in one direction. A **common installation** passes in both designs in both directions. Report raw work fractions on each intersection, alongside the scores that count all failures. Give peak reactions over all launches and again over passes only. The torque multiple uses each launch’s nominal load. In the drive-tube control, explicitly require identical output work, travel ratio, error, clearance, mesh force and output forces. Keep one row per physical build and direction when several controls use the same settings.
+
+## Read the bearing game as data
+
+There are two sources of repetition in training. Every prescribed input trajectory permits 32 angles of the input tube. Also, a positive error on two shafts can put one design at the very same physical location as a negative error on another. For example, moving both shafts out by 1.125 Å and adding 0.125 Å has the same result as moving each by 1.375 Å and subtracting 0.125 Å.
+
+Among 972 integrations, **900 path settings** are distinct. We scheduled 828 once and 72 twice. They give 28,800 distinct installed launches across 31,104 scored choices. All choices matter for the training game. Only the same design and installation enter the paired comparison. When fitting a model of the mechanics, group by `path_id` to keep repeats and alternative input tube positions together. For uncertainty over installation errors, keep all directions and designs on that installation together. Varying the angle of the input tube under finite torque can change the motion itself.
+
+The [dataset card](../cards/bevel.md) describes the table fields. The [builder](../scripts/bevel_package.py) requires the completed archives for both studies. The second command checks the result even if the original run directories have been removed.
+
+```sh
+python scripts/bevel_package.py
+BEVEL_SHA=$(python -c 'import json; print(json.load(open("reports/bevel-dataset.json"))["sha256"])')
+python scripts/check_bevel.py artifacts/experiments/bevel --sha256 "$BEVEL_SHA" --out reports/bevel-audit.json
+```
+
+Recover a starting structure from the measured installation. The design already includes the mounting errors. Positions use Å, in the original site order. Keep the drawing in memory to reconstruct several trials.
+
+```python
+import json
+from atompile.snapshot import Snapshot
+from nanollm.bevel.data import Drawing
+
+pin = json.load(open("reports/bevel-dataset.json"))["sha256"]
+db = Snapshot("artifacts/experiments/bevel", sha256=pin)
+body = Drawing(db)
+row = next(db.batches("bearings", "train", take=1)).to_pylist()[0]
+positions = body.launch(row)
+print(positions.shape, body.numbers[:5], row["violations"])
+```

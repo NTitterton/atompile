@@ -1810,3 +1810,7 @@ Added an [analysis of matched launches](bevel-motor.md#reproduce-the-measurement
 ## 2026-12-21 · Test a fresh checkout
 
 An export of the public Git tree found two tests reading the research copy of `reference.parquet`. Both now build a private reference from the same bundled S8 rotor as the live command. Repeated the twelve affected checks on each computer and verified all 75 predicted positions against CAD. The fresh environment passed 1,303 checks and skipped 89 with additional requirements. Running [the two interpolation rules](fast-turns.md#inspect-a-case-where-the-support-load-matters) from an empty directory reproduced 0 and 3 passes out of 4.
+
+## 2026-12-21 · Identify repeated right-angle settings
+
+The [physical grouping check](bevel.md#read-the-bearing-game-as-data) found 72 training paths scheduled twice. Keep both choices in the game and compare repeated measurements field by field during the dataset audit. A local preview including 16 prescribed launches and ten motor examples opened through the Hugging Face reader in all six configurations. Both hosts recovered the nominal gear positions, an additional offset pose, and the original records from the tables. The complete data still require both studies.
