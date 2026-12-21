@@ -1,0 +1,2652 @@
+{
+  "protocol": "1cf2c74914597b8f8d469dfc3050fb05bf81a5526ff8daab90e98720af0839eb",
+  "source": "96d8c1d27037f16a5b6825af5a2e7839ac5874f256423386f6f8153c7ce70982",
+  "stage": "full",
+  "script": "1cccd7c21e29cad905ada5e79c7760d403b2fe4db5a63e6752e86c501219106f",
+  "csv": "1af8f25625a7b83e819f19cb4674ef7ff105a54dbfef346aa8dd6971fc2cadf4",
+  "order": {
+    "validation": "f3c59e3e40e1fd5e70eb946ce7ab06c6a4d300d064686305ac3e7112536ad31e",
+    "test": "92b41ab8d83b8ac48e880cd83a218e366110c7166ca63b86d3c50804054215c8"
+  },
+  "stats": {
+    "validation": {
+      "questions": 384,
+      "policies": 63
+    },
+    "test": {
+      "questions": 960,
+      "policies": 63
+    }
+  },
+  "validation": {
+    "raw.delivery.sft.617": {
+      "distinct": 17,
+      "popular": "021",
+      "frequency": 200,
+      "mean": 0.12341268676023938,
+      "utility": 0.10139923153599917,
+      "passes": 282,
+      "perfect": 24,
+      "order": "8d7d13e8bd4475e0f5570849fc74418f369635f76cfbd161ab0f47b2db61b25e",
+      "constant": {
+        "distinct": 1,
+        "popular": "021",
+        "frequency": 384,
+        "mean": 0.14169576061245873,
+        "utility": 0.11745024347099514,
+        "passes": 325,
+        "perfect": 30,
+        "order": "9bab3984e2d33f320a14e99ead987ffd56e1b24a727e6b791ed1bffad59d6df7"
+      },
+      "differs": 184,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 15,
+          "popular": "021",
+          "frequency": 88,
+          "mean": 0.0,
+          "utility": 0.0,
+          "passes": 0,
+          "perfect": 0,
+          "order": "f160e1ab8944cc0e17f7d2175c03387cef4cbf4be02b4d6b3e40d0a952c6031e"
+        },
+        "B8-S8": {
+          "distinct": 10,
+          "popular": "021",
+          "frequency": 112,
+          "mean": 0.24682537352047873,
+          "utility": 0.20279846307199834,
+          "passes": 282,
+          "perfect": 24,
+          "order": "f763218cfa532635fc20a0a79d99e59972d2c64c165b4bb0b24b455cf6fe47bf"
+        }
+      }
+    },
+    "raw.delivery.sft.1279": {
+      "distinct": 16,
+      "popular": "002",
+      "frequency": 181,
+      "mean": 0.11247181924165206,
+      "utility": 0.09463563379952412,
+      "passes": 251,
+      "perfect": 27,
+      "order": "1eadbe2caee2c69af930676e4ae9713c750b98c3e5be0d8978707c04fb93fa3c",
+      "constant": {
+        "distinct": 1,
+        "popular": "002",
+        "frequency": 384,
+        "mean": 0.1439303450815713,
+        "utility": 0.12006439544666224,
+        "passes": 324,
+        "perfect": 33,
+        "order": "28a8f0b543ec5d23701384df7d98de50e7fdf5864962dcdc61059fdfa8055c90"
+      },
+      "differs": 203,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 14,
+          "popular": "002",
+          "frequency": 99,
+          "mean": 0.0016879817749740284,
+          "utility": 0.0012659863312305213,
+          "passes": 2,
+          "perfect": 0,
+          "order": "514fb11d682d66f98883e3e67d7f9e31b8d71eb6f1207babba58bbfc583e2fe7"
+        },
+        "B8-S8": {
+          "distinct": 12,
+          "popular": "002",
+          "frequency": 82,
+          "mean": 0.22325565670833006,
+          "utility": 0.1880052812678177,
+          "passes": 249,
+          "perfect": 27,
+          "order": "b1c28d8759c4f679a4061eba3f4ff5c2fc35b373760274b581626d7cc6054201"
+        }
+      }
+    },
+    "raw.delivery.sft.8029": {
+      "distinct": 21,
+      "popular": "130",
+      "frequency": 64,
+      "mean": 0.11592469073560091,
+      "utility": 0.09459720971536197,
+      "passes": 270,
+      "perfect": 20,
+      "order": "85ea46bf2c7310bced2c6954022b51679cd6ddce87bb11095256bf9a11fd8261",
+      "constant": {
+        "distinct": 1,
+        "popular": "131",
+        "frequency": 384,
+        "mean": 0.12405895464548812,
+        "utility": 0.10211147522227508,
+        "passes": 290,
+        "perfect": 23,
+        "order": "fe8235ccd30fa3ed99e37dc0733cc377c75845e021e629e78e9028ced33b2d67"
+      },
+      "differs": 335,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 19,
+          "popular": "130",
+          "frequency": 36,
+          "mean": 0.0016653435603592073,
+          "utility": 0.0012490076702694052,
+          "passes": 2,
+          "perfect": 0,
+          "order": "dd3394dac64cf499183975d6a19fe01c170bd8034bba80b6d8456b987a9afc8b"
+        },
+        "B8-S8": {
+          "distinct": 17,
+          "popular": "230",
+          "frequency": 32,
+          "mean": 0.23018403791084263,
+          "utility": 0.1879454117604545,
+          "passes": 268,
+          "perfect": 20,
+          "order": "d9bf4d9b30c9630f228d4186c9d84031940075aef82de257b2ee2ac07223a60a"
+        }
+      }
+    },
+    "raw.delivery.sft": {
+      "distinct": 25,
+      "popular": "021",
+      "frequency": 76,
+      "mean": 0.12363950563849374,
+      "utility": 0.10283495945541336,
+      "passes": 280,
+      "perfect": 26,
+      "order": "e5b5aad5eae58960414b35a57346d69edfe653558e12e510a16b35e51ea5435f",
+      "constant": {
+        "distinct": 1,
+        "popular": "002",
+        "frequency": 384,
+        "mean": 0.1439303450815713,
+        "utility": 0.12006439544666224,
+        "passes": 324,
+        "perfect": 33,
+        "order": "28a8f0b543ec5d23701384df7d98de50e7fdf5864962dcdc61059fdfa8055c90"
+      },
+      "differs": 316,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 23,
+          "popular": "021",
+          "frequency": 46,
+          "mean": 0.0007910985224685514,
+          "utility": 0.0005933238918514136,
+          "passes": 1,
+          "perfect": 0,
+          "order": "25efb97e930a4dffed76bb91227276a3e14b6f7167a9a80dcbe5feafe24bb923"
+        },
+        "B8-S8": {
+          "distinct": 20,
+          "popular": "002",
+          "frequency": 35,
+          "mean": 0.24648791275451898,
+          "utility": 0.20507659501897527,
+          "passes": 279,
+          "perfect": 26,
+          "order": "8d5ebb5ffdc1b467fce8060bde73b210880ed740caa15dc62f9dc5dc7eb94e67"
+        }
+      }
+    },
+    "raw.delivery.league.617": {
+      "distinct": 9,
+      "popular": "101",
+      "frequency": 230,
+      "mean": 0.13355642487210526,
+      "utility": 0.10923128348588729,
+      "passes": 303,
+      "perfect": 23,
+      "order": "fb2b90d6a0c1588067444a5a77773a25231d0ac3b3271d96eb724309460e03cf",
+      "constant": {
+        "distinct": 1,
+        "popular": "101",
+        "frequency": 384,
+        "mean": 0.11504246382305287,
+        "utility": 0.09476889877317257,
+        "passes": 263,
+        "perfect": 21,
+        "order": "0e95881376ad06ed6b92e4b78727d52a1c90f300b77f8defe125827f0e4d5f23"
+      },
+      "differs": 154,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 9,
+          "popular": "101",
+          "frequency": 109,
+          "mean": 0.0034644967097278837,
+          "utility": 0.002598372532295913,
+          "passes": 4,
+          "perfect": 0,
+          "order": "bf8b74329567faf5bce98515eacf88393d5b14d0965dca664922fd2ec1d623c8"
+        },
+        "B8-S8": {
+          "distinct": 7,
+          "popular": "101",
+          "frequency": 121,
+          "mean": 0.26364835303448264,
+          "utility": 0.21586419443947866,
+          "passes": 299,
+          "perfect": 23,
+          "order": "48a5fd3c4448112897f7a986b832f47cbd2ad52d903d90e4389cb59132f169f5"
+        }
+      }
+    },
+    "raw.delivery.league.1279": {
+      "distinct": 5,
+      "popular": "100",
+      "frequency": 223,
+      "mean": 0.13265025015606385,
+      "utility": 0.10820107006791753,
+      "passes": 299,
+      "perfect": 21,
+      "order": "a1278514597dd1b5e31226d6f542211b231db24d09b85eb2a6d4cce53bba988d",
+      "constant": {
+        "distinct": 1,
+        "popular": "100",
+        "frequency": 384,
+        "mean": 0.12126687387022433,
+        "utility": 0.09946973119930902,
+        "passes": 272,
+        "perfect": 20,
+        "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf"
+      },
+      "differs": 161,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 5,
+          "popular": "100",
+          "frequency": 102,
+          "mean": 0.00451975304771958,
+          "utility": 0.0033898147857896847,
+          "passes": 5,
+          "perfect": 0,
+          "order": "fd1b4e422f2ad1d15f5a72b7f0c86b7746a35a6820951ef6f02ab6d6b70875de"
+        },
+        "B8-S8": {
+          "distinct": 4,
+          "popular": "100",
+          "frequency": 121,
+          "mean": 0.26078074726440814,
+          "utility": 0.21301232535004536,
+          "passes": 294,
+          "perfect": 21,
+          "order": "d1f238007b3cd880ea60ed97a880dea3858b5262a43586102b3f8f6633f129d3"
+        }
+      }
+    },
+    "raw.delivery.league.8029": {
+      "distinct": 10,
+      "popular": "141",
+      "frequency": 241,
+      "mean": 0.13674798209094044,
+      "utility": 0.10957481747089608,
+      "passes": 314,
+      "perfect": 20,
+      "order": "20b560fbe8cae4ff4bc95dc9ace958083c171c98ec3ab33db429c5b7ffe1de39",
+      "constant": {
+        "distinct": 1,
+        "popular": "141",
+        "frequency": 384,
+        "mean": 0.12476887232476162,
+        "utility": 0.09951111191727997,
+        "passes": 286,
+        "perfect": 18,
+        "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd"
+      },
+      "differs": 143,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 9,
+          "popular": "141",
+          "frequency": 111,
+          "mean": 0.0,
+          "utility": 0.0,
+          "passes": 0,
+          "perfect": 0,
+          "order": "80e8bb999ed1b43a184b0ad493b8856083ffcf3242d9766882798bf7ffbfa03a"
+        },
+        "B8-S8": {
+          "distinct": 8,
+          "popular": "141",
+          "frequency": 130,
+          "mean": 0.2734959641818809,
+          "utility": 0.21914963494179215,
+          "passes": 314,
+          "perfect": 20,
+          "order": "68640c9d3258b01f242cbd7422f52106da63543cf52728c69872f5f38f7ed2c3"
+        }
+      }
+    },
+    "raw.delivery.league": {
+      "distinct": 10,
+      "popular": "100",
+      "frequency": 157,
+      "mean": 0.13800721212498324,
+      "utility": 0.11269314570962492,
+      "passes": 313,
+      "perfect": 23,
+      "order": "4ff4548461f14fe290585064b491e614c0ec5a9d803861d5093f8d317fd0aa76",
+      "constant": {
+        "distinct": 1,
+        "popular": "100",
+        "frequency": 384,
+        "mean": 0.12126687387022433,
+        "utility": 0.09946973119930902,
+        "passes": 272,
+        "perfect": 20,
+        "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf"
+      },
+      "differs": 227,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 8,
+          "popular": "100",
+          "frequency": 77,
+          "mean": 0.005375830003344709,
+          "utility": 0.004031872502508533,
+          "passes": 6,
+          "perfect": 0,
+          "order": "0d2c76d344789ab82f6054af6f4b9d326a167d263916609f31b1475084266037"
+        },
+        "B8-S8": {
+          "distinct": 10,
+          "popular": "100",
+          "frequency": 80,
+          "mean": 0.2706385942466218,
+          "utility": 0.22135441891674132,
+          "passes": 307,
+          "perfect": 23,
+          "order": "6874b676f8436d0a7637ffc5274c4e7f3d08eb83fa903396e8922f3bd09bcad9"
+        }
+      }
+    },
+    "raw.pass.sft.617": {
+      "distinct": 11,
+      "popular": "021",
+      "frequency": 100,
+      "mean": 0.1094662614073576,
+      "utility": 0.08895054909635004,
+      "passes": 252,
+      "perfect": 19,
+      "order": "95c06314264bd40ca33f7810d96bc7d5d1a95a0732ae89c3faeaf11ba6146763",
+      "constant": {
+        "distinct": 1,
+        "popular": "021",
+        "frequency": 384,
+        "mean": 0.14169576061245873,
+        "utility": 0.11745024347099514,
+        "passes": 325,
+        "perfect": 30,
+        "order": "9bab3984e2d33f320a14e99ead987ffd56e1b24a727e6b791ed1bffad59d6df7"
+      },
+      "differs": 284,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 9,
+          "popular": "102",
+          "frequency": 62,
+          "mean": 0.0015901945041452096,
+          "utility": 0.0011926458781089072,
+          "passes": 2,
+          "perfect": 0,
+          "order": "8f4dd9d010de014aecf92df31e72aef9db5321289697ecd42955d80dd560c755"
+        },
+        "B8-S8": {
+          "distinct": 11,
+          "popular": "021",
+          "frequency": 44,
+          "mean": 0.21734232831057,
+          "utility": 0.1767084523145912,
+          "passes": 250,
+          "perfect": 19,
+          "order": "45d0ff99e79c282c38fe2667e60a4967b9d72447cc47f11a6019c439c1415471"
+        }
+      }
+    },
+    "raw.pass.sft.1279": {
+      "distinct": 13,
+      "popular": "211",
+      "frequency": 115,
+      "mean": 0.10945220131780668,
+      "utility": 0.0894527725421071,
+      "passes": 253,
+      "perfect": 19,
+      "order": "a6ba08d5953d079b6a7e513c1419339d18ab9e3606ecbea1a37803a66040405d",
+      "constant": {
+        "distinct": 1,
+        "popular": "131",
+        "frequency": 384,
+        "mean": 0.12405895464548812,
+        "utility": 0.10211147522227508,
+        "passes": 290,
+        "perfect": 23,
+        "order": "fe8235ccd30fa3ed99e37dc0733cc377c75845e021e629e78e9028ced33b2d67"
+      },
+      "differs": 271,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 12,
+          "popular": "131",
+          "frequency": 68,
+          "mean": 0.0014983200072531632,
+          "utility": 0.0011237400054398723,
+          "passes": 2,
+          "perfect": 0,
+          "order": "df6dc1b383a76a829cc9c2489336dcadbada3b5375c0fbdd3ede40032bbc09d0"
+        },
+        "B8-S8": {
+          "distinct": 10,
+          "popular": "211",
+          "frequency": 89,
+          "mean": 0.21740608262836017,
+          "utility": 0.17778180507877436,
+          "passes": 251,
+          "perfect": 19,
+          "order": "6717f534064e22fbfae509c7dbd3bca498563e2bdd9d575b7fb576ee36648742"
+        }
+      }
+    },
+    "raw.pass.sft.8029": {
+      "distinct": 18,
+      "popular": "100",
+      "frequency": 113,
+      "mean": 0.13006418104065476,
+      "utility": 0.10587833055819201,
+      "passes": 303,
+      "perfect": 23,
+      "order": "c417f89d096bb3cec7fef372321d1edcf012368b340358f37bfcbb7a0b4d3661",
+      "constant": {
+        "distinct": 1,
+        "popular": "100",
+        "frequency": 384,
+        "mean": 0.12126687387022433,
+        "utility": 0.09946973119930902,
+        "passes": 272,
+        "perfect": 20,
+        "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf"
+      },
+      "differs": 271,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 15,
+          "popular": "100",
+          "frequency": 59,
+          "mean": 0.00153994959792643,
+          "utility": 0.0011549621984448225,
+          "passes": 2,
+          "perfect": 0,
+          "order": "cdca9791552648086637c32f9e42ddfe3b1604756c909d9f1bc79d74818bbce2"
+        },
+        "B8-S8": {
+          "distinct": 15,
+          "popular": "100",
+          "frequency": 54,
+          "mean": 0.2585884124833831,
+          "utility": 0.2106016989179392,
+          "passes": 301,
+          "perfect": 23,
+          "order": "6d112a6c4b0892de210c5208ede10e0273f15db38525bcaba0076f3f5c22b52e"
+        }
+      }
+    },
+    "raw.pass.sft": {
+      "distinct": 19,
+      "popular": "021",
+      "frequency": 74,
+      "mean": 0.11237431507776142,
+      "utility": 0.09329330876933684,
+      "passes": 262,
+      "perfect": 25,
+      "order": "2a234a722c2108dd01fc0fe968f67ef5b7e76fb8244e405fb104e67c6454f5ff",
+      "constant": {
+        "distinct": 1,
+        "popular": "131",
+        "frequency": 384,
+        "mean": 0.12405895464548812,
+        "utility": 0.10211147522227508,
+        "passes": 290,
+        "perfect": 23,
+        "order": "fe8235ccd30fa3ed99e37dc0733cc377c75845e021e629e78e9028ced33b2d67"
+      },
+      "differs": 331,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 17,
+          "popular": "021",
+          "frequency": 47,
+          "mean": 0.0008074677937205268,
+          "utility": 0.0006056008452903951,
+          "passes": 1,
+          "perfect": 0,
+          "order": "6d8941c9eff8aba0f1324b40de9f0882a44e58e0f9f3470032f19e0fc3fbb735"
+        },
+        "B8-S8": {
+          "distinct": 15,
+          "popular": "211",
+          "frequency": 41,
+          "mean": 0.2239411623618024,
+          "utility": 0.1859810166933833,
+          "passes": 261,
+          "perfect": 25,
+          "order": "27c123b79be9577691d5eec3dcdff104cf22d6f7c5aadaede97395b0a3af565e"
+        }
+      }
+    },
+    "raw.pass.league.617": {
+      "distinct": 9,
+      "popular": "140",
+      "frequency": 213,
+      "mean": 0.13642485019445297,
+      "utility": 0.11051521188826974,
+      "passes": 309,
+      "perfect": 22,
+      "order": "4b6ba7f4278cc016af1b88c5c22fe85a73cdb16a00d2e526b8797a496af1ecdb",
+      "constant": {
+        "distinct": 1,
+        "popular": "140",
+        "frequency": 384,
+        "mean": 0.12026281958619696,
+        "utility": 0.097757299837465,
+        "passes": 274,
+        "perfect": 20,
+        "order": "1214703e381c2e9a111acdde57da01aa810b4c901ad3ba1e93a646142307bd2c"
+      },
+      "differs": 171,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 7,
+          "popular": "140",
+          "frequency": 101,
+          "mean": 0.001880506226160264,
+          "utility": 0.0014103796696201983,
+          "passes": 2,
+          "perfect": 0,
+          "order": "1a97f3df462190b0ab6e0eece58d6a0cf61924a8508cbd956b22f9dad88b22d3"
+        },
+        "B8-S8": {
+          "distinct": 7,
+          "popular": "140",
+          "frequency": 112,
+          "mean": 0.2709691941627457,
+          "utility": 0.2196200441069193,
+          "passes": 307,
+          "perfect": 22,
+          "order": "24db106921ffe8b6d6ffaa400321d440aac58ffa832b5e8e8f608b77460c0d6b"
+        }
+      }
+    },
+    "raw.pass.league.1279": {
+      "distinct": 6,
+      "popular": "100",
+      "frequency": 275,
+      "mean": 0.13728949891879808,
+      "utility": 0.11199441134501513,
+      "passes": 309,
+      "perfect": 22,
+      "order": "667496bb9b01e5b2774cb179c5009c01a2fe88d26d3dcbd7cce8681eb4a179da",
+      "constant": {
+        "distinct": 1,
+        "popular": "100",
+        "frequency": 384,
+        "mean": 0.12126687387022433,
+        "utility": 0.09946973119930902,
+        "passes": 272,
+        "perfect": 20,
+        "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf"
+      },
+      "differs": 109,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 6,
+          "popular": "100",
+          "frequency": 127,
+          "mean": 0.002608419754102753,
+          "utility": 0.001956314815577065,
+          "passes": 3,
+          "perfect": 0,
+          "order": "4ee2c871bee9b7c614aca879c30fe2ee4591bc4661247b37af640e64a63c50a9"
+        },
+        "B8-S8": {
+          "distinct": 6,
+          "popular": "100",
+          "frequency": 148,
+          "mean": 0.2719705780834934,
+          "utility": 0.22203250787445317,
+          "passes": 306,
+          "perfect": 22,
+          "order": "c1fd008bade43846e5e0cf5648910553d8f6226eb9953cd471b5c54f4a38491b"
+        }
+      }
+    },
+    "raw.pass.league.8029": {
+      "distinct": 3,
+      "popular": "141",
+      "frequency": 285,
+      "mean": 0.13995081694023317,
+      "utility": 0.11222060983732769,
+      "passes": 319,
+      "perfect": 21,
+      "order": "343efe65c39a8bdee646b52b5d49592094a81ee0d51113f38aed718513028d5b",
+      "constant": {
+        "distinct": 1,
+        "popular": "141",
+        "frequency": 384,
+        "mean": 0.12476887232476162,
+        "utility": 0.09951111191727997,
+        "passes": 286,
+        "perfect": 18,
+        "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd"
+      },
+      "differs": 99,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 3,
+          "popular": "141",
+          "frequency": 130,
+          "mean": 0.0008285031873709742,
+          "utility": 0.0006213773905282306,
+          "passes": 1,
+          "perfect": 0,
+          "order": "77a90124187a7986d37f150cfd4df81a6d6616d02b5215580894c1dd9d67a3fa"
+        },
+        "B8-S8": {
+          "distinct": 3,
+          "popular": "141",
+          "frequency": 155,
+          "mean": 0.2790731306930953,
+          "utility": 0.22381984228412719,
+          "passes": 318,
+          "perfect": 21,
+          "order": "2a33405b58720174e7eb060135a72ff6f33828a274b7656f37f591defb3f10db"
+        }
+      }
+    },
+    "raw.pass.league": {
+      "distinct": 7,
+      "popular": "141",
+      "frequency": 298,
+      "mean": 0.13811679873265897,
+      "utility": 0.10997233439869665,
+      "passes": 315,
+      "perfect": 19,
+      "order": "35e586df964b6a2a728e31961c0e705e5989e9459cae0e085dc642bab446be31",
+      "constant": {
+        "distinct": 1,
+        "popular": "141",
+        "frequency": 384,
+        "mean": 0.12476887232476162,
+        "utility": 0.09951111191727997,
+        "passes": 286,
+        "perfect": 18,
+        "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd"
+      },
+      "differs": 86,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 4,
+          "popular": "141",
+          "frequency": 136,
+          "mean": 0.0008285031873709742,
+          "utility": 0.0006213773905282306,
+          "passes": 1,
+          "perfect": 0,
+          "order": "037fb7084aa6412f47b366f21b48e1f484d2a977f656bf95df7adcdd76c052e8"
+        },
+        "B8-S8": {
+          "distinct": 7,
+          "popular": "141",
+          "frequency": 162,
+          "mean": 0.27540509427794696,
+          "utility": 0.2193232914068651,
+          "passes": 314,
+          "perfect": 19,
+          "order": "93df9494088ab355d146122b573d56777c20492ce7cf960792bce6bf562e1b95"
+        }
+      }
+    },
+    "half.delivery.sft.617": {
+      "distinct": 15,
+      "popular": "021",
+      "frequency": 99,
+      "mean": 0.1331315376572307,
+      "utility": 0.1104616262029068,
+      "passes": 302,
+      "perfect": 27,
+      "order": "f3b11b59471dc1305fd55a4d48da8763501a1a07c55007a47dbe7138e8035eea",
+      "constant": {
+        "distinct": 1,
+        "popular": "021",
+        "frequency": 384,
+        "mean": 0.14169576061245873,
+        "utility": 0.11745024347099514,
+        "passes": 325,
+        "perfect": 30,
+        "order": "9bab3984e2d33f320a14e99ead987ffd56e1b24a727e6b791ed1bffad59d6df7"
+      },
+      "differs": 285,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 15,
+          "popular": "021",
+          "frequency": 47,
+          "mean": 0.0,
+          "utility": 0.0,
+          "passes": 0,
+          "perfect": 0,
+          "order": "56fffa83c83845884095070286c7c0328555d792f894410ded0f3ffa21b20242"
+        },
+        "B8-S8": {
+          "distinct": 12,
+          "popular": "021",
+          "frequency": 52,
+          "mean": 0.2662630753144614,
+          "utility": 0.22092325240581365,
+          "passes": 302,
+          "perfect": 27,
+          "order": "ee082509bcf15fb2b3147d22997d4c97df7438d095099aaea3932d5047602d54"
+        }
+      }
+    },
+    "half.delivery.sft.1279": {
+      "distinct": 19,
+      "popular": "002",
+      "frequency": 97,
+      "mean": 0.142876408131042,
+      "utility": 0.12132365733768323,
+      "passes": 321,
+      "perfect": 35,
+      "order": "8c6dfebb3f61a1e2be94d70693677ea325307967fefe1521df48428534721ad1",
+      "constant": {
+        "distinct": 1,
+        "popular": "031",
+        "frequency": 384,
+        "mean": 0.1409809549396967,
+        "utility": 0.11516307549807792,
+        "passes": 319,
+        "perfect": 25,
+        "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657"
+      },
+      "differs": 351,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 18,
+          "popular": "002",
+          "frequency": 57,
+          "mean": 0.0015985663161890782,
+          "utility": 0.0011989247371418086,
+          "passes": 2,
+          "perfect": 0,
+          "order": "89e4ed9fcc1cc6a4a30b653bb02f1610d192809db4f0c7597d8b0c0baa4543f3"
+        },
+        "B8-S8": {
+          "distinct": 16,
+          "popular": "211",
+          "frequency": 44,
+          "mean": 0.28415424994589494,
+          "utility": 0.24144838993822468,
+          "passes": 319,
+          "perfect": 35,
+          "order": "0cc6b6f8b81a5296161ad08f8f3066a45ec11c748baa3edbd3b5727ccf22e2aa"
+        }
+      }
+    },
+    "half.delivery.sft.8029": {
+      "distinct": 17,
+      "popular": "100",
+      "frequency": 275,
+      "mean": 0.1322315760494651,
+      "utility": 0.10815939701409588,
+      "passes": 300,
+      "perfect": 22,
+      "order": "d62c3a620a0c833240400a1338b812e9413a33336da7d0fe9601f3b959a26f98",
+      "constant": {
+        "distinct": 1,
+        "popular": "100",
+        "frequency": 384,
+        "mean": 0.12126687387022433,
+        "utility": 0.09946973119930902,
+        "passes": 272,
+        "perfect": 20,
+        "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf"
+      },
+      "differs": 109,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 13,
+          "popular": "100",
+          "frequency": 137,
+          "mean": 0.0033995182765713047,
+          "utility": 0.0025496387074284785,
+          "passes": 4,
+          "perfect": 0,
+          "order": "6e79c041f7c8dcf48a810b4c6afab709618995467edab9ae1299aeb884c1901f"
+        },
+        "B8-S8": {
+          "distinct": 12,
+          "popular": "100",
+          "frequency": 138,
+          "mean": 0.26106363382235886,
+          "utility": 0.21376915532076332,
+          "passes": 296,
+          "perfect": 22,
+          "order": "41c2c443eeec30e140e16aaeeaf511fd272bb42949eab1765ecb15840ce330a9"
+        }
+      }
+    },
+    "half.delivery.sft": {
+      "distinct": 27,
+      "popular": "100",
+      "frequency": 83,
+      "mean": 0.14797210727077578,
+      "utility": 0.12527782574117985,
+      "passes": 335,
+      "perfect": 35,
+      "order": "5be3a9b1654e3224197b604af84790b2d763206640d3b5c22abb12f9d78d334e",
+      "constant": {
+        "distinct": 1,
+        "popular": "100",
+        "frequency": 384,
+        "mean": 0.12126687387022433,
+        "utility": 0.09946973119930902,
+        "passes": 272,
+        "perfect": 20,
+        "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf"
+      },
+      "differs": 301,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 21,
+          "popular": "100",
+          "frequency": 39,
+          "mean": 0.0017317634030091244,
+          "utility": 0.0012988225522568434,
+          "passes": 2,
+          "perfect": 0,
+          "order": "6c113927028348edbfe4c5dce52f488832bbf0bba984aa4e56325ed7bbbd9867"
+        },
+        "B8-S8": {
+          "distinct": 22,
+          "popular": "100",
+          "frequency": 44,
+          "mean": 0.29421245113854244,
+          "utility": 0.2492568289301029,
+          "passes": 333,
+          "perfect": 35,
+          "order": "67e952a77be185140955deea263be5c2cb5165709a68fe89113e3833531e31af"
+        }
+      }
+    },
+    "half.delivery.league.617": {
+      "distinct": 5,
+      "popular": "140",
+      "frequency": 299,
+      "mean": 0.13679585709205125,
+      "utility": 0.11118760611079766,
+      "passes": 310,
+      "perfect": 23,
+      "order": "3862473e5c773e336fab123ac39c11d934006a14cea7b7726050b920389b2584",
+      "constant": {
+        "distinct": 1,
+        "popular": "101",
+        "frequency": 384,
+        "mean": 0.11504246382305287,
+        "utility": 0.09476889877317257,
+        "passes": 263,
+        "perfect": 21,
+        "order": "0e95881376ad06ed6b92e4b78727d52a1c90f300b77f8defe125827f0e4d5f23"
+      },
+      "differs": 372,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 5,
+          "popular": "140",
+          "frequency": 134,
+          "mean": 0.0026082512627735427,
+          "utility": 0.001956188447080157,
+          "passes": 3,
+          "perfect": 0,
+          "order": "5857233fd2555c052930d8402aceae4d688d3d850984e62cd1af8006b86ca685"
+        },
+        "B8-S8": {
+          "distinct": 4,
+          "popular": "140",
+          "frequency": 165,
+          "mean": 0.2709834629213289,
+          "utility": 0.22041902377451517,
+          "passes": 307,
+          "perfect": 23,
+          "order": "002bd5c03b57ad477bc7bb11f44f46c454b150714cc7cbff14e96fa85e801dcf"
+        }
+      }
+    },
+    "half.delivery.league.1279": {
+      "distinct": 7,
+      "popular": "100",
+      "frequency": 194,
+      "mean": 0.14068760701334657,
+      "utility": 0.116416439844878,
+      "passes": 319,
+      "perfect": 27,
+      "order": "b45cfde476624d09c7d1949136807b0fecd86a55c256272542f753344e44f33b",
+      "constant": {
+        "distinct": 1,
+        "popular": "100",
+        "frequency": 384,
+        "mean": 0.12126687387022433,
+        "utility": 0.09946973119930902,
+        "passes": 272,
+        "perfect": 20,
+        "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf"
+      },
+      "differs": 190,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 7,
+          "popular": "100",
+          "frequency": 91,
+          "mean": 0.003405104422576438,
+          "utility": 0.0025538283169323286,
+          "passes": 4,
+          "perfect": 0,
+          "order": "3f791dd9893f73a474113552fb7d4121ce91fa19a86740f07ddceeb3422b8584"
+        },
+        "B8-S8": {
+          "distinct": 6,
+          "popular": "100",
+          "frequency": 103,
+          "mean": 0.27797010960411667,
+          "utility": 0.23027905137282367,
+          "passes": 315,
+          "perfect": 27,
+          "order": "573df41591de4896a316f492622df47c046f7bbf85ef88755eb66791deca24f1"
+        }
+      }
+    },
+    "half.delivery.league.8029": {
+      "distinct": 9,
+      "popular": "100",
+      "frequency": 156,
+      "mean": 0.13778345570107484,
+      "utility": 0.11285827120250154,
+      "passes": 310,
+      "perfect": 23,
+      "order": "bb1269de7e8dd9ac854de217777d7abca9e25159b4bcde88da23466f2175e1b8",
+      "constant": {
+        "distinct": 1,
+        "popular": "141",
+        "frequency": 384,
+        "mean": 0.12476887232476162,
+        "utility": 0.09951111191727997,
+        "passes": 286,
+        "perfect": 18,
+        "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd"
+      },
+      "differs": 361,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 9,
+          "popular": "140",
+          "frequency": 73,
+          "mean": 0.0035790881671790066,
+          "utility": 0.0026843161253842555,
+          "passes": 4,
+          "perfect": 0,
+          "order": "bf068bb2c44123b77b4068634e21b956f178c377e5d223bb663b9fa2436650b6"
+        },
+        "B8-S8": {
+          "distinct": 7,
+          "popular": "100",
+          "frequency": 101,
+          "mean": 0.27198782323497067,
+          "utility": 0.22303222627961886,
+          "passes": 306,
+          "perfect": 23,
+          "order": "d4328dd529b1dcc1f368bb7501180d265533aea3ce1ff868ba50fc732408eed6"
+        }
+      }
+    },
+    "half.delivery.league": {
+      "distinct": 14,
+      "popular": "140",
+      "frequency": 150,
+      "mean": 0.1365244613388933,
+      "utility": 0.11213557440127005,
+      "passes": 308,
+      "perfect": 24,
+      "order": "8528af1bf3d0fd39570fa5945be20824b0569c4645306e6a92d2b5ff597ed363",
+      "constant": {
+        "distinct": 1,
+        "popular": "141",
+        "frequency": 384,
+        "mean": 0.12476887232476162,
+        "utility": 0.09951111191727997,
+        "passes": 286,
+        "perfect": 18,
+        "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd"
+      },
+      "differs": 371,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 13,
+          "popular": "140",
+          "frequency": 74,
+          "mean": 0.0035790881671790066,
+          "utility": 0.0026843161253842555,
+          "passes": 4,
+          "perfect": 0,
+          "order": "18f0eda0a0f8c4867bec91bb2c3df14e858ceb705792a82e4a6429ea4f6e3172"
+        },
+        "B8-S8": {
+          "distinct": 12,
+          "popular": "100",
+          "frequency": 86,
+          "mean": 0.2694698345106076,
+          "utility": 0.22158683267715587,
+          "passes": 304,
+          "perfect": 24,
+          "order": "688b0128776cba15f985dd1a0c13c5ed9aef79772c020d938f52916911ecf80e"
+        }
+      }
+    },
+    "half.pass.sft.617": {
+      "distinct": 15,
+      "popular": "241",
+      "frequency": 111,
+      "mean": 0.13871199549323632,
+      "utility": 0.11555802689833465,
+      "passes": 311,
+      "perfect": 29,
+      "order": "141f017ec219add66767107ade201d91a5e51c04686a9d60ded367a944ff9fe6",
+      "constant": {
+        "distinct": 1,
+        "popular": "040",
+        "frequency": 384,
+        "mean": 0.14485215189047906,
+        "utility": 0.12069305349145598,
+        "passes": 316,
+        "perfect": 30,
+        "order": "ba55280a7f438470991f32746e76907c463a0baa03dc44bab54bf109fab02a7e"
+      },
+      "differs": 308,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 12,
+          "popular": "040",
+          "frequency": 43,
+          "mean": 0.002431157336212693,
+          "utility": 0.0018233680021595196,
+          "passes": 3,
+          "perfect": 0,
+          "order": "faddbbcee07b9753de97dfb40999e9ed593b37a10daacf285e0240aff4eef2d9"
+        },
+        "B8-S8": {
+          "distinct": 12,
+          "popular": "241",
+          "frequency": 73,
+          "mean": 0.27499283365025995,
+          "utility": 0.22929268579450976,
+          "passes": 308,
+          "perfect": 29,
+          "order": "28a223de2230f52197fd4611b8a889190571f56ee348be60c5917a8c7e0a3986"
+        }
+      }
+    },
+    "half.pass.sft.1279": {
+      "distinct": 12,
+      "popular": "002",
+      "frequency": 162,
+      "mean": 0.13013891517210716,
+      "utility": 0.10887369458735148,
+      "passes": 293,
+      "perfect": 28,
+      "order": "d93ab5e8e5a5e24d916185b3e9808f895f48b670953c46b3f989b58d627660a8",
+      "constant": {
+        "distinct": 1,
+        "popular": "031",
+        "frequency": 384,
+        "mean": 0.1409809549396967,
+        "utility": 0.11516307549807792,
+        "passes": 319,
+        "perfect": 25,
+        "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657"
+      },
+      "differs": 335,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 10,
+          "popular": "002",
+          "frequency": 99,
+          "mean": 0.0016879817749740284,
+          "utility": 0.0012659863312305213,
+          "passes": 2,
+          "perfect": 0,
+          "order": "f0d92c5fcf15acb639e0c31e6e8e380564972e9eafe4552e44dd7ee33569aad2"
+        },
+        "B8-S8": {
+          "distinct": 11,
+          "popular": "211",
+          "frequency": 84,
+          "mean": 0.2585898485692403,
+          "utility": 0.21648140284347242,
+          "passes": 291,
+          "perfect": 28,
+          "order": "1b5cede98b10f44d64fb8f8cc616aee501eb52fae4abfa5084ceab338d223fa1"
+        }
+      }
+    },
+    "half.pass.sft.8029": {
+      "distinct": 18,
+      "popular": "130",
+      "frequency": 73,
+      "mean": 0.12994353227063785,
+      "utility": 0.10592230219806457,
+      "passes": 297,
+      "perfect": 21,
+      "order": "fc61d0b7fcd2203f33052ff2bbaacc6b1bc7e76dd1468bfe7862816d41a1b95a",
+      "constant": {
+        "distinct": 1,
+        "popular": "100",
+        "frequency": 384,
+        "mean": 0.12126687387022433,
+        "utility": 0.09946973119930902,
+        "passes": 272,
+        "perfect": 20,
+        "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf"
+      },
+      "differs": 333,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 18,
+          "popular": "130",
+          "frequency": 35,
+          "mean": 0.0008409628320674834,
+          "utility": 0.0006307221240506126,
+          "passes": 1,
+          "perfect": 0,
+          "order": "2b7931d941ae528d1054b5629ff58b9c7c0f8ad3e1c97dc187a9d60f31ee948b"
+        },
+        "B8-S8": {
+          "distinct": 15,
+          "popular": "130",
+          "frequency": 38,
+          "mean": 0.2590461017092082,
+          "utility": 0.21121388227207852,
+          "passes": 296,
+          "perfect": 21,
+          "order": "fd31a33e30c8717c8fbfaa601e0e5c73553a7b8b1f4324bebb7b2f9e96e70bdb"
+        }
+      }
+    },
+    "half.pass.sft": {
+      "distinct": 19,
+      "popular": "002",
+      "frequency": 102,
+      "mean": 0.13744268397973144,
+      "utility": 0.115072242447249,
+      "passes": 312,
+      "perfect": 30,
+      "order": "5ba2fc7270cb35691812b08559e6211d125b0cb8909b4de211dad5cbd51187b9",
+      "constant": {
+        "distinct": 1,
+        "popular": "002",
+        "frequency": 384,
+        "mean": 0.1439303450815713,
+        "utility": 0.12006439544666224,
+        "passes": 324,
+        "perfect": 33,
+        "order": "28a8f0b543ec5d23701384df7d98de50e7fdf5864962dcdc61059fdfa8055c90"
+      },
+      "differs": 282,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 18,
+          "popular": "002",
+          "frequency": 58,
+          "mean": 0.0015509564205423217,
+          "utility": 0.0011632173154067416,
+          "passes": 2,
+          "perfect": 0,
+          "order": "753f752914fcbaee5e02218db15a995899b3b706936e81b6ec1775565bff3f0e"
+        },
+        "B8-S8": {
+          "distinct": 15,
+          "popular": "002",
+          "frequency": 44,
+          "mean": 0.2733344115389205,
+          "utility": 0.2289812675790913,
+          "passes": 310,
+          "perfect": 30,
+          "order": "b1086b2f2681096564be98b61fb231ecf20b1221b5e26b60a59675b988bdb3c8"
+        }
+      }
+    },
+    "half.pass.league.617": {
+      "distinct": 8,
+      "popular": "140",
+      "frequency": 306,
+      "mean": 0.13374702706924993,
+      "utility": 0.10878482427877685,
+      "passes": 303,
+      "perfect": 22,
+      "order": "d23c1eb06d64f58ee5611f4bb656c5882ba69953ed396a2a8cf3f9c57b0a3187",
+      "constant": {
+        "distinct": 1,
+        "popular": "011",
+        "frequency": 384,
+        "mean": 0.14018657860267855,
+        "utility": 0.11679261693843523,
+        "passes": 318,
+        "perfect": 30,
+        "order": "295fecbb55f14e4529241a4b7424673e4e541f988618a6f63374542b2510ad19"
+      },
+      "differs": 337,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 7,
+          "popular": "140",
+          "frequency": 137,
+          "mean": 0.0026082512627735427,
+          "utility": 0.001956188447080157,
+          "passes": 3,
+          "perfect": 0,
+          "order": "b995bc4bf6278c0e7c0e2324140726e051b4edff74eb6ef59cc4afc2f042a3e7"
+        },
+        "B8-S8": {
+          "distinct": 5,
+          "popular": "140",
+          "frequency": 169,
+          "mean": 0.26488580287572633,
+          "utility": 0.21561346011047355,
+          "passes": 300,
+          "perfect": 22,
+          "order": "583fe8c05dd804e17a59576247b89c19e9fcb9a138640df0812117850df5548c"
+        }
+      }
+    },
+    "half.pass.league.1279": {
+      "distinct": 6,
+      "popular": "100",
+      "frequency": 282,
+      "mean": 0.13578731235986838,
+      "utility": 0.11109103559482862,
+      "passes": 304,
+      "perfect": 22,
+      "order": "b4de46dc56fb796456c47bf7e5f7e41af6469e7acf3783b18b5294b4e6d7d3cf",
+      "constant": {
+        "distinct": 1,
+        "popular": "100",
+        "frequency": 384,
+        "mean": 0.12126687387022433,
+        "utility": 0.09946973119930902,
+        "passes": 272,
+        "perfect": 20,
+        "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf"
+      },
+      "differs": 102,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 5,
+          "popular": "100",
+          "frequency": 124,
+          "mean": 0.0035490846346433263,
+          "utility": 0.002661813475982495,
+          "passes": 4,
+          "perfect": 0,
+          "order": "ff7c105ddb91b46832a9fceb927d8c8579e09444012009df61887f135101a299"
+        },
+        "B8-S8": {
+          "distinct": 6,
+          "popular": "100",
+          "frequency": 158,
+          "mean": 0.2680255400850934,
+          "utility": 0.21952025771367475,
+          "passes": 300,
+          "perfect": 22,
+          "order": "b0acec80def90132a4e773a804bae4dc2fa0e88799ef0dfca02b7487fa221d35"
+        }
+      }
+    },
+    "half.pass.league.8029": {
+      "distinct": 10,
+      "popular": "130",
+      "frequency": 129,
+      "mean": 0.13821483894105968,
+      "utility": 0.11400016202738254,
+      "passes": 320,
+      "perfect": 27,
+      "order": "f2be0c95f025d3b6b393fdd87c205f1504e68ff9d3edbcd53f7603bc160affcb",
+      "constant": {
+        "distinct": 1,
+        "popular": "031",
+        "frequency": 384,
+        "mean": 0.1409809549396967,
+        "utility": 0.11516307549807792,
+        "passes": 319,
+        "perfect": 25,
+        "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657"
+      },
+      "differs": 346,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 9,
+          "popular": "130",
+          "frequency": 61,
+          "mean": 0.0025233159424550354,
+          "utility": 0.0018924869568412769,
+          "passes": 3,
+          "perfect": 0,
+          "order": "d4435563201a0e10cd82c2f39a4b2ad71d568a7cf09702d136d49ad8d5750bb6"
+        },
+        "B8-S8": {
+          "distinct": 10,
+          "popular": "130",
+          "frequency": 68,
+          "mean": 0.2739063619396644,
+          "utility": 0.2261078370979238,
+          "passes": 317,
+          "perfect": 27,
+          "order": "d562e958815d65570624d6530f36a5a8470d69b3c27079ca3ee84132d3fb1171"
+        }
+      }
+    },
+    "half.pass.league": {
+      "distinct": 11,
+      "popular": "100",
+      "frequency": 107,
+      "mean": 0.1367588225838153,
+      "utility": 0.11202147350615778,
+      "passes": 311,
+      "perfect": 24,
+      "order": "1a02934b9f5da3921a6de865887893b964d109972bff378f859f8e925e1b99ae",
+      "constant": {
+        "distinct": 1,
+        "popular": "141",
+        "frequency": 384,
+        "mean": 0.12476887232476162,
+        "utility": 0.09951111191727997,
+        "passes": 286,
+        "perfect": 18,
+        "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd"
+      },
+      "differs": 304,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 11,
+          "popular": "140",
+          "frequency": 47,
+          "mean": 0.003405104422576438,
+          "utility": 0.0025538283169323286,
+          "passes": 4,
+          "perfect": 0,
+          "order": "87fd4d700457ce935d9f8d235be6eab4cf6b1d6478e539b8fbe6e05756ba554b"
+        },
+        "B8-S8": {
+          "distinct": 9,
+          "popular": "100",
+          "frequency": 68,
+          "mean": 0.2701125407450542,
+          "utility": 0.2214891186953832,
+          "passes": 307,
+          "perfect": 24,
+          "order": "8bacd6ef8cf5c856c7539fd3fc88faefbe360c4eeb16847db8943f39d2c3090d"
+        }
+      }
+    },
+    "swap.delivery.sft.617": {
+      "distinct": 30,
+      "popular": "042",
+      "frequency": 90,
+      "mean": 0.164841619374242,
+      "utility": 0.13787348533077337,
+      "passes": 375,
+      "perfect": 37,
+      "order": "f5d99a7291bd329b7b8946024a9b3068335c4d9a22c89452aabe6fe30075dd98",
+      "constant": {
+        "distinct": 1,
+        "popular": "002",
+        "frequency": 384,
+        "mean": 0.1439303450815713,
+        "utility": 0.12006439544666224,
+        "passes": 324,
+        "perfect": 33,
+        "order": "28a8f0b543ec5d23701384df7d98de50e7fdf5864962dcdc61059fdfa8055c90"
+      },
+      "differs": 345,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 21,
+          "popular": "042",
+          "frequency": 45,
+          "mean": 0.004135256907579186,
+          "utility": 0.003101442680684389,
+          "passes": 6,
+          "perfect": 0,
+          "order": "227c0cb3d3d8236c0338e23dcf53b57ac451d2a5c8d36fe0bab9230ae38ed50c"
+        },
+        "B8-S8": {
+          "distinct": 20,
+          "popular": "042",
+          "frequency": 45,
+          "mean": 0.3255479818409048,
+          "utility": 0.27264552798086233,
+          "passes": 369,
+          "perfect": 37,
+          "order": "8dd322e0118d5374d6cc9fa5db14f57380a71ae5490416ddd943ff992db6a0a8"
+        }
+      }
+    },
+    "swap.delivery.sft.1279": {
+      "distinct": 21,
+      "popular": "122",
+      "frequency": 99,
+      "mean": 0.17378662186203023,
+      "utility": 0.14573060983414593,
+      "passes": 394,
+      "perfect": 40,
+      "order": "fa845b6f118acdcf5c73b7cb53e4c7d9827f6d0261a3f47523290191b430ff9a",
+      "constant": {
+        "distinct": 1,
+        "popular": "041",
+        "frequency": 384,
+        "mean": 0.1441937552311683,
+        "utility": 0.11629739398870254,
+        "passes": 318,
+        "perfect": 21,
+        "order": "bb90a926f6d546f646d3bce62d66a940660dc82029626b70e0d2992dc4197105"
+      },
+      "differs": 302,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 18,
+          "popular": "122",
+          "frequency": 45,
+          "mean": 0.000722486087641131,
+          "utility": 0.0005418645657308482,
+          "passes": 1,
+          "perfect": 0,
+          "order": "b3a506e26ce08d94b830f4cb81b14cb9dec4e9f582bf2dcb132cd1538143003c"
+        },
+        "B8-S8": {
+          "distinct": 15,
+          "popular": "122",
+          "frequency": 54,
+          "mean": 0.3468507576364193,
+          "utility": 0.290919355102561,
+          "passes": 393,
+          "perfect": 40,
+          "order": "86106e5688da3872ff08883d060e0c12ded0259350eec71e279968093cbc2233"
+        }
+      }
+    },
+    "swap.delivery.sft.8029": {
+      "distinct": 20,
+      "popular": "122",
+      "frequency": 134,
+      "mean": 0.1585679757948181,
+      "utility": 0.13116055265356982,
+      "passes": 363,
+      "perfect": 33,
+      "order": "fd004a3a279c8e3a1d8a285731c156583d418cbafbeb19dc28a16bc444d9bfa7",
+      "constant": {
+        "distinct": 1,
+        "popular": "031",
+        "frequency": 384,
+        "mean": 0.1409809549396967,
+        "utility": 0.11516307549807792,
+        "passes": 319,
+        "perfect": 25,
+        "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657"
+      },
+      "differs": 384,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 13,
+          "popular": "122",
+          "frequency": 63,
+          "mean": 0.005156992402026274,
+          "utility": 0.0038677443015197057,
+          "passes": 7,
+          "perfect": 0,
+          "order": "cbe8c9c1160add8d38909f7d9ed3cd9c0faa4c8665bbcb3f93c6df46ced5eeab"
+        },
+        "B8-S8": {
+          "distinct": 15,
+          "popular": "122",
+          "frequency": 71,
+          "mean": 0.3119789591876099,
+          "utility": 0.25845336100561994,
+          "passes": 356,
+          "perfect": 33,
+          "order": "01af7fabe70f033dbbfc0de3662fd92a1c12dad3c6e587b2883c626b3438445f"
+        }
+      }
+    },
+    "swap.delivery.sft": {
+      "distinct": 30,
+      "popular": "042",
+      "frequency": 136,
+      "mean": 0.1640165309687545,
+      "utility": 0.13580132756542915,
+      "passes": 371,
+      "perfect": 34,
+      "order": "c759a94c1349156a0f29f7b9d256e658da2968a57b9521611b51cacea8956186",
+      "constant": {
+        "distinct": 1,
+        "popular": "031",
+        "frequency": 384,
+        "mean": 0.1409809549396967,
+        "utility": 0.11516307549807792,
+        "passes": 319,
+        "perfect": 25,
+        "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657"
+      },
+      "differs": 384,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 26,
+          "popular": "042",
+          "frequency": 74,
+          "mean": 0.0014029863255752017,
+          "utility": 0.0010522397441814013,
+          "passes": 2,
+          "perfect": 0,
+          "order": "107a12511a0dc758f42ead278ada8d009d13b198e453e4fc807eda81bfbddc88"
+        },
+        "B8-S8": {
+          "distinct": 16,
+          "popular": "042",
+          "frequency": 62,
+          "mean": 0.3266300756119338,
+          "utility": 0.2705504153866769,
+          "passes": 369,
+          "perfect": 34,
+          "order": "b6159335896ac0941b382c171b220598eb8a254d95054d7e1b6f39f0de194969"
+        }
+      }
+    },
+    "swap.delivery.league.617": {
+      "distinct": 11,
+      "popular": "242",
+      "frequency": 160,
+      "mean": 0.14650035831403763,
+      "utility": 0.12048246890994942,
+      "passes": 331,
+      "perfect": 28,
+      "order": "87bb208b9b07d75c2833ab85ad409846a9f558d2f1eebe3b0dcfffbb2cbc6a2f",
+      "constant": {
+        "distinct": 1,
+        "popular": "141",
+        "frequency": 384,
+        "mean": 0.12476887232476162,
+        "utility": 0.09951111191727997,
+        "passes": 286,
+        "perfect": 18,
+        "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd"
+      },
+      "differs": 364,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 8,
+          "popular": "242",
+          "frequency": 97,
+          "mean": 0.0026731875439022176,
+          "utility": 0.002004890657926663,
+          "passes": 3,
+          "perfect": 0,
+          "order": "bd803e4c1ecbdf5a016a347a5ccc1c48da5dea9081dbd0b1de2a583aa7d1e1ff"
+        },
+        "B8-S8": {
+          "distinct": 9,
+          "popular": "242",
+          "frequency": 63,
+          "mean": 0.29032752908417303,
+          "utility": 0.23896004716197217,
+          "passes": 328,
+          "perfect": 28,
+          "order": "13f32a0a5fc0f3fa93034574c574a0f913cb73ff3897f2c829a57d1d5d900546"
+        }
+      }
+    },
+    "swap.delivery.league.1279": {
+      "distinct": 9,
+      "popular": "140",
+      "frequency": 189,
+      "mean": 0.1531014604121333,
+      "utility": 0.12495499196708372,
+      "passes": 347,
+      "perfect": 27,
+      "order": "03eaa7aadcb5ab3f1f5eee7b41e3588b451dfe57873ed4c45cb0f85eef3d58fa",
+      "constant": {
+        "distinct": 1,
+        "popular": "041",
+        "frequency": 384,
+        "mean": 0.1441937552311683,
+        "utility": 0.11629739398870254,
+        "passes": 318,
+        "perfect": 21,
+        "order": "bb90a926f6d546f646d3bce62d66a940660dc82029626b70e0d2992dc4197105"
+      },
+      "differs": 334,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 7,
+          "popular": "140",
+          "frequency": 82,
+          "mean": 0.0017558025202016475,
+          "utility": 0.0013168518901512357,
+          "passes": 2,
+          "perfect": 0,
+          "order": "6bf2d1b5e8981702279ba561d55f84759c02abacd9fa0cf3c1d2d9a6a7ef53e5"
+        },
+        "B8-S8": {
+          "distinct": 6,
+          "popular": "140",
+          "frequency": 107,
+          "mean": 0.3044471183040649,
+          "utility": 0.24859313204401623,
+          "passes": 345,
+          "perfect": 27,
+          "order": "dae65f58fce7a5d7337d90b58868730eb6992489a5ee07605fdd3591d0888907"
+        }
+      }
+    },
+    "swap.delivery.league.8029": {
+      "distinct": 14,
+      "popular": "042",
+      "frequency": 161,
+      "mean": 0.15322832352060145,
+      "utility": 0.12802603520421182,
+      "passes": 346,
+      "perfect": 34,
+      "order": "8e1fe63407264e50e244cfb5ab1548a5923afb59fcbe9e0c2c6408c0d92fb9be",
+      "constant": {
+        "distinct": 1,
+        "popular": "101",
+        "frequency": 384,
+        "mean": 0.11504246382305287,
+        "utility": 0.09476889877317257,
+        "passes": 263,
+        "perfect": 21,
+        "order": "0e95881376ad06ed6b92e4b78727d52a1c90f300b77f8defe125827f0e4d5f23"
+      },
+      "differs": 375,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 11,
+          "popular": "042",
+          "frequency": 99,
+          "mean": 0.0007851341071253944,
+          "utility": 0.0005888505803440459,
+          "passes": 1,
+          "perfect": 0,
+          "order": "9ded7121a27afa2c29a3a251e5d557e95d3dc76ed216ac782401cc45532d5f05"
+        },
+        "B8-S8": {
+          "distinct": 11,
+          "popular": "042",
+          "frequency": 62,
+          "mean": 0.3056715129340775,
+          "utility": 0.25546321982807957,
+          "passes": 345,
+          "perfect": 34,
+          "order": "2cc301135975b65b0152ed6562d03ad9c87cefb77fccc5077de49646e3168eef"
+        }
+      }
+    },
+    "swap.delivery.league": {
+      "distinct": 12,
+      "popular": "140",
+      "frequency": 119,
+      "mean": 0.15607958726619584,
+      "utility": 0.12922891181242804,
+      "passes": 353,
+      "perfect": 32,
+      "order": "55023b8ffd0bc551ca179c378cd7bc50a350df029ed327fb8cfdc6140d6c8390",
+      "constant": {
+        "distinct": 1,
+        "popular": "041",
+        "frequency": 384,
+        "mean": 0.1441937552311683,
+        "utility": 0.11629739398870254,
+        "passes": 318,
+        "perfect": 21,
+        "order": "bb90a926f6d546f646d3bce62d66a940660dc82029626b70e0d2992dc4197105"
+      },
+      "differs": 364,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 10,
+          "popular": "042",
+          "frequency": 72,
+          "mean": 0.0007851341071253944,
+          "utility": 0.0005888505803440459,
+          "passes": 1,
+          "perfect": 0,
+          "order": "28913ef218f4ed9967dca90db443cbec97727979ac904370e8fdd02217f2e530"
+        },
+        "B8-S8": {
+          "distinct": 11,
+          "popular": "140",
+          "frequency": 77,
+          "mean": 0.3113740404252663,
+          "utility": 0.25786897304451206,
+          "passes": 352,
+          "perfect": 32,
+          "order": "608ff574fa5d27b83183b901db6a72e536a8e93318dc49f5c20b6e705fbe9867"
+        }
+      }
+    },
+    "swap.pass.sft.617": {
+      "distinct": 25,
+      "popular": "242",
+      "frequency": 90,
+      "mean": 0.15289953041937016,
+      "utility": 0.125813222117072,
+      "passes": 349,
+      "perfect": 29,
+      "order": "7d02844d6614cb19af0c797c8cdfde019c623256299d14ae2392c90b4e896b53",
+      "constant": {
+        "distinct": 1,
+        "popular": "031",
+        "frequency": 384,
+        "mean": 0.1409809549396967,
+        "utility": 0.11516307549807792,
+        "passes": 319,
+        "perfect": 25,
+        "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657"
+      },
+      "differs": 384,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 18,
+          "popular": "242",
+          "frequency": 51,
+          "mean": 0.006114307656113971,
+          "utility": 0.004585730742085479,
+          "passes": 8,
+          "perfect": 0,
+          "order": "118c855b7a53b320648ac36adc8029f6478c7d333a349270eedfcbc8c895805c"
+        },
+        "B8-S8": {
+          "distinct": 19,
+          "popular": "242",
+          "frequency": 39,
+          "mean": 0.2996847531826264,
+          "utility": 0.2470407134920585,
+          "passes": 341,
+          "perfect": 29,
+          "order": "31dac3620093eecc0af0a35a72adec4b1fd0b2685fe4a07ef8a6c853c17e400f"
+        }
+      }
+    },
+    "swap.pass.sft.1279": {
+      "distinct": 18,
+      "popular": "041",
+      "frequency": 65,
+      "mean": 0.1624599822901119,
+      "utility": 0.13607606568948583,
+      "passes": 368,
+      "perfect": 36,
+      "order": "34f10f576bc72a08d8053d1596e184044133e0d1a4ab4c5b4d2d4178b64c82aa",
+      "constant": {
+        "distinct": 1,
+        "popular": "041",
+        "frequency": 384,
+        "mean": 0.1441937552311683,
+        "utility": 0.11629739398870254,
+        "passes": 318,
+        "perfect": 21,
+        "order": "bb90a926f6d546f646d3bce62d66a940660dc82029626b70e0d2992dc4197105"
+      },
+      "differs": 319,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 17,
+          "popular": "042",
+          "frequency": 38,
+          "mean": 0.0014862391646190281,
+          "utility": 0.0011146793734642712,
+          "passes": 2,
+          "perfect": 0,
+          "order": "9980fdd9320e622aacb59599f697a0983ddaca8db20837052702d2cd9a1b1b15"
+        },
+        "B8-S8": {
+          "distinct": 14,
+          "popular": "041",
+          "frequency": 43,
+          "mean": 0.3234337254156048,
+          "utility": 0.2710374520055074,
+          "passes": 366,
+          "perfect": 36,
+          "order": "f332070330c851b45bda376278a2ccea31cf05cc9d0cc5f441c53040536e5dc3"
+        }
+      }
+    },
+    "swap.pass.sft.8029": {
+      "distinct": 17,
+      "popular": "122",
+      "frequency": 185,
+      "mean": 0.16310269756404194,
+      "utility": 0.13601457666313,
+      "passes": 376,
+      "perfect": 37,
+      "order": "7a115f45051e779a42f18d6745406a7e9c293da4e670b9fc298d47fb582e0cec",
+      "constant": {
+        "distinct": 1,
+        "popular": "031",
+        "frequency": 384,
+        "mean": 0.1409809549396967,
+        "utility": 0.11516307549807792,
+        "passes": 319,
+        "perfect": 25,
+        "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657"
+      },
+      "differs": 384,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 13,
+          "popular": "122",
+          "frequency": 95,
+          "mean": 0.0029322013035426794,
+          "utility": 0.00219915097765701,
+          "passes": 4,
+          "perfect": 0,
+          "order": "075bf3a34b476d739624620742f4b6ef6f80e0d3161b057951a5027226bc2dcd"
+        },
+        "B8-S8": {
+          "distinct": 10,
+          "popular": "122",
+          "frequency": 90,
+          "mean": 0.3232731938245412,
+          "utility": 0.26983000234860305,
+          "passes": 372,
+          "perfect": 37,
+          "order": "893e3b55fc95a2c3c93b8a3f67ee9a770371634179cfd024117c43acca60bdda"
+        }
+      }
+    },
+    "swap.pass.sft": {
+      "distinct": 24,
+      "popular": "122",
+      "frequency": 127,
+      "mean": 0.1626191162776926,
+      "utility": 0.13596479632312258,
+      "passes": 371,
+      "perfect": 37,
+      "order": "b3bf9ee1dfe6f51cd9c76668e587a56644cc1b69bdb5e49db12152e69692bfe8",
+      "constant": {
+        "distinct": 1,
+        "popular": "031",
+        "frequency": 384,
+        "mean": 0.1409809549396967,
+        "utility": 0.11516307549807792,
+        "passes": 319,
+        "perfect": 25,
+        "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657"
+      },
+      "differs": 384,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 19,
+          "popular": "042",
+          "frequency": 64,
+          "mean": 0.0014464878978253763,
+          "utility": 0.001084865923369032,
+          "passes": 2,
+          "perfect": 0,
+          "order": "204155f6ffe12e90e1a2ac467c32b1846e5e3d01862b7314a1855f70ba205c0d"
+        },
+        "B8-S8": {
+          "distinct": 16,
+          "popular": "122",
+          "frequency": 64,
+          "mean": 0.32379174465755983,
+          "utility": 0.27084472672287613,
+          "passes": 369,
+          "perfect": 37,
+          "order": "9033143efa0e0651d4286534ad56e5365ffe44142664fc164311d3b793439219"
+        }
+      }
+    },
+    "swap.pass.league.617": {
+      "distinct": 14,
+      "popular": "140",
+      "frequency": 217,
+      "mean": 0.15251888951269027,
+      "utility": 0.1256061915201356,
+      "passes": 345,
+      "perfect": 27,
+      "order": "0a60de5a1dc23e8c67d3f9dc1abce2f9d5b622cfbf5b5c31c6b35b02a2855e68",
+      "constant": {
+        "distinct": 1,
+        "popular": "141",
+        "frequency": 384,
+        "mean": 0.12476887232476162,
+        "utility": 0.09951111191727997,
+        "passes": 286,
+        "perfect": 18,
+        "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd"
+      },
+      "differs": 375,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 11,
+          "popular": "140",
+          "frequency": 93,
+          "mean": 0.0015717375189306128,
+          "utility": 0.0011788031391979593,
+          "passes": 2,
+          "perfect": 0,
+          "order": "62edbc75f42f1d5480bb689cda70c05e20d3c6a866567f88ecfb8ebf087230d5"
+        },
+        "B8-S8": {
+          "distinct": 14,
+          "popular": "140",
+          "frequency": 124,
+          "mean": 0.3034660415064499,
+          "utility": 0.2500335799010733,
+          "passes": 343,
+          "perfect": 27,
+          "order": "936075b416e52c5adf5c5f4c372b0d3f802c61cf60329417b1869ea553ff48a9"
+        }
+      }
+    },
+    "swap.pass.league.1279": {
+      "distinct": 17,
+      "popular": "122",
+      "frequency": 100,
+      "mean": 0.15977486840059843,
+      "utility": 0.1323052379412078,
+      "passes": 363,
+      "perfect": 31,
+      "order": "c4896f6cf59d300fb9786adb85caa76cb32310cb987ef69abf8b37c01f596b94",
+      "constant": {
+        "distinct": 1,
+        "popular": "100",
+        "frequency": 384,
+        "mean": 0.12126687387022433,
+        "utility": 0.09946973119930902,
+        "passes": 272,
+        "perfect": 20,
+        "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf"
+      },
+      "differs": 313,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 13,
+          "popular": "122",
+          "frequency": 50,
+          "mean": 0.0024802117336884155,
+          "utility": 0.001860158800266312,
+          "passes": 3,
+          "perfect": 0,
+          "order": "fe3560fd0f42bc1d9ec3deef964831660e135d79ad5ae3fcf9467306463eb5f0"
+        },
+        "B8-S8": {
+          "distinct": 15,
+          "popular": "100",
+          "frequency": 55,
+          "mean": 0.31706952506750846,
+          "utility": 0.2627503170821493,
+          "passes": 360,
+          "perfect": 31,
+          "order": "8336b745b0e8c380bbefd359d8c465b499ed94c59351b7f1e11a1cde8be02390"
+        }
+      }
+    },
+    "swap.pass.league.8029": {
+      "distinct": 16,
+      "popular": "122",
+      "frequency": 155,
+      "mean": 0.15797639513956602,
+      "utility": 0.13028547298329107,
+      "passes": 358,
+      "perfect": 30,
+      "order": "994cd6522cb9f8dc50140bafd4f05e9448d176d6b70a646af20f2f16f184d1b4",
+      "constant": {
+        "distinct": 1,
+        "popular": "031",
+        "frequency": 384,
+        "mean": 0.1409809549396967,
+        "utility": 0.11516307549807792,
+        "passes": 319,
+        "perfect": 25,
+        "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657"
+      },
+      "differs": 354,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 13,
+          "popular": "122",
+          "frequency": 75,
+          "mean": 0.0007735591932565376,
+          "utility": 0.0005801693949424032,
+          "passes": 1,
+          "perfect": 0,
+          "order": "4a5427a604807651ec2adb7b1805ccfe743c4f422343f0b7fbaf48d9c27e5d7a"
+        },
+        "B8-S8": {
+          "distinct": 13,
+          "popular": "122",
+          "frequency": 80,
+          "mean": 0.3151792310858755,
+          "utility": 0.25999077657163977,
+          "passes": 357,
+          "perfect": 30,
+          "order": "40e54d8eb637b9a6c420e6176d9e61aecc2b53d682e27daed8d80051a84d86d2"
+        }
+      }
+    },
+    "swap.pass.league": {
+      "distinct": 15,
+      "popular": "140",
+      "frequency": 159,
+      "mean": 0.157460808189171,
+      "utility": 0.1301955215244008,
+      "passes": 356,
+      "perfect": 30,
+      "order": "d73ef2bbd105b7800cd55eff1a2d856d264e574a9951b7f8a5c658a3666e3c89",
+      "constant": {
+        "distinct": 1,
+        "popular": "031",
+        "frequency": 384,
+        "mean": 0.1409809549396967,
+        "utility": 0.11516307549807792,
+        "passes": 319,
+        "perfect": 25,
+        "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657"
+      },
+      "differs": 384,
+      "meshes": {
+        "B8-S16": {
+          "distinct": 13,
+          "popular": "140",
+          "frequency": 69,
+          "mean": 0.0015395468531478427,
+          "utility": 0.001154660139860882,
+          "passes": 2,
+          "perfect": 0,
+          "order": "074aa8925262f4724d3ddee57cd3b0ef0172d9cddc786461017e92187aec773c"
+        },
+        "B8-S8": {
+          "distinct": 14,
+          "popular": "140",
+          "frequency": 90,
+          "mean": 0.31338206952519415,
+          "utility": 0.25923638290894074,
+          "passes": 354,
+          "perfect": 30,
+          "order": "11c249cc5f662905f5bb084fad956c4dc254cc2904906b24de135ee27a32d79e"
+        }
+      }
+    },
+    "training_mean": {
+      "distinct": 1,
+      "popular": "000",
+      "frequency": 384,
+      "mean": 0.13564204765003893,
+      "utility": 0.11284969096064502,
+      "passes": 302,
+      "perfect": 27,
+      "order": "41ade075c57c540b5920a6bb3f3d1878c28f8ade9a302f35d0fe2b6131af7c29",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "000",
+          "frequency": 192,
+          "mean": 0.002570523552717988,
+          "utility": 0.0019278926645384914,
+          "passes": 3,
+          "perfect": 0,
+          "order": "6576af9a6457d5fdecace09e79e867e8f230691f4e3e0d40f79b700d68c28b66"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "000",
+          "frequency": 192,
+          "mean": 0.2687135717473599,
+          "utility": 0.22377148925675158,
+          "passes": 299,
+          "perfect": 27,
+          "order": "6576af9a6457d5fdecace09e79e867e8f230691f4e3e0d40f79b700d68c28b66"
+        }
+      }
+    },
+    "training_pass": {
+      "distinct": 1,
+      "popular": "120",
+      "frequency": 384,
+      "mean": 0.12713240607855988,
+      "utility": 0.10493573540278057,
+      "passes": 304,
+      "perfect": 26,
+      "order": "1810728d9eeade7c8a0d69c86f9fbee30d6cc0c17fa9c35174ed65f083cde4c2",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "120",
+          "frequency": 192,
+          "mean": 0.0015794438613298707,
+          "utility": 0.001184582895997403,
+          "passes": 2,
+          "perfect": 0,
+          "order": "f75663c8cfc3cf7b370290a4713661f065b7a8f39c2346e11fdec23d8b3e40e6"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "120",
+          "frequency": 192,
+          "mean": 0.2526853682957899,
+          "utility": 0.20868688790956377,
+          "passes": 302,
+          "perfect": 26,
+          "order": "f75663c8cfc3cf7b370290a4713661f065b7a8f39c2346e11fdec23d8b3e40e6"
+        }
+      }
+    },
+    "training_utility": {
+      "distinct": 1,
+      "popular": "000",
+      "frequency": 384,
+      "mean": 0.13564204765003893,
+      "utility": 0.11284969096064502,
+      "passes": 302,
+      "perfect": 27,
+      "order": "41ade075c57c540b5920a6bb3f3d1878c28f8ade9a302f35d0fe2b6131af7c29",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "000",
+          "frequency": 192,
+          "mean": 0.002570523552717988,
+          "utility": 0.0019278926645384914,
+          "passes": 3,
+          "perfect": 0,
+          "order": "6576af9a6457d5fdecace09e79e867e8f230691f4e3e0d40f79b700d68c28b66"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "000",
+          "frequency": 192,
+          "mean": 0.2687135717473599,
+          "utility": 0.22377148925675158,
+          "passes": 299,
+          "perfect": 27,
+          "order": "6576af9a6457d5fdecace09e79e867e8f230691f4e3e0d40f79b700d68c28b66"
+        }
+      }
+    },
+    "raw.delivery.sft.constant": {
+      "distinct": 1,
+      "popular": "002",
+      "frequency": 384,
+      "mean": 0.1439303450815713,
+      "utility": 0.12006439544666224,
+      "passes": 324,
+      "perfect": 33,
+      "order": "28a8f0b543ec5d23701384df7d98de50e7fdf5864962dcdc61059fdfa8055c90",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "002",
+          "frequency": 192,
+          "mean": 0.0009444931481522332,
+          "utility": 0.0007083698611141748,
+          "passes": 1,
+          "perfect": 0,
+          "order": "5e917675fa995b0d312fc81c0a325f5bfd69b46a67570d4e28020f6a6c667ff5"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "002",
+          "frequency": 192,
+          "mean": 0.2869161970149903,
+          "utility": 0.2394204210322103,
+          "passes": 323,
+          "perfect": 33,
+          "order": "5e917675fa995b0d312fc81c0a325f5bfd69b46a67570d4e28020f6a6c667ff5"
+        }
+      }
+    },
+    "raw.delivery.league.constant": {
+      "distinct": 1,
+      "popular": "100",
+      "frequency": 384,
+      "mean": 0.12126687387022433,
+      "utility": 0.09946973119930902,
+      "passes": 272,
+      "perfect": 20,
+      "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "100",
+          "frequency": 192,
+          "mean": 0.0035490846346433263,
+          "utility": 0.002661813475982495,
+          "passes": 4,
+          "perfect": 0,
+          "order": "70b3a389cac8c761ea5943760ce70b2257d97079a48d14526ac817d20aa40408"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "100",
+          "frequency": 192,
+          "mean": 0.23898466310580532,
+          "utility": 0.19627764892263555,
+          "passes": 268,
+          "perfect": 20,
+          "order": "70b3a389cac8c761ea5943760ce70b2257d97079a48d14526ac817d20aa40408"
+        }
+      }
+    },
+    "raw.pass.sft.constant": {
+      "distinct": 1,
+      "popular": "131",
+      "frequency": 384,
+      "mean": 0.12405895464548812,
+      "utility": 0.10211147522227508,
+      "passes": 290,
+      "perfect": 23,
+      "order": "fe8235ccd30fa3ed99e37dc0733cc377c75845e021e629e78e9028ced33b2d67",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "131",
+          "frequency": 192,
+          "mean": 0.0008285031873709742,
+          "utility": 0.0006213773905282306,
+          "passes": 1,
+          "perfect": 0,
+          "order": "f6045b2407496da85fb233690789a60827a51cb84cfe08f33d16daf4fb27f92c"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "131",
+          "frequency": 192,
+          "mean": 0.24728940610360528,
+          "utility": 0.2036015730540219,
+          "passes": 289,
+          "perfect": 23,
+          "order": "f6045b2407496da85fb233690789a60827a51cb84cfe08f33d16daf4fb27f92c"
+        }
+      }
+    },
+    "raw.pass.league.constant": {
+      "distinct": 1,
+      "popular": "141",
+      "frequency": 384,
+      "mean": 0.12476887232476162,
+      "utility": 0.09951111191727997,
+      "passes": 286,
+      "perfect": 18,
+      "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "141",
+          "frequency": 192,
+          "mean": 0.0008285031873709742,
+          "utility": 0.0006213773905282306,
+          "passes": 1,
+          "perfect": 0,
+          "order": "a70ddbffb72fbcc1749ccfdf695841cf582f25cb12ea8597703b95f961fff2a2"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "141",
+          "frequency": 192,
+          "mean": 0.24870924146215226,
+          "utility": 0.19840084644403175,
+          "passes": 285,
+          "perfect": 18,
+          "order": "a70ddbffb72fbcc1749ccfdf695841cf582f25cb12ea8597703b95f961fff2a2"
+        }
+      }
+    },
+    "half.delivery.sft.constant": {
+      "distinct": 1,
+      "popular": "100",
+      "frequency": 384,
+      "mean": 0.12126687387022433,
+      "utility": 0.09946973119930902,
+      "passes": 272,
+      "perfect": 20,
+      "order": "e62a6ee604334d16928694c1da5775df4fcd99fcbf11922699799392eff42fcf",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "100",
+          "frequency": 192,
+          "mean": 0.0035490846346433263,
+          "utility": 0.002661813475982495,
+          "passes": 4,
+          "perfect": 0,
+          "order": "70b3a389cac8c761ea5943760ce70b2257d97079a48d14526ac817d20aa40408"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "100",
+          "frequency": 192,
+          "mean": 0.23898466310580532,
+          "utility": 0.19627764892263555,
+          "passes": 268,
+          "perfect": 20,
+          "order": "70b3a389cac8c761ea5943760ce70b2257d97079a48d14526ac817d20aa40408"
+        }
+      }
+    },
+    "half.delivery.league.constant": {
+      "distinct": 1,
+      "popular": "141",
+      "frequency": 384,
+      "mean": 0.12476887232476162,
+      "utility": 0.09951111191727997,
+      "passes": 286,
+      "perfect": 18,
+      "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "141",
+          "frequency": 192,
+          "mean": 0.0008285031873709742,
+          "utility": 0.0006213773905282306,
+          "passes": 1,
+          "perfect": 0,
+          "order": "a70ddbffb72fbcc1749ccfdf695841cf582f25cb12ea8597703b95f961fff2a2"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "141",
+          "frequency": 192,
+          "mean": 0.24870924146215226,
+          "utility": 0.19840084644403175,
+          "passes": 285,
+          "perfect": 18,
+          "order": "a70ddbffb72fbcc1749ccfdf695841cf582f25cb12ea8597703b95f961fff2a2"
+        }
+      }
+    },
+    "half.pass.sft.constant": {
+      "distinct": 1,
+      "popular": "002",
+      "frequency": 384,
+      "mean": 0.1439303450815713,
+      "utility": 0.12006439544666224,
+      "passes": 324,
+      "perfect": 33,
+      "order": "28a8f0b543ec5d23701384df7d98de50e7fdf5864962dcdc61059fdfa8055c90",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "002",
+          "frequency": 192,
+          "mean": 0.0009444931481522332,
+          "utility": 0.0007083698611141748,
+          "passes": 1,
+          "perfect": 0,
+          "order": "5e917675fa995b0d312fc81c0a325f5bfd69b46a67570d4e28020f6a6c667ff5"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "002",
+          "frequency": 192,
+          "mean": 0.2869161970149903,
+          "utility": 0.2394204210322103,
+          "passes": 323,
+          "perfect": 33,
+          "order": "5e917675fa995b0d312fc81c0a325f5bfd69b46a67570d4e28020f6a6c667ff5"
+        }
+      }
+    },
+    "half.pass.league.constant": {
+      "distinct": 1,
+      "popular": "141",
+      "frequency": 384,
+      "mean": 0.12476887232476162,
+      "utility": 0.09951111191727997,
+      "passes": 286,
+      "perfect": 18,
+      "order": "2d55d612477db63571b7a5a9a0f262249130d9235a67b2bccb7d470aa8732bfd",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "141",
+          "frequency": 192,
+          "mean": 0.0008285031873709742,
+          "utility": 0.0006213773905282306,
+          "passes": 1,
+          "perfect": 0,
+          "order": "a70ddbffb72fbcc1749ccfdf695841cf582f25cb12ea8597703b95f961fff2a2"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "141",
+          "frequency": 192,
+          "mean": 0.24870924146215226,
+          "utility": 0.19840084644403175,
+          "passes": 285,
+          "perfect": 18,
+          "order": "a70ddbffb72fbcc1749ccfdf695841cf582f25cb12ea8597703b95f961fff2a2"
+        }
+      }
+    },
+    "swap.delivery.sft.constant": {
+      "distinct": 1,
+      "popular": "031",
+      "frequency": 384,
+      "mean": 0.1409809549396967,
+      "utility": 0.11516307549807792,
+      "passes": 319,
+      "perfect": 25,
+      "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "031",
+          "frequency": 192,
+          "mean": 0.00034528628428147725,
+          "utility": 0.00025896471321110794,
+          "passes": 1,
+          "perfect": 0,
+          "order": "146052cf59ecf6e8f36f2b5cff0150120aa09aafdef93f433adeb989d6c51187"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "031",
+          "frequency": 192,
+          "mean": 0.2816166235951119,
+          "utility": 0.23006718628294473,
+          "passes": 318,
+          "perfect": 25,
+          "order": "146052cf59ecf6e8f36f2b5cff0150120aa09aafdef93f433adeb989d6c51187"
+        }
+      }
+    },
+    "swap.delivery.league.constant": {
+      "distinct": 1,
+      "popular": "041",
+      "frequency": 384,
+      "mean": 0.1441937552311683,
+      "utility": 0.11629739398870254,
+      "passes": 318,
+      "perfect": 21,
+      "order": "bb90a926f6d546f646d3bce62d66a940660dc82029626b70e0d2992dc4197105",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "041",
+          "frequency": 192,
+          "mean": 0.000846372311846348,
+          "utility": 0.000634779233884761,
+          "passes": 1,
+          "perfect": 0,
+          "order": "88e2170bf69083376c09faf9a653b80c2e0fc4f75016b986068d1213b3e2009b"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "041",
+          "frequency": 192,
+          "mean": 0.28754113815049026,
+          "utility": 0.2319600087435203,
+          "passes": 317,
+          "perfect": 21,
+          "order": "88e2170bf69083376c09faf9a653b80c2e0fc4f75016b986068d1213b3e2009b"
+        }
+      }
+    },
+    "swap.pass.sft.constant": {
+      "distinct": 1,
+      "popular": "031",
+      "frequency": 384,
+      "mean": 0.1409809549396967,
+      "utility": 0.11516307549807792,
+      "passes": 319,
+      "perfect": 25,
+      "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "031",
+          "frequency": 192,
+          "mean": 0.00034528628428147725,
+          "utility": 0.00025896471321110794,
+          "passes": 1,
+          "perfect": 0,
+          "order": "146052cf59ecf6e8f36f2b5cff0150120aa09aafdef93f433adeb989d6c51187"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "031",
+          "frequency": 192,
+          "mean": 0.2816166235951119,
+          "utility": 0.23006718628294473,
+          "passes": 318,
+          "perfect": 25,
+          "order": "146052cf59ecf6e8f36f2b5cff0150120aa09aafdef93f433adeb989d6c51187"
+        }
+      }
+    },
+    "swap.pass.league.constant": {
+      "distinct": 1,
+      "popular": "031",
+      "frequency": 384,
+      "mean": 0.1409809549396967,
+      "utility": 0.11516307549807792,
+      "passes": 319,
+      "perfect": 25,
+      "order": "951d5e153a4002a469424576b09516b58e8b9027c8466c6d0267ae54f2145657",
+      "meshes": {
+        "B8-S16": {
+          "distinct": 1,
+          "popular": "031",
+          "frequency": 192,
+          "mean": 0.00034528628428147725,
+          "utility": 0.00025896471321110794,
+          "passes": 1,
+          "perfect": 0,
+          "order": "146052cf59ecf6e8f36f2b5cff0150120aa09aafdef93f433adeb989d6c51187"
+        },
+        "B8-S8": {
+          "distinct": 1,
+          "popular": "031",
+          "frequency": 192,
+          "mean": 0.2816166235951119,
+          "utility": 0.23006718628294473,
+          "passes": 318,
+          "perfect": 25,
+          "order": "146052cf59ecf6e8f36f2b5cff0150120aa09aafdef93f433adeb989d6c51187"
+        }
+      }
+    }
+  },
+  "training_order": "73108f2c8a0fa67630a919b7cdc24e4dd94784ab1867f94fd5d761d71474a399",
+  "modal": {
+    "raw.delivery.sft.617": "021",
+    "raw.delivery.sft.1279": "002",
+    "raw.delivery.sft.8029": "131",
+    "raw.delivery.sft": "002",
+    "raw.delivery.league.617": "101",
+    "raw.delivery.league.1279": "100",
+    "raw.delivery.league.8029": "141",
+    "raw.delivery.league": "100",
+    "raw.pass.sft.617": "021",
+    "raw.pass.sft.1279": "131",
+    "raw.pass.sft.8029": "100",
+    "raw.pass.sft": "131",
+    "raw.pass.league.617": "140",
+    "raw.pass.league.1279": "100",
+    "raw.pass.league.8029": "141",
+    "raw.pass.league": "141",
+    "half.delivery.sft.617": "021",
+    "half.delivery.sft.1279": "031",
+    "half.delivery.sft.8029": "100",
+    "half.delivery.sft": "100",
+    "half.delivery.league.617": "101",
+    "half.delivery.league.1279": "100",
+    "half.delivery.league.8029": "141",
+    "half.delivery.league": "141",
+    "half.pass.sft.617": "040",
+    "half.pass.sft.1279": "031",
+    "half.pass.sft.8029": "100",
+    "half.pass.sft": "002",
+    "half.pass.league.617": "011",
+    "half.pass.league.1279": "100",
+    "half.pass.league.8029": "031",
+    "half.pass.league": "141",
+    "swap.delivery.sft.617": "002",
+    "swap.delivery.sft.1279": "041",
+    "swap.delivery.sft.8029": "031",
+    "swap.delivery.sft": "031",
+    "swap.delivery.league.617": "141",
+    "swap.delivery.league.1279": "041",
+    "swap.delivery.league.8029": "101",
+    "swap.delivery.league": "041",
+    "swap.pass.sft.617": "031",
+    "swap.pass.sft.1279": "041",
+    "swap.pass.sft.8029": "031",
+    "swap.pass.sft": "031",
+    "swap.pass.league.617": "141",
+    "swap.pass.league.1279": "100",
+    "swap.pass.league.8029": "031",
+    "swap.pass.league": "031"
+  },
+  "fold_check": {
+    "train": {
+      "total": 172800,
+      "changed": 0,
+      "max_error": 5.340576171875e-05
+    },
+    "validation": {
+      "total": 13824,
+      "changed": 0,
+      "max_error": 4.57763671875e-05
+    },
+    "test": {
+      "total": 34560,
+      "changed": 0,
+      "max_error": 4.9591064453125e-05
+    }
+  },
+  "shares": {
+    "train": {
+      "raw": 0.9678828478036205,
+      "half": 0.500000000005633,
+      "swap": 0.03211715219210322
+    },
+    "validation": {
+      "raw": 0.9702119034740713,
+      "half": 0.5194114400836418,
+      "swap": 0.03462181251681129
+    },
+    "test": {
+      "raw": 0.9709264620075924,
+      "half": 0.5256528276941296,
+      "swap": 0.03546775313618744
+    }
+  }
+}

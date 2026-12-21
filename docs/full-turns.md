@@ -97,6 +97,26 @@ python scripts/turn_inputs.py short
 python scripts/turn_replay.py runs/second-build --out runs/my-comparison.json
 ```
 
+## What changed with full-turn training?
+
+The two training stages use **75,897 distinct motions**, including 28,625 recovered from earlier studies. Across the two sets of 4,800 requests these supply 2,880,000 pass checks. Only 2,300 supervised requests and 2,275 self-play requests have any placement that passes all four conditions. The limiting pair was S8–S16 with three such requests in supervision and two in self-play. See the [motion ledger](../reports/full-train.json), [training limits](../reports/turn-limits-train.json) and [self-play limits](../reports/turn-limits-play.json).
+
+The [18 fits](../reports/full-fits.json) use the same frozen GPT-OSS-120B representation. The six supervised fits and twelve continuations together took 7,200 optimizer updates. The nine duel policies saw 5,529,600 pairwise comparisons, including the short-feedback controls. Three direct policies saw the same number of proposals per fit, with no opponent. Both machines agreed on all 27,840 [submitted first choices](../reports/full-choices.json) for the 960 test requests, counting all controls. We recorded these before scoring the requests.
+
+| Validation policy | Mean credited delivery | Individual passes / 1,536 | All four / 384 |
+| --- | ---: | ---: | ---: |
+| Unmodified model | 7.68% | 179 | 16 |
+| Short supervision | 12.73% | 288 | 24 |
+| Short supervision and short duels | 13.75% | 313 | 26 |
+| Short supervision and full duels | 13.66% | 310 | 18 |
+| Full supervision | 12.36% | 280 | 26 |
+| Full supervision and full duels | 13.80% | 313 | 23 |
+| Full supervision and direct reward | 13.69% | 321 | 26 |
+
+Self-play after full supervision added 33 individual passes on validation but lost three requests with complete coverage. The two self-play ensembles made for their own feedback lengths had the same count of individual passes. These are averages of probabilities across the three seeds before choosing a move. For deployment, validation selected the individual checkpoint **full.league.8029** with 13.67% mean credited delivery, 314 individual passes and 20 passes on all conditions. The three-seed comparison remains the primary analysis.
+
+The comparison with explicit physical information is important. The [geometry policy](../reports/coordinates-full.json) that trained directly on full-turn rewards achieved 20.90% mean delivery and complete coverage on 51 validation requests. The same architecture reached 19.38% and 39 requests with supervision alone and 17.75% and 32 requests with the league. These controls cannot establish whether those differences carry over to other gear pairs.
+
 ## Trace a grade to the underlying simulation
 
 Each split has a motion table. The `train` motion table is shared by supervision and self-play. In a request's full-cycle row, the element `motion[action][condition]` is a zero-based row number in that split's motion table. Both `delivery` and `passed` have the same shape. Each motion also has a token derived from its settings. The compressed CSV for archival replay is sorted by this token. Its line numbers differ from those of the motion table.

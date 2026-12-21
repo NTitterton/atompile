@@ -1,0 +1,1896 @@
+{
+  "script": "5be6d506d41edf319e9f18246e9cdc7fe4c464a6984bafb89d947ed611deacf8",
+  "contact": "a4056c32f372ea224548193086e2271e72e01a0868cfdfed0fd7e8b5ba4c4e4d",
+  "stage": "full",
+  "training": "0c3461421be0805f4d84bada76e0929165dd12c2f479f0e60eee09662507d786",
+  "comparator": "effbc2b3a999bd0781254c72eae24820d64f1182478ca681e799c4c053c89e4e",
+  "menu": "6dba20236f4d1a9a2f222cb58b04467a077f9e2da6f380f0b1b7b5715a0c4d34",
+  "choices": "7e7b7268c6c984ecb0813627743b35d05abd1369699780b39bd5fa5291b646e7",
+  "roles": {
+    "validation": {
+      "requests": 384,
+      "order": "f3c59e3e40e1fd5e70eb946ce7ab06c6a4d300d064686305ac3e7112536ad31e"
+    },
+    "test": {
+      "requests": 960,
+      "order": "92b41ab8d83b8ac48e880cd83a218e366110c7166ca63b86d3c50804054215c8"
+    },
+    "disjoint": {
+      "requests": 336,
+      "order": "7fd69daeaf1e610a5b97dcb43030c9702ca26eaf8133487673f5cad2632e0264"
+    }
+  },
+  "policies": [
+    "field.sft.617",
+    "field.sft.1279",
+    "field.sft.8029",
+    "field.sft",
+    "field.league.617",
+    "field.league.1279",
+    "field.league.8029",
+    "field.league",
+    "field.direct.617",
+    "field.direct.1279",
+    "field.direct.8029",
+    "field.direct",
+    "mean.sft.617",
+    "mean.sft.1279",
+    "mean.sft.8029",
+    "mean.sft",
+    "mean.league.617",
+    "mean.league.1279",
+    "mean.league.8029",
+    "mean.league",
+    "mean.direct.617",
+    "mean.direct.1279",
+    "mean.direct.8029",
+    "mean.direct",
+    "contact.sft.617",
+    "contact.sft.1279",
+    "contact.sft.8029",
+    "contact.sft",
+    "contact.league.617",
+    "contact.league.1279",
+    "contact.league.8029",
+    "contact.league",
+    "contact.direct.617",
+    "contact.direct.1279",
+    "contact.direct.8029",
+    "contact.direct",
+    "spatial.sft.617",
+    "spatial.sft.1279",
+    "spatial.sft.8029",
+    "spatial.sft",
+    "spatial.league.617",
+    "spatial.league.1279",
+    "spatial.league.8029",
+    "spatial.league",
+    "spatial.direct.617",
+    "spatial.direct.1279",
+    "spatial.direct.8029",
+    "spatial.direct",
+    "geometry.sft.617",
+    "geometry.sft.1279",
+    "geometry.sft.8029",
+    "geometry.sft",
+    "geometry.league.617",
+    "geometry.league.1279",
+    "geometry.league.8029",
+    "geometry.league",
+    "geometry.direct.617",
+    "geometry.direct.1279",
+    "geometry.direct.8029",
+    "geometry.direct"
+  ],
+  "validation": {
+    "labels": "020c3c3c03f3132cc6e873f8324ecad18ebd9ce005a4cb821c98448478fdcef7",
+    "all": {
+      "field.sft.617": {
+        "distinct": 58,
+        "popular": "442",
+        "frequency": 28,
+        "mean": 0.20801909227586726,
+        "utility": 0.17536043680661884,
+        "passes": 459,
+        "perfect": 49,
+        "order": "f8a76c2ac2955f484ada355e0f0d0dce411646742b7664735a57e619d3902761"
+      },
+      "field.sft.1279": {
+        "distinct": 65,
+        "popular": "000",
+        "frequency": 27,
+        "mean": 0.21464653233877584,
+        "utility": 0.18072609182086471,
+        "passes": 480,
+        "perfect": 50,
+        "order": "8decd802b6501c2f209b1e9c2b1bb1f0e5f1de28dc16612f0f55728ed6d01ec8"
+      },
+      "field.sft.8029": {
+        "distinct": 61,
+        "popular": "002",
+        "frequency": 36,
+        "mean": 0.2064959011485662,
+        "utility": 0.17312159446547173,
+        "passes": 460,
+        "perfect": 47,
+        "order": "90c7a477935433b9532820efcb35d29217656539c6404e2d02b276aa932328fc"
+      },
+      "field.sft": {
+        "distinct": 62,
+        "popular": "002",
+        "frequency": 30,
+        "mean": 0.2089782026620488,
+        "utility": 0.17606687587964584,
+        "passes": 465,
+        "perfect": 49,
+        "order": "d59232dc6550664e48b78e0516781e6b599840b4f9c2659ea30c45f0fcbe6570"
+      },
+      "field.league.617": {
+        "distinct": 43,
+        "popular": "442",
+        "frequency": 33,
+        "mean": 0.19009487003553924,
+        "utility": 0.15364301600991045,
+        "passes": 414,
+        "perfect": 29,
+        "order": "a3d34cda2e53a43a37fad5754971675e84b6f0f5d0dc2988858dc8e475dccfe3"
+      },
+      "field.league.1279": {
+        "distinct": 48,
+        "popular": "441",
+        "frequency": 43,
+        "mean": 0.1883816513930002,
+        "utility": 0.1521397676249023,
+        "passes": 409,
+        "perfect": 29,
+        "order": "6236d7689b98f259419edfaf0a398821d6a78679261acfbf39d4a351f24a0263"
+      },
+      "field.league.8029": {
+        "distinct": 42,
+        "popular": "402",
+        "frequency": 44,
+        "mean": 0.18838548862899826,
+        "utility": 0.15453263710838144,
+        "passes": 410,
+        "perfect": 34,
+        "order": "749533bb6892faa80c973bc9d43f28c29ad052195034e164e50257dfa8b9af99"
+      },
+      "field.league": {
+        "distinct": 44,
+        "popular": "441",
+        "frequency": 30,
+        "mean": 0.18951206513729058,
+        "utility": 0.15531868859348655,
+        "passes": 412,
+        "perfect": 34,
+        "order": "4fc851c92431674403f41311546ebd4adb08b188dc89e1e58002fca5b57b7af0"
+      },
+      "field.direct.617": {
+        "distinct": 65,
+        "popular": "402",
+        "frequency": 37,
+        "mean": 0.20241701901461442,
+        "utility": 0.1672579366911003,
+        "passes": 457,
+        "perfect": 41,
+        "order": "9acdebc4125702fc38210e85c5ad249e8d08c01a80fcbd48e033c0cdea27cffe"
+      },
+      "field.direct.1279": {
+        "distinct": 59,
+        "popular": "400",
+        "frequency": 29,
+        "mean": 0.20866961229730188,
+        "utility": 0.1729285197949011,
+        "passes": 470,
+        "perfect": 43,
+        "order": "b8933c2163d46ce36a50fe96b1b57f4f52c9cbb6d4eed0dd7a9bea7e6b033aa9"
+      },
+      "field.direct.8029": {
+        "distinct": 63,
+        "popular": "402",
+        "frequency": 39,
+        "mean": 0.20783047768349064,
+        "utility": 0.1715816858270832,
+        "passes": 471,
+        "perfect": 42,
+        "order": "8a27f8dd2b05ed6b45f177f052fb9a726a2448feaa833b03b4d749521cbdf746"
+      },
+      "field.direct": {
+        "distinct": 60,
+        "popular": "400",
+        "frequency": 28,
+        "mean": 0.209864172316752,
+        "utility": 0.17413429431995442,
+        "passes": 471,
+        "perfect": 43,
+        "order": "cc978074831a2c719fe8fa6723e7f9fc6fa664e06147cba212ecfac2b80cb8b9"
+      },
+      "mean.sft.617": {
+        "distinct": 40,
+        "popular": "000",
+        "frequency": 87,
+        "mean": 0.15097715559666344,
+        "utility": 0.12660645244835547,
+        "passes": 330,
+        "perfect": 32,
+        "order": "0887b7fd01084102ae5b0b008e1114e501d4cb40f123ed1b7680fe7f7bc9eb51"
+      },
+      "mean.sft.1279": {
+        "distinct": 31,
+        "popular": "000",
+        "frequency": 67,
+        "mean": 0.1574731145726978,
+        "utility": 0.13041128848994754,
+        "passes": 348,
+        "perfect": 30,
+        "order": "e21b85aa402ec57884eea53229963cb6dc0d4baa34b3736fb6b754aa05ea31c2"
+      },
+      "mean.sft.8029": {
+        "distinct": 34,
+        "popular": "002",
+        "frequency": 83,
+        "mean": 0.1549430414924257,
+        "utility": 0.1291250873093118,
+        "passes": 335,
+        "perfect": 32,
+        "order": "2f2d22e38adf55341fbfe9bee5f1d80c551b3e1b955eb8c09e17e6742be76740"
+      },
+      "mean.sft": {
+        "distinct": 25,
+        "popular": "002",
+        "frequency": 87,
+        "mean": 0.1542017548265344,
+        "utility": 0.12725484881332785,
+        "passes": 335,
+        "perfect": 29,
+        "order": "67ecd4d18266577ed5fa9f1dec02e4df98cb17d1a4c5557ec1afde23143fe65e"
+      },
+      "mean.league.617": {
+        "distinct": 22,
+        "popular": "042",
+        "frequency": 115,
+        "mean": 0.14372940701108386,
+        "utility": 0.11786925268326139,
+        "passes": 309,
+        "perfect": 24,
+        "order": "be6029404b00400f7cdaf3d1415e7c3d4bb3b3a3ca5a87161ed7bd12735f9e00"
+      },
+      "mean.league.1279": {
+        "distinct": 29,
+        "popular": "000",
+        "frequency": 103,
+        "mean": 0.14516861826754376,
+        "utility": 0.11940034982604499,
+        "passes": 315,
+        "perfect": 25,
+        "order": "15db473c4d3997f01a832e81a13fda4bdf67a8e23b530303d4442335dd49f919"
+      },
+      "mean.league.8029": {
+        "distinct": 22,
+        "popular": "040",
+        "frequency": 111,
+        "mean": 0.1481569838904299,
+        "utility": 0.12302407837747749,
+        "passes": 319,
+        "perfect": 29,
+        "order": "b8cf871470c348ad03862730a1a0c6032aed1df2410c9235f72a913104ba83d2"
+      },
+      "mean.league": {
+        "distinct": 22,
+        "popular": "040",
+        "frequency": 104,
+        "mean": 0.15176177755547957,
+        "utility": 0.12589876851029183,
+        "passes": 326,
+        "perfect": 29,
+        "order": "e037e3328419fadd7fc2e429ee53b563fbf634b685e899ffd55bc286b51b4afe"
+      },
+      "mean.direct.617": {
+        "distinct": 28,
+        "popular": "002",
+        "frequency": 123,
+        "mean": 0.1476105718492341,
+        "utility": 0.12314939604338593,
+        "passes": 324,
+        "perfect": 31,
+        "order": "c8ee7722b9f3e0ed6b5820840b947147aca72a630c95a7ff27f603ad1dfde157"
+      },
+      "mean.direct.1279": {
+        "distinct": 34,
+        "popular": "002",
+        "frequency": 74,
+        "mean": 0.16118110763037954,
+        "utility": 0.13337487728786174,
+        "passes": 356,
+        "perfect": 31,
+        "order": "746d670fc4cae27b8a62172bb1449ae31998cf46be3376166e8555dd6c09a777"
+      },
+      "mean.direct.8029": {
+        "distinct": 26,
+        "popular": "002",
+        "frequency": 75,
+        "mean": 0.16137906856416387,
+        "utility": 0.13438888180388733,
+        "passes": 353,
+        "perfect": 33,
+        "order": "972ccacefc6c7c03e78cabf81a328df82d18ab73f20c4e7bf2ae9ef98c76555f"
+      },
+      "mean.direct": {
+        "distinct": 28,
+        "popular": "002",
+        "frequency": 96,
+        "mean": 0.15836785426380892,
+        "utility": 0.13174929737862237,
+        "passes": 349,
+        "perfect": 33,
+        "order": "ed3877185f785b1dd596857c17bbdb84cde9b7129eda7bded3013c0c6d0224dd"
+      },
+      "contact.sft.617": {
+        "distinct": 47,
+        "popular": "141",
+        "frequency": 31,
+        "mean": 0.19643804102954285,
+        "utility": 0.15777758087384444,
+        "passes": 433,
+        "perfect": 26,
+        "order": "d814ec912261f7a94df6900c89b7436b96c35fe13d50ae9aa983426a757616c8"
+      },
+      "contact.sft.1279": {
+        "distinct": 52,
+        "popular": "041",
+        "frequency": 29,
+        "mean": 0.20564633717407207,
+        "utility": 0.1690636385730198,
+        "passes": 456,
+        "perfect": 38,
+        "order": "fb506f24b978c340c00ba57121b4fe142d59858c0a27d7885c21757cb5bc61d3"
+      },
+      "contact.sft.8029": {
+        "distinct": 60,
+        "popular": "442",
+        "frequency": 22,
+        "mean": 0.20417946191610592,
+        "utility": 0.16874736696602866,
+        "passes": 459,
+        "perfect": 41,
+        "order": "ff2f9492c1511178a4420dd2256922952002cef191422caf8cd46b7bb78174e5"
+      },
+      "contact.sft": {
+        "distinct": 52,
+        "popular": "141",
+        "frequency": 24,
+        "mean": 0.2022958338386062,
+        "utility": 0.16621054521888382,
+        "passes": 449,
+        "perfect": 37,
+        "order": "d1b862487003b7d4edbc8dc4ebdfa5c00374d991e56b98338996991a79b188f2"
+      },
+      "contact.league.617": {
+        "distinct": 35,
+        "popular": "441",
+        "frequency": 47,
+        "mean": 0.1767462942960553,
+        "utility": 0.14085382122514872,
+        "passes": 389,
+        "perfect": 23,
+        "order": "a30e4b0b876a28b0dd1c1594dbec6638bafa36fd54685b07cf01405707b33763"
+      },
+      "contact.league.1279": {
+        "distinct": 42,
+        "popular": "041",
+        "frequency": 47,
+        "mean": 0.18590141893932366,
+        "utility": 0.1482355711127035,
+        "passes": 411,
+        "perfect": 25,
+        "order": "4901d81df55518c74e325406f11516011c31a412ceb635d310c29fc3be03215b"
+      },
+      "contact.league.8029": {
+        "distinct": 31,
+        "popular": "441",
+        "frequency": 43,
+        "mean": 0.18000323119479136,
+        "utility": 0.14262570121459997,
+        "passes": 397,
+        "perfect": 21,
+        "order": "d74f2fed55a698264c66af8540145ba1cd42b90ff9556c055c3ce73beaa9a7b2"
+      },
+      "contact.league": {
+        "distinct": 36,
+        "popular": "441",
+        "frequency": 45,
+        "mean": 0.1795440933874705,
+        "utility": 0.14258449943819987,
+        "passes": 396,
+        "perfect": 22,
+        "order": "c6f9096f2bbd7f274302ce43ced9c64a15108a59eb8a0b3ebd79b0cf7ddd0f25"
+      },
+      "contact.direct.617": {
+        "distinct": 44,
+        "popular": "441",
+        "frequency": 27,
+        "mean": 0.1952833790895645,
+        "utility": 0.1588623685865074,
+        "passes": 442,
+        "perfect": 32,
+        "order": "41e9b4477af301d055eaa74fea624e8bbf14c08a988962ef43500adca3ce5010"
+      },
+      "contact.direct.1279": {
+        "distinct": 57,
+        "popular": "021",
+        "frequency": 23,
+        "mean": 0.19929065968993562,
+        "utility": 0.1629298500898123,
+        "passes": 451,
+        "perfect": 35,
+        "order": "6667953659ce678c97d163c7f9c430b077e4a9d8a9229fb2220ce28c00df848a"
+      },
+      "contact.direct.8029": {
+        "distinct": 55,
+        "popular": "021",
+        "frequency": 24,
+        "mean": 0.19504778559178657,
+        "utility": 0.15912036177542013,
+        "passes": 446,
+        "perfect": 33,
+        "order": "de636c923e910f4e29c5f944fa6cd280ce215267fb486ac09f12f63f26f2de8a"
+      },
+      "contact.direct": {
+        "distinct": 52,
+        "popular": "131",
+        "frequency": 25,
+        "mean": 0.19383256235354665,
+        "utility": 0.15848069717092675,
+        "passes": 441,
+        "perfect": 34,
+        "order": "9c1d7e455cb34e19251abe341e2395bc506b223b81ef4e406038a20a9a6d5946"
+      },
+      "spatial.sft.617": {
+        "distinct": 36,
+        "popular": "000",
+        "frequency": 95,
+        "mean": 0.13663957975660992,
+        "utility": 0.1146213285029768,
+        "passes": 297,
+        "perfect": 29,
+        "order": "de78341eb4f39e337e9d49703ac91006b8c2378e2860b63db0c4de2e53adb272"
+      },
+      "spatial.sft.1279": {
+        "distinct": 32,
+        "popular": "040",
+        "frequency": 78,
+        "mean": 0.1529343413544392,
+        "utility": 0.12720152222725947,
+        "passes": 343,
+        "perfect": 32,
+        "order": "07ed4e4a5de64f85b7405cdddfd6ea0fb37be64016be012241c89f1f49036f47"
+      },
+      "spatial.sft.8029": {
+        "distinct": 28,
+        "popular": "042",
+        "frequency": 95,
+        "mean": 0.1447407529577551,
+        "utility": 0.12009233481973468,
+        "passes": 310,
+        "perfect": 28,
+        "order": "f3786627cce59e580c74a49b873255d471f294e8875970ccaf65ef811dc9432e"
+      },
+      "spatial.sft": {
+        "distinct": 22,
+        "popular": "040",
+        "frequency": 107,
+        "mean": 0.14379834201297675,
+        "utility": 0.12031962074758813,
+        "passes": 314,
+        "perfect": 31,
+        "order": "82057ae21a2f36384ec68c4e5b22e78f5449c761386b8a793a6f77b7b8df8d99"
+      },
+      "spatial.league.617": {
+        "distinct": 27,
+        "popular": "000",
+        "frequency": 133,
+        "mean": 0.1513490279627744,
+        "utility": 0.1262373109081677,
+        "passes": 325,
+        "perfect": 30,
+        "order": "2acf3304bf43b4eb0d956822437f678f1499640aa0a4b900f1c2953eabd0123b"
+      },
+      "spatial.league.1279": {
+        "distinct": 22,
+        "popular": "040",
+        "frequency": 135,
+        "mean": 0.15425455466020735,
+        "utility": 0.12599007626515216,
+        "passes": 326,
+        "perfect": 25,
+        "order": "34881f213af025f014e9ae7987bd39900b61a8ea1f54d05aafa20196300d352d"
+      },
+      "spatial.league.8029": {
+        "distinct": 24,
+        "popular": "040",
+        "frequency": 124,
+        "mean": 0.14633051675183625,
+        "utility": 0.12071097259129855,
+        "passes": 314,
+        "perfect": 25,
+        "order": "3cb69b1555713764d12bf27679fb8a82a17bef3e6c4dd8092e060e800c7fba01"
+      },
+      "spatial.league": {
+        "distinct": 20,
+        "popular": "040",
+        "frequency": 138,
+        "mean": 0.15029781355149638,
+        "utility": 0.12460403045333751,
+        "passes": 321,
+        "perfect": 28,
+        "order": "5f7e976e2f924702f49afd786baa0f4f327055642496056359a0bd4cf7f223a6"
+      },
+      "spatial.direct.617": {
+        "distinct": 24,
+        "popular": "000",
+        "frequency": 145,
+        "mean": 0.1462535031229429,
+        "utility": 0.12168245426641817,
+        "passes": 325,
+        "perfect": 30,
+        "order": "7fa446c314849910357c8dfa60da5091ceea8320446e88d01b07a9f86a9dec29"
+      },
+      "spatial.direct.1279": {
+        "distinct": 30,
+        "popular": "040",
+        "frequency": 98,
+        "mean": 0.1608015169191224,
+        "utility": 0.13321242396276198,
+        "passes": 356,
+        "perfect": 33,
+        "order": "179d801923acabdb4c9902755d1a09b972e8555127201025a89a94ae8cd64ef8"
+      },
+      "spatial.direct.8029": {
+        "distinct": 29,
+        "popular": "040",
+        "frequency": 83,
+        "mean": 0.15730720110970697,
+        "utility": 0.13013193344779694,
+        "passes": 341,
+        "perfect": 30,
+        "order": "c494059354fed28191b4e91d696bbe79f9649fd9ed77481753a9fbb2dc5eee51"
+      },
+      "spatial.direct": {
+        "distinct": 22,
+        "popular": "040",
+        "frequency": 105,
+        "mean": 0.1628008503775606,
+        "utility": 0.13587004999354882,
+        "passes": 357,
+        "perfect": 34,
+        "order": "0737e462e78351b199bfc1f718b80facddb31e67d48b0b60701deaf016af7ebc"
+      },
+      "geometry.sft.617": {
+        "distinct": 34,
+        "popular": "402",
+        "frequency": 50,
+        "mean": 0.18902909739416707,
+        "utility": 0.15622550053937773,
+        "passes": 411,
+        "perfect": 35,
+        "order": "865d734287ae697bc50059e89d672b90e9c578d295db1e61694ca328c57f5e0d"
+      },
+      "geometry.sft.1279": {
+        "distinct": 53,
+        "popular": "402",
+        "frequency": 68,
+        "mean": 0.20062259011828454,
+        "utility": 0.16929643694475827,
+        "passes": 442,
+        "perfect": 48,
+        "order": "03544da25a6f88f22670550c1303c72d0d6bc6e1985d4bf3eb583090ddb5343b"
+      },
+      "geometry.sft.8029": {
+        "distinct": 34,
+        "popular": "402",
+        "frequency": 59,
+        "mean": 0.17064104975889302,
+        "utility": 0.13857168815716103,
+        "passes": 381,
+        "perfect": 28,
+        "order": "f7a1e67e78ceadb640ad9e2fc6319dd4de8d968bc3f8515114a119e0fe9ca27a"
+      },
+      "geometry.sft": {
+        "distinct": 38,
+        "popular": "402",
+        "frequency": 67,
+        "mean": 0.1937774747382057,
+        "utility": 0.16103815063367613,
+        "passes": 420,
+        "perfect": 39,
+        "order": "45d887f783e7a87da376645206f0b5428e9c02451d328babe36896b4e9a83b12"
+      },
+      "geometry.league.617": {
+        "distinct": 28,
+        "popular": "041",
+        "frequency": 45,
+        "mean": 0.18373536136723814,
+        "utility": 0.15066996287247011,
+        "passes": 402,
+        "perfect": 34,
+        "order": "f9244dc6a23bc02973a11e0072cca886b5570517c7c6c652220f443ad01dc766"
+      },
+      "geometry.league.1279": {
+        "distinct": 29,
+        "popular": "442",
+        "frequency": 51,
+        "mean": 0.18885350152305316,
+        "utility": 0.15771672827003588,
+        "passes": 412,
+        "perfect": 42,
+        "order": "3f8873d4abaf1b99a15eca3244ad621422fb4814ed4a67383c5b5049eab3c7c7"
+      },
+      "geometry.league.8029": {
+        "distinct": 18,
+        "popular": "441",
+        "frequency": 62,
+        "mean": 0.16799039195257973,
+        "utility": 0.1350903540808974,
+        "passes": 365,
+        "perfect": 24,
+        "order": "e002e0bd8fb6224490b470055ca05688f011f198c942799cb35b28b443cb8cb2"
+      },
+      "geometry.league": {
+        "distinct": 26,
+        "popular": "041",
+        "frequency": 49,
+        "mean": 0.17753060080186048,
+        "utility": 0.14545134199667376,
+        "passes": 386,
+        "perfect": 32,
+        "order": "d92fca22c7fcdfe6450ecf540088cba484e7f0a6cc6abfe4f001da425369e8e8"
+      },
+      "geometry.direct.617": {
+        "distinct": 55,
+        "popular": "400",
+        "frequency": 41,
+        "mean": 0.20707283241041727,
+        "utility": 0.17404575535874087,
+        "passes": 454,
+        "perfect": 47,
+        "order": "c23d323709ba8c283a44ef0fb0e8947ea5c667cc3dc34162c9e775f6d88afa3c"
+      },
+      "geometry.direct.1279": {
+        "distinct": 59,
+        "popular": "402",
+        "frequency": 63,
+        "mean": 0.20640147472903173,
+        "utility": 0.17580671384918886,
+        "passes": 453,
+        "perfect": 53,
+        "order": "80c4ba2db4d638c67c6bbd8e4abfc0c1fa94881e4378f9ad6976b275a6fe657f"
+      },
+      "geometry.direct.8029": {
+        "distinct": 36,
+        "popular": "402",
+        "frequency": 42,
+        "mean": 0.1859839466832801,
+        "utility": 0.15246060956627347,
+        "passes": 415,
+        "perfect": 32,
+        "order": "a56a9564206046783d9cc1c81bb8e879fa258c969cd5fbdc1507701650eed1e3"
+      },
+      "geometry.direct": {
+        "distinct": 54,
+        "popular": "402",
+        "frequency": 53,
+        "mean": 0.20898192764732104,
+        "utility": 0.1766486235602345,
+        "passes": 460,
+        "perfect": 51,
+        "order": "ea40efe0b87d5564fb44d832db01b244f21d8b00c45290d5db3f7fa7e437de86"
+      }
+    },
+    "meshes": {
+      "B8-S16": {
+        "field.sft.617": {
+          "distinct": 40,
+          "popular": "442",
+          "frequency": 25,
+          "mean": 0.012183999468365028,
+          "utility": 0.00913799960127377,
+          "passes": 16,
+          "perfect": 0,
+          "order": "4155037253c85cd034ecb79091fc4af124f47a34c6bd7d79ac8065eb92232db5"
+        },
+        "field.sft.1279": {
+          "distinct": 49,
+          "popular": "400",
+          "frequency": 15,
+          "mean": 0.019054870781232556,
+          "utility": 0.014291153085924416,
+          "passes": 26,
+          "perfect": 0,
+          "order": "8ec3dcc5d3cd35dd1b5b5cdea06c7d9fd3c5503846063cd31b356fc5ff3c7c18"
+        },
+        "field.sft.8029": {
+          "distinct": 40,
+          "popular": "042",
+          "frequency": 19,
+          "mean": 0.01237598145496373,
+          "utility": 0.009281986091222797,
+          "passes": 18,
+          "perfect": 0,
+          "order": "e895153db7937b8bdf91a874b199768782b382bc921ed0fe54d9ee02711558ff"
+        },
+        "field.sft": {
+          "distinct": 46,
+          "popular": "402",
+          "frequency": 17,
+          "mean": 0.012415559536402387,
+          "utility": 0.00931166965230179,
+          "passes": 17,
+          "perfect": 0,
+          "order": "56864b62d639d2db059fb535e0f070d660e76998426a0f837f6fad55bdfe010e"
+        },
+        "field.league.617": {
+          "distinct": 31,
+          "popular": "442",
+          "frequency": 29,
+          "mean": 0.016952048028501514,
+          "utility": 0.012714036021376135,
+          "passes": 22,
+          "perfect": 0,
+          "order": "d83905ff06410c54376b481beedd1845084bcd25119b03316bde030519b72954"
+        },
+        "field.league.1279": {
+          "distinct": 28,
+          "popular": "441",
+          "frequency": 40,
+          "mean": 0.01572844592134234,
+          "utility": 0.011796334441006756,
+          "passes": 21,
+          "perfect": 0,
+          "order": "3b60ddfd97015e6647f9aa7143497d6791e3727187dd2a7f25da0e6953ffd2b3"
+        },
+        "field.league.8029": {
+          "distinct": 28,
+          "popular": "402",
+          "frequency": 40,
+          "mean": 0.014255347733841517,
+          "utility": 0.010691510800381138,
+          "passes": 20,
+          "perfect": 0,
+          "order": "4be983f37a95a8596e14ee3ffd477f6fce60f20e0d395f0a48bde1dec998eb48"
+        },
+        "field.league": {
+          "distinct": 30,
+          "popular": "441",
+          "frequency": 27,
+          "mean": 0.013871172621095981,
+          "utility": 0.010403379465821988,
+          "passes": 19,
+          "perfect": 0,
+          "order": "b4670b8c62c88865026d016c96aa48dc046b96673853c9268edcbb8788d1a45d"
+        },
+        "field.direct.617": {
+          "distinct": 39,
+          "popular": "402",
+          "frequency": 37,
+          "mean": 0.014925764608429213,
+          "utility": 0.011194323456321908,
+          "passes": 20,
+          "perfect": 0,
+          "order": "e1d3d5b6f01c860d0a632434fc51f7705f036850d08803a5e46a043079f00e8f"
+        },
+        "field.direct.1279": {
+          "distinct": 35,
+          "popular": "400",
+          "frequency": 28,
+          "mean": 0.022699377842394657,
+          "utility": 0.017024533381795996,
+          "passes": 32,
+          "perfect": 0,
+          "order": "bd51d666ced20f80edfe5603cc7ab3c53d6fac3c4ad915d9b25434f6c9fa7873"
+        },
+        "field.direct.8029": {
+          "distinct": 39,
+          "popular": "402",
+          "frequency": 37,
+          "mean": 0.01729810808988464,
+          "utility": 0.01297358106741348,
+          "passes": 26,
+          "perfect": 0,
+          "order": "5066a049ae103fe177eae81ebe518141077919c5b1be4a1447983086feb04d20"
+        },
+        "field.direct": {
+          "distinct": 36,
+          "popular": "400",
+          "frequency": 27,
+          "mean": 0.01719520876591069,
+          "utility": 0.012896406574433016,
+          "passes": 24,
+          "perfect": 0,
+          "order": "5decffb3a31681f0c2124b4b884fc8b6f9545832bc186e39ec9f6d76c1a5c838"
+        },
+        "mean.sft.617": {
+          "distinct": 23,
+          "popular": "000",
+          "frequency": 37,
+          "mean": 0.006092887877325908,
+          "utility": 0.004569665907994431,
+          "passes": 8,
+          "perfect": 0,
+          "order": "73bb2ecb2fea93b23256f5e9c0561a3f145cb31d13143e53e3bf64d1bfb76cae"
+        },
+        "mean.sft.1279": {
+          "distinct": 15,
+          "popular": "042",
+          "frequency": 43,
+          "mean": 0.001854330961236244,
+          "utility": 0.0013907482209271828,
+          "passes": 2,
+          "perfect": 0,
+          "order": "588ba6766ce7545874c7aec42961b6b2103f86100f973df863cf730469b0d263"
+        },
+        "mean.sft.8029": {
+          "distinct": 19,
+          "popular": "002",
+          "frequency": 58,
+          "mean": 0.0016570396937019038,
+          "utility": 0.0012427797702764278,
+          "passes": 2,
+          "perfect": 0,
+          "order": "ca13db550b828967b5e5a60dd38c1845b45684a4ff28d6838e17e94d5832d465"
+        },
+        "mean.sft": {
+          "distinct": 16,
+          "popular": "002",
+          "frequency": 59,
+          "mean": 0.0018505026936245842,
+          "utility": 0.001387877020218438,
+          "passes": 2,
+          "perfect": 0,
+          "order": "4f11ddb39b5fed5b2af6dde63a7d29de1b563f8bc3d0f81285b089ec26ae24cd"
+        },
+        "mean.league.617": {
+          "distinct": 11,
+          "popular": "002",
+          "frequency": 75,
+          "mean": 0.0017824421567011889,
+          "utility": 0.0013368316175258917,
+          "passes": 2,
+          "perfect": 0,
+          "order": "247d5303778c5bd6ead00c8b6217d82da9e3675650dba206c946c90bf677e2b8"
+        },
+        "mean.league.1279": {
+          "distinct": 20,
+          "popular": "000",
+          "frequency": 56,
+          "mean": 0.0027939107283292026,
+          "utility": 0.0020954330462469024,
+          "passes": 3,
+          "perfect": 0,
+          "order": "3df09d6c3fa9d17b31faf2a51e494d25a1314b00d9278aad7e3bf30d8daf89c7"
+        },
+        "mean.league.8029": {
+          "distinct": 10,
+          "popular": "002",
+          "frequency": 61,
+          "mean": 0.0027331594851841066,
+          "utility": 0.00204986961388808,
+          "passes": 3,
+          "perfect": 0,
+          "order": "4714830bd64efeba24e7eda6af823c34bdb279e9d7caea514a1fa4bcf101db5b"
+        },
+        "mean.league": {
+          "distinct": 9,
+          "popular": "002",
+          "frequency": 56,
+          "mean": 0.0018021380323025662,
+          "utility": 0.001351603524226925,
+          "passes": 2,
+          "perfect": 0,
+          "order": "6d3f1725c424d0a0fd92e43c130336e4a4ea19444556bd1077a292c35e24f8b8"
+        },
+        "mean.direct.617": {
+          "distinct": 11,
+          "popular": "002",
+          "frequency": 84,
+          "mean": 0.0008901419374826334,
+          "utility": 0.000667606453111975,
+          "passes": 1,
+          "perfect": 0,
+          "order": "8f37f0fd050807cdf4b1960fd105c5c3ea8f3d32d6b43d4b3b06610143ce82ba"
+        },
+        "mean.direct.1279": {
+          "distinct": 19,
+          "popular": "042",
+          "frequency": 47,
+          "mean": 0.004427752523510402,
+          "utility": 0.0033208143926328013,
+          "passes": 5,
+          "perfect": 0,
+          "order": "6d8c4fae6a9fbe44a0da04ff9e18c0ae00c093f06bb2e858d58473980bac8c55"
+        },
+        "mean.direct.8029": {
+          "distinct": 16,
+          "popular": "002",
+          "frequency": 46,
+          "mean": 0.0016570396937019038,
+          "utility": 0.0012427797702764278,
+          "passes": 2,
+          "perfect": 0,
+          "order": "96effee0447667b5b15d1168a6de6a8346b0720c70c6e23842715c345d2b9968"
+        },
+        "mean.direct": {
+          "distinct": 12,
+          "popular": "002",
+          "frequency": 64,
+          "mean": 0.0028461036572628804,
+          "utility": 0.0021345777429471603,
+          "passes": 3,
+          "perfect": 0,
+          "order": "4de9c7aa61d99b26993b7373fa26f77471774829285112a11209249a83201d1b"
+        },
+        "contact.sft.617": {
+          "distinct": 33,
+          "popular": "401",
+          "frequency": 20,
+          "mean": 0.016511388818153144,
+          "utility": 0.012383541613614856,
+          "passes": 22,
+          "perfect": 0,
+          "order": "f38153f78fa0a0bedacac6923778093cedd7f5e6fd50e6e2219a015ba2067485"
+        },
+        "contact.sft.1279": {
+          "distinct": 39,
+          "popular": "101",
+          "frequency": 17,
+          "mean": 0.014912417463676332,
+          "utility": 0.011184313097757248,
+          "passes": 20,
+          "perfect": 0,
+          "order": "cdc52394d6c87838e53d04b35bf231f311b2bd00d8bd6aadfeb40790514d162a"
+        },
+        "contact.sft.8029": {
+          "distinct": 41,
+          "popular": "442",
+          "frequency": 22,
+          "mean": 0.014046931406068141,
+          "utility": 0.010535198554551107,
+          "passes": 19,
+          "perfect": 0,
+          "order": "48bb4f0afda10746832ea30102ffc3931827c8e16ec9f2418b4a6863a379fa11"
+        },
+        "contact.sft": {
+          "distinct": 38,
+          "popular": "442",
+          "frequency": 18,
+          "mean": 0.015177318240182211,
+          "utility": 0.011382988680136657,
+          "passes": 20,
+          "perfect": 0,
+          "order": "a2cc9d406e216c41c77917eed447b2a3a6d023b58b01b996168c0f7352cd0b8f"
+        },
+        "contact.league.617": {
+          "distinct": 28,
+          "popular": "441",
+          "frequency": 42,
+          "mean": 0.015957525649643825,
+          "utility": 0.011968144237232867,
+          "passes": 20,
+          "perfect": 0,
+          "order": "20f80800f1ff1083405d034b827ab6ec66dc60b430d80f3bb63f8c06feb1e057"
+        },
+        "contact.league.1279": {
+          "distinct": 30,
+          "popular": "441",
+          "frequency": 35,
+          "mean": 0.016789636644755853,
+          "utility": 0.012592227483566892,
+          "passes": 21,
+          "perfect": 0,
+          "order": "f1867e995fb0463d840f392b1ca249db097338068de9293f6c675d0562fbff13"
+        },
+        "contact.league.8029": {
+          "distinct": 24,
+          "popular": "441",
+          "frequency": 38,
+          "mean": 0.016028778466614504,
+          "utility": 0.01202158384996088,
+          "passes": 20,
+          "perfect": 0,
+          "order": "2768d127629cd8d7a7bac1737dbd1da278581eaaf09a59bbd9ba3644aa6d8171"
+        },
+        "contact.league": {
+          "distinct": 26,
+          "popular": "441",
+          "frequency": 41,
+          "mean": 0.016773325684116772,
+          "utility": 0.012579994263087582,
+          "passes": 21,
+          "perfect": 0,
+          "order": "1ed7ccdea458b7acc1e3f130587593687e1fd4ee38bcc8ee90f46a37c9ff4f02"
+        },
+        "contact.direct.617": {
+          "distinct": 34,
+          "popular": "401",
+          "frequency": 25,
+          "mean": 0.01828263228688239,
+          "utility": 0.013711974215161793,
+          "passes": 25,
+          "perfect": 0,
+          "order": "81256945ec76ef6d594da238737d87aa39425655362b7ddc2c6e621f6ff36086"
+        },
+        "contact.direct.1279": {
+          "distinct": 41,
+          "popular": "040",
+          "frequency": 21,
+          "mean": 0.017805995733918358,
+          "utility": 0.01335449680043877,
+          "passes": 25,
+          "perfect": 0,
+          "order": "c4b456f38ca939d1677242d114535c7f06510ca757bce333127bd7b75afd86fc"
+        },
+        "contact.direct.8029": {
+          "distinct": 37,
+          "popular": "402",
+          "frequency": 23,
+          "mean": 0.018528321261191947,
+          "utility": 0.01389624094589396,
+          "passes": 27,
+          "perfect": 0,
+          "order": "b1f950430463ab86417c683b2749036ddbe1b2963cb01d0f010c61a0d69824ea"
+        },
+        "contact.direct": {
+          "distinct": 40,
+          "popular": "402",
+          "frequency": 14,
+          "mean": 0.015309536402053847,
+          "utility": 0.011482152301540385,
+          "passes": 22,
+          "perfect": 0,
+          "order": "ae48217fe81309a385c5454cf73090e9fe01ce772e7ccdd61feeecdd8d638224"
+        },
+        "spatial.sft.617": {
+          "distinct": 24,
+          "popular": "000",
+          "frequency": 47,
+          "mean": 0.008007868967517423,
+          "utility": 0.006005901725638068,
+          "passes": 10,
+          "perfect": 0,
+          "order": "b444f5e6149eb59c5a34704baeb1954c7192d272be9bc90171552d8be3343a4b"
+        },
+        "spatial.sft.1279": {
+          "distinct": 28,
+          "popular": "040",
+          "frequency": 52,
+          "mean": 0.0027331594851841066,
+          "utility": 0.00204986961388808,
+          "passes": 3,
+          "perfect": 0,
+          "order": "41e6b09e7815001af2c2061ecf49fedd8cf7aa6140adcce7dba42977ba9fcb38"
+        },
+        "spatial.sft.8029": {
+          "distinct": 24,
+          "popular": "042",
+          "frequency": 48,
+          "mean": 0.0009310214528815399,
+          "utility": 0.000698266089661155,
+          "passes": 1,
+          "perfect": 0,
+          "order": "71133d3ceb198080094e2398adb41c65f50d43c0f87eb1bb0206062acf0f1b1a"
+        },
+        "spatial.sft": {
+          "distinct": 15,
+          "popular": "040",
+          "frequency": 66,
+          "mean": 0.0018233216721000953,
+          "utility": 0.0013674912540750717,
+          "passes": 2,
+          "perfect": 0,
+          "order": "1a9a54888422296ab24417b499139b292001de10543fdd780965cd2c85268024"
+        },
+        "spatial.league.617": {
+          "distinct": 21,
+          "popular": "000",
+          "frequency": 71,
+          "mean": 0.004454671395850227,
+          "utility": 0.0033410035468876705,
+          "passes": 5,
+          "perfect": 0,
+          "order": "a9b5c9a219a131b3474f499bef72ebafdfbae48c5a328395b9731e0442ad6cf3"
+        },
+        "spatial.league.1279": {
+          "distinct": 13,
+          "popular": "040",
+          "frequency": 73,
+          "mean": 0.0018408592659655508,
+          "utility": 0.001380644449474163,
+          "passes": 2,
+          "perfect": 0,
+          "order": "b7354d0d9aace50a461698a943b9388befa3044168f17e070431604e4a055006"
+        },
+        "spatial.league.8029": {
+          "distinct": 20,
+          "popular": "040",
+          "frequency": 61,
+          "mean": 0.003583943256663679,
+          "utility": 0.002687957442497759,
+          "passes": 4,
+          "perfect": 0,
+          "order": "d5c1ef5acc7fc4c3d3113171ebc67898530edca9d282e8f386064519d0671372"
+        },
+        "spatial.league": {
+          "distinct": 11,
+          "popular": "040",
+          "frequency": 68,
+          "mean": 0.002781524146506124,
+          "utility": 0.002086143109879593,
+          "passes": 3,
+          "perfect": 0,
+          "order": "7a47935748db775ab2b3be40f75c9afbaf9e8b2431b189f08415b4891b9d6e80"
+        },
+        "spatial.direct.617": {
+          "distinct": 20,
+          "popular": "000",
+          "frequency": 95,
+          "mean": 0.002897726379792529,
+          "utility": 0.0021732947848443966,
+          "passes": 4,
+          "perfect": 0,
+          "order": "738a1d1cb0df0dd21e1bff86840cdbaf5c395bb2b7aca5c4d731856c876ba217"
+        },
+        "spatial.direct.1279": {
+          "distinct": 19,
+          "popular": "040",
+          "frequency": 62,
+          "mean": 0.0027815241465061237,
+          "utility": 0.002086143109879593,
+          "passes": 3,
+          "perfect": 0,
+          "order": "b9e7c526d02ff9fccccc0ac01d1ffb8018b9660109c26044171f397c846684c0"
+        },
+        "spatial.direct.8029": {
+          "distinct": 22,
+          "popular": "042",
+          "frequency": 44,
+          "mean": 0.000909837813084011,
+          "utility": 0.0006823783598130083,
+          "passes": 1,
+          "perfect": 0,
+          "order": "39dee299ba380043882b9051cb1c0b50fd21cd41efe1fc29bf1e5df4a7a9104b"
+        },
+        "spatial.direct": {
+          "distinct": 13,
+          "popular": "040",
+          "frequency": 63,
+          "mean": 0.0018408592659655508,
+          "utility": 0.001380644449474163,
+          "passes": 2,
+          "perfect": 0,
+          "order": "01c5c7a38a7d9fed3b289836d1756c7b338e27b8890cb68eed0ab57791e8fc3f"
+        },
+        "geometry.sft.617": {
+          "distinct": 14,
+          "popular": "402",
+          "frequency": 49,
+          "mean": 0.01077207950069605,
+          "utility": 0.008079059625522035,
+          "passes": 14,
+          "perfect": 0,
+          "order": "a2829ba9c8866c2c7a9f38b83ed5439ff7fea01c72ce21078021cb152f187730"
+        },
+        "geometry.sft.1279": {
+          "distinct": 27,
+          "popular": "402",
+          "frequency": 67,
+          "mean": 0.010401185597849028,
+          "utility": 0.007800889198386771,
+          "passes": 15,
+          "perfect": 0,
+          "order": "63bca113c2c493b4a9025433ec6780dd5661a353d8476ecba16b2fd5efbe13d8"
+        },
+        "geometry.sft.8029": {
+          "distinct": 13,
+          "popular": "402",
+          "frequency": 59,
+          "mean": 0.016661912238792844,
+          "utility": 0.012496434179094634,
+          "passes": 22,
+          "perfect": 0,
+          "order": "590f164ba49742f23b92443f4d76c416fcf9626d5b6a3f5bef1d01240b2beece"
+        },
+        "geometry.sft": {
+          "distinct": 17,
+          "popular": "402",
+          "frequency": 66,
+          "mean": 0.0123480227126111,
+          "utility": 0.009261017034458323,
+          "passes": 16,
+          "perfect": 0,
+          "order": "ecb595c13c6ea8203f4bb3ee8aaf35cd9bd384a08bfd6b43fdd079e5123a864c"
+        },
+        "geometry.league.617": {
+          "distinct": 19,
+          "popular": "442",
+          "frequency": 30,
+          "mean": 0.0035733555368660176,
+          "utility": 0.0026800166526495133,
+          "passes": 5,
+          "perfect": 0,
+          "order": "169142fdbea18d0391d17f4e100b32b27338d1e786f9f5b6612b2e00fde856b6"
+        },
+        "geometry.league.1279": {
+          "distinct": 15,
+          "popular": "442",
+          "frequency": 51,
+          "mean": 0.0025939758927034503,
+          "utility": 0.0019454819195275877,
+          "passes": 3,
+          "perfect": 0,
+          "order": "30717da4b1a9e2d404f2988d1dc91a5254d89fdc5bc7ec1833f153da0d582bb3"
+        },
+        "geometry.league.8029": {
+          "distinct": 16,
+          "popular": "441",
+          "frequency": 54,
+          "mean": 0.002991637043278025,
+          "utility": 0.0022437277824585186,
+          "passes": 4,
+          "perfect": 0,
+          "order": "cd16c436d00cfa2543ba06295ef310a732ff971989d532acf63f6acf9b3f3dcc"
+        },
+        "geometry.league": {
+          "distinct": 17,
+          "popular": "440",
+          "frequency": 32,
+          "mean": 0.002952600948387849,
+          "utility": 0.0022144507112908866,
+          "passes": 4,
+          "perfect": 0,
+          "order": "3e13466d77a30d70e4e2a85d6bfaaf497ad3c79a448c2edc3369c5c1952e7ce0"
+        },
+        "geometry.direct.617": {
+          "distinct": 27,
+          "popular": "400",
+          "frequency": 41,
+          "mean": 0.005979392207065043,
+          "utility": 0.004484544155298783,
+          "passes": 9,
+          "perfect": 0,
+          "order": "473230e53248e7a5675ceac223d1c77055a223d5156446a6bb3b38aefe35ee3e"
+        },
+        "geometry.direct.1279": {
+          "distinct": 32,
+          "popular": "402",
+          "frequency": 63,
+          "mean": 0.0059343844989373515,
+          "utility": 0.004450788374203014,
+          "passes": 8,
+          "perfect": 0,
+          "order": "5fed24725264f0ea472f5eb993d0836f36faa1831825efddf7bc8019224d1d66"
+        },
+        "geometry.direct.8029": {
+          "distinct": 20,
+          "popular": "402",
+          "frequency": 42,
+          "mean": 0.014422272930902744,
+          "utility": 0.01081670469817706,
+          "passes": 20,
+          "perfect": 0,
+          "order": "d4ef8df382423dc9d87822c0cf1dfadc8d0caa862de1b1d6f70700d547ebf275"
+        },
+        "geometry.direct": {
+          "distinct": 27,
+          "popular": "402",
+          "frequency": 52,
+          "mean": 0.007744024352324904,
+          "utility": 0.005808018264243678,
+          "passes": 11,
+          "perfect": 0,
+          "order": "148acb6e203974e796249f49267c5d8f8ce09ed9e11450e4e7affea846b3c085"
+        }
+      },
+      "B8-S8": {
+        "field.sft.617": {
+          "distinct": 47,
+          "popular": "002",
+          "frequency": 13,
+          "mean": 0.4038541850833695,
+          "utility": 0.3415828740119639,
+          "passes": 443,
+          "perfect": 49,
+          "order": "3d935cba9c8733c40ebc8fda7d43acd5de998563d311224e66aab00395922d1d"
+        },
+        "field.sft.1279": {
+          "distinct": 54,
+          "popular": "000",
+          "frequency": 15,
+          "mean": 0.4102381938963191,
+          "utility": 0.34716103055580505,
+          "passes": 454,
+          "perfect": 50,
+          "order": "6d84518e225e6a03cf8c8a1ada2de219948aeabe7ac6efce44264641a2e1d6af"
+        },
+        "field.sft.8029": {
+          "distinct": 50,
+          "popular": "002",
+          "frequency": 19,
+          "mean": 0.4006158208421686,
+          "utility": 0.3369612028397207,
+          "passes": 442,
+          "perfect": 47,
+          "order": "a10e88c6047c96f74cea59e9faf8925b51e947814121821344ca30b4d15fea3b"
+        },
+        "field.sft": {
+          "distinct": 51,
+          "popular": "002",
+          "frequency": 17,
+          "mean": 0.4055408457876952,
+          "utility": 0.3428220821069899,
+          "passes": 448,
+          "perfect": 49,
+          "order": "b9bcf6f1b1a6aac841ae0fff11f931378b5e4ccad0485694628ec7a3f732696e"
+        },
+        "field.league.617": {
+          "distinct": 34,
+          "popular": "142",
+          "frequency": 19,
+          "mean": 0.363237692042577,
+          "utility": 0.2945719959984448,
+          "passes": 392,
+          "perfect": 29,
+          "order": "90f6ac94e837b551998c3e2602273be649e5f05c6ced5e2265c709fab885a2e3"
+        },
+        "field.league.1279": {
+          "distinct": 40,
+          "popular": "141",
+          "frequency": 29,
+          "mean": 0.361034856864658,
+          "utility": 0.29248320080879786,
+          "passes": 388,
+          "perfect": 29,
+          "order": "0985014c07c0e4a63213c693c27eb2159bbb827ba70923821f9791cecf2061b9"
+        },
+        "field.league.8029": {
+          "distinct": 37,
+          "popular": "142",
+          "frequency": 23,
+          "mean": 0.36251562952415495,
+          "utility": 0.2983737634163817,
+          "passes": 390,
+          "perfect": 34,
+          "order": "73ddbe5a49d9c7639abf24fdbe0f6a3d6b07db310255bb9bb773f670b749cc08"
+        },
+        "field.league": {
+          "distinct": 36,
+          "popular": "042",
+          "frequency": 18,
+          "mean": 0.36515295765348527,
+          "utility": 0.30023399772115106,
+          "passes": 393,
+          "perfect": 34,
+          "order": "663bda3fac63dc662c24e960cfb76e6327ab146634f4b3b8e78962cd7bdeffd9"
+        },
+        "field.direct.617": {
+          "distinct": 58,
+          "popular": "042",
+          "frequency": 12,
+          "mean": 0.38990827342079964,
+          "utility": 0.32332154992587875,
+          "passes": 437,
+          "perfect": 41,
+          "order": "3c626864aa8b194844683b0c10a960e7043c08051591e95876ae1df9b1d73367"
+        },
+        "field.direct.1279": {
+          "distinct": 51,
+          "popular": "040",
+          "frequency": 13,
+          "mean": 0.39463984675220914,
+          "utility": 0.32883250620800625,
+          "passes": 438,
+          "perfect": 43,
+          "order": "17e3711adac7ca74a59482d116691d849110491c6cbbda523a31ddc019fed31a"
+        },
+        "field.direct.8029": {
+          "distinct": 50,
+          "popular": "002",
+          "frequency": 11,
+          "mean": 0.39836284727709675,
+          "utility": 0.33018979058675285,
+          "passes": 445,
+          "perfect": 42,
+          "order": "cfac4e4d9cd121985c822c18e02791dd9171e6e41746ca15b74a3a82d6c17479"
+        },
+        "field.direct": {
+          "distinct": 53,
+          "popular": "020",
+          "frequency": 12,
+          "mean": 0.40253313586759326,
+          "utility": 0.33537218206547575,
+          "passes": 447,
+          "perfect": 43,
+          "order": "9bbefd2f3ccefc92220154d173a0c932f2d54c7a3bd5cab1aeed4eb067b83ffc"
+        },
+        "mean.sft.617": {
+          "distinct": 36,
+          "popular": "000",
+          "frequency": 50,
+          "mean": 0.295861423316001,
+          "utility": 0.24864323898871654,
+          "passes": 322,
+          "perfect": 32,
+          "order": "4a3b01872bd46fbce807f513b62c9025e4f3e2244fba2c0366b82da16cb8409c"
+        },
+        "mean.sft.1279": {
+          "distinct": 29,
+          "popular": "000",
+          "frequency": 31,
+          "mean": 0.3130918981841594,
+          "utility": 0.2594318287589679,
+          "passes": 346,
+          "perfect": 30,
+          "order": "d199e2f81b659b407f32780e0096fbfb341798a262f20c72816f7999ce60bfe3"
+        },
+        "mean.sft.8029": {
+          "distinct": 32,
+          "popular": "002",
+          "frequency": 25,
+          "mean": 0.3082290432911495,
+          "utility": 0.25700739484834717,
+          "passes": 333,
+          "perfect": 32,
+          "order": "09a98093873927834519466a55b23a89ee541e3424aaded9b77549a98946f81e"
+        },
+        "mean.sft": {
+          "distinct": 24,
+          "popular": "000",
+          "frequency": 42,
+          "mean": 0.3065530069594442,
+          "utility": 0.2531218206064373,
+          "passes": 333,
+          "perfect": 29,
+          "order": "0ba305cd362fdb4a0c84fea4f9f8a815caee897c1e8ef5fd9d83fdf870bb4981"
+        },
+        "mean.league.617": {
+          "distinct": 18,
+          "popular": "040",
+          "frequency": 47,
+          "mean": 0.2856763718654666,
+          "utility": 0.2344016737489969,
+          "passes": 307,
+          "perfect": 24,
+          "order": "86b4c6f4f542425aa0462303e81f9d0c8fb249826c10ec92b1b87a1fc03edba2"
+        },
+        "mean.league.1279": {
+          "distinct": 23,
+          "popular": "000",
+          "frequency": 47,
+          "mean": 0.2875433258067583,
+          "utility": 0.23670526660584304,
+          "passes": 312,
+          "perfect": 25,
+          "order": "ffb93cf70f4a187ebbd3aa2d9828b77e0eb12d53fccab2766bd456411f3e325e"
+        },
+        "mean.league.8029": {
+          "distinct": 20,
+          "popular": "040",
+          "frequency": 57,
+          "mean": 0.29358080829567573,
+          "utility": 0.24399828714106694,
+          "passes": 316,
+          "perfect": 29,
+          "order": "058fa627b8e1f1c8bd804eaa6b4ae7547c692a1cacebb376554e96b5a8e3559e"
+        },
+        "mean.league": {
+          "distinct": 18,
+          "popular": "040",
+          "frequency": 57,
+          "mean": 0.30172141707865646,
+          "utility": 0.25044593349635674,
+          "passes": 324,
+          "perfect": 29,
+          "order": "68dbd96dd994da86d2a57501ca9452c3033b98efca2295d612f34993a90647f2"
+        },
+        "mean.direct.617": {
+          "distinct": 27,
+          "popular": "000",
+          "frequency": 39,
+          "mean": 0.29433100176098553,
+          "utility": 0.24563118563365985,
+          "passes": 323,
+          "perfect": 31,
+          "order": "f43bbd03d9fab5333fcf326c7ee0e4e4260642f8889816e5f8148b7539172a5a"
+        },
+        "mean.direct.1279": {
+          "distinct": 32,
+          "popular": "000",
+          "frequency": 31,
+          "mean": 0.3179344627372487,
+          "utility": 0.2634289401830907,
+          "passes": 351,
+          "perfect": 31,
+          "order": "a142b2476bdea96694a1b76c5d13c3120b97d3ffbed8e141b0e22de8e170ea21"
+        },
+        "mean.direct.8029": {
+          "distinct": 25,
+          "popular": "040",
+          "frequency": 38,
+          "mean": 0.32110109743462584,
+          "utility": 0.26753498383749824,
+          "passes": 351,
+          "perfect": 33,
+          "order": "cc88bd5454ab83733a6d5326681c8b2b3bae4adc867127a0bb178cfd25395e18"
+        },
+        "mean.direct": {
+          "distinct": 28,
+          "popular": "000",
+          "frequency": 42,
+          "mean": 0.313889604870355,
+          "utility": 0.2613640170142975,
+          "passes": 346,
+          "perfect": 33,
+          "order": "3e507b3ecabf5ee45d389ab049ce716702cacbb1290a9646f8012f98fe6e4185"
+        },
+        "contact.sft.617": {
+          "distinct": 33,
+          "popular": "041",
+          "frequency": 25,
+          "mean": 0.3763646932409325,
+          "utility": 0.30317162013407406,
+          "passes": 411,
+          "perfect": 26,
+          "order": "cda1778990d79c987a480b803a03350b145d302a79e581d0377ea47a0b5e6365"
+        },
+        "contact.sft.1279": {
+          "distinct": 38,
+          "popular": "041",
+          "frequency": 22,
+          "mean": 0.3963802568844678,
+          "utility": 0.3269429640482823,
+          "passes": 436,
+          "perfect": 38,
+          "order": "811759752e8acbb6e00898eff534b5c7184c87535011bed4d9197a2adabf14cd"
+        },
+        "contact.sft.8029": {
+          "distinct": 36,
+          "popular": "021",
+          "frequency": 21,
+          "mean": 0.39431199242614373,
+          "utility": 0.32695953537750627,
+          "passes": 440,
+          "perfect": 41,
+          "order": "7eacab82f8425c54273d79fb1d0a5bf219769616b6c762880273c704687baac1"
+        },
+        "contact.sft": {
+          "distinct": 32,
+          "popular": "041",
+          "frequency": 20,
+          "mean": 0.3894143494370302,
+          "utility": 0.321038101757631,
+          "passes": 429,
+          "perfect": 37,
+          "order": "1d9c4aec4dee0774aceb3da3a4c65a30ada5fbc833cc17e5159f58f3d45084a3"
+        },
+        "contact.league.617": {
+          "distinct": 22,
+          "popular": "041",
+          "frequency": 36,
+          "mean": 0.3375350629424669,
+          "utility": 0.2697394982130646,
+          "passes": 369,
+          "perfect": 23,
+          "order": "8c1a8c023fc0a6a844e7aabde81a01124ca1a712c40bf7b19d27f8a4b0e49ea5"
+        },
+        "contact.league.1279": {
+          "distinct": 28,
+          "popular": "041",
+          "frequency": 41,
+          "mean": 0.3550132012338915,
+          "utility": 0.2838789147418401,
+          "passes": 390,
+          "perfect": 25,
+          "order": "4a53b8cfa33027bbaada9154aaecad8e294ad2473b2aec4205f3b0b0ceac833c"
+        },
+        "contact.league.8029": {
+          "distinct": 21,
+          "popular": "041",
+          "frequency": 37,
+          "mean": 0.34397768392296824,
+          "utility": 0.27322981857923906,
+          "passes": 377,
+          "perfect": 21,
+          "order": "c9651e640f09bdd4db40594782e89ed8ba5196b554f1a1873f3dad907459f6f6"
+        },
+        "contact.league": {
+          "distinct": 23,
+          "popular": "041",
+          "frequency": 38,
+          "mean": 0.34231486109082415,
+          "utility": 0.2725890046133122,
+          "passes": 375,
+          "perfect": 22,
+          "order": "7b2345d563619663fafe3a0b3c1560c4a8ce27c1a96e461754bbf66fc15f2c6e"
+        },
+        "contact.direct.617": {
+          "distinct": 29,
+          "popular": "131",
+          "frequency": 24,
+          "mean": 0.3722841258922465,
+          "utility": 0.30401276295785307,
+          "passes": 417,
+          "perfect": 32,
+          "order": "be08c59720796e477a6eb9d1519ffdf6218033f1d1334582b63190366b822197"
+        },
+        "contact.direct.1279": {
+          "distinct": 35,
+          "popular": "131",
+          "frequency": 23,
+          "mean": 0.38077532364595296,
+          "utility": 0.3125052033791859,
+          "passes": 426,
+          "perfect": 35,
+          "order": "8e686174e82c625ac89c2674e539ced2f91d3373d4b5eab7436722eeff7097d4"
+        },
+        "contact.direct.8029": {
+          "distinct": 34,
+          "popular": "021",
+          "frequency": 24,
+          "mean": 0.3715672499223812,
+          "utility": 0.30434448260494634,
+          "passes": 419,
+          "perfect": 33,
+          "order": "d313f1cd5eb052cf39ffe9aa976e40eeec3a1650c28d07bb3c88a9e969d12b1e"
+        },
+        "contact.direct": {
+          "distinct": 31,
+          "popular": "131",
+          "frequency": 25,
+          "mean": 0.3723555883050395,
+          "utility": 0.3054792420403131,
+          "passes": 419,
+          "perfect": 34,
+          "order": "babd1330120e430632dfef222aa5eba924574eac23fb8fc0fc122835e9d2bc63"
+        },
+        "spatial.sft.617": {
+          "distinct": 33,
+          "popular": "000",
+          "frequency": 48,
+          "mean": 0.2652712905457024,
+          "utility": 0.22323675528031559,
+          "passes": 287,
+          "perfect": 29,
+          "order": "ff6e3fdf39ce688fcdfe2b3d4e40ac4a338ae3962111157596f307dc33d35cd5"
+        },
+        "spatial.sft.1279": {
+          "distinct": 26,
+          "popular": "000",
+          "frequency": 36,
+          "mean": 0.30313552322369425,
+          "utility": 0.25235317484063086,
+          "passes": 340,
+          "perfect": 32,
+          "order": "8103009d6bddad38a51263a0e35d193840e206236dd0c6eac1997417d9180c9c"
+        },
+        "spatial.sft.8029": {
+          "distinct": 16,
+          "popular": "042",
+          "frequency": 47,
+          "mean": 0.28855048446262865,
+          "utility": 0.23948640354980819,
+          "passes": 309,
+          "perfect": 28,
+          "order": "8863736ac5fdb4139ddb183faf4f64043a2b9d3a83d0275def8b1a9d63720bbb"
+        },
+        "spatial.sft": {
+          "distinct": 18,
+          "popular": "000",
+          "frequency": 54,
+          "mean": 0.28577336235385337,
+          "utility": 0.23927175024110117,
+          "passes": 312,
+          "perfect": 31,
+          "order": "ca293a2795d5c94ed4417f0b100af6d6717527977f0bf33c2e4b8384cefc8093"
+        },
+        "spatial.league.617": {
+          "distinct": 18,
+          "popular": "000",
+          "frequency": 62,
+          "mean": 0.2982433845296986,
+          "utility": 0.24913361826944772,
+          "passes": 320,
+          "perfect": 30,
+          "order": "cdb57037558d92864640fdd6f450bc341fa9be1c2ab075571364f64bec7692d0"
+        },
+        "spatial.league.1279": {
+          "distinct": 19,
+          "popular": "040",
+          "frequency": 62,
+          "mean": 0.30666825005444914,
+          "utility": 0.25059950808083015,
+          "passes": 324,
+          "perfect": 25,
+          "order": "c315e259fd10e537ec126a6a2b8143979c59892c4472cb0959762fe04fc3f82b"
+        },
+        "spatial.league.8029": {
+          "distinct": 19,
+          "popular": "040",
+          "frequency": 63,
+          "mean": 0.28907709024700873,
+          "utility": 0.23873398774009935,
+          "passes": 310,
+          "perfect": 25,
+          "order": "f9dc48a97ce95d2d36f29d68dd3ac31a6cd1961834f7a99211998bfc25acdd5d"
+        },
+        "spatial.league": {
+          "distinct": 18,
+          "popular": "040",
+          "frequency": 70,
+          "mean": 0.29781410295648664,
+          "utility": 0.24712191779679546,
+          "passes": 318,
+          "perfect": 28,
+          "order": "cc62417a37f006883a4d57776fd271e3eafb1f7e8026208f1f60994bdebc8492"
+        },
+        "spatial.direct.617": {
+          "distinct": 17,
+          "popular": "000",
+          "frequency": 50,
+          "mean": 0.28960927986609325,
+          "utility": 0.24119161374799192,
+          "passes": 321,
+          "perfect": 30,
+          "order": "cb576f8eb118073aed913f45a710b35e4f7cf9a032fc153743e05da8b9d22323"
+        },
+        "spatial.direct.1279": {
+          "distinct": 27,
+          "popular": "040",
+          "frequency": 36,
+          "mean": 0.31882150969173867,
+          "utility": 0.2643387048156444,
+          "passes": 353,
+          "perfect": 33,
+          "order": "239d0dacffad4c491fd8729a7ff45a2238f760356f25a5023e46883b80a32bfd"
+        },
+        "spatial.direct.8029": {
+          "distinct": 22,
+          "popular": "040",
+          "frequency": 41,
+          "mean": 0.31370456440632993,
+          "utility": 0.25958148853578084,
+          "passes": 340,
+          "perfect": 30,
+          "order": "26eadf5ecb86f9717d022864aec3917644fd58282b8c2b8527ff9851379112fe"
+        },
+        "spatial.direct": {
+          "distinct": 20,
+          "popular": "040",
+          "frequency": 42,
+          "mean": 0.32376084148915557,
+          "utility": 0.27035945553762347,
+          "passes": 355,
+          "perfect": 34,
+          "order": "7a25dd481951c630cd368d57965ed2b627cf508491e9dde22e296ba966cc98b6"
+        },
+        "geometry.sft.617": {
+          "distinct": 23,
+          "popular": "041",
+          "frequency": 34,
+          "mean": 0.36728611528763805,
+          "utility": 0.3043719414532334,
+          "passes": 397,
+          "perfect": 35,
+          "order": "150f93e911adac033b306353f756352dba2c7ae36bb10fc4dfa9d542b0f8fd9c"
+        },
+        "geometry.sft.1279": {
+          "distinct": 33,
+          "popular": "141",
+          "frequency": 24,
+          "mean": 0.3908439946387201,
+          "utility": 0.3307919846911298,
+          "passes": 427,
+          "perfect": 48,
+          "order": "f9e01ff1214ac841639c7b4428c478ef40b1fb30eeaf3711f1d128fd8a53471b"
+        },
+        "geometry.sft.8029": {
+          "distinct": 21,
+          "popular": "141",
+          "frequency": 26,
+          "mean": 0.32462018727899317,
+          "utility": 0.26464694213522744,
+          "passes": 359,
+          "perfect": 28,
+          "order": "b6b834bb963918cb077f7427bc756618973b8811aa9b4b4fb5a1c5b5e52ee22b"
+        },
+        "geometry.sft": {
+          "distinct": 22,
+          "popular": "141",
+          "frequency": 29,
+          "mean": 0.3752069267638003,
+          "utility": 0.31281528423289395,
+          "passes": 404,
+          "perfect": 39,
+          "order": "0b94b4d76a32f16d020a0f3915f814e5c100f483202d826f3f8ac3a6171fc973"
+        },
+        "geometry.league.617": {
+          "distinct": 16,
+          "popular": "041",
+          "frequency": 45,
+          "mean": 0.3638973671976103,
+          "utility": 0.29865990909229073,
+          "passes": 397,
+          "perfect": 34,
+          "order": "3bab4c40c4d3e123fe2038483808762fff86173f321730df5dadab1be4df7902"
+        },
+        "geometry.league.1279": {
+          "distinct": 19,
+          "popular": "041",
+          "frequency": 46,
+          "mean": 0.3751130271534029,
+          "utility": 0.3134879746205442,
+          "passes": 409,
+          "perfect": 42,
+          "order": "6d41dcaadc9ad373b4239f6ee00624e8a47b4a9b019a06e20d0a1b3463474ee6"
+        },
+        "geometry.league.8029": {
+          "distinct": 10,
+          "popular": "041",
+          "frequency": 42,
+          "mean": 0.3329891468618815,
+          "utility": 0.2679369803793363,
+          "passes": 361,
+          "perfect": 24,
+          "order": "8e62515caffa1751f106d3d5bef3533d3b796f4e45e4041d1520ef35d884b3d5"
+        },
+        "geometry.league": {
+          "distinct": 12,
+          "popular": "041",
+          "frequency": 49,
+          "mean": 0.35210860065533317,
+          "utility": 0.2886882332820566,
+          "passes": 382,
+          "perfect": 32,
+          "order": "c0be6eae7d9bbc8415cf125987acc960431fb11ef4b8446017a82c8fa8acc0ee"
+        },
+        "geometry.direct.617": {
+          "distinct": 36,
+          "popular": "041",
+          "frequency": 28,
+          "mean": 0.4081662726137694,
+          "utility": 0.34360696656218287,
+          "passes": 445,
+          "perfect": 47,
+          "order": "1832b228d41b2ca16b82aff5a95ce6bcfba14ca70c162fb7125298665d58ddcd"
+        },
+        "geometry.direct.1279": {
+          "distinct": 34,
+          "popular": "141",
+          "frequency": 24,
+          "mean": 0.4068685649591261,
+          "utility": 0.3471626393241746,
+          "passes": 445,
+          "perfect": 53,
+          "order": "85e2b1eb7c9ec84135bd074317cae0734d18eac2d1a78a8d1b084584d13c01ad"
+        },
+        "geometry.direct.8029": {
+          "distinct": 22,
+          "popular": "001",
+          "frequency": 24,
+          "mean": 0.3575456204356575,
+          "utility": 0.2941045144343699,
+          "passes": 395,
+          "perfect": 32,
+          "order": "b3c573d298c076afbf53ab92ffba5219b2ec335b1b016e36dc1af3b00bdda0ee"
+        },
+        "geometry.direct": {
+          "distinct": 30,
+          "popular": "041",
+          "frequency": 23,
+          "mean": 0.4102198309423171,
+          "utility": 0.3474892288562253,
+          "passes": 449,
+          "perfect": 51,
+          "order": "291773e0a5d0777d53a7e2f9c469109216f8030be96a7f312d54f78c5b3fdc52"
+        }
+      }
+    }
+  }
+}

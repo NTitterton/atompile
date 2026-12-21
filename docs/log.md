@@ -1888,3 +1888,7 @@ Verified [all 28,800 displayed positions](full-turns.md#inspect-the-75-possible-
 ## 2026-12-21 · Reproduce the 4:1 games from paired observations
 
 Read [only the 1,746 training pairs](bidirectional.md#play-from-the-paired-launches) in a temporary export after removing every other shard. On each host the two players in each of the three games recovered both stored strategies within 10⁻¹⁰ after 16,384 rounds. Nine rows repeated the reference configuration across studies. The combined training panel had 193 distinct builds. Verified 30 tests of the studies and reader on the first computer, with three final checks waiting for complete measurements. The second computer passed all six available reader tests. The final export requires the test and extended durations.
+
+## 2026-12-21 · Freeze the full-turn fits and controls
+
+Verified 75,897 training motions spanning 4,237,678,189 integration steps. Both hosts recovered identical pass counts, 2.88 million full-turn checks and limits. Trained the [longer-horizon policies](full-turns.md#what-changed-with-full-turn-training), including the 12 remaining GPT-OSS fits. Validation chose `full.league.8029` for deployment. Both machines agreed on every validation and test choice compared between the main, variation, coordinate, stress, contact and interpolation methods. Further tests of the independent numerical readers and the five-call policies precede grading. The reserved scores remain unopened.

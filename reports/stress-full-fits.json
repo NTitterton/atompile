@@ -1,0 +1,4154 @@
+{
+  "plan": {
+    "protocol": "24e307696fb434edd09dafb3b1c72be9536a16642c109a89cef7d0a1b1136527",
+    "stage": "full",
+    "supervision": "4ca4876f131cd3d781a34fdfccbeca9e21e0549f83d03b1091352fc5a11be2ca",
+    "torch": "2.9.1",
+    "code": {
+      "stress_fit.py": "d7dae3bd9fd11a36101de0546a335009934f48642010a2d16b4d6aebf91319d7",
+      "stress_play.py": "7176c1fcca3bc8fd8438b0389ee40c58ee2e3f5239d8efa73b91407a562dace7",
+      "coordinate_fit.py": "9f64ecc49e7d015877392334d21609b17afac567bc073acad09a9be1bac736c7",
+      "turn_learn.py": "ff8625ba27ac904216ec3c4874f298bc4f1a48095c408500adb0ef90d010573a",
+      "coordinate_policy.py": "10b5d5671ac3585dc7896a047d115234d9f5f656ebbe08a9850e24887dcd911e",
+      "turn_policy.py": "5392104c496101b140bfa0a3931ca3d38d4e35372b081bfa3d93a84d77c159d2",
+      "learn.py": "f407f09338fe4518110aa64875780bb10f179112fecadc59d3cef9141755d087",
+      "coordinate_inputs.py": "5f40fb5a19f95646f4236789a6a1097beee7b56f3282c531d0d969eb3509fbc8",
+      "turn_arrays.py": "82b142aadb039a9e9014ed703d5e9b4e29d8cb03b76ff212145c88999d2ed951",
+      "encode.py": "9e09ebb1c6adc12b54c8234951db0cbe4849c200223c29d187f2cf330f84997c"
+    }
+  },
+  "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+  "fits": {
+    "spatial.uniform.617": {
+      "name": "spatial.uniform.617",
+      "mode": "spatial",
+      "seed": 617,
+      "arm": "uniform",
+      "parent": "da86a023ebae07ff6b2cb0de97318a2c4e560c6f1bbc1485bf407dbd26ef7943",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19157,
+            19265,
+            19111,
+            19267
+          ],
+          "loss": -0.069644645309146,
+          "kl": 0.04396538089262322,
+          "entropy": 3.912084445953369,
+          "gradient": 0.09405960470438003,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.25887745779482524,
+          "challenged": 0.2608956322822757
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19155,
+            19298,
+            19190,
+            19157
+          ],
+          "loss": -0.06743531706110244,
+          "kl": 0.1039697278290987,
+          "entropy": 3.772123055458069,
+          "gradient": 0.08685728058218956,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.27259602369556907,
+          "challenged": 0.2732583180180254
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19214,
+            19300,
+            19059,
+            19227
+          ],
+          "loss": -0.06065492638869095,
+          "kl": 0.13992702901363374,
+          "entropy": 3.6983442640304567,
+          "gradient": 0.08161716118454933,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2791163085571821,
+          "challenged": 0.28024977407918894
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19174,
+            18966,
+            19430,
+            19230
+          ],
+          "loss": -0.05695528174109731,
+          "kl": 0.17068802446126938,
+          "entropy": 3.6411084604263304,
+          "gradient": 0.08382184498012066,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2853598275027296,
+          "challenged": 0.2858134986257455
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19125,
+            19160,
+            19310,
+            19205
+          ],
+          "loss": -0.05525348189151335,
+          "kl": 0.19578976184129715,
+          "entropy": 3.596122155189514,
+          "gradient": 0.08077449657022953,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2885191400734282,
+          "challenged": 0.2898959108113078
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19250,
+            19185,
+            19088,
+            19277
+          ],
+          "loss": -0.05251611506766974,
+          "kl": 0.22176812946796418,
+          "entropy": 3.5531311798095704,
+          "gradient": 0.08078188858926297,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.292897895971175,
+          "challenged": 0.2936973215460771
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19156,
+            19119,
+            19361,
+            19164
+          ],
+          "loss": -0.0487743833090481,
+          "kl": 0.2574331828951836,
+          "entropy": 3.4999213457107543,
+          "gradient": 0.08377640932798386,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2943827900186262,
+          "challenged": 0.29491695843529087
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19209,
+            19181,
+            19159,
+            19251
+          ],
+          "loss": -0.04750759015007902,
+          "kl": 0.2670599713921547,
+          "entropy": 3.4809492015838623,
+          "gradient": 0.08435367740690708,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.298777581122111,
+          "challenged": 0.29908175237303436
+        }
+      ],
+      "designer": "c1ca4367b14c7f7246ce8293571acbb42935e3b51cee635a008203a2143e2295",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "spatial.global.617": {
+      "name": "spatial.global.617",
+      "mode": "spatial",
+      "seed": 617,
+      "arm": "global",
+      "parent": "da86a023ebae07ff6b2cb0de97318a2c4e560c6f1bbc1485bf407dbd26ef7943",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            19729,
+            18501,
+            19198,
+            19372
+          ],
+          "loss": -0.06979654346859068,
+          "kl": 0.04404388926224783,
+          "entropy": 3.912335891723633,
+          "gradient": 0.09389925010502338,
+          "tester_kl": 0.000430446739483159,
+          "tester_gradient": 0.010813855770975352,
+          "ordinary": 0.25875999166001934,
+          "challenged": 0.26033367309434596
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            20703,
+            17072,
+            18930,
+            20095
+          ],
+          "loss": -0.06777513322971533,
+          "kl": 0.10491850897669792,
+          "entropy": 3.771092758178711,
+          "gradient": 0.08565225213766098,
+          "tester_kl": 0.0030913305096328257,
+          "tester_gradient": 0.011208632970228791,
+          "ordinary": 0.27284072672987003,
+          "challenged": 0.2719414104031811
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            21774,
+            15636,
+            18602,
+            20788
+          ],
+          "loss": -0.06110449778509174,
+          "kl": 0.14235464587807656,
+          "entropy": 3.695078935623169,
+          "gradient": 0.08079191170632839,
+          "tester_kl": 0.007682704059407115,
+          "tester_gradient": 0.009645581897348165,
+          "ordinary": 0.2797011265308381,
+          "challenged": 0.2788902182393697
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            22698,
+            14423,
+            18690,
+            20989
+          ],
+          "loss": -0.056992427786729104,
+          "kl": 0.17901570439338685,
+          "entropy": 3.6304108047485353,
+          "gradient": 0.08187271386384964,
+          "tester_kl": 0.012870010510087014,
+          "tester_gradient": 0.009974627140909433,
+          "ordinary": 0.28610107876794677,
+          "challenged": 0.2845850691948171
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            23911,
+            13741,
+            18179,
+            20969
+          ],
+          "loss": -0.05504955191644785,
+          "kl": 0.2113335481286049,
+          "entropy": 3.5736772203445435,
+          "gradient": 0.08128807604312897,
+          "tester_kl": 0.019763202629983424,
+          "tester_gradient": 0.009654749273322523,
+          "ordinary": 0.28908165179781625,
+          "challenged": 0.2871403296409789
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            25118,
+            13056,
+            17701,
+            20925
+          ],
+          "loss": -0.0521971162854219,
+          "kl": 0.22134256184101106,
+          "entropy": 3.5537720918655396,
+          "gradient": 0.08406346805393695,
+          "tester_kl": 0.02692859962582588,
+          "tester_gradient": 0.01014368369244039,
+          "ordinary": 0.29209651731927816,
+          "challenged": 0.2904386296724292
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            26080,
+            12470,
+            17481,
+            20769
+          ],
+          "loss": -0.049067664887543556,
+          "kl": 0.25745636761188506,
+          "entropy": 3.4997778129577637,
+          "gradient": 0.08482389196753502,
+          "tester_kl": 0.03413332510739565,
+          "tester_gradient": 0.010359691171906889,
+          "ordinary": 0.29365148292076726,
+          "challenged": 0.2904077853562235
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27095,
+            11891,
+            17020,
+            20794
+          ],
+          "loss": -0.04707063816018851,
+          "kl": 0.2587125605344772,
+          "entropy": 3.494748330116272,
+          "gradient": 0.08735345743596554,
+          "tester_kl": 0.04279544450342655,
+          "tester_gradient": 0.009299992434680462,
+          "ordinary": 0.2990917946729673,
+          "challenged": 0.2946587420792551
+        }
+      ],
+      "designer": "7ae43ca5d718792c484b400ea49ecf72107f99be4821cc795ed5680c1ce98f04",
+      "tester": "64c3e23d76237cdd456532ddd6f41c0518c802493dd63e01fe30d01bb5285fe1"
+    },
+    "spatial.conditional.617": {
+      "name": "spatial.conditional.617",
+      "mode": "spatial",
+      "seed": 617,
+      "arm": "conditional",
+      "parent": "da86a023ebae07ff6b2cb0de97318a2c4e560c6f1bbc1485bf407dbd26ef7943",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            31286,
+            10731,
+            14081,
+            20702
+          ],
+          "loss": -0.06891007650545904,
+          "kl": 0.04440865507582203,
+          "entropy": 3.911176447868347,
+          "gradient": 0.09172769889235496,
+          "tester_kl": 0.15378443036843237,
+          "tester_gradient": 0.03985444074496627,
+          "ordinary": 0.258439774381723,
+          "challenged": 0.24995692269245148
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            35851,
+            4691,
+            14925,
+            21333
+          ],
+          "loss": -0.06473971354740088,
+          "kl": 0.10466914400458335,
+          "entropy": 3.7712384605407716,
+          "gradient": 0.0779594749957323,
+          "tester_kl": 0.569182385802269,
+          "tester_gradient": 0.07874843314290046,
+          "ordinary": 0.2719285226812844,
+          "challenged": 0.20813976649568464
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            32637,
+            1637,
+            22773,
+            19753
+          ],
+          "loss": -0.05723535910532965,
+          "kl": 0.1272810123860836,
+          "entropy": 3.7161682081222533,
+          "gradient": 0.0732885553687811,
+          "tester_kl": 0.977790435552597,
+          "tester_gradient": 0.05837451405823231,
+          "ordinary": 0.27798145783123257,
+          "challenged": 0.17603336228102587
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            29455,
+            2018,
+            25414,
+            19913
+          ],
+          "loss": -0.055058327170813694,
+          "kl": 0.1542157317698002,
+          "entropy": 3.665096893310547,
+          "gradient": 0.06957281097769737,
+          "tester_kl": 1.0360471308231354,
+          "tester_gradient": 0.05635008253157139,
+          "ordinary": 0.2843712106759405,
+          "challenged": 0.17297930389163085
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27815,
+            1998,
+            26105,
+            20882
+          ],
+          "loss": -0.052327805981700275,
+          "kl": 0.18349039286375046,
+          "entropy": 3.6140744972229,
+          "gradient": 0.06755375005304813,
+          "tester_kl": 1.0520214533805847,
+          "tester_gradient": 0.047148233111947775,
+          "ordinary": 0.2879784784611148,
+          "challenged": 0.17436682374818335
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            26694,
+            4207,
+            25599,
+            20300
+          ],
+          "loss": -0.049808780635131916,
+          "kl": 0.2050686076283455,
+          "entropy": 3.5765531492233276,
+          "gradient": 0.0722785922884941,
+          "tester_kl": 1.0078996706008911,
+          "tester_gradient": 0.04711936004459858,
+          "ordinary": 0.2901370732458303,
+          "challenged": 0.1764057757814206
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27083,
+            3517,
+            24722,
+            21478
+          ],
+          "loss": -0.047178884727600866,
+          "kl": 0.22943286329507828,
+          "entropy": 3.541617932319641,
+          "gradient": 0.06895292900502682,
+          "tester_kl": 1.0484726166725158,
+          "tester_gradient": 0.04348141882568598,
+          "ordinary": 0.2930144329335049,
+          "challenged": 0.17724049483537832
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            26753,
+            3478,
+            26131,
+            20438
+          ],
+          "loss": -0.04617253207779223,
+          "kl": 0.2363373064994812,
+          "entropy": 3.527319712638855,
+          "gradient": 0.07232535056769848,
+          "tester_kl": 1.0294435119628906,
+          "tester_gradient": 0.047778007928282025,
+          "ordinary": 0.2964490205165524,
+          "challenged": 0.18064862047427815
+        }
+      ],
+      "designer": "d180a1633371cad0399b78f3b0709d818538f6b9c3216251581e2d670a9b073d",
+      "tester": "e6105398101de802cc5889742bb1f82be2e059ded08610b8c1365d635672f71d"
+    },
+    "spatial.oracle.617": {
+      "name": "spatial.oracle.617",
+      "mode": "spatial",
+      "seed": 617,
+      "arm": "oracle",
+      "parent": "da86a023ebae07ff6b2cb0de97318a2c4e560c6f1bbc1485bf407dbd26ef7943",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            54216,
+            8487,
+            5499,
+            8598
+          ],
+          "loss": -0.05643086303345138,
+          "kl": 0.038177623865776694,
+          "entropy": 3.9217464780807494,
+          "gradient": 0.06983608350157738,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2583586480414224,
+          "challenged": 0.09451672250378311
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            53409,
+            8828,
+            5800,
+            8763
+          ],
+          "loss": -0.05481255680780055,
+          "kl": 0.09578812897205352,
+          "entropy": 3.785988001823425,
+          "gradient": 0.06651478916406632,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2710393157745743,
+          "challenged": 0.09853780246954164
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52910,
+            9070,
+            5736,
+            9084
+          ],
+          "loss": -0.05032941314728775,
+          "kl": 0.1187788711488247,
+          "entropy": 3.7338133811950684,
+          "gradient": 0.06570240668952465,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.27730937219113344,
+          "challenged": 0.10296634288751726
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52583,
+            9122,
+            5901,
+            9194
+          ],
+          "loss": -0.048487308867625194,
+          "kl": 0.14152430579066277,
+          "entropy": 3.688496608734131,
+          "gradient": 0.06380450643599034,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2831632924977784,
+          "challenged": 0.10484579411481551
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52402,
+            9336,
+            5850,
+            9212
+          ],
+          "loss": -0.04787154233958471,
+          "kl": 0.17078138172626495,
+          "entropy": 3.636143832206726,
+          "gradient": 0.0662476109713316,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.28623866659854885,
+          "challenged": 0.10798382334068454
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52219,
+            9357,
+            5944,
+            9280
+          ],
+          "loss": -0.044573673074765396,
+          "kl": 0.19427658438682557,
+          "entropy": 3.5952997493743895,
+          "gradient": 0.06440670631825923,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2892251363920689,
+          "challenged": 0.1088367713940295
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52124,
+            9210,
+            6042,
+            9424
+          ],
+          "loss": -0.042978158953778184,
+          "kl": 0.21898424476385117,
+          "entropy": 3.5561546325683593,
+          "gradient": 0.06633888885378837,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2919483056674849,
+          "challenged": 0.11078535575364368
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            51983,
+            9360,
+            6033,
+            9424
+          ],
+          "loss": -0.04150840185443732,
+          "kl": 0.22132072508335113,
+          "entropy": 3.5482575511932373,
+          "gradient": 0.07095779947936535,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29513071705769073,
+          "challenged": 0.1120139221838866
+        }
+      ],
+      "designer": "eee0c8a233a2a7681830e222b30c724f51bc7d979c1abe2915866f31c9aca3e8",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "spatial.uniform.1279": {
+      "name": "spatial.uniform.1279",
+      "mode": "spatial",
+      "seed": 1279,
+      "arm": "uniform",
+      "parent": "ba6713d3399d057c47e5dc990b1e12fae31372c5a9159e6cbf1e241d1116b830",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19250,
+            19247,
+            19068,
+            19235
+          ],
+          "loss": -0.06890621853559073,
+          "kl": 0.04162875343579799,
+          "entropy": 3.952676467895508,
+          "gradient": 0.08055023789405823,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2523737240532854,
+          "challenged": 0.25370132267696255
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19157,
+            19146,
+            19352,
+            19145
+          ],
+          "loss": -0.06449172898166745,
+          "kl": 0.11272664427757263,
+          "entropy": 3.785642204284668,
+          "gradient": 0.06987293764948845,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.27206795151079366,
+          "challenged": 0.26976687667958194
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19319,
+            19212,
+            19125,
+            19144
+          ],
+          "loss": -0.061369837009192206,
+          "kl": 0.15611972004175187,
+          "entropy": 3.7048674869537352,
+          "gradient": 0.06520480707287789,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.27900585009676615,
+          "challenged": 0.27852996254893037
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19221,
+            19061,
+            19409,
+            19109
+          ],
+          "loss": -0.05733443839257401,
+          "kl": 0.1962510508298874,
+          "entropy": 3.6360949993133547,
+          "gradient": 0.06799586817622184,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2823990697989651,
+          "challenged": 0.2845354354615832
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19383,
+            19175,
+            19098,
+            19144
+          ],
+          "loss": -0.05688367245564086,
+          "kl": 0.22850370675325393,
+          "entropy": 3.587129445075989,
+          "gradient": 0.06864244766533374,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.28581277788132897,
+          "challenged": 0.28806095171633406
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19248,
+            19061,
+            19207,
+            19284
+          ],
+          "loss": -0.052749295040561375,
+          "kl": 0.26419023156166077,
+          "entropy": 3.531387462615967,
+          "gradient": 0.06778300881385803,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29166768946805943,
+          "challenged": 0.29086992890562974
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19158,
+            19095,
+            19477,
+            19070
+          ],
+          "loss": -0.05158117946222064,
+          "kl": 0.28690430998802186,
+          "entropy": 3.4994001722335817,
+          "gradient": 0.06882864817976951,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2926264414609038,
+          "challenged": 0.29310752839724735
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19091,
+            19368,
+            19102,
+            19239
+          ],
+          "loss": -0.04893585195071222,
+          "kl": 0.30400294303894043,
+          "entropy": 3.478790864944458,
+          "gradient": 0.06878683149814606,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29728469290743387,
+          "challenged": 0.2969941787175292
+        }
+      ],
+      "designer": "d7921d4dfe7b6572e638edf71172738d7e7269c528be8b4ef0a9f5337399a90a",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "spatial.global.1279": {
+      "name": "spatial.global.1279",
+      "mode": "spatial",
+      "seed": 1279,
+      "arm": "global",
+      "parent": "ba6713d3399d057c47e5dc990b1e12fae31372c5a9159e6cbf1e241d1116b830",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            19835,
+            18473,
+            18896,
+            19596
+          ],
+          "loss": -0.06883570183330048,
+          "kl": 0.04138470131438225,
+          "entropy": 3.953086953163147,
+          "gradient": 0.08036773212254048,
+          "tester_kl": 0.0004652774929854786,
+          "tester_gradient": 0.010479232871439308,
+          "ordinary": 0.2524110437467483,
+          "challenged": 0.25360047656732077
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            20655,
+            17028,
+            18996,
+            20121
+          ],
+          "loss": -0.06480494504380362,
+          "kl": 0.11460866928100585,
+          "entropy": 3.782074270248413,
+          "gradient": 0.06930641904473304,
+          "tester_kl": 0.0027538080932572482,
+          "tester_gradient": 0.010822084262035786,
+          "ordinary": 0.27223768171713575,
+          "challenged": 0.2689364968744462
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            21693,
+            15757,
+            18650,
+            20700
+          ],
+          "loss": -0.061307584070596645,
+          "kl": 0.15895938858389855,
+          "entropy": 3.7004086208343505,
+          "gradient": 0.06674223318696022,
+          "tester_kl": 0.006790436804294586,
+          "tester_gradient": 0.010600212006829679,
+          "ordinary": 0.27866721629755253,
+          "challenged": 0.27643076160755664
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            22269,
+            14720,
+            18961,
+            20850
+          ],
+          "loss": -0.05690313250236541,
+          "kl": 0.19802471727132798,
+          "entropy": 3.6337178707122804,
+          "gradient": 0.06644412748515606,
+          "tester_kl": 0.011402873024344444,
+          "tester_gradient": 0.010023648198693991,
+          "ordinary": 0.28206685324705,
+          "challenged": 0.28245479759610254
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            23291,
+            14012,
+            18134,
+            21363
+          ],
+          "loss": -0.05669306024308586,
+          "kl": 0.23607271164655685,
+          "entropy": 3.575842709541321,
+          "gradient": 0.06783216468989849,
+          "tester_kl": 0.01668096097186208,
+          "tester_gradient": 0.009591079284437,
+          "ordinary": 0.2864397874072089,
+          "challenged": 0.28503467830663143
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            24086,
+            13080,
+            18033,
+            21601
+          ],
+          "loss": -0.051424248098113925,
+          "kl": 0.2563188001513481,
+          "entropy": 3.5452697229385377,
+          "gradient": 0.06884317018091679,
+          "tester_kl": 0.02374092262238264,
+          "tester_gradient": 0.00940759998280555,
+          "ordinary": 0.2914331111317213,
+          "challenged": 0.2881984192219439
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            25003,
+            12616,
+            17973,
+            21208
+          ],
+          "loss": -0.050553454547433756,
+          "kl": 0.28455132365226743,
+          "entropy": 3.5020584535598753,
+          "gradient": 0.06912398919463157,
+          "tester_kl": 0.02977933153510094,
+          "tester_gradient": 0.01030817285645753,
+          "ordinary": 0.2938862001331688,
+          "challenged": 0.2902586496236812
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            26019,
+            12047,
+            17540,
+            21194
+          ],
+          "loss": -0.05003152788207841,
+          "kl": 0.3082382559776306,
+          "entropy": 3.4713909673690795,
+          "gradient": 0.0685615910589695,
+          "tester_kl": 0.03737283661961555,
+          "tester_gradient": 0.010164081158582122,
+          "ordinary": 0.2978864228264085,
+          "challenged": 0.2947944718518247
+        }
+      ],
+      "designer": "29f072ef0284e6aa42c255f20ab8dbe5dd0ce7d13b437690ba8fe0c232c0de32",
+      "tester": "60f9d18114079b786328ba2c8e8c38b1309fe71ec1179d55dc9568fda3a6994b"
+    },
+    "spatial.conditional.1279": {
+      "name": "spatial.conditional.1279",
+      "mode": "spatial",
+      "seed": 1279,
+      "arm": "conditional",
+      "parent": "ba6713d3399d057c47e5dc990b1e12fae31372c5a9159e6cbf1e241d1116b830",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            30151,
+            12467,
+            14475,
+            19707
+          ],
+          "loss": -0.06844812847855057,
+          "kl": 0.04196495201904327,
+          "entropy": 3.9527334785461425,
+          "gradient": 0.08017128072679043,
+          "tester_kl": 0.13400204345134625,
+          "tester_gradient": 0.03634244665503502,
+          "ordinary": 0.25269176604906385,
+          "challenged": 0.24090602552122825
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            35148,
+            5791,
+            16285,
+            19576
+          ],
+          "loss": -0.06275925073422389,
+          "kl": 0.11227978363633156,
+          "entropy": 3.789335460662842,
+          "gradient": 0.06474287211894988,
+          "tester_kl": 0.6471281909942627,
+          "tester_gradient": 0.08731478527188301,
+          "ordinary": 0.2719337872217656,
+          "challenged": 0.1996985273321293
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            32293,
+            871,
+            22616,
+            21020
+          ],
+          "loss": -0.057866152393892006,
+          "kl": 0.15192318618297576,
+          "entropy": 3.7113505744934083,
+          "gradient": 0.05817095100879669,
+          "tester_kl": 1.0355248618125916,
+          "tester_gradient": 0.06488225515931845,
+          "ordinary": 0.27777419043024754,
+          "challenged": 0.17353722085149484
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            29597,
+            1662,
+            24268,
+            21273
+          ],
+          "loss": -0.05383746115597571,
+          "kl": 0.18824228197336196,
+          "entropy": 3.6465278387069704,
+          "gradient": 0.05549593634903431,
+          "tester_kl": 1.0598141419887543,
+          "tester_gradient": 0.05161263797432184,
+          "ordinary": 0.2818004858536294,
+          "challenged": 0.17137952876357423
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28544,
+            3229,
+            23665,
+            21362
+          ],
+          "loss": -0.053435625551585215,
+          "kl": 0.21255448013544082,
+          "entropy": 3.6105050373077394,
+          "gradient": 0.059343171045184134,
+          "tester_kl": 1.0584216952323913,
+          "tester_gradient": 0.04470609746873379,
+          "ordinary": 0.28561282906564645,
+          "challenged": 0.17245283526484367
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27651,
+            3011,
+            24744,
+            21394
+          ],
+          "loss": -0.0495103210305663,
+          "kl": 0.2320699116587639,
+          "entropy": 3.58029417514801,
+          "gradient": 0.05998761720955372,
+          "tester_kl": 1.0619460904598237,
+          "tester_gradient": 0.048941207304596904,
+          "ordinary": 0.29002730558428197,
+          "challenged": 0.17480152800287385
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27648,
+            3747,
+            26210,
+            19195
+          ],
+          "loss": -0.04962901174124596,
+          "kl": 0.2606588041782379,
+          "entropy": 3.5344732713699343,
+          "gradient": 0.06192165896296501,
+          "tester_kl": 1.0289195239543916,
+          "tester_gradient": 0.06638615101575851,
+          "ordinary": 0.29153997398084835,
+          "challenged": 0.1779505865676685
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28118,
+            3438,
+            24133,
+            21111
+          ],
+          "loss": -0.047668757988082955,
+          "kl": 0.2814663124084473,
+          "entropy": 3.5093483209609984,
+          "gradient": 0.06221902690827846,
+          "tester_kl": 1.0619040429592133,
+          "tester_gradient": 0.052940560039132833,
+          "ordinary": 0.29585199796035616,
+          "challenged": 0.17975090873846764
+        }
+      ],
+      "designer": "f604071895a032dd49d12e28df2864cb7ae0262d52cb0f20bb99d773edfd15d0",
+      "tester": "a5884798c42ff7b09f860565340570ad2f0a4a79da3fb96c84c22c9091ce2efd"
+    },
+    "spatial.oracle.1279": {
+      "name": "spatial.oracle.1279",
+      "mode": "spatial",
+      "seed": 1279,
+      "arm": "oracle",
+      "parent": "ba6713d3399d057c47e5dc990b1e12fae31372c5a9159e6cbf1e241d1116b830",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            54675,
+            8409,
+            5389,
+            8327
+          ],
+          "loss": -0.055306669255884185,
+          "kl": 0.03994326425599866,
+          "entropy": 3.9582600736618043,
+          "gradient": 0.061107700243592265,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.25316681557292375,
+          "challenged": 0.09098853420499518
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            53535,
+            8876,
+            5564,
+            8825
+          ],
+          "loss": -0.0535146373706107,
+          "kl": 0.1100136461853981,
+          "entropy": 3.794738187789917,
+          "gradient": 0.054562185481190684,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.27199277534558314,
+          "challenged": 0.09918644031715348
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            53017,
+            9086,
+            5726,
+            8971
+          ],
+          "loss": -0.050088792971705036,
+          "kl": 0.14731494903564454,
+          "entropy": 3.7262466049194334,
+          "gradient": 0.05186902202665806,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2768674691988998,
+          "challenged": 0.10231659592078132
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52674,
+            9218,
+            5806,
+            9102
+          ],
+          "loss": -0.048011599774313796,
+          "kl": 0.17521537303924561,
+          "entropy": 3.6748589754104612,
+          "gradient": 0.05348135113716126,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2805238448181223,
+          "challenged": 0.10406578837527816
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52384,
+            9314,
+            5933,
+            9169
+          ],
+          "loss": -0.048259298502953164,
+          "kl": 0.20367720872163772,
+          "entropy": 3.630287628173828,
+          "gradient": 0.052424015179276466,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.28420196786036367,
+          "challenged": 0.10745304040206832
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52220,
+            9466,
+            5766,
+            9348
+          ],
+          "loss": -0.044330145692445706,
+          "kl": 0.22245252311229705,
+          "entropy": 3.5994205379486086,
+          "gradient": 0.056145028844475746,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2886380805463738,
+          "challenged": 0.10878966079826659
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52142,
+            9430,
+            5894,
+            9334
+          ],
+          "loss": -0.04477386731531394,
+          "kl": 0.23774807006120682,
+          "entropy": 3.5746670961380005,
+          "gradient": 0.05599074527621269,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29074478357392036,
+          "challenged": 0.11010686564671966
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            51905,
+            9366,
+            6150,
+            9379
+          ],
+          "loss": -0.04310109713051429,
+          "kl": 0.2569212046265602,
+          "entropy": 3.5475073575973513,
+          "gradient": 0.057651429548859594,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29350281705920855,
+          "challenged": 0.1108462196216759
+        }
+      ],
+      "designer": "7d07517a12deb9cfe2439ed01c15e6a79646b7835ffc969b8bad4cd5af75f065",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "spatial.uniform.8029": {
+      "name": "spatial.uniform.8029",
+      "mode": "spatial",
+      "seed": 8029,
+      "arm": "uniform",
+      "parent": "1c8981b3da7a6cd448d7b31f5e5e1ca4818d77ae20dda4b31cd2336c8bacbe3b",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19149,
+            19159,
+            19261,
+            19231
+          ],
+          "loss": -0.06977852493445436,
+          "kl": 0.03064347664010711,
+          "entropy": 3.9406319761276247,
+          "gradient": 0.07204922251403331,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2535903522039677,
+          "challenged": 0.2532974614758446
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19299,
+            19282,
+            19272,
+            18947
+          ],
+          "loss": -0.06456812736974475,
+          "kl": 0.090304149761796,
+          "entropy": 3.7915686559677124,
+          "gradient": 0.06994599610567093,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2679114888333546,
+          "challenged": 0.26695670530743004
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19141,
+            19146,
+            19104,
+            19409
+          ],
+          "loss": -0.057417013503223376,
+          "kl": 0.14550843358039856,
+          "entropy": 3.6857804346084593,
+          "gradient": 0.0676813717931509,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2786464413258354,
+          "challenged": 0.27727332863419984
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19106,
+            19357,
+            19285,
+            19052
+          ],
+          "loss": -0.05453909345933232,
+          "kl": 0.17514723613858224,
+          "entropy": 3.6341092014312744,
+          "gradient": 0.06408155046403408,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.28319919596635235,
+          "challenged": 0.28265013021596724
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19223,
+            19123,
+            19086,
+            19368
+          ],
+          "loss": -0.05241187986337739,
+          "kl": 0.20997813552618028,
+          "entropy": 3.57860098361969,
+          "gradient": 0.06512302592396736,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2860927601987457,
+          "challenged": 0.2867680870699164
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            18975,
+            19198,
+            19251,
+            19376
+          ],
+          "loss": -0.049525716595072246,
+          "kl": 0.24056828379631043,
+          "entropy": 3.5313157081604003,
+          "gradient": 0.06807476937770844,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29159166785852586,
+          "challenged": 0.29098430994737495
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19132,
+            19093,
+            19399,
+            19176
+          ],
+          "loss": -0.048891993629252416,
+          "kl": 0.2661538362503052,
+          "entropy": 3.4955333137512206,
+          "gradient": 0.06767466567456722,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2931344119698578,
+          "challenged": 0.2959885219494864
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19191,
+            19250,
+            19315,
+            19044
+          ],
+          "loss": -0.045330137294538615,
+          "kl": 0.28847159892320634,
+          "entropy": 3.4598575973510743,
+          "gradient": 0.0708085847645998,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29651477345095373,
+          "challenged": 0.2965186893742169
+        }
+      ],
+      "designer": "a88e9f3ef7c5a7aeaeb0b35901dbea1b7f958ccf02a7ec4e1b02c75fde41c1c0",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "spatial.global.8029": {
+      "name": "spatial.global.8029",
+      "mode": "spatial",
+      "seed": 8029,
+      "arm": "global",
+      "parent": "1c8981b3da7a6cd448d7b31f5e5e1ca4818d77ae20dda4b31cd2336c8bacbe3b",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            19535,
+            18294,
+            19210,
+            19761
+          ],
+          "loss": -0.0694559586420296,
+          "kl": 0.03049238182022236,
+          "entropy": 3.9422983741760254,
+          "gradient": 0.07204878859221936,
+          "tester_kl": 0.00047094160341657696,
+          "tester_gradient": 0.010186650790274143,
+          "ordinary": 0.25380930469659696,
+          "challenged": 0.25269207647251213
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            20499,
+            17009,
+            19060,
+            20232
+          ],
+          "loss": -0.06437482904160353,
+          "kl": 0.08886661306023598,
+          "entropy": 3.79419554233551,
+          "gradient": 0.06769752338528633,
+          "tester_kl": 0.0028262948687188326,
+          "tester_gradient": 0.010613463185727597,
+          "ordinary": 0.2680378348451908,
+          "challenged": 0.26619648196394013
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            21485,
+            15716,
+            18623,
+            20976
+          ],
+          "loss": -0.05697209704405762,
+          "kl": 0.139785565584898,
+          "entropy": 3.6963247537612913,
+          "gradient": 0.0697286381572485,
+          "tester_kl": 0.007221058271825314,
+          "tester_gradient": 0.010846936469897627,
+          "ordinary": 0.27752107891576866,
+          "challenged": 0.27497840887999797
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            22370,
+            14737,
+            18596,
+            21097
+          ],
+          "loss": -0.054395554003835764,
+          "kl": 0.17457597762346266,
+          "entropy": 3.636079740524292,
+          "gradient": 0.06505136765539646,
+          "tester_kl": 0.012281269337981938,
+          "tester_gradient": 0.010488267655018717,
+          "ordinary": 0.28229989921624415,
+          "challenged": 0.28038524357527106
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            23025,
+            14127,
+            17979,
+            21669
+          ],
+          "loss": -0.0523895508430659,
+          "kl": 0.21138361990451812,
+          "entropy": 3.5771895599365235,
+          "gradient": 0.06466943629086018,
+          "tester_kl": 0.016866769567131998,
+          "tester_gradient": 0.009530465618008748,
+          "ordinary": 0.28604628240857527,
+          "challenged": 0.2841141634054415
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            23699,
+            13506,
+            17677,
+            21918
+          ],
+          "loss": -0.0489287472154522,
+          "kl": 0.23738886862993241,
+          "entropy": 3.5374668216705323,
+          "gradient": 0.0685260033607483,
+          "tester_kl": 0.02298715081065893,
+          "tester_gradient": 0.010564390076324344,
+          "ordinary": 0.29158803267138705,
+          "challenged": 0.2881824474143476
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            24545,
+            12650,
+            17740,
+            21865
+          ],
+          "loss": -0.04894837203762434,
+          "kl": 0.249140949845314,
+          "entropy": 3.516015863418579,
+          "gradient": 0.06968606509268284,
+          "tester_kl": 0.029020360261201857,
+          "tester_gradient": 0.010039343009702861,
+          "ordinary": 0.2928048795515903,
+          "challenged": 0.2914477886478851
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            25336,
+            12247,
+            17362,
+            21855
+          ],
+          "loss": -0.04512643621054936,
+          "kl": 0.2717230781912804,
+          "entropy": 3.4809345531463625,
+          "gradient": 0.07142045482993126,
+          "tester_kl": 0.03566518098115921,
+          "tester_gradient": 0.009337325668893755,
+          "ordinary": 0.2957055776665344,
+          "challenged": 0.29193438836260777
+        }
+      ],
+      "designer": "01a9ab8638e29e59943d9f0f99819ad70b27f3afabce8b743d747872fef5a06d",
+      "tester": "96381c66a9865398d6cbc851c010b066ce40bac6ce4b6f418672aef37f44ab19"
+    },
+    "spatial.conditional.8029": {
+      "name": "spatial.conditional.8029",
+      "mode": "spatial",
+      "seed": 8029,
+      "arm": "conditional",
+      "parent": "1c8981b3da7a6cd448d7b31f5e5e1ca4818d77ae20dda4b31cd2336c8bacbe3b",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            29231,
+            11504,
+            14685,
+            21380
+          ],
+          "loss": -0.06918108757483536,
+          "kl": 0.031513055278919636,
+          "entropy": 3.9409430265426635,
+          "gradient": 0.07054639041423798,
+          "tester_kl": 0.12564411296868458,
+          "tester_gradient": 0.037048554345965386,
+          "ordinary": 0.25346481078718064,
+          "challenged": 0.24123299752953123
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            35388,
+            3965,
+            16386,
+            21061
+          ],
+          "loss": -0.06232491835495181,
+          "kl": 0.09036042533814907,
+          "entropy": 3.7945261430740356,
+          "gradient": 0.06321516700088978,
+          "tester_kl": 0.6512463575601578,
+          "tester_gradient": 0.09184865601360798,
+          "ordinary": 0.26798096667761057,
+          "challenged": 0.2031095131906977
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            32088,
+            2440,
+            21527,
+            20745
+          ],
+          "loss": -0.05453983072727013,
+          "kl": 0.13742856785655022,
+          "entropy": 3.701057205200195,
+          "gradient": 0.05926578156650066,
+          "tester_kl": 0.9267050886154174,
+          "tester_gradient": 0.0814292111247778,
+          "ordinary": 0.27730158302851604,
+          "challenged": 0.1774748738364238
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            29555,
+            2767,
+            23813,
+            20665
+          ],
+          "loss": -0.05165559310238506,
+          "kl": 0.15711365178227424,
+          "entropy": 3.6621385622024536,
+          "gradient": 0.05637514345347881,
+          "tester_kl": 1.0052434504032135,
+          "tester_gradient": 0.06939865630120039,
+          "ordinary": 0.28225138439497566,
+          "challenged": 0.17341010595742598
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28960,
+            3833,
+            24757,
+            19250
+          ],
+          "loss": -0.04978413021945163,
+          "kl": 0.18845510452985764,
+          "entropy": 3.6094346857070922,
+          "gradient": 0.056913499534130094,
+          "tester_kl": 1.0211532592773438,
+          "tester_gradient": 0.06947788858786225,
+          "ordinary": 0.28423541174342587,
+          "challenged": 0.17516981226701656
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28871,
+            3200,
+            24978,
+            19751
+          ],
+          "loss": -0.04724041910283642,
+          "kl": 0.21436743319034576,
+          "entropy": 3.56821053981781,
+          "gradient": 0.05938104070723057,
+          "tester_kl": 1.0411280930042266,
+          "tester_gradient": 0.05216606959700584,
+          "ordinary": 0.2893645755985424,
+          "challenged": 0.17491308207017575
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27874,
+            3121,
+            25232,
+            20573
+          ],
+          "loss": -0.04612468428695804,
+          "kl": 0.21958010464906694,
+          "entropy": 3.56312059879303,
+          "gradient": 0.06047693856060505,
+          "tester_kl": 1.0523199367523193,
+          "tester_gradient": 0.05771724037826061,
+          "ordinary": 0.2909419361060198,
+          "challenged": 0.17544338864574333
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28370,
+            3035,
+            24335,
+            21060
+          ],
+          "loss": -0.04319843144367835,
+          "kl": 0.23740394532680512,
+          "entropy": 3.534262247085571,
+          "gradient": 0.060102476254105565,
+          "tester_kl": 1.0887633049488068,
+          "tester_gradient": 0.0673658424988389,
+          "ordinary": 0.2941639564457362,
+          "challenged": 0.17860670956479702
+        }
+      ],
+      "designer": "ea8cbbe409e3076d383ec7b2adebfa399e5a494c058c9867b8c07541aafd036d",
+      "tester": "5f34d736064eb6e13e8c5286620f99a5834f7a8d723583dfe00300597450ee9c"
+    },
+    "spatial.oracle.8029": {
+      "name": "spatial.oracle.8029",
+      "mode": "spatial",
+      "seed": 8029,
+      "arm": "oracle",
+      "parent": "1c8981b3da7a6cd448d7b31f5e5e1ca4818d77ae20dda4b31cd2336c8bacbe3b",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            54501,
+            8676,
+            5536,
+            8087
+          ],
+          "loss": -0.05569512235387784,
+          "kl": 0.027212643132079394,
+          "entropy": 3.9511374950408937,
+          "gradient": 0.053390651047229766,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.25311842673734397,
+          "challenged": 0.08952389024093547
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            53583,
+            8902,
+            5727,
+            8588
+          ],
+          "loss": -0.05354997496224226,
+          "kl": 0.07634944729506969,
+          "entropy": 3.8298892879486086,
+          "gradient": 0.055105035826563835,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.26540550004770863,
+          "challenged": 0.09542229775372997
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52945,
+            9144,
+            5886,
+            8825
+          ],
+          "loss": -0.04771492597539312,
+          "kl": 0.13642358884215355,
+          "entropy": 3.714170980453491,
+          "gradient": 0.05327192716300488,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2771389192724431,
+          "challenged": 0.10187586589800675
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52767,
+            9291,
+            5830,
+            8912
+          ],
+          "loss": -0.04547683403036496,
+          "kl": 0.15353311985731125,
+          "entropy": 3.679492406845093,
+          "gradient": 0.052716706097126004,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2817486641905461,
+          "challenged": 0.1037391497424678
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52492,
+            9320,
+            5915,
+            9073
+          ],
+          "loss": -0.04432130391786835,
+          "kl": 0.18278407603502272,
+          "entropy": 3.6319002294540406,
+          "gradient": 0.052249613702297214,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.28436559501691167,
+          "challenged": 0.1057917126464094
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52248,
+            9482,
+            5920,
+            9150
+          ],
+          "loss": -0.042573504399763415,
+          "kl": 0.20256905674934386,
+          "entropy": 3.6024915409088134,
+          "gradient": 0.055663793310523034,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2888047695571672,
+          "challenged": 0.10852430898423938
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52101,
+            9289,
+            6074,
+            9336
+          ],
+          "loss": -0.042463798625875064,
+          "kl": 0.21263631939888,
+          "entropy": 3.582350659370422,
+          "gradient": 0.055215269699692725,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2904516215130208,
+          "challenged": 0.10911519017287599
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            51967,
+            9499,
+            5961,
+            9373
+          ],
+          "loss": -0.03941927589178606,
+          "kl": 0.23703267186880111,
+          "entropy": 3.548505873680115,
+          "gradient": 0.057578599601984026,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29440274956959167,
+          "challenged": 0.11128634524769603
+        }
+      ],
+      "designer": "019f96b48f3be99936d633fe32fd1fdbf25c4effe9c5558a1619d5c12b0b9848",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "geometry.uniform.617": {
+      "name": "geometry.uniform.617",
+      "mode": "geometry",
+      "seed": 617,
+      "arm": "uniform",
+      "parent": "abd82700c2753225da15633487add1f66430496c34ffe328cb195edfa89637bd",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19157,
+            19265,
+            19111,
+            19267
+          ],
+          "loss": -0.08582541242535385,
+          "kl": 0.04624349797144532,
+          "entropy": 3.8689060401916504,
+          "gradient": 0.11698399245738983,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2824062768396937,
+          "challenged": 0.2847419738067986
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19155,
+            19298,
+            19190,
+            19157
+          ],
+          "loss": -0.0845012222551775,
+          "kl": 0.08968664482235908,
+          "entropy": 3.740729503631592,
+          "gradient": 0.08737120874226094,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29706400137158545,
+          "challenged": 0.2974967108917148
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19214,
+            19300,
+            19059,
+            19227
+          ],
+          "loss": -0.07990723950509586,
+          "kl": 0.11705013543367386,
+          "entropy": 3.6674450635910034,
+          "gradient": 0.08167654722929,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3067640111308346,
+          "challenged": 0.30688006570454673
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19174,
+            18966,
+            19430,
+            19230
+          ],
+          "loss": -0.07460748737162881,
+          "kl": 0.1458054482936859,
+          "entropy": 3.6017157649993896,
+          "gradient": 0.07332909345626831,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.31465093643698205,
+          "challenged": 0.316294750510458
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19125,
+            19160,
+            19310,
+            19205
+          ],
+          "loss": -0.0740169726374801,
+          "kl": 0.1707991623878479,
+          "entropy": 3.549230694770813,
+          "gradient": 0.07582565747201443,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3193913023672016,
+          "challenged": 0.3211730874066211
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19250,
+            19185,
+            19088,
+            19277
+          ],
+          "loss": -0.07095101849145755,
+          "kl": 0.2029644274711609,
+          "entropy": 3.49114164352417,
+          "gradient": 0.08501855716109276,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3251212099833241,
+          "challenged": 0.32462880716449605
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19156,
+            19119,
+            19361,
+            19164
+          ],
+          "loss": -0.06794630024270791,
+          "kl": 0.24008797466754914,
+          "entropy": 3.4250169229507446,
+          "gradient": 0.07966372564435005,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.32861377451431545,
+          "challenged": 0.330183051730806
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19209,
+            19181,
+            19159,
+            19251
+          ],
+          "loss": -0.06524470247754477,
+          "kl": 0.2565356624126434,
+          "entropy": 3.396146173477173,
+          "gradient": 0.07648230835795403,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.33329186402017136,
+          "challenged": 0.33223877219571946
+        }
+      ],
+      "designer": "2b011a6c7e14dc713a80f0f91f8cf9c36e419aac11c9a90a9d28e4d47575efea",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "geometry.global.617": {
+      "name": "geometry.global.617",
+      "mode": "geometry",
+      "seed": 617,
+      "arm": "global",
+      "parent": "abd82700c2753225da15633487add1f66430496c34ffe328cb195edfa89637bd",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            19724,
+            18375,
+            19342,
+            19359
+          ],
+          "loss": -0.08584544677262333,
+          "kl": 0.04600208980962634,
+          "entropy": 3.8692720222473143,
+          "gradient": 0.11684074476361275,
+          "tester_kl": 0.0005533373121579643,
+          "tester_gradient": 0.012651626029983163,
+          "ordinary": 0.282531353908387,
+          "challenged": 0.2840730826800748
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            20862,
+            16753,
+            19636,
+            19549
+          ],
+          "loss": -0.08420877209071674,
+          "kl": 0.0908449238538742,
+          "entropy": 3.7397994709014895,
+          "gradient": 0.08798886239528655,
+          "tester_kl": 0.003670941307209432,
+          "tester_gradient": 0.013060271563008428,
+          "ordinary": 0.2971273973313305,
+          "challenged": 0.2959403437538705
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            22199,
+            15110,
+            19935,
+            19556
+          ],
+          "loss": -0.07952396516525616,
+          "kl": 0.11935751080513,
+          "entropy": 3.6653954362869263,
+          "gradient": 0.07990550167858601,
+          "tester_kl": 0.009391806619241834,
+          "tester_gradient": 0.011792026087641716,
+          "ordinary": 0.30681235387938205,
+          "challenged": 0.30423030322337513
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            23629,
+            13800,
+            20399,
+            18972
+          ],
+          "loss": -0.07429039863202058,
+          "kl": 0.14505806624889372,
+          "entropy": 3.604373297691345,
+          "gradient": 0.07292536407709121,
+          "tester_kl": 0.017014995329082013,
+          "tester_gradient": 0.012684872136451303,
+          "ordinary": 0.3142698972746899,
+          "challenged": 0.31289483403887647
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            25462,
+            12855,
+            20046,
+            18437
+          ],
+          "loss": -0.07344137537017072,
+          "kl": 0.17051800459623337,
+          "entropy": 3.5504504108428954,
+          "gradient": 0.07867804072797298,
+          "tester_kl": 0.027977748364210128,
+          "tester_gradient": 0.012664215029217303,
+          "ordinary": 0.3192483626172099,
+          "challenged": 0.31520571128595287
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27188,
+            11966,
+            19799,
+            17847
+          ],
+          "loss": -0.07019510056721598,
+          "kl": 0.2044306844472885,
+          "entropy": 3.492497081756592,
+          "gradient": 0.09224764540791512,
+          "tester_kl": 0.04036620780825615,
+          "tester_gradient": 0.011881594508886338,
+          "ordinary": 0.3253207280519029,
+          "challenged": 0.3189041463477713
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28951,
+            11273,
+            19851,
+            16725
+          ],
+          "loss": -0.06712579326485607,
+          "kl": 0.2396175342798233,
+          "entropy": 3.429115681648254,
+          "gradient": 0.07771900705993176,
+          "tester_kl": 0.05480247400701046,
+          "tester_gradient": 0.012952062711119651,
+          "ordinary": 0.3282720732625105,
+          "challenged": 0.32209125384700227
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            30642,
+            10578,
+            19486,
+            16094
+          ],
+          "loss": -0.06433021799815232,
+          "kl": 0.2522260057926178,
+          "entropy": 3.4031487941741942,
+          "gradient": 0.07145196259021759,
+          "tester_kl": 0.07118899077177047,
+          "tester_gradient": 0.011407226757146418,
+          "ordinary": 0.3325952952809443,
+          "challenged": 0.32358377870667887
+        }
+      ],
+      "designer": "eded3d9d79bb04117a350ce2a91ffa9158bc404b0928d9911cf248aa428bc1ab",
+      "tester": "0ec354ad5d670d105922e772ca4ea4fffda74c914a8a3df153ca2069916966c2"
+    },
+    "geometry.conditional.617": {
+      "name": "geometry.conditional.617",
+      "mode": "geometry",
+      "seed": 617,
+      "arm": "conditional",
+      "parent": "abd82700c2753225da15633487add1f66430496c34ffe328cb195edfa89637bd",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            32313,
+            9201,
+            15226,
+            20060
+          ],
+          "loss": -0.08415658251588941,
+          "kl": 0.04589293075725436,
+          "entropy": 3.869104013442993,
+          "gradient": 0.11246276624500752,
+          "tester_kl": 0.179457432690524,
+          "tester_gradient": 0.044447599127888676,
+          "ordinary": 0.28234989468961824,
+          "challenged": 0.2683605521168953
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            37467,
+            3155,
+            15493,
+            20685
+          ],
+          "loss": -0.07903393792700877,
+          "kl": 0.08872015789151191,
+          "entropy": 3.7439589881896973,
+          "gradient": 0.0801656547933817,
+          "tester_kl": 0.6247355419397355,
+          "tester_gradient": 0.08839180175215006,
+          "ordinary": 0.2967732111907988,
+          "challenged": 0.22585400283863322
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            32916,
+            702,
+            24484,
+            18698
+          ],
+          "loss": -0.07225093227586092,
+          "kl": 0.10603256717324257,
+          "entropy": 3.6866490173339845,
+          "gradient": 0.07062744721770287,
+          "tester_kl": 0.975841863155365,
+          "tester_gradient": 0.0690380396693945,
+          "ordinary": 0.3057076102109426,
+          "challenged": 0.19263319099169426
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28970,
+            982,
+            27947,
+            18901
+          ],
+          "loss": -0.06782147983996958,
+          "kl": 0.13220869421958922,
+          "entropy": 3.6284757804870607,
+          "gradient": 0.07140140309929847,
+          "tester_kl": 1.0485788595676422,
+          "tester_gradient": 0.055676583983004097,
+          "ordinary": 0.3117519609752712,
+          "challenged": 0.18771460994463987
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28636,
+            661,
+            28684,
+            18819
+          ],
+          "loss": -0.06690430240409037,
+          "kl": 0.15625470697879792,
+          "entropy": 3.578627462387085,
+          "gradient": 0.07156320050358772,
+          "tester_kl": 1.095241665840149,
+          "tester_gradient": 0.051723714899271724,
+          "ordinary": 0.31676489490278287,
+          "challenged": 0.190907552791036
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27676,
+            1630,
+            27278,
+            20216
+          ],
+          "loss": -0.06540471886732373,
+          "kl": 0.18756678700447083,
+          "entropy": 3.519853014945984,
+          "gradient": 0.07400296665728093,
+          "tester_kl": 1.087314110994339,
+          "tester_gradient": 0.04904204420745373,
+          "ordinary": 0.3224460140343656,
+          "challenged": 0.19345082528195398
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27396,
+            1848,
+            29519,
+            18037
+          ],
+          "loss": -0.06261783140862114,
+          "kl": 0.21275846272706986,
+          "entropy": 3.469913377761841,
+          "gradient": 0.07070937395095825,
+          "tester_kl": 1.0688005137443541,
+          "tester_gradient": 0.038938823994249104,
+          "ordinary": 0.32605205232225354,
+          "challenged": 0.19595492236198994
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27018,
+            1992,
+            29022,
+            18768
+          ],
+          "loss": -0.059483052534856196,
+          "kl": 0.22582774549722673,
+          "entropy": 3.444940056800842,
+          "gradient": 0.06547572828829289,
+          "tester_kl": 1.0643502974510193,
+          "tester_gradient": 0.04687385620549321,
+          "ordinary": 0.32989170692041775,
+          "challenged": 0.19835610403519566
+        }
+      ],
+      "designer": "80252e66c677b614e28ea88686da2d7a88e8f15763c26323fad83f121d83b1b8",
+      "tester": "4bcdabd61ec9affce8c6b1b17e9fd2990e6d947afc71cf39ee71e49800b4ccd8"
+    },
+    "geometry.oracle.617": {
+      "name": "geometry.oracle.617",
+      "mode": "geometry",
+      "seed": 617,
+      "arm": "oracle",
+      "parent": "abd82700c2753225da15633487add1f66430496c34ffe328cb195edfa89637bd",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            53027,
+            8060,
+            6016,
+            9697
+          ],
+          "loss": -0.07013086926920029,
+          "kl": 0.04106537768850103,
+          "entropy": 3.8725656366348264,
+          "gradient": 0.08754256904125214,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2826992855420159,
+          "challenged": 0.10778590023563447
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52081,
+            8479,
+            6332,
+            9908
+          ],
+          "loss": -0.06900799951172697,
+          "kl": 0.08545812614262104,
+          "entropy": 3.746936349868774,
+          "gradient": 0.06798683248460292,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2963516496757575,
+          "challenged": 0.11392658632179774
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            51642,
+            8477,
+            6451,
+            10230
+          ],
+          "loss": -0.06572875055916816,
+          "kl": 0.10637790068984032,
+          "entropy": 3.6841493368148805,
+          "gradient": 0.060117674320936204,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.306221756288651,
+          "challenged": 0.11910707996236704
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            51225,
+            8671,
+            6454,
+            10450
+          ],
+          "loss": -0.062414720751515496,
+          "kl": 0.13156328961253166,
+          "entropy": 3.626468133926392,
+          "gradient": 0.06340976420789957,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.31277880795297763,
+          "challenged": 0.12257459313474227
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50911,
+            8780,
+            6543,
+            10566
+          ],
+          "loss": -0.061998300007523426,
+          "kl": 0.15229711443185806,
+          "entropy": 3.5814996433258055,
+          "gradient": 0.06652294754981995,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3181296576885519,
+          "challenged": 0.12712138667963557
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50715,
+            8767,
+            6662,
+            10656
+          ],
+          "loss": -0.05976207281054588,
+          "kl": 0.19157060205936433,
+          "entropy": 3.511820902824402,
+          "gradient": 0.07399275407195091,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.32323657858493865,
+          "challenged": 0.12878451761252538
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50539,
+            8886,
+            6682,
+            10693
+          ],
+          "loss": -0.05784701234896157,
+          "kl": 0.21733224809169768,
+          "entropy": 3.46328227519989,
+          "gradient": 0.07685669150203467,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.32661316026960674,
+          "challenged": 0.1317850735845029
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50396,
+            8818,
+            6736,
+            10850
+          ],
+          "loss": -0.055962350929263466,
+          "kl": 0.23308716148138045,
+          "entropy": 3.434633536338806,
+          "gradient": 0.06778719298541545,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3312991824011493,
+          "challenged": 0.13413131563472513
+        }
+      ],
+      "designer": "5013d0c194de49e1f76f2e30a9287dd46297d395f5c8198c8c2422b000efe25a",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "geometry.uniform.1279": {
+      "name": "geometry.uniform.1279",
+      "mode": "geometry",
+      "seed": 1279,
+      "arm": "uniform",
+      "parent": "253b6d4c0abba0284823d78ed656444e9640168ea7e3eca2b126fc5832d8b9a9",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19250,
+            19247,
+            19068,
+            19235
+          ],
+          "loss": -0.0813573411390907,
+          "kl": 0.03702783525222912,
+          "entropy": 3.894256339073181,
+          "gradient": 0.09434195175766945,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.27705815592107025,
+          "challenged": 0.27873464682981347
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19157,
+            19146,
+            19352,
+            19145
+          ],
+          "loss": -0.08102818394201805,
+          "kl": 0.07918734602630138,
+          "entropy": 3.776291856765747,
+          "gradient": 0.08365308530628682,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2923562886362249,
+          "challenged": 0.29058558875886265
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19319,
+            19212,
+            19125,
+            19144
+          ],
+          "loss": -0.07884332928045602,
+          "kl": 0.10519076615571976,
+          "entropy": 3.7050188302993776,
+          "gradient": 0.0861794500052929,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.30101162615976057,
+          "challenged": 0.3011157093008585
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19221,
+            19061,
+            19409,
+            19109
+          ],
+          "loss": -0.07744312501851977,
+          "kl": 0.1384919235110283,
+          "entropy": 3.631280961036682,
+          "gradient": 0.08367914058268071,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3083586756478442,
+          "challenged": 0.31023965795807623
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19383,
+            19175,
+            19098,
+            19144
+          ],
+          "loss": -0.07584965006328759,
+          "kl": 0.1720518308877945,
+          "entropy": 3.565048866271973,
+          "gradient": 0.08195661388337612,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.31410963042723966,
+          "challenged": 0.3149605245749354
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19248,
+            19061,
+            19207,
+            19284
+          ],
+          "loss": -0.07189680000405484,
+          "kl": 0.20602298349142076,
+          "entropy": 3.503484010696411,
+          "gradient": 0.08559586606919765,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3223386537827249,
+          "challenged": 0.32139239270460235
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19158,
+            19095,
+            19477,
+            19070
+          ],
+          "loss": -0.06985407423785088,
+          "kl": 0.24054297626018525,
+          "entropy": 3.4445970106124877,
+          "gradient": 0.08924995303153992,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.32705901213161437,
+          "challenged": 0.3271448613984353
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19091,
+            19368,
+            19102,
+            19239
+          ],
+          "loss": -0.06576803835947549,
+          "kl": 0.2814695352315903,
+          "entropy": 3.380487766265869,
+          "gradient": 0.0877274812757969,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.33182043883461143,
+          "challenged": 0.332575914607421
+        }
+      ],
+      "designer": "681e28853fa3f1cbae31b96768fa4ddc4fa4a3b22ad4a006e490c28c1599db96",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "geometry.global.1279": {
+      "name": "geometry.global.1279",
+      "mode": "geometry",
+      "seed": 1279,
+      "arm": "global",
+      "parent": "253b6d4c0abba0284823d78ed656444e9640168ea7e3eca2b126fc5832d8b9a9",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            19858,
+            18379,
+            18997,
+            19566
+          ],
+          "loss": -0.08129685420928918,
+          "kl": 0.0371290366561152,
+          "entropy": 3.894094133377075,
+          "gradient": 0.09420522600412369,
+          "tester_kl": 0.0005361398123204708,
+          "tester_gradient": 0.012092654290609062,
+          "ordinary": 0.27710554003961807,
+          "challenged": 0.278495970554341
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            20856,
+            16672,
+            19632,
+            19640
+          ],
+          "loss": -0.0807410380729822,
+          "kl": 0.07732203416526318,
+          "entropy": 3.77876051902771,
+          "gradient": 0.08273616634309292,
+          "tester_kl": 0.0033832663856446744,
+          "tester_gradient": 0.01232661385089159,
+          "ordinary": 0.2918291976637805,
+          "challenged": 0.2883652285933682
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            22192,
+            15138,
+            19749,
+            19721
+          ],
+          "loss": -0.07830787585318918,
+          "kl": 0.10311037048697472,
+          "entropy": 3.707763657569885,
+          "gradient": 0.08409587092697621,
+          "tester_kl": 0.008762972438707948,
+          "tester_gradient": 0.012717722535599022,
+          "ordinary": 0.30080829318027497,
+          "challenged": 0.2980833512848282
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            23144,
+            13824,
+            20447,
+            19385
+          ],
+          "loss": -0.07719752345333775,
+          "kl": 0.13887383580207824,
+          "entropy": 3.6306554222106935,
+          "gradient": 0.0810103227943182,
+          "tester_kl": 0.016011043433099986,
+          "tester_gradient": 0.011676210891455412,
+          "ordinary": 0.3084096832600801,
+          "challenged": 0.3069325479372704
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            24667,
+            12924,
+            20263,
+            18946
+          ],
+          "loss": -0.07565139159084333,
+          "kl": 0.1735636794567108,
+          "entropy": 3.5628480529785156,
+          "gradient": 0.0843886274844408,
+          "tester_kl": 0.024234344139695167,
+          "tester_gradient": 0.011457979781553149,
+          "ordinary": 0.3141139367863259,
+          "challenged": 0.3105073464122929
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            25907,
+            11811,
+            20372,
+            18710
+          ],
+          "loss": -0.07075940309248989,
+          "kl": 0.20870141863822936,
+          "entropy": 3.5005540084838866,
+          "gradient": 0.08563018307089805,
+          "tester_kl": 0.03535264391452074,
+          "tester_gradient": 0.010974874161183834,
+          "ordinary": 0.32229741831125275,
+          "challenged": 0.3153749947764894
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27359,
+            11222,
+            20497,
+            17722
+          ],
+          "loss": -0.06863712917969973,
+          "kl": 0.2412796637415886,
+          "entropy": 3.444442620277405,
+          "gradient": 0.08565599732100963,
+          "tester_kl": 0.04754832349717617,
+          "tester_gradient": 0.012621704759076237,
+          "ordinary": 0.32625344133750267,
+          "challenged": 0.31994618851609113
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            29045,
+            10527,
+            20062,
+            17166
+          ],
+          "loss": -0.06538308061955392,
+          "kl": 0.2765254732966423,
+          "entropy": 3.387484588623047,
+          "gradient": 0.08192582003772259,
+          "tester_kl": 0.06256694979965687,
+          "tester_gradient": 0.01054300703573972,
+          "ordinary": 0.33212325427320605,
+          "challenged": 0.3240600855502294
+        }
+      ],
+      "designer": "617f1135bef159b0a23c378ae4e5673c9d907ae2fffeced7245d4e3f733fc279",
+      "tester": "2b82ebf9616423ccd10774031d7da56a43a861211f92c34d890652311d7d1533"
+    },
+    "geometry.conditional.1279": {
+      "name": "geometry.conditional.1279",
+      "mode": "geometry",
+      "seed": 1279,
+      "arm": "conditional",
+      "parent": "253b6d4c0abba0284823d78ed656444e9640168ea7e3eca2b126fc5832d8b9a9",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            33244,
+            11171,
+            14770,
+            17615
+          ],
+          "loss": -0.07994470635817724,
+          "kl": 0.037742374793160706,
+          "entropy": 3.8935155630111695,
+          "gradient": 0.09037904761731624,
+          "tester_kl": 0.17696543272601048,
+          "tester_gradient": 0.03966098370961845,
+          "ordinary": 0.27680099510369205,
+          "challenged": 0.26288742445661667
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            36002,
+            5092,
+            15104,
+            20602
+          ],
+          "loss": -0.07650203677088512,
+          "kl": 0.08352854579687119,
+          "entropy": 3.77218270778656,
+          "gradient": 0.07483168877661228,
+          "tester_kl": 0.6031817746162415,
+          "tester_gradient": 0.09003818638622761,
+          "ordinary": 0.2917284506383574,
+          "challenged": 0.21892774678915894
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            33572,
+            898,
+            23899,
+            18431
+          ],
+          "loss": -0.07218912712612593,
+          "kl": 0.0974988467991352,
+          "entropy": 3.718437533378601,
+          "gradient": 0.06950403526425361,
+          "tester_kl": 0.9798989880084992,
+          "tester_gradient": 0.06179154144600034,
+          "ordinary": 0.2994169292781547,
+          "challenged": 0.18904045560930682
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            30019,
+            1314,
+            25672,
+            19795
+          ],
+          "loss": -0.06952330971439655,
+          "kl": 0.13260391369462013,
+          "entropy": 3.6425171089172363,
+          "gradient": 0.0694235073775053,
+          "tester_kl": 1.067553822994232,
+          "tester_gradient": 0.053966050669550895,
+          "ordinary": 0.30684643813192464,
+          "challenged": 0.18614119737279705
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28968,
+            2613,
+            26367,
+            18852
+          ],
+          "loss": -0.06783216211553572,
+          "kl": 0.15917698353528975,
+          "entropy": 3.5867767572402953,
+          "gradient": 0.07129870861768722,
+          "tester_kl": 1.054417200088501,
+          "tester_gradient": 0.051966207884252075,
+          "ordinary": 0.312517717908843,
+          "challenged": 0.18748949811095902
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27999,
+            3195,
+            26960,
+            18646
+          ],
+          "loss": -0.06505754496971732,
+          "kl": 0.18457853198051452,
+          "entropy": 3.5377769088745117,
+          "gradient": 0.07067664712667465,
+          "tester_kl": 1.0313680231571198,
+          "tester_gradient": 0.043920888174325226,
+          "ordinary": 0.3193271315020222,
+          "challenged": 0.1919609347920167
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27338,
+            2566,
+            29000,
+            17896
+          ],
+          "loss": -0.06428562845814871,
+          "kl": 0.2184978610277176,
+          "entropy": 3.4797744226455687,
+          "gradient": 0.0805025040358305,
+          "tester_kl": 1.0338482224941254,
+          "tester_gradient": 0.05221561154350638,
+          "ordinary": 0.3238974647445582,
+          "challenged": 0.19585401894674243
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            26648,
+            2834,
+            27341,
+            19977
+          ],
+          "loss": -0.05975369702517086,
+          "kl": 0.25325004547834395,
+          "entropy": 3.4239980506896974,
+          "gradient": 0.07766344711184502,
+          "tester_kl": 1.0400433337688446,
+          "tester_gradient": 0.04756363958120346,
+          "ordinary": 0.3292642715946494,
+          "challenged": 0.1976426646656836
+        }
+      ],
+      "designer": "fa83c3ace886841fbebcd4ce002d64e90ed48721af2c3722cf8088d5f875a86f",
+      "tester": "813c49d41655e6b2b116c2e7c4331b849992c70440e5ef2427623d128da69953"
+    },
+    "geometry.oracle.1279": {
+      "name": "geometry.oracle.1279",
+      "mode": "geometry",
+      "seed": 1279,
+      "arm": "oracle",
+      "parent": "253b6d4c0abba0284823d78ed656444e9640168ea7e3eca2b126fc5832d8b9a9",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            53342,
+            8169,
+            5963,
+            9326
+          ],
+          "loss": -0.0661111834007339,
+          "kl": 0.035212977610062805,
+          "entropy": 3.8977104949951173,
+          "gradient": 0.07393373347818852,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.27611894489636196,
+          "challenged": 0.10388764633622884
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52410,
+            8422,
+            6198,
+            9770
+          ],
+          "loss": -0.06681884148315188,
+          "kl": 0.06780528545379638,
+          "entropy": 3.794569010734558,
+          "gradient": 0.06387706391513348,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29090426194277574,
+          "challenged": 0.10943803187429904
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            51947,
+            8591,
+            6441,
+            9821
+          ],
+          "loss": -0.06555860359476635,
+          "kl": 0.09728725954890251,
+          "entropy": 3.7204243564605712,
+          "gradient": 0.0698109969496727,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29893581427431265,
+          "challenged": 0.11531465821664277
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            51549,
+            8637,
+            6455,
+            10159
+          ],
+          "loss": -0.06417157378300663,
+          "kl": 0.12987409934401511,
+          "entropy": 3.6458429479599,
+          "gradient": 0.06579655542969703,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3067066717308961,
+          "challenged": 0.11964173898713647
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            51107,
+            8675,
+            6737,
+            10281
+          ],
+          "loss": -0.06323838420391768,
+          "kl": 0.15141131445765496,
+          "entropy": 3.597837657928467,
+          "gradient": 0.06992376852780581,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3124065917470554,
+          "challenged": 0.12279670785359632
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50812,
+            8853,
+            6603,
+            10532
+          ],
+          "loss": -0.05982977850376495,
+          "kl": 0.18957748383283615,
+          "entropy": 3.5321368169784546,
+          "gradient": 0.07602598190307618,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.319331281277474,
+          "challenged": 0.12746153328410836
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50791,
+            8829,
+            6546,
+            10634
+          ],
+          "loss": -0.061000583539249906,
+          "kl": 0.21366491168737411,
+          "entropy": 3.4858697509765624,
+          "gradient": 0.07304189093410969,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.32369876440972817,
+          "challenged": 0.13015248966696955
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50451,
+            8837,
+            6817,
+            10695
+          ],
+          "loss": -0.057100114106573195,
+          "kl": 0.2454252287745476,
+          "entropy": 3.434198522567749,
+          "gradient": 0.06912050127983094,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3288549467056909,
+          "challenged": 0.1320570080707343
+        }
+      ],
+      "designer": "e2ed42b88a4d9f003545b955bd5d7d4c964e691011645ef34e7c8e19479c6656",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "geometry.uniform.8029": {
+      "name": "geometry.uniform.8029",
+      "mode": "geometry",
+      "seed": 8029,
+      "arm": "uniform",
+      "parent": "067e4ef9b3a89c03d4c9f97de2c5fe73107399f0fc649e6ce6efb2a2548063f3",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19149,
+            19159,
+            19261,
+            19231
+          ],
+          "loss": -0.08878669847811724,
+          "kl": 0.05024927043821663,
+          "entropy": 3.805536298751831,
+          "gradient": 0.1147170177102089,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.2945269449641815,
+          "challenged": 0.2954341861009966
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19299,
+            19282,
+            19272,
+            18947
+          ],
+          "loss": -0.08367693594970675,
+          "kl": 0.10879611998796462,
+          "entropy": 3.647361869812012,
+          "gradient": 0.09189652338624,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.31022962074076077,
+          "challenged": 0.30925463820684324
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19141,
+            19146,
+            19104,
+            19409
+          ],
+          "loss": -0.07584408052893188,
+          "kl": 0.14271046072244645,
+          "entropy": 3.566195373535156,
+          "gradient": 0.08063957519829273,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.32074404564240433,
+          "challenged": 0.3195295142799602
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19106,
+            19357,
+            19285,
+            19052
+          ],
+          "loss": -0.07368034885499766,
+          "kl": 0.17894769340753555,
+          "entropy": 3.495380425453186,
+          "gradient": 0.09047632068395614,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.32586509964187044,
+          "challenged": 0.3254057282224159
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19223,
+            19123,
+            19086,
+            19368
+          ],
+          "loss": -0.0690869007802624,
+          "kl": 0.20116679430007933,
+          "entropy": 3.4465169048309328,
+          "gradient": 0.09328993208706379,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3304466072832538,
+          "challenged": 0.33116811222632625
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            18975,
+            19198,
+            19251,
+            19376
+          ],
+          "loss": -0.06589085755011866,
+          "kl": 0.21636011928319931,
+          "entropy": 3.4138956594467165,
+          "gradient": 0.07501329869031906,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.33510769674239277,
+          "challenged": 0.3351843006683938
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19132,
+            19093,
+            19399,
+            19176
+          ],
+          "loss": -0.06414077205005371,
+          "kl": 0.24636026203632355,
+          "entropy": 3.3599660873413084,
+          "gradient": 0.08687024809420109,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3384136117948923,
+          "challenged": 0.3394259210262514
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            19191,
+            19250,
+            19315,
+            19044
+          ],
+          "loss": -0.061127511974567984,
+          "kl": 0.27801626443862915,
+          "entropy": 3.3080361890792847,
+          "gradient": 0.09228049784898758,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.34099640840311024,
+          "challenged": 0.34113728149406247
+        }
+      ],
+      "designer": "7d681125971af067057cef6d80b718ac20010f10d724bea7bffbbbe5ec614458",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    },
+    "geometry.global.8029": {
+      "name": "geometry.global.8029",
+      "mode": "geometry",
+      "seed": 8029,
+      "arm": "global",
+      "parent": "067e4ef9b3a89c03d4c9f97de2c5fe73107399f0fc649e6ce6efb2a2548063f3",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            19761,
+            18159,
+            19412,
+            19468
+          ],
+          "loss": -0.08862575560841865,
+          "kl": 0.049964562146924435,
+          "entropy": 3.8060383653640746,
+          "gradient": 0.11448080815374852,
+          "tester_kl": 0.0006104257894912735,
+          "tester_gradient": 0.013153986355755478,
+          "ordinary": 0.29459469449205034,
+          "challenged": 0.29441659105804613
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            21167,
+            16492,
+            19611,
+            19530
+          ],
+          "loss": -0.08325363405134958,
+          "kl": 0.10747806891798974,
+          "entropy": 3.6489561653137206,
+          "gradient": 0.09223453022539616,
+          "tester_kl": 0.004174618299584836,
+          "tester_gradient": 0.013626264589838684,
+          "ordinary": 0.3102851728388222,
+          "challenged": 0.30767178527774514
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            22709,
+            15047,
+            19413,
+            19631
+          ],
+          "loss": -0.07607730714935979,
+          "kl": 0.14768119543790817,
+          "entropy": 3.5595926094055175,
+          "gradient": 0.08007399708032609,
+          "tester_kl": 0.010523442048579454,
+          "tester_gradient": 0.012604357008822262,
+          "ordinary": 0.3203052533218089,
+          "challenged": 0.31573711443958635
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            24063,
+            13871,
+            19787,
+            19079
+          ],
+          "loss": -0.07283644960122015,
+          "kl": 0.17293576508760453,
+          "entropy": 3.5047931337356566,
+          "gradient": 0.09797561340034008,
+          "tester_kl": 0.01828249091282487,
+          "tester_gradient": 0.012691028332337737,
+          "ordinary": 0.3254374019389968,
+          "challenged": 0.3212285296553417
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            25642,
+            12911,
+            19606,
+            18641
+          ],
+          "loss": -0.06825873863232368,
+          "kl": 0.19780931174755095,
+          "entropy": 3.453467650413513,
+          "gradient": 0.10168389521539212,
+          "tester_kl": 0.028385650366544724,
+          "tester_gradient": 0.012425975175574422,
+          "ordinary": 0.3297237829221138,
+          "challenged": 0.3247246439528652
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            27414,
+            12098,
+            19582,
+            17706
+          ],
+          "loss": -0.06571217518916116,
+          "kl": 0.21698346346616745,
+          "entropy": 3.4152860975265504,
+          "gradient": 0.07656083948910236,
+          "tester_kl": 0.0425924214720726,
+          "tester_gradient": 0.01283323904965073,
+          "ordinary": 0.3347248254441906,
+          "challenged": 0.3278667549786715
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28862,
+            11027,
+            19750,
+            17161
+          ],
+          "loss": -0.0638734750333028,
+          "kl": 0.24333625108003618,
+          "entropy": 3.367175931930542,
+          "gradient": 0.08807277619838715,
+          "tester_kl": 0.055779084488749506,
+          "tester_gradient": 0.012192882208619266,
+          "ordinary": 0.33768944079045715,
+          "challenged": 0.33024900246273026
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            30494,
+            10556,
+            19364,
+            16386
+          ],
+          "loss": -0.059901107136134335,
+          "kl": 0.27159566909074784,
+          "entropy": 3.320086841583252,
+          "gradient": 0.08344647772610188,
+          "tester_kl": 0.07225264489650726,
+          "tester_gradient": 0.01308844686485827,
+          "ordinary": 0.34126270597713815,
+          "challenged": 0.33172602506943977
+        }
+      ],
+      "designer": "fd4dc43acd8c9a1215021fce5e776c40cb67d49781b383d86db47fd967498e00",
+      "tester": "283428eebc1fa55c337bc0e727cfc548c0d4f2dd00542bf757cadfdbb6346568"
+    },
+    "geometry.conditional.8029": {
+      "name": "geometry.conditional.8029",
+      "mode": "geometry",
+      "seed": 8029,
+      "arm": "conditional",
+      "parent": "067e4ef9b3a89c03d4c9f97de2c5fe73107399f0fc649e6ce6efb2a2548063f3",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            35258,
+            10293,
+            14530,
+            16719
+          ],
+          "loss": -0.08668325026299036,
+          "kl": 0.04886641965713352,
+          "entropy": 3.8079244470596314,
+          "gradient": 0.11320901095867157,
+          "tester_kl": 0.21917374972058495,
+          "tester_gradient": 0.03919781516306102,
+          "ordinary": 0.2941365418708657,
+          "challenged": 0.2762434233363013
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            38412,
+            3311,
+            15514,
+            19563
+          ],
+          "loss": -0.07818994130498548,
+          "kl": 0.10357911422848702,
+          "entropy": 3.655632634162903,
+          "gradient": 0.08219650506973267,
+          "tester_kl": 0.6680807793140411,
+          "tester_gradient": 0.07081753134727478,
+          "ordinary": 0.3097306717642945,
+          "challenged": 0.23175165730758862
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            32941,
+            1562,
+            22484,
+            19813
+          ],
+          "loss": -0.07134083445639702,
+          "kl": 0.13584767386317254,
+          "entropy": 3.579958896636963,
+          "gradient": 0.07393684767186642,
+          "tester_kl": 0.9163190484046936,
+          "tester_gradient": 0.07157764267176389,
+          "ordinary": 0.319368409826316,
+          "challenged": 0.20477258148424787
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            29481,
+            1359,
+            27699,
+            18261
+          ],
+          "loss": -0.06707785479626054,
+          "kl": 0.15614275753498078,
+          "entropy": 3.533413372039795,
+          "gradient": 0.07794455088675022,
+          "tester_kl": 1.0204185080528259,
+          "tester_gradient": 0.07314967520534993,
+          "ordinary": 0.3239097600029256,
+          "challenged": 0.19733998984770754
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            29308,
+            2116,
+            26765,
+            18611
+          ],
+          "loss": -0.06466878713026636,
+          "kl": 0.17966349363327028,
+          "entropy": 3.4829329109191893,
+          "gradient": 0.08426207020878791,
+          "tester_kl": 1.0468963527679442,
+          "tester_gradient": 0.05168219745159149,
+          "ordinary": 0.32778631856518664,
+          "challenged": 0.19962387583295751
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28850,
+            1061,
+            28373,
+            18516
+          ],
+          "loss": -0.06142226402206512,
+          "kl": 0.20311311721801759,
+          "entropy": 3.43808660030365,
+          "gradient": 0.07337110482156277,
+          "tester_kl": 1.1035377705097198,
+          "tester_gradient": 0.045623724050819874,
+          "ordinary": 0.33308451973464304,
+          "challenged": 0.19955692893310903
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28353,
+            1399,
+            28134,
+            18914
+          ],
+          "loss": -0.06034672518516592,
+          "kl": 0.2262140041589737,
+          "entropy": 3.3940246391296385,
+          "gradient": 0.07479247935116291,
+          "tester_kl": 1.101742103099823,
+          "tester_gradient": 0.050156716760247945,
+          "ordinary": 0.3353194692648849,
+          "challenged": 0.20129131330962852
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 50,
+          "proposals": 76800,
+          "conditions": [
+            28447,
+            1924,
+            27930,
+            18499
+          ],
+          "loss": -0.05747553660165026,
+          "kl": 0.2524929440021515,
+          "entropy": 3.3515098237991334,
+          "gradient": 0.08788152143359185,
+          "tester_kl": 1.0915014791488646,
+          "tester_gradient": 0.06231177803128958,
+          "ordinary": 0.339366748927014,
+          "challenged": 0.20505812899433173
+        }
+      ],
+      "designer": "910dea0c3e9dd8e6672104b47df5b419c0b50ce2c46dcedb34e4d8370073e67c",
+      "tester": "95f2aaee4ee6a0893bda02173611c7fa1f5abd0b45c77c16d870f068eec5f004"
+    },
+    "geometry.oracle.8029": {
+      "name": "geometry.oracle.8029",
+      "mode": "geometry",
+      "seed": 8029,
+      "arm": "oracle",
+      "parent": "067e4ef9b3a89c03d4c9f97de2c5fe73107399f0fc649e6ce6efb2a2548063f3",
+      "context": "4552b39b72e06eee15bd4fa6632c2316273543476826784e44e458ad53c306e7",
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            52341,
+            8260,
+            6342,
+            9857
+          ],
+          "loss": -0.07213006730665657,
+          "kl": 0.04331538142170757,
+          "entropy": 3.814460530281067,
+          "gradient": 0.0858600913733244,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.29441773752018624,
+          "challenged": 0.113343515317331
+        },
+        {
+          "epoch": 2,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            51413,
+            8534,
+            6489,
+            10364
+          ],
+          "loss": -0.0687008510636832,
+          "kl": 0.09554593622684479,
+          "entropy": 3.669076986312866,
+          "gradient": 0.07496910780668259,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.30913542303431274,
+          "challenged": 0.1206161325605824
+        },
+        {
+          "epoch": 3,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50967,
+            8645,
+            6615,
+            10573
+          ],
+          "loss": -0.06466635066714645,
+          "kl": 0.12955556869506835,
+          "entropy": 3.588441572189331,
+          "gradient": 0.07257120914757252,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3191491795213393,
+          "challenged": 0.12716479077453538
+        },
+        {
+          "epoch": 4,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50688,
+            8700,
+            6677,
+            10735
+          ],
+          "loss": -0.06240323085218079,
+          "kl": 0.1580100680887699,
+          "entropy": 3.5309019470214844,
+          "gradient": 0.07837059319019318,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3242330617817432,
+          "challenged": 0.13022962986100664
+        },
+        {
+          "epoch": 5,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50536,
+            8680,
+            6793,
+            10791
+          ],
+          "loss": -0.05958957945470824,
+          "kl": 0.17876553565263748,
+          "entropy": 3.4846002006530763,
+          "gradient": 0.07881993532180787,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3285053245873985,
+          "challenged": 0.1338210636900745
+        },
+        {
+          "epoch": 6,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50216,
+            8810,
+            6788,
+            10986
+          ],
+          "loss": -0.056779313603854645,
+          "kl": 0.20466821849346162,
+          "entropy": 3.4362156772613526,
+          "gradient": 0.07330361403524875,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.33334565451797693,
+          "challenged": 0.1363501457666298
+        },
+        {
+          "epoch": 7,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50214,
+            8780,
+            6750,
+            11056
+          ],
+          "loss": -0.056111558317300754,
+          "kl": 0.23469183176755906,
+          "entropy": 3.382963442802429,
+          "gradient": 0.07404173485934734,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.3361034192897376,
+          "challenged": 0.13817607879696728
+        },
+        {
+          "epoch": 8,
+          "updates": 50,
+          "tester_updates": 0,
+          "proposals": 76800,
+          "conditions": [
+            50076,
+            8838,
+            6715,
+            11171
+          ],
+          "loss": -0.053087212871273694,
+          "kl": 0.25093389362096785,
+          "entropy": 3.3531841611862183,
+          "gradient": 0.08722390182316303,
+          "tester_kl": 0.0,
+          "tester_gradient": 0.0,
+          "ordinary": 0.33858187101904114,
+          "challenged": 0.14095933780704642
+        }
+      ],
+      "designer": "ab08282168ce8258e3aa6516b7eed0f74c52fad2a8bd81a8cba89606cdad49e6",
+      "tester": "d18690eee1bb4e5cdf917efe74cf417fae2fa7e1a9da3886d10c5cb6a9c44b73"
+    }
+  },
+  "proposals": 14745600,
+  "updates": 9600,
+  "tester_updates": 4800
+}

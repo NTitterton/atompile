@@ -1,0 +1,1240 @@
+{
+  "protocol": "24e307696fb434edd09dafb3b1c72be9536a16642c109a89cef7d0a1b1136527",
+  "stage": "full",
+  "training": "01ca59a4ab1dd2465eee5c0745cce1cc138fb11009b438653a1cf89316908434",
+  "script": "cfe1bd6168adfe7bef4ba3ab1110288050736293693d41c41b4195622afa1f57",
+  "choices": "b911316c5972d1e3a3ca035aa59d5f9f616481e9c8f746b6d6874977a4b664c4",
+  "order": {
+    "test": "92b41ab8d83b8ac48e880cd83a218e366110c7166ca63b86d3c50804054215c8",
+    "validation": "f3c59e3e40e1fd5e70eb946ce7ab06c6a4d300d064686305ac3e7112536ad31e"
+  },
+  "validation": {
+    "labels": "020c3c3c03f3132cc6e873f8324ecad18ebd9ce005a4cb821c98448478fdcef7",
+    "all": {
+      "spatial.uniform.617": {
+        "distinct": 21,
+        "popular": "000",
+        "frequency": 130,
+        "mean": 0.14979643502671544,
+        "utility": 0.12453635949904991,
+        "passes": 331,
+        "perfect": 30,
+        "order": "a5b5e785c7f8adc57909dcc54a654a1f0aa3e45862c611c92ee1a27272cae14f"
+      },
+      "spatial.uniform.1279": {
+        "distinct": 29,
+        "popular": "040",
+        "frequency": 114,
+        "mean": 0.1593390972096053,
+        "utility": 0.13225875729390346,
+        "passes": 351,
+        "perfect": 32,
+        "order": "6d46b91d0a82e90d9e60865f986022df4ccb539299caabed7f4c37dcd0459282"
+      },
+      "spatial.uniform.8029": {
+        "distinct": 27,
+        "popular": "040",
+        "frequency": 91,
+        "mean": 0.1572213727493761,
+        "utility": 0.13131880027169773,
+        "passes": 346,
+        "perfect": 34,
+        "order": "9a4640742611ad33487660f42716e1c61e7bf2f0caee93fbd5c1b1afacecc779"
+      },
+      "spatial.uniform": {
+        "distinct": 19,
+        "popular": "040",
+        "frequency": 126,
+        "mean": 0.1525956184133119,
+        "utility": 0.12662765255750907,
+        "passes": 335,
+        "perfect": 30,
+        "order": "34b3a230b8e349f626389fdbaaf496322cf20b081938395ec1d2ce7c2fc32f9d"
+      },
+      "spatial.global.617": {
+        "distinct": 23,
+        "popular": "000",
+        "frequency": 138,
+        "mean": 0.15089047318563664,
+        "utility": 0.12466569527383815,
+        "passes": 334,
+        "perfect": 29,
+        "order": "45c7e5f37027781c00853faeb7df1f36725ec2cf05dba239d37e90dc9b14755e"
+      },
+      "spatial.global.1279": {
+        "distinct": 32,
+        "popular": "040",
+        "frequency": 108,
+        "mean": 0.15638659762098953,
+        "utility": 0.13030163265047945,
+        "passes": 344,
+        "perfect": 32,
+        "order": "338d53da9a4cbf34361a153f44efb34b0a818a115b900dbf88663048fff078d8"
+      },
+      "spatial.global.8029": {
+        "distinct": 26,
+        "popular": "040",
+        "frequency": 95,
+        "mean": 0.15446884931759633,
+        "utility": 0.12778596221439467,
+        "passes": 334,
+        "perfect": 29,
+        "order": "48e2e6ea19c42fec32ceaaa557fed089aea697afdfbca563f44295b7a598bb68"
+      },
+      "spatial.global": {
+        "distinct": 20,
+        "popular": "040",
+        "frequency": 119,
+        "mean": 0.15330953251995172,
+        "utility": 0.126676914189882,
+        "passes": 334,
+        "perfect": 28,
+        "order": "763d5576355a8e561760aa919330fb1871e31cae5840bc16034e3ab1414a2d45"
+      },
+      "spatial.conditional.617": {
+        "distinct": 20,
+        "popular": "000",
+        "frequency": 140,
+        "mean": 0.15129879685981773,
+        "utility": 0.1249708062733138,
+        "passes": 330,
+        "perfect": 28,
+        "order": "33d9c6fe6940ff4f4507eeb077d246e8544543d3791351653d806bd5ebfe2b28"
+      },
+      "spatial.conditional.1279": {
+        "distinct": 31,
+        "popular": "040",
+        "frequency": 117,
+        "mean": 0.15865970091821605,
+        "utility": 0.131814132179207,
+        "passes": 348,
+        "perfect": 33,
+        "order": "af61aefe8696f9336b538bc70e84b278832003129043e340e9495351c5a2b155"
+      },
+      "spatial.conditional.8029": {
+        "distinct": 26,
+        "popular": "042",
+        "frequency": 98,
+        "mean": 0.15903965408459986,
+        "utility": 0.1330430950200522,
+        "passes": 346,
+        "perfect": 33,
+        "order": "123f95a5c1e9d8f7c325b1c10dd49fb3c69318a6e3f2fdebb7083f6088a97215"
+      },
+      "spatial.conditional": {
+        "distinct": 18,
+        "popular": "040",
+        "frequency": 122,
+        "mean": 0.1508042494563527,
+        "utility": 0.12624785123936855,
+        "passes": 329,
+        "perfect": 32,
+        "order": "420b372fafd47b7971e9b9805bbb9d45a4b7b253c3804a78b1bd7a71f8d364e2"
+      },
+      "spatial.oracle.617": {
+        "distinct": 26,
+        "popular": "000",
+        "frequency": 135,
+        "mean": 0.15389912680576834,
+        "utility": 0.1283770391067457,
+        "passes": 343,
+        "perfect": 33,
+        "order": "9cfe92c6b23e07d1ce011623b94d72f2a883245ecdf993e2a71793e41c3d45cd"
+      },
+      "spatial.oracle.1279": {
+        "distinct": 30,
+        "popular": "040",
+        "frequency": 114,
+        "mean": 0.15837688284823156,
+        "utility": 0.13094999941214513,
+        "passes": 353,
+        "perfect": 32,
+        "order": "416f8f6c0f1890c3774aeb21eca36a7df9dd4b863cad9e79c219dc4547e3eb87"
+      },
+      "spatial.oracle.8029": {
+        "distinct": 29,
+        "popular": "040",
+        "frequency": 115,
+        "mean": 0.1616794350351662,
+        "utility": 0.1355059851752152,
+        "passes": 351,
+        "perfect": 35,
+        "order": "cbcb616bbc16f04e49b9b84325370827cc449f415e34db92ab7df1085712e53b"
+      },
+      "spatial.oracle": {
+        "distinct": 21,
+        "popular": "040",
+        "frequency": 114,
+        "mean": 0.15460703685446223,
+        "utility": 0.12932299240376866,
+        "passes": 341,
+        "perfect": 33,
+        "order": "0d974b4ebee3e0b22130e3c0758bc37c612a243a310389fcf9f80a326a0fd972"
+      },
+      "geometry.uniform.617": {
+        "distinct": 42,
+        "popular": "400",
+        "frequency": 37,
+        "mean": 0.20038841894881979,
+        "utility": 0.16492759731155215,
+        "passes": 438,
+        "perfect": 37,
+        "order": "6da2b42b62754ec25e343586a549498dae7cf7afc2e5eb27a80c024d5ff4c959"
+      },
+      "geometry.uniform.1279": {
+        "distinct": 48,
+        "popular": "402",
+        "frequency": 52,
+        "mean": 0.19689640955862694,
+        "utility": 0.16450939133905063,
+        "passes": 430,
+        "perfect": 42,
+        "order": "57406604ac8014ae633f632ec6c2dfad9dc6970128009c34bd69eec86708525b"
+      },
+      "geometry.uniform.8029": {
+        "distinct": 35,
+        "popular": "402",
+        "frequency": 41,
+        "mean": 0.18579305795092893,
+        "utility": 0.15075192457306605,
+        "passes": 412,
+        "perfect": 29,
+        "order": "bc6b86780f65d315b2803ba1514e5aa9178b88c853b28dcc63e243fa35dc95b9"
+      },
+      "geometry.uniform": {
+        "distinct": 43,
+        "popular": "402",
+        "frequency": 45,
+        "mean": 0.20382014310548244,
+        "utility": 0.16880956205051056,
+        "passes": 445,
+        "perfect": 40,
+        "order": "517cb57e1a480b0b741168867c109b434a488eda1c8be1bb4cccabb83e9309e0"
+      },
+      "geometry.global.617": {
+        "distinct": 45,
+        "popular": "400",
+        "frequency": 38,
+        "mean": 0.1981104083694841,
+        "utility": 0.16366928619985552,
+        "passes": 432,
+        "perfect": 37,
+        "order": "b700305ac7d726c180f4c244f795ee59002386ef31915d0f52b2d2664f01d92a"
+      },
+      "geometry.global.1279": {
+        "distinct": 43,
+        "popular": "402",
+        "frequency": 51,
+        "mean": 0.19890470846172525,
+        "utility": 0.16596919597169624,
+        "passes": 435,
+        "perfect": 42,
+        "order": "bfe3fb8f464ce8c85fa9a18e47da3cde46af5713c331a4925e20e02109a1ec43"
+      },
+      "geometry.global.8029": {
+        "distinct": 34,
+        "popular": "402",
+        "frequency": 41,
+        "mean": 0.19436765178825496,
+        "utility": 0.1604011066143868,
+        "passes": 428,
+        "perfect": 36,
+        "order": "28497d16caf5c3c003ba7f9b345d05e9461ae2f2f2ac72ee9c51ebb5f97c26de"
+      },
+      "geometry.global": {
+        "distinct": 40,
+        "popular": "402",
+        "frequency": 45,
+        "mean": 0.20099758307329882,
+        "utility": 0.16746941761741987,
+        "passes": 439,
+        "perfect": 42,
+        "order": "2ef0c66f41632013e64d4230ac9ef4803dcbb222f4d7da761961d6ef5939311f"
+      },
+      "geometry.conditional.617": {
+        "distinct": 47,
+        "popular": "041",
+        "frequency": 37,
+        "mean": 0.1981636064014752,
+        "utility": 0.16339529196272562,
+        "passes": 433,
+        "perfect": 38,
+        "order": "b01bbce57e30f36663796193973613b8fc83a87f869b1c24ac1fbed0dad2a47a"
+      },
+      "geometry.conditional.1279": {
+        "distinct": 55,
+        "popular": "402",
+        "frequency": 43,
+        "mean": 0.1980647378293192,
+        "utility": 0.16694674728492487,
+        "passes": 435,
+        "perfect": 47,
+        "order": "51026a9e1f1c11e550e8e0b99cfcbd9473ac38db24cd4bdc398b23e806e02b7c"
+      },
+      "geometry.conditional.8029": {
+        "distinct": 37,
+        "popular": "402",
+        "frequency": 40,
+        "mean": 0.1889768456012316,
+        "utility": 0.15430652835076938,
+        "passes": 423,
+        "perfect": 33,
+        "order": "aa81bfff19dc77693b256cfded79f0c4c54e98cf70a20d0dadc0a57f6a83c82f"
+      },
+      "geometry.conditional": {
+        "distinct": 47,
+        "popular": "402",
+        "frequency": 45,
+        "mean": 0.20140561754989675,
+        "utility": 0.1675221661972918,
+        "passes": 442,
+        "perfect": 43,
+        "order": "a31f87e2857f8008e36accf26ee3c08144113bfde6609246c889edc4c74d9a05"
+      },
+      "geometry.oracle.617": {
+        "distinct": 55,
+        "popular": "400",
+        "frequency": 44,
+        "mean": 0.2041507618749315,
+        "utility": 0.17128693428107641,
+        "passes": 448,
+        "perfect": 45,
+        "order": "e30f47cf2761fbedc0930956b086512265244e1500e4a9c1c177bcd902da79fa"
+      },
+      "geometry.oracle.1279": {
+        "distinct": 55,
+        "popular": "402",
+        "frequency": 50,
+        "mean": 0.20321032542016407,
+        "utility": 0.17274983343380926,
+        "passes": 449,
+        "perfect": 51,
+        "order": "f1cdac09a6434ade69a75ce8c53bf408b798042d69a4799e48d6a433a8e8c688"
+      },
+      "geometry.oracle.8029": {
+        "distinct": 36,
+        "popular": "400",
+        "frequency": 49,
+        "mean": 0.18868557929247665,
+        "utility": 0.15588510220836702,
+        "passes": 424,
+        "perfect": 36,
+        "order": "1d00870c792781bc35b892c9d2aa7a7caa302a249a20f9624b577b429ec16ff0"
+      },
+      "geometry.oracle": {
+        "distinct": 51,
+        "popular": "402",
+        "frequency": 48,
+        "mean": 0.20976556150148715,
+        "utility": 0.17831343427326737,
+        "passes": 462,
+        "perfect": 53,
+        "order": "6dc202a88423537adca20d72a95fa09e5d159b5379bc2b8306176f0942af256d"
+      }
+    },
+    "meshes": {
+      "B8-S16": {
+        "spatial.uniform.617": {
+          "distinct": 15,
+          "popular": "000",
+          "frequency": 77,
+          "mean": 0.0018408592659655508,
+          "utility": 0.001380644449474163,
+          "passes": 2,
+          "perfect": 0,
+          "order": "d8ffd3728c189edaa89da96749162fbad77c186900015b94606a30a4ea7c22dd"
+        },
+        "spatial.uniform.1279": {
+          "distinct": 22,
+          "popular": "040",
+          "frequency": 70,
+          "mean": 0.004260975260395882,
+          "utility": 0.003195731445296911,
+          "passes": 5,
+          "perfect": 0,
+          "order": "da206368ed22879d8fa4e5c9737c6d4b2816eedc8b517b0d02e17f613164386a"
+        },
+        "spatial.uniform.8029": {
+          "distinct": 20,
+          "popular": "042",
+          "frequency": 46,
+          "mean": 0.001875514601033773,
+          "utility": 0.0014066359507753298,
+          "passes": 2,
+          "perfect": 0,
+          "order": "a5afd0396f3771a96b21a4d5df682127476ffe68690de25e2cc0da0af83d5a61"
+        },
+        "spatial.uniform": {
+          "distinct": 16,
+          "popular": "040",
+          "frequency": 73,
+          "mean": 0.0027404732449293322,
+          "utility": 0.002055354933696999,
+          "passes": 3,
+          "perfect": 0,
+          "order": "f921df0f41e859d7b0d344ed04c52d7dfa33640c036e82e40f6dacbe3265e625"
+        },
+        "spatial.global.617": {
+          "distinct": 18,
+          "popular": "000",
+          "frequency": 86,
+          "mean": 0.001871686333422113,
+          "utility": 0.0014037647500665846,
+          "passes": 2,
+          "perfect": 0,
+          "order": "3b486ad9c7cf4704f5a14b6078f884c4c9c2687484657eb4b197b05647484ff7"
+        },
+        "spatial.global.1279": {
+          "distinct": 26,
+          "popular": "040",
+          "frequency": 58,
+          "mean": 0.0035173280117010174,
+          "utility": 0.002637996008775763,
+          "passes": 4,
+          "perfect": 0,
+          "order": "97dae39d5801816bfaa7672a32dcdbd9f5687a751d71651cc5116494c9644cec"
+        },
+        "spatial.global.8029": {
+          "distinct": 20,
+          "popular": "040",
+          "frequency": 50,
+          "mean": 0.0027331594851841066,
+          "utility": 0.00204986961388808,
+          "passes": 3,
+          "perfect": 0,
+          "order": "7d9bd923a9efe1a557bb9cc2f40bd55614a6886c147ab919681a689c67c40e16"
+        },
+        "spatial.global": {
+          "distinct": 14,
+          "popular": "040",
+          "frequency": 66,
+          "mean": 0.0027331594851841066,
+          "utility": 0.00204986961388808,
+          "passes": 3,
+          "perfect": 0,
+          "order": "f2f38a8fbd5f01e8e69f78ecb6768958948cdd69d7d3a07993430db3280c0fa2"
+        },
+        "spatial.conditional.617": {
+          "distinct": 17,
+          "popular": "000",
+          "frequency": 79,
+          "mean": 0.0027331594851841066,
+          "utility": 0.00204986961388808,
+          "passes": 3,
+          "perfect": 0,
+          "order": "66e0af4e25cbb5ceb2828d910bbf21f624c31f916861a609ab1baeec634da8d0"
+        },
+        "spatial.conditional.1279": {
+          "distinct": 21,
+          "popular": "040",
+          "frequency": 67,
+          "mean": 0.0028326319619921872,
+          "utility": 0.0021244739714941403,
+          "passes": 3,
+          "perfect": 0,
+          "order": "199e9a8b1954eb573d435f4722e422367dbf7e626ed0c4712107051df3610f1d"
+        },
+        "spatial.conditional.8029": {
+          "distinct": 21,
+          "popular": "040",
+          "frequency": 49,
+          "mean": 0.0018211633903641733,
+          "utility": 0.00136587254277313,
+          "passes": 2,
+          "perfect": 0,
+          "order": "cf918f612b07510182383f08b661653333cd7e54dbc5b38c8e8ec7f00fabc22a"
+        },
+        "spatial.conditional": {
+          "distinct": 12,
+          "popular": "040",
+          "frequency": 67,
+          "mean": 0.0018408592659655508,
+          "utility": 0.001380644449474163,
+          "passes": 2,
+          "perfect": 0,
+          "order": "45dd4c28a200910f16c7e3c7790f62c6d1e8b92350ea1239184e206cc6ee3081"
+        },
+        "spatial.oracle.617": {
+          "distinct": 18,
+          "popular": "000",
+          "frequency": 88,
+          "mean": 0.002567692006502793,
+          "utility": 0.0019257690048770945,
+          "passes": 3,
+          "perfect": 0,
+          "order": "0950f2b736f078e33d3dd6930451a50ba34616ac657c0889e1b9f66cfad2b2a5"
+        },
+        "spatial.oracle.1279": {
+          "distinct": 22,
+          "popular": "040",
+          "frequency": 77,
+          "mean": 0.0036107335619380548,
+          "utility": 0.002708050171453541,
+          "passes": 4,
+          "perfect": 0,
+          "order": "52d58ee5a8d4756d406ed34943bdb2d157c53199f69e7bfb014463bbda0e39bf"
+        },
+        "spatial.oracle.8029": {
+          "distinct": 21,
+          "popular": "040",
+          "frequency": 63,
+          "mean": 0.0018408592659655508,
+          "utility": 0.001380644449474163,
+          "passes": 2,
+          "perfect": 0,
+          "order": "f99413cb0628f880dd914dd1f77135523283dac250a3bd66e6ce4ee0998b3a84"
+        },
+        "spatial.oracle": {
+          "distinct": 14,
+          "popular": "040",
+          "frequency": 75,
+          "mean": 0.0018408592659655508,
+          "utility": 0.001380644449474163,
+          "passes": 2,
+          "perfect": 0,
+          "order": "c36badb54c392f934fc4c26184853484b4612282569a13ee046825844c6697e9"
+        },
+        "geometry.uniform.617": {
+          "distinct": 23,
+          "popular": "400",
+          "frequency": 37,
+          "mean": 0.00643572941697141,
+          "utility": 0.004826797062728558,
+          "passes": 9,
+          "perfect": 0,
+          "order": "b8bd42e148eabf928dd0a8a5a14ad2080f1eee0604f910a8a248dc6532585554"
+        },
+        "geometry.uniform.1279": {
+          "distinct": 27,
+          "popular": "402",
+          "frequency": 52,
+          "mean": 0.003819337586412385,
+          "utility": 0.002864503189809289,
+          "passes": 5,
+          "perfect": 0,
+          "order": "be036af4b1d197a3039985ee6ba8044c87851ab0dece556e251db5e040d38579"
+        },
+        "geometry.uniform.8029": {
+          "distinct": 22,
+          "popular": "402",
+          "frequency": 41,
+          "mean": 0.009108152730457748,
+          "utility": 0.006831114547843311,
+          "passes": 13,
+          "perfect": 0,
+          "order": "e5daec977481346caded1997f4112c2d5cf4a6a50927d04e6f1dd28a286e0532"
+        },
+        "geometry.uniform": {
+          "distinct": 23,
+          "popular": "402",
+          "frequency": 45,
+          "mean": 0.0057301608005931,
+          "utility": 0.004297620600444825,
+          "passes": 8,
+          "perfect": 0,
+          "order": "4e90c5d93316e7687a2f44106d3a099c4278ea093aa5c9f0efd64918b6fb8b2f"
+        },
+        "geometry.global.617": {
+          "distinct": 24,
+          "popular": "400",
+          "frequency": 38,
+          "mean": 0.004228805036344441,
+          "utility": 0.0031716037772583304,
+          "passes": 6,
+          "perfect": 0,
+          "order": "d76070538eebe8c2d2669787628fbf25c5917d730bce29875f94f202ddd067ce"
+        },
+        "geometry.global.1279": {
+          "distinct": 25,
+          "popular": "402",
+          "frequency": 51,
+          "mean": 0.002249069372161596,
+          "utility": 0.001686802029121197,
+          "passes": 3,
+          "perfect": 0,
+          "order": "e58568e0250d4fd0bbd478efd3afea6e4513ba258a12b771fedf7ef6062f8541"
+        },
+        "geometry.global.8029": {
+          "distinct": 23,
+          "popular": "402",
+          "frequency": 41,
+          "mean": 0.007715159892203033,
+          "utility": 0.005786369919152275,
+          "passes": 11,
+          "perfect": 0,
+          "order": "a8fa7a785aec53a5f220364b3e0bff0573e0022123494ac136390bf2e88bba4a"
+        },
+        "geometry.global": {
+          "distinct": 23,
+          "popular": "402",
+          "frequency": 45,
+          "mean": 0.003391786111843778,
+          "utility": 0.0025438395838828336,
+          "passes": 5,
+          "perfect": 0,
+          "order": "fe61d446deb5d8dae063bcecd4d4e9780f94fab52464f17bb8ecf26229be0d2b"
+        },
+        "geometry.conditional.617": {
+          "distinct": 27,
+          "popular": "400",
+          "frequency": 34,
+          "mean": 0.004232402862763261,
+          "utility": 0.003174302147072445,
+          "passes": 6,
+          "perfect": 0,
+          "order": "82cf362a37e7cb084c54153a8c57ce92870926ee6a4b2c2586ca9be6d038db54"
+        },
+        "geometry.conditional.1279": {
+          "distinct": 31,
+          "popular": "402",
+          "frequency": 43,
+          "mean": 0.005158274017749771,
+          "utility": 0.0038687055133123285,
+          "passes": 7,
+          "perfect": 0,
+          "order": "578f7ae7e9f71d3a3af966aba361247205aca4f1a2cb3755cd2e5e0f8bb0f6a1"
+        },
+        "geometry.conditional.8029": {
+          "distinct": 25,
+          "popular": "402",
+          "frequency": 40,
+          "mean": 0.012601322645231963,
+          "utility": 0.009450991983923974,
+          "passes": 18,
+          "perfect": 0,
+          "order": "a5b7891c4b144cfeea8a7125feedda96be08194efa50f4dcf4c30d2816ca7fe8"
+        },
+        "geometry.conditional": {
+          "distinct": 27,
+          "popular": "402",
+          "frequency": 44,
+          "mean": 0.006427900806399552,
+          "utility": 0.0048209256047996646,
+          "passes": 9,
+          "perfect": 0,
+          "order": "ea115b48c05b6a99f440a3bcfc52b1074e9d4f90f2ad9e4835453972728f8576"
+        },
+        "geometry.oracle.617": {
+          "distinct": 28,
+          "popular": "400",
+          "frequency": 44,
+          "mean": 0.0053099314644667085,
+          "utility": 0.003982448598350031,
+          "passes": 8,
+          "perfect": 0,
+          "order": "919341f9613f93bbc9357af10dd869075f87ea2ba1fe7bb6fd6cf6987067ebc3"
+        },
+        "geometry.oracle.1279": {
+          "distinct": 30,
+          "popular": "402",
+          "frequency": 49,
+          "mean": 0.00409307644812241,
+          "utility": 0.003069807336091808,
+          "passes": 6,
+          "perfect": 0,
+          "order": "35b6040ccac404d7fa3ac2360d7469356af949e20922bcf08ff7a28e88d78580"
+        },
+        "geometry.oracle.8029": {
+          "distinct": 23,
+          "popular": "400",
+          "frequency": 49,
+          "mean": 0.012607724704189109,
+          "utility": 0.009455793528141831,
+          "passes": 18,
+          "perfect": 0,
+          "order": "c8fec8435825a984d8c334fd3a2db01769106355aa779efd0748e22b111857b4"
+        },
+        "geometry.oracle": {
+          "distinct": 27,
+          "popular": "402",
+          "frequency": 47,
+          "mean": 0.008476112315349773,
+          "utility": 0.0063570842365123295,
+          "passes": 12,
+          "perfect": 0,
+          "order": "ced8acce1b0efa305042b50afeb077a608e45fbfd80657692b28d012320eb399"
+        }
+      },
+      "B8-S8": {
+        "spatial.uniform.617": {
+          "distinct": 17,
+          "popular": "000",
+          "frequency": 53,
+          "mean": 0.2977520107874653,
+          "utility": 0.2476920745486257,
+          "passes": 329,
+          "perfect": 30,
+          "order": "03c3cdaa03c913f3baf09b2be58e2195b1fc38bef8b9028d0bc2942e5cfc2606"
+        },
+        "spatial.uniform.1279": {
+          "distinct": 24,
+          "popular": "040",
+          "frequency": 44,
+          "mean": 0.3144172191588147,
+          "utility": 0.26132178314251003,
+          "passes": 346,
+          "perfect": 32,
+          "order": "541176ab0d63012d0675aec6315f17ea697d2d26c647e7ddd408fcb02855db7b"
+        },
+        "spatial.uniform.8029": {
+          "distinct": 23,
+          "popular": "040",
+          "frequency": 53,
+          "mean": 0.3125672308977184,
+          "utility": 0.26123096459262013,
+          "passes": 344,
+          "perfect": 34,
+          "order": "468f724e8a0b71f85ef5ea9fc1e584101ecc7b3abeb6c3e7d7a476ffa0ca69e0"
+        },
+        "spatial.uniform": {
+          "distinct": 17,
+          "popular": "040",
+          "frequency": 53,
+          "mean": 0.3024507635816944,
+          "utility": 0.2511999501813212,
+          "passes": 332,
+          "perfect": 30,
+          "order": "c52bb7d5120037b45c913f7b97acbf29aeed793c9c94298df5913321396670f8"
+        },
+        "spatial.global.617": {
+          "distinct": 21,
+          "popular": "000",
+          "frequency": 52,
+          "mean": 0.2999092600378512,
+          "utility": 0.24792762579760974,
+          "passes": 332,
+          "perfect": 29,
+          "order": "8a0ac1fafbf6c0348c319310576fb0b432570aa018894994e0e5857fbb60ad71"
+        },
+        "spatial.global.1279": {
+          "distinct": 27,
+          "popular": "040",
+          "frequency": 50,
+          "mean": 0.30925586723027804,
+          "utility": 0.25796526929218316,
+          "passes": 340,
+          "perfect": 32,
+          "order": "d7efc81e1652d58a987454a5c2db78ecc4075bb10d1486e406ac797a18bf4952"
+        },
+        "spatial.global.8029": {
+          "distinct": 20,
+          "popular": "040",
+          "frequency": 45,
+          "mean": 0.30620453915000856,
+          "utility": 0.25352205481490125,
+          "passes": 331,
+          "perfect": 29,
+          "order": "e91eba95467499d65127e8c058c94ffebf9f2083680348d6ad778d0738fe6f60"
+        },
+        "spatial.global": {
+          "distinct": 18,
+          "popular": "040",
+          "frequency": 53,
+          "mean": 0.30388590555471934,
+          "utility": 0.2513039587658759,
+          "passes": 331,
+          "perfect": 28,
+          "order": "39b9d6eded9ee1d3a5842edc8673b1155bcd78af53a5c125d1173e25356d51ca"
+        },
+        "spatial.conditional.617": {
+          "distinct": 19,
+          "popular": "000",
+          "frequency": 61,
+          "mean": 0.29986443423445136,
+          "utility": 0.24789174293273952,
+          "passes": 327,
+          "perfect": 28,
+          "order": "0afea4cb714da0963cbd47281dab0fae4c23c2d1d83c75fc0e69334201c18dea"
+        },
+        "spatial.conditional.1279": {
+          "distinct": 26,
+          "popular": "040",
+          "frequency": 50,
+          "mean": 0.31448676987443996,
+          "utility": 0.2615037903869199,
+          "passes": 345,
+          "perfect": 33,
+          "order": "fa49635cdcb5f667f4441fb6b939d9ae7aabdf2cdc2df1b759fbd8a0d1cb3eb4"
+        },
+        "spatial.conditional.8029": {
+          "distinct": 23,
+          "popular": "042",
+          "frequency": 54,
+          "mean": 0.31625814477883557,
+          "utility": 0.26472031749733127,
+          "passes": 344,
+          "perfect": 33,
+          "order": "1d4947aa946b1ef4f036934ddb17f4abf6ef6c3e05459758943495a7a9e3efca"
+        },
+        "spatial.conditional": {
+          "distinct": 17,
+          "popular": "040",
+          "frequency": 55,
+          "mean": 0.29976763964673986,
+          "utility": 0.2511150580292629,
+          "passes": 327,
+          "perfect": 32,
+          "order": "74cd3042a49651f805d181ca8c340b0c1d35043dbaf5d8344c2ddd992a898622"
+        },
+        "spatial.oracle.617": {
+          "distinct": 24,
+          "popular": "000",
+          "frequency": 47,
+          "mean": 0.30523056160503387,
+          "utility": 0.25482830920861427,
+          "passes": 340,
+          "perfect": 33,
+          "order": "29da5a24e891e720cde5f274383a68eff6b02310672d502f872470290a3b2435"
+        },
+        "spatial.oracle.1279": {
+          "distinct": 26,
+          "popular": "000",
+          "frequency": 41,
+          "mean": 0.31314303213452505,
+          "utility": 0.25919194865283673,
+          "passes": 349,
+          "perfect": 32,
+          "order": "55e97483a56a0e13ec82536078975039ba1ecef18f47163dae11a871839d5d77"
+        },
+        "spatial.oracle.8029": {
+          "distinct": 21,
+          "popular": "040",
+          "frequency": 52,
+          "mean": 0.32151801080436687,
+          "utility": 0.2696313259009563,
+          "passes": 349,
+          "perfect": 35,
+          "order": "f88a8c02171339047dba67b1e65de786ff630bbf02d79b75bee76a7d12d1eccf"
+        },
+        "spatial.oracle": {
+          "distinct": 19,
+          "popular": "000",
+          "frequency": 43,
+          "mean": 0.30737321444295895,
+          "utility": 0.25726534035806314,
+          "passes": 339,
+          "perfect": 33,
+          "order": "3698b9e5775f8a80e2fe0755f4fbb91e5ee40925354a31c50b1385671f1c6d47"
+        },
+        "geometry.uniform.617": {
+          "distinct": 25,
+          "popular": "041",
+          "frequency": 34,
+          "mean": 0.3943411084806681,
+          "utility": 0.32502839756037577,
+          "passes": 429,
+          "perfect": 37,
+          "order": "72cd1c5891e53fbbcdae308d60f78cae8830058ed5feccc4e9e4bac082b347a8"
+        },
+        "geometry.uniform.1279": {
+          "distinct": 25,
+          "popular": "041",
+          "frequency": 28,
+          "mean": 0.3899734815308415,
+          "utility": 0.32615427948829195,
+          "passes": 425,
+          "perfect": 42,
+          "order": "b35643121a0a1414bb154fbbb0735ef190c0d03f9d23af9d8e4e4e54dd7ef6f8"
+        },
+        "geometry.uniform.8029": {
+          "distinct": 20,
+          "popular": "001",
+          "frequency": 28,
+          "mean": 0.36247796317140013,
+          "utility": 0.2946727345982888,
+          "passes": 399,
+          "perfect": 29,
+          "order": "31d1c62352bf79e0cd72d34a8323355cb8e91ae23c30b6f62e10e38450a847d6"
+        },
+        "geometry.uniform": {
+          "distinct": 21,
+          "popular": "041",
+          "frequency": 33,
+          "mean": 0.4019101254103718,
+          "utility": 0.3333215035005763,
+          "passes": 437,
+          "perfect": 40,
+          "order": "90487ab69bd119e4fe6fcad0ab55c3efd67246948cff854cb8de46cb42eff692"
+        },
+        "geometry.global.617": {
+          "distinct": 27,
+          "popular": "041",
+          "frequency": 28,
+          "mean": 0.3919920117026237,
+          "utility": 0.3241669686224527,
+          "passes": 426,
+          "perfect": 37,
+          "order": "2d273de48ad6c3403a2f670bd9afed517ffc71f220beca730fa39690e92d7597"
+        },
+        "geometry.global.1279": {
+          "distinct": 25,
+          "popular": "041",
+          "frequency": 31,
+          "mean": 0.39556034755128894,
+          "utility": 0.3302515899142713,
+          "passes": 432,
+          "perfect": 42,
+          "order": "ea0e1dc04cc13a41e91c3d177d13c1b0915272086149ec1a4986ef6bbbd4d1e0"
+        },
+        "geometry.global.8029": {
+          "distinct": 18,
+          "popular": "001",
+          "frequency": 26,
+          "mean": 0.38102014368430687,
+          "utility": 0.31501584330962135,
+          "passes": 417,
+          "perfect": 36,
+          "order": "1157274a625e75f93567ff1454fca9c410471108d544bf8e543c3325a486a605"
+        },
+        "geometry.global": {
+          "distinct": 18,
+          "popular": "041",
+          "frequency": 34,
+          "mean": 0.39860338003475376,
+          "utility": 0.3323949956509569,
+          "passes": 434,
+          "perfect": 42,
+          "order": "883832495599a1283114959a813056f114d4f71d60a3a84ab397abd91b837d60"
+        },
+        "geometry.conditional.617": {
+          "distinct": 26,
+          "popular": "041",
+          "frequency": 37,
+          "mean": 0.39209480994018725,
+          "utility": 0.3236162817783788,
+          "passes": 427,
+          "perfect": 38,
+          "order": "caba5b14a6ff8c8a0d843c885ce51a115bbd589a4d6d21f831a3f9d6166a6abb"
+        },
+        "geometry.conditional.1279": {
+          "distinct": 30,
+          "popular": "141",
+          "frequency": 34,
+          "mean": 0.39097120164088855,
+          "utility": 0.3300247890565375,
+          "passes": 428,
+          "perfect": 47,
+          "order": "9209197f59ba400fc234f2d11d1f76b75af274909553dc819ba331b6f052d6b0"
+        },
+        "geometry.conditional.8029": {
+          "distinct": 20,
+          "popular": "141",
+          "frequency": 26,
+          "mean": 0.36535236855723124,
+          "utility": 0.2991620647176148,
+          "passes": 405,
+          "perfect": 33,
+          "order": "0a472e47d1d940c51d86d1d4611fee389cb025f7810d055d7903057a6948e877"
+        },
+        "geometry.conditional": {
+          "distinct": 22,
+          "popular": "041",
+          "frequency": 37,
+          "mean": 0.396383334293394,
+          "utility": 0.3302234067897839,
+          "passes": 433,
+          "perfect": 43,
+          "order": "b84b134eda6e5b78eb91f4cb2d4daf4721b1fd2c72e07ced882eebb665e62750"
+        },
+        "geometry.oracle.617": {
+          "distinct": 34,
+          "popular": "041",
+          "frequency": 26,
+          "mean": 0.4029915922853963,
+          "utility": 0.33859141996380276,
+          "passes": 440,
+          "perfect": 45,
+          "order": "e24f2b3dba62869137bc4e70ccf5f675e7614acc3d82bb4e290f2622dcb51e54"
+        },
+        "geometry.oracle.1279": {
+          "distinct": 33,
+          "popular": "041",
+          "frequency": 21,
+          "mean": 0.40232757439220573,
+          "utility": 0.34242985953152677,
+          "passes": 443,
+          "perfect": 51,
+          "order": "b84a1ceeefb7d39633efa2522981954b09776bee3dca6348b305baff2a9a5512"
+        },
+        "geometry.oracle.8029": {
+          "distinct": 23,
+          "popular": "001",
+          "frequency": 23,
+          "mean": 0.3647634338807642,
+          "utility": 0.30231441088859223,
+          "passes": 406,
+          "perfect": 36,
+          "order": "fb23ecf09e65f86651012387fea8df893901af813b03eca098a83bfb9b7fd7b5"
+        },
+        "geometry.oracle": {
+          "distinct": 26,
+          "popular": "041",
+          "frequency": 25,
+          "mean": 0.41105501068762446,
+          "utility": 0.35026978431002237,
+          "passes": 450,
+          "perfect": 53,
+          "order": "8e8027629ab6406687d2306f782401f4a1dbffb9e3dba73b04fd572d260a9a8b"
+        }
+      }
+    },
+    "tester": {
+      "spatial.uniform": {
+        "own": {
+          "requests": 384,
+          "mixed": 102,
+          "delivery": 0.1525956184133119,
+          "failure": 0.7819010416666666,
+          "mixed_failure": 0.4730392156862745,
+          "below_uniform": 0.0,
+          "above_worst": 0.10387186342321122,
+          "distribution": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "supervised": {
+          "requests": 384,
+          "mixed": 100,
+          "delivery": 0.14379834201297673,
+          "failure": 0.7955729166666666,
+          "mixed_failure": 0.525,
+          "below_uniform": 2.7755575615628914e-17,
+          "above_worst": 0.0939148850615544,
+          "distribution": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      "spatial.global": {
+        "own": {
+          "requests": 384,
+          "mixed": 109,
+          "delivery": 0.15396233385038174,
+          "failure": 0.7823975654288229,
+          "mixed_failure": 0.49028133141897234,
+          "below_uniform": -0.0006528013304300251,
+          "above_worst": 0.10718327465070893,
+          "distribution": [
+            0.34597692580972117,
+            0.15185924672800852,
+            0.22351449178684524,
+            0.278649335675425
+          ]
+        },
+        "supervised": {
+          "requests": 384,
+          "mixed": 100,
+          "delivery": 0.14207015652469857,
+          "failure": 0.7984885420556904,
+          "mixed_failure": 0.5361960014938514,
+          "below_uniform": 0.0017281854882781889,
+          "above_worst": 0.09218669957327624,
+          "distribution": [
+            0.34597692580972117,
+            0.15185924672800852,
+            0.22351449178684524,
+            0.278649335675425
+          ]
+        }
+      },
+      "spatial.conditional": {
+        "own": {
+          "requests": 384,
+          "mixed": 100,
+          "delivery": 0.08570827240704366,
+          "failure": 0.8692926859901805,
+          "mixed_failure": 0.818083914202293,
+          "below_uniform": 0.06509597704930904,
+          "above_worst": 0.03312961581862758,
+          "distribution": [
+            0.45262480872524996,
+            0.06727005379311084,
+            0.1592873680578226,
+            0.32081776942381607
+          ]
+        },
+        "supervised": {
+          "requests": 384,
+          "mixed": 100,
+          "delivery": 0.07934152044653286,
+          "failure": 0.8785578845510426,
+          "mixed_failure": 0.8436622766760038,
+          "below_uniform": 0.06445682156644389,
+          "above_worst": 0.02945806349511055,
+          "distribution": [
+            0.4534537188368,
+            0.06657021192686267,
+            0.1593671702950928,
+            0.32060889894124434
+          ]
+        }
+      },
+      "spatial.oracle": {
+        "own": {
+          "requests": 384,
+          "mixed": 104,
+          "delivery": 0.05347085905168782,
+          "failure": 0.9140625,
+          "mixed_failure": 1.0,
+          "below_uniform": 0.1011361778027744,
+          "above_worst": 0.0,
+          "distribution": [
+            0.8046875,
+            0.0703125,
+            0.0390625,
+            0.0859375
+          ]
+        },
+        "supervised": {
+          "requests": 384,
+          "mixed": 100,
+          "delivery": 0.049883456951422316,
+          "failure": 0.9192708333333334,
+          "mixed_failure": 1.0,
+          "below_uniform": 0.09391488506155443,
+          "above_worst": 0.0,
+          "distribution": [
+            0.8203125,
+            0.06510416666666667,
+            0.026041666666666668,
+            0.08854166666666667
+          ]
+        }
+      },
+      "geometry.uniform": {
+        "own": {
+          "requests": 384,
+          "mixed": 126,
+          "delivery": 0.20382014310548244,
+          "failure": 0.7102864583333334,
+          "mixed_failure": 0.43452380952380953,
+          "below_uniform": 0.0,
+          "above_worst": 0.14004232421988744,
+          "distribution": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "supervised": {
+          "requests": 384,
+          "mixed": 130,
+          "delivery": 0.1937774747382057,
+          "failure": 0.7265625,
+          "mixed_failure": 0.49230769230769234,
+          "below_uniform": 0.0,
+          "above_worst": 0.13095729641811818,
+          "distribution": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      "geometry.global": {
+        "own": {
+          "requests": 384,
+          "mixed": 117,
+          "delivery": 0.19285549223635268,
+          "failure": 0.7275300263297847,
+          "mixed_failure": 0.46471393256954996,
+          "below_uniform": 0.008142090836946142,
+          "above_worst": 0.12597057098656952,
+          "distribution": [
+            0.4032982885837555,
+            0.13158798714478867,
+            0.2533915986617396,
+            0.2117221256097155
+          ]
+        },
+        "supervised": {
+          "requests": 384,
+          "mixed": 130,
+          "delivery": 0.18630413098382517,
+          "failure": 0.7387930247932673,
+          "mixed_failure": 0.5284347809278048,
+          "below_uniform": 0.007473343754380524,
+          "above_worst": 0.12348395266373766,
+          "distribution": [
+            0.4032982885837555,
+            0.13158798714478867,
+            0.2533915986617396,
+            0.2117221256097155
+          ]
+        }
+      },
+      "geometry.conditional": {
+        "own": {
+          "requests": 384,
+          "mixed": 124,
+          "delivery": 0.11364793428384456,
+          "failure": 0.8207837232900655,
+          "mixed_failure": 0.7917818527692349,
+          "below_uniform": 0.08775768326605218,
+          "above_worst": 0.047776122144367675,
+          "distribution": [
+            0.4272002755382753,
+            0.054241737508440746,
+            0.20642601722455808,
+            0.31213196972872587
+          ]
+        },
+        "supervised": {
+          "requests": 384,
+          "mixed": 130,
+          "delivery": 0.10468075844110113,
+          "failure": 0.8373466331238312,
+          "mixed_failure": 0.8195469778427015,
+          "below_uniform": 0.08909671629710457,
+          "above_worst": 0.04186058012101361,
+          "distribution": [
+            0.4216352878971932,
+            0.055058530842314705,
+            0.19732255827353376,
+            0.3259836229869589
+          ]
+        }
+      },
+      "geometry.oracle": {
+        "own": {
+          "requests": 384,
+          "mixed": 117,
+          "delivery": 0.08395705258860797,
+          "failure": 0.8619791666666666,
+          "mixed_failure": 1.0,
+          "below_uniform": 0.12580850891287917,
+          "above_worst": 0.0,
+          "distribution": [
+            0.7473958333333334,
+            0.08333333333333333,
+            0.07291666666666667,
+            0.09635416666666667
+          ]
+        },
+        "supervised": {
+          "requests": 384,
+          "mixed": 130,
+          "delivery": 0.06282017832008752,
+          "failure": 0.8984375,
+          "mixed_failure": 1.0,
+          "below_uniform": 0.13095729641811818,
+          "above_worst": 0.0,
+          "distribution": [
+            0.7682291666666666,
+            0.078125,
+            0.0625,
+            0.09114583333333333
+          ]
+        }
+      }
+    }
+  }
+}
