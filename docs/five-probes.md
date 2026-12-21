@@ -27,6 +27,25 @@ Use eight epochs for each stage, three seeds and both input types. Keep the last
 
 The primary comparison is **adaptive minus fixed ranking for the joint league player** in mean credited delivery on the [reserved 336 requests](full-turns.md#what-remains-reserved). Compare the two players on the same requests. Report all four cases and the 5th and 95th percentiles from 8,192 paired resamples within gear pair, load and pitch period. Count perfect four-case requests and examine the contribution of shared passes, gains and losses. Compare against supervision, direct reward, the geometry league, taking the opening position and selecting by short mean or short league score. Also report the best score available within each proposed list in hindsight. Repeat on all 960 requests as a secondary analysis. These are the same three test meshes as the other Full Turns studies.
 
+## Did adapting the experiments improve the result?
+
+For the [joint league player](../reports/probe-results.json) the estimated effect was **−0.15 percentage points** of delivery on the 336 reserved requests. The 90% interval of **−0.91 to +0.55** includes zero. Adapting the proposals gained three requests passing all four and lost three. The sign changed to +1.48 points when the 24 operating cells received equal weight. The smallest cells contain just one request.
+
+| Training | Fixed delivery | Adaptive delivery | Fixed all four | Adaptive all four |
+| --- | ---: | ---: | ---: | ---: |
+| Joint supervision | 14.02% | 13.80% | 44 | 44 |
+| Joint direct reward | 14.74% | 13.77% | 46 | 44 |
+| Joint league | 15.24% | 15.08% | 46 | 46 |
+| Geometry supervision | 18.65% | 19.35% | 67 | 68 |
+| Geometry direct reward | 18.62% | 19.49% | 68 | 70 |
+| Geometry league | 18.81% | 19.47% | 68 | 67 |
+
+**Choosing what to keep was a bottleneck.** The joint league opened at 13.80% delivery. Choosing from the adaptive list with hindsight could have yielded 14.72%, 15.86%, 16.83% and 17.88% after two through five attempts. It had an all-pass position available on 63 requests after the fifth test. The fixed list had one on 66. Choosing by short mean on the adaptive list scored 15.18% and by short league score 14.15%. Both rules use the same 180 short observations as the learned selector.
+
+Across the two joint league players there were 297 common individual passes, 19 gains and 21 losses for the adaptive player. On common passes, delivery rose from 64.40% to 64.55%. The three adaptive runs scored 14.98%, 14.84% and 15.08% individually. On all 960 requests, the adaptive ensemble scored 14.76% and passed 130 requests, compared to 14.79% and 133 for the fixed list.
+
+The geometry league gained 0.66 points of mean delivery from adapting, with an interval of +0.38 to +0.95. Its strict pass count fell by one. On all 960 requests the same comparison gave 18.88% versus 18.57%. This is a secondary result. The joint player was the primary test.
+
 ## Play both roles
 
 The [PettingZoo environment](../src/nanollm/probe_env.py) can read either fitting split of a Full Turns snapshot. Install the `rl` extra. Use a snapshot containing prompts, short readings and full-cycle labels for the role. A language-aware player also needs that split's `states` table.

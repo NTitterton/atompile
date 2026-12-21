@@ -516,6 +516,20 @@ Learn a separate 64-dimensional projection of each input, add the projections an
 
 Compare full-cycle delivery of the spatial league with each of the other two leagues, with supervision alone and with direct policy gradients. Use the same 336 reserved requests and paired uncertainty rule. Also report the 960-request panel, each seed, complete passes, work on shared passes and the earlier output-layer update. Keep short and long feedback separate. The input effect within this comparison is the difference between the two GPT-OSS selectors. Changing from the original output adapter also changes the architecture and optimizer.
 
+### Did the physical positions help on the reserved requests?
+
+**They helped most as a standalone geometry model.** With a frozen GPT-OSS representation, the league trained on indices reached 17.74% and the league trained on physical positions reached 13.54%. The paired difference was −4.21 points with a 90% interval of −5.61 to −2.80. On 257 common passes the two versions averaged 64.65% and 65.00% delivery. The physical version added 26 passes and lost 115. This is largely a difference in choosing a position that passes.
+
+| Input to the selector | Full supervision | Direct reward | Full self-play | All four after self-play / 336 |
+| --- | ---: | ---: | ---: | ---: |
+| Indices and GPT-OSS | 17.35% | 16.85% | 17.74% | 60 |
+| Positions and GPT-OSS | 13.49% | 13.73% | 13.54% | 45 |
+| Positions alone | 18.76% | 18.68% | 18.54% | 64 |
+
+The [paired estimates](../reports/coordinates-evaluation.json) for the league with positions and GPT-OSS were −5.00 points against the league using positions alone, +0.05 against its own supervision and −0.19 against direct reward. Only the first interval excluded zero. Indices also led physical positions with short rewards, 16.81% to 13.78%, and with long rewards across all 960 requests, 16.70% to 13.09%. Individual full league runs scored 17.42%, 17.03% and 17.44% for indices versus 13.99%, 13.90% and 13.39% for positions, in seed order.
+
+The input matters in context. Adding information about [which atoms would touch](contact-fields.md#did-the-contact-at-the-proposed-position-matter) to the physical positions changed the outcome substantially.
+
 ### Use the coordinate policies without Torch
 
 The [exporter](../scripts/coordinate_export.py) combines the three seeds of each treatment into a single file. It checks each weight and requires identical native probabilities after restoring every tensor from the file. A second calculation with NumPy checks all 75 probabilities and must reproduce every geometry-only choice. The [precision audit](#when-does-precision-change-a-choice) covers the controls that also need the GPT-OSS state. It does not read any test rewards. For one feedback horizon this covers nine policies, 12,096 choices and 907,200 probabilities.

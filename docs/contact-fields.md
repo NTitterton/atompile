@@ -107,6 +107,24 @@ python scripts/field_fit.py short --verify
 python scripts/field_choices.py short
 ```
 
+## Did the contact at the proposed position matter?
+
+**Yes.** The [full-turn comparison](../reports/field-evaluation.json) on 336 reserved requests changed the static input to a GPT-OSS selector. The league with a contact description at each candidate gained **5.84 percentage points** of mean delivery over the same league with only the physical coordinates. The paired 90% interval was **4.49 to 7.23**. Supplying the same mean contact features for every position on the pair gained just 0.12 points over coordinates.
+
+| League inputs | Mean delivery | Passed / 1,344 | All four / 336 |
+| --- | ---: | ---: | ---: |
+| Positions, GPT-OSS | 13.54% | 283 | 45 |
+| Positions, GPT-OSS and pair average | 13.66% | 284 | 46 |
+| Positions, GPT-OSS and local contacts | 19.38% | 396 | 67 |
+| Positions | 18.54% | 378 | 64 |
+| Positions and local contacts | 19.84% | 407 | 65 |
+
+Local contacts gained 130 individual passes and lost 17 relative to the GPT-OSS coordinate control. On the 266 common passes, delivery rose from 65.19% to 66.38%. The common passes contributed 0.24 points to the overall change, the gains 6.24 and losses −0.63, before rounding. H16–S16 improved from 39.79% to 56.40%. S8–H16 rose from 0.82% to 1.72%. S16–S32 stayed at zero. All 22 extra complete passes came from H16–S16. Weighting cells equally yielded a gain of 7.49 points.
+
+The three contact models with GPT-OSS scored 19.40%, 19.60% and 19.57% in seed order. Their ensemble took the most probable action after averaging probabilities. Over all 960 requests that ensemble gained 5.60 points and 69 complete passes over the coordinate control. The advantage also appeared with short training at 19.75% versus 13.78%, and on [the restricted menu](disjoint-turns.md) with full training at +2.89 points, interval +1.75 to +4.09.
+
+There is stronger evidence here for the local measurements than for any one training method. The league with local contacts and GPT-OSS scored 0.46 points below its counterpart without GPT-OSS. Compared with its own supervision and direct reward, the gains were 0.49 and 0.30 points. Both intervals include zero. These controls expose a weakness of the original selector and a way to improve it. They do not establish generalization beyond these gear pairs.
+
 ## Use a trained contact policy on CPU
 
 The checkout and wheel include all three short-horizon policies that run without a prompt vector, the static contact grid and the 960 printed test requests. Run these from a fresh directory with `nanollm` installed. The first three commands use only the core dependencies. The fourth builds a private copy of the simulator with a C11 compiler.

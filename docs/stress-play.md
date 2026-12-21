@@ -64,6 +64,21 @@ python scripts/stress_choices.py short
 python scripts/stress_results.py --check-only short
 ```
 
+## Did the learned tester improve the final design?
+
+The [preselected comparison](../reports/stress-evaluation.json) missed both thresholds for a joint gain on 336 reserved requests. With GPT-OSS and physical positions, the conditional tester led uniform training by **0.15 percentage points** of mean delivery, with a 90% interval of −0.21 to +0.50. Coverage rose from 45 to 46 requests, a change of +0.30 points with an interval of −0.60 to +1.49. Three requests gained coverage and two lost it.
+
+| Training opponent | Positions and GPT-OSS | All four | Positions alone | All four |
+| --- | ---: | ---: | ---: | ---: |
+| Uniform | 13.63% | 45 | 18.79% | 66 |
+| Global | 13.33% | 45 | 18.76% | 67 |
+| Conditional | 13.78% | 46 | 18.74% | 66 |
+| Worst available | 13.64% | 43 | 18.66% | 65 |
+
+The conditional player gained 12 individual passes over uniform and lost eight. On the 274 that both passed, delivery fell from 65.06% to 64.97%. Weighting the 24 operating cells equally gave a smaller overall gain of 0.04 points. On all 960 requests the conditional player scored 13.24% and passed all four on 121, versus 13.28% and 118 for uniform.
+
+In seed order the conditional player reached 14.44%, 14.06% and 13.56% versus 15.15%, 13.87% and 13.54% with uniform training. The direction varied with initialization. With short feedback the two ensembles reached 14.05% and 13.95%. A tester finding harder cases during play gave little evidence of a better first proposal within this menu.
+
 ## Play the training game from Machines v1
 
 Use this environment to train either side with your own algorithm. One episode is a design followed by one test. All outcomes come from recorded, prescribed-speed simulations. Both the learner and the opponent receive observations before seeing any results. The player choosing a test sees the proposed position. It cannot see which comparison test the environment will sample.

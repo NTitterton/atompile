@@ -87,6 +87,33 @@ python scripts/fast_reactions.py --snapshot artifacts/tables/atompile --verify
 
 With the cached full set of questions, `python scripts/fast_inputs.py` checks the schedule and reconstructs the analytical choices without opening outcome files. The [kernel tests](../tests/test_fast_turn.py) also check both energy derivatives, the periodic seam, the direction of work, and convergence on a harmonic potential whose transmitted work is known.
 
+## Did the approximations help the policy?
+
+With GPT-OSS and physical positions held fixed, supplying **estimated motion in place of static contacts** improved delivery from 19.38% to 20.87% after league training. The [paired gain](../reports/fast-evaluation.json) on 336 reserved requests was **1.49 percentage points**, with a 90% interval of +0.92 to +2.08. Weighting cells equally yielded +1.66. Complete coverage rose by five requests, gaining ten and losing five. The interval for the coverage difference includes zero.
+
+| Decision rule | Delivery / 336 | All four / 336 | Delivery / 960 | All four / 960 |
+| --- | ---: | ---: | ---: | ---: |
+| Largest estimated mean | 20.29% | 75 | 19.44% | 204 |
+| GPT-OSS and contacts, league | 19.38% | 67 | 18.69% | 183 |
+| GPT-OSS and estimates, supervised | 21.00% | 75 | 20.02% | 199 |
+| GPT-OSS and estimates, direct reward | 20.88% | 79 | 19.81% | 197 |
+| GPT-OSS and estimates, league | 20.87% | 72 | 19.69% | 192 |
+| Estimates and coordinates, supervised | 20.78% | 77 | 19.94% | 203 |
+| Estimates and coordinates, direct reward | 20.90% | 76 | 19.84% | 197 |
+| Estimates and coordinates, league | 20.27% | 67 | 19.49% | 187 |
+
+The estimated-motion league with GPT-OSS gained 40 individual passes and lost 15 against the static contact version. On 381 common passes delivery rose from 66.08% to 68.17%. Against the motion league without GPT-OSS it gained 0.60 points of mean delivery, interval +0.20 to +1.03. Against its own supervision and direct reward it scored −0.13 and −0.01 points, respectively. Both intervals include zero. The three individual league runs with GPT-OSS scored 20.86%, 20.66% and 20.55%. The different objectives make the ranking matter. Direct reward with GPT-OSS passed 79 requests in the smaller panel, while simply maximizing the estimated mean passed the most in the larger panel. The 336 are part of the 960.
+
+### Score the mechanical policies offline
+
+```sh
+nanollm turns choose estimate.json --policy interpolated
+nanollm turns choose direct.json --policy full-fast-direct
+nanollm turns score direct.json --against estimate.json
+```
+
+See the [live simulation](five-probes.md#try-a-new-mounting) for the same policy on a new installation. Reading a precomputed scan for inference incurs a different cost from collecting the data for a new gear pair.
+
 ## Train with estimated motion
 
 The estimates are **inputs**. Rewards come from direct trials. The registered experiment trains only with complete cycles. For a rehearsal with short trials, use the [Machines training setup](contact-fields.md#train-from-the-public-files) with the training and Hub extras installed. Choose a fresh output directory.
@@ -180,3 +207,24 @@ python scripts/scan_results.py --training
 ```
 
 Across the [twelve checkpoints](../reports/scan-fit.json), the fits used 4,800 optimizer updates and 3,686,400 duels. Replaying the saved weights recovered all [24,192 choices](../reports/scan-choices.csv.gz) on both hosts. There are 384 validation prompts, 960 test prompts and 18 decision rules including individual seeds, ensembles and analytical controls. The two self-play ensembles agreed on just 507 of 960 test prompts. Both favored code `101`. It was chosen 454 times with original scan feedback and 685 times with the transformed feedback. The direct grades will determine whether the different proposals help.
+
+## Do more accurate estimates teach a better output adapter?
+
+The [held-out comparison](../reports/scan-results.json) showed little difference. Training the GPT-OSS league on the log energy approximation yielded 15.02% delivery on the 336 reserved requests and 40 complete passes. Training on the original linear approximation gave 15.10% and 41. The difference was −0.08 points with a 90% interval of −0.41 to +0.27. On all 960 the corresponding numbers were 14.57% with 112 and 14.46% with 118. The measured full-cycle league scored 15.58% and the short league 16.45% on the smaller panel.
+
+Consulting the scan at prediction time made a larger difference. Choosing the best estimated mean gave 20.38% and 72 complete passes for log energy, versus 20.29% and 75 for linear interpolation on 336. The approximations have two different uses here. A GPT-OSS output adapter trained on their rewards only sees the prompt when making a proposal. A search using the scan has all 300 estimates in front of it.
+
+### Where did the approximations go wrong?
+
+Each table entry is **false passes / false rejections** out of 24,000 grades for that mesh and condition. A false pass means a simulation accepted by the approximation and rejected by the direct solver. Both apply the same grading limits.
+
+| Pair and estimate | Nominal | Near | Far | Reverse |
+| --- | ---: | ---: | ---: | ---: |
+| H16–S16 linear | 669 / 1,406 | 1,056 / 3,313 | 1,259 / 3,123 | 1,210 / 3,210 |
+| H16–S16 log | 722 / 834 | 1,017 / 3,400 | 1,251 / 2,927 | 1,804 / 2,091 |
+| S16–S32 linear | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| S16–S32 log | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| S8–H16 linear | 6 / 871 | 6 / 107 | 4 / 180 | 11 / 88 |
+| S8–H16 log | 213 / 761 | 30 / 105 | 67 / 158 | 65 / 86 |
+
+Across 288,000 grades the log method cut false rejections from 12,298 to 10,362 and increased false passes from 4,221 to 5,169. Mean absolute error in credited delivery fell from 3.39 to 3.11 points. On the separate sets of shared passes, the average bias changed from +0.44 to −0.74 points. On S16–S32 the two methods agreed with the direct solver because all three rejected every placement. This tells us little about their ability to rank workable designs there.
