@@ -154,3 +154,48 @@ def test_portable_league_handles_observations_and_frozen_choices(monkeypatch):
     saved[-1][key] = cp.ta.CODES[1]
     with pytest.raises(ValueError, match="Changed"):
         export.compare(player, key, nets, rows, saved, None, x)
+
+
+def test_native_replay_uses_all_exported_weights(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    import coordinate_export as export
+
+    rows, h, cfg = example()
+    batch = cp.Batch.read(rows, h, cfg["variants"]["spatial"])
+    nets = {s: cp.Network(cfg, "spatial", s) for s in export.pick.SEEDS}
+    for v in nets.values():
+        v.fit_scale(batch)
+    player = export.combine("spatial", nets)
+    export.restore_forecast(player, nets, batch)
+    player._weights["candidate.weight"][0, 0, 0] += 0.1
+    with pytest.raises(ValueError, match="Changed exported"):
+        export.restore_forecast(player, nets, batch)
+
+
+def test_training_choice_is_authoritative(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    import coordinate_export as export
+
+    rows, h, cfg = example()
+    for i, row in enumerate(rows):
+        row["id"] = str(i)
+    batch = cp.Batch.read(rows, h, cfg["variants"]["spatial"])
+    nets = {s: cp.Network(cfg, "spatial", s) for s in export.pick.SEEDS}
+    for v in nets.values():
+        v.fit_scale(batch)
+    player = export.combine("spatial", nets)
+    key = "spatial.sft"
+    saved = [{key: cp.ta.CODES[0]} for _ in rows]
+    p = export.restore_forecast(player, nets, batch)
+    monkeypatch.setattr(player, "predict", lambda *args, **kwargs: p)
+    p[0, 1] += 1e-8
+    p[0, 0] -= 1e-8
+    record, _ = export.compare(player, key, nets, rows, saved, h.numpy(), batch)
+    assert record["numpy_changes"] == [
+        dict(id="0", native=cp.ta.CODES[0], numpy=cp.ta.CODES[1], max_gap=1e-6)
+    ]
+    # Even within the probability tolerance an unambiguous change is invalid.
+    p[0, 1] += 3e-6
+    p[0, 0] -= 3e-6
+    with pytest.raises(ValueError, match="outside"):
+        export.compare(player, key, nets, rows, saved, h.numpy(), batch)

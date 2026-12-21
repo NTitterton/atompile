@@ -104,7 +104,29 @@ def compare(group, data):
             n = sum(i != j for i, j in zip(answers, expected[key], strict=True))
             if n:
                 raise ValueError(f"Changed {n} choices in {key}")
+            # Keep the probability summaries portable across BLAS libraries and
+            # report all changes relative to the independent float64 calculation.
+            diagnostic = {}
+            if group == "cycles":
+                p, mass = replay.probabilities(states, nets, double=True)
+                alt = p.round(10).argmax(-1)
+                changes = []
+                for i, (winner, other) in enumerate(zip(answers, alt, strict=True)):
+                    if winner != ta.CODES[other]:
+                        gap = float(p[i, other] - p[i, ta.CODES.index(winner)])
+                        if abs(gap) > 1e-5:
+                            raise ValueError("Large projection disagreement")
+                        changes.append(
+                            dict(
+                                id=rows[i]["id"],
+                                selected=winner,
+                                double=ta.CODES[other],
+                                probability_gap=round(gap, 12),
+                            )
+                        )
+                diagnostic = dict(double_changes=changes)
             actual[key] = dict(
+                **diagnostic,
                 choices=fingerprint(answers),
                 distinct=len(set(answers)),
                 min_mass=round(float(mass.min()), 10),

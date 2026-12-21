@@ -125,7 +125,7 @@ game.close()
 
 ### Play against the trained opponent
 
-Four short-test policies are [bundled with the reader](../reports/testers-short.json). Each name identifies the horizon, the kind of designer it faced during training and the information it uses to challenge a mount. For instance `short-spatial-conditional` learned against a designer with access to GPT-OSS states. The tester itself needs only physical features. `short-geometry-global` learned one common distribution against the geometry player. All four average the probabilities of three runs. None reads a result before choosing.
+The reader bundles [four short-test policies](../reports/testers-short.json) and [four full-turn policies](../reports/testers-full.json). Replace `short-` with `full-` to choose among the four full-turn conditions. The two kinds of games have different action counts. Each name identifies the horizon, the kind of designer it faced during training and the information it uses to challenge a mount. For instance `short-spatial-conditional` learned against a designer with access to GPT-OSS states. The tester itself needs only physical features. `short-geometry-global` learned one common distribution against the geometry player. All eight average the probabilities of three runs. None reads a result before choosing.
 
 ```python
 from nanollm.gears import turn_models

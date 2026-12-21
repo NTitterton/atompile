@@ -261,3 +261,33 @@ def test_compact_release_rebuilds_the_peft_package(tmp_path, monkeypatch):
     report["files"]["adapter_model.safetensors"] = "0" * 64
     with pytest.raises(ValueError, match="differ"):
         pack.compare_selected(out, report)
+
+
+def test_full_turn_precision_and_native_answers():
+    rows = exam.questions()
+    states = heads.states_for(rows)
+    record = json.loads(Path("reports/full-choices.json").read_bytes())
+    saved = json.loads(Path("reports/heads-cycles.json").read_bytes())["models"]
+    peft = json.loads(Path("reports/peft-cycles.json").read_bytes())["adapters"]
+    assert set(saved) == set(peft) | set(heads.GROUPS["cycles"])
+    for key, entry in saved.items():
+        name, _, suffix = key.rpartition(".")
+        if suffix.isdecimal():
+            models, _ = heads.select(name, int(suffix))
+            assert peft[key]["differences"] == 0
+            assert peft[key]["choices"] == entry["choices"]
+        else:
+            models, _ = heads.select(key)
+        assert all(h.training_precision for h in models)
+        native, _ = heads.probabilities(states, models)
+        double, _ = heads.probabilities(states, models, double=True)
+        assert np.max(np.abs(native - double)) < 2e-5
+        original = [r["choices"][key] for r in record["requests"]]
+        assert original == [heads.ta.CODES[k] for k in native.round(10).argmax(-1)]
+        changed = [
+            (r["id"], original[i], heads.ta.CODES[k])
+            for i, (r, k) in enumerate(zip(rows, double.round(10).argmax(-1), strict=True))
+            if original[i] != heads.ta.CODES[k]
+        ]
+        assert changed == [(r["id"], r["selected"], r["double"]) for r in entry["double_changes"]]
+    assert not saved[record["selected"]]["double_changes"]

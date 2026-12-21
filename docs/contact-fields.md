@@ -122,6 +122,8 @@ The policy ranked code `102` highest on request 43. The probability is a prefere
 
 Use `short-contact-sft` for supervision alone or `short-contact-direct` for the direct reward control. As with [other CPU policies](full-turns.md), you can also compare a manual code or append `+screen` to try five candidate mountings. Further short probes cost extra simulations.
 
+Use `full-contact-league`, `full-contact-sft` or `full-contact-direct` to try the same inputs after training with complete turns. The [full-turn export](../reports/field-full-export.json) verified all nine ensembles with both computers. The new policies use the same static contact table.
+
 The [export check](../reports/field-short-export.json) compared the nine ensembles with all 907,200 probabilities from the training code. One preliminary NumPy calculation changed a near tie on one computer. Matching the row order of the linear layers and using log-softmax restored the choice. With the same weights, both hosts reproduced all 15,120 choices across the 384 validation, 960 test and 336 restricted requests. Each export contains a digest of the grid and the order of the three seeds.
 
 ## Train from the public files

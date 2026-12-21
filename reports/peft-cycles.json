@@ -1,0 +1,107 @@
+{
+  "script": "40f05edb7bcf511c3287d980ae6b750a10afd668c167a97cc2ce13c686dfbb8c",
+  "states": "0aca4cc938969731de093cbf0f4fa547b89248091b5bcce97a89870c7b8975ad",
+  "tokens": "1b3e892271ad131bd12447563e279f8e6a67fb548beacebd0222615c2486ed9b",
+  "peft": "0.22.0",
+  "torch": "2.9.1",
+  "decisions": 11520,
+  "changed": 0,
+  "adapters": {
+    "full.sft.617": {
+      "weights": "881425f90a3e1275f604690d5f1aa62ce8d2ed7c5f6a6da9f2de390c94474e6f",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.958309440970197e-05,
+      "choices": "8ae999102d06bf9d555d13ae1452aed9739c265ec31a318979f686deaad82b99"
+    },
+    "full.sft.1279": {
+      "weights": "40a496a8eaaf5030819bc5f681292e2c9b3c55d7b80f74d801cfd5a8a5eed99b",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.0246837596337173e-05,
+      "choices": "7aa7807a9ec8e2660ce82ac0fed9005c2fd9e0c0d411d5d79956750ca774a273"
+    },
+    "full.sft.8029": {
+      "weights": "295f7655751e25ed7d06815046f93b8641c33cc07a6443df5bf09c18cefe5257",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.236237904502559e-05,
+      "choices": "6aaf659506a83cd85e47b5eb2f20c3fc7142686037dd6f65e0c8ad7e0bcd99ef"
+    },
+    "full.league.617": {
+      "weights": "4c4a1c9248d4b539d95622f03acf1f2e737335e58432403289a0d34b1b8b9090",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.8949957361135148e-05,
+      "choices": "241109a9db2c7a9a5a17d646c15dc8d9d993d8a97be629e80552e48bfc6a520f"
+    },
+    "full.league.1279": {
+      "weights": "9ebc9dc1fdb8d2da3c80b6cf017bdee34b6a530c089c8beae9c0e5b07989d3a9",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.416119478316659e-05,
+      "choices": "903095a4cba7f938c577c91c4cf0d59a9ff4653e38013c9863625a54e10c396b"
+    },
+    "full.league.8029": {
+      "weights": "9a1cdb2e51706d94084e6a591f833f36e35ec57cd7bfde97fd92928e7d5a215f",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.52691423515239e-05,
+      "choices": "03f561c6c5fc4113c0415b3558dedfe9c57022bf6e2611f9882d482be577b9ed"
+    },
+    "full.direct.617": {
+      "weights": "ddf7bca8c5d0ed9f560fb73f730faae5c0e414a00298a345863ff8a6b9e24f0a",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.13596754892842e-05,
+      "choices": "50ce5ca31e628398035521ba9c2c6013c6b1781430acb5a96bef659a964c5cb7"
+    },
+    "full.direct.1279": {
+      "weights": "752649dd46ced97e5ec32990c4f390a5ef8a2bc43f1929747e2fcec22570b38f",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.01230731380997e-05,
+      "choices": "f8d5969530d80e30746c095c1bf9cab3323a86bbdf5d732b1bcfa2568367b194"
+    },
+    "full.direct.8029": {
+      "weights": "48f14fdf46679ecce3d6153ceba2d65c8f29da4311ee0f0bb87272902cbc7a10",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.25129846174832e-05,
+      "choices": "00659422024cf8445b6e6ca9695dfcd43ed4c408a92045205b0edab459a1f1f5"
+    },
+    "short.transfer.617": {
+      "weights": "daf0cbd1f8cddac1ee8c603ccb2f7de0d92a98100606c0d1ff1747f68c456206",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 2.805348766798943e-05,
+      "choices": "8ad0a61abc247fe981bc82b7c3af0acd5bd4eca2ce93b976f8a1806e38898447"
+    },
+    "short.transfer.1279": {
+      "weights": "242c0d18702c3eccda1a419cf9e18b7da33e1af9a55c92d67a9e031faf1125c5",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.1060913038061244e-05,
+      "choices": "4df65ebbe7f57a5497c03b63a1dc3d50262df7c26a387eac245288a41b08244c"
+    },
+    "short.transfer.8029": {
+      "weights": "f586d1b0c64955da2363639840e50c20b1c6b20b07b91fd52c2a2f4b5d486b56",
+      "requests": 960,
+      "frozen": 201013,
+      "differences": 0,
+      "maximum": 3.2226283401826095e-05,
+      "choices": "874095b56c3245d68cf63626363124809795f25dd8eaf567d6dbea37d9740d44"
+    }
+  }
+}

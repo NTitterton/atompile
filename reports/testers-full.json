@@ -1,0 +1,61 @@
+{
+  "stage": "full",
+  "protocol": "24e307696fb434edd09dafb3b1c72be9536a16642c109a89cef7d0a1b1136527",
+  "training": "01ca59a4ab1dd2465eee5c0745cce1cc138fb11009b438653a1cf89316908434",
+  "script": "a1bd8f3819c0651f32b89f05f7c42e79a4099cb99c16076019b4be15e5b3bab0",
+  "reader": "7306c3641dac0b9ab02aa41e634fe3d016cd8fb12e47425d6d57a27335a3cce2",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "tolerance": 2e-05,
+  "conditions": 4,
+  "placements": {
+    "validation": 28800,
+    "test": 72000
+  },
+  "probabilities": 1612800,
+  "policies": {
+    "spatial.global": {
+      "file": "tester-full-spatial-global.safetensors",
+      "sha256": "62a42c75ad1cee3846c7ec10ae478d031b1c8285d75dc667ba28c115a6312cb1",
+      "bytes": 208,
+      "sources": [
+        "64c3e23d76237cdd456532ddd6f41c0518c802493dd63e01fe30d01bb5285fe1",
+        "60f9d18114079b786328ba2c8e8c38b1309fe71ec1179d55dc9568fda3a6994b",
+        "96381c66a9865398d6cbc851c010b066ce40bac6ce4b6f418672aef37f44ab19"
+      ]
+    },
+    "spatial.conditional": {
+      "file": "tester-full-spatial-conditional.safetensors",
+      "sha256": "a0d139e715b6cebcf2f46c2e753635be7ba05fb09918625ae55848e356d31387",
+      "bytes": 59368,
+      "sources": [
+        "e6105398101de802cc5889742bb1f82be2e059ded08610b8c1365d635672f71d",
+        "a5884798c42ff7b09f860565340570ad2f0a4a79da3fb96c84c22c9091ce2efd",
+        "5f34d736064eb6e13e8c5286620f99a5834f7a8d723583dfe00300597450ee9c"
+      ]
+    },
+    "geometry.global": {
+      "file": "tester-full-geometry-global.safetensors",
+      "sha256": "95f81887201df475052a3006e54ea7c4d25ae1e3923ae5f834aea4d657c9ffe4",
+      "bytes": 208,
+      "sources": [
+        "0ec354ad5d670d105922e772ca4ea4fffda74c914a8a3df153ca2069916966c2",
+        "2b82ebf9616423ccd10774031d7da56a43a861211f92c34d890652311d7d1533",
+        "283428eebc1fa55c337bc0e727cfc548c0d4f2dd00542bf757cadfdbb6346568"
+      ]
+    },
+    "geometry.conditional": {
+      "file": "tester-full-geometry-conditional.safetensors",
+      "sha256": "c7fd3567df83ba25d6f8d27403cbb0f514d4b32954c2a7679aaa8efcc08cb115",
+      "bytes": 59368,
+      "sources": [
+        "4bcdabd61ec9affce8c6b1b17e9fd2990e6d947afc71cf39ee71e49800b4ccd8",
+        "813c49d41655e6b2b116c2e7c4331b849992c70440e5ef2427623d128da69953",
+        "95f2aaee4ee6a0893bda02173611c7fa1f5abd0b45c77c16d870f068eec5f004"
+      ]
+    }
+  }
+}

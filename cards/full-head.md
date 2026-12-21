@@ -27,6 +27,10 @@ The [training protocol](settings.json) uses the Full Turns simulation data. The 
 
 The [selection record](selection.json) includes learning curves and the scores for three individual policies on 384 validation prompts. Use the best mean credited delivery across all validation requests, counting failures. The default PEFT adapter is a single model. The three-model average is evaluated separately. Older adapters also used other tasks and objectives.
 
+**This export uses seed 8029.** Its 384 validation proposals passed 314 of 1,536 individual operating conditions. Twenty proposals passed all four. Its mean load work fraction, assigning zero to failures, was 13.67%. These measurements determined the choice of seed. The [experiment report](https://github.com/NTitterton/atompile/blob/main/docs/full-turns.md) separates validation from the reserved test, and compares the adapter with policies that read positions directly.
+
+Both tested computers recovered every placement decision from the [18 earlier](https://github.com/NTitterton/atompile/blob/main/reports/peft-replay.json) and [12 full-cycle adapters](https://github.com/NTitterton/atompile/blob/main/reports/peft-cycles.json) using PEFT and the archived prompt states. In a separate double-precision calculation one supervised control (`full.sft`, seed 8029) changed one of its 960 first choices. The [precision check](https://github.com/NTitterton/atompile/blob/main/reports/heads-cycles.json) gives the request ID and both codes. The selected league policy had no such change.
+
 ## Replaying decisions or using a different seed
 
 The [AtomPile checkout](https://github.com/NTitterton/atompile) supplies an offline reader, all 960 test prompts and their saved GPT-OSS final states. Use a local installation of the project and a downloaded copy of this branch in `full-head`. The first command runs the selected PEFT adapter. The next two restore a short-horizon supervised control and check one of its predictions.

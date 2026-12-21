@@ -72,12 +72,15 @@ def check(folder, states, expected=None):
             raise ValueError("PEFT changed token logits outside the placement menu")
     observed = torch.cat(scores).numpy()
     # Compare the actual PEFT layer with the independent double-precision CPU computation.
-    reference = (expected if expected is not None else model).logits(states, 1.0)
+    source = expected if expected is not None else model
+    reference = source.logits(states, 1.0, double=True)
     maximum = float(np.abs(reference - observed).max())
     if not 0 <= maximum <= 0.002:
         raise ValueError("Output adapter changed logits beyond tolerance")
     chosen = observed.argmax(-1)
-    guessed = reference.argmax(-1)
+    # Compare decisions to the actual deployment precision. Keep the error
+    # check above independent of the accumulation order of the float32 layer.
+    guessed = source.logits(states, 1.0).argmax(-1)
     return dict(
         weights=sha,
         requests=len(x),

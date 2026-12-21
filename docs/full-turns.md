@@ -298,19 +298,21 @@ nanollm turns replay --index 3
 nanollm turns replay --index 3 --policy log.league --strength 0.5
 nanollm turns replay --index 3 --policy log.league --out answers.json
 nanollm turns replay --index 3 --policy short.sft --seed 617 --top 75 --json
+nanollm turns replay --index 3 --policy full.league --seed 8029 --out deployed.json
 ```
 
 On the third prompt the base picks `202` with 62.85% probability **conditional on drawing a legal action**. Only 2.43 × 10⁻¹⁴ of its next-token probability lies on those 75 tokens. The three `log.league` adapters put 99.40% there on average. Their top choice `101` has 21.40% conditional probability. That moves the centers 0.75 Å closer and changes the tooth offset from 3 to 1. Neither probability estimates the chance that the gears work.
 
 | Training feedback | After supervision | After self-play |
 | --- | --- | --- |
+| [Full cycles and four disturbances](#what-changed-with-full-turn-training) | `full.sft` | `full.league` |
 | [Two pitches and 36 disturbances](#which-part-of-training-benefits-from-longer-runs) | `short.sft` | `short.league` |
 | [Stationary scans with linear interpolation](fast-turns.md) | `original.sft` | `original.league` |
 | [Stationary scans with log energy and derivatives](fast-turns.md#why-change-the-interpolation) | `log.sft` | `log.league` |
 
-Without `--seed` the command averages conditional distributions for 617, 1279 and 8029. Set `--strength` between 0 and 1 to multiply the LoRA update before adding it to the original 75 logits. At zero every adapter returns the original base distribution. The other 201,013 rows remain unchanged. Their log partition supplies the rest of the probability mass. The [saved states](../examples/drive/turn-states.parquet) and [menu](../examples/drive/turn-tokens.json) are bound to the questions and token IDs in the [feature record](../reports/full-states.json). Each output adapter updates 189,120 parameters.
+Use `full.direct` for the direct reward control and `short.transfer` for self-play over complete turns after short supervision. Without `--seed` the command averages conditional distributions for 617, 1279 and 8029. Set `--strength` between 0 and 1 to multiply the LoRA update before adding it to the original 75 logits. At zero every adapter returns the original base distribution. The other 201,013 rows remain unchanged. Their log partition supplies the rest of the probability mass. The [saved states](../examples/drive/turn-states.parquet) and [menu](../examples/drive/turn-tokens.json) are bound to the questions and token IDs in the [feature record](../reports/full-states.json). Each output adapter updates 189,120 parameters.
 
-With the [short](../reports/heads-short.json) and [scan](../reports/heads-scans.json) checkpoints the CPU evaluator recovered all 23,040 decisions from 18 individual adapters and six ensembles on two different computers. From a checkout, verify the comparison with `python scripts/export_turn_heads.py short scans --verify`. Only these exact prompts can reuse the frozen states. For new requests or a model with attention updates, run the model on the [Spark](training.md#run-one-design-on-the-spark). For a new placement brief on CPU, try the geometry policies below.
+Two computers recovered all **38,400** submitted decisions across the [short](../reports/heads-short.json), [scan](../reports/heads-scans.json) and [full-turn](../reports/heads-cycles.json) checkpoints. This covers 30 individual adapters and ten ensembles. Verify with `python scripts/export_turn_heads.py short scans cycles --verify`. Only these exact prompts can reuse the frozen states. For new requests or a model with attention updates, run the model on the [Spark](training.md#run-one-design-on-the-spark). For a new placement brief on CPU, try the geometry policies below.
 
 ### Expand one checkpoint for PEFT
 
@@ -328,21 +330,29 @@ Expansion folds the training scale into the input matrix, restores the 201,088 o
 With the training extra installed, [check PEFT itself](../scripts/check_turn_peft.py). This loads each expanded adapter with PEFT on the CPU. The frozen projection supplies the saved base logits for the 75 candidates and a constant for each other token. The check requires every excluded output to retain that constant. It compares the remaining scores with an independent double-precision calculation. This isolates the adapter from variations in the transformer’s inference kernels.
 
 ```sh
-python scripts/check_turn_peft.py --groups short scans --out runs/peft-check.json
+python scripts/check_turn_peft.py --groups short scans cycles --out runs/peft-check.json
 python scripts/check_turn_peft.py --adapter my-adapter
 ```
 
-The [18-adapter check](../reports/peft-replay.json) recovered all 17,280 individual choices with PEFT 0.22.0 on macOS and Linux. The largest absolute logit difference was 0.0000383 on both. A separate test compared the expanded files byte for byte with the training framework’s exporter.
+The [original check](../reports/peft-replay.json) and [12 new adapters](../reports/peft-cycles.json) recovered all 28,800 individual choices with PEFT 0.22.0 on macOS and Linux. The largest absolute logit difference was 0.0000383 on both. A separate test compared the expanded files byte for byte with the training framework’s exporter.
+
+### When does precision change a choice?
+
+There were two numerical near ties. All reported scores use the original frozen choices. The weight files and the codes in those submissions stayed unchanged.
+
+* On request 311, `full.sft.8029` picked `241` in training precision. A double-precision calculation preferred `221` by 0.000000102 in probability. The new full-turn reader now multiplies the two factors in training order using float32 before normalizing. PEFT, the compact reader and the original network all selected `241` on both computers. The [double check](../reports/heads-cycles.json) keeps this disagreement. The selected deployment checkpoint agrees at both precisions.
+* On request 425, the `spatial.sft` control chose `011` in the original training code. The next-best code, `001`, was behind by less than 0.000000012 on both computers. A NumPy implementation of the same network put `001` first. Reloading the [exported weights](../reports/coordinates-full-export.json) in Torch reproduced the original probabilities exactly. For the hidden-state controls only, the exporter records a different NumPy choice if the two actions differ by at most 0.000001 in **both** implementations. A larger disagreement stops the export. The geometry policies supplied with the CPU reader all matched exactly on the first choice.
 
 ### Ask a trained policy for a physical placement
 
-The seven geometry policies in the CPU installation read the printed request and score its 75 legal mounts. They require neither Torch nor a network connection. Try one of the bundled prompts, or pass a plain-text brief in the [same format](../src/nanollm/gears/coordinate_inputs.py) with `--prompt request.txt`. The rankings are conditional action probabilities, so a high probability does not certify a design.
+The fourteen geometry policies in the CPU installation read the printed request and score its 75 legal mounts. They require neither Torch nor a network connection. Try one of the bundled prompts, or pass a plain-text brief in the [same format](../src/nanollm/gears/coordinate_inputs.py) with `--prompt request.txt`. The rankings are conditional action probabilities, so a high probability does not certify a design.
 
 ```sh
 nanollm turns design --index 413 --policy short-conditional
 nanollm turns design --index 413 --policy short-sft --top 75 --json
 nanollm turns choose supervised.json --policy short-sft
 nanollm turns choose challenged.json --policy short-conditional
+nanollm turns choose long.json --policy full-direct
 ```
 
 The first command proposes code `302`. In this request that puts the centers 81.35 Å apart, moves the follower by −4 Å along its axis and selects tooth offset 3. The last digit indexes the list 0, 1, 3. In another request the same code can select a different position.
@@ -352,7 +362,7 @@ The first command proposes code `302`. In this request that puts the centers 81.
 | [Supervision, direct gradients and symmetric self-play](#did-physical-coordinates-help-on-the-short-validation-panel) | `short-sft`, `short-direct`, `short-league` |
 | [Training against disturbance testers](stress-play.md) | `short-uniform`, `short-global`, `short-conditional`, `short-oracle` |
 
-The oracle policy trained against the recorded worst test for a sampled placement. Like all the others it sees only a prompt at inference. The [placement](../reports/coordinates-short-export.json) and [stress](../reports/stress-short-export.json) weight records pin each three-seed ensemble. To train a new designer from the public data, see [the Machines recipe](#train-directly-from-the-public-machines-edition).
+For any name in the table, replace `short-` with `full-` to try the corresponding designer trained over complete turns. The [coordinate](../reports/coordinates-full-export.json) and [tester game](../reports/stress-full-export.json) exports verify the new models. The oracle policy trained against the recorded worst test for a sampled placement. Like all the others it sees only a prompt at inference. The [placement](../reports/coordinates-short-export.json) and [stress](../reports/stress-short-export.json) weight records pin each three-seed ensemble. To train a new designer from the public data, see [the Machines recipe](#train-directly-from-the-public-machines-edition).
 
 To put any of these policies on [fresh CPU simulations](../examples/drive/README.md#test-a-new-mounting-under-load), use `nanollm turns simulate`. This measures an installation directly from the bundled CAD files. It can also run 180 short trials to choose among five poses before measuring complete turns.
 
@@ -421,9 +431,9 @@ python scripts/turn_export.py --verify
 pytest -q tests/test_decoder.py -k placement_only_peft
 ```
 
-For the planned release, finish the fits and freeze all decisions before building the archive. Prepare the direct full-cycle controls with `python scripts/export_turn_heads.py cycles` and verify all three control groups. The exporter requires all 30 compact checkpoints, ten arms with three seeds each. These allow separate tests of the simulator horizon, the type of feedback and reward approximation. The root PEFT adapter and the compact control for its seed must produce identical PEFT files. The [interpolation study](fast-turns.md) explains the two sources of estimated rewards.
+For a new release, finish the fits and freeze all decisions before building the archive. Prepare the direct full-cycle controls with `python scripts/export_turn_heads.py cycles` and verify all three control groups. The exporter requires all 30 compact checkpoints, ten arms with three seeds each. These allow separate tests of the simulator horizon, the type of feedback and reward approximation. The root PEFT adapter and the compact control for its seed must produce identical PEFT files. The [interpolation study](fast-turns.md) explains the two sources of estimated rewards.
 
-The exported adapter absorbs the input scale into A. Check logits and decisions on all 10,944 recorded prompts. A trial of this procedure using the short league member with seed 617 on the Mac reproduced all decisions, with maximum logit change below 0.000050. This tests the saved final hidden states. The separate unit test exercises PEFT with a miniature GPT-OSS network, checks every excluded row and verifies rejection of an altered weight. Neither check re-runs the full transformer.
+The exported adapter absorbs the input scale into A. Check logits and decisions on all 10,944 recorded prompts. The [selected adapter](../reports/turn-export.json) preserved all 10,944 choices including 960 proposals on test prompts. The maximum absolute change in a logit was 0.0000496. Both computers built the same manifest. This tests the saved final hidden states. The separate unit test exercises PEFT with a miniature GPT-OSS network, checks every excluded row and verifies rejection of an altered weight. Neither check re-runs the full transformer.
 
 ## What if each code is converted to a physical position?
 
@@ -445,7 +455,7 @@ Compare full-cycle delivery of the spatial league with each of the other two lea
 
 ### Use the coordinate policies without Torch
 
-The [exporter](../scripts/coordinate_export.py) combines the three seeds of each treatment into a single file. It checks each weight against the training record. It also compares all 75 probabilities with the original network and requires identical choices on the validation and test requests before writing the export report. It does not read any test rewards. For one feedback horizon this covers nine policies, 12,096 choices and 907,200 probabilities.
+The [exporter](../scripts/coordinate_export.py) combines the three seeds of each treatment into a single file. It checks each weight and requires identical native probabilities after restoring every tensor from the file. A second calculation with NumPy checks all 75 probabilities and must reproduce every geometry-only choice. The [precision audit](#when-does-precision-change-a-choice) covers the controls that also need the GPT-OSS state. It does not read any test rewards. For one feedback horizon this covers nine policies, 12,096 choices and 907,200 probabilities.
 
 ```sh
 python scripts/check_coordinates.py

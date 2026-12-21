@@ -1,0 +1,21 @@
+{
+  "version": "full-turns-output-v1",
+  "files": {
+    "adapter_model.safetensors": "9a1cdb2e51706d94084e6a591f833f36e35ec57cd7bfde97fd92928e7d5a215f",
+    "adapter_config.json": "fa0bcc5517e96f162fcf2ea539a41b0f2107d1f109ec103c3bf53fda9aac4aa5"
+  },
+  "controls": {
+    "controls/turn-cycles-heads.safetensors": "7394317bfe7d5ab7b7bd3557450e1292fd43c3e98a8c992e2c8c009c3ff7df9a",
+    "controls/turn-short-heads.safetensors": "2318c9eedc7cb8f7fcc669cea8b70e51fe6de9dd96833e22662546e1718e08d7",
+    "controls/turn-scans-heads.safetensors": "35ad4b72eacf9e20ca0ff79e751a29a61dcc050db75847c70327d92305cbeae7"
+  },
+  "name": "full.league.8029",
+  "training": "aa8952b9d5a16e79576107fa486c2e9c76ee4499f615ba6172922457ea1a5b0e",
+  "selection": "2a4a04b37a45787b3dd38b7773d3d61b4b9ed64119cf72a4c6a751511983aea9",
+  "example": "f7676534632d37b2f538de5c64f77d59b04ed958c267445f36e7fac4ecb3b108",
+  "replay": "ea26801d6afbcde48759ae1a0164fe9b29e6a46d91f7c28e2235a4630457d75f",
+  "card": "0d095974aa55dc687a79e3061e521aad0715a61817e786db9efff493887fe69a",
+  "config": "903ff2acc5f06f17f98a97b675fbfb88724be1e35fb5cd7324bbdc8c0b86b12c",
+  "script": "33eec7a4c8a3485a26c17aca1b484eeb5b691ea40c0f345d12a86fc0384a22ef",
+  "sha256": "bcf6cf7c8980cc03c7b03ba32db0ee2d54ac98ba1bbf500a47143965bf7923ff"
+}

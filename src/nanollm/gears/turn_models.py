@@ -11,6 +11,13 @@ from .coordinate_inputs import parse
 from .coordinate_picker import CoordinatePicker
 
 POLICIES = {
+    "full-sft": "057b33d26d4287454aa15d038604b14e57db31cf94765a8cc12895bf4c59da3c",
+    "full-league": "3dbece67900d8fc20718c9cf09edf914739b361c4c9e2eddf08e7e5b73ef7ce8",
+    "full-direct": "ba537ae6b54b5c3e0a4782bb8f5b91da478f7aaf42d0d391c5885d17be6146ee",
+    "full-uniform": "582d8216271cb4d15bf1bd0d6f505039ba95938800be765328c6281c99ec1ba7",
+    "full-global": "266a8e79d7132bdd12ab85196a8a4ea4cf4da236339f1133566b29a193baa0b1",
+    "full-conditional": "d70a71c92986f22d37de4d84dabdff643a1001a4d7b558129ee15e0081ffccfd",
+    "full-oracle": "54e21ca80fd75f889649861bbdeabee42d31d41785ff1deea00d72c50548289c",
     "short-sft": "c3de211f636bbd81e10eafb36ee1c0d4bcbdd92ddb24dce6549c2939438b91c4",
     "short-league": "275f17c49c29cd6c678955c15c08892b5620c99a88511a276074fc75d1bcb809",
     "short-direct": "e4962111148fc38f6e4811a9891d7135d4d7ebe74f7066e8f987e65e1104dcaa",
@@ -22,6 +29,9 @@ POLICIES = {
 
 
 FIELD_POLICIES = {
+    "full-contact-sft": "b6dbdf5d6d6c280b8bdf8d1496bfbe943d94f16110ae40b247b412f133db1b56",
+    "full-contact-league": "83d86ea3c6dc6bc4bca762f7404505a8a1de7977ebea349944ce86b89daa7d60",
+    "full-contact-direct": "eb157062b5876f6bac0dac1e367358eb1cecce62852f19528ff3183469f89781",
     "short-contact-sft": "ee5400b7434c31ed4c2acec2a9c6451c458f01f20a5dfe509e84b2fd0ecc23f9",
     "short-contact-league": "53f123df1d74a87f842d4b0ce04154f5d67382794e22205ffde9c15b9a18283f",
     "short-contact-direct": "9a4a76c8ba750160ded5bd19db52b021c94a046244d621ea118782173dcb9812",
@@ -91,6 +101,10 @@ def design(text, name, limit=3):
 
 
 TESTERS = {
+    "full-spatial-global": "62a42c75ad1cee3846c7ec10ae478d031b1c8285d75dc667ba28c115a6312cb1",
+    "full-spatial-conditional": "a0d139e715b6cebcf2f46c2e753635be7ba05fb09918625ae55848e356d31387",
+    "full-geometry-global": "95f81887201df475052a3006e54ea7c4d25ae1e3923ae5f834aea4d657c9ffe4",
+    "full-geometry-conditional": "c7fd3567df83ba25d6f8d27403cbb0f514d4b32954c2a7679aaa8efcc08cb115",
     "short-spatial-global": "bc1e41a0b944aa1a4883dc1a27f9443aafc31c1537721454da4e5e8519426a60",
     "short-spatial-conditional": "276a50f70ce2621380a029e632c9d4688b6c9b56334d00fe80af378b7f55fb6d",
     "short-geometry-global": "ac3ab2e7863e6548405f8ebbe2d2abec0e2975d6655e999b773276f43dc3439d",

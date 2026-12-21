@@ -30,6 +30,7 @@ GROUPS = {
     "cycles": ("full.sft", "full.league", "full.direct", "short.transfer"),
 }
 WEIGHTS = {
+    "cycles": "7394317bfe7d5ab7b7bd3557450e1292fd43c3e98a8c992e2c8c009c3ff7df9a",
     "short": "2318c9eedc7cb8f7fcc669cea8b70e51fe6de9dd96833e22662546e1718e08d7",
     "scans": "35ad4b72eacf9e20ca0ff79e751a29a61dcc050db75847c70327d92305cbeae7",
 }
@@ -77,6 +78,7 @@ class Head:
     a: np.ndarray
     b: np.ndarray
     scale: float
+    training_precision: bool = False
 
     def __post_init__(self):
         finite(self.a, (RANK, ta.WIDTH))
@@ -84,10 +86,12 @@ class Head:
         if not 0 < self.scale < 1e6:
             raise ValueError("Expected a positive LoRA scale")
 
-    def logits(self, states, strength):
-        # Keep the original factor precision. Accumulate in double for a portable check.
-        h = states["hidden"].astype(np.float64)
-        return states["native"] + (h @ self.a.T @ self.b.T) * (self.scale * strength)
+    def logits(self, states, strength, *, double=False):
+        """Preserve the trained float32 projection order on the full-turn heads."""
+        dtype = np.float32 if self.training_precision and not double else np.float64
+        h = np.asarray(states["hidden"], dtype=dtype)
+        z = (h @ self.a.T @ self.b.T) * dtype(self.scale * strength)
+        return (states["native"] + z).astype(np.float64, copy=False)
 
 
 def config():
@@ -139,7 +143,10 @@ def unpack(raw, group):
         a, b = (data[arm + "." + k] for k in "AB")
         finite(a, (len(SEEDS), RANK, ta.WIDTH))
         finite(b, (len(SEEDS), ta.N, RANK))
-        result[arm] = {s: Head(a[i], b[i], float(scale[0])) for i, s in enumerate(SEEDS)}
+        result[arm] = {
+            s: Head(a[i], b[i], float(scale[0]), training_precision=group == "cycles")
+            for i, s in enumerate(SEEDS)
+        }
     return result
 
 
@@ -169,14 +176,18 @@ def select(policy=None, seed=None, adapter=None, *, controls=None):
     raise ValueError("Unknown model or seed")
 
 
-def probabilities(states, models, strength=1.0):
+def probabilities(states, models, strength=1.0, *, double=False):
     """Average conditional action probabilities and separately average legal vocabulary mass."""
     if not 0.0 <= strength <= 1.0:
         raise ValueError("Use an adapter strength from zero to one")
     probs = []
     mass = []
     for head in models or [None]:
-        z = states["native"].astype(np.float64) if head is None else head.logits(states, strength)
+        z = (
+            states["native"].astype(np.float64)
+            if head is None
+            else head.logits(states, strength, double=double)
+        )
         if not np.isfinite(z).all():
             raise ValueError("Nonfinite token scores")
         peak = z.max(-1)

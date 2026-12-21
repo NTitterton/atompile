@@ -1,0 +1,177 @@
+{
+  "stage": "full",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "training": "4ca4876f131cd3d781a34fdfccbeca9e21e0549f83d03b1091352fc5a11be2ca",
+  "predictions": "effbc2b3a999bd0781254c72eae24820d64f1182478ca681e799c4c053c89e4e",
+  "encoder": "5f40fb5a19f95646f4236789a6a1097beee7b56f3282c531d0d969eb3509fbc8",
+  "reader": "d8dd41bc1bd8fd82051f3986984ecd9ca2e9cdb8b497dc9cbf8d1cee8da4712c",
+  "script": "d693cecd57037295b350c8ce53582db42143ae54ce3fc6b68c6ae213b90194fa",
+  "tolerance": 2e-05,
+  "policies": {
+    "index.sft": {
+      "sha256": "e700eacd4cd2c057e712a902c8f3496ae7c254879aa83a2c15d74b1982893e90",
+      "bytes": 2304800,
+      "file": "turn-full-index-sft.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "f9d13a5e7df72cf0a4ec84db7ba0986f429d2ed523991431923c32c3044f13a6"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "c27be67154b70e5c6c59b011b183db4da36d03de581a5f47ad53f160d9b2f737"
+        }
+      }
+    },
+    "index.league": {
+      "sha256": "9dc65395fc0065190664bfb0c3daf423047ca6113c5c2f738b73b0ba7c77f03c",
+      "bytes": 2304800,
+      "file": "turn-full-index-league.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "f644d6935ae995a9d14646d913d99e1da6bf6b03d2072d675b649898d61ec851"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "ca824da9b0ce409d38f67a483009d39e600001252210b1542a20b1132b8256b1"
+        }
+      }
+    },
+    "index.direct": {
+      "sha256": "ccc419944c7dfe3a25c0602630bd3e85e00453b365a7b2daa54a48a1afafd931",
+      "bytes": 2304800,
+      "file": "turn-full-index-direct.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "17661dbc2a9e4279ed52eb2420af797289330298b51ac3e9bbb2c483aea8e5be"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "9bbadb46ea35bef298aadd5bc59c3e5c976b7ea5e81b01039ce5d5894b5747a7"
+        }
+      }
+    },
+    "spatial.sft": {
+      "sha256": "462ab31e91ed1d0bcfa82373e8a643ad3e9506e4564bbf38eaee3aa0ef768b79",
+      "bytes": 2304800,
+      "file": "turn-full-spatial-sft.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "266c6eaabad2ca98130d7d2fbd0a53e109d25a4658c3d3def5ec34169765cdac"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "aeabc4980a78c241b928a194ab614e8e1b2cb562e9dcc11b72f4430ba794ab2f",
+          "numpy_changes": [
+            {
+              "id": "5d384fbd7ac45d82c319b53ad94736e9db1653f0177e46d9de8b771b6ba67ef4",
+              "native": "011",
+              "numpy": "001",
+              "max_gap": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    "spatial.league": {
+      "sha256": "2b3e44edac29bdab59b38b5a31bdd9799416c7d4d8737c16f0b8d2068a582ee4",
+      "bytes": 2304800,
+      "file": "turn-full-spatial-league.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "4386a5a8a2d19874349cba0014579f6ddd8926bca21977937b2b545a859d5dc1"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "0f736f1190ea86acfd2efde2143221c93fc2e0b88d95fcaa66549ec079be15e6"
+        }
+      }
+    },
+    "spatial.direct": {
+      "sha256": "7d14f8cb69d0640d205f2d55b3c28416273bdcb302d7b9604fd4bb7c862241cd",
+      "bytes": 2304800,
+      "file": "turn-full-spatial-direct.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "8191979cb1687fcd513f87533b43560f29bc68ac5d247514afac87d1f92bede7"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "8e4086e9d10b165b02dfb63da0857a9e00e1dc006f91fad8a80a251fd01bc816"
+        }
+      }
+    },
+    "geometry.sft": {
+      "sha256": "057b33d26d4287454aa15d038604b14e57db31cf94765a8cc12895bf4c59da3c",
+      "bytes": 58156,
+      "file": "turn-full-geometry-sft.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "a47aa09a2e344ebd1af04781f339148fddcfc596ab4dde440c3b32571e4d1374"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "2cf5ce353c048eecc9cba3ae7a52f6ee2108ff74b3a394baa879f254c750eaf3"
+        }
+      }
+    },
+    "geometry.league": {
+      "sha256": "3dbece67900d8fc20718c9cf09edf914739b361c4c9e2eddf08e7e5b73ef7ce8",
+      "bytes": 58156,
+      "file": "turn-full-geometry-league.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "8afaf99c1114a198e2fee6ceca20905898d262c12efdd84094f3ff207e404d87"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "a1f18a0cd77682295f9bbedad131d674c9e61ea7843c521ca3a4f3939a1ec697"
+        }
+      }
+    },
+    "geometry.direct": {
+      "sha256": "ba537ae6b54b5c3e0a4782bb8f5b91da478f7aaf42d0d391c5885d17be6146ee",
+      "bytes": 58156,
+      "file": "turn-full-geometry-direct.safetensors",
+      "checks": {
+        "validation": {
+          "requests": 384,
+          "probabilities": 28800,
+          "selections": "5f5b0aa0eee3d94f860b3c108a50ca5f1ae89c8d6c91763b70752375cbfebd3d"
+        },
+        "test": {
+          "requests": 960,
+          "probabilities": 72000,
+          "selections": "48fbddd8af5a74b79e2301148f048b30e0e7fe050b09c25899cef04952581ffd"
+        }
+      }
+    }
+  }
+}

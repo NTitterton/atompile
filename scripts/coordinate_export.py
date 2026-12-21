@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 from pathlib import Path
 
@@ -10,6 +11,7 @@ import coordinate_choices as choices
 import coordinate_fit as fit
 import cycle_trials as tables
 import numpy as np
+import torch
 import turn_learn as training
 
 from atompile.fetch import digest
@@ -66,6 +68,19 @@ def inputs(a):
     return roles
 
 
+def restore_forecast(player, nets, batch):
+    """Restore each native network from the three-seed file, including fitted buffers."""
+    values = []
+    for i, seed in enumerate(pick.SEEDS):
+        restored = copy.deepcopy(nets[seed])
+        weights = {k: torch.from_numpy(v[i]) for k, v in player._weights.items()}
+        restored.load_state_dict(weights, strict=True)
+        if any(not torch.equal(v, weights[k]) for k, v in nets[seed].state_dict().items()):
+            raise ValueError("Changed exported network weights")
+        values.append(restored.forecast(batch).exp().numpy().astype(np.float64))
+    return np.mean(values, axis=0)
+
+
 def compare(loaded, key, nets, rows, saved, hidden, batch):
     ref = np.mean(
         [m.forecast(batch).exp().numpy().astype(np.float64) for m in nets.values()], axis=0
@@ -77,14 +92,31 @@ def compare(loaded, key, nets, rows, saved, hidden, batch):
     native = [ta.CODES[i] for i in fit.game.preferred(ref)]
     if not np.isfinite(delta) or delta > TOLERANCE:
         raise ValueError("Different conditional probabilities")
-    if moves != expected or native != expected:
-        raise ValueError(
-            f"Changed {key} choices on {sum(x != y for x, y in zip(moves, expected, strict=True))} requests"
-        )
+    recovered = restore_forecast(loaded, nets, batch)
+    if native != expected or not np.array_equal(ref, recovered):
+        raise ValueError(f"Changed {key} choices or native predictions after export")
+    # The geometry-only players ship without Torch. Require the portable calculation to
+    # agree on every move there. For controls that need GPT-OSS states, keep the exact
+    # Torch answer above and report any near tie that changes under the NumPy kernels.
+    different = []
+    for i, (x, y) in enumerate(zip(native, moves, strict=True)):
+        if x == y:
+            continue
+        j, k = ta.CODES.index(x), ta.CODES.index(y)
+        gap = float(ref[i, j] - ref[i, k])
+        if (
+            hidden is None
+            or loaded.mode == "geometry"
+            or max(abs(gap), abs(actual[i, k] - actual[i, j])) > 1e-6
+        ):
+            raise ValueError(f"Changed {key} choice outside a hidden-state near tie")
+        print(key, rows[i]["id"], "original", x, "NumPy", y, "native gap", gap, flush=True)
+        different.append(dict(id=rows[i]["id"], native=x, numpy=y, max_gap=1e-6))
     return dict(
         requests=len(rows),
         probabilities=int(actual.size),
-        selections=fingerprint({r["id"]: m for r, m in zip(rows, moves, strict=True)}),
+        selections=fingerprint({r["id"]: m for r, m in zip(rows, native, strict=True)}),
+        **(dict(numpy_changes=different) if different else {}),
     ), delta
 
 
