@@ -22,7 +22,7 @@ def inventory():
     catalog = json.loads(HUB.read_bytes())
     original = json.loads(INDEX.read_bytes())["snapshots"]
     available = catalog["snapshots"]
-    if catalog["index"] != digest(INDEX) or not available.keys() <= original.keys():
+    if catalog["index"] != digest(INDEX) or available.keys() != original.keys():
         raise ValueError("The Hub record and the v1 inventory disagree")
     for name, r in available.items():
         adapter = original[name]["kind"] == "adapter"
@@ -34,6 +34,9 @@ def inventory():
             != ("main" if name in ("nanollm", "atompile") else name.removeprefix("nanollm-"))
             or not all(re.fullmatch("[a-f0-9]{40}", r[k]) for k in ("archive", "revision"))
             or not re.fullmatch("[a-f0-9]{64}", r["manifest"])
+            or r["archive"] == r["revision"]
+            or r["manifest"] == original[name]["sha256"]
+            or r["bytes"] <= original[name]["bytes"]
             or r["files"] != original[name]["files"] + 1
         ):
             raise ValueError("Inconsistent Hub release at " + name)
@@ -109,14 +112,12 @@ def main():
                 name,
                 item["bytes"],
                 "bytes",
-                options.get(name, {}).get("archive", "upload in progress"),
+                options[name]["archive"],
             )
         return
     for k in names:
         if k not in options:
-            parser.error(
-                f"Unknown or incomplete edition {k}. Run with no arguments to list available revisions."
-            )
+            parser.error(f"Unknown edition {k}. Run with no arguments to list available revisions.")
     for k in names:
         print(k, original[k]["bytes"], "bytes", flush=True)
         print(k, obtain(k, args.out, workers=args.workers), flush=True)

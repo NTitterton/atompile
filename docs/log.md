@@ -1554,3 +1554,9 @@ The preferred provider changed to the DGX Spark. Suspended its vLLM container te
 
 - Published the code in [a clean repository](https://github.com/NTitterton/atompile). Preserved the older work in separate private history. Applied MIT to original code, CC BY 4.0 to new AtomPile contributions and Apache 2.0 to new adapters. Checked upstream license records at 55 Hub revisions, three DOI records including the force alignment source, OC20 and the CAD archive. See [credits](../RELEASE.md#licensing-and-attribution).
 - Marked the public [models](https://huggingface.co/nicktitterton/nanollm) and [datasets](https://huggingface.co/datasets/nicktitterton/atompile) as work in progress. Opened all 12 cards anonymously, verified the seven models and four smaller datasets on the server, and started the full parent transfer. Downloaded Preferences and the placement adapter into an empty folder without credentials and compared all 57 files to the original records.
+
+## 2026-12-21 · Verify the full public release
+
+- Completed the 42.85 GB parent and rechecked all 5,469 original files across the 12 [archived snapshots and public branches](../reports/hub-verification.json). The public branches add the license files and revised cards and manifests. Every data table and learned weight matches v1.
+- Verified [the streaming examples](../RELEASE.md#stream-a-few-rows-first) anonymously. Read three complete rows per edition and streamed all 12,286 training comparisons for assembly. All 229,923 corrected science test rows in the main stream matched the local files in order and content. Checked the configurations and learned matrices of all seven adapters. The sample reader uses one direct Parquet batch to avoid an intermittent hang when a Mac stops a PyArrow 25 dataset stream early.
+- Rebuilt the worked assembly and tooth-cut example from a public checkout. Both sets of coordinates and bonds matched the published examples byte for byte.

@@ -23,7 +23,7 @@ Use a single adapter at a time with [openai/gpt-oss-120b](https://huggingface.co
 
 ## Recover the exact v1 files
 
-**Work in progress.** All seven adapters and four smaller editions are available. The full parent is uploading. Run the first command below to see the available archive revisions. The [Hub record](reports/hub-v1.json) pins an archive commit and a public card revision for each completed branch.
+**The v1 checkpoint is complete.** The research remains a work in progress. The [Hub record](reports/hub-v1.json) pins an archive commit and a public card revision for every branch. All five datasets and all seven adapters are public.
 
 ```sh
 uv sync --frozen --extra hub
@@ -36,16 +36,29 @@ atompile verify artifacts/snapshots/v1/nanollm --v1
 
 The two example downloads total about 76 MB. Choose any names printed by the first command, including `machines`, `sft`, `carbon` and `nanollm-motor`. Use `--out` for a different destination. The [downloader](scripts/download_v1.py) needs no credentials. It checks existing snapshots in place and downloads missing ones to a temporary location. Rerun the same command after an interruption. Each directory appears at its final path only after successful verification.
 
+Use `python scripts/download_v1.py --all` to recover all 5,469 original files (47.45 GB). Allow extra space for transfer metadata. The main AtomPile dataset alone takes 42.85 GB. The smaller editions overlap it.
+
 The archived cards originally described a private candidate. Publication added the [licenses](#licensing-and-attribution), navigation and new card checksums without changing weights or data tables. The published terms apply to the original v1 contributions as well. For the byte-exact original files needed by a reproduction script, use the downloader above.
 
 ## Stream a few rows first
 
-The public branch names work as Hugging Face revisions. This example reads three comparisons from the Preferences branch, without a local checkout or full download. It requires `datasets`.
+This example reads three comparisons from Preferences without a checkout, a token or a full download. It needs `huggingface_hub` and `pyarrow`. The single batch avoids a shutdown problem seen on macOS with PyArrow 25 when stopping a `datasets` stream early.
 
 ```python
-from contextlib import closing
-from itertools import islice
+import pyarrow.parquet as pq
+from huggingface_hub import HfFileSystem
 
+path = "datasets/nicktitterton/atompile/data/assembly/train/assembly-0000.parquet"
+fs = HfFileSystem(token=False)
+with fs.open(path, "rb", revision="preferences") as f, pq.ParquetFile(f) as table:
+    rows = next(table.iter_batches(batch_size=3, use_threads=False))
+    for row in rows.to_pylist():
+        print(row["id"])
+```
+
+For a full stream, pass the branch name as the revision and the table as the configuration to `datasets`. A consumer can iterate through `data` one row at a time.
+
+```python
 from datasets import load_dataset
 
 data = load_dataset(
@@ -56,9 +69,6 @@ data = load_dataset(
     streaming=True,
     token=False,
 )
-with closing(iter(data)) as rows:
-    for row in islice(rows, 3):
-        print(row["id"])
 ```
 
 | Revision | Example configuration | Split | What you can inspect |
@@ -67,12 +77,23 @@ with closing(iter(data)) as rows:
 | `sft` | `machines` | `train` | Design requests and worked completions |
 | `machines` | `machine_prompts` | `test` | Held-out design requests |
 | `carbon` | `carbon_forces` | `test` | Geometries with aligned force labels |
+| `main` | `tasks_aligned` | `test` | Science questions with corrected atomic order |
 
-Names and columns vary across tables. Use `print(row.keys())` after switching configurations. The [full table index](reports/tables.csv) lists the schemas and sizes of all five datasets.
+Names and columns vary across tables. Use `print(data.column_names)` after switching configurations. The [full table index](reports/tables.csv) lists the schemas and sizes of all five datasets.
+
+The [sample reader](scripts/sample_v1.py) checks three rows per edition against the original Parquet files. It uses pinned public revisions and requires no login. With the Hub dependencies installed, run the following commands from this checkout. The last command uses the on-disk copy from the recovery example above.
+
+```sh
+python scripts/sample_v1.py preferences --jsonl
+python scripts/sample_v1.py
+python scripts/sample_v1.py preferences --root artifacts/snapshots/v1
+```
+
+The sample checks every field in the selected rows. Use the full verification below to cover the remaining files.
 
 ## Verify the published copies
 
-The [Hub checker](scripts/check_hub_v1.py) uses the v1 copies on disk, public repository metadata and small manifest and card downloads. It compares both revisions of each branch, checks each large file's content digest and checks ordinary Git blobs against the local bytes. It rejects any change to a data table or weight file. Use the archive revision for the exact experiment files. The default branch carries the current cards and notices.
+The [public audit](reports/hub-verification.json) covers all 12 branches. The [Hub checker](scripts/check_hub_v1.py) uses the v1 copies on disk, public repository metadata and small manifest and card downloads. It compares both revisions of each branch, checks each large file's content digest and checks ordinary Git blobs against the local bytes. It rejects any change to a data table or weight file. Use the archive revision for the exact experiment files. The default branch carries the current cards and notices.
 
 ```sh
 python scripts/check_hub_v1.py preferences nanollm
