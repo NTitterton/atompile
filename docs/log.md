@@ -1774,3 +1774,7 @@ Extended the [Full Turns exporter](full-turns.md#export-one-model-for-inference)
 Recovered a separate [10,092-atom assembly](bevel.md) with both bearings in the original drawing. The first fast pilots at the CAD position stopped for close contact. The slower 1.375 Å outward adjustment gave a promising bidirectional reference. Verified the two periodic support curves, direct gear forces, torques and integration prefixes on both hosts. The commanded input can hide high instantaneous torque requirements. Record these alongside the work and clearance checks.
 
 Fixed the [bevel game](../configs/bevel.json) after the pilots and before the 2,592-design study. Both directions share one atomic installation. Compare with the pilot choice on separate installation errors, speeds and loads. Use extra launches from rest, finer time steps and sustained operation to test the limits of any improvement.
+
+## 2026-12-21 · Start the right-angle design comparison
+
+Started the [development panel](bevel.md#reproduce-the-design-game). One physical integration covers 32 input bearing angles. The drive follows the prescribed path and the opposite support lies outside the force cutoff. For a cold negative and a warm positive pilot, independently rotating the drive tube before integration left every output angle, speed and load work value unchanged. Recomputing its forces and input work reproduced both full traces within 3 × 10⁻¹² in simulation units.

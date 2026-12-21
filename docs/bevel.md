@@ -54,3 +54,21 @@ Use the [fixed schedule](../configs/bevel.json) before scoring the new mounts. T
 4. The primary comparison uses both signs at 5 fs on all 32 and subtracts the pilot reference. Resample **installations** in pairs. Also measure the best development mean and reset the selected drive tube to zero angle. Check all at 10 fs. Use the first eight installations for a 2.5 fs check, cold starts and three uninterrupted turns of the selection and reference.
 
 Every measurement here concerns a single rigid assembly. The shaft energy approximation, guided rotation and force limits are separate assumptions. This study cannot establish fabrication, wear, the behavior of flexible teeth or performance outside the tested loads.
+
+## Reproduce the design game
+
+Use `scripts/bevel_measure.py` for new physical launches. It uses a separate folder for each build, schedule and selection. The verification pass checks the complete ordered set and writes the study receipt. Each stage must finish before its archive is built. `scripts/bevel_play.py` reads an archive or constructs it from the verified runs. This is the complete sequence for an independent rebuild.
+
+```sh
+for stage in diagnostic training validation testing cold duration refinement
+do
+  python scripts/bevel_measure.py "$stage" --measure --workers 2
+  python scripts/bevel_measure.py "$stage" --verify
+  python scripts/bevel_play.py "$stage"
+  python scripts/bevel_play.py "$stage" --verify
+done
+```
+
+On a different machine use a new checkout for regenerated measurements and keep the original results separately. Move existing `bevel-*.json` reports and matching compressed archives to the comparison folder before building. Keep `reports/bevel-checks.json` in place. The build record includes the operating system, CPU architecture, compiler banner and runtime versions. A check with `scripts/bevel_play.py STAGE --verify` uses the published version of that stage without running the dynamics.
+
+The [public condition generator](../src/nanollm/bevel/study.py) maps an integer design index to the five parameters in the [configuration](../configs/bevel.json). The [training code](../scripts/bevel_play.py) updates the two distributions from each other's previous probabilities. It records the best replies to the average strategies and the resulting gap. This measures how closely the mixed strategies approach equilibrium on the six development cases. Only a single build can go on to deployment.
