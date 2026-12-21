@@ -1782,3 +1782,7 @@ Started the [development panel](bevel.md#reproduce-the-design-game). One physica
 ## 2026-12-21 · Compare the reference position with the raised bevel assembly
 
 [All 16 launches](bevel.md#did-the-pilot-survive-a-smaller-time-step) agreed in classification at 10 and 5 fs. The drawing stopped for close contact in both directions at both loads. Design 1280 delivered 86.42% and 84.62% at 810 pN nm and 36 ps per pitch but exceeded the guide and mesh limits at the faster setting. Both hosts recovered the scores from the archive. The new [CPU command](bevel.md#run-a-launch-on-a-cpu) reproduced both reference summaries in a fresh wheel and saved the structure, bonds, axis locations, trace and work data.
+
+## 2026-12-21 · Trace load through the corner
+
+Reintegrated eight 5 fs launches. Checked their outcomes, loads, peak torque and work against the diagnostic archive. The [offline comparison](../examples/bevel/drive.html) keeps 12,121 views including five extrema per launch. A cold reversed run reconstructed all 10,092 sites within 0.00087 Å at its launch, endpoint and minimum gap using the display precision. The [guide](bevel.md#inspect-eight-launches-offline) describes both cuts through the nanotube bearings and the limits of prescribed velocity. The CLI now creates a replay for each new design, including an overlap at the starting pose.

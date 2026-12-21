@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Power around a corner · AtomPile</title>
+<style>
+:root {
+  color-scheme:light;
+  --paper:#f4f4ef;--surface:#fff;--ink:#142724;--faint:#536561;--rule:#d4dcd6;--quiet:#e6ece7;
+  --accent:#0b6653;--sea:#02688b;--pass:#006546;--fail:#a22632;--caution:#8b4b11;--on:#fff;
+  --stage:#101f28;--glow:#223849;--hud:#eaf7ff;--a:#29a9de;--b:#ee913d;--tube:#9ba9b4;--h:#f6f9f9;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--paper:#10191b;--surface:#182428;--ink:#ebf6f4;--faint:#afc5c5;--rule:#33474b;--quiet:#243539;
+  --accent:#84debd;--pass:#81e5ba;--sea:#73caec;--fail:#ff9390;--caution:#ffc484;--on:#102c24;
+  --stage:#081315;--glow:#192e39;--a:#46b9ec;--b:#f39c51;--tube:#aabac6}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1210px;margin:auto;padding:clamp(12px,3.8vw,44px)}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(31px,4.8vw,59px);font-weight:600;letter-spacing:-.053em;line-height:1.05;margin:10px 0 13px}
+h2{font-size:19px;letter-spacing:-.022em;line-height:1.26}
+#intro{max-width:76ch;color:var(--faint);font-size:clamp(14px,1.35vw,17px)}
+.kicker{font:600 11px/1.45 var(--mono);letter-spacing:.13em;color:var(--accent);text-transform:uppercase}
+nav,.row,.pick,.angles,.transport,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.row{justify-content:space-between}
+nav{gap:12px 24px;margin:24px 0 18px}
+.pick{align-items:flex-start;flex-direction:column;gap:6px;min-width:0;max-width:100%}
+.pick>span{color:var(--faint);font-size:13px;font-weight:500}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:38px;padding:7px 13px;border:1px solid var(--rule);background:var(--surface);border-radius:8px;font-size:14px;font-weight:500;line-height:1.25;max-width:100%}
+button{cursor:pointer}
+button:hover{background:var(--quiet)}
+button[aria-pressed=true],#play{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:disabled{opacity:.5}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.group{display:flex;flex-wrap:wrap;gap:5px}
+[hidden]{display:none!important}
+#bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(296px,31%);gap:clamp(14px,2.2vw,27px);align-items:start}
+#screen,aside{min-width:0}
+#box{position:relative;border-radius:15px;overflow:hidden;background:var(--stage);color:var(--hud);isolation:isolate}
+#scene{display:block;width:100%;height:auto;aspect-ratio:1.53;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+.hud{position:absolute;left:16px;right:16px;top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:7px 15px;pointer-events:none;font:500 12px/1.28 var(--mono);text-shadow:0 1px 4px var(--stage)}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#a{background:var(--a)}#b{background:var(--b)}#tube{background:var(--tube)}
+.bottom{top:auto;bottom:14px;justify-content:space-between}
+#ruler{height:6px;border:solid currentColor;border-width:0 1px 1px;margin:1px 0 3px}
+#time{font-weight:600;font-family:var(--mono);font-size:13px}
+.angles{margin:12px 0}
+.angles .group{flex-grow:1}
+.angles button{font-size:13px;padding:6px 10px}
+#zoomGroup{display:flex;gap:4px}
+#zoomGroup button{min-width:38px;font-size:18px;padding:3px 8px}
+.transport{margin:13px 0 9px;gap:12px}
+input[type=range]{min-width:70px;flex:1;accent-color:var(--accent);margin:0}
+#play{min-width:82px}
+.key,.muted,dt{color:var(--faint)}
+.small,.muted{font-size:13px}
+aside{display:flex;flex-direction:column;gap:16px}
+aside>section{padding:0 0 16px;border-bottom:1px solid var(--rule)}
+#result{font-size:clamp(36px,4vw,51px);letter-spacing:-.047em;line-height:1.1;font-weight:550;margin:6px 0}
+#verdict{font-weight:600}
+.good{color:var(--pass)}
+.bad{color:var(--fail)}
+#outcome{font-size:14px;line-height:1.46}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;margin-top:10px}
+dd{font:500 13px/1.35 var(--mono);text-align:right}
+dt{font-size:14px}
+#jump{font-size:13px;padding:5px 10px;min-height:32px}
+#chart{display:block;width:100%;height:165px;cursor:crosshair;touch-action:pan-y}
+#chartTitle{font-weight:600}
+#chartKind{width:100%;max-width:100%}
+#note{font-size:14px;max-width:75ch}
+footer{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;border-top:1px solid var(--rule);padding-top:18px;color:var(--faint);font-size:13px}
+footer strong{color:var(--ink);font-weight:600}
+details{margin-top:13px;font-size:13px;color:var(--faint)}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:85ch}
+@media(max-width:860px){
+ #bench{grid-template-columns:minmax(0,1fr)}
+ #scene{aspect-ratio:1.56}
+ aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 28px}
+ #history{grid-column:2;grid-row:1/span 2}
+}
+@media(max-width:580px){
+ nav{margin:16px 0 12px;gap:10px 18px}.pick{gap:4px}
+ aside,footer{display:flex;flex-direction:column}
+ aside{gap:15px}
+ #scene{aspect-ratio:1.12}
+ .hud{font-size:11px;left:11px;right:11px;top:11px;gap:5px 12px}
+ .bottom{top:auto;bottom:10px}
+ #time{font-size:12px}
+ #play{min-width:64px;padding:5px 8px}
+ .angles,.angles .group{gap:5px}
+ .angles button{font-size:12px;padding:5px 8px}
+ #bench{gap:15px}
+ .transport{gap:8px}
+ #intro{font-size:14px}
+}
+@media(pointer:coarse){button,select,#jump{min-height:44px}select,input{font-size:16px}input{height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">AtomPile &nbsp; / &nbsp; Rigid motion study</div>
+<h1>Power around a corner</h1>
+<p id="intro">Two eight-tooth gears turn inside nearly perpendicular nanotubes. The motor sets the speed of the blue gear. The orange gear moves in response to the teeth, its bearing and the load.</p>
+</header>
+<nav aria-label="Recorded experiments">
+<div id="mounts" class="pick"><span id="mountLabel">Shaft position</span><div id="mount" role="group" class="group" aria-labelledby="mountLabel"></div></div>
+<label class="pick"><span>Time per tooth · Load · Step</span><select id="condition"></select></label>
+<div id="directions" class="pick"><span id="turnLabel">Direction</span><div id="direction" role="group" class="group" aria-labelledby="turnLabel"></div></div>
+</nav>
+<div id="bench">
+<section id="screen" aria-label="Three-dimensional assembly">
+<div id="box">
+<canvas id="scene" role="img" aria-label="Two rotating eight-tooth gears made of carbon and hydrogen, shown at their recorded angles. The short nanotube bearings stay stationary."></canvas>
+<div class="hud"><span><i id="a" class="swatch"></i>Drive</span><span><i id="b" class="swatch"></i>Output</span><span><i id="tube" class="swatch"></i>Fixed tubes</span></div>
+<div class="hud bottom"><div><div id="ruler"></div><span id="length"></span></div><span id="viewTip">Drag to orbit</span></div>
+</div>
+<div class="transport">
+<button type="button" id="play">Play</button>
+<input type="range" min="0" value="0" max="1" id="scrub" aria-label="Simulation time">
+<output id="time" for="scrub"></output>
+</div>
+<div class="angles">
+<div class="group" role="group" aria-label="Camera"><button type="button" id="whole" aria-pressed="true">Assembly</button><button type="button" id="teeth" aria-pressed="false">Teeth</button><button type="button" id="motor" aria-pressed="false">Drive tube</button><button type="button" id="driven" aria-pressed="false">Output tube</button></div>
+<span id="zoomGroup"><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="in" aria-label="Zoom in">+</button></span>
+</div>
+<p id="note"></p>
+</section>
+<aside>
+<section aria-live="polite" aria-atomic="true">
+<div class="row"><span class="key">Work reaching the load</span><span id="verdict"></span></div>
+<div id="result"></div>
+<p id="outcome"></p>
+</section>
+<section id="history">
+<div class="row"><h2 id="chartTitle">During the turn</h2><button id="jump" type="button">Go to peak</button></div>
+<div style="margin-top:10px"><select id="chartKind" aria-label="Measured quantity">
+<option value="mesh">Mesh force · nN</option>
+<option value="torque">Motor torque · pN nm</option>
+<option value="gap">Clearance · r/σ</option>
+<option value="guide">Guide reaction · nN</option>
+<option value="phase">Phase error · teeth</option>
+</select></div>
+<canvas id="chart" role="img" aria-label="Measured response over time. Select the graph or use the time slider to inspect it."></canvas>
+<p class="small" id="caption"></p>
+</section>
+<section>
+<h2>At the cursor</h2>
+<dl>
+<dt>Input travel</dt><dd id="travel"></dd>
+<dt>Output travel</dt><dd id="turn"></dd>
+<dt>Phase error</dt><dd id="phase"></dd>
+<dt>Force at mesh</dt><dd id="force"></dd>
+<dt>Work on load</dt><dd id="work"></dd>
+</dl>
+</section>
+</aside>
+</div>
+<footer>
+<p><strong>10,092 atoms · 14,810 bonds</strong><br>Light sites are hydrogen. Colored sites are carbon. The close-ups show slices of the assembly. The launch uses the complete assembly. All dimensions are in the original CAD units converted to Å.</p>
+<p><strong>What the numbers mean</strong><br>The work fraction counts positive motor work and depletion of stored energy. A failed launch earns zero. These rigid-body simulations assume an ideal drive and guides. They do not demonstrate that a physical device would work.</p>
+</footer>
+<details><summary>Source and measurement details</summary>
+<p id="details"></p>
+<p>Tom Moore’s Diamond Machine Parts · 90_deg_spur_gear_sing_sup.mmp · revision 31d160c0a70598eb1a60697d1df93352579ee3c3. Motion and packaging by Nick Titterton. New data under CC BY 4.0 and code under MIT.</p>
+<pre>__CREDIT__</pre></details>
+</main>
+<script type="application/json" id="data">__MEASUREMENTS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const set=(id,s)=>{$(id).textContent=s};
+const pi=Math.PI,pitch=pi/4,cos=Math.cos,sin=Math.sin;
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+const uniq=a=>Array.from(new Set(a));
+const sum=(a,b)=>a.map((x,k)=>x+b[k]);
+const mid=(a,b)=>a.map((x,k)=>(x+b[k])/2);
+const css=name=>getComputedStyle(document.documentElement).getPropertyValue("--"+name).trim();
+const rgb=name=>css(name).slice(1).match(/../g).map(x=>parseInt(x,16));
+const fixed=(v,p=2)=>v.toFixed(p).replace(/^-/,"−");
+const numbered=x=>x.toLocaleString("en-US",{maximumFractionDigits:0});
+const {rotors,trials}=JSON.parse($("data").textContent);
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+for(const piece of rotors){
+  piece.z=bytes(piece.atoms);
+  piece.local=Float64Array.from(new Int32Array(bytes(piece.coordinates).buffer),x=>.001*x);
+  piece.position=new Float64Array(piece.local.length);
+}
+for(const trial of trials){
+  trial.record=new Float32Array(bytes(trial.values).buffer);
+  trial.sign=trial.goal>0?"Forward":"Reverse";
+  trial.setting=trial.speed+" ps · "+Math.abs(trial.goal)+" pN nm · "+Number(trial.step.toPrecision(5))+" fs";
+}
+let trial=trials[0],mode="whole",yaw,pitchView,roll,zoom;
+let cursor=0,playing=false,frame,lastDraw=0,begin=0,drag=null;
+let chartL,chartR,depth,bitmap,dpr,canvas,width,height;
+function at(i,c){return trial.record[8*i+c]}
+function pose(index,angle){
+  const r=rotors[index],p=r.position,src=r.local,[ax,ay,az]=r.axis;
+  const c=cos(angle),s=sin(angle),d=1-c;
+  const offset=trial.offsets[index===2||index===1?0:1];
+  const [ux,uy,uz]=sum(r.center,offset);
+  let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;
+  let cx=0,cy=0,cz=0;
+  for(let i=0;i<p.length;i+=3){
+    const x=src[i],y=src[i+1],z=src[i+2],dot=(x*ax+y*ay+z*az)*d;
+    const X=p[i]  =ux+c*x+s*(ay*z-az*y)+ax*dot;
+    const Y=p[i+1]=uy+c*y+s*(az*x-ax*z)+ay*dot;
+    const Z=p[i+2]=uz+c*z+s*(ax*y-ay*x)+az*dot;
+    x0=Math.min(x0,X);x1=Math.max(x1,X);cx+=X;
+    y0=Math.min(y0,Y);y1=Math.max(y1,Y);cy+=Y;
+    z0=Math.min(z0,Z);z1=Math.max(z1,Z);cz+=Z;
+  }
+  r.average=[cx/r.count,cy/r.count,cz/r.count];
+  r.bounds=[x0,x1,y0,y1,z0,z1];
+}
+function candidates(r,other,radius){
+  const p=r.position,[x0,x1,y0,y1,z0,z1]=other.bounds,ids=[];
+  for(let i=0;i<p.length;i+=3){
+    if(p[i]>=x0-radius&&p[i]<=x1+radius&&p[i+1]>=y0-radius&&p[i+1]<=y1+radius&&p[i+2]>=z0-radius&&p[i+2]<=z1+radius)ids.push(i);
+  }
+  return ids;
+}
+// Rank inter-gear pairs by their own contact diameters. Coordinates have 0.001 Å precision.
+function closest(){
+  const a=rotors[2],b=rotors[3],A=a.position,B=b.position;
+  const radius=Math.min(10.202,at(cursor,5)*3.4+.01);
+  const aa=candidates(a,b,radius),bb=candidates(b,a,radius);
+  let best=Infinity,one,two,dist;
+  for(let k=0;k<aa.length;k++){
+    const i=aa[k],x=A[i],y=A[i+1],z=A[i+2],base=a.z[i/3]===1?3.025:3.4;
+    for(let h=0;h<bb.length;h++){
+      const j=bb[h],dx=x-B[j];
+      if(Math.abs(dx)>radius)continue;
+      const dy=y-B[j+1],dz=z-B[j+2],r2=dx*dx+dy*dy+dz*dz;
+      if(r2>radius*radius)continue;
+      const sig=b.z[j/3]===1?base-.375:base,score=r2/(sig*sig);
+      if(score<best){best=score;one=i;two=j;dist=Math.sqrt(r2)}
+    }
+  }
+  if(!Number.isFinite(best)||at(cursor,5)>999)return null;
+  return {one,two,dist,center:mid(Array.from(A.slice(one,one+3)),Array.from(B.slice(two,two+3))),
+          label:(a.z[one/3]===1?"H":"C")+"–"+(b.z[two/3]===1?"H":"C")};
+}
+function camera(){
+  const a=cos(yaw),b=sin(yaw),c=cos(pitchView),d=sin(pitchView),e=cos(roll),f=sin(roll);
+  return [[-b*e-a*d*f, a*e-b*d*f, c*f],
+          [ b*f-a*d*e,-a*f-b*d*e, c*e],
+          [a*c,b*c,d]];
+}
+function prepareCanvas(){
+  const scene=$("scene"),rect=scene.getBoundingClientRect();
+  dpr=Math.min(2,window.devicePixelRatio||1,1480/Math.max(1,rect.width));
+  width=scene.width=Math.max(1,Math.round(rect.width*dpr));
+  height=scene.height=Math.max(1,Math.round(rect.height*dpr));
+  canvas=scene.getContext("2d",{alpha:false});
+  depth=new Float32Array(width*height);
+  bitmap=canvas.createImageData(width,height);
+}
+function sphere(x,y,z,r,color,fade){
+  const x0=Math.max(0,Math.ceil(x-r)),x1=Math.min(width-1,Math.floor(x+r));
+  const y0=Math.max(0,Math.ceil(y-r)),y1=Math.min(height-1,Math.floor(y+r));
+  if(x0>x1||y0>y1)return;
+  const data=bitmap.data,rr=r*r,u=1/r;
+  for(let j=y0;j<=y1;j++){
+    const dy=j-y,db=rr-dy*dy;
+    let f=j*width+x0;
+    for(let i=x0;i<=x1;i++,f++){
+      const dx=i-x,t=db-dx*dx;
+      if(t<=0)continue;
+      const dz=Math.sqrt(t),h=z+dz;
+      if(h<=depth[f])continue;
+      depth[f]=h;
+      const diffuse=Math.max(0,(-.4*dx-.55*dy+.73*dz)*u);
+      const rim=1-dz*u;
+      const light=fade*(.27+.78*diffuse+.13*rim*rim);
+      let spec=Math.max(0,(-.215*dx-.3*dy+.929*dz)*u);
+      spec*=spec;spec*=spec;spec*=spec;spec*=spec;
+      const glint=fade*68*spec*spec;
+      const pos=f<<2;
+      data[pos]=color[0]*light+glint;
+      data[pos+1]=color[1]*light+glint;
+      data[pos+2]=color[2]*light+glint;
+      data[pos+3]=255;
+    }
+  }
+}
+function drawScene(){
+  pose(2,at(cursor,1));pose(3,at(cursor,2));
+  const pair=mode==="teeth"?closest():null;
+  const tube=mode==="motor"?1:mode==="driven"?0:-1;
+  const center=pair?pair.center:tube>=0?rotors[tube].average:mid(rotors[2].average,rotors[3].average);
+  let scale=Math.min(width/106,height/99)*zoom;
+  if(pair)scale=Math.min(width/24,height/20)*zoom;
+  if(tube>=0)scale=Math.min(width/31,height/30)*zoom;
+  const cut=pair?1.2:Infinity;
+  const [R,U,D]=camera(),[cx,cy,cz]=center;
+  const colors=["tube","tube","a","b"].map(rgb),white=rgb("h"),bg=rgb("stage"),glow=rgb("glow");
+  depth.fill(-Infinity);
+  const data=bitmap.data;
+  for(let j=0,f=0;j<height;j++){
+    const y=2*j/height-1;
+    for(let i=0;i<width;i++,f+=4){
+      const x=2*i/width-1,k=Math.max(0,1-.65*(x*x+y*y));
+      data[f]=bg[0]+(glow[0]-bg[0])*k;
+      data[f+1]=bg[1]+(glow[1]-bg[1])*k;
+      data[f+2]=bg[2]+(glow[2]-bg[2])*k;
+      data[f+3]=255;
+    }
+  }
+  const marks=[];
+  for(let k=0;k<4;k++){
+    if(tube>=0&&k!==tube&&k!==3-tube)continue;
+    const r=rotors[k],p=r.position;
+    for(let i=0,j=0;i<p.length;i+=3,j++){
+      const x=p[i]-cx,y=p[i+1]-cy,z=p[i+2]-cz;
+      const distance=x*D[0]+y*D[1]+z*D[2];
+      const mark=pair&&((k===2&&i===pair.one)||(k===3&&i===pair.two));
+      if(distance>cut&&!mark)continue;
+      if(tube>=0&&k>=2&&Math.abs(x*r.axis[0]+y*r.axis[1]+z*r.axis[2])>4.7)continue;
+      const X=width*.5+scale*(x*R[0]+y*R[1]+z*R[2]);
+      const Y=height*(mode==="whole" ? .46 : .5)-scale*(x*U[0]+y*U[1]+z*U[2]);
+      const h=r.z[j]===1,radius=Math.max(.85,(h ? .545 : .88)*scale);
+      const fade=clamp(1+distance/(pair?24:tube>=0?48:165),.42,1.09);
+      sphere(X,Y,distance*scale,radius,h?white:colors[k],fade);
+      if(mark)marks.push([X,Y,radius]);
+    }
+  }
+  canvas.putImageData(bitmap,0,0);
+  if(pair){
+    canvas.strokeStyle=css("hud");
+    for(const [x,y,r] of marks){
+      canvas.beginPath();canvas.arc(x,y,r+dpr*2,0,2*pi);
+      canvas.strokeStyle=css("stage");canvas.lineWidth=dpr*3.4;canvas.stroke();
+      canvas.strokeStyle=css("hud");canvas.lineWidth=dpr*1.6;canvas.stroke();
+    }
+    set("viewTip",pair.label+"  ·  "+fixed(pair.dist,3)+" Å");
+  }else set("viewTip",mode==="teeth"?"No active contact":tube>=0?"Cutaway · Drag to orbit":"Drag to orbit");
+  const len=[20,10,5,2,1,.5].find(u=>u*scale<=width*.19)||.25;
+  set("length",len>=10?(len/10)+" nm":len+" Å");
+  $("ruler").style.width=len*scale/dpr+"px";
+}
+const fields={
+  mesh:{key:0,col:3,unit:" nN",limit:"max_mesh_nn",places:2},
+  torque:{key:1,col:4,unit:" pN nm",places:0},
+  gap:{key:2,col:5,unit:" r/σ",limit:"min_r_over_sigma",places:3},
+  guide:{key:3,col:7,unit:" nN",limit:"max_guide_nn",places:2},
+  phase:{key:4,col:null,unit:" teeth",limit:"max_phase_teeth",places:3},
+};
+function valueAt(i,v){
+  return v.col===null?(at(i,2)-at(i,1))/pitch:at(i,v.col);
+}
+function format(v,x){
+  return v.col===5&&x>=999?"Outside cutoff":(Math.abs(x)>1e6?x.toExponential(2):v.places?fixed(x,v.places):numbered(x))+v.unit;
+}
+function timeAt(i){return Number(at(i,0).toFixed(4))+" ps"}
+function drawChart(){
+  const el=$("chart"),w=el.getBoundingClientRect().width,h=165;
+  el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);
+  const g=el.getContext("2d");
+  g.scale(dpr,dpr);
+  const name=$("chartKind").value,v=fields[name],gate=trial.gates[v.limit];
+  let low=Infinity,high=-Infinity;
+  for(let i=0;i<trial.count;i++){
+    const n=valueAt(i,v);
+    if(name==="gap"&&n>=999)continue;
+    low=Math.min(low,n);high=Math.max(high,n);
+  }
+  if(high<low)low=high=0;
+  if(name!=="gap"){low=Math.min(0,low);high=Math.max(0,high)}
+  if(gate!==undefined){
+    high=Math.max(high,gate);
+    low=Math.min(low,gate);
+    if(name==="phase")low=Math.min(low,-gate);
+  }
+  let spread=high-low;
+  if(!spread)spread=1;
+  low-=.04*spread;high+=.05*spread;
+  const tmax=at(trial.count-1,0)||1;
+  const left=chartL=name==="torque"||Math.max(high,-low)>9999?64:48,right=chartR=w-8,top=35,bottom=138;
+  const X=i=>left+(right-left)*at(i,0)/tmax;
+  const Y=n=>bottom-(bottom-top)*(n-low)/(high-low);
+  const line=(x0,y0,x1,y1,color)=>{
+    g.strokeStyle=css(color);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+  };
+  g.font="500 12px -apple-system,system-ui,sans-serif";
+  g.textAlign="left";g.fillStyle=css("ink");g.fillText(format(v,valueAt(cursor,v)),3,20);
+  if(gate!==undefined){
+    g.textAlign="right";g.fillStyle=css("caution");
+    g.fillText((name==="gap"?"Min ":"Max ")+(name==="phase"?"±":"")+gate,right,20);
+    g.setLineDash([4,3]);
+    line(left,Y(gate),right,Y(gate),"caution");
+    if(name==="phase")line(left,Y(-gate),right,Y(-gate),"caution");
+    g.setLineDash([]);
+  }
+  g.font="11px -apple-system,system-ui,sans-serif";
+  g.fillStyle=css("faint");g.textAlign="right";
+  const target=(high-low)/2.75,pow=10**Math.floor(Math.log10(target));
+  const step=[1,2,2.5,5,10].map(v=>v*pow).find(v=>v>=target);
+  for(let i=Math.ceil(low/step);i<=Math.floor(high/step);i++){
+    const n=i*step,y=Y(n);
+    if(gate===undefined||Math.abs(Math.abs(n)-gate)>.002*step)line(left,y,right,y,"rule");
+    let tick=n===0?"0":String(Number(n.toPrecision(4)));
+    if(g.measureText(tick).width>left-8)tick=n.toExponential(1).replace(".0e","e").replace("e+","e");
+    g.fillText(tick,left-6,y+4);
+  }
+  g.lineWidth=1.5;g.strokeStyle=css("sea");g.lineJoin="round";g.beginPath();
+  let start=true;
+  for(let i=0;i<trial.count;i++){
+    const n=valueAt(i,v);
+    if(name==="gap"&&n>=999){start=true;continue}
+    if(start)g.moveTo(X(i),Y(n));else g.lineTo(X(i),Y(n));
+    start=false;
+  }
+  g.stroke();g.lineWidth=1;
+  const x=X(cursor),value=valueAt(cursor,v);
+  line(x,top,x,bottom,"faint");
+  if(name!=="gap"||value<999){
+    g.beginPath();g.arc(x,Y(value),4,0,2*pi);
+    g.fillStyle=css("sea");g.fill();g.strokeStyle=css("surface");g.stroke();
+  }
+  g.fillStyle=css("faint");g.textAlign="left";g.fillText("0 ps",left,156);
+  if(trial.count>1){g.textAlign="right";g.fillText(timeAt(trial.count-1),right,156)}
+  const peak=trial.marks[v.key];
+  set("jump",name==="gap"?"Go to minimum":"Go to peak");
+  let summary=(name==="gap"?"Minimum ":"Peak ")+format(v,valueAt(peak,v))+" at "+timeAt(peak)+".";
+  if(name==="torque")summary+=" The peak magnitude is "+fixed(trial.peak/Math.abs(trial.goal),1)+"× the nominal load.";
+  if(name==="gap")summary+=" Each distance is divided by that pair’s contact diameter.";
+  if(name==="guide")summary+=" The larger reaction of the two guides is shown.";
+  if(name==="phase")summary+=" Positive means the output angle exceeds the drive angle.";
+  if(name==="mesh")summary+=" This is the net force between the gears.";
+  set("caption",summary);
+  el.setAttribute("aria-label",summary+" At "+timeAt(cursor)+" the value is "+format(v,value)+".");
+}
+function seek(i){
+  cursor=clamp(i,0,trial.count-1);
+  $("scrub").value=cursor;
+  $("scrub").setAttribute("aria-valuetext",timeAt(cursor));
+  set("time",fixed(at(cursor,0),2)+" ps");
+  set("travel",fixed((at(cursor,1)-at(0,1))/pitch,3)+" teeth");
+  set("turn",fixed((at(cursor,2)-at(0,2))/pitch,3)+" teeth");
+  set("phase",fixed(valueAt(cursor,fields.phase),3)+" teeth");
+  set("force",format(fields.mesh,at(cursor,3)));
+  set("work",fixed(at(cursor,6),3)+" eV");
+  drawScene();drawChart();
+}
+function indexAt(time){
+  let i=0,j=trial.count-1;
+  while(i<j){
+    const k=(i+j)>>1;
+    if(at(k,0)<time)i=k+1;else j=k;
+  }
+  return i>0&&at(i,0)-time>time-at(i-1,0)?i-1:i;
+}
+function pause(){
+  playing=false;
+  if(frame!==undefined)cancelAnimationFrame(frame);
+  set("play",cursor===trial.count-1?"Replay":"Play");
+}
+function tick(now){
+  if(!playing)return;
+  if(now-lastDraw>=33){
+    lastDraw=now;
+    const fraction=(now-begin)/duration();
+    seek(indexAt(trial.elapsed*fraction));
+    if(fraction>=1){pause();return}
+  }
+  frame=requestAnimationFrame(tick);
+}
+function duration(){return clamp(trial.elapsed*45,4500,26000)}
+$("play").onclick=()=>{
+  if(playing){pause();return}
+  if(cursor===trial.count-1)seek(0);
+  playing=true;
+  set("play","Pause");
+  begin=performance.now()-duration()*at(cursor,0)/trial.elapsed;
+  lastDraw=0;frame=requestAnimationFrame(tick);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+function scrub(i){seek(i);pause()}
+$("scrub").oninput=e=>scrub(Number(e.target.value));
+$("chartKind").onchange=drawChart;
+$("jump").onclick=()=>scrub(trial.marks[fields[$("chartKind").value].key]);
+function pickTime(e){
+  const t=clamp((e.clientX-$("chart").getBoundingClientRect().left-chartL)/(chartR-chartL),0,1);
+  scrub(indexAt(t*trial.elapsed));
+}
+$("chart").onpointerdown=e=>{$("chart").setPointerCapture(e.pointerId);pickTime(e)};
+$("chart").onpointermove=e=>{if($("chart").hasPointerCapture(e.pointerId))pickTime(e)};
+const views=["whole","teeth","motor","driven"];
+function view(m){
+  mode=m;zoom=1;
+  [yaw,pitchView,roll]={
+    whole:[-.94,.685,.86],teeth:[-.07,.08,.17],motor:[.5,1.21,-.15],driven:[-1.31,.24,.2]
+  }[mode];
+  const notes={
+    whole:"The gears turn about different axes. Use Teeth to follow the closest pair, or inspect either tube in cross section.",
+    teeth:"The rings follow the closest pair relative to its contact diameter. The focus changes as the teeth engage. Positions are rounded to 0.001 Å.",
+    motor:"Drive side only. The blue shaft turns inside the fixed gray tube. This slice spans the length of the tube.",
+    driven:"Output side only. The orange shaft turns inside the fixed gray tube. The tube exerts a torque that varies with angle."
+  };
+  set("note",notes[mode]);
+  for(const key of views)$(key).setAttribute("aria-pressed",String(key===mode));
+  if(canvas)drawScene();
+}
+for(const key of views)$(key).onclick=()=>view(key);
+function magnify(f){zoom=clamp(zoom*f,.55,3.2);drawScene()}
+$("out").onclick=()=>magnify(1/1.22);
+$("in").onclick=()=>magnify(1.22);
+$("scene").onpointerdown=e=>{
+  $("scene").setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitchView};
+};
+$("scene").onlostpointercapture=()=>{drag=null};
+$("scene").onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  yaw=drag.yaw-(dx*cos(roll)+dy*sin(roll))*.009;
+  pitchView=clamp(drag.pitchView+(dy*cos(roll)-dx*sin(roll))*.009,-1.56,1.56);
+  drawScene();
+};
+function buttons(group,choices){
+  for(const label of choices){
+    const b=document.createElement("button");
+    b.type="button";b.textContent=label;b.onclick=()=>choose(group,label);
+    $(group).append(b);
+  }
+}
+function choose(group,label){
+  let mount=trial.label,sign=trial.sign,setting=trial.setting;
+  if(group==="mount")mount=label;
+  if(group==="direction")sign=label;
+  if(group==="condition")setting=label;
+  trial=trials.find(r=>r.label===mount&&r.sign===sign&&r.setting===setting);
+  for(const [key,val] of [["mount",mount],["direction",sign]]){
+    for(const b of $(key).children)b.setAttribute("aria-pressed",String(b.textContent===val));
+  }
+  $("condition").value=setting;
+  const done=trial.status==="completed",passed=!trial.failures.length;
+  const checks={mesh:"mesh force",guide:"guide reaction",clearance:"clearance",ratio:"speed ratio",phase:"phase",energy:"energy",bearing:"bearing gap",shaft:"shaft force"};
+  const misses=trial.failures.filter(x=>x!==trial.status).map(x=>checks[x]||x).join(", ");
+  const intro=trial.cold?"From rest":"At speed";
+  set("verdict",passed?"Passed":done?"Failed":trial.status==="slipped"?"Slipped":"Collision");
+  $("verdict").className=passed?"good":"bad";
+  set("result",done?fixed(100*trial.delivery,2)+"%":"—");
+  let outcome=done?intro+". "+fixed(trial.load,2)+" eV out of "+fixed(trial.supply,2)+" eV supplied.":
+                   "Stopped at "+timeAt(trial.count-1)+" before completing "+trial.input_teeth+" teeth.";
+  if(!trial.steps)outcome="The initial pose overlaps. Forces at this separation have no physical interpretation.";
+  if(!passed)outcome+=" Zero credit."+(misses?" Failed checks include "+misses+".":"");
+  else outcome+=" All "+trial.input_teeth+" teeth completed within the limits.";
+  set("outcome",outcome);
+  const m=trial.design.mount;
+  set("details","Outward shifts of "+m.drive+" Å on the drive and "+m.output+" Å on the output, lateral shift of "+m.lateral+
+      " Å. Tube angles of "+trial.design.input_tube+" and "+trial.design.output_tube+" turns. "+numbered(trial.count)+
+      " of "+numbered(trial.steps+1)+" frames shown, including the five extrema. Coordinates rounded to 0.001 Å. Work and checks use the full record.");
+  $("scrub").max=trial.count-1;
+  $("play").disabled=trial.count<2;
+  pose(0,2*pi*trial.design.output_tube);pose(1,2*pi*trial.design.input_tube);
+  scrub(0);
+}
+const mounts=uniq(trials.map(x=>x.label)),directions=uniq(trials.map(x=>x.sign));
+buttons("mount",mounts);buttons("direction",directions);
+$("mounts").hidden=mounts.length<2;
+for(const setting of uniq(trials.map(x=>x.setting)))$("condition").add(new Option(setting,setting));
+$("condition").onchange=e=>choose("condition",e.target.value);
+view("whole");prepareCanvas();choose("mount",trial.label);
+function resize(){prepareCanvas();drawScene();drawChart()}
+window.addEventListener("resize",resize);
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",resize);
+</script>
+</body>
+</html>

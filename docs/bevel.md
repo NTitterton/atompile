@@ -1,6 +1,16 @@
-# Turning a corner with two nanotube shafts
+# Turning a corner with two nanotube bearings
 
 Can the same mounting transmit power in **both directions** when the shafts meet at nearly 90°? This test uses [Tom Moore’s right-angle assembly](https://github.com/mooreth/Diamond_Machine_Parts/blob/31d160c0a70598eb1a60697d1df93352579ee3c3/spur%20gears/90_deg_spur_gear_sing_sup.mmp), a separate design from the parallel drives. The [source file](../examples/bevel/right-angle.mmp.gz) preserves the original atoms, bonds and groups under [Moore’s license](../third_party/Diamond_Machine_Parts.LICENSE). The [experiment](../configs/bevel.json) changes positions and orientations only.
+
+## Inspect eight launches offline
+
+Open [Power around a corner](../examples/bevel/drive.html) from a local checkout. Compare the drawing with both shafts shifted 1.375 Å outward. Choose a load and direction. The two speeds use different loads, so the comparison between them includes both changes.
+
+Select **Motor torque** and jump to the peak. In the forward 36 ps launch, a motor driving a nominal load of 810 pN nm would need to handle an instantaneous torque near 16,186 pN nm to maintain the prescribed speed. Select **Clearance** to find the minimum and **Teeth** to locate the pair of atoms. The rings can jump across the gear as a different contact becomes the closest. The tube views keep a 9.4 Å slice around each bearing.
+
+Each `nanollm bevel` run also writes its own `drive.html`. The view retains the launch and endpoint, regularly sampled poses and the exact frames for five extrema. It rounds display coordinates to 0.001 Å and stores angles and measurements at single precision. Scores use every integration step. The guide trace takes the larger reaction of the two guides. The motor torque trace retains the larger magnitude at a change in acceleration.
+
+To rebuild the comparison from scratch, run `python scripts/bevel_view.py comparison.html --measure`. This replays the four conditions in both directions at 5 fs and checks against the [diagnostic archive](../reports/bevel-diagnostic.json.gz).
 
 ## Run a launch on a CPU
 
@@ -36,7 +46,7 @@ Both angles are relative to the drawing. Subtract their initial values to animat
 
 The drawing contains 10,092 atoms and 14,810 bonds. Each gear has 4,794 atoms and an eight-tooth rim. Both nanotubes have 252 atoms. The original drawing marks 56 atoms on each tube as anchors and 435 atoms on the first gear for motion. Here both tubes are fixed and each intact gear has one rotational degree of freedom.
 
-Use the shortest principal axis of each short tube through its centroid. The drive axis points near +z and the output axis near +y. Their angle is 90.0424° and the shortest separation between the two lines is 0.9122 Å. Keep the original tilt and eccentricity. Each shaft can shift outward together with its rotor. A positive drive adjustment moves along the drive axis. A positive output adjustment moves opposite the output axis. The lateral control translates the output along the unit normal given by the drive axis crossed with the output axis. Rotating a tube changes which atoms face the inside of its rotor.
+Use the shortest principal axis of each short tube through its centroid. The drive axis points near +z and the output axis near +y. Their angle is 90.0424° and the shortest separation between the two lines is 0.9122 Å. Keep the original tilt and eccentricity. Each shaft can shift outward together with its rotor. A positive drive adjustment moves along the drive axis. A positive output adjustment moves opposite the output axis. The lateral control translates the output along the unit normal given by the drive axis crossed with the output axis. Each fixed nanotube surrounds the moving shaft. Across the middle 8 Å of each bearing, the rotating atoms lie within 7.42 Å of the axis. The tube atoms sit 9.56 to 10.15 Å from it. Rotating the tube changes which sites face the shaft.
 
 ## Which interactions matter?
 

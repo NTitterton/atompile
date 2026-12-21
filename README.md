@@ -10,7 +10,7 @@ nanoLLM trains a language model to design **hydrocarbon gears and nanotube beari
 
 [**Inspect six designs for one motor**](examples/assembly/learned.html) · [**Turn 73,560 atoms**](examples/large/assembly.html) · [**Place the gears yourself**](examples/drive/lab.html) · [**Estimate a turn**](docs/fast-turns.md#try-an-estimate) · [**Run a match**](#run-a-match-in-under-a-minute)
 
-[Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
+[Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
 
 The viewers work offline. Open the HTML files from a local checkout. The gears come from [Tom Moore’s Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). All performance numbers here come from simulations.
 
@@ -145,7 +145,7 @@ uv run --isolated --frozen --no-dev nanollm turns simulate artifacts/placement \
 
 ## Turn a corner
 
-Try a [pair of bevel gears on crossed nanotube shafts](docs/bevel.md#run-a-launch-on-a-cpu). The command runs both directions and saves the 10,092-atom structure, bonds, loads and motion. Add `--original` with a new output folder to compare with the original drawing.
+Try a [pair of bevel gears inside crossed nanotube bearings](docs/bevel.md#run-a-launch-on-a-cpu). The command runs both directions and saves the 10,092-atom structure, bonds, loads, motion and an offline replay in `drive.html`. Add `--original` with a new output folder to compare with the original drawing.
 
 ```sh
 uv run --isolated --frozen --no-dev nanollm bevel artifacts/corner

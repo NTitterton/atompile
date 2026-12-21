@@ -15,7 +15,7 @@ from atompile import resources
 from atompile.fetch import atomic_json, digest
 from nanollm import reference
 
-from . import contact, dynamics, geometry, service, shafts, study
+from . import contact, dynamics, geometry, service, shafts, study, view
 
 PLAN = resources.SOURCES.parent / "configs" / "bevel.json"
 COLUMNS = (
@@ -130,6 +130,8 @@ def measure(destination, design, trial, *, both=True, refine=False, progress=Fal
             paired=pairs,
             files={f.name: digest(f) for f in sorted(root.iterdir())},
         )
+        view.render(view.session(root, "Installation", record), root / "drive.html")
+        record["files"]["drive.html"] = digest(root / "drive.html")
         atomic_json(root / "result.json", record)
         if target.exists() or target.is_symlink():
             raise FileExistsError(target)
