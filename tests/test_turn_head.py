@@ -215,3 +215,49 @@ def test_replay_actual_peft_at_full_width(tmp_path, monkeypatch):
     assert result["differences"] == 0 and result["weights"] == pin
     with pytest.raises(ValueError, match="tolerance"):
         check.check(path, data, heads.select("log.sft", 1279)[0][0])
+
+
+def test_compact_release_rebuilds_the_peft_package(tmp_path, monkeypatch):
+    pytest.importorskip("torch")
+    pytest.importorskip("tokenizers")
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    pack = importlib.import_module("turn_export")
+    from atompile import integrity
+    from atompile.fetch import digest
+
+    # Use a short-horizon fit as a stand-in when testing the compact file layout.
+    saved, _ = heads.select("short.league")
+    groups = {"short": ("full.league",)}
+    monkeypatch.setattr(heads, "GROUPS", groups)
+    monkeypatch.setattr(heads, "WEIGHTS", {})
+    with pytest.raises(ValueError, match="training comparisons"):
+        pack.comparison_files()
+    root = tmp_path / "source"
+    root.mkdir()
+    monkeypatch.setattr(heads, "source", lambda k: root / ("turn-" + k + "-heads.safetensors"))
+    path = heads.source("short")
+    raw = {
+        "full.league.A": np.stack([h.a for h in saved]),
+        "full.league.B": np.stack([h.b for h in saved]),
+        "scale": np.array([saved[0].scale]),
+    }
+    save_file(raw, path)
+    monkeypatch.setattr(heads, "WEIGHTS", {"short": digest(path)})
+    monkeypatch.setattr(pack.controls, "process", lambda name, check: None)
+    out = tmp_path / "package"
+    heads.expand(out, "full.league", 617)
+    controls = pack.save_controls(out)
+    assert controls == {"controls/" + path.name: digest(path)}
+    assert set(controls) <= integrity.head_files(pack.VERSION)
+    report = dict(
+        name="full.league.617",
+        files={k: digest(out / k) for k in ("adapter_config.json", "adapter_model.safetensors")},
+    )
+    pack.compare_selected(out, report)
+    with pytest.raises(ValueError, match="differ"):
+        pack.compare_selected(out, dict(report, name="full.league.1279"))
+    with pytest.raises(ValueError, match="candidate"):
+        pack.compare_selected(out, dict(report, name="full.sft.617"))
+    report["files"]["adapter_model.safetensors"] = "0" * 64
+    with pytest.raises(ValueError, match="differ"):
+        pack.compare_selected(out, report)

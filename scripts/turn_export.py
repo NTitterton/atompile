@@ -1,4 +1,4 @@
-"""Publish a private PEFT candidate for the validation-selected 75-action policy."""
+"""Package the validation-selected 75-action policy and its compact experimental controls."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import export_turn_heads as controls
 import numpy as np
 import placement_states as states
 import torch
@@ -17,6 +18,7 @@ from safetensors.torch import load_file
 
 from atompile.fetch import atomic_json, digest
 from nanollm.gears import turn_arrays as ta
+from nanollm.gears import turn_head as cpu
 from nanollm.gears.tournament import fingerprint
 from nanollm.posttrain import adapter
 from nanollm.posttrain import turn_policy as tp
@@ -198,6 +200,39 @@ def replay(a, model, head, folder, doc):
     )
 
 
+def comparison_files():
+    if set(cpu.GROUPS) != set(cpu.WEIGHTS):
+        raise ValueError("All three training comparisons must be available")
+    return {"controls/" + cpu.source(k).name: v for k, v in cpu.WEIGHTS.items()}
+
+
+def save_controls(folder):
+    files = comparison_files()
+    (folder / "controls").mkdir()
+    for group, pin in cpu.WEIGHTS.items():
+        controls.process(group, True)
+        path = cpu.source(group)
+        target = folder / "controls" / path.name
+        shutil.copyfile(path, target)
+        if digest(target) != pin:
+            raise ValueError("Changed compact adapter")
+    return files
+
+
+def compare_selected(folder, report):
+    """Rebuild the entire PEFT export from just the compact public controls."""
+    policy, seed = report["name"].rsplit(".", 1)
+    if policy != "full.league":
+        raise ValueError("Invalid candidate")
+    with TemporaryDirectory() as tmp:
+        target = Path(tmp) / "rebuilt"
+        cpu.expand(target, policy, int(seed), controls=folder / "controls")
+        if set(report["files"]) != {"adapter_config.json", "adapter_model.safetensors"} or any(
+            digest(target / k) != v for k, v in report["files"].items()
+        ):
+            raise ValueError("PEFT and compact checkpoint differ")
+
+
 def package(a, folder, model, head, doc, decision):
     sample, checks = replay(a, model, head, folder, doc)
     atomic_json(folder / "example.json", sample)
@@ -209,6 +244,7 @@ def package(a, folder, model, head, doc, decision):
     report = dict(
         version=VERSION,
         files=files,
+        controls=save_controls(folder),
         name=decision["name"],
         training=decision["fits"],
         selection=digest(folder / "selection.json"),
@@ -220,7 +256,9 @@ def package(a, folder, model, head, doc, decision):
     )
     atomic_json(folder / "report.json", report)
     data = {
-        p.name: dict(bytes=p.stat().st_size, sha256=digest(p)) for p in sorted(folder.iterdir())
+        p.relative_to(folder).as_posix(): dict(bytes=p.stat().st_size, sha256=digest(p))
+        for p in sorted(folder.rglob("*"))
+        if p.is_file()
     }
     atomic_json(folder / "manifest.json", dict(experiment=VERSION, files=data))
     return dict(**report, sha256=digest(folder / "manifest.json"))
@@ -238,6 +276,7 @@ def verify(a, folder, report, model, head, doc, decision):
         or report["training"] != decision["fits"]
         or report["config"] != digest(store.POLICY)
         or report["card"] != digest(CARD)
+        or report["controls"] != comparison_files()
         or panel.read(folder / "selection.json") != decision
     ):
         raise ValueError("Changed adapter metadata")
@@ -250,12 +289,17 @@ def verify(a, folder, report, model, head, doc, decision):
     }
     refs = {
         **report["files"],
+        **report["controls"],
         **{k: report[v] for k, v in linked.items()},
         "report.json": digest(folder / "report.json"),
     }
-    if set(manifest["files"]) != set(refs) or set(p.name for p in folder.iterdir()) != set(refs) | {
-        "manifest.json"
-    }:
+    paths = list(folder.rglob("*"))
+    files = {p.relative_to(folder).as_posix() for p in paths if p.is_file()}
+    if (
+        set(manifest["files"]) != set(refs)
+        or files != set(refs) | {"manifest.json"}
+        or any(p.is_symlink() or (not p.is_file() and p != folder / "controls") for p in paths)
+    ):
         raise ValueError("Different package files")
     for k, v in refs.items():
         p = folder / k
@@ -267,6 +311,7 @@ def verify(a, folder, report, model, head, doc, decision):
         ):
             raise ValueError("Changed exported file")
     sample, checks = replay(a, model, head, folder, doc)
+    compare_selected(folder, report)
     old = panel.read(folder / "replay.json")
     for stage in (old, checks):
         for entry in stage["roles"].values():

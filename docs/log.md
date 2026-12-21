@@ -1764,3 +1764,7 @@ Published [CPU replay](full-turns.md#replay-gpt-oss-on-a-cpu) for the 960 fixed 
 ## 2026-12-21 · Convert compact weights to standard adapters
 
 Added [single-seed PEFT export](full-turns.md#expand-one-checkpoint-for-peft) without Torch. Tested a fresh installation, then loaded all 18 expanded output adapters with PEFT 0.22.0 on both hosts. Every excluded logit stayed fixed. Both hosts recovered 17,280 of 17,280 recorded decisions. The [report](../reports/peft-replay.json) records the portable file digests and the per-model errors against the compact controls. This check covers the output layer only.
+
+## 2026-12-21 · Prepare the full comparison for distribution
+
+Extended the [Full Turns exporter](full-turns.md#export-one-model-for-inference) to carry the compact controls alongside a single PEFT model. Check that the selected control recreates both standard PEFT files byte for byte and that the three compact files appear only in this experiment. Verified this path using a previous short fit on both hosts. Direct full-cycle simulations are still running.

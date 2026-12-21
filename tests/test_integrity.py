@@ -210,8 +210,9 @@ def test_separate_experiment_index(tmp_path, capsys):
         d = root / name
         d.mkdir()
         files = {}
-        for k in integrity.HEAD_FILES:
+        for k in integrity.head_files(study):
             f = d / k
+            f.parent.mkdir(exist_ok=True)
             f.write_bytes(name.encode())
             files[k] = dict(bytes=f.stat().st_size, sha256=digest(f))
         manifest = d / "manifest.json"
@@ -228,9 +229,9 @@ def test_separate_experiment_index(tmp_path, capsys):
     atomic_json(index, reference)
     cli.run(cli.parser().parse_args(["verify", str(root), "--all", "--index", str(index)]))
     result = json.loads(capsys.readouterr().out)
-    assert result["files"] == 3 * len(integrity.SUPPLEMENTS) + (
-        len(integrity.HEAD_FILES) + 1
-    ) * len(integrity.HEADS)
+    assert result["files"] == 3 * len(integrity.SUPPLEMENTS) + sum(
+        len(integrity.head_files(study)) + 1 for study in integrity.HEADS.values()
+    )
     assert result["snapshots"] == members
     assert integrity.verify(root / "cycle-head", index=index)["name"] == "cycle-head"
     atomic_json(index, dict(reference, format=integrity.FORMAT))
@@ -252,3 +253,30 @@ def test_separate_experiment_index(tmp_path, capsys):
     atomic_json(path, entry)
     with pytest.raises(ValueError, match="experimental"):
         integrity.verify(path.parent, sha256=digest(path))
+
+
+def test_controls_belong_to_only_one_study(tmp_path, monkeypatch):
+    monkeypatch.setitem(integrity.HEADS, "full-head", integrity.FULL_HEAD)
+    files = {}
+    for key in integrity.head_files(integrity.FULL_HEAD):
+        path = tmp_path / key
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(key.encode())
+        files[key] = dict(bytes=path.stat().st_size, sha256=digest(path))
+    manifest = tmp_path / "manifest.json"
+
+    def read(study):
+        atomic_json(manifest, dict(experiment=study, files=files))
+        return integrity.verify(tmp_path, sha256=digest(manifest))
+
+    assert read(integrity.FULL_HEAD)["files"] == 12
+    with pytest.raises(ValueError, match="experimental"):
+        read(integrity.HEADS["placement-head"])
+    target = "controls/turn-cycles-heads.safetensors"
+    (tmp_path / target).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="turn-cycles"):
+        read(integrity.FULL_HEAD)
+    files.pop(target)
+    (tmp_path / target).unlink()
+    with pytest.raises(ValueError, match="experimental"):
+        read(integrity.FULL_HEAD)

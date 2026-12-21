@@ -23,6 +23,7 @@ SUPPLEMENTS = (
     "governor",
 )
 HEADS = {"placement-head": "placement-labels-v1", "cycle-head": "drive-teaching-v1"}
+FULL_HEAD = "full-turns-output-v1"
 HEAD_FILES = {
     "README.md",
     "adapter_config.json",
@@ -41,6 +42,15 @@ EDITIONS = {
     "atompile-preferences-v1": "preferences",
     "atompile-sft-v1": "sft",
 }
+
+
+def head_files(study):
+    """Compact controls travel only with the Full Turns output adapter."""
+    if study == FULL_HEAD:
+        return HEAD_FILES | {
+            f"controls/turn-{group}-heads.safetensors" for group in ("short", "scans", "cycles")
+        }
+    return set(HEAD_FILES)
 
 
 def _files(root):
@@ -101,7 +111,7 @@ def verify(root: Path, *, sha256=None, index=None):
         if (
             set(record) != {"experiment", "files"}
             or experiment not in HEADS.values()
-            or set(files) != HEAD_FILES
+            or set(files) != head_files(experiment)
         ):
             raise ValueError("Unrecognized experimental adapter")
     elif adapter:

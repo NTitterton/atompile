@@ -348,6 +348,8 @@ python scripts/turn_export.py --verify
 pytest -q tests/test_decoder.py -k placement_only_peft
 ```
 
+For the planned release, finish the fits and freeze all decisions before building the archive. Prepare the direct full-cycle controls with `python scripts/export_turn_heads.py cycles` and verify all three control groups. The exporter requires all 30 compact checkpoints, ten arms with three seeds each. These allow separate tests of the simulator horizon, the type of feedback and reward approximation. The root PEFT adapter and the compact control for its seed must produce identical PEFT files. The [interpolation study](fast-turns.md) explains the two sources of estimated rewards.
+
 The exported adapter absorbs the input scale into A. Check logits and decisions on all 10,944 recorded prompts. A trial of this procedure using the short league member with seed 617 on the Mac reproduced all decisions, with maximum logit change below 0.000050. This tests the saved final hidden states. The separate unit test exercises PEFT with a miniature GPT-OSS network, checks every excluded row and verifies rejection of an altered weight. Neither check re-runs the full transformer.
 
 ## What if each code is converted to a physical position?

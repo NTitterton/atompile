@@ -25,10 +25,31 @@ The example includes a reference prediction to check the implementation. It give
 
 The [training protocol](settings.json) uses the Full Turns simulation data. The first 4,800 prompts teach a distribution over placements. Self-play uses 4,800 other prompts and 16 sampled matches per prompt for eight epochs. Each action faces nominal conditions, two mounting perturbations and a reversal. Failed conditions receive zero delivery. Both players face the same four cases.
 
-The [selection record](selection.json) includes learning curves and the scores for three individual policies on 384 validation prompts. Use the best mean credited delivery across all validation requests, counting failures. The artifact is a single model. The three-model average is evaluated separately. Older adapters also used other tasks and objectives.
+The [selection record](selection.json) includes learning curves and the scores for three individual policies on 384 validation prompts. Use the best mean credited delivery across all validation requests, counting failures. The default PEFT adapter is a single model. The three-model average is evaluated separately. Older adapters also used other tasks and objectives.
+
+## Replaying decisions or using a different seed
+
+The [AtomPile checkout](https://github.com/NTitterton/atompile) supplies an offline reader, all 960 test prompts and their saved GPT-OSS final states. Use a local installation of the project and a downloaded copy of this branch in `full-head`. The first command runs the selected PEFT adapter. The next two restore a short-horizon supervised control and check one of its predictions.
+
+```sh
+nanollm turns replay --adapter full-head --index 3
+nanollm turns expand my-adapter --controls full-head/controls --policy short.sft --seed 617
+nanollm turns replay --adapter my-adapter --index 3
+```
+
+The three files under `controls` store 30 compact weight sets. Each arm has seeds 617, 1279 and 8029. The expansion command converts a single one to the same PEFT layout as the selected adapter. Do not pass the compact files themselves to PEFT.
+
+| Source of feedback | Available checkpoints |
+| --- | --- |
+| Short simulation | `short.sft`, `short.league` |
+| Direct full-cycle simulation | `full.sft`, `full.league`, `full.direct`, `short.transfer` |
+| Estimated full cycles using linear interpolation | `original.sft`, `original.league` |
+| Estimated full cycles using log energy and force derivatives | `log.sft`, `log.league` |
+
+`short.transfer` uses short supervision and direct full-cycle self-play. `full.direct` uses the full-cycle reward with no opponent. The estimated-reward variants are [separate controls](https://github.com/NTitterton/atompile/blob/main/docs/fast-turns.md) for training on physical approximations. See the [replay guide](https://github.com/NTitterton/atompile/blob/main/docs/full-turns.md#replay-gpt-oss-on-a-cpu) for the difference between probability mass and physical performance.
 
 ## Limits
 
 The [replay](replay.json) compares the expanded weights with the fitted policy at recorded prompt states. Scaling the low-rank factors during export and using a different base inference kernel can affect close decisions. The direct comparison uses the exact prompt template in the example.
 
-This work uses rigid-body simulations with prescribed drive motion. These tests establish no guarantee of stability, fabrication, thermal behavior or safety in a physical device. Keep this research package private pending review of licenses and publication terms. See [the training digests](report.json) and [the manifest](manifest.json).
+This work uses rigid-body simulations with prescribed drive motion. These tests establish no guarantee of stability, fabrication, thermal behavior or safety in a physical device. See [the training digests](report.json) and [the manifest](manifest.json).
