@@ -99,3 +99,56 @@ To inspect a complete archive offline, the [viewer builder](../scripts/governor_
 ```sh
 python scripts/governor_view.py artifacts/experiments/governor --sha256 "$GOVERNOR_SHA"
 ```
+
+## Try a new controller
+
+Use the [Gymnasium environment](../src/nanollm/control_env.py) for active control. The [motor](../src/nanollm/transmission/controller.py) reads the initial conditions and the two geometry tables from the Governor dataset. Each action advances a live simulation by 1 ps unless a mechanical stop comes first. It computes fresh atom contacts and retains both angular velocities, shaft translation, stored work and the neighbor list when it pauses at a reading. This lets a policy respond to its own earlier decisions.
+
+Install the `rl` extra and have a C11 compiler on the path. The first launch compiles [the stepping kernel](../src/nanollm/transmission/interactive.c) in a temporary directory. The 5 fs setting uses about 138 MB for the full motion history per active episode. The first example uses a 24-action limit so you can check a new controller quickly. Set `GOVERNOR_SHA` to the trusted manifest digest.
+
+```python
+from nanollm.control_env import GovernorEnv
+import numpy as np
+import os
+
+with GovernorEnv.open(
+    "artifacts/experiments/governor",
+    sha256=os.environ["GOVERNOR_SHA"],
+    index=0, seating="loaded", speed="at-rest",
+    load_pn_nm=1620, dt_ps=0.005, max_actions=24,
+) as env:
+    speeds, info = env.reset(seed=1)
+    while True:
+        gain = np.clip(1.4 + 25 * (1 - speeds[0]), 0, 1.5)
+        speeds, reward, terminated, truncated, info = env.step([gain])
+        if terminated or truncated:
+            break
+    print(info["time_ps"], speeds, reward, info.get("result"))
+```
+
+The first sensor is driver speed divided by target driver speed. The second is the follower equivalent. A value of 1 means on target even for a negative command. A one-element continuous action sets motor gain in [0, 1.5]. The physical torque in pN nm is the signed load times 0.25 times the gain. The code above follows the original feedback law. To try a different policy, replace the gain calculation.
+
+Omit `max_actions` to run until a physical stop or 4,800 readings. Intermediate rewards are zero. At termination the reward is delivered load work divided by charged motor work, counting failures as zero. `info["result"]` contains the mechanical grades and separate energy terms. Truncation before the physical end yields no terminal grade. The two speed readings omit the tooth angles, phase error and mounting loads. For a controller with a richer observation, open the motor directly.
+
+```python
+from nanollm.transmission.controller import Bench
+import os
+
+bench = Bench("artifacts/experiments/governor", sha256=os.environ["GOVERNOR_SHA"])
+q = bench.requests(index=0, seating="free", speed="at-rest",
+                   load_pn_nm=-1620, dt_ps=0.005)[0]
+with bench.launch(q["id"]) as motor:
+    before = motor.observation
+    after = motor.step(0.8)
+    print(before["phase_teeth"], after["phase_teeth"], motor.steps)
+```
+
+Use `motor.trace()` to copy the integration steps completed so far. Keep all episodes from a given installation together when fitting a policy. The nine installations supplied here were used in development.
+
+To compare a varying sequence of gains against the original solver on your CPU, first build the reference kernels as in [the project setup](../README.md#try-it), then run
+
+```sh
+python scripts/check_controller.py artifacts/experiments/governor --sha256 "$GOVERNOR_SHA"
+```
+
+The optional `--archived` check also requires bitwise agreement with two complete saved launches. That extra check is specific to the original build. Differences in floating-point operations across hosts can accumulate over 960,000 steps.

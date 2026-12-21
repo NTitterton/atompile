@@ -39,6 +39,21 @@ Each 1 ps interval contains the integration steps ending in `(t, t + 1]`. At 5 f
 
 `peak_phase_tick` is the first step of the interval attaining its largest absolute phase. `first_over_tick` is the first step outside ±0.30 tooth, or −1 if none. Both are one-based when present. `over_count` counts all over-limit steps, including continuations through a boundary. `excursions` counts new excursions only. An excursion can start and end between readings.
 
+## Reconstruct the assembly
+
+The `sites` and `bonds` tables use a local site index for each `clock`. Read the input with the clock in the episode and the common output with clock −1. The four indexed input orientations share the same design. They are repeated to preserve the exact coordinates used by the integrator. A single installation contains 198,230 sites.
+
+| Shaft | Sites | Contact sites | CAD bonds |
+| --- | ---: | ---: | ---: |
+| Driver plus passive disk | 72,122 | 8,236 | 120,108 |
+| Follower | 126,108 | 126,108 | 213,724 |
+
+The passive S32 disk adds inertia. Its distance from both active rotors exceeds the interaction cutoff at every angle. Use every site for inertia and only rows marked `contact` for the intershaft force. Hydrogens have one graph neighbor. 1,730 driver carbons and four follower carbons have three graph neighbors. The rest have four. The CAD edges specify connectivity without bond orders. No internal bond potential acts within either rigid shaft.
+
+Rotate each body about its local z axis by the corresponding `driver_rad` or `follower_rad` observation. Translate the output by `(span_angstrom + travel_angstrom, 0, axial_angstrom)` after rotating it. The input already includes its indexing rotation. The driver clock also determines the output’s initial seating through the recorded angle.
+
+The [live controller environment](https://github.com/NTitterton/atompile/blob/main/docs/starting-speed.md#try-a-new-controller) reads initial conditions and the two geometry tables, then integrates each action from scratch. It never reads the saved sample paths.
+
 ## How to evaluate
 
 The same nine development installations appear at every combination of two directions, two seating rules, two initial speeds and two time steps. Keep all rows with the same installation `index` together when splitting. The 72 matched pairs of resolutions amount to 144 launches and 691,200 recorded transitions. The `train` split includes all of them. Use separate machine designs for claims of generalization.

@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import governor_events as events
+import governor_parts as material
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -47,6 +48,9 @@ def info(i, result, m):
                 "gain",
                 "bias_torque_pn_nm",
                 "target_driver_rad_ps",
+                "drag_ev_ps",
+                "stroke_angstrom",
+                "ideal_work_ev",
                 "readings",
                 "action_sha256",
                 "driver_inertia_ev_ps2",
@@ -142,6 +146,8 @@ def publish(a):
             raise ValueError("Wrong number of control intervals")
         pkg.table("episodes", "train", ep, rows=len(rows))
         pkg.table("samples", "train", mp, rows=len(rows) * 4801)
+        bodies = material.parts(a.snapshot, a.reports)
+        counts = material.store(pkg, folder, bodies)
         for slug in (
             "catalog.json",
             "objects.csv",
@@ -171,17 +177,21 @@ def publish(a):
         sha = digest(pkg.path / "manifest.json")
         receipt = verify(pkg.path, sha256=sha)
         db = gd.Library(pkg.path, sha256=sha)
+        geometry = material.gg.Assembly(pkg.path, sha256=sha)
+        material.match(geometry, bodies, exact=True)
         for original, (record, values, entry) in zip(
             db.episodes(), events.archive(a.root, a.reports), strict=True
         ):
             if original != info(original["offset"], record, entry["run"]):
                 raise ValueError("Changed episode")
+            geometry.pair(original)
             check(entry, values, db[original["id"]])
         if a.dest.exists() or a.dest.is_symlink():
             raise FileExistsError("Choose a fresh directory")
         pkg.path.rename(a.dest)
     return dict(
         **receipt,
+        **counts,
         source=source.sha256,
         episodes=len(rows),
         samples=4801 * len(rows),

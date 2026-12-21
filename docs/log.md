@@ -1670,3 +1670,11 @@ Found 16,056 of 35,046 distinct physical settings in the 336 reserved requests a
 Recovered all 2,352 short-policy decisions in the seven-way exam identically on the Mac and Spark. On synthetic labels both hosts passed all 28 tests including restricted scoring, hidden histories and full-menu reproduction. Finished and checked all 8,791 scheduled revision motions. Started the 43,665-motion Full Turns test run with 17,499 exact prior measurements available. Proposals are still being trained and the new test scores remain closed.
 
 The [controller archive](starting-speed.md#read-one-control-trajectory) passed both machines’ synthetic checks. Independently recomputed the energy balances, phase limits, support reactions and grades in the first 15 replays from the measurements stored in Parquet.
+
+## 2026-12-21 · Step the actual drive from Gymnasium
+
+Added [live torque control](starting-speed.md#try-a-new-controller) to the 4:1 drive. Each choice advances 1 ps and recomputes contact from the current atomic coordinates. The two speed observations match the archive sensors. The environment can open a dataset containing just the initial parameters, sites and bonds. It has no need for a file of outcomes. The placement and assembly training games remain separate.
+
+The same sequence of 48 deliberately varied commands produced identical values in the live and uninterrupted solvers at all 9,601 states on each CPU. The Mac then recovered all 4,800 reference actions, 960,000 steps and the original phase failure on a complete unloaded negative launch. A clean wheel installation without Torch ran the positive, loaded, at-rest nominal launch from the initial parameters and geometry alone. The 5 fs result passed and recovered the original 80.8326% delivery. These are reproduction checks of one controller on two development starts.
+
+Each assembly includes 72,122 driver sites and 126,108 follower sites. The [new geometry tables](../cards/governor.md#reconstruct-the-assembly) retain four input orientations and a common follower. We verified the rigid rotations, disk clearance, polar moments, translating mass, contact masks and graph degrees. The original CAD edges do not specify bond orders.

@@ -14,6 +14,7 @@ from atompile.fetch import atomic_json, digest
 from atompile.integrity import verify
 from nanollm.mechanics import EV_PER_ANGSTROM_TO_NN, EV_TO_PN_NM
 from nanollm.transmission.governor_data import Library
+from nanollm.transmission.governor_geometry import Assembly
 
 
 def close(a, b):
@@ -141,6 +142,7 @@ def check(x):
 def audit(folder, sha):
     receipt = verify(folder, sha256=sha)
     archive = Library(folder, sha256=sha)
+    geometry = Assembly(folder, sha256=sha)
     wanted = set(
         product(range(9), (-1620, 1620), ("free", "loaded"), ("at-rest", "moving"), (0.005, 0.01))
     )
@@ -151,6 +153,7 @@ def audit(folder, sha):
         if key not in wanted:
             raise ValueError("Wrong or repeated condition")
         wanted.remove(key)
+        geometry.pair(row)
         series = archive[row["id"]]
         passed[str(row["dt_ps"])] += int(check(series))
         actions += len(series)
