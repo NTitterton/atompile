@@ -1,0 +1,58 @@
+{
+  "protocol": "3a3b8a261e591c504805a0ac3229b92a3bb1d4ebca3d8c662e5df040f1fd19fa",
+  "static": "a1f0a9356bea91479053dd20031c17b24bf8c875c05e359c937a87a0949575a6",
+  "sources": {
+    "development": "d1d454363d7a2341f538df728339393de2d80f77d8f29331598038a12497dab4",
+    "shortlist": "2089bab7867929d774e363ba63ead3ef548eb715c6c7212345ee264559aa0ab2",
+    "validation": "b76b7d178fad8ba4b35c9c3b0450c036e057d3bf2f56fd0902f59641ab23d84d",
+    "selection": "89b463eeb34feecbcab65f48aa18b10c5ac6d98cdf3791b7e821a4add6b63428"
+  },
+  "reference": {
+    "n": 18,
+    "identical": 18,
+    "changed_grades": 0,
+    "action_matches": 18,
+    "report": "fc63f34057fc3c6d89e248316c2550ccb6852cad1c43044539631e571646bc8b"
+  },
+  "stages": {
+    "development": {
+      "trials": 576,
+      "steps": 276480000,
+      "status": {
+        "completed": 576
+      },
+      "max_contact_error": 3.9625547287869267e-10,
+      "plan": "8935ab77171a1a7dfb62254428806e4b3434e2cbc25c0c3c2c0179824ca7e4c9"
+    },
+    "validation": {
+      "trials": 102,
+      "steps": 97920000,
+      "status": {
+        "completed": 102
+      },
+      "max_contact_error": 2.9814373192493804e-10,
+      "plan": "3c05578486ac9e26cfde23c47a6381158cddd74d3703bb4449b912b958bc03e8"
+    }
+  },
+  "comparison": {
+    "reference": [
+      0
+    ],
+    "overall": [
+      3
+    ],
+    "static": [
+      4
+    ]
+  },
+  "shortlist": [
+    9,
+    3,
+    11
+  ],
+  "choices": [
+    3
+  ],
+  "solver": "9255d35c3dd15d89fcc06329b806d73b81251d8009c2b7104087fa02272f2497",
+  "table_sha256": "3694f455a144e7c3333d2140a82934e5ba545da2430683206ab12e2e02940f64"
+}

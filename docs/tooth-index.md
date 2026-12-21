@@ -49,6 +49,20 @@ The [fixed-shaft rule](../reports/tooth-static.json) chose **four pitches**, or 
 
 Simulated motion allows the shafts to move apart against the spring. The controller can also change speed before reaching a bad contact. The actual clearance and phase histories determine pass or failure. Both computers recovered the same ranking, collision counts and closest-site distances. The torque check allows a relative difference of `1e-8` between processors.
 
+## Which teeth go into the test?
+
+**Turn the upper output wheel forward by three pitches** (33.75° from its starting orientation) and keep it there for both drive directions. The [decision record](../reports/tooth-index-choice.json) fixes register 3 from validation, register 4 from the static rule and register 0 as the original control. All three retain the half-pitch stagger.
+
+On nine development installations the original layout passed seven forward launches and no reverse launches. Register 9 led the pure strategies, passing five forward, six reverse and three in both directions. It received 85.69% of the designer's average probability. The game value from the linear program was 20.98%. After 16,384 rounds the best responses bracketed it from 20.97% to 21.00%. The three finalists then faced 17 new installations.
+
+| Upper register | Forward | Reverse | Both | Mean paired score | Worst six mean | Selection score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 8/17 | 9/17 | 3/17 | 20.91% | 4.99% | **12.95%** |
+| 9 | 5/17 | 8/17 | 2/17 | 15.01% | 0.00% | 7.51% |
+| 11 | 5/17 | 6/17 | 2/17 | 13.93% | 0.00% | 6.97% |
+
+The validation rule gives a little credit for passing only one direction. The primary test pays zero whenever either direction fails. Register 3 passed at least once in 14 installations but met that stricter requirement on just three. The 32 test installations and longer repeats remain separate from this selection.
+
 ## Reproduce
 
 Use the [rotor tables](../RELEASE.md#download-selected-tables) and [compiled kernels](../AGENTS.md#checks). The first command checks all 65,536 stationary poses. Each simulation stage saves individual launches, can be restarted and needs a separate verification step to close it. Finish each stage on one numerical build.

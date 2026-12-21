@@ -1856,3 +1856,7 @@ At a single diagnostic peak on the 10,092-site assembly, the static reaction fel
 ## 2026-12-21 · Test sharing one starting structure
 
 A [three-state preview](bevel-flex.md#read-the-contact-pairs) kept one starting pose and both constrained minima. Across 90,828 components the largest force difference from a second LAMMPS build was below 1.71 × 10⁻¹⁰ eV/Å. Only the earlier diagnostic went into this preview. All four tables opened in streaming mode. The tests cover changed coordinates, an excluded installation, two support conditions and a pair spanning two files.
+
+## 2026-12-21 · Lock a whole-tooth rotation
+
+The two builds of the [whole-tooth comparison](tooth-index.md#which-teeth-go-into-the-test) agreed on all three roles after 576 development and 102 validation launches. Register 9 led the training game. Register 3 led validation, passing forward on eight installations and reverse on nine but both on only three. Compare it to 0 and 4 at both time steps without using the later outcomes for selection.
