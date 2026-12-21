@@ -1724,3 +1724,7 @@ The short contact policies saw an interaction summary at stationary poses. The [
 ## 2026-12-21 · Reproduce Fast Turns and check the force peaks
 
 The Mac and Spark independently reduced the 2.48 GB static fields to the same [5.43 MB table](../examples/drive/fast-turns.parquet) of 151,800 approximate runs. Both recovered all 3,283,200 direct schedule addresses. Recording the positions at peak force preserved every estimated value and decision. On the training games alone, [false rejections](fast-turns.md#why-were-the-estimates-too-pessimistic) outnumbered false passes 17,069 to 2,379. Doubling the number of time steps reduced false rejections by 242. At 12,594 of 15,040 incorrectly rejected support peaks, evaluating the atomic forces directly at that pose gave a reaction within the requested limit. The command `nanollm turns estimate` labels these results as approximate.
+
+## 2026-12-21 · Test the training path with estimated motion
+
+[Rehearsed the complete training loop](fast-turns.md#train-with-estimated-motion) from the public Machines files using approximate motion as input and short direct trials for feedback. Recovered a portable policy and 1,344 unscored choices. In a separate live example on S8–S8 the analytical choice passed none of four direct trials. The short contact policy passed two with 45.40% mean delivery. The verdicts were unchanged at half the time step. The registered training comparison still needs the full-cycle feedback.

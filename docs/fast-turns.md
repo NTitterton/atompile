@@ -42,6 +42,8 @@ nanollm turns simulate runs/verify-quick --request examples/briefs/cycle-placeme
 
 The estimate ranks the 75 mountings on a grid. With `--json` it reports the four estimates per returned mounting, including their predicted failures and reaction peaks. Set `--top 75` for the whole menu. A zero for every placement means the approximation could find no solution. The command still returns the first code to preserve the tie rule.
 
+On this S8–S8 example the estimate chose `212`. Its predicted delivery was 22.53%, entirely from a predicted reverse pass. The direct simulation rejected the nominal case for clearance and support, and all three other cases ended in collisions. The contact policy chose `111`, eighth in the approximate ranking. It passed the nominal and far cases with 92.18% and 89.42% delivery. Support failures in the other two cases left a direct mean of 45.40%. Both direct time steps gave these verdicts in the clean wheel test. This is an illustration on a familiar pair.
+
 The [5.43 MB table](../examples/drive/fast-turns.parquet) is an **approximation** for the six named CAD parts. It has one row per nominal mounting, signed load and operating condition. Spacing and axial offset are in Å **before** mounting errors. The five settings are `nominal_18`, `nominal_54`, `near`, `far` and `reverse`. Use [the stress specification](../configs/robust.json) to recover the corresponding offsets, effective load, pitch and interaction diameter. No support limit is applied until the request is known. Unseated trials have no physical readings. Interrupted trials have no delivery fraction. Values are rounded to six decimals. The table uses CC BY 4.0 for the derived measurements with [attribution to the CAD source](../third_party/Diamond_Machine_Parts.LICENSE).
 
 The [builder](../reports/fast-turns.json) generated 151,800 estimated trajectories covering 531,696,554 integration steps. It clipped the spacing for 264 P6–P6 settings. The first build from local static fields took 65 seconds on a single Spark CPU and 87 seconds on the Mac. Both computers produced identical files. This excludes generating the static scans. Matching the printed requests recovered all 3,283,200 [addresses on the direct schedule](../reports/fast-inputs.json) in order. The schedule uses 147,072 of the 151,800 estimated settings.
@@ -84,3 +86,32 @@ python scripts/fast_reactions.py --snapshot artifacts/tables/atompile --verify
 ```
 
 With the cached full set of questions, `python scripts/fast_inputs.py` checks the schedule and reconstructs the analytical choices without opening outcome files. The [kernel tests](../tests/test_fast_turn.py) also check both energy derivatives, the periodic seam, the direction of work, and convergence on a harmonic potential whose transmitted work is known.
+
+## Train with estimated motion
+
+The estimates are **inputs**. Rewards come from direct trials. The registered experiment trains only with complete cycles. For a rehearsal with short trials, use the [Machines training setup](contact-fields.md#train-from-the-public-files) with the training and Hub extras installed. Choose a fresh output directory.
+
+```sh
+python scripts/download_v1.py machines
+python scripts/fit_coordinates.py runs/fast-rehearsal --variant fast
+```
+
+This fits three seeds on 4,800 supervised requests and another 4,800 for self-play. We checked a complete rehearsal on the Mac. It used 25,920,000 short trial grades, ran 1,843,200 duels in 2,400 updates and saved answers for 384 validation and 960 test prompts without reading their grades. To try the resulting policy on a request, load its weights together with the original measurements.
+
+```python
+import json
+from pathlib import Path
+from nanollm.gears import fast_command, fast_picker, turn_exam
+
+run = Path("runs/fast-rehearsal")
+receipt = json.loads((run / "training.json").read_text())
+estimates = fast_command.grid()
+player = fast_picker.FastPicker.open(
+    run / "policy.safetensors", variant="fast", estimates=estimates, sha256=receipt["sha256"]
+)
+print(player.choose(turn_exam.questions()[42]["prompt"]).code)
+```
+
+With [Full Turns](full-turns.md), pass the snapshot directory as `--dataset`, its trusted manifest digest as `--sha256` and use `--feedback full`. Use `--variant fast_gpt` for the model that also reads frozen states. The `--objective` flag selects `sft` for supervision alone, `direct` for reward maximization after supervision, or `league` for self-play after supervision.
+
+The full research workflow uses a separate working cache. After preparing training grades, `python scripts/fast_fit.py` fits both variants and `python scripts/fast_fit.py --verify` checks all 18 checkpoints. Once the static contact choices are frozen, `python scripts/fast_choices.py` checks that the portable players match training, then records the six ensembles, 18 individual players and analytical control. Keep `python scripts/fast_results.py` for the final comparison after locking every test decision.

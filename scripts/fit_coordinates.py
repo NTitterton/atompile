@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import coordinate_export as export
+import fast_choices as fast
 import field_export as contacts
 import fit_turns
 import numpy as np
@@ -19,7 +20,7 @@ from atompile.fetch import atomic_json, digest
 from atompile.snapshot import Snapshot
 from nanollm.gears import coordinate_inputs as features
 from nanollm.gears import coordinate_picker as pick
-from nanollm.gears import field_picker, machine_turns
+from nanollm.gears import fast_command, fast_picker, field_picker, machine_turns
 from nanollm.gears import turn_arrays as ta
 from nanollm.gears.tournament import fingerprint
 from nanollm.posttrain import coordinate_policy as model
@@ -27,7 +28,7 @@ from nanollm.posttrain import coordinate_policy as model
 MACHINES = machine_turns.MACHINES
 CONFIG = "042684cabe170489fd41d07abe2471dcd7f039519aa5db9d3e6c119ed73b23c1"
 V1 = Path("artifacts/snapshots/v1/machines")
-MODES = (*pick.MODES, *field_picker.VARIANTS)
+MODES = (*pick.MODES, *field_picker.VARIANTS, *fast_picker.VARIANTS)
 TABLE = "79618ddd3a11b8aa98c13213be7364816af92f5650b1bb945bc65d0e8ad3a314"
 
 
@@ -77,7 +78,7 @@ def inputs(archive, role, mode, seen, *, fields=None):
 
 def syllabus(archive, variant, step, horizon):
     if archive.sha256 == MACHINES:
-        if variant not in ("geometry", "contact") or horizon != "short":
+        if variant not in ("geometry", "contact", "fast") or horizon != "short":
             raise ValueError("Machines contains short tests and printed briefs only")
     else:
         fit_turns.protocol(archive)
@@ -111,7 +112,7 @@ def prepare(archive, mode, schedule, horizon, seen, *, fields=None):
 
 def play(cfg, variant, training, schedule):
     nets, history = {}, {}
-    network = contacts.fit.model.Network if variant in field_picker.VARIANTS else model.Network
+    network = model.Network if variant in pick.MODES else contacts.fit.model.Network
     for seed in cfg["seeds"]:
         net = network(cfg, variant, seed)
         log = {}
@@ -155,7 +156,10 @@ def fit(archive, out, variant, step, horizon):
         raise ValueError("Changed coordinate protocol")
     schedule = syllabus(archive, variant, step, horizon)
     fields = None
-    if variant in field_picker.VARIANTS:
+    if variant in fast_picker.VARIANTS:
+        cfg = fast.fit.settings()
+        fields = fast_command.grid()
+    elif variant in field_picker.VARIANTS:
         cfg = contacts.fit.settings()
         fields = field_picker.cf.Fields.load(contacts.fit.source.DEST, sha256=TABLE)
     else:
@@ -170,7 +174,11 @@ def fit(archive, out, variant, step, horizon):
         path = Path(tmp) / "trial"
         path.mkdir()
         weights = path / "policy.safetensors"
-        if fields is not None:
+        if variant in fast_picker.VARIANTS:
+            compiled = fast.combine(variant, nets, fields)
+            reader = fast_picker.FastPicker
+            options = dict(variant=variant, estimates=fields)
+        elif fields is not None:
             compiled = contacts.combine(variant, nets, fields)
             reader = field_picker.FieldPicker
             options = dict(variant=variant, fields=fields)
@@ -220,6 +228,11 @@ def fit(archive, out, variant, step, horizon):
                 field_picker,
                 field_picker.cf,
             ):
+                f = Path(module.__file__)
+                log["code"][f.name] = digest(f)
+        if variant in fast_picker.VARIANTS:
+            log.update(fast_protocol=fast.fit.tables.PIN, table=fast_command.PIN)
+            for module in (fast, fast.fit, fast_command, fast_picker, fast_picker.fe):
                 f = Path(module.__file__)
                 log["code"][f.name] = digest(f)
         atomic_json(path / "training.json", log)
