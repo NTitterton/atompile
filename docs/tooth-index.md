@@ -26,3 +26,30 @@ Reserve four new installations at each of the eight starting teeth. Independentl
 The primary outcome is the change from the original to the self-play selection in **lower credited delivery across both directions**, paired over installations at 5 fs. Bootstrap installations within the starting tooth in pairs, 8,192 times. Report the 5th and 95th percentiles. Report pass counts in each direction, the static comparison, phase failure locations and the finer repeat separately.
 
 For the first installation of each starting tooth, extend the original and self-play selection to 96 pitches without resetting. Compare the first 32 pitches with the one-turn measurement before interpreting a change in durability. These measurements reuse the installations. The entire study uses the same rigid bodies and contact model. An improvement would apply to this specific design and range of installations.
+
+## How far does a whole tooth move the atoms?
+
+Of 7,021 sites within the outer 11 Å of the edited S32 rotor, 7,002 are more than 0.1 Å from the nearest original site of the same element after a rotation of one pitch. The median separation is 0.408 Å. For a rotation of four pitches the median is 0.939 Å. These are nearest-site distances after placing a rigid copy. They measure an absence of exact rotational symmetry. They do not measure elastic strain.
+
+The [fixed-shaft rule](../reports/tooth-static.json) chose **four pitches**, or 45°. It has a serious limitation. At the negative phase boundary the chosen design had a gap below 0.62 contact diameters on **1,012 of 1,024** poses. At the positive boundary it did so on 1,010. The interaction law generates enormous repulsive torques when atoms overlap like this. Applying the rule still selects the least unfavorable lower tail, but the torque magnitudes in this range have no useful physical interpretation. We added clearance counts after noticing the large numbers. Every torque quantile and the entire ranking stayed unchanged.
+
+Simulated motion allows the shafts to move apart against the spring. The controller can also change speed before reaching a bad contact. The actual clearance and phase histories determine pass or failure. Both computers recovered the same ranking, collision counts and closest-site distances. The torque check allows a relative difference of `1e-8` between processors.
+
+## Reproduce
+
+Use the [rotor tables](../RELEASE.md#download-selected-tables) and [compiled kernels](../AGENTS.md#checks). The first command checks all 65,536 stationary poses. Each simulation stage saves individual launches, can be restarted and needs a separate verification step to close it. Finish each stage on one numerical build.
+
+```sh
+python scripts/tooth_static.py --snapshot artifacts/tables/atompile --verify
+for stage in development shortlist validation selection test duration
+do
+  python scripts/tooth_game.py "$stage" --workers 2 --snapshot artifacts/tables/atompile
+  case "$stage" in
+    shortlist|selection) ;;
+    *) python scripts/tooth_game.py "$stage" --verify ;;
+  esac
+done
+python scripts/tooth_results.py --contacts --snapshot artifacts/tables/atompile
+```
+
+In the longer trials, hash the first 4.8 ns of shaft positions, velocities, forces, work and commands, including the final state and excluding the next command. Compare with the trajectory computed for 4.8 ns alone. The [result checker](../scripts/tooth_results.py) also repeats the self-play choice and both-direction grades and checks the assembled contacts against the two individual tracks at each recorded reaction maximum.
