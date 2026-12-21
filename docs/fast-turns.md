@@ -115,3 +115,31 @@ print(player.choose(turn_exam.questions()[42]["prompt"]).code)
 With [Full Turns](full-turns.md), pass the snapshot directory as `--dataset`, its trusted manifest digest as `--sha256` and use `--feedback full`. Use `--variant fast_gpt` for the model that also reads frozen states. The `--objective` flag selects `sft` for supervision alone, `direct` for reward maximization after supervision, or `league` for self-play after supervision.
 
 The full research workflow uses a separate working cache. After preparing training grades, `python scripts/fast_fit.py` fits both variants and `python scripts/fast_fit.py --verify` checks all 18 checkpoints. Once the static contact choices are frozen, `python scripts/fast_choices.py` checks that the portable players match training, then records the six ensembles, 18 individual players and analytical control. Keep `python scripts/fast_results.py` for the final comparison after locking every test decision.
+
+## Can stationary scans supply the training rewards?
+
+The earlier experiment shows players estimated motion **as input** and pays them according to full direct simulations. A different use for the scan is to **pay both players using the estimates**. This would remove the need to integrate the 75,897 distinct training motions when fitting a new policy from the scan. The stationary measurements, the initial trial in each request and the GPT-OSS forward passes still have costs. The final examination still uses direct simulations.
+
+### Why change the interpolation?
+
+In the training games, nearby poses sometimes gave vastly different contact energies. Interpolating that raw surface produced false force peaks. We tried compressing forces alone, transforming the energy with the inverse hyperbolic sine, taking the logarithm of energy above a reference level and approximating distance with an inverse twelfth power. We also tried using the measured forces to interpolate between mountings. These explorations used the 96,000 [Cycle Play training grades](robust.md#can-gpt-oss-learn-from-the-consequences-of-full-turns).
+
+| Training pilot | False passes | False rejections | Mean absolute error in delivery | Actual delivery when picking one of five |
+| --- | ---: | ---: | ---: | ---: |
+| Original scan | 2,379 | 17,069 | 14.27 points | 36.18% |
+| Log energy, linear translation | 5,868 | 2,654 | 6.82 points | 37.22% |
+| Log energy, translation from force derivatives | 4,059 | 4,518 | 6.54 points | 37.31% |
+
+These were exploratory choices on the same training games. The second and third rows transform the published samples in double precision. The last approach had the smallest mean absolute error among the translation variants examined. It still made more false passes than the original. Only a comparison on other gear pairs can measure transfer.
+
+### What changes in the mechanics?
+
+For each pair and indexing angle, subtract a reference 0.5 eV below the lowest energy recorded anywhere on that scan. Take the natural logarithm of this positive difference in eV. Divide the force and torque channels by the same energy difference. Interpolate in those coordinates. To return to physical units, exponentiate, add the reference back to the energy and multiply the force and torque channels by the exponential.
+
+The two off-grid stress cases shift the shaft spacing and axial position. Moving a shaft changes the energy at a rate given by the negative force along that axis. Use these measurements as the two end slopes of a cubic along each edge of the enclosing cell. Start with bilinear interpolation and add the difference between each edge cubic and its chord, weighted linearly across the cell. This recovers a single cubic on a cell edge and respects both measured slopes at every corner. Take analytic translation derivatives of that surface. Estimate the angular derivatives of the correction by differencing neighboring samples, then use the same angular interpolation and stepping rule as before.
+
+### How to compare training rewards
+
+The [registered comparison](../configs/scan-rewards.json) uses the [same GPT-OSS-120B policy](full-turns.md#which-part-of-training-benefits-from-longer-runs) for both sets of approximate rewards. Fit three seeds with supervision, then continue each in self-play with the same approximation. At deployment, give the network only its printed request. Separately, let an analytical player consult all 300 estimates at prediction time and maximize their mean delivery.
+
+The primary comparison is the difference in direct mean delivery between the two self-play ensembles on the 336 reserved prompts. Keep the original paired resampling procedure, including the zero for every failure. Also report each starting model, the original short and full feedback policies, the analytical players and the comparison on all 960 prompts. These experiments cannot change the main checkpoint selection.

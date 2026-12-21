@@ -1,0 +1,31 @@
+{
+  "version": "scan-rewards-v1",
+  "baseline": "df463301376ee90cb920a8f5bb4667da3ffdd7dcd041ac9816f9eeca8c6c0f06",
+  "baseline_measurements": "1e6e94e80d4103c3ea83dfce31e9abdbf29294194ecfa64503d74ad3008edcec",
+  "kernel": "7f6c0a681c6ef0c17ea85315eee358b0b5cdb012aad9b0a6a9c2e11fb2d2edc3",
+  "policy": "903ff2acc5f06f17f98a97b675fbfb88724be1e35fb5cd7324bbdc8c0b86b12c",
+  "prompts": "0ab4dc1371f2d46e41f31324adfbebc7f964b3cbe2aa00e2af8facfe06677146",
+  "pilot": "Exploratory choice after inspecting training Cycle Play grades on five pairs. Pilot includes the same requests under different placement policies. The primary Full Turns comparison and export do not change.",
+  "coordinates": {
+    "reference": "For each pair and clock use the lowest energy in the 25 by 13 scan including all angles and all phases, minus the floor.",
+    "floor_ev": 0.5,
+    "potential": "Interpolate log((U-reference)/eV). Divide every energy derivative by U-reference before interpolation. Recover energy by exponentiation and add back reference. Recover forces and torques with the chain rule.",
+    "clamp": [
+      -20,
+      40
+    ],
+    "translation": "Add a cubic Hermite correction along each translation axis using both endpoint forces and linear weights across the other axis. Differentiate analytically in translations. Add the centered difference of the correction to angle derivatives with periodic input angle and one-sided phase endpoints.",
+    "other": "Keep the same clamping to grid edges, bilinear clearance, support thresholds, time integration and grading as Fast Turns. Round to millionths before grading."
+  },
+  "comparisons": {
+    "method": [
+      "original",
+      "log"
+    ],
+    "rule": "For each method, run the supervised and league stages of the frozen 75-action GPT-OSS schedule using only the four estimated rewards of that method. Use the same three seeds, initial logits and states, optimizer and training budget. Keep the printed prompt including the original trial. Never supply a field to the model as input.",
+    "control": "For each method also choose the placement maximizing estimated mean delivery on the four cases. Round to ten decimals and break ties in menu order. This rule uses approximate simulations at deployment.",
+    "primary": "Mean direct delivery of the log-trained league minus the original scan-trained league on 336 reserved prompts. Use the same 8192 paired resamples within 24 cells. Keep failures at zero.",
+    "checks": "Report both supervised controls, short and direct full-feedback league policies, the analytical choices, the separate seed results and the full 960. Record individual and all-four passes. Compare both approximations on all 288000 test grades. Do not select among these methods on validation or test.",
+    "decision": "Seal all ensemble, seed and analytical choices before looking at any Full Turns test label. No change to the main study or the seven-choice game."
+  }
+}
