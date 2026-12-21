@@ -395,7 +395,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers eight additional datasets and two experimental adapters. Both hosts verified all 123 files, 374,273,889 bytes. These folders live under `artifacts/experiments`. The datasets occupy 269,505,032 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers nine additional datasets and two experimental adapters. Both hosts verified all 138 files, 491,909,800 bytes. These folders live under `artifacts/experiments`. The datasets occupy 387,140,943 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -404,6 +404,7 @@ The [research index](../reports/experiments.json) covers eight additional datase
 | [cycle-inputs](#start-from-the-prompt-states) | 4,896 frozen GPT-OSS states, 24,480 proposed placements with short measurements | Run selection policies on a CPU without generating the proposals again |
 | [cycle-play](#learn-from-the-five-proposals) | 4,800 complete games, 24,000 placements, 27,724 distinct full-cycle motions | Learn from all four outcomes per action or compare proposals in self-play |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
+| [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |
 | [contact-training](#train-on-the-contact-sites) | 2,445 frames, 2,446 sites, 2,141 force questions | Study C/H contacts resembling a rim hydrogen and a bushing |
 | [matched](#matched-science) | 129,210 questions and answer keys, 121,670 supervised rows | Separate structural evidence from element and answer frequencies |
 | [moving-contacts](#read-a-moving-contact) | 4,908 capped fragments, 5,008 observations, 29,760 attempted calculations, 9,822 questions | Compare force and energy models on the same instantaneous structures, diagnostic only |

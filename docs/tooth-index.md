@@ -4,6 +4,20 @@ In the [starting study](starting-speed.md), most reverse failures missed the tra
 
 The two driven wheels on this shaft use identical atom coordinates. An ideal 32-fold gear would look identical after rotating it by a whole pitch. An atomistic rotor need not have that symmetry. Can we avoid a poor contact on both tracks at once by changing which teeth engage on the upper track?
 
+## Where on the output did the phase slip?
+
+**All 26 reverse phase failures first crossed the limit in one of the 32 pitch intervals.** This finding comes from the [earlier development panel](starting-speed.md#when-did-the-drives-cross-the-limit). The first crossing could happen after just 62 ps or near the end of the 4,800 ps run. Measuring the output's position in pitches from its CAD orientation puts those crossings between 11.132 and 11.680 pitches, modulo 32. All 26 maximum errors also fell within the same sector. The [angular record](../reports/phase-sector.json) keeps the nearest 1 ps reading and checks both sides of each event. Both bracketing readings agreed on the sector in every case, at both time steps.
+
+At 5 fs, the failing launches spent only 5,366 of 124,800 recorded intervals in the sector, measured at the start of each 1 ps interval. A visit by itself was insufficient for failure. Of 36 reverse launches, 33 visited and five of those passed. Of 36 positive launches, 26 visited and 22 of those passed. None of the positive launches failed the phase check.
+
+We noticed the location while looking at the trajectories. The launches reuse nine installations, and both shafts' orientations change together. Either shaft, or a particular combination of teeth and motion, could explain the pattern. Treat the angle as an observation that suggested a hardware change. It cannot establish which contact is responsible.
+
+```sh
+python scripts/phase_sector.py artifacts/experiments/governor --sha256 "$GOVERNOR_SHA" --verify
+```
+
+The [download instructions](starting-speed.md#read-one-control-trajectory) set `GOVERNOR_SHA`. The [offline view](../examples/large/governor.html) shows both contacts at the recorded readings.
+
 ## Change just the upper output gear
 
 Keep the two tracks upright, with input planes 100 Å apart and a half-tooth stagger. The upper driver turns through an extra half pitch. The upper follower turns through `k − 0.5` pitches relative to the lower one, for a fixed integer `k` in 0 through 31. Both driver copies, both axes, the passive flywheel, tooth cuts, total atom count, load and controller stay fixed. There is no adjustment between directions. The [orientation experiment](bidirectional.md) changes different parameters and uses separate tests.

@@ -46,6 +46,7 @@ def index(root, reports):
         "cycle-inputs": read(reports / "cycle-inputs.json"),
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
+        "governor": read(reports / "governor.json"),
     }
     out = {}
     for k, record in records.items():
@@ -98,6 +99,37 @@ def index(root, reports):
         or digest(root / "screens/data/estimates/grid/fast-turns.parquet") != estimates["sha256"]
     ):
         raise ValueError("Different contact or motion observations")
+    drive = records["governor"]
+    check = read(reports / "governor-audit.json")
+    path = root / "governor/provenance"
+    events = read(path / "events.json")
+    if (
+        drive["source"] != base["atompile"]["sha256"]
+        or drive["reader"] != digest(Path("src/nanollm/transmission/governor_data.py"))
+        or drive["command"] != digest(Path("scripts/governor_package.py"))
+        or drive["events"] != digest(path / "events.json")
+        or events != read(reports / "governor-events.json")
+        or events["events"] != digest(path / "events.csv")
+        or events["events"] != digest(reports / "governor-events.csv")
+        or events["method"] != digest(Path("scripts/governor_events.py"))
+        or events["source"] != digest(path / "outcomes.json")
+        or events["source"] != digest(reports / "starting-speed.json")
+        or digest(path / "plan.json") != digest(Path("configs/starting-speed.json"))
+        or (drive["sites"], drive["bonds"]) != (414596, 694156)
+        or (drive["episodes"], drive["actions"], drive["samples"], drive["steps"])
+        != (144, 691200, 691344, 103680000)
+        or check
+        != dict(
+            **out["governor"],
+            episodes=drive["episodes"],
+            transitions=drive["actions"],
+            readings=drive["samples"],
+            steps=drive["steps"],
+            script=digest(Path("scripts/check_governor.py")),
+            passed={"0.005": 36, "0.01": 36},
+        )
+    ):
+        raise ValueError("Different controlled launches, timing or independent grades")
     controls = read(root / "robust-cycles/provenance/protocol.json")
     if (
         robust["machines"] != machines

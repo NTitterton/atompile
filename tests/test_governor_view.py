@@ -54,8 +54,16 @@ def test_public_chart(chart):
     page = file.read_text()
     data = json.loads(page.split('id="data">', 1)[1].split("</script>", 1)[0])
     assert data["sha256"] == pin and len(page.encode()) < 1000000
-    assert chart.content(data["data"], pin) == page
+    assert chart.content(data["data"], pin, data["geometry"]) == page
+    events = json.loads(Path("reports/phase-sector.json").read_bytes())
+    assert events["source"] == pin
+    pitches = {x["id"]: x["peak"]["pitch"] for x in events["observations"]}
+    assert len(pitches) == 144
     for row in data["data"]:
+        assert row["peak_angle"] == pitches.pop(row["key"])
+        gap = cutaway_clearance(data["geometry"], row)
+        assert gap.shape == (2, data["window"])
+        assert (gap > 0).all() and (gap < 4).all()
         envelope = np.frombuffer(base64.b64decode(row["envelope"]), dtype="<i2").reshape(-1, 2)
         detail = np.frombuffer(base64.b64decode(row["detail"]), dtype="<i2").reshape(-1, 7)
         assert len(envelope) == 4800 // data["block"] and len(detail) == data["window"]
@@ -69,3 +77,47 @@ def test_public_chart(chart):
             i = int(np.ceil(row["first"] - row["start"])) - 1
             assert 0 <= i < len(detail) and detail[i, 6] > 0
         assert row["passed"] == (len(row["failures"]) == 0)
+
+
+def cutaway_clearance(geometry, row):
+    """Reconstruct both displayed 3D contacts from the browser's integers."""
+
+    def unpack(obj, count):
+        return np.frombuffer(base64.b64decode(obj), dtype="<i2").reshape(-1, count)
+
+    def side(body, ids, angle):
+        sites = unpack(body["sites"], 4)
+        bonds = unpack(body["bonds"], 2)
+        assert bonds.min() >= 0 and bonds.max() < len(sites)
+        assert ids.min() >= 0 and ids.max() < len(sites)
+        x, y, z, number = sites[ids].T
+        assert set(number) <= {1, 6}
+        rot = (x + 1j * y) * np.exp(1j * angle)
+        return rot / geometry["scale"], z / geometry["scale"], number
+
+    a, b, travel, i, j, k, m = unpack(row["poses"], 7).T
+    unit = geometry["angles"]
+    result = []
+    for up, left, right in [(0, i, j), (1, k, m)]:
+        p, h, n = side(geometry["driver"], left, a / unit + up * np.pi / 8)
+        q, z_out, r = side(geometry["follower"], right, b / unit - up * np.pi / 32)
+        diameter = row["scale"] * (2.65 + 0.375 * ((n == 6).astype(int) + (r == 6)))
+        d = np.hypot(abs(q - p + row["span"] + travel / unit), z_out - h + row["axial"] - 7 * up)
+        result.append(d / diameter)
+    return np.asarray(result)
+
+
+def test_rounded_contacts_against_measured_clearance(chart):
+    folder = Path("artifacts/experiments/governor")
+    if not chart.VIEW.exists() or not folder.is_dir():
+        pytest.skip("Requires both the public view and its original recordings")
+    data = json.loads(chart.VIEW.read_text().split('id="data">', 1)[1].split("</script>", 1)[0])
+    store = chart.Library(folder, sha256=data["sha256"])
+    errors = []
+    for row in data["data"]:
+        trial = store[row["key"]]
+        start = row["start"]
+        measured = trial.state["min_r_over_sigma"][start : start + data["window"]]
+        errors.extend(abs(cutaway_clearance(data["geometry"], row).min(0) - measured))
+    assert len(errors) == 144 * 64
+    assert max(errors) < 0.006

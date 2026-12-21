@@ -6,6 +6,8 @@ This study varies the direction, installation, initial speeds and seating of a *
 
 {{COUNTS}}
 
+Download the [offline viewer](https://github.com/NTitterton/atompile/raw/refs/heads/main/examples/large/governor.html) and open it locally to compare the two directions. Choose a launch and move through its readings to see the nearest atoms on both gear tracks. The [timing analysis](https://github.com/NTitterton/atompile/blob/main/docs/starting-speed.md#where-does-an-excursion-start) explains the phase limit.
+
 ## Read one launch
 
 The `episodes` configuration has one record for each launch. The `samples` configuration contains the 4,801 successive observations per launch. Use the string `id` to join them. Every episode has its own Parquet row group at the zero-based `offset` in the original file.

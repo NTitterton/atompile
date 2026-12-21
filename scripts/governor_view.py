@@ -10,7 +10,9 @@ from itertools import product
 from pathlib import Path
 
 import check_governor as referee
+import governor_rims as rims
 import numpy as np
+import phase_sector
 
 from atompile.fetch import digest
 from nanollm.transmission.governor_data import Library
@@ -40,7 +42,7 @@ def pack(x):
     return base64.b64encode(data.astype("<i2").tobytes()).decode()
 
 
-def encode(run):
+def encode(run, geometry):
     q, s, y = run.info, run.state, run.interval
     if len(run) != 4800 or referee.check(run) != q["admissible"]:
         raise ValueError("Failed independent measurement audit")
@@ -68,6 +70,8 @@ def encode(run):
         )
     )
     return dict(
+        poses=geometry.samples(q, s, span, pack),
+        peak_angle=phase_sector.observation(run)["peak"]["pitch"],
         slot=q["index"],
         sign=1 if q["load_pn_nm"] > 0 else -1,
         seat=q["seating"],
@@ -95,12 +99,12 @@ def encode(run):
     )
 
 
-def content(data, sha):
+def content(data, sha, geometry=None):
     expected = set(product(range(9), (-1, 1), ("free", "loaded"), ("at-rest", "moving"), (5, 10)))
     seen = {(x["slot"], x["sign"], x["seat"], x["speed"], x["dt"]) for x in data}
     if len(seen) != len(data) or seen != expected:
         raise ValueError("Need all 144 unique combinations")
-    record = dict(data=data, sha256=sha, block=BLOCK, window=WINDOW, scale=STEP)
+    record = dict(data=data, sha256=sha, block=BLOCK, window=WINDOW, scale=STEP, geometry=geometry)
     return page(record)
 
 
@@ -114,7 +118,10 @@ def page(record):
 
 def view(folder, sha):
     store = Library(folder, sha256=sha)
-    return content([encode(store[q["id"]]) for q in store.episodes()], sha)
+    geometry = rims.Rims(rims.gg.Assembly(folder, sha256=sha).bodies)
+    return content(
+        [encode(store[q["id"]], geometry) for q in store.episodes()], sha, geometry.pack(pack)
+    )
 
 
 if __name__ == "__main__":

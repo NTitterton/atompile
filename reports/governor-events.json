@@ -1,0 +1,625 @@
+{
+  "source": "fc63f34057fc3c6d89e248316c2550ccb6852cad1c43044539631e571646bc8b",
+  "manifest": "6528e3612630314d60a007e9664aeaa59a072242c4201f6b7b053077c90ab682",
+  "method": "8d7846964fe6530ef1a2b05faeac44511d8838ca5f9933366c9861edea98c244",
+  "threshold_teeth": 0.3,
+  "paired": {
+    "pairs": 72,
+    "crossings_both": 26,
+    "crossings_one": 0,
+    "same_band": 26,
+    "same_sign": 26,
+    "max_first_difference_ps": 0.005000000000109139,
+    "max_duration_difference_ps": 0.010000000000001563,
+    "max_amplitude_difference": 1.2162118483871609e-05
+  },
+  "by_sign": [
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": -1620,
+      "launches": 36,
+      "passed": 6,
+      "phase": 26,
+      "phase_alone": 24,
+      "first_by_band": {
+        "first_pitch": 4,
+        "later": 6,
+        "rest_of_first_driver_turn": 16
+      },
+      "alone_by_band": {
+        "first_pitch": 4,
+        "later": 4,
+        "rest_of_first_driver_turn": 16
+      },
+      "first_ps": {
+        "min": 62.445,
+        "median": 626.76,
+        "max": 4727.66
+      },
+      "duration_ps": {
+        "min": 3.585,
+        "median": 16.052500000000002,
+        "max": 23.995
+      },
+      "excursion_count": 38,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": {
+        "min": 0.05500000000000682,
+        "median": 0.5174999999999841,
+        "max": 0.9750000000000227
+      },
+      "peak_above": 0,
+      "peak_below": 26,
+      "largest_missed_amplitude": 0.000632590921224363
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": 1620,
+      "launches": 36,
+      "passed": 30,
+      "phase": 0,
+      "phase_alone": 0,
+      "first_by_band": {},
+      "alone_by_band": {},
+      "first_ps": null,
+      "duration_ps": null,
+      "excursion_count": 0,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": null,
+      "peak_above": 0,
+      "peak_below": 0,
+      "largest_missed_amplitude": 0.0004144825342615732
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": -1620,
+      "launches": 36,
+      "passed": 6,
+      "phase": 26,
+      "phase_alone": 24,
+      "first_by_band": {
+        "first_pitch": 4,
+        "later": 6,
+        "rest_of_first_driver_turn": 16
+      },
+      "alone_by_band": {
+        "first_pitch": 4,
+        "later": 4,
+        "rest_of_first_driver_turn": 16
+      },
+      "first_ps": {
+        "min": 62.45,
+        "median": 626.765,
+        "max": 4727.66
+      },
+      "duration_ps": {
+        "min": 3.58,
+        "median": 16.055,
+        "max": 23.990000000000002
+      },
+      "excursion_count": 38,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": {
+        "min": 0.05000000000001137,
+        "median": 0.5149999999999864,
+        "max": 0.9700000000000273
+      },
+      "peak_above": 0,
+      "peak_below": 26,
+      "largest_missed_amplitude": 0.0006309788590606047
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": 1620,
+      "launches": 36,
+      "passed": 30,
+      "phase": 0,
+      "phase_alone": 0,
+      "first_by_band": {},
+      "alone_by_band": {},
+      "first_ps": null,
+      "duration_ps": null,
+      "excursion_count": 0,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": null,
+      "peak_above": 0,
+      "peak_below": 0,
+      "largest_missed_amplitude": 0.0004144192013422199
+    }
+  ],
+  "cells": [
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": -1620,
+      "seating": "free",
+      "speed": "at-rest",
+      "launches": 9,
+      "passed": 0,
+      "phase": 7,
+      "phase_alone": 7,
+      "first_by_band": {
+        "later": 1,
+        "rest_of_first_driver_turn": 6
+      },
+      "alone_by_band": {
+        "later": 1,
+        "rest_of_first_driver_turn": 6
+      },
+      "first_ps": {
+        "min": 266.84000000000003,
+        "median": 627.79,
+        "max": 4726.575
+      },
+      "duration_ps": {
+        "min": 3.7600000000000002,
+        "median": 19.445,
+        "max": 23.995
+      },
+      "excursion_count": 10,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": {
+        "min": 0.125,
+        "median": 0.4250000000001819,
+        "max": 0.8650000000000091
+      },
+      "peak_above": 0,
+      "peak_below": 7,
+      "largest_missed_amplitude": 0.0006097185926847715
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": -1620,
+      "seating": "free",
+      "speed": "moving",
+      "launches": 9,
+      "passed": 2,
+      "phase": 6,
+      "phase_alone": 5,
+      "first_by_band": {
+        "first_pitch": 2,
+        "later": 2,
+        "rest_of_first_driver_turn": 2
+      },
+      "alone_by_band": {
+        "first_pitch": 2,
+        "later": 1,
+        "rest_of_first_driver_turn": 2
+      },
+      "first_ps": {
+        "min": 63.395,
+        "median": 315.1125,
+        "max": 4686.825
+      },
+      "duration_ps": {
+        "min": 3.585,
+        "median": 7.835,
+        "max": 20.92
+      },
+      "excursion_count": 9,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": {
+        "min": 0.05500000000000682,
+        "median": 0.49249999999990735,
+        "max": 0.7199999999999704
+      },
+      "peak_above": 0,
+      "peak_below": 6,
+      "largest_missed_amplitude": 0.000632590921224363
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": -1620,
+      "seating": "loaded",
+      "speed": "at-rest",
+      "launches": 9,
+      "passed": 2,
+      "phase": 7,
+      "phase_alone": 7,
+      "first_by_band": {
+        "later": 1,
+        "rest_of_first_driver_turn": 6
+      },
+      "alone_by_band": {
+        "later": 1,
+        "rest_of_first_driver_turn": 6
+      },
+      "first_ps": {
+        "min": 269.025,
+        "median": 629.025,
+        "max": 4727.66
+      },
+      "duration_ps": {
+        "min": 3.77,
+        "median": 19.235,
+        "max": 23.975
+      },
+      "excursion_count": 10,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": {
+        "min": 0.3400000000001455,
+        "median": 0.6150000000000091,
+        "max": 0.9750000000000227
+      },
+      "peak_above": 0,
+      "peak_below": 7,
+      "largest_missed_amplitude": 0.00041172966946945166
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": -1620,
+      "seating": "loaded",
+      "speed": "moving",
+      "launches": 9,
+      "passed": 2,
+      "phase": 6,
+      "phase_alone": 5,
+      "first_by_band": {
+        "first_pitch": 2,
+        "later": 2,
+        "rest_of_first_driver_turn": 2
+      },
+      "alone_by_band": {
+        "first_pitch": 2,
+        "later": 1,
+        "rest_of_first_driver_turn": 2
+      },
+      "first_ps": {
+        "min": 62.445,
+        "median": 315.3225,
+        "max": 4644.54
+      },
+      "duration_ps": {
+        "min": 3.595,
+        "median": 8.3775,
+        "max": 20.86
+      },
+      "excursion_count": 9,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": {
+        "min": 0.29500000000007276,
+        "median": 0.5274999999999999,
+        "max": 0.7599999999999909
+      },
+      "peak_above": 0,
+      "peak_below": 6,
+      "largest_missed_amplitude": 0.00032558330054754947
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": 1620,
+      "seating": "free",
+      "speed": "at-rest",
+      "launches": 9,
+      "passed": 7,
+      "phase": 0,
+      "phase_alone": 0,
+      "first_by_band": {},
+      "alone_by_band": {},
+      "first_ps": null,
+      "duration_ps": null,
+      "excursion_count": 0,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": null,
+      "peak_above": 0,
+      "peak_below": 0,
+      "largest_missed_amplitude": 0.00037422668335018727
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": 1620,
+      "seating": "free",
+      "speed": "moving",
+      "launches": 9,
+      "passed": 6,
+      "phase": 0,
+      "phase_alone": 0,
+      "first_by_band": {},
+      "alone_by_band": {},
+      "first_ps": null,
+      "duration_ps": null,
+      "excursion_count": 0,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": null,
+      "peak_above": 0,
+      "peak_below": 0,
+      "largest_missed_amplitude": 0.00031803581259026714
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": 1620,
+      "seating": "loaded",
+      "speed": "at-rest",
+      "launches": 9,
+      "passed": 9,
+      "phase": 0,
+      "phase_alone": 0,
+      "first_by_band": {},
+      "alone_by_band": {},
+      "first_ps": null,
+      "duration_ps": null,
+      "excursion_count": 0,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": null,
+      "peak_above": 0,
+      "peak_below": 0,
+      "largest_missed_amplitude": 0.0003862906293186086
+    },
+    {
+      "dt_ps": 0.005,
+      "load_pn_nm": 1620,
+      "seating": "loaded",
+      "speed": "moving",
+      "launches": 9,
+      "passed": 8,
+      "phase": 0,
+      "phase_alone": 0,
+      "first_by_band": {},
+      "alone_by_band": {},
+      "first_ps": null,
+      "duration_ps": null,
+      "excursion_count": 0,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": null,
+      "peak_above": 0,
+      "peak_below": 0,
+      "largest_missed_amplitude": 0.0004144825342615732
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": -1620,
+      "seating": "free",
+      "speed": "at-rest",
+      "launches": 9,
+      "passed": 0,
+      "phase": 7,
+      "phase_alone": 7,
+      "first_by_band": {
+        "later": 1,
+        "rest_of_first_driver_turn": 6
+      },
+      "alone_by_band": {
+        "later": 1,
+        "rest_of_first_driver_turn": 6
+      },
+      "first_ps": {
+        "min": 266.84000000000003,
+        "median": 627.79,
+        "max": 4726.58
+      },
+      "duration_ps": {
+        "min": 3.7600000000000002,
+        "median": 19.45,
+        "max": 23.990000000000002
+      },
+      "excursion_count": 10,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": {
+        "min": 0.12000000000000455,
+        "median": 0.42000000000007276,
+        "max": 0.8600000000000136
+      },
+      "peak_above": 0,
+      "peak_below": 7,
+      "largest_missed_amplitude": 0.0006097254814534381
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": -1620,
+      "seating": "free",
+      "speed": "moving",
+      "launches": 9,
+      "passed": 2,
+      "phase": 6,
+      "phase_alone": 5,
+      "first_by_band": {
+        "first_pitch": 2,
+        "later": 2,
+        "rest_of_first_driver_turn": 2
+      },
+      "alone_by_band": {
+        "first_pitch": 2,
+        "later": 1,
+        "rest_of_first_driver_turn": 2
+      },
+      "first_ps": {
+        "min": 63.4,
+        "median": 315.115,
+        "max": 4686.83
+      },
+      "duration_ps": {
+        "min": 3.58,
+        "median": 7.83,
+        "max": 20.92
+      },
+      "excursion_count": 9,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": {
+        "min": 0.05000000000001137,
+        "median": 0.4899999999999096,
+        "max": 0.7199999999999704
+      },
+      "peak_above": 0,
+      "peak_below": 6,
+      "largest_missed_amplitude": 0.0006309788590606047
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": -1620,
+      "seating": "loaded",
+      "speed": "at-rest",
+      "launches": 9,
+      "passed": 2,
+      "phase": 7,
+      "phase_alone": 7,
+      "first_by_band": {
+        "later": 1,
+        "rest_of_first_driver_turn": 6
+      },
+      "alone_by_band": {
+        "later": 1,
+        "rest_of_first_driver_turn": 6
+      },
+      "first_ps": {
+        "min": 269.03000000000003,
+        "median": 629.03,
+        "max": 4727.66
+      },
+      "duration_ps": {
+        "min": 3.77,
+        "median": 19.23,
+        "max": 23.97
+      },
+      "excursion_count": 10,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": {
+        "min": 0.3400000000001455,
+        "median": 0.6100000000000136,
+        "max": 0.9700000000000273
+      },
+      "peak_above": 0,
+      "peak_below": 7,
+      "largest_missed_amplitude": 0.0004117356666313299
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": -1620,
+      "seating": "loaded",
+      "speed": "moving",
+      "launches": 9,
+      "passed": 2,
+      "phase": 6,
+      "phase_alone": 5,
+      "first_by_band": {
+        "first_pitch": 2,
+        "later": 2,
+        "rest_of_first_driver_turn": 2
+      },
+      "alone_by_band": {
+        "first_pitch": 2,
+        "later": 1,
+        "rest_of_first_driver_turn": 2
+      },
+      "first_ps": {
+        "min": 62.45,
+        "median": 315.32500000000005,
+        "max": 4644.54
+      },
+      "duration_ps": {
+        "min": 3.6,
+        "median": 8.379999999999999,
+        "max": 20.86
+      },
+      "excursion_count": 9,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": {
+        "min": 0.2899999999999636,
+        "median": 0.5249999999999986,
+        "max": 0.7599999999999909
+      },
+      "peak_above": 0,
+      "peak_below": 6,
+      "largest_missed_amplitude": 0.0003243983742855505
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": 1620,
+      "seating": "free",
+      "speed": "at-rest",
+      "launches": 9,
+      "passed": 7,
+      "phase": 0,
+      "phase_alone": 0,
+      "first_by_band": {},
+      "alone_by_band": {},
+      "first_ps": null,
+      "duration_ps": null,
+      "excursion_count": 0,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": null,
+      "peak_above": 0,
+      "peak_below": 0,
+      "largest_missed_amplitude": 0.0003741646642927421
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": 1620,
+      "seating": "free",
+      "speed": "moving",
+      "launches": 9,
+      "passed": 6,
+      "phase": 0,
+      "phase_alone": 0,
+      "first_by_band": {},
+      "alone_by_band": {},
+      "first_ps": null,
+      "duration_ps": null,
+      "excursion_count": 0,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": null,
+      "peak_above": 0,
+      "peak_below": 0,
+      "largest_missed_amplitude": 0.0003191787011935787
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": 1620,
+      "seating": "loaded",
+      "speed": "at-rest",
+      "launches": 9,
+      "passed": 9,
+      "phase": 0,
+      "phase_alone": 0,
+      "first_by_band": {},
+      "alone_by_band": {},
+      "first_ps": null,
+      "duration_ps": null,
+      "excursion_count": 0,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": null,
+      "peak_above": 0,
+      "peak_below": 0,
+      "largest_missed_amplitude": 0.00038609649195819884
+    },
+    {
+      "dt_ps": 0.01,
+      "load_pn_nm": 1620,
+      "seating": "loaded",
+      "speed": "moving",
+      "launches": 9,
+      "passed": 8,
+      "phase": 0,
+      "phase_alone": 0,
+      "first_by_band": {},
+      "alone_by_band": {},
+      "first_ps": null,
+      "duration_ps": null,
+      "excursion_count": 0,
+      "invisible_excursions": 0,
+      "invisible_launches": 0,
+      "first_sample_delay_ps": null,
+      "peak_above": 0,
+      "peak_below": 0,
+      "largest_missed_amplitude": 0.0004144192013422199
+    }
+  ],
+  "events": "6f1028d6fe660ea642cb921ab8b7ceb767c46b66c65e74bd987fd80facfcf28a"
+}

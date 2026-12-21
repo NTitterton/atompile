@@ -68,9 +68,25 @@ python scripts/governor_events.py
 python scripts/governor_events.py --verify
 ```
 
+### When did the drives cross the limit?
+
+The first crossing varied from **62.445 to 4,727.660 ps** in the 5 fs integrations. Just four reverse launches crossed in the first pitch. Sixteen more crossed in the rest of the first driver turn and six later still. All 26 went below −0.30 tooth. None of the positive launches crossed either limit.
+
+The affected launches spent a median 16.05 ps outside the limit, with a range of 3.585 to 23.995 ps. Each of the 38 excursions included a 1 ps controller reading. Relying on those readings would have delayed detection by up to 0.975 ps. Halving the time step changed first crossing times by at most 0.005 ps. See the [timing report](../reports/governor-events.json) and [individual launches](../reports/governor-events.csv).
+
+**The output angle was much more consistent than the time.** At each of those 26 first crossings the output was between 11 and 12 pitches into a revolution. The largest absolute phase error was in the same sector in every case. Five successful reverse launches also passed through it. See the [angle comparison](tooth-index.md#where-on-the-output-did-the-phase-slip) for how we measured this and why it led to a separate experiment.
+
 ## Read one control trajectory
 
-The [Governor supplement](../cards/governor.md) is being built from these 144 launches. The index contains the installation, initial conditions and outcomes. A second table stores the boundary states plus the measurements from the next interval. All 4,800 commands have an observation on each side. The terminal observation has no command, indicated by a null value. The [reader](../src/nanollm/transmission/governor_data.py) verifies the signed speed fractions, sample times, action digest and feedback law. It only loads the selected paths into memory after verifying the file hashes.
+The [Governor supplement](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) includes all 144 launches, with the two shafts and their bond graphs. [Download and verify the tables](../RELEASE.md#download-the-follow-up-experiments) with the Hub extra.
+
+```sh
+python scripts/download_experiments.py governor
+atompile verify artifacts/experiments/governor --index reports/experiments.json
+export GOVERNOR_SHA="$(python -c 'import json; print(json.load(open("reports/governor.json"))["sha256"])')"
+```
+
+[Read the columns](../cards/governor.md) before choosing features. The index contains the installation, initial conditions and outcomes. A second table stores the boundary states plus the measurements from the next interval. All 4,800 commands have an observation on each side. The terminal observation has no command, indicated by a null value. The [reader](../src/nanollm/transmission/governor_data.py) verifies the signed speed fractions, sample times, action digest and feedback law. It only loads the selected paths into memory after verifying the file hashes.
 
 ```python
 from nanollm.transmission.governor_data import Library
@@ -90,14 +106,17 @@ To build the local snapshot after the replay, use the [v1 rotor download](../REL
 
 ```sh
 python scripts/governor_package.py
-export GOVERNOR_SHA="$(python -c 'import json; print(json.load(open("reports/governor.json"))["sha256"])')"
 python scripts/check_governor.py artifacts/experiments/governor --sha256 "$GOVERNOR_SHA"
 ```
 
-To inspect a complete archive offline, the [viewer builder](../scripts/governor_view.py) reads only the public tables. It groups 12 ps at a time and retains the lowest and highest phase values of every block. Use a slider to see individual controller readings within 64 ps of the first violation. For a launch within the limit, it centers that view on peak absolute error instead. The signed phase display keeps both limits exact when rounding.
+### Inspect atoms at the first crossing
+
+Open [the paired launches](../examples/large/governor.html) locally. Pick an installation, engagement, initial speed and integration step. The upper and lower charts compare the two command directions under these conditions. The [viewer builder](../scripts/governor_view.py) reads only the public tables. It groups 12 ps at a time and retains the lowest and highest phase values of every block. Use a slider to see individual controller readings within 64 ps of the first violation. For a launch within the limit, it centers that view on peak absolute error instead. The signed phase display keeps both limits exact when rounding.
+
+The cutaways below the slider follow the closest atom pair on each gear track at the **start** of that interval. The pair with the smallest distance in units of its contact diameter can differ from the pair closest in ångströms. The [geometry reader](../scripts/governor_rims.py) checks each selected pair in three dimensions. On each of the 9,216 displayed poses it checks the smaller of the two ratios against the full simulator to within `1e-9`. The downloadable page stores rounded coordinates and angles for compactness. The [largest error](../tests/test_governor_view.py) in the reconstructed minimum separation across those poses was below 0.00286 contact diameters before rounding the labels. The cutaways show a narrow slice. A projection can hide separation along the viewing direction.
 
 ```sh
-python scripts/governor_view.py artifacts/experiments/governor --sha256 "$GOVERNOR_SHA"
+python scripts/governor_view.py artifacts/experiments/governor --sha256 "$GOVERNOR_SHA" --verify
 ```
 
 ## Try a new controller
@@ -152,3 +171,5 @@ python scripts/check_controller.py artifacts/experiments/governor --sha256 "$GOV
 ```
 
 The optional `--archived` check also requires bitwise agreement with two complete saved launches. That extra check is specific to the original build. Differences in floating-point operations across hosts can accumulate over 960,000 steps.
+
+Both computers recovered the same 144 grades with the [independent checker](../reports/governor-audit.json). In the [live controller test](../reports/governor-controller.json), each host compared the pausable motor with the uninterrupted solver on the same varying command sequence in 16 settings covering both directions, both time steps and all four input orientations. All states agreed within each host over 115,200 steps. On the original Mac, two full launches at 5 fs also reproduced every 1 ps boundary state, all 9,600 actions and the final grades. At installation zero, the unloaded start from rest failed on phase in reverse and on speed and ratio in the positive direction.

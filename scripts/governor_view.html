@@ -99,6 +99,14 @@ code{font-size:12px;overflow-wrap:anywhere;font-family:var(--mono)}
   .pill button{flex-grow:1}
   .side{font-size:13px;gap:2px 9px}
 }
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 10px}
+.tracks figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin:0 0 5px}
+.tracks figcaption span{color:var(--sub);font-variant-numeric:tabular-nums}
+#pitchAt{margin-top:10px;font-size:14px}
+.keys{font-size:14px;color:var(--sub);margin-top:6px}
+.keys strong:first-child{color:var(--a)}
+.keys strong+strong{color:var(--b)}
+@media(max-width:680px){.tracks{grid-template-columns:1fr}}
 @media(pointer:coarse){select,button,input{min-height:44px}select{font-size:16px}}
 </style>
 <main>
@@ -163,6 +171,16 @@ code{font-size:12px;overflow-wrap:anywhere;font-family:var(--mono)}
     </aside>
   </div>
   <p id="limitNote"></p>
+  <p id="pitchAt"></p>
+</section>
+<section>
+  <div class="heading"><h2>Closest atoms on each track</h2><span class="meta" id="readingAt"></span></div>
+  <p class="keys"><strong>Input on the left</strong> · <strong>Output on the right</strong> · Filled carbon, open hydrogen</p>
+  <div class="tracks">
+    <figure><figcaption><strong>Lower track</strong><span id="lowerGap"></span></figcaption><canvas id="lower" role="img" aria-label="Lower contact"></canvas></figure>
+    <figure><figcaption><strong>Upper track</strong><span id="upperGap"></span></figcaption><canvas id="upper" role="img" aria-label="Upper contact"></canvas></figure>
+  </div>
+  <p class="keys">Move the interval slider to follow both contacts. Rings mark the pair with the smallest distance relative to its contact diameter at the start of the interval. The cutaway follows that pair. Distances use all three dimensions.</p>
 </section>
 </div>
 <details class="info">
@@ -170,6 +188,8 @@ code{font-size:12px;overflow-wrap:anywhere;font-family:var(--mono)}
   <p>Each of the nine installations uses the same 198,230-site assembly. Two gear tracks and a flywheel share the input shaft. The output can move radially. Each requested pitch lasts 150 ps. We vary the sign of the nominal 1,620 pN nm load, contact at engagement, starting speeds and integration step. The 144 recorded launches reuse development installations.</p>
   <p>A pass requires all limits, including the speed, phase, load reaction and energy checks. Delivery counts failures as zero. The traces include the entire window even after a limit is breached. The shaded range preserves extrema over the integration steps. Display values are rounded to 0.0001 tooth, keeping over-limit values outside. Crossing times refer to the first over-limit step endpoint. Times marked in ps are picoseconds. A femtosecond is 0.001 ps.</p>
   <p>The selected detail shows 64 ps around the first excursion, or around peak absolute error if phase stayed within tolerance. The chart connects 1 ps readings and shows the measured range between them. Motor gain ranges from 0 to 1.5. These are simulations of rigid hydrocarbon parts with an approximate contact model.</p>
+  <p>The output rotates by 32 pitches per revolution. Peak positions use the nearest 1 ps reading. We noticed the sector from 11 to 12 pitches after examining these launches. This angle alone cannot identify a faulty tooth.</p>
+  <p>The two cutaways look across the gear faces with the shaft axes vertical. Each shows sites in a 7.2 Å thick slice centered on the indicated contact. Sizes of the carbon and hydrogen markers are illustrative. Angles and positions are rounded for the display. Use the measured data for testing limits.</p>
   <p>Designs derived from Tom Moore’s Diamond Machine Parts. New measurements under CC BY 4.0.</p>
   <p>Governor manifest<br><code id="sha"></code></p>
   <p>Selected launch<br><code id="key"></code></p>
@@ -178,7 +198,7 @@ code{font-size:12px;overflow-wrap:anywhere;font-family:var(--mono)}
 <script type="application/json" id="data">__GOVERNOR__</script>
 <script>
 "use strict";
-const {data,sha256,block,window:span,scale}=JSON.parse(document.getElementById("data").textContent);
+const {data,sha256,block,window:span,scale,geometry}=JSON.parse(document.getElementById("data").textContent);
 const $=id=>document.getElementById(id);
 const set=(id,text)=>{$(id).textContent=text};
 const signText=v=>v>0?"Positive":"Negative";
@@ -192,8 +212,8 @@ const unpack=s=>{
   return Int16Array.from({length:bytes.length/2},(_,i)=>view.getInt16(2*i,true));
 };
 for(const r of data){
-  r.bounds=unpack(r.envelope);r.fine=unpack(r.detail);
-  if(r.bounds.length!==9600/block||r.fine.length!==span*7)throw Error("Incomplete launch");
+  r.bounds=unpack(r.envelope);r.fine=unpack(r.detail);r.samples=unpack(r.poses);
+  if(r.bounds.length!==9600/block||r.fine.length!==span*7||r.samples.length!==span*7)throw Error("Incomplete launch");
 }
 let pair,active,sign=-1;
 const color=k=>getComputedStyle(document.documentElement).getPropertyValue("--"+k).trim();
@@ -289,6 +309,89 @@ function detail(){
     mark(c,X(active.first-active.start),Y(a[7*bin+2]<-3000?-.30:.30));
   }
 }
+const forms = [geometry.driver,geometry.follower].map(d=>({v:unpack(d.sites),links:unpack(d.bonds)}));
+function cutaway(id,t,upper){
+  const [a,b,travel,l0,r0,l1,r1]=active.samples.slice(t*7,t*7+7);
+  const which=upper?[l1,r1]:[l0,r0];
+  const rot=[a/geometry.angles+(upper?Math.PI/8:0),b/geometry.angles-(upper?Math.PI/32:0)];
+  const co=rot.map(Math.cos),si=rot.map(Math.sin);
+  const sep=active.span+travel/geometry.angles, height=active.axial-(upper?7:0);
+  function position(side,i){
+    const data=forms[side].v, j=i*4, x=data[j]/geometry.scale, y=data[j+1]/geometry.scale;
+    return {x:x*co[side]-y*si[side]+(side?sep:0),y:y*co[side]+x*si[side],
+      z:data[j+2]/geometry.scale+(side?height:0),n:data[j+3],i,side};
+  }
+  const p=position(0,which[0]),q=position(1,which[1]);
+  const distance=Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z);
+  const sigma=active.scale*(2.65+.375*((p.n===6?1:0)+(q.n===6?1:0)));
+  const caption=[p,q].map(site=>site.n===6?"C":"H").join("–")+"  ·  "+distance.toFixed(2)+" Å  ·  "+(distance/sigma).toFixed(2)+" diameters";
+  set(id+"Gap",caption);
+  const el=$(id), width=el.getBoundingClientRect().width;
+  el.setAttribute("aria-label",(upper?"Upper":"Lower")+" track. Closest scaled pair "+caption);
+  const plot=context(id,Math.max(215,Math.min(355,Math.round(.77*width))));
+  if(!plot)return;
+  const {w,h,c,text}=plot;
+  const ink=[color("a"),color("b")], bg=color("sheet"), fg=color("ink");
+  const originX=Math.min(30.25,Math.max(28.5,(p.x+q.x)/2));
+  const originY=(p.y+q.y)/2,originZ=(p.z+q.z)/2,depth=3.6;
+  const zoom=Math.min(w/20.5,h/15);
+  const X=m=>w/2+(m.x-originX)*zoom,Y=m=>h/2-(m.z-originZ)*zoom;
+  const marks=[],edges=[];
+  for(const side of [0,1]){
+    const {v,links}=forms[side],atoms=new Array(v.length/4);
+    for(let i=0;i<atoms.length;i++){
+      const point=position(side,i);
+      if(Math.abs(point.y-originY)>depth||Math.abs(X(point)-w/2)>w/2+zoom||Math.abs(Y(point)-h/2)>h/2+zoom)continue;
+      atoms[i]=point;marks.push(point);
+    }
+    for(let i=0;i<links.length;i+=2){
+      const u=atoms[links[i]],v=atoms[links[i+1]];
+      if(u&&v)edges.push([u,v]);
+    }
+  }
+  c.lineCap="round";
+  for(const [u,v] of edges){
+    c.globalAlpha=.26+.36*((u.y+v.y)/2-originY+depth)/(2*depth);
+    c.strokeStyle=ink[u.side];c.lineWidth=zoom*.14;
+    c.beginPath();c.moveTo(X(u),Y(u));c.lineTo(X(v),Y(v));c.stroke();
+  }
+  marks.sort((a,b)=>a.y-b.y);
+  function draw(m,strong=false){
+    const x=X(m),y=Y(m),r=(m.n===6 ? .405 : .27)*zoom;
+    c.globalAlpha=1;c.fillStyle=bg;
+    c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();
+    c.globalAlpha=strong?1:.3+.7*(m.y-originY+depth)/(2*depth);
+    c.fillStyle=c.strokeStyle=ink[m.side];
+    if(m.n===6)c.fill();else{c.lineWidth=Math.max(1,zoom*.085);c.stroke()}
+  }
+  for(const m of marks)draw(m);
+  c.globalAlpha=1;
+  for(const [stroke,strokeWidth] of [[bg,5],[fg,1.6]]){
+    c.strokeStyle=stroke;c.lineWidth=strokeWidth;c.setLineDash(stroke===bg?[]:[3,4]);
+    c.beginPath();c.moveTo(X(p),Y(p));c.lineTo(X(q),Y(q));c.stroke();
+  }
+  c.setLineDash([]);
+  for(const m of [p,q]){
+    draw(m,true);c.strokeStyle=fg;c.lineWidth=1.45;
+    c.beginPath();c.arc(X(m),Y(m),.56*zoom,0,2*Math.PI);c.stroke();
+  }
+  c.globalAlpha=1;
+  c.fillStyle=bg;c.fillRect(8,h-30,2*zoom+47,24);
+  plot.line(16,h-18,16+2*zoom,h-18,"ink",2);
+  text("2 Å",22+2*zoom,h-18,"left","ink");
+}
+function rims(){
+  const t=Number($("bar").value);
+  set("readingAt",signText(sign)+" · "+clock(t+active.start)+" ps");
+  cutaway("lower",t,false);cutaway("upper",t,true);
+}
+function angular(){
+  const batch=data.filter(d=>d.dt===active.dt&&d.sign===sign);
+  const bad=batch.filter(d=>d.first!==null);
+  const hits=bad.filter(d=>Math.floor(d.peak_angle)===11);
+  set("pitchAt","At the largest phase error, the nearest shaft reading was "+active.peak_angle.toFixed(3)+" pitches into the output revolution. "+
+    (bad.length?hits.length+" of "+bad.length+" phase failures peaked between pitches 11 and 12 for this direction and step size.":"All "+batch.length+" launches stayed within the phase limit for this direction and step size."));
+}
 function inspect(){
   const at=Number($("bar").value),t=active.start+at;
   const [a,b,lo,hi,speed,gain,n]=active.fine.slice(at*7,at*7+7);
@@ -298,7 +401,7 @@ function inspect(){
   set("readNow",signed(a/scale));set("endNow",signed(b/scale));
   set("minNow",signed(lo/scale));set("maxNow",signed(hi/scale));set("overNow",n*active.dt+" fs");
   $("bar").setAttribute("aria-valuetext",clock(t)+" ps, "+n*active.dt+" fs outside the limit");
-  detail();
+  detail();rims();
 }
 function focus(){
   active=pair.find(d=>d.sign===sign);
@@ -312,7 +415,7 @@ function focus(){
   set("limitNote",hit
     ?active.count+" separate excursion"+(active.count===1?"":"s")+". "+(active.unseen?active.unseen+" fell entirely between readings.":"Every excursion included a reading.")+" Peak error was "+signed(active.peak)+" tooth."
     :"Peak reaction was "+active.support.toFixed(2)+" nN against the 8 nN limit. The other checks still apply.");
-  set("key",active.key);
+  angular();set("key",active.key);
   $("focus").setAttribute("aria-label",$("summary").textContent+" Window starts at "+active.start+" ps.");
   $("bar").value=Math.max(0,Math.min(span-1,Math.ceil((first??active.at)-active.start)-1));
   inspect();
@@ -349,7 +452,7 @@ $("focus").addEventListener("click",ev=>{
   inspect();
 });
 function redraw(){
-  overview(pair.find(q=>q.sign===1),"forward");overview(pair.find(q=>q.sign===-1),"reverse");detail();
+  overview(pair.find(q=>q.sign===1),"forward");overview(pair.find(q=>q.sign===-1),"reverse");detail();rims();
 }
 window.addEventListener("resize",redraw);
 if(window.matchMedia)window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",redraw);

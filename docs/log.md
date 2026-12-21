@@ -1740,3 +1740,9 @@ Several cold reverse starts reached their largest phase error at roughly the sam
 ## 2026-12-21 · Compare all 32 rotations of the upper output gear
 
 The selected four-tooth rotation moved the outermost S32 sites a median 0.939 Å from the nearest original site of the same element. However, the [static selection](tooth-index.md#how-far-does-a-whole-tooth-move-the-atoms) depends on overlapping poses, well outside the useful range of the interaction model. Added separate counts of severe overlaps. The choice and all 64 original torque quantiles stayed fixed. Both computers agreed on the entire ranking. The motion protocol keeps this rule as a control.
+
+## 2026-12-21 · Release the controller recordings
+
+All 144 [launches](starting-speed.md) replayed with the original command hashes and measurements. At 5 fs, the 26 negative-command phase failures had a median first crossing at 626.76 ps. Four crossed during the first pitch and six did so after the first requested driver turn. All 26 had both their first violation and maximum error within [one output pitch](tooth-index.md#where-on-the-output-did-the-phase-slip). Five successful reverse launches reached that sector too. This pattern is descriptive.
+
+Released [Governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) with 691,344 readings, 691,200 actions and the CAD geometry. Both hosts built the same 117,635,911 bytes and independently recovered all grades. The [offline view](../examples/large/governor.html) follows both gear contacts on 9,216 recorded poses. The minimum scaled separation agreed with the direct measurements at each pose before rounding. Downloaded and verified the complete [research registry](../reports/hub-research-check.json) without credentials and read three launches with the Hub example. The public branch includes a WIP card, licenses and attribution.
