@@ -1,0 +1,2611 @@
+{
+  "plan": {
+    "version": "motor-budget-v1",
+    "scope": "After seeing the one-choice motor test and the fixed-speed budget comparison, evaluate the existing compose rule on new hidden motor conditions. Reuse the 128 sealed requests and rankings without changing any policy.",
+    "predictions_sha256": "0344dff239c15c7244629cc4fbc92248ad9541075b42d45d26bb1525f9162ac8",
+    "lookup_sha256": "f4fd67626aad29e5ece8fe6fd8bd04fdbca55dafc337a0bc8d14b8bca5d6d900",
+    "seed": 7186084,
+    "ranking": "Motor self-play and motor supervision rank all 16 programs by joint log probability. The eight-neighbor control uses its published training utilities. Use one independently seeded uniform permutation without replacement per request. The fixed control uses the per-mesh best index from motor supervision.",
+    "screen": {
+      "pitches": 4,
+      "dt": 0.02,
+      "budget": 4
+    },
+    "selection": "Score the first four at nominal warm motor settings by the CLI utility. Seal both the first program and the best of four for each ranked policy. Favor earlier choices on exact ties. Reuse simulations of identical programs. The fixed control has one action.",
+    "stiffness_n_m": 100,
+    "damping_ratio": 0.3,
+    "window": {
+      "span_error": 0.25,
+      "axial_error": 0.9,
+      "contact_error": 0.01
+    },
+    "operation": "Draw one fresh installation per request with independent uniform spacing, axial and contact errors and a random initial driver tooth. Share it across programs and all four duties. Start afresh for each duty and repeat two nominal common cycles without resetting between cycles.",
+    "test": {
+      "per_cell": 4,
+      "cycles": 2,
+      "dt": 0.01,
+      "overload": 1.25,
+      "faster_pitch": 0.875
+    },
+    "conditions": [
+      "warm",
+      "overload_and_faster",
+      "cold",
+      "cold_reverse"
+    ],
+    "refine": {
+      "stride": 4,
+      "slot": 2,
+      "dt": 0.005
+    },
+    "primary": "Mean work credit of the self-play policy after four screens minus its first-ranked program, on 96 familiar orders. Credit is useful load work relative to ideal capped at one for passes and zero otherwise. Equal weight per duty, then per request.",
+    "secondary": "Repeat on 32 reversed requests. Measure passes, all four passes, delivery with failures at zero, shared successes, late failures, per-pair differences, support forces and repeat sensitivity. One realized uniform ranking per request. Control comparisons are exploratory.",
+    "contrasts": [
+      [
+        "league4",
+        "league1"
+      ],
+      [
+        "league4",
+        "supervised4"
+      ],
+      [
+        "league4",
+        "lookup4"
+      ],
+      [
+        "league4",
+        "random4"
+      ],
+      [
+        "league4",
+        "fixed"
+      ],
+      [
+        "league1",
+        "supervised1"
+      ],
+      [
+        "league1",
+        "lookup1"
+      ],
+      [
+        "lookup4",
+        "lookup1"
+      ],
+      [
+        "supervised4",
+        "supervised1"
+      ],
+      [
+        "random4",
+        "random1"
+      ]
+    ],
+    "bootstrap": {
+      "seed": 7186085,
+      "draws": 8192,
+      "interval": [
+        0.025,
+        0.975
+      ],
+      "strata": [
+        "order",
+        "signed_load",
+        "pitch"
+      ]
+    }
+  },
+  "choices_sha256": "1811e0822bbfd01bb4fb63f019174b3a23a77799b5f021afc1d29dc17a723ecc",
+  "totals": {
+    "screen": {
+      "requests": 128,
+      "trials": 1190,
+      "steps": 10036000,
+      "receipts": "7a7195a55dabfe29c24c3b3c4085a38a64247822f198eaf61e3438bb16817411"
+    },
+    "test": {
+      "requests": 128,
+      "trials": 2240,
+      "steps": 255415200,
+      "receipts": "9fd4d13dc8c80cb6ed23a650ee685ed84e3d25515758c8c22cf438dab1fa4fb4"
+    },
+    "refine": {
+      "requests": 32,
+      "trials": 568,
+      "steps": 127620800,
+      "receipts": "df067850a71e15c533296cbf6b9993080defc8386b52ffa5baf819000466f569"
+    }
+  },
+  "primary": {
+    "difference": 0.015561478918391117,
+    "interval": [
+      -0.010077831569118652,
+      0.04222361219579578
+    ],
+    "wins": 30,
+    "losses": 15,
+    "ties": 51
+  },
+  "familiar": {
+    "windows": 96,
+    "conditions": 384,
+    "changed": {
+      "league": 53,
+      "supervised": 60,
+      "lookup": 50,
+      "random": 74
+    },
+    "policies": {
+      "fixed": {
+        "requests": 96,
+        "passes": 259,
+        "all_four": 48,
+        "credit": 0.6316041905302493,
+        "delivery_zero": 0.6585090235510324,
+        "failures": {
+          "support": 66,
+          "clearance": 28,
+          "throughput": 54,
+          "settled": 104,
+          "ratio": 19
+        },
+        "seated": 384,
+        "mean_peak_nn": 4.462026596142226,
+        "duty_passes": {
+          "warm": 70,
+          "overload_and_faster": 69,
+          "cold": 60,
+          "cold_reverse": 60
+        }
+      },
+      "league1": {
+        "requests": 96,
+        "passes": 260,
+        "all_four": 48,
+        "credit": 0.6347358274929488,
+        "delivery_zero": 0.6618743482812325,
+        "failures": {
+          "throughput": 56,
+          "settled": 104,
+          "support": 64,
+          "clearance": 35,
+          "phase": 8,
+          "ratio": 13
+        },
+        "seated": 384,
+        "mean_peak_nn": 4.536852976731074,
+        "duty_passes": {
+          "warm": 71,
+          "overload_and_faster": 72,
+          "cold": 58,
+          "cold_reverse": 59
+        }
+      },
+      "league4": {
+        "requests": 96,
+        "passes": 266,
+        "all_four": 45,
+        "credit": 0.6502973064113401,
+        "delivery_zero": 0.6778064063762249,
+        "failures": {
+          "support": 64,
+          "settled": 93,
+          "phase": 5,
+          "throughput": 49,
+          "clearance": 36,
+          "ratio": 16
+        },
+        "seated": 384,
+        "mean_peak_nn": 4.387284935410817,
+        "duty_passes": {
+          "warm": 77,
+          "overload_and_faster": 76,
+          "cold": 60,
+          "cold_reverse": 53
+        }
+      },
+      "supervised1": {
+        "requests": 96,
+        "passes": 244,
+        "all_four": 43,
+        "credit": 0.5965788143550254,
+        "delivery_zero": 0.6213599815247745,
+        "failures": {
+          "ratio": 17,
+          "throughput": 63,
+          "settled": 118,
+          "support": 66,
+          "clearance": 37,
+          "phase": 12
+        },
+        "seated": 384,
+        "mean_peak_nn": 4.651878645409089,
+        "duty_passes": {
+          "warm": 63,
+          "overload_and_faster": 65,
+          "cold": 55,
+          "cold_reverse": 61
+        }
+      },
+      "supervised4": {
+        "requests": 96,
+        "passes": 258,
+        "all_four": 47,
+        "credit": 0.6321837741551669,
+        "delivery_zero": 0.6578922554635254,
+        "failures": {
+          "settled": 105,
+          "phase": 5,
+          "throughput": 58,
+          "clearance": 41,
+          "ratio": 13,
+          "support": 67
+        },
+        "seated": 384,
+        "mean_peak_nn": 4.517193922913744,
+        "duty_passes": {
+          "warm": 73,
+          "overload_and_faster": 72,
+          "cold": 59,
+          "cold_reverse": 54
+        }
+      },
+      "lookup1": {
+        "requests": 96,
+        "passes": 263,
+        "all_four": 49,
+        "credit": 0.6406467333471633,
+        "delivery_zero": 0.6688976263443052,
+        "failures": {
+          "support": 74,
+          "throughput": 59,
+          "settled": 96,
+          "clearance": 46,
+          "phase": 2,
+          "ratio": 15
+        },
+        "seated": 384,
+        "mean_peak_nn": 4.7125758352678835,
+        "duty_passes": {
+          "warm": 73,
+          "overload_and_faster": 70,
+          "cold": 57,
+          "cold_reverse": 63
+        }
+      },
+      "lookup4": {
+        "requests": 96,
+        "passes": 267,
+        "all_four": 47,
+        "credit": 0.6508686375657672,
+        "delivery_zero": 0.6795596225875299,
+        "failures": {
+          "support": 69,
+          "throughput": 58,
+          "settled": 93,
+          "ratio": 18,
+          "clearance": 40,
+          "phase": 1
+        },
+        "seated": 384,
+        "mean_peak_nn": 4.6726146503261425,
+        "duty_passes": {
+          "warm": 78,
+          "overload_and_faster": 74,
+          "cold": 59,
+          "cold_reverse": 56
+        }
+      },
+      "random1": {
+        "requests": 96,
+        "passes": 195,
+        "all_four": 36,
+        "credit": 0.47322263040635315,
+        "delivery_zero": 0.4950907763486656,
+        "failures": {
+          "ratio": 50,
+          "throughput": 116,
+          "settled": 171,
+          "support": 101,
+          "clearance": 47,
+          "phase": 2
+        },
+        "seated": 384,
+        "mean_peak_nn": 5.680137622413935,
+        "duty_passes": {
+          "warm": 51,
+          "overload_and_faster": 47,
+          "cold": 50,
+          "cold_reverse": 47
+        }
+      },
+      "random4": {
+        "requests": 96,
+        "passes": 232,
+        "all_four": 40,
+        "credit": 0.5636602090541212,
+        "delivery_zero": 0.5893651593163454,
+        "failures": {
+          "support": 84,
+          "settled": 131,
+          "phase": 8,
+          "throughput": 81,
+          "clearance": 43,
+          "ratio": 21
+        },
+        "seated": 384,
+        "mean_peak_nn": 5.171426466995793,
+        "duty_passes": {
+          "warm": 67,
+          "overload_and_faster": 62,
+          "cold": 57,
+          "cold_reverse": 46
+        }
+      }
+    },
+    "paired": {
+      "league4-league1": {
+        "credit": {
+          "difference": 0.015561478918391117,
+          "interval": [
+            -0.010077831569118652,
+            0.04222361219579578
+          ],
+          "wins": 30,
+          "losses": 15,
+          "ties": 51
+        },
+        "passed": {
+          "difference": 0.015625,
+          "interval": [
+            -0.013020833333333334,
+            0.044270833333333336
+          ],
+          "wins": 8,
+          "losses": 6,
+          "ties": 82
+        },
+        "whole": {
+          "difference": -0.03125,
+          "interval": [
+            -0.0625,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 3,
+          "ties": 93
+        },
+        "delivery": {
+          "difference": 0.015932058094992558,
+          "interval": [
+            -0.011544580177999988,
+            0.04399442252115668
+          ],
+          "wins": 28,
+          "losses": 17,
+          "ties": 51
+        },
+        "common": {
+          "shared": 245,
+          "only": [
+            21,
+            15
+          ],
+          "delivery_fraction": [
+            0.9795757794265458,
+            0.9782455570215657
+          ],
+          "load_work_ev": [
+            70.93810847725935,
+            70.74957083209404
+          ],
+          "work_vs_ideal": [
+            0.9416883466394724,
+            0.9393394587871713
+          ],
+          "peak_reaction_nn": [
+            2.4623811725732807,
+            2.554834455531053
+          ],
+          "mount_heat_ev": [
+            0.9576432114914532,
+            1.0718097894812804
+          ]
+        }
+      },
+      "league4-supervised4": {
+        "credit": {
+          "difference": 0.018113532256173112,
+          "interval": [
+            0.00019210242507994952,
+            0.03661208302298236
+          ],
+          "wins": 10,
+          "losses": 11,
+          "ties": 75
+        },
+        "passed": {
+          "difference": 0.020833333333333332,
+          "interval": [
+            0.0,
+            0.041666666666666664
+          ],
+          "wins": 8,
+          "losses": 4,
+          "ties": 84
+        },
+        "whole": {
+          "difference": -0.020833333333333332,
+          "interval": [
+            -0.0625,
+            0.020833333333333332
+          ],
+          "wins": 2,
+          "losses": 4,
+          "ties": 90
+        },
+        "delivery": {
+          "difference": 0.019914150912699675,
+          "interval": [
+            0.00012022432902357525,
+            0.0399252944657784
+          ],
+          "wins": 10,
+          "losses": 11,
+          "ties": 75
+        },
+        "common": {
+          "shared": 254,
+          "only": [
+            12,
+            4
+          ],
+          "delivery_fraction": [
+            0.9791655404669662,
+            0.979358714823109
+          ],
+          "load_work_ev": [
+            70.66938041787527,
+            70.75609663241971
+          ],
+          "work_vs_ideal": [
+            0.9408396244445508,
+            0.9414170570770569
+          ],
+          "peak_reaction_nn": [
+            2.509755754976242,
+            2.4159366921223127
+          ],
+          "mount_heat_ev": [
+            0.9652808871622592,
+            0.9261782994495888
+          ]
+        }
+      },
+      "league4-lookup4": {
+        "credit": {
+          "difference": -0.0005713311544271691,
+          "interval": [
+            -0.02144878625599515,
+            0.018302170077767323
+          ],
+          "wins": 23,
+          "losses": 14,
+          "ties": 59
+        },
+        "passed": {
+          "difference": -0.0026041666666666665,
+          "interval": [
+            -0.026041666666666668,
+            0.018229166666666668
+          ],
+          "wins": 7,
+          "losses": 5,
+          "ties": 84
+        },
+        "whole": {
+          "difference": -0.020833333333333332,
+          "interval": [
+            -0.052083333333333336,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 2,
+          "ties": 94
+        },
+        "delivery": {
+          "difference": -0.001753216211304869,
+          "interval": [
+            -0.024195550021542053,
+            0.018358623517340085
+          ],
+          "wins": 24,
+          "losses": 13,
+          "ties": 59
+        },
+        "common": {
+          "shared": 252,
+          "only": [
+            14,
+            15
+          ],
+          "delivery_fraction": [
+            0.9786107717746476,
+            0.9779861690304604
+          ],
+          "load_work_ev": [
+            69.56210077684811,
+            69.45161846694188
+          ],
+          "work_vs_ideal": [
+            0.9395161462042345,
+            0.9379421444910416
+          ],
+          "peak_reaction_nn": [
+            2.537011349420023,
+            2.594559794657287
+          ],
+          "mount_heat_ev": [
+            0.9807844471206624,
+            1.0255529685609868
+          ]
+        }
+      },
+      "league4-random4": {
+        "credit": {
+          "difference": 0.08663709735721885,
+          "interval": [
+            0.04731606320717204,
+            0.12841255971416832
+          ],
+          "wins": 43,
+          "losses": 14,
+          "ties": 39
+        },
+        "passed": {
+          "difference": 0.08854166666666667,
+          "interval": [
+            0.046875,
+            0.1328125
+          ],
+          "wins": 22,
+          "losses": 3,
+          "ties": 71
+        },
+        "whole": {
+          "difference": 0.052083333333333336,
+          "interval": [
+            0.0,
+            0.10416666666666667
+          ],
+          "wins": 7,
+          "losses": 2,
+          "ties": 87
+        },
+        "delivery": {
+          "difference": 0.08844124705987956,
+          "interval": [
+            0.04718402870144181,
+            0.13179595120995108
+          ],
+          "wins": 44,
+          "losses": 13,
+          "ties": 39
+        },
+        "common": {
+          "shared": 224,
+          "only": [
+            42,
+            8
+          ],
+          "delivery_fraction": [
+            0.9789877053472428,
+            0.9768313631189324
+          ],
+          "load_work_ev": [
+            69.27861661371853,
+            68.96093837903764
+          ],
+          "work_vs_ideal": [
+            0.9411511805147711,
+            0.9357208069713533
+          ],
+          "peak_reaction_nn": [
+            2.4185798238465392,
+            2.6144691965398263
+          ],
+          "mount_heat_ev": [
+            0.909078322468935,
+            1.0134746655488955
+          ]
+        }
+      },
+      "league4-fixed": {
+        "credit": {
+          "difference": 0.018693115881090648,
+          "interval": [
+            -0.007108213498280314,
+            0.04470238513563643
+          ],
+          "wins": 41,
+          "losses": 22,
+          "ties": 33
+        },
+        "passed": {
+          "difference": 0.018229166666666668,
+          "interval": [
+            -0.010416666666666666,
+            0.046875
+          ],
+          "wins": 12,
+          "losses": 8,
+          "ties": 76
+        },
+        "whole": {
+          "difference": -0.03125,
+          "interval": [
+            -0.07291666666666667,
+            0.010416666666666666
+          ],
+          "wins": 1,
+          "losses": 4,
+          "ties": 91
+        },
+        "delivery": {
+          "difference": 0.019297382825192635,
+          "interval": [
+            -0.008164165079426597,
+            0.04696742866842987
+          ],
+          "wins": 42,
+          "losses": 21,
+          "ties": 33
+        },
+        "common": {
+          "shared": 240,
+          "only": [
+            26,
+            19
+          ],
+          "delivery_fraction": [
+            0.9796757747032366,
+            0.9773948430422922
+          ],
+          "load_work_ev": [
+            70.30978584764776,
+            70.12001023990739
+          ],
+          "work_vs_ideal": [
+            0.9427792621754025,
+            0.9389316606459128
+          ],
+          "peak_reaction_nn": [
+            2.432306892664573,
+            2.6278206750101436
+          ],
+          "mount_heat_ev": [
+            0.9291448925994833,
+            1.0604834303082231
+          ]
+        }
+      },
+      "league1-supervised1": {
+        "credit": {
+          "difference": 0.0381570131379235,
+          "interval": [
+            0.011764018520777263,
+            0.06682021859732033
+          ],
+          "wins": 19,
+          "losses": 14,
+          "ties": 63
+        },
+        "passed": {
+          "difference": 0.041666666666666664,
+          "interval": [
+            0.013020833333333334,
+            0.07291666666666667
+          ],
+          "wins": 10,
+          "losses": 2,
+          "ties": 84
+        },
+        "whole": {
+          "difference": 0.052083333333333336,
+          "interval": [
+            0.010416666666666666,
+            0.09375
+          ],
+          "wins": 6,
+          "losses": 1,
+          "ties": 89
+        },
+        "delivery": {
+          "difference": 0.04051436675645795,
+          "interval": [
+            0.012735836482336671,
+            0.0707844308541908
+          ],
+          "wins": 17,
+          "losses": 16,
+          "ties": 63
+        },
+        "common": {
+          "shared": 236,
+          "only": [
+            24,
+            8
+          ],
+          "delivery_fraction": [
+            0.9781937885054437,
+            0.9786773818337304
+          ],
+          "load_work_ev": [
+            71.27729195654653,
+            71.3631889638975
+          ],
+          "work_vs_ideal": [
+            0.9395146580742667,
+            0.9408808280640133
+          ],
+          "peak_reaction_nn": [
+            2.5715083124610763,
+            2.520611806027519
+          ],
+          "mount_heat_ev": [
+            1.0803669941213891,
+            1.0535754878287171
+          ]
+        }
+      },
+      "league1-lookup1": {
+        "credit": {
+          "difference": -0.005910905854214404,
+          "interval": [
+            -0.036394028342675716,
+            0.022701149710580952
+          ],
+          "wins": 34,
+          "losses": 25,
+          "ties": 37
+        },
+        "passed": {
+          "difference": -0.0078125,
+          "interval": [
+            -0.041666666666666664,
+            0.0234375
+          ],
+          "wins": 11,
+          "losses": 9,
+          "ties": 76
+        },
+        "whole": {
+          "difference": -0.010416666666666666,
+          "interval": [
+            -0.052083333333333336,
+            0.03125
+          ],
+          "wins": 2,
+          "losses": 3,
+          "ties": 91
+        },
+        "delivery": {
+          "difference": -0.0070232780630727605,
+          "interval": [
+            -0.03955617235521176,
+            0.023301351712927965
+          ],
+          "wins": 31,
+          "losses": 28,
+          "ties": 37
+        },
+        "common": {
+          "shared": 239,
+          "only": [
+            21,
+            24
+          ],
+          "delivery_fraction": [
+            0.9779645867781955,
+            0.9780007951269337
+          ],
+          "load_work_ev": [
+            70.17212057187727,
+            70.1753470249162
+          ],
+          "work_vs_ideal": [
+            0.9392405835517766,
+            0.939124647949921
+          ],
+          "peak_reaction_nn": [
+            2.565920987495915,
+            2.546431323611154
+          ],
+          "mount_heat_ev": [
+            1.0755218731765257,
+            1.0472636893514515
+          ]
+        }
+      },
+      "lookup4-lookup1": {
+        "credit": {
+          "difference": 0.010221904218603878,
+          "interval": [
+            -0.01373422706690248,
+            0.03590617171299313
+          ],
+          "wins": 24,
+          "losses": 19,
+          "ties": 53
+        },
+        "passed": {
+          "difference": 0.010416666666666666,
+          "interval": [
+            -0.015625,
+            0.0390625
+          ],
+          "wins": 6,
+          "losses": 7,
+          "ties": 83
+        },
+        "whole": {
+          "difference": -0.020833333333333332,
+          "interval": [
+            -0.0625,
+            0.020833333333333332
+          ],
+          "wins": 2,
+          "losses": 4,
+          "ties": 90
+        },
+        "delivery": {
+          "difference": 0.010661996243224668,
+          "interval": [
+            -0.01458108069144722,
+            0.038093522063871524
+          ],
+          "wins": 23,
+          "losses": 20,
+          "ties": 53
+        },
+        "common": {
+          "shared": 252,
+          "only": [
+            15,
+            11
+          ],
+          "delivery_fraction": [
+            0.9779639933957271,
+            0.9770249665871205
+          ],
+          "load_work_ev": [
+            69.41198111192142,
+            69.32209936527613
+          ],
+          "work_vs_ideal": [
+            0.9375548490882306,
+            0.9363600216505902
+          ],
+          "peak_reaction_nn": [
+            2.559644231475548,
+            2.6091141426765585
+          ],
+          "mount_heat_ev": [
+            1.0100758106160652,
+            1.068669678636922
+          ]
+        }
+      },
+      "supervised4-supervised1": {
+        "credit": {
+          "difference": 0.03560495980014151,
+          "interval": [
+            0.0010117858532332558,
+            0.07397592966025061
+          ],
+          "wins": 30,
+          "losses": 20,
+          "ties": 46
+        },
+        "passed": {
+          "difference": 0.036458333333333336,
+          "interval": [
+            -0.0026041666666666665,
+            0.078125
+          ],
+          "wins": 14,
+          "losses": 9,
+          "ties": 73
+        },
+        "whole": {
+          "difference": 0.041666666666666664,
+          "interval": [
+            -0.010416666666666666,
+            0.09375
+          ],
+          "wins": 7,
+          "losses": 3,
+          "ties": 86
+        },
+        "delivery": {
+          "difference": 0.03653227393875084,
+          "interval": [
+            -0.0006160430451220161,
+            0.07700606171359062
+          ],
+          "wins": 29,
+          "losses": 21,
+          "ties": 46
+        },
+        "common": {
+          "shared": 227,
+          "only": [
+            31,
+            17
+          ],
+          "delivery_fraction": [
+            0.9804403376313515,
+            0.9790434670909843
+          ],
+          "load_work_ev": [
+            70.20225831433828,
+            69.98364576763676
+          ],
+          "work_vs_ideal": [
+            0.9441788740943424,
+            0.9418881579448593
+          ],
+          "peak_reaction_nn": [
+            2.266246158649428,
+            2.4184697006315754
+          ],
+          "mount_heat_ev": [
+            0.8134916342825006,
+            0.9452605942317446
+          ]
+        }
+      },
+      "random4-random1": {
+        "credit": {
+          "difference": 0.09043757864776802,
+          "interval": [
+            0.04272088452831389,
+            0.14020596347871941
+          ],
+          "wins": 35,
+          "losses": 17,
+          "ties": 44
+        },
+        "passed": {
+          "difference": 0.09635416666666667,
+          "interval": [
+            0.044270833333333336,
+            0.15104166666666666
+          ],
+          "wins": 19,
+          "losses": 5,
+          "ties": 72
+        },
+        "whole": {
+          "difference": 0.041666666666666664,
+          "interval": [
+            -0.020833333333333332,
+            0.10416666666666667
+          ],
+          "wins": 8,
+          "losses": 4,
+          "ties": 84
+        },
+        "delivery": {
+          "difference": 0.09427438296767986,
+          "interval": [
+            0.04373010673423124,
+            0.14684958669770257
+          ],
+          "wins": 34,
+          "losses": 18,
+          "ties": 44
+        },
+        "common": {
+          "shared": 183,
+          "only": [
+            49,
+            12
+          ],
+          "delivery_fraction": [
+            0.9768797335987727,
+            0.9758847649843154
+          ],
+          "load_work_ev": [
+            69.43411558428143,
+            69.269929980628
+          ],
+          "work_vs_ideal": [
+            0.9365530354794148,
+            0.9342271901516304
+          ],
+          "peak_reaction_nn": [
+            2.4494035292553673,
+            2.592571473123136
+          ],
+          "mount_heat_ev": [
+            0.944055749835516,
+            0.9916072442684017
+          ]
+        }
+      }
+    }
+  },
+  "reversed": {
+    "windows": 32,
+    "conditions": 128,
+    "changed": {
+      "league": 15,
+      "supervised": 16,
+      "lookup": 10,
+      "random": 23
+    },
+    "policies": {
+      "fixed": {
+        "requests": 32,
+        "passes": 39,
+        "all_four": 6,
+        "credit": 0.2925478824093801,
+        "delivery_zero": 0.3004172834202008,
+        "failures": {
+          "ratio": 55,
+          "throughput": 78,
+          "settled": 82,
+          "support": 30,
+          "phase": 1
+        },
+        "seated": 128,
+        "mean_peak_nn": 4.991574820149999,
+        "duty_passes": {
+          "warm": 11,
+          "overload_and_faster": 11,
+          "cold": 9,
+          "cold_reverse": 8
+        }
+      },
+      "league1": {
+        "requests": 32,
+        "passes": 35,
+        "all_four": 5,
+        "credit": 0.26219949555708805,
+        "delivery_zero": 0.269410496286874,
+        "failures": {
+          "ratio": 54,
+          "throughput": 82,
+          "settled": 86,
+          "support": 32,
+          "clearance": 3
+        },
+        "seated": 128,
+        "mean_peak_nn": 4.914436765734878,
+        "duty_passes": {
+          "warm": 10,
+          "overload_and_faster": 10,
+          "cold": 8,
+          "cold_reverse": 7
+        }
+      },
+      "league4": {
+        "requests": 32,
+        "passes": 39,
+        "all_four": 6,
+        "credit": 0.2925478824093801,
+        "delivery_zero": 0.3004172834202008,
+        "failures": {
+          "ratio": 53,
+          "throughput": 79,
+          "settled": 82,
+          "support": 23,
+          "phase": 1,
+          "clearance": 2
+        },
+        "seated": 128,
+        "mean_peak_nn": 4.646391558727348,
+        "duty_passes": {
+          "warm": 11,
+          "overload_and_faster": 11,
+          "cold": 9,
+          "cold_reverse": 8
+        }
+      },
+      "supervised1": {
+        "requests": 32,
+        "passes": 32,
+        "all_four": 5,
+        "credit": 0.2393850329736464,
+        "delivery_zero": 0.24625632977264217,
+        "failures": {
+          "throughput": 86,
+          "settled": 90,
+          "ratio": 54,
+          "support": 32,
+          "phase": 1
+        },
+        "seated": 128,
+        "mean_peak_nn": 5.012248354966539,
+        "duty_passes": {
+          "warm": 9,
+          "overload_and_faster": 9,
+          "cold": 8,
+          "cold_reverse": 6
+        }
+      },
+      "supervised4": {
+        "requests": 32,
+        "passes": 39,
+        "all_four": 6,
+        "credit": 0.2925478824093801,
+        "delivery_zero": 0.3004172834202008,
+        "failures": {
+          "settled": 82,
+          "ratio": 48,
+          "throughput": 78,
+          "support": 20,
+          "clearance": 1
+        },
+        "seated": 128,
+        "mean_peak_nn": 4.41928806921877,
+        "duty_passes": {
+          "warm": 11,
+          "overload_and_faster": 11,
+          "cold": 9,
+          "cold_reverse": 8
+        }
+      },
+      "lookup1": {
+        "requests": 32,
+        "passes": 53,
+        "all_four": 6,
+        "credit": 0.3883442286062971,
+        "delivery_zero": 0.4054337522500728,
+        "failures": {
+          "settled": 66,
+          "ratio": 33,
+          "throughput": 51,
+          "support": 21
+        },
+        "seated": 128,
+        "mean_peak_nn": 4.361983866934129,
+        "duty_passes": {
+          "warm": 16,
+          "overload_and_faster": 18,
+          "cold": 11,
+          "cold_reverse": 8
+        }
+      },
+      "lookup4": {
+        "requests": 32,
+        "passes": 63,
+        "all_four": 6,
+        "credit": 0.456829461424193,
+        "delivery_zero": 0.4807008338642783,
+        "failures": {
+          "settled": 55,
+          "ratio": 22,
+          "throughput": 41,
+          "support": 20,
+          "clearance": 1
+        },
+        "seated": 128,
+        "mean_peak_nn": 4.182479627968558,
+        "duty_passes": {
+          "warm": 19,
+          "overload_and_faster": 21,
+          "cold": 14,
+          "cold_reverse": 9
+        }
+      },
+      "random1": {
+        "requests": 32,
+        "passes": 0,
+        "all_four": 0,
+        "credit": 0.0,
+        "delivery_zero": 0.0,
+        "failures": {
+          "throughput": 122,
+          "settled": 128,
+          "support": 25,
+          "ratio": 86,
+          "clearance": 7,
+          "phase": 1
+        },
+        "seated": 128,
+        "mean_peak_nn": 4.954947251967352,
+        "duty_passes": {
+          "warm": 0,
+          "overload_and_faster": 0,
+          "cold": 0,
+          "cold_reverse": 0
+        }
+      },
+      "random4": {
+        "requests": 32,
+        "passes": 8,
+        "all_four": 1,
+        "credit": 0.058497455928801026,
+        "delivery_zero": 0.06099350881394146,
+        "failures": {
+          "settled": 119,
+          "ratio": 58,
+          "throughput": 101,
+          "support": 25,
+          "clearance": 10,
+          "phase": 2
+        },
+        "seated": 128,
+        "mean_peak_nn": 5.052323866874725,
+        "duty_passes": {
+          "warm": 2,
+          "overload_and_faster": 3,
+          "cold": 2,
+          "cold_reverse": 1
+        }
+      }
+    },
+    "paired": {
+      "league4-league1": {
+        "credit": {
+          "difference": 0.030348386852292054,
+          "interval": [
+            0.0,
+            0.09104516055687617
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 31
+        },
+        "passed": {
+          "difference": 0.03125,
+          "interval": [
+            0.0,
+            0.09375
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 31
+        },
+        "whole": {
+          "difference": 0.03125,
+          "interval": [
+            0.0,
+            0.09375
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 31
+        },
+        "delivery": {
+          "difference": 0.031006787133326736,
+          "interval": [
+            0.0,
+            0.09302036139998021
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 31
+        },
+        "common": {
+          "shared": 35,
+          "only": [
+            4,
+            0
+          ],
+          "delivery_fraction": [
+            0.9852726721348536,
+            0.9852726721348536
+          ],
+          "load_work_ev": [
+            165.48714985433904,
+            165.48714985433904
+          ],
+          "work_vs_ideal": [
+            0.9589010123230649,
+            0.9589010123230649
+          ],
+          "peak_reaction_nn": [
+            3.2446108721666556,
+            3.2446108721666556
+          ],
+          "mount_heat_ev": [
+            2.035806829152259,
+            2.035806829152259
+          ]
+        }
+      },
+      "league4-supervised4": {
+        "credit": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "passed": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "whole": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "delivery": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "common": {
+          "shared": 39,
+          "only": [
+            0,
+            0
+          ],
+          "delivery_fraction": [
+            0.9859849301996334,
+            0.9859849301996334
+          ],
+          "load_work_ev": [
+            156.98250246231277,
+            156.98250246231277
+          ],
+          "work_vs_ideal": [
+            0.9601571525230937,
+            0.9601571525230937
+          ],
+          "peak_reaction_nn": [
+            3.0110905227191673,
+            3.0110905227191673
+          ],
+          "mount_heat_ev": [
+            1.8762045721929905,
+            1.8762045721929905
+          ]
+        }
+      },
+      "league4-lookup4": {
+        "credit": {
+          "difference": -0.1642815790148129,
+          "interval": [
+            -0.22625560499974556,
+            -0.1004524001171907
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 21
+        },
+        "passed": {
+          "difference": -0.1875,
+          "interval": [
+            -0.2578125,
+            -0.11542968750000426
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 21
+        },
+        "whole": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "delivery": {
+          "difference": -0.1802835504440775,
+          "interval": [
+            -0.24813789880008635,
+            -0.11030589061569816
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 21
+        },
+        "common": {
+          "shared": 39,
+          "only": [
+            0,
+            24
+          ],
+          "delivery_fraction": [
+            0.9859849301996334,
+            0.9859849301996334
+          ],
+          "load_work_ev": [
+            156.98250246231277,
+            156.98250246231277
+          ],
+          "work_vs_ideal": [
+            0.9601571525230937,
+            0.9601571525230937
+          ],
+          "peak_reaction_nn": [
+            3.0110905227191673,
+            3.0110905227191673
+          ],
+          "mount_heat_ev": [
+            1.8762045721929905,
+            1.8762045721929905
+          ]
+        }
+      },
+      "league4-random4": {
+        "credit": {
+          "difference": 0.23405042648057908,
+          "interval": [
+            0.1150233331444767,
+            0.36092201246079036
+          ],
+          "wins": 9,
+          "losses": 1,
+          "ties": 22
+        },
+        "passed": {
+          "difference": 0.2421875,
+          "interval": [
+            0.1171875,
+            0.375
+          ],
+          "wins": 9,
+          "losses": 1,
+          "ties": 22
+        },
+        "whole": {
+          "difference": 0.15625,
+          "interval": [
+            0.0625,
+            0.28125
+          ],
+          "wins": 5,
+          "losses": 0,
+          "ties": 27
+        },
+        "delivery": {
+          "difference": 0.2394237746062593,
+          "interval": [
+            0.11662266424879025,
+            0.37009339486208737
+          ],
+          "wins": 9,
+          "losses": 1,
+          "ties": 22
+        },
+        "common": {
+          "shared": 7,
+          "only": [
+            32,
+            1
+          ],
+          "delivery_fraction": [
+            0.9805074934797231,
+            0.9805074934797231
+          ],
+          "load_work_ev": [
+            200.61590443332565,
+            200.61590443332565
+          ],
+          "work_vs_ideal": [
+            0.9472992224342256,
+            0.9472992224342256
+          ],
+          "peak_reaction_nn": [
+            5.374324128087639,
+            5.374324128087639
+          ],
+          "mount_heat_ev": [
+            3.5756341967238443,
+            3.5756341967238443
+          ]
+        }
+      },
+      "league4-fixed": {
+        "credit": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "passed": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "whole": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "delivery": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "common": {
+          "shared": 39,
+          "only": [
+            0,
+            0
+          ],
+          "delivery_fraction": [
+            0.9859849301996334,
+            0.9859849301996334
+          ],
+          "load_work_ev": [
+            156.98250246231277,
+            156.98250246231277
+          ],
+          "work_vs_ideal": [
+            0.9601571525230937,
+            0.9601571525230937
+          ],
+          "peak_reaction_nn": [
+            3.0110905227191673,
+            3.0110905227191673
+          ],
+          "mount_heat_ev": [
+            1.8762045721929905,
+            1.8762045721929905
+          ]
+        }
+      },
+      "league1-supervised1": {
+        "credit": {
+          "difference": 0.02281446258344163,
+          "interval": [
+            -0.06069677370458411,
+            0.10632569887146737
+          ],
+          "wins": 2,
+          "losses": 1,
+          "ties": 29
+        },
+        "passed": {
+          "difference": 0.0234375,
+          "interval": [
+            -0.0625,
+            0.109375
+          ],
+          "wins": 2,
+          "losses": 1,
+          "ties": 29
+        },
+        "whole": {
+          "difference": 0.0,
+          "interval": [
+            -0.0625,
+            0.0625
+          ],
+          "wins": 1,
+          "losses": 1,
+          "ties": 30
+        },
+        "delivery": {
+          "difference": 0.023154166514231862,
+          "interval": [
+            -0.06201357426665347,
+            0.1083219072951172
+          ],
+          "wins": 2,
+          "losses": 1,
+          "ties": 29
+        },
+        "common": {
+          "shared": 28,
+          "only": [
+            7,
+            4
+          ],
+          "delivery_fraction": [
+            0.9839979092082992,
+            0.9839979092082992
+          ],
+          "load_work_ev": [
+            155.39053948097714,
+            155.39053948097714
+          ],
+          "work_vs_ideal": [
+            0.9555960965547629,
+            0.9555960965547629
+          ],
+          "peak_reaction_nn": [
+            3.3221283157606245,
+            3.3221283157606245
+          ],
+          "mount_heat_ev": [
+            2.1042569360079777,
+            2.1042569360079777
+          ]
+        }
+      },
+      "league1-lookup1": {
+        "credit": {
+          "difference": -0.126144733049209,
+          "interval": [
+            -0.19467283293828755,
+            -0.061010741004366015
+          ],
+          "wins": 0,
+          "losses": 8,
+          "ties": 24
+        },
+        "passed": {
+          "difference": -0.140625,
+          "interval": [
+            -0.21875,
+            -0.0703125
+          ],
+          "wins": 0,
+          "losses": 8,
+          "ties": 24
+        },
+        "whole": {
+          "difference": -0.03125,
+          "interval": [
+            -0.09375,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 31
+        },
+        "delivery": {
+          "difference": -0.13602325596319872,
+          "interval": [
+            -0.211003767425129,
+            -0.06695374502437722
+          ],
+          "wins": 0,
+          "losses": 8,
+          "ties": 24
+        },
+        "common": {
+          "shared": 35,
+          "only": [
+            0,
+            18
+          ],
+          "delivery_fraction": [
+            0.9852726721348536,
+            0.9852726721348536
+          ],
+          "load_work_ev": [
+            165.48714985433904,
+            165.48714985433904
+          ],
+          "work_vs_ideal": [
+            0.9589010123230649,
+            0.9589010123230649
+          ],
+          "peak_reaction_nn": [
+            3.2446108721666556,
+            3.2446108721666556
+          ],
+          "mount_heat_ev": [
+            2.035806829152259,
+            2.035806829152259
+          ]
+        }
+      },
+      "lookup4-lookup1": {
+        "credit": {
+          "difference": 0.06848523281789595,
+          "interval": [
+            0.02048290661753562,
+            0.12327745274473292
+          ],
+          "wins": 4,
+          "losses": 0,
+          "ties": 28
+        },
+        "passed": {
+          "difference": 0.078125,
+          "interval": [
+            0.0234375,
+            0.140625
+          ],
+          "wins": 4,
+          "losses": 0,
+          "ties": 28
+        },
+        "whole": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "delivery": {
+          "difference": 0.07526708161420552,
+          "interval": [
+            0.02262088699952255,
+            0.13560925500041388
+          ],
+          "wins": 4,
+          "losses": 0,
+          "ties": 28
+        },
+        "common": {
+          "shared": 53,
+          "only": [
+            10,
+            0
+          ],
+          "delivery_fraction": [
+            0.9791607601511192,
+            0.9791607601511192
+          ],
+          "load_work_ev": [
+            149.7753610752417,
+            149.7753610752417
+          ],
+          "work_vs_ideal": [
+            0.937887948332189,
+            0.937887948332189
+          ],
+          "peak_reaction_nn": [
+            3.0936585032357633,
+            3.0936585032357633
+          ],
+          "mount_heat_ev": [
+            2.5325776440880756,
+            2.5325776440880756
+          ]
+        }
+      },
+      "supervised4-supervised1": {
+        "credit": {
+          "difference": 0.05316284943573368,
+          "interval": [
+            0.0,
+            0.12883582173761593
+          ],
+          "wins": 2,
+          "losses": 0,
+          "ties": 30
+        },
+        "passed": {
+          "difference": 0.0546875,
+          "interval": [
+            0.0,
+            0.1328125
+          ],
+          "wins": 2,
+          "losses": 0,
+          "ties": 30
+        },
+        "whole": {
+          "difference": 0.03125,
+          "interval": [
+            0.0,
+            0.09375
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 31
+        },
+        "delivery": {
+          "difference": 0.0541609536475586,
+          "interval": [
+            0.0,
+            0.131425774724976
+          ],
+          "wins": 2,
+          "losses": 0,
+          "ties": 30
+        },
+        "common": {
+          "shared": 32,
+          "only": [
+            7,
+            0
+          ],
+          "delivery_fraction": [
+            0.9850253190905687,
+            0.9850253190905687
+          ],
+          "load_work_ev": [
+            146.2875767686153,
+            146.2875767686153
+          ],
+          "work_vs_ideal": [
+            0.9575401318945856,
+            0.9575401318945856
+          ],
+          "peak_reaction_nn": [
+            3.027835709422252,
+            3.027835709422252
+          ],
+          "mount_heat_ev": [
+            1.9011854219819044,
+            1.9011854219819044
+          ]
+        }
+      },
+      "random4-random1": {
+        "credit": {
+          "difference": 0.058497455928801026,
+          "interval": [
+            0.0,
+            0.1261617444699392
+          ],
+          "wins": 3,
+          "losses": 0,
+          "ties": 29
+        },
+        "passed": {
+          "difference": 0.0625,
+          "interval": [
+            0.0,
+            0.1328125
+          ],
+          "wins": 3,
+          "losses": 0,
+          "ties": 29
+        },
+        "whole": {
+          "difference": 0.03125,
+          "interval": [
+            0.0,
+            0.09375
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 31
+        },
+        "delivery": {
+          "difference": 0.06099350881394146,
+          "interval": [
+            0.0,
+            0.13034472130957572
+          ],
+          "wins": 3,
+          "losses": 0,
+          "ties": 29
+        },
+        "common": {
+          "shared": 0,
+          "only": [
+            8,
+            0
+          ],
+          "delivery_fraction": null,
+          "load_work_ev": null,
+          "work_vs_ideal": null,
+          "peak_reaction_nn": null,
+          "mount_heat_ev": null
+        }
+      }
+    }
+  },
+  "by_pair": {
+    "S8-S8": {
+      "windows": 32,
+      "conditions": 128,
+      "changed": {
+        "league": 14,
+        "supervised": 19,
+        "lookup": 21,
+        "random": 24
+      },
+      "policies": {
+        "fixed": {
+          "requests": 32,
+          "passes": 98,
+          "all_four": 12,
+          "credit": 0.7091015565594492,
+          "delivery_zero": 0.7451156583566758,
+          "failures": {
+            "support": 18,
+            "clearance": 15,
+            "throughput": 11,
+            "settled": 13,
+            "ratio": 2
+          },
+          "seated": 128,
+          "mean_peak_nn": 4.802082451968975,
+          "duty_passes": {
+            "warm": 28,
+            "overload_and_faster": 28,
+            "cold": 22,
+            "cold_reverse": 20
+          }
+        },
+        "league1": {
+          "requests": 32,
+          "passes": 94,
+          "all_four": 13,
+          "credit": 0.6838553274156991,
+          "delivery_zero": 0.7169222995561617,
+          "failures": {
+            "throughput": 19,
+            "settled": 22,
+            "support": 20,
+            "clearance": 12,
+            "phase": 8,
+            "ratio": 5
+          },
+          "seated": 128,
+          "mean_peak_nn": 5.042014434810845,
+          "duty_passes": {
+            "warm": 27,
+            "overload_and_faster": 27,
+            "cold": 20,
+            "cold_reverse": 20
+          }
+        },
+        "league4": {
+          "requests": 32,
+          "passes": 97,
+          "all_four": 11,
+          "credit": 0.7066965598627415,
+          "delivery_zero": 0.740028470113216,
+          "failures": {
+            "support": 17,
+            "settled": 19,
+            "phase": 4,
+            "throughput": 13,
+            "clearance": 8,
+            "ratio": 4
+          },
+          "seated": 128,
+          "mean_peak_nn": 4.558809167295695,
+          "duty_passes": {
+            "warm": 29,
+            "overload_and_faster": 29,
+            "cold": 23,
+            "cold_reverse": 16
+          }
+        },
+        "supervised1": {
+          "requests": 32,
+          "passes": 82,
+          "all_four": 9,
+          "credit": 0.5954746135093826,
+          "delivery_zero": 0.6251458478524226,
+          "failures": {
+            "ratio": 11,
+            "throughput": 25,
+            "settled": 30,
+            "support": 25,
+            "clearance": 16,
+            "phase": 12
+          },
+          "seated": 128,
+          "mean_peak_nn": 5.459555799570576,
+          "duty_passes": {
+            "warm": 22,
+            "overload_and_faster": 22,
+            "cold": 17,
+            "cold_reverse": 21
+          }
+        },
+        "supervised4": {
+          "requests": 32,
+          "passes": 99,
+          "all_four": 13,
+          "credit": 0.7193957831442666,
+          "delivery_zero": 0.7545802472762019,
+          "failures": {
+            "settled": 19,
+            "phase": 4,
+            "throughput": 14,
+            "clearance": 9,
+            "ratio": 4,
+            "support": 15
+          },
+          "seated": 128,
+          "mean_peak_nn": 4.387011891091672,
+          "duty_passes": {
+            "warm": 29,
+            "overload_and_faster": 29,
+            "cold": 23,
+            "cold_reverse": 18
+          }
+        },
+        "lookup1": {
+          "requests": 32,
+          "passes": 93,
+          "all_four": 14,
+          "credit": 0.673655753827155,
+          "delivery_zero": 0.7077582291928669,
+          "failures": {
+            "support": 22,
+            "throughput": 16,
+            "settled": 21,
+            "clearance": 15,
+            "phase": 1,
+            "ratio": 2
+          },
+          "seated": 128,
+          "mean_peak_nn": 4.905276587531728,
+          "duty_passes": {
+            "warm": 27,
+            "overload_and_faster": 26,
+            "cold": 17,
+            "cold_reverse": 23
+          }
+        },
+        "lookup4": {
+          "requests": 32,
+          "passes": 93,
+          "all_four": 12,
+          "credit": 0.6745650512273453,
+          "delivery_zero": 0.7084059288175496,
+          "failures": {
+            "support": 21,
+            "throughput": 13,
+            "settled": 22,
+            "ratio": 4,
+            "clearance": 7
+          },
+          "seated": 128,
+          "mean_peak_nn": 4.898449584274865,
+          "duty_passes": {
+            "warm": 28,
+            "overload_and_faster": 28,
+            "cold": 18,
+            "cold_reverse": 19
+          }
+        },
+        "random1": {
+          "requests": 32,
+          "passes": 68,
+          "all_four": 8,
+          "credit": 0.487172381361351,
+          "delivery_zero": 0.5153333872357174,
+          "failures": {
+            "ratio": 23,
+            "throughput": 31,
+            "settled": 47,
+            "support": 30,
+            "clearance": 10,
+            "phase": 2
+          },
+          "seated": 128,
+          "mean_peak_nn": 5.8865869911498425,
+          "duty_passes": {
+            "warm": 18,
+            "overload_and_faster": 15,
+            "cold": 19,
+            "cold_reverse": 16
+          }
+        },
+        "random4": {
+          "requests": 32,
+          "passes": 91,
+          "all_four": 12,
+          "credit": 0.6561648602333218,
+          "delivery_zero": 0.691407812062012,
+          "failures": {
+            "support": 21,
+            "settled": 23,
+            "phase": 6,
+            "throughput": 16,
+            "clearance": 6,
+            "ratio": 7
+          },
+          "seated": 128,
+          "mean_peak_nn": 4.9894584231396255,
+          "duty_passes": {
+            "warm": 28,
+            "overload_and_faster": 25,
+            "cold": 23,
+            "cold_reverse": 15
+          }
+        }
+      }
+    },
+    "S8-S16": {
+      "windows": 32,
+      "conditions": 128,
+      "changed": {
+        "league": 17,
+        "supervised": 20,
+        "lookup": 10,
+        "random": 26
+      },
+      "policies": {
+        "fixed": {
+          "requests": 32,
+          "passes": 37,
+          "all_four": 6,
+          "credit": 0.26876492977483024,
+          "delivery_zero": 0.2808116846449981,
+          "failures": {
+            "throughput": 43,
+            "settled": 87,
+            "support": 47,
+            "ratio": 17,
+            "clearance": 13
+          },
+          "seated": 128,
+          "mean_peak_nn": 6.176518937422595,
+          "duty_passes": {
+            "warm": 10,
+            "overload_and_faster": 10,
+            "cold": 7,
+            "cold_reverse": 10
+          }
+        },
+        "league1": {
+          "requests": 32,
+          "passes": 43,
+          "all_four": 6,
+          "credit": 0.3107830359510784,
+          "delivery_zero": 0.3265408369861057,
+          "failures": {
+            "throughput": 37,
+            "settled": 79,
+            "support": 41,
+            "clearance": 23,
+            "ratio": 8
+          },
+          "seated": 128,
+          "mean_peak_nn": 6.224572092928031,
+          "duty_passes": {
+            "warm": 12,
+            "overload_and_faster": 15,
+            "cold": 7,
+            "cold_reverse": 9
+          }
+        },
+        "league4": {
+          "requests": 32,
+          "passes": 46,
+          "all_four": 5,
+          "credit": 0.3326282345283409,
+          "delivery_zero": 0.3505309225403702,
+          "failures": {
+            "settled": 71,
+            "throughput": 36,
+            "ratio": 12,
+            "clearance": 28,
+            "support": 45,
+            "phase": 1
+          },
+          "seated": 128,
+          "mean_peak_nn": 6.360979653489658,
+          "duty_passes": {
+            "warm": 17,
+            "overload_and_faster": 17,
+            "cold": 6,
+            "cold_reverse": 6
+          }
+        },
+        "supervised1": {
+          "requests": 32,
+          "passes": 40,
+          "all_four": 6,
+          "credit": 0.2899424141993231,
+          "delivery_zero": 0.30387565794255206,
+          "failures": {
+            "throughput": 38,
+            "settled": 84,
+            "support": 38,
+            "clearance": 21,
+            "ratio": 6
+          },
+          "seated": 128,
+          "mean_peak_nn": 6.22870901285502,
+          "duty_passes": {
+            "warm": 10,
+            "overload_and_faster": 14,
+            "cold": 7,
+            "cold_reverse": 9
+          }
+        },
+        "supervised4": {
+          "requests": 32,
+          "passes": 36,
+          "all_four": 5,
+          "credit": 0.262944289585922,
+          "delivery_zero": 0.2753188345899704,
+          "failures": {
+            "throughput": 44,
+            "settled": 82,
+            "support": 51,
+            "clearance": 32,
+            "ratio": 9,
+            "phase": 1
+          },
+          "seated": 128,
+          "mean_peak_nn": 7.045230028377514,
+          "duty_passes": {
+            "warm": 13,
+            "overload_and_faster": 12,
+            "cold": 5,
+            "cold_reverse": 6
+          }
+        },
+        "lookup1": {
+          "requests": 32,
+          "passes": 47,
+          "all_four": 6,
+          "credit": 0.33929615469382995,
+          "delivery_zero": 0.3570674213652466,
+          "failures": {
+            "throughput": 43,
+            "settled": 72,
+            "clearance": 31,
+            "support": 47,
+            "ratio": 13,
+            "phase": 1
+          },
+          "seated": 128,
+          "mean_peak_nn": 6.8296453065225595,
+          "duty_passes": {
+            "warm": 16,
+            "overload_and_faster": 14,
+            "cold": 9,
+            "cold_reverse": 8
+          }
+        },
+        "lookup4": {
+          "requests": 32,
+          "passes": 48,
+          "all_four": 5,
+          "credit": 0.3463993488689109,
+          "delivery_zero": 0.36547360978864896,
+          "failures": {
+            "throughput": 45,
+            "settled": 70,
+            "support": 47,
+            "clearance": 33,
+            "ratio": 14,
+            "phase": 1
+          },
+          "seated": 128,
+          "mean_peak_nn": 6.876679402225505,
+          "duty_passes": {
+            "warm": 18,
+            "overload_and_faster": 15,
+            "cold": 9,
+            "cold_reverse": 6
+          }
+        },
+        "random1": {
+          "requests": 32,
+          "passes": 4,
+          "all_four": 0,
+          "credit": 0.028237832382022612,
+          "delivery_zero": 0.030391013045597586,
+          "failures": {
+            "ratio": 27,
+            "throughput": 85,
+            "settled": 121,
+            "support": 69,
+            "clearance": 37
+          },
+          "seated": 128,
+          "mean_peak_nn": 8.697010985914055,
+          "duty_passes": {
+            "warm": 1,
+            "overload_and_faster": 2,
+            "cold": 0,
+            "cold_reverse": 1
+          }
+        },
+        "random4": {
+          "requests": 32,
+          "passes": 20,
+          "all_four": 2,
+          "credit": 0.14347070741778606,
+          "delivery_zero": 0.15181428036846922,
+          "failures": {
+            "settled": 104,
+            "throughput": 65,
+            "ratio": 14,
+            "clearance": 36,
+            "support": 61,
+            "phase": 2
+          },
+          "seated": 128,
+          "mean_peak_nn": 8.158677892478844,
+          "duty_passes": {
+            "warm": 7,
+            "overload_and_faster": 7,
+            "cold": 3,
+            "cold_reverse": 3
+          }
+        }
+      }
+    },
+    "S16-S16": {
+      "windows": 32,
+      "conditions": 128,
+      "changed": {
+        "league": 22,
+        "supervised": 21,
+        "lookup": 19,
+        "random": 24
+      },
+      "policies": {
+        "fixed": {
+          "requests": 32,
+          "passes": 124,
+          "all_four": 30,
+          "credit": 0.9169460852564686,
+          "delivery_zero": 0.949599727651423,
+          "failures": {
+            "settled": 4,
+            "support": 1
+          },
+          "seated": 128,
+          "mean_peak_nn": 2.4074783990351083,
+          "duty_passes": {
+            "warm": 32,
+            "overload_and_faster": 31,
+            "cold": 31,
+            "cold_reverse": 30
+          }
+        },
+        "league1": {
+          "requests": 32,
+          "passes": 123,
+          "all_four": 29,
+          "credit": 0.9095691191120692,
+          "delivery_zero": 0.9421599083014298,
+          "failures": {
+            "support": 3,
+            "settled": 3
+          },
+          "seated": 128,
+          "mean_peak_nn": 2.343972402454348,
+          "duty_passes": {
+            "warm": 32,
+            "overload_and_faster": 30,
+            "cold": 31,
+            "cold_reverse": 30
+          }
+        },
+        "league4": {
+          "requests": 32,
+          "passes": 123,
+          "all_four": 29,
+          "credit": 0.9115671248429376,
+          "delivery_zero": 0.9428598264750888,
+          "failures": {
+            "settled": 3,
+            "support": 2
+          },
+          "seated": 128,
+          "mean_peak_nn": 2.2420659854470983,
+          "duty_passes": {
+            "warm": 31,
+            "overload_and_faster": 30,
+            "cold": 31,
+            "cold_reverse": 31
+          }
+        },
+        "supervised1": {
+          "requests": 32,
+          "passes": 122,
+          "all_four": 28,
+          "credit": 0.9043194153563704,
+          "delivery_zero": 0.9350584387793488,
+          "failures": {
+            "settled": 4,
+            "support": 3
+          },
+          "seated": 128,
+          "mean_peak_nn": 2.267371123801672,
+          "duty_passes": {
+            "warm": 31,
+            "overload_and_faster": 29,
+            "cold": 31,
+            "cold_reverse": 31
+          }
+        },
+        "supervised4": {
+          "requests": 32,
+          "passes": 123,
+          "all_four": 29,
+          "credit": 0.9142112497353121,
+          "delivery_zero": 0.9437776845244037,
+          "failures": {
+            "settled": 4,
+            "support": 1
+          },
+          "seated": 128,
+          "mean_peak_nn": 2.119339849272047,
+          "duty_passes": {
+            "warm": 31,
+            "overload_and_faster": 31,
+            "cold": 31,
+            "cold_reverse": 30
+          }
+        },
+        "lookup1": {
+          "requests": 32,
+          "passes": 123,
+          "all_four": 29,
+          "credit": 0.9089882915205048,
+          "delivery_zero": 0.9418672284748022,
+          "failures": {
+            "settled": 3,
+            "support": 5
+          },
+          "seated": 128,
+          "mean_peak_nn": 2.402805611749363,
+          "duty_passes": {
+            "warm": 30,
+            "overload_and_faster": 30,
+            "cold": 31,
+            "cold_reverse": 32
+          }
+        },
+        "lookup4": {
+          "requests": 32,
+          "passes": 126,
+          "all_four": 30,
+          "credit": 0.9316415126010451,
+          "delivery_zero": 0.964799329156391,
+          "failures": {
+            "settled": 1,
+            "support": 1
+          },
+          "seated": 128,
+          "mean_peak_nn": 2.2427149644780586,
+          "duty_passes": {
+            "warm": 32,
+            "overload_and_faster": 31,
+            "cold": 32,
+            "cold_reverse": 31
+          }
+        },
+        "random1": {
+          "requests": 32,
+          "passes": 123,
+          "all_four": 28,
+          "credit": 0.9042576774756859,
+          "delivery_zero": 0.9395479287646817,
+          "failures": {
+            "support": 2,
+            "settled": 3
+          },
+          "seated": 128,
+          "mean_peak_nn": 2.4568148901779083,
+          "duty_passes": {
+            "warm": 32,
+            "overload_and_faster": 30,
+            "cold": 31,
+            "cold_reverse": 30
+          }
+        },
+        "random4": {
+          "requests": 32,
+          "passes": 121,
+          "all_four": 26,
+          "credit": 0.8913450595112555,
+          "delivery_zero": 0.9248733855185551,
+          "failures": {
+            "support": 2,
+            "settled": 4,
+            "clearance": 1
+          },
+          "seated": 128,
+          "mean_peak_nn": 2.3661430853689085,
+          "duty_passes": {
+            "warm": 32,
+            "overload_and_faster": 30,
+            "cold": 31,
+            "cold_reverse": 28
+          }
+        }
+      }
+    }
+  },
+  "refinement": {
+    "programs": {
+      "n": 568,
+      "gains": 3,
+      "losses": 4,
+      "credit_change": -0.0015283199869049527
+    },
+    "policies": {
+      "fixed": {
+        "n": 128,
+        "gains": 0,
+        "losses": 2,
+        "credit_change": -0.012901685931118265
+      },
+      "league1": {
+        "n": 128,
+        "gains": 0,
+        "losses": 0,
+        "credit_change": 4.458140494151448e-05
+      },
+      "league4": {
+        "n": 128,
+        "gains": 1,
+        "losses": 1,
+        "credit_change": -0.0011689680685152415
+      },
+      "supervised1": {
+        "n": 128,
+        "gains": 0,
+        "losses": 1,
+        "credit_change": -0.006317753680392223
+      },
+      "supervised4": {
+        "n": 128,
+        "gains": 0,
+        "losses": 1,
+        "credit_change": -0.00777051478419404
+      },
+      "lookup1": {
+        "n": 128,
+        "gains": 1,
+        "losses": 0,
+        "credit_change": 0.006147365712243139
+      },
+      "lookup4": {
+        "n": 128,
+        "gains": 1,
+        "losses": 1,
+        "credit_change": -0.0012420819595340632
+      },
+      "random1": {
+        "n": 128,
+        "gains": 1,
+        "losses": 0,
+        "credit_change": 0.006700198096768691
+      },
+      "random4": {
+        "n": 128,
+        "gains": 2,
+        "losses": 0,
+        "credit_change": 0.013556333992001773
+      }
+    }
+  }
+}

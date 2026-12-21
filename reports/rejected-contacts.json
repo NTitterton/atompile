@@ -1,0 +1,107 @@
+{
+  "h15558-3-opened": {
+    "input_sha256": "8f7044aa9025c440e951c6b753e55a0cac96c1fa665e538d4d5bd6a2e992d585",
+    "log_sha256": "2fce06592b00e5d160065b715a742031c263ea7541ff748450bd8b6bfbf2efe7",
+    "script_sha256": "f1c90f4f6a12275afc619622051e2973e7c88373759953ed3741640a2342b09d",
+    "method": "pbe-def2-svp-1",
+    "control": {
+      "sha256": "7665bb68adbbe85c1623f6dd4460019d405aaea5cc25a95546aadc2bb61d7d54",
+      "source": "5a60be3f37e3de54a44d1555ab0aa05f37578368fe7e2641300fdbb9f5ea13d1",
+      "reference": "fda1855475cedcb39ef2cfa091cc16bca1214cf05ac5d8b6c1b6cb7b577daebc",
+      "max_force_error_ev_a": 6.804250939718148e-05,
+      "energy_error_ev": 2.5684130378067493e-09,
+      "orbital_residual": 1.9201428118950165e-06
+    },
+    "gap_hartree": -0.0007863507305329864,
+    "orbital_residual": 1.196281925731628e-06,
+    "energy_check_hartree": 1.2732925824820995e-11,
+    "newton": [
+      {
+        "energy_hartree": -2426.92673787496,
+        "gradient": 0.000213172,
+        "seconds": 5210.1
+      },
+      {
+        "energy_hartree": -2426.92673789108,
+        "gradient": 2.1705e-05,
+        "seconds": 6847.3
+      },
+      {
+        "energy_hartree": -2426.92673789107,
+        "gradient": 1.196e-06,
+        "seconds": 7232.7
+      }
+    ],
+    "excluded": "Nonpositive gap with integer occupations"
+  },
+  "h15558-3-damped": {
+    "input_sha256": "e84ec57b741be88ce752567fe140e484c4ff95dcda33a24260f25d78d7518451",
+    "log_sha256": "aac779b3216bee4235f926f27b76ec01edad8e693c4af0a2894e28c5e0f950b3",
+    "script_sha256": "f1c90f4f6a12275afc619622051e2973e7c88373759953ed3741640a2342b09d",
+    "method": "pbe-def2-svp-1",
+    "control": {
+      "sha256": "7665bb68adbbe85c1623f6dd4460019d405aaea5cc25a95546aadc2bb61d7d54",
+      "source": "5a60be3f37e3de54a44d1555ab0aa05f37578368fe7e2641300fdbb9f5ea13d1",
+      "reference": "fda1855475cedcb39ef2cfa091cc16bca1214cf05ac5d8b6c1b6cb7b577daebc",
+      "max_force_error_ev_a": 6.804250939718148e-05,
+      "energy_error_ev": 2.5684130378067493e-09,
+      "orbital_residual": 1.9201428118950165e-06
+    },
+    "gap_hartree": -0.003232679027870805,
+    "orbital_residual": 1.6387023872484233e-06,
+    "energy_check_hartree": 1.2732925824820995e-11,
+    "newton": [
+      {
+        "energy_hartree": -2426.91025945142,
+        "gradient": 4.8e-05,
+        "seconds": 5839.2
+      },
+      {
+        "energy_hartree": -2426.91025945174,
+        "gradient": 1.8032e-05,
+        "seconds": 6955.8
+      },
+      {
+        "energy_hartree": -2426.91025945172,
+        "gradient": 1.639e-06,
+        "seconds": 7356.7
+      }
+    ],
+    "excluded": "Nonpositive gap with integer occupations"
+  },
+  "h15703-3-damped": {
+    "input_sha256": "d3c25fb9959a18a2888b238d31625111e4a77d13ef9cc79df36123681c9dcc85",
+    "log_sha256": "11f23a85e7d8cb68c10a5100697743a9358a946b5a84a05d85361e68cabdd3e2",
+    "script_sha256": "f1c90f4f6a12275afc619622051e2973e7c88373759953ed3741640a2342b09d",
+    "method": "pbe-def2-svp-1",
+    "control": {
+      "sha256": "7665bb68adbbe85c1623f6dd4460019d405aaea5cc25a95546aadc2bb61d7d54",
+      "source": "5a60be3f37e3de54a44d1555ab0aa05f37578368fe7e2641300fdbb9f5ea13d1",
+      "reference": "fda1855475cedcb39ef2cfa091cc16bca1214cf05ac5d8b6c1b6cb7b577daebc",
+      "max_force_error_ev_a": 6.804250939718148e-05,
+      "energy_error_ev": 2.5684130378067493e-09,
+      "orbital_residual": 1.9201428118950165e-06
+    },
+    "gap_hartree": -0.00022522125643079094,
+    "orbital_residual": 1.7955845950677903e-06,
+    "energy_check_hartree": 2.546585164964199e-11,
+    "newton": [
+      {
+        "energy_hartree": -2426.91032275125,
+        "gradient": 0.001162128,
+        "seconds": 6040.5
+      },
+      {
+        "energy_hartree": -2426.91032297557,
+        "gradient": 6.054e-06,
+        "seconds": 8430.9
+      },
+      {
+        "energy_hartree": -2426.91032297552,
+        "gradient": 1.795e-06,
+        "seconds": 8832.9
+      }
+    ],
+    "excluded": "Nonpositive gap with integer occupations"
+  }
+}

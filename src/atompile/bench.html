@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Inside AtomPile · Science questions</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f5f1;--ink:#192a31;--text:#435660;--line:#ccdadb;--white:#fff;--blue:#2255b2;--active:#eaf1ff;--mint:#ddf4eb;--green:#11674d;--red:#a33129;--pink:#fff1ec;--gold:#ffcb75;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#0e181d;--ink:#edf2f3;--text:#bdcace;--line:#39535d;--white:#18252e;--blue:#a4c5fe;--active:#20375b;--green:#82dfbc;--mint:#163f36;--red:#ffada4;--pink:#48292b}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 var(--sans);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+main{width:min(1160px,94vw);margin:0 auto;padding:30px 0 40px}
+header,nav,.row,.spread,.actions,.toolbar,.brand{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+header,.spread,nav{justify-content:space-between}
+.brand{font-weight:680;letter-spacing:-.6px;font-size:23px}
+.brand svg{color:var(--blue)}.brand span{color:var(--text);font-weight:450;letter-spacing:-.2px;font-size:17px;border-left:1px solid var(--line);padding-left:14px}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,2.2vw,26px);font-weight:600;line-height:1.3;letter-spacing:-.5px;text-wrap:pretty}h2{font-size:15px}
+.muted,small{color:var(--text)}small{font-size:13px}
+.caps{font:600 11px/1.35 var(--mono);letter-spacing:1px;text-transform:uppercase}
+nav{padding:18px 0;margin-top:20px;border-top:1px solid var(--line)}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--white);padding:9px 13px;max-width:100%}
+nav label{font-size:12px;color:var(--text);font-weight:550;display:flex;align-items:center;gap:8px}
+nav select{font:500 14px var(--sans);color:var(--ink);padding-right:20px}
+button,select{cursor:pointer}
+button:hover:enabled,select:hover,button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--active)}
+button:disabled{cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#position{font:14px var(--mono)}
+#alignment{margin-top:9px;font-size:14px}
+#revision{font-size:14px;margin-top:8px;padding-top:8px;border-top:1px solid currentColor}
+.filters{max-width:100%}.filters label{min-width:0;max-width:100%}.filters select{min-width:0}
+.feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:15px;min-width:0}
+.task{padding:clamp(18px,2vw,30px);display:flex;flex-direction:column;gap:18px}
+.task .caps{color:var(--blue)}
+.well{background:#10222d;color:#f0f6ff;border-radius:15px;position:relative;overflow:hidden}
+.well canvas{display:block;width:100%;height:clamp(330px,42vw,488px);cursor:grab;touch-action:none}
+.well canvas:active{cursor:grabbing}
+.well .spread,.toolbar{padding:12px 16px}
+.well #mode{font:500 12px var(--mono);color:#c1d8e5}
+.well .spread{border-bottom:1px solid #38505a}
+.toolbar{justify-content:space-between;gap:7px;border-top:1px solid #38505a}
+.well button{border-color:#415967;border-radius:6px;background:#203847;color:#eff8fc;font-size:13px;min-height:34px;min-width:35px;padding:6px 11px}
+.well button[aria-pressed=true],.well button:hover{background:#bde2ef;color:#10222d}
+#pick{padding:0 16px 15px;line-height:1.5;color:#dae8eb;font:13px/1.5 var(--mono);min-height:34px}
+#mode{min-width:0}.hint{font-size:13px;color:#bed4dc}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#choices.wide{grid-template-columns:1fr}
+#choices button{display:flex;gap:11px;text-align:left;align-items:center;line-height:1.4;min-height:46px;overflow-wrap:anywhere}
+#choices button strong{font:600 13px var(--mono);color:var(--text);padding-right:9px;border-right:1px solid var(--line)}
+#choices button.ok,#choices button.ok strong{background:var(--mint);border-color:var(--green);color:var(--green)}
+#choices button.no,#choices button.no strong{background:var(--pink);color:var(--red);border-color:var(--red)}
+#choices button::after{margin-left:auto}
+#choices button.ok::after{content:"✓"}#choices button.no::after{content:"×"}
+#reveal{font-weight:600;color:var(--blue)}
+#evidence{padding:14px 16px;border-radius:8px;background:var(--mint);color:var(--green);overflow-wrap:anywhere}
+#why{font-size:14px;margin-top:5px}#answers{margin-top:auto}
+.score{font-size:14px;display:grid;grid-template-columns:1.25fr 1fr auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:9px 0}
+.score:last-child{border-bottom:0}
+.score b{font:600 13px var(--mono)}
+.track{display:block;position:relative;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue)}
+.score .right{color:var(--green)}.score .wrong{color:var(--red)}
+.score .mark{font-size:12px;color:var(--text);display:block}
+.flexEnd{margin-top:auto}.data{padding:15px 18px;margin-top:14px}
+details{font-size:14px}summary{cursor:pointer;font-weight:600}
+pre,.break{overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-word}
+pre{font:13px/1.55 var(--mono)}
+.data p{font-size:14px;margin:9px 0}
+.metrics{margin-top:24px;padding:18px 22px}
+#rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+#rates .num{font-size:24px;letter-spacing:-.6px;font-weight:600}
+#rates div:last-child{font-size:13px;color:var(--text)}
+#next{font-weight:580}.rightSide{min-width:0}
+#empty{padding:26px}
+footer{padding-top:16px;font-size:13px;color:var(--text)}
+[hidden]{display:none!important}
+@media(max-width:870px){.feature{grid-template-columns:1fr;gap:15px}.well canvas{height:clamp(298px,58vw,430px)}nav label{flex-wrap:wrap;gap:4px}nav .row{width:100%}.pager{justify-content:space-between}.task{gap:14px}main{padding-top:17px}}
+@media(max-width:550px){nav select{font-size:16px;max-width:100%;padding-right:7px}nav{margin-top:10px;gap:11px;padding:12px 0}.brand{font-size:20px}.brand span{font-size:15px}.row{gap:7px}.well button,button,select{min-height:42px}#choices{gap:7px}.well .spread,.toolbar{padding:10px 12px}.task{padding:15px}#choices button{padding:10px;gap:6px}.score{grid-template-columns:1.24fr .9fr auto;gap:8px;font-size:13px}#choices button strong{padding-right:6px}#rates{gap:8px}#rates .num{font-size:20px}#rates div{font-size:13px}.metrics{padding:14px}.filters{align-items:flex-end}.filters label{flex-direction:column;align-items:flex-start;min-width:0;flex:1 0 40%}.filters label select{width:100%}.hint{font-size:12px}#pick{font-size:12px}header small{font-size:12px}}
+</style>
+<main>
+<header><div class="brand"><svg width="34" height="36" viewBox="0 0 38 42" fill="none" aria-hidden="true"><path d="m19 4 15 9v16l-15 9-15-9V13zm0 17v17M4 13l15 8 15-8M19 4v17" stroke="currentColor" stroke-width="1.7"/><g fill="currentColor"><circle cx="19" cy="4" r="3.4"/><circle cx="34" cy="13" r="3.4"/><circle cx="4" cy="29" r="3.4"/><circle cx="19" cy="21" r="4"/></g></svg>AtomPile <span>Science questions</span></div><small id="size"></small></header>
+<p id="alignment" class="muted"></p>
+<nav aria-label="Question selection">
+<div class="row filters">
+<label>Task<select id="task"></select></label><label>Source<select id="source"></select></label>
+<label id="labelScope">Label check<select id="review"><option value="">All questions</option><option value="reference">ANI-2x forces</option><option value="corrected">Changed keys</option></select></label>
+<label id="changeLabel">Self-play<select id="change"><option value="">All results</option><option value="gain">Newly correct</option><option value="loss">Newly wrong</option><option value="yes">Both correct</option><option value="no">Both wrong</option></select></label>
+</div>
+<div class="row pager"><button id="prev">← Back</button><span id="position" aria-live="polite"></span><button id="next">Next →</button></div>
+</nav>
+<div id="empty" class="card" hidden>No matching questions. Change a filter to see other results.</div>
+<div id="feature" class="feature">
+<section class="rightSide" aria-label="Atomic structure">
+<div class="well">
+<div class="spread"><span id="mode"></span>
+<div class="row"><span id="frames"><button id="first">A</button> <button id="second">B</button></span><button id="reset">Reset view</button></div></div>
+<canvas id="scene" aria-label="Rotatable atomic geometry"></canvas>
+<div class="toolbar"><span class="hint">Drag to rotate · Pick a site</span><div class="row"><button id="labels" aria-pressed="true">Labels</button><button id="shrink" aria-label="Zoom out">−</button><button id="grow" aria-label="Zoom in">+</button></div></div>
+<p id="pick" aria-live="polite"></p>
+</div>
+<details class="data card" id="raw"><summary>Exact prompt and provenance</summary><pre id="prompt"></pre><p id="trace" class="break muted"></p><p class="break muted" id="key"></p></details>
+</section>
+<section class="task card">
+<div class="spread"><span class="caps" id="type"></span><small id="name"></small></div>
+<h1 id="question"></h1>
+<div id="choices"></div>
+<div class="spread" id="try"><button id="reveal">Show answer</button><small>Choose an answer or reveal it.</small></div>
+<div id="evidence" hidden aria-live="polite"><strong id="verdict"></strong><p id="why"></p><p id="revision" hidden></p></div>
+<div id="answers" hidden><div class="spread"><h2>Model choices</h2><small id="winner"></small></div><div id="models"></div><small>Probability of the chosen letter among the offered options. A tick marks a correct answer.</small></div>
+<div class="flexEnd" id="notice"><small id="description"></small></div>
+</section>
+</div>
+<section class="card metrics" id="stats" hidden>
+<div class="spread"><h2>Accuracy on this selection</h2><small id="scope"></small></div><div id="rates"></div>
+</section>
+<footer><p id="about"></p></footer>
+</main>
+<script type="application/json" id="measurements">%%SCIENCE%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("measurements").textContent);
+const set=(id,text)=>{$(id).textContent=text},show=(id,active)=>{$(id).hidden=!active};
+function el(name,text,cls){
+  const x=document.createElement(name);
+  if(text!=null)x.textContent=text;
+  if(cls)x.className=cls;
+  return x;
+}
+const letter=i=>String.fromCharCode(65+i), count=x=>x.toLocaleString("en-US"), isTest=data.split==="test";
+const method=["Pretrained","Supervised","Self-play"], taskList=Object.keys(data.names);
+function fmt(v,k=3){return Number(v).toFixed(k).replace(/^-0\.0+$/,(s)=>s.slice(1))}
+const coord=v=>v.map(n=>fmt(n)).join("  ");
+const percent=v=>fmt(100*v,1)+"%";
+let selected=[],index=0,row,truth=false,frame=0,user="",pick=-1,labels=true,
+    pitch=-.37,yaw=.63,zoom=1,active=null,dots=[],moved=false;
+const canvas=$("scene"),ctx=canvas.getContext("2d");
+function populate(id,entries,start) {
+  const c=$(id);c.replaceChildren();
+  for (const [k,text] of [["",start],...entries]) {
+    const opt=el("option",text);opt.value=k;c.append(opt);
+  }
+}
+const colors={C:"#aebfcf",H:"#f1f2eb",O:"#ff836f",N:"#7fa4ff",F:"#8de1ac",S:"#f4cf69",P:"#ff9f60",Si:"#f0b695",Fe:"#ef9183",B:"#e4a2dc",Cu:"#eaa575",Al:"#bab6fb",Cl:"#75d9a0",Li:"#f5a2ec",Na:"#7ac4ee",Mg:"#96cc98",Ge:"#e0b383",Ni:"#62cbcf","?":"#ffd386"};
+const accents=["#69e0ce","#ffca7a"];
+function tint(element){
+  if(colors[element])return colors[element];
+  const t=Array.from(element).reduce((v,c)=>v*19+c.charCodeAt(0),0);
+  return "hsl("+t%360+",57%,75%)";
+}
+function rotate(a){
+  const [x,y,z]=a, c=Math.cos(yaw),s=Math.sin(yaw),d=Math.cos(pitch),e=Math.sin(pitch);
+  const px=c*x+s*z,pz=c*z-s*x;
+  return [px,d*y-e*pz,e*y+d*pz];
+}
+function cellEdges(cell) {
+  if(!cell)return [];
+  const pts=Array.from({length:8},(_,i)=>[0,1,2].map(k=>cell.reduce((sum,v,j)=>sum+((1<<j)&i?v[k]:0),0)));
+  const edges=[];
+  pts.forEach((v,i)=>{for(let m=1;m<=4;m*=2)if(!(i&m))edges.push([v,pts[i|m]])});
+  return edges;
+}
+function draw(){
+  if(!row||!selected.length)return;
+  const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  if(!W||!H)return;
+  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
+    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const grad=ctx.createRadialGradient(.46*W,.45*H,0,.46*W,.45*H,.72*Math.hypot(W,H));
+  grad.addColorStop(0,"#244052");grad.addColorStop(1,"#0c1c27");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  const local=!!row.radii,atoms=row.atoms[frame], vectors=atoms.map(a=>a.slice(2));
+  const cell=cellEdges(row.cells?.[frame]), cloud=[...vectors,...cell.flat()];
+  const mid=local?[0,0,0]:[0,1,2].map(i=>(Math.max(...cloud.map(v=>v[i]))+Math.min(...cloud.map(v=>v[i])))/2);
+  const offset=v=>v.map((x,i)=>x-mid[i]);
+  const extent=Math.max(1,...cloud.map(v=>Math.hypot(...offset(v))));
+  const length=Math.min(W,H)*.396*zoom,unit=length/extent;
+  function project(v){const [x,y,z]=rotate(offset(v));return [W/2+x*unit,H/2-y*unit,z]}
+  function line(a,b,color,width,dashed=false){
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.setLineDash(dashed?[4,4]:[]);
+    ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();ctx.setLineDash([]);
+  }
+  function tag(pos,label,color="#efefef",size=12){
+    ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="600 "+size+"px system-ui";ctx.fillText(label,pos[0],pos[1]);
+  }
+  function ring(p,r,color,width=2){
+    ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
+  }
+  for(const [a,b] of cell)line(project(a),project(b),"#708e9d",1,true);
+  const pos=vectors.map(project), terms=row.signals;
+  const emphasis=new Map();
+  if(local) {
+    for(let j=1;j<pos.length;j++){
+      const important=row.task==="angle"&&j<=2||truth&&row.task==="shell"&&row.radii[j-1]<=row.cutoff;
+      line(pos[0],pos[j],important?accents[0]:"#7e9bab",important?2:1.2,!important);
+      if(important)emphasis.set(j,0);
+    }
+    if(row.task==="angle"){
+      const a=vectors[1],b=vectors[2],na=Math.hypot(...a),nb=Math.hypot(...b),r=.58*Math.min(na,nb);
+      const x=a.map(v=>v/na),y=b.map(v=>v/nb);
+      const t=Math.acos(Math.max(-1,Math.min(1,x.reduce((z,v,i)=>z+v*y[i],0))));
+      if(Math.abs(Math.sin(t))>.0001){
+        let prior;
+        for(let j=0;j<=40;j++){
+          const point=project(x.map((v,i)=>r*(v*Math.sin(t*(40-j)/40)+y[i]*Math.sin(t*j/40))/Math.sin(t)));
+          if(prior)line(prior,point,accents[0],2);prior=point;
+        }
+      }
+    }
+    if(truth&&row.task==="force"){
+      const f=terms.target_force_ev_a,a=pos[0],b=project(f.map(v=>v/Math.hypot(...f)*extent*.88));
+      const theta=Math.atan2(b[1]-a[1],b[0]-a[0]);
+      line(a,b,accents[1],3);
+      for(const sign of [-1,1])line(b,[b[0]-12*Math.cos(theta+sign*.45),b[1]-12*Math.sin(theta+sign*.45)],accents[1],3);
+    }
+  }
+  if(row.task==="population")terms.sites.forEach((j,i)=>emphasis.set(j,i));
+  if(row.task==="density")terms.pairs.forEach(([u,v],i)=>line(pos[u],pos[v],accents[i],3));
+  if(row.task==="phonon")emphasis.set(0,0);
+  const maxRadius=Math.min(24,Math.max(5,Math.min(W,H)/Math.sqrt(atoms.length)*.19));
+  dots=atoms.map(([atom,element],i)=>{
+    const symbol=!truth&&row.task==="species"&&atom===terms.center?"?":element;
+    const radius=Math.max(3,Math.min(32,maxRadius*Math.sqrt(zoom)*(local&&i===0?1.15:symbol==="H"?.73:1)));
+    return {p:pos[i],radius,i,symbol};
+  }).sort((a,b)=>a.p[2]-b.p[2]);
+  if(local)dots.push(...dots.splice(dots.findIndex(t=>t.i===0),1));
+  for(const {p:[x,y],radius:r,i,symbol} of dots){
+    const g=ctx.createRadialGradient(x-r*.28,y-r*.37,.7,x,y,r);
+    g.addColorStop(0,"#fffffff2");g.addColorStop(.32,tint(symbol));g.addColorStop(.65,tint(symbol));g.addColorStop(1,"#345266");
+    ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=g;ctx.fill();
+    if(emphasis.has(i))ring([x,y],r+3,accents[emphasis.get(i)]);
+    if(i===pick)ring([x,y],r+6,"#ffffff",1.6);
+    if(local&&i===0)ring([x,y],r+3,accents[1]);
+    if((labels||i===pick||local&&i===0)&&(r>=9||i===pick)){
+      if(r>=9)tag([x,y],symbol,"#12202e",Math.min(15,r*.94));
+      else tag([x,y-r-12],symbol);
+    }
+
+  }
+  if(row.task==="density"||row.task==="population"){
+    const marks=[], density=row.task==="density";
+    const anchors=density?terms.pairs.map(([u,v])=>[(pos[u][0]+pos[v][0])/2,(pos[u][1]+pos[v][1])/2]):terms.sites.map(j=>pos[j]);
+    anchors.forEach((p,i)=>{
+      let site=p,score=-Infinity;
+      for(let t=0;t<16;t++){
+        const a=t*Math.PI/8,q=[p[0]+36*Math.cos(a),p[1]+36*Math.sin(a)];
+        const free=Math.min(q[0],q[1],W-q[0],H-q[1],
+          ...dots.map(d=>Math.hypot(q[0]-d.p[0],q[1]-d.p[1])-d.radius),
+          ...marks.map(m=>Math.hypot(q[0]-m[0],q[1]-m[1])-15),
+          ...anchors.filter(a=>a!==p).map(m=>Math.hypot(q[0]-m[0],q[1]-m[1])-10));
+        if(free>score){score=free;site=q}
+      }
+      marks.push(site);
+      if(density){ring(p,4,accents[i],2.5);line(p,site,accents[i],1.5)}
+      else{
+        const r=dots.find(d=>d.i===terms.sites[i]).radius;
+        line([p[0]+(site[0]-p[0])*(r+3)/36,p[1]+(site[1]-p[1])*(r+3)/36],site,accents[i],1.5);
+      }
+      ctx.fillStyle=accents[i];ctx.beginPath();ctx.arc(...site,10,0,Math.PI*2);ctx.fill();
+      tag(site,letter(i),"#10222d",12);
+    });
+  }
+  const corners=[[42,H-40],[42,40],[W-42,40]];
+  const margin=q=>Math.min(...dots.map(d=>Math.hypot(q[0]-d.p[0],q[1]-d.p[1])-d.radius));
+  const origin=corners.find(p=>margin(p)>41)||corners.sort((a,b)=>margin(b)-margin(a))[0], axisLabels=[];
+  for(const [i,key] of ["x","y","z"].entries()){
+    const v=rotate([0,1,2].map(j=>j===i?1:0));
+    const axis=n=>[origin[0]+n*v[0],origin[1]-n*v[1]];
+    const tone=["#f5a390","#70dbc9","#8fbbfe"][i];
+    line(origin,axis(23),tone,2);
+    const y=axis(31);
+    const props=[[0,0],[-10,0],[10,0],[0,-10],[0,10],[-8,-8],[8,8]].map(([dx,dy])=>[y[0]+dx,y[1]+dy]);
+    const t=props.find(p=>p[0]>6&&p[0]<W-6&&p[1]>7&&p[1]<H-7&&axisLabels.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>13))||props[0];
+    axisLabels.push(t);tag(t,key,tone,12);
+  }
+  const scale=Math.pow(10,Math.floor(Math.log10(57/unit)));
+  const n=[5,2,1].find(a=>a*scale*unit<=72)*scale;
+  if(n*unit>=8){
+    const left=W-20-n*unit;
+    line([left,H-22],[W-20,H-22],"#c3d8e4",1.7);
+    tag([(left+W-20)/2,H-36],Number(n.toPrecision(2))+" Å","#c3d8e4",11);
+  }
+}
+
+function selectSite(n){
+  pick=n;
+  const atom=row.atoms[frame][n];
+  if(!atom){set("pick",row.radii?"Central site at the origin · Distances in Å":"Coordinates in Å");draw();return}
+  const [i,s,...xyz]=atom, masked=!truth&&row.task==="species"&&i===row.signals.center;
+  const distance=row.radii&&n>0?" · "+fmt(row.radii[n-1])+" Å from center":"";
+  set("pick",(masked?"?":s)+" · Site "+i+" · ("+coord(xyz)+") Å"+distance);
+  draw();
+}
+function aim(){
+  // Choose an uncluttered first projection using only positions and visible site IDs.
+  pitch=-.37;yaw=.63;zoom=1;
+  const atoms=row.atoms[frame], n=atoms.length, xyz=atoms.map(a=>a.slice(2));
+  const focus=new Set(row.signals.sites||row.signals.pairs?.flat()||[0]);
+  if(n<=32||row.task==="population"){
+    let best=Infinity,angle=[pitch,yaw];
+    const radius=Math.max(.1,...xyz.map(v=>Math.hypot(...v.map((t,i)=>t-xyz[0][i]))));
+    for(let k=0;k<72;k++){
+      yaw=k*2.399963;pitch=Math.asin((k+.5)/72);
+      const p=xyz.map(rotate);
+      const axes=[[1,0,0],[0,1,0],[0,0,1]].map(rotate);
+      let cost=0;
+      for(let j=0;j<axes.length;j++){
+        const [x,y]=axes[j];
+        cost+=18*Math.max(0,.55-Math.hypot(x,y));
+        for(let i=0;i<j;i++)cost+=32*Math.max(0,.58-Math.hypot(x-axes[i][0],y-axes[i][1]));
+      }
+      const distance=(a,b)=>((a[0]-b[0])**2+(a[1]-b[1])**2)/radius**2;
+      for(let j=0;j<n;j++){
+        if(n>32&&!focus.has(j))continue;
+        for(let i=0;i<(n<=32?j:n);i++){
+          if(i===j)continue;
+          cost+=(focus.has(i)||focus.has(j)?3:1)/(.0005+distance(p[i],p[j]));
+        }
+      }
+      if(row.task==="density"){
+        for(const [a,b] of row.signals.pairs){
+          const mid=p[a].map((x,j)=>(x+p[b][j])/2);
+          for(const v of p)cost+=1/(.0005+distance(mid,v));
+        }
+      }
+      if(cost<best){best=cost;angle=[pitch,yaw]}
+    }
+    [pitch,yaw]=angle;
+  }
+  selectSite(row.radii?0:-1);
+}
+function magnify(f){zoom=Math.min(7,Math.max(.45,zoom*f));draw()}
+function setFrame(n){
+  frame=n;
+  $("first").setAttribute("aria-pressed",String(n===0));$("second").setAttribute("aria-pressed",String(n===1));
+  set("mode",row.radii?"Local frame · "+row.radii.length+" neighbors":row.atoms[n].length+" sites"+(row.cells?.[n]?" · Periodic cell":" · Isolated"));
+  canvas.setAttribute("aria-label",$("mode").textContent+". The exact model input is below.");
+  selectSite(row.radii?0:-1);
+}
+function explain(){
+  const d=row.signals,s=d.target_force_ev_a;
+  switch(row.task){
+    case "angle":return "The first two vectors form an angle of "+fmt(d.angle_deg,2)+"° at the center.";
+    case "shell":return d.within+" of the "+row.radii.length+" listed distances fall within "+row.cutoff+" Å. Neighbor distances in Å are "+row.radii.map(x=>fmt(x)).join(", ")+".";
+    case "species":return "The original site is "+row.atoms[0][0][1]+". Its identity and that of each periodic image of the same site were masked.";
+    case "force":return "The reference force is ("+coord(s)+") eV/Å in the prompt basis. The gold arrow shows its direction.";
+    case "population":return "The Löwdin charges at A and B are "+d.lowdin_e.map(x=>fmt(x,4)).join(" and ")+" e. Mulliken analysis gives "+d.mulliken_e.map(x=>fmt(x,4)).join(" and ")+" e.";
+    case "energy":return "Energies for A and B are "+d.energy_ev.map(x=>fmt(x,5)).join(" and ")+" eV. Their absolute difference is "+fmt(Math.abs(d.energy_ev[0]-d.energy_ev[1]),6)+" eV.";
+    case "phonon":return "The recorded stability label is "+row.options[row.answer.charCodeAt(0)-65]+". The minimum frequency is "+Number(d.minimum_thz).toPrecision(4)+" THz for "+d.system+".";
+    case "density":return "Midpoint densities at A and B are "+d.density_e_a3.map(x=>fmt(x,5)).join(" and ")+" e/Å³.";
+  }
+}
+function compare(){
+  const node=$("models");node.replaceChildren();
+  row.predictions.forEach(([letter,p,mass],i)=>{
+    const line=el("div",null,"score"),lab=el("div",method[i]);
+    if(data.policies[i]===data.recommended)lab.append(el("span","Selected adapter","mark"));
+    const bar=el("span",null,"track"),fill=el("i");
+    fill.style.width=percent(p);bar.append(fill);bar.setAttribute("aria-hidden","true");
+    const ok=letter===row.answer;
+    const value=el("b",(ok?"✓ ":"× ")+letter+" · "+percent(p),ok?"right":"wrong");
+    line.setAttribute("aria-label",method[i]+" selected "+letter+" with "+percent(p)+" conditional probability, "+(ok?"correct":"incorrect")+". Mass on all legal answers "+percent(mass));
+    line.append(lab,bar,value);node.append(line);
+  });
+}
+function answer(v){
+  if(truth)return;
+  truth=true;user=v;
+  [...$("choices").children].forEach((btn,i)=>{
+    const k=letter(i);
+    btn.disabled=true;btn.className=k===row.answer?"ok":k===user?"no":"";
+  });
+  show("try",false);show("evidence",true);show("answers",isTest);show("notice",!isTest);
+  set("verdict",(user?user===row.answer?"Correct · ":"You chose "+user+" · ":"")+"Reference "+row.answer+" · "+row.options[row.answer.charCodeAt(0)-65]);
+  set("why",explain());
+  show("revision",!!row.original);
+  if(row.original){
+    const o=row.original,old=row.options[o.answer.charCodeAt(0)-65];
+    set("revision","Site "+row.signals.center+" maps to site "+o.native_center+" in the authors’ row "+count(o.reference_row)+". "+
+      (o.different?"The original key was "+o.answer+" ("+old+").":"The original key agrees.")+
+      " The stored vector before alignment was ("+coord(o.force)+") eV/Å.");
+  }
+  if(isTest)compare();
+  selectSite(pick);
+}
+function loadRow(){
+  row=selected[index];truth=false;user="";
+  set("position",count(index+1)+" / "+count(selected.length));
+  set("type",data.names[row.task]);set("name",row.source);
+  set("question",row.prompt.split("\n")[0]);
+  set("prompt",row.prompt);
+  set("trace",[row.source,row.method,row.object,"Source row"+(row.rows.length>1?"s ":" ")+row.rows.join(", ")].filter(Boolean).join(" · "));
+  set("key","Prompt SHA-256 "+row.id);
+  $("raw").open=false;
+  show("frames",row.atoms.length>1);
+  show("try",true);show("evidence",false);show("answers",false);show("notice",true);
+  const choices=$("choices");choices.replaceChildren();choices.className=row.options.some(o=>o.length>22)?"wide":"";
+  row.options.forEach((option,i)=>{
+    const b=el("button");b.append(el("strong",letter(i)),el("span",option));
+    b.onclick=()=>answer(letter(i));choices.append(b);
+  });
+  const detail={
+    density:"Each segment connects two specified sites. Compare the marked midpoints.",
+    population:"A and B mark the two sites in the original structure. The model saw the short neighbor lists.",
+    phonon:"The model saw the cell summary and the first neighbor shell. A dashed outline marks the cell.",
+    energy:"Switch between configurations A and B to inspect the two sets of coordinates.",
+  };
+  set("description",detail[row.task]||"Spokes locate the sites listed in the prompt. They do not imply chemical bonds. Site numbers refer to the source frame.");
+  labels=row.atoms[0].length<=28;
+  $("labels").setAttribute("aria-pressed",String(labels));
+  setFrame(0);aim();
+}
+function condition(r){
+  if(!isTest)return "";
+  const a=r.predictions[1][0]===r.answer,b=r.predictions[2][0]===r.answer;
+  return a?(b?"yes":"loss"):(b?"gain":"no");
+}
+function filter(target){
+  const task=$("task").value,source=$("source").value,type=$("change").value;
+  const review=$("review").value;
+  selected=data.items.filter(r=>(!task||r.task===task)&&(!source||r.source===source)&&(!type||condition(r)===type)
+    &&(!review||(review==="corrected"?r.original?.different:r.original)));
+  const has=selected.length>0;
+  show("empty",!has);show("feature",has);show("stats",has&&isTest);
+  $("prev").disabled=$("next").disabled=selected.length<=1;
+  if(!has){set("position","0 / 0");row=null;return}
+  index=typeof target==="string"?Math.max(0,selected.findIndex(r=>r.id===target)):0;
+  if(isTest){
+    set("scope",count(selected.length)+" questions · Each question counts equally");
+    const rates=$("rates");rates.replaceChildren();
+    method.forEach((name,i)=>{
+      const total=selected.filter(r=>r.predictions[i][0]===r.answer).length;
+      const box=el("div");box.append(el("div",name),el("div",percent(total/selected.length),"num"),el("div",count(total)+" correct"));
+      rates.append(box);
+    });
+  }
+  loadRow();
+}
+function step(d){if(!selected.length)return;index=(index+d+selected.length)%selected.length;loadRow()}
+populate("task",taskList.map(k=>[k,data.names[k]]),"All tasks");
+populate("source",[...new Set(data.items.map(r=>r.source))].sort().map(k=>[k,k]),"All sources");
+show("changeLabel",isTest);
+show("labelScope",!!data.reference);
+set("alignment",data.reference?"Aligned reference · "+count(data.aligned)+" ANI-2x forces verified · "+count(data.corrected)+(data.corrected===1?" answer changed":" answers changed"):
+  "Historical labels · These answers predate the ANI-2x force alignment.");
+set("size",count(data.items.length)+" "+(isTest?"test":"validation")+" questions · "+data.sources+" sources · "+taskList.length+" tasks");
+set("about",isTest?
+  "GPT-OSS-120B · Supervised epoch "+data.epochs.supervised+" · Self-play epoch "+data.epochs.self_play+". Outcome filters compare self-play with supervised predictions. The experiment’s science score gives each task equal weight. Site labels and distances come from the stored calculations.":
+  "Validation preview. The answers come from the underlying calculations. This view omits model predictions.");
+for(const id of ["task","source","review","change"])$(id).onchange=()=>filter();
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("reveal").onclick=()=>answer("");
+$("labels").onclick=()=>{labels=!labels;$("labels").setAttribute("aria-pressed",String(labels));draw()};
+$("first").onclick=()=>setFrame(0);$("second").onclick=()=>setFrame(1);
+$("shrink").onclick=()=>magnify(1/1.25);$("grow").onclick=()=>magnify(1.25);
+$("reset").onclick=aim;
+canvas.onpointerdown=e=>{
+  if(!row||active)return;
+  canvas.setPointerCapture(e.pointerId);
+  active={id:e.pointerId,x:e.clientX,y:e.clientY,pitch,yaw};moved=false;
+};
+canvas.onpointermove=e=>{
+  if(!active||e.pointerId!==active.id)return;
+  const dx=e.clientX-active.x,dy=e.clientY-active.y;
+  if(Math.hypot(dx,dy)>3)moved=true;
+  if(moved){pitch=active.pitch+dy*.011;yaw=active.yaw+dx*.011;draw()}
+};
+canvas.onpointerup=e=>{
+  if(!active||active.id!==e.pointerId)return;
+  active=null;
+  if(moved)return;
+  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  const t=[...dots].reverse().find(v=>Math.hypot(v.p[0]-x,v.p[1]-y)<=Math.max(10,v.radius+3));
+  selectSite(t?t.i:-1);
+};
+canvas.onpointercancel=canvas.onlostpointercapture=()=>active=null;
+document.addEventListener("keydown",e=>{
+  if(!row||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==="SELECT")return;
+  if(e.key==="ArrowRight")step(1);
+  if(e.key==="ArrowLeft")step(-1);
+  if(/^[a-f]$/i.test(e.key)&&e.key.toUpperCase().charCodeAt(0)-65<row.options.length)answer(e.key.toUpperCase());
+});
+new ResizeObserver(()=>draw()).observe(canvas);
+function openQuestion(){
+  const key=location.hash.slice(1);
+  for(const id of ["task","source","change"])$(id).value="";
+  $("review").value=key==="corrected"&&data.reference?"corrected":"";
+  filter(key);
+}
+window.addEventListener("hashchange",openQuestion);
+openQuestion();
+</script>
+</html>

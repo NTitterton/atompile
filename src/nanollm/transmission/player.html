@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One idler, two contacts · AtomPile</title>
+<style>
+:root{color-scheme:dark;--bg:#0b161e;--well:#10232e;--line:#29414d;--muted:#abc0cb;--ink:#f4f7fa;--a:#ffb164;--b:#71dfd1;--c:#cbb1ff;--bad:#ffabac}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{width:min(1230px,96%);margin:auto;padding:18px 16px 36px}
+header,.spread,.bar,.buttons,.legend,.trackrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.spread{justify-content:space-between}
+header{padding-bottom:15px;align-items:flex-end}
+h1{font-size:clamp(24px,3.2vw,37px);line-height:1.1;letter-spacing:-.04em;font-weight:560;margin:4px 0 8px}
+h2{font-size:16px;font-weight:570;margin:0}p{margin:0}small,.dim,.key{color:var(--muted)}small{font-size:13px}
+.eyebrow{font:600 11px/1.6 ui-monospace,monospace;letter-spacing:.16em;color:var(--b);text-transform:uppercase}
+button,select,input{font:inherit;accent-color:var(--b)}
+button,select{max-width:100%;color:var(--ink);padding:7px 12px;background:#142a36;border:1px solid #385561;border-radius:7px;min-height:37px;cursor:pointer}
+select{font-size:16px;min-width:min(240px,100%)}button:hover,select:hover{background:#1b3744}
+button[aria-pressed=true]{color:var(--b);border-color:var(--b)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+#play{background:var(--b);border-color:var(--b);color:#042926;font-weight:620;min-width:76px}
+#board{position:relative;border-radius:12px;border:1px solid var(--line);overflow:hidden}
+canvas{display:block;width:100%;touch-action:none}
+#scene{height:clamp(245px,39vw,485px);cursor:grab}#scene:active{cursor:grabbing}
+#status,.ruler,#hint,.inset{position:absolute;pointer-events:none;background:#0b161edd;color:var(--muted);font-size:12px;padding:4px 8px;border-radius:5px}
+#status{top:12px;left:12px;color:var(--ink)}#status[data-pass=true]{color:var(--b)}
+.ruler{right:12px;bottom:9px;display:flex;align-items:center;gap:7px}
+#scale{display:inline-block;border:solid var(--ink);border-width:0 1px 1px;height:6px}
+#hint{left:10px;bottom:9px;max-width:65%;overflow-wrap:anywhere}
+.inset{top:12px;right:12px}
+.buttons{gap:6px}.buttons button{font-size:13px}
+.tools{padding-top:10px;gap:10px}.tools label{font-size:13px}
+.bar{flex:1}.trackrow{padding:14px 0}#seek{min-width:90px;flex:1}output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.section{border-top:1px solid var(--line);padding-top:15px;display:grid;grid-template-columns:minmax(0,1fr) 294px;gap:26px}
+.legend{font-variant-numeric:tabular-nums;justify-content:flex-start;gap:13px;font-size:14px;margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend span:before{content:"";width:10px;height:10px;border-radius:100%;background:currentColor}
+.legend .a:before{border-radius:1px}.legend .c:before{border-radius:1px;transform:rotate(45deg)}
+.a{color:var(--a)}.b{color:var(--b)}.c{color:var(--c)}
+#graph{height:168px;cursor:crosshair}
+aside{border-left:1px solid var(--line);padding-left:20px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:5px 0;text-align:right;font-weight:450;font-size:14px}
+th{color:var(--muted);text-align:left}tr+tr{border-top:1px solid #213a46}
+#note{margin-top:10px;font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:15px;font-size:13px;color:var(--muted)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--ink)}
+code,pre{font:12px/1.56 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#atom{font-size:13px;color:var(--muted);margin-top:6px;min-height:20px}
+@media(max-width:840px){main{padding:12px 8px 30px}.section{grid-template-columns:1fr;gap:14px}aside{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.inset{display:none}.legend{gap:8px;font-size:13px}}
+@media(max-width:550px){header label,select{width:100%}.buttons button{padding:6px 9px}.spread,.bar{gap:8px}#hint{font-size:11px;max-width:56%}#graph{height:152px}.tools{align-items:flex-start}#scene{height:246px}.ruler{right:6px}.legend{justify-content:space-between}.trackrow{gap:6px}#time{font-size:13px}#play{min-width:58px;padding:5px 8px}h2{font-size:15px}}
+@media(pointer:coarse){button,select{min-height:44px}}
+</style>
+</head>
+<body><main>
+<header>
+ <div><div class="eyebrow">AtomPile / Transmission 03</div><h1>One idler, two contacts</h1><p class="dim" id="duty"></p></div>
+ <label><span class="eyebrow">Design</span><br><select id="design" aria-label="Design"></select></label>
+</header>
+<div id="board">
+ <canvas id="scene" aria-label="Three atomistic rotors. Drag to rotate the view or select an atom."></canvas>
+ <div id="status" role="status"></div><div class="inset" id="count"></div>
+ <div id="hint">Drag to rotate · Tap an atom</div><div class="ruler"><span id="scale"></span><span id="length"></span></div>
+</div>
+<div class="spread tools">
+ <div class="buttons" aria-label="Viewing position"><button id="whole" aria-pressed="true">Whole train</button><button id="left" aria-pressed="false">First mesh</button><button id="right" aria-pressed="false">Second mesh</button></div>
+ <div class="buttons"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="face">Axial view</button><button id="caps" aria-pressed="false">Highlight caps</button></div>
+</div>
+<div id="atom" aria-live="polite"></div>
+<div class="trackrow">
+ <button id="play">Play</button>
+ <input id="seek" type="range" min="0" max="100" step="any" value="0" aria-label="Simulation time">
+ <output id="time"></output>
+</div>
+<div class="section">
+ <section>
+  <div class="spread"><h2>Net force at each support</h2><div class="buttons"><button id="peak">Largest force</button><button id="mid">Idler peak</button></div></div>
+  <div class="legend"><span class="a" id="forceA"></span><span class="b" id="forceB"></span><span class="c" id="forceC"></span></div>
+  <canvas id="graph" aria-label="Support forces in nanonewtons along simulation time, with the allowed peak marked."></canvas>
+  <p id="note"></p>
+ </section>
+ <aside><h2>Cycle measurements</h2><table><tbody id="stats"></tbody></table>
+ <p id="stress" class="dim"></p>
+ </aside>
+</div>
+<footer>The idler turns freely. The two outer rotors turn in the same direction, with the output moving at half the input speed. The model uses rigid bodies and a viscous output load. Geometric and force limits apply throughout the run.
+ <details><summary>Simulation and source</summary><p id="source"></p><code id="sha"></code><p>Angles and forces are sampled from verified numerical histories. Playback interpolates the samples and retains the recorded force peaks. Atomic radii and shading are for display. Atom IDs start at one.</p><pre>@@NOTICE@@</pre></details>
+</footer>
+</main>
+<script>
+"use strict";
+const data=@@DATA@@;
+const $=key=>document.getElementById(key),text=(id,s)=>{$(id).textContent=s};
+const scene=$("scene"),ctx=scene.getContext("2d"),plot=$("graph"),pen=plot.getContext("2d");
+const fmt=(n,d=2)=>Number(n).toFixed(d),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const names=["Input","Idler","Output"],colors=["#ffb164","#71dfd1","#cbb1ff"],views=["whole","left","right"];
+let run,rotors,rig,angle=0,tilt=.36,zoom=1,focal=false,view=0,selected=0,t=0,maxT=0,trace=null,playing=false,frameId=0,last=null,mark=false;
+@@ATOMS@@
+function decode(data,Type=Float32Array){
+ const chars=atob(data),a=new Uint8Array(chars.length);
+ for(let i=0;i<a.length;i++)a[i]=chars.charCodeAt(i);
+ return new Type(a.buffer);
+}
+const library=Object.fromEntries(Object.entries(data.library).map(([k,r])=>[k,{...r,xyz:decode(r.data),index:decode(r.ids,Uint32Array)}]));
+function camera(){
+ const c=run.centers,offsets=[1,rotors[0].count+1,rotors[0].count+rotors[1].count+1];
+ const leftEdge=-rotors[0].radius,rightEdge=c[2][0]+rotors[2].radius;
+ const x=view===0?(leftEdge+rightEdge)/2:
+   c[view-1][0]+(c[view][0]-c[view-1][0])*rotors[view-1].radius/(rotors[view-1].radius+rotors[view].radius);
+ rig={centers:c,offsets,x,z:view?(c[view][2]+c[view-1][2])/2:c[2][2]/2,
+     width:view?58:(rightEdge-leftEdge)*1.075,height:view?51:128};
+ for(let i=0;i<3;i++)$(views[i]).setAttribute("aria-pressed",String(view===i));
+}
+function row(i){return trace.subarray(i*12,i*12+12)}
+function frame(){
+ if(!trace)return [0,...run.initial];
+ let l=0,h=run.frames-1;
+ while(h-l>1){let m=(l+h)>>1;if(trace[12*m]<=t)l=m;else h=m}
+ const a=row(l),b=row(h),u=clamp((t-a[0])/(b[0]-a[0]||1),0,1);
+ return a.map((x,j)=>x+u*(b[j]-x));
+}
+function renderGraph(){
+ const ratio=plot.width/plot.clientWidth,w=plot.clientWidth,h=plot.clientHeight;
+ const top=15,bottom=h-24,start=36,end=w-10;
+ const m=run.measured,bound=run.duty.support,ceil=Math.ceil(Math.max(bound*1.15,(m.peak_reaction_nn||0)*1.08));
+ const x=v=>start+(end-start)*v/(maxT||1), y=v=>bottom-v*(bottom-top)/ceil;
+ pen.setTransform(ratio,0,0,ratio,0,0);pen.clearRect(0,0,w,h);
+ pen.font="12px system-ui";pen.lineWidth=1;pen.textBaseline="middle";
+ for(let v of [0,ceil,bound]){
+   pen.strokeStyle=v===bound?"#dd9b9d":"#29414d";pen.setLineDash(v===bound?[5,4]:[]);
+   pen.beginPath();pen.moveTo(start,y(v));pen.lineTo(end,y(v));pen.stroke();
+   pen.textAlign="right";pen.fillStyle=v===bound?"#ffb1b1":"#abc0cb";pen.fillText(String(v),start-7,y(v));
+ }
+ pen.setLineDash([]);pen.fillStyle="#abc0cb";pen.textBaseline="bottom";
+ for(let i=0;i<=4;i++){
+   pen.textAlign=i===0?"left":i===4?"right":"center";
+   pen.fillText(fmt(maxT*i/4,maxT>=10?0:2)+(i===4?" ps":""),x(maxT*i/4),h);
+ }
+ if(!trace)return;
+ for(let r of [2,0,1]){
+   pen.strokeStyle=colors[r];pen.lineWidth=r===1?1.55:1.1;pen.beginPath();
+   for(let k=0;k<run.frames;k++)pen.lineTo(x(trace[12*k]),y(trace[12*k+4+r]));
+   pen.stroke();
+ }
+ pen.strokeStyle="#e1eff7";pen.lineWidth=1;pen.beginPath();pen.moveTo(x(t),top-4);pen.lineTo(x(t),bottom);pen.stroke();
+ const values=frame();
+ for(let r=0;r<3;r++){
+   pen.beginPath();pen.fillStyle=colors[r];pen.arc(x(t),y(values[4+r]),3,0,2*Math.PI);pen.fill();
+ }
+}
+function atomText(){
+ if(!selected){text("atom","");return}
+ const r=selected>=rig.offsets[2]?2:selected>=rig.offsets[1]?1:0;
+ const a=selected-rig.offsets[r],id=rotors[r].index[a],h=rotors[r].xyz[5*a+3];
+ text("atom",names[r]+" · Atom "+selected+" · "+(h===6?"Carbon":"Hydrogen")+" · "+(id?"Parent site "+id:"New hydrogen cap"));
+}
+function paint(){
+ if(!run||!pixels)return;
+ const values=frame();draw(values,{rig,selected,caps:mark});
+ $("seek").value=t;text("time",fmt(t,2)+" ps");renderGraph();
+ for(let j=0;j<3;j++)text("force"+"ABC"[j],names[j]+" "+(trace?fmt(values[4+j])+" nN":"—"));
+ text("note",trace?(values[7]<0?"One contact has zero force.":"The contact forces on the idler meet at "+fmt(values[7],1)+"°. Their vector sum is "+fmt(values[5])+" nN.")+"  Limit at each support · "+run.duty.support+" nN.":"The static placement could not engage.");
+}
+function stop(){playing=false;if(frameId)cancelAnimationFrame(frameId);frameId=0;last=null;text("play","Play")}
+function move(value){stop();t=clamp(value,0,maxT);paint()}
+function tick(ts){
+ if(!playing)return;
+ if(last!==null)t+=Math.min(140,ts-last)/20000*maxT;
+ last=ts;
+ if(t>=maxT){move(maxT);return}
+ paint();frameId=requestAnimationFrame(tick);
+}
+function select(i){
+ stop();run=data.machines[i];rotors=run.keys.map(k=>library[k]);
+ trace=run.samples?decode(run.samples):null;
+ maxT=trace?trace[trace.length-12]:0;t=Math.min(t,maxT);selected=0;
+ $("seek").max=maxT||1;
+ for(const id of ["play","seek","mid","peak"])$(id).disabled=!trace;
+ const d=run.duty,m=run.measured;
+ text("duty","S8 → S16 → S16   ·   "+d.load+" pN nm   ·   "+d.pitch+" ps per pitch");
+ text("count",run.atom_count.toLocaleString("en-US")+" atoms");
+ const state=m.admissible?"Passed":m.status==="completed"?"Outside limits":m.status;
+ text("status",state+(trace?" · peak "+fmt(m.peak_reaction_nn)+" nN":""));
+ $("status").dataset.pass=m.admissible;
+ const rows=[["Design",run.label],["Atom count",run.atom_count.toLocaleString("en-US")],
+  ["Peak force",trace?fmt(m.peak_reaction_nn)+" nN":"—"],["Phase error",trace?fmt(m.peak_phase_teeth,3)+" teeth":"—"],
+  ["Closest r / σ",trace?fmt(m.min_r_over_sigma,3):"—"],
+  ["Output work",trace?fmt(m.load_work_ev,2)+" eV":"—"],
+  ["Delivery",m.delivery_fraction==null?"—":fmt(100*m.delivery_fraction,1)+"%"],
+  ["Credited",fmt(100*m.credit,1)+"%"]];
+ if(run.stress)rows.push(["Held-out passes",run.stress.passed+" / "+run.stress.attempts]);
+ $("stats").replaceChildren();
+ for(const [label,v] of rows){
+  const tr=document.createElement("tr"),h=document.createElement("th"),cell=document.createElement("td");
+  h.scope="row";h.textContent=label;cell.textContent=v;tr.append(h,cell);$("stats").append(tr);
+ }
+ text("stress",m.admissible?"":"Failed cycles receive zero credit.");
+ text("source","Program "+run.program.join(" ")+" · "+fmt(run.protocol.dt*1000,2)+" fs maximum step · "+m.steps.toLocaleString("en-US")+" steps.");
+ text("sha","SHA-256  "+run.sha256);
+ camera();atomText();paint();
+}
+for(let i=0;i<data.machines.length;i++)$("design").add(new Option(data.machines[i].label,String(i)));
+$("design").onchange=e=>select(+e.target.value);
+$("play").onclick=()=>{if(playing){stop();return}if(t>=maxT)t=0;playing=true;text("play","Pause");frameId=requestAnimationFrame(tick)};
+$("seek").oninput=e=>move(+e.target.value);
+$("peak").onclick=()=>{let k=run.events.reduce((best,n,j)=>row(n)[4+j]>row(run.events[best])[4+best]?j:best,0);move(row(run.events[k])[0])};
+$("mid").onclick=()=>move(row(run.events[1])[0]);
+$("face").onclick=()=>{tilt=0;angle=0;zoom=1;paint()};
+$("caps").onclick=()=>{mark=!mark;$("caps").setAttribute("aria-pressed",String(mark));paint()};
+for(let j=0;j<3;j++)$(views[j]).onclick=()=>{view=j;zoom=1;angle=0;camera();paint()};
+function magnify(f){zoom=clamp(zoom*f,.6,5);paint()}
+$("out").onclick=()=>magnify(.8);$("in").onclick=()=>magnify(1.25);
+scene.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001))};
+let drag=null;
+scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]};
+scene.onpointermove=e=>{
+ if(!drag)return;
+ angle=drag[2]+(e.clientX-drag[0])*.006;tilt=clamp(drag[3]+(e.clientY-drag[1])*.007,-1.57,1.57);paint();
+};
+scene.onpointerup=e=>{
+ if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){selected=pick(e.clientX,e.clientY);atomText();paint()}
+ drag=null;
+};
+scene.onpointercancel=()=>{drag=null};
+function scrub(e){const box=plot.getBoundingClientRect();move((e.clientX-box.left-36)/(box.width-46)*maxT)}
+plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);scrub(e)};
+plot.onpointermove=e=>{if(e.buttons===1)scrub(e)};
+select(0);resize();new ResizeObserver(resize).observe($("board"));
+</script></body></html>

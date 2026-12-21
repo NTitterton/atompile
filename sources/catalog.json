@@ -1,0 +1,612 @@
+[
+  {
+    "id": "alex-1d",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Alexandria_geometry_optimization_paths_PBE_1D",
+    "version": "a6b4b9a615592c045ba026589657515c8b4b9b63",
+    "credit": "Schmidt, J., Hoffmann, N., Wang, H., Borlido, P., Carriço, P. J. M. A., Cerqueira, T. F. T., Botti, S., and Marques, M. A. L. Alexandria geometry optimization paths PBE 1D. ColabFit, 2025. https://doi.org/10.60732/12246d46",
+    "role": "pool"
+  },
+  {
+    "id": "alex-2d",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Alexandria_geometry_optimization_paths_PBE_2D",
+    "version": "ee47d8877bbfd8f0e4e1293da0fb76d7360a231e",
+    "credit": "Schmidt, J., Hoffmann, N., Wang, H., Borlido, P., Carriço, P. J. M. A., Cerqueira, T. F. T., Botti, S., and Marques, M. A. L. Alexandria geometry optimization paths PBE 2D. ColabFit, 2025. https://doi.org/10.60732/8781419f",
+    "role": "pool"
+  },
+  {
+    "id": "aluminum",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/ANI-Al_NC2021-train",
+    "version": "f23981e939d9ec949f9cee9acb8be8c3400c921a",
+    "credit": "Smith, J. S., Nebgen, B., Mathew, N., Chen, J., Lubbers, N., Burakovsky, L., Tretiak, S., Nam, H. A., Germann, T., Fensin, S., and Barros, K. ANI-Al NC2021-train. ColabFit, 2023. https://doi.org/10.60732/af254882",
+    "role": "pool"
+  },
+  {
+    "id": "ani1x",
+    "family": "molecules",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/ANI-1x",
+    "version": "208ffc55fa7251099b54cfc33e6dd220c003dbe3",
+    "credit": "Smith, J. S., Zubatyuk, R., Nebgen, B., Lubbers, N., Barros, K., Roitberg, A. E., Isayev, O., and Tretiak, S. ANI-1x. ColabFit, 2023. https://doi.org/10.60732/dd0270c8",
+    "role": "pool"
+  },
+  {
+    "id": "ani2x",
+    "family": "molecules",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/ANI-2x-wB97X-631Gd",
+    "version": "727cde188a7dd66c8e102f1c44c090808565f4f1",
+    "credit": "Huddleston, K., Zubatyuk, R., Smith, J., Roitberg, A., Isayev, O., Pickering, I., Devereux, C., and Barros, K. ANI-2x-wB97X-631Gd. ColabFit, 2024. https://doi.org/10.60732/ac84253d",
+    "role": "pool"
+  },
+  {
+    "id": "brass-np",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/alpha_brass_nanoparticles",
+    "version": "90723205503d3c2ba19f5cd842093d459d4f5250",
+    "credit": "Weinreich, J., Römer, A., Paleico, M. L., and Behler, J. alpha brass nanoparticles. ColabFit, 2023. https://doi.org/10.60732/f127f7e7",
+    "role": "pool"
+  },
+  {
+    "id": "carbon-24",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/carbon-24_unique_with_enantiomorphs",
+    "version": "c4e2f8dea9c48a0c5acfe7e2a12f5bbf17ecb3f6",
+    "credit": "Martirossyan, M. M., Egg, T., Hoellmer, P., Karypis, G., Transtrum, M., Roitberg, A., Liu, M., Hennig, R. G., Tadmor, E. B., and Martiniani, S. Carbon-24 Unique with Enantiomorphs. ColabFit, 2025. https://huggingface.co/datasets/colabfit/carbon-24_unique_with_enantiomorphs",
+    "role": "pool"
+  },
+  {
+    "id": "carbon-amorphous",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/aC_JCP_2023_train",
+    "version": "45de86b3b94b577071f58226669811dfdf140fd2",
+    "credit": "Minamitani, E., Obayashi, I., Shimizu, K., and Watanabe, S. aC JCP 2023 train. ColabFit, 2023. https://doi.org/10.60732/ee630a62",
+    "role": "pool"
+  },
+  {
+    "id": "carbon-chimes",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/ChIMES_C_2.0-Small_2025",
+    "version": "2bb19b78cd19681015ab6725ccd1d8a2e2dad840",
+    "credit": "Lindsey, R. K., Goldman, N., and Fried, L. E. ChIMES C 2.0-Small 2025. ColabFit, 2025. https://doi.org/10.60732/ef8a9926",
+    "role": "pool"
+  },
+  {
+    "id": "carbon-gap",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Carbon_GAP_JCP_2020",
+    "version": "5938a6528802989781edeb49e90008ad636a5afa",
+    "credit": "Rowe, P., Deringer, V. L., Gasparotto, P., Csányi, G., and Michaelides, A. Carbon GAP JCP 2020. ColabFit, 2023. https://doi.org/10.60732/fd1b78a8",
+    "role": "pool"
+  },
+  {
+    "id": "carbon-gardner",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/C_Gardner_2022",
+    "version": "6fda32eb77f137c18b3e3e541392724a2219cbbf",
+    "credit": "Gardner, J. L. A., Beaulieu, Z. F., and Deringer, V. L. C Gardner 2022. ColabFit, 2023. https://doi.org/10.60732/8ecd90ee",
+    "role": "pool"
+  },
+  {
+    "id": "carbon-layers",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Carbon_allotrope_multilayer_graphene_graphite_PRB2019",
+    "version": "39ca479c357f86bc9e4712450b060994acbd35e5",
+    "credit": "Wen, M., and Tadmor, E. B. Carbon allotrope multilayer graphene graphite PRB2019. ColabFit, 2024. https://doi.org/10.60732/ce311990",
+    "role": "pool"
+  },
+  {
+    "id": "carbon-wen",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/C_NPJ2020",
+    "version": "ddeea09e202958e125a5879de2e90f3a3e1a11c9",
+    "credit": "Wen, M., and Tadmor, E. B. C NPJ2020. ColabFit, 2023. https://doi.org/10.60732/e65112ef",
+    "role": "pool"
+  },
+  {
+    "id": "carbon-x",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/carbon_X",
+    "version": "950df7037572bb12f7b7efdc6cafd4276755cd40",
+    "credit": "Martirossyan, M. M., Egg, T., Hoellmer, P., Karypis, G., Transtrum, M., Roitberg, A., Liu, M., Hennig, R. G., Tadmor, E. B., and Martiniani, S. Carbon X. ColabFit, 2025. https://huggingface.co/datasets/colabfit/carbon_X",
+    "role": "pool"
+  },
+  {
+    "id": "collisions",
+    "family": "molecules",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/COLL_train",
+    "version": "0db8e8e0c99b77123bb7ad2c49b9dc48458b57de",
+    "credit": "Gasteiger, J., Giri, S., Margraf, J. T., and Günnemann, S. COLL train. ColabFit, 2023. https://doi.org/10.60732/f95867ef",
+    "role": "pool"
+  },
+  {
+    "id": "copper",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Cu_FHI-aims_NPJCM_2021",
+    "version": "e3996951dc76631154e103af56874f873864b663",
+    "credit": "Lysogorskiy, Y., Oord, C., Bochkarev, A., Menon, S., Rinaldi, M., Hammerschmidt, T., Mrovec, M., Thompson, A., Csányi, G., Ortner, C., and Drautz, R. Cu FHI-aims NPJCM 2021. ColabFit, 2023. https://doi.org/10.60732/c712b78a",
+    "role": "pool"
+  },
+  {
+    "id": "graphene-adatoms",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/adatoms_on_single-layer_graphene_PRR2021",
+    "version": "869c17fa2f3f04cfa962d85ed5cfd36027b1d8e6",
+    "credit": "Skurativska, A., Tsirkin, S. S., Natterer, F. D., Neupert, T., and Fischer, M. H. adatoms on single-layer graphene PRR2021. ColabFit, 2024. https://doi.org/10.60732/bdd0d26b",
+    "role": "pool"
+  },
+  {
+    "id": "graphene-d2",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Graphene-hBN_and_Graphene-Graphene_DFT_D2",
+    "version": "e2db55db15fadd66aceac9bfb00474d828d548ad",
+    "credit": "Krongchon, K., Wagner, L. K., Rakib, T., Palmer, D., Ertekin, E., and Johnson, H. T. Graphene-hBN and Graphene-Graphene DFT D2. ColabFit, 2025. https://huggingface.co/datasets/colabfit/Graphene-hBN_and_Graphene-Graphene_DFT_D2",
+    "role": "pool"
+  },
+  {
+    "id": "graphene-d3",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Graphene-hBN_and_Graphene-Graphene_DFT_D3",
+    "version": "c101974e8f26f69f47fe6e8761d64040db0a17b2",
+    "credit": "Krongchon, K., Wagner, L. K., Rakib, T., Palmer, D., Ertekin, E., and Johnson, H. T. Graphene-hBN and Graphene-Graphene DFT D3. ColabFit, 2025. https://huggingface.co/datasets/colabfit/Graphene-hBN_and_Graphene-Graphene_DFT_D3",
+    "role": "pool"
+  },
+  {
+    "id": "graphene-qmc",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Graphene-hBN_and_Graphene-Graphene_QMC",
+    "version": "e2c0fbd98b5f21db9cead947fdfe50b1976c7e41",
+    "credit": "Krongchon, K., Wagner, L. K., Rakib, T., Palmer, D., Ertekin, E., and Johnson, H. T. Graphene-hBN and Graphene-Graphene QMC. ColabFit, 2025. https://huggingface.co/datasets/colabfit/Graphene-hBN_and_Graphene-Graphene_QMC",
+    "role": "audit"
+  },
+  {
+    "id": "hea25",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/HEA25S_high_entropy_alloys",
+    "version": "25aa6774b9dd792ba24a01599266ff6d53f0d306",
+    "credit": "Mazitov, A., Springer, M. A., Lopanitsyna, N., Fraux, G., De, S., and Ceriotti, M. HEA25S high entropy alloys. ColabFit, 2024. https://doi.org/10.60732/3c5c6e72",
+    "role": "pool"
+  },
+  {
+    "id": "iron-np",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Fe_nanoparticles_PRB_2023",
+    "version": "58eeae6dc0226d11ffdd18fca9f8ccd9791ece07",
+    "credit": "Jana, R., and Caro, M. A. Fe nanoparticles PRB 2023. ColabFit, 2023. https://doi.org/10.60732/20ba88af",
+    "role": "pool"
+  },
+  {
+    "id": "jarvis-layers",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/JARVIS_2DMatPedia",
+    "version": "8efdd245f39de6d98f7d1c4345aaf35685c3c2bd",
+    "credit": "Zhou, J., Shen, L., Costa, M. D., Persson, K. A., Huck, S. P. O. \"., Lu, Y., Ma, X., Chen, Y., Tang, H., and Feng, Y. P. JARVIS 2DMatPedia. ColabFit, 2023. https://doi.org/10.60732/a2df077f",
+    "role": "pool"
+  },
+  {
+    "id": "lemat-rho",
+    "family": "materials",
+    "reader": "density",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/LeMaterial/LeMat-Rho",
+    "version": "266d7cba9b21a46392c650c70fa516a0ed87ec59",
+    "credit": "LeMaterial, LeMat-Rho. https://huggingface.co/datasets/LeMaterial/LeMat-Rho",
+    "role": "pool"
+  },
+  {
+    "id": "lemat-traj",
+    "family": "materials",
+    "reader": "trajectory",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/LeMaterial/LeMat-Traj",
+    "version": "4965e2f234a6979fee3add17b2b74689d2dd6ca2",
+    "credit": "LeMaterial, including Alexandria, Materials Project and OQMD. https://huggingface.co/datasets/LeMaterial/LeMat-Traj",
+    "role": "pool"
+  },
+  {
+    "id": "mad-pbe",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Massive_Atomic_Diversity_MAD-1.5_PBE",
+    "version": "df513590897c911b4031baf9cb6cc927115b4bb1",
+    "credit": "Malosso, C., Bigi, F., Pegolo, P., Abbott, J. W., Loche, P., Rossi, M., Ceriotti, M., and Mazitov, A. Massive Atomic Diversity MAD-1.5 PBE. ColabFit, 2026. https://huggingface.co/datasets/colabfit/Massive_Atomic_Diversity_MAD-1.5_PBE",
+    "role": "pool"
+  },
+  {
+    "id": "mad-r2scan",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Massive_Atomic_Diversity_MAD-1.5_r2SCAN_Train",
+    "version": "1f75edc553a35eeecbcbaad202b91a88b81cb5db",
+    "credit": "Malosso, C., Bigi, F., Pegolo, P., Abbott, J. W., Loche, P., Rossi, M., Ceriotti, M., and Mazitov, A. Massive Atomic Diversity MAD-1.5 r2SCAN Train. ColabFit, 2026. https://huggingface.co/datasets/colabfit/Massive_Atomic_Diversity_MAD-1.5_r2SCAN_Train",
+    "role": "pool"
+  },
+  {
+    "id": "md22-cage",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc0-1.0",
+    "origin": "https://huggingface.co/datasets/colabfit/MD22_buckyball_catcher",
+    "version": "23831ee039f58d0ffe3777f0e5f00ea743b4a713",
+    "credit": "Chmiela, S., Vassilev-Galindo, V., Unke, O. T., Kabylda, A., Sauceda, H. E., Tkatchenko, A., and Müller, K. MD22 buckyball catcher. ColabFit, 2023. https://doi.org/10.60732/3ac33c6f",
+    "role": "audit"
+  },
+  {
+    "id": "md22-tube",
+    "family": "carbon",
+    "reader": "colabfit",
+    "license": "cc0-1.0",
+    "origin": "https://huggingface.co/datasets/colabfit/MD22_double_walled_nanotube",
+    "version": "50919d5d84b754eb95be24c8d7ab4b185099fa27",
+    "credit": "Chmiela, S., Vassilev-Galindo, V., Unke, O. T., Kabylda, A., Sauceda, H. E., Tkatchenko, A., and Müller, K. MD22 double walled nanotube. ColabFit, 2023. https://doi.org/10.60732/fce214af",
+    "role": "audit"
+  },
+  {
+    "id": "moore",
+    "family": "machines",
+    "reader": "mmp",
+    "license": "mit",
+    "origin": "https://github.com/mooreth/Diamond_Machine_Parts",
+    "version": "31d160c0a70598eb1a60697d1df93352579ee3c3",
+    "credit": "Tom Moore, Diamond Machine Parts. MIT notice bundled in third_party.",
+    "role": "reference"
+  },
+  {
+    "id": "mp-phonons",
+    "family": "lattice",
+    "reader": "phonon",
+    "license": "cc-by-4.0",
+    "origin": "https://doi.org/10.5281/zenodo.24510482",
+    "version": "24510482",
+    "credit": "Sahasrabuddhe et al., Materials Project Harmonic Phonon Dataset v1.2, https://doi.org/10.5281/zenodo.24510482",
+    "role": "pool"
+  },
+  {
+    "id": "nonbonded",
+    "family": "molecules",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/N_O_F_columns_non-bonded_vdW_potential_JCP2023",
+    "version": "a8144bb030698759eb42a9b502f8e403c1562c7a",
+    "credit": "Geng, P., Zybin, S., Naserifar, S., and III, W. A. G. N O F columns non-bonded vdW potential JCP2023. ColabFit, 2024. https://doi.org/10.60732/5617dd04",
+    "role": "pool"
+  },
+  {
+    "id": "oc20-md",
+    "family": "interfaces",
+    "reader": "oc20",
+    "license": "cc-by-4.0",
+    "origin": "https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20.md",
+    "version": "OC20-S2EF",
+    "credit": "Chanussot et al. The Open Catalyst 2020 Dataset and Community Challenges. https://doi.org/10.1021/acscatal.0c04525",
+    "role": "pool"
+  },
+  {
+    "id": "oc20-rattled",
+    "family": "interfaces",
+    "reader": "oc20",
+    "license": "cc-by-4.0",
+    "origin": "https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20.md",
+    "version": "OC20-S2EF",
+    "credit": "Chanussot et al. The Open Catalyst 2020 Dataset and Community Challenges. https://doi.org/10.1021/acscatal.0c04525",
+    "role": "pool"
+  },
+  {
+    "id": "oc20-train",
+    "family": "interfaces",
+    "reader": "oc20",
+    "license": "cc-by-4.0",
+    "origin": "https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20.md",
+    "version": "OC20-S2EF",
+    "credit": "Chanussot et al. The Open Catalyst 2020 Dataset and Community Challenges. https://doi.org/10.1021/acscatal.0c04525",
+    "role": "pool"
+  },
+  {
+    "id": "oc22",
+    "family": "surfaces",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OC22-S2EF-Train",
+    "version": "033473ca388047466adffee74277495edefab996",
+    "credit": "Tran, R., Lan, J., Shuaibi, M., Wood, B. M., Goyal, S., Das, A., Heras-Domingo, J., Kolluru, A., Rizvi, A., Shoghi, N., Sriram, A., Therrien, F., Abed, J., Voznyy, O., Sargent, E. H., Ulissi, Z., and Zitnick, C. L. OC22-S2EF-Train. ColabFit, 2023. https://doi.org/10.60732/68160e50",
+    "role": "pool"
+  },
+  {
+    "id": "oc25",
+    "family": "surfaces",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Open_Catalyst_2025_OC25_Train",
+    "version": "e774a7df9e52d2986e2d95f37bdf97082297518f",
+    "credit": "Sahoo, S. J., Maroschin, M., Levine, D. S., Ulissi, Z., Zitnick, C. L., Varley, J. B., Gauthier, J. A., Govindarajan, N., and Shuaibi, M. Open Catalyst 2025 OC25 Train. ColabFit, 2025. https://huggingface.co/datasets/colabfit/Open_Catalyst_2025_OC25_Train",
+    "role": "pool"
+  },
+  {
+    "id": "omat-1000-npt",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_aimd_from_PBE_1000_npt",
+    "version": "d52d455ace2829b18b5f80285534a78dad53a1bf",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train aimd from PBE 1000 npt. ColabFit, 2025. https://doi.org/10.60732/25f16f85",
+    "role": "pool"
+  },
+  {
+    "id": "omat-1000-nvt",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_aimd_from_PBE_1000_nvt",
+    "version": "8a6044162967ab8baaf77bb8b9acfade7babe1c3",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train aimd from PBE 1000 nvt. ColabFit, 2025. https://doi.org/10.60732/de0e0690",
+    "role": "pool"
+  },
+  {
+    "id": "omat-3000-npt",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_aimd_from_PBE_3000_npt",
+    "version": "51eae91a7f67713c2d8392a81e8fcedd68b5d31c",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train aimd from PBE 3000 npt. ColabFit, 2025. https://doi.org/10.60732/edd12490",
+    "role": "pool"
+  },
+  {
+    "id": "omat-3000-nvt",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_aimd_from_PBE_3000_nvt",
+    "version": "4463b1406a05463fd720f8a226116d1be2176116",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train aimd from PBE 3000 nvt. ColabFit, 2025. https://doi.org/10.60732/105da475",
+    "role": "pool"
+  },
+  {
+    "id": "omat-rattle-1000",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_rattled_1000",
+    "version": "9d4b2459d72c128ac4c5eea04e439bebe07c663d",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train rattled 1000. ColabFit, 2025. https://doi.org/10.60732/6994f9f0",
+    "role": "pool"
+  },
+  {
+    "id": "omat-rattle-300",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_rattled_300",
+    "version": "f2a611f86667ed0f56816f591dd4a14333010681",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train rattled 300. ColabFit, 2024. https://doi.org/10.60732/444965da",
+    "role": "pool"
+  },
+  {
+    "id": "omat-rattle-500",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_rattled_500",
+    "version": "c8b37624a5d06d61e9827c264ecd8ea357258d38",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train rattled 500. ColabFit, 2024. https://doi.org/10.60732/95b8a22e",
+    "role": "pool"
+  },
+  {
+    "id": "omat-rattle-relax",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_rattled_relax",
+    "version": "c1da21455418d32771b21ee6a7eb6ac86a46848a",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train rattled relax. ColabFit, 2025. https://doi.org/10.60732/a096865d",
+    "role": "pool"
+  },
+  {
+    "id": "omat-sample-1000",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_rattled_1000_subsampled",
+    "version": "e207d587bdcc04beb11ac359c3a5a029b794f326",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train rattled 1000 subsampled. ColabFit, 2024. https://doi.org/10.60732/ea43e8f5",
+    "role": "pool"
+  },
+  {
+    "id": "omat-sample-300",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_rattled_300_subsampled",
+    "version": "61825def338b63503988f055b52e84568271dcd7",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train rattled 300 subsampled. ColabFit, 2024. https://doi.org/10.60732/42702fb9",
+    "role": "pool"
+  },
+  {
+    "id": "omat-sample-500",
+    "family": "omat24",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMat24_train_rattled_500_subsampled",
+    "version": "e028dcd1b896f605ca7bc84e0ab5b229b7f2479c",
+    "credit": "Barroso-Luque, L., Shuaibi, M., Fu, X., Wood, B. M., Dzamba, M., Gao, M., Rizvi, A., Zitnick, C. L., and Ulissi, Z. W. OMat24 train rattled 500 subsampled. ColabFit, 2025. https://doi.org/10.60732/ed9a1102",
+    "role": "pool"
+  },
+  {
+    "id": "omc25",
+    "family": "molecules",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Open_Molecular_Crystals_2025_OMC25_train",
+    "version": "f1b08376943394552a28925b0345f26f6c59fe48",
+    "credit": "Gharakhanyan, V., Barroso-Luque, L., Yang, Y., Shuaibi, M., Michel, K., Levine, D. S., Dzamba, M., Fu, X., Gao, M., Liu, X., Ni, H., Noori, K., Wood, B. M., Uyttendaele, M., Boromand, A., Zitnick, C. L., Marom, N., Ulissi, Z. W., and Sriram, A. Open Molecular Crystals 2025 OMC25 train. ColabFit, 2025. https://huggingface.co/datasets/colabfit/Open_Molecular_Crystals_2025_OMC25_train",
+    "role": "pool"
+  },
+  {
+    "id": "omol25",
+    "family": "molecules",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/OMol25_train",
+    "version": "cf406cd59287d88e41df6f354c0d41a34cb13dc3",
+    "credit": "Levine, D. S., Shuaibi, M., Spotte-Smith, E. W. C., Taylor, M. G., Hasyim, M. R., Michel, K., Batatia, I., Csányi, G., Dzamba, M., Eastman, P., Frey, N. C., Fu, X., Gharakhanyan, V., Krishnapriyan, A. S., Rackers, J. A., Raja, S., Rizvi, A., Rosen, A. S., Ulissi, Z., Vargas, S., Zitnick, C. L., Blau, S. M., and Wood, B. M. OMol25 train. ColabFit, 2025. https://doi.org/10.60732/41666b82",
+    "role": "pool"
+  },
+  {
+    "id": "pcq-b3lyp",
+    "family": "pubchemqc",
+    "reader": "pcq",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/molssiai-hub/pubchemqc-b3lyp",
+    "version": "15c15ae6a80c7ed84ee45e966390564e71e2e0bf",
+    "credit": "Nakata and Maeda. PubChemQC B3LYP, CHNOPS F Cl 300 no salt. MolSSI AI Hub conversion. https://doi.org/10.1021/acs.jcim.3c00899",
+    "role": "pool"
+  },
+  {
+    "id": "pcq-pm6",
+    "family": "pubchemqc",
+    "reader": "pcq",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/molssiai-hub/pubchemqc-pm6",
+    "version": "5610a9e5618b28201c2ea9594c36cf8f9791adae",
+    "credit": "Nakata, Shimazaki, Hashimoto and Maeda. PubChemQC PM6, CHNOPS F Cl 300 no salt. MolSSI AI Hub conversion. https://doi.org/10.1021/acs.jcim.0c00740",
+    "role": "pool"
+  },
+  {
+    "id": "polymers",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/JARVIS-Polymer-Genome",
+    "version": "4d615f2220dee5c8d0ccf655643a9ae152f65095",
+    "credit": "Huan, T. D., Mannodi-Kanakkithodi, A., Kim, C., Sharma, V., Pilania, G., and Ramprasad, R. JARVIS-Polymer-Genome. ColabFit, 2023. https://doi.org/10.60732/37f5fcea",
+    "role": "pool"
+  },
+  {
+    "id": "qm24",
+    "family": "molecules",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Vector-QM24_DFT_all",
+    "version": "baf79fff54725bb9a349f6234f2e23f0de22a147",
+    "credit": "Khan, D., Benali, A., Kim, S. Y. H., Rudorff, G. F., and Lilienfeld, O. A. Vector-QM24 DFT all. ColabFit, 2025. https://huggingface.co/datasets/colabfit/Vector-QM24_DFT_all",
+    "role": "pool"
+  },
+  {
+    "id": "qm9-density",
+    "family": "electrons",
+    "reader": "qm9",
+    "license": "cc-by-4.0",
+    "origin": "https://doi.org/10.22002/7vr2f-0r732",
+    "version": "7vr2f-0r732",
+    "credit": "Li, Sharir, Yuan and Chan, QM9 DFT Electron Density. https://doi.org/10.22002/7vr2f-0r732",
+    "role": "pool"
+  },
+  {
+    "id": "sialti",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc0-1.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Si_Al_Ti_Seko_PRB_2019_train",
+    "version": "83a2d61f60a3d8567807e2b0f16a5a99d7909610",
+    "credit": "Seko, A., Togo, A., and Tanaka, I. Si Al Ti Seko PRB 2019 train. ColabFit, 2023. https://doi.org/10.60732/9b58ca47",
+    "role": "pool"
+  },
+  {
+    "id": "silica",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Silica_NPJCM_2022",
+    "version": "143d496d36911791d189a6567a5021cf9802f8f6",
+    "credit": "Erhard, L. C., Rohrer, J., Albe, K., and Deringer, V. L. Silica NPJCM 2022. ColabFit, 2023. https://doi.org/10.60732/c2bee5fa",
+    "role": "pool"
+  },
+  {
+    "id": "silicon",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Si_JCP_2017",
+    "version": "97f2321e65eb12fa46849252d5bfd45b5d6cf356",
+    "credit": "Cubuk, E. D., Malone, B. D., Onat, B., Waterland, A., and Kaxiras, E. Si JCP 2017. ColabFit, 2023. https://doi.org/10.60732/68b1a5ad",
+    "role": "pool"
+  },
+  {
+    "id": "silicon-nitride",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/SAIT_semiconductors_ACS_2023_SiN_train",
+    "version": "1f98479bcf1f811ab9813b4f745ab0d321574b84",
+    "credit": "Kim, G., Na, B., Kim, G., Cho, H., Kang, S., Lee, H. S., Choi, S., Kim, H., Lee, S., and Kim, Y. SAIT semiconductors ACS 2023 SiN train. ColabFit, 2024. https://doi.org/10.60732/dbe982a6",
+    "role": "pool"
+  },
+  {
+    "id": "stacking-faults",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/Al_Cu_Mg_GSFE_JMPS2019",
+    "version": "cb8aecb2e5bf0870987fda868970c701de25bd90",
+    "credit": "Yin, B., Andric, P., and Curtin, W. A. Al Cu Mg GSFE JMPS2019. ColabFit, 2024. https://doi.org/10.60732/861da1bc",
+    "role": "pool"
+  },
+  {
+    "id": "vacancies",
+    "family": "solids",
+    "reader": "colabfit",
+    "license": "cc-by-4.0",
+    "origin": "https://huggingface.co/datasets/colabfit/discrepencies_and_error_metrics_NPJ_2023_vacancy_enhanced_training_set",
+    "version": "531e9d09b55f888c1f8bc06c755ae59616446d43",
+    "credit": "Liu, Y., He, X., and Mo, Y. discrepencies and error metrics NPJ 2023 vacancy enhanced training set. ColabFit, 2023. https://doi.org/10.60732/5a780a3a",
+    "role": "pool"
+  }
+]

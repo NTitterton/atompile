@@ -1,0 +1,314 @@
+{
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "config": "tasks_aligned",
+  "questions": 2955770,
+  "input_objects": 2398,
+  "sources": {
+    "alex-1d": {
+      "train": 20060,
+      "validation": 2039,
+      "test": 1792
+    },
+    "alex-2d": {
+      "train": 624120,
+      "validation": 61518,
+      "test": 58025
+    },
+    "aluminum": {
+      "train": 2767
+    },
+    "ani1x": {
+      "train": 906,
+      "validation": 71,
+      "test": 123
+    },
+    "ani2x": {
+      "train": 85137,
+      "validation": 7210,
+      "test": 9256
+    },
+    "brass-np": {
+      "train": 10937,
+      "validation": 875,
+      "test": 159
+    },
+    "carbon-24": {
+      "train": 4316
+    },
+    "carbon-amorphous": {
+      "train": 13455
+    },
+    "carbon-chimes": {
+      "train": 601
+    },
+    "carbon-gap": {
+      "train": 17234
+    },
+    "carbon-gardner": {
+      "train": 19996
+    },
+    "carbon-layers": {
+      "train": 13535
+    },
+    "carbon-wen": {
+      "train": 4763
+    },
+    "carbon-x": {
+      "train": 480
+    },
+    "collisions": {
+      "train": 956,
+      "validation": 40,
+      "test": 82
+    },
+    "copper": {
+      "train": 9608
+    },
+    "graphene-adatoms": {
+      "train": 23,
+      "validation": 4,
+      "test": 2
+    },
+    "hea25": {
+      "train": 10241,
+      "validation": 858,
+      "test": 901
+    },
+    "iron-np": {
+      "train": 197
+    },
+    "jarvis-layers": {
+      "train": 5351,
+      "validation": 509,
+      "test": 460
+    },
+    "lemat-rho": {
+      "train": 57914,
+      "validation": 5392,
+      "test": 5355
+    },
+    "lemat-traj": {
+      "train": 204067,
+      "validation": 19553,
+      "test": 19284
+    },
+    "mad-pbe": {
+      "train": 9940,
+      "validation": 916,
+      "test": 934
+    },
+    "mad-r2scan": {
+      "train": 8156,
+      "validation": 795,
+      "test": 752
+    },
+    "mp-phonons": {
+      "train": 38062,
+      "validation": 3299,
+      "test": 3197
+    },
+    "nonbonded": {
+      "train": 3
+    },
+    "oc20-md": {
+      "train": 25064,
+      "validation": 2501,
+      "test": 2414
+    },
+    "oc20-rattled": {
+      "train": 25216,
+      "validation": 2356,
+      "test": 2413
+    },
+    "oc20-train": {
+      "train": 25225,
+      "validation": 2346,
+      "test": 2412
+    },
+    "oc22": {
+      "train": 62584,
+      "validation": 5950,
+      "test": 5866
+    },
+    "oc25": {
+      "train": 10768,
+      "validation": 1029,
+      "test": 1003
+    },
+    "omat-1000-npt": {
+      "train": 50453,
+      "validation": 4694,
+      "test": 4853
+    },
+    "omat-1000-nvt": {
+      "train": 50446,
+      "validation": 4802,
+      "test": 4749
+    },
+    "omat-3000-npt": {
+      "train": 45762,
+      "validation": 4188,
+      "test": 4255
+    },
+    "omat-3000-nvt": {
+      "train": 61100,
+      "validation": 5975,
+      "test": 5712
+    },
+    "omat-rattle-1000": {
+      "train": 46841,
+      "validation": 4299,
+      "test": 4659
+    },
+    "omat-rattle-300": {
+      "train": 3608,
+      "validation": 289,
+      "test": 303
+    },
+    "omat-rattle-500": {
+      "train": 3573,
+      "validation": 299,
+      "test": 328
+    },
+    "omat-rattle-relax": {
+      "train": 47082,
+      "validation": 4311,
+      "test": 4385
+    },
+    "omat-sample-1000": {
+      "train": 2023,
+      "validation": 184,
+      "test": 193
+    },
+    "omat-sample-300": {
+      "train": 2001,
+      "validation": 193,
+      "test": 206
+    },
+    "omat-sample-500": {
+      "train": 4051,
+      "validation": 360,
+      "test": 389
+    },
+    "omc25": {
+      "train": 92147,
+      "validation": 11655,
+      "test": 9498
+    },
+    "omol25": {
+      "train": 337876,
+      "validation": 38203,
+      "test": 35913
+    },
+    "pcq-b3lyp": {
+      "train": 179654,
+      "validation": 19013,
+      "test": 17880
+    },
+    "pcq-pm6": {
+      "train": 197877,
+      "validation": 20747,
+      "test": 19773
+    },
+    "polymers": {
+      "train": 1804,
+      "validation": 190,
+      "test": 152
+    },
+    "qm24": {
+      "train": 1946,
+      "validation": 119,
+      "test": 135
+    },
+    "qm9-density": {
+      "train": 19933,
+      "validation": 1009,
+      "test": 1791
+    },
+    "sialti": {
+      "train": 8076,
+      "validation": 3893
+    },
+    "silica": {
+      "train": 2839,
+      "validation": 100,
+      "test": 18
+    },
+    "silicon": {
+      "validation": 1111
+    },
+    "silicon-nitride": {
+      "train": 10761,
+      "validation": 936,
+      "test": 301
+    },
+    "stacking-faults": {
+      "train": 265
+    },
+    "vacancies": {
+      "validation": 216
+    }
+  },
+  "splits": {
+    "train": {
+      "questions": 2481800,
+      "tasks": {
+        "angle": 220454,
+        "density": 47787,
+        "energy": 13846,
+        "force": 584000,
+        "phonon": 5042,
+        "population": 510428,
+        "shell": 104129,
+        "species": 823572,
+        "vibration": 172542
+      },
+      "frame_references": 2495646,
+      "auxiliary_measurements": 735799,
+      "max_angle_difference_deg": 1.478779324770585e-06,
+      "ordered_answers_sha256": "a279b39d221a36f6b804e7eead9ccb86ee5cfcb9f6de9d868f94eb9ce33ba284"
+    },
+    "validation": {
+      "questions": 244047,
+      "tasks": {
+        "angle": 20730,
+        "density": 3694,
+        "energy": 971,
+        "force": 54458,
+        "phonon": 470,
+        "population": 56413,
+        "shell": 9451,
+        "species": 79698,
+        "vibration": 18162
+      },
+      "frame_references": 245018,
+      "auxiliary_measurements": 78739,
+      "max_angle_difference_deg": 1.2074182791366184e-06,
+      "ordered_answers_sha256": "81ef5d25cfdaf8820f2afce1492ccc18ca495313b1172ab2a56c7d7abc556f61"
+    },
+    "test": {
+      "questions": 229923,
+      "tasks": {
+        "angle": 18999,
+        "density": 4351,
+        "energy": 696,
+        "force": 49437,
+        "phonon": 445,
+        "population": 53192,
+        "shell": 9041,
+        "species": 76739,
+        "vibration": 17023
+      },
+      "frame_references": 230619,
+      "auxiliary_measurements": 75011,
+      "max_angle_difference_deg": 1.2074182791366184e-06,
+      "ordered_answers_sha256": "acacb79dbfb8d281d40373745c3e203f24fe1c4b889d8c551d9083f4c7473248"
+    }
+  },
+  "ani2x": {
+    "referenced_questions": 101603,
+    "referenced_frames": 101603,
+    "force_questions": 44041,
+    "frames_with_differences": 32228
+  }
+}

@@ -1,0 +1,2394 @@
+{
+  "version": "drive-teaching-v1",
+  "cfg": {
+    "version": "drive-teaching-v1",
+    "base": "gpt-oss",
+    "machines": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+    "labels": "5e285633cefb83ddc09534aa7e4497b547470dd0b4c3a5433e4298d4bb13c90e",
+    "seeds": [
+      617,
+      1279,
+      8029
+    ],
+    "sft": {
+      "epochs": 6,
+      "batch": 128,
+      "rank": 64,
+      "lr": 0.0004,
+      "decay": 0.01,
+      "full_weight": 0.15,
+      "temperature": 0.1,
+      "weight": {
+        "bearing": 20,
+        "gear": 22,
+        "drive": 25
+      }
+    },
+    "rl": {
+      "epochs": 6,
+      "lr": 0.00012,
+      "batch": 96,
+      "group": 16,
+      "format_weight": 0.1,
+      "kl": 0.06,
+      "entropy": 0.008,
+      "temperature": 1.0,
+      "decay": 0.01
+    },
+    "selection": {
+      "bearing": 0.375,
+      "gear": 0.3125,
+      "drive": 0.3125
+    },
+    "bootstrap": {
+      "draws": 4096,
+      "seed": 556711,
+      "quantiles": [
+        0.05,
+        0.95
+      ]
+    },
+    "arms": [
+      "robust_subset",
+      "cycle_subset"
+    ],
+    "protocol": {
+      "version": "drive-teaching-v1",
+      "settings": "a7b1e276d240f836d29b907bb7e8ce6414d13aa4c5d22cddebf0a10283c57a98",
+      "teachers": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+      "transfer": "91fea13715f8fbead2109c71ad8520a98f4f3ffdf985a7d4f7cc52eac248eae9",
+      "control": "a7404e61737b04baa467659506d08a17fff2f690891f5ced11422c5c706eb70c",
+      "simulator": "8a82ef68f8ccfd4aa2ad451415e7b0ec9be00455c4d99b419414c88c11981be2",
+      "physical": "b4c926aadb14b2f183e72c24b6c40d44fc4d37dab1550cd54c57151a0d85b423",
+      "training": {
+        "population": 8563,
+        "source": "primary",
+        "eligible": 1414,
+        "changed": 479,
+        "tie": "robust_target",
+        "arms": [
+          "robust_subset",
+          "cycle_subset"
+        ],
+        "seeds": [
+          617,
+          1279,
+          8029
+        ]
+      },
+      "test": {
+        "skip": 6,
+        "take": 16,
+        "cells": 24,
+        "step_ps": 0.005,
+        "refined_per_cell": 1,
+        "policies": [
+          "selected",
+          "sft"
+        ],
+        "reference": "v1",
+        "primary": "Average of the three paired changes in failure-zero full-cycle delivery, cycle_subset minus robust_subset at validation-selected checkpoints",
+        "draws": 8192,
+        "seed": 391657,
+        "percentiles": [
+          5,
+          95
+        ]
+      }
+    },
+    "targets": "3260adde5cbb8155411fb5d4943107438bfd1fc10d44d93a9cf0186bfe50ace3",
+    "teaching": {
+      "eligible": 1414,
+      "changed": 479,
+      "ties": 184,
+      "stress": {
+        "mean": 0.6141376832133871,
+        "passes": 4718,
+        "all_four": 803
+      },
+      "cycle": {
+        "mean": 0.6586443898345625,
+        "passes": 5032,
+        "all_four": 947
+      }
+    },
+    "sources": {
+      "cycle_study.py": "74a4da559b2fb62748462c53fce78fd34384ae23cba530cb8f2f7a86bc99370b",
+      "cycle_labels.py": "ac2e60322a595f36331e73b6ed0c57d22b6eec4e7b58ce7553ac1e5e79143984",
+      "placement_score.py": "28e3053f6e66eb4edc2f0f38d9b2e6ec1c278f0707eebb3184f7e61af84a684f"
+    }
+  },
+  "context": "2400e1185419c42fc2e497a0209c7a4a51ac3002865d70d1fde2b62bd2116e6a",
+  "selection": "503f81bdb54813cfbf8aa8bba6aa03033fd5b4fa49fb3b1ea7ed8435fd4e2ac7",
+  "ranking": {
+    "arms": {
+      "robust_subset": {
+        "mean": 0.4488004011886177,
+        "seed": 617
+      },
+      "cycle_subset": {
+        "mean": 0.44529302361640344,
+        "seed": 617
+      }
+    },
+    "winner": "robust_subset"
+  },
+  "base": {
+    "score": 0.4505199719780537,
+    "tasks": {
+      "bearing": {
+        "requests": 512,
+        "utility": 0.2836061520046198,
+        "passes": 501,
+        "solvable": 512,
+        "possible_top5": 501,
+        "legal_mass": 1.0544212691541266e-15,
+        "legal_greedy": 0
+      },
+      "gear": {
+        "requests": 960,
+        "utility": -0.2288758143886984,
+        "passes": 267,
+        "solvable": 450,
+        "possible_top5": 358,
+        "legal_mass": 5.2279136686274805e-14,
+        "legal_greedy": 0
+      },
+      "drive": {
+        "requests": 960,
+        "utility": -0.4281237473573017,
+        "passes": 42,
+        "solvable": 241,
+        "possible_top5": 112,
+        "legal_mass": 1.1792001001305682e-14,
+        "legal_greedy": 0
+      }
+    }
+  },
+  "heldout": {
+    "bearing": {
+      "recipe": {
+        "model": "gpt-oss",
+        "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "role": "test",
+        "task": "bearing",
+        "source": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+        "input_sha256": "cb645a3a217dbd80b782012178bdf4848668859f12da3812c6b8df52be89d1f9",
+        "features": "67a713a5b101f15fe7bee5ec5aceb18646da6174f53190ad6fbe61e4060c4fcb",
+        "script": "1b1aa5462647b1a7dd227444dfd1bf52f3ba8f9e9d8a38c762ec68662c039137",
+        "output": "f35b1c2d3464842efd9e0f6d089ecb88526b2ca92773bf41831c89a1967cfd07",
+        "projection": "sha256:3af33667c307e20ae2a7648ea52653de46dd0171601ec5c696e47a2f5d5bf1e4",
+        "rows": 512,
+        "tokens": 133120
+      },
+      "sha256": "5c5ab66bbc5ef5c4599b048feb727f595a6a60c9c7f9a1149f8a57750e40d2e6"
+    },
+    "gear": {
+      "recipe": {
+        "model": "gpt-oss",
+        "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "role": "test",
+        "task": "gear",
+        "source": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+        "input_sha256": "27d17157d7fb4aa84a33808bdf6f321fcd1acd5327938f1c7237467ff40ec66d",
+        "features": "cb03edc6392b234aa7ca0c558985740b665ef09261bf145efd46f1bb2964e021",
+        "script": "1b1aa5462647b1a7dd227444dfd1bf52f3ba8f9e9d8a38c762ec68662c039137",
+        "output": "f35b1c2d3464842efd9e0f6d089ecb88526b2ca92773bf41831c89a1967cfd07",
+        "projection": "sha256:3af33667c307e20ae2a7648ea52653de46dd0171601ec5c696e47a2f5d5bf1e4",
+        "rows": 960,
+        "tokens": 233795
+      },
+      "sha256": "5b5c5762820640b820df9deb0d38349882e5e4d12807f98434ce883420f9b8a8"
+    },
+    "drive": {
+      "recipe": {
+        "model": "gpt-oss",
+        "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "role": "test",
+        "task": "drive",
+        "source": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+        "input_sha256": "d73ffeee3b59f946ceb406c2352d5d55bcee218b3c38ee5346d62b007fceae82",
+        "features": "fa5283e803160f4fb315d60c7aa9ce1e25770bab7ff6923dae837b40f557344e",
+        "script": "1b1aa5462647b1a7dd227444dfd1bf52f3ba8f9e9d8a38c762ec68662c039137",
+        "output": "f35b1c2d3464842efd9e0f6d089ecb88526b2ca92773bf41831c89a1967cfd07",
+        "projection": "sha256:3af33667c307e20ae2a7648ea52653de46dd0171601ec5c696e47a2f5d5bf1e4",
+        "rows": 960,
+        "tokens": 252231
+      },
+      "sha256": "9121b0db22efba89eacf37bf730445a7f266842a6ec3ff4884db2c3d48a2e736"
+    }
+  },
+  "runs": [
+    {
+      "arm": "robust_subset",
+      "seed": 617,
+      "parameters": 249984,
+      "checkpoints": {
+        "sft": {
+          "phase": "sft",
+          "epoch": 6,
+          "sha256": "32fecfe19c8be327756324decb51ebc62ba80ef4261df74c5e92732483ecfb0c",
+          "validation": 0.4312296513352438,
+          "test": {
+            "score": 0.4445780395489069,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2900444358262586,
+                "passes": 501,
+                "solvable": 512,
+                "possible_top5": 511,
+                "legal_mass": 0.9568482502363622,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.2772457911349859,
+                "passes": 246,
+                "solvable": 450,
+                "possible_top5": 324,
+                "legal_mass": 0.9650807262087862,
+                "legal_greedy": 945
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.4255080787435201,
+                "passes": 45,
+                "solvable": 241,
+                "possible_top5": 151,
+                "legal_mass": 0.8942210601021846,
+                "legal_greedy": 337
+              }
+            }
+          }
+        },
+        "last": {
+          "phase": "rl",
+          "epoch": 6,
+          "sha256": "f945cbd6f8d10420649e07d59d8e6a6f062fc342be78b6f20ae5002308fff9ab",
+          "validation": 0.4435209878584918,
+          "test": {
+            "score": 0.43535252750682274,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2901742644199775,
+                "passes": 501,
+                "solvable": 512,
+                "possible_top5": 511,
+                "legal_mass": 0.9997492018155754,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.35000491173789,
+                "passes": 157,
+                "solvable": 450,
+                "possible_top5": 252,
+                "legal_mass": 0.9980724121754369,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.41194802952241716,
+                "passes": 98,
+                "solvable": 241,
+                "possible_top5": 163,
+                "legal_mass": 0.990708383359015,
+                "legal_greedy": 960
+              }
+            }
+          }
+        },
+        "selected": {
+          "phase": "rl",
+          "epoch": 1,
+          "sha256": "ac05c33cbf374563e9b9ef37aa6878d6046d0d51abcd107bb8b889c3c85c813d",
+          "validation": 0.4497196916273462,
+          "test": {
+            "score": 0.4337480479243413,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2900444358262586,
+                "passes": 501,
+                "solvable": 512,
+                "possible_top5": 512,
+                "legal_mass": 0.9994476176798344,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.35356773634354016,
+                "passes": 155,
+                "solvable": 450,
+                "possible_top5": 237,
+                "legal_mass": 0.995100595553716,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.4184980799321858,
+                "passes": 87,
+                "solvable": 241,
+                "possible_top5": 174,
+                "legal_mass": 0.9888630236809453,
+                "legal_greedy": 960
+              }
+            }
+          }
+        }
+      },
+      "epochs": [
+        {
+          "phase": "sft",
+          "epoch": 1,
+          "validation": 0.2585868771022404,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 2,
+          "validation": 0.36426759491952,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 3,
+          "validation": 0.4076331737401305,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 4,
+          "validation": 0.4264316908850999,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 5,
+          "validation": 0.3734056007310951,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 6,
+          "validation": 0.4312296513352438,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "rl",
+          "epoch": 1,
+          "validation": 0.4497196916273462,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 2,
+          "validation": 0.4206163884573208,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 3,
+          "validation": 0.4478052013678505,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 4,
+          "validation": 0.4320250566059712,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 5,
+          "validation": 0.4463077234603763,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 6,
+          "validation": 0.4435209878584918,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        }
+      ]
+    },
+    {
+      "arm": "robust_subset",
+      "seed": 1279,
+      "parameters": 249984,
+      "checkpoints": {
+        "sft": {
+          "phase": "sft",
+          "epoch": 4,
+          "sha256": "ade61c56eb6c1686d443b11c7c1f8981650377119865f6dff854afcd81f58614",
+          "validation": 0.4318001528782482,
+          "test": {
+            "score": 0.43322553107282213,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.29109013295981956,
+                "passes": 501,
+                "solvable": 512,
+                "possible_top5": 510,
+                "legal_mass": 0.9294026453280821,
+                "legal_greedy": 507
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.34710914403467846,
+                "passes": 202,
+                "solvable": 450,
+                "possible_top5": 276,
+                "legal_mass": 0.9864035377278924,
+                "legal_greedy": 959
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.4295556166510435,
+                "passes": 65,
+                "solvable": 241,
+                "possible_top5": 141,
+                "legal_mass": 0.9410225400701165,
+                "legal_greedy": 534
+              }
+            }
+          }
+        },
+        "last": {
+          "phase": "rl",
+          "epoch": 6,
+          "sha256": "e68bf1a077e32a0ec48fe56d570270c32e7ce0ebd24dcb9ac2df37b578af56f2",
+          "validation": 0.44814488521256685,
+          "test": {
+            "score": 0.4346415578877999,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2946694879417422,
+                "passes": 503,
+                "solvable": 512,
+                "possible_top5": 511,
+                "legal_mass": 0.9999551016371697,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.34592020485335534,
+                "passes": 162,
+                "solvable": 450,
+                "possible_top5": 255,
+                "legal_mass": 0.9957154041777054,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.42597721019481555,
+                "passes": 74,
+                "solvable": 241,
+                "possible_top5": 139,
+                "legal_mass": 0.9904841190204025,
+                "legal_greedy": 960
+              }
+            }
+          }
+        },
+        "selected": {
+          "phase": "rl",
+          "epoch": 6,
+          "sha256": "e68bf1a077e32a0ec48fe56d570270c32e7ce0ebd24dcb9ac2df37b578af56f2",
+          "validation": 0.44814488521256685,
+          "test": {
+            "score": 0.4346415578877999,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2946694879417422,
+                "passes": 503,
+                "solvable": 512,
+                "possible_top5": 511,
+                "legal_mass": 0.9999551016371697,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.34592020485335534,
+                "passes": 162,
+                "solvable": 450,
+                "possible_top5": 255,
+                "legal_mass": 0.9957154041777054,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.42597721019481555,
+                "passes": 74,
+                "solvable": 241,
+                "possible_top5": 139,
+                "legal_mass": 0.9904841190204025,
+                "legal_greedy": 960
+              }
+            }
+          }
+        }
+      },
+      "epochs": [
+        {
+          "phase": "sft",
+          "epoch": 1,
+          "validation": 0.2802290961297453,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 2,
+          "validation": 0.40514976100450917,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 3,
+          "validation": 0.3804300581250754,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 4,
+          "validation": 0.4318001528782482,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 5,
+          "validation": 0.4048727608929879,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 6,
+          "validation": 0.3895003645400045,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "rl",
+          "epoch": 1,
+          "validation": 0.4448436044332426,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 2,
+          "validation": 0.4473654273576185,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 3,
+          "validation": 0.4199540945644509,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 4,
+          "validation": 0.4106129520204326,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 5,
+          "validation": 0.4151558384699007,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 6,
+          "validation": 0.44814488521256685,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        }
+      ]
+    },
+    {
+      "arm": "robust_subset",
+      "seed": 8029,
+      "parameters": 249984,
+      "checkpoints": {
+        "sft": {
+          "phase": "sft",
+          "epoch": 2,
+          "sha256": "ecb24abbec43bfd0da0b7a2dc5d7e26b4609ce3ed2a7ee9ba4b7d69d9a5cafe4",
+          "validation": 0.41521104887838917,
+          "test": {
+            "score": 0.42627818867692735,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2831280579617872,
+                "passes": 499,
+                "solvable": 512,
+                "possible_top5": 510,
+                "legal_mass": 0.007932618851555162,
+                "legal_greedy": 0
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.37572100143356496,
+                "passes": 165,
+                "solvable": 450,
+                "possible_top5": 286,
+                "legal_mass": 0.04314642877385874,
+                "legal_greedy": 0
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.43585226058824506,
+                "passes": 79,
+                "solvable": 241,
+                "possible_top5": 160,
+                "legal_mass": 0.018605189312074798,
+                "legal_greedy": 0
+              }
+            }
+          }
+        },
+        "last": {
+          "phase": "rl",
+          "epoch": 6,
+          "sha256": "91f84b0a4df06d988e2cf91e95ee634986d651cbbe1627b359ff67dceb08b789",
+          "validation": 0.41189477071171954,
+          "test": {
+            "score": 0.4348124776014421,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.28970661128749897,
+                "passes": 510,
+                "solvable": 512,
+                "possible_top5": 510,
+                "legal_mass": 0.9998483192175627,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.3582225494366806,
+                "passes": 158,
+                "solvable": 450,
+                "possible_top5": 257,
+                "legal_mass": 0.9973756063108643,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.40662552745908914,
+                "passes": 97,
+                "solvable": 241,
+                "possible_top5": 183,
+                "legal_mass": 0.9909151679525773,
+                "legal_greedy": 960
+              }
+            }
+          }
+        },
+        "selected": {
+          "phase": "rl",
+          "epoch": 5,
+          "sha256": "86b671b7c33c253292294204d5b027696cd1d8e79446c43df60f3b7f3a824ce2",
+          "validation": 0.44853662672593997,
+          "test": {
+            "score": 0.4327727742747937,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2901742644199775,
+                "passes": 501,
+                "solvable": 512,
+                "possible_top5": 510,
+                "legal_mass": 0.9997822619043291,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.35447736022273574,
+                "passes": 150,
+                "solvable": 450,
+                "possible_top5": 259,
+                "legal_mass": 0.9973856617386142,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.4239860017225574,
+                "passes": 89,
+                "solvable": 241,
+                "possible_top5": 150,
+                "legal_mass": 0.9907780423139533,
+                "legal_greedy": 960
+              }
+            }
+          }
+        }
+      },
+      "epochs": [
+        {
+          "phase": "sft",
+          "epoch": 1,
+          "validation": 0.3478603481892299,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 2,
+          "validation": 0.41521104887838917,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 3,
+          "validation": 0.3698926736994086,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 4,
+          "validation": 0.29109392432576103,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 5,
+          "validation": 0.40928115673399723,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 6,
+          "validation": 0.37312983350874496,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "rl",
+          "epoch": 1,
+          "validation": 0.426137092383467,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 2,
+          "validation": 0.4078737405307581,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 3,
+          "validation": 0.41346241945584633,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 4,
+          "validation": 0.4156538717875693,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 5,
+          "validation": 0.44853662672593997,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 6,
+          "validation": 0.41189477071171954,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        }
+      ]
+    },
+    {
+      "arm": "cycle_subset",
+      "seed": 617,
+      "parameters": 249984,
+      "checkpoints": {
+        "sft": {
+          "phase": "sft",
+          "epoch": 4,
+          "sha256": "bf27512cc22a05638d2aff171e42f7d45047081ea1c597c3f6a197db0c5c4299",
+          "validation": 0.4300512264931206,
+          "test": {
+            "score": 0.42863199745940705,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2581473722221784,
+                "passes": 489,
+                "solvable": 512,
+                "possible_top5": 510,
+                "legal_mass": 0.9524304855149239,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.33845827090965913,
+                "passes": 177,
+                "solvable": 450,
+                "possible_top5": 338,
+                "legal_mass": 0.9862313295404116,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.42807379201674944,
+                "passes": 67,
+                "solvable": 241,
+                "possible_top5": 156,
+                "legal_mass": 0.9225201568876703,
+                "legal_greedy": 685
+              }
+            }
+          }
+        },
+        "last": {
+          "phase": "rl",
+          "epoch": 6,
+          "sha256": "e2e7eae79f258cd7f6a351f01dd19a60da904c5d53f6790cd6469e5c999db5d8",
+          "validation": 0.4467352260341053,
+          "test": {
+            "score": 0.43326571604332664,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2913919284436515,
+                "passes": 501,
+                "solvable": 512,
+                "possible_top5": 510,
+                "legal_mass": 0.9972294287290424,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.35451813859286413,
+                "passes": 151,
+                "solvable": 450,
+                "possible_top5": 250,
+                "legal_mass": 0.9994398652265469,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.4222515928622272,
+                "passes": 84,
+                "solvable": 241,
+                "possible_top5": 158,
+                "legal_mass": 0.9905351859206954,
+                "legal_greedy": 960
+              }
+            }
+          }
+        },
+        "selected": {
+          "phase": "rl",
+          "epoch": 1,
+          "sha256": "3886214665f900c82e605be14f72d450ae5667b5340079e59004e1de222b8453",
+          "validation": 0.44792617642109456,
+          "test": {
+            "score": 0.4343749239264951,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.29293627681302054,
+                "passes": 503,
+                "solvable": 512,
+                "possible_top5": 512,
+                "legal_mass": 0.9980755783617496,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.3544858038283034,
+                "passes": 150,
+                "solvable": 450,
+                "possible_top5": 257,
+                "legal_mass": 0.9986319984619816,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.41703821521775253,
+                "passes": 88,
+                "solvable": 241,
+                "possible_top5": 135,
+                "legal_mass": 0.9913511272519827,
+                "legal_greedy": 960
+              }
+            }
+          }
+        }
+      },
+      "epochs": [
+        {
+          "phase": "sft",
+          "epoch": 1,
+          "validation": 0.3000082237359891,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 2,
+          "validation": 0.4140564505623531,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 3,
+          "validation": 0.3865618255452818,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 4,
+          "validation": 0.4300512264931206,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 5,
+          "validation": 0.37206181288583384,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 6,
+          "validation": 0.41238276904610727,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "rl",
+          "epoch": 1,
+          "validation": 0.44792617642109456,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 2,
+          "validation": 0.41683114275844296,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 3,
+          "validation": 0.4303215729873463,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 4,
+          "validation": 0.409934092108199,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 5,
+          "validation": 0.4412559319482309,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 6,
+          "validation": 0.4467352260341053,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        }
+      ]
+    },
+    {
+      "arm": "cycle_subset",
+      "seed": 1279,
+      "parameters": 249984,
+      "checkpoints": {
+        "sft": {
+          "phase": "sft",
+          "epoch": 5,
+          "sha256": "6fbb55a493e88a70fea2a0b07f95c5197fb1f28b3a1d14856c5318c81db11f33",
+          "validation": 0.4173651118171012,
+          "test": {
+            "score": 0.4146537910303505,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2879312278646371,
+                "passes": 500,
+                "solvable": 512,
+                "possible_top5": 510,
+                "legal_mass": 0.9524823448155075,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.47750787675070655,
+                "passes": 117,
+                "solvable": 450,
+                "possible_top5": 265,
+                "legal_mass": 0.9802661358689269,
+                "legal_greedy": 958
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.4142253340926147,
+                "passes": 83,
+                "solvable": 241,
+                "possible_top5": 147,
+                "legal_mass": 0.9053682231033842,
+                "legal_greedy": 247
+              }
+            }
+          }
+        },
+        "last": {
+          "phase": "rl",
+          "epoch": 6,
+          "sha256": "5b5d7656fab2183475d96eec15acc060ec42c97153dd0cff8907f0930c7da36c",
+          "validation": 0.418440205456886,
+          "test": {
+            "score": 0.4376871179183113,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2913602970700427,
+                "passes": 510,
+                "solvable": 512,
+                "possible_top5": 511,
+                "legal_mass": 0.999994179350324,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.34558428320241447,
+                "passes": 162,
+                "solvable": 450,
+                "possible_top5": 249,
+                "legal_mass": 0.9967191809167465,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.4028505186044446,
+                "passes": 106,
+                "solvable": 241,
+                "possible_top5": 164,
+                "legal_mass": 0.9921556206420064,
+                "legal_greedy": 960
+              }
+            }
+          }
+        },
+        "selected": {
+          "phase": "rl",
+          "epoch": 1,
+          "sha256": "ee7c6c24c3e0d1b61911bfe7a6d16f3e9ddaffb0318e8a9fad75d8d36a4d283e",
+          "validation": 0.4444989818955505,
+          "test": {
+            "score": 0.4383260138259942,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2913919284436515,
+                "passes": 501,
+                "solvable": 512,
+                "possible_top5": 510,
+                "legal_mass": 0.9999317219480872,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.3444225197807444,
+                "passes": 171,
+                "solvable": 450,
+                "possible_top5": 238,
+                "legal_mass": 0.9976991807421048,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.3999613058652744,
+                "passes": 101,
+                "solvable": 241,
+                "possible_top5": 149,
+                "legal_mass": 0.992081697533528,
+                "legal_greedy": 960
+              }
+            }
+          }
+        }
+      },
+      "epochs": [
+        {
+          "phase": "sft",
+          "epoch": 1,
+          "validation": 0.30177540452546114,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 2,
+          "validation": 0.3881865574436952,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 3,
+          "validation": 0.3893305126891544,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 4,
+          "validation": 0.40045322026099567,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 5,
+          "validation": 0.4173651118171012,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 6,
+          "validation": 0.37060153436198406,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "rl",
+          "epoch": 1,
+          "validation": 0.4444989818955505,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 2,
+          "validation": 0.4382916727873719,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 3,
+          "validation": 0.40954373621669093,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 4,
+          "validation": 0.4143612824054297,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 5,
+          "validation": 0.4123842116188162,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 6,
+          "validation": 0.418440205456886,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        }
+      ]
+    },
+    {
+      "arm": "cycle_subset",
+      "seed": 8029,
+      "parameters": 249984,
+      "checkpoints": {
+        "sft": {
+          "phase": "sft",
+          "epoch": 6,
+          "sha256": "9f8d7c228393dc1ee7695aa3a53d388360c0c4839c9c0b4488ff6c2afe52d793",
+          "validation": 0.4060893823755572,
+          "test": {
+            "score": 0.4156200355133936,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.21140026617013477,
+                "passes": 469,
+                "solvable": 512,
+                "possible_top5": 511,
+                "legal_mass": 0.959797779796645,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.38458702627513414,
+                "passes": 152,
+                "solvable": 450,
+                "possible_top5": 298,
+                "legal_mass": 0.9787263457352916,
+                "legal_greedy": 959
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.4091250658433085,
+                "passes": 86,
+                "solvable": 241,
+                "possible_top5": 137,
+                "legal_mass": 0.9085735784843564,
+                "legal_greedy": 450
+              }
+            }
+          }
+        },
+        "last": {
+          "phase": "rl",
+          "epoch": 6,
+          "sha256": "9537e8ebf47d9f28ec1cbf42ae4dbba850e5f679dce4812ca8bf39caaf4c4e59",
+          "validation": 0.41765561031380505,
+          "test": {
+            "score": 0.4373020153894193,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.28970661128749897,
+                "passes": 510,
+                "solvable": 512,
+                "possible_top5": 511,
+                "legal_mass": 0.99994601320941,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.3546074987309172,
+                "passes": 156,
+                "solvable": 450,
+                "possible_top5": 255,
+                "legal_mass": 0.9979883947720131,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.3943075363217983,
+                "passes": 100,
+                "solvable": 241,
+                "possible_top5": 160,
+                "legal_mass": 0.9891497679054737,
+                "legal_greedy": 960
+              }
+            }
+          }
+        },
+        "selected": {
+          "phase": "rl",
+          "epoch": 5,
+          "sha256": "2b9d16b3ca193a8828eb76073f3fb3809df185e86a783df04324b515fee26255",
+          "validation": 0.44345391253256516,
+          "test": {
+            "score": 0.43710254218705313,
+            "tasks": {
+              "bearing": {
+                "requests": 512,
+                "utility": 0.2900444358262586,
+                "passes": 501,
+                "solvable": 512,
+                "possible_top5": 511,
+                "legal_mass": 0.9999642529292032,
+                "legal_greedy": 512
+              },
+              "gear": {
+                "requests": 960,
+                "utility": -0.34614164820637755,
+                "passes": 162,
+                "solvable": 450,
+                "possible_top5": 286,
+                "legal_mass": 0.9984989235177636,
+                "legal_greedy": 960
+              },
+              "drive": {
+                "requests": 960,
+                "utility": -0.40445540478799263,
+                "passes": 109,
+                "solvable": 241,
+                "possible_top5": 172,
+                "legal_mass": 0.9910812772810459,
+                "legal_greedy": 960
+              }
+            }
+          }
+        }
+      },
+      "epochs": [
+        {
+          "phase": "sft",
+          "epoch": 1,
+          "validation": 0.36531702583689,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 2,
+          "validation": 0.3897670097458262,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 3,
+          "validation": 0.25307681905763935,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 4,
+          "validation": 0.37255450628351106,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 5,
+          "validation": 0.40579378816294776,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "sft",
+          "epoch": 6,
+          "validation": 0.4060893823755572,
+          "prompts": 8563,
+          "tokens": 2147261,
+          "updates": 67,
+          "duels": 0
+        },
+        {
+          "phase": "rl",
+          "epoch": 1,
+          "validation": 0.44104978961503716,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 2,
+          "validation": 0.4117623116671848,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 3,
+          "validation": 0.4433014452784354,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 4,
+          "validation": 0.4110417278979723,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 5,
+          "validation": 0.44345391253256516,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        },
+        {
+          "phase": "rl",
+          "epoch": 6,
+          "validation": 0.41765561031380505,
+          "prompts": 13008,
+          "tokens": 3269818,
+          "updates": 136,
+          "duels": 208128
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "sft": {
+      "tokens": 77301396,
+      "prompts": 308268,
+      "updates": 2412,
+      "duels": 0
+    },
+    "rl": {
+      "tokens": 117713448,
+      "prompts": 468288,
+      "updates": 4896,
+      "duels": 7492608
+    }
+  },
+  "means": {
+    "robust_subset": {
+      "sft": {
+        "mean": 0.4346939197662188,
+        "scores": [
+          0.4445780395489069,
+          0.43322553107282213,
+          0.42627818867692735
+        ],
+        "tasks": {
+          "bearing": {
+            "requests": 512.0,
+            "utility": 0.28808754224928845,
+            "passes": 500.3333333333333,
+            "solvable": 512.0,
+            "possible_top5": 510.3333333333333,
+            "legal_mass": 0.6313945048053332,
+            "legal_greedy": 339.6666666666667
+          },
+          "gear": {
+            "requests": 960.0,
+            "utility": -0.33335864553440975,
+            "passes": 204.33333333333334,
+            "solvable": 450.0,
+            "possible_top5": 295.3333333333333,
+            "legal_mass": 0.6648768975701791,
+            "legal_greedy": 634.6666666666666
+          },
+          "drive": {
+            "requests": 960.0,
+            "utility": -0.43030531866093624,
+            "passes": 63.0,
+            "solvable": 241.0,
+            "possible_top5": 150.66666666666666,
+            "legal_mass": 0.617949596494792,
+            "legal_greedy": 290.3333333333333
+          }
+        }
+      },
+      "last": {
+        "mean": 0.43493552099868826,
+        "scores": [
+          0.43535252750682274,
+          0.4346415578877999,
+          0.4348124776014421
+        ],
+        "tasks": {
+          "bearing": {
+            "requests": 512.0,
+            "utility": 0.2915167878830729,
+            "passes": 504.6666666666667,
+            "solvable": 512.0,
+            "possible_top5": 510.6666666666667,
+            "legal_mass": 0.9998508742234359,
+            "legal_greedy": 512.0
+          },
+          "gear": {
+            "requests": 960.0,
+            "utility": -0.35138255534264196,
+            "passes": 159.0,
+            "solvable": 450.0,
+            "possible_top5": 254.66666666666666,
+            "legal_mass": 0.9970544742213354,
+            "legal_greedy": 960.0
+          },
+          "drive": {
+            "requests": 960.0,
+            "utility": -0.4148502557254406,
+            "passes": 89.66666666666667,
+            "solvable": 241.0,
+            "possible_top5": 161.66666666666666,
+            "legal_mass": 0.9907025567773315,
+            "legal_greedy": 960.0
+          }
+        }
+      },
+      "selected": {
+        "mean": 0.4337207933623117,
+        "scores": [
+          0.4337480479243413,
+          0.4346415578877999,
+          0.4327727742747937
+        ],
+        "tasks": {
+          "bearing": {
+            "requests": 512.0,
+            "utility": 0.2916293960626594,
+            "passes": 501.6666666666667,
+            "solvable": 512.0,
+            "possible_top5": 511.0,
+            "legal_mass": 0.9997283270737777,
+            "legal_greedy": 512.0
+          },
+          "gear": {
+            "requests": 960.0,
+            "utility": -0.3513217671398771,
+            "passes": 155.66666666666666,
+            "solvable": 450.0,
+            "possible_top5": 250.33333333333334,
+            "legal_mass": 0.996067220490012,
+            "legal_greedy": 960.0
+          },
+          "drive": {
+            "requests": 960.0,
+            "utility": -0.4228204306165196,
+            "passes": 83.33333333333333,
+            "solvable": 241.0,
+            "possible_top5": 154.33333333333334,
+            "legal_mass": 0.9900417283384337,
+            "legal_greedy": 960.0
+          }
+        }
+      }
+    },
+    "cycle_subset": {
+      "sft": {
+        "mean": 0.41963527466771705,
+        "scores": [
+          0.42863199745940705,
+          0.4146537910303505,
+          0.4156200355133936
+        ],
+        "tasks": {
+          "bearing": {
+            "requests": 512.0,
+            "utility": 0.25249295541898337,
+            "passes": 486.0,
+            "solvable": 512.0,
+            "possible_top5": 510.3333333333333,
+            "legal_mass": 0.9549035367090255,
+            "legal_greedy": 512.0
+          },
+          "gear": {
+            "requests": 960.0,
+            "utility": -0.40018439131183325,
+            "passes": 148.66666666666666,
+            "solvable": 450.0,
+            "possible_top5": 300.3333333333333,
+            "legal_mass": 0.9817412703815434,
+            "legal_greedy": 959.0
+          },
+          "drive": {
+            "requests": 960.0,
+            "utility": -0.41714139731755756,
+            "passes": 78.66666666666667,
+            "solvable": 241.0,
+            "possible_top5": 146.66666666666666,
+            "legal_mass": 0.9121539861584703,
+            "legal_greedy": 460.6666666666667
+          }
+        }
+      },
+      "last": {
+        "mean": 0.4360849497836858,
+        "scores": [
+          0.43326571604332664,
+          0.4376871179183113,
+          0.4373020153894193
+        ],
+        "tasks": {
+          "bearing": {
+            "requests": 512.0,
+            "utility": 0.2908196122670644,
+            "passes": 507.0,
+            "solvable": 512.0,
+            "possible_top5": 510.6666666666667,
+            "legal_mass": 0.9990565404295921,
+            "legal_greedy": 512.0
+          },
+          "gear": {
+            "requests": 960.0,
+            "utility": -0.3515699735087319,
+            "passes": 156.33333333333334,
+            "solvable": 450.0,
+            "possible_top5": 251.33333333333334,
+            "legal_mass": 0.9980491469717688,
+            "legal_greedy": 960.0
+          },
+          "drive": {
+            "requests": 960.0,
+            "utility": -0.40646988259615674,
+            "passes": 96.66666666666667,
+            "solvable": 241.0,
+            "possible_top5": 160.66666666666666,
+            "legal_mass": 0.9906135248227251,
+            "legal_greedy": 960.0
+          }
+        }
+      },
+      "selected": {
+        "mean": 0.43660115997984744,
+        "scores": [
+          0.4343749239264951,
+          0.4383260138259942,
+          0.43710254218705313
+        ],
+        "tasks": {
+          "bearing": {
+            "requests": 512.0,
+            "utility": 0.29145754702764354,
+            "passes": 501.6666666666667,
+            "solvable": 512.0,
+            "possible_top5": 511.0,
+            "legal_mass": 0.99932385107968,
+            "legal_greedy": 512.0
+          },
+          "gear": {
+            "requests": 960.0,
+            "utility": -0.34834999060514177,
+            "passes": 161.0,
+            "solvable": 450.0,
+            "possible_top5": 260.3333333333333,
+            "legal_mass": 0.9982767009072834,
+            "legal_greedy": 960.0
+          },
+          "drive": {
+            "requests": 960.0,
+            "utility": -0.40715164195700654,
+            "passes": 99.33333333333333,
+            "solvable": 241.0,
+            "possible_top5": 152.0,
+            "legal_mass": 0.9915047006888522,
+            "legal_greedy": 960.0
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "sft": {
+      "delta": -0.015058645098501697,
+      "seeds": [
+        -0.015946042089499835,
+        -0.018571740042471595,
+        -0.010658153163533659
+      ],
+      "q": [
+        -0.017900511422630223,
+        -0.012240956695343813
+      ],
+      "tasks": {
+        "bearing": {
+          "requests": 512,
+          "gained": [
+            0,
+            0,
+            2
+          ],
+          "lost": [
+            12,
+            1,
+            32
+          ],
+          "net": -14.333333333333334,
+          "delta": -0.017797293415152515
+        },
+        "gear": {
+          "requests": 960,
+          "gained": [
+            35,
+            17,
+            50
+          ],
+          "lost": [
+            104,
+            102,
+            63
+          ],
+          "net": -55.666666666666664,
+          "delta": -0.03341287288871177
+        },
+        "drive": {
+          "requests": 960,
+          "gained": [
+            30,
+            39,
+            43
+          ],
+          "lost": [
+            8,
+            21,
+            36
+          ],
+          "net": 15.666666666666666,
+          "delta": 0.006581960671689336
+        }
+      },
+      "groups": [
+        {
+          "task": "bearing",
+          "group": "shaft/A11x17",
+          "requests": 64,
+          "delta": -0.05103817666280021,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/A15x17",
+          "requests": 64,
+          "delta": -0.020460065492451815,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/A8x17",
+          "requests": 64,
+          "delta": -0.06746757322090058,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z14x11",
+          "requests": 64,
+          "delta": -0.0009672283110460644,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z19x11",
+          "requests": 64,
+          "delta": 0.004590194769715878,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z25x11",
+          "requests": 64,
+          "delta": 0.00012738147897457613,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z30x11",
+          "requests": 64,
+          "delta": -0.001634165873608953,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z9x11",
+          "requests": 64,
+          "delta": -0.005528714009102966,
+          "weight": 0.046875
+        },
+        {
+          "task": "drive",
+          "group": "mesh/H16-S16",
+          "requests": 320,
+          "delta": 0.027405186168691316,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "drive",
+          "group": "mesh/S16-S32",
+          "requests": 320,
+          "delta": -0.00415659934090421,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "drive",
+          "group": "mesh/S8-H16",
+          "requests": 320,
+          "delta": -0.0035027048127190957,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "gear",
+          "group": "mesh/H16-S16",
+          "requests": 320,
+          "delta": -0.06754399792499532,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "gear",
+          "group": "mesh/S16-S32",
+          "requests": 320,
+          "delta": -0.01015051192395591,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "gear",
+          "group": "mesh/S8-H16",
+          "requests": 320,
+          "delta": -0.022544108817184067,
+          "weight": 0.10416666666666667
+        }
+      ],
+      "changed": {
+        "bearing": [
+          68,
+          16,
+          417
+        ],
+        "gear": [
+          834,
+          934,
+          929
+        ],
+        "drive": [
+          649,
+          912,
+          928
+        ]
+      }
+    },
+    "last": {
+      "delta": 0.0011494287849974645,
+      "seeds": [
+        -0.0020868114634961465,
+        0.0030455600305113184,
+        0.0024895377879772217
+      ],
+      "q": [
+        0.00015446545851266664,
+        0.0021349923300529
+      ],
+      "tasks": {
+        "bearing": {
+          "requests": 512,
+          "gained": [
+            0,
+            7,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "net": 2.3333333333333335,
+          "delta": -0.000348587808004248
+        },
+        "gear": {
+          "requests": 960,
+          "gained": [
+            4,
+            0,
+            15
+          ],
+          "lost": [
+            10,
+            0,
+            17
+          ],
+          "net": -2.6666666666666665,
+          "delta": -9.370908304499577e-05
+        },
+        "drive": {
+          "requests": 960,
+          "gained": [
+            8,
+            42,
+            24
+          ],
+          "lost": [
+            22,
+            10,
+            21
+          ],
+          "net": 7.0,
+          "delta": 0.004190186564641977
+        }
+      },
+      "groups": [
+        {
+          "task": "bearing",
+          "group": "shaft/A11x17",
+          "requests": 64,
+          "delta": 0.0035403309309095035,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/A15x17",
+          "requests": 64,
+          "delta": 0.016596367161932215,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/A8x17",
+          "requests": 64,
+          "delta": 0.009322773304844122,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z14x11",
+          "requests": 64,
+          "delta": -0.00874848762917236,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z19x11",
+          "requests": 64,
+          "delta": -0.013236222405294356,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z25x11",
+          "requests": 64,
+          "delta": -0.00903999251438041,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z30x11",
+          "requests": 64,
+          "delta": -0.007304149576898163,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z9x11",
+          "requests": 64,
+          "delta": 0.0060806782640254724,
+          "weight": 0.046875
+        },
+        {
+          "task": "drive",
+          "group": "mesh/H16-S16",
+          "requests": 320,
+          "delta": 0.004711979118024472,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "drive",
+          "group": "mesh/S16-S32",
+          "requests": 320,
+          "delta": 0.0009709419327410676,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "drive",
+          "group": "mesh/S8-H16",
+          "requests": 320,
+          "delta": 0.0068876386431603875,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "gear",
+          "group": "mesh/H16-S16",
+          "requests": 320,
+          "delta": -0.002640285144686149,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "gear",
+          "group": "mesh/S16-S32",
+          "requests": 320,
+          "delta": 0.007117881374009526,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "gear",
+          "group": "mesh/S8-H16",
+          "requests": 320,
+          "delta": -0.004758723478458365,
+          "weight": 0.10416666666666667
+        }
+      ],
+      "changed": {
+        "bearing": [
+          7,
+          421,
+          0
+        ],
+        "gear": [
+          391,
+          2,
+          677
+        ],
+        "drive": [
+          456,
+          916,
+          746
+        ]
+      }
+    },
+    "selected": {
+      "delta": 0.002880366617535821,
+      "seeds": [
+        0.0006268760021537736,
+        0.0036844559381942845,
+        0.004329767912259405
+      ],
+      "q": [
+        0.002068186034115885,
+        0.003691612553743895
+      ],
+      "tasks": {
+        "bearing": {
+          "requests": 512,
+          "gained": [
+            2,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            2,
+            0
+          ],
+          "net": 0.0,
+          "delta": -8.592451750793897e-05
+        },
+        "gear": {
+          "requests": 960,
+          "gained": [
+            0,
+            40,
+            35
+          ],
+          "lost": [
+            5,
+            31,
+            23
+          ],
+          "net": 5.333333333333333,
+          "delta": 0.0014858882673676314
+        },
+        "drive": {
+          "requests": 960,
+          "gained": [
+            2,
+            37,
+            39
+          ],
+          "lost": [
+            1,
+            10,
+            19
+          ],
+          "net": 16.0,
+          "delta": 0.00783439432975652
+        }
+      },
+      "groups": [
+        {
+          "task": "bearing",
+          "group": "shaft/A11x17",
+          "requests": 64,
+          "delta": -0.00012643678988353432,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/A15x17",
+          "requests": 64,
+          "delta": 0.00022482691185239244,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/A8x17",
+          "requests": 64,
+          "delta": -0.000977006825796886,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z14x11",
+          "requests": 64,
+          "delta": -0.0001199905762392124,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z19x11",
+          "requests": 64,
+          "delta": 0.0,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z25x11",
+          "requests": 64,
+          "delta": 0.0,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z30x11",
+          "requests": 64,
+          "delta": 0.00022613113737492054,
+          "weight": 0.046875
+        },
+        {
+          "task": "bearing",
+          "group": "shaft/Z9x11",
+          "requests": 64,
+          "delta": 8.508000262880786e-05,
+          "weight": 0.046875
+        },
+        {
+          "task": "drive",
+          "group": "mesh/H16-S16",
+          "requests": 320,
+          "delta": 0.021807652932197878,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "drive",
+          "group": "mesh/S16-S32",
+          "requests": 320,
+          "delta": -0.0014018209080068336,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "drive",
+          "group": "mesh/S8-H16",
+          "requests": 320,
+          "delta": 0.0030973509650785167,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "gear",
+          "group": "mesh/H16-S16",
+          "requests": 320,
+          "delta": 0.003063207893511068,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "gear",
+          "group": "mesh/S16-S32",
+          "requests": 320,
+          "delta": -0.00010056777228354416,
+          "weight": 0.10416666666666667
+        },
+        {
+          "task": "gear",
+          "group": "mesh/S8-H16",
+          "requests": 320,
+          "delta": 0.0014950246808753693,
+          "weight": 0.10416666666666667
+        }
+      ],
+      "changed": {
+        "bearing": [
+          50,
+          54,
+          1
+        ],
+        "gear": [
+          187,
+          836,
+          959
+        ],
+        "drive": [
+          91,
+          895,
+          836
+        ]
+      }
+    }
+  },
+  "decisions": {
+    "sha256": "8d819aa523b367da61899b726fddd98f14c43b06ff2adb90a06e4f1f65d6b9dc",
+    "decisions": 46208
+  },
+  "export": {
+    "arm": "cycle_subset",
+    "seed": 617,
+    "files": {
+      "adapter_config.json": "fa0bcc5517e96f162fcf2ea539a41b0f2107d1f109ec103c3bf53fda9aac4aa5",
+      "adapter_model.safetensors": "44a2e6933764060f6461dafa2397e6c0907f863861c7029c0be0137e7d194377"
+    }
+  },
+  "control_matches": 9
+}

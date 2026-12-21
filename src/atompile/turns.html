@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four designs under load · AtomPile</title>
+<style>
+:root{color-scheme:light dark;--bg:#f9f9f6;--ink:#172d39;--muted:#46606b;--line:#c2d1d4;--panel:#fff;--a:#00716e;--b:#a24214;--accent:#173c50;--on:#fff;--pass:#15684d;--fail:#a6352b;font-family:ui-sans-serif,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0b171f;--ink:#e8f5f7;--muted:#b1c9d0;--line:#324950;--panel:#152832;--a:#77e1cd;--b:#ffb279;--accent:#a0e5df;--on:#07242c;--pass:#76dbc1;--fail:#ffac99}}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;line-height:1.44;font-size:15px;font-variant-numeric:tabular-nums}main{max-width:1180px;margin:auto;padding:26px clamp(10px,3vw,36px) 44px}
+h1{margin:2px 0;font:500 clamp(27px,3.85vw,42px)/1.1 Georgia,serif;letter-spacing:-.022em}
+h2,p{margin:0}h2{font-size:16px;font-weight:580}header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}header p{letter-spacing:.085em;text-transform:uppercase;font-size:12px;font-weight:570;color:var(--muted)}
+.lead{margin:11px 0 18px;color:var(--muted);max-width:90ch}
+button,select{font:inherit;line-height:1.2;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);max-width:100%;font-size:14px;min-height:36px}
+select{padding:6px 4px}header label{display:grid;gap:4px;font-size:13px;color:var(--muted);max-width:100%}
+header label[hidden]{display:none}tbody th,.sub{overflow-wrap:anywhere}tbody th{max-width:34ch}
+button{cursor:pointer}button:hover,select:hover{border-color:var(--muted)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#play{background:var(--accent);border-color:var(--accent);color:var(--on);min-width:78px}
+.controls,.tools,.actions,.choices,.current,.chartKey{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.controls{margin:16px 0 12px}
+#time{display:inline-block;min-width:71px;text-align:right}#scrub{flex:1 1 130px;min-width:70px;accent-color:var(--a);margin:0 5px}
+#panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+section{min-width:0}.choices{margin-bottom:8px;font-size:14px}.choices select{flex:1 1 auto;min-width:0}.badge{font-size:15px;font-weight:620;color:var(--series);padding-right:2px}
+#left{--series:var(--a)}#right{--series:var(--b)}
+.figure{position:relative;overflow:hidden;border-radius:12px;background:#0b161e;color:#e0eff4;font-size:12px}.scene{display:block;width:100%;aspect-ratio:1.63;min-height:204px;touch-action:pan-y}
+.distance,.atoms,.counter{pointer-events:none;position:absolute;line-height:1.3}.distance{bottom:11px;left:13px;text-align:center;font-size:11px}
+.scale{display:block;border:solid currentColor;border-width:0 1px 1px;height:5px;margin:0 auto}.atoms{top:12px;left:13px}.counter{right:13px;bottom:10px;text-align:right}.counter b{font-weight:530;font-size:19px}
+.current{justify-content:space-between;color:var(--muted);margin:7px 2px 0;font-size:13px;row-gap:2px}
+.status{font-weight:600;color:var(--pass)}.status.fail{color:var(--fail)}.actions{gap:14px;margin-left:auto;font-size:13px}.actions label{display:flex;align-items:center;gap:4px}input[type=checkbox]{margin:0;accent-color:var(--accent);width:16px;height:16px}
+.tools{justify-content:space-between;margin:10px 0 3px;font-size:13px;color:var(--muted)}
+.chart{border-block:1px solid var(--line);padding:10px 0 5px}
+.chartKey{margin:0 2px 3px;gap:16px;font-size:14px}.chartKey label{margin-right:auto}.key{display:inline-flex;align-items:center;gap:6px}
+.key::before{content:"";width:23px;border-top:3px solid currentColor}#keyA{color:var(--a)}#keyB{color:var(--b)}#keyB::before{border-top-style:dashed}
+#graph{width:100%;display:block;height:155px;cursor:crosshair;touch-action:pan-y}.sub{font-size:13px;color:var(--muted)}.table{margin:20px 0 12px;max-width:920px}table{border-collapse:collapse;font-size:14px;width:100%;text-align:right}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);font-weight:400}th:first-child{text-align:left;padding-left:0}thead th{color:var(--muted);font-size:13px;vertical-align:bottom}tbody td:first-of-type{font-weight:540}caption{text-align:left;font-weight:550;margin-bottom:5px;font-size:16px}
+details{font-size:14px;margin-top:20px;max-width:93ch}summary{cursor:pointer;font-weight:560}details p{margin-top:10px}code{overflow-wrap:anywhere;font-size:12px}
+@media(max-width:800px){.choices select{font-size:13px}.choices{gap:4px}.choices .program{width:calc(100% - 20px)}.choices .drive{margin-left:17px;width:calc(100% - 20px)}.current{gap:2px 14px}.actions{margin-left:0}.sub{line-height:1.5}}
+@media(max-width:620px){main{padding-top:17px}#panels{grid-template-columns:100%;gap:16px}.choices .program,.choices .drive{margin:0;width:auto}.choices{gap:6px}.scene{min-height:176px}.controls{gap:6px}#time{min-width:64px}.chartKey{gap:7px 14px}.chartKey label{width:100%}.chartKey select{width:100%}td,th{padding:6px 2px;font-size:13px}.table{margin-top:15px}.controls select{min-width:0}#scrub{order:4;flex-basis:100%}.actions{gap:10px}.controls{justify-content:space-between}.counter b{font-size:16px}}
+@media(max-width:385px){.choices .program{width:calc(100% - 25px)}.choices .drive{width:calc(100% - 25px);margin-left:16px}.actions{gap:6px}.chartKey{font-size:13px}.chartKey .key::before{width:16px}}
+@media(pointer:coarse){button,select,.actions label{min-height:44px}select{font-size:16px}#scrub{min-height:38px}}
+</style>
+<main>
+<header><div><p>AtomPile &nbsp; / &nbsp; S16 + S32</p><h1>Four designs under load</h1></div>
+<label>Matched installation<select id="setup"></select></label></header>
+<p class="lead">The orange gear drives the larger teal gear. Both start at speed. Can the output keep turning for 14.4 ns when the motor has a fixed torque? The white hand tracks one point on the output shaft.</p>
+<div id="panels"></div>
+<template id="panel">
+<section>
+<div class="choices"><span class="badge"></span>
+<select class="program">
+<option value="compact_both">Compact · both cut</option>
+<option value="wide_stock">Wide · intact</option>
+<option value="compact_driver">Compact · driver cut</option>
+<option value="compact_stock">Compact · intact</option>
+</select>
+<select class="drive">
+<option value="motor">Constant torque</option>
+<option value="fixed">Fixed speed</option>
+</select></div>
+<div class="figure"><canvas class="scene" role="img"></canvas>
+<div class="atoms"></div><div class="distance"><span class="length"></span><span class="scale"></span></div>
+<div class="counter"><b></b> turns</div></div>
+<div class="current"><span class="status"></span><span class="result"></span></div>
+</section></template>
+<div class="controls">
+<button id="play" type="button">Play</button><button id="reset" type="button">Rewind</button>
+<select id="pace" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<input type="range" min="0" max="14400" step="1" id="scrub" aria-label="Elapsed picoseconds" value="14400">
+<span id="time"></span>
+<div class="actions"><label><input type="checkbox" id="zoom">Teeth</label><label><input type="checkbox" id="caps">New hydrogens</label></div>
+</div>
+<div class="chart">
+<div class="chartKey"><label><select id="metric" aria-label="Quantity to plot">
+<option value="turns">Output turns</option><option value="work">Work delivered (eV)</option><option value="travel">Guide motion (Å)</option><option value="input">Input turns</option></select></label>
+<span class="key" id="keyA"></span><span class="key" id="keyB"></span></div>
+<canvas id="graph" role="img" aria-label="Output motion against elapsed time"></canvas>
+</div>
+<div class="tools"><span id="condition"></span><span id="clock">Common clock · 1× plays 1 ns per second</span></div>
+<div class="table">
+<table><caption>Full 14.4 ns trial</caption>
+<thead><tr><th>Design</th><th>Turns</th><th>Load<br>work</th><th>Delivered</th><th>Peak<br>force</th></tr></thead>
+<tbody id="results"></tbody></table>
+</div>
+<p class="sub" id="summary" aria-live="polite"></p>
+<details><summary>What the measurements mean</summary>
+<p>Each comparison uses the same starting tooth, load, contact scale and installation errors. The wide and compact mounts have different nominal separations. The four designs come from a geometry search. These are simulations of rigid hydrocarbon rotors with nonbonded contacts.</p>
+<p>For constant torque, a motor applies half the signed reference load to a freely spinning input. The output shaft can move radially against a 100 N/m spring. For fixed speed, an actuator imposes the input angle and both shaft centers stay fixed. Both drives dissipate useful work through a viscous load. Switching drives changes both the actuator and support.</p>
+<p>The dotted line marks the target of three output turns in 14.4 ns or six input turns. Constant torque requires 80–120% of target speed overall and 90–110% in the second half. Both setups check gearing, phase, clearance, energy and support forces. Fixed speed also checks each turn separately. The verdict uses the full calculation at 20 fs steps. A high delivered fraction can accompany very little motion.</p>
+<p>Turns have positive sign for the intended direction. Delivered is the fraction of supplied work reaching the load, with supplied work defined as positive input work plus any depletion of stored energy. The peak is the maximum support force on either shaft. New terminal hydrogens appear in pink when highlighted. The white hand is a guide to orientation. Atom positions and traces interpolate saved rigid-body poses every 15 ps and at selected extrema. Short contacts between samples may be missed.</p>
+<p>Reproduce the traces with the <code>long_drive</code>, <code>large_motor</code> and <code>large_parts</code> tables. Both views read warm starts at 150 ps per tooth. The curve cursor and playback controls share one clock.</p>
+<p><span id="hashTitle">Snapshot SHA-256</span><br><code id="hash"></code></p>
+</details>
+<details><summary>Diamond Machine Parts · Tom Moore</summary>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">__NOTICE__</pre>
+</details>
+</main>
+<script id="measurements" type="application/json">__ARCHIVE__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), db=JSON.parse($("measurements").textContent);
+const local=db.local,teeth=local?local.teeth:[16,32],pitches=local?local.operation.pitches:96;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),tau=2*Math.PI,duration=local?local.duration:14400;
+const pace=local?duration/8000:1;
+const fmt=(n,d=2)=>Math.abs(n)<.5/10**d?(0).toFixed(d):n.toFixed(d).replace("-","−");
+const pct=n=>n==null?"—":fmt(100*n,1)+"%";
+const signed=n=>n<0?"−"+Math.abs(n):"+"+n;
+const decode=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Float32Array(a.buffer)};
+let current=duration, sample=db.cases[0], raf=null, start=null;
+const shape=k=>{const s=db.shapes[k];if(!s.xyz)s.xyz=decode(s.data);return s};
+const units={turns:"turns",input:"turns",travel:"Å",work:"eV"};
+if(local){
+  document.querySelector("header p").textContent="nanoLLM  /  "+teeth[0]+" teeth → "+teeth[1]+" teeth";
+  document.title="Does the motor keep up? · nanoLLM";
+  document.querySelector("h1").textContent="Does the motor keep up?";
+  document.querySelector(".lead").textContent="The orange gear drives the teal gear. Compare the output to its target of "+fmt(pitches/teeth[1],3)+" turns in "+duration+" ps. Switch either drive to fixed speed to check how much the actuator changes the result.";
+  $("setup").parentElement.hidden=true;
+  $("clock").textContent="Common clock · 1× plays the trial in 8 seconds";
+  $("scrub").max=duration;
+  $("scrub").step="any";
+  document.querySelector("caption").textContent="Measurements over the "+duration+" ps trial";
+  const notes=document.querySelectorAll("details:first-of-type p");
+  notes[0].textContent="Both drives start from the same initial pose for a given program. The shaft spacing shown is the initial spacing. Different designs may change the spacing, tooth cuts and starting angles. The rotors are rigid and interact through nonbonded forces.";
+  notes[1].textContent="Under constant torque, both shafts spin freely. The output shaft can slide against a 100 N/m spring with damping ratio 0.3. Under fixed speed the input angle is prescribed and both centers stay fixed. The output opposes the same viscous load.";
+  notes[2].textContent="The dotted line shows the target at "+local.operation.pitch_ps+" ps per tooth. A motor must reach 80–120% of target speed averaged over the trial and 90–110% over the second half. Work credit measures delivered work relative to the target, capped at 100%, with zero for any failed check. Both drives check phase, gearing, clearance, work balance and a "+local.operation.support_nn+" nN limit on the support force.";
+  notes[3].textContent="Delivered is the fraction of supplied work that reaches the load, including drawdown of stored energy in the supply. It can be high even when the shafts fall behind. Turns are positive in the intended direction. The white hand tracks the output angle. Pink marks newly attached hydrogens when selected.";
+  notes[4].textContent="The player interpolates samples of the measured angle and guide position. Short contacts between samples may be missed. Verdicts use all integration steps. A stopped rotor pair stays at its final recorded pose. The file contains the SHA-256 digests of motor.json and pair.json for each design.";
+  $("hashTitle").textContent="SHA-256 of the ordered motor and control digests";
+}
+const labels={ratio:"ratio",throughput:"speed",settled:"late speed",support:"support",clearance:"clearance",phase:"phase",energy:"energy",completed:"stopped"};
+function at(data,time){
+  const n=data.length/5;
+  if(time<=data[0])return data.slice(0,5);
+  if(time>=data[5*(n-1)])return data.slice(-5);
+  let l=0,r=n-1;
+  while(r-l>1){const mid=(l+r)>>1;if(data[5*mid]<=time)l=mid;else r=mid}
+  const f=(time-data[5*l])/(data[5*r]-data[5*l]);
+  return Array.from({length:5},(_,i)=>data[5*l+i]*(1-f)+data[5*r+i]*f)
+}
+function view(id,letter,arm){
+  const node=document.getElementById("panel").content.firstElementChild.cloneNode(true);
+  node.id=id;
+  document.getElementById("panels").append(node);
+  const get=name=>node.querySelector("."+name);
+  const program=get("program"),drive=get("drive"),scene=get("scene"),ctx=scene.getContext("2d");
+  const plot=document.createElement("canvas");
+  const text=(key,value)=>{get(key).textContent=value};
+  if(local){
+    program.replaceChildren(...Object.entries(local.names).map(([k,v])=>new Option(v,k)));
+    if(program.length===1){program.disabled=true;drive.value=letter==="A"?"motor":"fixed"}
+  }
+  program.setAttribute("aria-label","Design "+letter);drive.setAttribute("aria-label","Actuator "+letter);
+  program.value=arm;text("badge",letter);
+  program.onchange=drive.onchange=select;
+  const angle=0,tilt=.36,zoom=1;
+  let run={},rotors,focal,trial,data,pose;
+  // The shared sphere renderer resolves the scale bar within this view.
+  const $=get;
+__RENDERER__
+  function load(){
+    const pair=sample.designs[program.value];
+    trial=pair[drive.value];data=decode(trial.data);rotors=db.arms[program.value].map(shape);
+    run={axial:pair.axial,span:pair.span};
+    text("atoms",(rotors[0].count+rotors[1].count).toLocaleString("en-US")+" atoms");
+    const fail=trial.failures.map(k=>labels[k]||k);
+    const verdict=trial.passed?"Passed":fail.length?"Failed · "+fail.join(", "):"Failed";
+    text("status",verdict);
+    get("status").classList.toggle("fail",!trial.passed);
+    text("result",fmt(pair.span)+" Å apart · "+(local&&trial.late!=null?pct(trial.late)+" late speed":fmt(trial.turns,3)+" turns total"));
+    scene.setAttribute("aria-label",letter+" · "+title()+" · "+verdict);
+  }
+  function title(){return program.selectedOptions[0].text+" · "+drive.selectedOptions[0].text}
+  function value(metric,point,i=0){
+    const direction=Math.sign(sample.load);
+    if(metric==="turns")return -direction*(point[i+2]-data[2])/tau;
+    if(metric==="input")return direction*point[i+1]/tau;
+    return point[i+(metric==="travel"?3:4)];
+  }
+  function paint(){
+    if(!data)return;
+    const byId=x=>document.getElementById(x);
+    pose=at(data,current);focal=byId("zoom").checked;
+    run.span=sample.designs[program.value].span+pose[3];
+    draw([pose[0],pose[1]+(sample.start%teeth[0])*tau/teeth[0],pose[2]],{caps:byId("caps").checked});
+    get("counter").querySelector("b").textContent=fmt(value("turns",pose),3);
+    if(focal)return;
+    const a=rotors[0].radius,b=rotors[1].radius,mid=(run.span+b-a)*.5;
+    const x=scene.width*.5+scale*(run.span-mid),y=scene.height*.5-scale*run.axial*.5*Math.sin(tilt);
+    const theta=pose[2]-data[2]+Math.PI/2,dx=Math.cos(theta)*b*scale*.44,dy=-Math.sin(theta)*Math.cos(tilt)*b*scale*.44;
+    ctx.save();ctx.lineCap="round";
+    for(const [ink,w] of [["rgba(8,33,40,.76)",6],["#fcfffe",2.3]]){
+      ctx.lineWidth=w;ctx.strokeStyle=ink;ctx.fillStyle=ink;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);ctx.stroke();
+      ctx.beginPath();ctx.arc(x+dx,y+dy,w*.72+2,0,tau);ctx.fill();
+    }
+    ctx.restore();
+  }
+  function row(){
+    const r=document.createElement("tr");
+    const name=letter+" · "+program.selectedOptions[0].text;
+    [name,fmt(trial.turns,3),fmt(trial.work,1)+" eV",pct(trial.delivery),fmt(trial.peak)+" nN"].forEach((x,i)=>{
+      const cell=document.createElement(i?"td":"th");cell.textContent=x;r.append(cell)
+    });
+    return r;
+  }
+  function stats(){
+    if(local){
+      const description=trial.credit==null?"fixed speed":pct(trial.credit)+" work credit";
+      const stop=trial.status==="completed"?"":" · "+trial.status+" at "+fmt(trial.elapsed)+" ps";
+      return letter+" · "+sample.designs[program.value].codes.join(" ")+" · "+description+stop;
+    }
+    const count=db.cases.filter(c=>c.designs[program.value][drive.value].passed).length;
+    return letter+" passed "+count+" of "+db.cases.length;
+  }
+  return {load,paint,resize,row,title,stats,value,letter,get data(){return data},reading:m=>value(m,pose)};
+}
+const options=local?Object.keys(local.names):["compact_both","wide_stock"];
+const views=[view("left","A",options[0]), view("right","B",options[1]||options[0])];
+const graph=$("graph"), context=graph.getContext("2d");
+let bounds;
+function chart(){
+  const w=graph.clientWidth,h=graph.clientHeight,m=$("metric").value;
+  const dpr=Math.max(window.devicePixelRatio||1,1.5),style=getComputedStyle(document.documentElement);
+  const color=key=>style.getPropertyValue("--"+key).trim();
+  const inks=[color("a"),color("b")];
+  const target=m==="turns"?pitches/teeth[1]:m==="input"?pitches/teeth[0]:0;
+  let lo=0,hi=target;
+  const lines=views.map(view=>{
+    const a=view.data,points=[];
+    for(let i=0;i<a.length;i+=5){
+      const v=view.value(m,a,i);
+      lo=Math.min(lo,v);hi=Math.max(hi,v);
+      points.push([a[i],v]);
+    }
+    return points;
+  });
+  if(m==="travel"){hi=Math.max(.01,-lo,hi);lo=-hi}
+  if(!hi&&!lo)hi=1;
+  if(lo<0&&lo>-(hi-lo)*.02)lo=0;
+  graph.width=Math.round(w*dpr);graph.height=Math.round(h*dpr);
+  const ctx=context,t=12,b=h-30;
+  ctx.font="12px system-ui,sans-serif";
+  const digits=m==="travel"||hi-lo<.2?3:hi-lo<2?2:m==="work"?0:1;
+  const pad=Math.max(44,Math.ceil(Math.max(...[lo,hi].map(v=>ctx.measureText(fmt(v,digits)).width)))+10);
+  const right=w-17;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const x=v=>pad+(right-pad)*v/duration,y=v=>b-(b-t)*(v-lo)/(hi-lo);
+  bounds={pad,right};
+  ctx.font="12px system-ui,sans-serif";
+  function segment(x1,y1,x2,y2,c,width){
+    ctx.lineWidth=width;ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()
+  }
+  ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle=color("muted");
+  const count=m==="travel"?2:3;
+  for(let i=0;i<=count;i++){
+    const v=lo+(hi-lo)*i/count;
+    segment(pad,y(v),right,y(v),color("line"),1);
+    ctx.fillText(fmt(v,digits),pad-7,y(v))
+  }
+  ctx.textAlign="center";
+  const ticks=w<345&&local?2:3;
+  for(let i=0;i<=ticks;i++){
+    const tick=duration*i/ticks,px=x(tick);
+    const label=local?fmt(tick,tick%1===0?0:1)+(i===ticks?" ps":""):fmt(tick/1000,1)+(i===ticks?" ns":"");
+    ctx.textAlign=i===ticks?"right":"center";ctx.fillText(i?label:"0",i===ticks?right+5:px,b+17);
+  }
+  if(target){
+    ctx.setLineDash([2,3]);
+    segment(pad,y(0),right,y(target),color("muted"),1.4);
+    ctx.setLineDash([])
+  }
+  lines.forEach((points,j)=>{
+    ctx.lineJoin="round";ctx.beginPath();ctx.strokeStyle=inks[j];ctx.lineWidth=2.3;
+    ctx.setLineDash(j?[7,4]:[]);
+    points.forEach(([ms,v],i)=>{if(i===0)ctx.moveTo(x(ms),y(v));else ctx.lineTo(x(ms),y(v))});
+    ctx.stroke()
+  });
+  ctx.setLineDash([]);segment(x(current),t-4,x(current),b+4,color("muted"),1.1);
+  const readings=[];
+  views.forEach((view,j)=>{
+    const v=view.reading(m);
+    const last=lines[j][lines[j].length-1][0];
+    ctx.fillStyle=inks[j];ctx.beginPath();ctx.arc(x(Math.min(current,last)),y(v),4.4,0,tau);ctx.fill();
+    const label=view.letter+"  "+fmt(v,m==="work"?1:3)+" "+units[m];
+    $("key"+view.letter).textContent=label;readings.push(label);
+  });
+  graph.setAttribute("aria-label",$("metric").selectedOptions[0].text+" at "+$("time").textContent+". "+readings.join(". "));
+}
+function redraw(resize=false){
+  $("scrub").value=current;
+  $("time").textContent=local?fmt(current,1)+" ps":fmt(current/1000,2)+" ns";
+  for(const v of views)if(resize)v.resize();else v.paint();
+  chart();
+}
+function select(){
+  sample=db.cases[+$("setup").value];
+  for(const v of views)v.load();
+  $("results").replaceChildren(...views.map(v=>v.row()));
+  $("summary").textContent=local?views.map(v=>v.stats()).join("   /   "):views.map(v=>v.stats()).join(". ")+(db.cases.length===1?" warm installation.":" matched warm installations.");
+  const motor=Array.from(document.querySelectorAll(".drive")).some(d=>d.value==="motor");
+  $("condition").textContent=(motor?"Motor "+signed(local?local.torque:sample.load/2)+" pN·nm  ·  ":"")+"Reference load "+signed(sample.load)+" pN·nm"+(local?"":"  ·  Start tooth "+sample.start);
+  redraw(true)
+}
+function halt(){
+  if(raf!==null)cancelAnimationFrame(raf);
+  raf=null;start=null;$("play").textContent="Play";
+}
+function tick(now){
+  if(start!==null)current=Math.min(duration,current+Math.max(0,now-start)*Number($("pace").value)*pace);
+  start=now;redraw();
+  if(current===duration)halt();else raf=requestAnimationFrame(tick)
+}
+$("play").onclick=()=>{
+  if(raf!==null){halt();return}
+  if(current>=duration)current=0;
+  $("play").textContent="Pause";raf=requestAnimationFrame(tick)
+};
+$("reset").onclick=()=>{halt();current=0;redraw()};
+$("scrub").oninput=()=>{halt();current=Number($("scrub").value);redraw()};
+$("zoom").onchange=$("caps").onchange=()=>redraw();
+$("metric").onchange=chart;
+function seek(e){
+  halt();
+  const {pad,right}=bounds;
+  const value=duration*clamp((e.clientX-graph.getBoundingClientRect().left-pad)/(right-pad),0,1);
+  current=local?value:Math.round(value);
+  redraw()
+}
+graph.onpointerdown=e=>{graph.setPointerCapture(e.pointerId);seek(e)};
+graph.onpointermove=e=>{if(graph.hasPointerCapture(e.pointerId))seek(e)};
+$("hash").textContent=db.manifest;
+db.cases.forEach((c,i)=>{
+  const opt=document.createElement("option");
+  opt.value=i;opt.textContent="#"+c.setup+" · "+signed(c.load)+" pN·nm · Tooth "+c.start;$("setup").append(opt);
+});
+$("setup").onchange=select;$("setup").disabled=db.cases.length===1;
+select();
+new ResizeObserver(()=>redraw(true)).observe($("panels"));
+if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",chart);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)halt()})
+</script>
+</html>

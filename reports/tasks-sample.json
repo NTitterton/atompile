@@ -1,0 +1,193 @@
+{
+  "version": "tasks-v1",
+  "counts": {
+    "repeated_inputs": 719,
+    "ambiguous_inputs": 29,
+    "train": 143221,
+    "validation": 10381,
+    "test": 4651,
+    "train_files": 6,
+    "validation_files": 1,
+    "test_files": 1
+  },
+  "tasks": {
+    "train": {
+      "force": 73826,
+      "shell": 11249,
+      "angle": 25243,
+      "species": 24686,
+      "energy": 6876,
+      "density": 839,
+      "phonon": 502
+    },
+    "validation": {
+      "force": 5536,
+      "species": 2264,
+      "angle": 1504,
+      "shell": 573,
+      "density": 108,
+      "energy": 350,
+      "phonon": 46
+    },
+    "test": {
+      "force": 1697,
+      "shell": 242,
+      "species": 1958,
+      "angle": 562,
+      "density": 150,
+      "phonon": 42
+    }
+  },
+  "sources": {
+    "train": {
+      "aluminum": 2767,
+      "ani1x": 906,
+      "ani2x": 928,
+      "brass-np": 10938,
+      "carbon-24": 4316,
+      "carbon-chimes": 601,
+      "carbon-gap": 17234,
+      "carbon-gardner": 19996,
+      "carbon-layers": 13540,
+      "carbon-wen": 4763,
+      "copper": 9607,
+      "graphene-adatoms": 23,
+      "hea25": 10241,
+      "iron-np": 197,
+      "jarvis-layers": 5351,
+      "lemat-rho": 357,
+      "lemat-traj": 538,
+      "mad-pbe": 9940,
+      "mad-r2scan": 8156,
+      "mp-phonons": 2156,
+      "oc22": 673,
+      "oc25": 674,
+      "omat-1000-npt": 500,
+      "omat-1000-nvt": 500,
+      "omat-3000-npt": 521,
+      "omat-3000-nvt": 498,
+      "omat-rattle-1000": 493,
+      "omat-rattle-300": 504,
+      "omat-rattle-500": 508,
+      "omat-rattle-relax": 507,
+      "omat-sample-1000": 496,
+      "omat-sample-300": 500,
+      "omat-sample-500": 490,
+      "omc25": 891,
+      "qm24": 977,
+      "qm9-density": 754,
+      "sialti": 8076,
+      "silica": 2839,
+      "stacking-faults": 265
+    },
+    "validation": {
+      "ani1x": 71,
+      "ani2x": 91,
+      "brass-np": 875,
+      "graphene-adatoms": 4,
+      "hea25": 858,
+      "jarvis-layers": 509,
+      "lemat-rho": 31,
+      "lemat-traj": 30,
+      "mad-pbe": 916,
+      "mad-r2scan": 795,
+      "mp-phonons": 187,
+      "oc22": 58,
+      "oc25": 71,
+      "omat-1000-npt": 50,
+      "omat-1000-nvt": 48,
+      "omat-3000-npt": 34,
+      "omat-3000-nvt": 50,
+      "omat-rattle-1000": 49,
+      "omat-rattle-300": 50,
+      "omat-rattle-500": 47,
+      "omat-rattle-relax": 42,
+      "omat-sample-1000": 39,
+      "omat-sample-300": 47,
+      "omat-sample-500": 55,
+      "omc25": 116,
+      "qm24": 52,
+      "qm9-density": 102,
+      "sialti": 3893,
+      "silica": 100,
+      "silicon": 1111
+    },
+    "test": {
+      "ani1x": 123,
+      "ani2x": 81,
+      "brass-np": 159,
+      "graphene-adatoms": 2,
+      "hea25": 901,
+      "jarvis-layers": 460,
+      "lemat-rho": 37,
+      "lemat-traj": 32,
+      "mad-pbe": 934,
+      "mad-r2scan": 752,
+      "mp-phonons": 150,
+      "oc22": 69,
+      "oc25": 55,
+      "omat-1000-npt": 50,
+      "omat-1000-nvt": 52,
+      "omat-3000-npt": 45,
+      "omat-3000-nvt": 52,
+      "omat-rattle-1000": 58,
+      "omat-rattle-300": 46,
+      "omat-rattle-500": 45,
+      "omat-rattle-relax": 51,
+      "omat-sample-1000": 65,
+      "omat-sample-300": 53,
+      "omat-sample-500": 55,
+      "omc25": 93,
+      "qm24": 71,
+      "qm9-density": 142,
+      "silica": 18
+    }
+  },
+  "groups": {
+    "train": 34434,
+    "validation": 3264,
+    "test": 3358
+  },
+  "files": {
+    "train/0000.parquet": {
+      "rows": 25000,
+      "bytes": 3882063,
+      "sha256": "cc6e260c649794509ac4754eb676a97122530b468e57745cb156fc5c9347b33d"
+    },
+    "train/0001.parquet": {
+      "rows": 25000,
+      "bytes": 4006179,
+      "sha256": "6466951edd1bc3d24173bd3f2ce3fd246f4ffbf8b9d23d18fb493c5146820cae"
+    },
+    "train/0002.parquet": {
+      "rows": 25000,
+      "bytes": 3886298,
+      "sha256": "e14a03a4a9c100548ec1ccfdd30e84452b0d1ca2065a1b8f94e7ed0a53ec3ce0"
+    },
+    "train/0003.parquet": {
+      "rows": 25000,
+      "bytes": 3790799,
+      "sha256": "dfdb54c07991e7e0af9813a214690fc6aff560ecd77fb9fc242fcb0e4a983833"
+    },
+    "train/0004.parquet": {
+      "rows": 25000,
+      "bytes": 3798711,
+      "sha256": "a306abb2e987d5301e001daf7b08f59aad35f6ec7897ff0b835186b19b272aca"
+    },
+    "train/0005.parquet": {
+      "rows": 18221,
+      "bytes": 3039394,
+      "sha256": "cb438c242163f807cc66df6d59191d395f5fe111b2d610b7f5706bdc4efde9fa"
+    },
+    "validation/0000.parquet": {
+      "rows": 10381,
+      "bytes": 1717697,
+      "sha256": "a243b076a809e063a3b8b59dd2f99b42ef0ac5a5d3c6a5547aa348620c6e01bc"
+    },
+    "test/0000.parquet": {
+      "rows": 4651,
+      "bytes": 745610,
+      "sha256": "f11b6ccacab393b6b86df8b3376555f738d968c12f3f98f4814f416e63f9c099"
+    }
+  }
+}

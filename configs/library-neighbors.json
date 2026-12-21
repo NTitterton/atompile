@@ -1,0 +1,10 @@
+{
+  "version":"assembly-neighbor-control-v1",
+  "base":"assembly-library-v1",
+  "k":8,
+  "scales":{"span":3.0,"axial":6.0,"load":1000.0,"pitch":36.0},
+  "target":"Mean robust utility across the eight closest supervision windows sharing mesh, load sign, support and objective",
+  "reverse":"S8-S16 with opposite axial offset and unchanged load sign",
+  "contrast":"Selected whole-program policy minus nearest windows, first on familiar orders, separately on reversed",
+  "resampling":"Use the registered assembly library stratification and draws"
+}

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Speed trials · nanoLLM</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f5ef;--plate:#fffefa;--ink:#162d29;--dim:#536763;--rule:#ced8d0;--a:#006c60;--b:#954d1a;--pale:#e8ede7;--ring:#2b65b0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(prefers-color-scheme:dark){
+:root{--paper:#112220;--plate:#172f2b;--ink:#ecf4ee;--dim:#bacbc1;--rule:#3b534e;--a:#67decb;--b:#ffab72;--pale:#293e39;--ring:#99bbff}}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1290px;margin:auto;padding:clamp(16px,3vw,48px)}
+p,h1,h2,h3{margin:0}
+h1{letter-spacing:-.055em;line-height:1.08;font-weight:650;font-size:clamp(30px,4.4vw,58px);margin:.18em 0 .28em}
+h2{font-size:20px;line-height:1.2;letter-spacing:-.025em;font-weight:640}
+h3{font-size:16px;font-weight:570}
+p{max-width:75ch}
+small,.small{font-size:13px;color:var(--dim)}
+.mono,code{font-family:var(--mono);font-size:12px}
+a{color:var(--a);text-underline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:19px}
+.tag{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+label{min-width:0;display:block}
+button,select{background:var(--plate);color:var(--ink);font:inherit;border:1px solid var(--rule);border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink)}
+select{display:block;width:100%;min-height:44px;padding:7px 8px;font-size:15px;font-weight:550;margin-top:7px}
+button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.choices,.columns,.programs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(13px,2.6vw,36px)}
+.choices{grid-template-columns:1fr 1fr .8fr;gap:12px;margin:18px 0}
+.a,.b{font-weight:650}
+.a{color:var(--a)}.b{color:var(--b)}
+.metrics{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1.35fr repeat(3,1fr);margin-bottom:24px;gap:14px;padding:14px 0;align-items:center}
+.stats{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:clamp(20px,2.15vw,32px);letter-spacing:-.035em;line-height:1.3}
+.drop{color:var(--dim);font-weight:380}
+.metrics label{width:100%}
+.inline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#map{margin-top:9px;display:grid;grid-template-columns:38px repeat(3,minmax(0,1fr));align-items:center;gap:5px}
+.heading{font:500 12px var(--mono);color:var(--dim);text-align:center}
+.pitch{text-align:left;font-weight:560}
+.cell{height:51px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px}
+.strips{display:grid;grid-template-columns:1fr;gap:5px;flex:1;min-width:0}
+.track{background:var(--pale);height:6px;border-radius:1px}
+.bar{display:block;height:100%;background:currentColor}
+.numbers{font:600 13px var(--mono);letter-spacing:-.04em;display:flex;align-items:center;justify-content:center;gap:3px}
+.numbers span:nth-child(odd){min-width:2ch}
+.cell[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink);background:var(--pale)}
+.cell[aria-pressed="true"] .track{background:var(--plate)}
+.caption{margin-top:6px;min-height:20px}
+.trials{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:12px}
+.trial{display:flex;flex-direction:column;gap:4px;align-items:center;padding:6px 0 8px;font:12px var(--mono);min-height:49px;justify-content:center}
+.trial[aria-pressed="true"]{background:var(--pale);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.outcome{display:flex;gap:3px;justify-content:center;font-weight:600;font-size:15px;line-height:1}
+#explain{margin-top:14px;padding-top:13px;border-top:1px solid var(--rule)}
+#start{margin:5px 0 11px;color:var(--dim);font-size:13px;max-width:none}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:13px}
+td,th{text-align:right;padding:5px 0;overflow-wrap:anywhere;border-bottom:1px solid var(--rule)}
+th{font-weight:500}
+td:first-child,th:first-child{width:40%;text-align:left;color:var(--dim)}
+thead th{vertical-align:bottom;padding-top:0}
+td:nth-child(2),th:nth-child(2){color:var(--a)}
+td:nth-child(3),th:nth-child(3){color:var(--b)}
+.dark{color:var(--ink)}
+details{border-top:1px solid var(--rule);margin-top:14px;padding-top:14px}
+details p{margin-top:10px;max-width:100ch}
+summary{cursor:pointer;font-weight:570}
+pre{white-space:pre-wrap;font:12px/1.5 var(--mono);overflow-wrap:anywhere}
+.programs{margin:14px 0}
+.programs code{display:block;overflow-wrap:anywhere;background:var(--plate);padding:11px 12px;margin-top:10px;line-height:1.6}
+#inference{margin:21px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);font-size:14px}
+@media(max-width:820px){
+ .columns{grid-template-columns:1fr;gap:24px}.metrics{grid-template-columns:repeat(3,1fr)}
+ .metrics>div:first-child{grid-column:1/-1}
+ .stats{font-size:23px}.trials{max-width:580px}
+ .choices{grid-template-columns:1fr 1fr}.choices label:last-child{grid-column:1/-1}
+}
+@media(max-width:570px){
+ main{padding:16px 13px}select{font-size:14px}.choices{grid-template-columns:1fr;gap:10px}
+ .metrics{gap:8px;align-items:start}.metrics>div>small{line-height:1.22;display:block;min-height:2.44em}
+ .stats{font-size:clamp(17px,4.5vw,22px);gap:4px}.cell{position:relative;flex-direction:column;gap:4px;padding:6px;height:49px}
+ .strips{width:100%;height:12px;flex:none;gap:2px}.track{height:5px}
+ .programs{grid-template-columns:1fr}.small,small{font-size:12px}.heading{font-size:11px}.trials{gap:3px}
+ #map{grid-template-columns:29px repeat(3,minmax(0,1fr));gap:4px}#start{font-size:12px}td:first-child,th:first-child{width:34%}
+}
+@media(max-width:420px){.trials{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{font-size:16px}.metrics{gap:5px}.drop{font-size:12px}.stats span{letter-spacing:-.06em}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<div class="tag">AtomPile &nbsp; / &nbsp; S8–S16 transmission</div>
+<h1>How fast can the gears turn?</h1>
+<p>Compare two designs under identical errors, loads and starting angles. A shorter pitch time means a faster drive.</p>
+</div>
+<a href="crossover.html">Inspect the earlier gear pair ↗</a>
+</header>
+<div class="choices">
+<label><span class="a">A &nbsp; First design</span><select id="left"></select></label>
+<label><span class="b">B &nbsp; Second design</span><select id="right"></select></label>
+<label>Integration<select id="mode">
+<option value="confirm">One turn · 5 fs</option>
+<option value="refine">One turn · 2.5 fs</option>
+<option value="long">Ten turns · 5 fs</option>
+</select></label>
+</div>
+<div class="metrics" aria-live="polite">
+<div><label>Score over<select id="range">
+<option value="fast">21–33 ps per pitch</option>
+<option value="all">All eight speeds</option>
+<option value="group">Selected speed and load</option>
+</select></label></div>
+<div><small id="exposed">Passes</small><div class="stats" id="passes"></div></div>
+<div><small>Delivery with failures¹</small><div class="stats" id="credit"></div></div>
+<div><small id="common">Both passed²</small><div class="stats" id="work"></div></div>
+</div>
+<div class="columns">
+<section>
+<h2>Passes by speed and load</h2>
+<p class="caption small" id="scale"></p>
+<div id="map" role="group" aria-label="Trials by pitch time in ps and torque in pN nm"></div>
+<p class="small caption">Rows give ps per tooth pitch. Columns give pN nm. Negative load reverses the drive. Pick a cell for paired starts.</p>
+</section>
+<section>
+<h2 id="active"></h2>
+<p class="caption small" id="group"></p>
+<div class="trials" id="trials" role="group" aria-label="Individual paired starts"></div>
+<p class="small caption">Each button gives the test number, then the results for A and B. ✓ passed &nbsp; × failed</p>
+<div id="explain" aria-live="polite">
+<h3 id="state"></h3>
+<p id="start"></p>
+<table>
+<thead><tr><th scope="col">Measurement</th><th scope="col" id="aname"></th><th scope="col" id="bname"></th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+</div>
+</section>
+</div>
+<p id="inference"></p>
+<details open>
+<summary>Reproduce the selected test</summary>
+<pre id="reproduce"></pre>
+<p>The command above repeats the selected start, including all three perturbations and the specified number of turns. To export the two designs separately, use the commands below.</p>
+<div class="programs"><div><h3 class="a" id="a-title"></h3><code id="a-command"></code></div>
+<div><h3 class="b" id="b-title"></h3><code id="b-command"></code></div></div>
+<p class="small">Run these commands in the checkout with the contact kernels built and the reference parts installed. Each export uses the selected torque, speed and step with a nominal mount, one turn and a warm start. The measured trials above also vary the starting tooth, contact lengths and installation. Change the output directories when repeating.</p>
+</details>
+<details>
+<summary>Mechanical limits and interpretation</summary>
+<p>For a pass the follower must complete the test, track within 5% of the expected ratio, keep the phase error within 0.30 teeth and support reactions at or below 8 nN. No contact distance may fall below 0.68 times its pair length. Work must balance to 0.5%. A dash indicates an unavailable or rejected measurement.</p>
+<p>¹ A failure earns zero. A pass earns the fraction of supplied work absorbed by the load, limited to one. These values are averaged across the chosen cases.</p>
+<p>² Mean delivered fractions on just the starts where both passed, without clipping. A higher fraction on these cases can accompany a lower overall pass rate. The supplied work includes positive input work and any depletion of initial energy.</p>
+<p>Upper and lower bars are the pass rates of A and B. All nine programs were fixed before these trials. The main comparison uses one turn at 5 fs in the 21–33 ps range. Four programs also have tests at half the time step and at ten turns. They repeat four and two starts per cell respectively. Returning to the original step preserves the selected programs when possible.</p>
+<p>The searches vary teeth and mounting with small policies. Uniform mutations retain promising machines while sampling change types uniformly. These are rigid-body simulations of two hydrocarbon rotors using atom-level contacts. They do not measure the life of a fabricated device.</p>
+</details>
+<details>
+<summary>Source and verification</summary>
+<p>Tom Moore’s <a href="https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3">Diamond Machine Parts</a> provide the CAD shapes. Read <a href="../../docs/motion.md">the experimental protocol</a> and <a href="../../reports/speed.json">the full report</a> in this repository. The trial numbers link to <code>challenge</code> within each design and split of the <code>row_holdout</code> table. The nominal check at index zero is omitted.</p>
+<pre id="source"></pre>
+<pre>@@LICENSE@@</pre>
+</details>
+</main>
+<script id="measurements" type="application/json">@@MEASUREMENTS@@</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("measurements").textContent);
+const $=id=>document.getElementById(id);
+const set=(id,value)=>{$(id).textContent=value};
+const node=(tag,value,cls="")=>{
+  const n=document.createElement(tag);
+  n.className=cls;
+  n.textContent=value;
+  return n;
+};
+const pct=(x,n=1)=>x==null?"—":(100*x).toFixed(n)+"%";
+const signed=(x,n=0)=>(x>0?"+":"")+x.toFixed(n).replace("-","−");
+const fmt=(x,n,unit="")=>x==null?"—":x.toFixed(n)+unit;
+const printTorque=x=>signed(x)+" pN nm";
+const average=ns=>ns.length?ns.reduce((a,b)=>a+b,0)/ns.length:null;
+const passed=row=>row[0]==="";
+const count=rows=>rows.filter(passed).length;
+const credit=row=>passed(row)?Math.min(1,row[1]):0;
+const references=["left","right"];
+let groupIndex=10, sample=0;
+const mode=()=>$("mode").value;
+const groups=()=>D.panels[mode()];
+const pair=g=>references.map(id=>g.results[$(id).value]);
+const tags=()=>references.map(id=>D.labels[$(id).value]);
+function button(cls,isPressed,label,action){
+  const b=node("button","",cls);
+  b.type="button";
+  b.setAttribute("aria-label",label);
+  b.setAttribute("aria-pressed",String(isPressed));
+  b.onclick=action;
+  return b;
+}
+function two(id,values){
+  $(id).replaceChildren(node("span",values[0],"a"),node("span","/","drop"),node("span",values[1],"b"));
+}
+function compare(){
+  const opt=$("range").value;
+  const subset=groups().filter((g,j)=>opt==="all"||(opt==="fast"?g.pitch_ps<=D.limit:j===groupIndex));
+  const data=references.map(id=>subset.flatMap(g=>g.results[$(id).value]));
+  const common=data[0].map((v,i)=>passed(v)&&passed(data[1][i]));
+  const n=common.filter(Boolean).length;
+  set("exposed","Passes in "+data[0].length);
+  set("common","Both passed² · "+n+"");
+  two("passes",data.map(count));
+  two("credit",data.map(rows=>pct(average(rows.map(credit)))));
+  two("work",data.map(rows=>pct(average(rows.filter((_,i)=>common[i]).map(r=>r[1])))));
+}
+function makeMap(){
+  const host=$("map"), list=groups(),total=list[0].starts.length;
+  const loads=[...new Set(list.map(g=>g.load_pn_nm))];
+  host.replaceChildren(node("div","ps","heading pitch"));
+  loads.forEach(v=>host.append(node("div",signed(v),"heading")));
+  set("scale",total+" paired starts per cell. A above B.");
+  list.forEach((g,index)=>{
+    if(!(index%loads.length))host.append(node("span",g.pitch_ps,"heading pitch"));
+    const rates=pair(g).map(count);
+    const label=g.pitch_ps+" ps, "+printTorque(g.load_pn_nm)+", A passes "+rates[0]+", B passes "+rates[1]+" of "+total;
+    const item=button("cell",index===groupIndex,label,()=>{
+      groupIndex=index;sample=0;
+      Array.from(host.querySelectorAll(".cell")).forEach((v,i)=>v.setAttribute("aria-pressed",String(index===i)));
+      updateGroup();
+    });
+    const strips=node("span","","strips");
+    const numbers=node("span","","numbers");
+    rates.forEach((r,i)=>{
+      const cls=i===0?"a":"b";
+      const base=node("span","","track"),fill=node("span","","bar "+cls);
+      fill.style.width=(100*r/total)+"%";
+      base.append(fill);strips.append(base);
+      if(i)numbers.append(node("span","/","drop"));
+      numbers.append(node("span",r,cls));
+    });
+    item.append(strips,numbers);host.append(item);
+  });
+}
+function command(g,key,side){
+  const [a,b,span,z,reg]=D.programs[key];
+  const dt=mode()==="refine"?"0.0025":"0.005";
+  set(side+"-title",side.toUpperCase()+" · "+D.labels[key]);
+  set(side+"-command","nanollm carve artifacts/speed-"+side+" --rows "+a+" "+b+" --span "+span+
+    " --axial "+z+" --clock "+reg+" --load "+g.load_pn_nm+" --pitch "+g.pitch_ps+" --dt "+dt);
+}
+function detail(){
+  const g=groups()[groupIndex];
+  const [id,tooth,cold,spacing,z,scale]=g.starts[sample];
+  set("state","Test "+id+" · "+(cold?"From rest":"Warm start")+" · Driver tooth "+tooth);
+  set("start","Spacing "+signed(spacing,3)+" Å · Axial "+signed(z,3)+" Å · Contact lengths "+signed(100*(scale-1),3)+"%");
+  const metrics=$("metrics"), rows=pair(g).map(v=>v[sample]);
+  set("aname","A · "+tags()[0]); set("bname","B · "+tags()[1]);
+  metrics.replaceChildren();
+  function row(name,show){
+    const tr=node("tr","");
+    const head=node("th",name);
+    head.scope="row";tr.append(head);
+    rows.forEach(r=>tr.append(node("td",show(r))));
+    metrics.append(tr);
+  }
+  row("Result",r=>r[0]?r[0][0].toUpperCase()+r[0].slice(1):"Pass");
+  row("Work delivered",r=>pct(r[1]));
+  row("Peak force",r=>fmt(r[2],2," nN"));
+  row("Closest gap",r=>fmt(r[3],4," σ"));
+  row("Phase error",r=>fmt(r[4],3," teeth"));
+  row("Ratio to target",r=>pct(r[5],2));
+  row("Elapsed",r=>fmt(r[6],2," ps"));
+  set("reproduce","python scripts/stress_case.py --stage "+mode()+" --case "+id+" --designs "+$("left").value+" "+$("right").value);
+}
+function updateGroup(){
+  const g=groups()[groupIndex];
+  const [a,b]=pair(g);
+  const both=a.reduce((n,r,i)=>n+Number(passed(r)&&passed(b[i])),0);
+  set("active",g.pitch_ps+" ps per pitch · "+printTorque(g.load_pn_nm));
+  set("group","A alone passed "+(count(a)-both)+". B alone passed "+(count(b)-both)+". Both passed "+both+" of "+a.length+".");
+  const host=$("trials");host.replaceChildren();
+  g.starts.forEach(([id],i)=>{
+    const marks=[a[i],b[i]].map(passed);
+    const item=button("trial",i===sample,"Test "+id+", A "+(a[i][0]||"pass")+", B "+(b[i][0]||"pass"),()=>{
+      sample=i;
+      Array.from(host.children).forEach((v,j)=>v.setAttribute("aria-pressed",String(i===j)));
+      detail();
+    });
+    const status=node("span","","outcome");
+    status.append(...marks.map((p,j)=>node("span",p?"✓":"×",j===0?"a":"b")));
+    item.append(node("span",id),status);host.append(item);
+  });
+  command(g,$("left").value,"a");command(g,$("right").value,"b");
+  detail();compare();
+}
+function refresh(){
+  makeMap();updateGroup();
+}
+function changeMode(){
+  const allowed=Object.keys(D.labels).filter(k=>groups()[0].results[k]);
+  const selected=references.map(id=>$(id).value);
+  references.forEach((id,i)=>{
+    const s=$(id);s.replaceChildren();
+    for(const k of allowed)s.add(new Option(D.labels[k],k));
+    const prior=selected[i];
+    s.value=allowed.includes(prior)&&(!i||$("left").value!==prior)?prior:allowed.find(k=>i?k!==$("left").value:k!==selected[1]);
+  });
+  sample=0;refresh();
+}
+$("left").onchange=()=>{
+  if($("left").value===$("right").value)$("right").value=$("left").value==="anchor"?"expanded":"anchor";
+  refresh();
+};
+$("right").onchange=()=>{
+  if($("left").value===$("right").value)$("left").value=$("right").value==="expanded"?"anchor":"expanded";
+  refresh();
+};
+$("mode").onchange=changeMode;
+$("range").onchange=compare;
+const p=D.primary;
+set("inference","The planned comparison used "+p.n+" one-turn starts at 21–33 ps per pitch. The expanded library design passed "+(p.difference*100).toFixed(1)+
+  " percentage points more often than the earlier tip cut. The paired 95% resampling interval was "+signed(p.low*100,1)+" to "+signed(p.high*100,1)+" points. This measures two selected machines in simulation. Other comparisons are exploratory.");
+set("source","AtomPile speed manifest SHA-256\n"+D.manifest+"\nReport SHA-256\n"+D.report);
+changeMode();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "name": "gpt-oss",
+  "parameters": 2904192,
+  "origin_sha256": "9b693b9c4f18033b97a174c56b7494e5a8ae5883f68e7047f85ae0c34063ebc2",
+  "parity": [
+    {
+      "source": "698edf80289bd75024a4230a0eee0dbfef786fadf33e4c7efe9bc7c0a72a3e6c",
+      "part": 0,
+      "relative_error": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "source": "698edf80289bd75024a4230a0eee0dbfef786fadf33e4c7efe9bc7c0a72a3e6c",
+      "part": 35,
+      "relative_error": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "source": "698edf80289bd75024a4230a0eee0dbfef786fadf33e4c7efe9bc7c0a72a3e6c",
+      "part": 70,
+      "relative_error": 0.0,
+      "max_abs": 0.0
+    }
+  ],
+  "samples": [
+    {
+      "source": "698edf80289bd75024a4230a0eee0dbfef786fadf33e4c7efe9bc7c0a72a3e6c",
+      "batch": 0,
+      "examples": 32,
+      "tokens": 8032,
+      "seconds": 1.4116851349826902,
+      "loss": 2.1686527729034424,
+      "norm": 51.47707748413086,
+      "gradients": {
+        "model.layers.32.self_attn.q_proj": 0.6454786062240601,
+        "model.layers.32.self_attn.k_proj": 3.4385414123535156,
+        "model.layers.32.self_attn.v_proj": 0.14727212488651276,
+        "model.layers.32.self_attn.o_proj": 0.017700128257274628,
+        "model.layers.33.self_attn.q_proj": 1.477109432220459,
+        "model.layers.33.self_attn.k_proj": 5.905111312866211,
+        "model.layers.33.self_attn.v_proj": 0.3253560960292816,
+        "model.layers.33.self_attn.o_proj": 0.009821407496929169,
+        "model.layers.34.self_attn.q_proj": 0.927554726600647,
+        "model.layers.34.self_attn.k_proj": 3.7113595008850098,
+        "model.layers.34.self_attn.v_proj": 0.08852304518222809,
+        "model.layers.34.self_attn.o_proj": 0.01125152688473463,
+        "model.layers.35.self_attn.q_proj": 1.2034430503845215,
+        "model.layers.35.self_attn.k_proj": 1.5337038040161133,
+        "model.layers.35.self_attn.v_proj": 0.21994195878505707,
+        "model.layers.35.self_attn.o_proj": 0.01006839144974947
+      }
+    },
+    {
+      "source": "698edf80289bd75024a4230a0eee0dbfef786fadf33e4c7efe9bc7c0a72a3e6c",
+      "batch": 35,
+      "examples": 31,
+      "tokens": 8060,
+      "seconds": 1.1499305459437892,
+      "loss": 2.4840590953826904,
+      "norm": 45.65507125854492,
+      "gradients": {
+        "model.layers.32.self_attn.q_proj": 0.556791365146637,
+        "model.layers.32.self_attn.k_proj": 3.8767480850219727,
+        "model.layers.32.self_attn.v_proj": 0.15960626304149628,
+        "model.layers.32.self_attn.o_proj": 0.01712551712989807,
+        "model.layers.33.self_attn.q_proj": 1.202986717224121,
+        "model.layers.33.self_attn.k_proj": 6.530963897705078,
+        "model.layers.33.self_attn.v_proj": 0.3407204747200012,
+        "model.layers.33.self_attn.o_proj": 0.009802992455661297,
+        "model.layers.34.self_attn.q_proj": 0.5523656010627747,
+        "model.layers.34.self_attn.k_proj": 3.32666277885437,
+        "model.layers.34.self_attn.v_proj": 0.08600249886512756,
+        "model.layers.34.self_attn.o_proj": 0.011261423118412495,
+        "model.layers.35.self_attn.q_proj": 1.0355768203735352,
+        "model.layers.35.self_attn.k_proj": 1.6876757144927979,
+        "model.layers.35.self_attn.v_proj": 0.18667349219322205,
+        "model.layers.35.self_attn.o_proj": 0.009781488217413425
+      }
+    },
+    {
+      "source": "698edf80289bd75024a4230a0eee0dbfef786fadf33e4c7efe9bc7c0a72a3e6c",
+      "batch": 70,
+      "examples": 23,
+      "tokens": 5980,
+      "seconds": 0.8893832829780877,
+      "loss": 2.597048282623291,
+      "norm": 49.592308044433594,
+      "gradients": {
+        "model.layers.32.self_attn.q_proj": 0.6292862296104431,
+        "model.layers.32.self_attn.k_proj": 3.698953866958618,
+        "model.layers.32.self_attn.v_proj": 0.14346089959144592,
+        "model.layers.32.self_attn.o_proj": 0.016190625727176666,
+        "model.layers.33.self_attn.q_proj": 1.1201059818267822,
+        "model.layers.33.self_attn.k_proj": 5.3258585929870605,
+        "model.layers.33.self_attn.v_proj": 0.3224050998687744,
+        "model.layers.33.self_attn.o_proj": 0.009027000516653061,
+        "model.layers.34.self_attn.q_proj": 0.5854352712631226,
+        "model.layers.34.self_attn.k_proj": 2.9897408485412598,
+        "model.layers.34.self_attn.v_proj": 0.08167656511068344,
+        "model.layers.34.self_attn.o_proj": 0.010422317311167717,
+        "model.layers.35.self_attn.q_proj": 1.2066586017608643,
+        "model.layers.35.self_attn.k_proj": 1.9924126863479614,
+        "model.layers.35.self_attn.v_proj": 0.1882801502943039,
+        "model.layers.35.self_attn.o_proj": 0.009274824522435665
+      }
+    }
+  ],
+  "peak_gb": 70.646867456
+}

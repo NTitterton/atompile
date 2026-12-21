@@ -1,0 +1,17 @@
+{
+  "version": "speed-search-v1",
+  "arms": ["expanded", "standard", "fixed"],
+  "policy": {"exploration": 0.20, "rate": 0.15, "entropy": 0.03},
+  "training": {
+    "seed": 412634, "rounds": 32, "members": 16, "pitch": [21, 27, 33, 42],
+    "load": [810, 1350, -810], "dt": 0.015, "pitches": 4
+  },
+  "qualification": {
+    "seed": 801218, "repeats": 2, "first": 48, "pitch": [22, 29, 35, 45],
+    "load": [690, 1220, -855], "dt": 0.01, "pitches": 8
+  },
+  "selection": {
+    "seed": 486992, "repeats": 3, "first": 8, "pitch": [23, 28, 34, 47],
+    "load": [780, 1140, -990], "dt": 0.0075, "pitches": 16
+  }
+}

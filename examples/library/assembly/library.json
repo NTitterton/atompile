@@ -1,0 +1,733 @@
+{
+  "format": "assembly-library-v1",
+  "model": "gpt-oss",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "assembly_sha256": "b3bcb5fe211f6c8331af1fc8535699d83a7ebf6d9d5862d9bba3832c5f5ad7a5",
+  "archive": {
+    "S8-S8": [
+      null,
+      {
+        "edits": [
+          45,
+          45
+        ],
+        "span": 59.95,
+        "axial": 1.0,
+        "registration": 1,
+        "window_id": "d93d51430935cc4c4b20da13faacf98bdf03740c17f0f4a1d70e65c51c5c5ab7",
+        "candidate": 13
+      },
+      {
+        "edits": [
+          54,
+          31
+        ],
+        "span": 57.95,
+        "axial": 0.0,
+        "registration": 1,
+        "window_id": "f5216f500926aebc8bc6a49f7cce9c52f6744371a22e47d5b8c4479572186927",
+        "candidate": 4
+      },
+      {
+        "edits": [
+          53,
+          57
+        ],
+        "span": 59.45,
+        "axial": -6.0,
+        "registration": 2,
+        "window_id": "0840a6db6bedaa0c337a43bc879ac81f92ec456fad76310315e3284a1faae238",
+        "candidate": 7
+      },
+      {
+        "edits": [
+          0,
+          25
+        ],
+        "span": 57.45,
+        "axial": 1.0,
+        "registration": 6,
+        "window_id": "27a0b048629813e5c3e73d00d1cc5a47fd9c47740dd5062069979549ab08fabd",
+        "candidate": 25
+      },
+      {
+        "edits": [
+          57,
+          54
+        ],
+        "span": 58.45,
+        "axial": 2.0,
+        "registration": 7,
+        "window_id": "d0089f56dc6e30829b12e2dbc51b45faef8c611b3bae3f258cf1b6de43acec05",
+        "candidate": 7
+      },
+      {
+        "edits": [
+          45,
+          0
+        ],
+        "span": 58.45,
+        "axial": 0.0,
+        "registration": 3,
+        "window_id": "d9ed04c8db94b263b0021c719b540f120c7fdead85ed253766ca58937343beb6",
+        "candidate": 26
+      },
+      {
+        "edits": [
+          40,
+          26
+        ],
+        "span": 58.95,
+        "axial": 3.0,
+        "registration": 6,
+        "window_id": "45e5a5aafcf1b267855a404b20220cd2b5ea33fed08609797d81f08b94f578b6",
+        "candidate": 21
+      },
+      {
+        "edits": [
+          3,
+          3
+        ],
+        "span": 57.45,
+        "axial": 0.0,
+        "registration": 2,
+        "window_id": "e38a2018726874d1c94cba70889ce27bc8a36bee23a4f6ef621d32277ec0954d",
+        "candidate": 13
+      },
+      {
+        "edits": [
+          54,
+          5
+        ],
+        "span": 59.95,
+        "axial": -3.0,
+        "registration": 2,
+        "window_id": "462ce0795b235f851071c5d151bbf6d25e2be1c3c6168d814ac3a9dcbfcb6b91",
+        "candidate": 29
+      },
+      {
+        "edits": [
+          29,
+          30
+        ],
+        "span": 58.45,
+        "axial": 6.0,
+        "registration": 2,
+        "window_id": "747d00e182160d91633eb4f91310acecc739dc2c833cefd301a3ca3233ab28c1",
+        "candidate": 27
+      },
+      {
+        "edits": [
+          8,
+          4
+        ],
+        "span": 59.45,
+        "axial": 3.0,
+        "registration": 6,
+        "window_id": "4b635e29f204034f364b5a6c42082c26ba4777877132a1be30245c2343097b36",
+        "candidate": 22
+      },
+      {
+        "edits": [
+          5,
+          47
+        ],
+        "span": 57.7,
+        "axial": 5.0,
+        "registration": 3,
+        "window_id": "d0089f56dc6e30829b12e2dbc51b45faef8c611b3bae3f258cf1b6de43acec05",
+        "candidate": 22
+      },
+      {
+        "edits": [
+          4,
+          55
+        ],
+        "span": 58.45,
+        "axial": 0.0,
+        "registration": 6,
+        "window_id": "9ececd5ddfca158150c1cfd36b1186dc658541a57784652fbd76d0914e59e822",
+        "candidate": 28
+      },
+      {
+        "edits": [
+          4,
+          36
+        ],
+        "span": 57.95,
+        "axial": 1.0,
+        "registration": 6,
+        "window_id": "27a0b048629813e5c3e73d00d1cc5a47fd9c47740dd5062069979549ab08fabd",
+        "candidate": 19
+      },
+      {
+        "edits": [
+          6,
+          38
+        ],
+        "span": 58.45,
+        "axial": 4.0,
+        "registration": 7,
+        "window_id": "3a4ccc5e2690742362142de32acb49f0b70a763689e114c1afdaf9ab9fbae8f2",
+        "candidate": 27
+      }
+    ],
+    "S8-S16": [
+      null,
+      {
+        "edits": [
+          60,
+          59
+        ],
+        "span": 78.5,
+        "axial": 0.0,
+        "registration": 0,
+        "window_id": "d3cd5605c3d4b929053f5aa485d929cad5abf81a80f624bfeaeed57d59d301d7",
+        "candidate": 31
+      },
+      {
+        "edits": [
+          3,
+          16
+        ],
+        "span": 81.25,
+        "axial": -5.0,
+        "registration": 2,
+        "window_id": "cfd37e438a7f4a68e596eeb817b843cb4cd0c036fbc8225e919439fce721e09b",
+        "candidate": 14
+      },
+      {
+        "edits": [
+          0,
+          24
+        ],
+        "span": 80.25,
+        "axial": -5.0,
+        "registration": 6,
+        "window_id": "aed8240a554c1ea956d1fb47a6353552020796deaa84c1c4eb9ea2347ac91244",
+        "candidate": 1
+      },
+      {
+        "edits": [
+          0,
+          17
+        ],
+        "span": 78.0,
+        "axial": -4.0,
+        "registration": 4,
+        "window_id": "eb7139afa466df4bb9f9f8671cf328bd0a000b10a34e60310235284d9de5df39",
+        "candidate": 17
+      },
+      {
+        "edits": [
+          8,
+          29
+        ],
+        "span": 81.75,
+        "axial": -5.0,
+        "registration": 3,
+        "window_id": "7230afd124c5cbd465e0ba53efac4c1812d192a04e197d231c44fca296ecdcb4",
+        "candidate": 11
+      },
+      {
+        "edits": [
+          54,
+          36
+        ],
+        "span": 82.0,
+        "axial": 0.0,
+        "registration": 14,
+        "window_id": "41ff51c3bfd057d300adb767a2efb57832fd2eb94b0a4b78408893261f63a47f",
+        "candidate": 21
+      },
+      {
+        "edits": [
+          38,
+          2
+        ],
+        "span": 81.0,
+        "axial": -3.0,
+        "registration": 6,
+        "window_id": "7230afd124c5cbd465e0ba53efac4c1812d192a04e197d231c44fca296ecdcb4",
+        "candidate": 20
+      },
+      {
+        "edits": [
+          48,
+          13
+        ],
+        "span": 80.0,
+        "axial": 6.0,
+        "registration": 2,
+        "window_id": "64fcb76f41b86326b7fc2a9a2af3c2b2cc45aac604032ef25a695067ef42ae21",
+        "candidate": 13
+      },
+      {
+        "edits": [
+          6,
+          26
+        ],
+        "span": 81.0,
+        "axial": 5.0,
+        "registration": 7,
+        "window_id": "c4684bce1258951234830093064a051a2e16e209fff69396dd804207b4066353",
+        "candidate": 6
+      },
+      {
+        "edits": [
+          29,
+          60
+        ],
+        "span": 80.5,
+        "axial": 3.0,
+        "registration": 13,
+        "window_id": "185cc043b0d87ce5c22ba499bf2cf94c304a273fd39506e16e6f60cfbc0b8dcf",
+        "candidate": 19
+      },
+      {
+        "edits": [
+          57,
+          35
+        ],
+        "span": 78.25,
+        "axial": 0.0,
+        "registration": 11,
+        "window_id": "8e09cf38002242b80c95fc7efab0efafb83345bf6644d4ed5d38d9198e7e606a",
+        "candidate": 28
+      },
+      {
+        "edits": [
+          57,
+          24
+        ],
+        "span": 81.25,
+        "axial": -4.0,
+        "registration": 12,
+        "window_id": "6cc0db816c98a3724558ca437de3ca7ede1bc96772bb1be043a3d18bc0a5b4f1",
+        "candidate": 30
+      },
+      {
+        "edits": [
+          0,
+          35
+        ],
+        "span": 81.25,
+        "axial": 6.0,
+        "registration": 9,
+        "window_id": "4cae7d0ddeee9745c0f2d949561e9ee7a9bfa083724ab6a0177eceb756495c85",
+        "candidate": 1
+      },
+      {
+        "edits": [
+          0,
+          52
+        ],
+        "span": 80.75,
+        "axial": -5.0,
+        "registration": 7,
+        "window_id": "010fb2fc1dcddc86f7fcbcb508f07c13915e120237c11ac3ccad18811eb6c90f",
+        "candidate": 9
+      },
+      {
+        "edits": [
+          9,
+          29
+        ],
+        "span": 79.5,
+        "axial": -5.0,
+        "registration": 5,
+        "window_id": "064edb8851be7bcd4378e8fa4a1152045cd9b621eed3111fb137c677577765c4",
+        "candidate": 13
+      }
+    ],
+    "S16-S16": [
+      null,
+      {
+        "edits": [
+          52,
+          33
+        ],
+        "span": 99.2,
+        "axial": 1.0,
+        "registration": 2,
+        "window_id": "eba1bf02869a72500c46f5f06c713d4b9d67e3296df1a2f0527392c63f0c6c39",
+        "candidate": 22
+      },
+      {
+        "edits": [
+          24,
+          36
+        ],
+        "span": 97.95,
+        "axial": 5.0,
+        "registration": 5,
+        "window_id": "2a4ccc466ffe4e5851db26c33b7d5a25ad095ba0b118047cd5df67cb7f56fca1",
+        "candidate": 30
+      },
+      {
+        "edits": [
+          6,
+          47
+        ],
+        "span": 99.45,
+        "axial": -6.0,
+        "registration": 7,
+        "window_id": "6d6cf0dcf8a382bd97a3ccb48c84cd77d431ab9b0e75f89c3ed85fdad581e6b6",
+        "candidate": 5
+      },
+      {
+        "edits": [
+          28,
+          48
+        ],
+        "span": 98.95,
+        "axial": -1.0,
+        "registration": 5,
+        "window_id": "6d6cf0dcf8a382bd97a3ccb48c84cd77d431ab9b0e75f89c3ed85fdad581e6b6",
+        "candidate": 22
+      },
+      {
+        "edits": [
+          19,
+          17
+        ],
+        "span": 99.2,
+        "axial": -3.0,
+        "registration": 15,
+        "window_id": "3b0477d7f114f2db04a85d7a322437ff0d6b08db3115eb31dc162ba5bb6dcbf2",
+        "candidate": 19
+      },
+      {
+        "edits": [
+          57,
+          35
+        ],
+        "span": 98.95,
+        "axial": -4.0,
+        "registration": 2,
+        "window_id": "e358da154fa6d2e88b973f1d6ce8a230fc98f0b6f9646d2c3879a25fc45a30f2",
+        "candidate": 21
+      },
+      {
+        "edits": [
+          29,
+          33
+        ],
+        "span": 99.2,
+        "axial": 5.0,
+        "registration": 10,
+        "window_id": "b9f59075528df37f21838b4be9c1514d1cc0f7c28c042e2f59513c41a1b31a38",
+        "candidate": 7
+      },
+      {
+        "edits": [
+          6,
+          6
+        ],
+        "span": 98.7,
+        "axial": 0.0,
+        "registration": 1,
+        "window_id": "e4144a04e48a6caf7725159e3dcaf7567b78e439b68cad51984f8ffddf2a7742",
+        "candidate": 12
+      },
+      {
+        "edits": [
+          40,
+          33
+        ],
+        "span": 99.2,
+        "axial": -4.0,
+        "registration": 2,
+        "window_id": "d40cd376917a913f85b5c89e2d01f33ad602fd6e0d1ae935eff202b5d1c3d504",
+        "candidate": 28
+      },
+      {
+        "edits": [
+          40,
+          55
+        ],
+        "span": 98.7,
+        "axial": 3.0,
+        "registration": 15,
+        "window_id": "e3ccc342f8c8df591bd2b39f8f70cb11f3eebe71c726fa80cea6c176e10dbf1e",
+        "candidate": 4
+      },
+      {
+        "edits": [
+          9,
+          53
+        ],
+        "span": 98.2,
+        "axial": -3.0,
+        "registration": 2,
+        "window_id": "e358da154fa6d2e88b973f1d6ce8a230fc98f0b6f9646d2c3879a25fc45a30f2",
+        "candidate": 30
+      },
+      {
+        "edits": [
+          45,
+          53
+        ],
+        "span": 98.2,
+        "axial": -2.0,
+        "registration": 6,
+        "window_id": "3a276b3ce1a3ec2cca596adef29f621f542815a0127d68c01e26ade86c115b4e",
+        "candidate": 23
+      },
+      {
+        "edits": [
+          3,
+          4
+        ],
+        "span": 98.95,
+        "axial": -6.0,
+        "registration": 15,
+        "window_id": "8db683164d6376719b6db9625c6d0d5a64488b7d15bd845b313fbb04aba48ead",
+        "candidate": 15
+      },
+      {
+        "edits": [
+          42,
+          51
+        ],
+        "span": 98.95,
+        "axial": -1.0,
+        "registration": 2,
+        "window_id": "8db683164d6376719b6db9625c6d0d5a64488b7d15bd845b313fbb04aba48ead",
+        "candidate": 7
+      },
+      {
+        "edits": [
+          38,
+          9
+        ],
+        "span": 98.95,
+        "axial": -2.0,
+        "registration": 1,
+        "window_id": "230477dbe090a6e5e2a2dabbc3f049f008736fa3c9b388427b1438c138d2b880",
+        "candidate": 30
+      }
+    ],
+    "S16-S8": [
+      null,
+      {
+        "edits": [
+          59,
+          60
+        ],
+        "span": 78.5,
+        "axial": -0.0,
+        "registration": 0,
+        "window_id": "d3cd5605c3d4b929053f5aa485d929cad5abf81a80f624bfeaeed57d59d301d7",
+        "candidate": 31
+      },
+      {
+        "edits": [
+          16,
+          3
+        ],
+        "span": 81.25,
+        "axial": 5.0,
+        "registration": 2,
+        "window_id": "cfd37e438a7f4a68e596eeb817b843cb4cd0c036fbc8225e919439fce721e09b",
+        "candidate": 14
+      },
+      {
+        "edits": [
+          24,
+          0
+        ],
+        "span": 80.25,
+        "axial": 5.0,
+        "registration": 6,
+        "window_id": "aed8240a554c1ea956d1fb47a6353552020796deaa84c1c4eb9ea2347ac91244",
+        "candidate": 1
+      },
+      {
+        "edits": [
+          17,
+          0
+        ],
+        "span": 78.0,
+        "axial": 4.0,
+        "registration": 4,
+        "window_id": "eb7139afa466df4bb9f9f8671cf328bd0a000b10a34e60310235284d9de5df39",
+        "candidate": 17
+      },
+      {
+        "edits": [
+          29,
+          8
+        ],
+        "span": 81.75,
+        "axial": 5.0,
+        "registration": 3,
+        "window_id": "7230afd124c5cbd465e0ba53efac4c1812d192a04e197d231c44fca296ecdcb4",
+        "candidate": 11
+      },
+      {
+        "edits": [
+          36,
+          54
+        ],
+        "span": 82.0,
+        "axial": -0.0,
+        "registration": 6,
+        "window_id": "41ff51c3bfd057d300adb767a2efb57832fd2eb94b0a4b78408893261f63a47f",
+        "candidate": 21
+      },
+      {
+        "edits": [
+          2,
+          38
+        ],
+        "span": 81.0,
+        "axial": 3.0,
+        "registration": 6,
+        "window_id": "7230afd124c5cbd465e0ba53efac4c1812d192a04e197d231c44fca296ecdcb4",
+        "candidate": 20
+      },
+      {
+        "edits": [
+          13,
+          48
+        ],
+        "span": 80.0,
+        "axial": -6.0,
+        "registration": 2,
+        "window_id": "64fcb76f41b86326b7fc2a9a2af3c2b2cc45aac604032ef25a695067ef42ae21",
+        "candidate": 13
+      },
+      {
+        "edits": [
+          26,
+          6
+        ],
+        "span": 81.0,
+        "axial": -5.0,
+        "registration": 7,
+        "window_id": "c4684bce1258951234830093064a051a2e16e209fff69396dd804207b4066353",
+        "candidate": 6
+      },
+      {
+        "edits": [
+          60,
+          29
+        ],
+        "span": 80.5,
+        "axial": -3.0,
+        "registration": 5,
+        "window_id": "185cc043b0d87ce5c22ba499bf2cf94c304a273fd39506e16e6f60cfbc0b8dcf",
+        "candidate": 19
+      },
+      {
+        "edits": [
+          35,
+          57
+        ],
+        "span": 78.25,
+        "axial": -0.0,
+        "registration": 3,
+        "window_id": "8e09cf38002242b80c95fc7efab0efafb83345bf6644d4ed5d38d9198e7e606a",
+        "candidate": 28
+      },
+      {
+        "edits": [
+          24,
+          57
+        ],
+        "span": 81.25,
+        "axial": 4.0,
+        "registration": 4,
+        "window_id": "6cc0db816c98a3724558ca437de3ca7ede1bc96772bb1be043a3d18bc0a5b4f1",
+        "candidate": 30
+      },
+      {
+        "edits": [
+          35,
+          0
+        ],
+        "span": 81.25,
+        "axial": -6.0,
+        "registration": 1,
+        "window_id": "4cae7d0ddeee9745c0f2d949561e9ee7a9bfa083724ab6a0177eceb756495c85",
+        "candidate": 1
+      },
+      {
+        "edits": [
+          52,
+          0
+        ],
+        "span": 80.75,
+        "axial": 5.0,
+        "registration": 7,
+        "window_id": "010fb2fc1dcddc86f7fcbcb508f07c13915e120237c11ac3ccad18811eb6c90f",
+        "candidate": 9
+      },
+      {
+        "edits": [
+          29,
+          9
+        ],
+        "span": 79.5,
+        "axial": 5.0,
+        "registration": 5,
+        "window_id": "064edb8851be7bcd4378e8fa4a1152045cd9b621eed3111fb137c677577765c4",
+        "candidate": 13
+      }
+    ]
+  },
+  "archive_sha256": "fc322f7246c4371c77fe6d4e7a58efb4db94d0a48957adda3c145f091255e304",
+  "choice": {
+    "model": "gpt-oss",
+    "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "settings": "4b4286a367425fd705077cf311aa19f042ded0c1a50b03a23417ce76d2a4e2b7",
+    "origin": "1548a86cfec65ce96a6603cbdf446eef457aa39ce7a8ca7885a158c026e1ef2f",
+    "tables": {
+      "screen": "e2066c4105c07130ddc7f9d156f485de78381fb5ab489bb622dfd4860eac8aff",
+      "supervision": "5c13f2fc6cacaded0ccc3b1082008126de38596eb351e55cf8b83d8de9a99acd",
+      "play": "9a749557dbfc765fd55d5398a726e18c975e188dde5dff515a466f5ffd7b1a11",
+      "validation": "c5ca7cbd20c08fe24c43458888b1379b3bf6ebaf33a2dbc49829b5cbb10c821e"
+    },
+    "archive": "fc322f7246c4371c77fe6d4e7a58efb4db94d0a48957adda3c145f091255e304",
+    "contests": {
+      "duels": 98304,
+      "updates": 104,
+      "measurements": 12288,
+      "records": "851c97b6863aabe424ae7faab904b9656daf43439ee12a2bb863040cb686318c"
+    },
+    "alternatives": {
+      "supervised": {
+        "phase": "sft",
+        "epoch": 1,
+        "sha256": "cdd87111faeca445704317e42208cd94cfbe862e52144acf916ca7b659d7fe4e",
+        "validation": 0.05873088962274542
+      },
+      "self_play": {
+        "phase": "rl",
+        "epoch": 7,
+        "sha256": "a472f88b185ee1dd7a598b8a0366577887a5bafeb91901c08cf68e8211e80b41",
+        "validation": 0.12542063354391145
+      }
+    },
+    "recommended": "self_play",
+    "training": {
+      "sft": "301cb5094523a0a722a5619a2da35bc184a54c552bfbd39fe299357cdeb87976",
+      "rl": "bf9edc7b89f1e4e54264b154b19ca5fdf0f65e38f38004ab61d98ce41944edb4"
+    }
+  },
+  "files": {
+    "adapter_config.json": "d5e15a5d04df242dced72550641217defd3ab295e3c8bfd91dd648d820eb68e3",
+    "adapter_model.safetensors": "3c2c1535ddcfc9ca8117fc5add60aced27cf49e600564bfbda3fa25fae7d247b",
+    "assembly.json": "b3bcb5fe211f6c8331af1fc8535699d83a7ebf6d9d5862d9bba3832c5f5ad7a5"
+  },
+  "fields": [
+    "driver",
+    "follower",
+    "span",
+    "axial",
+    "clock"
+  ],
+  "scoring": "conditional-product-v1",
+  "entries": 16
+}

@@ -1,0 +1,870 @@
+{
+  "base": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "adapted": false,
+  "split": "test",
+  "scores": {
+    "site": {
+      "correct": 40,
+      "total": 120
+    },
+    "brief": {
+      "correct": 34,
+      "total": 96
+    }
+  },
+  "errors": [
+    {
+      "task": "brief",
+      "source": "Z30x11",
+      "expected": "{\"shaft\":\"Z30x11\",\"load_nn\":8,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z30x11\", \"load_nn\": 8, \"goal\": \"fit (30,0)\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-2d11437a68c0ea908cd10bbb9ae089e3494eb58c9283488cae35c7dc60203bf3#32105",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#38832",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z25x11",
+      "expected": "{\"shaft\":\"Z25x11\",\"load_nn\":1,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z25x11\", \"load_nn\": 1, \"goal\": \"fit (25,0)\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#7658",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":1,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"A11x17\", \"load_nn\": 1, \"goal\": \"fit\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z14x11",
+      "expected": "{\"shaft\":\"Z14x11\",\"load_nn\":1,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z14x11\", \"load_nn\": \"1\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A15x17",
+      "expected": "{\"shaft\":\"A15x17\",\"load_nn\":1.5,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"A15x17\", \"load_nn\": 1.5, \"goal\": \"fit\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-fbe90c6da32bb0a6bd3c59af3b842b483a4ff5c666b9774b86cb3068c6f4fa86#1037",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#4879",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#32009",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#1954",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#16168",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z19x11",
+      "expected": "{\"shaft\":\"Z19x11\",\"load_nn\":4,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z19x11\", \"load_nn\": 4, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z19x11",
+      "expected": "{\"shaft\":\"Z19x11\",\"load_nn\":6,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z19x11\", \"load_nn\": 6, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#5859",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z30x11",
+      "expected": "{\"shaft\":\"Z30x11\",\"load_nn\":8,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"zigzag\", \"load_nn\": 8, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#15352",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-8b34360bb1a3f4b4c3542f0084536b4d5a98639b9dd1223069ac75bbcef4de76#187",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A8x17",
+      "expected": "{\"shaft\":\"A8x17\",\"load_nn\":1,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"A8x17\", \"load_nn\": 1, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z30x11",
+      "expected": "{\"shaft\":\"Z30x11\",\"load_nn\":1.5,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z{30}x11\", \"load_nn\": 1.5, \"goal\": \"fit (30,0)\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A15x17",
+      "expected": "{\"shaft\":\"A15x17\",\"load_nn\":4,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z15x11\", \"load_nn\": 4, \"goal\": \"armchair\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#3999",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#54253",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#38527",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z19x11",
+      "expected": "{\"shaft\":\"Z19x11\",\"load_nn\":8,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z19x11\", \"load_nn\": 8, \"goal\": \"fit zigzag n=19 with a sleeve\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-fbe90c6da32bb0a6bd3c59af3b842b483a4ff5c666b9774b86cb3068c6f4fa86#969",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#38960",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#15239",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":4,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z11x17\", \"load_nn\": 4, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z30x11",
+      "expected": "{\"shaft\":\"Z30x11\",\"load_nn\":6,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"zigzag\", \"load_nn\": 6, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#38980",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#12897",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#13197",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#2820",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#15885",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z14x11",
+      "expected": "{\"shaft\":\"Z14x11\",\"load_nn\":1.5,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z14x11\", \"load_nn\": 1.5, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z14x11",
+      "expected": "{\"shaft\":\"Z14x11\",\"load_nn\":4,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z14x11\", \"load_nn\": 4, \"goal\": \"fit_zigzag_n14_low_torque\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A8x17",
+      "expected": "{\"shaft\":\"A8x17\",\"load_nn\":1,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z8x8\", \"load_nn\": 1, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":1.5,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z11x11\", \"load_nn\": 1.5, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":2,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z11x11\", \"load_nn\": 2, \"goal\": \"armchair\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z30x11",
+      "expected": "{\"shaft\":\"Z30x11\",\"load_nn\":6,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"zigzag\", \"load_nn\": 6, \"goal\": \"Z30x11\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#38556",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A8x17",
+      "expected": "{\"shaft\":\"A8x17\",\"load_nn\":1.5,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z8x11\", \"load_nn\": 1.5, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-4eba1d8e1fe01a74a6e4b106905bd89bee0b68e2baae17d81671d27216238a26#5219",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A8x17",
+      "expected": "{\"shaft\":\"A8x17\",\"load_nn\":4,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z8x11\", \"load_nn\": 4, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-fbe90c6da32bb0a6bd3c59af3b842b483a4ff5c666b9774b86cb3068c6f4fa86#78",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#12433",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z9x11",
+      "expected": "{\"shaft\":\"Z9x11\",\"load_nn\":1,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z9x11\", \"load_nn\": 1, \"goal\": \"Z9x11\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#9899",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-4eba1d8e1fe01a74a6e4b106905bd89bee0b68e2baae17d81671d27216238a26#75",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#32072",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#54385",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z30x11",
+      "expected": "{\"shaft\":\"Z30x11\",\"load_nn\":2,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"zigzag\", \"load_nn\": 2, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#7942",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z9x11",
+      "expected": "{\"shaft\":\"Z9x11\",\"load_nn\":1,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z9x11\", \"load_nn\": 1, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-fbe90c6da32bb0a6bd3c59af3b842b483a4ff5c666b9774b86cb3068c6f4fa86#791",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":1.5,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z11x17\", \"load_nn\": 1.5, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z30x11",
+      "expected": "{\"shaft\":\"Z30x11\",\"load_nn\":2,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z30x11\", \"load_nn\": 2, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-2d11437a68c0ea908cd10bbb9ae089e3494eb58c9283488cae35c7dc60203bf3#5307",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#15313",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z9x11",
+      "expected": "{\"shaft\":\"Z9x11\",\"load_nn\":6,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z9x11\", \"load_nn\": 6, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#54390",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z9x11",
+      "expected": "{\"shaft\":\"Z9x11\",\"load_nn\":1.5,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"zigzag_n9_light\", \"load_nn\": 1.5}"
+    },
+    {
+      "task": "site",
+      "source": "moore-fbe90c6da32bb0a6bd3c59af3b842b483a4ff5c666b9774b86cb3068c6f4fa86#1141",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#16122",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#15091",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#32275",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-fbe90c6da32bb0a6bd3c59af3b842b483a4ff5c666b9774b86cb3068c6f4fa86#118",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#32208",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#49498",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#54185",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A15x17",
+      "expected": "{\"shaft\":\"A15x17\",\"load_nn\":1,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z15x11\", \"load_nn\": 1, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A15x17",
+      "expected": "{\"shaft\":\"A15x17\",\"load_nn\":1,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z15x11\", \"load_nn\": 1, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A15x17",
+      "expected": "{\"shaft\":\"A15x17\",\"load_nn\":6,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z15x11\", \"load_nn\": 6, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#39378",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":1,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z11x11\", \"load_nn\": 1, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A15x17",
+      "expected": "{\"shaft\":\"A15x17\",\"load_nn\":8,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"A15x17\", \"load_nn\": 8, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-2d11437a68c0ea908cd10bbb9ae089e3494eb58c9283488cae35c7dc60203bf3#2429",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#15221",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-4eba1d8e1fe01a74a6e4b106905bd89bee0b68e2baae17d81671d27216238a26#4362",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z30x11",
+      "expected": "{\"shaft\":\"Z30x11\",\"load_nn\":1,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z30x11\", \"load_nn\": 1, \"goal\": \"fit (30,0)\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-2d11437a68c0ea908cd10bbb9ae089e3494eb58c9283488cae35c7dc60203bf3#14415",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#38825",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-8b34360bb1a3f4b4c3542f0084536b4d5a98639b9dd1223069ac75bbcef4de76#1259",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z9x11",
+      "expected": "{\"shaft\":\"Z9x11\",\"load_nn\":4,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"zigzag_9\", \"load_nn\": 4, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z14x11",
+      "expected": "{\"shaft\":\"Z14x11\",\"load_nn\":2,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z14x11\", \"load_nn\": 2, \"goal\": \"fit (14,0)\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#15180",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z25x11",
+      "expected": "{\"shaft\":\"Z25x11\",\"load_nn\":4,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"zigzag\", \"load_nn\": 4, \"goal\": \"Z25x11\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z25x11",
+      "expected": "{\"shaft\":\"Z25x11\",\"load_nn\":1.5,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z25x11\", \"load_nn\": 1.5, \"goal\": \"fit\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z14x11",
+      "expected": "{\"shaft\":\"Z14x11\",\"load_nn\":1,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z14x11\", \"load_nn\": 1, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#472",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-2d11437a68c0ea908cd10bbb9ae089e3494eb58c9283488cae35c7dc60203bf3#16823",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-4eba1d8e1fe01a74a6e4b106905bd89bee0b68e2baae17d81671d27216238a26#4502",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-8b34360bb1a3f4b4c3542f0084536b4d5a98639b9dd1223069ac75bbcef4de76#2396",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A15x17",
+      "expected": "{\"shaft\":\"A15x17\",\"load_nn\":1.5,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z15x11\", \"load_nn\": 1.5, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":4,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z11x11\", \"load_nn\": 4, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z19x11",
+      "expected": "{\"shaft\":\"Z19x11\",\"load_nn\":1,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z19x11\", \"load_nn\": 1, \"goal\": \"fit\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#13190",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A8x17",
+      "expected": "{\"shaft\":\"A8x17\",\"load_nn\":4,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z8x11\", \"load_nn\": 4, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#15525",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z9x11",
+      "expected": "{\"shaft\":\"Z9x11\",\"load_nn\":4,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"zigzag\", \"load_nn\": 4, \"goal\": \"light\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z25x11",
+      "expected": "{\"shaft\":\"Z25x11\",\"load_nn\":8,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z25x11\", \"load_nn\": 8, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#15968",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-fbe90c6da32bb0a6bd3c59af3b842b483a4ff5c666b9774b86cb3068c6f4fa86#903",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-4eba1d8e1fe01a74a6e4b106905bd89bee0b68e2baae17d81671d27216238a26#753",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":8,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z{11}x11\", \"load_nn\": 8, \"goal\": \"armchair\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#32344",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":6,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"A11x17\", \"load_nn\": 6, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z14x11",
+      "expected": "{\"shaft\":\"Z14x11\",\"load_nn\":6,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z14x11\", \"load_nn\": 6, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z9x11",
+      "expected": "{\"shaft\":\"Z9x11\",\"load_nn\":8,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z9x11\", \"load_nn\": 8, \"goal\": \"Z9x11\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z14x11",
+      "expected": "{\"shaft\":\"Z14x11\",\"load_nn\":1.5,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z{14}x11\", \"load_nn\": 1.5, \"goal\": \"fit (14,0)\"}"
+    },
+    {
+      "task": "brief",
+      "source": "Z14x11",
+      "expected": "{\"shaft\":\"Z14x11\",\"load_nn\":4,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z14x11\", \"load_nn\": 4, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#15468",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-2d11437a68c0ea908cd10bbb9ae089e3494eb58c9283488cae35c7dc60203bf3#3209",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#16197",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#54355",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-4eba1d8e1fe01a74a6e4b106905bd89bee0b68e2baae17d81671d27216238a26#6724",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z14x11",
+      "expected": "{\"shaft\":\"Z14x11\",\"load_nn\":8,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"zigzag\", \"load_nn\": 8, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#16902",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":8,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"A11x17\", \"load_nn\": 8, \"goal\": \"fit\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#16167",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-8b34360bb1a3f4b4c3542f0084536b4d5a98639b9dd1223069ac75bbcef4de76#2419",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z19x11",
+      "expected": "{\"shaft\":\"Z19x11\",\"load_nn\":2,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"zigzag\", \"load_nn\": 2, \"goal\": \"light\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#10458",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A8x17",
+      "expected": "{\"shaft\":\"A8x17\",\"load_nn\":6,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"A8x17\", \"load_nn\": 6, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#16210",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "Z30x11",
+      "expected": "{\"shaft\":\"Z30x11\",\"load_nn\":1.5,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"zigzag\", \"load_nn\": 1.5, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":6,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z11x17\", \"load_nn\": 6, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#39482",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A8x17",
+      "expected": "{\"shaft\":\"A8x17\",\"load_nn\":8,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"A8x17\", \"load_nn\": 8, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#14948",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#15028",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#39422",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A15x17",
+      "expected": "{\"shaft\":\"A15x17\",\"load_nn\":2,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"Z15x11\", \"load_nn\": 2, \"goal\": \"fit (15,15)\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-89b827fa707d804bf1a94501955f3ea511a75760b6fa04ba23029be99d62cef3#7548",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "brief",
+      "source": "A8x17",
+      "expected": "{\"shaft\":\"A8x17\",\"load_nn\":2,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\": \"A8x17\", \"load_nn\": 2, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A8x17",
+      "expected": "{\"shaft\":\"A8x17\",\"load_nn\":1.5,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\": \"Z8x11\", \"load_nn\": 1.5, \"goal\": \"smooth\"}"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#15467",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-8b34360bb1a3f4b4c3542f0084536b4d5a98639b9dd1223069ac75bbcef4de76#1298",
+      "expected": "C4",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-b0768bbdcb4320972ef36aba9ddf6ba97d4cf08ea7b4f56275a5f16d24f2e21a#191",
+      "expected": "C3",
+      "predicted": "H1"
+    },
+    {
+      "task": "site",
+      "source": "moore-3d7f60ec4b926efc0052c52fd618837c66c92512980d13a17c8ea67432b9389a#6832",
+      "expected": "C4",
+      "predicted": "H1"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "version": "s8-s32-support-v1",
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "fixture": "B",
+  "wheel": "S32",
+  "support_limit_nn": 8,
+  "grid": {
+    "stiffness_n_m": [
+      30,
+      100,
+      300
+    ],
+    "damping_ratio": [
+      0.1,
+      0.3,
+      0.7
+    ],
+    "gain": [
+      1,
+      1.1,
+      1.2,
+      1.3,
+      1.4
+    ]
+  },
+  "original": [
+    100,
+    0.3,
+    1.4
+  ],
+  "calibration": {
+    "cases": "all nine installations of B from the matched S32 experiment",
+    "pitches": 32,
+    "dt_ps": 0.01
+  },
+  "criterion": "mean fraction of supplied work reaching the load, with every failure scored zero",
+  "robust": "half uniform and half uniform over the three lowest scoring cases",
+  "ties": "higher uniform mean, then lower gain, lower stiffness, lower damping ratio",
+  "controls": [
+    "original",
+    "mean",
+    "gain_only",
+    "support_only"
+  ],
+  "seed": 991035,
+  "evaluation": {
+    "blocks": 4,
+    "slots_per_block": 8,
+    "pitches": 32,
+    "steps_ps": [
+      0.005,
+      0.0025
+    ],
+    "primary": "robust minus original at 5 fs",
+    "bootstrap": {
+      "draws": 8192,
+      "seed": 991036,
+      "quantiles": [
+        0.05,
+        0.95
+      ],
+      "strata": [
+        "mount",
+        "overload",
+        "reverse"
+      ]
+    }
+  },
+  "duration": {
+    "pitches": 96,
+    "steps_ps": [
+      0.01,
+      0.005,
+      0.0025
+    ],
+    "requests": [
+      "nominal",
+      "first mount",
+      "first overload",
+      "first reverse"
+    ],
+    "choices": [
+      "original",
+      "robust"
+    ]
+  }
+}

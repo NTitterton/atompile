@@ -1,0 +1,26 @@
+{
+  "source": "fc2031f073f76ce326de5f82cc5fd56816902d49e9b2a625c8cca6bcc0e860f8",
+  "exports": {
+    "arm": "cycle_subset",
+    "seed": 617,
+    "files": {
+      "adapter_config.json": "fa0bcc5517e96f162fcf2ea539a41b0f2107d1f109ec103c3bf53fda9aac4aa5",
+      "adapter_model.safetensors": "44a2e6933764060f6461dafa2397e6c0907f863861c7029c0be0137e7d194377"
+    }
+  },
+  "checked": 19,
+  "totals": {
+    "choices": 0,
+    "top5": 0,
+    "legal": 0,
+    "decisions": 46208
+  },
+  "max_mass_error": 0.0,
+  "peft": {
+    "choices": 0,
+    "top5": 0,
+    "legal": 0,
+    "decisions": 2432,
+    "max_mass_error": 0.0
+  }
+}

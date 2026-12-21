@@ -1,0 +1,371 @@
+{
+  "version": "ensemble-probe-v1",
+  "index": "4b5308d43a85816b8025275a411f560f005cb873792c6992e0c5cd54be660f65",
+  "predictor": "93219756f13c9a56c1b1ce4126844c8ea6c5e7da9ddc1bd283355ed926ef7b50",
+  "interface": "eca84d249c88522c5430750a05a3f4c781b020350065e2ba7c202a1b69b732ae",
+  "checkpoints": {
+    "config.json": "ef90b876381bf73f336570abd70f39ac781a06231a65ce804ffc3796df9009bd",
+    "ensemble_0.safetensors": "930f3f32a14202ddb3d7c90d5ab0e4f22da880e33e5dcd144b13503aa27de4f5",
+    "ensemble_1.safetensors": "d4d45344c96fefee4067597ccc33103c60398cfbbcf4052008ace8eb6d0bcd3f",
+    "ensemble_2.safetensors": "ff9b2b8f5b7c3be9ca02d1a8a96127a94e2988a2cc18d02afd854f5061915157",
+    "ensemble_3.safetensors": "3475a7c49186a41e244af899aa69b9d4e4253c8b0ae3189c9ec11f5fd7ec0263"
+  },
+  "model": "isayevlab/aimnet2-wb97m-d3",
+  "revision": "9f251a1400101048e2a71f4d28e3c5116bde18eb",
+  "packages": {
+    "torch": "2.12.1+cu130",
+    "aimnet": "0.2.6",
+    "numpy": "2.4.6"
+  },
+  "device": "cpu",
+  "offsets_milliangstrom": [
+    -180,
+    -150,
+    -100,
+    -50,
+    -10,
+    -2,
+    0,
+    2,
+    10,
+    50,
+    100,
+    150,
+    180
+  ],
+  "source_sha256": "533a5fe4b1c74561d16cf594221bdbfb4361a5df2e980cb4c607850cc3631ddd",
+  "reference_sha256": "e721052b9ecbfbfbad6fa4a13df7b13a438590af4bc3dd113c89a0b1be8c6171",
+  "reference_method": "pbe-def2-svp-1",
+  "coverage": {
+    "pbe_shells": 2,
+    "omitted_pbe": [
+      "h15558-3-damped",
+      "h15558-3-opened",
+      "h15703-3-damped",
+      "h15703-3-opened"
+    ],
+    "reason": "The 115-atom integer-occupation panel is incomplete. Exclude this entire shell from paired comparisons."
+  },
+  "max_checks": {
+    "max_transform_force_ev_a": 3.8743019104003906e-05,
+    "max_transform_energy_ev": 1.467677066102624e-05,
+    "max_net_force_ev_a": 8.349472117682892e-06,
+    "max_derivative_error_ev_a": 0.005582905320882681
+  },
+  "shells": {
+    "1": {
+      "zero": {
+        "native_force_ev_a": {
+          "values": 156,
+          "mae": 1.6464682345990713,
+          "rmse": 1.9668741713184597,
+          "atoms": 52,
+          "eligible": 50
+        },
+        "projection_ev_a": {
+          "values": 4,
+          "mae": 2.8356639150245666,
+          "rmse": 2.916163188875709
+        },
+        "displacement_energy_ev": {
+          "values": 40,
+          "mae": 0.26958660340137613,
+          "rmse": 0.3530355641514275
+        },
+        "displacement_force_ev_a": {
+          "values": 40,
+          "mae": 2.7406155269044734,
+          "rmse": 3.2761605040008117
+        }
+      },
+      "airebo": {
+        "native_force_ev_a": {
+          "values": 156,
+          "mae": 1.1857242566840205,
+          "rmse": 1.468364305035729,
+          "atoms": 52,
+          "eligible": 50,
+          "direction_correct": 27,
+          "eligible_correct": 26
+        },
+        "projection_ev_a": {
+          "values": 4,
+          "mae": 3.1910237214176638,
+          "rmse": 3.20430571070366
+        },
+        "displacement_energy_ev": {
+          "values": 40,
+          "mae": 2.1694867397324558,
+          "rmse": 4.490030906727788
+        },
+        "displacement_force_ev_a": {
+          "values": 40,
+          "mae": 19.92274346184949,
+          "rmse": 34.716321026159704
+        }
+      },
+      "xtb": {
+        "native_force_ev_a": {
+          "values": 156,
+          "mae": 0.3464749042036666,
+          "rmse": 0.42796104798364887,
+          "atoms": 52,
+          "eligible": 50,
+          "direction_correct": 46,
+          "eligible_correct": 45
+        },
+        "projection_ev_a": {
+          "values": 4,
+          "mae": 0.5021273353630832,
+          "rmse": 0.6187570474504496
+        },
+        "displacement_energy_ev": {
+          "values": 40,
+          "mae": 0.051841244900131755,
+          "rmse": 0.08409755493611266
+        },
+        "displacement_force_ev_a": {
+          "values": 40,
+          "mae": 0.5575044807362992,
+          "rmse": 0.8163319952308454
+        }
+      },
+      "aimnet2-wb97m-d3": {
+        "native_force_ev_a": {
+          "values": 156,
+          "mae": 0.43469929867054613,
+          "rmse": 0.5557616688378016,
+          "atoms": 52,
+          "eligible": 50,
+          "direction_correct": 48,
+          "eligible_correct": 48
+        },
+        "projection_ev_a": {
+          "values": 4,
+          "mae": 0.5198841258357177,
+          "rmse": 0.7432243587858439
+        },
+        "displacement_energy_ev": {
+          "values": 40,
+          "mae": 0.041025490784954856,
+          "rmse": 0.06919656224249368
+        },
+        "displacement_force_ev_a": {
+          "values": 40,
+          "mae": 0.5591661889328654,
+          "rmse": 0.7697640634399053
+        }
+      }
+    },
+    "2": {
+      "zero": {
+        "native_force_ev_a": {
+          "values": 384,
+          "mae": 0.8860327774691085,
+          "rmse": 1.2058294383195642,
+          "atoms": 128,
+          "eligible": 119
+        },
+        "projection_ev_a": {
+          "values": 4,
+          "mae": 2.9609413844464134,
+          "rmse": 3.0452610396466895
+        },
+        "displacement_energy_ev": {
+          "values": 40,
+          "mae": 0.2829943407075007,
+          "rmse": 0.3707807861110594
+        },
+        "displacement_force_ev_a": {
+          "values": 40,
+          "mae": 2.8782983721602635,
+          "rmse": 3.4438995302054662
+        }
+      },
+      "airebo": {
+        "native_force_ev_a": {
+          "values": 384,
+          "mae": 0.7792694249666701,
+          "rmse": 1.0338120887634636,
+          "atoms": 128,
+          "eligible": 119,
+          "direction_correct": 53,
+          "eligible_correct": 53
+        },
+        "projection_ev_a": {
+          "values": 4,
+          "mae": 2.956945790501198,
+          "rmse": 3.044745243454548
+        },
+        "displacement_energy_ev": {
+          "values": 40,
+          "mae": 2.178095954055462,
+          "rmse": 4.516460251685446
+        },
+        "displacement_force_ev_a": {
+          "values": 40,
+          "mae": 19.912392318972856,
+          "rmse": 34.87363261967746
+        }
+      },
+      "xtb": {
+        "native_force_ev_a": {
+          "values": 384,
+          "mae": 0.2704433821043703,
+          "rmse": 0.3379191780649748,
+          "atoms": 128,
+          "eligible": 119,
+          "direction_correct": 97,
+          "eligible_correct": 91
+        },
+        "projection_ev_a": {
+          "values": 4,
+          "mae": 0.49047794331405126,
+          "rmse": 0.609006161650499
+        },
+        "displacement_energy_ev": {
+          "values": 40,
+          "mae": 0.05055650290652238,
+          "rmse": 0.08248578105829238
+        },
+        "displacement_force_ev_a": {
+          "values": 40,
+          "mae": 0.548503991103542,
+          "rmse": 0.8026857916785166
+        }
+      },
+      "aimnet2-wb97m-d3": {
+        "native_force_ev_a": {
+          "values": 384,
+          "mae": 0.35789895108963893,
+          "rmse": 0.5420254105549824,
+          "atoms": 128,
+          "eligible": 119,
+          "direction_correct": 87,
+          "eligible_correct": 84
+        },
+        "projection_ev_a": {
+          "values": 4,
+          "mae": 2.198532340358592,
+          "rmse": 2.888140439891656
+        },
+        "displacement_energy_ev": {
+          "values": 40,
+          "mae": 0.15879826786604098,
+          "rmse": 0.2342825984182749
+        },
+        "displacement_force_ev_a": {
+          "values": 40,
+          "mae": 1.3614722667277563,
+          "rmse": 1.9454695042618113
+        }
+      }
+    }
+  },
+  "fragments": {
+    "h15558-1-damped": {
+      "projection_ev_a": {
+        "airebo": 0.04574742896696703,
+        "xtb": 2.7479228673957543,
+        "pbe-def2-svp-1": 3.6627807956925262,
+        "aimnet2-wb97m-d3": 4.397169406211605
+      },
+      "member_sd_ev_a": 0.5298156559356026,
+      "member_range_ev_a": [
+        3.809014788307551,
+        5.248444251046161
+      ]
+    },
+    "h15558-1-opened": {
+      "projection_ev_a": {
+        "airebo": 0.7556544301579892,
+        "xtb": -2.291499716276984,
+        "pbe-def2-svp-1": -2.144189023220609,
+        "aimnet2-wb97m-d3": -2.094839237946726
+      },
+      "member_sd_ev_a": 0.21646392159293587,
+      "member_range_ev_a": [
+        -2.376214115048904,
+        -1.7687151484403962
+      ]
+    },
+    "h15558-2-damped": {
+      "projection_ev_a": {
+        "airebo": -0.011361906434134025,
+        "xtb": 2.833279868391322,
+        "pbe-def2-svp-1": 3.688468498201172,
+        "aimnet2-wb97m-d3": 7.769131575156569
+      },
+      "member_sd_ev_a": 0.7176541064489849,
+      "member_range_ev_a": [
+        6.90250283912577,
+        8.693208932189089
+      ]
+    },
+    "h15558-2-opened": {
+      "projection_ev_a": {
+        "airebo": -0.018008128001951926,
+        "xtb": -2.3715530702744694,
+        "pbe-def2-svp-1": -2.2428639686449694,
+        "aimnet2-wb97m-d3": -2.562893277716106
+      },
+      "member_sd_ev_a": 0.36333488972848876,
+      "member_range_ev_a": [
+        -3.1293855412220832,
+        -2.1917776241486173
+      ]
+    },
+    "h15703-1-damped": {
+      "projection_ev_a": {
+        "airebo": 0.04813247095689438,
+        "xtb": 2.542623565799725,
+        "pbe-def2-svp-1": 3.351200609267566,
+        "aimnet2-wb97m-d3": 4.642613994521949
+      },
+      "member_sd_ev_a": 0.5687445385974181,
+      "member_range_ev_a": [
+        4.019511837020232,
+        5.554291712879683
+      ]
+    },
+    "h15703-1-opened": {
+      "projection_ev_a": {
+        "airebo": 0.7596646953382606,
+        "xtb": -2.3222489085489095,
+        "pbe-def2-svp-1": -2.1844852319175647,
+        "aimnet2-wb97m-d3": -2.180100509622038
+      },
+      "member_sd_ev_a": 0.23416467161907772,
+      "member_range_ev_a": [
+        -2.469740281112495,
+        -1.8230446759438426
+      ]
+    },
+    "h15703-2-damped": {
+      "projection_ev_a": {
+        "airebo": -0.009154571071505658,
+        "xtb": 2.8087538493648765,
+        "pbe-def2-svp-1": 3.65649795929958,
+        "aimnet2-wb97m-d3": 7.718698511701287
+      },
+      "member_sd_ev_a": 0.708036026956521,
+      "member_range_ev_a": [
+        6.843929800284738,
+        8.632742819316302
+      ]
+    },
+    "h15703-2-opened": {
+      "projection_ev_a": {
+        "airebo": -0.01849072528454692,
+        "xtb": -2.3862250435220824,
+        "pbe-def2-svp-1": -2.255935111639931,
+        "aimnet2-wb97m-d3": -2.5871715346460604
+      },
+      "member_sd_ev_a": 0.36789690010083015,
+      "member_range_ev_a": [
+        -3.1555303073681227,
+        -2.21393303309337
+      ]
+    }
+  }
+}

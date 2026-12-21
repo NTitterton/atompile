@@ -1,0 +1,180 @@
+{
+  "input": "d5b220e0649dd06e894bf0ce01a2a9a955f358d991a55dd8be434c864ea4d7e3",
+  "tables": {
+    "atompile": {
+      "geometry_index": {
+        "audit": {
+          "input": 11945,
+          "excluded": 0,
+          "retained": 11945
+        },
+        "pool": {
+          "input": 36016968,
+          "excluded": 1365,
+          "retained": 36015603
+        }
+      },
+      "science_examples": {
+        "test": {
+          "input": 2502,
+          "excluded": 0,
+          "retained": 2502
+        },
+        "train": {
+          "input": 37201,
+          "excluded": 16,
+          "retained": 37185
+        },
+        "validation": {
+          "input": 1652,
+          "excluded": 0,
+          "retained": 1652
+        }
+      },
+      "tasks_aligned": {
+        "test": {
+          "input": 229923,
+          "excluded": 28,
+          "retained": 229895
+        },
+        "train": {
+          "input": 2481800,
+          "excluded": 305,
+          "retained": 2481495
+        },
+        "validation": {
+          "input": 244047,
+          "excluded": 8,
+          "retained": 244039
+        }
+      },
+      "force_local": {
+        "play": {
+          "input": 4096,
+          "excluded": 1,
+          "retained": 4095
+        },
+        "test": {
+          "input": 2048,
+          "excluded": 1,
+          "retained": 2047
+        },
+        "train": {
+          "input": 16384,
+          "excluded": 4,
+          "retained": 16380
+        },
+        "validation": {
+          "input": 1536,
+          "excluded": 1,
+          "retained": 1535
+        }
+      },
+      "force_frames": {
+        "play": {
+          "input": 4096,
+          "excluded": 1,
+          "retained": 4095
+        },
+        "test": {
+          "input": 2048,
+          "excluded": 1,
+          "retained": 2047
+        },
+        "train": {
+          "input": 16384,
+          "excluded": 4,
+          "retained": 16380
+        },
+        "validation": {
+          "input": 1536,
+          "excluded": 1,
+          "retained": 1535
+        }
+      }
+    },
+    "sft": {
+      "science": {
+        "train": {
+          "input": 2481800,
+          "excluded": 305,
+          "retained": 2481495
+        }
+      },
+      "local_forces": {
+        "train": {
+          "input": 16384,
+          "excluded": 4,
+          "retained": 16380
+        }
+      }
+    },
+    "carbon": {
+      "carbon_forces": {
+        "audit": {
+          "input": 11134,
+          "excluded": 0,
+          "retained": 11134
+        },
+        "test": {
+          "input": 355321,
+          "excluded": 0,
+          "retained": 355321
+        },
+        "train": {
+          "input": 1612398,
+          "excluded": 300,
+          "retained": 1612098
+        },
+        "validation": {
+          "input": 94194,
+          "excluded": 1,
+          "retained": 94193
+        }
+      }
+    },
+    "matched": {
+      "matched_keys": {
+        "test": {
+          "input": 3278,
+          "excluded": 0,
+          "retained": 3278
+        },
+        "train": {
+          "input": 121670,
+          "excluded": 290,
+          "retained": 121380
+        },
+        "validation": {
+          "input": 4262,
+          "excluded": 6,
+          "retained": 4256
+        }
+      },
+      "matched_questions": {
+        "test": {
+          "input": 3278,
+          "excluded": 0,
+          "retained": 3278
+        },
+        "train": {
+          "input": 121670,
+          "excluded": 290,
+          "retained": 121380
+        },
+        "validation": {
+          "input": 4262,
+          "excluded": 6,
+          "retained": 4256
+        }
+      },
+      "supervised": {
+        "train": {
+          "input": 121670,
+          "excluded": 290,
+          "retained": 121380
+        }
+      }
+    }
+  }
+}

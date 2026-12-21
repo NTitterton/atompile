@@ -1,0 +1,139 @@
+{
+  "choice": {
+    "model": "gpt-oss",
+    "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "settings": "4b4286a367425fd705077cf311aa19f042ded0c1a50b03a23417ce76d2a4e2b7",
+    "origin": "1548a86cfec65ce96a6603cbdf446eef457aa39ce7a8ca7885a158c026e1ef2f",
+    "tables": {
+      "plan": "3e9e8f610796a474de15b90340c25f34a2e9eb85512e4d5dbd1b3448299dc394",
+      "scorer": "c11a7750443d07a657239a2a95196d751f034882123aa0bb62df0dce9f529d35",
+      "ranking": "b6ae632700ec77c9443709a8cad23f9bd390b447cd9fd241d9a0713338520123",
+      "analysis": "5483c8302494aa9beb6354ec58c12c70b13b67b81e3d1263b9eff40e4c192325",
+      "training": "5dd2d78883586d807aafde678461024ff47a7e474b665a76d69303c20d3d28a9",
+      "supervision": "5f99b9cb3ca5754636078e8b158d3234e14b86764d82c3ed0cfc6d790b3f78ed",
+      "supervision_targets": "4820d7171059dcdd557aa4e567e785eb9290c5f30da67208158e3b8f99fdac64",
+      "play": "9d27cfbab88ec65e714e4ba3b8960b53853f2e5fed7ab11f98174a36d614eff6",
+      "play_targets": "de8714928e96673d07d2817beb228743325f60d5cbea227ae7666f2eaeb962ea",
+      "validation": "6648a05aa27a0722a1c7ecdaffe4fcfdbfdc5412294101488fa3bad403baa763",
+      "validation_targets": "7dbf2b8e376beddd185ee071c2e2ad575bec50b5c53d78dd4906e610c42aca48"
+    },
+    "archive": "fc322f7246c4371c77fe6d4e7a58efb4db94d0a48957adda3c145f091255e304",
+    "contests": {
+      "duels": 98304,
+      "updates": 104,
+      "measurements": 12288,
+      "records": "b31f7eb59b0ee701bfc097137d96f7c0653264af6e1db6b81bd5e645cd57b0b3"
+    },
+    "alternatives": {
+      "supervised": {
+        "phase": "sft",
+        "epoch": 4,
+        "sha256": "470502a6e712233394c98508dca144b81dbac66a2c83e5303d2e6a1d24050848",
+        "validation": 0.2911960813627924
+      },
+      "self_play": {
+        "phase": "rl",
+        "epoch": 5,
+        "sha256": "a45a8c2cf230af608d2a989ddc435e8266d703aa7796c92b732c1724adc662bf",
+        "validation": 0.32659703132089757
+      }
+    },
+    "recommended": "self_play",
+    "training": {
+      "sft": "9525e060ac3a0151b86a091abb18009f560c83aa609a678ebae124c7a668a7da",
+      "rl": "7a6e5eceb9e73e9a7ce1176ecb88ebbb205d925a001f730b71f5c759c56d18cd"
+    }
+  },
+  "plan": "3e9e8f610796a474de15b90340c25f34a2e9eb85512e4d5dbd1b3448299dc394",
+  "parent": "fb9750fc7d6654635ef1413bb21f802d8f04f3d4da576c78f773cd7c88532ae8",
+  "constant": {
+    "S8-S8": 5,
+    "S8-S16": 1,
+    "S16-S16": 9,
+    "S16-S8": 1
+  },
+  "sha256": "0c68b72fcc61b0979bcaaed5a073186f139c01559f73112856754af9f66f3ac3",
+  "parity": [
+    {
+      "source": "ff2e771a1e8db15bf25761b45718815a7aacbbc5496a21cf857b18ff41d751ec",
+      "part": 0,
+      "relative_error": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "source": "ff2e771a1e8db15bf25761b45718815a7aacbbc5496a21cf857b18ff41d751ec",
+      "part": 1,
+      "relative_error": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "source": "ff2e771a1e8db15bf25761b45718815a7aacbbc5496a21cf857b18ff41d751ec",
+      "part": 2,
+      "relative_error": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "source": "ff2e771a1e8db15bf25761b45718815a7aacbbc5496a21cf857b18ff41d751ec",
+      "part": 3,
+      "relative_error": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "source": "ff2e771a1e8db15bf25761b45718815a7aacbbc5496a21cf857b18ff41d751ec",
+      "part": 4,
+      "relative_error": 0.0,
+      "max_abs": 0.0
+    }
+  ],
+  "adapter": {
+    "adapter_config.json": "d5e15a5d04df242dced72550641217defd3ab295e3c8bfd91dd648d820eb68e3",
+    "adapter_model.safetensors": "2c1cf6d35dd05b1a95cd16187d45d76c1d4edb18d5524c1edd05f57844470aca",
+    "assembly.json": "703a5b6033bf6d5b6d976701a4b841f4811ea25928c5add07b5f294d897ce58c",
+    "library.json": "9b5d719ee133b6fd4944e6c25afe57b21964f0c54dab8f9c5f6761d543746a39"
+  },
+  "predictions_sha256": "0344dff239c15c7244629cc4fbc92248ad9541075b42d45d26bb1525f9162ac8",
+  "same_as_powered": {
+    "S8-S8": {
+      "fixed": 6,
+      "prescribed": 4,
+      "supervised": 19,
+      "center": 4,
+      "restricted": 4
+    },
+    "all": {
+      "fixed": 60,
+      "prescribed": 52,
+      "supervised": 82,
+      "center": 4,
+      "restricted": 4
+    },
+    "S8-S16": {
+      "fixed": 19,
+      "prescribed": 18,
+      "supervised": 28,
+      "center": 0,
+      "restricted": 0
+    },
+    "S16-S16": {
+      "fixed": 11,
+      "prescribed": 6,
+      "supervised": 13,
+      "center": 0,
+      "restricted": 0
+    },
+    "S16-S8": {
+      "fixed": 24,
+      "prescribed": 24,
+      "supervised": 22,
+      "center": 0,
+      "restricted": 0
+    }
+  },
+  "edited": {
+    "S8-S8": 28,
+    "all": 124,
+    "S8-S16": 32,
+    "S16-S16": 32,
+    "S16-S8": 32
+  }
+}

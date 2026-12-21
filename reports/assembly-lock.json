@@ -1,0 +1,33 @@
+{
+  "model": "gpt-oss",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "settings": "99a0f4ac79284793092dfd1286f7e12b7d3b5932ef0be48542655ab2a3ab418f",
+  "origin": "8cd4e758459ce3b0ae9d2dd75536c8a000f928c985feac20cf15827c7400232a",
+  "alternatives": {
+    "supervised": {
+      "phase": "sft",
+      "epoch": 5,
+      "sha256": "1548a86cfec65ce96a6603cbdf446eef457aa39ce7a8ca7885a158c026e1ef2f",
+      "validation": -0.1289427099626244
+    },
+    "self_play": {
+      "phase": "rl",
+      "epoch": 4,
+      "sha256": "397cd0a0142b2f3059b6d32c079b17bee2f8b80a13c38f5acf9fde1fd18a12cf",
+      "validation": -0.15934404345886957
+    }
+  },
+  "recommended": "supervised",
+  "training": {
+    "sft": "b5b677ebc29e584ade6f1a8e35415649900d5b3bd9d454c8a8faa0c9b4a71da1",
+    "rl": "9d723e7d8d348b8f370de66f60225907659aad4a833b7cc5141ccaa867311ba2"
+  },
+  "contests": {
+    "duels": 12288,
+    "evaluations": 73728,
+    "physical": 73686,
+    "steps": 222843117,
+    "records_sha256": "8fbb1fac3f77d017f707884b65b7869bdc8a770273eb94ea35de7fbbb1d8ad49",
+    "files": 100
+  }
+}

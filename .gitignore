@@ -1,0 +1,26 @@
+# Prior experiment and its local simulator
+.legacy/
+venv/
+lammps-*/
+simulations/
+
+# Downloads, scratch, generated datasets and checkpoints
+.local/
+artifacts/
+runs/
+.env*
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+.coverage
+.DS_Store
+*.log

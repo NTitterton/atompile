@@ -1,0 +1,28 @@
+{
+  "sha256": "1110f1fa4faefb2ba21bb52ef63506af5470d0351f75c89df2da164abf8cdbdf",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "inputs": 2073,
+  "tables": 2655,
+  "questions": 129210,
+  "alignment": 1518,
+  "population": 3020,
+  "by_split": {
+    "train": {
+      "species": 88276,
+      "force": 30636,
+      "population": 2758
+    },
+    "validation": {
+      "species": 2972,
+      "force": 1152,
+      "population": 138
+    },
+    "test": {
+      "species": 2800,
+      "force": 354,
+      "population": 124
+    }
+  },
+  "links_sha256": "69fb7ae497012c3715389c77eb10a48b168146e625fea7cbb02aab4ebac59a9f",
+  "files_sha256": "190d06accaa65012982b18a3866ffeb78ae20b92dec1f30bef3146e550e11a2b"
+}

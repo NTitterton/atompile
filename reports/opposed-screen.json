@@ -1,0 +1,125 @@
+{
+  "protocol": {
+    "search": "opposed-screen-v1",
+    "cad": "43426c26b3f87e520ab5b12c9e9355ee18a4cb226bc3846c5f70a346bac86327",
+    "methods": {
+      "backdrive.py": "9412f3b8b1ec11e2f7aa587e57da32efd6bf34729959066140f8691673fafed4",
+      "retrofit.py": "8688e1f9ec34ea449fee22f210733bafc00cc15eb20ed1dabf26740b573d86d3",
+      "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+      "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+      "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+      "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+      "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+      "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+      "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+      "opposed.py": "cb857b3df145272256fa7d521a61dc857a4eeebfafad72074c9cfe5e0dd1d6fb"
+    }
+  },
+  "summary": {
+    "axes": {
+      "tested": 104,
+      "admissible": 10,
+      "steps": 485972,
+      "statuses": {
+        "completed": 51,
+        "collision": 53
+      },
+      "spec": {
+        "input": "S16",
+        "load": -450,
+        "pitch": 50,
+        "support": 8.0,
+        "start": 0.0,
+        "ds": 0.0,
+        "dz": 0.0,
+        "scale": 1.0,
+        "dt": 0.02,
+        "pitches": 3,
+        "cold": false
+      }
+    },
+    "cycle": {
+      "tested": 10,
+      "admissible": 0,
+      "steps": 246537,
+      "statuses": {
+        "collision": 5,
+        "completed": 5
+      },
+      "spec": {
+        "input": "S16",
+        "load": -450,
+        "pitch": 50,
+        "support": 8.0,
+        "start": 0.0,
+        "ds": 0.0,
+        "dz": 0.0,
+        "scale": 1.0,
+        "dt": 0.02,
+        "pitches": 16,
+        "cold": false
+      }
+    },
+    "opposite": {
+      "tested": 0,
+      "admissible": 0,
+      "steps": 0,
+      "statuses": {},
+      "spec": {
+        "input": "S16",
+        "load": 450,
+        "pitch": 50,
+        "support": 8.0,
+        "start": 0.0,
+        "ds": 0.0,
+        "dz": 0.0,
+        "scale": 1.0,
+        "dt": 0.02,
+        "pitches": 16,
+        "cold": false
+      }
+    },
+    "fast": {
+      "tested": 0,
+      "admissible": 0,
+      "steps": 0,
+      "statuses": {},
+      "spec": {
+        "input": "S8",
+        "load": 900,
+        "pitch": 50,
+        "support": 8.0,
+        "start": 0.0,
+        "ds": 0.0,
+        "dz": 0.0,
+        "scale": 1.0,
+        "dt": 0.02,
+        "pitches": 16,
+        "cold": false
+      }
+    },
+    "fast_opposite": {
+      "tested": 0,
+      "admissible": 0,
+      "steps": 0,
+      "statuses": {},
+      "spec": {
+        "input": "S8",
+        "load": -900,
+        "pitch": 50,
+        "support": 8.0,
+        "start": 0.0,
+        "ds": 0.0,
+        "dz": 0.0,
+        "scale": 1.0,
+        "dt": 0.02,
+        "pitches": 16,
+        "cold": false
+      }
+    }
+  },
+  "observations": "59f04a5d9d51fa7b24c651ee75f97fcbb6fd4bf7086c78d01af91601fffca8d6",
+  "leaders": [],
+  "selected": null
+}

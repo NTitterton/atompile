@@ -1,0 +1,20 @@
+{
+  "version": "spin-transfer-v1",
+  "question": "Does the placement policy choose a sleeve that lets the shaft keep spinning under load?",
+  "selection": "One request per held-out shaft closest to 4 nN, ties by lexicographically smallest frozen id",
+  "load_nn": 4.0,
+  "temperature_k": 300,
+  "seeds": [17747, 26041, 39569],
+  "warmup_steps": 4000,
+  "steps": 64000,
+  "dt_ps": 0.00025,
+  "sample_every": 40,
+  "omega_rad_ps": 0.5,
+  "policies": ["rule", "pretrained", "supervised", "self_play", "self_play_5", "editor_5", "revised_5", "screen"],
+  "contrasts": [
+     ["self_play", "supervised"], ["self_play", "pretrained"], ["self_play", "rule"],
+     ["self_play_5", "self_play"], ["self_play_5", "screen"], ["revised_5", "editor_5"]
+  ],
+  "primary": "Mean tail angular momentum divided by initial angular momentum, self_play minus supervised",
+  "draws": 4096
+}

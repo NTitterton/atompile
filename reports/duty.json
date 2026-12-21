@@ -1,0 +1,1268 @@
+{
+  "study": "c57de03e8807230b6403717c9c44a6b6cf517f64bf96c14ea8eda1ac0d34c4b4",
+  "plan": {
+    "version": "load-steps-v1",
+    "seed": 7142863,
+    "reference_sha256": "c5759363291bc07c602d301de53d3bd4ae8a63f3c39863a842abeecd8b3f35cd",
+    "request_sha256": "011d024cd8a925e0dc5c1d3e82c83d14a4a79efa8a4afa2b4263652a50ccf8cd",
+    "primary": [
+      "model_search",
+      "uniform_search"
+    ],
+    "contrast": "Mean delivery with failures counted as zero, paired on the same two stepped loads per installation",
+    "programs": {
+      "model_search": {
+        "folder": "model-full",
+        "selection": "model_adapt",
+        "seed": 347,
+        "trials": 131
+      },
+      "uniform_search": {
+        "folder": "uniform-full",
+        "selection": "uniform_adapt",
+        "seed": 347,
+        "trials": 131
+      },
+      "model": {
+        "folder": "learned",
+        "selection": "greedy",
+        "trials": 1
+      },
+      "model_eight": {
+        "folder": "learned-eight",
+        "selection": "best_two_pitch_utility",
+        "trials": 8
+      }
+    },
+    "beam": [
+      "expanded",
+      "fixed",
+      "anchor",
+      "intact"
+    ],
+    "pitch_ps": [
+      32,
+      42,
+      50
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "loads": {
+      "steady": [
+        900,
+        900,
+        900,
+        900
+      ],
+      "light_first": [
+        900,
+        450,
+        1350,
+        900
+      ],
+      "heavy_first": [
+        900,
+        1350,
+        450,
+        900
+      ]
+    },
+    "variation": {
+      "span": 0.23,
+      "axial": 0.92,
+      "scale": 0.01
+    },
+    "support_nn": 8,
+    "dt_ps": {
+      "regular": 0.005,
+      "refine": 0.0025
+    },
+    "refine_per_group": 2,
+    "bootstrap": {
+      "draws": 8192,
+      "seed": 97483271,
+      "interval": [
+        0.025,
+        0.975
+      ]
+    }
+  },
+  "trajectories": 1440,
+  "steps": 373405346,
+  "turns_started": 4807,
+  "maximum_restart_fraction": 0.005863398655492347,
+  "primary": {
+    "trials": 96,
+    "both": 0,
+    "left_only": 0,
+    "right_only": 0,
+    "mean_credit_difference": 0.0,
+    "delivery_on_common_pass": [
+      null,
+      null
+    ],
+    "left": "model_search",
+    "right": "uniform_search",
+    "installations": 48,
+    "paired_interval": [
+      0.0,
+      0.0
+    ],
+    "by_pitch_sign": [
+      {
+        "pitch_ps": 32,
+        "sign": 1,
+        "trials": 16,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      {
+        "pitch_ps": 32,
+        "sign": -1,
+        "trials": 16,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      {
+        "pitch_ps": 42,
+        "sign": 1,
+        "trials": 16,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      {
+        "pitch_ps": 42,
+        "sign": -1,
+        "trials": 16,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      {
+        "pitch_ps": 50,
+        "sign": 1,
+        "trials": 16,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      {
+        "pitch_ps": 50,
+        "sign": -1,
+        "trials": 16,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      }
+    ],
+    "half_step": {
+      "trials": 24,
+      "both": 0,
+      "left_only": 0,
+      "right_only": 0,
+      "mean_credit_difference": 0.0,
+      "delivery_on_common_pass": [
+        null,
+        null
+      ]
+    },
+    "matched_regular": {
+      "trials": 24,
+      "both": 0,
+      "left_only": 0,
+      "right_only": 0,
+      "mean_credit_difference": 0.0,
+      "delivery_on_common_pass": [
+        null,
+        null
+      ]
+    }
+  },
+  "results": {
+    "expanded": {
+      "choice": {
+        "source": "beam",
+        "program": [
+          64,
+          963,
+          80.0,
+          -5.25,
+          0
+        ],
+        "report": "c5759363291bc07c602d301de53d3bd4ae8a63f3c39863a842abeecd8b3f35cd",
+        "mount": {
+          "span": 80.0,
+          "axial": -5.25,
+          "clock": 0,
+          "second": null,
+          "stagger": 0.0,
+          "trim": 0.0,
+          "separation": 76.0
+        },
+        "atoms": 15160
+      },
+      "stepped": {
+        "trials": 96,
+        "passed": 68,
+        "status": {
+          "completed": 95,
+          "collision": 1
+        },
+        "mean_credit": 0.4510849566629389,
+        "delivery_on_pass": 0.636825821171208,
+        "first_failed_turn": {
+          "3": 14,
+          "2": 7,
+          "1": 6,
+          "4": 1
+        }
+      },
+      "profiles": {
+        "steady": {
+          "trials": 48,
+          "passed": 39,
+          "status": {
+            "completed": 48
+          },
+          "mean_credit": 0.5089636915906679,
+          "delivery_on_pass": 0.6264168511885142,
+          "first_failed_turn": {
+            "2": 3,
+            "4": 3,
+            "1": 3
+          }
+        },
+        "light_first": {
+          "trials": 48,
+          "passed": 36,
+          "status": {
+            "completed": 48
+          },
+          "mean_credit": 0.47577339132286434,
+          "delivery_on_pass": 0.6343645217638191,
+          "first_failed_turn": {
+            "2": 6,
+            "3": 3,
+            "1": 3
+          }
+        },
+        "heavy_first": {
+          "trials": 48,
+          "passed": 32,
+          "status": {
+            "completed": 47,
+            "collision": 1
+          },
+          "mean_credit": 0.42639652200301353,
+          "delivery_on_pass": 0.6395947830045203,
+          "first_failed_turn": {
+            "3": 11,
+            "2": 1,
+            "1": 3,
+            "4": 1
+          }
+        }
+      },
+      "compared_to_steady": {
+        "light_first": {
+          "trials": 48,
+          "both": 33,
+          "left_only": 3,
+          "right_only": 6,
+          "mean_credit_difference": -0.03319030026780351,
+          "delivery_on_common_pass": [
+            0.637869717307914,
+            0.6320758826523568
+          ]
+        },
+        "heavy_first": {
+          "trials": 48,
+          "both": 32,
+          "left_only": 0,
+          "right_only": 7,
+          "mean_credit_difference": -0.0825671695876543,
+          "delivery_on_common_pass": [
+            0.6395947830045203,
+            0.6318420868884371
+          ]
+        }
+      },
+      "light_minus_heavy": {
+        "trials": 48,
+        "both": 28,
+        "left_only": 8,
+        "right_only": 4,
+        "mean_credit_difference": 0.0493768693198508,
+        "delivery_on_common_pass": [
+          0.6407141135506425,
+          0.6428285219330351
+        ]
+      },
+      "refined_minus_regular": {
+        "trials": 36,
+        "both": 27,
+        "left_only": 1,
+        "right_only": 2,
+        "mean_credit_difference": -0.01733176720012501,
+        "delivery_on_common_pass": [
+          0.6203151903306354,
+          0.6205091624476685
+        ]
+      },
+      "maximum_credit_change": 0.604217811289632
+    },
+    "fixed": {
+      "choice": {
+        "source": "beam",
+        "program": [
+          0,
+          963,
+          80.375,
+          6.75,
+          2
+        ],
+        "report": "c5759363291bc07c602d301de53d3bd4ae8a63f3c39863a842abeecd8b3f35cd",
+        "mount": {
+          "span": 80.375,
+          "axial": 6.75,
+          "clock": 2,
+          "second": null,
+          "stagger": 0.0,
+          "trim": 0.0,
+          "separation": 76.0
+        },
+        "atoms": 15216
+      },
+      "stepped": {
+        "trials": 96,
+        "passed": 73,
+        "status": {
+          "completed": 95,
+          "collision": 1
+        },
+        "mean_credit": 0.529534752025264,
+        "delivery_on_pass": 0.6963744684167855,
+        "first_failed_turn": {
+          "2": 8,
+          "3": 8,
+          "4": 1,
+          "1": 6
+        }
+      },
+      "profiles": {
+        "steady": {
+          "trials": 48,
+          "passed": 42,
+          "status": {
+            "completed": 48
+          },
+          "mean_credit": 0.6007309976188072,
+          "delivery_on_pass": 0.6865497115643512,
+          "first_failed_turn": {
+            "2": 2,
+            "1": 3,
+            "3": 1
+          }
+        },
+        "light_first": {
+          "trials": 48,
+          "passed": 35,
+          "status": {
+            "completed": 48
+          },
+          "mean_credit": 0.5116992264072734,
+          "delivery_on_pass": 0.701758939072832,
+          "first_failed_turn": {
+            "2": 7,
+            "3": 2,
+            "4": 1,
+            "1": 3
+          }
+        },
+        "heavy_first": {
+          "trials": 48,
+          "passed": 38,
+          "status": {
+            "completed": 47,
+            "collision": 1
+          },
+          "mean_credit": 0.5473702776432547,
+          "delivery_on_pass": 0.6914150875493744,
+          "first_failed_turn": {
+            "3": 6,
+            "1": 3,
+            "2": 1
+          }
+        }
+      },
+      "compared_to_steady": {
+        "light_first": {
+          "trials": 48,
+          "both": 34,
+          "left_only": 1,
+          "right_only": 8,
+          "mean_credit_difference": -0.08903177121153387,
+          "delivery_on_common_pass": [
+            0.7031310929675796,
+            0.6947476680139606
+          ]
+        },
+        "heavy_first": {
+          "trials": 48,
+          "both": 37,
+          "left_only": 1,
+          "right_only": 5,
+          "mean_credit_difference": -0.05336071997555247,
+          "delivery_on_common_pass": [
+            0.6933569726676224,
+            0.6908512071371805
+          ]
+        }
+      },
+      "light_minus_heavy": {
+        "trials": 48,
+        "both": 31,
+        "left_only": 4,
+        "right_only": 7,
+        "mean_credit_difference": -0.0356710512359814,
+        "delivery_on_common_pass": [
+          0.7072239463112545,
+          0.6982876522131093
+        ]
+      },
+      "refined_minus_regular": {
+        "trials": 36,
+        "both": 26,
+        "left_only": 0,
+        "right_only": 3,
+        "mean_credit_difference": -0.05544459111893554,
+        "delivery_on_common_pass": [
+          0.7133291392608144,
+          0.713602600090769
+        ]
+      },
+      "maximum_credit_change": 0.6959540836528035
+    },
+    "anchor": {
+      "choice": {
+        "source": "beam",
+        "program": [
+          12,
+          963,
+          79.75,
+          6,
+          0
+        ],
+        "report": "c5759363291bc07c602d301de53d3bd4ae8a63f3c39863a842abeecd8b3f35cd",
+        "mount": {
+          "span": 79.75,
+          "axial": 6,
+          "clock": 0,
+          "second": null,
+          "stagger": 0.0,
+          "trim": 0.0,
+          "separation": 76.0
+        },
+        "atoms": 15072
+      },
+      "stepped": {
+        "trials": 96,
+        "passed": 49,
+        "status": {
+          "collision": 12,
+          "completed": 84
+        },
+        "mean_credit": 0.3654065208121799,
+        "delivery_on_pass": 0.7158984897544749,
+        "first_failed_turn": {
+          "2": 26,
+          "3": 10,
+          "1": 6,
+          "4": 5
+        }
+      },
+      "profiles": {
+        "steady": {
+          "trials": 48,
+          "passed": 37,
+          "status": {
+            "completed": 48
+          },
+          "mean_credit": 0.527839087435205,
+          "delivery_on_pass": 0.6847642215375632,
+          "first_failed_turn": {
+            "2": 5,
+            "3": 2,
+            "1": 3,
+            "4": 1
+          }
+        },
+        "light_first": {
+          "trials": 48,
+          "passed": 25,
+          "status": {
+            "collision": 8,
+            "completed": 40
+          },
+          "mean_credit": 0.3747152587801971,
+          "delivery_on_pass": 0.7194532968579784,
+          "first_failed_turn": {
+            "2": 16,
+            "1": 3,
+            "4": 1,
+            "3": 3
+          }
+        },
+        "heavy_first": {
+          "trials": 48,
+          "passed": 24,
+          "status": {
+            "completed": 44,
+            "collision": 4
+          },
+          "mean_credit": 0.3560977828441627,
+          "delivery_on_pass": 0.7121955656883254,
+          "first_failed_turn": {
+            "3": 7,
+            "2": 10,
+            "1": 3,
+            "4": 4
+          }
+        }
+      },
+      "compared_to_steady": {
+        "light_first": {
+          "trials": 48,
+          "both": 24,
+          "left_only": 1,
+          "right_only": 13,
+          "mean_credit_difference": -0.15312382865500793,
+          "delivery_on_common_pass": [
+            0.719898662032297,
+            0.6994026822204301
+          ]
+        },
+        "heavy_first": {
+          "trials": 48,
+          "both": 23,
+          "left_only": 1,
+          "right_only": 14,
+          "mean_credit_difference": -0.17174130459104234,
+          "delivery_on_common_pass": [
+            0.7131229377823608,
+            0.699923949574026
+          ]
+        }
+      },
+      "light_minus_heavy": {
+        "trials": 48,
+        "both": 21,
+        "left_only": 4,
+        "right_only": 3,
+        "mean_credit_difference": 0.0186174759360344,
+        "delivery_on_common_pass": [
+          0.7241699588454699,
+          0.71758111455262
+        ]
+      },
+      "refined_minus_regular": {
+        "trials": 36,
+        "both": 21,
+        "left_only": 2,
+        "right_only": 2,
+        "mean_credit_difference": 4.168353353121527e-05,
+        "delivery_on_common_pass": [
+          0.7105448555958814,
+          0.7105502092383604
+        ]
+      },
+      "maximum_credit_change": 0.690866007525505
+    },
+    "intact": {
+      "choice": {
+        "source": "beam",
+        "program": [
+          0,
+          0,
+          80.0,
+          -5.25,
+          0
+        ],
+        "report": "c5759363291bc07c602d301de53d3bd4ae8a63f3c39863a842abeecd8b3f35cd",
+        "mount": {
+          "span": 80.0,
+          "axial": -5.25,
+          "clock": 0,
+          "second": null,
+          "stagger": 0.0,
+          "trim": 0.0,
+          "separation": 76.0
+        },
+        "atoms": 15824
+      },
+      "stepped": {
+        "trials": 96,
+        "passed": 0,
+        "status": {
+          "collision": 58,
+          "completed": 38
+        },
+        "mean_credit": 0.0,
+        "delivery_on_pass": null,
+        "first_failed_turn": {
+          "1": 82,
+          "2": 12,
+          "3": 2
+        }
+      },
+      "profiles": {
+        "steady": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 20,
+            "completed": 28
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 41,
+            "2": 6,
+            "4": 1
+          }
+        },
+        "light_first": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 28,
+            "completed": 20
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 41,
+            "2": 7
+          }
+        },
+        "heavy_first": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 30,
+            "completed": 18
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 41,
+            "2": 5,
+            "3": 2
+          }
+        }
+      },
+      "compared_to_steady": {
+        "light_first": {
+          "trials": 48,
+          "both": 0,
+          "left_only": 0,
+          "right_only": 0,
+          "mean_credit_difference": 0.0,
+          "delivery_on_common_pass": [
+            null,
+            null
+          ]
+        },
+        "heavy_first": {
+          "trials": 48,
+          "both": 0,
+          "left_only": 0,
+          "right_only": 0,
+          "mean_credit_difference": 0.0,
+          "delivery_on_common_pass": [
+            null,
+            null
+          ]
+        }
+      },
+      "light_minus_heavy": {
+        "trials": 48,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      "refined_minus_regular": {
+        "trials": 36,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      "maximum_credit_change": 0.0
+    },
+    "model_search": {
+      "choice": {
+        "source": "standalone",
+        "program": [
+          4,
+          47,
+          0,
+          6,
+          11
+        ],
+        "pair_sha256": "18ab9ee7fc6730cb49f4a54d927dd363058bda333f13f9fbbfe14acce3e1f502",
+        "geometry_sha256": "4e03904dd16a1a681ed702b16554bcfbe74c1935a884b9dca4e3d5da9a5e75de",
+        "adapter": "b62b1c6925b19383d8c84d49a6d512f906144c1d6e697119de56e59149069ac6",
+        "mount": {
+          "span": 79.75,
+          "axial": 3,
+          "clock": 11,
+          "second": null,
+          "stagger": 0.0,
+          "trim": 0.0,
+          "separation": 76.0
+        },
+        "atoms": 15504
+      },
+      "stepped": {
+        "trials": 96,
+        "passed": 0,
+        "status": {
+          "collision": 27,
+          "completed": 69
+        },
+        "mean_credit": 0.0,
+        "delivery_on_pass": null,
+        "first_failed_turn": {
+          "1": 82,
+          "2": 12,
+          "3": 2
+        }
+      },
+      "profiles": {
+        "steady": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 9,
+            "completed": 39
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 41,
+            "2": 6,
+            "4": 1
+          }
+        },
+        "light_first": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 12,
+            "completed": 36
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 41,
+            "2": 7
+          }
+        },
+        "heavy_first": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 15,
+            "completed": 33
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 41,
+            "2": 5,
+            "3": 2
+          }
+        }
+      },
+      "compared_to_steady": {
+        "light_first": {
+          "trials": 48,
+          "both": 0,
+          "left_only": 0,
+          "right_only": 0,
+          "mean_credit_difference": 0.0,
+          "delivery_on_common_pass": [
+            null,
+            null
+          ]
+        },
+        "heavy_first": {
+          "trials": 48,
+          "both": 0,
+          "left_only": 0,
+          "right_only": 0,
+          "mean_credit_difference": 0.0,
+          "delivery_on_common_pass": [
+            null,
+            null
+          ]
+        }
+      },
+      "light_minus_heavy": {
+        "trials": 48,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      "refined_minus_regular": {
+        "trials": 36,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      "maximum_credit_change": 0.0
+    },
+    "uniform_search": {
+      "choice": {
+        "source": "standalone",
+        "program": [
+          48,
+          55,
+          0,
+          6,
+          5
+        ],
+        "pair_sha256": "d58c75a6b71d6a36b53298357e1837e087379a5438c3e372841bf7a239f1388a",
+        "geometry_sha256": "42ae5366f99930f837dd65141ba48370572493233be7f880ce60f5feb1351ce2",
+        "adapter": null,
+        "mount": {
+          "span": 79.75,
+          "axial": 3,
+          "clock": 5,
+          "second": null,
+          "stagger": 0.0,
+          "trim": 0.0,
+          "separation": 76.0
+        },
+        "atoms": 15496
+      },
+      "stepped": {
+        "trials": 96,
+        "passed": 0,
+        "status": {
+          "collision": 38,
+          "completed": 58
+        },
+        "mean_credit": 0.0,
+        "delivery_on_pass": null,
+        "first_failed_turn": {
+          "1": 76,
+          "2": 14,
+          "3": 5,
+          "4": 1
+        }
+      },
+      "profiles": {
+        "steady": {
+          "trials": 48,
+          "passed": 2,
+          "status": {
+            "collision": 12,
+            "completed": 36
+          },
+          "mean_credit": 0.02973032417351994,
+          "delivery_on_pass": 0.7135277801644786,
+          "first_failed_turn": {
+            "1": 38,
+            "2": 6,
+            "3": 2
+          }
+        },
+        "light_first": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 18,
+            "completed": 30
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 38,
+            "2": 10
+          }
+        },
+        "heavy_first": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 20,
+            "completed": 28
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 38,
+            "2": 4,
+            "3": 5,
+            "4": 1
+          }
+        }
+      },
+      "compared_to_steady": {
+        "light_first": {
+          "trials": 48,
+          "both": 0,
+          "left_only": 0,
+          "right_only": 2,
+          "mean_credit_difference": -0.02973032417351994,
+          "delivery_on_common_pass": [
+            null,
+            null
+          ]
+        },
+        "heavy_first": {
+          "trials": 48,
+          "both": 0,
+          "left_only": 0,
+          "right_only": 2,
+          "mean_credit_difference": -0.02973032417351994,
+          "delivery_on_common_pass": [
+            null,
+            null
+          ]
+        }
+      },
+      "light_minus_heavy": {
+        "trials": 48,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      "refined_minus_regular": {
+        "trials": 36,
+        "both": 1,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 9.17951202140172e-07,
+        "delivery_on_common_pass": [
+          0.6797979457022676,
+          0.6797648994589905
+        ]
+      },
+      "maximum_credit_change": 3.3046243277046194e-05
+    },
+    "model": {
+      "choice": {
+        "source": "standalone",
+        "program": [
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        "pair_sha256": "e0f6259041e17a9ae9aece2cfd94c0efb29d6113cef589017da2801fd53fbca9",
+        "geometry_sha256": "680e88d88bf50757b06c8a218cfa139cd11e9986933ac976c137d26af3f3d77a",
+        "adapter": "b62b1c6925b19383d8c84d49a6d512f906144c1d6e697119de56e59149069ac6",
+        "mount": {
+          "span": 79.75,
+          "axial": 3,
+          "clock": 0,
+          "second": null,
+          "stagger": 0.0,
+          "trim": 0.0,
+          "separation": 76.0
+        },
+        "atoms": 15824
+      },
+      "stepped": {
+        "trials": 96,
+        "passed": 0,
+        "status": {
+          "collision": 70,
+          "completed": 26
+        },
+        "mean_credit": 0.0,
+        "delivery_on_pass": null,
+        "first_failed_turn": {
+          "1": 96
+        }
+      },
+      "profiles": {
+        "steady": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 29,
+            "completed": 19
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 48
+          }
+        },
+        "light_first": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 33,
+            "completed": 15
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 48
+          }
+        },
+        "heavy_first": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 37,
+            "completed": 11
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 48
+          }
+        }
+      },
+      "compared_to_steady": {
+        "light_first": {
+          "trials": 48,
+          "both": 0,
+          "left_only": 0,
+          "right_only": 0,
+          "mean_credit_difference": 0.0,
+          "delivery_on_common_pass": [
+            null,
+            null
+          ]
+        },
+        "heavy_first": {
+          "trials": 48,
+          "both": 0,
+          "left_only": 0,
+          "right_only": 0,
+          "mean_credit_difference": 0.0,
+          "delivery_on_common_pass": [
+            null,
+            null
+          ]
+        }
+      },
+      "light_minus_heavy": {
+        "trials": 48,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      "refined_minus_regular": {
+        "trials": 36,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      "maximum_credit_change": 0.0
+    },
+    "model_eight": {
+      "choice": {
+        "source": "standalone",
+        "program": [
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        "pair_sha256": "adbd2f6c8dec78a29cc2d49913d9dfd730c04c97abe126f2793c33e00b749db2",
+        "geometry_sha256": "680e88d88bf50757b06c8a218cfa139cd11e9986933ac976c137d26af3f3d77a",
+        "adapter": "b62b1c6925b19383d8c84d49a6d512f906144c1d6e697119de56e59149069ac6",
+        "mount": {
+          "span": 79.75,
+          "axial": 3,
+          "clock": 0,
+          "second": null,
+          "stagger": 0.0,
+          "trim": 0.0,
+          "separation": 76.0
+        },
+        "atoms": 15824
+      },
+      "stepped": {
+        "trials": 96,
+        "passed": 0,
+        "status": {
+          "collision": 70,
+          "completed": 26
+        },
+        "mean_credit": 0.0,
+        "delivery_on_pass": null,
+        "first_failed_turn": {
+          "1": 96
+        }
+      },
+      "profiles": {
+        "steady": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 29,
+            "completed": 19
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 48
+          }
+        },
+        "light_first": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 33,
+            "completed": 15
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 48
+          }
+        },
+        "heavy_first": {
+          "trials": 48,
+          "passed": 0,
+          "status": {
+            "collision": 37,
+            "completed": 11
+          },
+          "mean_credit": 0.0,
+          "delivery_on_pass": null,
+          "first_failed_turn": {
+            "1": 48
+          }
+        }
+      },
+      "compared_to_steady": {
+        "light_first": {
+          "trials": 48,
+          "both": 0,
+          "left_only": 0,
+          "right_only": 0,
+          "mean_credit_difference": 0.0,
+          "delivery_on_common_pass": [
+            null,
+            null
+          ]
+        },
+        "heavy_first": {
+          "trials": 48,
+          "both": 0,
+          "left_only": 0,
+          "right_only": 0,
+          "mean_credit_difference": 0.0,
+          "delivery_on_common_pass": [
+            null,
+            null
+          ]
+        }
+      },
+      "light_minus_heavy": {
+        "trials": 48,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      "refined_minus_regular": {
+        "trials": 36,
+        "both": 0,
+        "left_only": 0,
+        "right_only": 0,
+        "mean_credit_difference": 0.0,
+        "delivery_on_common_pass": [
+          null,
+          null
+        ]
+      },
+      "maximum_credit_change": 0.0
+    }
+  }
+}

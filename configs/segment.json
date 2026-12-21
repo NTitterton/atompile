@@ -1,0 +1,10 @@
+{
+  "start_ps": 777,
+  "pairs": ["manual", "manual-uncut"],
+  "plans": [
+    {"name": "zero", "dt_fs": 0.1, "seed": 1},
+    {"name": "half", "dt_fs": 0.05, "seed": 1},
+    {"name": "warm-a", "dt_fs": 0.1, "seed": 8371, "kelvin": 300, "heat_ps": 1.0},
+    {"name": "warm-b", "dt_fs": 0.1, "seed": 1979, "kelvin": 300, "heat_ps": 1.0}
+  ]
+}

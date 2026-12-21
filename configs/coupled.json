@@ -1,0 +1,12 @@
+{
+  "version":"torque-and-support-v1",
+  "torque":"configs/torque.json",
+  "radial":"configs/radial.json",
+  "stiffness_n_m":100,
+  "zeta":0.3,
+  "starts":["warm","rest"],
+  "control_start":0,
+  "primary":"Warm failures with both releases among those passing prescribed fixed, prescribed moving and torque fixed, pooled over the eight fixed designs with equal weight per installation-design.",
+  "secondary":"Joint pass, credit and delivery on the prespecified torque contrasts, conditional on the same installations, warm and from rest.",
+  "bootstrap":{"seed":317743,"draws":8192,"interval":[0.025,0.975]}
+}

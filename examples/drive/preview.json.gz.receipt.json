@@ -1,0 +1,58 @@
+{
+  "format": "atompile-drive-v1",
+  "sampling": "published-preview-v1",
+  "files": {
+    "train": {
+      "file": "118cd51e45ce48463e715b24f63692146edb8231b0d6af2c0212e5c07afa50a8",
+      "inputs": "f10475430d5804bf9038087447f3679fd38ecf9ce439315afd9483f7736d7e28",
+      "count": 40,
+      "meshes": {
+        "P6-P6": 8,
+        "B8-B8": 8,
+        "S8-S8": 8,
+        "S8-S16": 8,
+        "S16-S16": 8
+      }
+    },
+    "play": {
+      "file": "f76f0555d1328b89c0828e30110a179d6adc75288a3e651efa0f05397c293353",
+      "inputs": "ac1b026d9f12d8e110d3c2be917eadd9033ee069f52b2bcc55bf407a418b151b",
+      "count": 40,
+      "meshes": {
+        "P6-P6": 8,
+        "B8-B8": 8,
+        "S8-S8": 8,
+        "S8-S16": 8,
+        "S16-S16": 8
+      }
+    },
+    "validation": {
+      "file": "bc8972c5c309a216dabc23b24cbd72db170b85c41433929e532f5fbed3fac9ad",
+      "inputs": "baf0bd4b1582cca507948d8ee580fcc8f8adec364e36ef66e62b167689d000e4",
+      "count": 16,
+      "meshes": {
+        "B8-S16": 8,
+        "B8-S8": 8
+      }
+    },
+    "test": {
+      "file": "d73ffeee3b59f946ceb406c2352d5d55bcee218b3c38ee5346d62b007fceae82",
+      "inputs": "ff2573f2732b4657e5d3a0c96bd82593683ed9ce1d5b46fad9eccb391b83e920",
+      "count": 72,
+      "meshes": {
+        "S8-H16": 24,
+        "H16-S16": 24,
+        "S16-S32": 24
+      }
+    }
+  },
+  "requests": 168,
+  "bytes": 850554,
+  "sha256": "e93be1651ee085cf0f5dd2dba0400fc8f294f883580583737212c94777fbe244",
+  "simulator": {
+    "arena": "c6af398f92a603bec76755c77812333fe7b3e3eb846ecb772f188db5c34738d5",
+    "feedback": "d6537586c0683da9ed3469e8c901e133b5d98d052c08930a09c70f6555a26486",
+    "scores": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+    "export": "1f4dd6bda48d377eab8f103b7972f2c17f833ce8ca5840ae0dbb74c8616e93ed"
+  }
+}

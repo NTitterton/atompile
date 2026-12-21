@@ -1,0 +1,22 @@
+{
+  "version": "tooth-v1",
+  "source": "f2862e6394a73b4a95a081c15be5f60d13ae3cf008456656e14fc4e0dc9773ff",
+  "span": [77.75,78,78.25,78.5,78.75,79,79.25,79.5,79.75,80,80.25,80.5,80.75,81,81.25,81.5,81.75],
+  "axial": [-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6],
+  "registrations": 16,
+  "duty": {"load": 810, "pitch": 54, "support": 8, "goal": "delivery"},
+  "arms": ["mount_random","mount_league","trim_random","trim_league"],
+  "training": {
+    "seeds": [913,5783],
+    "rounds": 32,
+    "matches": 32,
+    "dt": 0.02,
+    "pitches": 2,
+    "rate": 0.165,
+    "uniform": 0.08,
+    "entropy": 0.015
+  },
+  "qualification": {"seed": 17459, "count":64, "cases":12, "pitches":6, "dt":0.015},
+  "selection": {"seed": 647, "count":8, "cases":12, "pitches":16, "dt":0.01},
+  "evaluation": {"seed": 581867, "cases":48, "pitches":16, "dt":0.01, "refine_count":8}
+}

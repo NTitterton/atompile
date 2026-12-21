@@ -1,0 +1,33 @@
+{
+  "model": "gpt-oss",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "comparison": "df297065645d75b2ced0b7ad7c098801149cfc1add512f54065daccfc192aaaf",
+  "training": {
+    "sft": "398c9cd64e8d47068ee22f41a6cd2ee005a6b2f6b6b768116ddce5a85c4df335",
+    "rl": "d85a91599af578c479239fb427fba7073531a22e43c90379de6ab1840f95719b"
+  },
+  "projection_seed": 617,
+  "projection_sft": "9b693b9c4f18033b97a174c56b7494e5a8ae5883f68e7047f85ae0c34063ebc2",
+  "projection_rl": "143275d347e5a011c0391f1fbe0d1f60edf9b8573a1e3ab26d102a4ba381cb06",
+  "alternatives": {
+    "supervised": {
+      "phase": "sft",
+      "epoch": 3,
+      "sha256": "6a4089f29810172bbd0d8eabb3c56438fbcd719b6ac9e047a3d7f9ee82e7dc01",
+      "validation": 0.4750626772162491
+    },
+    "self_play": {
+      "phase": "rl",
+      "epoch": 4,
+      "sha256": "8cd4e758459ce3b0ae9d2dd75536c8a000f928c985feac20cf15827c7400232a",
+      "validation": 0.4812684676352191
+    }
+  },
+  "recommended": "self_play",
+  "selection": {
+    "gear": 0.25,
+    "drive": 0.25,
+    "bearing": 0.3,
+    "science": 0.2
+  }
+}

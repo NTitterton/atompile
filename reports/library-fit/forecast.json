@@ -1,0 +1,179 @@
+{
+  "config": {
+    "version": "assembly-library-v1",
+    "seed": 841572,
+    "nominees": 64,
+    "size": 16,
+    "screen": {
+      "per_pair": 24,
+      "pitches": 2,
+      "dt": 0.02,
+      "stresses": 2
+    },
+    "supervision": {
+      "pitches": 2,
+      "dt": 0.02,
+      "stresses": 2
+    },
+    "play": {
+      "pitches": 3,
+      "dt": 0.02,
+      "stresses": 2
+    },
+    "validation": {
+      "pitches": 6,
+      "dt": 0.02,
+      "stresses": 3
+    },
+    "sft": {
+      "epochs": 4,
+      "batch": 112,
+      "lr": 6.5e-05,
+      "head_lr": 0.00032,
+      "weight_decay": 0.01,
+      "format": 0.05
+    },
+    "rl": {
+      "epochs": 8,
+      "batch": 48,
+      "rivals": 16,
+      "lr": 2e-05,
+      "head_lr": 0.0001,
+      "weight_decay": 0.01,
+      "format": 0.05,
+      "kl": 0.04,
+      "entropy": 0.01
+    },
+    "test": {
+      "loads": [
+        510,
+        1260
+      ],
+      "pitch_times": [
+        32,
+        52
+      ],
+      "per_cell": 4,
+      "pitches": "cycle",
+      "dt": 0.01,
+      "stresses": 3
+    },
+    "primary": "Mean robust utility of the recommended whole-program policy minus the original assembly adapter constrained to the same 16 programs, on the three familiar mesh orders",
+    "contrasts": [
+      [
+        "recommended",
+        "restricted"
+      ],
+      [
+        "recommended",
+        "original"
+      ],
+      [
+        "recommended",
+        "adjusted"
+      ],
+      [
+        "recommended",
+        "fixed"
+      ],
+      [
+        "recommended",
+        "uniform"
+      ],
+      [
+        "self_play",
+        "supervised"
+      ],
+      [
+        "restricted",
+        "original"
+      ],
+      [
+        "recommended",
+        "oracle"
+      ]
+    ],
+    "bootstrap": {
+      "draws": 8192,
+      "seed": 5358627,
+      "interval": [
+        0.025,
+        0.975
+      ]
+    }
+  },
+  "lock": {
+    "model": "gpt-oss",
+    "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "settings": "4b4286a367425fd705077cf311aa19f042ded0c1a50b03a23417ce76d2a4e2b7",
+    "origin": "1548a86cfec65ce96a6603cbdf446eef457aa39ce7a8ca7885a158c026e1ef2f",
+    "tables": {
+      "screen": "e2066c4105c07130ddc7f9d156f485de78381fb5ab489bb622dfd4860eac8aff",
+      "supervision": "5c13f2fc6cacaded0ccc3b1082008126de38596eb351e55cf8b83d8de9a99acd",
+      "play": "9a749557dbfc765fd55d5398a726e18c975e188dde5dff515a466f5ffd7b1a11",
+      "validation": "c5ca7cbd20c08fe24c43458888b1379b3bf6ebaf33a2dbc49829b5cbb10c821e"
+    },
+    "archive": "fc322f7246c4371c77fe6d4e7a58efb4db94d0a48957adda3c145f091255e304",
+    "contests": {
+      "duels": 98304,
+      "updates": 104,
+      "measurements": 12288,
+      "records": "851c97b6863aabe424ae7faab904b9656daf43439ee12a2bb863040cb686318c"
+    },
+    "alternatives": {
+      "supervised": {
+        "phase": "sft",
+        "epoch": 1,
+        "sha256": "cdd87111faeca445704317e42208cd94cfbe862e52144acf916ca7b659d7fe4e",
+        "validation": 0.05873088962274542
+      },
+      "self_play": {
+        "phase": "rl",
+        "epoch": 7,
+        "sha256": "a472f88b185ee1dd7a598b8a0366577887a5bafeb91901c08cf68e8211e80b41",
+        "validation": 0.12542063354391145
+      }
+    },
+    "recommended": "self_play",
+    "training": {
+      "sft": "301cb5094523a0a722a5619a2da35bc184a54c552bfbd39fe299357cdeb87976",
+      "rl": "bf9edc7b89f1e4e54264b154b19ca5fdf0f65e38f38004ab61d98ce41944edb4"
+    }
+  },
+  "requests": "0e5a8cd57857185739071887709e4dfa522478fa24d2e43bfcc35947175a2737",
+  "scores": "80ca20732fdf2607e5587842c5b350779037916bf3d6c68cf4f55edda39a5a85",
+  "proposed": "c1c841683897d178b3b9541db96ae0c4b17a040a5ee36f2a46e790b1390cc8aa",
+  "prefixes": {
+    "recipe": {
+      "format": "decoder-v1",
+      "backbone": {
+        "model": "gpt-oss",
+        "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "encoding": "head-prompt-v1",
+        "code": "edab20157d8107787cd06ab5901be12ea060f96be9d9f5c4a790c80a03d0fa36",
+        "action_set": "616c6de6b9a68357c6af6724ce5c76a0d3e04fc9b4eeecb93ea0acf67de26637"
+      },
+      "capture": "ca1219a26e5575ed8fc2026c46b86d094bf7e01bcd547261fad80445ce22442f",
+      "depth": 4,
+      "budget": 8192,
+      "input_sha256": "545fbdb1868144eee4a7bc11f3cf5ae5ddfb8408888d17e72085ed6e8eda3d93"
+    },
+    "rows": 128,
+    "tokens": 33501,
+    "padded": 33540,
+    "bytes": 193931200,
+    "scale": 0.10198778825988017,
+    "seconds": 24.953,
+    "manifest_sha256": "ff2e771a1e8db15bf25761b45718815a7aacbbc5496a21cf857b18ff41d751ec"
+  },
+  "parity": "b49cece8d8bc1157b31861b1c702aeb8ae9caa8aefdc504605041fadc0813673",
+  "adapter": {
+    "adapter_config.json": "d5e15a5d04df242dced72550641217defd3ab295e3c8bfd91dd648d820eb68e3",
+    "adapter_model.safetensors": "3c2c1535ddcfc9ca8117fc5add60aced27cf49e600564bfbda3fa25fae7d247b",
+    "assembly.json": "b3bcb5fe211f6c8331af1fc8535699d83a7ebf6d9d5862d9bba3832c5f5ad7a5",
+    "library.json": "35582269721278c07bb1324c2d4c006ef58f0e354bb46c67c76b3b370ddf560a"
+  },
+  "generator": "2fb1666842eacc7079afaf250a82298d400a8bd218f50175a75102e7cffb3256",
+  "ranking": "8bbdde77b59610d8fac712342dd60fcff8617c205f8fba023c56a5d6ff2fa52d",
+  "adjustment": "263b9c42fd66655b8d25442563e77938bda5295e6f50dca06c546242e7f419b6"
+}

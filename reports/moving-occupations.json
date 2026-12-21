@@ -1,0 +1,1855 @@
+{
+  "reference": "de09d496b208fbb269f4a936e87d07f44424936018b3d8e68a6dfa663484319e",
+  "script": "d5516c488b631b43259ac4376583c3e0d6e14cd0a11c2144fe276ac30bcd9abd",
+  "protocol": "7ef52b59494e7fc8cba19fcccfc65a720644e1b4dbab2bd97fee81727744cd8c",
+  "modes": {
+    "integer": {
+      "plan": {
+        "config": "7ef52b59494e7fc8cba19fcccfc65a720644e1b4dbab2bd97fee81727744cd8c",
+        "source": "0792707377db8bd71e191232e97b529d1d340efdd9cf01e1f1f12db1b873079e",
+        "mode": "integer",
+        "scripts": {
+          "moving_occupations.py": "6f2b0a7e9ed1e6d86006002d9797d616cafd6fcd6edc7c55917d9ae825d439aa",
+          "cluster_retry.py": "00eed7d237aa658e8631d2bc62b325fe2961d86955bdd1f5c2a18710f909adde",
+          "moving_measure.py": "4b8662f86f80d6343526a9bb4603ad875dd171ed322fd2468550b350431227ee",
+          "thermal_density.py": "06cdfba3aa6f7f30b408540eb4c888b90172509cc40429807c3d282c39fee6f4",
+          "thermal_electrons.py": "dceb1cc32020997883f9473ada9394cf8e8f918450665dcc958c86c68ff84eb4",
+          "cluster_energy.py": "206e43bc6f0ff8f45fa117ec3b934e929e91e9ed7db73988109cf7a1da364e35"
+        },
+        "settings": {
+          "method": "pbe",
+          "spin": 0,
+          "charge": 0,
+          "max_cycle": 150,
+          "model": "RKS PBE-D3(BJ)",
+          "functional": "pbe,pbe",
+          "basis": "def2-svp",
+          "auxbasis": "def2-universal-jfit",
+          "grid": 1,
+          "conv_tol": 1e-09,
+          "atm": false,
+          "grid_response": true,
+          "memory_mb": 1800,
+          "packages": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "pyscf": "2.15.0",
+            "dftd3": "1.7.0"
+          }
+        },
+        "protocol": {
+          "version": "shifted-scf-1",
+          "level_shift_hartree": 0.12,
+          "diis_space": 16,
+          "convergence": 1e-11,
+          "gradient_tolerance": 1e-06,
+          "residual_limit": 0.0001
+        }
+      },
+      "sha256": "4e58eedbec10c665bfe301bf39a35ebbe5dce3aa66756e215907d522ace4b025",
+      "attempts": 24,
+      "failed": 6,
+      "accepted": 6
+    },
+    "fermi": {
+      "plan": {
+        "config": "7ef52b59494e7fc8cba19fcccfc65a720644e1b4dbab2bd97fee81727744cd8c",
+        "source": "0792707377db8bd71e191232e97b529d1d340efdd9cf01e1f1f12db1b873079e",
+        "mode": "fermi",
+        "scripts": {
+          "moving_occupations.py": "6f2b0a7e9ed1e6d86006002d9797d616cafd6fcd6edc7c55917d9ae825d439aa",
+          "cluster_retry.py": "00eed7d237aa658e8631d2bc62b325fe2961d86955bdd1f5c2a18710f909adde",
+          "moving_measure.py": "4b8662f86f80d6343526a9bb4603ad875dd171ed322fd2468550b350431227ee",
+          "thermal_density.py": "06cdfba3aa6f7f30b408540eb4c888b90172509cc40429807c3d282c39fee6f4",
+          "thermal_electrons.py": "dceb1cc32020997883f9473ada9394cf8e8f918450665dcc958c86c68ff84eb4",
+          "cluster_energy.py": "206e43bc6f0ff8f45fa117ec3b934e929e91e9ed7db73988109cf7a1da364e35"
+        },
+        "settings": {
+          "method": "pbe",
+          "spin": 0,
+          "charge": 0,
+          "max_cycle": 150,
+          "model": "RKS PBE-D3(BJ)",
+          "functional": "pbe,pbe",
+          "basis": "def2-svp",
+          "auxbasis": "def2-universal-jfit",
+          "grid": 1,
+          "conv_tol": 1e-09,
+          "atm": false,
+          "grid_response": true,
+          "memory_mb": 1800,
+          "packages": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "pyscf": "2.15.0",
+            "dftd3": "1.7.0"
+          }
+        },
+        "protocol": {
+          "electronic_kelvin": 300,
+          "gradient_tolerance": 3e-07,
+          "free_tolerance": 1e-10,
+          "max_steps": 80
+        }
+      },
+      "sha256": "7fca3b58b040499d43a0656c6fbb71582350900eb4fada31c487ad1a1aff81b0",
+      "attempts": 40,
+      "failed": 0,
+      "accepted": 8
+    }
+  },
+  "cases": [
+    {
+      "study": "opened",
+      "design": "trim_league_uncut",
+      "plan": "warm-a",
+      "time_ps": 3.0,
+      "contact": "h15558",
+      "geometry": 2534,
+      "gap": 2.2211242610038924,
+      "gear": 0.8050327270907852,
+      "airebo": {
+        "force": 0.7936171599175385,
+        "deltas": [
+          0.0,
+          -0.007132955751274039,
+          0.008767279546020745
+        ],
+        "choice": "away"
+      },
+      "xtb": {
+        "force": -2.2246546404085015,
+        "deltas": [
+          0.0,
+          0.022751327172272795,
+          -0.021738335204418036
+        ],
+        "choice": "toward"
+      },
+      "pbe": {
+        "force": -2.0127553495709014,
+        "deltas": [
+          0.0,
+          0.020599260733433766,
+          -0.019650090776849538
+        ],
+        "choice": "toward"
+      },
+      "integer": {
+        "points": {
+          "toward": {
+            "status": "computed",
+            "sha256": "315ee26f394694f35ac42a37af5b7b3ad70ddff0aaef7c6e9126e213403d4aff",
+            "gap_ev": 2.4631447117082352,
+            "energy_ev": -28426.230109066662,
+            "dispersion_ev": -2.778512019409326,
+            "orbital_residual": 9.265417804213978e-07,
+            "cycles": 16,
+            "projected_ev_a": -1.9170248080033039,
+            "net_force_ev_a": 1.4344096179059424e-10
+          },
+          "stay": {
+            "status": "computed",
+            "sha256": "bd308a2603a274bcdaab28e91435094a8039536ff4ba9af059bfd2a0cd71bb64",
+            "gap_ev": 2.463127424383006,
+            "energy_ev": -28426.210458975624,
+            "dispersion_ev": -2.778463628757039,
+            "orbital_residual": 9.247157951909281e-07,
+            "cycles": 16,
+            "projected_ev_a": -2.012732600483447,
+            "net_force_ev_a": 6.863068707166097e-11
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "5e594e127e7a262f851f3775469a44bde52cf2ce07bf520235256ddffbae2770",
+            "gap_ev": 2.463088156299064,
+            "energy_ev": -28426.189859714683,
+            "dispersion_ev": -2.7784136218087503,
+            "orbital_residual": 9.230300203123353e-07,
+            "cycles": 16,
+            "projected_ev_a": -2.1068501996888918,
+            "net_force_ev_a": 8.34767907089923e-11
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "choice": "toward",
+        "deltas": [
+          0.0,
+          0.02059926094079856,
+          -0.019650091038784012
+        ],
+        "force": -2.012732600483447
+      },
+      "fermi": {
+        "points": {
+          "stay": {
+            "status": "computed",
+            "sha256": "b6d2fe9ca616badbb4206873fb35e571bb624f4dd154f479d351309fe4f887a2",
+            "gap_ev": 2.463127438974536,
+            "energy_ev": -28426.2104589755,
+            "dispersion_ev": -2.778463628757039,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.271097988052432e-07,
+              "occupation": 0.0,
+              "density": 1.287490168075214e-06
+            },
+            "free_energy_ev": -28426.2104589755,
+            "entropy_kb": -0.0,
+            "projected_ev_a": -2.0127327965918744,
+            "net_force_ev_a": 1.8328640691880084e-10,
+            "cycles": 19
+          },
+          "check_toward": {
+            "status": "computed",
+            "sha256": "a21d3b135c3175ea92c20d15471f3288837267225afdbbfcf501cadfad9562b1",
+            "gap_ev": 2.4631324141216355,
+            "energy_ev": -28426.214465435827,
+            "dispersion_ev": -2.7784734352745146,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.218986847538812e-07,
+              "occupation": 0.0,
+              "density": 9.763781313341116e-07
+            },
+            "free_energy_ev": -28426.214465435827,
+            "entropy_kb": -0.0,
+            "cycles": 11
+          },
+          "check_away": {
+            "status": "computed",
+            "sha256": "9cce0d8614f5a66e08aa07445b0c6c1b199ee7b56c8dca54ae008497c4d8f6ee",
+            "gap_ev": 2.463121639897798,
+            "energy_ev": -28426.2064145472,
+            "dispersion_ev": -2.7784537575807384,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.0284415246429434e-07,
+              "occupation": 0.0,
+              "density": 9.316467421880298e-07
+            },
+            "free_energy_ev": -28426.2064145472,
+            "entropy_kb": -0.0,
+            "cycles": 11
+          },
+          "toward": {
+            "status": "computed",
+            "sha256": "c3aa1545b1cbcbb856f9f0dafafb75b70d617d1a378613a88a40cb5789b32bc0",
+            "gap_ev": 2.4631446247159228,
+            "energy_ev": -28426.230109066713,
+            "dispersion_ev": -2.778512019409326,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 1.700975943351707e-07,
+              "occupation": 0.0,
+              "density": 4.0719151632190855e-07
+            },
+            "free_energy_ev": -28426.230109066713,
+            "entropy_kb": -0.0,
+            "cycles": 13
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "7cabf31eeca241db50e3cb392f2c16c293dbe22c4e0ed9c2933f4cee608f1f79",
+            "gap_ev": 2.4630883909476764,
+            "energy_ev": -28426.18985971457,
+            "dispersion_ev": -2.7784136218087503,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.016286914779979e-07,
+              "occupation": 0.0,
+              "density": 5.25711449969347e-07
+            },
+            "free_energy_ev": -28426.18985971457,
+            "entropy_kb": -0.0,
+            "cycles": 13
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "energy_ev_slope_force": -2.012722156905511,
+        "free_energy_ev_slope_force": -2.012722156905511,
+        "slope_error_ev_a": 1.0639686363500545e-05,
+        "choice": "toward",
+        "deltas": [
+          0.0,
+          0.020599260929884622,
+          -0.019650091213406995
+        ],
+        "force": -2.0127327965918744
+      }
+    },
+    {
+      "study": "opened",
+      "design": "trim_league_uncut",
+      "plan": "warm-a",
+      "time_ps": 3.0,
+      "contact": "h15703",
+      "geometry": 2535,
+      "gap": 2.152804832521627,
+      "gear": 1.9341907508831642,
+      "airebo": {
+        "force": 1.9225338733650241,
+        "deltas": [
+          0.0,
+          -0.018112899510981606,
+          0.020384758106672507
+        ],
+        "choice": "away"
+      },
+      "xtb": {
+        "force": -2.5333853909395847,
+        "deltas": [
+          0.0,
+          0.02585129076942394,
+          -0.024810154942542795
+        ],
+        "choice": "toward"
+      },
+      "pbe": {
+        "force": -2.515134161294665,
+        "deltas": [
+          0.0,
+          0.02563705470674904,
+          -0.024656912210048176
+        ],
+        "choice": "toward"
+      },
+      "integer": {
+        "points": {
+          "toward": {
+            "status": "computed",
+            "sha256": "28ea76bf90f5430325a6692cff0f515ec3104680af46b750f61721a106f231fb",
+            "gap_ev": 2.394008293892722,
+            "energy_ev": -28426.012476295262,
+            "dispersion_ev": -2.7716055545496516,
+            "orbital_residual": 2.9487931253182116e-06,
+            "cycles": 15,
+            "projected_ev_a": -2.415844083574939,
+            "net_force_ev_a": 3.645249374524619e-11
+          },
+          "stay": {
+            "status": "computed",
+            "sha256": "a2326c06aef8471a22a3bfef34a79ade4a2e3d442a3e649c0993b24baf6b0ee6",
+            "gap_ev": 2.3939865994899825,
+            "energy_ev": -28425.987819383423,
+            "dispersion_ev": -2.771574577860323,
+            "orbital_residual": 2.9359063583634747e-06,
+            "cycles": 15,
+            "projected_ev_a": -2.515121790961577,
+            "net_force_ev_a": 5.704754646013229e-11
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "5d14f629852d851c48e05a66d18bf9e52e0c38168ab7a1efcdabe3789c40bfca",
+            "gap_ev": 2.3939072334594,
+            "energy_ev": -28425.962182328283,
+            "dispersion_ev": -2.7715417061169485,
+            "orbital_residual": 2.9227977839878965e-06,
+            "cycles": 15,
+            "projected_ev_a": -2.611857172054765,
+            "net_force_ev_a": 8.897748616802188e-11
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "choice": "toward",
+        "deltas": [
+          0.0,
+          0.02563705513966852,
+          -0.024656911838974338
+        ],
+        "force": -2.515121790961577
+      },
+      "fermi": {
+        "points": {
+          "stay": {
+            "status": "computed",
+            "sha256": "d8c39362fa0dfb16e1ca739dda6b6ed1c30a7014a140373e15344860b0896884",
+            "gap_ev": 2.3939866542565014,
+            "energy_ev": -28425.987819383387,
+            "dispersion_ev": -2.771574577860323,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.360634662694908e-07,
+              "occupation": 0.0,
+              "density": 9.343589792482174e-07
+            },
+            "free_energy_ev": -28425.987819383387,
+            "entropy_kb": -0.0,
+            "projected_ev_a": -2.5151222675318685,
+            "net_force_ev_a": 5.859334893585716e-11,
+            "cycles": 18
+          },
+          "check_toward": {
+            "status": "computed",
+            "sha256": "3fa416c969488162ca81a7c04f623c53029bda2ff9cf241512d59bd497efdfea",
+            "gap_ev": 2.3939956047977073,
+            "energy_ev": -28425.99282998984,
+            "dispersion_ev": -2.771580924326916,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.0170809117923733e-07,
+              "occupation": 0.0,
+              "density": 1.2131558804892002e-06
+            },
+            "free_energy_ev": -28425.99282998984,
+            "entropy_kb": -0.0,
+            "cycles": 11
+          },
+          "check_away": {
+            "status": "computed",
+            "sha256": "eab4bf206ceaa2d385858b6fe79b1f112a413a2cef91cdee8a6729e474928389",
+            "gap_ev": 2.3939755347192313,
+            "energy_ev": -28425.98276956859,
+            "dispersion_ev": -2.7715681555892937,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.027578345192261e-07,
+              "occupation": 0.0,
+              "density": 1.2119712518266356e-06
+            },
+            "free_energy_ev": -28425.98276956859,
+            "entropy_kb": -0.0,
+            "cycles": 11
+          },
+          "toward": {
+            "status": "computed",
+            "sha256": "e6447d8dc8a334f3c1d67c885e5bea2b3303dca3cb4ecc6630508c07939b9bd4",
+            "gap_ev": 2.3940083773790484,
+            "energy_ev": -28426.012476295335,
+            "dispersion_ev": -2.7716055545496516,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.8488308175744026e-07,
+              "occupation": 0.0,
+              "density": 7.492925024115787e-07
+            },
+            "free_energy_ev": -28426.012476295335,
+            "entropy_kb": -0.0,
+            "cycles": 13
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "29ffd18506042b8ea4244575ee7cf57edced5e6815a079a6036a71a578d3605a",
+            "gap_ev": 2.3939073935891293,
+            "energy_ev": -28425.96218232832,
+            "dispersion_ev": -2.7715417061169485,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.855387052824234e-07,
+              "occupation": 0.0,
+              "density": 7.460899294882857e-07
+            },
+            "free_energy_ev": -28425.96218232832,
+            "entropy_kb": -0.0,
+            "cycles": 13
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "energy_ev_slope_force": -2.515105312340893,
+        "free_energy_ev_slope_force": -2.515105312340893,
+        "slope_error_ev_a": 1.695519097566489e-05,
+        "choice": "toward",
+        "deltas": [
+          0.0,
+          0.025637055066908943,
+          -0.024656911948113702
+        ],
+        "force": -2.5151222675318685
+      }
+    },
+    {
+      "study": "opened",
+      "design": "trim_league_uncut",
+      "plan": "warm-b",
+      "time_ps": 3.0,
+      "contact": "h15558",
+      "geometry": 2674,
+      "gap": 2.1948903817896093,
+      "gear": 1.618582953583363,
+      "airebo": {
+        "force": 1.6071679058161394,
+        "deltas": [
+          0.0,
+          -0.011621641199553778,
+          0.018105242581896164
+        ],
+        "choice": "away"
+      },
+      "xtb": {
+        "force": -2.0593362229802064,
+        "deltas": [
+          0.0,
+          0.021089895766408517,
+          -0.020094589346172143
+        ],
+        "choice": "toward"
+      },
+      "pbe": {
+        "force": -1.8381133389363349,
+        "deltas": [
+          0.0,
+          0.018826501098374138,
+          -0.0179316310059221
+        ],
+        "choice": "toward"
+      },
+      "integer": {
+        "points": {
+          "toward": {
+            "status": "computed",
+            "sha256": "ac040c9f32c9e90a043ef94eafa0ba212748cbc094a0bb064b68b62499d89bb5",
+            "gap_ev": 2.5981579684332132,
+            "energy_ev": -28425.919382112483,
+            "dispersion_ev": -2.7806278496480124,
+            "orbital_residual": 1.1315128646884033e-06,
+            "cycles": 16,
+            "projected_ev_a": -1.7480710821748304,
+            "net_force_ev_a": 2.8065229127308388e-11
+          },
+          "stay": {
+            "status": "computed",
+            "sha256": "3b2fb8d2599d76b3cc9665c0445baa7b3a1f836956b1a724136493b4bc78f53d",
+            "gap_ev": 2.5974766333410577,
+            "energy_ev": -28425.90145048134,
+            "dispersion_ev": -2.780571160767194,
+            "orbital_residual": 1.0232666635858807e-07,
+            "cycles": 18,
+            "projected_ev_a": -1.8380798225144053,
+            "net_force_ev_a": 9.550126868533545e-11
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "849614b958694854d13f67ee4a1e1111985f2d9cb4c57324e7cb282acd5b6598",
+            "gap_ev": 2.5966577975326124,
+            "energy_ev": -28425.88262397976,
+            "dispersion_ev": -2.7805127978859847,
+            "orbital_residual": 1.1252185495471355e-06,
+            "cycles": 16,
+            "projected_ev_a": -1.9270488130762387,
+            "net_force_ev_a": 1.153660857756381e-10
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "choice": "toward",
+        "deltas": [
+          0.0,
+          0.01882650157858734,
+          -0.017931631144165294
+        ],
+        "force": -1.8380798225144053
+      },
+      "fermi": {
+        "points": {
+          "stay": {
+            "status": "computed",
+            "sha256": "fadbc99906454c9564996331f324aff0cc08dce8512576cf03c31d0136750c64",
+            "gap_ev": 2.5974765822797345,
+            "energy_ev": -28425.901450481215,
+            "dispersion_ev": -2.780571160767194,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.9174537876844863e-07,
+              "occupation": 0.0,
+              "density": 9.065801160330808e-07
+            },
+            "free_energy_ev": -28425.901450481215,
+            "entropy_kb": -0.0,
+            "projected_ev_a": -1.8380798376935172,
+            "net_force_ev_a": 1.496186655370348e-10,
+            "cycles": 18
+          },
+          "check_toward": {
+            "status": "computed",
+            "sha256": "fe99b5feb7f26b9b4884ee584c0a1bd8c0db682724119fa7813098617e975eb8",
+            "gap_ev": 2.5976233447887793,
+            "energy_ev": -28425.90510872979,
+            "dispersion_ev": -2.780582631402057,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.8133130626939535e-07,
+              "occupation": 0.0,
+              "density": 7.370771856804052e-07
+            },
+            "free_energy_ev": -28425.90510872979,
+            "entropy_kb": -0.0,
+            "cycles": 11
+          },
+          "check_away": {
+            "status": "computed",
+            "sha256": "238e07b5fd7b7c20a76cedf2291d726b4e0c31cd31f34ba522b622dba929380d",
+            "gap_ev": 2.59732447263682,
+            "energy_ev": -28425.897756438666,
+            "dispersion_ev": -2.780559623163761,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.8395313036941147e-07,
+              "occupation": 0.0,
+              "density": 7.467292154606796e-07
+            },
+            "free_energy_ev": -28425.897756438666,
+            "entropy_kb": -0.0,
+            "cycles": 11
+          },
+          "toward": {
+            "status": "computed",
+            "sha256": "583add20d6e31e2989fd8856443b02371bb2f1a96b976df43be8f316e6cf6da3",
+            "gap_ev": 2.598157997485086,
+            "energy_ev": -28425.919382112334,
+            "dispersion_ev": -2.7806278496480124,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.6138262479231886e-07,
+              "occupation": 0.0,
+              "density": 1.1053616892376597e-06
+            },
+            "free_energy_ev": -28425.919382112334,
+            "entropy_kb": -0.0,
+            "cycles": 12
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "bc244b3849e850f0f7b0712c9b165d8fac3813f2017da1f6cbeb898ff910aa9e",
+            "gap_ev": 2.5966573088634743,
+            "energy_ev": -28425.882623979895,
+            "dispersion_ev": -2.7805127978859847,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.979654212338579e-07,
+              "occupation": 0.0,
+              "density": 1.2127145065512045e-06
+            },
+            "free_energy_ev": -28425.882623979895,
+            "entropy_kb": -0.0,
+            "cycles": 12
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "energy_ev_slope_force": -1.8380727806288633,
+        "free_energy_ev_slope_force": -1.8380727806288633,
+        "slope_error_ev_a": 7.057064653981371e-06,
+        "choice": "toward",
+        "deltas": [
+          0.0,
+          0.018826501320290845,
+          -0.017931631118699443
+        ],
+        "force": -1.8380798376935172
+      }
+    },
+    {
+      "study": "opened",
+      "design": "trim_league_uncut",
+      "plan": "warm-b",
+      "time_ps": 3.0,
+      "contact": "h15703",
+      "geometry": 2675,
+      "gap": 2.128389297967802,
+      "gear": 0.29645909283410715,
+      "airebo": {
+        "force": 0.2768602136240322,
+        "deltas": [
+          0.0,
+          0.0022952618796807656,
+          0.007829636655060312
+        ],
+        "choice": "stay"
+      },
+      "xtb": {
+        "force": -2.453207452428717,
+        "deltas": [
+          0.0,
+          0.02503725062842932,
+          -0.024022184203431607
+        ],
+        "choice": "toward"
+      },
+      "pbe": {
+        "force": -2.3182818192953505,
+        "deltas": [
+          0.0,
+          0.023654581360460725,
+          -0.02270573325222358
+        ],
+        "choice": "toward"
+      },
+      "integer": {
+        "points": {
+          "toward": {
+            "status": "computed",
+            "sha256": "a89ceb4086a8250597337d42f34c0be962d9ff134689a5d2e16d063255fd5270",
+            "gap_ev": 2.333409778397093,
+            "energy_ev": -28426.138129127958,
+            "dispersion_ev": -2.795127606501764,
+            "orbital_residual": 1.3995044626861647e-06,
+            "cycles": 16,
+            "projected_ev_a": -2.22263705988552,
+            "net_force_ev_a": 7.624544777348457e-11
+          },
+          "stay": {
+            "status": "computed",
+            "sha256": "da1b68607207e7ba7273168977f35eaa7d357308070c9aa146107da5a46ed622",
+            "gap_ev": 2.3335458089473735,
+            "energy_ev": -28426.11542339452,
+            "dispersion_ev": -2.7950851879330023,
+            "orbital_residual": 1.3985731435760973e-06,
+            "cycles": 16,
+            "projected_ev_a": -2.3182671587881813,
+            "net_force_ev_a": 7.009567079529903e-11
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "f1fe8795f2200ffc7f64689c73d0932273e11277a4547ce267630355cc8c7108",
+            "gap_ev": 2.3336701627662775,
+            "energy_ev": -28426.091768813196,
+            "dispersion_ev": -2.795040671172616,
+            "orbital_residual": 1.3977553916984147e-06,
+            "cycles": 16,
+            "projected_ev_a": -2.4123857576715757,
+            "net_force_ev_a": 5.856930528779578e-11
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "choice": "toward",
+        "deltas": [
+          0.0,
+          0.023654581324080937,
+          -0.0227057334377605
+        ],
+        "force": -2.3182671587881813
+      },
+      "fermi": {
+        "points": {
+          "stay": {
+            "status": "computed",
+            "sha256": "e369378c224be4a41f655cac9fe42b979d71c6cceb4472db92d856fc37185135",
+            "gap_ev": 2.333545852044072,
+            "energy_ev": -28426.11542339473,
+            "dispersion_ev": -2.7950851879330023,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.4362685226919494e-07,
+              "occupation": 0.0,
+              "density": 9.787859479379852e-07
+            },
+            "free_energy_ev": -28426.11542339473,
+            "entropy_kb": -0.0,
+            "projected_ev_a": -2.3182677132406124,
+            "net_force_ev_a": 4.479396669149212e-11,
+            "cycles": 18
+          },
+          "check_toward": {
+            "status": "computed",
+            "sha256": "51d11d31ccacf88e1e37196f873b04ee4fac0640d12b222eeb0cf0592a48b691",
+            "gap_ev": 2.333519562638964,
+            "energy_ev": -28426.12004093072,
+            "dispersion_ev": -2.795093839280807,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.685676377978343e-07,
+              "occupation": 0.0,
+              "density": 1.0213326112585849e-06
+            },
+            "free_energy_ev": -28426.12004093072,
+            "entropy_kb": -0.0,
+            "cycles": 11
+          },
+          "check_away": {
+            "status": "computed",
+            "sha256": "5ef275f0c5621418fc592afd3b554f80a14f4cd9bbb6aa6d77f1d541d4bd6bea",
+            "gap_ev": 2.333571654734886,
+            "energy_ev": -28426.110767900384,
+            "dispersion_ev": -2.7950764526510095,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.572004574564365e-07,
+              "occupation": 0.0,
+              "density": 9.95035076829419e-07
+            },
+            "free_energy_ev": -28426.110767900384,
+            "entropy_kb": -0.0,
+            "cycles": 11
+          },
+          "toward": {
+            "status": "computed",
+            "sha256": "f8b6148df4a9fdecb0f12ded9ca7a85b6097a212e8eb8c319b05ac4bfe5ac97e",
+            "gap_ev": 2.3334097692546907,
+            "energy_ev": -28426.13812912802,
+            "dispersion_ev": -2.795127606501764,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.070828347803196e-07,
+              "occupation": 0.0,
+              "density": 7.768954226904972e-07
+            },
+            "free_energy_ev": -28426.13812912802,
+            "entropy_kb": -0.0,
+            "cycles": 13
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "ae7c5f64e9ab6596fcf3c2b74e7e7a51c4e399540ba387cff6267eec6809dcd3",
+            "gap_ev": 2.3336702344664975,
+            "energy_ev": -28426.091768813098,
+            "dispersion_ev": -2.795040671172616,
+            "frontier_occupation": [
+              2.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.020410828613514e-07,
+              "occupation": 0.0,
+              "density": 7.882171050074384e-07
+            },
+            "free_energy_ev": -28426.091768813098,
+            "entropy_kb": -0.0,
+            "cycles": 13
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "energy_ev_slope_force": -2.3182575841929065,
+        "free_energy_ev_slope_force": -2.3182575841929065,
+        "slope_error_ev_a": 1.0129047705920158e-05,
+        "choice": "toward",
+        "deltas": [
+          0.0,
+          0.023654581633309135,
+          -0.02270573328860337
+        ],
+        "force": -2.3182677132406124
+      }
+    },
+    {
+      "study": "search",
+      "design": "trim_league_uncut",
+      "plan": "warm-a",
+      "time_ps": 3.0,
+      "contact": "h15558",
+      "geometry": 4706,
+      "gap": 1.281066367704246,
+      "gear": 13.811742135338777,
+      "airebo": {
+        "force": 13.803626166370089,
+        "deltas": [
+          0.0,
+          -0.06489293179049582,
+          0.23386058809484211
+        ],
+        "choice": "away"
+      },
+      "xtb": {
+        "force": -0.3380290175004216,
+        "deltas": [
+          0.0,
+          0.0035703570383702754,
+          -0.003173141630668397
+        ],
+        "choice": "toward"
+      },
+      "integer": {
+        "points": {
+          "toward": {
+            "status": "failed",
+            "reason": "Tighter SCF also failed to converge",
+            "exception": "ValueError"
+          },
+          "stay": {
+            "status": "failed",
+            "reason": "Tighter SCF also failed to converge",
+            "exception": "ValueError"
+          },
+          "away": {
+            "status": "failed",
+            "reason": "Tighter SCF also failed to converge",
+            "exception": "ValueError"
+          }
+        },
+        "failed": [
+          "toward",
+          "stay",
+          "away"
+        ],
+        "accepted": false
+      },
+      "fermi": {
+        "points": {
+          "stay": {
+            "status": "computed",
+            "sha256": "5040e3e8424ef9e847b2a1cebd2017a544285ef352d71f0381499ef11ac3724a",
+            "gap_ev": 0.13304693131309378,
+            "energy_ev": -28422.029565766687,
+            "dispersion_ev": -2.780662136683266,
+            "frontier_occupation": [
+              2.0,
+              1.8582386308125185,
+              0.1417613691874816,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.476521366028229e-07,
+              "occupation": 4.402290798566355e-07,
+              "density": 7.379094124793406e-06
+            },
+            "free_energy_ev": -28422.056029018426,
+            "entropy_kb": 1.0236442812087088,
+            "projected_ev_a": 0.3451308521278171,
+            "net_force_ev_a": 7.541467108580698e-11,
+            "cycles": 25
+          },
+          "check_toward": {
+            "status": "computed",
+            "sha256": "07416dbb88fdda5f283a698695bb158a0abc9d4d78e0b42748262ece61b6082a",
+            "gap_ev": 0.13323437721522036,
+            "energy_ev": -28422.028918372285,
+            "dispersion_ev": -2.780614094119753,
+            "frontier_occupation": [
+              2.0,
+              1.8587157605012692,
+              0.14128423949871924,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.067671559474969e-07,
+              "occupation": 7.55392519646847e-08,
+              "density": 8.265527630275266e-06
+            },
+            "free_energy_ev": -28422.055318098737,
+            "entropy_kb": 1.0211870133802914,
+            "cycles": 17
+          },
+          "check_away": {
+            "status": "computed",
+            "sha256": "219b1f538995a91c01fd80e4808d6ab9dda8c6011be86aa470a04da0e05bdb75",
+            "gap_ev": 0.13284591222322528,
+            "energy_ev": -28422.03016731183,
+            "dispersion_ev": -2.780712218475325,
+            "frontier_occupation": [
+              2.0,
+              1.8577260135414262,
+              0.142273986458593,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 1.8223015471130663e-07,
+              "occupation": 1.1825952567212639e-07,
+              "density": 7.3728751401102746e-06
+            },
+            "free_energy_ev": -28422.056698714114,
+            "entropy_kb": 1.026280462074094,
+            "cycles": 16
+          },
+          "toward": {
+            "status": "computed",
+            "sha256": "538fd27a0a23e589f9daf5e1d5bf5e47dcfb511122606a80ba07cd2c88587e68",
+            "gap_ev": 0.1338455248027824,
+            "energy_ev": -28422.025863006395,
+            "dispersion_ev": -2.7804446677808285,
+            "frontier_occupation": [
+              2.0,
+              1.8602596450796856,
+              0.13974035492031053,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 1.5206585953853875e-07,
+              "occupation": 3.602940080726924e-07,
+              "density": 5.118270254261866e-06
+            },
+            "free_energy_ev": -28422.052056563505,
+            "entropy_kb": 1.0132120272840404,
+            "cycles": 16
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "a63315a5eaa62037db2d4619ec88cd2be304becfdf6336933756f3ef67a2890a",
+            "gap_ev": 0.1319149996040109,
+            "energy_ev": -28422.03212183427,
+            "dispersion_ev": -2.7809304449574044,
+            "frontier_occupation": [
+              2.0,
+              1.8553284842326943,
+              0.1446715157673097,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 9.384929782487981e-08,
+              "occupation": 1.7046024503031276e-07,
+              "density": 1.1622565468575552e-06
+            },
+            "free_energy_ev": -28422.05897061973,
+            "entropy_kb": 1.0385573915679638,
+            "cycles": 18
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "energy_ev_slope_force": 0.3122348862234503,
+        "free_energy_ev_slope_force": 0.34515384413680295,
+        "slope_error_ev_a": 2.2992008985867063e-05,
+        "choice": "away",
+        "deltas": [
+          0.0,
+          -0.002941601305792574,
+          0.003972454920585733
+        ],
+        "force": 0.3451308521278171
+      }
+    },
+    {
+      "study": "search",
+      "design": "trim_league_uncut",
+      "plan": "warm-a",
+      "time_ps": 3.0,
+      "contact": "h15703",
+      "geometry": 4707,
+      "gap": 1.291200940600086,
+      "gear": -0.07064539141870643,
+      "airebo": {
+        "force": -0.07858977705773607,
+        "deltas": [
+          0.0,
+          0.014226967583283567,
+          0.035031106470228224
+        ],
+        "choice": "stay"
+      },
+      "xtb": {
+        "force": -0.6364274921185553,
+        "deltas": [
+          0.0,
+          0.006634474976181082,
+          -0.006080063137460456
+        ],
+        "choice": "toward"
+      },
+      "pbe": {
+        "force": 0.2480636564555712,
+        "deltas": [
+          0.0,
+          -0.0019012959746760316,
+          0.0030715171742485836
+        ],
+        "choice": "away"
+      },
+      "integer": {
+        "points": {
+          "toward": {
+            "status": "computed",
+            "sha256": "0709741b6872554d668204b20dc9fd69cca9480db0134a494df92f414a7a56b7",
+            "gap_ev": 0.38823072427138194,
+            "energy_ev": -28422.27814023085,
+            "dispersion_ev": -2.7671236298360493,
+            "orbital_residual": 8.24031648467221e-06,
+            "cycles": 48,
+            "projected_ev_a": 0.3665796739546692,
+            "net_force_ev_a": 3.8947264111663634e-11
+          },
+          "stay": {
+            "status": "computed",
+            "sha256": "69dbaed8094ad2810d56028a639e14467460f7a09611ae222bfe613556e9c1dc",
+            "gap_ev": 0.3868013813432544,
+            "energy_ev": -28422.281211818332,
+            "dispersion_ev": -2.767316801117217,
+            "orbital_residual": 8.095327351765203e-06,
+            "cycles": 45,
+            "projected_ev_a": 0.24821510153505022,
+            "net_force_ev_a": 4.1116781477372755e-11
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "e952d9f482e57ada96eb903bbf4ed663701703b23f491ce9fdf9f5338fe26622",
+            "gap_ev": 0.38470148696128087,
+            "energy_ev": -28422.28311304792,
+            "dispersion_ev": -2.7675485958066517,
+            "orbital_residual": 8.41982541732594e-06,
+            "cycles": 65,
+            "projected_ev_a": 0.1324204328697141,
+            "net_force_ev_a": 1.3424973121172986e-10
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "choice": "away",
+        "deltas": [
+          0.0,
+          -0.0019012295888387598,
+          0.0030715874818270095
+        ],
+        "force": 0.24821510153505022
+      },
+      "fermi": {
+        "points": {
+          "stay": {
+            "status": "computed",
+            "sha256": "873da6dbb4b2794f70e4306fcabafb6486bebb788a3857910e82394c04861cde",
+            "gap_ev": 0.3873819698990786,
+            "energy_ev": -28422.28078056175,
+            "dispersion_ev": -2.767316801117217,
+            "frontier_occupation": [
+              2.0,
+              1.998885902901936,
+              0.0011140970980510372,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 5.213407759206277e-08,
+              "occupation": 9.572012071856761e-10,
+              "density": 6.526689106024689e-07
+            },
+            "free_energy_ev": -28422.281269762152,
+            "entropy_kb": 0.018923116539555057,
+            "projected_ev_a": 0.248410601061954,
+            "net_force_ev_a": 8.127403752219672e-11,
+            "cycles": 25
+          },
+          "check_toward": {
+            "status": "computed",
+            "sha256": "97a947e78965cc9232eaa96beaaebf6beec08cba752c7ed1640eb8465e6adac7",
+            "gap_ev": 0.387718240875439,
+            "energy_ev": -28422.280263115128,
+            "dispersion_ev": -2.767274620074536,
+            "frontier_occupation": [
+              2.0,
+              1.998893104921764,
+              0.0011068950782361284,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.939473475758803e-07,
+              "occupation": 1.7254919669517157e-08,
+              "density": 1.4117769380242749e-06
+            },
+            "free_energy_ev": -28422.280749524398,
+            "entropy_kb": 0.018815150455901233,
+            "cycles": 12
+          },
+          "check_away": {
+            "status": "computed",
+            "sha256": "36d937db653eb02f038f924e8c6a695d6fa85782ef8f1f16bc5409928ef07ace",
+            "gap_ev": 0.38701916132254,
+            "energy_ev": -28422.281251005552,
+            "dispersion_ev": -2.7673605343824104,
+            "frontier_occupation": [
+              2.0,
+              1.9988780799267003,
+              0.0011219200732970063,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 5.056579753075413e-07,
+              "occupation": 1.6806650079016078e-08,
+              "density": 1.653484856769914e-06
+            },
+            "free_energy_ev": -28422.281743235017,
+            "entropy_kb": 0.019040285875393886,
+            "cycles": 12
+          },
+          "toward": {
+            "status": "computed",
+            "sha256": "282fa89f2e5778fa1b5d92f8147b667c8bf512e57ea73084d8ce7600510d6adc",
+            "gap_ev": 0.38878919424635966,
+            "energy_ev": -28422.277719006746,
+            "dispersion_ev": -2.7671236298360493,
+            "frontier_occupation": [
+              2.0,
+              1.998915792892546,
+              0.001084207107459501,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.991666600188311e-07,
+              "occupation": 8.11028874961317e-09,
+              "density": 2.906969774730209e-06
+            },
+            "free_energy_ev": -28422.278196607374,
+            "entropy_kb": 0.01847441729766397,
+            "cycles": 14
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "d5ec003ce91450d335e563ace03bb0b24216f8b8aa3b707efdaba0c490326536",
+            "gap_ev": 0.385312630496138,
+            "energy_ev": -28422.282666610463,
+            "dispersion_ev": -2.7675485958066517,
+            "frontier_occupation": [
+              2.0,
+              1.9988404423441448,
+              0.0011595576558631206,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.3888534811886906e-07,
+              "occupation": 5.685796442174429e-09,
+              "density": 1.3433133056087022e-06
+            },
+            "free_energy_ev": -28422.283173374122,
+            "entropy_kb": 0.01960249358472303,
+            "cycles": 14
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "energy_ev_slope_force": 0.24697260596440174,
+        "free_energy_ev_slope_force": 0.24842765469657024,
+        "slope_error_ev_a": 1.7053634616237545e-05,
+        "choice": "away",
+        "deltas": [
+          0.0,
+          -0.0019036119701922871,
+          0.0030731547776667867
+        ],
+        "force": 0.248410601061954
+      }
+    },
+    {
+      "study": "search",
+      "design": "trim_league_uncut",
+      "plan": "warm-b",
+      "time_ps": 3.0,
+      "contact": "h15558",
+      "geometry": 4846,
+      "gap": 1.2756133804416283,
+      "gear": -1.236300182563883,
+      "airebo": {
+        "force": -1.2443543850299794,
+        "deltas": [
+          0.0,
+          0.013084951118628396,
+          -0.011795662043709854
+        ],
+        "choice": "toward"
+      },
+      "xtb": {
+        "force": -0.6790982222047586,
+        "deltas": [
+          0.0,
+          0.00702378180130836,
+          -0.006544807859427237
+        ],
+        "choice": "toward"
+      },
+      "integer": {
+        "points": {
+          "toward": {
+            "status": "failed",
+            "reason": "Tighter SCF also failed to converge",
+            "exception": "ValueError"
+          },
+          "stay": {
+            "status": "failed",
+            "reason": "Tighter SCF also failed to converge",
+            "exception": "ValueError"
+          },
+          "away": {
+            "status": "failed",
+            "reason": "Tighter SCF also failed to converge",
+            "exception": "ValueError"
+          }
+        },
+        "failed": [
+          "toward",
+          "stay",
+          "away"
+        ],
+        "accepted": false
+      },
+      "fermi": {
+        "points": {
+          "stay": {
+            "status": "computed",
+            "sha256": "c9ea8ebe1d79a62fe5c156a82ff062d585edd459e43d617226b8618f93daa429",
+            "gap_ev": 0.08733907397036948,
+            "energy_ev": -28421.338429231673,
+            "dispersion_ev": -2.784419048568581,
+            "frontier_occupation": [
+              1.9999999999999982,
+              1.688240747290255,
+              0.3117592527097297,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 1.0319196528110515e-07,
+              "occupation": 5.492847727772698e-07,
+              "density": 5.205046023393935e-06
+            },
+            "free_energy_ev": -28421.38318149976,
+            "entropy_kb": 1.7310950198909,
+            "projected_ev_a": 0.11610224717714582,
+            "net_force_ev_a": 4.056549300209634e-11,
+            "cycles": 33
+          },
+          "check_toward": {
+            "status": "computed",
+            "sha256": "88cc5fc70c5d03e92a2b351d3b955fbb950c7e2da89212259142c855f691458e",
+            "gap_ev": 0.08714915435406831,
+            "energy_ev": -28421.33809235156,
+            "dispersion_ev": -2.784279882059417,
+            "frontier_occupation": [
+              1.9999999999999982,
+              1.6872725318320652,
+              0.31272746816791186,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 2.842170943040401e-14,
+              "orbital": 1.340905177974794e-07,
+              "occupation": 8.934394546411539e-07,
+              "density": 6.089890179622567e-06
+            },
+            "free_energy_ev": -28421.38292909057,
+            "entropy_kb": 1.7343625011270962,
+            "cycles": 16
+          },
+          "check_away": {
+            "status": "computed",
+            "sha256": "fa464b6c6720de0ed713f7e817ca1de63f748804a5a121ade18270d092f722cd",
+            "gap_ev": 0.08751768881718204,
+            "energy_ev": -28421.338720683958,
+            "dispersion_ev": -2.78456011792108,
+            "frontier_occupation": [
+              1.9999999999999982,
+              1.6891493824298098,
+              0.31085061757022475,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 2.842170943040401e-14,
+              "orbital": 1.4170634407670737e-07,
+              "occupation": 5.602040387131524e-08,
+              "density": 5.966786065447087e-06
+            },
+            "free_energy_ev": -28421.38339351162,
+            "entropy_kb": 1.7280221271187457,
+            "cycles": 15
+          },
+          "toward": {
+            "status": "computed",
+            "sha256": "5f311815f4365a200d1f93ce30adc95a94a5461892c5fca1d17e29442cdf5cab",
+            "gap_ev": 0.0862751844095278,
+            "energy_ev": -28421.33628904263,
+            "dispersion_ev": -2.783744748928405,
+            "frontier_occupation": [
+              1.9999999999999982,
+              1.6827869683458003,
+              0.31721303165419207,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 9.55627464250168e-08,
+              "occupation": 9.429228073898344e-07,
+              "density": 4.266551224375537e-06
+            },
+            "free_energy_ev": -28421.381514729994,
+            "entropy_kb": 1.7494076952612891,
+            "cycles": 16
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "49101a1def43c5f97d0dc3db0867bba9aaab139366184b69dee36eee981e5d76",
+            "gap_ev": 0.08812187511471249,
+            "energy_ev": -28421.339433885933,
+            "dispersion_ev": -2.7851407378058615,
+            "frontier_occupation": [
+              1.9999999999999982,
+              1.692205513971444,
+              0.30779448602857123,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 8.250446725107791e-08,
+              "occupation": 6.580231559638605e-07,
+              "density": 3.648485692556053e-06
+            },
+            "free_energy_ev": -28421.383838325815,
+            "entropy_kb": 1.7176404242730854,
+            "cycles": 23
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "energy_ev_slope_force": 0.15708309911133256,
+        "free_energy_ev_slope_force": 0.1161052623501746,
+        "slope_error_ev_a": 3.0151730287808487e-06,
+        "choice": "away",
+        "deltas": [
+          0.0,
+          -0.0006568260541826021,
+          0.0016667697673256043
+        ],
+        "force": 0.11610224717714582
+      }
+    },
+    {
+      "study": "search",
+      "design": "trim_league_uncut",
+      "plan": "warm-b",
+      "time_ps": 3.0,
+      "contact": "h15703",
+      "geometry": 4847,
+      "gap": 1.279811016502454,
+      "gear": -1.4312885124127974,
+      "airebo": {
+        "force": -1.4393512534976067,
+        "deltas": [
+          0.0,
+          0.015097438304792377,
+          -0.013682340578327512
+        ],
+        "choice": "toward"
+      },
+      "xtb": {
+        "force": -0.6676018073180352,
+        "deltas": [
+          0.0,
+          0.006924042754462789,
+          -0.006411395457234903
+        ],
+        "choice": "toward"
+      },
+      "pbe": {
+        "force": 0.12381700894272168,
+        "deltas": [
+          0.0,
+          -0.0006771231528546195,
+          0.0018092945356329437
+        ],
+        "choice": "away"
+      },
+      "integer": {
+        "points": {
+          "toward": {
+            "status": "computed",
+            "sha256": "4c859aeef05e0384c360e769556141061c48cfc356e0e019e87d6d560f7a9548",
+            "gap_ev": 0.2288464507499689,
+            "energy_ev": -28421.639325133085,
+            "dispersion_ev": -2.7851271945261993,
+            "orbital_residual": 4.863882962171089e-06,
+            "cycles": 70,
+            "projected_ev_a": 0.2385748917278121,
+            "net_force_ev_a": 1.0874947449734191e-10
+          },
+          "stay": {
+            "status": "computed",
+            "sha256": "b5f0fc585e896f3d65b76bf3ca840d99287dbec9593038a4454cd838e69eca56",
+            "gap_ev": 0.22662065238599052,
+            "energy_ev": -28421.64113440098,
+            "dispersion_ev": -2.785590751365061,
+            "orbital_residual": 1.1424778786048558e-05,
+            "cycles": 59,
+            "projected_ev_a": 0.12382519731036107,
+            "net_force_ev_a": 1.0842199105645898e-10
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "c8f27f904cc7b1826a4f395e3058f914851bd4a178a265c4ad9d2398641cce14",
+            "gap_ev": 0.22373876180605468,
+            "energy_ev": -28421.641811532285,
+            "dispersion_ev": -2.7861341485013416,
+            "orbital_residual": 2.8034748404692013e-06,
+            "cycles": 53,
+            "projected_ev_a": 0.01202952553501796,
+            "net_force_ev_a": 1.204426501389378e-10
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "choice": "away",
+        "deltas": [
+          0.0,
+          -0.0006771313055651262,
+          0.0018092678947141394
+        ],
+        "force": 0.12382519731036107
+      },
+      "fermi": {
+        "points": {
+          "stay": {
+            "status": "computed",
+            "sha256": "4b257ece6ca1e38ac436f230cfd7cdeac996df6dbd13736e7884ab1e1f97fbd1",
+            "gap_ev": 0.23518062514195365,
+            "energy_ev": -28421.63629876755,
+            "dispersion_ev": -2.785590751365061,
+            "frontier_occupation": [
+              2.0,
+              1.9790576883776547,
+              0.02094231162236472,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.445700254767189e-07,
+              "occupation": 1.6840154937192153e-07,
+              "density": 3.1895562906791912e-06
+            },
+            "free_energy_ev": -28421.64231251254,
+            "entropy_kb": 0.23262204230646838,
+            "projected_ev_a": 0.12907593680895352,
+            "net_force_ev_a": 1.3260813413170868e-10,
+            "cycles": 23
+          },
+          "check_toward": {
+            "status": "computed",
+            "sha256": "40348323494861d8a7f9d5fe70c986878fb1c996db44311cde3063ac9b9d62e9",
+            "gap_ev": 0.235590825866508,
+            "energy_ev": -28421.63605675381,
+            "dispersion_ev": -2.785491091935941,
+            "frontier_occupation": [
+              2.0,
+              1.9792212124473634,
+              0.020778787552635257,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.526874226904214e-07,
+              "occupation": 8.083792457647121e-08,
+              "density": 2.234705542468109e-06
+            },
+            "free_energy_ev": -28421.642032007592,
+            "entropy_kb": 0.23113313597234175,
+            "cycles": 12
+          },
+          "check_away": {
+            "status": "computed",
+            "sha256": "764a191b8b9ee68e7c87de677f1232c8d0dff1da352ba65c99fa7bf1a82b2dc9",
+            "gap_ev": 0.23474932387744307,
+            "energy_ev": -28421.636493828435,
+            "dispersion_ev": -2.7856936164358226,
+            "frontier_occupation": [
+              2.0,
+              1.9788839717420608,
+              0.021116028257940365,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 1.7697643368743634e-07,
+              "occupation": 2.6966633061981105e-08,
+              "density": 9.995099093183262e-07
+            },
+            "free_energy_ev": -28421.64254839074,
+            "entropy_kb": 0.23420092658655067,
+            "cycles": 13
+          },
+          "toward": {
+            "status": "computed",
+            "sha256": "7f5ba90673230cbb8a4de7aa6e257e28f69c4de4b49a33220833544a596d9b29",
+            "gap_ev": 0.23700247869994656,
+            "energy_ev": -28421.634614268434,
+            "dispersion_ev": -2.7851271945261993,
+            "frontier_occupation": [
+              2.0,
+              1.9797752234609791,
+              0.020224776539029474,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 1.4034941413266884e-07,
+              "occupation": 4.842100108717884e-08,
+              "density": 2.4062787529205746e-06
+            },
+            "free_energy_ev": -28421.640458613107,
+            "entropy_kb": 0.2260693453601248,
+            "cycles": 15
+          },
+          "away": {
+            "status": "computed",
+            "sha256": "8aa2a0effe86453e17f2440d2cf6f8db76ba70f63ffaed2f572e56a32d2e5b70",
+            "gap_ev": 0.23281091199004222,
+            "energy_ev": -28421.63680910141,
+            "dispersion_ev": -2.7861341485013416,
+            "frontier_occupation": [
+              2.0,
+              1.9780860512143925,
+              0.02191394878561046,
+              0.0
+            ],
+            "errors": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.989838184405605e-07,
+              "occupation": 5.262402695202506e-08,
+              "density": 1.4024138224184058e-06
+            },
+            "free_energy_ev": -28421.64305019691,
+            "entropy_kb": 0.2414163530157744,
+            "cycles": 14
+          }
+        },
+        "failed": [],
+        "accepted": true,
+        "energy_ev_slope_force": 0.10926865616056602,
+        "free_energy_ev_slope_force": 0.12909578708786285,
+        "slope_error_ev_a": 1.9850278909328e-05,
+        "choice": "away",
+        "deltas": [
+          0.0,
+          -0.0007376843714155257,
+          0.0018538994336267933
+        ],
+        "force": 0.12907593680895352
+      }
+    }
+  ],
+  "comparisons": {
+    "integer_vs_pbe": {
+      "common": 6,
+      "agree": 6,
+      "max_force_difference_ev_a": 0.00015144507947900676,
+      "max_delta_difference_ev": 7.030757842585444e-08
+    },
+    "fermi_vs_integer": {
+      "common": 6,
+      "agree": 6,
+      "max_force_difference_ev_a": 0.005250739498592449,
+      "max_delta_difference_ev": 6.0553065850399435e-05
+    },
+    "fermi_vs_pbe": {
+      "common": 6,
+      "agree": 6,
+      "max_force_difference_ev_a": 0.005258927866231833,
+      "max_delta_difference_ev": 6.056121856090613e-05
+    },
+    "integer_vs_xtb": {
+      "common": 6,
+      "agree": 4,
+      "max_force_difference_ev_a": 0.8846425936536055,
+      "max_delta_difference_ev": 0.009151650619287466
+    },
+    "fermi_vs_xtb": {
+      "common": 8,
+      "agree": 4,
+      "max_force_difference_ev_a": 0.8848380931805093,
+      "max_delta_difference_ev": 0.009153217915127243
+    },
+    "integer_vs_airebo": {
+      "common": 6,
+      "agree": 0,
+      "max_force_difference_ev_a": 4.437655664326601,
+      "max_delta_difference_ev": 0.045041669945646845
+    },
+    "fermi_vs_airebo": {
+      "common": 8,
+      "agree": 1,
+      "max_force_difference_ev_a": 13.458495314242272,
+      "max_delta_difference_ev": 0.22988813317425638
+    }
+  }
+}

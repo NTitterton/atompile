@@ -1,0 +1,1052 @@
+{
+  "plan": {
+    "version": "edit-repeat-v1",
+    "prompt": "Do the two earlier assembly checkpoints change their relative performance after correcting edit frequencies?",
+    "source": "All 128 in the frozen library test, including 32 with the gears in reverse order.",
+    "arms": [
+      "supervised_original",
+      "supervised_adjusted",
+      "supervised_uniform",
+      "self_play_original",
+      "self_play_adjusted",
+      "self_play_uniform"
+    ],
+    "primary": "Mean admissible delivery, zero for failure, adjusted self-play minus adjusted supervised across all 128 requests.",
+    "contrasts": [
+      [
+        "self_play_adjusted",
+        "supervised_adjusted"
+      ],
+      [
+        "self_play_original",
+        "supervised_original"
+      ],
+      [
+        "self_play_adjusted",
+        "self_play_original"
+      ],
+      [
+        "self_play_adjusted",
+        "self_play_uniform"
+      ],
+      [
+        "supervised_adjusted",
+        "supervised_original"
+      ],
+      [
+        "supervised_adjusted",
+        "supervised_uniform"
+      ]
+    ],
+    "secondary": "Report whole-request utility, condition pass rates, full panels, site count, shared successes, individual mesh orders, and changes in the self-play advantage from adjustment.",
+    "selection": "Single proposals at greedy mounts. Preserve both earlier selected epochs and the current separate library study.",
+    "uniform": "Use the same randomly chosen pair of cuts for each policy per window. Key the original code sampler by repeat/<zero-based index>.",
+    "bootstrap": {
+      "seed": 267113,
+      "draws": 8192,
+      "strata": [
+        "pair",
+        "load",
+        "pitch"
+      ],
+      "interval": [
+        0.025,
+        0.975
+      ]
+    }
+  },
+  "predictions": "f6f65d9fff198f5cc3206bb788d4fe83b3b63b6c9b059cdfa452206fba4579dc",
+  "physical": 2828,
+  "steps": 105359006,
+  "files": {
+    "block-0000.json": "f88c68f00cf1470419d13784a465096d7ca2c3fde0f8527be223c8217798e411",
+    "block-0004.json": "a828dacf764bcf8a9222e643165385043d58827a7096536b491df13cd386fe93",
+    "block-0008.json": "627d9fe5b81c5e077bfffdc46285db8fe2084220f8f2f628eac24b38200a8f00",
+    "block-0012.json": "09a583632a805e9e68c568def6c62eb6ada02c1bf44edcac0999c6fb731e60a3",
+    "block-0016.json": "504a86a52fa7d75eb23fe1185a8aaadc00d3e0efb04757d8d844e95384113ff9",
+    "block-0020.json": "d14d0365e9978a0700f6dcbfa16a536400fe92ce4329515d32f07b71d9d1fd43",
+    "block-0024.json": "3a0cbf85bffbe786ca309562776f3e6abc49bdae228f4626df08e22139f2abd7",
+    "block-0028.json": "e5551e1e596cd9adf299a406811649575eda4d37bf6e9cdf0f504eb827747240",
+    "block-0032.json": "806975abaca498aeade2a3fa7c6adab8d915ab7fffa64565eafc8028539f6c80",
+    "block-0036.json": "e1771f7c502bfa55c19174b0d90f15be77c5f72dd594210b64d7a91b5cc39927",
+    "block-0040.json": "05dacd7c579f5d808f99120e41bd8824d807612b05092a4ec7faabd732504f15",
+    "block-0044.json": "97f97ec5794793f8d07b51000c00fc304d3f3c4c8cc160cdf3ba85a9bb19417e",
+    "block-0048.json": "98a7234d71c96c42845c18d04c37db48f51a40d789a732fdf6005f00a4ab9e5c",
+    "block-0052.json": "f2ddeb408b70c725fc6674d0714360e48e8955ddc21547b46e0da4c3af021e3b",
+    "block-0056.json": "7149b55e6a1ba203b83a9765dda35a22dc81f136399643aeb58fa34f81dd9f95",
+    "block-0060.json": "fda6e30071c9a2ceb53bde11a38f624f8671f34ef13a067305f34a604022f03b",
+    "block-0064.json": "eeaeb11830f013ed2d99cb1cc70a06f900aa2bd5e7592adbe1eceb732acd6ea1",
+    "block-0068.json": "1990938cc2591ce2f68a738c8b64cbf11d88c3b734d17a7c845e5cd4cec09900",
+    "block-0072.json": "4923c4b17663425916cefdf9eca41a56ef94ca127d789d75f7d30ea78ced316f",
+    "block-0076.json": "c78cf0712afd98a0d77ef3eb100928c05b8a79346eaeb4710510a8ce3489104d",
+    "block-0080.json": "dbbb911f38fe5eb15d7cb91b793c2d34da49d5b4dae9c351252b052ed26fc6c9",
+    "block-0084.json": "fb57d3e55186b28b69eec151bca9d950f7352fa1f10a751781acd7983edd51d8",
+    "block-0088.json": "8219303c970d5b30fcebf19b7d1e3194fa49628381d5f56d12fdc2c7deb556d8",
+    "block-0092.json": "0884dc8215e688c453ce2700b1f2182b53206fee83cc0278ec22cec029e7df8e",
+    "block-0096.json": "c7b7787629ffcad5c263aaca7dbb16391045a9fdf713b6860053273011ce83f5",
+    "block-0100.json": "85bd259fd1cd2dcff3116fc3c3c497789821b293c3f609016fddff701cceece8",
+    "block-0104.json": "a3475d3fbb1cccd0e28248b1ea10d164c7080b9e561a643665d77a11b1b4954e",
+    "block-0108.json": "2d01b0755d48a3845190ec1fe163cc1aee73b9038160d7a6bca5576793728fa2",
+    "block-0112.json": "7c2ad2f167f84adec8ef8b4ecd706cc0b7ad14d38e5e3426c9049531ef407ec4",
+    "block-0116.json": "18be0876a64b0702f16b8760e5a85565b3dc20c46f7d6e47445b834f30915a9b",
+    "block-0120.json": "9cb45627f3db11e9e29eacfd67ae13ce49a9eeab620c97078cdd90891ef6e8c3",
+    "block-0124.json": "3fa4f1c55b5ac943fbd3cda48afcec9a401a8e93a30a24114f0c3d062249e54e"
+  },
+  "results": {
+    "windows_sha256": "79b58fe1d263d197328820ff597112c0dcabd8653583e9bb50a5e7fd4d182737",
+    "overall": {
+      "supervised_original": {
+        "requests": 128,
+        "attempts": 512,
+        "score": -0.4008621870861456,
+        "delivered_credit": 0.23857239840674038,
+        "pass_rate": 0.306640625,
+        "atoms": 15824.0,
+        "pass_count": 157,
+        "all_pass": 28,
+        "accurate": 308,
+        "completed": 308,
+        "edited": 0,
+        "nominal": 43,
+        "misaligned": 42,
+        "overload": 32,
+        "reverse": 40
+      },
+      "supervised_adjusted": {
+        "requests": 128,
+        "attempts": 512,
+        "score": -0.33992770234953107,
+        "delivered_credit": 0.28439663193348685,
+        "pass_rate": 0.35546875,
+        "atoms": 15330.1875,
+        "pass_count": 182,
+        "all_pass": 30,
+        "accurate": 325,
+        "completed": 325,
+        "edited": 128,
+        "nominal": 49,
+        "misaligned": 50,
+        "overload": 35,
+        "reverse": 48
+      },
+      "supervised_uniform": {
+        "requests": 128,
+        "attempts": 512,
+        "score": -0.5029938105267159,
+        "delivered_credit": 0.21321856495258862,
+        "pass_rate": 0.2734375,
+        "atoms": 15453.625,
+        "pass_count": 140,
+        "all_pass": 18,
+        "accurate": 285,
+        "completed": 285,
+        "edited": 128,
+        "nominal": 40,
+        "misaligned": 38,
+        "overload": 27,
+        "reverse": 35
+      },
+      "self_play_original": {
+        "requests": 128,
+        "attempts": 512,
+        "score": -0.4009372583352684,
+        "delivered_credit": 0.23535048729153826,
+        "pass_rate": 0.3046875,
+        "atoms": 15736.5,
+        "pass_count": 156,
+        "all_pass": 29,
+        "accurate": 315,
+        "completed": 315,
+        "edited": 27,
+        "nominal": 39,
+        "misaligned": 42,
+        "overload": 33,
+        "reverse": 42
+      },
+      "self_play_adjusted": {
+        "requests": 128,
+        "attempts": 512,
+        "score": -0.297313981500747,
+        "delivered_credit": 0.3072742384957343,
+        "pass_rate": 0.384765625,
+        "atoms": 15295.6875,
+        "pass_count": 197,
+        "all_pass": 35,
+        "accurate": 336,
+        "completed": 336,
+        "edited": 128,
+        "nominal": 50,
+        "misaligned": 52,
+        "overload": 40,
+        "reverse": 55
+      },
+      "self_play_uniform": {
+        "requests": 128,
+        "attempts": 512,
+        "score": -0.515420194115413,
+        "delivered_credit": 0.20212770329488527,
+        "pass_rate": 0.2578125,
+        "atoms": 15453.625,
+        "pass_count": 132,
+        "all_pass": 18,
+        "accurate": 287,
+        "completed": 287,
+        "edited": 128,
+        "nominal": 35,
+        "misaligned": 37,
+        "overload": 23,
+        "reverse": 37
+      }
+    },
+    "mesh": {
+      "S16-S16": {
+        "supervised_original": {
+          "requests": 32,
+          "attempts": 128,
+          "score": 0.3437822164393047,
+          "delivered_credit": 0.5755897839289923,
+          "pass_rate": 0.75,
+          "atoms": 22612.0,
+          "pass_count": 96,
+          "all_pass": 19,
+          "accurate": 128,
+          "completed": 128,
+          "edited": 0,
+          "nominal": 25,
+          "misaligned": 25,
+          "overload": 20,
+          "reverse": 26
+        },
+        "supervised_adjusted": {
+          "requests": 32,
+          "attempts": 128,
+          "score": 0.5341584145293179,
+          "delivered_credit": 0.7323415033389045,
+          "pass_rate": 0.90625,
+          "atoms": 22003.0,
+          "pass_count": 116,
+          "all_pass": 24,
+          "accurate": 128,
+          "completed": 128,
+          "edited": 32,
+          "nominal": 31,
+          "misaligned": 31,
+          "overload": 25,
+          "reverse": 29
+        },
+        "supervised_uniform": {
+          "requests": 32,
+          "attempts": 128,
+          "score": 0.28091919600967896,
+          "delivered_credit": 0.5611074554721569,
+          "pass_rate": 0.734375,
+          "atoms": 22118.5,
+          "pass_count": 94,
+          "all_pass": 17,
+          "accurate": 127,
+          "completed": 127,
+          "edited": 32,
+          "nominal": 27,
+          "misaligned": 26,
+          "overload": 19,
+          "reverse": 22
+        },
+        "self_play_original": {
+          "requests": 32,
+          "attempts": 128,
+          "score": 0.3372041958833449,
+          "delivered_credit": 0.579348546253925,
+          "pass_rate": 0.765625,
+          "atoms": 22612.0,
+          "pass_count": 98,
+          "all_pass": 21,
+          "accurate": 127,
+          "completed": 127,
+          "edited": 0,
+          "nominal": 24,
+          "misaligned": 26,
+          "overload": 22,
+          "reverse": 26
+        },
+        "self_play_adjusted": {
+          "requests": 32,
+          "attempts": 128,
+          "score": 0.5121949710360519,
+          "delivered_credit": 0.7186047335586263,
+          "pass_rate": 0.8828125,
+          "atoms": 22116.5,
+          "pass_count": 113,
+          "all_pass": 24,
+          "accurate": 128,
+          "completed": 128,
+          "edited": 32,
+          "nominal": 29,
+          "misaligned": 30,
+          "overload": 25,
+          "reverse": 29
+        },
+        "self_play_uniform": {
+          "requests": 32,
+          "attempts": 128,
+          "score": 0.2126649615098412,
+          "delivered_credit": 0.5340961078382627,
+          "pass_rate": 0.6875,
+          "atoms": 22118.5,
+          "pass_count": 88,
+          "all_pass": 17,
+          "accurate": 126,
+          "completed": 126,
+          "edited": 32,
+          "nominal": 23,
+          "misaligned": 24,
+          "overload": 19,
+          "reverse": 22
+        }
+      },
+      "S16-S8": {
+        "supervised_original": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.9943145443807393,
+          "delivered_credit": 0.0,
+          "pass_rate": 0.0,
+          "atoms": 15824.0,
+          "pass_count": 0,
+          "all_pass": 0,
+          "accurate": 0,
+          "completed": 0,
+          "edited": 0,
+          "nominal": 0,
+          "misaligned": 0,
+          "overload": 0,
+          "reverse": 0
+        },
+        "supervised_adjusted": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.9716541904289694,
+          "delivered_credit": 0.022660296039178535,
+          "pass_rate": 0.0234375,
+          "atoms": 15260.0,
+          "pass_count": 3,
+          "all_pass": 0,
+          "accurate": 3,
+          "completed": 3,
+          "edited": 32,
+          "nominal": 1,
+          "misaligned": 1,
+          "overload": 1,
+          "reverse": 0
+        },
+        "supervised_uniform": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.982065362344586,
+          "delivered_credit": 0.0,
+          "pass_rate": 0.0,
+          "atoms": 15494.25,
+          "pass_count": 0,
+          "all_pass": 0,
+          "accurate": 6,
+          "completed": 6,
+          "edited": 32,
+          "nominal": 0,
+          "misaligned": 0,
+          "overload": 0,
+          "reverse": 0
+        },
+        "self_play_original": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.9961733233969806,
+          "delivered_credit": 0.0,
+          "pass_rate": 0.0,
+          "atoms": 15522.5,
+          "pass_count": 0,
+          "all_pass": 0,
+          "accurate": 0,
+          "completed": 0,
+          "edited": 23,
+          "nominal": 0,
+          "misaligned": 0,
+          "overload": 0,
+          "reverse": 0
+        },
+        "self_play_adjusted": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.9969466722306116,
+          "delivered_credit": 0.0,
+          "pass_rate": 0.0,
+          "atoms": 15181.5,
+          "pass_count": 0,
+          "all_pass": 0,
+          "accurate": 0,
+          "completed": 0,
+          "edited": 32,
+          "nominal": 0,
+          "misaligned": 0,
+          "overload": 0,
+          "reverse": 0
+        },
+        "self_play_uniform": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.9727226550350081,
+          "delivered_credit": 0.0,
+          "pass_rate": 0.0,
+          "atoms": 15494.25,
+          "pass_count": 0,
+          "all_pass": 0,
+          "accurate": 10,
+          "completed": 10,
+          "edited": 32,
+          "nominal": 0,
+          "misaligned": 0,
+          "overload": 0,
+          "reverse": 0
+        }
+      },
+      "S8-S16": {
+        "supervised_original": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.7806941046028669,
+          "delivered_credit": 0.026095338813980178,
+          "pass_rate": 0.0390625,
+          "atoms": 15824.0,
+          "pass_count": 5,
+          "all_pass": 0,
+          "accurate": 69,
+          "completed": 69,
+          "edited": 0,
+          "nominal": 2,
+          "misaligned": 1,
+          "overload": 0,
+          "reverse": 2
+        },
+        "supervised_adjusted": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.5035240314245237,
+          "delivered_credit": 0.09741048555586317,
+          "pass_rate": 0.1484375,
+          "atoms": 15214.5,
+          "pass_count": 19,
+          "all_pass": 0,
+          "accurate": 103,
+          "completed": 103,
+          "edited": 32,
+          "nominal": 7,
+          "misaligned": 6,
+          "overload": 1,
+          "reverse": 5
+        },
+        "supervised_uniform": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.7015203482291978,
+          "delivered_credit": 0.07338900055268618,
+          "pass_rate": 0.1015625,
+          "atoms": 15422.75,
+          "pass_count": 13,
+          "all_pass": 0,
+          "accurate": 72,
+          "completed": 72,
+          "edited": 32,
+          "nominal": 5,
+          "misaligned": 4,
+          "overload": 1,
+          "reverse": 3
+        },
+        "self_play_original": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.7483248877324766,
+          "delivered_credit": 0.01519284279932957,
+          "pass_rate": 0.0234375,
+          "atoms": 15782.5,
+          "pass_count": 3,
+          "all_pass": 0,
+          "accurate": 77,
+          "completed": 77,
+          "edited": 2,
+          "nominal": 0,
+          "misaligned": 1,
+          "overload": 0,
+          "reverse": 2
+        },
+        "self_play_adjusted": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.4227036938041346,
+          "delivered_credit": 0.14686350174722787,
+          "pass_rate": 0.21875,
+          "atoms": 15080.0,
+          "pass_count": 28,
+          "all_pass": 3,
+          "accurate": 104,
+          "completed": 104,
+          "edited": 32,
+          "nominal": 8,
+          "misaligned": 6,
+          "overload": 4,
+          "reverse": 10
+        },
+        "self_play_uniform": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.7188195140321265,
+          "delivered_credit": 0.04808992631262606,
+          "pass_rate": 0.0703125,
+          "atoms": 15422.75,
+          "pass_count": 9,
+          "all_pass": 0,
+          "accurate": 75,
+          "completed": 75,
+          "edited": 32,
+          "nominal": 3,
+          "misaligned": 3,
+          "overload": 0,
+          "reverse": 3
+        }
+      },
+      "S8-S8": {
+        "supervised_original": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.17222231580028075,
+          "delivered_credit": 0.35260447088398905,
+          "pass_rate": 0.4375,
+          "atoms": 9036.0,
+          "pass_count": 56,
+          "all_pass": 9,
+          "accurate": 111,
+          "completed": 111,
+          "edited": 0,
+          "nominal": 16,
+          "misaligned": 16,
+          "overload": 12,
+          "reverse": 12
+        },
+        "supervised_adjusted": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.418691002073949,
+          "delivered_credit": 0.28517424280000137,
+          "pass_rate": 0.34375,
+          "atoms": 8843.25,
+          "pass_count": 44,
+          "all_pass": 6,
+          "accurate": 91,
+          "completed": 91,
+          "edited": 32,
+          "nominal": 10,
+          "misaligned": 12,
+          "overload": 8,
+          "reverse": 14
+        },
+        "supervised_uniform": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.6093087275427587,
+          "delivered_credit": 0.21837780378551147,
+          "pass_rate": 0.2578125,
+          "atoms": 8779.0,
+          "pass_count": 33,
+          "all_pass": 1,
+          "accurate": 80,
+          "completed": 80,
+          "edited": 32,
+          "nominal": 8,
+          "misaligned": 8,
+          "overload": 7,
+          "reverse": 10
+        },
+        "self_play_original": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.1964550180949612,
+          "delivered_credit": 0.34686056011289845,
+          "pass_rate": 0.4296875,
+          "atoms": 9029.0,
+          "pass_count": 55,
+          "all_pass": 8,
+          "accurate": 111,
+          "completed": 111,
+          "edited": 2,
+          "nominal": 15,
+          "misaligned": 15,
+          "overload": 11,
+          "reverse": 14
+        },
+        "self_play_adjusted": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.2818005310042937,
+          "delivered_credit": 0.363628718677083,
+          "pass_rate": 0.4375,
+          "atoms": 8804.75,
+          "pass_count": 56,
+          "all_pass": 8,
+          "accurate": 104,
+          "completed": 104,
+          "edited": 32,
+          "nominal": 13,
+          "misaligned": 16,
+          "overload": 11,
+          "reverse": 16
+        },
+        "self_play_uniform": {
+          "requests": 32,
+          "attempts": 128,
+          "score": -0.5828035689043585,
+          "delivered_credit": 0.22632477902865228,
+          "pass_rate": 0.2734375,
+          "atoms": 8779.0,
+          "pass_count": 35,
+          "all_pass": 1,
+          "accurate": 76,
+          "completed": 76,
+          "edited": 32,
+          "nominal": 9,
+          "misaligned": 10,
+          "overload": 4,
+          "reverse": 12
+        }
+      }
+    },
+    "paired": {
+      "self_play_adjusted_vs_supervised_adjusted": {
+        "score": {
+          "difference": 0.04261372084878406,
+          "interval": [
+            -0.006244017316147402,
+            0.0933552402426749
+          ],
+          "wins": 68,
+          "losses": 55,
+          "ties": 5
+        },
+        "delivered_credit": {
+          "difference": 0.022877606562247424,
+          "interval": [
+            -0.006619826835109412,
+            0.05271905659262379
+          ],
+          "wins": 42,
+          "losses": 30,
+          "ties": 56
+        },
+        "pass_rate": {
+          "difference": 0.029296875,
+          "interval": [
+            -0.0078125,
+            0.06640625
+          ],
+          "wins": 23,
+          "losses": 15,
+          "ties": 90
+        },
+        "all_pass": {
+          "difference": 0.0390625,
+          "interval": [
+            0.0,
+            0.078125
+          ],
+          "wins": 7,
+          "losses": 2,
+          "ties": 119
+        },
+        "atoms": {
+          "difference": -34.5,
+          "interval": [
+            -63.8265625,
+            -3.625
+          ],
+          "wins": 43,
+          "losses": 43,
+          "ties": 42
+        },
+        "common": {
+          "passes": 155,
+          "delivery": [
+            0.8053349623809603,
+            0.8121078646276796
+          ],
+          "load_work_ev": [
+            6163.493469700817,
+            6177.885989529919
+          ]
+        }
+      },
+      "self_play_original_vs_supervised_original": {
+        "score": {
+          "difference": -7.507124912280866e-05,
+          "interval": [
+            -0.03690494571423588,
+            0.034327907822735
+          ],
+          "wins": 51,
+          "losses": 52,
+          "ties": 25
+        },
+        "delivered_credit": {
+          "difference": -0.0032219111152021057,
+          "interval": [
+            -0.022395247969849316,
+            0.014780962019170526
+          ],
+          "wins": 21,
+          "losses": 20,
+          "ties": 87
+        },
+        "pass_rate": {
+          "difference": -0.001953125,
+          "interval": [
+            -0.025390625,
+            0.01953125
+          ],
+          "wins": 10,
+          "losses": 9,
+          "ties": 109
+        },
+        "all_pass": {
+          "difference": 0.0078125,
+          "interval": [
+            -0.0390625,
+            0.046875
+          ],
+          "wins": 6,
+          "losses": 5,
+          "ties": 117
+        },
+        "atoms": {
+          "difference": -87.5,
+          "interval": [
+            -107.25,
+            -68.25
+          ],
+          "wins": 0,
+          "losses": 27,
+          "ties": 101
+        },
+        "common": {
+          "passes": 142,
+          "delivery": [
+            0.7756871509500545,
+            0.7803905214784927
+          ],
+          "load_work_ev": [
+            5338.518820958047,
+            5324.432836381136
+          ]
+        }
+      },
+      "self_play_adjusted_vs_self_play_original": {
+        "score": {
+          "difference": 0.10362327683452138,
+          "interval": [
+            0.0566043365068179,
+            0.14979379047334063
+          ],
+          "wins": 82,
+          "losses": 43,
+          "ties": 3
+        },
+        "delivered_credit": {
+          "difference": 0.07192375120419603,
+          "interval": [
+            0.04347226550864914,
+            0.1009402574366844
+          ],
+          "wins": 49,
+          "losses": 20,
+          "ties": 59
+        },
+        "pass_rate": {
+          "difference": 0.080078125,
+          "interval": [
+            0.044921875,
+            0.115234375
+          ],
+          "wins": 27,
+          "losses": 10,
+          "ties": 91
+        },
+        "all_pass": {
+          "difference": 0.046875,
+          "interval": [
+            0.0,
+            0.09375
+          ],
+          "wins": 9,
+          "losses": 3,
+          "ties": 116
+        },
+        "atoms": {
+          "difference": -440.8125,
+          "interval": [
+            -476.625,
+            -405.47187500000007
+          ],
+          "wins": 0,
+          "losses": 125,
+          "ties": 3
+        },
+        "common": {
+          "passes": 138,
+          "delivery": [
+            0.8244142350535202,
+            0.7779721763016069
+          ],
+          "load_work_ev": [
+            5362.018248360136,
+            5390.21055377845
+          ]
+        }
+      },
+      "self_play_adjusted_vs_self_play_uniform": {
+        "score": {
+          "difference": 0.218106212614666,
+          "interval": [
+            0.14941290918778283,
+            0.28463209677607465
+          ],
+          "wins": 82,
+          "losses": 46,
+          "ties": 0
+        },
+        "delivered_credit": {
+          "difference": 0.10514653520084903,
+          "interval": [
+            0.0657879660254357,
+            0.1442430934529805
+          ],
+          "wins": 50,
+          "losses": 19,
+          "ties": 59
+        },
+        "pass_rate": {
+          "difference": 0.126953125,
+          "interval": [
+            0.080078125,
+            0.173828125
+          ],
+          "wins": 40,
+          "losses": 7,
+          "ties": 81
+        },
+        "all_pass": {
+          "difference": 0.1328125,
+          "interval": [
+            0.078125,
+            0.1875
+          ],
+          "wins": 20,
+          "losses": 3,
+          "ties": 105
+        },
+        "atoms": {
+          "difference": -157.9375,
+          "interval": [
+            -193.8265625,
+            -122.125
+          ],
+          "wins": 40,
+          "losses": 87,
+          "ties": 1
+        },
+        "common": {
+          "passes": 113,
+          "delivery": [
+            0.808255829726047,
+            0.7916539570455947
+          ],
+          "load_work_ev": [
+            4409.700599269924,
+            4471.420733217505
+          ]
+        }
+      },
+      "supervised_adjusted_vs_supervised_original": {
+        "score": {
+          "difference": 0.060934484736614516,
+          "interval": [
+            0.0011250350918916119,
+            0.11998275837460237
+          ],
+          "wins": 82,
+          "losses": 46,
+          "ties": 0
+        },
+        "delivered_credit": {
+          "difference": 0.0458242335267465,
+          "interval": [
+            0.008940983935276297,
+            0.08244950612333113
+          ],
+          "wins": 53,
+          "losses": 19,
+          "ties": 56
+        },
+        "pass_rate": {
+          "difference": 0.048828125,
+          "interval": [
+            0.00390625,
+            0.09223632812499893
+          ],
+          "wins": 32,
+          "losses": 15,
+          "ties": 81
+        },
+        "all_pass": {
+          "difference": 0.015625,
+          "interval": [
+            -0.03125,
+            0.0625
+          ],
+          "wins": 7,
+          "losses": 5,
+          "ties": 116
+        },
+        "atoms": {
+          "difference": -493.8125,
+          "interval": [
+            -516.6875,
+            -471.4375
+          ],
+          "wins": 0,
+          "losses": 128,
+          "ties": 0
+        },
+        "common": {
+          "passes": 124,
+          "delivery": [
+            0.829852800921639,
+            0.7796225387632715
+          ],
+          "load_work_ev": [
+            4716.583683817469,
+            4738.0619459863365
+          ]
+        }
+      },
+      "supervised_adjusted_vs_supervised_uniform": {
+        "score": {
+          "difference": 0.16306610817718487,
+          "interval": [
+            0.09783020777406592,
+            0.22716746248875216
+          ],
+          "wins": 79,
+          "losses": 49,
+          "ties": 0
+        },
+        "delivered_credit": {
+          "difference": 0.07117806698089825,
+          "interval": [
+            0.030427250512471898,
+            0.11227962147171425
+          ],
+          "wins": 50,
+          "losses": 21,
+          "ties": 57
+        },
+        "pass_rate": {
+          "difference": 0.08203125,
+          "interval": [
+            0.03515625,
+            0.12890625
+          ],
+          "wins": 35,
+          "losses": 12,
+          "ties": 81
+        },
+        "all_pass": {
+          "difference": 0.09375,
+          "interval": [
+            0.046875,
+            0.140625
+          ],
+          "wins": 13,
+          "losses": 1,
+          "ties": 114
+        },
+        "atoms": {
+          "difference": -123.4375,
+          "interval": [
+            -153.5140625,
+            -93.875
+          ],
+          "wins": 41,
+          "losses": 83,
+          "ties": 4
+        },
+        "common": {
+          "passes": 112,
+          "delivery": [
+            0.8188022319615778,
+            0.7773538557673515
+          ],
+          "load_work_ev": [
+            4270.576309504153,
+            4322.136392056865
+          ]
+        }
+      }
+    },
+    "change_in_self_play_advantage": {
+      "score": {
+        "difference": 0.04268879209790687,
+        "interval": [
+          -0.012357269854096912,
+          0.09893530134549428
+        ],
+        "wins": 66,
+        "losses": 57,
+        "ties": 5
+      },
+      "delivered_credit": {
+        "difference": 0.02609951767744953,
+        "interval": [
+          -0.008889921190007196,
+          0.06225046153684508
+        ],
+        "wins": 40,
+        "losses": 34,
+        "ties": 54
+      },
+      "pass_rate": {
+        "difference": 0.03125,
+        "interval": [
+          -0.01171875,
+          0.078125
+        ],
+        "wins": 25,
+        "losses": 19,
+        "ties": 84
+      },
+      "all_pass": {
+        "difference": 0.03125,
+        "interval": [
+          -0.015625,
+          0.0859375
+        ],
+        "wins": 9,
+        "losses": 5,
+        "ties": 114
+      },
+      "atoms": {
+        "difference": 53.0,
+        "interval": [
+          16.346875,
+          90.38906249999997
+        ],
+        "wins": 60,
+        "losses": 34,
+        "ties": 34
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "sha256": "4d6b0489ce54d3266f6215b971bb044ba6836212e2abbeaf468977fd451b6859",
+  "cells": 69484,
+  "tasks": {
+    "test": {
+      "shell": 320,
+      "species": 500,
+      "force": 500,
+      "angle": 320,
+      "density": 320,
+      "energy": 200,
+      "phonon": 42,
+      "population": 300,
+      "force_local": 2048
+    },
+    "fit": {
+      "force": 11100,
+      "angle": 5100,
+      "shell": 3700,
+      "species": 6299,
+      "energy": 3000,
+      "density": 3900,
+      "phonon": 502,
+      "population": 3600,
+      "force_local": 20480
+    },
+    "validation": {
+      "species": 300,
+      "shell": 225,
+      "angle": 225,
+      "force": 300,
+      "density": 225,
+      "phonon": 46,
+      "population": 275,
+      "energy": 56,
+      "force_local": 1536
+    }
+  },
+  "counts": {
+    "test": {
+      "questions": 4550,
+      "with_pairs": 4550,
+      "within_2": 2475
+    },
+    "fit": {
+      "questions": 57681,
+      "with_pairs": 57680,
+      "within_2": 30985
+    },
+    "validation": {
+      "questions": 3188,
+      "with_pairs": 3188,
+      "within_2": 1595
+    }
+  },
+  "closest": [
+    {
+      "id": "ca0875073795dea85e44de3617008da837f659e861fb50eea3c61535b7606695",
+      "a": "C",
+      "b": "C",
+      "role": "fit",
+      "source": "carbon-gap",
+      "task": "shell"
+    },
+    {
+      "id": "5205546fc03a87e63a6f07ef3507f17134cfaa0edc27498fae0ff2d37a3ab697",
+      "a": "H",
+      "b": "H",
+      "role": "fit",
+      "source": "omat-3000-npt",
+      "task": "force_local"
+    },
+    {
+      "id": "4ccd77f1903dde624c70c09502be7edde0a4055c688e891f64bb1c0b5646cacf",
+      "a": "H",
+      "b": "H",
+      "role": "fit",
+      "source": "alex-2d",
+      "task": "force_local"
+    },
+    {
+      "id": "6fd145c39519a7265769ebf28000ceac79bde2c9c10c2c4cbeb6361b4f8b050e",
+      "a": "H",
+      "b": "H",
+      "role": "fit",
+      "source": "alex-2d",
+      "task": "force_local"
+    }
+  ],
+  "coverage": {
+    "test": {
+      "pairs": 2531,
+      "represented_at_2": 296,
+      "thousand_at_2": 2
+    },
+    "fit": {
+      "pairs": 4127,
+      "represented_at_2": 785,
+      "thousand_at_2": 9
+    },
+    "validation": {
+      "pairs": 2070,
+      "represented_at_2": 247,
+      "thousand_at_2": 0
+    }
+  }
+}

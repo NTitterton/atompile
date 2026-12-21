@@ -1,0 +1,21 @@
+{
+  "version": "large-motor-v1",
+  "parent_report_sha256": "4e0b256828824ebc159d4e108fb1499052102c5d12f8e73fa61462ac912aeb5f",
+  "parent_plan_sha256": "b97fe65a5992c038a46b177cd5df527fa2fe797dd0f67f16bf478c893788e62d",
+  "pair": "S16-S32",
+  "pitch_ps": 150,
+  "pitches": 96,
+  "stiffness_n_m": 100.0,
+  "damping_ratio": 0.3,
+  "motor_gain": 1.0,
+  "control": "All four designs, installations and signed loads from the frozen three-turn prescribed-speed study. No additional tuning.",
+  "change": "Free both angular velocities, apply constant input torque equal to one half the signed reference output load, and support the output on a spring. Keep the same viscous drag. Use 14,400 ps for every case including a true start from rest with no external ramp.",
+  "primary": "Mean useful work relative to the three-turn ideal capped at one, with zero for failure, compact_both minus wide_stock under warm starts on all 64 installations.",
+  "gates": "Use the same whole-run constraints as the steady-motor library, including late speed, total speed, ratio, support peak, clearance, phase and energy. Report measured turns separately. No whole-turn count is imposed.",
+  "secondary": "Passes, delivered fraction with failures zero, common successes, speed, nominal turn windows, compact_driver and compact_stock controls, signed-load breakdown, per-installation agreement with the prescribed-speed study, and step and cold replays on its fixed 16 cases per design.",
+  "arms": ["compact_both", "wide_stock", "compact_driver", "compact_stock"],
+  "contrasts": [["compact_both", "wide_stock"], ["compact_both", "compact_driver"], ["compact_both", "compact_stock"], ["compact_driver", "compact_stock"]],
+  "draws": 8192,
+  "seed": 7802331,
+  "bootstrap": "Matched by installation, resampled within signed load using percentiles 2.5 and 97.5."
+}

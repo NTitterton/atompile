@@ -1,0 +1,16 @@
+{
+  "version": "large-cycle-v1",
+  "seed": 279013,
+  "pair": "S16-S32",
+  "duty": {"load": 900, "pitch": 125, "support": 8, "goal": "delivery"},
+  "mounts": {"compact": [140.7, 4.0, 3], "wide": [141.55, -5.7, 13]},
+  "cuts": {"stock": [0, 0], "driver": [60, 0], "follower": [0, 57], "both": [60, 57]},
+  "times": [50, 80, 100, 125, 150],
+  "loads": [-1080, -720, 720, 1080],
+  "within_load": 8,
+  "spread": {"span": 0.2, "axial": 0.75, "scale": 0.008},
+  "pitches": 32,
+  "dt": 0.02,
+  "fine_slots": [1, 6],
+  "bootstrap": 8192
+}

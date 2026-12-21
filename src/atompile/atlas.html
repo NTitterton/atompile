@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>AtomPile · Structure atlas</title>
+<style>
+:root{color-scheme:light dark;--paper:#f4f5f1;--surface:#fff;--ink:#142822;--dim:#435f56;--accent:#006548;--wash:#d9eee4;--hair:#cbd8d1;--field:#f1f6f4;--tag:#2756a5;--arrow:#b84021;--carbon:#385365;--hydrogen:#e3f0f8;--edge:#718d9f;--shadow:#30505d57;--cell:#779689;--selected:#da6636}
+@media(prefers-color-scheme:dark){:root{--paper:#111b19;--surface:#182622;--ink:#e6f4ef;--dim:#b5cdc5;--accent:#8ce0bf;--wash:#244639;--hair:#374f46;--field:#11201f;--tag:#99bffd;--arrow:#ff926e;--carbon:#88abbe;--hydrogen:#f0f6ff;--edge:#7393a4;--shadow:#0c14175c;--cell:#779989;--selected:#ff9e5f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;margin:auto;padding:clamp(12px,3vw,36px)}
+h1,h2,p,dl{margin:0}h1{font-size:clamp(25px,3vw,34px);font-weight:620;letter-spacing:-.045em;line-height:1.2}
+h2{font-size:19px;line-height:1.3;letter-spacing:-.02em;font-weight:620}
+small,.detail,.context{color:var(--dim);font-size:13px}
+header,footer,.row,.spread,.foot,.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+header,footer,.spread{justify-content:space-between}
+header{padding-bottom:22px;gap:14px}
+.brand{font-size:14px;color:var(--accent);font-weight:650;margin-bottom:2px;letter-spacing:.02em}
+a{color:var(--accent);text-underline-offset:3px}
+select,button,input{color:var(--ink);background:var(--surface);border:1px solid var(--hair);border-radius:7px;min-width:0;max-width:100%;min-height:38px;font:inherit;font-size:14px;padding:7px 11px}
+button{cursor:pointer;font-weight:520}button:hover:not(:disabled){background:var(--wash);border-color:var(--accent)}
+input[type=checkbox]{min-height:auto;width:17px;height:17px;accent-color:var(--accent);margin:0}
+input[type=number]{width:86px}input[type=range]{min-height:32px;margin:0;width:94px;accent-color:var(--accent);padding:0}
+option:disabled,button:disabled{opacity:.55;cursor:default}
+label{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:14px}
+select{font-size:15px;font-weight:500}
+.navigation{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:15px;margin-bottom:14px}
+.navigation label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1.76fr) minmax(320px,1fr);align-items:start;gap:18px}
+.box{background:var(--surface);border:1px solid var(--hair);border-radius:14px;overflow:hidden;min-width:0}
+.toolbar{padding:10px 15px;gap:9px 15px;border-top:1px solid var(--hair)}
+.top,.panel{padding:17px 19px}
+.top,.panel,details{overflow-wrap:anywhere}
+.tag{display:inline-block;background:var(--wash);color:var(--accent);border-radius:6px;font-weight:540;padding:4px 9px;font-size:13px}
+#scope{max-width:575px;color:var(--dim);font-size:14px}
+#scene{width:100%;display:block;height:clamp(330px,43vw,520px);background:var(--field);cursor:grab;touch-action:none;outline-offset:-4px}
+#scene:active{cursor:grabbing}
+#elements{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;padding:10px 18px;color:var(--dim);font-size:13px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:6px;border:1px solid var(--edge)}
+#readout{background:var(--field);border-radius:9px;padding:13px;margin:13px 0 9px}
+#readout strong{color:var(--tag);font-size:16px;font-weight:600}
+dl{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.45fr);gap:7px 12px;margin:11px 0}
+dd{text-align:right;margin:0;overflow-wrap:anywhere}
+dt{color:var(--dim)}
+#atoms dl{display:block;font-size:13px}
+#atoms dd{font:13px/1.65 ui-monospace,monospace;text-align:left;margin:2px 0 6px}
+.download{display:flex;gap:8px;flex-wrap:wrap}
+.download button{flex:1 1 auto}
+.panel+.panel{border-top:1px solid var(--hair)}
+summary{cursor:pointer;font-weight:550}details p{margin:8px 0;font-size:14px}
+details code{font-size:12px;word-break:break-all}
+#origin{margin-top:8px}
+#site{padding-left:7px}
+footer{align-items:start;gap:10px;margin-top:19px;padding:14px 0;border-top:1px solid var(--hair)}
+footer p{max-width:720px}
+#frameTitle{font-size:clamp(19px,2vw,23px);overflow-wrap:anywhere}
+#fieldNote{flex:1 1 140px}
+[hidden]{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.navigation{grid-template-columns:1fr;gap:8px}.navigation label{grid-template-columns:64px minmax(0,1fr)}#scene{height:clamp(280px,74vw,500px)}.top,.panel{padding:14px}.toolbar{padding:10px}.toolbar label{min-height:32px}}
+@media(max-width:500px),(pointer:coarse){input,select,button{font-size:16px;min-height:44px}.toolbar{gap:5px 12px}.toolbar label{min-height:44px}.navigation label{grid-template-columns:54px minmax(0,1fr)}.top{padding:12px}.panel{padding:14px}.layout{gap:12px}header{padding-bottom:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="brand">AtomPile &nbsp;/&nbsp; v1</div><h1>Structure atlas</h1></div>
+  <p id="scope"></p>
+</header>
+<div class="navigation">
+  <label>Source <select id="source"></select></label>
+  <label>Frame <select id="frame"></select></label>
+</div>
+<div class="layout">
+<section class="box">
+  <div class="top spread"><div><h2 id="frameTitle"></h2><p class="detail" id="composition"></p></div><span class="tag" id="split"></span></div>
+  <canvas id="scene" role="img" aria-label="Projected atoms. Drag to rotate or select a site below."></canvas>
+  <div id="elements"></div>
+  <div class="toolbar">
+    <label>Zoom<input type="range" id="zoom" min="1" max="6" step=".05" value="1"></label>
+    <label id="cellBox"><input type="checkbox" id="cell" checked>Cell</label>
+    <label id="forcesBox"><input type="checkbox" id="arrows">Forces</label>
+    <button id="reset" type="button">Reset view</button>
+    <small id="fieldNote">Drag to rotate. Select an atom to inspect it.</small>
+  </div>
+  <div class="panel" id="atoms">
+    <div class="spread"><label>Atom<input type="number" id="site" min="1" step="1" value="1"><span id="count"></span></label><div class="row"><button id="focus" type="button">Center atom</button><button id="maximum" type="button">Largest force</button></div></div>
+    <div id="readout" aria-live="polite"><strong id="siteTitle"></strong><dl id="atomDetails"></dl></div>
+    <p class="detail" id="legend"></p>
+  </div>
+</section>
+<aside class="box">
+  <section class="panel"><h2>Frame measurements</h2><dl id="labels"></dl><p class="context" id="forceNote"></p>
+  <div class="download" style="margin-top:14px"><button type="button" id="xyz">Save XYZ</button><button type="button" id="json">Save record</button></div></section>
+  <section class="panel"><div class="spread"><h2 id="collection"></h2><span class="tag" id="family"></span></div>
+    <dl id="coverage"></dl><p class="detail" id="available"></p>
+    <p id="origin"><a id="upstream" target="_blank" rel="noreferrer noopener">Original collection ↗</a></p>
+  </section>
+  <section class="panel"><details><summary>Source and provenance</summary><p id="credit"></p>
+    <p class="detail">Upstream revision</p><code id="revision"></code>
+    <p class="detail">Object</p><code id="object"></code>
+    <p class="detail">Geometry identifier</p><code id="identity"></code>
+    <p class="detail">Table SHA-256</p><code id="table"></code>
+    <p class="detail">Dataset manifest SHA-256</p><code id="manifest"></code>
+  </details></section>
+</aside>
+</div>
+<footer><p class="detail" id="sampleNote"></p><p class="detail">Local measurements · Coordinates in Å</p></footer>
+</main>
+<script id="data" type="application/json">__ATOMPILE_DATA__</script>
+<script>
+"use strict"
+const data=JSON.parse(document.getElementById("data").textContent)
+const $=id=>document.getElementById(id), put=(id,v)=>{$(id).textContent=v}
+const format=n=>n.toLocaleString("en-US")
+const symbols=data.symbols, entries=Object.values(data.sources)
+const sampled=entries.filter(s=>s.samples.length)
+const atomVector=v=>v.map(x=>x.toFixed(5)).join("  ")
+const graphic=$("scene"), ctx=graphic.getContext("2d")
+const measure=n=>n>=1e9?(n/1e9).toFixed(2)+" GB":n>=1e6?(n/1e6).toFixed(1)+" MB":format(n)+" B"
+const option=(v,txt)=>{const el=document.createElement("option");el.value=v;el.textContent=txt;return el}
+const pairs=(id,items)=>{
+ const el=$(id);el.replaceChildren()
+ for (const [t,v] of items) if(v!=null){
+  const k=document.createElement("dt"), d=document.createElement("dd")
+  k.textContent=t;d.textContent=v;el.append(k,d)
+ }
+}
+const source=$("source"),frame=$("frame")
+put("scope",format(data.totals.frames)+" indexed frames · "+sampled.reduce((s,x)=>s+x.samples.length,0)+" examples from "+sampled.length+" sources")
+put("sampleNote","Each collection includes up to "+data.limit+" distinct "+(data.split==="all"?"structures from all pool splits":"structures from "+data.split)+" of at most "+format(data.max_atoms)+" atoms, ordered for selection by coordinate hash. CAD examples use the smallest structures without placeholders. "+(data.include_audit?"Audit samples are reserved for diagnostics.":"Reserved audit sources are excluded."))
+put("manifest",data.manifest)
+let item,row,record,points=[],forceNorm=[],maxForce,site=0,center,radius,cell=[]
+let pitch,yaw,screen=[],drag,focused=false
+const palette=()=>{const css=getComputedStyle(document.documentElement);return Object.fromEntries(["edge","field","shadow","cell","selected","carbon","hydrogen","ink","dim","arrow","surface","accent"].map(k=>[k,css.getPropertyValue("--"+k).trim()]))}
+const colour=(z,c)=>z===6?c.carbon:z===1?c.hydrogen:z===8?"#e15f56":z===7?"#558fe3":z===16?"#e4b33a":"hsl("+Math.round(360*(z*0.61803398875%1))+" 51% 55%)"
+function groupElements(ns){
+ const counts=new Map()
+ for (const z of ns)counts.set(z,(counts.get(z)||0)+1)
+ const sorted=[...counts].sort((a,b)=>a[0]-b[0])
+ const hasCarbon=counts.has(6)
+ const order=z=>hasCarbon&&z===6?"":hasCarbon&&z===1?"A":("Z"+symbols[z])
+ sorted.sort(([a],[b])=>order(a).localeCompare(order(b)))
+ return sorted
+}
+const formula=ns=>groupElements(ns).map(([z,n])=>symbols[z]+(n===1?"":n)).join("")
+function chooseSource(){
+ item=data.sources[source.value]
+ frame.replaceChildren()
+ item.samples.forEach(({frame:r},i)=>frame.append(option(i,(i+1)+" · "+(r.source_path?.split("/").pop()||formula(r.atomic_numbers))+" / "+format(r.n_atoms)+" atoms")))
+ frame.value="0";chooseFrame()
+}
+function chooseFrame(){
+ record=item.samples[Number(frame.value)]
+ row=record.frame
+ points=row.positions_angstrom
+ const z=row.atomic_numbers, withForces=Boolean(row.forces_ev_a?.length),cad=record.split==="reference"
+ const f=item.info,m=item.coverage,periodic=row.pbc.some(Boolean)
+ forceNorm=(row.forces_ev_a||[]).map(p=>Math.hypot(...p));maxForce=withForces?Math.max(...forceNorm):0
+ const label=formula(z)
+ put("frameTitle",cad?row.source_path.split("/").pop():label)
+ put("composition",(cad?label+" · ":"")+format(z.length)+" atoms · "+(periodic?"Periodic in "+["a","b","c"].filter((_,i)=>row.pbc[i]).join(", "):"Nonperiodic"))
+ put("family",f.family);put("split",record.split);put("collection",f.id)
+ const swatches=$("elements"),cols=palette();swatches.replaceChildren()
+ for(const [n,count] of groupElements(z)){
+   const span=document.createElement("span"),dot=document.createElement("span");dot.className="dot"
+   dot.style.background=colour(n,cols);span.append(dot,symbols[n]+" × "+format(count));swatches.append(span)
+ }
+ $("forcesBox").hidden=!withForces;$("maximum").hidden=!withForces;$("cellBox").hidden=!periodic
+ $("arrows").checked=false;$("cell").checked=periodic
+ put("count","of "+format(row.n_atoms));$("site").max=row.n_atoms
+ pairs("labels",[
+  ["Method",row.method||"Unspecified"],["Software",row.software||null],
+  ["Energy",row.energy_ev==null?null:row.energy_ev.toLocaleString("en-US",{maximumFractionDigits:7})+" eV"],
+  ["Peak force",withForces?maxForce.toPrecision(5)+" eV/Å":null],
+  ["Stress",row.stress_native?.length?row.stress_convention||"Native":null],
+  ["Charges",row.charges_e?.length?"Available":null],
+  ["Bonds",cad?format(row.bond_index.length):null],["Source row",cad?null:format(row.source_row)]
+ ])
+ put("forceNote",record.reference?"ANI-2x uses independently aligned forces from the authors’ archive. "+(record.reference.different?"The two force arrays differed here.":"The arrays agreed here."):cad?"The line segments follow CAD connectivity. This geometry has no measured forces.":withForces?"Force labels come from this source. Energies from different methods may use different reference levels.":"This frame has no force labels.")
+ pairs("coverage",[
+  ["Verified inputs",measure(m.verified_bytes)],["Files",format(m.full_objects)+" / "+format(m.objects)],
+  ["Retained frames",cad?null:format(m.frames)],["With forces",cad?null:format(m.with_forces_ev_a||0)],
+  ["With energy",cad?null:format(m.with_energy_ev||0)],["Terms",f.license]
+ ])
+ put("available",item.samples.length+" displayed from "+format(item.eligible)+" eligible "+(record.index&&data.split==="all"&&record.split!=="audit"?"pool":record.split)+" structures.")
+ put("object",row.object);put("identity",record.index?.geometry_sha256||row.id)
+ put("table",record.sha256);put("credit",f.credit);put("revision",f.version)
+ $("upstream").href=f.origin
+ site=withForces?forceNorm.indexOf(maxForce):0
+ cell=[]
+ if(periodic){
+  for(let n=0;n<8;n++)cell.push([0,1,2].map(j=>row.cell_angstrom.reduce((s,v,k)=>s+((n>>k)&1)*v[j],0)))
+ }
+ reset()
+}
+function inspect(){
+ $("site").value=site+1
+ put("siteTitle",symbols[row.atomic_numbers[site]]+" · atom "+(site+1))
+ pairs("atomDetails",[["Position (Å)",atomVector(points[site])],
+ ["Force (eV/Å)",forceNorm.length?atomVector(row.forces_ev_a[site]):null],
+ ["Force magnitude (eV/Å)",forceNorm.length?forceNorm[site].toPrecision(6):null],
+ ["Charge (e)",row.charges_e?.length?row.charges_e[site].toPrecision(6):null]])
+ put("legend",($("arrows").checked?"Projected force arrows share a scale set by the largest force in this frame. ":"")+(row.bond_index?"Only supplied CAD edges are drawn.":"Atoms are shown at the recorded coordinates. No bonds are inferred."))
+}
+function reset(){
+ focused=false;put("focus","Center atom");yaw=-.42;pitch=.84;$("zoom").value=1;bounds();inspect();draw()
+}
+function bounds(){
+ const p=$("cell").checked?points.concat(cell):points
+ center=[0,1,2].map(i=>{const a=p.map(z=>z[i]);return (Math.min(...a)+Math.max(...a))/2})
+ radius=Math.max(.5,...p.map(a=>Math.hypot(...a.map((x,i)=>x-center[i]))))
+}
+function draw(){
+ const box=graphic.getBoundingClientRect(),w=box.width,h=box.height,d=Math.min(2,window.devicePixelRatio||1)
+ if(!row||!w||!h)return
+ const c=palette()
+ graphic.width=Math.round(w*d);graphic.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle=c.field;ctx.fillRect(0,0,w,h)
+ const scale=Math.max(.001,Math.min(w,h)*.423/radius*Number($("zoom").value))
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
+ function project([x,y,z]){
+  const mid=focused?points[site]:center
+  x-=mid[0];y-=mid[1];z-=mid[2]
+  const u=cy*x-sy*y,v=sy*x+cy*y
+  return [w/2+scale*u,h/2-scale*(cp*v-sp*z),sp*v+cp*z]
+ }
+ const dot=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2)}
+ const line=(a,b)=>{ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+ const view=points.map(project)
+ ctx.strokeStyle=c.cell;ctx.lineWidth=1;ctx.setLineDash([5,4])
+ if(cell.length&&$("cell").checked){
+  const v=cell.map(project)
+  for(let j=0;j<8;j++) for(const bit of [1,2,4])if(!(j&bit))line(v[j],v[j|bit])
+ }
+ ctx.setLineDash([])
+ if(row.bond_index){
+  ctx.strokeStyle=c.edge;ctx.globalAlpha=.78;ctx.lineWidth=Math.min(4,Math.max(.9,.137*scale))
+  for(const [a,b] of row.bond_index)line(view[a],view[b])
+  ctx.globalAlpha=1
+ }
+ screen=view.map(([x,y,depth],i)=>{
+   const n=row.atomic_numbers[i],r=Math.max(1.65,Math.min(24,scale*(n===1 ? .27 : .43)))
+   return {x,y,depth,i,n,r}
+ }).sort((a,b)=>a.depth-b.depth)
+ for(const {x,y,r,n} of screen){
+   if(x<-r||x>w+r||y<-r||y>h+r)continue
+   dot(x,y,r);ctx.fillStyle=colour(n,c);ctx.fill()
+   ctx.strokeStyle=c.shadow;ctx.lineWidth=.7;ctx.stroke()
+   if(r>3){
+    const gloss=ctx.createRadialGradient(x-r*.3,y-r*.36,0,x,y,r)
+    gloss.addColorStop(0,"rgba(255,255,255,.48)");gloss.addColorStop(.52,"rgba(255,255,255,.05)");gloss.addColorStop(1,c.shadow)
+    ctx.fillStyle=gloss;ctx.fill()
+   }
+ }
+ if(maxForce&&$("arrows").checked){
+  ctx.strokeStyle=c.arrow;ctx.lineWidth=1.5
+  const factor=Math.min(65,.12*h)/scale/maxForce
+  for(const {x,y,i} of screen){
+   const [u,v]=project(points[i].map((a,j)=>a+row.forces_ev_a[i][j]*factor))
+   const a=Math.atan2(v-y,u-x),dist=Math.hypot(u-x,v-y)
+   if(dist<2)continue
+   line([x,y],[u,v])
+   const len=Math.min(dist*.35,6)
+   for (const sign of [-1,1])line([u,v],[u-len*Math.cos(a+sign*.49),v-len*Math.sin(a+sign*.49)])
+  }
+ }
+ const selected=screen.find(r=>r.i===site)
+ ctx.lineWidth=2.1;ctx.strokeStyle=c.selected;dot(selected.x,selected.y,selected.r+4);ctx.stroke()
+ const maxLength=Math.min(88,w*.28)/scale, order=10**Math.floor(Math.log10(maxLength))
+ const dist=[5,2,1].find(v=>v*order<=maxLength)*order
+ const dx=dist*scale
+ ctx.font="12px system-ui";ctx.fillStyle=c.ink;ctx.strokeStyle=c.ink;ctx.lineWidth=1.4
+ ctx.fillText(+dist.toPrecision(3)+" Å",14,h-23)
+ line([14,h-13],[14+dx,h-13]);for(const x of [14,14+dx])line([x,h-16],[x,h-10])
+}
+function setSite(i){site=Math.min(points.length-1,Math.max(0,i));inspect();draw()}
+graphic.onpointerdown=e=>{
+ if(e.isPrimary===false)return
+ drag={x:e.clientX,y:e.clientY,yaw,pitch,id:e.pointerId,move:false}
+ graphic.setPointerCapture(e.pointerId)
+}
+graphic.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag.id)return
+ const x=e.clientX-drag.x,y=e.clientY-drag.y
+ drag.move=drag.move||Math.hypot(x,y)>3
+ if(drag.move){yaw=drag.yaw+.011*x;pitch=drag.pitch-.011*y;draw()}
+}
+graphic.onpointerup=e=>{
+ if(!drag||e.pointerId!==drag.id)return
+ if(!drag.move){
+   const b=graphic.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top
+   let nearest,delta=Infinity
+   for(let j=screen.length-1;j>=0;j--){
+     const a=screen[j],r=Math.hypot(a.x-x,a.y-y)
+     if(r<=a.r+1){nearest=a;break}
+     if(r<delta&&r<=12){delta=r;nearest=a}
+   }
+   if(nearest)setSite(nearest.i)
+ }
+ drag=null
+}
+graphic.onpointercancel=()=>{drag=null}
+$("site").onchange=()=>setSite(Math.round(Number($("site").value)||1)-1)
+$("maximum").onclick=()=>setSite(forceNorm.indexOf(maxForce))
+$("focus").onclick=()=>{
+ focused=!focused
+ put("focus",focused?"Center frame":"Center atom")
+ draw()
+}
+$("reset").onclick=reset
+$("arrows").onchange=()=>{inspect();draw()}
+$("cell").onchange=()=>{bounds();draw()}
+$("zoom").oninput=draw
+function exportRecord(mode){
+ const filename=item.info.id+"-"+(Number(frame.value)+1)+"."+mode
+ let payload
+ if(mode==="json") payload=JSON.stringify({...record,source_info:item.info,manifest:data.manifest},null,2)+"\n"
+ else {
+  const members=row.atomic_numbers.map((z,i)=>[symbols[z],...points[i],...(row.forces_ev_a?.[i]||[])].join(" "))
+  const fields="species:S:1:pos:R:3"+(row.forces_ev_a?.length?":forces:R:3":"")
+  const header='Lattice="'+row.cell_angstrom.flat().join(" ")+'" Properties='+fields+' pbc="'+row.pbc.map(v=>v?"T":"F").join(" ")+'"'
+  payload=[row.n_atoms,header,...members,""].join("\n")
+ }
+ const url=URL.createObjectURL(new Blob([payload],{type:mode==="json"?"application/json":"chemical/x-xyz"}))
+ const a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+$("xyz").onclick=()=>exportRecord("xyz")
+$("json").onclick=()=>exportRecord("json")
+source.onchange=chooseSource;frame.onchange=chooseFrame
+for (const family of [...new Set(sampled.map(x=>x.info.family))].sort()){
+ const group=document.createElement("optgroup");group.label=family
+ for(const {info,samples} of sampled.filter(x=>x.info.family===family)){
+   group.append(option(info.id,info.id+" · "+samples.length))
+ }
+ source.append(group)
+}
+const hasSource=name=>data.sources[name]?.samples.length>0
+source.value=hasSource("moore")?"moore":sampled[0].info.id
+chooseSource()
+new ResizeObserver(draw).observe(graphic)
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{
+ const c=palette(),ns=groupElements(row.atomic_numbers)
+ Array.from($("elements").children).forEach((n,i)=>n.firstChild.style.background=colour(ns[i][0],c))
+ draw()
+})
+</script>
+</body>
+</html>

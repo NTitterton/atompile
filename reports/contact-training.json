@@ -1,0 +1,82 @@
+{
+  "rows": {
+    "frames": 2445,
+    "sites": 2446,
+    "supervised": 2141
+  },
+  "atoms": 44319,
+  "all": {
+    "sites": 2446,
+    "geometries": 2421,
+    "disposition": {
+      "selected": 2141,
+      "v1_excluded_source": 227,
+      "ambiguous": 21,
+      "duplicate": 57
+    },
+    "selected_sources": {
+      "ani1x": 17,
+      "collisions": 92,
+      "omat-rattle-300": 3,
+      "omat-rattle-500": 1,
+      "omat-sample-1000": 1,
+      "omol25": 2027
+    },
+    "answers": {
+      "C": 35,
+      "D": 1378,
+      "B": 42,
+      "E": 393,
+      "F": 265,
+      "A": 28
+    }
+  },
+  "damped": {
+    "sites": 57,
+    "geometries": 56,
+    "disposition": {
+      "selected": 57
+    },
+    "selected_sources": {
+      "collisions": 7,
+      "omat-rattle-300": 2,
+      "omat-rattle-500": 1,
+      "omat-sample-1000": 1,
+      "omol25": 46
+    },
+    "answers": {
+      "F": 1,
+      "D": 31,
+      "B": 13,
+      "E": 1,
+      "A": 10,
+      "C": 1
+    }
+  },
+  "opened": {
+    "sites": 2389,
+    "geometries": 2365,
+    "disposition": {
+      "selected": 2084,
+      "v1_excluded_source": 227,
+      "ambiguous": 21,
+      "duplicate": 57
+    },
+    "selected_sources": {
+      "ani1x": 17,
+      "collisions": 85,
+      "omat-rattle-300": 1,
+      "omol25": 1981
+    },
+    "answers": {
+      "C": 34,
+      "D": 1347,
+      "B": 29,
+      "E": 392,
+      "F": 264,
+      "A": 18
+    }
+  },
+  "sha256": "a0370b765f23951e19f6ad9bfefce020afcf19f5e80e2499471117d5c59b9c63",
+  "bytes": 3770062
+}

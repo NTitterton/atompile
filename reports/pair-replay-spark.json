@@ -1,0 +1,1022 @@
+{
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "rotors": 88,
+  "tables": {
+    "assembly_motion/train": {
+      "rows": 36864,
+      "states": {
+        "completed": 30377,
+        "collision": 6414,
+        "slipped": 71,
+        "unseated": 2
+      },
+      "contact_checks": 9
+    },
+    "assembly_motion/play": {
+      "rows": 73728,
+      "states": {
+        "completed": 61589,
+        "collision": 12050,
+        "slipped": 43,
+        "unseated": 46
+      },
+      "contact_checks": 10
+    },
+    "assembly_motion/validation": {
+      "rows": 2592,
+      "states": {
+        "completed": 2157,
+        "collision": 432,
+        "unseated": 3
+      },
+      "contact_checks": 7
+    },
+    "assembly_motion/test": {
+      "rows": 2688,
+      "states": {
+        "collision": 1182,
+        "completed": 1502,
+        "slipped": 2,
+        "unseated": 2
+      },
+      "contact_checks": 20
+    },
+    "assembly_edits/test": {
+      "rows": 5376,
+      "states": {
+        "collision": 2173,
+        "completed": 3201,
+        "slipped": 2
+      },
+      "contact_checks": 32
+    },
+    "library_motion/train": {
+      "rows": 69336,
+      "states": {
+        "completed": 60732,
+        "collision": 8582,
+        "unseated": 22
+      },
+      "contact_checks": 7
+    },
+    "library_motion/play": {
+      "rows": 36864,
+      "states": {
+        "completed": 30146,
+        "collision": 6708,
+        "unseated": 10
+      },
+      "contact_checks": 7
+    },
+    "library_motion/validation": {
+      "rows": 4608,
+      "states": {
+        "completed": 3614,
+        "collision": 993,
+        "unseated": 1
+      },
+      "contact_checks": 13
+    },
+    "library_motion/test": {
+      "rows": 9200,
+      "states": {
+        "collision": 3556,
+        "completed": 5642,
+        "slipped": 2
+      },
+      "contact_checks": 17
+    },
+    "powered_motion/train": {
+      "rows": 36864,
+      "states": {
+        "completed": 36763,
+        "unseated": 6,
+        "collision": 95
+      },
+      "contact_checks": 10
+    },
+    "powered_motion/play": {
+      "rows": 24576,
+      "states": {
+        "completed": 24489,
+        "collision": 85,
+        "unseated": 2
+      },
+      "contact_checks": 10
+    },
+    "powered_motion/validation": {
+      "rows": 4608,
+      "states": {
+        "completed": 4597,
+        "unseated": 1,
+        "collision": 10
+      },
+      "contact_checks": 8
+    },
+    "powered_motion/test": {
+      "rows": 10240,
+      "states": {
+        "completed": 10236,
+        "collision": 4
+      },
+      "contact_checks": 19
+    }
+  },
+  "mounts": 317544,
+  "sampled_poses": 169,
+  "contact_edges": 1753750,
+  "max_abs_error": {
+    "energy_ev": 1.6342482922482304e-13,
+    "fx_ev_a": 4.831690603168681e-13,
+    "fy_ev_a": 7.105427357601002e-13,
+    "fz_ev_a": 1.3145040611561853e-13,
+    "drive_ev": 4.729372449219227e-11,
+    "output_ev": 1.1095835361629725e-10,
+    "distance_a": 3.1086244689504383e-15,
+    "r_over_sigma": 1.1102230246251565e-15
+  },
+  "reruns": [
+    {
+      "table": "assembly_motion",
+      "index": 0,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 19957,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 3,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 32036,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 8,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 28,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 24000,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 31,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25500,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 32,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 1389,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 35,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 6005,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 59,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 13902,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 112,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 115,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 196,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 199,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 287,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 346,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 8017,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 420,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 7388,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 423,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 3062,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 767,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 8229,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 1102,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "unseated",
+      "actual": "unseated",
+      "steps": 0,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 1882,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 1825,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 2217,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "unseated",
+      "actual": "unseated",
+      "steps": 0,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 0,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 472,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 8007,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 24,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 24000,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 27,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25500,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 31,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 5794,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 52,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 35150,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 96,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 99,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 168,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 171,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 190,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 30646,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 296,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 19134,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 341,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 363,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 17896,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 971,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 2304,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25600,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 2307,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 27200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 2308,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 11087,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 2339,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 2491,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3072,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 12031,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3075,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 13545,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3076,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3091,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3840,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3843,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3926,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 10728,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 4475,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 21879,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 4608,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 255,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 4611,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 1492,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 4677,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 5195,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 5332,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 2269,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 0,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 1215,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 3,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 27200,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 4,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25600,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 19,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 2676,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 2300,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 8456,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 2303,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 9581,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 2304,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 2343,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 4604,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 4607,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 4698,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 13441,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 5343,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 51092,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 6896,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 390,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 6899,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 1934,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 6911,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 6936,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 9124,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 2269,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 0,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25600,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 3,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25600,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 1835,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 1196,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 2048,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 2051,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 3110,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 25375,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 4096,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 4099,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 6144,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 6147,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 8192,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 8195,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 8683,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 2392,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 8704,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 8707,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 9216,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 9219,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 9728,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 9731,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    }
+  ],
+  "different": 0,
+  "steps": 3254503
+}

@@ -1,0 +1,2260 @@
+{
+  "version": "local-force-v1",
+  "settings": {
+    "version": "local-force-v1",
+    "seed": 56191,
+    "excluded_force_sources": [
+      "ani2x"
+    ],
+    "sizes": {
+      "train": 16384,
+      "play": 4096,
+      "validation": 1536,
+      "test": 2048
+    },
+    "sft": {
+      "epochs": 4,
+      "lr": 0.0001,
+      "head_lr": 0.00035,
+      "decay": 0.01,
+      "batch": 112,
+      "warmup": 0.06,
+      "full_weight": 0.12,
+      "weight": {
+        "science": 1.0
+      }
+    },
+    "rl": {
+      "epochs": 4,
+      "lr": 2.5e-05,
+      "head_lr": 0.0001,
+      "batch": 96,
+      "group": 16,
+      "format_weight": 0.1,
+      "kl": 0.06,
+      "entropy": 0.008,
+      "temperature": 1.0,
+      "rehearsal": 0.15,
+      "rehearsal_fraction": 0.25,
+      "warmup": 0.05,
+      "decay": 0.01
+    },
+    "selection": "mean signed alignment of top local direction with normalized force",
+    "bootstrap": {
+      "seed": 23084,
+      "samples": 4096,
+      "unit": "reduced composition"
+    }
+  },
+  "development": "816a5f905f17b550ea17e246693a5eac2b9949e95784318c3ec192bc3080d01c",
+  "validation_controls": {
+    "all": {
+      "away": {
+        "rows": 1536,
+        "alignment": 0.20556391791127823,
+        "correct": 615,
+        "accuracy": 0.400390625,
+        "downhill": 0.625,
+        "counts": {
+          "B": 1536
+        }
+      },
+      "training_mode": {
+        "rows": 1536,
+        "alignment": 0.20556391791127823,
+        "correct": 615,
+        "accuracy": 0.400390625,
+        "downhill": 0.625,
+        "counts": {
+          "B": 1536
+        }
+      },
+      "radial": {
+        "rows": 1536,
+        "alignment": 0.28584290933188955,
+        "correct": 597,
+        "accuracy": 0.388671875,
+        "downhill": 0.673828125,
+        "counts": {
+          "A": 299,
+          "B": 514,
+          "C": 142,
+          "D": 297,
+          "E": 129,
+          "F": 155
+        }
+      },
+      "ideal": {
+        "rows": 1536,
+        "alignment": 0.8686442846259373,
+        "correct": 1536,
+        "accuracy": 1.0,
+        "downhill": 1.0,
+        "counts": {
+          "A": 314,
+          "B": 615,
+          "C": 154,
+          "D": 231,
+          "E": 102,
+          "F": 120
+        }
+      }
+    },
+    "hydrogen_carbon": {
+      "away": {
+        "rows": 766,
+        "alignment": 0.05628479013297634,
+        "correct": 255,
+        "accuracy": 0.3328981723237598,
+        "downhill": 0.5274151436031331,
+        "counts": {
+          "B": 766
+        }
+      },
+      "training_mode": {
+        "rows": 766,
+        "alignment": 0.05628479013297634,
+        "correct": 255,
+        "accuracy": 0.3328981723237598,
+        "downhill": 0.5274151436031331,
+        "counts": {
+          "B": 766
+        }
+      },
+      "radial": {
+        "rows": 766,
+        "alignment": 0.3189963435957728,
+        "correct": 318,
+        "accuracy": 0.4151436031331593,
+        "downhill": 0.6932114882506527,
+        "counts": {
+          "A": 217,
+          "B": 227,
+          "C": 74,
+          "D": 130,
+          "E": 59,
+          "F": 59
+        }
+      },
+      "ideal": {
+        "rows": 766,
+        "alignment": 0.8769521304335263,
+        "correct": 766,
+        "accuracy": 1.0,
+        "downhill": 1.0,
+        "counts": {
+          "A": 212,
+          "B": 255,
+          "C": 80,
+          "D": 108,
+          "E": 56,
+          "F": 55
+        }
+      }
+    },
+    "other": {
+      "away": {
+        "rows": 770,
+        "alignment": 0.3540675697011214,
+        "correct": 360,
+        "accuracy": 0.4675324675324675,
+        "downhill": 0.7220779220779221,
+        "counts": {
+          "B": 770
+        }
+      },
+      "training_mode": {
+        "rows": 770,
+        "alignment": 0.3540675697011214,
+        "correct": 360,
+        "accuracy": 0.4675324675324675,
+        "downhill": 0.7220779220779221,
+        "counts": {
+          "B": 770
+        }
+      },
+      "radial": {
+        "rows": 770,
+        "alignment": 0.25286170070054587,
+        "correct": 279,
+        "accuracy": 0.36233766233766235,
+        "downhill": 0.6545454545454545,
+        "counts": {
+          "A": 82,
+          "B": 287,
+          "C": 68,
+          "D": 167,
+          "E": 70,
+          "F": 96
+        }
+      },
+      "ideal": {
+        "rows": 770,
+        "alignment": 0.8603795964589069,
+        "correct": 770,
+        "accuracy": 1.0,
+        "downhill": 1.0,
+        "counts": {
+          "A": 102,
+          "B": 360,
+          "C": 74,
+          "D": 123,
+          "E": 46,
+          "F": 65
+        }
+      }
+    }
+  },
+  "diagnostic": {
+    "method": "GFN2-xTB",
+    "measurements": 3072,
+    "sites": 128,
+    "frame_choices": [
+      "+x",
+      "-x",
+      "+y",
+      "-y",
+      "+z",
+      "-z"
+    ],
+    "steps_angstrom": [
+      0.005,
+      0.025
+    ],
+    "max_abs_error_ev_a": {
+      "0.005": 0.0009533397766836593,
+      "0.025": 0.023870466279445335
+    }
+  },
+  "test": "79cea8110475c9e81836f0e89a8f96b604854d2c213e1ce06f57a1b78dd72f66",
+  "selection": {
+    "format": "local-force-v1",
+    "model": "gpt-oss",
+    "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "parent": "3a17a319e777e3e5af77ad20e55b5cd61dd5ac87c16b83514f256bdbfaf6379b",
+    "source": "8cd4e758459ce3b0ae9d2dd75536c8a000f928c985feac20cf15827c7400232a",
+    "training": {
+      "sft": "d980adbf181d6a26f5fe190b5d057733d88c9b57fedde7bfe4c862f0e87af952",
+      "rl": "e68836949cab24ea1ff6ac9582d0fe12ad11cf4b7c329c173da8e399222cae0a"
+    },
+    "selection": "mean signed alignment of top local direction with normalized force",
+    "recommended": "supervised",
+    "alternatives": {
+      "supervised": {
+        "phase": "sft",
+        "epoch": 3,
+        "sha256": "3b590a02732f54a073f6d39c595283299e101d93a737aa7556978e94467292a3",
+        "validation": 0.2792331106667218
+      },
+      "self_play": {
+        "phase": "rl",
+        "epoch": 2,
+        "sha256": "db1ea1902c8098e0f4737bb1ee20a0c6ec9e656d5fdbf844b10c231a888ed93a",
+        "validation": 0.27823671057187305
+      }
+    }
+  },
+  "scores": {
+    "local": {
+      "all": {
+        "pretrained": {
+          "rows": 2048,
+          "alignment": -0.1546521567635344,
+          "correct": 432,
+          "accuracy": 0.2109375,
+          "downhill": 0.40283203125,
+          "counts": {
+            "A": 1881,
+            "B": 87,
+            "C": 16,
+            "D": 61,
+            "E": 3
+          }
+        },
+        "placement": {
+          "rows": 2048,
+          "alignment": 0.09012780663460399,
+          "correct": 578,
+          "accuracy": 0.2822265625,
+          "downhill": 0.5478515625,
+          "counts": {
+            "A": 90,
+            "B": 1284,
+            "C": 540,
+            "D": 63,
+            "E": 59,
+            "F": 12
+          }
+        },
+        "supervised": {
+          "rows": 2048,
+          "alignment": 0.25693056493936817,
+          "correct": 844,
+          "accuracy": 0.412109375,
+          "downhill": 0.65966796875,
+          "counts": {
+            "A": 525,
+            "B": 1474,
+            "C": 1,
+            "D": 23,
+            "E": 6,
+            "F": 19
+          }
+        },
+        "self_play": {
+          "rows": 2048,
+          "alignment": 0.2768616231923417,
+          "correct": 875,
+          "accuracy": 0.42724609375,
+          "downhill": 0.67041015625,
+          "counts": {
+            "A": 269,
+            "B": 1774,
+            "C": 1,
+            "D": 3,
+            "F": 1
+          }
+        },
+        "away": {
+          "rows": 2048,
+          "alignment": 0.18194258812114142,
+          "correct": 778,
+          "accuracy": 0.3798828125,
+          "downhill": 0.61767578125,
+          "counts": {
+            "B": 2048
+          }
+        },
+        "training_mode": {
+          "rows": 2048,
+          "alignment": 0.18194258812114142,
+          "correct": 778,
+          "accuracy": 0.3798828125,
+          "downhill": 0.61767578125,
+          "counts": {
+            "B": 2048
+          }
+        },
+        "radial": {
+          "rows": 2048,
+          "alignment": 0.28644970384587193,
+          "correct": 823,
+          "accuracy": 0.40185546875,
+          "downhill": 0.68701171875,
+          "counts": {
+            "A": 402,
+            "B": 731,
+            "C": 171,
+            "D": 353,
+            "E": 211,
+            "F": 180
+          }
+        },
+        "ideal": {
+          "rows": 2048,
+          "alignment": 0.8686033570936268,
+          "correct": 2048,
+          "accuracy": 1.0,
+          "downhill": 1.0,
+          "counts": {
+            "A": 423,
+            "B": 778,
+            "C": 202,
+            "D": 310,
+            "E": 172,
+            "F": 163
+          }
+        }
+      },
+      "hydrogen_carbon": {
+        "pretrained": {
+          "rows": 1031,
+          "alignment": -0.11058713945168688,
+          "correct": 247,
+          "accuracy": 0.23957322987390883,
+          "downhill": 0.42870999030067897,
+          "counts": {
+            "A": 1007,
+            "B": 3,
+            "C": 4,
+            "D": 16,
+            "E": 1
+          }
+        },
+        "placement": {
+          "rows": 1031,
+          "alignment": 0.010104833790030826,
+          "correct": 260,
+          "accuracy": 0.2521823472356935,
+          "downhill": 0.49369544131910764,
+          "counts": {
+            "A": 55,
+            "B": 580,
+            "C": 284,
+            "D": 53,
+            "E": 49,
+            "F": 10
+          }
+        },
+        "supervised": {
+          "rows": 1031,
+          "alignment": 0.20996723680314403,
+          "correct": 405,
+          "accuracy": 0.39282250242483024,
+          "downhill": 0.6294859359844811,
+          "counts": {
+            "A": 383,
+            "B": 628,
+            "C": 1,
+            "D": 13,
+            "E": 1,
+            "F": 5
+          }
+        },
+        "self_play": {
+          "rows": 1031,
+          "alignment": 0.25745973106978487,
+          "correct": 434,
+          "accuracy": 0.4209505334626576,
+          "downhill": 0.6556741028128031,
+          "counts": {
+            "A": 213,
+            "B": 816,
+            "D": 2
+          }
+        },
+        "away": {
+          "rows": 1031,
+          "alignment": 0.1035876891937584,
+          "correct": 355,
+          "accuracy": 0.3443258971871969,
+          "downhill": 0.5693501454898157,
+          "counts": {
+            "B": 1031
+          }
+        },
+        "training_mode": {
+          "rows": 1031,
+          "alignment": 0.1035876891937584,
+          "correct": 355,
+          "accuracy": 0.3443258971871969,
+          "downhill": 0.5693501454898157,
+          "counts": {
+            "B": 1031
+          }
+        },
+        "radial": {
+          "rows": 1031,
+          "alignment": 0.3562831715711533,
+          "correct": 474,
+          "accuracy": 0.4597478176527643,
+          "downhill": 0.7264791464597479,
+          "counts": {
+            "A": 284,
+            "B": 348,
+            "C": 95,
+            "D": 147,
+            "E": 86,
+            "F": 71
+          }
+        },
+        "ideal": {
+          "rows": 1031,
+          "alignment": 0.8715953656094317,
+          "correct": 1031,
+          "accuracy": 1.0,
+          "downhill": 1.0,
+          "counts": {
+            "A": 255,
+            "B": 355,
+            "C": 99,
+            "D": 154,
+            "E": 81,
+            "F": 87
+          }
+        }
+      },
+      "other": {
+        "pretrained": {
+          "rows": 1017,
+          "alignment": -0.19932377215047126,
+          "correct": 185,
+          "accuracy": 0.18190757128810225,
+          "downhill": 0.37659783677482794,
+          "counts": {
+            "A": 874,
+            "B": 84,
+            "C": 12,
+            "D": 45,
+            "E": 2
+          }
+        },
+        "placement": {
+          "rows": 1017,
+          "alignment": 0.17125237399227844,
+          "correct": 318,
+          "accuracy": 0.31268436578171094,
+          "downhill": 0.6027531956735497,
+          "counts": {
+            "A": 35,
+            "B": 704,
+            "C": 256,
+            "D": 10,
+            "E": 10,
+            "F": 2
+          }
+        },
+        "supervised": {
+          "rows": 1017,
+          "alignment": 0.304540389234793,
+          "correct": 439,
+          "accuracy": 0.43166175024582104,
+          "downhill": 0.6902654867256637,
+          "counts": {
+            "A": 142,
+            "B": 846,
+            "D": 10,
+            "E": 5,
+            "F": 14
+          }
+        },
+        "self_play": {
+          "rows": 1017,
+          "alignment": 0.29653060134215103,
+          "correct": 441,
+          "accuracy": 0.4336283185840708,
+          "downhill": 0.6853490658800393,
+          "counts": {
+            "A": 56,
+            "B": 958,
+            "C": 1,
+            "D": 1,
+            "F": 1
+          }
+        },
+        "away": {
+          "rows": 1017,
+          "alignment": 0.2613761188921659,
+          "correct": 423,
+          "accuracy": 0.415929203539823,
+          "downhill": 0.6666666666666666,
+          "counts": {
+            "B": 1017
+          }
+        },
+        "training_mode": {
+          "rows": 1017,
+          "alignment": 0.2613761188921659,
+          "correct": 423,
+          "accuracy": 0.415929203539823,
+          "downhill": 0.6666666666666666,
+          "counts": {
+            "B": 1017
+          }
+        },
+        "radial": {
+          "rows": 1017,
+          "alignment": 0.21565491011453947,
+          "correct": 349,
+          "accuracy": 0.34316617502458213,
+          "downhill": 0.6470009832841691,
+          "counts": {
+            "A": 118,
+            "B": 383,
+            "C": 76,
+            "D": 206,
+            "E": 125,
+            "F": 109
+          }
+        },
+        "ideal": {
+          "rows": 1017,
+          "alignment": 0.8655701606533172,
+          "correct": 1017,
+          "accuracy": 1.0,
+          "downhill": 1.0,
+          "counts": {
+            "A": 168,
+            "B": 423,
+            "C": 103,
+            "D": 156,
+            "E": 91,
+            "F": 76
+          }
+        }
+      }
+    },
+    "cartesian": {
+      "all": {
+        "pretrained": {
+          "rows": 2048,
+          "alignment": 0.008114533785589352,
+          "correct": 370,
+          "accuracy": 0.1806640625,
+          "downhill": 0.49267578125,
+          "counts": {
+            "A": 2043,
+            "B": 2,
+            "C": 1,
+            "E": 2
+          }
+        },
+        "placement": {
+          "rows": 2048,
+          "alignment": 0.013795397896704309,
+          "correct": 402,
+          "accuracy": 0.1962890625,
+          "downhill": 0.51806640625,
+          "counts": {
+            "A": 559,
+            "B": 546,
+            "C": 277,
+            "D": 128,
+            "E": 304,
+            "F": 234
+          }
+        },
+        "ideal": {
+          "rows": 2048,
+          "alignment": 0.8549166876752851,
+          "correct": 2048,
+          "accuracy": 1.0,
+          "downhill": 1.0,
+          "counts": {
+            "A": 370,
+            "B": 345,
+            "C": 309,
+            "D": 325,
+            "E": 336,
+            "F": 363
+          }
+        }
+      }
+    },
+    "contacts_local": {
+      "all": {
+        "pretrained": {
+          "rows": 128,
+          "alignment": -0.42861406110035416,
+          "correct": 19,
+          "accuracy": 0.1484375,
+          "downhill": 0.21875,
+          "counts": {
+            "A": 126,
+            "C": 1,
+            "E": 1
+          }
+        },
+        "placement": {
+          "rows": 128,
+          "alignment": 0.43045100978779555,
+          "correct": 63,
+          "accuracy": 0.4921875,
+          "downhill": 0.7734375,
+          "counts": {
+            "A": 5,
+            "B": 116,
+            "C": 7
+          }
+        },
+        "supervised": {
+          "rows": 128,
+          "alignment": 0.37197665320123025,
+          "correct": 57,
+          "accuracy": 0.4453125,
+          "downhill": 0.765625,
+          "counts": {
+            "A": 6,
+            "B": 103,
+            "D": 18,
+            "F": 1
+          }
+        },
+        "self_play": {
+          "rows": 128,
+          "alignment": 0.43503349409293457,
+          "correct": 64,
+          "accuracy": 0.5,
+          "downhill": 0.7890625,
+          "counts": {
+            "B": 123,
+            "D": 5
+          }
+        },
+        "away": {
+          "rows": 128,
+          "alignment": 0.43402817664592497,
+          "correct": 64,
+          "accuracy": 0.5,
+          "downhill": 0.78125,
+          "counts": {
+            "B": 128
+          }
+        },
+        "training_mode": {
+          "rows": 128,
+          "alignment": 0.43402817664592497,
+          "correct": 64,
+          "accuracy": 0.5,
+          "downhill": 0.78125,
+          "counts": {
+            "B": 128
+          }
+        },
+        "radial": {
+          "rows": 128,
+          "alignment": 0.4462560365179886,
+          "correct": 56,
+          "accuracy": 0.4375,
+          "downhill": 0.84375,
+          "counts": {
+            "A": 2,
+            "B": 60,
+            "C": 10,
+            "D": 48,
+            "E": 4,
+            "F": 4
+          }
+        },
+        "ideal": {
+          "rows": 128,
+          "alignment": 0.8653378360041735,
+          "correct": 128,
+          "accuracy": 1.0,
+          "downhill": 1.0,
+          "counts": {
+            "A": 19,
+            "B": 64,
+            "C": 3,
+            "D": 20,
+            "E": 12,
+            "F": 10
+          }
+        }
+      }
+    },
+    "contacts_file": {
+      "all": {
+        "pretrained": {
+          "rows": 128,
+          "alignment": 0.02741700294826831,
+          "correct": 12,
+          "accuracy": 0.09375,
+          "downhill": 0.546875,
+          "counts": {
+            "A": 128
+          }
+        },
+        "placement": {
+          "rows": 128,
+          "alignment": -0.0835631742832289,
+          "correct": 19,
+          "accuracy": 0.1484375,
+          "downhill": 0.4296875,
+          "counts": {
+            "A": 7,
+            "B": 42,
+            "C": 55,
+            "F": 24
+          }
+        },
+        "ideal": {
+          "rows": 128,
+          "alignment": 0.847357639659788,
+          "correct": 128,
+          "accuracy": 1.0,
+          "downhill": 1.0,
+          "counts": {
+            "A": 12,
+            "B": 10,
+            "C": 20,
+            "D": 23,
+            "E": 31,
+            "F": 32
+          }
+        }
+      }
+    }
+  },
+  "paired_alignment": {
+    "local_supervised_minus_cartesian_placement": {
+      "delta": 0.2431351670426638,
+      "percentile95": [
+        0.17572211487542988,
+        0.3095342695195057
+      ]
+    },
+    "local_supervised_minus_local_placement": {
+      "delta": 0.16680275830476415,
+      "percentile95": [
+        0.12336560559956067,
+        0.20622616066880287
+      ]
+    },
+    "local_supervised_minus_local_away": {
+      "delta": 0.07498797681822672,
+      "percentile95": [
+        0.037799808665741993,
+        0.11677901708695343
+      ]
+    },
+    "local_supervised_minus_local_radial": {
+      "delta": -0.0295191389065038,
+      "percentile95": [
+        -0.0679427757559954,
+        0.015634140640116086
+      ]
+    },
+    "local_self_play_minus_local_supervised": {
+      "delta": 0.01993105825297356,
+      "percentile95": [
+        -0.004586132954920142,
+        0.045478868481396324
+      ]
+    },
+    "local_placement_minus_cartesian_placement": {
+      "delta": 0.07633240873789968,
+      "percentile95": [
+        0.02372444597881433,
+        0.12486026811545836
+      ]
+    }
+  },
+  "energy": {
+    "local": {
+      "0.005": {
+        "aggregate": {
+          "pretrained": {
+            "trials": 128,
+            "lower": 36,
+            "mean_mev": 3.7970408290775026,
+            "median_mev": 2.5629776549749295,
+            "worst_mev": 21.655481747984595
+          },
+          "placement": {
+            "trials": 128,
+            "lower": 88,
+            "mean_mev": -3.0713303846567896,
+            "median_mev": -1.5691472027583586,
+            "worst_mev": 11.001084583313059
+          },
+          "supervised": {
+            "trials": 128,
+            "lower": 83,
+            "mean_mev": -1.8770638721825605,
+            "median_mev": -1.4402674935354298,
+            "worst_mev": 17.777107158508443
+          },
+          "self_play": {
+            "trials": 128,
+            "lower": 85,
+            "mean_mev": -2.465151810493893,
+            "median_mev": -1.508202020090721,
+            "worst_mev": 12.676653518610692
+          },
+          "away": {
+            "trials": 128,
+            "lower": 85,
+            "mean_mev": -2.6363398238409275,
+            "median_mev": -1.508202020090721,
+            "worst_mev": 12.676653518610692
+          },
+          "training_mode": {
+            "trials": 128,
+            "lower": 85,
+            "mean_mev": -2.6363398238409275,
+            "median_mev": -1.508202020090721,
+            "worst_mev": 12.676653518610692
+          },
+          "radial": {
+            "trials": 128,
+            "lower": 89,
+            "mean_mev": -3.282891121623166,
+            "median_mev": -1.5136229148993152,
+            "worst_mev": 7.731223294513256
+          },
+          "xtb": {
+            "trials": 128,
+            "lower": 128,
+            "mean_mev": -5.9983203397955265,
+            "median_mev": -3.99799228671327,
+            "worst_mev": -0.19276939883638988
+          },
+          "airebo": {
+            "trials": 128,
+            "lower": 98,
+            "mean_mev": -2.9120325549776283,
+            "median_mev": -1.4780628381458882,
+            "worst_mev": 14.147752013514037
+          },
+          "pbe-def2-svp-1": {
+            "trials": 128,
+            "lower": 121,
+            "mean_mev": -5.69362503194526,
+            "median_mev": -3.4019745497744225,
+            "worst_mev": 1.6321283198976744
+          },
+          "aimnet2": {
+            "trials": 128,
+            "lower": 125,
+            "mean_mev": -5.898317247183371,
+            "median_mev": -3.5619303708926964,
+            "worst_mev": 1.7965160029689287
+          },
+          "best_energy": {
+            "trials": 128,
+            "lower": 128,
+            "mean_mev": -6.001625913031106,
+            "median_mev": -3.99799228671327,
+            "worst_mev": -0.24420637328148587
+          },
+          "stay": {
+            "trials": 128,
+            "lower": 0,
+            "mean_mev": 0.0,
+            "median_mev": 0.0,
+            "worst_mev": 0.0
+          },
+          "uniform_exact": {
+            "expected_lower": 55.0,
+            "mean_mev": 0.46534649683493967
+          }
+        },
+        "fragments": {
+          "h15558-2-damped": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 8,
+              "mean_mev": 4.056535959193752,
+              "median_mev": 2.5574338211526992,
+              "worst_mev": 19.1757878790213
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 26,
+              "mean_mev": -3.7948996165084736,
+              "median_mev": -1.7263992118614624,
+              "worst_mev": 9.505723960046453
+            },
+            "supervised": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -2.470947517821287,
+              "median_mev": -1.578384272306721,
+              "worst_mev": 9.505723960046453
+            },
+            "self_play": {
+              "trials": 32,
+              "lower": 23,
+              "mean_mev": -2.522725058049957,
+              "median_mev": -1.578384272306721,
+              "worst_mev": 12.676653518610692
+            },
+            "away": {
+              "trials": 32,
+              "lower": 23,
+              "mean_mev": -2.894838053201454,
+              "median_mev": -1.578384272306721,
+              "worst_mev": 12.676653518610692
+            },
+            "training_mode": {
+              "trials": 32,
+              "lower": 23,
+              "mean_mev": -2.894838053201454,
+              "median_mev": -1.578384272306721,
+              "worst_mev": 12.676653518610692
+            },
+            "radial": {
+              "trials": 32,
+              "lower": 22,
+              "mean_mev": -3.066868343815088,
+              "median_mev": -1.3049899674797416,
+              "worst_mev": 7.0248107742827415
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -6.053319445904037,
+              "median_mev": -3.3417159093005466,
+              "worst_mev": -0.19392728631828504
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 23,
+              "mean_mev": -1.542999262753142,
+              "median_mev": -0.5611014111082113,
+              "worst_mev": 14.147752013514037
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 31,
+              "mean_mev": -5.798618665934896,
+              "median_mev": -2.8795489689628084,
+              "worst_mev": 1.6321283198976744
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 30,
+              "mean_mev": -5.859762946514024,
+              "median_mev": -3.2841071282518897,
+              "worst_mev": 1.7965160029689287
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -6.0569066452274,
+              "median_mev": -3.3417159093005466,
+              "worst_mev": -0.3087176646658918
+            }
+          },
+          "h15558-2-opened": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 10,
+              "mean_mev": 3.5241015814335697,
+              "median_mev": 2.5603582946587267,
+              "worst_mev": 21.368420271301147
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 19,
+              "mean_mev": -2.239653326526536,
+              "median_mev": -1.4837674134469125,
+              "worst_mev": 9.139461568793195
+            },
+            "supervised": {
+              "trials": 32,
+              "lower": 19,
+              "mean_mev": -1.7812973507602692,
+              "median_mev": -1.2258699855465238,
+              "worst_mev": 7.958195324818007
+            },
+            "self_play": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -1.916919878617307,
+              "median_mev": -1.4837674134469125,
+              "worst_mev": 9.648552691942314
+            },
+            "away": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -2.3516319863645663,
+              "median_mev": -1.4837674134469125,
+              "worst_mev": 9.648552691942314
+            },
+            "training_mode": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -2.3516319863645663,
+              "median_mev": -1.4837674134469125,
+              "worst_mev": 9.648552691942314
+            },
+            "radial": {
+              "trials": 32,
+              "lower": 22,
+              "mean_mev": -3.512021951870281,
+              "median_mev": -1.69404100211068,
+              "worst_mev": 7.731223294513256
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.91977898697138,
+              "median_mev": -5.361180830163903,
+              "worst_mev": -0.29982642854520236
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 26,
+              "mean_mev": -4.240717069066591,
+              "median_mev": -1.853073679399131,
+              "worst_mev": 7.820865464054805
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 30,
+              "mean_mev": -5.684791463025363,
+              "median_mev": -4.153350529009003,
+              "worst_mev": 1.013087147157421
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.883255349523608,
+              "median_mev": -5.361180830163903,
+              "worst_mev": -0.29982642854520236
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.9227900315903526,
+              "median_mev": -5.361180830163903,
+              "worst_mev": -0.29982642854520236
+            }
+          },
+          "h15703-2-damped": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 8,
+              "mean_mev": 4.095894288631996,
+              "median_mev": 2.5881355411456752,
+              "worst_mev": 19.500643452602162
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 23,
+              "mean_mev": -3.7405909800796167,
+              "median_mev": -1.750262108998868,
+              "worst_mev": 11.001084583313059
+            },
+            "supervised": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -1.6809797223515943,
+              "median_mev": -1.3170435036045092,
+              "worst_mev": 17.777107158508443
+            },
+            "self_play": {
+              "trials": 32,
+              "lower": 22,
+              "mean_mev": -3.057030588038856,
+              "median_mev": -1.5806343793656197,
+              "worst_mev": 12.637762880103764
+            },
+            "away": {
+              "trials": 32,
+              "lower": 22,
+              "mean_mev": -2.934957538528238,
+              "median_mev": -1.5806343793656197,
+              "worst_mev": 12.637762880103764
+            },
+            "training_mode": {
+              "trials": 32,
+              "lower": 22,
+              "mean_mev": -2.934957538528238,
+              "median_mev": -1.5806343793656197,
+              "worst_mev": 12.637762880103764
+            },
+            "radial": {
+              "trials": 32,
+              "lower": 23,
+              "mean_mev": -3.048277731977578,
+              "median_mev": -1.3030174972072928,
+              "worst_mev": 6.888846750371158
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -6.061883409785196,
+              "median_mev": -3.3020105274772504,
+              "worst_mev": -0.19276939883638988
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 23,
+              "mean_mev": -1.5650738114558749,
+              "median_mev": -0.5554730962558097,
+              "worst_mev": 13.695765685724837
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 31,
+              "mean_mev": -5.76884534375921,
+              "median_mev": -2.6235798100060492,
+              "worst_mev": 1.5435452114616055
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 31,
+              "mean_mev": -5.950198175391108,
+              "median_mev": -3.234145343185446,
+              "worst_mev": 0.47204369980136107
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -6.065508601821534,
+              "median_mev": -3.3020105274772504,
+              "worst_mev": -0.24420637328148587
+            }
+          },
+          "h15703-2-opened": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 10,
+              "mean_mev": 3.5116314870506926,
+              "median_mev": 2.5177385173265066,
+              "worst_mev": 21.655481747984595
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -2.510177615512532,
+              "median_mev": -1.508202020090721,
+              "worst_mev": 8.810704890265697
+            },
+            "supervised": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -1.5750308977970917,
+              "median_mev": -1.508202020090721,
+              "worst_mev": 9.610054519271216
+            },
+            "self_play": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -2.363931717269452,
+              "median_mev": -1.508202020090721,
+              "worst_mev": 9.610054519271216
+            },
+            "away": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -2.363931717269452,
+              "median_mev": -1.508202020090721,
+              "worst_mev": 9.610054519271216
+            },
+            "training_mode": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -2.363931717269452,
+              "median_mev": -1.508202020090721,
+              "worst_mev": 9.610054519271216
+            },
+            "radial": {
+              "trials": 32,
+              "lower": 22,
+              "mean_mev": -3.504396458829717,
+              "median_mev": -1.858959275068628,
+              "worst_mev": 7.322686471297857
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.9582995165214925,
+              "median_mev": -5.144354100480086,
+              "worst_mev": -0.2610434289636032
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 26,
+              "mean_mev": -4.2993400766349055,
+              "median_mev": -2.1732590449801137,
+              "worst_mev": 7.75922297748366
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 29,
+              "mean_mev": -5.52224465506157,
+              "median_mev": -3.362865645499369,
+              "worst_mev": 1.5177817890617007
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.900052517304744,
+              "median_mev": -5.144354100480086,
+              "worst_mev": -0.2610434289636032
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.9612983734851355,
+              "median_mev": -5.144354100480086,
+              "worst_mev": -0.2610434289636032
+            }
+          }
+        }
+      },
+      "0.025": {
+        "aggregate": {
+          "pretrained": {
+            "trials": 128,
+            "lower": 16,
+            "mean_mev": 31.116215301077332,
+            "median_mev": 24.58611562974511,
+            "worst_mev": 122.37272634820329
+          },
+          "placement": {
+            "trials": 128,
+            "lower": 54,
+            "mean_mev": -4.08222131664715,
+            "median_mev": 2.7977983413620677,
+            "worst_mev": 64.5833062312704
+          },
+          "supervised": {
+            "trials": 128,
+            "lower": 49,
+            "mean_mev": 1.6474185913093464,
+            "median_mev": 3.890969130338817,
+            "worst_mev": 93.60429873572684
+          },
+          "self_play": {
+            "trials": 128,
+            "lower": 52,
+            "mean_mev": -1.110979628103692,
+            "median_mev": 3.13815644733495,
+            "worst_mev": 66.49057339745923
+          },
+          "away": {
+            "trials": 128,
+            "lower": 52,
+            "mean_mev": -1.8843871252549604,
+            "median_mev": 3.13815644733495,
+            "worst_mev": 66.49057339745923
+          },
+          "training_mode": {
+            "trials": 128,
+            "lower": 52,
+            "mean_mev": -1.8843871252549604,
+            "median_mev": 3.13815644733495,
+            "worst_mev": 66.49057339745923
+          },
+          "radial": {
+            "trials": 128,
+            "lower": 56,
+            "mean_mev": -5.708221525896562,
+            "median_mev": 1.723098718912297,
+            "worst_mev": 46.444109604180994
+          },
+          "xtb": {
+            "trials": 128,
+            "lower": 90,
+            "mean_mev": -19.778355350672072,
+            "median_mev": -12.586628798203492,
+            "worst_mev": 12.404177867438193
+          },
+          "airebo": {
+            "trials": 128,
+            "lower": 61,
+            "mean_mev": -4.1157487134828585,
+            "median_mev": 3.890969130338817,
+            "worst_mev": 80.77707235588605
+          },
+          "pbe-def2-svp-1": {
+            "trials": 128,
+            "lower": 77,
+            "mean_mev": -17.81549387779613,
+            "median_mev": -7.051942629232144,
+            "worst_mev": 20.655581586424887
+          },
+          "aimnet2": {
+            "trials": 128,
+            "lower": 86,
+            "mean_mev": -19.484839169837898,
+            "median_mev": -11.071880914755639,
+            "worst_mev": 20.106749895376197
+          },
+          "best_energy": {
+            "trials": 128,
+            "lower": 92,
+            "mean_mev": -20.188269952885918,
+            "median_mev": -12.586628798203492,
+            "worst_mev": 11.635695854238293
+          },
+          "stay": {
+            "trials": 128,
+            "lower": 0,
+            "mean_mev": 0.0,
+            "median_mev": 0.0,
+            "worst_mev": 0.0
+          },
+          "uniform_exact": {
+            "expected_lower": 33.0,
+            "mean_mev": 11.642184866695438
+          }
+        },
+        "fragments": {
+          "h15558-2-damped": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 3,
+              "mean_mev": 32.365282410317775,
+              "median_mev": 25.623353655305436,
+              "worst_mev": 110.1265977570165
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 14,
+              "mean_mev": -7.740406892864371,
+              "median_mev": 1.9669800744850363,
+              "worst_mev": 57.13288642482439
+            },
+            "supervised": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -1.5940598429864394,
+              "median_mev": 3.13815644733495,
+              "worst_mev": 57.13288642482439
+            },
+            "self_play": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -1.554828057194868,
+              "median_mev": 3.13815644733495,
+              "worst_mev": 66.49057339745923
+            },
+            "away": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -3.2941143827187602,
+              "median_mev": 3.13815644733495,
+              "worst_mev": 66.49057339745923
+            },
+            "training_mode": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -3.2941143827187602,
+              "median_mev": 3.13815644733495,
+              "worst_mev": 66.49057339745923
+            },
+            "radial": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -4.776727991405494,
+              "median_mev": 4.411044772837158,
+              "worst_mev": 36.87520000949007
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 21,
+              "mean_mev": -19.97426571946903,
+              "median_mev": -11.164168681375486,
+              "worst_mev": 11.87616361335131
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": 2.522875543895964,
+              "median_mev": 6.124454151176906,
+              "worst_mev": 80.77707235588605
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 18,
+              "mean_mev": -18.385191086771613,
+              "median_mev": -3.988113334457921,
+              "worst_mev": 20.655581586424887
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -19.20418266512769,
+              "median_mev": -7.573108416295327,
+              "worst_mev": 20.106749895376197
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 22,
+              "mean_mev": -20.428875459955975,
+              "median_mev": -11.164168681375486,
+              "worst_mev": 11.635695854238293
+            }
+          },
+          "h15558-2-opened": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 5,
+              "mean_mev": 29.887999247755204,
+              "median_mev": 24.326507850673806,
+              "worst_mev": 120.87327549897964
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": 0.08827295368973864,
+              "median_mev": 3.7116477174095053,
+              "worst_mev": 57.30101703170476
+            },
+            "supervised": {
+              "trials": 32,
+              "lower": 11,
+              "mean_mev": 2.0611258902292207,
+              "median_mev": 5.398674875323195,
+              "worst_mev": 48.076305887661874
+            },
+            "self_play": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": 1.758429271333739,
+              "median_mev": 3.7116477174095053,
+              "worst_mev": 61.513849205084625
+            },
+            "away": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -0.33525409784118665,
+              "median_mev": 3.7116477174095053,
+              "worst_mev": 61.513849205084625
+            },
+            "training_mode": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -0.33525409784118665,
+              "median_mev": 3.7116477174095053,
+              "worst_mev": 61.513849205084625
+            },
+            "radial": {
+              "trials": 32,
+              "lower": 15,
+              "mean_mev": -6.728921111410102,
+              "median_mev": 0.48317171922462876,
+              "worst_mev": 46.444109604180994
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -19.410666645981678,
+              "median_mev": -15.530823232779767,
+              "worst_mev": 12.404177867438193
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 17,
+              "mean_mev": -10.510477045166056,
+              "median_mev": -4.622002890073418,
+              "worst_mev": 50.743716809392936
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 21,
+              "mean_mev": -17.811592294968648,
+              "median_mev": -9.013623962005113,
+              "worst_mev": 17.499030816452432
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 23,
+              "mean_mev": -19.509438593871664,
+              "median_mev": -15.530823232779767,
+              "worst_mev": 12.404177867438193
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -19.8362980147877,
+              "median_mev": -15.530823232779767,
+              "worst_mev": 11.264075212920943
+            }
+          },
+          "h15703-2-damped": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 3,
+              "mean_mev": 32.55419030305262,
+              "median_mev": 25.911621265436224,
+              "worst_mev": 111.75157765023869
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 14,
+              "mean_mev": -7.565576417796649,
+              "median_mev": 1.880239016941232,
+              "worst_mev": 64.5833062312704
+            },
+            "supervised": {
+              "trials": 32,
+              "lower": 12,
+              "mean_mev": 2.5998411191778814,
+              "median_mev": 5.136164769623974,
+              "worst_mev": 93.60429873572684
+            },
+            "self_play": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -4.241409206329649,
+              "median_mev": 3.0865301415587965,
+              "worst_mev": 66.28307871892503
+            },
+            "away": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -3.502069500235905,
+              "median_mev": 3.0865301415587965,
+              "worst_mev": 66.28307871892503
+            },
+            "training_mode": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -3.502069500235905,
+              "median_mev": 3.0865301415587965,
+              "worst_mev": 66.28307871892503
+            },
+            "radial": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -4.674505692889852,
+              "median_mev": 4.055056199149476,
+              "worst_mev": 36.20240337522773
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 21,
+              "mean_mev": -20.055654763929454,
+              "median_mev": -10.955696401197201,
+              "worst_mev": 12.308147360954536
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": 2.405699153733565,
+              "median_mev": 5.834218262066315,
+              "worst_mev": 78.49303657008022
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 18,
+              "mean_mev": -18.1691414584364,
+              "median_mev": -4.189504896544349,
+              "worst_mev": 20.205378002174257
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -19.621836485683275,
+              "median_mev": -7.697829912444831,
+              "worst_mev": 14.184069526663734
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 22,
+              "mean_mev": -20.495821234810307,
+              "median_mev": -10.955696401197201,
+              "worst_mev": 11.62902451460468
+            }
+          },
+          "h15703-2-opened": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 5,
+              "mean_mev": 29.65738924318373,
+              "median_mev": 24.02065653018326,
+              "worst_mev": 122.37272634820329
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -1.1111749096173185,
+              "median_mev": 3.724586093767357,
+              "worst_mev": 52.269015480305825
+            },
+            "supervised": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": 3.522767198816723,
+              "median_mev": 3.724586093767357,
+              "worst_mev": 61.31603086055293
+            },
+            "self_play": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -0.4061105202239901,
+              "median_mev": 3.724586093767357,
+              "worst_mev": 61.31603086055293
+            },
+            "away": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -0.4061105202239901,
+              "median_mev": 3.724586093767357,
+              "worst_mev": 61.31603086055293
+            },
+            "training_mode": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": -0.4061105202239901,
+              "median_mev": 3.724586093767357,
+              "worst_mev": 61.31603086055293
+            },
+            "radial": {
+              "trials": 32,
+              "lower": 15,
+              "mean_mev": -6.652731307880799,
+              "median_mev": 0.5178464708706088,
+              "worst_mev": 44.372843001383444
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -19.672834273308126,
+              "median_mev": -15.991706691352192,
+              "worst_mev": 12.365385490056724
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 18,
+              "mean_mev": -10.881092506394907,
+              "median_mev": -4.483700350192521,
+              "worst_mev": 50.43616313855637
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 20,
+              "mean_mev": -16.896050671007856,
+              "median_mev": -4.926970319161228,
+              "worst_mev": 20.546709939708308
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 23,
+              "mean_mev": -19.603898934668962,
+              "median_mev": -15.991706691352192,
+              "worst_mev": 12.365385490056724
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -19.992085101989687,
+              "median_mev": -15.991706691352192,
+              "worst_mev": 11.46211128343566
+            }
+          }
+        }
+      }
+    },
+    "file": {
+      "0.005": {
+        "aggregate": {
+          "pretrained": {
+            "trials": 128,
+            "lower": 54,
+            "mean_mev": 0.4923023676877136,
+            "median_mev": 0.3445967032575936,
+            "worst_mev": 14.300879663778687
+          },
+          "placement": {
+            "trials": 128,
+            "lower": 53,
+            "mean_mev": 0.833431751724234,
+            "median_mev": 0.8442027854016487,
+            "worst_mev": 20.222376259880548
+          },
+          "xtb": {
+            "trials": 128,
+            "lower": 128,
+            "mean_mev": -5.6228848218964345,
+            "median_mev": -4.258812258967737,
+            "worst_mev": -0.19476414786367968
+          },
+          "airebo": {
+            "trials": 128,
+            "lower": 90,
+            "mean_mev": -2.429422580823015,
+            "median_mev": -1.4950411421068566,
+            "worst_mev": 15.41608643606196
+          },
+          "pbe-def2-svp-1": {
+            "trials": 128,
+            "lower": 118,
+            "mean_mev": -5.293905144387878,
+            "median_mev": -3.676509710658138,
+            "worst_mev": 1.6512922445599543
+          },
+          "aimnet2": {
+            "trials": 128,
+            "lower": 124,
+            "mean_mev": -5.326462701242818,
+            "median_mev": -3.195760025050731,
+            "worst_mev": 1.4355785192492476
+          },
+          "best_energy": {
+            "trials": 128,
+            "lower": 128,
+            "mean_mev": -5.623697603031275,
+            "median_mev": -4.258812258967737,
+            "worst_mev": -0.2257798082609952
+          },
+          "stay": {
+            "trials": 128,
+            "lower": 0,
+            "mean_mev": 0.0,
+            "median_mev": 0.0,
+            "worst_mev": 0.0
+          },
+          "uniform_exact": {
+            "expected_lower": 55.166666666666664,
+            "mean_mev": 0.46534126875770926
+          }
+        },
+        "fragments": {
+          "h15558-2-damped": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": 0.5271272069506949,
+              "median_mev": 0.4907706162384784,
+              "worst_mev": 13.960998255470258
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 17,
+              "mean_mev": 0.20621021362643432,
+              "median_mev": -0.1140473860914426,
+              "worst_mev": 17.926992962657096
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.626942416057545,
+              "median_mev": -3.1108676619169273,
+              "worst_mev": -0.19476414786367968
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 21,
+              "mean_mev": -1.1717431212971974,
+              "median_mev": -0.9094944156231577,
+              "worst_mev": 15.405477056219752
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 30,
+              "mean_mev": -5.300580751274708,
+              "median_mev": -2.0203336446229514,
+              "worst_mev": 1.6512922445599543
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 30,
+              "mean_mev": -5.403946739242826,
+              "median_mev": -3.1108676619169273,
+              "worst_mev": 1.1305651594284427
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.6279116554449615,
+              "median_mev": -3.1108676619169273,
+              "worst_mev": -0.2257798082609952
+            }
+          },
+          "h15558-2-opened": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 14,
+              "mean_mev": 0.4592682799824388,
+              "median_mev": 0.29424036040381907,
+              "worst_mev": 13.820878786418689
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": 0.8562603721529172,
+              "median_mev": 0.9311006127745713,
+              "worst_mev": 19.960817766332184
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.620127712255396,
+              "median_mev": -4.848845939932289,
+              "worst_mev": -0.29005380042690376
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -3.4639529125755075,
+              "median_mev": -2.5765093276959306,
+              "worst_mev": 7.63493352178557
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 29,
+              "mean_mev": -5.243531302411952,
+              "median_mev": -3.9274793356298687,
+              "worst_mev": 1.0331741498248448
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.254688155979181,
+              "median_mev": -3.859038612290533,
+              "worst_mev": -0.29005380042690376
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.620127712255396,
+              "median_mev": -4.848845939932289,
+              "worst_mev": -0.29005380042690376
+            }
+          },
+          "h15703-2-damped": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": 0.5297644051154293,
+              "median_mev": 0.4964399456639512,
+              "worst_mev": 14.300879663778687
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 10,
+              "mean_mev": 1.3871645719447656,
+              "median_mev": 1.4127164415640436,
+              "worst_mev": 15.41608643606196
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.6041908489561365,
+              "median_mev": -3.055183856304211,
+              "worst_mev": -0.19671673771881615
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 21,
+              "mean_mev": -1.1868178466087898,
+              "median_mev": -0.8604330495245449,
+              "worst_mev": 15.41608643606196
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 30,
+              "mean_mev": -5.320607911130537,
+              "median_mev": -2.0788555542594622,
+              "worst_mev": 1.5280138709385938
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 30,
+              "mean_mev": -5.383507285301903,
+              "median_mev": -3.055183856304211,
+              "worst_mev": 1.4355785192492476
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.606472734108081,
+              "median_mev": -3.055183856304211,
+              "worst_mev": -0.2430568172258063
+            }
+          },
+          "h15703-2-opened": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 14,
+              "mean_mev": 0.45304957870229146,
+              "median_mev": 0.3893039202012005,
+              "worst_mev": 14.075258158754878
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 13,
+              "mean_mev": 0.8840918491728189,
+              "median_mev": 0.9359429728874602,
+              "worst_mev": 20.222376259880548
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.64027831031666,
+              "median_mev": -4.5405703923506735,
+              "worst_mev": -0.30045277389945113
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -3.895176442810566,
+              "median_mev": -3.186120329928599,
+              "worst_mev": 7.677473269723123
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 29,
+              "mean_mev": -5.310900612734315,
+              "median_mev": -3.9612752767652637,
+              "worst_mev": 0.9721075307425053
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.263708624447361,
+              "median_mev": -3.6668401695578723,
+              "worst_mev": -0.30045277389945113
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 32,
+              "mean_mev": -5.64027831031666,
+              "median_mev": -4.5405703923506735,
+              "worst_mev": -0.30045277389945113
+            }
+          }
+        }
+      },
+      "0.025": {
+        "aggregate": {
+          "pretrained": {
+            "trials": 128,
+            "lower": 40,
+            "mean_mev": 10.728134724466543,
+            "median_mev": 12.778954608506865,
+            "worst_mev": 84.0528594094394
+          },
+          "placement": {
+            "trials": 128,
+            "lower": 32,
+            "mean_mev": 13.28425047302062,
+            "median_mev": 13.896977815761602,
+            "worst_mev": 112.476613769104
+          },
+          "xtb": {
+            "trials": 128,
+            "lower": 86,
+            "mean_mev": -18.423055821523704,
+            "median_mev": -12.541202295551557,
+            "worst_mev": 12.447536414356364
+          },
+          "airebo": {
+            "trials": 128,
+            "lower": 54,
+            "mean_mev": -2.1355915188241426,
+            "median_mev": 2.821436551585066,
+            "worst_mev": 85.66851119394414
+          },
+          "pbe-def2-svp-1": {
+            "trials": 128,
+            "lower": 78,
+            "mean_mev": -16.331421190717066,
+            "median_mev": -8.17507462852518,
+            "worst_mev": 20.72178001822067
+          },
+          "aimnet2": {
+            "trials": 128,
+            "lower": 82,
+            "mean_mev": -17.01223121196982,
+            "median_mev": -10.617508421546518,
+            "worst_mev": 18.660432368506008
+          },
+          "best_energy": {
+            "trials": 128,
+            "lower": 86,
+            "mean_mev": -18.785579162372557,
+            "median_mev": -12.541202295551557,
+            "worst_mev": 11.608616172907205
+          },
+          "stay": {
+            "trials": 128,
+            "lower": 0,
+            "mean_mev": 0.0,
+            "median_mev": 0.0,
+            "worst_mev": 0.0
+          },
+          "uniform_exact": {
+            "expected_lower": 32.83333333333333,
+            "mean_mev": 11.638916461350254
+          }
+        },
+        "fragments": {
+          "h15558-2-damped": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 8,
+              "mean_mev": 10.890024848876578,
+              "median_mev": 12.077266968162803,
+              "worst_mev": 82.45125901044048
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 10,
+              "mean_mev": 9.939582710067896,
+              "median_mev": 10.880151405899596,
+              "worst_mev": 101.46332638055355
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 19,
+              "mean_mev": -18.36040952562712,
+              "median_mev": -9.089184111758186,
+              "worst_mev": 11.733340619457522
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 9,
+              "mean_mev": 3.988552796649003,
+              "median_mev": 5.189339768207901,
+              "worst_mev": 85.6096148911547
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 18,
+              "mean_mev": -16.505671019579893,
+              "median_mev": -2.1528334993945464,
+              "worst_mev": 20.72178001822067
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 19,
+              "mean_mev": -17.111595599729412,
+              "median_mev": -9.089184111758186,
+              "worst_mev": 17.157384099391493
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 19,
+              "mean_mev": -18.898385461675105,
+              "median_mev": -10.260669191325178,
+              "worst_mev": 11.608616172907205
+            }
+          },
+          "h15558-2-opened": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 12,
+              "mean_mev": 10.607386228315363,
+              "median_mev": 13.31383108333739,
+              "worst_mev": 81.68160957643522
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 8,
+              "mean_mev": 13.332487564355233,
+              "median_mev": 13.475282351237183,
+              "worst_mev": 111.29204478970678
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -18.484491804613867,
+              "median_mev": -15.395050723213899,
+              "worst_mev": 12.447536414356364
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 18,
+              "mean_mev": -7.092054716387963,
+              "median_mev": -5.124506429751818,
+              "worst_mev": 48.68168379016424
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 21,
+              "mean_mev": -15.88889775842972,
+              "median_mev": -10.079448316901107,
+              "worst_mev": 17.566762148589987
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 22,
+              "mean_mev": -16.82750332322769,
+              "median_mev": -10.820629076306432,
+              "worst_mev": 12.447536414356364
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -18.63081166045788,
+              "median_mev": -15.395050723213899,
+              "worst_mev": 11.189120678409381
+            }
+          },
+          "h15703-2-damped": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 8,
+              "mean_mev": 10.876905475086573,
+              "median_mev": 12.078265496825225,
+              "worst_mev": 84.0528594094394
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 5,
+              "mean_mev": 16.39753365665797,
+              "median_mev": 16.108001184647947,
+              "worst_mev": 85.66851119394414
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 19,
+              "mean_mev": -18.253556199532284,
+              "median_mev": -9.052795225329646,
+              "worst_mev": 12.404887080947447
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 9,
+              "mean_mev": 3.912423972629142,
+              "median_mev": 5.7548945202370305,
+              "worst_mev": 85.66851119394414
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 18,
+              "mean_mev": -16.611646428948745,
+              "median_mev": -2.0768138168705264,
+              "worst_mev": 20.141556906992264
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 19,
+              "mean_mev": -17.2324155511987,
+              "median_mev": -10.574151598575554,
+              "worst_mev": 18.660432368506008
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 19,
+              "mean_mev": -18.805553193708135,
+              "median_mev": -10.574151598575554,
+              "worst_mev": 11.540188139633756
+            }
+          },
+          "h15703-2-opened": {
+            "pretrained": {
+              "trials": 32,
+              "lower": 12,
+              "mean_mev": 10.538222345587656,
+              "median_mev": 13.899297617740558,
+              "worst_mev": 82.85564708717175
+            },
+            "placement": {
+              "trials": 32,
+              "lower": 9,
+              "mean_mev": 13.467397961001382,
+              "median_mev": 14.82137457128374,
+              "worst_mev": 112.476613769104
+            },
+            "xtb": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -18.593765756321545,
+              "median_mev": -15.555092966110351,
+              "worst_mev": 12.327743117339196
+            },
+            "airebo": {
+              "trials": 32,
+              "lower": 18,
+              "mean_mev": -9.351288128186752,
+              "median_mev": -8.934215583281002,
+              "worst_mev": 48.934783092590806
+            },
+            "pbe-def2-svp-1": {
+              "trials": 32,
+              "lower": 21,
+              "mean_mev": -16.319469555909905,
+              "median_mev": -10.269090457654784,
+              "worst_mev": 17.30217360068309
+            },
+            "aimnet2": {
+              "trials": 32,
+              "lower": 22,
+              "mean_mev": -16.877410373723478,
+              "median_mev": -10.082075026957682,
+              "worst_mev": 12.327743117339196
+            },
+            "best_energy": {
+              "trials": 32,
+              "lower": 24,
+              "mean_mev": -18.807566333649106,
+              "median_mev": -15.787802523163919,
+              "worst_mev": 11.228829428318932
+            }
+          }
+        }
+      }
+    }
+  },
+  "policy_results": "455c7364b759cb0f10eb06d8f2f97918f1d219af437053a1c0978628368c3d1b"
+}

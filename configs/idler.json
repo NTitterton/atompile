@@ -1,0 +1,33 @@
+{
+  "version": "idler-v1",
+  "objective": "Mean difference in held-out delivery credit between self-play from the model and self-play from uniform proposals",
+  "mechanism": "S8-S16-S16",
+  "recordings": ["assembly", "assembly-return"],
+  "reference": [0,0,0,4,3,0,4,3,0],
+  "manual": [28,59,28,0,6,0,8,0,7],
+  "arms": ["uniform", "uniform_play", "model", "model_play"],
+  "search": {
+    "seeds": [18847, 57517, 87881, 96079],
+    "rounds": 12, "duels": 8, "pitches": 2, "dt": 0.02,
+    "temperature": 1.5, "exploration": 0.20,
+    "lr": 0.35, "first_moment": 0.8, "second_moment": 0.95, "decay": 0.02,
+    "starts": [0,2,4,6,8,10,12,14],
+    "load": [630,900,-900,1170], "pitch": [36,44,50,56],
+    "span": 0.18, "axial": 0.65, "width": 0.007
+  },
+  "selection": {
+    "shortlist": 8, "finalists": 3, "seed": 3571973,
+    "starts": [0,4,8,12], "load": [780,-960], "pitch": [42,54],
+    "span": 0.20, "axial": 0.76, "width": 0.008,
+    "qualify": {"pitches":4,"dt":0.015}, "cycle": {"pitches":16,"dt":0.01}
+  },
+  "test": {
+    "seed": 4129387, "starts": [1,3,5,7,9,11,13,15],
+    "load": [720,-840,1080], "pitch": [39,47,53],
+    "span": 0.22, "axial": 0.85, "width": 0.01,
+    "cycle": {"pitches":16, "dt":0.005},
+    "refine": {"pitches":16, "dt":0.0025},
+    "endurance": {"pitches":64, "dt":0.005},
+    "resamples": 8192, "interval": [0.025,0.975]
+  }
+}

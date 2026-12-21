@@ -1,0 +1,112 @@
+{
+  "sha256": "1110f1fa4faefb2ba21bb52ef63506af5470d0351f75c89df2da164abf8cdbdf",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "questions": 129210,
+  "source_rows": 129210,
+  "unique_masks": 94048,
+  "blocks": 30379,
+  "splits": {
+    "train": {
+      "questions": 121670,
+      "blocks": {
+        "species": 22069,
+        "force": 5106,
+        "population": 1379
+      },
+      "controls": {
+        "species": 22069,
+        "force": 5106,
+        "population": 1379
+      },
+      "answers": {
+        "species": {
+          "A": 22069,
+          "B": 22069,
+          "C": 22069,
+          "D": 22069
+        },
+        "force": {
+          "B": 5106,
+          "C": 5106,
+          "D": 5106,
+          "F": 5106,
+          "A": 5106,
+          "E": 5106
+        },
+        "population": {
+          "A": 1379,
+          "B": 1379
+        }
+      },
+      "source_count": 36
+    },
+    "validation": {
+      "questions": 4262,
+      "blocks": {
+        "species": 743,
+        "force": 192,
+        "population": 69
+      },
+      "controls": {
+        "species": 743,
+        "force": 192,
+        "population": 69
+      },
+      "answers": {
+        "species": {
+          "B": 743,
+          "D": 743,
+          "C": 743,
+          "A": 743
+        },
+        "force": {
+          "B": 192,
+          "D": 192,
+          "A": 192,
+          "C": 192,
+          "F": 192,
+          "E": 192
+        },
+        "population": {
+          "A": 69,
+          "B": 69
+        }
+      },
+      "source_count": 24
+    },
+    "test": {
+      "questions": 3278,
+      "blocks": {
+        "species": 700,
+        "population": 62,
+        "force": 59
+      },
+      "controls": {
+        "species": 700,
+        "population": 62,
+        "force": 59
+      },
+      "answers": {
+        "species": {
+          "C": 700,
+          "A": 700,
+          "D": 700,
+          "B": 700
+        },
+        "population": {
+          "A": 62,
+          "B": 62
+        },
+        "force": {
+          "E": 59,
+          "F": 59,
+          "D": 59,
+          "C": 59,
+          "B": 59,
+          "A": 59
+        }
+      },
+      "source_count": 18
+    }
+  }
+}

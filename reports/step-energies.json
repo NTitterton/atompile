@@ -1,0 +1,31 @@
+{
+  "method": "GFN2-xTB",
+  "measurements": 3072,
+  "sites": 128,
+  "frame_choices": [
+    "+x",
+    "-x",
+    "+y",
+    "-y",
+    "+z",
+    "-z"
+  ],
+  "steps_angstrom": [
+    0.005,
+    0.025
+  ],
+  "max_abs_error_ev_a": {
+    "0.005": 0.0009533397766836593,
+    "0.025": 0.023870466279445335
+  },
+  "questions": {
+    "contacts_local": "ca9e769fd093dc94ca015ef6643fe46e961a093b14f88d2f409e262960eb6580",
+    "contacts_file": "e1855c4c6e2346a29f7a108a93d890df8a609c51c2e3d9d06fd1d99a57cf09b8"
+  },
+  "measurements_sha256": {
+    "h15558-2-damped": "fc065a8255be185c8547fe0aabbab6daa5f9b50b787998ffcc16b1866b020a91",
+    "h15558-2-opened": "664a4da4de7b23bf80d535af3f8548f2fa65aaf0ff14fba42cd8bc88c29ce71a",
+    "h15703-2-damped": "b43fe45a81780f153b64b1aea8bf89cf8691531012d855c2f1d32e7b71656d83",
+    "h15703-2-opened": "62dcdebcf9a36b856789814ac490f0eba6f8f151a9c59d88d3c83394d3942e4f"
+  }
+}

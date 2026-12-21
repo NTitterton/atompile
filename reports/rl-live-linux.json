@@ -1,0 +1,136 @@
+{
+  "version": "live-assembly-v1",
+  "seed": 1900,
+  "settings": {
+    "seed": 1900,
+    "play": {
+      "stresses": 3,
+      "dt": 0.01,
+      "pitches": "cycle"
+    },
+    "motor": {
+      "stiffness_n_m": 100.0,
+      "damping_ratio": 0.3
+    }
+  },
+  "request": {
+    "window": {
+      "pair": "S8-S16",
+      "span": 80.75,
+      "axial": 0,
+      "load": 900,
+      "pitch": 50
+    },
+    "support": 8,
+    "goal": "delivery"
+  },
+  "conditions": [
+    {},
+    {
+      "span_delta": 0.158151,
+      "axial_delta": -0.786159,
+      "start": 4
+    },
+    {
+      "span_delta": 0.190534,
+      "axial_delta": -0.449831,
+      "start": 4,
+      "load_pn_nm": 1260,
+      "pitch_ps": 37.5,
+      "scale": 0.99395
+    },
+    {
+      "span_delta": -0.076008,
+      "axial_delta": -0.256959,
+      "start": 4,
+      "cold": true,
+      "load_pn_nm": -900
+    }
+  ],
+  "players": {
+    "left": {
+      "codes": [
+        "057",
+        "124",
+        "206",
+        "300",
+        "412"
+      ],
+      "reward": 0.9739765918439431,
+      "utility": 0.11330485124465717,
+      "passes": 3,
+      "failures": [
+        [],
+        [],
+        [],
+        [
+          "throughput",
+          "settled",
+          "support",
+          "clearance"
+        ]
+      ],
+      "steps": 300000,
+      "nominal": {
+        "credit": 0.9106918151197863,
+        "delivery_fraction": 0.973903908703132,
+        "load_work_ev": 32.14277864020089,
+        "late_throughput": 0.9444738557515787,
+        "peak_reaction_nn": 3.029067189643786
+      }
+    },
+    "right": {
+      "codes": [
+        "060",
+        "159",
+        "200",
+        "303",
+        "400"
+      ],
+      "reward": -0.9739765918439431,
+      "utility": -0.49042695269911163,
+      "passes": 0,
+      "failures": [
+        [
+          "settled"
+        ],
+        [
+          "settled"
+        ],
+        [
+          "settled"
+        ],
+        [
+          "settled"
+        ]
+      ],
+      "steps": 300000,
+      "nominal": {
+        "credit": 0.0,
+        "delivery_fraction": 0.9091685047361908,
+        "load_work_ev": 28.58253306456005,
+        "late_throughput": 0.8866731097465956,
+        "peak_reaction_nn": 5.20262392796951
+      }
+    }
+  },
+  "design": {
+    "atoms": 15344,
+    "bonds": 22888,
+    "xyz": "f571b66bf446b03ccb487b9b3af2b25ae9fab98429eb397a7fd0d86e5aace72c",
+    "mol": "13e654c166134642da0d0c485e385bb006c93b0b05d49edb977ab615eed27da3"
+  },
+  "audit_sha256": "7e5e74ae41f925652451527cfa7af4690bea0adf0f9a5668c93048a493d48131",
+  "same_gymnasium": true,
+  "torch_imported": false,
+  "code": {
+    "environment.py": "33ddf9cc902038b7dca730f4dfa25ba80bae2c58a92cf8068118c56dae1028e7",
+    "portable.py": "3111529b2c3bd806ed3e71c82432c9f777b8bb3f868da20da3e8ff0367d96154",
+    "live.py": "f9b013e01bb6a586550b26f8bea3215f5e3366eea959514719b382c9a666537d"
+  },
+  "versions": {
+    "gymnasium": "1.4.0",
+    "pettingzoo": "1.28.0",
+    "numpy": "2.4.6"
+  }
+}

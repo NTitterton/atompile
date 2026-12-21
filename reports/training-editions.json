@@ -1,0 +1,507 @@
+{
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "sft": "f279c035ce10ea5995b1f77b25211b75dbf48cc6726a449dec2b4097c49a62d0",
+  "preferences": "bcea4992a612c817fb237286e2b1b337f1e3c9e510717c605ec8a318144af362",
+  "supervision": {
+    "rows": 2552128,
+    "unique_messages": 2552128,
+    "repeated_messages": 0,
+    "conflicting_repeats": 0,
+    "assembly_requests": 6912,
+    "menu_requests": 6912,
+    "different_teachers": 5445
+  },
+  "leagues": {
+    "assembly": {
+      "strict_rows": 12286,
+      "requests_with_strict_pairs": 768,
+      "unique_pairs": 12286,
+      "repeated_rows": 0,
+      "largest_repeat": 1,
+      "contradictory_pairs": 0,
+      "exact_sft_prompts": 0,
+      "sft_requests_before_menu": 0,
+      "pair_frequency": {
+        "1": 12286
+      }
+    },
+    "library": {
+      "strict_rows": 54840,
+      "requests_with_strict_pairs": 764,
+      "unique_pairs": 17328,
+      "repeated_rows": 37512,
+      "largest_repeat": 55,
+      "contradictory_pairs": 0,
+      "exact_sft_prompts": 0,
+      "sft_requests_before_menu": 0,
+      "pair_frequency": {
+        "1": 9469,
+        "2": 2965,
+        "3": 1375,
+        "4": 757,
+        "5": 544,
+        "6": 404,
+        "7": 282,
+        "8": 212,
+        "9": 150,
+        "10": 148,
+        "11": 124,
+        "12": 97,
+        "13": 94,
+        "14": 62,
+        "15": 50,
+        "16": 60,
+        "17": 45,
+        "18": 44,
+        "19": 34,
+        "20": 41,
+        "21": 27,
+        "22": 31,
+        "23": 30,
+        "24": 25,
+        "25": 15,
+        "26": 20,
+        "27": 24,
+        "28": 14,
+        "29": 19,
+        "30": 14,
+        "31": 16,
+        "32": 9,
+        "33": 9,
+        "34": 15,
+        "35": 11,
+        "36": 14,
+        "37": 9,
+        "38": 11,
+        "39": 5,
+        "40": 8,
+        "41": 5,
+        "42": 5,
+        "43": 4,
+        "45": 5,
+        "46": 5,
+        "47": 2,
+        "48": 4,
+        "49": 2,
+        "50": 2,
+        "51": 2,
+        "52": 6,
+        "53": 1,
+        "54": 1,
+        "55": 1
+      }
+    },
+    "powered": {
+      "strict_rows": 51045,
+      "requests_with_strict_pairs": 749,
+      "unique_pairs": 14084,
+      "repeated_rows": 36961,
+      "largest_repeat": 55,
+      "contradictory_pairs": 0,
+      "exact_sft_prompts": 0,
+      "sft_requests_before_menu": 0,
+      "pair_frequency": {
+        "1": 6893,
+        "2": 2427,
+        "3": 1221,
+        "4": 799,
+        "5": 482,
+        "6": 376,
+        "7": 296,
+        "8": 224,
+        "9": 172,
+        "10": 141,
+        "11": 106,
+        "12": 105,
+        "13": 90,
+        "14": 76,
+        "15": 62,
+        "16": 62,
+        "17": 51,
+        "18": 50,
+        "19": 34,
+        "20": 32,
+        "21": 33,
+        "22": 33,
+        "23": 37,
+        "24": 24,
+        "25": 20,
+        "26": 21,
+        "27": 24,
+        "28": 21,
+        "29": 21,
+        "30": 19,
+        "31": 15,
+        "32": 9,
+        "33": 12,
+        "34": 7,
+        "35": 9,
+        "36": 6,
+        "37": 14,
+        "38": 14,
+        "39": 6,
+        "40": 3,
+        "41": 6,
+        "42": 5,
+        "43": 3,
+        "44": 3,
+        "45": 2,
+        "46": 3,
+        "47": 2,
+        "48": 3,
+        "49": 6,
+        "50": 2,
+        "55": 2
+      }
+    }
+  },
+  "distinct_preference_requests": 768,
+  "common_menu_pairs": {
+    "shared": 6196,
+    "unambiguous": 6196,
+    "reversed": 2381,
+    "requests": 734
+  },
+  "motor_switches": {
+    "eligible_pairs": 337,
+    "different_winners": 67,
+    "requests_with_switches": 43,
+    "pairs": [
+      {
+        "request_id": "d0de6ce0716dbee7e3a4b1bce7b4cc71900f6e04caebec5ff7bf092b09ab18bc",
+        "library_row": 15792,
+        "powered_row": 389
+      },
+      {
+        "request_id": "d0de6ce0716dbee7e3a4b1bce7b4cc71900f6e04caebec5ff7bf092b09ab18bc",
+        "library_row": 418,
+        "powered_row": 390
+      },
+      {
+        "request_id": "6b5f22da7c5b9a01852249e5b98309976805fc749c12ee36883f9dae476fd0cc",
+        "library_row": 21210,
+        "powered_row": 690
+      },
+      {
+        "request_id": "a4fa25c107c30faa3580eec5635fba95720e8170bff0f8bc76f050802081a125",
+        "library_row": 41896,
+        "powered_row": 978
+      },
+      {
+        "request_id": "a4fa25c107c30faa3580eec5635fba95720e8170bff0f8bc76f050802081a125",
+        "library_row": 1046,
+        "powered_row": 979
+      },
+      {
+        "request_id": "1ded3b14698f85e5c880663481ff0b2f349688e577f1f93f93f4af3503111fbc",
+        "library_row": 1362,
+        "powered_row": 1260
+      },
+      {
+        "request_id": "7c00cd908a1f455861dbac3571e33bcb8d548011e96899ef6f6094aec51e6ce9",
+        "library_row": 19871,
+        "powered_row": 1576
+      },
+      {
+        "request_id": "1940053bb172e9896587bd33071711b210bec0fd48167e56f8b06c4d3079c3ba",
+        "library_row": 37646,
+        "powered_row": 1597
+      },
+      {
+        "request_id": "6442dbf5b3596a2d3f0ac0b11de41e1840c32c5a564cf669461f564e9abc977b",
+        "library_row": 2374,
+        "powered_row": 2132
+      },
+      {
+        "request_id": "07c59712c3c7084bb27041aa8b3e1b4bf3d1ab74586198bcc27b9baac6f020e2",
+        "library_row": 2961,
+        "powered_row": 2712
+      },
+      {
+        "request_id": "2532ff9139213fbbc96a51a10e3dfe8be47c55db676a44e8112b47bfc2a27dc2",
+        "library_row": 29116,
+        "powered_row": 2822
+      },
+      {
+        "request_id": "2532ff9139213fbbc96a51a10e3dfe8be47c55db676a44e8112b47bfc2a27dc2",
+        "library_row": 16523,
+        "powered_row": 2826
+      },
+      {
+        "request_id": "2532ff9139213fbbc96a51a10e3dfe8be47c55db676a44e8112b47bfc2a27dc2",
+        "library_row": 30340,
+        "powered_row": 2832
+      },
+      {
+        "request_id": "dc624c3a5e8f0ecff526f0cc2df1a4547e57730576fb4770d6ff42ff8d9c6585",
+        "library_row": 4651,
+        "powered_row": 4249
+      },
+      {
+        "request_id": "acc6e7f0c2d7a79d1e0097a172d4e1b3af9ef62cd58d0f935969a2f8eb2a0173",
+        "library_row": 28757,
+        "powered_row": 4446
+      },
+      {
+        "request_id": "c71a7eb03b094d4da31f2f3a9fd7d180c7d51adb75b8f06e4396394cb56ef80b",
+        "library_row": 4945,
+        "powered_row": 4495
+      },
+      {
+        "request_id": "c71a7eb03b094d4da31f2f3a9fd7d180c7d51adb75b8f06e4396394cb56ef80b",
+        "library_row": 21875,
+        "powered_row": 4499
+      },
+      {
+        "request_id": "d42e4727c2d91de3b56fd406250c15cfef6c886c9a6ee86d38451260771f6337",
+        "library_row": 5408,
+        "powered_row": 4898
+      },
+      {
+        "request_id": "5126dc7de939f98b3e45f8f56692f7620efd81f85a9b2f183435839c8d789780",
+        "library_row": 24389,
+        "powered_row": 5293
+      },
+      {
+        "request_id": "5126dc7de939f98b3e45f8f56692f7620efd81f85a9b2f183435839c8d789780",
+        "library_row": 18239,
+        "powered_row": 5296
+      },
+      {
+        "request_id": "101edb8c496f14cd71b0851766b1df528719a2a22c8d24d944311bd58ccebcce",
+        "library_row": 7604,
+        "powered_row": 6892
+      },
+      {
+        "request_id": "8a8b1dd242b26212f36ef620e107f8d09ad5f3c45f4da63c3995920666dc4677",
+        "library_row": 47995,
+        "powered_row": 7066
+      },
+      {
+        "request_id": "f4824096bd75be73bc3077372f75079c12b3f84b8406e897e93918b959128b9a",
+        "library_row": 10147,
+        "powered_row": 7439
+      },
+      {
+        "request_id": "d5e0f8a4c4c60085bd6b43459c6b157d2fb088e7c0f0fb7815f4df93fb78161f",
+        "library_row": 8379,
+        "powered_row": 7586
+      },
+      {
+        "request_id": "d5e0f8a4c4c60085bd6b43459c6b157d2fb088e7c0f0fb7815f4df93fb78161f",
+        "library_row": 17074,
+        "powered_row": 7589
+      },
+      {
+        "request_id": "ca8853e59ab080c071ac69814e21f50ee28e73c5eb57c922e4e0a632cd616cd0",
+        "library_row": 38250,
+        "powered_row": 7607
+      },
+      {
+        "request_id": "bc2eae7c135b3b6c3dee96b140ddbc9b90acb8a4b9bac8a54f7c43d498a32c2b",
+        "library_row": 22800,
+        "powered_row": 7850
+      },
+      {
+        "request_id": "b5d11ae1a0562bc400bf2a1b764e356832d699533994ebfa16b2e4c3c224499a",
+        "library_row": 9761,
+        "powered_row": 8850
+      },
+      {
+        "request_id": "7fcc5a9fe2e68d3aa283563436260a62340c219bf11c5409021aac52b28a92a9",
+        "library_row": 8176,
+        "powered_row": 9208
+      },
+      {
+        "request_id": "2bcbfa95bb08f60f07e2e24e8511dd71618aa321d5fd17ac4d08047aeaec519e",
+        "library_row": 10372,
+        "powered_row": 9402
+      },
+      {
+        "request_id": "93f5a804fe3c3d9cc6f1d6083143fe69317da8c7c430fcdd7d537c34df70e8bd",
+        "library_row": 10486,
+        "powered_row": 9545
+      },
+      {
+        "request_id": "20de28eadd134d84eec37b7a58d2711fcd30b5fe08493aa0da24c0759d51f4ff",
+        "library_row": 10532,
+        "powered_row": 9582
+      },
+      {
+        "request_id": "bd7abe7db4cc854c4f0e2a996bd683334aaba63e9307e07a159d3434693d9ed9",
+        "library_row": 5632,
+        "powered_row": 10320
+      },
+      {
+        "request_id": "0d037c0eb45ae67109e4655ee42b2e88fef75cc570f12e0a6d12db6d5e238d0b",
+        "library_row": 2322,
+        "powered_row": 11916
+      },
+      {
+        "request_id": "7c00cd908a1f455861dbac3571e33bcb8d548011e96899ef6f6094aec51e6ce9",
+        "library_row": 19862,
+        "powered_row": 12073
+      },
+      {
+        "request_id": "a7d3d2ea5b2deee4fe6bc7737223e2612d7bf5b7a20905cd467b44169220235d",
+        "library_row": 19876,
+        "powered_row": 12083
+      },
+      {
+        "request_id": "6ebf714181b3ad0adf65ed8098807d4bdf6675d7a54e66e214e8739b79d0b235",
+        "library_row": 1831,
+        "powered_row": 12140
+      },
+      {
+        "request_id": "f29700a1c57d49a21983fe16c367e6246fdc27fffbd95f866c4c41648121fe2d",
+        "library_row": 20718,
+        "powered_row": 12329
+      },
+      {
+        "request_id": "1ded3b14698f85e5c880663481ff0b2f349688e577f1f93f93f4af3503111fbc",
+        "library_row": 14482,
+        "powered_row": 13457
+      },
+      {
+        "request_id": "9f7826d58a873a4c0ca490980544c0cb6d33705560379720e0af9648ed3e6dd0",
+        "library_row": 8858,
+        "powered_row": 14114
+      },
+      {
+        "request_id": "9f7826d58a873a4c0ca490980544c0cb6d33705560379720e0af9648ed3e6dd0",
+        "library_row": 8855,
+        "powered_row": 14122
+      },
+      {
+        "request_id": "78f34d996020f3261b413a9a93745225cb5e35e8598761a09a54a976375a2885",
+        "library_row": 16171,
+        "powered_row": 15080
+      },
+      {
+        "request_id": "f7e85fac1e5d50c3f1b97b7c55d5386bb7ead332f7a33e4149a3a386f153fa42",
+        "library_row": 17249,
+        "powered_row": 15291
+      },
+      {
+        "request_id": "f7e85fac1e5d50c3f1b97b7c55d5386bb7ead332f7a33e4149a3a386f153fa42",
+        "library_row": 2889,
+        "powered_row": 15299
+      },
+      {
+        "request_id": "ca8853e59ab080c071ac69814e21f50ee28e73c5eb57c922e4e0a632cd616cd0",
+        "library_row": 38237,
+        "powered_row": 15991
+      },
+      {
+        "request_id": "78f34d996020f3261b413a9a93745225cb5e35e8598761a09a54a976375a2885",
+        "library_row": 5360,
+        "powered_row": 17581
+      },
+      {
+        "request_id": "f3566673de7892338e438e4df583a72451440680caa7c2a0905cee40f88236c6",
+        "library_row": 16015,
+        "powered_row": 18248
+      },
+      {
+        "request_id": "6ebf714181b3ad0adf65ed8098807d4bdf6675d7a54e66e214e8739b79d0b235",
+        "library_row": 19939,
+        "powered_row": 18725
+      },
+      {
+        "request_id": "c71a7eb03b094d4da31f2f3a9fd7d180c7d51adb75b8f06e4396394cb56ef80b",
+        "library_row": 39411,
+        "powered_row": 20531
+      },
+      {
+        "request_id": "bdebd20f607bda91b261d8cf3232295c65541bf69684092eee8f97c8a3aa3d93",
+        "library_row": 8820,
+        "powered_row": 21439
+      },
+      {
+        "request_id": "20de28eadd134d84eec37b7a58d2711fcd30b5fe08493aa0da24c0759d51f4ff",
+        "library_row": 23774,
+        "powered_row": 22221
+      },
+      {
+        "request_id": "d5e0f8a4c4c60085bd6b43459c6b157d2fb088e7c0f0fb7815f4df93fb78161f",
+        "library_row": 17076,
+        "powered_row": 23040
+      },
+      {
+        "request_id": "d5e0f8a4c4c60085bd6b43459c6b157d2fb088e7c0f0fb7815f4df93fb78161f",
+        "library_row": 10306,
+        "powered_row": 23042
+      },
+      {
+        "request_id": "9a9fc708ec66a8a233851373d8c4a15b5df088157ebdc0d2255a488a5b6216cd",
+        "library_row": 6600,
+        "powered_row": 24355
+      },
+      {
+        "request_id": "9a9fc708ec66a8a233851373d8c4a15b5df088157ebdc0d2255a488a5b6216cd",
+        "library_row": 6605,
+        "powered_row": 24359
+      },
+      {
+        "request_id": "c2835b43abcfec6b05eba076b414f06ae16c424e88f145eb084a429582647b31",
+        "library_row": 4583,
+        "powered_row": 25282
+      },
+      {
+        "request_id": "7f2e04586b269dca29da84ac455863b1deaaf2b67990c07c2bdc2228afe69861",
+        "library_row": 27414,
+        "powered_row": 25713
+      },
+      {
+        "request_id": "c71a7eb03b094d4da31f2f3a9fd7d180c7d51adb75b8f06e4396394cb56ef80b",
+        "library_row": 28793,
+        "powered_row": 27151
+      },
+      {
+        "request_id": "962331496a25dfb1164d506bc89c41d5a310763ac90c48dba8080ac046268b85",
+        "library_row": 5140,
+        "powered_row": 27281
+      },
+      {
+        "request_id": "20de28eadd134d84eec37b7a58d2711fcd30b5fe08493aa0da24c0759d51f4ff",
+        "library_row": 33034,
+        "powered_row": 31086
+      },
+      {
+        "request_id": "1ded3b14698f85e5c880663481ff0b2f349688e577f1f93f93f4af3503111fbc",
+        "library_row": 1361,
+        "powered_row": 34104
+      },
+      {
+        "request_id": "b18e1f85110a21c2acd6c124161dd85aa399f367e5ed177dbaeda839947e96c0",
+        "library_row": 36960,
+        "powered_row": 34529
+      },
+      {
+        "request_id": "7c00cd908a1f455861dbac3571e33bcb8d548011e96899ef6f6094aec51e6ce9",
+        "library_row": 37610,
+        "powered_row": 35113
+      },
+      {
+        "request_id": "182932b7f9dfd3b811ac02fbff14739de246626892f12816b73f316736ffab8b",
+        "library_row": 1058,
+        "powered_row": 41235
+      },
+      {
+        "request_id": "0ae86a128e0361545131f3bb1ff6be13597329f8eb5323aa1fa99a0b0f3ddf01",
+        "library_row": 26998,
+        "powered_row": 42829
+      },
+      {
+        "request_id": "20de28eadd134d84eec37b7a58d2711fcd30b5fe08493aa0da24c0759d51f4ff",
+        "library_row": 19015,
+        "powered_row": 47031
+      },
+      {
+        "request_id": "fdedbe848f7fdf7a7a310d8d8610e53b243debed1f8854080595d807166808d5",
+        "library_row": 1910,
+        "powered_row": 49960
+      }
+    ]
+  }
+}

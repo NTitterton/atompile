@@ -1,0 +1,35 @@
+{
+  "version": "drive-revision-v1",
+  "seed": 332187,
+  "budget": 5,
+  "trajectory": {
+    "parent_fraction": 0.5,
+    "perturbed_fraction": 0.25,
+    "blind_fraction": 0.2,
+    "play_per_pair": 480,
+    "temperature": 1.0
+  },
+  "sft": {
+    "epochs": 4, "lr": 0.00008, "head_lr": 0.00032, "decay": 0.01, "batch": 96,
+    "full_weight": 0.12, "warmup": 0.05, "weight": {"drive": 1.0}
+  },
+  "rl": {
+    "epochs": 4, "lr": 0.000025, "head_lr": 0.00012, "batch": 96,
+    "group": 16, "format_weight": 0.1, "kl": 0.06, "entropy": 0.008,
+    "temperature": 1.0, "rehearsal": 0, "rehearsal_fraction": 0,
+    "warmup": 0.05, "decay": 0.01
+  },
+  "selection": "Mean best short utility after the next move on locked validation histories",
+  "test": {
+    "per_cell": 24, "full_per_cell": 3,
+    "supports": [4, 6, 8, 10, 12, 16, 20, 24],
+    "policies": ["opening", "ranking", "editor", "revised", "supervised", "self_play", "blind", "screen"],
+    "primary": ["recommended", "ranking", "best_5"],
+    "contrasts": [
+      ["recommended", "ranking"], ["recommended", "opening"], ["recommended", "editor"],
+      ["recommended", "revised"], ["recommended", "blind"], ["self_play", "supervised"],
+      ["recommended", "screen"]
+    ],
+    "bootstrap_draws": 4096
+  }
+}

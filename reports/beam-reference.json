@@ -1,0 +1,52 @@
+{
+  "source_path": "Diamondback Blocks/assemblies/clip in gears/gears_on_beam.mmp",
+  "source_sha256": "f2862e6394a73b4a95a081c15be5f60d13ae3cf008456656e14fc4e0dc9773ff",
+  "assembly_atoms": 83540,
+  "active_atoms": 15824,
+  "driver": {
+    "part": "S8",
+    "anchor": "bevel gear 1",
+    "atoms": 4518,
+    "bonds": 6567,
+    "center_angstrom": [
+      -56.48058832024198,
+      29.55556043503693,
+      34.51235838695965
+    ],
+    "orientation_rad": -0.19491234069879068,
+    "tooth_index": 0,
+    "rms_difference_angstrom": 0.004347215015176653,
+    "largest_difference_angstrom": 0.020485664185811905,
+    "second_orientation_rms_angstrom": 0.8353052605714641
+  },
+  "follower": {
+    "part": "S16",
+    "anchor": "16 TOOTH SPUR GEAR",
+    "atoms": 11306,
+    "bonds": 17089,
+    "center_angstrom": [
+      21.06184716114991,
+      30.574268107234424,
+      36.49851718062747
+    ],
+    "orientation_rad": -0.048407595131424085,
+    "tooth_index": 0,
+    "rms_difference_angstrom": 0.0075837006321490255,
+    "largest_difference_angstrom": 0.03940718421053083,
+    "second_orientation_rms_angstrom": 0.9614049054888495
+  },
+  "span_angstrom": 77.54912678881186,
+  "axial_angstrom": 1.9861587936678262,
+  "clock_teeth": 7.078382603594916,
+  "initial_turn_teeth": -0.2648962225001843,
+  "axes_direction_rad": 0.013136665943775891,
+  "max_reconstruction_error_angstrom": 4.7664655742347644e-14,
+  "contact": {
+    "interaction_ev": -1.9250775814563905,
+    "reaction_nn": 1.1094013003314616,
+    "driver_pn_nm": -733.8259020025293,
+    "follower_pn_nm": -1161.3761381159693,
+    "distance_angstrom": 2.3152574106487025,
+    "min_r_over_sigma": 0.8736820417542274
+  }
+}

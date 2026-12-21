@@ -1,0 +1,229 @@
+{
+  "version": "local-force-v1",
+  "settings": {
+    "version": "local-force-v1",
+    "seed": 56191,
+    "excluded_force_sources": [
+      "ani2x"
+    ],
+    "sizes": {
+      "train": 16384,
+      "play": 4096,
+      "validation": 1536,
+      "test": 2048
+    },
+    "sft": {
+      "epochs": 4,
+      "lr": 0.0001,
+      "head_lr": 0.00035,
+      "decay": 0.01,
+      "batch": 112,
+      "warmup": 0.06,
+      "full_weight": 0.12,
+      "weight": {
+        "science": 1.0
+      }
+    },
+    "rl": {
+      "epochs": 4,
+      "lr": 2.5e-05,
+      "head_lr": 0.0001,
+      "batch": 96,
+      "group": 16,
+      "format_weight": 0.1,
+      "kl": 0.06,
+      "entropy": 0.008,
+      "temperature": 1.0,
+      "rehearsal": 0.15,
+      "rehearsal_fraction": 0.25,
+      "warmup": 0.05,
+      "decay": 0.01
+    },
+    "selection": "mean signed alignment of top local direction with normalized force",
+    "bootstrap": {
+      "seed": 23084,
+      "samples": 4096,
+      "unit": "reduced composition"
+    }
+  },
+  "development": "816a5f905f17b550ea17e246693a5eac2b9949e95784318c3ec192bc3080d01c",
+  "validation_controls": {
+    "all": {
+      "away": {
+        "rows": 1536,
+        "alignment": 0.20556391791127823,
+        "correct": 615,
+        "accuracy": 0.400390625,
+        "downhill": 0.625,
+        "counts": {
+          "B": 1536
+        }
+      },
+      "training_mode": {
+        "rows": 1536,
+        "alignment": 0.20556391791127823,
+        "correct": 615,
+        "accuracy": 0.400390625,
+        "downhill": 0.625,
+        "counts": {
+          "B": 1536
+        }
+      },
+      "radial": {
+        "rows": 1536,
+        "alignment": 0.28584290933188955,
+        "correct": 597,
+        "accuracy": 0.388671875,
+        "downhill": 0.673828125,
+        "counts": {
+          "A": 299,
+          "B": 514,
+          "C": 142,
+          "D": 297,
+          "E": 129,
+          "F": 155
+        }
+      },
+      "ideal": {
+        "rows": 1536,
+        "alignment": 0.8686442846259373,
+        "correct": 1536,
+        "accuracy": 1.0,
+        "downhill": 1.0,
+        "counts": {
+          "A": 314,
+          "B": 615,
+          "C": 154,
+          "D": 231,
+          "E": 102,
+          "F": 120
+        }
+      }
+    },
+    "hydrogen_carbon": {
+      "away": {
+        "rows": 766,
+        "alignment": 0.05628479013297634,
+        "correct": 255,
+        "accuracy": 0.3328981723237598,
+        "downhill": 0.5274151436031331,
+        "counts": {
+          "B": 766
+        }
+      },
+      "training_mode": {
+        "rows": 766,
+        "alignment": 0.05628479013297634,
+        "correct": 255,
+        "accuracy": 0.3328981723237598,
+        "downhill": 0.5274151436031331,
+        "counts": {
+          "B": 766
+        }
+      },
+      "radial": {
+        "rows": 766,
+        "alignment": 0.3189963435957728,
+        "correct": 318,
+        "accuracy": 0.4151436031331593,
+        "downhill": 0.6932114882506527,
+        "counts": {
+          "A": 217,
+          "B": 227,
+          "C": 74,
+          "D": 130,
+          "E": 59,
+          "F": 59
+        }
+      },
+      "ideal": {
+        "rows": 766,
+        "alignment": 0.8769521304335263,
+        "correct": 766,
+        "accuracy": 1.0,
+        "downhill": 1.0,
+        "counts": {
+          "A": 212,
+          "B": 255,
+          "C": 80,
+          "D": 108,
+          "E": 56,
+          "F": 55
+        }
+      }
+    },
+    "other": {
+      "away": {
+        "rows": 770,
+        "alignment": 0.3540675697011214,
+        "correct": 360,
+        "accuracy": 0.4675324675324675,
+        "downhill": 0.7220779220779221,
+        "counts": {
+          "B": 770
+        }
+      },
+      "training_mode": {
+        "rows": 770,
+        "alignment": 0.3540675697011214,
+        "correct": 360,
+        "accuracy": 0.4675324675324675,
+        "downhill": 0.7220779220779221,
+        "counts": {
+          "B": 770
+        }
+      },
+      "radial": {
+        "rows": 770,
+        "alignment": 0.25286170070054587,
+        "correct": 279,
+        "accuracy": 0.36233766233766235,
+        "downhill": 0.6545454545454545,
+        "counts": {
+          "A": 82,
+          "B": 287,
+          "C": 68,
+          "D": 167,
+          "E": 70,
+          "F": 96
+        }
+      },
+      "ideal": {
+        "rows": 770,
+        "alignment": 0.8603795964589069,
+        "correct": 770,
+        "accuracy": 1.0,
+        "downhill": 1.0,
+        "counts": {
+          "A": 102,
+          "B": 360,
+          "C": 74,
+          "D": 123,
+          "E": 46,
+          "F": 65
+        }
+      }
+    }
+  },
+  "diagnostic": {
+    "method": "GFN2-xTB",
+    "measurements": 3072,
+    "sites": 128,
+    "frame_choices": [
+      "+x",
+      "-x",
+      "+y",
+      "-y",
+      "+z",
+      "-z"
+    ],
+    "steps_angstrom": [
+      0.005,
+      0.025
+    ],
+    "max_abs_error_ev_a": {
+      "0.005": 0.0009533397766836593,
+      "0.025": 0.023870466279445335
+    }
+  }
+}

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Atomic ratios · AtomPile</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --paper:light-dark(#fafbf8,#111917);--panel:light-dark(#fff,#172320);
+ --ink:light-dark(#102e25,#e9f4ed);--dim:light-dark(#4c635c,#adc4bb);--rule:light-dark(#dbe4de,#34453f);
+ --green:light-dark(#00654d,#89e4c0);--wash:color-mix(in srgb,var(--green) 8%,var(--panel));
+ --s0:light-dark(#008361,#68dcb2);--s1:light-dark(#426aaa,#96baff);
+ --s2:light-dark(#bb541e,#ffa36f);--s3:light-dark(#775392,#ceacf4);
+ --rail:color-mix(in srgb,var(--dim) 10%,transparent)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1110px;margin:auto;padding:18px clamp(12px,3vw,42px) 38px}
+.brand,header,form,.between,nav,.inline,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.between,header,footer{justify-content:space-between}
+header{padding:5px 0 17px;border-bottom:1px solid var(--rule)}
+.brand{color:var(--green);font-weight:660;letter-spacing:-.03em;font-size:20px}
+.edition{font-size:12px;letter-spacing:.02em;padding:3px 7px;border-radius:4px;background:var(--wash);color:var(--green)}
+a{color:var(--green);text-underline-offset:3px}
+footer,.hint,#coverage,#stat,.subtext{color:var(--dim);font-size:13px}
+footer{padding-top:16px;border-top:1px solid var(--rule);margin-top:24px}
+h1,h2,h3,p{margin:0}
+h1{font-weight:630;letter-spacing:-.042em;font-size:clamp(25px,3vw,35px);line-height:1.15;margin:26px 0 11px}
+h2{font-weight:620;letter-spacing:-.03em;line-height:1.22;font-size:22px;overflow-wrap:anywhere}
+h3{font-weight:620;font-size:15px}
+p{max-width:78ch;text-wrap:pretty}
+.lead{color:var(--dim);max-width:85ch}
+form{margin:23px 0;align-items:flex-end;gap:9px 18px}
+label{display:flex;gap:5px;flex-direction:column;font-weight:570;font-size:13px;min-width:0}
+input,button,select{color:inherit;background:var(--panel);font:inherit;font-weight:500;font-size:14px;min-width:0;max-width:100%;border-radius:7px;border:1px solid var(--rule);padding:9px 12px;min-height:42px}
+input{font:500 18px ui-monospace,monospace;width:13em;flex:1}
+.entry{display:flex;gap:6px;flex-wrap:wrap;flex:1;max-width:390px}
+.entry label{flex:1 1 130px}
+.entry button{align-self:end;background:var(--green);color:var(--paper);border-color:var(--green)}
+.samples{gap:4px 2px;max-width:100%}
+.samples button{background:none;border-color:transparent;color:var(--green);padding:7px 10px;font-size:16px}
+.samples button:hover,button.row:hover{background:var(--wash)}
+#error{color:var(--s2);font-weight:550}
+[hidden]{display:none!important}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.pane{border:1px solid var(--rule);border-radius:15px;background:var(--panel);padding:clamp(12px,2.15vw,23px);min-width:0}
+.pane+.hint,.hint+.hint{margin-top:10px}
+#summary{font-size:14px;min-height:3em;margin:12px 0}
+.metric{width:100%;border-spacing:0;table-layout:fixed;font-size:14px}
+.metric th,.metric td{padding:10px 2px;font-weight:400;border-bottom:1px solid var(--rule);text-align:right;min-width:0;overflow-wrap:anywhere}
+.metric .name{text-align:left}
+.metric thead th{font-size:13px;font-weight:600;color:var(--dim)}
+.metric .focus{color:var(--green);font-weight:600}
+.nums{font-variant-numeric:tabular-nums}
+.totals{border-top:1px solid var(--rule);padding-top:14px}
+#rank{margin:10px 0}
+.row,.colhead{display:grid;align-items:center;grid-template-columns:minmax(68px,.8fr) 4.7em minmax(25px,1fr) minmax(5em,.9fr);gap:10px;line-height:1.3}
+.colhead{font-size:12px;color:var(--dim);padding:0 6px;margin-top:14px}
+.row{background:none;width:100%;font-size:14px;text-align:left;padding:8px 6px;border:0;min-height:38px}
+.row .label{overflow-wrap:anywhere;font-weight:560}
+.row small{font-size:12px;color:var(--dim)}
+.num{text-align:right;overflow-wrap:anywhere}
+.row[aria-pressed=true]{background:var(--wash);font-weight:670}
+.row[aria-pressed=true] .label{text-decoration:underline;text-underline-offset:4px;color:var(--green)}
+.rail{display:block;background:var(--rail);height:9px;border-radius:2px}
+.rail i,.portion{display:block;height:100%;background:var(--series);border-radius:2px}
+.row[data-part="0"],[data-part="0"]{--series:var(--s0)}
+.row[data-part="1"],[data-part="1"]{--series:var(--s1)}
+.row[data-part="2"],[data-part="2"]{--series:var(--s2)}
+.row[data-part="3"],[data-part="3"]{--series:var(--s3)}
+#shares{display:flex;height:13px;gap:0;margin:17px 0 10px;background:var(--rail)}
+.portion{border-radius:0}
+.caption{font-size:13px;margin-top:8px;color:var(--dim)}
+#legend{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.key{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
+.key i{width:10px;height:10px;display:inline-block;background:var(--series);border-radius:50%}
+.key strong{font-weight:600}
+.rank-head{align-items:end}
+.rank-head label{flex:0 1 auto}
+#stat{margin-top:6px}
+#pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#pager button{padding:6px 10px}
+button:disabled{opacity:.48}
+details{margin:20px 0;font-size:14px}
+summary{font-weight:580;color:var(--green)}
+details p{margin:9px 0}
+code{font-size:.94em;overflow-wrap:anywhere}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:15px}.metric th,.metric td{padding:7px 2px}.entry{min-width:min(100%,310px)}}
+@media(max-width:520px){form{margin:16px 0;gap:4px}.samples button{padding:4px 7px}.metric{font-size:13px}.row,.colhead{grid-template-columns:minmax(53px,1fr) 4.7em minmax(10px,1fr) 5.3em;gap:4px;padding-inline:2px;font-size:12px}.row small{font-size:11px}.row .label{font-size:14px}.colhead{font-size:11px}.key strong{margin-left:16px;flex-basis:100%;line-height:1}.pane{padding:11px}#summary{min-height:0}}
+@media(pointer:coarse){button,.row,#pager button,input,select{min-height:44px;font-size:16px}.row{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+ <path d="M4 9.5 16 3l12 6.5v13L16 29 4 22.5z M4 9.5 16 16l12-6.5M16 16v13"/>
+ <g fill="currentColor"><circle r="2" cx="16" cy="16"/><circle r="2" cx="4" cy="9.5"/><circle r="2" cx="28" cy="9.5"/></g></svg>AtomPile <span class="edition">v1</span></div>
+ <nav id="links" aria-label="Explore more"></nav>
+</header>
+<h1>Which formulas made it into training?</h1>
+<p class="lead">Look up an atomic ratio, then compare it with every other ratio of the same elements. A single formula can describe many different structures.</p>
+<form id="ask">
+ <div class="entry">
+  <label>Formula<input id="query" value="C2H4" required maxlength="160" autocapitalize="none" spellcheck="false" autocomplete="off"></label>
+  <button type="submit">Look up</button>
+ </div>
+ <div class="inline samples" id="samples" aria-label="Example formulas"></div>
+</form>
+<p id="error" role="alert" hidden></p>
+<p id="loading" aria-live="polite">Reading local counts…</p>
+<div id="content" hidden>
+ <div class="split">
+  <div>
+   <article class="pane">
+    <h2 id="formula"></h2>
+    <p id="summary" aria-live="polite"></p>
+    <table class="metric nums" id="grid" aria-label="Counts for this ratio and all ratios of the same elements"></table>
+    <p class="caption">The model rows count distinct science questions from v1. Only the training split went into fitting. Local force training includes self-play.</p>
+   </article>
+   <p class="hint" id="audit"></p>
+  </div>
+  <article class="pane">
+   <div class="between rank-head">
+    <div>
+     <h2 id="system"></h2>
+     <div id="stat" class="nums"></div>
+    </div>
+    <label>Count by<select id="field"></select></label>
+   </div>
+   <div id="shares" aria-hidden="true"></div>
+   <div id="legend" class="nums"></div>
+   <div class="colhead totals"><span>Ratio</span><span>Split</span><span></span><span class="num">Count</span></div>
+   <div id="rank" class="nums"></div>
+   <div class="between">
+    <div id="pager"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><span class="hint nums" id="page"></span></div>
+    <button id="selected" type="button">Show selected</button>
+   </div>
+   <p class="caption">Choose a ratio to inspect its counts. Bar lengths use the largest count in this list. The split bar above includes reserved audit rows.</p>
+  </article>
+ </div>
+</div>
+<details><summary>How to read the counts</summary>
+ <p>Each ratio uses the smallest whole numbers that preserve the proportions. CH₂ includes C₂H₄ and C₃H₆. It says nothing about bonding or atomic arrangement.</p>
+ <p>Ordinary formulas stay together across sources and belong to one of train, validation or test. A separate audit group keeps the original reference trajectories aside. The same formula can occur in that group and in the ordinary pool.</p>
+ <p>Frames count measurements, including repeated calculations. Geometries compare elements and coordinates in the supplied order at the published precision. Sites include every atom in every matching frame.</p>
+ <p>Aligned questions use corrected labels. Placement and local force show the earlier model selections. These three counts overlap.</p>
+ <p id="coverage"></p>
+</details>
+<footer><span id="foot"></span><span id="version"></span></footer>
+</main>
+<!-- FORMULA_ROWS -->
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const meta=JSON.parse($("metadata").textContent)
+const names=["Frames","Geometries","Atom sites","Frames with forces","Aligned questions","Placement","Local force"]
+const folds=["Train","Validation","Test","Audit"]
+const numbers = new Intl.NumberFormat("en-US")
+const val=n=>numbers.format(n)
+const digit="₀₁₂₃₄₅₆₇₈₉"
+const sub=s=>s.replace(/[0-9]/g,c=>digit[Number(c)])
+const digits=s=>s.replace(/[₀-₉]/g,c=>String(digit.indexOf(c)))
+const gcd=(x,y)=>y?gcd(y,x%y):x
+function node(tag,cls="",text=""){
+ const n=document.createElement(tag)
+ if(cls)n.className=cls
+ n.textContent=text
+ return n
+}
+function parse(raw) {
+ const text=digits(raw.trim())
+ const tokens=Array.from(text.matchAll(/([A-Z][a-z]?)([1-9][0-9]{0,8})?/g))
+ if (!tokens.length||text.length>160||tokens.map(m=>m[0]).join("")!==text)
+   throw new Error("Enter a flat chemical formula such as C2H4. Use positive integer counts up to nine digits.")
+ const counts=new Map()
+ for (const [,a,n] of tokens){
+   if(!meta.symbols.includes(a))throw new Error("Unknown element "+a+". Check the capital letters.")
+   counts.set(a,(counts.get(a)||0)+Number(n||1))
+ }
+ const atoms=[...counts.keys()].sort((a,b)=>meta.symbols.indexOf(a)-meta.symbols.indexOf(b))
+ if(!meta.full&&atoms.length>2&&!atoms.every(k=>meta.core.includes(k)))
+   throw new Error("This portable copy covers one or two elements and combinations of H, B, C, N, Si and Ge. Open the full view for this query.")
+ const list=atoms.map(x=>counts.get(x))
+ const g=list.reduce(gcd)
+ return {key:atoms.join("."),atoms,ratio:list.map(k=>k/g).join("."),display:text}
+}
+function pretty(atoms,ratio){
+ const nums=ratio.split(".").map(Number)
+ const order=atoms.includes("C")?["C",...(atoms.includes("H")?["H"]:[]),...atoms.filter(k=>k!=="C"&&k!=="H").sort()]:atoms
+ return order.map(x=>x+(nums[atoms.indexOf(x)]===1?"":String(nums[atoms.indexOf(x)]))).join("")
+}
+let cached=-1,body="",current=null,metric=0,page=0,sequence=0
+const pageSize=8
+async function matching(key){
+ let bucket=0
+ for(const c of key)bucket=(31*bucket+c.charCodeAt(0))%meta.lengths.length
+ if(bucket!==cached){
+   if(!globalThis.DecompressionStream)throw new Error("This lookup requires a browser that can read gzip streams.")
+   const packed=atob($("shard-"+bucket).textContent.trim())
+   const bytes=Uint8Array.from(packed,c=>c.charCodeAt(0))
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))
+   const decoded=await new Response(stream).text()
+   if(decoded.length!==meta.lengths[bucket])throw new Error("The local counts are incomplete.")
+   cached=bucket
+   body=decoded
+ }
+ const marker="\n#"+key+"\n"
+ const idx=body.indexOf(marker)
+ if(idx<0)return []
+ const begin=idx+marker.length, end=body.indexOf("\n#",begin)
+ return body.slice(begin,end<0?undefined:end).trim().split("\n").map(line=>{
+   const [p,r,...counts]=line.split(",")
+   return {p:Number(p),r,v:counts.map(Number)}
+ })
+}
+const total=(rows,k)=>rows.reduce((s,r)=>s+r.v[k],0)
+function summary(current){
+ const {atoms,ratio,rows,display}=current
+ const same=rows.filter(r=>r.r===ratio)
+ const text=pretty(atoms,ratio)
+ $("formula").textContent=sub(text)+(display!==text?" · query "+sub(display):"")
+ const regular=same.find(r=>r.p!==3)
+ const audit=same.find(r=>r.p===3)
+ const intro=regular?folds[regular.p]+" contains "+val(regular.v[0])+" frames at this ratio.":"This ratio has no ordinary frames in v1."
+ $("summary").textContent=intro+(audit?" Another "+val(audit.v[0])+" are reserved for audit.":"")
+ const grid=$("grid")
+ grid.replaceChildren()
+ const top=grid.createTHead().insertRow()
+ const lines=grid.createTBody()
+ top.append(node("th","name","Measure"),node("th","focus",sub(text)),node("th","","All ratios"))
+ for(const n of top.children)n.scope="col"
+ names.forEach((k,i)=>{
+   const key=node("th","name",k)
+   key.scope="row"
+   lines.insertRow().append(key,node("td","focus",val(total(same,i))),node("td","",val(total(rows,i))))
+ })
+ $("audit").textContent="Both columns include audit measurements. The “all ratios” column uses exactly "+atoms.join(", ")+" with no other elements."
+ $("system").textContent=atoms.join(" · ")
+}
+function ranked(first=false){
+ const {rows,atoms,ratio}=current
+ const sorted=[...rows].sort((a,b)=>b.v[metric]-a.v[metric]||a.p-b.p||a.r.localeCompare(b.r))
+ const cutoff=sorted[0]?.v[metric]||0
+ const sum=total(sorted,metric)
+ const values=folds.map((_,p)=>total(sorted.filter(r=>r.p===p),metric))
+ $("shares").replaceChildren()
+ $("legend").replaceChildren()
+ values.forEach((count,p)=>{
+   const slice=node("span","portion")
+   slice.dataset.part=p
+   slice.style.width=(sum?100*count/sum:0)+"%"
+   $("shares").append(slice)
+   const key=node("span","key")
+   key.dataset.part=p
+   key.append(node("i"),node("span","",folds[p]),node("strong","",val(count)))
+   $("legend").append(key)
+ })
+ const n=new Set(rows.map(r=>r.r)).size
+ $("stat").textContent=val(n)+(n===1?" ratio":" ratios")+" · "+val(sum)+" "+names[metric].toLowerCase()
+ const index=sorted.findIndex(r=>r.r===ratio)
+ if(first)page=index>=0?Math.floor(index/pageSize):0
+ const start=page*pageSize
+ $("rank").replaceChildren()
+ if(!sorted.length)$("rank").append(node("p","hint","No data for this set of elements."))
+ for(const r of sorted.slice(start,start+pageSize)){
+   const name=pretty(atoms,r.r)
+   const line=node("button","row")
+   line.type="button"
+   line.dataset.part=r.p
+   line.setAttribute("aria-pressed",r.r===ratio?"true":"false")
+   const rail=node("span","rail")
+   const bar=node("i")
+   bar.style.width=(cutoff?100*r.v[metric]/cutoff:0)+"%"
+   rail.append(bar)
+   line.append(node("span","label",sub(name)),node("small","",folds[r.p]),rail,node("span","num",val(r.v[metric])))
+   line.onclick=()=>{
+     current={...current,ratio:r.r,display:name}
+     $("query").value=name
+     summary(current)
+     for (const child of $("rank").children)
+        child.setAttribute("aria-pressed",child.querySelector(".label").textContent===sub(name)?"true":"false")
+     $("selected").hidden=true
+     remember(name)
+   }
+   $("rank").append(line)
+ }
+ $("pager").hidden=sorted.length<=pageSize
+ $("prev").disabled=!page
+ $("next").disabled=start+pageSize>=sorted.length
+ $("page").textContent=(start+1)+"–"+Math.min(start+pageSize,sorted.length)+" of "+val(sorted.length)
+ $("selected").hidden=index<0||sorted.slice(start,start+pageSize).some(r=>r.r===ratio)
+}
+function remember(value){
+ try{history.replaceState(null,"","#"+encodeURIComponent(value))}catch{}
+}
+async function find(value){
+ const mark=++sequence
+ $("error").hidden=true
+ $("content").hidden=true
+ $("loading").hidden=false
+ try{
+    const chemical=parse(value)
+    const rows=await matching(chemical.key)
+    if(mark!==sequence)return
+    current={...chemical,rows}
+    $("query").value=chemical.display
+    summary(current)
+    ranked(true)
+    $("content").hidden=false
+    remember(chemical.display)
+ }catch(err){
+    if(mark===sequence){
+       $("error").textContent=err.message
+       $("error").hidden=false
+    }
+ }finally{if(mark===sequence)$("loading").hidden=true}
+}
+names.forEach((s,i)=>$("field").append(new Option(s,i)))
+$("field").onchange=()=>{metric=Number($("field").value);page=0;ranked()}
+$("prev").onclick=()=>{if(page){page--;ranked()}}
+$("next").onclick=()=>{page++;ranked()}
+$("selected").onclick=()=>ranked(true)
+$("ask").onsubmit=e=>{e.preventDefault();find($("query").value)}
+for(const name of ["C","C2H4","CH3","BN","SiC",meta.full?"C6H12O6":"BC2N"]){
+ const b=node("button","",sub(name))
+ b.type="button"
+ b.onclick=()=>find(name)
+ $("samples").append(b)
+}
+const root=meta.full?"../../examples/data/":""
+for(const [name,file] of [["Data guide","breakdown.html"],["Element pairs","pairs.html"]]){
+ const link=node("a","",name)
+ link.href=root+file
+ $("links").append(link)
+}
+$("foot").textContent=(meta.full?"Complete":"Portable")+" edition · "+val(meta.entries)+" rows · "+val(meta.systems)+" element sets"
+$("version").textContent="AtomPile v1 · "+meta.sha256.slice(0,12)
+$("coverage").textContent=meta.full?"Includes all 2,491,925 ordinary formulas and four audit rows.":"Includes every one- and two-element system and all combinations of H, B, C, N, Si and Ge. The complete local view at artifacts/formulas/index.html includes every other system."
+const initial=()=>{try{return decodeURIComponent(location.hash.slice(1))||"C2H4"}catch{return "C2H4"}}
+window.addEventListener("hashchange",()=>find(initial()))
+find(initial())
+</script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+{
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "matched": "1110f1fa4faefb2ba21bb52ef63506af5470d0351f75c89df2da164abf8cdbdf",
+  "sft_sha256": "f279c035ce10ea5995b1f77b25211b75dbf48cc6726a449dec2b4097c49a62d0",
+  "carbon_sha256": "324edfdaff532853a331ea040208078b6122a21f21d97d7c8858223512601f21",
+  "files": {
+    "close-pairs.csv.gz": "02b71e710ff7e96f4bc130352e767384a3f7dc373a558b6e3c1ac94b153faf3d",
+    "close-questions.csv.gz": "9aaafa8fb2bc86ca5a1eeef7ab3bacf4d153a1434e395d4543266e8211c95361",
+    "close-blocks.csv.gz": "daeb237f3b90c2aa6c8612f5eef602a1fff1cc4e34e83b6404344cb1e1f253ea"
+  },
+  "cutoff_angstrom": 0.5,
+  "frames": 1365,
+  "geometries": 1350,
+  "by_split": {
+    "test": {
+      "frames": 105,
+      "pairs": 139,
+      "distinct": 105,
+      "forces": 105,
+      "minimum": 0.1148493004
+    },
+    "train": {
+      "frames": 1178,
+      "pairs": 1559,
+      "distinct": 1163,
+      "forces": 1178,
+      "minimum": 0.0201045097
+    },
+    "validation": {
+      "frames": 82,
+      "pairs": 92,
+      "distinct": 82,
+      "forces": 82,
+      "minimum": 0.1574211383
+    }
+  },
+  "by_source": {
+    "alex-1d": {
+      "frames": 1,
+      "pairs": 1,
+      "distinct": 1,
+      "forces": 1,
+      "minimum": 0.4865997434
+    },
+    "alex-2d": {
+      "frames": 107,
+      "pairs": 268,
+      "distinct": 107,
+      "forces": 107,
+      "minimum": 0.0201045097
+    },
+    "carbon-gap": {
+      "frames": 116,
+      "pairs": 253,
+      "distinct": 106,
+      "forces": 116,
+      "minimum": 0.0704945198
+    },
+    "carbon-gardner": {
+      "frames": 170,
+      "pairs": 212,
+      "distinct": 170,
+      "forces": 170,
+      "minimum": 0.0374064638
+    },
+    "collisions": {
+      "frames": 1,
+      "pairs": 1,
+      "distinct": 1,
+      "forces": 1,
+      "minimum": 0.4707913982
+    },
+    "mad-pbe": {
+      "frames": 8,
+      "pairs": 9,
+      "distinct": 8,
+      "forces": 8,
+      "minimum": 0.3350776825
+    },
+    "mad-r2scan": {
+      "frames": 6,
+      "pairs": 7,
+      "distinct": 6,
+      "forces": 6,
+      "minimum": 0.3360148944
+    },
+    "oc20-md": {
+      "frames": 14,
+      "pairs": 14,
+      "distinct": 14,
+      "forces": 14,
+      "minimum": 0.3796430229
+    },
+    "oc20-train": {
+      "frames": 9,
+      "pairs": 10,
+      "distinct": 9,
+      "forces": 9,
+      "minimum": 0.3991201031
+    },
+    "oc22": {
+      "frames": 33,
+      "pairs": 46,
+      "distinct": 33,
+      "forces": 33,
+      "minimum": 0.0434521175
+    },
+    "oc25": {
+      "frames": 101,
+      "pairs": 101,
+      "distinct": 101,
+      "forces": 101,
+      "minimum": 0.4193022913
+    },
+    "omat-1000-npt": {
+      "frames": 48,
+      "pairs": 50,
+      "distinct": 48,
+      "forces": 48,
+      "minimum": 0.1563917063
+    },
+    "omat-1000-nvt": {
+      "frames": 23,
+      "pairs": 23,
+      "distinct": 23,
+      "forces": 23,
+      "minimum": 0.1413555466
+    },
+    "omat-3000-npt": {
+      "frames": 82,
+      "pairs": 110,
+      "distinct": 82,
+      "forces": 82,
+      "minimum": 0.133228516
+    },
+    "omat-3000-nvt": {
+      "frames": 64,
+      "pairs": 72,
+      "distinct": 64,
+      "forces": 64,
+      "minimum": 0.1608610358
+    },
+    "omat-rattle-relax": {
+      "frames": 14,
+      "pairs": 14,
+      "distinct": 14,
+      "forces": 14,
+      "minimum": 0.3495111191
+    },
+    "omol25": {
+      "frames": 442,
+      "pairs": 468,
+      "distinct": 442,
+      "forces": 442,
+      "minimum": 0.4127600815
+    },
+    "sialti": {
+      "frames": 126,
+      "pairs": 131,
+      "distinct": 126,
+      "forces": 126,
+      "minimum": 0.2108588644
+    }
+  },
+  "site_pairs": 1790,
+  "element_pair_frames": 1395,
+  "questions": {
+    "science_examples": {
+      "test": {
+        "flagged": 0,
+        "questions": 2502,
+        "tasks": {}
+      },
+      "train": {
+        "flagged": 16,
+        "questions": 37201,
+        "tasks": {
+          "shell": 7,
+          "force": 7,
+          "angle": 1,
+          "species": 1
+        }
+      },
+      "validation": {
+        "flagged": 0,
+        "questions": 1652,
+        "tasks": {}
+      }
+    },
+    "force_local": {
+      "play": {
+        "flagged": 1,
+        "questions": 4096,
+        "tasks": {
+          "force_local": 1
+        }
+      },
+      "test": {
+        "flagged": 1,
+        "questions": 2048,
+        "tasks": {
+          "force_local": 1
+        }
+      },
+      "train": {
+        "flagged": 4,
+        "questions": 16384,
+        "tasks": {
+          "force_local": 4
+        }
+      },
+      "validation": {
+        "flagged": 1,
+        "questions": 1536,
+        "tasks": {
+          "force_local": 1
+        }
+      }
+    },
+    "matched_keys": {
+      "test": {
+        "flagged": 0,
+        "questions": 3278,
+        "tasks": {}
+      },
+      "train": {
+        "flagged": 49,
+        "questions": 121670,
+        "tasks": {
+          "force": 47,
+          "species": 2
+        }
+      },
+      "validation": {
+        "flagged": 1,
+        "questions": 4262,
+        "tasks": {
+          "force": 1
+        }
+      }
+    },
+    "tasks_aligned": {
+      "test": {
+        "flagged": 28,
+        "questions": 229923,
+        "tasks": {
+          "force": 15,
+          "shell": 2,
+          "species": 9,
+          "population": 2
+        }
+      },
+      "train": {
+        "flagged": 305,
+        "questions": 2481800,
+        "tasks": {
+          "force": 182,
+          "species": 39,
+          "angle": 37,
+          "shell": 24,
+          "population": 23
+        }
+      },
+      "validation": {
+        "flagged": 8,
+        "questions": 244047,
+        "tasks": {
+          "species": 1,
+          "force": 6,
+          "population": 1
+        }
+      }
+    }
+  },
+  "sft": {
+    "science": {
+      "flagged": 305,
+      "retained": 2481495
+    },
+    "local_forces": {
+      "flagged": 4,
+      "retained": 16380
+    }
+  },
+  "matched_groups": {
+    "test": {
+      "blocks": 0,
+      "questions": 0
+    },
+    "train": {
+      "blocks": 49,
+      "questions": 290
+    },
+    "validation": {
+      "blocks": 1,
+      "questions": 6
+    }
+  },
+  "selected_geometries": {
+    "fit": 21,
+    "test": 1,
+    "validation": 1
+  },
+  "visible_inputs": 4
+}

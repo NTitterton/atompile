@@ -1,0 +1,16 @@
+{
+  "version": "policy-impact-v1",
+  "comparison": "configs/duty.json",
+  "opening": "open-interface",
+  "pairs": ["model-full", "uniform-full"],
+  "searches": ["model_search", "uniform_search"],
+  "windows": {"policy-model": "model-full", "policy-uniform": "uniform-full"},
+  "duration_ps": 6,
+  "rule": "First maximum of instantaneous rigid contact on common travel, centered to nearest ps and clipped to recorded motion",
+  "primary": "peak_mean_0p1ps_contact_nn",
+  "direction": "model-full minus uniform-full",
+  "plans": [
+    {"name": "warm-a", "dt_fs": 0.1, "seed": 32341, "kelvin": 300, "heat_ps": 1.0},
+    {"name": "warm-b", "dt_fs": 0.1, "seed": 55123, "kelvin": 300, "heat_ps": 1.0}
+  ]
+}

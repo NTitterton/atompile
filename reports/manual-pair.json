@@ -1,0 +1,856 @@
+{
+  "manual": {
+    "pair_sha256": "270d900f31c050c2aa5c56cf2341360af38460fc15741e715518ed2970dcf4d4",
+    "version": "rotor-pair-v1",
+    "files": {
+      "motion.npy": "7813cac71c020b27dd2d517aa61603a146eb753174314290a2c764f44672635e",
+      "geometry.npz": "b4c42874c84cf55bba13e7993bac00f0a055277c7078826e6ef56bb914bef1d6",
+      "pair.xyz": "c1c535d8f86664a5f5034773a5d2f19c47863b6007fcb6ffd9bc920a15b49206",
+      "pair.mol": "cf9daac0f0107f263d51ca4d55ef5721dbb6998621555acb269ffde92397c2a2"
+    },
+    "source": {
+      "request": {
+        "window": {
+          "pair": "S8-S16",
+          "span": 80.75,
+          "axial": 0,
+          "load": 900,
+          "pitch": 50
+        },
+        "support": 8,
+        "goal": "delivery"
+      },
+      "prompt": "Design a diamondoid gear pair. Driver S8, follower S16. Center distance 80.75 Å, axial offset +0.00 Å. Drive at 50 ps per tooth against +900 pN nm. Support limit 8 nN. Prioritize delivery under placement and load errors.\nUncut center measurement over two pitches: completed after 100.00 ps, ratio 0.983, phase 0.174 teeth, peak reaction 8.23 nN, min gap/sigma 0.724, delivered fraction 0.554.\nChoose one code in each field. 0xx and 1xx select driver and follower surface edits. 00 keeps the teeth intact. 200 to 208 add -1 to +1 Å in 0.25 Å spacing steps. 300 to 306 add -3 to +3 Å to the axial offset. 400 to 415 select the starting follower tooth.",
+      "reference": {
+        "mesh": "S8-S16",
+        "span_angstrom": 80.75,
+        "axial_angstrom": 0,
+        "clock": 0,
+        "load_pn_nm": 900,
+        "pitch_ps": 50,
+        "dt_ps": 0.02,
+        "cold_start": false,
+        "sigma_multiplier": 1.0,
+        "steps": 5000,
+        "initial_phase_teeth": 0.04552337646484379,
+        "requested_pitches": 2,
+        "elapsed_ps": 100.0,
+        "status": "completed",
+        "ratio_fraction": 0.9833743164255851,
+        "peak_phase_teeth": 0.17420561112689215,
+        "phase_std_teeth": 0.045634214640176814,
+        "min_r_over_sigma": 0.7238127098737374,
+        "peak_reaction_nn": 8.230533580591601,
+        "peak_motor_torque_pn_nm": 23305.461527902662,
+        "rms_motor_torque_pn_nm": 3079.1216428912553,
+        "positive_work_ev": 10.479541377941345,
+        "net_work_ev": 5.90924010776108,
+        "load_work_ev": 5.809573474157571,
+        "delta_energy_ev": 0.09969277785874206,
+        "energy_error_ev": -2.6144255233701008e-05,
+        "energy_error_fraction": 2.4947900190301e-06,
+        "delivery_fraction": 0.5543728742162601,
+        "admissible": false,
+        "accurate": true,
+        "utility": -0.11847976501950427
+      },
+      "adapter_sha256": null,
+      "field_mass": null,
+      "attempts": [
+        {
+          "program": [
+            1,
+            2,
+            4,
+            3,
+            4
+          ],
+          "log_probability": null,
+          "codes": [
+            "001",
+            "102",
+            "204",
+            "303",
+            "404"
+          ],
+          "screen": {
+            "mesh": "S8.flank--S16.flank+",
+            "span_angstrom": 80.75,
+            "axial_angstrom": 0,
+            "clock": 4,
+            "load_pn_nm": 900,
+            "pitch_ps": 50,
+            "dt_ps": 0.02,
+            "cold_start": false,
+            "sigma_multiplier": 1.0,
+            "steps": 5000,
+            "initial_phase_teeth": 0.13374053955078125,
+            "requested_pitches": 2,
+            "elapsed_ps": 100.0,
+            "status": "completed",
+            "ratio_fraction": 1.0109722044756937,
+            "peak_phase_teeth": 0.172779665752961,
+            "phase_std_teeth": 0.020723945500539482,
+            "min_r_over_sigma": 0.7497680627872157,
+            "peak_reaction_nn": 5.456666498636258,
+            "peak_motor_torque_pn_nm": 12979.934278110584,
+            "rms_motor_torque_pn_nm": 2545.0814992542823,
+            "positive_work_ev": 10.867118033995585,
+            "net_work_ev": 5.5086456992224075,
+            "load_work_ev": 5.362839681371873,
+            "delta_energy_ev": 0.14582943748473048,
+            "energy_error_ev": -2.3419634195775973e-05,
+            "energy_error_fraction": 2.1550915452019916e-06,
+            "delivery_fraction": 0.49349235598576474,
+            "admissible": true,
+            "accurate": true,
+            "utility": 0.4824447025643672
+          }
+        }
+      ],
+      "selection": "manual",
+      "program": [
+        1,
+        2,
+        4,
+        3,
+        4
+      ],
+      "rank": 1,
+      "codes": [
+        "001",
+        "102",
+        "204",
+        "303",
+        "404"
+      ]
+    },
+    "driver": {
+      "recipe": [
+        "flank-"
+      ],
+      "source": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7",
+      "atoms": 4438,
+      "bonds": 6431,
+      "inertia_amu_a2": 12226969.464575911,
+      "radius_angstrom": 33.94612399282119,
+      "deleted_sites": 144,
+      "hydrogen_caps": 64,
+      "min_new_hh": 1.7752186766334668,
+      "min_new_nonbond_hc": 2.147631670421843,
+      "mass_da": 38538.791999999994,
+      "deleted_carbons": 64,
+      "center_change_angstrom": 0.0078097205857542784,
+      "key": "S8.flank-",
+      "teeth": 8
+    },
+    "follower": {
+      "recipe": [
+        "flank+"
+      ],
+      "source": "moore-73cacdc7cc85966575f46b2c9c94df401bf0b037178217829c8043fd6d57a825",
+      "atoms": 11146,
+      "bonds": 16817,
+      "inertia_amu_a2": 94117660.9877882,
+      "radius_angstrom": 54.286251950236924,
+      "deleted_sites": 288,
+      "hydrogen_caps": 128,
+      "min_new_hh": 1.7695383876941873,
+      "min_new_nonbond_hc": 2.140399251451416,
+      "mass_da": 96882.51999999999,
+      "deleted_carbons": 128,
+      "center_change_angstrom": 0.003951905648738749,
+      "key": "S16.flank+",
+      "teeth": 16
+    },
+    "placement": {
+      "span": 80.75,
+      "axial": 0,
+      "clock": 4,
+      "second": null,
+      "stagger": 0.0,
+      "trim": 0.0,
+      "separation": 76.0
+    },
+    "state": "loaded",
+    "initial_pose_rad_rad_angstrom_angstrom": [
+      0.0,
+      4.961258308301535,
+      80.75,
+      0.0
+    ],
+    "composition": {
+      "tracks": 1,
+      "atoms": 15584,
+      "mass_da": 135421.31199999998,
+      "axial_extent_angstrom": 49.226360253491166,
+      "follower_inertia_amu_a2": 94117660.9877882
+    },
+    "operation": {
+      "load_pn_nm": 900,
+      "pitch_ps": 50,
+      "goal": "delivery",
+      "support_nn": 8,
+      "pitches": 16,
+      "max_dt_ps": 0.01
+    },
+    "simulation": {
+      "mesh": "S8.flank--S16.flank+",
+      "span_angstrom": 80.75,
+      "axial_angstrom": 0,
+      "clock": 4,
+      "load_pn_nm": 900,
+      "pitch_ps": 50,
+      "dt_ps": 0.01,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 80000,
+      "initial_phase_teeth": 0.13374053955078125,
+      "requested_pitches": 16,
+      "elapsed_ps": 800.0,
+      "status": "completed",
+      "ratio_fraction": 0.9996252464326443,
+      "peak_phase_teeth": 0.19600132766576017,
+      "phase_std_teeth": 0.02820830666786238,
+      "min_r_over_sigma": 0.7394882715323611,
+      "peak_reaction_nn": 6.99346761903276,
+      "peak_motor_torque_pn_nm": 18725.5503340147,
+      "rms_motor_torque_pn_nm": 2679.955255101238,
+      "positive_work_ev": 90.67950897905241,
+      "net_work_ev": 42.52832326039772,
+      "load_work_ev": 42.53852188639756,
+      "delta_energy_ev": -0.010149512634219753,
+      "energy_error_ev": -4.9113365621474e-05,
+      "energy_error_fraction": 5.416148165603712e-07,
+      "delivery_fraction": 0.46905592758734443,
+      "admissible": true,
+      "accurate": true,
+      "utility": 0.4650869065096215
+    },
+    "trajectory_columns": [
+      "time_ps",
+      "drive_rad",
+      "output_rad",
+      "omega_rad_ps",
+      "phase_teeth",
+      "energy_ev",
+      "drive_torque_ev",
+      "contact_torque_ev",
+      "min_r_over_sigma",
+      "reaction_nn"
+    ],
+    "assumptions": [
+      "fixed parallel axes",
+      "rigid C/H rotors",
+      "warm start",
+      "linear viscous load"
+    ],
+    "stress": {
+      "recipe": "9aeb7eb270284085e5b7fb6714bec49ea04e0014176c57f6e2ee19739ba5256d",
+      "primary": {
+        "attempts": 15,
+        "states": {
+          "completed": 13,
+          "collision": 2
+        },
+        "passed": 8,
+        "balanced": 13,
+        "load_work_ev": 627.885218002322,
+        "positive_work_ev": 1262.8994290405521,
+        "drawdown_ev": 0.3575964904287819,
+        "aggregate_delivery": 0.49703679086083447,
+        "mean_delivery": 0.4943148534160858,
+        "unconditional_delivery": 0.2649952741062418
+      },
+      "refined_pass_equal": true,
+      "refined_utility_delta": 7.74383984860072e-05,
+      "mean_utility": -0.010908149126643321,
+      "worst_utility": -0.9851131944444445,
+      "cases": {
+        "nominal": {
+          "status": "completed",
+          "admissible": true,
+          "utility": 0.4650869065096215,
+          "peak_reaction_nn": 6.99346761903276,
+          "delivery_fraction": 0.46905592758734443,
+          "min_r_over_sigma": 0.7394882715323611,
+          "peak_phase_teeth": 0.19600132766576017,
+          "energy_error_fraction": 5.416148165603712e-07
+        },
+        "half_step": {
+          "status": "completed",
+          "admissible": true,
+          "utility": 0.4651643449081075,
+          "peak_reaction_nn": 6.993291845900384,
+          "delivery_fraction": 0.469168819060617,
+          "min_r_over_sigma": 0.7394940849215963,
+          "peak_phase_teeth": 0.19599980646341386,
+          "energy_error_fraction": 1.3536582250888756e-07
+        },
+        "cold": {
+          "status": "completed",
+          "admissible": true,
+          "utility": 0.46625308351271405,
+          "peak_reaction_nn": 6.868217672197157,
+          "delivery_fraction": 0.4690166586905004,
+          "min_r_over_sigma": 0.7418835705139785,
+          "peak_phase_teeth": 0.19559259130349638,
+          "energy_error_fraction": 5.348417605914361e-07
+        },
+        "cold_exact": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.3810325435519938,
+          "peak_reaction_nn": 11.545052424834912,
+          "delivery_fraction": 0.4663761074377978,
+          "min_r_over_sigma": 0.6776505200761012,
+          "peak_phase_teeth": 0.19556923097591827,
+          "energy_error_fraction": 6.034938495142612e-07
+        },
+        "fast": {
+          "status": "collision",
+          "admissible": false,
+          "utility": -0.9749131944444445,
+          "peak_reaction_nn": 40.153493549287624,
+          "delivery_fraction": null,
+          "min_r_over_sigma": 0.6196973684272983,
+          "peak_phase_teeth": 0.19460188207736095,
+          "energy_error_fraction": 5.430548686835255e-06
+        },
+        "intermediate": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.6980563800512513,
+          "peak_reaction_nn": 24.167741073403043,
+          "delivery_fraction": 0.48961626419752663,
+          "min_r_over_sigma": 0.6659869421264516,
+          "peak_phase_teeth": 0.22141684934798356,
+          "energy_error_fraction": 8.187252070873066e-07
+        },
+        "reverse": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.550984979820587,
+          "peak_reaction_nn": 15.634493924651983,
+          "delivery_fraction": 0.5058860209944004,
+          "min_r_over_sigma": 0.6833822400389761,
+          "peak_phase_teeth": 0.2206968821483204,
+          "energy_error_fraction": 8.462436888237518e-07
+        },
+        "overload": {
+          "status": "completed",
+          "admissible": true,
+          "utility": 0.6101416532171606,
+          "peak_reaction_nn": 6.778033827065657,
+          "delivery_fraction": 0.672294535441831,
+          "min_r_over_sigma": 0.7265318821815616,
+          "peak_phase_teeth": 0.19306433766291953,
+          "energy_error_fraction": 7.35093283970445e-07
+        },
+        "small_sigma": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.15082777567142036,
+          "peak_reaction_nn": 8.62003762077888,
+          "delivery_fraction": 0.4675309113407723,
+          "min_r_over_sigma": 0.7313832132343189,
+          "peak_phase_teeth": 0.1974511458894721,
+          "energy_error_fraction": 5.748580967675836e-07
+        },
+        "large_sigma": {
+          "status": "completed",
+          "admissible": true,
+          "utility": 0.4616409858383235,
+          "peak_reaction_nn": 7.377269396553186,
+          "delivery_fraction": 0.4666196830810137,
+          "min_r_over_sigma": 0.7321332179001934,
+          "peak_phase_teeth": 0.19461164464253855,
+          "energy_error_fraction": 5.519494612637194e-07
+        },
+        "near_below": {
+          "status": "completed",
+          "admissible": true,
+          "utility": 0.46076049966685245,
+          "peak_reaction_nn": 7.247304970525335,
+          "delivery_fraction": 0.4625178862420443,
+          "min_r_over_sigma": 0.7276522153568705,
+          "peak_phase_teeth": 0.19530454617790483,
+          "energy_error_fraction": 5.444030776798344e-07
+        },
+        "near_above": {
+          "status": "completed",
+          "admissible": true,
+          "utility": 0.4649671956163769,
+          "peak_reaction_nn": 7.507490346146321,
+          "delivery_fraction": 0.4711731304338898,
+          "min_r_over_sigma": 0.7261428451115244,
+          "peak_phase_teeth": 0.18649494197308591,
+          "energy_error_fraction": 5.549208991332619e-07
+        },
+        "far_below": {
+          "status": "completed",
+          "admissible": true,
+          "utility": 0.47472980083481053,
+          "peak_reaction_nn": 6.478283282121641,
+          "delivery_fraction": 0.4797506087362911,
+          "min_r_over_sigma": 0.7222752791699525,
+          "peak_phase_teeth": 0.20000098927143029,
+          "energy_error_fraction": 5.065684740980034e-07
+        },
+        "far_above": {
+          "status": "completed",
+          "admissible": true,
+          "utility": 0.4772741972182314,
+          "peak_reaction_nn": 6.569397312400867,
+          "delivery_fraction": 0.48450068138071223,
+          "min_r_over_sigma": 0.7365386608821406,
+          "peak_phase_teeth": 0.20336903594315636,
+          "energy_error_fraction": 4.925094819116958e-07
+        },
+        "joint_cold": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.30354849132959955,
+          "peak_reaction_nn": 10.80381245832642,
+          "delivery_fraction": 0.5217546788449906,
+          "min_r_over_sigma": 0.712089126287169,
+          "peak_phase_teeth": 0.18928998372461425,
+          "energy_error_fraction": 8.155891056778399e-07
+        },
+        "joint_fast": {
+          "status": "collision",
+          "admissible": false,
+          "utility": -0.9851131944444445,
+          "peak_reaction_nn": 31.032093621690098,
+          "delivery_fraction": null,
+          "min_r_over_sigma": 0.6185482141491351,
+          "peak_phase_teeth": 0.192780287746672,
+          "energy_error_fraction": 7.2519386676030135e-06
+        }
+      }
+    }
+  },
+  "manual-uncut": {
+    "pair_sha256": "a29544be7d2ad5a73ee24d2c21a5641b4920cce79355e898fcbf244096ee74c0",
+    "version": "rotor-pair-v1",
+    "files": {
+      "motion.npy": "a4413faef803b7052ea42b63d5ba8a2ad0b35c67c36c7cd86b59645f3f9be81a",
+      "geometry.npz": "7dcbcbf6d31109c410bacfefb7d8ca80d69a9d776be09c2ead0680c496aa6f75",
+      "pair.xyz": "c6dd9119f192c78a30d02c6c21f6bc29724bd180b63cb1ea9702136b54b1d1c8",
+      "pair.mol": "ba2b1a18eab02f1837663f58a37974b15ad5a5bd1f9fb18612f3be097b259c05"
+    },
+    "source": {
+      "request": {
+        "window": {
+          "pair": "S8-S16",
+          "span": 80.75,
+          "axial": 0,
+          "load": 900,
+          "pitch": 50
+        },
+        "support": 8,
+        "goal": "delivery"
+      },
+      "prompt": "Design a diamondoid gear pair. Driver S8, follower S16. Center distance 80.75 Å, axial offset +0.00 Å. Drive at 50 ps per tooth against +900 pN nm. Support limit 8 nN. Prioritize delivery under placement and load errors.\nUncut center measurement over two pitches: completed after 100.00 ps, ratio 0.983, phase 0.174 teeth, peak reaction 8.23 nN, min gap/sigma 0.724, delivered fraction 0.554.\nChoose one code in each field. 0xx and 1xx select driver and follower surface edits. 00 keeps the teeth intact. 200 to 208 add -1 to +1 Å in 0.25 Å spacing steps. 300 to 306 add -3 to +3 Å to the axial offset. 400 to 415 select the starting follower tooth.",
+      "reference": {
+        "mesh": "S8-S16",
+        "span_angstrom": 80.75,
+        "axial_angstrom": 0,
+        "clock": 0,
+        "load_pn_nm": 900,
+        "pitch_ps": 50,
+        "dt_ps": 0.02,
+        "cold_start": false,
+        "sigma_multiplier": 1.0,
+        "steps": 5000,
+        "initial_phase_teeth": 0.04552337646484379,
+        "requested_pitches": 2,
+        "elapsed_ps": 100.0,
+        "status": "completed",
+        "ratio_fraction": 0.9833743164255851,
+        "peak_phase_teeth": 0.17420561112689215,
+        "phase_std_teeth": 0.045634214640176814,
+        "min_r_over_sigma": 0.7238127098737374,
+        "peak_reaction_nn": 8.230533580591601,
+        "peak_motor_torque_pn_nm": 23305.461527902662,
+        "rms_motor_torque_pn_nm": 3079.1216428912553,
+        "positive_work_ev": 10.479541377941345,
+        "net_work_ev": 5.90924010776108,
+        "load_work_ev": 5.809573474157571,
+        "delta_energy_ev": 0.09969277785874206,
+        "energy_error_ev": -2.6144255233701008e-05,
+        "energy_error_fraction": 2.4947900190301e-06,
+        "delivery_fraction": 0.5543728742162601,
+        "admissible": false,
+        "accurate": true,
+        "utility": -0.11847976501950427
+      },
+      "adapter_sha256": null,
+      "field_mass": null,
+      "attempts": [
+        {
+          "program": [
+            0,
+            0,
+            4,
+            3,
+            4
+          ],
+          "log_probability": null,
+          "codes": [
+            "000",
+            "100",
+            "204",
+            "303",
+            "404"
+          ],
+          "screen": {
+            "mesh": "S8-S16",
+            "span_angstrom": 80.75,
+            "axial_angstrom": 0,
+            "clock": 4,
+            "load_pn_nm": 900,
+            "pitch_ps": 50,
+            "dt_ps": 0.02,
+            "cold_start": false,
+            "sigma_multiplier": 1.0,
+            "steps": 5000,
+            "initial_phase_teeth": 0.06051495361328131,
+            "requested_pitches": 2,
+            "elapsed_ps": 100.0,
+            "status": "completed",
+            "ratio_fraction": 1.04146141625882,
+            "peak_phase_teeth": 0.1395715838518521,
+            "phase_std_teeth": 0.037580263006542075,
+            "min_r_over_sigma": 0.7285232158510839,
+            "peak_reaction_nn": 7.169928180284744,
+            "peak_motor_torque_pn_nm": 21976.06714337407,
+            "rms_motor_torque_pn_nm": 2865.9034183013705,
+            "positive_work_ev": 8.967202898057703,
+            "net_work_ev": 5.883420573255675,
+            "load_work_ev": 5.914887201716168,
+            "delta_energy_ev": -0.03144648955920532,
+            "energy_error_ev": -2.0138901288095645e-05,
+            "energy_error_fraction": 2.245839813935484e-06,
+            "delivery_fraction": 0.6573083300540277,
+            "admissible": true,
+            "accurate": true,
+            "utility": 0.5534208274349993
+          }
+        }
+      ],
+      "selection": "manual",
+      "program": [
+        0,
+        0,
+        4,
+        3,
+        4
+      ],
+      "rank": 1,
+      "codes": [
+        "000",
+        "100",
+        "204",
+        "303",
+        "404"
+      ]
+    },
+    "driver": {
+      "recipe": [],
+      "source": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7",
+      "atoms": 4518,
+      "bonds": 6567,
+      "inertia_amu_a2": 12883527.393583776,
+      "radius_angstrom": 33.94612399282119,
+      "deleted_sites": 0,
+      "hydrogen_caps": 0,
+      "mass_da": 39323.62399999999,
+      "deleted_carbons": 0,
+      "center_change_angstrom": 0.0,
+      "key": "S8",
+      "teeth": 8
+    },
+    "follower": {
+      "recipe": [],
+      "source": "moore-73cacdc7cc85966575f46b2c9c94df401bf0b037178217829c8043fd6d57a825",
+      "atoms": 11306,
+      "bonds": 17089,
+      "inertia_amu_a2": 97888452.32083641,
+      "radius_angstrom": 54.286251950236924,
+      "deleted_sites": 0,
+      "hydrogen_caps": 0,
+      "mass_da": 98452.18399999998,
+      "deleted_carbons": 0,
+      "center_change_angstrom": 0.0,
+      "key": "S16",
+      "teeth": 16
+    },
+    "placement": {
+      "span": 80.75,
+      "axial": 0,
+      "clock": 4,
+      "second": null,
+      "stagger": 0.0,
+      "trim": 0.0,
+      "separation": 76.0
+    },
+    "state": "loaded",
+    "initial_pose_rad_rad_angstrom_angstrom": [
+      0.0,
+      4.932502687947029,
+      80.75,
+      0.0
+    ],
+    "composition": {
+      "tracks": 1,
+      "atoms": 15824,
+      "mass_da": 137775.80799999996,
+      "axial_extent_angstrom": 49.226360253491166,
+      "follower_inertia_amu_a2": 97888452.32083641
+    },
+    "operation": {
+      "load_pn_nm": 900,
+      "pitch_ps": 50,
+      "goal": "delivery",
+      "support_nn": 8,
+      "pitches": 16,
+      "max_dt_ps": 0.01
+    },
+    "simulation": {
+      "mesh": "S8-S16",
+      "span_angstrom": 80.75,
+      "axial_angstrom": 0,
+      "clock": 4,
+      "load_pn_nm": 900,
+      "pitch_ps": 50,
+      "dt_ps": 0.01,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 80000,
+      "initial_phase_teeth": 0.06051495361328131,
+      "requested_pitches": 16,
+      "elapsed_ps": 800.0,
+      "status": "completed",
+      "ratio_fraction": 1.0033046031692403,
+      "peak_phase_teeth": 0.19352561616507202,
+      "phase_std_teeth": 0.05303224639498206,
+      "min_r_over_sigma": 0.6558318918550998,
+      "peak_reaction_nn": 28.306038798924895,
+      "peak_motor_torque_pn_nm": 82637.19341544926,
+      "rms_motor_torque_pn_nm": 4492.903663678092,
+      "positive_work_ev": 90.65124054210874,
+      "net_work_ev": 53.559598710093184,
+      "load_work_ev": 53.80201411869619,
+      "delta_energy_ev": -0.24231784685786628,
+      "energy_error_ev": -9.756174514230498e-05,
+      "energy_error_fraction": 1.0762317708932644e-06,
+      "delivery_fraction": 0.5919232899702066,
+      "admissible": false,
+      "accurate": true,
+      "utility": -0.6989962827866131
+    },
+    "trajectory_columns": [
+      "time_ps",
+      "drive_rad",
+      "output_rad",
+      "omega_rad_ps",
+      "phase_teeth",
+      "energy_ev",
+      "drive_torque_ev",
+      "contact_torque_ev",
+      "min_r_over_sigma",
+      "reaction_nn"
+    ],
+    "assumptions": [
+      "fixed parallel axes",
+      "rigid C/H rotors",
+      "warm start",
+      "linear viscous load"
+    ],
+    "stress": {
+      "recipe": "2967af2f26cf5fc0daad752e6163eac810e9149cc30936d6c13702f8e823ed4c",
+      "primary": {
+        "attempts": 15,
+        "states": {
+          "completed": 12,
+          "collision": 3
+        },
+        "passed": 0,
+        "balanced": 12,
+        "load_work_ev": 741.1410127873538,
+        "positive_work_ev": 1188.9719483273443,
+        "drawdown_ev": 1.0648045848988996,
+        "aggregate_delivery": 0.6227883390774636,
+        "mean_delivery": 0.6208742450618799,
+        "unconditional_delivery": 0.0
+      },
+      "refined_pass_equal": true,
+      "refined_utility_delta": -0.0023761335308094544,
+      "mean_utility": -0.7329645910505762,
+      "worst_utility": -0.9819286458333333,
+      "cases": {
+        "nominal": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.6989962827866131,
+          "peak_reaction_nn": 28.306038798924895,
+          "delivery_fraction": 0.5919232899702066,
+          "min_r_over_sigma": 0.6558318918550998,
+          "peak_phase_teeth": 0.19352561616507202,
+          "energy_error_fraction": 1.0762317708932644e-06
+        },
+        "half_step": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.7013724163174225,
+          "peak_reaction_nn": 37.7390773934434,
+          "delivery_fraction": 0.6109505434567739,
+          "min_r_over_sigma": 0.6391479482183232,
+          "peak_phase_teeth": 0.19238838828882798,
+          "energy_error_fraction": 3.045737096696227e-07
+        },
+        "cold": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.6980151822507042,
+          "peak_reaction_nn": 28.333422070865936,
+          "delivery_fraction": 0.606538723741347,
+          "min_r_over_sigma": 0.6562229621111778,
+          "peak_phase_teeth": 0.18628001539840433,
+          "energy_error_fraction": 1.0918062378297886e-06
+        },
+        "cold_exact": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.6987623615771659,
+          "peak_reaction_nn": 28.635432588765184,
+          "delivery_fraction": 0.5942705251599555,
+          "min_r_over_sigma": 0.658023713287002,
+          "peak_phase_teeth": 0.18552119060933414,
+          "energy_error_fraction": 1.3221865769821288e-06
+        },
+        "fast": {
+          "status": "collision",
+          "admissible": false,
+          "utility": -0.9506409722222222,
+          "peak_reaction_nn": 64.93031400913033,
+          "delivery_fraction": null,
+          "min_r_over_sigma": 0.6187910628950596,
+          "peak_phase_teeth": 0.16340155937322898,
+          "energy_error_fraction": 6.916281374889021e-05
+        },
+        "intermediate": {
+          "status": "collision",
+          "admissible": false,
+          "utility": -0.9819286458333333,
+          "peak_reaction_nn": 56.260884077000355,
+          "delivery_fraction": null,
+          "min_r_over_sigma": 0.619281747370007,
+          "peak_phase_teeth": 0.17265112844335984,
+          "energy_error_fraction": 2.764775049869828e-05
+        },
+        "reverse": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.6935512363325721,
+          "peak_reaction_nn": 23.261147498943444,
+          "delivery_fraction": 0.5934038645083057,
+          "min_r_over_sigma": 0.6488529992133931,
+          "peak_phase_teeth": 0.17193132677205014,
+          "energy_error_fraction": 1.0790656005194712e-06
+        },
+        "overload": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.4531209959583233,
+          "peak_reaction_nn": 13.607598557840733,
+          "delivery_fraction": 0.7031142122166437,
+          "min_r_over_sigma": 0.6934810106604401,
+          "peak_phase_teeth": 0.18829584170878455,
+          "energy_error_fraction": 1.0044421249483345e-06
+        },
+        "small_sigma": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.6982084766759278,
+          "peak_reaction_nn": 29.029543327265063,
+          "delivery_fraction": 0.6106372949399632,
+          "min_r_over_sigma": 0.6590996678965295,
+          "peak_phase_teeth": 0.19456818912351181,
+          "energy_error_fraction": 1.223757693182625e-06
+        },
+        "large_sigma": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.7012113201756436,
+          "peak_reaction_nn": 33.30136785688222,
+          "delivery_fraction": 0.5912905218941651,
+          "min_r_over_sigma": 0.6583819048455227,
+          "peak_phase_teeth": 0.15988397426637313,
+          "energy_error_fraction": 1.282010437694739e-06
+        },
+        "near_below": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.6951489345759325,
+          "peak_reaction_nn": 26.636678657950814,
+          "delivery_fraction": 0.6302120351134352,
+          "min_r_over_sigma": 0.6559918397354266,
+          "peak_phase_teeth": 0.17889539436553292,
+          "energy_error_fraction": 1.06443113773149e-06
+        },
+        "near_above": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.6947142031508402,
+          "peak_reaction_nn": 24.905476627713224,
+          "delivery_fraction": 0.6080038720175388,
+          "min_r_over_sigma": 0.6518892559557266,
+          "peak_phase_teeth": 0.17183153461416545,
+          "energy_error_fraction": 1.1400871679141826e-06
+        },
+        "far_below": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.7007719147006914,
+          "peak_reaction_nn": 34.01950785291382,
+          "delivery_fraction": 0.6091278165768861,
+          "min_r_over_sigma": 0.6527452435738893,
+          "peak_phase_teeth": 0.1874307591052542,
+          "energy_error_fraction": 1.3551610783637812e-06
+        },
+        "far_above": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.7003347395276834,
+          "peak_reaction_nn": 32.66685544000177,
+          "delivery_fraction": 0.618086759467297,
+          "min_r_over_sigma": 0.6440952163997521,
+          "peak_phase_teeth": 0.19666553763065053,
+          "energy_error_fraction": 1.0290176738929526e-06
+        },
+        "joint_cold": {
+          "status": "completed",
+          "admissible": false,
+          "utility": -0.6555906833243241,
+          "peak_reaction_nn": 20.94039542988885,
+          "delivery_fraction": 0.6938820251368161,
+          "min_r_over_sigma": 0.67548782329161,
+          "peak_phase_teeth": 0.17958086539630358,
+          "energy_error_fraction": 6.491737447017899e-07
+        },
+        "joint_fast": {
+          "status": "collision",
+          "admissible": false,
+          "utility": -0.9734729166666667,
+          "peak_reaction_nn": 47.3488545317105,
+          "delivery_fraction": null,
+          "min_r_over_sigma": 0.6191381216778556,
+          "peak_phase_teeth": 0.1188641240976469,
+          "energy_error_fraction": 7.310630672915004e-06
+        }
+      }
+    }
+  }
+}

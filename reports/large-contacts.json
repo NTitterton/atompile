@@ -1,0 +1,30 @@
+{
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "limit": null,
+  "tables": {
+    "long_drive": {
+      "rows": 384,
+      "samples": 370496,
+      "max_absolute_error": {
+        "energy_ev": 1.192379528447418e-13,
+        "reaction_nn": 1.4344081478157023e-12,
+        "drive_torque_ev": 2.467359649926948e-11,
+        "contact_torque_ev": 6.215827852429356e-11,
+        "min_r_over_sigma": 1.1657341758564144e-14
+      }
+    },
+    "large_motor": {
+      "rows": 384,
+      "samples": 371384,
+      "max_absolute_error": {
+        "contact_energy_ev": 4.070008219336785e-14,
+        "fx_ev_a": 1.9273471707492718e-13,
+        "fy_ev_a": 2.41140440948584e-13,
+        "fz_ev_a": 9.35918009759007e-14,
+        "driver_contact_torque_ev": 1.2434497875801753e-11,
+        "follower_contact_torque_ev": 2.1401547201094218e-11,
+        "min_r_over_sigma": 1.3655743202889425e-14
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "version": "matched-v1",
+  "seeds": [617, 1279, 8029],
+  "sft": {
+    "epochs": 6,
+    "batch": 128,
+    "rank": 64,
+    "lr": 0.001,
+    "full_weight": 0.2,
+    "decay": 0.01,
+    "weight": {"gear": 0.45, "bearing": 0.25, "science": 0.30}
+  },
+  "rl": {
+    "epochs": 8,
+    "batch": 96,
+    "lr": 0.00025,
+    "group": 12,
+    "kl": 0.04,
+    "entropy": 0.006,
+    "temperature": 1.0,
+    "rehearsal": 0.08
+  },
+  "selection": {"gear": 0.45, "bearing": 0.35, "science": 0.2},
+  "samples_per_group": {
+    "train": {"gear": 1400, "bearing": 96},
+    "validation": {"gear": 256, "bearing": 48},
+    "play": {"gear": 1200, "bearing": 96},
+    "test": {"gear": 320, "bearing": 64}
+  }
+}

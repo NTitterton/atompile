@@ -1,0 +1,57 @@
+{
+  "sha256": "f279c035ce10ea5995b1f77b25211b75dbf48cc6726a449dec2b4097c49a62d0",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "rows": 2552128,
+  "tasks": {
+    "machines": {
+      "assembly": 6912,
+      "bearing": 2208,
+      "drive": 4800,
+      "gear": 7000
+    },
+    "science": {
+      "angle": 220454,
+      "density": 47787,
+      "energy": 13846,
+      "force": 584000,
+      "phonon": 5042,
+      "population": 510428,
+      "shell": 104129,
+      "species": 823572,
+      "vibration": 172542
+    },
+    "local_forces": {
+      "force_local": 16384
+    },
+    "revisions": {
+      "drive_revision": 19200
+    },
+    "library": {
+      "assembly": 6912
+    },
+    "powered": {
+      "assembly": 6912
+    }
+  },
+  "counts": {
+    "machines": {
+      "train": 20920
+    },
+    "science": {
+      "train": 2481800
+    },
+    "local_forces": {
+      "train": 16384
+    },
+    "revisions": {
+      "train": 19200
+    },
+    "library": {
+      "train": 6912
+    },
+    "powered": {
+      "train": 6912
+    }
+  },
+  "bytes": 280478524
+}

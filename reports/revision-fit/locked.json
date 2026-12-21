@@ -1,0 +1,27 @@
+{
+  "format": "drive-revision-v1",
+  "model": "gpt-oss",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "parent": "3a17a319e777e3e5af77ad20e55b5cd61dd5ac87c16b83514f256bdbfaf6379b",
+  "source": "8cd4e758459ce3b0ae9d2dd75536c8a000f928c985feac20cf15827c7400232a",
+  "training": {
+    "sft": "d8ad8d98d8de76e9a0c5f03df2fe72fea49042a35c088c0c9cf32bf2ae3393e7",
+    "rl": "9e00553494f953c892a028d116103fff21494cd44ac9373681b3e46c2fd0e2b7"
+  },
+  "selection": "Mean best short utility after the next move on locked validation histories",
+  "recommended": "self_play",
+  "alternatives": {
+    "supervised": {
+      "phase": "sft",
+      "epoch": 4,
+      "sha256": "1675d255c17640038443bbd6163206c4653930862b3088952945465f50c1126a",
+      "validation": -0.2537451967812287
+    },
+    "self_play": {
+      "phase": "rl",
+      "epoch": 4,
+      "sha256": "9728d90437ef38a459b28c5b60fcd84fb5c1c8f0863d3bfc0f916327c39fc5bd",
+      "validation": -0.24626875819145608
+    }
+  }
+}

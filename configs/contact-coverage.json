@@ -1,0 +1,36 @@
+{
+  "version": "atompile-carbon-contacts-v1",
+  "carbon": "324edfdaff532853a331ea040208078b6122a21f21d97d7c8858223512601f21",
+  "references": [
+    {
+      "file": "h15558-2-damped.xyz",
+      "center": 28
+    },
+    {
+      "file": "h15558-2-opened.xyz",
+      "center": 28
+    },
+    {
+      "file": "h15703-2-damped.xyz",
+      "center": 31
+    },
+    {
+      "file": "h15703-2-opened.xyz",
+      "center": 31
+    }
+  ],
+  "radius_angstrom": 2.5,
+  "pair_cutoff_angstrom": 1.65,
+  "precision_angstrom": 0.000001,
+  "thresholds_angstrom": [
+    0.02,
+    0.05,
+    0.1
+  ],
+  "primary_angstrom": 0.05,
+  "near_tie_angstrom": 0.00001,
+  "unit": "every hydrogen site in every carbon_forces row, preserving original splits",
+  "comparison": "maximum absolute change of the three edges joining H and its two nearest carbon sites",
+  "representatives": "closest site in each source and split, breaking ties by split row and hydrogen index",
+  "independent_check": "all representatives and first, middle and last H-bearing row per source and split"
+}

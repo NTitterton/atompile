@@ -1,0 +1,443 @@
+{
+  "version": "matched-track-resolution-v1",
+  "parent": "aa2dde1084e29572dea610676b4e9c0eac07966503f230cb5be7ad40d4d44790",
+  "payload": "73f390e9fcdcdd3834675ea44c84c283dd53d1e48e978e572c3f785523972030",
+  "added": {
+    "half": {
+      "trajectories": 432,
+      "steps": 39614226
+    },
+    "rest": {
+      "trajectories": 432,
+      "steps": 20579201
+    },
+    "rest_half": {
+      "trajectories": 576,
+      "steps": 54929986
+    }
+  },
+  "results": {
+    "original": {
+      "measures": {
+        "warm": {
+          "count": 48,
+          "all_four": 0,
+          "passes": 127,
+          "by_direction": [
+            37,
+            42,
+            0,
+            48
+          ],
+          "min_credit": 0.0,
+          "mean_credit": 0.43165846558625054,
+          "utility": 0.21630335552017602
+        },
+        "half": {
+          "count": 48,
+          "all_four": 0,
+          "passes": 126,
+          "by_direction": [
+            36,
+            42,
+            0,
+            48
+          ],
+          "min_credit": 0.0,
+          "mean_credit": 0.42867739481305916,
+          "utility": 0.21439814056177908
+        },
+        "rest": {
+          "count": 48,
+          "all_four": 7,
+          "passes": 129,
+          "by_direction": [
+            38,
+            23,
+            20,
+            48
+          ],
+          "min_credit": 0.09314406262867375,
+          "mean_credit": 0.4644305683022096,
+          "utility": 0.29850653592323
+        },
+        "rest_half": {
+          "count": 48,
+          "all_four": 8,
+          "passes": 128,
+          "by_direction": [
+            37,
+            24,
+            19,
+            48
+          ],
+          "min_credit": 0.10516431111917801,
+          "mean_credit": 0.45975712599706836,
+          "utility": 0.2966617403528883
+        }
+      },
+      "passed_at": {
+        "warm": [],
+        "half": [],
+        "rest": [
+          9,
+          14,
+          15,
+          24,
+          28,
+          29,
+          47
+        ],
+        "rest_half": [
+          9,
+          14,
+          15,
+          24,
+          28,
+          29,
+          30,
+          47
+        ]
+      },
+      "step": {
+        "warm": {
+          "lost": 1,
+          "gained": 0,
+          "common": []
+        },
+        "rest": {
+          "lost": 4,
+          "gained": 3,
+          "common": [
+            9,
+            14,
+            15,
+            24,
+            28,
+            29,
+            47
+          ]
+        }
+      },
+      "stable": []
+    },
+    "uniform": {
+      "measures": {
+        "warm": {
+          "count": 48,
+          "all_four": 16,
+          "passes": 123,
+          "by_direction": [
+            22,
+            42,
+            25,
+            34
+          ],
+          "min_credit": 0.22475198235386173,
+          "mean_credit": 0.4579452963697615,
+          "utility": 0.3120529573862029
+        },
+        "half": {
+          "count": 48,
+          "all_four": 15,
+          "passes": 124,
+          "by_direction": [
+            23,
+            43,
+            24,
+            34
+          ],
+          "min_credit": 0.211115619934818,
+          "mean_credit": 0.46034929244519346,
+          "utility": 0.31591523197720706
+        },
+        "rest": {
+          "count": 48,
+          "all_four": 14,
+          "passes": 123,
+          "by_direction": [
+            23,
+            38,
+            27,
+            35
+          ],
+          "min_credit": 0.19918722379531162,
+          "mean_credit": 0.4600342705686344,
+          "utility": 0.29670811866698693
+        },
+        "rest_half": {
+          "count": 48,
+          "all_four": 14,
+          "passes": 116,
+          "by_direction": [
+            22,
+            37,
+            23,
+            34
+          ],
+          "min_credit": 0.19841717457489882,
+          "mean_credit": 0.4336174912821303,
+          "utility": 0.27451250879434114
+        }
+      },
+      "passed_at": {
+        "warm": [
+          2,
+          8,
+          11,
+          15,
+          23,
+          24,
+          26,
+          29,
+          30,
+          40,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "half": [
+          3,
+          8,
+          11,
+          15,
+          24,
+          26,
+          29,
+          30,
+          40,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "rest": [
+          10,
+          13,
+          15,
+          23,
+          24,
+          26,
+          28,
+          29,
+          40,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "rest_half": [
+          8,
+          10,
+          13,
+          15,
+          24,
+          26,
+          28,
+          29,
+          40,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "step": {
+        "warm": {
+          "lost": 3,
+          "gained": 4,
+          "common": [
+            8,
+            11,
+            15,
+            24,
+            26,
+            29,
+            30,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ]
+        },
+        "rest": {
+          "lost": 9,
+          "gained": 2,
+          "common": [
+            10,
+            13,
+            15,
+            24,
+            26,
+            28,
+            29,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46
+          ]
+        }
+      },
+      "stable": [
+        15,
+        24,
+        26,
+        29,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "league": {
+      "measures": {
+        "warm": {
+          "count": 48,
+          "all_four": 7,
+          "passes": 124,
+          "by_direction": [
+            34,
+            35,
+            14,
+            41
+          ],
+          "min_credit": 0.09621955429090401,
+          "mean_credit": 0.44330401385330065,
+          "utility": 0.3100834625464849
+        },
+        "half": {
+          "count": 48,
+          "all_four": 7,
+          "passes": 124,
+          "by_direction": [
+            34,
+            34,
+            15,
+            41
+          ],
+          "min_credit": 0.09623448261920213,
+          "mean_credit": 0.4431082473260999,
+          "utility": 0.3110790517416295
+        },
+        "rest": {
+          "count": 48,
+          "all_four": 8,
+          "passes": 120,
+          "by_direction": [
+            34,
+            27,
+            19,
+            40
+          ],
+          "min_credit": 0.10935751764629877,
+          "mean_credit": 0.43594631941200945,
+          "utility": 0.2896319159740038
+        },
+        "rest_half": {
+          "count": 48,
+          "all_four": 9,
+          "passes": 119,
+          "by_direction": [
+            33,
+            26,
+            20,
+            40
+          ],
+          "min_credit": 0.12142856978457123,
+          "mean_credit": 0.43209376197279764,
+          "utility": 0.2805001311443708
+        }
+      },
+      "passed_at": {
+        "warm": [
+          11,
+          24,
+          28,
+          29,
+          31,
+          41,
+          45
+        ],
+        "half": [
+          11,
+          24,
+          28,
+          29,
+          31,
+          41,
+          45
+        ],
+        "rest": [
+          8,
+          13,
+          15,
+          28,
+          29,
+          41,
+          45,
+          47
+        ],
+        "rest_half": [
+          8,
+          11,
+          13,
+          15,
+          28,
+          29,
+          41,
+          45,
+          47
+        ]
+      },
+      "step": {
+        "warm": {
+          "lost": 2,
+          "gained": 2,
+          "common": [
+            11,
+            24,
+            28,
+            29,
+            31,
+            41,
+            45
+          ]
+        },
+        "rest": {
+          "lost": 3,
+          "gained": 2,
+          "common": [
+            8,
+            13,
+            15,
+            28,
+            29,
+            41,
+            45,
+            47
+          ]
+        }
+      },
+      "stable": [
+        28,
+        29,
+        41,
+        45
+      ]
+    }
+  }
+}

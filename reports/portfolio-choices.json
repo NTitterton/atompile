@@ -1,0 +1,2891 @@
+{
+  "spec": "268ef0b022daa1076bb4a7bc8fb998130ab976b5e205f19a5432eb3aac27efce",
+  "cycles": "761fa1fc2e68d47fde9af5c5d31510adf9a796ee9d21f4ea82fb58ff29a92c6e",
+  "forecasts": "ce65b341f84da54082529a0863de14440e313d2dc28ec887a23cf61ac62c0ba6",
+  "csv_sha256": "e3510443d4c61c5d26505c0c8a9e55ea5c4b4be1ed73ad515b78001713e95b9b",
+  "tuning": {
+    "grid": [
+      {
+        "penalty": 0.0001,
+        "mse": 0.05638353211890708,
+        "folds": {
+          "B8-B8": {
+            "n": 320,
+            "mse": 0.052229622979290326
+          },
+          "P6-P6": {
+            "n": 123,
+            "mse": 0.02775385698805158
+          },
+          "S16-S16": {
+            "n": 585,
+            "mse": 0.0542133283050161
+          },
+          "S8-S8": {
+            "n": 205,
+            "mse": 0.08623850868914519
+          }
+        }
+      },
+      {
+        "penalty": 0.001,
+        "mse": 0.0543733889809709,
+        "folds": {
+          "B8-B8": {
+            "n": 320,
+            "mse": 0.047829296339119226
+          },
+          "P6-P6": {
+            "n": 123,
+            "mse": 0.02608492083985421
+          },
+          "S16-S16": {
+            "n": 585,
+            "mse": 0.053663240118652394
+          },
+          "S8-S8": {
+            "n": 205,
+            "mse": 0.08358816123075735
+          }
+        }
+      },
+      {
+        "penalty": 0.01,
+        "mse": 0.049655485938609495,
+        "folds": {
+          "B8-B8": {
+            "n": 320,
+            "mse": 0.041266507574243695
+          },
+          "P6-P6": {
+            "n": 123,
+            "mse": 0.021176930410364326
+          },
+          "S16-S16": {
+            "n": 585,
+            "mse": 0.050303071385249
+          },
+          "S8-S8": {
+            "n": 205,
+            "mse": 0.07798962213513193
+          }
+        }
+      },
+      {
+        "penalty": 0.1,
+        "mse": 0.04716072060685268,
+        "folds": {
+          "B8-B8": {
+            "n": 320,
+            "mse": 0.0397073599297161
+          },
+          "P6-P6": {
+            "n": 123,
+            "mse": 0.02041611944558145
+          },
+          "S16-S16": {
+            "n": 585,
+            "mse": 0.047722458604696066
+          },
+          "S8-S8": {
+            "n": 205,
+            "mse": 0.0732389870984707
+          }
+        }
+      },
+      {
+        "penalty": 1.0,
+        "mse": 0.04651778556791958,
+        "folds": {
+          "B8-B8": {
+            "n": 320,
+            "mse": 0.042244294103245296
+          },
+          "P6-P6": {
+            "n": 123,
+            "mse": 0.01798717593069697
+          },
+          "S16-S16": {
+            "n": 585,
+            "mse": 0.0455623210782249
+          },
+          "S8-S8": {
+            "n": 205,
+            "mse": 0.07303353669253197
+          }
+        }
+      }
+    ],
+    "penalty": 1.0,
+    "zero_mse": 0.0677616150002978
+  },
+  "weights": {
+    "all_passed": 0.007412948802614682,
+    "all_delivered": 0.06945027919109023,
+    "all_completed": 0.037096965047915965,
+    "all_reaction": -0.02748061009472144,
+    "all_ratio": -0.14935456069645955,
+    "all_phase": 0.030753084872679897,
+    "all_gap": 0.4270807744955153,
+    "all_utility": 0.03123527751162655,
+    "nominal_passed": 0.0,
+    "nominal_delivered": -0.029208106226556993,
+    "nominal_completed": 0.0,
+    "nominal_reaction": -0.060180223662460966,
+    "nominal_ratio": -0.0760235627253413,
+    "nominal_phase": 0.1796462111122341,
+    "nominal_gap": 0.14779613419076026,
+    "nominal_utility": 0.13818855735353985,
+    "closer_passed": -0.008976768281783083,
+    "closer_delivered": 0.04010208443634518,
+    "closer_completed": -0.1007925913865494,
+    "closer_reaction": -0.015756616527931897,
+    "closer_ratio": -0.7610184700803009,
+    "closer_phase": -0.008870917168548249,
+    "closer_gap": 0.40843794592006755,
+    "closer_utility": 0.01696588298873801,
+    "wider_passed": 0.014320061726127806,
+    "wider_delivered": 0.0490612648767709,
+    "wider_completed": 0.040811919270660656,
+    "wider_reaction": -0.019164790940182103,
+    "wider_ratio": -0.18972851409403538,
+    "wider_phase": 0.05594904308443662,
+    "wider_gap": 0.23583204561491594,
+    "wider_utility": 0.023816405852448687,
+    "overload_passed": 0.019177505364973712,
+    "overload_delivered": 0.034996534619817846,
+    "overload_completed": -0.011524003386208358,
+    "overload_reaction": -0.018457448670017234,
+    "overload_ratio": 0.03994894251375179,
+    "overload_phase": 0.14123892400682747,
+    "overload_gap": 0.30060882151699825,
+    "overload_utility": 0.023816414148791768,
+    "alternate_speed_passed": -0.02123135255745731,
+    "alternate_speed_delivered": 0.01816895320467988,
+    "alternate_speed_completed": 0.029216226622044844,
+    "alternate_speed_reaction": -0.0059419077284059325,
+    "alternate_speed_ratio": 0.031386995952889324,
+    "alternate_speed_phase": -0.11098058429341244,
+    "alternate_speed_gap": 0.22618688163618728,
+    "alternate_speed_utility": 0.003023103347880058,
+    "minimum": -0.00427732318253063,
+    "league": -0.0036377901594526305
+  },
+  "summary": {
+    "requests": 384,
+    "sizes": {
+      "3": 46,
+      "4": 130,
+      "5": 193,
+      "6": 15
+    },
+    "placements": 1713,
+    "short_checks": 61668,
+    "short_robust_in_pool": 78,
+    "short_passes": {
+      "v1": 70,
+      "plurality": 37,
+      "league": 78,
+      "delivered": 68,
+      "learned": 69
+    },
+    "common_with_learned": {
+      "v1": 162,
+      "plurality": 81,
+      "league": 287,
+      "delivered": 204,
+      "learned": 384
+    }
+  },
+  "choice_sha256": "4316ff8af0c4ffbfe321147abed1bd496db6c0609c63e45f1428fcd6f50e78f8",
+  "choices": {
+    "cb1ff93e46fa5449c7168eb7572775c2853418aaa60ac7d774b2dd6ecb1a1770": {
+      "v1": "000",
+      "plurality": "002",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "c563d3d86d2afb8172a7da1e4c1ca9af70a5d2959cac0a43051b88524042b282": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "e365560f437e4535c260e0d0397b059daff54ac7c94f851889ecd17adb0e7548": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "fd0794ceeb8552a5a4396106cfacc336e7a692ae51db99e6d2e54fe5b1d082c3": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "101",
+      "learned": "122"
+    },
+    "0b21bc3d812ddbe2f76ff615b80117962ac47d36286a6cb95508574c34387992": {
+      "v1": "242",
+      "plurality": "002",
+      "league": "242",
+      "delivered": "002",
+      "learned": "242"
+    },
+    "37d8c9a0be87e78205297bee349c59b7c719c23868655526964314a09c5e2391": {
+      "v1": "302",
+      "plurality": "141",
+      "league": "302",
+      "delivered": "030",
+      "learned": "302"
+    },
+    "863e67ffa7a73ecbcc461ac3321ce8779fb06187e13fca6f014224a89d899bb8": {
+      "v1": "010",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "f076b6098da9a434739baa5128b80070818228e7e50f70361c991fe3ac20cc63": {
+      "v1": "140",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "bda4a9aa1b144c6d6849d077c84c026fdc7dcafd042228515f7d50995f45c8ab": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "a18fbc33c40d22bf8258be43f70f8499a209b85dc47cf48f14b1f05f70a7e107": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "301",
+      "learned": "002"
+    },
+    "59415c4b38f17f1ab8afa2922c250d2833a55121dcb52ad7c805cec66b75d93f": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "301",
+      "learned": "122"
+    },
+    "d76a56565bfd792afd309883c50aaf2108e284ddd1e09e8bf82f18de6539fb2d": {
+      "v1": "202",
+      "plurality": "002",
+      "league": "032",
+      "delivered": "202",
+      "learned": "202"
+    },
+    "710ada09cd6746feac549e37dd865e3299b428fd9dd77d6667b5691b428f2554": {
+      "v1": "402",
+      "plurality": "141",
+      "league": "402",
+      "delivered": "002",
+      "learned": "402"
+    },
+    "bbfdb320c50e52831dad1d1efbd67e8fc2aa4c84facf5b35e35f430020313536": {
+      "v1": "042",
+      "plurality": "002",
+      "league": "002",
+      "delivered": "042",
+      "learned": "002"
+    },
+    "4c249b03d9af33eff15208bb35379e419b8118b0bc5caaa245effaa8e50df7d8": {
+      "v1": "042",
+      "plurality": "002",
+      "league": "032",
+      "delivered": "032",
+      "learned": "032"
+    },
+    "f13dfeda80d1193006852fa0e13ca78585eb1a32cf3bf39f9e794ee684c801b6": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "122",
+      "learned": "141"
+    },
+    "2a016aec64f64f1c3f8b0b66f3b165eb5078d0ab039f39cf374222c2ac40a02e": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "141",
+      "learned": "122"
+    },
+    "6dac725c39efe4e9e233bc43bfafff07080bc5b56d96484e1a70385eaf3c289e": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "030",
+      "learned": "231"
+    },
+    "d0cda29bf2e4121ea0649541ae97c5b28a9b3233dba080415d870316adf6baf5": {
+      "v1": "341",
+      "plurality": "141",
+      "league": "341",
+      "delivered": "341",
+      "learned": "341"
+    },
+    "a6427306b3ed69586fed52b0a3e1577b102acb64b71662e9951feecc6980e520": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "cf8eb9d380f1bec8fbc7e9ff6cfb12052a70ac3c20ec2bd2e851f14ae3e03bb2": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "202",
+      "delivered": "202",
+      "learned": "202"
+    },
+    "9ad1474526f61798b8792fc6f4c96edd709d29b6569e8156e3d07e026ae59b37": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "231",
+      "delivered": "231",
+      "learned": "231"
+    },
+    "48de99116478d7bc0f038bea2e225daccfe812d44b894d001a3811e0e0bc1810": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "dbb35117793f31304dd957c8792db6ca4a6817bca734e16c23baa708f3dbda3a": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "131",
+      "learned": "301"
+    },
+    "747fd6f9e63a5a2aed4c997ec2a3b64a320ec7163a2a708efa92d955f1867c74": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "72d2dcc8cedd8c986b78e92731df9aef6c0f60ee30c061e5e4442781a693b69d": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "53c05ca2f3191fcf99a375f8e7cb4e251dc00c1ed271750e1039e0b232f0a173": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "f6abec539b5094ed2cc08e150bd48b8e86215ac17aecb0c3acd5ff2ea88d55a7": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "102",
+      "delivered": "102",
+      "learned": "102"
+    },
+    "a59827c1f496673b6362b66962159fca3c9137a7fc86851acd6dc9a106f6b579": {
+      "v1": "220",
+      "plurality": "141",
+      "league": "220",
+      "delivered": "122",
+      "learned": "220"
+    },
+    "4aa739b8ef02e6139da475c2955afb890025052f11b39c77a4e3f6b6f2d349ba": {
+      "v1": "302",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "122",
+      "learned": "122"
+    },
+    "f7e662aaa3af30be2f2496ac527e4801b0da7491c6c4205af68a0ea218184768": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "dfebdbeb799f4e8f93929ad23d6af6105d178aba8547b41cb7b61474d2e8a498": {
+      "v1": "302",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "302",
+      "learned": "302"
+    },
+    "f31be7a25193941ba22a1c1be0fbf56778a934f884460facc5df96b925f1f9a8": {
+      "v1": "000",
+      "plurality": "002",
+      "league": "000",
+      "delivered": "201",
+      "learned": "000"
+    },
+    "36488d5c13724271ea94b3172b29ac19237adc5ec033b4b2f5cadd4c68bd3972": {
+      "v1": "241",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "241",
+      "learned": "122"
+    },
+    "28587346d9fcc3b03eed30b2bf18713a37357953c89b60819c73c862f5966e8c": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "93e163456a381a7e322491c95b2dd18a45e61f3d87878a3643d905181d936bbe": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "131",
+      "learned": "301"
+    },
+    "00d61bb4c74f2478f4f0ef19b58c5c046eba822b41e2e0923773f58be097cffb": {
+      "v1": "141",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "5bdccf6c27059be88dd5a9f2bb938f7fd59fd1dccd312ba66c29524b7b4629b8": {
+      "v1": "332",
+      "plurality": "002",
+      "league": "201",
+      "delivered": "002",
+      "learned": "201"
+    },
+    "22449a8dd689fa0f5235d0413c6f7f9835120e9f6ffc92ad05ffc5396a9f4422": {
+      "v1": "411",
+      "plurality": "002",
+      "league": "411",
+      "delivered": "002",
+      "learned": "411"
+    },
+    "edd8db3ca897d2370d12d2182eb718ec49baaf458b10bc103425844f2ce7cb08": {
+      "v1": "141",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "201",
+      "learned": "141"
+    },
+    "fd2afc7a3dd0dab28efb4ff4272edc39ad0de4a78e1882564d41ed14d7f25458": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "55e4d60d57ab98a869aaf79db67b1a6c33c077bc349b1b2719948efc79cbf0c1": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "202",
+      "delivered": "131",
+      "learned": "202"
+    },
+    "570e4de028d8e1b9b031e263bce725e87fde514b32d6a48da5fc2dd3886796a4": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "301",
+      "learned": "131"
+    },
+    "23cc2ef62e051ba492a93c083f633b8f1c7765542417969123e52b4b1d7fe67a": {
+      "v1": "042",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "aa24356082f0dae9b47ff28143641741068a62950fc1fadb6e461f05ebca2763": {
+      "v1": "141",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "d9058b60dedfd32ba0ee98a42dfe3277649aaf72b4775275afe0d382660c124d": {
+      "v1": "000",
+      "plurality": "002",
+      "league": "000",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "e1ad0129772a391d3e534bfa76445d794e832bd06b04f1f74331c97ccd4abb6f": {
+      "v1": "032",
+      "plurality": "002",
+      "league": "002",
+      "delivered": "141",
+      "learned": "002"
+    },
+    "cd0b450835517419599ef28aa0ddbc4af91d8b975dfed46b84eebaf2cf316047": {
+      "v1": "000",
+      "plurality": "002",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "b817a01e46cbb259749d60e806cf4163b4a54f688b1423b65f72d9adb58146f5": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "102",
+      "learned": "141"
+    },
+    "8d007a95bdd4b63d13df2899b09798930f6568c74a13ed6c19188eef2eac15ce": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "477e8346d87e1c5ee1c71da46a0a08349874b4f252bde486cd3ec97b54670e4f": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "301",
+      "learned": "030"
+    },
+    "60f3260045c23e268c4000615d655fbeb3951c08287481e06c68ef9c27dd2f73": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "301",
+      "learned": "030"
+    },
+    "8f8137c658956775b56fcf0a4752cbf3c07d1dc51be7c465328e5e4c6e609298": {
+      "v1": "220",
+      "plurality": "141",
+      "league": "220",
+      "delivered": "220",
+      "learned": "220"
+    },
+    "fc710f239691a5ed18e36c3b493d6aac2c29c04864d89fafdabacc6cbb3c38e4": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "231",
+      "learned": "231"
+    },
+    "8b7f460ce35b68cce8b6be049dc01cb559e080524884740671a370c24eca4618": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "2993db5335e70f5756a159444ab98069da016443b7b1a60b1abd9bf5ae6f5705": {
+      "v1": "221",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "5d59afef9d725b81bb5d3b27a25ef837b45e6d952a5bda7e014761d6954ab4af": {
+      "v1": "221",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "221",
+      "learned": "131"
+    },
+    "46938a131cfd99a0c9f7a144920c7bbef68f504d9fc30d43d53ed814383906c8": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "231",
+      "delivered": "131",
+      "learned": "231"
+    },
+    "9824cf80d93e8f16498366d453e132d7226727bcfbef3dc78adca581ed079d4e": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "141",
+      "learned": "030"
+    },
+    "944a5f08fcd8cbd3c6d94165d6c6f88340479ee48064bde73057590d1519748e": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "231",
+      "delivered": "141",
+      "learned": "231"
+    },
+    "64decce7eeac0f8d436ccc27ecbfc94f5ad869af02a50b1f9b725986c8e63132": {
+      "v1": "031",
+      "plurality": "141",
+      "league": "031",
+      "delivered": "031",
+      "learned": "031"
+    },
+    "89162a3c624a43bdb8dba224667fe6d98e60cdc42b9886bcc4f2085c7776f63b": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "ef2ce41f5b260181cc4c86ca51af5740a82cc4bde441bc25cde3a64c58e430de": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "d5442bfd44006f505158a7235fe383914c608080b1bfabcedc25e37cf72ad026": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "e73acc3c68a99fadcfa3b355ab9652b4920f829e425a8969a5f4102200a4f304": {
+      "v1": "010",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "122",
+      "learned": "131"
+    },
+    "f90fc8c79bb2b189b54bd364384c5b0c1a4c0c7df2770d3c03f21db5d6bf8671": {
+      "v1": "411",
+      "plurality": "002",
+      "league": "411",
+      "delivered": "002",
+      "learned": "411"
+    },
+    "42408f38b8fd3d85ca1c53fb2be11c188e8b51b7f851697049277ebf57ff8287": {
+      "v1": "000",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "dd8be46c281532c4f7121da8cc5f6fec7dd25207f9ea1d16f1fb33a310ac891e": {
+      "v1": "342",
+      "plurality": "002",
+      "league": "342",
+      "delivered": "342",
+      "learned": "342"
+    },
+    "6dde4330d890f36b888644f10fab23b7d531c7bce7bac3b58956b21eee6be658": {
+      "v1": "411",
+      "plurality": "002",
+      "league": "042",
+      "delivered": "002",
+      "learned": "411"
+    },
+    "5a165eded84a7b1e0ba88ebf206ee1e5bcf2c519adb448d64bd6767f8b024527": {
+      "v1": "032",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "8af4d65328409de277c741ffb0d179cd1dfdb4ccc0d1e1b4afb730736186c53e": {
+      "v1": "141",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "141",
+      "learned": "030"
+    },
+    "00d5c258f59ea807105b3d84a743d1e57048702ffbcf9ab08c30fb8ac4ffe132": {
+      "v1": "402",
+      "plurality": "002",
+      "league": "402",
+      "delivered": "402",
+      "learned": "402"
+    },
+    "2107ab30ad472b9a1d426b128605621e524d1938fa221d87492d3c7dba5db1a0": {
+      "v1": "141",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "91d33629b7284e989ca1ef0b4c4eb70f3a55c8aa6e4f64490405a3f35992e8ea": {
+      "v1": "042",
+      "plurality": "141",
+      "league": "032",
+      "delivered": "002",
+      "learned": "032"
+    },
+    "407cfeb3597a26b70b5e01d82fa3ea350303a32cdf83e933d7e835b13db5ddc9": {
+      "v1": "021",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "d310bba0b9b267f21c770238cd30295a3712cbd0d849e2495cbe32232abf786c": {
+      "v1": "141",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "747af3948f68a08c5884a61126867bee48b7a176ee7d1fb96105016fd71f3761": {
+      "v1": "141",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "65beda79dfa33dddc1700771bd92f4819b5734849e3cc736aa3c088449fb5a1a": {
+      "v1": "242",
+      "plurality": "002",
+      "league": "032",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "0c355676a30fb676e6887dccbd684be86453273249ab698200f1acc1d7ff9b69": {
+      "v1": "131",
+      "plurality": "131",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "6142bca354971c53f36a87a7ac6cbba480682d09f7b73cf967b298c3a99e6e0e": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "231",
+      "delivered": "231",
+      "learned": "231"
+    },
+    "0599cedebe35fb2b0d99b6abb17521e54aa40f01b490f02329725050efd23e1e": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "26dce6e983ab2fc3926cb4f50e1dd92a731bc7d07bec259c24f4928ac7d054cb": {
+      "v1": "302",
+      "plurality": "141",
+      "league": "302",
+      "delivered": "101",
+      "learned": "302"
+    },
+    "231181405f1388ead1284f50ed6a93739db8c90355b6595ea6a4c57c5f3f4dd4": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "231",
+      "delivered": "141",
+      "learned": "231"
+    },
+    "d2f8ff4338a827807db4c2d0124fc48a3e4b6c925e994df1f0f820df8876ba56": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "231",
+      "delivered": "122",
+      "learned": "231"
+    },
+    "433f62567a91bf9c35a6930056aaffbb826337f907edb59265238a5c31f5325e": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "bea41fd0a72d2fd3abead4dea39e521955e9342bc318a3a76425ffc09f8f0f04": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "202",
+      "learned": "202"
+    },
+    "716466be6d89aa98b9343c92801199d3c1772c2838c503f7cf213b5194c1420a": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "000",
+      "delivered": "002",
+      "learned": "000"
+    },
+    "28c27c6ac7c0f79e5d1936609a1c57b6b5971992ac41e9abeec9059788746a72": {
+      "v1": "302",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "302",
+      "learned": "131"
+    },
+    "03d0dd6a1d74d0abd615abad57eeb33d62f96009867473de0c26809889c8cd04": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "141",
+      "learned": "030"
+    },
+    "ffc06306c7e3929482ea9e1b014e83276daa2f9d04736618d020bc04b1e50466": {
+      "v1": "000",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "9a736cd1bbbf97eb5dac3168203b4ef212a2429ba4c8e1fd41f9f0e232f8ca57": {
+      "v1": "231",
+      "plurality": "141",
+      "league": "231",
+      "delivered": "002",
+      "learned": "231"
+    },
+    "2f6899bd86910309258c4366adcb8b6230d9b8504078c8f1bedc718b5d2f956d": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "a62a9395c875581f1ef4b596ca06c9d4ee295c22ad57bcda1b30942c6d628794": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "215294ae739331a28f340b265e1af0566ffe6cc390ea4482e0cabfb5998d8d9e": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "e77384adfc46d4ab3745f1a5cc53692742d731f3736a2f220e467b00995e3edd": {
+      "v1": "041",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "cf3a31ef7351b833117bfc06789a4b8c3a991e96905acf4861f80ef0f05e3810": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "141",
+      "learned": "030"
+    },
+    "8bc6799204979abe266358eacb692132fd9dc479da9577643bf09c051de0f06e": {
+      "v1": "131",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "0dd37ac295100688cc4bdfbc43bb3c059f35a3b04f7d741a678cb1bb72a094c7": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "e496ab7879d5d1664c6b644aa4455a47ed963f5075968832c854b36ccfb0fc7c": {
+      "v1": "411",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "a77984a13c2e04a135cfa8d076abab21402dad1044e454061ec40adc5bd6cd04": {
+      "v1": "032",
+      "plurality": "032",
+      "league": "141",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "56f8746412c615670d87dc39dee7dcdf588e15200f8e85b0d4495670b1ada793": {
+      "v1": "032",
+      "plurality": "002",
+      "league": "042",
+      "delivered": "032",
+      "learned": "042"
+    },
+    "8af2db7cbbb6cc9a332f400cfa376386375095eab64bc24738240544e109f446": {
+      "v1": "141",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "b84d85df9ccd5fc0dc23def60ee2fa9de0dff9ca61b824e2eda283abb739d023": {
+      "v1": "140",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "752ff47d76411da88d1d0f04b7ec8dded6369e4b4dabc6852c75d98943c5d453": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "202",
+      "delivered": "202",
+      "learned": "202"
+    },
+    "ad2877ce3e20de5ba2129b9b250b6879a340ae82f39a9d8f6def722a30cd7e32": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "202",
+      "delivered": "202",
+      "learned": "202"
+    },
+    "7f879ba5df3b6530379c58f9be58a1106b54725e856030d0c02e8b5080ae42d8": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "301",
+      "learned": "141"
+    },
+    "9371bd1ee2d7c7f9d99b7136ec1c6de0b66ba700bcd6a77c5b1e7d2e93b9d4e6": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "ba9e8d7b180ad58507abd518135227619fa871231015521035b0496b9433ee95": {
+      "v1": "301",
+      "plurality": "140",
+      "league": "301",
+      "delivered": "141",
+      "learned": "301"
+    },
+    "091fd7392ae53d2c6da661f590d5cc99f7d692f7678609ecd2176d39aa34528f": {
+      "v1": "141",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "9330404d5b967b4736764679b89dc05bb8834b29d34ccc37729204b54f7727ff": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "030",
+      "learned": "131"
+    },
+    "14cc556796998010caac2069f7c18ba507bd72fa8d42e2db645316bf9ddf92cb": {
+      "v1": "032",
+      "plurality": "002",
+      "league": "042",
+      "delivered": "002",
+      "learned": "042"
+    },
+    "10553a83e71dce2baa11b4bdb589e0657c6a75787b173cebb18a3131f516b182": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "1ff303fac844aa5f1100059a4eb0701918793c596ee07d4d4f792f7e89646403": {
+      "v1": "031",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "030",
+      "learned": "030"
+    },
+    "0326441499a79b1a2be0706fad9b24213e81de4359396fbbed4dbf9a2b5a4828": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "202",
+      "delivered": "122",
+      "learned": "202"
+    },
+    "0f957c62b059ec18c5335523b7eca8dda1982d8d91fe938680f5fc56b6a1a495": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "122",
+      "learned": "122"
+    },
+    "712dde0b47aab13703e1b0638b2484660ccfe18d5223c8f03a43cb0ac624c95c": {
+      "v1": "031",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "239aa01abd4eba02705ddc984326fdef7f7d4154b68ae6b01c3e905b8aaebcee": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "202",
+      "delivered": "141",
+      "learned": "202"
+    },
+    "64e2c68bf35cd3d818d6a18ffdd5cc45d853915eb5aa1aa74ec6be76b18c43e0": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "202",
+      "delivered": "141",
+      "learned": "202"
+    },
+    "f4ba24b30f312c9a37b74268bfacfef5f548ecada2d15e6024891663d9d870bd": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "3ad7b3ed2e02f50dc2a71426ce3213bb41e7da98615704f77dc91ddcdf0e3b33": {
+      "v1": "221",
+      "plurality": "141",
+      "league": "221",
+      "delivered": "221",
+      "learned": "221"
+    },
+    "fced3ce17ddcc4c165aa78288a29053ae25fec1f72436407c24e5061bd4485eb": {
+      "v1": "031",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "131",
+      "learned": "030"
+    },
+    "acc00ce0a57f7fe7d404e7a498796c3bda2c429e345088e95bd4bc98256b2dc5": {
+      "v1": "202",
+      "plurality": "141",
+      "league": "202",
+      "delivered": "202",
+      "learned": "101"
+    },
+    "2f0cf32ba88f649871ad2b639e0f9bd5d23983d1d43065708f2583bd8423e64c": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "c4650d5c4ca8588d8237d58a706242604f6f582e2bde584eb2bffcc722d97863": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "e89d751424da1c60f9486fb8957d4caff43f743b216e59fb1d749a1ce3fdf66d": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "101",
+      "delivered": "141",
+      "learned": "101"
+    },
+    "074f189339c8fb73e2b850c285830cf97bef40f1ea8cdf8406bbcf3d955b133d": {
+      "v1": "031",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "141",
+      "learned": "030"
+    },
+    "eabcd1a6594e35bfdd942a16e0cc65328c1eab3f7bfaf2db9c1cef93ce919526": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "be2d965ebfc968999d8095e61a2b93b3abcdfe7305426bddf7b310872b63edfb": {
+      "v1": "031",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "d2f34266f11dae4bd71f1de1cc5a5c995da88b7bda8693422d56663fba4e943d": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "62f057078679ba567acccc6213d4cebad5799607419189928ce1e7696a6e0ba0": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "101"
+    },
+    "62506572d0e5ff457e15c55a959ef6dd6a9b0eb10115813e7715dd78ea59aacc": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "030",
+      "learned": "030"
+    },
+    "ed9881026245aeb1851c0f559ac1d83d3142f1d14bf1b3a2cb57f7d8b32d3a23": {
+      "v1": "022",
+      "plurality": "141",
+      "league": "022",
+      "delivered": "022",
+      "learned": "022"
+    },
+    "259d817822f549d89991ef29acd617d1bb42348840b6e6cb7d9b0600258e6cf4": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "101",
+      "learned": "141"
+    },
+    "15a7bf4e299db1d6faf6aeb98a928d472c560eab176f438bb5bc480567bebc05": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "2a1e2427080a8aaf18f218f083b18231c9c58c3fb1aaf4749c797933a166071b": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "362de7e0711105f0c7c367353748c6e97fb7cf479018d661cd13d3285b7ad799": {
+      "v1": "002",
+      "plurality": "140",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "a72c7f380c194b4514cfaf61342e91cad95a6b4dbf1963e07a7ceb39e5758ba7": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "102",
+      "delivered": "102",
+      "learned": "140"
+    },
+    "2a7bd274c2631f73551474420b96de0adf018ff18c4d3b454cf1dc284298a4e2": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "122"
+    },
+    "37f91634954f4323f234c4c56db259d03da9c8040902f2b3cdff705634cb9e76": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "102",
+      "learned": "131"
+    },
+    "78e8c2d9bf531640186c1bde285ecde83f809f20733544ad4e416830a0b270ed": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "8396f551fd7d9673ee278f5f7bd653a157a064e2634a3cec3e7e22bc0a740579": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "102",
+      "learned": "102"
+    },
+    "a7c923549b77ca48ac346a24dbc93b588b389472dc0ea5370cb4e53a959178d1": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "b5bb8973d0bed941454f9e9c2e2ea8e4bf6e2996d5cbbce1c60ce7ce15ae9210": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "b253fbb9b8fd57ff9c711e06f98f8db73d596cfbb2a0f755561984f0c0703696": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "102",
+      "learned": "122"
+    },
+    "0b63ab4e28df186f78b24d9ba51492e73a9bb64bc91da580e857c3449d38045e": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "12e501a20b6eef0f9255c9c8232da79972814d844024b6a73dad085928fb3bc3": {
+      "v1": "022",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "030",
+      "learned": "030"
+    },
+    "61826b7f468dd091eb5cef88b169ea1458f459ac0d1b27b5b04293d6d7dca424": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "102",
+      "learned": "030"
+    },
+    "0aaaa987211d6099dd0e275f11cf0c631b007f82a5500927581cb36adb789dfd": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "131"
+    },
+    "879cc986250ec67c8b2f853ef1cc3b5ae60b9c722a8885588e2cc183189ca8df": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "140",
+      "learned": "002"
+    },
+    "31dbeacee853e4ef96718a975d407ce6567c785bc93730b75976e6d9808f109f": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "4c6a0f8a263563e82185abdb1a755d67529767834d347c4b2b44bff2a5c7a188": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "779a3e9a6898d013da308aaf3790031ba4cb23f7a5b1bc1d364dd7a72a87e360": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "1fecf49e30c4549a91a74a764fabd3b51bed843aa46a933a9a730dd0070eeb6e": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "4085165dd116ffb71f3a9dc15034a78396a56c82aea76293aad93c0f41b878cb": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "d34fe465b87c7184bbf2c76a89372bf7b4edb16c054174477aef406ae28bb8b0": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "a261df8a55cfd4efae311ed4a6d246e8be4f764d1bbe68a5c17c4a2c75f5334e": {
+      "v1": "022",
+      "plurality": "141",
+      "league": "022",
+      "delivered": "022",
+      "learned": "022"
+    },
+    "3f786863c09adaa2f947fda2fb06f726a3a3812f25a4e1ed54b6c3b161d534e7": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "579c6c8b197138c42cc7064246ecaef69e1f2eedb61ccb1a72b041f4d7f7ec80": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "5762e18352e0a91e3b3ba3f1786bb21cc076fc0bc9e2cf6147d9ffafb6052c0c": {
+      "v1": "212",
+      "plurality": "141",
+      "league": "212",
+      "delivered": "141",
+      "learned": "212"
+    },
+    "21955c58cb8ca81dec117cca117116ed13a03b14f9ed6dfdc762761e6c0369de": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "59150e1a25bf711731fa8137d8e2c9a1d6881f8bbbcb7493b518c96bdf225648": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "93d4d670ca32cf606cd60e868d559c67593e5966f732bebc0f6003b24affc6f8": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "fadd98b0376bdb94d833bdf1170b65e06bf2367dfe9c5374c50b2febded42b64": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "27a7a61c63eaf6cb18166e3e3351f53fe6a157ea2f4bb269b30e59030021757c": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "c673cebd5e77b854d552da1ce8256107cfdf349983c257b898b947f59ccf1622": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "aae616766ce7271ec63e397a8e709b8b2c84c159dbe4992c681f560a7e437f66": {
+      "v1": "012",
+      "plurality": "141",
+      "league": "012",
+      "delivered": "012",
+      "learned": "012"
+    },
+    "e8f1f8f58408ac1cb09e7f7c1705d5b4d946587a507fe9f1c633832425e9bed2": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "8f7ffd3959291f3dd7ad90d8b1a734513677bfd3ab42a12be72ba8de0b068965": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "101",
+      "delivered": "101",
+      "learned": "141"
+    },
+    "3d3d151061343cd85f235eec5104e5774b151dde947eef67e11475438db628f6": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "030",
+      "learned": "002"
+    },
+    "9f90f73df3bb7346b4aa6638021e63b8767ae327adc05f04ddee304225d54f51": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "101",
+      "delivered": "101",
+      "learned": "131"
+    },
+    "a2bc2aa84447bc7f4ec585bbe5ed8a3c7479ca1b7cf800cf6a4a3685c81f7597": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "d83dc11411748471e6a9eb2a939525b225a2217727544a2a736e83d8058a9c77": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "d6badeb6690c3cc92a8620562f0f19987ab98defba50bad3554c995d257fd4ca": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "102",
+      "delivered": "102",
+      "learned": "141"
+    },
+    "fe9a71d6de0d1b8b1399d5970e75b1832de903b45f283f94e4714162a4b5757d": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "97603509daac3356c9bc538f62c1cf4a75a56f16c3c84fdcdc2c95b37f46e300": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "101",
+      "delivered": "101",
+      "learned": "101"
+    },
+    "376d08db58f859360b4a9da1f79d9433d6172d7a643765afc7539e29e79fdf1c": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "102",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "60e700b9be89f66eed76318e0fb84d01c9ddd38de8e4613696dab1bf706ed734": {
+      "v1": "022",
+      "plurality": "140",
+      "league": "022",
+      "delivered": "022",
+      "learned": "022"
+    },
+    "607addb2d73635738fd1ff1b80533eac2ee17c55025ad0d8f34d89c4f1ed641a": {
+      "v1": "221",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "221"
+    },
+    "3285a4676c3fce4316fbb9d8783f877cff6cbd2eee74dc643a3290f9068bbec0": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "4c04c6ec11c1c10cb90635ffa5f4b5bf21e6fc799b2890e55f5d4dc77acd8b55": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "002",
+      "learned": "122"
+    },
+    "0df5ff0e3b42274a35925ebad54826b4e2d92c4edda265ec783dca6314961236": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "6cbc27f680092f149f70437d48669c1169cc7c91ea1abe13671108cf0f0afeba": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "19ab84dc241de8f9135ced6eba702d6b9766722866ae7638b7be25208fe36301": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "0118d722c95e98df60f1635014eb7fb65f538d56658798ef9a313c1ba0d8ecb1": {
+      "v1": "022",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "022",
+      "learned": "030"
+    },
+    "fbc462c79cfded3b5ce925deea36b51a753c031c7a951beef0b4e63995315aea": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "8fbee43b608a77432a62aed335f717da06ef521daea518e611464f898ba6ba30": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "53ca8cf0aefb96dc4beabed27a40dd2d6a27b2b90263c590eb79066281d2cee2": {
+      "v1": "022",
+      "plurality": "141",
+      "league": "022",
+      "delivered": "022",
+      "learned": "030"
+    },
+    "63b3aef6111e5d5ec08ae18b41a19086653c460f3004fb6b03d8f7e4a1731fd6": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "53eb66c7d4482d44fb68f91806b9f713fa606670e373ef4d35ea2f6d98302a87": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "140",
+      "learned": "002"
+    },
+    "8a07f813e2a90865bdc8d1fb987e6ef1233ec12f0e7d222ae192cb0bf853d467": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "101",
+      "learned": "141"
+    },
+    "b784d0a4d3374a1e08315b643cd4e5fa40ef50337c2de950e43f85a52f455975": {
+      "v1": "022",
+      "plurality": "141",
+      "league": "022",
+      "delivered": "022",
+      "learned": "022"
+    },
+    "ed910993dd658054c2faf62065aa010fa2ed2a8ae8f4463fbfa65f52645a6f6d": {
+      "v1": "022",
+      "plurality": "140",
+      "league": "022",
+      "delivered": "022",
+      "learned": "022"
+    },
+    "d0cb116c2cb8713b3524e5ef5c6f60bc80af8371d4b7151bfa018a9b967da605": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "002",
+      "learned": "030"
+    },
+    "9541b5e1388a26ed1a25914cc4b5755f73b75d922f32efa7d95011ab80b95c1f": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "74a3c1b5bcc96b17ed000749071e8a06462bbae658642eccec2c33b2f5e2f6fa": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "101",
+      "delivered": "101",
+      "learned": "101"
+    },
+    "f92847146653d5ec09cbb1efe608dec62739569beb985eca3e4ca0a2f747ba18": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "59ef2cfc747661f305678a81bae2a030351dcc3674b45d9ced7ccc45808850ca": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "101",
+      "delivered": "102",
+      "learned": "122"
+    },
+    "527d1fd5eb0a25453578941f74145b611b44a2d90735ac36660bce6f2fbd24cf": {
+      "v1": "002",
+      "plurality": "140",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "e72314673c20a4eed1b2674f36175b19e5dcbeb63fcc234ff4d654c7ce654bcb": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "48ba1d7de924dd6ad3da9f78bfd61f1404af05d09b31e155e213c7b5ac221fa5": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "102",
+      "learned": "122"
+    },
+    "648bf279f135cd3b2f76d751920e7a392dfb6e86da478cb7705669846eb79792": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "ebfaee1e0395fe1fcdbebcba4eb9a3c09aa2dd559520acbe547127ab128b7afa": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "45f5855c5071a47eba315d2aa59a35a1964193edc86ff07daeb4228f6f7a4673": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "197a17ae23a4099ca4ac7ef411d16a190390c0ecbc8ab7153e710c05846c2cfe": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "141",
+      "learned": "122"
+    },
+    "3489fb75ab408b1dc1006b2eac356408c9ba98b8675c5b9ea9fa7a3341e4d81c": {
+      "v1": "102",
+      "plurality": "140",
+      "league": "131",
+      "delivered": "102",
+      "learned": "122"
+    },
+    "a119c37424948fca0c8b1873eb630574ca4ae4204f2bcad16d9d101f6b074108": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "102",
+      "delivered": "102",
+      "learned": "102"
+    },
+    "102125c27e7742bc69b41a23d56398517c4dcabc3daa27f9d55c17bec19460a2": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "9c8a4aecd77dd665b59ffaa954e59a090ed4ca4643a8ac19f23f5746b39a4110": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "c367017f73a9e924df732da24f8011085abd607f6234e81042bfca4fe525417b": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "122"
+    },
+    "84ac2e51b9620faae9ae92741bd75be0e82f8acd6a0e49049d1eb136a7621263": {
+      "v1": "002",
+      "plurality": "140",
+      "league": "002",
+      "delivered": "131",
+      "learned": "122"
+    },
+    "3e382553e8c737bf0bcad3630bd5fb5bf00be9ff690fa753ab60e1d9cb3282dc": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "102",
+      "delivered": "141",
+      "learned": "122"
+    },
+    "7d532786bf549d8087f9837a9c021dca73142253de61b5fffc9393e6997fd770": {
+      "v1": "022",
+      "plurality": "141",
+      "league": "022",
+      "delivered": "022",
+      "learned": "022"
+    },
+    "e448c7d44b8b9cf13d03aea6bbf75ba8fd4d81678ca2a45c5fbc23d98428d73d": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "102",
+      "delivered": "140",
+      "learned": "122"
+    },
+    "799ade7676066ee93f2a6b9bb5830f2fa3f5624b057ee9831a0b587365efc897": {
+      "v1": "022",
+      "plurality": "141",
+      "league": "022",
+      "delivered": "030",
+      "learned": "022"
+    },
+    "1408770730dfa1346b4d1a9d12f4bd69cd438dbf157f14a16a5904fade9775fc": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "102",
+      "delivered": "102",
+      "learned": "102"
+    },
+    "8114cf5795ce6676d93161235fccdf4b50e39b660b2decb6292896636132d1ac": {
+      "v1": "022",
+      "plurality": "141",
+      "league": "022",
+      "delivered": "030",
+      "learned": "022"
+    },
+    "8903d98baaf2f934df1a0144d80a556e7699f77dbf2ff9e2a522f422b970e687": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "002",
+      "learned": "131"
+    },
+    "dcc834b9da1431155e446edc382a4185851673768facde48b6ec5a02fc33a3de": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "122",
+      "learned": "122"
+    },
+    "8dd995b8842399c87a93ae9e8caa8082a42500a3eb7efe4656f7c0eebf7252fb": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "da5ea89bd7f41b8c15ffdf79bc6a0c588082715ace34d7f3f84abf33be2cff21": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "b767c70c8f9b36227e5f5f988ec4f2cc38a794fcff67c1c898c3cb4b768e6c18": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "e6332b5e1fae2076d83101f944ef80e19df02a093bf7f6cd81c3b1e465613b65": {
+      "v1": "002",
+      "plurality": "140",
+      "league": "002",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "44c3c53073a990688c0b2da511cc26cf444a96a4eb63c170513125b38d39e8e0": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "122",
+      "learned": "122"
+    },
+    "b79ac77912835b43f168835574f44ea7019851b4c5714100a64317290b9f514f": {
+      "v1": "022",
+      "plurality": "141",
+      "league": "022",
+      "delivered": "022",
+      "learned": "022"
+    },
+    "cbc0c74912e4f05563564ad640042a2f95a62c0278b32dc72d25201eaee6687e": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "030",
+      "learned": "030"
+    },
+    "71f5cad5a15bb3ef416ff8e2a40ef9c3a717d7e3780c207d4715f7f3ddd00148": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "102"
+    },
+    "69b3da1526becf8c8ed387fb5822ac4512c12c24b86f18e8eb7a9d7260979cc2": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "312",
+      "delivered": "312",
+      "learned": "312"
+    },
+    "c376d793b3b11b4bf591936055f5a570c0263eff4194d504efb102262c452714": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "340",
+      "delivered": "131",
+      "learned": "340"
+    },
+    "0eda863a25c0f43c3d3501b67b772beca734758addc5f230c04254110045b64d": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "45ffe2c5485a0ea52f5a5f98ea0d96ce652d029adee54c79388cf52490389701": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "11467934349e9639c4bca19bfec097b7cc3a243e0a909e618b0c499d10d56284": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "102",
+      "learned": "122"
+    },
+    "826027e12627c77a37cb878373e44e8aaf1d002158b39f4e23084e2c87fc125f": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "8b897a15eacc69541bd00a8edfe32a3779917e8114a44c5db6572a9e740f6fd4": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "4e4c4be089418f8efb80888ce487da1a5d3a65514e1248d702cc7b5af8c1ea1f": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "122",
+      "learned": "002"
+    },
+    "eec03571492581818c8f33f85e0e9f604fce6a8dac355d805951aeb09edd6f4d": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "102",
+      "learned": "141"
+    },
+    "d97ca085e77367d5df2a2f80ff83c02d500a763db9a7e74ebd4e839e40ef79c6": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "e8079200d9f6239bbf7710aab4bc13887cfcd4bbdb860ecdbc7fe2feb97f7aad": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "08e5be7f681e1f039694038b736c80ac9f7fb2ef0f92ab088032cb94bb54b569": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "122",
+      "learned": "122"
+    },
+    "5ce8abd2c75aff294330630ba144ae23ba4b3c95e3ac031fa5fe24f3d554ecc0": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "141",
+      "learned": "002"
+    },
+    "7611c585e05248bf2056b96383947499ed4d3141d31ae8747869fe306a3c606a": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "8e2f0161a1b21e35d7f3c17b2a0e0175590a9c21189c89dadadb4fc9de033ad0": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "312",
+      "delivered": "140",
+      "learned": "312"
+    },
+    "e10d58d6422c874ca9ac9f71c47ce9675a31e0c407d7e5b283c7a9021cae6dac": {
+      "v1": "101",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "101",
+      "learned": "122"
+    },
+    "4aa7449ed6994e60f0a3b69dc7b709c0bd2ed9e77c809fc718030c8c25f1b248": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "c8a54bdb18f1ae90a905810d3361341246d8d49321e979801c4133f04fb97349": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "43e54716d9377e5602a14992bc48deddec2240e23db09bfa4e8df5f638e90bbe": {
+      "v1": "102",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "958e5cc8d6204d0f5c2f770a86a9045393c178824044b56312e11f60603c2d40": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "002",
+      "learned": "122"
+    },
+    "7f1ee36cecd71ee33a0d7a1fb6a90d3e45da94402d414c0294b98fd31622b765": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "67a4a501d81a437a305060d0fe90b7d101499953b4d405b6c459596f3ebffecb": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "122"
+    },
+    "fc3994754528e8fe01097804424a06027e7552c87a6017651f3304a968cb1846": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "6f5c783c66a28cd2f85f269591be037dc3180e610ecfba758b1f9ead44db9187": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "101",
+      "delivered": "141",
+      "learned": "101"
+    },
+    "fa4b298928406f4988a3cfcce2cb8b559a7df9867f4b6dc092d48d7ac3ce2277": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "030",
+      "learned": "030"
+    },
+    "0af42feddcb9db90f54c9ff2e2b95b6ef3c8236f2285e8f254954f404832a328": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "6295309693714d900ac3c2b662ecefc13686ffe67bec4be07199066401617490": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "030"
+    },
+    "7cbfcc8d8c8f44bf9637a5a1ad2936f729bca1b5158c545f485235db50393d03": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "7c6ff8de7cb1aad41dc9f1919953004525e20f89d8dd23934c2b14ae21edb388": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "101"
+    },
+    "fd41c05e49b00485dc02bc3bc6d190a3b8173e9a4c763cce5b3d6e072eaf2c76": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "34104ee2c832bcfc2a43074aca81afc57544f13e912d9a47b0dbb89a3ef025ee": {
+      "v1": "000",
+      "plurality": "141",
+      "league": "000",
+      "delivered": "000",
+      "learned": "000"
+    },
+    "4a38f073997c6b6223922bccc5fcce61c1618a70f6b8373b8f6bc811882cb4fe": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "b4bb2c6bcf1d5715d20304ff98550b1608368b0e11c9efeaf9150b08a160f69e": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "9dba051af7ad88020f94b9ee281eb3b067f7bfa4065949bd6d92e279498ddfb1": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "44ffc2fa098e7db7a8c9855382760e7ad0590d3315fc412c249f367706aa707c": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "84930abd20c2a91469759b16a1ac2e11c14788c8efd792e1c8de344e9f83aa2e": {
+      "v1": "212",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "212"
+    },
+    "ad756e0f4d21d4ed7e07843464bb8dd2e22598d9914c508cd7180f27729f711c": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "340",
+      "delivered": "141",
+      "learned": "340"
+    },
+    "d52d27f294e95761f49ab38c67956fbe1e2b2fb4b8cb83d2d2802b84d57ba39e": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "312",
+      "delivered": "140",
+      "learned": "312"
+    },
+    "3ee8f95fca31cc630d5439d4c3ef24e25fa85f98999ad141b0bda75c9e206a61": {
+      "v1": "241",
+      "plurality": "141",
+      "league": "241",
+      "delivered": "141",
+      "learned": "241"
+    },
+    "bf8603cae39de764ce04e048484a6a9145aabd528e0410db6582b71760da4093": {
+      "v1": "212",
+      "plurality": "141",
+      "league": "212",
+      "delivered": "141",
+      "learned": "212"
+    },
+    "7da5a712cb2b08daef113d05cabd3aa018ba1c3d7d016793555b53e9bc9f5230": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "140"
+    },
+    "7860021b44303ac63d08fa82117679a34360f047deef320d78925eb470e4d5f9": {
+      "v1": "400",
+      "plurality": "141",
+      "league": "040",
+      "delivered": "040",
+      "learned": "040"
+    },
+    "abc760eac3af2476f870c231652412d88ac19871f09428806ae67f4de6d74780": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "95fafb5542ef291f3db1ab6a351162ede51bfe742695b05577b613ae5f0f4552": {
+      "v1": "142",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "59e3b74a0951a9c9c64d8c401f1090654edabc5f66f24e407129ca1b6b1c8a72": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "312",
+      "delivered": "122",
+      "learned": "312"
+    },
+    "9ba148e3f6af33d2edf665cf53f5463aa3bea3fb22d66063925d047a37b9b928": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "45b8f1491b7ab5a4c858bc56e4a040e6a5aae3303ce95b1f9c1b8fd73925b56e": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "312",
+      "delivered": "131",
+      "learned": "312"
+    },
+    "572f55a5131379b6ee35f7d4739ba737c973f6b5a9a1b125954acf8723931526": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "87f11b0df0bfa4b9dc76fbf99ce4ebfacd2b5f0cb840d4b087ed89fd9be9c17d": {
+      "v1": "312",
+      "plurality": "140",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "426d57f1da6eab87bc506e35acd9150a2d95d743d1010789741ca4bc331d7f63": {
+      "v1": "140",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "592c8aaf8451a022bfa11ae87a246da146686b03d00f632a8fffb4f7b15b0da0": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "0ba04aca9629ca7bfc3018da876efaab58de914c079d849188479de772e4d87b": {
+      "v1": "241",
+      "plurality": "141",
+      "league": "241",
+      "delivered": "141",
+      "learned": "241"
+    },
+    "d4829c269156d40a5201d8ad7122b98d20479af39fb8f7505377079d8c65a598": {
+      "v1": "212",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "e9802ea30aa6aca3d6be82d26f26303577292f3d02d3180bea626d8eeffc6b70": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "030",
+      "learned": "312"
+    },
+    "a3260a26aedbea572f935e35fd7d73fe785dacb9ba3b1811fe0a36ea6740a6f3": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "3a62167bffb811a5e418d9b502de558fe0907631965fab7fe119b0bd872c89ba": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "c96a890e9f4a14c987317d4d57542df039381a2461292b31eb8d8c9bdd278ada": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "efd0c87984cafd973fdb37afad0f124555fe7d6ad5fba8b5b66b310cadbe2375": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "d494f9811105a2078028bffad02a5db731582c79ce36d39a303864b1930694a9": {
+      "v1": "332",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "a14337361ef394a0d1447f94aa391372675af6176659dcced70cd46063a5ebb0": {
+      "v1": "241",
+      "plurality": "141",
+      "league": "241",
+      "delivered": "141",
+      "learned": "241"
+    },
+    "6534ebff337a509ee1c7ca2899f6acd20cb83562a72b913f3bf9603dde121386": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "0e51fc2bb328aac3cdbff7aba048de9aaab6f28b18c445fa407e6287f59f62bc": {
+      "v1": "241",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "241",
+      "learned": "241"
+    },
+    "65c31bebfbf11458a179645d333d27ff0627241346e6d2c2af3b3b0ad7c59375": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "b80a7c76099007fe5818e730c0db6d08e25f2bb6ccbefe89655bea31feb6fd26": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "3336d910569278485380a704cb71ff0ea13b02246b2155820eeb85607349c80c": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "fff027f5f76fc9ceb8c15764b846012d73a6ffec99ed7d6338e98b38de3f20d7": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "340",
+      "delivered": "340",
+      "learned": "340"
+    },
+    "13daf4b9db5f03bc3aef166e1a0df2dd654af868833bcece67b4ccbdc27e4dc4": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "2a2bc68791e7ada849524be8f04c236b624d63f6b8e9bb155acbedf0dadc0d8c": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "ee060ba496141e38431d5a4f0de1ac4935d1f20a5adb10ee5b6d94a58d1feb2d": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "c914ab05222a75ec4f0b55d6bfd994b4bf243e9a76cdb35369a45272307e5a90": {
+      "v1": "000",
+      "plurality": "141",
+      "league": "000",
+      "delivered": "000",
+      "learned": "000"
+    },
+    "3612851eee8932c90f7189c5f891df232335319cc658198b20543cb2f6364574": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "340",
+      "delivered": "131",
+      "learned": "340"
+    },
+    "c74a902e60bf49912b8d3c85e56d187e8c148edd115fc3b63680d82b862072f2": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "ef8d15a1a6c7ec19b68f73dddaf33ddbc9cb09ef5f215e09ee56e31e0ed5392b": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "cf3dc3077c6bf8a7fe15a8742a1146b0f580da7ba07a50681eac0b11a1a45981": {
+      "v1": "212",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "212",
+      "learned": "140"
+    },
+    "460a663d091635c3a408f832f50370e8227c3c789d3087d21a449dcc20f3621c": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "312",
+      "delivered": "312",
+      "learned": "312"
+    },
+    "096b1c2cc5da97dcacb78aa02102a85ad3e2ea0c8d975b745b47ae200193c918": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "141",
+      "learned": "030"
+    },
+    "54fbcb8ebe362e1dd61bc6642b3039409ec985bbc9876a8410462a7346145707": {
+      "v1": "000",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "000"
+    },
+    "c41c20de1a24404f9e425158d20d52ea4bd848fb92d1dda6f042ab91c42d2655": {
+      "v1": "000",
+      "plurality": "141",
+      "league": "000",
+      "delivered": "000",
+      "learned": "000"
+    },
+    "94e33d4744415ca0c0394769aa438e91573246f04242e6eb9129dcc7b33ceb84": {
+      "v1": "140",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "f545bd859b41d79fe53f4aa401ecf6ffacf3f8232612945a02c8dbf4a60a387e": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "826f730d1746ce7c009cf54a5e5322bc75f8222fed8bef9303499ac28b2f9b24": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "85e26cf503fa19c8f66431f4e7bb675743d48b1fa7f1dccd656265ed08752743": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "9923b61e992833b9f5164b13eb6b49743b3b2861cae46e270f65def4f81508d5": {
+      "v1": "140",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "140",
+      "learned": "141"
+    },
+    "325d0c9f5012a53ed1193fcde4b4e03294d990557025b17b8248b569cf0594d9": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "39cfb4f2db03f36b132ac6821a4110cb1cc3c02150585c71eeaaaaf4569bf5a6": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "131"
+    },
+    "8d1a859d81aee37948162df1077084e2bb7c4b87e6ddf82f8d67df3063c74e63": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "141",
+      "learned": "030"
+    },
+    "f2b031df9299b323820d4c1d0c20c93e0802de9a8b5a3762097f649ad34112ba": {
+      "v1": "140",
+      "plurality": "141",
+      "league": "140",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "a3d5429013a9e23d9cecb8c46d7ca8f94ff87cf6dd087f9264fb0f0f96a561e5": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "475fba36eee5d563c5639829311cb46ae4cbedfcc619a9c94053d9b70ac5bc2a": {
+      "v1": "212",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "140",
+      "learned": "131"
+    },
+    "e8d065b8821cd353f8cdff9009b26c8eeeb3848a60d5884b802c1420ae301002": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "340",
+      "delivered": "340",
+      "learned": "340"
+    },
+    "38ddce851c30eb50ae946df5d906a35db8f56459125da7c0dc31d238fbe47df1": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "030",
+      "learned": "030"
+    },
+    "41ad2921d8c648b64512507435e3de5a185909bdcc50f82366675d294c1af15d": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "002",
+      "learned": "030"
+    },
+    "5c9a84cdf761dedcb2e5b6f9aa7326af55babbc8758ed1c296fba9d725c09595": {
+      "v1": "212",
+      "plurality": "141",
+      "league": "212",
+      "delivered": "212",
+      "learned": "212"
+    },
+    "42f5fb81e642adf773914ad92b4c7a8ed52694957abb19d746f36b2049a0669e": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "d7d6601459b618f6ddd8b79b1c2456cb96e70449af3c9defe6c6962316b0024e": {
+      "v1": "340",
+      "plurality": "002",
+      "league": "141",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "183d9c21bd8fa343b4031cbba56535172ba3da91be186c17f59aab5a598e5516": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "bc43adb31b1c68a6431890dba648df22148e54a9e764222f325fd7c6ce1e8a93": {
+      "v1": "000",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "406c75c4e2238f90426781c4509f7b2311abbb5ad953825141788ca6484c5e20": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "e3c9732ebd6e3ea71a990aafb3dd83b47430555c499de632a45d7303a33aba28": {
+      "v1": "142",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "142",
+      "learned": "141"
+    },
+    "b0905a5ca58e8f602559dc4e26bcbc342e3268d094d8a79fa0bfa9d1fc2367ee": {
+      "v1": "340",
+      "plurality": "002",
+      "league": "340",
+      "delivered": "002",
+      "learned": "340"
+    },
+    "4658155ea85977ecef3f485d3945da32fd70135305552d840eba636df348d0c4": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "7ac9ec22cfb9fc2e3880d85f1fdd98a84cbc66306165ceb44c3bf5965c2db90f": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "c5e6372a992e0361040991dfccce246b8d6f7411d90fbca6d3a797541a81cf63": {
+      "v1": "342",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "342",
+      "learned": "002"
+    },
+    "665d42ee9237847b242315ba661c2a848c10781e293942186c1cfea9a9c3216e": {
+      "v1": "241",
+      "plurality": "141",
+      "league": "030",
+      "delivered": "122",
+      "learned": "030"
+    },
+    "83649f77d7530a8842634e2b2163fc5db2b6fe41c4269a0667cf95c79f11d69b": {
+      "v1": "340",
+      "plurality": "002",
+      "league": "340",
+      "delivered": "340",
+      "learned": "340"
+    },
+    "e8955d6faa997693414f6a8a32f1649cbdd49c00b79edde58287b7094ce29b6e": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "312",
+      "learned": "312"
+    },
+    "f0df0f5ef22b90da7ad7532b06f657a7a90d677e7483b6741c7fe19cdb7c7862": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "760207caea57a3ca925434d7fb3dc706f71b3968fc76086c04e832d6c2333309": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "002",
+      "learned": "131"
+    },
+    "63f2b202d57df1078cdc9f226d49a5498743f420f93aee1f0bad788b5959c727": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "312",
+      "learned": "131"
+    },
+    "d576a7d64d1b49d965329eeb39e5d9b0ece9e85fb550821d30a991f1cf116f3e": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "4367f0be8c8d401f1f46594437116245e73278a72d1393fc2c7b72bed3e2dcec": {
+      "v1": "400",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "7e69624300cc09a4017f7c1a1e0701c55963cba3f5e218a138351ea323fb508e": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "e724666d30b0650ce25f032a878dfe440921c65c974e5c9bed6ee5489ac4beba": {
+      "v1": "332",
+      "plurality": "002",
+      "league": "201",
+      "delivered": "141",
+      "learned": "201"
+    },
+    "8978eac077ea157a6d56a9c4782c8e6732c46d2d3dbf96be085737d0ea9b2039": {
+      "v1": "002",
+      "plurality": "140",
+      "league": "002",
+      "delivered": "002",
+      "learned": "131"
+    },
+    "9e70e208342ad7f66bc60468137e02a5962e5d03dd39dea7909e53862a0c28d9": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "84ccf5c7ef8d117a61abbb10705d16d9e08b989e181e04a8ee49f58c9d568edb": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "131",
+      "learned": "002"
+    },
+    "846d82205d8a32957fb8aff0750ee90381f61d2a830c8e496db5bcf67475734b": {
+      "v1": "332",
+      "plurality": "141",
+      "league": "332",
+      "delivered": "332",
+      "learned": "332"
+    },
+    "79cb8e9d4b0e7e2cb4159d282d7aacb853c27ed30d582cf68c7657ad0d9a5f12": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "312",
+      "delivered": "141",
+      "learned": "312"
+    },
+    "fb099a1fb8d97718d697a36c870d00ac0d1465a86571f3f3cfa33eefe7c9ec5b": {
+      "v1": "241",
+      "plurality": "141",
+      "league": "241",
+      "delivered": "241",
+      "learned": "241"
+    },
+    "5673082acc75088be80f39098304a8dafba6cd118cdd92ebaf77bab4fe49f45a": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "caf763127c9fbf92f84eea887f1a88d39bc55948c9af926e4138be843e35ffbf": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "3c505b06f3cbc05ccf61eef987a0b22ae7842206f54f7c3481194c00b749b4b5": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "15ca256c42e08f2e13e93222c4b2b8484ae72cf692b511d2a6814221d27fd123": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "b0620eaf9859b101627fec81c361e9430866139cf9002f5c34f8b23a0523ca2f": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "30a95643bafdd93a4547d1a8e6d65fe2ba6672fd9d1f9a1c1f233fcdb392e91d": {
+      "v1": "400",
+      "plurality": "002",
+      "league": "002",
+      "delivered": "002",
+      "learned": "042"
+    },
+    "9826a55391e53c1219258f72c7d42e32733e166dcdd9ad94083d19774e694c1e": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "340",
+      "learned": "340"
+    },
+    "ec0643aea05d7d3464594171446a21fa115884e5411aa841bb6ee42c02d711cb": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "2e36cdc1965b43b3bb357870f8017121dcb53de589c18b19ecff21d0a8d1e554": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "141",
+      "learned": "131"
+    },
+    "3ad1bfe2eda01782b72a5eb248fa1ccdc919e8b347a05d216d6069b2de6e8ffd": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "122",
+      "learned": "131"
+    },
+    "490a97a90802c4a67fcdc368af5ae9a6360abb784b51da7de2b35fa9e5caa32c": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "002",
+      "learned": "141"
+    },
+    "1881edd0aed6651de8e3c19d6809fc412f1a4a39fe53b50e0d2641f72c5f6514": {
+      "v1": "241",
+      "plurality": "141",
+      "league": "241",
+      "delivered": "241",
+      "learned": "241"
+    },
+    "334872cea1b4ba3e380a9c4943ebabfc4de638c3d0e743c489c3828b9aef12f2": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "140",
+      "learned": "141"
+    },
+    "5855cdbfa58183069681120b99c4ecf84c8e7383794c487b9a8109fd4c75d42b": {
+      "v1": "241",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "f3cea789465bb9980c293a70dfa669255e7804e059d44d9017d7caab8afe9c58": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "140",
+      "learned": "140"
+    },
+    "d1640f18512c41994905b7e9c71d84866ffb650b523230e0002eca96c3e89982": {
+      "v1": "000",
+      "plurality": "201",
+      "league": "131",
+      "delivered": "000",
+      "learned": "000"
+    },
+    "5dbc486164b99a088f6d175c777c1b74409391e29e3bacab65da25f463b38753": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "122",
+      "learned": "131"
+    },
+    "6871d9382a4ce3ede8cf389f5a4a52e91f4638eb13e47a513b42610de6cb2913": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "002",
+      "learned": "131"
+    },
+    "390297968a36b7f5c18916eebd380064d8aa50cec9204f387294f9dd1505de2b": {
+      "v1": "140",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "141"
+    },
+    "da1ee0c9f1b4e520703a17a6a3fbbaf02b6cf20a60437c25a142ae51edc5c3f6": {
+      "v1": "140",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "101",
+      "learned": "131"
+    },
+    "d6813a04fd405f1011c498d64a5d78cdd3d115275d18acf7ed11a34c30f76d99": {
+      "v1": "140",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "131",
+      "learned": "122"
+    },
+    "36428501153f374b555a079c542de415d2f94f586e2db68e8b574d71bcb71cf3": {
+      "v1": "212",
+      "plurality": "141",
+      "league": "212",
+      "delivered": "212",
+      "learned": "212"
+    },
+    "d4accc7182f9fecd93701247d21e05ca04c96a690a9e317830dfff159e509298": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "340",
+      "learned": "340"
+    },
+    "7d472c3c865b2b994ec7da3b7cd4d467f6ff4318793b0f58825ec3259ceaa318": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "be20d50ba95b25f9d3591ad2e9007d4a96aac5434ba52437dc64d4604e342425": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "acb38224546a99b03da20379d2d2a9a3a2f3ba87615d5d32f4720f9f4e2a21a9": {
+      "v1": "000",
+      "plurality": "002",
+      "league": "201",
+      "delivered": "201",
+      "learned": "201"
+    },
+    "ccfe248826d64495aa24c6d9200cf056f22bb8e15789d8de93f90137ce76e788": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "340",
+      "learned": "002"
+    },
+    "ddce6e535d676a729960a09c4833aa85c70538bac8b9f8cc493a6847f0653e06": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "85ffc9185c04edad89dce698ff480039227f6a567503fe8eb5c5e2560377a491": {
+      "v1": "142",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "030",
+      "learned": "142"
+    },
+    "ff5fc18f55a9112ad613fc91d6ed5b374a000b8120e40aea66af8b9cf1304c61": {
+      "v1": "301",
+      "plurality": "141",
+      "league": "301",
+      "delivered": "301",
+      "learned": "301"
+    },
+    "ff4b6bc2d37c5544fce641dafa483cb668e08d57edd9788f077921bfde04c4a8": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "131",
+      "delivered": "002",
+      "learned": "131"
+    },
+    "0f829ab1ed9a4031eafb5e45be36f0b3ea56bdd9c72f9628fd7510c32adb9fd8": {
+      "v1": "340",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "122",
+      "learned": "340"
+    },
+    "b994c6e306ba653393958368c72c87eb12a50b9686a3732fbb0719896bb87810": {
+      "v1": "322",
+      "plurality": "141",
+      "league": "322",
+      "delivered": "322",
+      "learned": "322"
+    },
+    "20a3989a12bd0cc92f9b08b53f24dc8679e3bd3c37decc6c0121da21c1892a95": {
+      "v1": "140",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "122",
+      "learned": "140"
+    },
+    "b7f73cbfb4b8da3865c6dad69d3032558074a7e9469560eba06b00b2c47ef41e": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "fbea615272e1e15ccd611f9d5414b741291645263ec2c3eb812c9b7b376a11ab": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "122",
+      "delivered": "122",
+      "learned": "122"
+    },
+    "83e34e6049c3bebdc37a2bdaf3e45ef66ee1cd0ebd97803a70178a8e9337ca67": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "002",
+      "delivered": "002",
+      "learned": "002"
+    },
+    "ef18a06dbe55722e56f4348caa08aec6f1fc15e408b4db9a831f0aef39b0f15a": {
+      "v1": "002",
+      "plurality": "141",
+      "league": "141",
+      "delivered": "141",
+      "learned": "141"
+    },
+    "fff178205bd67d08e826d6acad7b20a805122756b620471a0cb7f274b68066c9": {
+      "v1": "312",
+      "plurality": "141",
+      "league": "312",
+      "delivered": "312",
+      "learned": "312"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "version": "science-evidence-v1",
+  "manifest_sha256": "72fce9678dc0e81d0e737a1241888a5044b89e97a6dc9135780af6a1d615d3a4",
+  "complete": true,
+  "contents": {
+    "train": {
+      "questions": 37201,
+      "stages": {
+        "continuation": 25001,
+        "trial": 12200
+      },
+      "tasks": {
+        "force": 11100,
+        "angle": 5100,
+        "shell": 3700,
+        "species": 6299,
+        "energy": 3000,
+        "density": 3900,
+        "phonon": 502,
+        "population": 3600
+      },
+      "sources": 50,
+      "unique_frames": 39597,
+      "unique_atoms": 1550545,
+      "frame_references": 40201,
+      "bytes": 61609564,
+      "sha256": "f62ddba9da2dfdf01df3e3fe89cdcb1936501ef1162b5ced40726d74e4921330",
+      "max_angle_delta_deg": 1.2074182791366184e-06
+    },
+    "validation": {
+      "questions": 1652,
+      "stages": {
+        "trial": 1331,
+        "continuation": 321
+      },
+      "tasks": {
+        "species": 300,
+        "shell": 225,
+        "angle": 225,
+        "force": 300,
+        "density": 225,
+        "phonon": 46,
+        "population": 275,
+        "energy": 56
+      },
+      "sources": 31,
+      "unique_frames": 1673,
+      "unique_atoms": 57011,
+      "frame_references": 1708,
+      "bytes": 2276098,
+      "sha256": "aac2f615feb3610d362ff291bc4a078577a70e3b408ffedf5555334946076e51",
+      "max_angle_delta_deg": 3.754067279260198e-08
+    },
+    "test": {
+      "questions": 2502,
+      "stages": {
+        "continuation": 2502
+      },
+      "tasks": {
+        "shell": 320,
+        "species": 500,
+        "force": 500,
+        "angle": 320,
+        "density": 320,
+        "energy": 200,
+        "phonon": 42,
+        "population": 300
+      },
+      "sources": 35,
+      "unique_frames": 2691,
+      "unique_atoms": 72446,
+      "frame_references": 2702,
+      "bytes": 3069864,
+      "sha256": "c34539560bd0fcbfae22e639dd8367520f27cddaf23e259a55194f701ceacc5d",
+      "max_angle_delta_deg": 1.6696827742634923e-07
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "sha256": "324edfdaff532853a331ea040208078b6122a21f21d97d7c8858223512601f21",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "rows": 2073047,
+  "sites": 109862867,
+  "sources": 34,
+  "splits": {
+    "train": {
+      "frames": 1612398,
+      "atoms": 89756235,
+      "carbon": 57639844,
+      "energies": 1497199,
+      "periodic": 482724,
+      "large_residuals": 4,
+      "reference": 141544,
+      "changed": 36309,
+      "first_within_source": 1593480
+    },
+    "validation": {
+      "frames": 94194,
+      "atoms": 9243749,
+      "carbon": 5133624,
+      "energies": 94194,
+      "periodic": 66730,
+      "large_residuals": 0,
+      "reference": 4938,
+      "changed": 1794,
+      "first_within_source": 93284
+    },
+    "test": {
+      "frames": 355321,
+      "atoms": 8097947,
+      "carbon": 2987888,
+      "energies": 355321,
+      "periodic": 17148,
+      "large_residuals": 0,
+      "reference": 4758,
+      "changed": 2836,
+      "first_within_source": 353101
+    },
+    "audit": {
+      "frames": 11134,
+      "atoms": 2764936,
+      "carbon": 2372672,
+      "energies": 11134,
+      "periodic": 0,
+      "large_residuals": 0,
+      "reference": 0,
+      "changed": 0,
+      "first_within_source": 11134
+    }
+  },
+  "counts": {
+    "carbon_forces": {
+      "train": 1612398,
+      "validation": 94194,
+      "test": 355321,
+      "audit": 11134
+    }
+  },
+  "bytes": 3102157291
+}

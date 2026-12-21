@@ -1,0 +1,90 @@
+{
+  "format": "nanollm-snapshots-v1",
+  "bundle_sha256": "44e77e282fe4687d4c706a6ae42d1a794e2f5c44c07da8ec836d7dd96d25d6d7",
+  "base": "openai/gpt-oss-120b",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "snapshots": {
+    "atompile": {
+      "kind": "dataset",
+      "sha256": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+      "files": 5006,
+      "bytes": 42847694600
+    },
+    "machines": {
+      "kind": "dataset",
+      "sha256": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+      "files": 129,
+      "bytes": 757919382,
+      "edition": "machines",
+      "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122"
+    },
+    "carbon": {
+      "kind": "dataset",
+      "sha256": "324edfdaff532853a331ea040208078b6122a21f21d97d7c8858223512601f21",
+      "files": 47,
+      "bytes": 3102157291,
+      "edition": "carbon",
+      "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122"
+    },
+    "preferences": {
+      "kind": "dataset",
+      "sha256": "bcea4992a612c817fb237286e2b1b337f1e3c9e510717c605ec8a318144af362",
+      "files": 34,
+      "bytes": 12914772,
+      "edition": "preferences",
+      "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122"
+    },
+    "sft": {
+      "kind": "dataset",
+      "sha256": "f279c035ce10ea5995b1f77b25211b75dbf48cc6726a449dec2b4097c49a62d0",
+      "files": 112,
+      "bytes": 280478524,
+      "edition": "sft",
+      "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122"
+    },
+    "nanollm": {
+      "kind": "adapter",
+      "sha256": "8edff3e6dd65f11f62326ced5520f54f0c6a216572d5822b43fb3350fc8f5d9e",
+      "files": 23,
+      "bytes": 63384405
+    },
+    "nanollm-force": {
+      "kind": "adapter",
+      "sha256": "014a1c5c9e5d0d87ee054ada84bb3531d1ac170fe8187126d30aebbe123ef301",
+      "files": 19,
+      "bytes": 62926246
+    },
+    "nanollm-assembly": {
+      "kind": "adapter",
+      "sha256": "35d51fdd623f763293602a5adbb1de3b8f4638ddb9443a50e26935692c6fa6f9",
+      "files": 19,
+      "bytes": 63058953
+    },
+    "nanollm-revision": {
+      "kind": "adapter",
+      "sha256": "e6a15bacd3545481d23cc2df6c6f3e041fda699c00739ea3ce77d84f19164baf",
+      "files": 19,
+      "bytes": 62960844
+    },
+    "nanollm-library": {
+      "kind": "adapter",
+      "sha256": "dd8c57786e57895d091742d6f1f5dc3bc8ca2e9c3e2bd5b776fdc8ae175dc823",
+      "files": 21,
+      "bytes": 63032665
+    },
+    "nanollm-motor": {
+      "kind": "adapter",
+      "sha256": "f69179473fc6ff4b2040167ca897840f5040cec11ec7a6b469ae01bc0c0ccbee",
+      "files": 21,
+      "bytes": 63057271
+    },
+    "nanollm-commission": {
+      "kind": "adapter",
+      "sha256": "41413117e23b712f94cfff23c0cb9c9a92700a839125f6a5a69885fb956d8427",
+      "files": 19,
+      "bytes": 74571355
+    }
+  },
+  "files": 5469,
+  "bytes": 47454156308
+}

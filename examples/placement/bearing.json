@@ -1,0 +1,114 @@
+{
+  "task": "bearing",
+  "prompt": "Design a hydrogen-terminated nanotube bearing. Shaft Z17x11, radius 6.655 Å. Support 4.2 nN laterally, allow 30% overload and 0.35 Å positive axial drift.\nMinimize log(1+torque/0.25 pN nm)+1.5 log(1+sleeve atoms/250).\nReturn XYZ. X chooses the sleeve with wall gap in Å in parentheses. 0=A15(3.52) 1=Z25(3.13) 2=Z26(3.52) 3=Z27(3.91).\nY=0..4 sets A bands 6,8,10,12,14 or Z bands 4,5,6,7,8. Z=0..2 sets register 0,0.35,0.70 Å.",
+  "attempts": [
+    {
+      "code": "101",
+      "placement": {
+        "bearing": "Z17x11_Z25x4_0.35",
+        "load_nn": 4.2
+      },
+      "nominal": 0.43734337294705283,
+      "average": 0.43023072008795593,
+      "worst": 0.4231180672288589,
+      "fraction": 1.0,
+      "admissible": true,
+      "utility": 0.4284525568731816
+    },
+    {
+      "code": "110",
+      "placement": {
+        "bearing": "Z17x11_Z25x5_0",
+        "load_nn": 4.2
+      },
+      "nominal": 0.38964994298381794,
+      "average": 0.36755712203069285,
+      "worst": 0.3454643010775678,
+      "fraction": 1.0,
+      "admissible": true,
+      "utility": 0.3620339167924116
+    },
+    {
+      "code": "100",
+      "placement": {
+        "bearing": "Z17x11_Z25x4_0",
+        "load_nn": 4.2
+      },
+      "nominal": 0.430570148563139,
+      "average": 0.4339567607550959,
+      "worst": 0.430570148563139,
+      "fraction": 1.0,
+      "admissible": true,
+      "utility": 0.4314168016111283
+    },
+    {
+      "code": "201",
+      "placement": {
+        "bearing": "Z17x11_Z26x4_0.35",
+        "load_nn": 4.2
+      },
+      "nominal": -0.3710860737486423,
+      "average": -0.42780004213583667,
+      "worst": -0.48413453160015846,
+      "fraction": 0.0,
+      "admissible": false,
+      "utility": -0.4417887947711989
+    },
+    {
+      "code": "102",
+      "placement": {
+        "bearing": "Z17x11_Z25x4_0.7",
+        "load_nn": 4.2
+      },
+      "nominal": 0.4231180672288589,
+      "average": 0.4306115119186654,
+      "worst": 0.4231180672288589,
+      "fraction": 1.0,
+      "admissible": true,
+      "utility": 0.42499142840131054
+    }
+  ],
+  "remaining": 0,
+  "best": "100",
+  "id": "ed7989c2e3a83034488d46fe37c0cf08bbc992dca474ec688f6629c0c66af252",
+  "split": "train",
+  "group": "shaft/Z17x11",
+  "request": {
+    "load_tenths": 42,
+    "mass_weight": 15,
+    "overload_percent": 30,
+    "shaft": "Z17x11"
+  },
+  "language": {
+    "moves": [
+      "101",
+      "110",
+      "100",
+      "201",
+      "102"
+    ],
+    "probabilities": [
+      0.9916085825015526,
+      0.006108046089178076,
+      0.00041137347255926074,
+      0.00039677548394619983,
+      0.0003726777802954945
+    ],
+    "legal_mass": 0.9999945528800426,
+    "unconstrained_top_is_legal": true
+  },
+  "controllers": {
+    "language": "e3b40785c29e65909241a225ed9808554865e799dfc52304eb0e91a6c7063016",
+    "editor": null,
+    "manual": null,
+    "recorded": "bc99f44f4094d0ee7e3df55b2f59fd567f957ce7c003f6f518872789d61bf747"
+  },
+  "all_conditions_pass": true,
+  "structure": {
+    "pose": "coaxial",
+    "gap_angstrom": 3.1315481259957796,
+    "first_atoms": 408,
+    "second_atoms": 250,
+    "sha256": "cb46d805b1fa5d21bab1a3ffc898cc5776db0e5ebc1dddfa6f6b55d828e35d87"
+  }
+}

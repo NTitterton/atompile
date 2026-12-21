@@ -1,0 +1,542 @@
+{
+  "version": "four-to-one-v1",
+  "observations": "42a9020dfa1962cd5d8a2fefbf0a432f3071aea43b7b113ba9d5700577f5b781",
+  "total": {
+    "base": {
+      "trials": 4096,
+      "steps": 767712932,
+      "status": {
+        "completed": 4030,
+        "slipped": 54,
+        "unseated": 12
+      },
+      "failures": {
+        "clearance": 893,
+        "completed": 54,
+        "energy": 54,
+        "phase": 964,
+        "ratio": 2986,
+        "settled": 4084,
+        "support": 1838,
+        "throughput": 4083,
+        "unseated": 12
+      },
+      "passes": 0
+    },
+    "refined": {
+      "trials": 1024,
+      "steps": 385346503,
+      "status": {
+        "completed": 1009,
+        "slipped": 15
+      },
+      "failures": {
+        "clearance": 223,
+        "completed": 15,
+        "energy": 15,
+        "phase": 250,
+        "ratio": 788,
+        "settled": 1024,
+        "support": 445,
+        "throughput": 1024
+      },
+      "passes": 0
+    }
+  },
+  "primary": {
+    "mean": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "ties": 64,
+    "losses": 0
+  },
+  "policies": {
+    "assembly": {
+      "credit": 0.0,
+      "expected_passes": 0.0,
+      "by_case": {
+        "nominal": 0.0,
+        "mount": 0.0,
+        "overload": 0.0,
+        "reverse": 0.0
+      },
+      "all_four": 0.0,
+      "delivery_with_failures_zero": 0.0,
+      "base_selected": 0.0,
+      "refined": 0.0,
+      "identical": 64.0,
+      "action_counts": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "different_from_motor": 64
+    },
+    "library": {
+      "credit": 0.0,
+      "expected_passes": 0.0,
+      "by_case": {
+        "nominal": 0.0,
+        "mount": 0.0,
+        "overload": 0.0,
+        "reverse": 0.0
+      },
+      "all_four": 0.0,
+      "delivery_with_failures_zero": 0.0,
+      "base_selected": 0.0,
+      "refined": 0.0,
+      "identical": 64.0,
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "different_from_motor": 0
+    },
+    "motor": {
+      "credit": 0.0,
+      "expected_passes": 0.0,
+      "by_case": {
+        "nominal": 0.0,
+        "mount": 0.0,
+        "overload": 0.0,
+        "reverse": 0.0
+      },
+      "all_four": 0.0,
+      "delivery_with_failures_zero": 0.0,
+      "base_selected": 0.0,
+      "refined": 0.0,
+      "identical": 64.0,
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "different_from_motor": 0
+    },
+    "intact": {
+      "credit": 0.0,
+      "expected_passes": 0.0,
+      "by_case": {
+        "nominal": 0.0,
+        "mount": 0.0,
+        "overload": 0.0,
+        "reverse": 0.0
+      },
+      "all_four": 0.0,
+      "delivery_with_failures_zero": 0.0,
+      "base_selected": 0.0,
+      "refined": 0.0,
+      "identical": 64.0,
+      "action_counts": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "different_from_motor": 64
+    },
+    "fixed": {
+      "credit": 0.0,
+      "expected_passes": 0.0,
+      "by_case": {
+        "nominal": 0.0,
+        "mount": 0.0,
+        "overload": 0.0,
+        "reverse": 0.0
+      },
+      "all_four": 0.0,
+      "delivery_with_failures_zero": 0.0,
+      "base_selected": 0.0,
+      "refined": 0.0,
+      "identical": 64.0,
+      "action_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64
+      ],
+      "different_from_motor": 64
+    },
+    "uniform": {
+      "credit": 0.0,
+      "expected_passes": 0.0,
+      "by_case": {
+        "nominal": 0.0,
+        "mount": 0.0,
+        "overload": 0.0,
+        "reverse": 0.0
+      },
+      "all_four": 0.0,
+      "delivery_with_failures_zero": 0.0,
+      "base_selected": 0.0,
+      "refined": 0.0,
+      "identical": 64.0
+    },
+    "shuffled": {
+      "credit": 0.0,
+      "expected_passes": 0.0,
+      "by_case": {
+        "nominal": 0.0,
+        "mount": 0.0,
+        "overload": 0.0,
+        "reverse": 0.0
+      },
+      "all_four": 0.0,
+      "delivery_with_failures_zero": 0.0,
+      "base_selected": 0.0,
+      "refined": 0.0,
+      "identical": 64.0
+    },
+    "hindsight_fixed": {
+      "credit": 0.0,
+      "expected_passes": 0.0,
+      "by_case": {
+        "nominal": 0.0,
+        "mount": 0.0,
+        "overload": 0.0,
+        "reverse": 0.0
+      },
+      "all_four": 0.0,
+      "delivery_with_failures_zero": 0.0,
+      "base_selected": 0.0,
+      "refined": 0.0,
+      "identical": 64.0,
+      "action_counts": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "different_from_motor": 64
+    },
+    "oracle": {
+      "credit": 0.0,
+      "expected_passes": 0.0,
+      "by_case": {
+        "nominal": 0.0,
+        "mount": 0.0,
+        "overload": 0.0,
+        "reverse": 0.0
+      },
+      "all_four": 0.0,
+      "delivery_with_failures_zero": 0.0,
+      "base_selected": 0.0,
+      "refined": 0.0,
+      "identical": 64.0,
+      "action_counts": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "different_from_motor": 64
+    }
+  },
+  "motor_minus": {
+    "assembly": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 64,
+      "losses": 0
+    },
+    "library": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 64,
+      "losses": 0
+    },
+    "intact": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 64,
+      "losses": 0
+    },
+    "fixed": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 64,
+      "losses": 0
+    },
+    "uniform": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 64,
+      "losses": 0
+    },
+    "shuffled": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 64,
+      "losses": 0
+    },
+    "hindsight_fixed": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 64,
+      "losses": 0
+    },
+    "oracle": {
+      "mean": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 64,
+      "losses": 0
+    }
+  },
+  "common_delivery": {
+    "assembly": {
+      "count": 0,
+      "motor": null,
+      "other": null
+    },
+    "library": {
+      "count": 0,
+      "motor": null,
+      "other": null
+    },
+    "intact": {
+      "count": 0,
+      "motor": null,
+      "other": null
+    },
+    "fixed": {
+      "count": 0,
+      "motor": null,
+      "other": null
+    },
+    "hindsight_fixed": {
+      "count": 0,
+      "motor": null,
+      "other": null
+    },
+    "oracle": {
+      "count": 0,
+      "motor": null,
+      "other": null
+    }
+  },
+  "step_agreement": 1024,
+  "windows_with_any_pass": 0,
+  "windows_with_any_all_four": 0,
+  "single_choices": [
+    {
+      "candidate": 0,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 1,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 2,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 3,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 4,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 5,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 6,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 7,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 8,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 9,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 10,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 11,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 12,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 13,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 14,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    },
+    {
+      "candidate": 15,
+      "passes": 0,
+      "all_four": 0,
+      "credit": 0.0
+    }
+  ],
+  "seal": "37f0f246a654a4ab54eaa9725d4ea1c86aad08fb9e0c5737b60f272938e2cb0c"
+}

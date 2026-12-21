@@ -1,0 +1,17 @@
+{
+  "version": "local-force-v1",
+  "seed": 56191,
+  "excluded_force_sources": ["ani2x"],
+  "sizes": {"train": 16384, "play": 4096, "validation": 1536, "test": 2048},
+  "sft": {
+    "epochs": 4, "lr": 0.00010, "head_lr": 0.00035, "decay": 0.01,
+    "batch": 112, "warmup": 0.06, "full_weight": 0.12, "weight": {"science": 1.0}
+  },
+  "rl": {
+    "epochs": 4, "lr": 0.000025, "head_lr": 0.00010, "batch": 96, "group": 16,
+    "format_weight": 0.1, "kl": 0.06, "entropy": 0.008, "temperature": 1.0,
+    "rehearsal": 0.15, "rehearsal_fraction": 0.25, "warmup": 0.05, "decay": 0.01
+  },
+  "selection": "mean signed alignment of top local direction with normalized force",
+  "bootstrap": {"seed": 23084, "samples": 4096, "unit": "reduced composition"}
+}

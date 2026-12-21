@@ -1,0 +1,231 @@
+{
+  "version": "adapter-forward-v1",
+  "weights": {
+    "adapter_config.json": "d5e15a5d04df242dced72550641217defd3ab295e3c8bfd91dd648d820eb68e3",
+    "adapter_model.safetensors": "2ad2b702aa26033d8478f4d3643daf9e22b11c40d181a690cd503d36e1182aa5"
+  },
+  "selected": "self_play",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "peft_version": "0.22.0",
+  "torch_version": "2.12.1+cu130",
+  "peft_output_dtype": "torch.bfloat16",
+  "vocabulary": 201088,
+  "last_hidden_max_absolute_difference": 0.0,
+  "maximum_difference_at_peft_precision": 0.0,
+  "prompt_tokens": 262,
+  "example_sha256": "00fadfc37b5ff28491782fd89da2796fc8c3270ea9c15159bf711f7f4aa1a7f0",
+  "maximum_absolute_logit_difference": 0.04471588134765625,
+  "same_greedy_action": true,
+  "fields": [
+    {
+      "field": "driver",
+      "choices": 44,
+      "peft": {
+        "moves": [
+          "000",
+          "052",
+          "057",
+          "051",
+          "053"
+        ],
+        "probabilities": [
+          0.10953531414270401,
+          0.0908079668879509,
+          0.062411338090896606,
+          0.05507781729102135,
+          0.051740821450948715
+        ],
+        "legal_mass": 0.031287796795368195,
+        "unconstrained_top_is_legal": false
+      },
+      "native": {
+        "moves": [
+          "000",
+          "052",
+          "057",
+          "051",
+          "053"
+        ],
+        "probabilities": [
+          0.10895704478025436,
+          0.08831927925348282,
+          0.06286969035863876,
+          0.05604879558086395,
+          0.05277266725897789
+        ],
+        "legal_mass": 0.03107505850493908,
+        "unconstrained_top_is_legal": false
+      },
+      "same_top_one": true,
+      "total_variation": 0.008100981617068232
+    },
+    {
+      "field": "follower",
+      "choices": 44,
+      "peft": {
+        "moves": [
+          "100",
+          "160",
+          "159",
+          "152",
+          "148"
+        ],
+        "probabilities": [
+          0.12016291916370392,
+          0.07288249582052231,
+          0.06042170897126198,
+          0.044205471873283386,
+          0.034427255392074585
+        ],
+        "legal_mass": 0.34745195508003235,
+        "unconstrained_top_is_legal": false
+      },
+      "native": {
+        "moves": [
+          "100",
+          "160",
+          "159",
+          "152",
+          "148"
+        ],
+        "probabilities": [
+          0.12014785408973694,
+          0.07207617163658142,
+          0.059985850006341934,
+          0.04399973899126053,
+          0.03413717821240425
+        ],
+        "legal_mass": 0.3436916768550873,
+        "unconstrained_top_is_legal": false
+      },
+      "same_top_one": true,
+      "total_variation": 0.006018132261561301
+    },
+    {
+      "field": "span",
+      "choices": 9,
+      "peft": {
+        "moves": [
+          "200",
+          "201",
+          "208",
+          "206",
+          "207"
+        ],
+        "probabilities": [
+          0.31296318769454956,
+          0.13046245276927948,
+          0.11513272672891617,
+          0.08966545015573502,
+          0.08966545015573502
+        ],
+        "legal_mass": 0.5978806018829346,
+        "unconstrained_top_is_legal": true
+      },
+      "native": {
+        "moves": [
+          "200",
+          "201",
+          "208",
+          "206",
+          "207"
+        ],
+        "probabilities": [
+          0.32269835472106934,
+          0.13161145150661469,
+          0.11189644783735275,
+          0.0874156504869461,
+          0.08662915974855423
+        ],
+        "legal_mass": 0.6019816398620605,
+        "unconstrained_top_is_legal": true
+      },
+      "same_top_one": true,
+      "total_variation": 0.011234726099939488
+    },
+    {
+      "field": "axial",
+      "choices": 7,
+      "peft": {
+        "moves": [
+          "306",
+          "302",
+          "305",
+          "300",
+          "303"
+        ],
+        "probabilities": [
+          0.19557644426822662,
+          0.15231509506702423,
+          0.15231509506702423,
+          0.1344176083803177,
+          0.1344176083803177
+        ],
+        "legal_mass": 0.006446412764489651,
+        "unconstrained_top_is_legal": false
+      },
+      "native": {
+        "moves": [
+          "306",
+          "302",
+          "305",
+          "303",
+          "300"
+        ],
+        "probabilities": [
+          0.19691365957260132,
+          0.15431907773017883,
+          0.15306414663791656,
+          0.13674142956733704,
+          0.13194866478443146
+        ],
+        "legal_mass": 0.006442731712013483,
+        "unconstrained_top_is_legal": false
+      },
+      "same_top_one": true,
+      "total_variation": 0.006672891109064605
+    },
+    {
+      "field": "clock",
+      "choices": 16,
+      "peft": {
+        "moves": [
+          "410",
+          "402",
+          "415",
+          "400",
+          "412"
+        ],
+        "probabilities": [
+          0.12383243441581726,
+          0.10928173363208771,
+          0.09644079208374023,
+          0.0905977413058281,
+          0.0662827268242836
+        ],
+        "legal_mass": 0.004517896566540003,
+        "unconstrained_top_is_legal": false
+      },
+      "native": {
+        "moves": [
+          "410",
+          "402",
+          "415",
+          "400",
+          "412"
+        ],
+        "probabilities": [
+          0.12433850765228271,
+          0.11011716723442078,
+          0.0991508737206459,
+          0.08819989860057831,
+          0.06430579721927643
+        ],
+        "legal_mass": 0.004482772201299667,
+        "unconstrained_top_is_legal": false
+      },
+      "same_top_one": true,
+      "total_variation": 0.007243127134356401
+    }
+  ]
+}

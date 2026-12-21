@@ -1,0 +1,1212 @@
+{
+  "version": "idler-v1",
+  "objective": "Mean difference in held-out delivery credit between self-play from the model and self-play from uniform proposals",
+  "locked": "76929c06e43a6917c006f830230ad8e240d62e0bbc7169d373be5b8e49400234",
+  "selection": {
+    "recipe": "7335c8f24cfda70cdb8827d3b6ce95e08c3e05f073916a8f9c953ad5f0f2b4a9",
+    "predictions": "59b3359617de0e46dbdc4405e7b0f186802003391473fd563fa855019c9871e0",
+    "selection": {
+      "uniform-18847": "31351e281c0010fa991273fc5dc05366df05e56543ca4af417c9fd69b69d10e1",
+      "uniform-57517": "0b4f4360350a47550007e7ecd9d535fc283ef7e01e7265225d9d412d7a4fb4ef",
+      "uniform-87881": "e1dfeefe482b19b57c16d8c97a27fa29d8ee48f053766cdcb61404acc6698876",
+      "uniform-96079": "21af86b88f63a2b5c1decc9dcdc70e7f1cf3369cab605e869234ba73bc0f7e9f",
+      "uniform_play-18847": "5a30bc0bdbbd7c3f7a3bc81bd6ec806602f19d829e447bd81f7d17d9fe6ebb8d",
+      "uniform_play-57517": "5e8fe6e4ba791e0739bfa55f90b8ba8907bc66dc83e22e245364790676001b89",
+      "uniform_play-87881": "ece208916e34fe2f21772d0bdc226816fddcca9c693fa1030dc1ac55537077e4",
+      "uniform_play-96079": "84c951047c4ea0ecf466ff42ddcf25035a2b326d78029f1979606fe5a9125c59",
+      "model-18847": "60256d1e4549297b1487ad1249849ceada8a7ade2bb9a8a1b254cb81dc4dda24",
+      "model-57517": "4514bc6a00d522767c5120a180695de3e11be9c202fe112c357320a026a610fa",
+      "model-87881": "89be74951752cf3b9d5445a7c488dd72cf6c402f03c6b7d3031bbd9a1ba50ae8",
+      "model-96079": "5b9717aaf7336271851145415ccdbfb4e893d05c28fe7ba4d4d6c9abecb0fa2e",
+      "model_play-18847": "73820d6b8080e6eecb05aae09c77d1b361d9efd3335c8c6af5bc68d441293988",
+      "model_play-57517": "4b96378d67b5e49bcd0a223d3d460a607d64472c0f76659d7027949d1f43b0de",
+      "model_play-87881": "5ea79cedcac9e11f488060b9770b93eeca51997a8fc86af9f2c126a5a849dba0",
+      "model_play-96079": "f42608acacd4d6a18621bc450d6f7580db916d16668690f0d6c6cd4656efb052"
+    },
+    "validation": {
+      "uniform": [
+        {
+          "program": [
+            55,
+            47,
+            9,
+            1,
+            0,
+            1,
+            7,
+            1,
+            4
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.6052933969240208
+        },
+        {
+          "program": [
+            50,
+            6,
+            28,
+            1,
+            5,
+            10,
+            5,
+            4,
+            6
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.6237588227602158
+        },
+        {
+          "program": [
+            45,
+            57,
+            40,
+            3,
+            5,
+            15,
+            1,
+            2,
+            1
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.5359438443778156
+        },
+        {
+          "program": [
+            52,
+            57,
+            9,
+            1,
+            0,
+            3,
+            1,
+            6,
+            8
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.6335269585963611
+        }
+      ],
+      "uniform_play": [
+        {
+          "program": [
+            17,
+            59,
+            53,
+            0,
+            0,
+            0,
+            2,
+            5,
+            12
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.3697874926432053
+        },
+        {
+          "program": [
+            33,
+            17,
+            29,
+            2,
+            3,
+            1,
+            7,
+            4,
+            4
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.5020679535568711
+        },
+        {
+          "program": [
+            52,
+            59,
+            36,
+            4,
+            5,
+            14,
+            3,
+            2,
+            15
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.317928900908265
+        },
+        {
+          "program": [
+            53,
+            57,
+            29,
+            8,
+            4,
+            11,
+            0,
+            5,
+            4
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.6018303404186828
+        }
+      ],
+      "model": [
+        {
+          "program": [
+            55,
+            36,
+            28,
+            1,
+            6,
+            8,
+            2,
+            4,
+            3
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.6031440308984933
+        },
+        {
+          "program": [
+            0,
+            28,
+            45,
+            3,
+            1,
+            15,
+            2,
+            0,
+            0
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.5287352343277302
+        },
+        {
+          "program": [
+            52,
+            59,
+            38,
+            4,
+            5,
+            14,
+            2,
+            2,
+            15
+          ],
+          "passes": 2,
+          "count": 4,
+          "credit": 0.2909812045334783,
+          "utility": 0.16611550662533256
+        },
+        {
+          "program": [
+            54,
+            59,
+            30,
+            0,
+            1,
+            10,
+            2,
+            4,
+            11
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.3192620814119031
+        }
+      ],
+      "model_play": [
+        {
+          "program": [
+            36,
+            0,
+            31,
+            8,
+            6,
+            2,
+            0,
+            0,
+            10
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.5997235223028796
+        },
+        {
+          "program": [
+            0,
+            40,
+            47,
+            4,
+            0,
+            14,
+            1,
+            0,
+            0
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.680532186399377
+        },
+        {
+          "program": [
+            52,
+            59,
+            18,
+            1,
+            5,
+            15,
+            3,
+            2,
+            14
+          ],
+          "passes": 1,
+          "count": 4,
+          "credit": 0.1560342622583875,
+          "utility": -0.17732594718459505
+        },
+        {
+          "program": [
+            31,
+            54,
+            42,
+            1,
+            0,
+            11,
+            1,
+            4,
+            11
+          ],
+          "passes": 0,
+          "count": 4,
+          "credit": 0.0,
+          "utility": -0.6675283570385365
+        }
+      ]
+    },
+    "programs": {
+      "uniform-18847": [
+        55,
+        47,
+        9,
+        1,
+        0,
+        1,
+        7,
+        1,
+        4
+      ],
+      "uniform-57517": [
+        50,
+        6,
+        28,
+        1,
+        5,
+        10,
+        5,
+        4,
+        6
+      ],
+      "uniform-87881": [
+        45,
+        57,
+        40,
+        3,
+        5,
+        15,
+        1,
+        2,
+        1
+      ],
+      "uniform-96079": [
+        52,
+        57,
+        9,
+        1,
+        0,
+        3,
+        1,
+        6,
+        8
+      ],
+      "uniform_play-18847": [
+        17,
+        59,
+        53,
+        0,
+        0,
+        0,
+        2,
+        5,
+        12
+      ],
+      "uniform_play-57517": [
+        33,
+        17,
+        29,
+        2,
+        3,
+        1,
+        7,
+        4,
+        4
+      ],
+      "uniform_play-87881": [
+        52,
+        59,
+        36,
+        4,
+        5,
+        14,
+        3,
+        2,
+        15
+      ],
+      "uniform_play-96079": [
+        53,
+        57,
+        29,
+        8,
+        4,
+        11,
+        0,
+        5,
+        4
+      ],
+      "model-18847": [
+        55,
+        36,
+        28,
+        1,
+        6,
+        8,
+        2,
+        4,
+        3
+      ],
+      "model-57517": [
+        0,
+        28,
+        45,
+        3,
+        1,
+        15,
+        2,
+        0,
+        0
+      ],
+      "model-87881": [
+        52,
+        59,
+        38,
+        4,
+        5,
+        14,
+        2,
+        2,
+        15
+      ],
+      "model-96079": [
+        54,
+        59,
+        30,
+        0,
+        1,
+        10,
+        2,
+        4,
+        11
+      ],
+      "model_play-18847": [
+        36,
+        0,
+        31,
+        8,
+        6,
+        2,
+        0,
+        0,
+        10
+      ],
+      "model_play-57517": [
+        0,
+        40,
+        47,
+        4,
+        0,
+        14,
+        1,
+        0,
+        0
+      ],
+      "model_play-87881": [
+        52,
+        59,
+        18,
+        1,
+        5,
+        15,
+        3,
+        2,
+        14
+      ],
+      "model_play-96079": [
+        31,
+        54,
+        42,
+        1,
+        0,
+        11,
+        1,
+        4,
+        11
+      ],
+      "center": [
+        0,
+        0,
+        0,
+        4,
+        3,
+        0,
+        4,
+        3,
+        0
+      ],
+      "manual": [
+        28,
+        59,
+        28,
+        0,
+        6,
+        0,
+        8,
+        0,
+        7
+      ],
+      "model_greedy": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "intact": [
+        0,
+        0,
+        0,
+        1,
+        5,
+        15,
+        3,
+        2,
+        14
+      ]
+    },
+    "subset": [
+      "uniform-87881",
+      "uniform_play-87881",
+      "model-87881",
+      "model_play-87881",
+      "center",
+      "manual",
+      "model_greedy",
+      "intact"
+    ],
+    "representatives": {
+      "uniform": "uniform-87881",
+      "uniform_play": "uniform_play-87881",
+      "model": "model-87881",
+      "model_play": "model_play-87881"
+    }
+  },
+  "predictions": {
+    "weights": [
+      "cb504fa64ae3e92396b64b27d23b29db25b0cc6789c772b6f00658c8cedb8390",
+      "b62b1c6925b19383d8c84d49a6d512f906144c1d6e697119de56e59149069ac6"
+    ],
+    "recordings": {
+      "assembly": "8c42d34c98df938af2fb1085239af8e6bba010e6f9c92499005befab4b97f96c",
+      "assembly-return": "ef27df2212b50f7bbcaab3290b3b4a0c3df51297b4bf19c64bce273c0b72c195"
+    },
+    "greedy": [
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "counts": {
+    "train": 9216,
+    "validation": 1216,
+    "test": 576
+  },
+  "results": {
+    "arms": {
+      "uniform": {
+        "attempts": 96,
+        "passed": 0,
+        "accurate": 70,
+        "rate": 0.0,
+        "credit": 0.0,
+        "aggregate_delivery": null,
+        "status": {
+          "completed": 70,
+          "collision": 26
+        },
+        "steps": 12315960
+      },
+      "uniform_play": {
+        "attempts": 96,
+        "passed": 7,
+        "accurate": 87,
+        "rate": 0.07291666666666667,
+        "credit": 0.03907717950815217,
+        "aggregate_delivery": 0.5380377335095345,
+        "status": {
+          "completed": 87,
+          "collision": 9
+        },
+        "steps": 13736987
+      },
+      "model": {
+        "attempts": 96,
+        "passed": 9,
+        "accurate": 88,
+        "rate": 0.09375,
+        "credit": 0.05269014814784793,
+        "aggregate_delivery": 0.5607129901377763,
+        "status": {
+          "collision": 8,
+          "completed": 88
+        },
+        "steps": 13801843
+      },
+      "model_play": {
+        "attempts": 96,
+        "passed": 4,
+        "accurate": 79,
+        "rate": 0.041666666666666664,
+        "credit": 0.022084738918629998,
+        "aggregate_delivery": 0.528924447341049,
+        "status": {
+          "collision": 17,
+          "completed": 79
+        },
+        "steps": 13564735
+      }
+    },
+    "comparisons": {
+      "model_play_vs_uniform_play": {
+        "credit": {
+          "estimate": -0.016992440589522168,
+          "low": -0.07714591588326582,
+          "high": 0.0296059045627415,
+          "by_seed": [
+            -0.08317165862134875,
+            0.0,
+            0.015201896263260064,
+            0.0
+          ],
+          "wins": 2,
+          "ties": 87,
+          "losses": 7
+        },
+        "admissible": {
+          "estimate": -0.03125,
+          "low": -0.15625,
+          "high": 0.0625,
+          "by_seed": [
+            -0.16666666666666666,
+            0.0,
+            0.041666666666666664,
+            0.0
+          ],
+          "wins": 2,
+          "ties": 89,
+          "losses": 5
+        }
+      },
+      "model_play_vs_model": {
+        "credit": {
+          "estimate": -0.030605409229217933,
+          "low": -0.11385550848939711,
+          "high": 0.03335774250945801,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.020397484258741855,
+            -0.14281912117561357
+          ],
+          "wins": 3,
+          "ties": 84,
+          "losses": 9
+        },
+        "admissible": {
+          "estimate": -0.052083333333333336,
+          "low": -0.19791666666666666,
+          "high": 0.0625,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.041666666666666664,
+            -0.25
+          ],
+          "wins": 3,
+          "ties": 85,
+          "losses": 8
+        }
+      },
+      "uniform_play_vs_uniform": {
+        "credit": {
+          "estimate": 0.03907717950815217,
+          "low": 0.0,
+          "high": 0.10422610722419008,
+          "by_seed": [
+            0.08317165862134875,
+            0.0,
+            0.07313705941125993,
+            0.0
+          ],
+          "wins": 7,
+          "ties": 89,
+          "losses": 0
+        },
+        "admissible": {
+          "estimate": 0.07291666666666667,
+          "low": 0.0,
+          "high": 0.1875,
+          "by_seed": [
+            0.16666666666666666,
+            0.0,
+            0.125,
+            0.0
+          ],
+          "wins": 7,
+          "ties": 89,
+          "losses": 0
+        }
+      },
+      "model_vs_uniform": {
+        "credit": {
+          "estimate": 0.05269014814784793,
+          "low": 0.0,
+          "high": 0.13194345113690073,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.06794147141577815,
+            0.14281912117561357
+          ],
+          "wins": 9,
+          "ties": 87,
+          "losses": 0
+        },
+        "admissible": {
+          "estimate": 0.09375,
+          "low": 0.0,
+          "high": 0.22916666666666666,
+          "by_seed": [
+            0.0,
+            0.0,
+            0.125,
+            0.25
+          ],
+          "wins": 9,
+          "ties": 87,
+          "losses": 0
+        }
+      }
+    },
+    "stages": {
+      "test": {
+        "uniform-18847": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 15,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 15,
+            "collision": 9
+          },
+          "steps": 2847803
+        },
+        "uniform-57517": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 19,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 19,
+            "collision": 5
+          },
+          "steps": 3273220
+        },
+        "uniform-87881": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 23,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 1,
+            "completed": 23
+          },
+          "steps": 3496302
+        },
+        "uniform-96079": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 13,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 11,
+            "completed": 13
+          },
+          "steps": 2698635
+        },
+        "uniform_play-18847": {
+          "attempts": 24,
+          "passed": 4,
+          "accurate": 23,
+          "rate": 0.16666666666666666,
+          "credit": 0.08317165862134873,
+          "aggregate_delivery": 0.5027005951801367,
+          "status": {
+            "completed": 23,
+            "collision": 1
+          },
+          "steps": 3513408
+        },
+        "uniform_play-57517": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 23,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 23,
+            "collision": 1
+          },
+          "steps": 3481036
+        },
+        "uniform_play-87881": {
+          "attempts": 24,
+          "passed": 3,
+          "accurate": 24,
+          "rate": 0.125,
+          "credit": 0.07313705941125993,
+          "aggregate_delivery": 0.5849676756620499,
+          "status": {
+            "completed": 24
+          },
+          "steps": 3586200
+        },
+        "uniform_play-96079": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 17,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 17,
+            "collision": 7
+          },
+          "steps": 3156343
+        },
+        "model-18847": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 20,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 4,
+            "completed": 20
+          },
+          "steps": 3354454
+        },
+        "model-57517": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 21,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 3,
+            "completed": 21
+          },
+          "steps": 3386549
+        },
+        "model-87881": {
+          "attempts": 24,
+          "passed": 3,
+          "accurate": 24,
+          "rate": 0.125,
+          "credit": 0.06794147141577815,
+          "aggregate_delivery": 0.5455683941145018,
+          "status": {
+            "completed": 24
+          },
+          "steps": 3586200
+        },
+        "model-96079": {
+          "attempts": 24,
+          "passed": 6,
+          "accurate": 23,
+          "rate": 0.25,
+          "credit": 0.1428191211756136,
+          "aggregate_delivery": 0.5681921071863587,
+          "status": {
+            "completed": 23,
+            "collision": 1
+          },
+          "steps": 3474640
+        },
+        "model_play-18847": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 20,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 4,
+            "completed": 20
+          },
+          "steps": 3407242
+        },
+        "model_play-57517": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 13,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 11,
+            "completed": 13
+          },
+          "steps": 3104346
+        },
+        "model_play-87881": {
+          "attempts": 24,
+          "passed": 4,
+          "accurate": 24,
+          "rate": 0.16666666666666666,
+          "credit": 0.08833895567451999,
+          "aggregate_delivery": 0.528924447341049,
+          "status": {
+            "completed": 24
+          },
+          "steps": 3586200
+        },
+        "model_play-96079": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 22,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 22,
+            "collision": 2
+          },
+          "steps": 3466947
+        },
+        "center": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 19,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 5,
+            "completed": 19
+          },
+          "steps": 3287857
+        },
+        "manual": {
+          "attempts": 24,
+          "passed": 6,
+          "accurate": 24,
+          "rate": 0.25,
+          "credit": 0.14351237511179563,
+          "aggregate_delivery": 0.5769653438489036,
+          "status": {
+            "completed": 24
+          },
+          "steps": 3586200
+        },
+        "model_greedy": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 17,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 7,
+            "completed": 17
+          },
+          "steps": 2974931
+        },
+        "intact": {
+          "attempts": 24,
+          "passed": 0,
+          "accurate": 17,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 7,
+            "completed": 17
+          },
+          "steps": 3032135
+        }
+      },
+      "refine": {
+        "uniform-87881": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 6,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 6
+          },
+          "steps": 1807000
+        },
+        "uniform_play-87881": {
+          "attempts": 6,
+          "passed": 1,
+          "accurate": 6,
+          "rate": 0.16666666666666666,
+          "credit": 0.09824862023359864,
+          "aggregate_delivery": 0.5894917214015918,
+          "status": {
+            "completed": 6
+          },
+          "steps": 1807000
+        },
+        "model-87881": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 6,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 6
+          },
+          "steps": 1807000
+        },
+        "model_play-87881": {
+          "attempts": 6,
+          "passed": 2,
+          "accurate": 6,
+          "rate": 0.3333333333333333,
+          "credit": 0.18392520317803443,
+          "aggregate_delivery": 0.5517490379543147,
+          "status": {
+            "completed": 6
+          },
+          "steps": 1807000
+        },
+        "center": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 6,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 6
+          },
+          "steps": 1807000
+        },
+        "manual": {
+          "attempts": 6,
+          "passed": 1,
+          "accurate": 6,
+          "rate": 0.16666666666666666,
+          "credit": 0.09410473570136575,
+          "aggregate_delivery": 0.5646284142081945,
+          "status": {
+            "completed": 6
+          },
+          "steps": 1807000
+        },
+        "model_greedy": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 2,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 2,
+            "collision": 4
+          },
+          "steps": 1237348
+        },
+        "intact": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 4,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 2,
+            "completed": 4
+          },
+          "steps": 1653573
+        }
+      },
+      "endurance": {
+        "uniform-87881": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 6,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 6
+          },
+          "steps": 3572300
+        },
+        "uniform_play-87881": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 6,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 6
+          },
+          "steps": 3572300
+        },
+        "model-87881": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 6,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 6
+          },
+          "steps": 3572300
+        },
+        "model_play-87881": {
+          "attempts": 6,
+          "passed": 1,
+          "accurate": 6,
+          "rate": 0.16666666666666666,
+          "credit": 0.09274536575516777,
+          "aggregate_delivery": 0.5564721945310066,
+          "status": {
+            "completed": 6
+          },
+          "steps": 3572300
+        },
+        "center": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 3,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 3,
+            "completed": 3
+          },
+          "steps": 2585635
+        },
+        "manual": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 6,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "completed": 6
+          },
+          "steps": 3572300
+        },
+        "model_greedy": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 2,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 4,
+            "completed": 2
+          },
+          "steps": 1753881
+        },
+        "intact": {
+          "attempts": 6,
+          "passed": 0,
+          "accurate": 3,
+          "rate": 0.0,
+          "credit": 0.0,
+          "aggregate_delivery": null,
+          "status": {
+            "collision": 3,
+            "completed": 3
+          },
+          "steps": 2764362
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version":"passive-support-panel-v1",
+  "protocol":"configs/torque.json",
+  "stiffness_n_m":[30,100,300],
+  "primary_n_m":100,
+  "zeta":0.3,
+  "stroke_angstrom":1.5,
+  "crosscheck_tooth":0,
+  "primary":"Adjusted assembly minus its original proposal in mean delivered work fraction with failures scored zero at 100 N/m",
+  "secondary":"Difference in that contrast versus fixed shafts, support sensitivity per geometry and paired changes for all four existing design contrasts",
+  "bootstrap":{"seed":5839001,"draws":8192,"interval":[0.025,0.975]}
+}

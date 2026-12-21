@@ -1,0 +1,88 @@
+{
+  "sha256": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "files": 127,
+  "bytes": 757919382,
+  "tasks": {
+    "train": {
+      "bearing": 2208,
+      "gear": 7000,
+      "drive": 4800,
+      "assembly": 6912
+    },
+    "play": {
+      "bearing": 2208,
+      "gear": 6000,
+      "drive": 4800,
+      "assembly": 768
+    },
+    "validation": {
+      "bearing": 336,
+      "gear": 512,
+      "drive": 384,
+      "assembly": 72
+    },
+    "test": {
+      "bearing": 512,
+      "gear": 960,
+      "drive": 960,
+      "assembly": 96
+    }
+  },
+  "counts": {
+    "assembly_parts": {
+      "reference": 88
+    },
+    "assembly_prompts": {
+      "play": 768,
+      "test": 96,
+      "train": 6912,
+      "validation": 72
+    },
+    "bearings": {
+      "test": 800,
+      "train": 2200,
+      "validation": 700
+    },
+    "cad": {
+      "reference": 91
+    },
+    "contact_steps": {
+      "diagnostic": 3072
+    },
+    "contacts_file": {
+      "diagnostic": 128
+    },
+    "contacts_local": {
+      "diagnostic": 128
+    },
+    "design": {
+      "play": 13008,
+      "test": 2432,
+      "train": 14008,
+      "validation": 1232
+    },
+    "gear_loads": {
+      "test": 52650,
+      "train": 87750,
+      "validation": 35100
+    },
+    "gear_moving": {
+      "test": 35100,
+      "train": 58500,
+      "validation": 23400
+    },
+    "interface_forces": {
+      "diagnostic": 40
+    },
+    "interface_scans": {
+      "diagnostic": 1312
+    },
+    "machine_prompts": {
+      "train": 20920,
+      "play": 13776,
+      "validation": 1304,
+      "test": 2528
+    }
+  }
+}

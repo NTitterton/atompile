@@ -1,0 +1,35 @@
+{
+  "manifest": "a0370b765f23951e19f6ad9bfefce020afcf19f5e80e2499471117d5c59b9c63",
+  "index": "551c612652201e67d9f43c6f28c9edd0396aa5324d135c9815525b38ee9d5a4d",
+  "parent": true,
+  "ase": "3.30.0",
+  "planes": {
+    "damped": {
+      "sites": 57,
+      "positive": 46,
+      "negative": 11,
+      "both_shown": 57,
+      "first_two": 54,
+      "F": 1,
+      "D": 31,
+      "B": 13,
+      "E": 1,
+      "A": 10,
+      "C": 1
+    },
+    "opened": {
+      "sites": 2389,
+      "positive": 2360,
+      "negative": 29,
+      "both_shown": 2389,
+      "first_two": 1358,
+      "C": 34,
+      "D": 1347,
+      "B": 29,
+      "E": 392,
+      "F": 264,
+      "A": 18
+    }
+  },
+  "verified": 2141
+}

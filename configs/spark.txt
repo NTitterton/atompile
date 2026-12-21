@@ -1,0 +1,17 @@
+# Direct dependencies observed on Ubuntu 24.04 aarch64, CPython 3.12.3, GB10.
+# Use the CUDA 13.0 PyTorch wheel index for torch. Keep this separate from uv.lock.
+torch==2.12.1+cu130
+triton==3.7.1
+transformers==5.27.1
+tokenizers==0.23.3
+accelerate==1.16.0
+safetensors==0.8.0
+huggingface-hub==2.8.0
+kernels==0.19.3
+numpy==2.4.6
+pyarrow==25.0.1
+scipy==1.17.1
+httpx==0.29.0
+h5py==3.16.0
+# Only needed for the downstream PEFT compatibility checks.
+peft==0.22.0

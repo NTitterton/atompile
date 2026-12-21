@@ -1,0 +1,27 @@
+{
+  "version": "load-steps-v1",
+  "seed": 7142863,
+  "reference_sha256": "c5759363291bc07c602d301de53d3bd4ae8a63f3c39863a842abeecd8b3f35cd",
+  "request_sha256": "011d024cd8a925e0dc5c1d3e82c83d14a4a79efa8a4afa2b4263652a50ccf8cd",
+  "primary": ["model_search", "uniform_search"],
+  "contrast": "Mean delivery with failures counted as zero, paired on the same two stepped loads per installation",
+  "programs": {
+    "model_search": {"folder":"model-full","selection":"model_adapt","seed":347,"trials":131},
+    "uniform_search": {"folder":"uniform-full","selection":"uniform_adapt","seed":347,"trials":131},
+    "model": {"folder":"learned","selection":"greedy","trials":1},
+    "model_eight": {"folder":"learned-eight","selection":"best_two_pitch_utility","trials":8}
+  },
+  "beam": ["expanded","fixed","anchor","intact"],
+  "pitch_ps": [32,42,50],
+  "signs": [1,-1],
+  "loads": {
+    "steady": [900,900,900,900],
+    "light_first": [900,450,1350,900],
+    "heavy_first": [900,1350,450,900]
+  },
+  "variation": {"span":0.23,"axial":0.92,"scale":0.01},
+  "support_nn": 8,
+  "dt_ps": {"regular":0.005,"refine":0.0025},
+  "refine_per_group": 2,
+  "bootstrap": {"draws":8192,"seed":97483271,"interval":[0.025,0.975]}
+}

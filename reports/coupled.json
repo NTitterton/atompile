@@ -1,0 +1,670 @@
+{
+  "version": "torque-and-support-v1",
+  "trials": 2112,
+  "measurements": 1920,
+  "control_checks": {
+    "fixed": 192,
+    "max_relative_error": 2.4532915086774975e-16
+  },
+  "primary": {
+    "eligible": 108,
+    "missed": 25,
+    "fraction": 0.23148148148148148,
+    "interval": [
+      0.17,
+      0.2897196261682243
+    ],
+    "undefined_draws": 0
+  },
+  "warm_patterns": {
+    "0000": 458,
+    "1000": 13,
+    "1010": 108,
+    "0010": 49,
+    "0011": 4,
+    "1011": 17,
+    "1111": 83,
+    "1110": 25,
+    "0100": 4,
+    "0110": 1,
+    "0101": 3,
+    "0111": 2,
+    "0001": 1
+  },
+  "designs": {
+    "original": {
+      "warm": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 0,
+        "pass_rate": 0.0,
+        "mean_credit": 0.0,
+        "completed_throughput": 0.3307975059114903,
+        "passed_throughput": null,
+        "completed_delivery": 0.753039407785009,
+        "passed_work_ev": null,
+        "mean_peak_nn": 9.252707701613234,
+        "completed_failures": {
+          "ratio": 32,
+          "throughput": 95,
+          "settled": 96,
+          "support": 64,
+          "clearance": 10
+        },
+        "completed_heat_ev": 1.6650025905607018,
+        "passed_delivery": null,
+        "fixed_passed": 0,
+        "fixed_only": 0,
+        "moving_only": 0
+      },
+      "rest": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 0,
+        "pass_rate": 0.0,
+        "mean_credit": 0.0,
+        "completed_throughput": 0.2252770394585252,
+        "passed_throughput": null,
+        "completed_delivery": 0.6265297799029436,
+        "passed_work_ev": null,
+        "mean_peak_nn": 6.824191193944418,
+        "completed_failures": {
+          "throughput": 96,
+          "settled": 96,
+          "support": 33,
+          "ratio": 61,
+          "clearance": 5
+        },
+        "completed_heat_ev": 1.0481858772276487,
+        "passed_delivery": null,
+        "fixed_passed": 0,
+        "fixed_only": 0,
+        "moving_only": 0
+      },
+      "eligible": 0,
+      "missed_cases": [],
+      "reasons": {},
+      "all_four": 0
+    },
+    "adjusted": {
+      "warm": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 18,
+        "pass_rate": 0.1875,
+        "mean_credit": 0.16801947764743427,
+        "completed_throughput": 0.8689693104589038,
+        "passed_throughput": 0.9147507572484019,
+        "completed_delivery": 0.9526911730697023,
+        "passed_work_ev": 42.57671131973065,
+        "mean_peak_nn": 7.983340912574417,
+        "completed_failures": {
+          "settled": 69,
+          "support": 42,
+          "clearance": 43,
+          "throughput": 10
+        },
+        "completed_heat_ev": 1.0286419156277755,
+        "passed_delivery": 0.9785285751778124,
+        "fixed_passed": 21,
+        "fixed_only": 8,
+        "moving_only": 5
+      },
+      "rest": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 12,
+        "pass_rate": 0.125,
+        "mean_credit": 0.1062776325163111,
+        "completed_throughput": 0.7644558621769516,
+        "passed_throughput": 0.8791067124359183,
+        "completed_delivery": 0.89426556144589,
+        "passed_work_ev": 39.32623243624454,
+        "mean_peak_nn": 8.524812493245244,
+        "completed_failures": {
+          "throughput": 38,
+          "settled": 60,
+          "support": 62,
+          "clearance": 46,
+          "ratio": 6
+        },
+        "completed_heat_ev": 0.993960207880778,
+        "passed_delivery": 0.9630073073832083,
+        "fixed_passed": 12,
+        "fixed_only": 3,
+        "moving_only": 3
+      },
+      "eligible": 20,
+      "missed_cases": [
+        60,
+        66,
+        74,
+        82,
+        86,
+        88,
+        92
+      ],
+      "reasons": {
+        "settled": 7
+      },
+      "all_four": 13
+    },
+    "model_search": {
+      "warm": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 0,
+        "pass_rate": 0.0,
+        "mean_credit": 0.0,
+        "completed_throughput": 0.6719577304066301,
+        "passed_throughput": null,
+        "completed_delivery": 0.8235999298056577,
+        "passed_work_ev": null,
+        "mean_peak_nn": 9.670268594230311,
+        "completed_failures": {
+          "throughput": 69,
+          "settled": 96,
+          "support": 67,
+          "clearance": 13,
+          "ratio": 4
+        },
+        "completed_heat_ev": 2.3198154492557173,
+        "passed_delivery": null,
+        "fixed_passed": 3,
+        "fixed_only": 3,
+        "moving_only": 0
+      },
+      "rest": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 0,
+        "pass_rate": 0.0,
+        "mean_credit": 0.0,
+        "completed_throughput": 0.6520059836260153,
+        "passed_throughput": null,
+        "completed_delivery": 0.8004810584878136,
+        "passed_work_ev": null,
+        "mean_peak_nn": 9.33625105162769,
+        "completed_failures": {
+          "throughput": 76,
+          "settled": 95,
+          "support": 68,
+          "clearance": 9,
+          "ratio": 3
+        },
+        "completed_heat_ev": 2.134123695435028,
+        "passed_delivery": null,
+        "fixed_passed": 1,
+        "fixed_only": 1,
+        "moving_only": 0
+      },
+      "eligible": 3,
+      "missed_cases": [
+        75,
+        76,
+        78
+      ],
+      "reasons": {
+        "settled": 3,
+        "support": 1
+      },
+      "all_four": 0
+    },
+    "uniform_search": {
+      "warm": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 1,
+        "pass_rate": 0.010416666666666666,
+        "mean_credit": 0.008963491856663505,
+        "completed_throughput": 0.7132181413560633,
+        "passed_throughput": 0.8973545951067742,
+        "completed_delivery": 0.8376299985940486,
+        "passed_work_ev": 43.19444573513671,
+        "mean_peak_nn": 9.73646505454863,
+        "completed_failures": {
+          "throughput": 64,
+          "settled": 95,
+          "support": 73,
+          "clearance": 46
+        },
+        "completed_heat_ev": 2.3599067125117057,
+        "passed_delivery": 0.9542412141101355,
+        "fixed_passed": 2,
+        "fixed_only": 2,
+        "moving_only": 1
+      },
+      "rest": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 0,
+        "pass_rate": 0.0,
+        "mean_credit": 0.0,
+        "completed_throughput": 0.6808033647077054,
+        "passed_throughput": null,
+        "completed_delivery": 0.8148954122436013,
+        "passed_work_ev": null,
+        "mean_peak_nn": 9.750119765171824,
+        "completed_failures": {
+          "throughput": 72,
+          "settled": 96,
+          "support": 68,
+          "clearance": 39,
+          "ratio": 2
+        },
+        "completed_heat_ev": 2.2485113640814216,
+        "passed_delivery": null,
+        "fixed_passed": 1,
+        "fixed_only": 1,
+        "moving_only": 0
+      },
+      "eligible": 2,
+      "missed_cases": [
+        73,
+        79
+      ],
+      "reasons": {
+        "settled": 2
+      },
+      "all_four": 0
+    },
+    "manual": {
+      "warm": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 4,
+        "pass_rate": 0.041666666666666664,
+        "mean_credit": 0.036288506233442465,
+        "completed_throughput": 0.7187994588024741,
+        "passed_throughput": 0.9027263464585223,
+        "completed_delivery": 0.8532556048407732,
+        "passed_work_ev": 43.71794882996245,
+        "mean_peak_nn": 11.703964827066535,
+        "completed_failures": {
+          "settled": 91,
+          "support": 62,
+          "throughput": 55,
+          "ratio": 9,
+          "clearance": 27
+        },
+        "completed_heat_ev": 2.1798376076249113,
+        "passed_delivery": 0.9645312677931436,
+        "fixed_passed": 9,
+        "fixed_only": 6,
+        "moving_only": 1
+      },
+      "rest": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 6,
+        "pass_rate": 0.0625,
+        "mean_credit": 0.051783852248026785,
+        "completed_throughput": 0.6664515341997682,
+        "passed_throughput": 0.8729114458998453,
+        "completed_delivery": 0.8199007648559627,
+        "passed_work_ev": 41.59046555465064,
+        "mean_peak_nn": 10.758545783802598,
+        "completed_failures": {
+          "throughput": 68,
+          "settled": 89,
+          "support": 54,
+          "ratio": 8,
+          "clearance": 22
+        },
+        "completed_heat_ev": 1.8070660495156352,
+        "passed_delivery": 0.9480227135969647,
+        "fixed_passed": 9,
+        "fixed_only": 3,
+        "moving_only": 0
+      },
+      "eligible": 2,
+      "missed_cases": [
+        76,
+        78
+      ],
+      "reasons": {
+        "settled": 2
+      },
+      "all_four": 0
+    },
+    "stock": {
+      "warm": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 0,
+        "pass_rate": 0.0,
+        "mean_credit": 0.0,
+        "completed_throughput": 0.3473534274603334,
+        "passed_throughput": null,
+        "completed_delivery": 0.7296841878824587,
+        "passed_work_ev": null,
+        "mean_peak_nn": 11.145396118788033,
+        "completed_failures": {
+          "ratio": 44,
+          "throughput": 94,
+          "settled": 96,
+          "support": 90,
+          "clearance": 5
+        },
+        "completed_heat_ev": 2.272729326916879,
+        "passed_delivery": null,
+        "fixed_passed": 0,
+        "fixed_only": 0,
+        "moving_only": 0
+      },
+      "rest": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 0,
+        "pass_rate": 0.0,
+        "mean_credit": 0.0,
+        "completed_throughput": 0.29900127328767995,
+        "passed_throughput": null,
+        "completed_delivery": 0.6596786489490168,
+        "passed_work_ev": null,
+        "mean_peak_nn": 9.169416823754352,
+        "completed_failures": {
+          "ratio": 49,
+          "throughput": 96,
+          "settled": 96,
+          "support": 64,
+          "clearance": 3
+        },
+        "completed_heat_ev": 1.8567729234833614,
+        "passed_delivery": null,
+        "fixed_passed": 0,
+        "fixed_only": 0,
+        "moving_only": 0
+      },
+      "eligible": 0,
+      "missed_cases": [],
+      "reasons": {},
+      "all_four": 0
+    },
+    "tip": {
+      "warm": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 53,
+        "pass_rate": 0.5520833333333334,
+        "mean_credit": 0.5046075387564432,
+        "completed_throughput": 0.9073911858667048,
+        "passed_throughput": 0.9323819553295392,
+        "completed_delivery": 0.9661511189313737,
+        "passed_work_ev": 37.364225803284945,
+        "mean_peak_nn": 6.831913543003814,
+        "completed_failures": {
+          "settled": 26,
+          "support": 38,
+          "clearance": 36,
+          "throughput": 3
+        },
+        "completed_heat_ev": 0.8132832809915835,
+        "passed_delivery": 0.9784088346763117,
+        "fixed_passed": 46,
+        "fixed_only": 2,
+        "moving_only": 9
+      },
+      "rest": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 36,
+        "pass_rate": 0.375,
+        "mean_credit": 0.32515509047477986,
+        "completed_throughput": 0.8589193683311152,
+        "passed_throughput": 0.8976266309247625,
+        "completed_delivery": 0.9353500016170345,
+        "passed_work_ev": 32.31504683820756,
+        "mean_peak_nn": 8.067771047294682,
+        "completed_failures": {
+          "throughput": 16,
+          "settled": 26,
+          "support": 49,
+          "clearance": 49
+        },
+        "completed_heat_ev": 0.811379691135385,
+        "passed_delivery": 0.9591279654180119,
+        "fixed_passed": 28,
+        "fixed_only": 2,
+        "moving_only": 10
+      },
+      "eligible": 44,
+      "missed_cases": [
+        38,
+        50
+      ],
+      "reasons": {
+        "settled": 2,
+        "support": 1,
+        "clearance": 1
+      },
+      "all_four": 42
+    },
+    "expanded": {
+      "warm": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 34,
+        "pass_rate": 0.3541666666666667,
+        "mean_credit": 0.32183985528874326,
+        "completed_throughput": 0.9001992609237983,
+        "passed_throughput": 0.9261489069956089,
+        "completed_delivery": 0.9681556361356375,
+        "passed_work_ev": 41.734495438477175,
+        "mean_peak_nn": 6.983927492298996,
+        "completed_failures": {
+          "support": 34,
+          "clearance": 37,
+          "settled": 44,
+          "throughput": 2
+        },
+        "completed_heat_ev": 0.7677728161733407,
+        "passed_delivery": 0.9801262740183257,
+        "fixed_passed": 37,
+        "fixed_only": 9,
+        "moving_only": 6
+      },
+      "rest": {
+        "trials": 96,
+        "states": {
+          "completed": 96
+        },
+        "passed": 21,
+        "pass_rate": 0.21875,
+        "mean_credit": 0.18822004736229755,
+        "completed_throughput": 0.8568805712237141,
+        "passed_throughput": 0.8920154656860296,
+        "completed_delivery": 0.9407175143218209,
+        "passed_work_ev": 36.461255301409714,
+        "mean_peak_nn": 8.381239597953188,
+        "completed_failures": {
+          "support": 53,
+          "clearance": 52,
+          "throughput": 14,
+          "settled": 43
+        },
+        "completed_heat_ev": 0.7354328555420305,
+        "passed_delivery": 0.961497325312264,
+        "fixed_passed": 25,
+        "fixed_only": 8,
+        "moving_only": 4
+      },
+      "eligible": 37,
+      "missed_cases": [
+        35,
+        39,
+        56,
+        64,
+        65,
+        82,
+        83,
+        84,
+        87
+      ],
+      "reasons": {
+        "settled": 9,
+        "clearance": 1
+      },
+      "all_four": 28
+    }
+  },
+  "comparisons": {
+    "adjusted-original": {
+      "passes": {
+        "left": 0.15625,
+        "right": 0.0,
+        "difference": 0.15625,
+        "interval": [
+          0.11979166666666667,
+          0.19270833333333334
+        ],
+        "wins": 22,
+        "ties": 74,
+        "losses": 0
+      },
+      "credit": {
+        "left": 0.13714855508187265,
+        "right": 0.0,
+        "difference": 0.13714855508187265,
+        "interval": [
+          0.10526825460456667,
+          0.16878601898768916
+        ],
+        "wins": 22,
+        "ties": 74,
+        "losses": 0
+      },
+      "both_passed": 0,
+      "common_delivery": null
+    },
+    "model_search-uniform_search": {
+      "passes": {
+        "left": 0.0,
+        "right": 0.005208333333333333,
+        "difference": -0.005208333333333333,
+        "interval": [
+          -0.015625,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 95,
+        "losses": 1
+      },
+      "credit": {
+        "left": 0.0,
+        "right": 0.004481745928331752,
+        "difference": -0.004481745928331752,
+        "interval": [
+          -0.013445237784995257,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 95,
+        "losses": 1
+      },
+      "both_passed": 0,
+      "common_delivery": null
+    },
+    "manual-stock": {
+      "passes": {
+        "left": 0.052083333333333336,
+        "right": 0.0,
+        "difference": 0.052083333333333336,
+        "interval": [
+          0.03125,
+          0.07291666666666667
+        ],
+        "wins": 7,
+        "ties": 89,
+        "losses": 0
+      },
+      "credit": {
+        "left": 0.04403617924073463,
+        "right": 0.0,
+        "difference": 0.04403617924073463,
+        "interval": [
+          0.02659276869824283,
+          0.0616587930865129
+        ],
+        "wins": 7,
+        "ties": 89,
+        "losses": 0
+      },
+      "both_passed": 0,
+      "common_delivery": null
+    },
+    "expanded-tip": {
+      "passes": {
+        "left": 0.2864583333333333,
+        "right": 0.4635416666666667,
+        "difference": -0.17708333333333334,
+        "interval": [
+          -0.23958333333333334,
+          -0.109375
+        ],
+        "wins": 13,
+        "ties": 47,
+        "losses": 36
+      },
+      "credit": {
+        "left": 0.2550299513255204,
+        "right": 0.41488131461561156,
+        "difference": -0.1598513632900911,
+        "interval": [
+          -0.21472302375281474,
+          -0.10250665372377123
+        ],
+        "wins": 18,
+        "ties": 35,
+        "losses": 43
+      },
+      "both_passed": 40,
+      "common_delivery": [
+        0.9774377816358564,
+        0.9782136853943202
+      ]
+    }
+  },
+  "repeat": {
+    "count": 384,
+    "pass_flips": 9,
+    "both_completed": 384,
+    "max_difference": {
+      "late_throughput": 0.7810701492283233,
+      "peak_reaction_nn": 6.795416091004331,
+      "load_work_ev": 26.192443449542765,
+      "mount_heat_ev": 3.3178108638740875,
+      "delivery_fraction": 0.1776386145437382
+    }
+  }
+}

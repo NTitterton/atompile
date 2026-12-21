@@ -1,0 +1,38 @@
+{
+  "model": "thinkingmachines/Inkling-2-Mini-Base",
+  "revision": "b733a3f3232b24bf3f8015d80ca16705d972d40a",
+  "device": "NVIDIA GB10",
+  "torch": "2.12.1+cu130",
+  "load_seconds": 37.75,
+  "width": 2304,
+  "resident_gb": 52.186,
+  "forward_nll": 1.7976900339126587,
+  "reversed_nll": 5.030158996582031,
+  "causal_relative_error": 0.044050171971321106,
+  "batches": [
+    {
+      "tokens": 256,
+      "seconds": 0.496,
+      "tokens_per_second": 515.8,
+      "peak_gb": 52.823
+    },
+    {
+      "tokens": 1024,
+      "seconds": 1.208,
+      "tokens_per_second": 847.6,
+      "peak_gb": 52.852
+    },
+    {
+      "tokens": 3072,
+      "seconds": 3.368,
+      "tokens_per_second": 912.1,
+      "peak_gb": 53.717
+    },
+    {
+      "tokens": 6144,
+      "seconds": 6.685,
+      "tokens_per_second": 919.0,
+      "peak_gb": 55.014
+    }
+  ]
+}

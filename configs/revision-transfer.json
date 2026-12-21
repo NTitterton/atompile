@@ -1,0 +1,105 @@
+{
+  "version": "revision-transfer-v1",
+  "source": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "parent_scripts": {
+    "cycle-filter": "9d1664190bd18154f799ad420e31f4c8a7375b70109414ab8c6d5fb437431901",
+    "revision": "9a5ec6e63d5f36c58099cf35862aa522a7f62636ee9a21c97bfee651ee7dbf13",
+    "cycle-league": "f879dd4ebb31694bde9eb2b6357ad31074f9ef64ed61b187eab705671a2dec83",
+    "transfer": "91fea13715f8fbead2109c71ad8520a98f4f3ffdf985a7d4f7cc52eac248eae9"
+  },
+  "selector": "dd09497db07f4d610fd300341568b533a05eb2a7c25aead8544830a6f1e35524",
+  "backbone": "abc1973b815c9457459da74bd7b953343059e0cfcc5b2104579a0592832152f0",
+  "training": "Unmodified cycle-league-v1 screen.duel trained on frozen GPT-OSS top five lists. No fitting or choices on test data.",
+  "test": {
+    "skip": 11,
+    "take": 8,
+    "cells": 24,
+    "order": "positions 12 through 19 in each cell of the separate 576 revision requests",
+    "actions": 5,
+    "proposals": [
+      "ranking",
+      "editor",
+      "revised",
+      "supervised",
+      "self_play",
+      "blind"
+    ],
+    "rules": [
+      "original",
+      "linear",
+      "duel",
+      "hindsight"
+    ],
+    "selection": "Original league recommendation, learned linear score, final three-seed screen.duel ensemble, or unattainable best four-case mean. Ties at ten decimals favor earlier actions for new rules.",
+    "primary": [
+      "self_play.duel",
+      "ranking.duel"
+    ],
+    "metric": "difference in equal-weighted mean credited delivery across four trials, failures zero",
+    "secondary": [
+      [
+        "self_play.duel",
+        "self_play.original"
+      ],
+      [
+        "self_play.duel",
+        "self_play.linear"
+      ],
+      [
+        "self_play.duel",
+        "blind.duel"
+      ],
+      [
+        "self_play.duel",
+        "supervised.duel"
+      ],
+      [
+        "self_play.duel",
+        "revised.duel"
+      ],
+      [
+        "self_play.duel",
+        "editor.duel"
+      ],
+      [
+        "self_play.duel",
+        "opening"
+      ],
+      [
+        "self_play.hindsight",
+        "ranking.hindsight"
+      ],
+      [
+        "self_play.hindsight",
+        "self_play.duel"
+      ],
+      [
+        "ranking.hindsight",
+        "ranking.duel"
+      ],
+      [
+        "self_play.original",
+        "ranking.original"
+      ],
+      [
+        "self_play.linear",
+        "ranking.linear"
+      ],
+      [
+        "ranking.duel",
+        "ranking.original"
+      ],
+      [
+        "ranking.duel",
+        "ranking.linear"
+      ]
+    ],
+    "resampling": "complete requests within gear pair, load and pitch",
+    "draws": 8192,
+    "seed": 190713,
+    "percentiles": [
+      5,
+      95
+    ]
+  }
+}

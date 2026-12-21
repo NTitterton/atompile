@@ -1,0 +1,268 @@
+{
+  "sha256": "1110f1fa4faefb2ba21bb52ef63506af5470d0351f75c89df2da164abf8cdbdf",
+  "rows": 129210,
+  "bytes": 47275257,
+  "files": 16,
+  "config": {
+    "version": "matched-science-1",
+    "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+    "table": "tasks_aligned",
+    "seed": 352187,
+    "splits": [
+      "train",
+      "validation",
+      "test"
+    ],
+    "exclude": [
+      "science_examples",
+      "force_cartesian",
+      "force_local"
+    ],
+    "blocked": "every shared source, object and row address and every identical printed question in excluded tables",
+    "species": "Unique masked text before the menu across all aligned rows. Match source and all printed symbols in order. Select four distinct targets and give the same menu to all four questions.",
+    "force": "Match source, printed header, listed symbols and the signed axis away from the first visible neighbor. Require a unique largest absolute component. Use one example of each of the six reference answers.",
+    "population": "Require the same element at both centers and nonempty neighborhoods. Match source, printed header and all symbols in both options. Include one win on each side.",
+    "packing": "Use the most frequent remaining targets, breaking ties by target string. Draw rows and order new menus by seeded digest. Keep complete blocks only.",
+    "visible": "Give the model each prompt and its legal choices. Hide keys, provenance, block membership, composition and selection metadata."
+  },
+  "uniqueness": {
+    "reserved_questions": 89483,
+    "reserved_rows": 68025,
+    "reserved_masks": 7099,
+    "repeated_masks": 349,
+    "distinct_masks": 979639
+  },
+  "partitions": {
+    "train": {
+      "rows": 121670,
+      "sources": {
+        "force": {
+          "alex-2d": 108,
+          "aluminum": 6,
+          "ani2x": 1518,
+          "brass-np": 702,
+          "carbon-amorphous": 4260,
+          "carbon-gap": 5550,
+          "carbon-gardner": 4422,
+          "carbon-layers": 1410,
+          "carbon-wen": 390,
+          "copper": 510,
+          "lemat-traj": 24,
+          "mp-phonons": 60,
+          "oc22": 426,
+          "oc25": 66,
+          "omat-1000-npt": 18,
+          "omat-1000-nvt": 6,
+          "omat-3000-npt": 66,
+          "omat-3000-nvt": 54,
+          "omat-rattle-relax": 24,
+          "omc25": 9438,
+          "sialti": 582,
+          "silica": 156,
+          "silicon-nitride": 840
+        },
+        "population": {
+          "omol25": 2718,
+          "pcq-b3lyp": 40
+        },
+        "species": {
+          "alex-1d": 440,
+          "alex-2d": 39736,
+          "ani2x": 76,
+          "hea25": 4,
+          "jarvis-layers": 408,
+          "lemat-rho": 10192,
+          "lemat-traj": 25112,
+          "mad-pbe": 204,
+          "mad-r2scan": 488,
+          "mp-phonons": 1928,
+          "oc20-md": 748,
+          "oc20-rattled": 820,
+          "oc20-train": 816,
+          "oc22": 2392,
+          "oc25": 92,
+          "omat-1000-npt": 1124,
+          "omat-1000-nvt": 1324,
+          "omat-3000-npt": 480,
+          "omat-3000-nvt": 664,
+          "omat-rattle-1000": 172,
+          "omat-rattle-relax": 784,
+          "omc25": 244,
+          "pcq-pm6": 28
+        }
+      },
+      "compositions": 58983,
+      "source_rows": 121670,
+      "referenced": 1518,
+      "corrected": 332,
+      "changed_menu": 88276,
+      "order": "a2b058f2fc8377d5dea7fbdebf32fe7c67969d487f67ba89592feac30c627c0c",
+      "counts": {
+        "species": {
+          "input": 823572,
+          "eligible": 816193,
+          "prior": 6812,
+          "repeated_or_reserved_mask": 567,
+          "blocks": 22069,
+          "kept": 88276,
+          "unmatched": 727917
+        },
+        "force": {
+          "input": 584000,
+          "eligible": 547981,
+          "prior": 32111,
+          "ineligible": 3908,
+          "blocks": 5106,
+          "kept": 30636,
+          "unmatched": 517345
+        },
+        "population": {
+          "input": 510428,
+          "ineligible": 437661,
+          "prior": 3595,
+          "eligible": 69172,
+          "blocks": 1379,
+          "kept": 2758,
+          "unmatched": 66414
+        }
+      }
+    },
+    "validation": {
+      "rows": 4262,
+      "sources": {
+        "force": {
+          "omat-3000-npt": 6,
+          "omat-3000-nvt": 6,
+          "omc25": 552,
+          "sialti": 318,
+          "silicon": 234,
+          "silicon-nitride": 30,
+          "vacancies": 6
+        },
+        "population": {
+          "omol25": 136,
+          "pcq-b3lyp": 2
+        },
+        "species": {
+          "alex-2d": 1200,
+          "ani2x": 4,
+          "jarvis-layers": 4,
+          "lemat-rho": 156,
+          "lemat-traj": 1252,
+          "mad-r2scan": 4,
+          "mp-phonons": 60,
+          "oc20-md": 40,
+          "oc20-rattled": 28,
+          "oc20-train": 24,
+          "oc22": 88,
+          "oc25": 4,
+          "omat-1000-npt": 20,
+          "omat-1000-nvt": 36,
+          "omat-3000-npt": 8,
+          "omat-3000-nvt": 4,
+          "omat-rattle-relax": 20,
+          "omc25": 20
+        }
+      },
+      "compositions": 2313,
+      "source_rows": 4262,
+      "referenced": 0,
+      "corrected": 0,
+      "changed_menu": 2972,
+      "order": "13a1c487e571d862abf7eeb9daffd016df2a8a871f8c7765f4628886db39d54d",
+      "counts": {
+        "species": {
+          "input": 79698,
+          "eligible": 79342,
+          "repeated_or_reserved_mask": 54,
+          "prior": 302,
+          "blocks": 743,
+          "kept": 2972,
+          "unmatched": 76370
+        },
+        "force": {
+          "input": 54458,
+          "eligible": 52250,
+          "prior": 1854,
+          "ineligible": 354,
+          "blocks": 192,
+          "kept": 1152,
+          "unmatched": 51098
+        },
+        "population": {
+          "input": 56413,
+          "ineligible": 48576,
+          "eligible": 7562,
+          "prior": 275,
+          "blocks": 69,
+          "kept": 138,
+          "unmatched": 7424
+        }
+      }
+    },
+    "test": {
+      "rows": 3278,
+      "sources": {
+        "force": {
+          "omc25": 300,
+          "silicon-nitride": 54
+        },
+        "population": {
+          "omol25": 122,
+          "pcq-b3lyp": 2
+        },
+        "species": {
+          "alex-2d": 1036,
+          "lemat-rho": 164,
+          "lemat-traj": 1304,
+          "mad-pbe": 4,
+          "mp-phonons": 56,
+          "oc20-md": 16,
+          "oc20-rattled": 20,
+          "oc20-train": 32,
+          "oc22": 104,
+          "omat-1000-npt": 16,
+          "omat-1000-nvt": 28,
+          "omat-3000-nvt": 12,
+          "omat-rattle-relax": 4,
+          "pcq-pm6": 4
+        }
+      },
+      "compositions": 2239,
+      "source_rows": 3278,
+      "referenced": 0,
+      "corrected": 0,
+      "changed_menu": 2800,
+      "order": "7821534eda52c301d944ac6d5d30f3561a59cc30b12769c739c556563b0d4792",
+      "counts": {
+        "species": {
+          "input": 76739,
+          "eligible": 76041,
+          "prior": 605,
+          "repeated_or_reserved_mask": 93,
+          "blocks": 700,
+          "kept": 2800,
+          "unmatched": 73241
+        },
+        "force": {
+          "input": 49437,
+          "eligible": 46519,
+          "prior": 2591,
+          "ineligible": 327,
+          "blocks": 59,
+          "kept": 354,
+          "unmatched": 46165
+        },
+        "population": {
+          "input": 53192,
+          "ineligible": 45789,
+          "eligible": 7103,
+          "prior": 300,
+          "blocks": 62,
+          "kept": 124,
+          "unmatched": 6979
+        }
+      }
+    }
+  }
+}

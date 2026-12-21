@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Gear placement lab · nanoLLM</title>
+<style>
+:root{color-scheme:light;--paper:#f0f2ef;--tile:#fff;--text:#102c30;--mute:#486469;--line:#d2dedc;--teal:#006d5f;--ink:#062529;--on:#fff;--fail:#903e24;--yes:#c1ebdd;--bad:#f6d1ba;--neutral:#ecf1f0;--blue:#245998;--accent:#9af0ce;--axis:#8cabb4;--surface:#0e2930;--cool:#67c5ed;--warm:#ffbb83;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0d1619;--tile:#162328;--text:#e1eeea;--mute:#a8bdbe;--line:#36464c;--teal:#78dec5;--on:#112223;--fail:#ffc091;--yes:#1b584f;--bad:#623d31;--neutral:#22333a;--blue:#99bdff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1176px;margin:auto;padding:28px 28px 50px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.1vw,40px);font-weight:660;letter-spacing:-.04em;line-height:1.15}
+h2{font-size:18px;font-weight:630;letter-spacing:-.02em}
+h3{font-size:14px;font-weight:640}
+a{color:var(--teal)}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--tile);border-radius:8px;cursor:pointer;padding:8px 12px;min-width:0;max-width:100%}
+button:not(:disabled):hover,select:hover{border-color:var(--teal)}
+button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true],.primary{color:var(--on);background:var(--teal);border-color:var(--teal)}
+:is(button,select):focus-visible{outline:3px solid var(--blue);outline-offset:3px;z-index:1}
+[hidden]{display:none!important}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.label{font:600 11px/1.25 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#brand{color:var(--teal);margin-bottom:10px}
+#nav{gap:6px;max-width:100%}
+#nav select{width:188px}
+.arrow{font-size:20px;width:40px;line-height:1.25;padding:6px}
+#brief{gap:0;margin:19px 0 20px;font-size:15px}
+#brief>span{margin:3px 17px 3px 0;padding-right:17px;border-right:1px solid var(--line)}
+#brief>span:last-child{border:0}
+#brief b{font-weight:620}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.sheet{border-radius:16px;border:1px solid var(--line);background:var(--tile);padding:20px;min-width:0}
+.note,.micro{color:var(--mute);font-size:13px;line-height:1.45}
+.micro{font-size:12px}
+.pill{color:var(--teal);font-size:13px;font-weight:600}
+#register{gap:4px}
+#register button{min-width:43px;padding:6px 10px;font:600 14px var(--mono)}
+.axis{line-height:1.2;text-align:center;margin:15px 0 3px 47px;font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:42px repeat(5,minmax(0,1fr));gap:5px;align-items:stretch}
+.grid .scale{font-size:12px;color:var(--mute);align-self:center;justify-self:center;white-space:nowrap;letter-spacing:-.02em}
+.grid .left{justify-self:end;padding-right:5px}
+.cell{border:0;padding:0;min-height:45px;height:clamp(44px,4vw,54px);background:var(--neutral);font:550 15px var(--mono);position:relative}
+.cell.passed::after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;background:var(--teal);border-radius:100%}
+.cell[aria-pressed=true]{background:var(--text)!important;color:var(--tile)}
+.cell[aria-pressed=true]::after{background:var(--tile)}
+.cell:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.legend{margin:11px 0;justify-content:center;gap:8px;font-size:12px;color:var(--mute)}
+.scaleKey{display:inline-block;width:88px;height:9px;background:linear-gradient(to right,var(--bad),var(--neutral),var(--yes));border-radius:5px}
+.dot{display:inline-block;height:7px;width:7px;border-radius:50%;background:var(--teal)}
+.divider{border-top:1px solid var(--line);margin:16px 0}
+#routeOptions select{font-size:14px;flex:1;max-width:69%}
+#trials{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px 0 10px}
+#trials button,#trials .pending{display:grid;text-align:center;place-content:center;gap:1px;min-height:64px;padding:3px 0;border-radius:8px}
+#trials .pending{background:var(--paper);color:var(--mute)}
+#trials .top{color:var(--teal);background:color-mix(in srgb,var(--yes) 50%,var(--tile));border-color:var(--teal)}
+#trials b{font:600 16px var(--mono)}
+#trials span{font-size:12px}
+#trialNote{min-height:40px}
+#evaluate{width:100%;font-weight:600;margin:0 0 8px}
+#action{margin-top:12px;width:100%;font-weight:550}
+#view{padding:0;overflow:hidden}
+.dark{background:var(--surface);color:#f4faf8;padding:14px 18px}
+.dark .label{color:#aecad0}
+.dark button{font-size:12px;color:#ebf2f4;background:transparent;border-color:#5c787c;padding:6px 11px}
+.dark button[aria-pressed=true]{color:var(--ink);background:var(--accent);border-color:var(--accent)}
+.dark .row{gap:5px}
+#scene{display:block;width:100%;height:clamp(190px,22vw,265px)}
+#partKey{font-size:12px;display:flex;justify-content:space-between;align-items:center}
+#driver{color:var(--cool)}
+#follower{color:var(--warm)}
+#pose{color:#cfdee2;font-size:11px}
+.measure{padding:18px 20px}
+#poseSummary{margin:4px 0 14px}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+#metrics div{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
+#metrics b{font-size:clamp(20px,2vw,26px);font-weight:590;color:var(--text);letter-spacing:-.03em;line-height:1.12}
+#conditions{display:grid;grid-template-columns:90px repeat(9,minmax(0,1fr));gap:4px;align-items:center;margin-top:9px}
+#conditions span{font-size:12px;text-align:center}
+#conditions .pass,#conditions .miss{border-radius:4px;line-height:25px;background:var(--yes);color:var(--teal);font-weight:650}
+#conditions .miss{background:var(--bad);color:var(--fail)}
+#conditions .key{text-align:left;color:var(--mute);font-size:12px;white-space:nowrap}
+#conditions .axisGroup{grid-column:span 3;color:var(--mute);font-size:11px}
+#conditions .worst{outline:2px solid var(--text);outline-offset:0}
+#effects,#worst{margin-top:10px}
+#hiddenTip{padding:16px 0 22px;border-top:1px solid var(--line)}
+#trialNote strong{font-weight:650}
+footer{margin-top:17px;font-size:13px;color:var(--mute)}
+details summary{cursor:pointer;color:var(--text);font-weight:550;padding:3px 0}
+details p{margin:7px 0;max-width:94ch}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:890px){main{max-width:635px;padding:21px 18px}.body{grid-template-columns:1fr;gap:13px}.sheet{padding:17px}.cell{height:50px}#nav{margin-top:6px}#scene{height:248px}#brief{margin:12px 0 15px}#brief>span{border:0;margin-right:13px;padding:0}}
+@media(max-width:470px){main{padding:18px 10px}.sheet,.measure{padding:14px}.grid{gap:4px;grid-template-columns:32px repeat(5,minmax(0,1fr))}.grid .scale{font-size:10.5px}.axis{margin-left:36px}.cell{height:45px;font-size:13px}.cell.passed::after{width:5px;height:5px;right:3px;top:3px}.legend{gap:5px;font-size:11px}.scaleKey{width:56px}#nav{display:grid;grid-template-columns:44px 1fr 44px;width:100%}.arrow,#nav select{width:100%;height:44px}#brief{font-size:13px}#register button,.dark button{min-width:44px;min-height:44px}#routeOptions select{max-width:100%;font-size:16px}#conditions{grid-template-columns:73px repeat(9,minmax(0,1fr));gap:3px}#conditions .key,#conditions span{font-size:10.5px}#conditions .axisGroup{font-size:10px}#scene{height:172px}.dark{padding:12px}.dark button{padding:6px 9px}#trials b{font-size:14px}#trials span{font-size:10.5px}#metrics div{font-size:11px}#pose{font-size:10px}h2{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header class="row between">
+<div><p class="label" id="brand">nanoLLM &nbsp;/&nbsp; AtomPile</p><h1>Gear placement lab</h1></div>
+<div class="row" id="nav">
+<button class="arrow" id="previous" aria-label="Previous request">←</button>
+<select id="request" aria-label="Drive request"></select>
+<button class="arrow" id="next" aria-label="Next request">→</button>
+</div>
+</header>
+<div class="row" id="brief"></div>
+<div class="body">
+<section class="sheet">
+<div class="row between">
+<div><h2>Choose a mount</h2><p class="note">Follower offset in teeth</p></div>
+<div class="row" id="register" role="group" aria-label="Follower tooth offset"></div>
+</div>
+<p class="axis">Shaft spacing (Å)</p>
+<div class="grid" id="map" role="group" aria-label="Spacing by axial offset"></div>
+<div id="legend" class="legend row">Lower utility <span class="scaleKey"></span> Higher <span class="dot"></span> All 36 pass</div>
+<p class="micro" id="hint"></p>
+<div class="divider"></div>
+<div class="row between" id="routeOptions"><h2 id="source">Trials</h2>
+<select id="policy" aria-label="Recorded policy">
+<option value="self_play">120B · self-play</option>
+<option value="supervised">120B · supervised</option>
+<option value="pretrained">120B · pretrained</option>
+<option value="editor">Sequential editor</option>
+<option value="self_play_revised">120B + editor</option>
+</select></div>
+<div id="trials"></div>
+<button id="evaluate" class="primary" hidden></button>
+<p id="trialNote" class="note" aria-live="polite"></p>
+<button id="action">Try five moves yourself</button>
+</section>
+<section id="view" class="sheet">
+<div class="dark">
+<div class="row between"><p class="label">Carbon sites</p>
+<div class="row" role="group" aria-label="Projection"><button id="top" aria-pressed="true">Face</button><button id="side" aria-pressed="false">Edge</button></div></div>
+<canvas id="scene" aria-label="Orthographic projection of the selected two rotors"></canvas>
+<div id="partKey"><b id="driver"></b><span id="pose"></span><b id="follower"></b></div>
+</div>
+<div class="measure">
+<div class="row between"><h2 id="chosen"></h2><span class="pill" id="status"></span></div>
+<p id="poseSummary" class="note"></p>
+<div id="hiddenTip" hidden>Select an unused code and test it to see the result of all 36 stresses.</div>
+<div id="measured">
+<div id="metrics"></div>
+<div class="divider"></div>
+<div class="row between"><h3>Stress tests</h3><span class="micro">✓ Pass &nbsp; × Miss &nbsp; □ Worst</span></div>
+<div id="conditions" role="img"></div>
+<p class="micro" id="worst"></p>
+<p class="note" id="effects"></p>
+</div>
+</div>
+</section>
+</div>
+<footer>
+<details><summary>How to read the grid and the measured outcomes</summary>
+<p>In each three-digit action, the first digit sets spacing, the second sets the axial offset and the last digit picks the tooth offset from 0, 1 or 3. The grid shows the measured short-screen utility at one tooth offset. Pick any code to inspect a different installation. In five-move mode the outcomes stay hidden until each choice is tested.</p>
+<p>The prescribed input gear advances two pitches. A rigid follower responds to atomistic carbon and hydrogen contacts under a viscous load. The picture projects the starting carbon positions. For an unseated or untested choice the picture uses the reference angle. Hydrogen sites participate in the simulation and are omitted from the drawing.</p>
+<p>Each row of the stress panel covers three axial offsets, each with three spacings from near to far. The first row uses the requested load and speed. The second uses overload, then the same two rows repeat at the other pitch time. A check mark means the design passed every condition for that run. A completed trajectory can still fail tracking, work balance or the support limit. Reactions are in nN.</p>
+<p>Utility weights the nominal condition by 25%, the average by 25% and the worst by 50%. The policy keeps its best measurement. Shifts report mean utility at positive error minus mean utility at negative error. A positive value suggests trying a larger coordinate. This is a local diagnostic.</p>
+<p>All 72 requests belong to the deployment panel. The five recorded paths come from the original placement study. The 120B model ranks the menu once. The editor sees results between proposals. The browser replays existing measurements. Full-cycle and flexible-atom tests are separate experiments.</p>
+</details>
+<details><summary>Data and attribution</summary>
+<p id="identity"></p><p>Source CAD by <a id="credit">Tom Moore</a>. See the <a href="README.md">companion notes</a> for the original data and environment.</p>
+<pre>__CAD_NOTICE__</pre>
+</details>
+</footer>
+</main>
+<script type="application/json" id="results">__LAB_DATA__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), lab=JSON.parse(el("results").textContent);
+const chars={P:"pass",S:"slip",C:"collision",U:"unseated",B:"blocked",N:"unresolved",W:"work balance",F:"support overload",T:"tracking",G:"close contact",M:"multiple limits"};
+const goals={tracking:"Track gear ratio",delivery:"Maximize work delivered",reaction:"Minimize reaction"};
+const offsets=[0,1,3];
+let index=24, code="220", side=false, own=null;
+const active=()=>lab.items[index], picked=()=>active().actions[lab.menu.indexOf(code)];
+const measured=()=>own===null||own.length===5||own.includes(code);
+const val=k=>active().actions[lab.menu.indexOf(k)][0];
+const passes=row=>row[6].split("P").length-1;
+const best=list=>list.reduce((a,b)=>val(b)>val(a)?b:a);
+const path=()=>active().moves[el("policy").value];
+const fmt=(v,d=3)=>v==null?"—":v.toFixed(d).replace("-","−");
+const signed=(v,d=3)=>v>0?"+"+fmt(v,d):fmt(v,d);
+const family=()=>active().mesh.split("-");
+const words=["narrower","nominal spacing","wider"], heights=["lower","nominal axial","higher"];
+const outline=()=>el("source").textContent=own===null?"Proposals":"Your trials";
+const ring=new Map();
+function rotor(key){
+  if(!ring.has(key)){
+    const raw=lab.rotors[key],str=atob(raw.xyz);
+    const bytes=Uint8Array.from(str,c=>c.charCodeAt(0)),view=new DataView(bytes.buffer);
+    const coords=new Float32Array(raw.sites*3);
+    for(let i=0;i<coords.length;i++) coords[i]=view.getInt16(i*2,true)/100;
+    ring.set(key,{r:raw.r,n:raw.teeth,c:coords});
+  }
+  return ring.get(key);
+}
+function newNode(tag,content,cls){
+  const node=document.createElement(tag);
+  node.textContent=content;
+  if(cls)node.className=cls;
+  return node;
+}
+function button(text,fn,cls){
+  const node=newNode("button",text,cls);
+  node.type="button";
+  node.onclick=fn;
+  return node;
+}
+function color(name){
+  return getComputedStyle(document.documentElement).getPropertyValue("--"+name).trim();
+}
+function choose(k){code=k;paint()}
+function navigate(next){
+  index=(next+lab.items.length)%lab.items.length;
+  el("request").value=String(index);
+  own=null;
+  choose(best(path()));
+}
+function start(){
+  for(let n=0;n<lab.items.length;n++){
+    const row=lab.items[n],opt=newNode("option",String(n+1).padStart(2,"0")+" / 72  ·  "+row.mesh.replace("-"," → "));
+    opt.value=String(n);el("request").append(opt);
+  }
+  el("previous").onclick=()=>navigate(index-1);
+  el("next").onclick=()=>navigate(index+1);
+  el("request").onchange=ev=>navigate(+ev.target.value);
+  el("policy").onchange=()=>{if(own===null)code=best(path());paint()};
+  el("action").onclick=()=>{
+    if(own===null){own=[];choose("220")}
+    else{own=null;choose(best(path()))}
+  };
+  el("evaluate").onclick=()=>{
+    if(own===null||own.length>=5||own.includes(code))return;
+    own.push(code);
+    if(own.length===5)code=best(own);
+    paint();
+  };
+  for(const item of ["top","side"]){
+    el(item).onclick=()=>{
+      side=item==="side";el("side").setAttribute("aria-pressed",String(side));
+      el("top").setAttribute("aria-pressed",String(!side));draw();
+    };
+  }
+  for(let z=0;z<3;z++){
+    const node=button(String(offsets[z]),()=>choose(code.slice(0,2)+z));
+    node.setAttribute("aria-label",offsets[z]+(z===1?" tooth":" teeth")+" offset");
+    el("register").append(node);
+  }
+  el("credit").href=lab.source;
+  new ResizeObserver(draw).observe(el("scene"));
+  navigate(index);
+}
+function draw(){
+  const canvas=el("scene"),ctx=canvas.getContext("2d"), ratio=Math.min(window.devicePixelRatio||1,2);
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(w<=0||h<=0)return;
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.scale(ratio,ratio);
+  const item=active(),[ka,kb]=family(),a=rotor(ka),b=rotor(kb), z=+code[2];
+  const d=item.span[+code[0]],ax=item.axial[+code[1]],phase=measured()?picked()[8]:null;
+  const beta=Math.PI+2*Math.PI/b.n*(.5+offsets[z]+(phase||0));
+  const scale=Math.min((w-10)/(a.r+d+b.r), (h-12)/(side?59:2*Math.max(a.r,b.r)));
+  const center=(w-d*scale+(a.r-b.r)*scale)/2, cy=h*.5;
+  const axes=[center,center+d*scale];
+  ctx.strokeStyle=color("axis");ctx.globalAlpha=.37;ctx.lineWidth=.7;
+  ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(2,cy);ctx.lineTo(w-2,cy);
+  axes.forEach(x=>{ctx.moveTo(x,6);ctx.lineTo(x,h-6)});ctx.stroke();ctx.setLineDash([]);
+  function scatter(gear,x0,dz,t,fill){
+    const cos=Math.cos(t),sin=Math.sin(t),xyz=gear.c;
+    const size=Math.min(3.2,Math.max(1.15,scale*1.16));
+    ctx.globalAlpha=side ? .60 : .77;
+    ctx.fillStyle=fill;
+    for(let i=0;i<xyz.length;i+=3){
+      const x=cos*xyz[i]-sin*xyz[i+1],y=side?xyz[i+2]+dz:sin*xyz[i]+cos*xyz[i+1];
+      ctx.fillRect(x0+scale*x-size/2, cy-scale*y-size/2,size,size);
+    }
+  }
+  scatter(a,axes[0],0,0,color("cool"));scatter(b,axes[1],ax,beta,color("warm"));
+  ctx.globalAlpha=1;
+  ctx.strokeStyle="#eef6f6";ctx.lineWidth=1.2;
+  axes.forEach((x,i)=>{
+    const y=cy-(i&&side?ax*scale:0);
+    ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke();
+  });
+  const bar=scale*10;
+  ctx.beginPath();ctx.moveTo(3,h-6);ctx.lineTo(3+bar,h-6);ctx.stroke();
+  ctx.font="11px system-ui";ctx.fillStyle="#c3d8da";ctx.fillText("10 Å",3,h-11);
+  el("driver").textContent=ka+" · input";el("follower").textContent=kb+" · output";
+  el("pose").textContent=phase===null?"Reference angle":"Loaded starting pose";
+}
+function makeGrid(){
+  const b=active(),z=+code[2],host=el("map");
+  const focus=host.contains(document.activeElement);
+  host.replaceChildren();
+  host.append(newNode("span","Δz Å","scale left"));
+  b.span.forEach(d=>host.append(newNode("span",fmt(d,2),"scale")));
+  for(let j=4;j>=0;j--){
+    host.append(newNode("span",signed(b.axial[j],0),"scale left"));
+    for(let i=0;i<5;i++){
+      const k=""+i+j+z;
+      const cell=button(k,()=>choose(k),"cell");
+      const visible=own===null||own.length===5||own.includes(k);
+      const r=b.actions[lab.menu.indexOf(k)];
+      if(visible){
+        const shade=r[0]>=0?"yes":"bad",alpha=Math.round(9+91*Math.min(1,Math.abs(r[0])));
+        cell.style.backgroundColor="color-mix(in srgb, var(--"+shade+") "+alpha+"%, var(--neutral))";
+        if(passes(r)===36)cell.classList.add("passed");
+      }
+      cell.setAttribute("aria-pressed",String(k===code));
+      cell.setAttribute("aria-label",k+", spacing "+fmt(b.span[i],2)+" angstrom, axial offset "+b.axial[j]+
+        (visible?", score "+fmt(r[0])+", "+passes(r)+" of 36 passed":", untested"));
+      host.append(cell);
+      if(k===code&&focus)cell.focus({preventScroll:true});
+    }
+  }
+  Array.from(el("register").children).forEach((button,i)=>button.setAttribute("aria-pressed",String(i===z)));
+  const playing=own!==null&&own.length<5;
+  el("legend").hidden=playing;
+  el("hint").textContent=playing?"Reference 220 at nominal settings · "+b.cue:
+    "Rows give axial offset. Columns give shaft spacing. Choose a code to inspect all 36 stresses.";
+}
+function makeRoute(){
+  const playing=own!==null&&own.length<5,list=own===null?path():own, winner=list.length?best(list):null;
+  const history=el("trials"),focus=history.contains(document.activeElement)?document.activeElement.dataset.code:null;
+  history.replaceChildren();
+  for(let i=0;i<5;i++){
+    if(i>=list.length){history.append(newNode("div","·","pending"));continue}
+    const move=list[i];
+    const node=button("",()=>choose(move),move===winner?"top":"");
+    node.dataset.code=move;
+    node.append(newNode("b",move),newNode("span",fmt(val(move))));
+    node.setAttribute("aria-label","Attempt "+(i+1)+", code "+move+", utility "+fmt(val(move))+(move===winner?", best":""));
+    history.append(node);
+    if(focus===move)node.focus({preventScroll:true});
+  }
+  el("evaluate").hidden=!playing;el("evaluate").disabled=playing&&list.includes(code);
+  el("evaluate").textContent=list.includes(code)?"Choose an unused mount":"Test "+code+" · "+(5-list.length)+" left";
+  el("action").textContent=own===null?"Try five moves yourself":"Back to recorded proposals";
+  el("policy").hidden=playing;outline();
+  const note=el("trialNote");
+  note.replaceChildren();
+  if(!winner){note.textContent="Find the best robust utility in five calls. Every call runs the full short screen.";return}
+  note.append(newNode("strong","Best "+winner+" · "+fmt(val(winner))+"  "));
+  if(own!==null&&own.length===5){
+    const other=best(path());
+    note.append("Compared with "+other+" at "+fmt(val(other))+". Difference "+signed(val(winner)-val(other))+".");
+  }else if(playing){
+    note.append((5-list.length)+" more trials. Try adjusting the spacing or axial offset.");
+  }else{
+    const oracle=best(lab.menu),n=active().actions.filter(a=>passes(a)===36).length;
+    note.append("Grid best "+oracle+" at "+fmt(val(oracle))+". "+n+" of 75 mounts pass all stresses.");
+  }
+}
+function stressPanel(r){
+  const host=el("conditions"),brief=active(),other=brief.speed===18?54:18;
+  host.replaceChildren();
+  host.append(newNode("span","ps / pN nm","key"));
+  ["Axial −1 Å","Nominal","Axial +1 Å"].forEach(v=>host.append(newNode("span",v,"axisGroup")));
+  const summary=[];
+  for(let i=0;i<4;i++){
+    const drive=(i<2?brief.speed:other)+" / "+signed(i%2?brief.overload:brief.load,0);
+    host.append(newNode("span",drive,"key"));
+    const letters=r[6].slice(i*9,i*9+9);
+    summary.push(drive+", "+Array.from(letters).filter(c=>c==="P").length+" of 9 passed");
+    for(let j=0;j<9;j++){
+      const k=i*9+j,c=r[6][k];
+      const node=newNode("span",c==="P"?"✓":"×",(c==="P"?"pass":"miss")+(k===r[7]?" worst":""));
+      node.setAttribute("aria-hidden","true");host.append(node);
+    }
+  }
+  host.setAttribute("aria-label",summary.join(". "));
+  const i=r[7],j=i%9,reason=chars[r[6][i]],speed=i<18?brief.speed:other;
+  el("worst").textContent="Worst · "+(reason==="pass"?"still passes":reason)+" at "+speed+" ps, "+signed(Math.floor(i/9)%2?brief.overload:brief.load,0)+" pN nm, "+
+    words[j%3]+", "+heights[Math.floor(j/3)]+". Spacing steps are ±"+fmt(brief.error,2)+" Å.";
+}
+function paint(){
+  const item=active(),r=picked(),show=measured();
+  const header=el("brief");header.replaceChildren();
+  for(const label of [goals[item.goal],signed(item.load,0)+" pN nm",item.speed+" ps per pitch",item.support+" nN limit"]){
+    header.append(newNode("span",label));
+  }
+  el("chosen").textContent="Mount "+code;
+  el("poseSummary").textContent=fmt(item.span[+code[0]],2)+" Å apart · "+signed(item.axial[+code[1]],0)+" Å axial · offset "+offsets[+code[2]];
+  el("status").textContent=show?passes(r)+" / 36 passed":"Untested";
+  el("hiddenTip").hidden=show;el("measured").hidden=!show;
+  if(show){
+    const vals=[["Utility",fmt(r[0])],["Nominal",fmt(r[1])],["Peak nN",fmt(r[4],2)]];
+    el("metrics").replaceChildren();
+    for(const [key,value] of vals){const node=newNode("div",key);node.append(newNode("b",value));el("metrics").append(node)}
+    stressPanel(r);
+    el("effects").textContent="Mean utility shift · spacing "+signed(r[2])+" · axial "+signed(r[3])+". "+
+      "Nominal work delivered "+(r[9]===null?"unresolved":fmt(r[9]*100,1)+"%")+".";
+  }
+  el("identity").textContent="Request "+(index+1)+" · "+item.id.slice(0,16)+" · Deployment panel "+lab.panel.slice(0,16)+".";
+  makeGrid();makeRoute();draw();
+}
+start();
+</script>
+</body>
+</html>

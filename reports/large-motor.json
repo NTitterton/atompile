@@ -1,0 +1,1547 @@
+{
+  "version": "large-motor-v1",
+  "recipe": "e2e8ed64e047182f032070c3f532843296fae65fdf27964927b15f7c45bb283a",
+  "paired_speed_recipe": "b7d56fbfef0ef26bef493b320c834cc006c270aac31b5714f7fa96da11f45b54",
+  "rows": 384,
+  "steps": 322560000,
+  "samples": 371384,
+  "primary": {
+    "difference": 0.6720695605058681,
+    "interval": [
+      0.6164930431926776,
+      0.7381045223143939
+    ],
+    "wins": 49,
+    "losses": 0,
+    "ties": 15
+  },
+  "by_mode": {
+    "warm": {
+      "compact_both": {
+        "trials": 64,
+        "completed": 64,
+        "passes": 49,
+        "failures": {
+          "settled": 15
+        },
+        "mean_credit": 0.6720695605058681,
+        "delivery_zero": 0.7036467792242497,
+        "mean_success_delivery": 0.9190488544969792,
+        "mean_success_work_ev": 98.83879756458253,
+        "mean_success_support_nn": 3.893595603588415,
+        "mean_success_heat_ev": 4.335242661316616,
+        "actual_turns": 2.7351692086688426,
+        "completed_late_speed": 0.9107551697279991,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.9135313554760117,
+            "load_ev": 30.887769955877086,
+            "heat_ev": 1.443055250349169
+          },
+          {
+            "output_turns": 0.9108975712368251,
+            "load_ev": 30.74406859667174,
+            "heat_ev": 1.4789049763654456
+          },
+          {
+            "output_turns": 0.9107402819560058,
+            "load_ev": 30.727888875431074,
+            "heat_ev": 1.479206944355264
+          }
+        ],
+        "prescribed_passes": 64,
+        "shared": 49,
+        "prescribed_only": 15,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9190488544969792,
+          0.6541187886946721
+        ]
+      },
+      "wide_stock": {
+        "trials": 64,
+        "completed": 64,
+        "passes": 0,
+        "failures": {
+          "ratio": 2,
+          "settled": 64,
+          "support": 1,
+          "throughput": 58
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.9210386791966255,
+        "completed_late_speed": 0.1862689172131704,
+        "completed_stalled": 47,
+        "completed_windows": [
+          {
+            "output_turns": 0.5239125106694389,
+            "load_ev": 17.404343175013715,
+            "heat_ev": 2.2568631503962777
+          },
+          {
+            "output_turns": 0.22285231222805896,
+            "load_ev": 7.850129059560035,
+            "heat_ev": 0.9920687541056327
+          },
+          {
+            "output_turns": 0.17427385629912764,
+            "load_ev": 6.485063969821426,
+            "heat_ev": 0.7399540183242838
+          }
+        ],
+        "prescribed_passes": 29,
+        "shared": 0,
+        "prescribed_only": 29,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      },
+      "compact_driver": {
+        "trials": 64,
+        "completed": 64,
+        "passes": 31,
+        "failures": {
+          "settled": 33
+        },
+        "mean_credit": 0.4204595976021929,
+        "delivery_zero": 0.4395177995923473,
+        "mean_success_delivery": 0.9073915862551687,
+        "mean_success_work_ev": 103.2944533361048,
+        "mean_success_support_nn": 4.747508055771597,
+        "mean_success_heat_ev": 4.864063046723467,
+        "actual_turns": 2.6929282773649246,
+        "completed_late_speed": 0.8968983350405739,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.8992330655645343,
+            "load_ev": 30.20722576930935,
+            "heat_ev": 1.6353037396852868
+          },
+          {
+            "output_turns": 0.8969991334272598,
+            "load_ev": 30.085873779744066,
+            "heat_ev": 1.6719993962108313
+          },
+          {
+            "output_turns": 0.8966960783731304,
+            "load_ev": 30.04753684128614,
+            "heat_ev": 1.6572107257027207
+          }
+        ],
+        "prescribed_passes": 64,
+        "shared": 31,
+        "prescribed_only": 33,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9073915862551687,
+          0.6486021139509909
+        ]
+      },
+      "compact_stock": {
+        "trials": 64,
+        "completed": 64,
+        "passes": 0,
+        "failures": {
+          "ratio": 17,
+          "settled": 64,
+          "throughput": 64
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.14999935333970404,
+        "completed_late_speed": -8.326201378814389e-11,
+        "completed_stalled": 64,
+        "completed_windows": [
+          {
+            "output_turns": 0.14999977417526858,
+            "load_ev": 5.476770880101606,
+            "heat_ev": 0.8631576881249956
+          },
+          {
+            "output_turns": -4.2083793701918353e-07,
+            "load_ev": 0.00018698559687379754,
+            "heat_ev": 0.0002469764121985872
+          },
+          {
+            "output_turns": 2.3724839641115484e-12,
+            "load_ev": 0.0,
+            "heat_ev": 0.0
+          }
+        ],
+        "prescribed_passes": 9,
+        "shared": 0,
+        "prescribed_only": 9,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      }
+    },
+    "half": {
+      "compact_both": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 13,
+        "failures": {
+          "settled": 3
+        },
+        "mean_credit": 0.7119175597313969,
+        "delivery_zero": 0.7472670339115199,
+        "mean_success_delivery": 0.919713272506486,
+        "mean_success_work_ev": 97.29949856862397,
+        "mean_success_support_nn": 3.8444014738161765,
+        "mean_success_heat_ev": 4.318534407436204,
+        "actual_turns": 2.7379161537383485,
+        "completed_late_speed": 0.9119754043288179,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.914910584199256,
+            "load_ev": 30.94718198645148,
+            "heat_ev": 1.445681897857729
+          },
+          {
+            "output_turns": 0.9110892053357169,
+            "load_ev": 30.724081870715835,
+            "heat_ev": 1.4568574440344206
+          },
+          {
+            "output_turns": 0.9119163642033757,
+            "load_ev": 30.792073174215556,
+            "heat_ev": 1.461013635257148
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 13,
+        "prescribed_only": 3,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.919713272506486,
+          0.6482368434086996
+        ]
+      },
+      "wide_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "ratio": 1,
+          "settled": 16,
+          "throughput": 14
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.8465508052135918,
+        "completed_late_speed": 0.14303909248130114,
+        "completed_stalled": 13,
+        "completed_windows": [
+          {
+            "output_turns": 0.5376027500014432,
+            "load_ev": 18.146317707800097,
+            "heat_ev": 2.1834098232164716
+          },
+          {
+            "output_turns": 0.16966847086048836,
+            "load_ev": 6.538954701895299,
+            "heat_ev": 0.705655264225168
+          },
+          {
+            "output_turns": 0.1392795843516603,
+            "load_ev": 5.364096549072086,
+            "heat_ev": 0.563347512693998
+          }
+        ],
+        "prescribed_passes": 8,
+        "shared": 0,
+        "prescribed_only": 8,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      },
+      "compact_driver": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 7,
+        "failures": {
+          "settled": 9
+        },
+        "mean_credit": 0.3809121814207266,
+        "delivery_zero": 0.39877911943978833,
+        "mean_success_delivery": 0.9114951301480876,
+        "mean_success_work_ev": 105.44886591835542,
+        "mean_success_support_nn": 4.805446143292556,
+        "mean_success_heat_ev": 4.8313216330603215,
+        "actual_turns": 2.6932370001995056,
+        "completed_late_speed": 0.8976566282630946,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.8987281446018314,
+            "load_ev": 30.161612650723246,
+            "heat_ev": 1.6430741012498153
+          },
+          {
+            "output_turns": 0.8974192476479795,
+            "load_ev": 30.11527172975089,
+            "heat_ev": 1.66746536087059
+          },
+          {
+            "output_turns": 0.8970896079496948,
+            "load_ev": 30.07669723393244,
+            "heat_ev": 1.6707977852946463
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 7,
+        "prescribed_only": 9,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9114951301480876,
+          0.662408905133575
+        ]
+      },
+      "compact_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "ratio": 6,
+          "settled": 16,
+          "throughput": 16
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.12888582638707094,
+        "completed_late_speed": -4.356372469174745e-10,
+        "completed_stalled": 16,
+        "completed_windows": [
+          {
+            "output_turns": 0.12888579370135012,
+            "load_ev": 4.71520765450864,
+            "heat_ev": 0.7680834949144808
+          },
+          {
+            "output_turns": 3.2694258949832675e-08,
+            "load_ev": 2.0865035094130846e-07,
+            "heat_ev": 1.3734582104268922e-07
+          },
+          {
+            "output_turns": -8.538101858773544e-12,
+            "load_ev": 0.0,
+            "heat_ev": 0.0
+          }
+        ],
+        "prescribed_passes": 3,
+        "shared": 0,
+        "prescribed_only": 3,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      }
+    },
+    "cold": {
+      "compact_both": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 11,
+        "failures": {
+          "settled": 5,
+          "throughput": 3
+        },
+        "mean_credit": 0.5975874581444838,
+        "delivery_zero": 0.6295949076959704,
+        "mean_success_delivery": 0.9157744111941387,
+        "mean_success_work_ev": 94.02018830667757,
+        "mean_success_support_nn": 4.370266813358405,
+        "mean_success_heat_ev": 4.288618945159392,
+        "actual_turns": 2.2637122249702086,
+        "completed_late_speed": 0.7411137557351933,
+        "completed_stalled": 3,
+        "completed_windows": [
+          {
+            "output_turns": 0.7824911207441879,
+            "load_ev": 26.22381848583491,
+            "heat_ev": 1.1871892125235692
+          },
+          {
+            "output_turns": 0.7404440143343314,
+            "load_ev": 24.612680226745614,
+            "heat_ev": 1.1784699278663369
+          },
+          {
+            "output_turns": 0.740777089891689,
+            "load_ev": 24.626617017398257,
+            "heat_ev": 1.1906341272419365
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 11,
+        "prescribed_only": 5,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9157744111941387,
+          0.6332978292263268
+        ]
+      },
+      "wide_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "ratio": 4,
+          "settled": 16,
+          "throughput": 15
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.4934917532633313,
+        "completed_late_speed": 0.09294440140891491,
+        "completed_stalled": 14,
+        "completed_windows": [
+          {
+            "output_turns": 0.3021805970462194,
+            "load_ev": 10.178559832815441,
+            "heat_ev": 1.3252237974404026
+          },
+          {
+            "output_turns": 0.10125462763300506,
+            "load_ev": 3.8543969863906264,
+            "heat_ev": 0.4277110758175494
+          },
+          {
+            "output_turns": 0.09005652858410682,
+            "load_ev": 3.494310052775149,
+            "heat_ev": 0.3606949620355517
+          }
+        ],
+        "prescribed_passes": 8,
+        "shared": 0,
+        "prescribed_only": 8,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      },
+      "compact_driver": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 4,
+        "failures": {
+          "settled": 12,
+          "throughput": 8
+        },
+        "mean_credit": 0.21840845391236557,
+        "delivery_zero": 0.22836132875052503,
+        "mean_success_delivery": 0.9134453150021001,
+        "mean_success_work_ev": 111.00535261004418,
+        "mean_success_support_nn": 4.803551005961448,
+        "mean_success_heat_ev": 4.738485946430848,
+        "actual_turns": 1.5327725515949144,
+        "completed_late_speed": 0.4509876514162825,
+        "completed_stalled": 8,
+        "completed_windows": [
+          {
+            "output_turns": 0.6304982724704671,
+            "load_ev": 20.87417025853274,
+            "heat_ev": 1.0128937081005078
+          },
+          {
+            "output_turns": 0.4514845049778374,
+            "load_ev": 15.19253207478037,
+            "heat_ev": 0.7981336715432821
+          },
+          {
+            "output_turns": 0.4507897741466098,
+            "load_ev": 15.16061094258752,
+            "heat_ev": 0.8018986590342876
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 4,
+        "prescribed_only": 12,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9134453150021001,
+          0.6885169172175958
+        ]
+      },
+      "compact_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "ratio": 7,
+          "settled": 16,
+          "throughput": 16
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.11169177283671454,
+        "completed_late_speed": -2.0926817339090875e-10,
+        "completed_stalled": 16,
+        "completed_windows": [
+          {
+            "output_turns": 0.11169177798227803,
+            "load_ev": 4.025983794763906,
+            "heat_ev": 0.6765974242350463
+          },
+          {
+            "output_turns": -5.158246712097965e-09,
+            "load_ev": 2.023186144797795e-07,
+            "heat_ev": 2.4729701485117633e-07
+          },
+          {
+            "output_turns": 1.2683230426383792e-11,
+            "load_ev": 0.0,
+            "heat_ev": 1.9186041644303486e-15
+          }
+        ],
+        "prescribed_passes": 3,
+        "shared": 0,
+        "prescribed_only": 3,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "by_load": {
+    "-1080": {
+      "compact_both": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 16,
+        "failures": {},
+        "mean_credit": 0.892562387756895,
+        "delivery_zero": 0.9269149265032457,
+        "mean_success_delivery": 0.9269149265032457,
+        "mean_success_work_ev": 113.41044818161177,
+        "mean_success_support_nn": 4.028013595252397,
+        "mean_success_heat_ev": 4.260099713188651,
+        "actual_turns": 2.7775716580498964,
+        "completed_late_speed": 0.9251863706226597,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.9275854948676466,
+            "load_ev": 37.92618703961046,
+            "heat_ev": 1.3917165406945484
+          },
+          {
+            "output_turns": 0.9246863237777715,
+            "load_ev": 37.719860570261474,
+            "heat_ev": 1.4244320680827314
+          },
+          {
+            "output_turns": 0.9252998394044781,
+            "load_ev": 37.764400571739834,
+            "heat_ev": 1.4439511044113706
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 16,
+        "prescribed_only": 0,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9269149265032457,
+          0.7270797530705165
+        ]
+      },
+      "wide_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "settled": 16,
+          "throughput": 14
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.8423009834569138,
+        "completed_late_speed": 0.139894130767079,
+        "completed_stalled": 13,
+        "completed_windows": [
+          {
+            "output_turns": 0.552700391834622,
+            "load_ev": 21.71392524789641,
+            "heat_ev": 2.140924706489189
+          },
+          {
+            "output_turns": 0.15540065343386086,
+            "load_ev": 5.979184932597849,
+            "heat_ev": 0.6216757219482645
+          },
+          {
+            "output_turns": 0.13419993818843096,
+            "load_ev": 5.232857100493195,
+            "heat_ev": 0.4930225116786382
+          }
+        ],
+        "prescribed_passes": 11,
+        "shared": 0,
+        "prescribed_only": 11,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      },
+      "compact_driver": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 16,
+        "failures": {},
+        "mean_credit": 0.8758332585085737,
+        "delivery_zero": 0.9082972465332587,
+        "mean_success_delivery": 0.9082972465332587,
+        "mean_success_work_ev": 111.28481744502176,
+        "mean_success_support_nn": 4.859247290829439,
+        "mean_success_heat_ev": 4.856152745715877,
+        "actual_turns": 2.741879622019007,
+        "completed_late_speed": 0.9130367710643056,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.9148515079237027,
+            "load_ev": 37.14881520050028,
+            "heat_ev": 1.5885659356551658
+          },
+          {
+            "output_turns": 0.9147101472273613,
+            "load_ev": 37.16057019400672,
+            "heat_ev": 1.640529450519693
+          },
+          {
+            "output_turns": 0.912317966867943,
+            "load_ev": 36.975432050514755,
+            "heat_ev": 1.627057359541018
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 16,
+        "prescribed_only": 0,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9082972465332587,
+          0.683449609830924
+        ]
+      },
+      "compact_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "ratio": 3,
+          "settled": 16,
+          "throughput": 16
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.18985562896234862,
+        "completed_late_speed": 2.519798569330725e-11,
+        "completed_stalled": 16,
+        "completed_windows": [
+          {
+            "output_turns": 0.18985583460505473,
+            "load_ev": 7.426020907133222,
+            "heat_ev": 1.0091318552750201
+          },
+          {
+            "output_turns": -2.0564319767459965e-07,
+            "load_ev": 2.4130122789345343e-06,
+            "heat_ev": 1.0498918374055033e-06
+          },
+          {
+            "output_turns": 4.915723957684169e-13,
+            "load_ev": 0.0,
+            "heat_ev": 0.0
+          }
+        ],
+        "prescribed_passes": 7,
+        "shared": 0,
+        "prescribed_only": 7,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      }
+    },
+    "-720": {
+      "compact_both": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 13,
+        "failures": {
+          "settled": 3
+        },
+        "mean_credit": 0.704026649069493,
+        "delivery_zero": 0.7448074252236162,
+        "mean_success_delivery": 0.9166860618136815,
+        "mean_success_work_ev": 73.39879915011281,
+        "mean_success_support_nn": 3.5771176849169604,
+        "mean_success_heat_ev": 3.874903960745356,
+        "actual_turns": 2.7286882256401332,
+        "completed_late_speed": 0.9080630135254901,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.9112745027388051,
+            "load_ev": 24.444001235323675,
+            "heat_ev": 1.3062551737636332
+          },
+          {
+            "output_turns": 0.9087350801403139,
+            "load_ev": 24.32307865169764,
+            "heat_ev": 1.3452243303756157
+          },
+          {
+            "output_turns": 0.9086786427610145,
+            "load_ev": 24.323776121918808,
+            "heat_ev": 1.3368577377805002
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 13,
+        "prescribed_only": 3,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9166860618136815,
+          0.5513542894532454
+        ]
+      },
+      "wide_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "ratio": 2,
+          "settled": 16,
+          "throughput": 16
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.3320321779053075,
+        "completed_late_speed": -3.230442470891026e-08,
+        "completed_stalled": 16,
+        "completed_windows": [
+          {
+            "output_turns": 0.3218656776250193,
+            "load_ev": 8.162276824635162,
+            "heat_ev": 1.3991668166463267
+          },
+          {
+            "output_turns": 0.010166500129670419,
+            "load_ev": 0.2739176411347771,
+            "heat_ev": 0.07541275338014292
+          },
+          {
+            "output_turns": 1.5061780856806527e-10,
+            "load_ev": 2.92741386687112e-11,
+            "heat_ev": 2.0603851957901043e-11
+          }
+        ],
+        "prescribed_passes": 1,
+        "shared": 0,
+        "prescribed_only": 1,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      },
+      "compact_driver": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 6,
+        "failures": {
+          "settled": 10
+        },
+        "mean_credit": 0.32025764355398,
+        "delivery_zero": 0.34040593512946116,
+        "mean_success_delivery": 0.9077491603452298,
+        "mean_success_work_ev": 72.34215833673348,
+        "mean_success_support_nn": 4.222482411489075,
+        "mean_success_heat_ev": 4.235896310046151,
+        "actual_turns": 2.68676989408742,
+        "completed_late_speed": 0.8945024896643403,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.8975437512579096,
+            "load_ev": 23.900598168508704,
+            "heat_ev": 1.483872204668072
+          },
+          {
+            "output_turns": 0.8941712684200973,
+            "load_ev": 23.73367418279744,
+            "heat_ev": 1.5068742200263503
+          },
+          {
+            "output_turns": 0.895054874409413,
+            "load_ev": 23.77494448819249,
+            "heat_ev": 1.5000663186115155
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 6,
+        "prescribed_only": 10,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9077491603452298,
+          0.5021445523277577
+        ]
+      },
+      "compact_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "ratio": 7,
+          "settled": 16,
+          "throughput": 16
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.06454043646136647,
+        "completed_late_speed": 4.67791682910918e-11,
+        "completed_stalled": 16,
+        "completed_windows": [
+          {
+            "output_turns": 0.06454043766921629,
+            "load_ev": 1.9989460195894824,
+            "heat_ev": 0.3554282598504977
+          },
+          {
+            "output_turns": -1.2107351111848194e-09,
+            "load_ev": 4.079511950472181e-09,
+            "heat_ev": 1.4052801491915012e-09
+          },
+          {
+            "output_turns": 2.8852931885343202e-12,
+            "load_ev": 0.0,
+            "heat_ev": 0.0
+          }
+        ],
+        "prescribed_passes": 0,
+        "shared": 0,
+        "prescribed_only": 0,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      }
+    },
+    "720": {
+      "compact_both": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 4,
+        "failures": {
+          "settled": 12
+        },
+        "mean_credit": 0.21402960440000848,
+        "delivery_zero": 0.22716656615722175,
+        "mean_success_delivery": 0.908666264628887,
+        "mean_success_work_ev": 72.51987817572929,
+        "mean_success_support_nn": 3.459528097441021,
+        "mean_success_heat_ev": 4.1835147691013,
+        "actual_turns": 2.6881655269558014,
+        "completed_late_speed": 0.8952102861874461,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.8986661044730433,
+            "load_ev": 23.931599959659852,
+            "heat_ev": 1.4868567804492991
+          },
+          {
+            "output_turns": 0.894760584911306,
+            "load_ev": 23.747014304793193,
+            "heat_ev": 1.5211796617070201
+          },
+          {
+            "output_turns": 0.8947388375714521,
+            "load_ev": 23.74211575039137,
+            "heat_ev": 1.5258525103022371
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 4,
+        "prescribed_only": 12,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.908666264628887,
+          0.4929317212144624
+        ]
+      },
+      "wide_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "settled": 16,
+          "throughput": 16
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.7275954749309533,
+        "completed_late_speed": 0.0829348098464131,
+        "completed_stalled": 13,
+        "completed_windows": [
+          {
+            "output_turns": 0.5000567527937034,
+            "load_ev": 12.234276481789031,
+            "heat_ev": 2.2735078461699616
+          },
+          {
+            "output_turns": 0.17440728575537173,
+            "load_ev": 4.282946839938927,
+            "heat_ev": 0.7319042395289275
+          },
+          {
+            "output_turns": 0.053131436381878214,
+            "load_ev": 1.3449821998371359,
+            "heat_ev": 0.2121470717136984
+          }
+        ],
+        "prescribed_passes": 1,
+        "shared": 0,
+        "prescribed_only": 1,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      },
+      "compact_driver": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "settled": 16
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 2.6360960976816497,
+        "completed_late_speed": 0.8784358088070907,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.8801216679165547,
+            "load_ev": 23.19860574786216,
+            "heat_ev": 1.6845655351229551
+          },
+          {
+            "output_turns": 0.8778859314871428,
+            "load_ev": 23.092941444819132,
+            "heat_ev": 1.7291746499580638
+          },
+          {
+            "output_turns": 0.8780884982779521,
+            "load_ev": 23.082846436469286,
+            "heat_ev": 1.6907926718553115
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 0,
+        "prescribed_only": 16,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      },
+      "compact_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "ratio": 5,
+          "settled": 16,
+          "throughput": 16
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.09947914885376138,
+        "completed_late_speed": 3.440414833813201e-10,
+        "completed_stalled": 16,
+        "completed_windows": [
+          {
+            "output_turns": 0.09947916013015196,
+            "load_ev": 2.745048513750366,
+            "heat_ev": 0.6684972039313006
+          },
+          {
+            "output_turns": -1.127891571369246e-08,
+            "load_ev": 5.2420783658302383e-08,
+            "heat_ev": 1.914152395789126e-08
+          },
+          {
+            "output_turns": 2.5251351277920955e-12,
+            "load_ev": 0.0,
+            "heat_ev": 0.0
+          }
+        ],
+        "prescribed_passes": 0,
+        "shared": 0,
+        "prescribed_only": 0,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      }
+    },
+    "1080": {
+      "compact_both": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 16,
+        "failures": {},
+        "mean_credit": 0.8776596007970757,
+        "delivery_zero": 0.9156981990129149,
+        "mean_success_delivery": 0.9156981990129149,
+        "mean_success_work_ev": 111.51687550652329,
+        "mean_success_support_nn": 4.124832797381838,
+        "mean_success_heat_ev": 4.822342776712558,
+        "actual_turns": 2.7462514240295395,
+        "completed_late_speed": 0.9145610085764003,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.916599319824552,
+            "load_ev": 37.24929158891435,
+            "heat_ev": 1.5873925064891947
+          },
+          {
+            "output_turns": 0.9154082961179092,
+            "load_ev": 37.18632085993466,
+            "heat_ev": 1.6247838452964156
+          },
+          {
+            "output_turns": 0.9142438080870782,
+            "load_ev": 37.081263057674285,
+            "heat_ev": 1.6101664249269478
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 16,
+        "prescribed_only": 0,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9156981990129149,
+          0.7049507468225392
+        ]
+      },
+      "wide_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "settled": 16,
+          "support": 1,
+          "throughput": 12
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 1.7822260804933274,
+        "completed_late_speed": 0.5222467605436142,
+        "completed_stalled": 5,
+        "completed_windows": [
+          {
+            "output_turns": 0.7210272204244109,
+            "load_ev": 27.50689414573425,
+            "heat_ev": 3.213853232279635
+          },
+          {
+            "output_turns": 0.5514348095933328,
+            "load_ev": 20.864466824568584,
+            "heat_ev": 2.5392823015651955
+          },
+          {
+            "output_turns": 0.5097640504755836,
+            "load_ev": 19.362416578926098,
+            "heat_ev": 2.2546464898841947
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 0,
+        "prescribed_only": 16,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      },
+      "compact_driver": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 9,
+        "failures": {
+          "settled": 7
+        },
+        "mean_credit": 0.48574748834621795,
+        "delivery_zero": 0.5093680167066695,
+        "mean_success_delivery": 0.9055431408118569,
+        "mean_success_work_ev": 109.72422491983329,
+        "mean_success_support_nn": 4.898877622968226,
+        "mean_success_heat_ev": 5.2969036285218385,
+        "actual_turns": 2.7069674956716216,
+        "completed_late_speed": 0.9016182706265591,
+        "completed_stalled": 0,
+        "completed_windows": [
+          {
+            "output_turns": 0.9044153351599704,
+            "load_ev": 36.58088396036625,
+            "heat_ev": 1.7842112832949544
+          },
+          {
+            "output_turns": 0.9012291865744377,
+            "load_ev": 36.35630929735297,
+            "heat_ev": 1.8114192643392184
+          },
+          {
+            "output_turns": 0.9013229739372135,
+            "load_ev": 36.356924389968015,
+            "heat_ev": 1.8109265528030378
+          }
+        ],
+        "prescribed_passes": 16,
+        "shared": 9,
+        "prescribed_only": 7,
+        "motor_only": 0,
+        "shared_delivery": [
+          0.9055431408118569,
+          0.6842893845799323
+        ]
+      },
+      "compact_stock": {
+        "trials": 16,
+        "completed": 16,
+        "passes": 0,
+        "failures": {
+          "ratio": 2,
+          "settled": 16,
+          "throughput": 16
+        },
+        "mean_credit": 0.0,
+        "delivery_zero": 0.0,
+        "mean_success_delivery": null,
+        "mean_success_work_ev": null,
+        "mean_success_support_nn": null,
+        "mean_success_heat_ev": null,
+        "actual_turns": 0.24612219908133967,
+        "completed_late_speed": -7.490666925182947e-10,
+        "completed_stalled": 16,
+        "completed_windows": [
+          {
+            "output_turns": 0.2461236642966513,
+            "load_ev": 9.737068079933353,
+            "heat_ev": 1.419573433443164
+          },
+          {
+            "output_turns": -1.4652188995772572e-06,
+            "load_ev": 0.0007454728749206468,
+            "heat_ev": 0.0009868352101528362
+          },
+          {
+            "output_turns": 3.5879351443513603e-12,
+            "load_ev": 0.0,
+            "heat_ev": 0.0
+          }
+        ],
+        "prescribed_passes": 2,
+        "shared": 0,
+        "prescribed_only": 2,
+        "motor_only": 0,
+        "shared_delivery": [
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "paired": {
+    "compact_both_vs_wide_stock": {
+      "credit": {
+        "difference": 0.6720695605058681,
+        "interval": [
+          0.6164930431926776,
+          0.7381045223143939
+        ],
+        "wins": 49,
+        "losses": 0,
+        "ties": 15
+      },
+      "pass_rate": {
+        "difference": 0.765625,
+        "interval": [
+          0.703125,
+          0.84375
+        ],
+        "wins": 49,
+        "losses": 0,
+        "ties": 15
+      },
+      "delivery_zero": {
+        "difference": 0.7036467792242497,
+        "interval": [
+          0.6444509320957484,
+          0.7734087435049839
+        ],
+        "wins": 49,
+        "losses": 0,
+        "ties": 15
+      },
+      "common": {
+        "count": 0,
+        "delivery_fraction": [
+          null,
+          null
+        ],
+        "load_work_ev": [
+          null,
+          null
+        ],
+        "late_throughput": [
+          null,
+          null
+        ],
+        "peak_reaction_nn": [
+          null,
+          null
+        ],
+        "mount_heat_ev": [
+          null,
+          null
+        ]
+      }
+    },
+    "compact_both_vs_compact_driver": {
+      "credit": {
+        "difference": 0.25160996290367516,
+        "interval": [
+          0.170316476341383,
+          0.34458389036248394
+        ],
+        "wins": 49,
+        "losses": 0,
+        "ties": 15
+      },
+      "pass_rate": {
+        "difference": 0.28125,
+        "interval": [
+          0.1875,
+          0.390625
+        ],
+        "wins": 18,
+        "losses": 0,
+        "ties": 46
+      },
+      "delivery_zero": {
+        "difference": 0.2641289796319023,
+        "interval": [
+          0.17782743014810373,
+          0.3625236998706865
+        ],
+        "wins": 49,
+        "losses": 0,
+        "ties": 15
+      },
+      "common": {
+        "count": 31,
+        "delivery_fraction": [
+          0.9229194084188386,
+          0.9073915862551687
+        ],
+        "load_work_ev": [
+          105.288556682645,
+          103.2944533361048
+        ],
+        "late_throughput": [
+          0.9209863994242053,
+          0.9090489752230134
+        ],
+        "peak_reaction_nn": [
+          3.920294707310309,
+          4.747508055771597
+        ],
+        "mount_heat_ev": [
+          4.305560453335931,
+          4.864063046723467
+        ]
+      }
+    },
+    "compact_both_vs_compact_stock": {
+      "credit": {
+        "difference": 0.6720695605058681,
+        "interval": [
+          0.6164930431926776,
+          0.7381045223143939
+        ],
+        "wins": 49,
+        "losses": 0,
+        "ties": 15
+      },
+      "pass_rate": {
+        "difference": 0.765625,
+        "interval": [
+          0.703125,
+          0.84375
+        ],
+        "wins": 49,
+        "losses": 0,
+        "ties": 15
+      },
+      "delivery_zero": {
+        "difference": 0.7036467792242497,
+        "interval": [
+          0.6444509320957484,
+          0.7734087435049839
+        ],
+        "wins": 49,
+        "losses": 0,
+        "ties": 15
+      },
+      "common": {
+        "count": 0,
+        "delivery_fraction": [
+          null,
+          null
+        ],
+        "load_work_ev": [
+          null,
+          null
+        ],
+        "late_throughput": [
+          null,
+          null
+        ],
+        "peak_reaction_nn": [
+          null,
+          null
+        ],
+        "mount_heat_ev": [
+          null,
+          null
+        ]
+      }
+    },
+    "compact_driver_vs_compact_stock": {
+      "credit": {
+        "difference": 0.4204595976021929,
+        "interval": [
+          0.3525806763639973,
+          0.4882020245479157
+        ],
+        "wins": 31,
+        "losses": 0,
+        "ties": 33
+      },
+      "pass_rate": {
+        "difference": 0.484375,
+        "interval": [
+          0.40625,
+          0.5625
+        ],
+        "wins": 31,
+        "losses": 0,
+        "ties": 33
+      },
+      "delivery_zero": {
+        "difference": 0.4395177995923473,
+        "interval": [
+          0.36749310627543763,
+          0.5115052672611078
+        ],
+        "wins": 31,
+        "losses": 0,
+        "ties": 33
+      },
+      "common": {
+        "count": 0,
+        "delivery_fraction": [
+          null,
+          null
+        ],
+        "load_work_ev": [
+          null,
+          null
+        ],
+        "late_throughput": [
+          null,
+          null
+        ],
+        "peak_reaction_nn": [
+          null,
+          null
+        ],
+        "mount_heat_ev": [
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "checks": {
+    "half": {
+      "compact_both": {
+        "lost": [],
+        "gained": [],
+        "both": 13,
+        "warm_credit": 0.7119695883551992,
+        "repeated_credit": 0.7119175597313969,
+        "mean_absolute_change": 0.0002438697120739769
+      },
+      "wide_stock": {
+        "lost": [],
+        "gained": [],
+        "both": 0,
+        "warm_credit": 0.0,
+        "repeated_credit": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "compact_driver": {
+        "lost": [],
+        "gained": [],
+        "both": 7,
+        "warm_credit": 0.3806894626560728,
+        "repeated_credit": 0.3809121814207266,
+        "mean_absolute_change": 0.00031427628012238584
+      },
+      "compact_stock": {
+        "lost": [],
+        "gained": [],
+        "both": 0,
+        "warm_credit": 0.0,
+        "repeated_credit": 0.0,
+        "mean_absolute_change": 0.0
+      }
+    },
+    "cold": {
+      "compact_both": {
+        "lost": [
+          33,
+          53,
+          57
+        ],
+        "gained": [
+          41
+        ],
+        "both": 10,
+        "warm_credit": 0.7119695883551992,
+        "repeated_credit": 0.5975874581444838,
+        "mean_absolute_change": 0.22124644401665972
+      },
+      "wide_stock": {
+        "lost": [],
+        "gained": [],
+        "both": 0,
+        "warm_credit": 0.0,
+        "repeated_credit": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "compact_driver": {
+        "lost": [
+          17,
+          57,
+          61
+        ],
+        "gained": [],
+        "both": 4,
+        "warm_credit": 0.3806894626560728,
+        "repeated_credit": 0.21840845391236557,
+        "mean_absolute_change": 0.1622810087437072
+      },
+      "compact_stock": {
+        "lost": [],
+        "gained": [],
+        "both": 0,
+        "warm_credit": 0.0,
+        "repeated_credit": 0.0,
+        "mean_absolute_change": 0.0
+      }
+    }
+  },
+  "intervals": {
+    "draws": 8192,
+    "seed": 7802331,
+    "unit": "installation",
+    "strata": "signed load",
+    "percentiles": [
+      2.5,
+      97.5
+    ]
+  }
+}

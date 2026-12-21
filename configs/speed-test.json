@@ -1,0 +1,23 @@
+{
+  "version": "speed-holdout-v1",
+  "primary": "Paired change in pass fraction from anchor to expanded at 21 through 33 ps per pitch",
+  "seed": 1137164,
+  "pitch": [21, 24, 27, 30, 33, 36, 39, 48],
+  "load": [700, 1250, -925],
+  "fast_limit_ps": 33,
+  "protocol": {
+    "confirm": {"pitches": 16, "dt": 0.005},
+    "refine": {"pitches": 16, "dt": 0.0025},
+    "long": {"pitches": 160, "dt": 0.005}
+  },
+  "contrasts": [
+    ["expanded", "anchor"], ["expanded", "standard"], ["expanded", "fixed"],
+    ["expanded", "survey"], ["expanded", "prior"], ["expanded", "intact"],
+    ["expanded", "new_mount"], ["expanded", "new_rows"],
+    ["new_mount", "anchor"], ["new_rows", "anchor"], ["standard", "anchor"],
+    ["fixed", "anchor"], ["survey", "anchor"]
+  ],
+  "subset": ["expanded", "anchor", "standard", "fixed"],
+  "block": 12,
+  "uncertainty": {"draws": 8192, "seed": 900186, "interval": [0.025,0.975]}
+}

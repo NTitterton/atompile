@@ -1,0 +1,185 @@
+{
+  "runs": [
+    {
+      "seed": 42,
+      "supervised": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 38,
+        "mean_rank": 1.899999976158142,
+        "feasible_cost_gap": 0.055855780839920044
+      },
+      "self_play": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 36,
+        "mean_rank": 2.0625,
+        "feasible_cost_gap": 0.06743644177913666
+      },
+      "supervised_verify5": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 74,
+        "mean_rank": 1.0750000476837158,
+        "feasible_cost_gap": 0.004962199367582798
+      },
+      "self_play_verify5": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 77,
+        "mean_rank": 1.037500023841858,
+        "feasible_cost_gap": 0.0032780468463897705
+      }
+    },
+    {
+      "seed": 17,
+      "supervised": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 41,
+        "mean_rank": 1.875,
+        "feasible_cost_gap": 0.05440450832247734
+      },
+      "self_play": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 42,
+        "mean_rank": 2.0374999046325684,
+        "feasible_cost_gap": 0.05192304775118828
+      },
+      "supervised_verify5": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 77,
+        "mean_rank": 1.037500023841858,
+        "feasible_cost_gap": 0.0021544068586081266
+      },
+      "self_play_verify5": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 79,
+        "mean_rank": 1.0125000476837158,
+        "feasible_cost_gap": 0.0013350934023037553
+      }
+    },
+    {
+      "seed": 89,
+      "supervised": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 33,
+        "mean_rank": 2.262500047683716,
+        "feasible_cost_gap": 0.07465969026088715
+      },
+      "self_play": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 32,
+        "mean_rank": 2.6624999046325684,
+        "feasible_cost_gap": 0.08876992762088776
+      },
+      "supervised_verify5": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 75,
+        "mean_rank": 1.0625,
+        "feasible_cost_gap": 0.00409736018627882
+      },
+      "self_play_verify5": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 77,
+        "mean_rank": 1.037500023841858,
+        "feasible_cost_gap": 0.0032780468463897705
+      }
+    },
+    {
+      "seed": 113,
+      "supervised": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 35,
+        "mean_rank": 1.975000023841858,
+        "feasible_cost_gap": 0.07083183526992798
+      },
+      "self_play": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 35,
+        "mean_rank": 1.975000023841858,
+        "feasible_cost_gap": 0.0710998997092247
+      },
+      "supervised_verify5": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 75,
+        "mean_rank": 1.0625,
+        "feasible_cost_gap": 0.00409736018627882
+      },
+      "self_play_verify5": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 77,
+        "mean_rank": 1.037500023841858,
+        "feasible_cost_gap": 0.0032780468463897705
+      }
+    },
+    {
+      "seed": 2026,
+      "supervised": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 36,
+        "mean_rank": 2.1500000953674316,
+        "feasible_cost_gap": 0.07241509854793549
+      },
+      "self_play": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 33,
+        "mean_rank": 2.25,
+        "feasible_cost_gap": 0.077093206346035
+      },
+      "supervised_verify5": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 72,
+        "mean_rank": 1.100000023841858,
+        "feasible_cost_gap": 0.006905152462422848
+      },
+      "self_play_verify5": {
+        "feasible": 80,
+        "tasks": 80,
+        "optimal": 74,
+        "mean_rank": 1.0750000476837158,
+        "feasible_cost_gap": 0.005863829515874386
+      }
+    }
+  ],
+  "means": {
+    "supervised": {
+      "feasible": 80.0,
+      "optimal": 36.6,
+      "mean_rank": 2.0325000286102295,
+      "feasible_cost_gap": 0.0656333826482296
+    },
+    "self_play": {
+      "feasible": 80.0,
+      "optimal": 35.6,
+      "mean_rank": 2.197499966621399,
+      "feasible_cost_gap": 0.07126450464129448
+    },
+    "supervised_verify5": {
+      "feasible": 80.0,
+      "optimal": 74.6,
+      "mean_rank": 1.0675000190734862,
+      "feasible_cost_gap": 0.004443295812234282
+    },
+    "self_play_verify5": {
+      "feasible": 80.0,
+      "optimal": 76.8,
+      "mean_rank": 1.040000033378601,
+      "feasible_cost_gap": 0.0034066126914694904
+    }
+  }
+}

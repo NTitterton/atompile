@@ -1,0 +1,1990 @@
+{
+  "program": {
+    "version": "parked-drive-v1",
+    "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+    "parent": "reducer-game-v1",
+    "layout": [
+      121.55,
+      3.5,
+      0.46,
+      100,
+      0.3,
+      1.4
+    ],
+    "slot": "top pure fixed policy on the development starts",
+    "wheel": "S32",
+    "load_pn_nm": -1620,
+    "pitch_ps": 150,
+    "limit_nn": 8,
+    "starts": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "mount": {
+      "span": 0.25,
+      "axial": 0.9,
+      "scale": 0.01
+    },
+    "cases": {
+      "original": 0,
+      "quarter": 0.25
+    },
+    "calibration": {
+      "offsets": [
+        -0.5,
+        -0.375,
+        -0.25,
+        -0.125,
+        0,
+        0.125,
+        0.25,
+        0.375,
+        0.5
+      ],
+      "seed": 417881,
+      "known": [
+        7,
+        8
+      ],
+      "new_draws": 7,
+      "pitches": 32,
+      "dt_ps": [
+        0.01
+      ],
+      "selection": "half mean and half mean of worst three, then mean, smaller absolute offset then smaller signed offset"
+    },
+    "test": {
+      "seed": 417883,
+      "draws_per_tooth": 8,
+      "pitches": 32,
+      "dt_ps": [
+        0.005,
+        0.0025
+      ],
+      "primary": "quarter minus original in mean delivery with failures zero at 5 fs",
+      "bootstrap": {
+        "seed": 417886,
+        "draws": 8192,
+        "quantiles": [
+          0.05,
+          0.95
+        ],
+        "within": "tooth"
+      }
+    },
+    "jitter": {
+      "pitches": 32,
+      "dt_ps": [
+        0.005
+      ],
+      "max_error_teeth": 0.025,
+      "seed": 417887
+    },
+    "duration": {
+      "pitches": 96,
+      "dt_ps": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "energy": "ordinary credited delivery on both shafts initially at rest. Also add the positive difference in initial seated contact energy relative to zero offset, without credit for a reduction"
+  },
+  "selection": {
+    "angle": 0.25,
+    "scores": [
+      {
+        "offset": -0.5,
+        "values": [
+          0.0,
+          0.8124849223275562,
+          0.0,
+          0.0,
+          0.0,
+          0.8125437398765727,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.1805587402449032,
+        "worst": [
+          0,
+          2,
+          3
+        ],
+        "adversary": 0.0,
+        "robust": 0.0902793701224516
+      },
+      {
+        "offset": -0.375,
+        "values": [
+          0.0,
+          0.8215615859279455,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.832005901034697,
+          0.0,
+          0.0
+        ],
+        "mean": 0.18372972077362693,
+        "worst": [
+          0,
+          2,
+          3
+        ],
+        "adversary": 0.0,
+        "robust": 0.09186486038681346
+      },
+      {
+        "offset": -0.25,
+        "values": [
+          0.0,
+          0.819447391571977,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8248871942691738,
+          0.0
+        ],
+        "mean": 0.18270384287123898,
+        "worst": [
+          0,
+          2,
+          3
+        ],
+        "adversary": 0.0,
+        "robust": 0.09135192143561949
+      },
+      {
+        "offset": -0.125,
+        "values": [
+          0.0,
+          0.8232276253006269,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.09146973614451409,
+        "worst": [
+          0,
+          2,
+          3
+        ],
+        "adversary": 0.0,
+        "robust": 0.045734868072257046
+      },
+      {
+        "offset": 0,
+        "values": [
+          0.0,
+          0.8169806978874791,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.09077563309860878,
+        "worst": [
+          0,
+          2,
+          3
+        ],
+        "adversary": 0.0,
+        "robust": 0.04538781654930439
+      },
+      {
+        "offset": 0.125,
+        "values": [
+          0.0,
+          0.8188214156167496,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8253901548924223,
+          0.0,
+          0.8323043356762702
+        ],
+        "mean": 0.2751684340206047,
+        "worst": [
+          0,
+          2,
+          3
+        ],
+        "adversary": 0.0,
+        "robust": 0.13758421701030235
+      },
+      {
+        "offset": 0.25,
+        "values": [
+          0.0,
+          0.8243057757698226,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8299672615289725,
+          0.0,
+          0.8329808594755692
+        ],
+        "mean": 0.27636154408604047,
+        "worst": [
+          0,
+          2,
+          3
+        ],
+        "adversary": 0.0,
+        "robust": 0.13818077204302023
+      },
+      {
+        "offset": 0.375,
+        "values": [
+          0.0,
+          0.8271798064544515,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.09190886738382795,
+        "worst": [
+          0,
+          2,
+          3
+        ],
+        "adversary": 0.0,
+        "robust": 0.04595443369191397
+      },
+      {
+        "offset": 0.5,
+        "values": [
+          0.0,
+          0.8245069343352692,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0916118815928077,
+        "worst": [
+          0,
+          2,
+          3
+        ],
+        "adversary": 0.0,
+        "robust": 0.04580594079640385
+      }
+    ],
+    "source": "ee908600388c4a890b5d50df554ea3f00557b7f2b6e2445c8172790192b7d5bd"
+  },
+  "through": "duration",
+  "stages": {
+    "calibration": {
+      "trials": 81,
+      "steps": 38880000,
+      "id": "beecae7aabfab07b8df17d2d7f5aa00e3779dbe83ec052dc2770dc3f20f69267",
+      "sha256": "ee908600388c4a890b5d50df554ea3f00557b7f2b6e2445c8172790192b7d5bd",
+      "max_contact_difference": 1.652671055563104e-14
+    },
+    "test": {
+      "trials": 128,
+      "steps": 184320000,
+      "id": "625d2b2a7a0c196d452d758713f138a90fcf5fb6aeac5386fa50032e8082e3d4",
+      "sha256": "f33c7b3f9924c14b16c9c1f188599e1632b86a56ba977bd542f131910947948a",
+      "max_contact_difference": 2.1483384732637334e-14
+    },
+    "jitter": {
+      "trials": 64,
+      "steps": 61440000,
+      "id": "2b4a79713275d49948d228f1099e2468888ec85a244f4efdec3f6d59adfffff8",
+      "sha256": "c801aa2b4327fec874fe638fa825dbd607c01744a2d1f4944d7e9b009889b6db",
+      "max_contact_difference": 8.83332035989115e-15
+    },
+    "duration": {
+      "trials": 24,
+      "steps": 80640000,
+      "id": "46f06405bdfe11664c06826c7e9b0b8d2418f25390b5ae47ca2f4c44994e292d",
+      "sha256": "12eca88b21ae198e024ecb604ea6c0671e0b7e941c81fb82384768cae9f4a0f3",
+      "max_contact_difference": 1.0731609286114552e-14
+    }
+  },
+  "test": {
+    "0.005": {
+      "original": {
+        "offset": 0,
+        "n": 32,
+        "passed": 2,
+        "score": 0.05193875227493037,
+        "credit": 0.0625,
+        "failures": {
+          "phase": 9,
+          "ratio": 21,
+          "throughput": 21,
+          "settled": 21,
+          "support": 7
+        },
+        "passed_metrics": {
+          "n": 2,
+          "delivery_fraction": 0.8310200363988859,
+          "mount_heat_ev": 10.136136013283792,
+          "positive_work_ev": 81.13377916230688,
+          "net_work_ev": 81.13377916230688,
+          "load_work_ev": 67.426330057295,
+          "throughput": 0.9048751838831116,
+          "late_throughput": 1.0146228604070453,
+          "peak_reaction_nn": 7.8425463235410175,
+          "peak_driver_nn": 7.8425463235410175,
+          "peak_follower_nn": 7.1692847117221845,
+          "energy_error_fraction": 3.1580997892962104e-08
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.4738781180297285,
+          "mount_heat_ev": 3.494826843419576,
+          "positive_work_ev": 28.33003140672665,
+          "net_work_ev": 27.72926773530475,
+          "load_work_ev": 23.111556905727742,
+          "throughput": 0.3108992602650021,
+          "late_throughput": 0.34430196247719064,
+          "peak_reaction_nn": 4.743166591568602,
+          "peak_driver_nn": 4.688372782769628,
+          "peak_follower_nn": 4.446322965137501,
+          "energy_error_fraction": 1.1570548807814417e-08
+        },
+        "worst_peak_nn": 9.8923346097878,
+        "passed_ids": [
+          16,
+          24
+        ],
+        "by_tooth": {
+          "1": [
+            2,
+            8
+          ],
+          "3": [
+            0,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 2,
+          "left_common": {
+            "n": 2,
+            "delivery_fraction": 0.8310200363988859,
+            "mount_heat_ev": 10.136136013283792,
+            "positive_work_ev": 81.13377916230688,
+            "net_work_ev": 81.13377916230688,
+            "load_work_ev": 67.426330057295,
+            "throughput": 0.9048751838831116,
+            "late_throughput": 1.0146228604070453,
+            "peak_reaction_nn": 7.8425463235410175,
+            "peak_driver_nn": 7.8425463235410175,
+            "peak_follower_nn": 7.1692847117221845,
+            "energy_error_fraction": 3.1580997892962104e-08
+          },
+          "right_common": {
+            "n": 2,
+            "delivery_fraction": 0.8310200363988859,
+            "mount_heat_ev": 10.136136013283792,
+            "positive_work_ev": 81.13377916230688,
+            "net_work_ev": 81.13377916230688,
+            "load_work_ev": 67.426330057295,
+            "throughput": 0.9048751838831116,
+            "late_throughput": 1.0146228604070453,
+            "peak_reaction_nn": 7.8425463235410175,
+            "peak_driver_nn": 7.8425463235410175,
+            "peak_follower_nn": 7.1692847117221845,
+            "energy_error_fraction": 3.1580997892962104e-08
+          },
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_surcharge_ev": 0.0,
+        "max_surcharge_ev": 0.0,
+        "scored_with_surcharge": 0.05193875227493037,
+        "contact_missing": 0,
+        "stalled": 21,
+        "mean_first_pitch_progress": 0.1842613743275497
+      },
+      "quarter": {
+        "offset": 0.25,
+        "n": 32,
+        "passed": 6,
+        "score": 0.1553178578370575,
+        "credit": 0.1875,
+        "failures": {
+          "support": 13,
+          "ratio": 8,
+          "throughput": 8,
+          "settled": 8,
+          "phase": 12
+        },
+        "passed_metrics": {
+          "n": 6,
+          "delivery_fraction": 0.8283619084643067,
+          "mount_heat_ev": 10.323273119515163,
+          "positive_work_ev": 80.18617951261075,
+          "net_work_ev": 80.18617951261075,
+          "load_work_ev": 66.42575203795477,
+          "throughput": 0.8999760718928772,
+          "late_throughput": 1.0100062196055477,
+          "peak_reaction_nn": 7.519102512622385,
+          "peak_driver_nn": 7.519102512622385,
+          "peak_follower_nn": 6.890123989907124,
+          "energy_error_fraction": 3.2534781095128126e-08
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.7203990161023994,
+          "mount_heat_ev": 7.682625096680914,
+          "positive_work_ev": 60.0923961691122,
+          "net_work_ev": 59.7676749610021,
+          "load_work_ev": 49.667854148727486,
+          "throughput": 0.6726419015080655,
+          "late_throughput": 0.7483939618644329,
+          "peak_reaction_nn": 7.027093731040797,
+          "peak_driver_nn": 6.997268386156545,
+          "peak_follower_nn": 6.483219630064819,
+          "energy_error_fraction": 2.508335407763334e-08
+        },
+        "worst_peak_nn": 8.694982126024414,
+        "passed_ids": [
+          12,
+          13,
+          17,
+          24,
+          25,
+          29
+        ],
+        "by_tooth": {
+          "1": [
+            2,
+            8
+          ],
+          "3": [
+            4,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.10337910556212715,
+          "gained": 5,
+          "lost": 1,
+          "common": 1,
+          "left_common": {
+            "n": 1,
+            "delivery_fraction": 0.823245130200667,
+            "mount_heat_ev": 10.734535155961359,
+            "positive_work_ev": 80.37332707743593,
+            "net_work_ev": 80.37332707743593,
+            "load_work_ev": 66.16695011452454,
+            "throughput": 0.9004457057164468,
+            "late_throughput": 1.0024766706641015,
+            "peak_reaction_nn": 7.0378592250321415,
+            "peak_driver_nn": 7.0378592250321415,
+            "peak_follower_nn": 6.558265444600386,
+            "energy_error_fraction": 3.3073098191225e-08
+          },
+          "right_common": {
+            "n": 1,
+            "delivery_fraction": 0.828528383694027,
+            "mount_heat_ev": 10.071421327742089,
+            "positive_work_ev": 80.1168057090529,
+            "net_work_ev": 80.1168057090529,
+            "load_work_ev": 66.37904754085,
+            "throughput": 0.8932476057172059,
+            "late_throughput": 1.0088955951690712,
+            "peak_reaction_nn": 7.7977919680739545,
+            "peak_driver_nn": 7.7977919680739545,
+            "peak_follower_nn": 7.0214241543893765,
+            "energy_error_fraction": 3.222299369082103e-08
+          },
+          "interval": [
+            0.025309805537285512,
+            0.1815522276207463
+          ]
+        },
+        "mean_surcharge_ev": 0.1280943439419581,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.1550486531525868,
+        "contact_missing": 0,
+        "stalled": 8,
+        "mean_first_pitch_progress": 0.21381253585618296
+      },
+      "selected": {
+        "offset": 0.25,
+        "n": 32,
+        "passed": 6,
+        "score": 0.1553178578370575,
+        "credit": 0.1875,
+        "failures": {
+          "support": 13,
+          "ratio": 8,
+          "throughput": 8,
+          "settled": 8,
+          "phase": 12
+        },
+        "passed_metrics": {
+          "n": 6,
+          "delivery_fraction": 0.8283619084643067,
+          "mount_heat_ev": 10.323273119515163,
+          "positive_work_ev": 80.18617951261075,
+          "net_work_ev": 80.18617951261075,
+          "load_work_ev": 66.42575203795477,
+          "throughput": 0.8999760718928772,
+          "late_throughput": 1.0100062196055477,
+          "peak_reaction_nn": 7.519102512622385,
+          "peak_driver_nn": 7.519102512622385,
+          "peak_follower_nn": 6.890123989907124,
+          "energy_error_fraction": 3.2534781095128126e-08
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.7203990161023994,
+          "mount_heat_ev": 7.682625096680914,
+          "positive_work_ev": 60.0923961691122,
+          "net_work_ev": 59.7676749610021,
+          "load_work_ev": 49.667854148727486,
+          "throughput": 0.6726419015080655,
+          "late_throughput": 0.7483939618644329,
+          "peak_reaction_nn": 7.027093731040797,
+          "peak_driver_nn": 6.997268386156545,
+          "peak_follower_nn": 6.483219630064819,
+          "energy_error_fraction": 2.508335407763334e-08
+        },
+        "worst_peak_nn": 8.694982126024414,
+        "passed_ids": [
+          12,
+          13,
+          17,
+          24,
+          25,
+          29
+        ],
+        "by_tooth": {
+          "1": [
+            2,
+            8
+          ],
+          "3": [
+            4,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.10337910556212715,
+          "gained": 5,
+          "lost": 1,
+          "common": 1,
+          "left_common": {
+            "n": 1,
+            "delivery_fraction": 0.823245130200667,
+            "mount_heat_ev": 10.734535155961359,
+            "positive_work_ev": 80.37332707743593,
+            "net_work_ev": 80.37332707743593,
+            "load_work_ev": 66.16695011452454,
+            "throughput": 0.9004457057164468,
+            "late_throughput": 1.0024766706641015,
+            "peak_reaction_nn": 7.0378592250321415,
+            "peak_driver_nn": 7.0378592250321415,
+            "peak_follower_nn": 6.558265444600386,
+            "energy_error_fraction": 3.3073098191225e-08
+          },
+          "right_common": {
+            "n": 1,
+            "delivery_fraction": 0.828528383694027,
+            "mount_heat_ev": 10.071421327742089,
+            "positive_work_ev": 80.1168057090529,
+            "net_work_ev": 80.1168057090529,
+            "load_work_ev": 66.37904754085,
+            "throughput": 0.8932476057172059,
+            "late_throughput": 1.0088955951690712,
+            "peak_reaction_nn": 7.7977919680739545,
+            "peak_driver_nn": 7.7977919680739545,
+            "peak_follower_nn": 7.0214241543893765,
+            "energy_error_fraction": 3.222299369082103e-08
+          },
+          "interval": [
+            0.025309805537285512,
+            0.1815522276207463
+          ]
+        },
+        "mean_surcharge_ev": 0.1280943439419581,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.1550486531525868,
+        "contact_missing": 0,
+        "stalled": 8,
+        "mean_first_pitch_progress": 0.21381253585618296
+      }
+    },
+    "0.0025": {
+      "original": {
+        "offset": 0,
+        "n": 32,
+        "passed": 2,
+        "score": 0.051937935644832386,
+        "credit": 0.0625,
+        "failures": {
+          "phase": 9,
+          "ratio": 21,
+          "throughput": 21,
+          "settled": 21,
+          "support": 7
+        },
+        "passed_metrics": {
+          "n": 2,
+          "delivery_fraction": 0.8310069703173182,
+          "mount_heat_ev": 10.134105510006087,
+          "positive_work_ev": 81.13899232891092,
+          "net_work_ev": 81.13899232891092,
+          "load_work_ev": 67.42960219653119,
+          "throughput": 0.9049101460547073,
+          "late_throughput": 1.014692787695364,
+          "peak_reaction_nn": 7.842586393753368,
+          "peak_driver_nn": 7.842586393753368,
+          "peak_follower_nn": 7.169283312559678,
+          "energy_error_fraction": 7.893195973488287e-09
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.4745112598385137,
+          "mount_heat_ev": 3.4896991062387497,
+          "positive_work_ev": 28.394739324162344,
+          "net_work_ev": 27.793975650683713,
+          "load_work_ev": 23.216494731316587,
+          "throughput": 0.31182390461172904,
+          "late_throughput": 0.3461513103725005,
+          "peak_reaction_nn": 4.752029834890669,
+          "peak_driver_nn": 4.69723611569007,
+          "peak_follower_nn": 4.449749099893768,
+          "energy_error_fraction": 2.898799816495833e-09
+        },
+        "worst_peak_nn": 9.978504669557758,
+        "passed_ids": [
+          16,
+          24
+        ],
+        "by_tooth": {
+          "1": [
+            2,
+            8
+          ],
+          "3": [
+            0,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 2,
+          "left_common": {
+            "n": 2,
+            "delivery_fraction": 0.8310069703173182,
+            "mount_heat_ev": 10.134105510006087,
+            "positive_work_ev": 81.13899232891092,
+            "net_work_ev": 81.13899232891092,
+            "load_work_ev": 67.42960219653119,
+            "throughput": 0.9049101460547073,
+            "late_throughput": 1.014692787695364,
+            "peak_reaction_nn": 7.842586393753368,
+            "peak_driver_nn": 7.842586393753368,
+            "peak_follower_nn": 7.169283312559678,
+            "energy_error_fraction": 7.893195973488287e-09
+          },
+          "right_common": {
+            "n": 2,
+            "delivery_fraction": 0.8310069703173182,
+            "mount_heat_ev": 10.134105510006087,
+            "positive_work_ev": 81.13899232891092,
+            "net_work_ev": 81.13899232891092,
+            "load_work_ev": 67.42960219653119,
+            "throughput": 0.9049101460547073,
+            "late_throughput": 1.014692787695364,
+            "peak_reaction_nn": 7.842586393753368,
+            "peak_driver_nn": 7.842586393753368,
+            "peak_follower_nn": 7.169283312559678,
+            "energy_error_fraction": 7.893195973488287e-09
+          },
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_surcharge_ev": 0.0,
+        "max_surcharge_ev": 0.0,
+        "scored_with_surcharge": 0.051937935644832386,
+        "contact_missing": 0,
+        "stalled": 21,
+        "mean_first_pitch_progress": 0.1842613743293749
+      },
+      "quarter": {
+        "offset": 0.25,
+        "n": 32,
+        "passed": 7,
+        "score": 0.1816425146211599,
+        "credit": 0.21875,
+        "failures": {
+          "support": 12,
+          "ratio": 8,
+          "throughput": 8,
+          "settled": 8,
+          "phase": 12
+        },
+        "passed_metrics": {
+          "n": 7,
+          "delivery_fraction": 0.8303657811253025,
+          "mount_heat_ev": 10.201832465109808,
+          "positive_work_ev": 80.29361413755251,
+          "net_work_ev": 80.29361413755251,
+          "load_work_ev": 66.67660768548508,
+          "throughput": 0.9008527233783399,
+          "late_throughput": 1.007118048622704,
+          "peak_reaction_nn": 7.55315296761154,
+          "peak_driver_nn": 7.55315296761154,
+          "peak_follower_nn": 6.911863295875739,
+          "energy_error_fraction": 8.02350931468695e-09
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.7198933084375806,
+          "mount_heat_ev": 7.716250039625275,
+          "positive_work_ev": 60.00567422417012,
+          "net_work_ev": 59.680953019416364,
+          "load_work_ev": 49.552483539918065,
+          "throughput": 0.6715534034050459,
+          "late_throughput": 0.7462169288640081,
+          "peak_reaction_nn": 7.011642002474405,
+          "peak_driver_nn": 6.981816644587982,
+          "peak_follower_nn": 6.46801625822932,
+          "energy_error_fraction": 6.280676533367226e-09
+        },
+        "worst_peak_nn": 8.6949746682525,
+        "passed_ids": [
+          12,
+          13,
+          17,
+          24,
+          25,
+          28,
+          29
+        ],
+        "by_tooth": {
+          "1": [
+            3,
+            8
+          ],
+          "3": [
+            4,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.12970457897632753,
+          "gained": 6,
+          "lost": 1,
+          "common": 1,
+          "left_common": {
+            "n": 1,
+            "delivery_fraction": 0.8232443474782445,
+            "mount_heat_ev": 10.734563027301782,
+            "positive_work_ev": 80.37331192104996,
+            "net_work_ev": 80.37331192104996,
+            "load_work_ev": 66.16687472711018,
+            "throughput": 0.9004454091425272,
+            "late_throughput": 1.0024760664674255,
+            "peak_reaction_nn": 7.037854086291713,
+            "peak_driver_nn": 7.037854086291713,
+            "peak_follower_nn": 6.558260411129974,
+            "energy_error_fraction": 8.266502134323399e-09
+          },
+          "right_common": {
+            "n": 1,
+            "delivery_fraction": 0.8285024013386666,
+            "mount_heat_ev": 10.067358763960513,
+            "positive_work_ev": 80.12723872802658,
+            "net_work_ev": 80.12723872802658,
+            "load_work_ev": 66.38560969880663,
+            "throughput": 0.8933177193442654,
+            "late_throughput": 1.0090358647607687,
+            "peak_reaction_nn": 7.79779410942819,
+            "peak_driver_nn": 7.79779410942819,
+            "peak_follower_nn": 7.021420470530694,
+            "energy_error_fraction": 8.052193781119428e-09
+          },
+          "interval": [
+            0.026294551766442492,
+            0.23310149502984234
+          ]
+        },
+        "mean_surcharge_ev": 0.1280943439419581,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.1813252655303539,
+        "contact_missing": 0,
+        "stalled": 8,
+        "mean_first_pitch_progress": 0.21381253656689161
+      },
+      "selected": {
+        "offset": 0.25,
+        "n": 32,
+        "passed": 7,
+        "score": 0.1816425146211599,
+        "credit": 0.21875,
+        "failures": {
+          "support": 12,
+          "ratio": 8,
+          "throughput": 8,
+          "settled": 8,
+          "phase": 12
+        },
+        "passed_metrics": {
+          "n": 7,
+          "delivery_fraction": 0.8303657811253025,
+          "mount_heat_ev": 10.201832465109808,
+          "positive_work_ev": 80.29361413755251,
+          "net_work_ev": 80.29361413755251,
+          "load_work_ev": 66.67660768548508,
+          "throughput": 0.9008527233783399,
+          "late_throughput": 1.007118048622704,
+          "peak_reaction_nn": 7.55315296761154,
+          "peak_driver_nn": 7.55315296761154,
+          "peak_follower_nn": 6.911863295875739,
+          "energy_error_fraction": 8.02350931468695e-09
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.7198933084375806,
+          "mount_heat_ev": 7.716250039625275,
+          "positive_work_ev": 60.00567422417012,
+          "net_work_ev": 59.680953019416364,
+          "load_work_ev": 49.552483539918065,
+          "throughput": 0.6715534034050459,
+          "late_throughput": 0.7462169288640081,
+          "peak_reaction_nn": 7.011642002474405,
+          "peak_driver_nn": 6.981816644587982,
+          "peak_follower_nn": 6.46801625822932,
+          "energy_error_fraction": 6.280676533367226e-09
+        },
+        "worst_peak_nn": 8.6949746682525,
+        "passed_ids": [
+          12,
+          13,
+          17,
+          24,
+          25,
+          28,
+          29
+        ],
+        "by_tooth": {
+          "1": [
+            3,
+            8
+          ],
+          "3": [
+            4,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.12970457897632753,
+          "gained": 6,
+          "lost": 1,
+          "common": 1,
+          "left_common": {
+            "n": 1,
+            "delivery_fraction": 0.8232443474782445,
+            "mount_heat_ev": 10.734563027301782,
+            "positive_work_ev": 80.37331192104996,
+            "net_work_ev": 80.37331192104996,
+            "load_work_ev": 66.16687472711018,
+            "throughput": 0.9004454091425272,
+            "late_throughput": 1.0024760664674255,
+            "peak_reaction_nn": 7.037854086291713,
+            "peak_driver_nn": 7.037854086291713,
+            "peak_follower_nn": 6.558260411129974,
+            "energy_error_fraction": 8.266502134323399e-09
+          },
+          "right_common": {
+            "n": 1,
+            "delivery_fraction": 0.8285024013386666,
+            "mount_heat_ev": 10.067358763960513,
+            "positive_work_ev": 80.12723872802658,
+            "net_work_ev": 80.12723872802658,
+            "load_work_ev": 66.38560969880663,
+            "throughput": 0.8933177193442654,
+            "late_throughput": 1.0090358647607687,
+            "peak_reaction_nn": 7.79779410942819,
+            "peak_driver_nn": 7.79779410942819,
+            "peak_follower_nn": 7.021420470530694,
+            "energy_error_fraction": 8.052193781119428e-09
+          },
+          "interval": [
+            0.026294551766442492,
+            0.23310149502984234
+          ]
+        },
+        "mean_surcharge_ev": 0.1280943439419581,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.1813252655303539,
+        "contact_missing": 0,
+        "stalled": 8,
+        "mean_first_pitch_progress": 0.21381253656689161
+      }
+    }
+  },
+  "jitter": {
+    "0.005": {
+      "original": {
+        "offset": 0,
+        "n": 32,
+        "passed": 2,
+        "score": 0.05155867716112336,
+        "credit": 0.0625,
+        "failures": {
+          "ratio": 22,
+          "throughput": 22,
+          "settled": 22,
+          "support": 4,
+          "phase": 8
+        },
+        "passed_metrics": {
+          "n": 2,
+          "delivery_fraction": 0.8249388345779738,
+          "mount_heat_ev": 10.462226452180282,
+          "positive_work_ev": 79.94501040251984,
+          "net_work_ev": 79.94501040251984,
+          "load_work_ev": 65.9532511701098,
+          "throughput": 0.8919569593472071,
+          "late_throughput": 1.0166168102954334,
+          "peak_reaction_nn": 7.8148000434651514,
+          "peak_driver_nn": 7.8148000434651514,
+          "peak_follower_nn": 7.037365473040275,
+          "energy_error_fraction": 3.211175695164291e-08
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.4422674118845078,
+          "mount_heat_ev": 3.2608071297420773,
+          "positive_work_ev": 25.65668537032544,
+          "net_work_ev": 25.090014759392794,
+          "load_work_ev": 20.877020184809943,
+          "throughput": 0.28103495549001695,
+          "late_throughput": 0.3106901183887209,
+          "peak_reaction_nn": 4.310203302824796,
+          "peak_driver_nn": 4.252346457210762,
+          "peak_follower_nn": 4.069354563052959,
+          "energy_error_fraction": 1.1047740112449734e-08
+        },
+        "worst_peak_nn": 8.886052876741667,
+        "passed_ids": [
+          0,
+          24
+        ],
+        "by_tooth": {
+          "1": [
+            2,
+            8
+          ],
+          "3": [
+            0,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 2,
+          "left_common": {
+            "n": 2,
+            "delivery_fraction": 0.8249388345779738,
+            "mount_heat_ev": 10.462226452180282,
+            "positive_work_ev": 79.94501040251984,
+            "net_work_ev": 79.94501040251984,
+            "load_work_ev": 65.9532511701098,
+            "throughput": 0.8919569593472071,
+            "late_throughput": 1.0166168102954334,
+            "peak_reaction_nn": 7.8148000434651514,
+            "peak_driver_nn": 7.8148000434651514,
+            "peak_follower_nn": 7.037365473040275,
+            "energy_error_fraction": 3.211175695164291e-08
+          },
+          "right_common": {
+            "n": 2,
+            "delivery_fraction": 0.8249388345779738,
+            "mount_heat_ev": 10.462226452180282,
+            "positive_work_ev": 79.94501040251984,
+            "net_work_ev": 79.94501040251984,
+            "load_work_ev": 65.9532511701098,
+            "throughput": 0.8919569593472071,
+            "late_throughput": 1.0166168102954334,
+            "peak_reaction_nn": 7.8148000434651514,
+            "peak_driver_nn": 7.8148000434651514,
+            "peak_follower_nn": 7.037365473040275,
+            "energy_error_fraction": 3.211175695164291e-08
+          }
+        },
+        "mean_surcharge_ev": 0.0,
+        "max_surcharge_ev": 0.0,
+        "scored_with_surcharge": 0.05155867716112336,
+        "contact_missing": 0,
+        "stalled": 22,
+        "mean_first_pitch_progress": 0.1794018699868084
+      },
+      "quarter": {
+        "offset": 0.25,
+        "n": 32,
+        "passed": 5,
+        "score": 0.12954109729743457,
+        "credit": 0.15625,
+        "failures": {
+          "support": 14,
+          "phase": 16,
+          "ratio": 6,
+          "throughput": 6,
+          "settled": 6
+        },
+        "passed_metrics": {
+          "n": 5,
+          "delivery_fraction": 0.8290630227035812,
+          "mount_heat_ev": 10.183655194805972,
+          "positive_work_ev": 79.95819746330145,
+          "net_work_ev": 79.95819746330145,
+          "load_work_ev": 66.29306877396006,
+          "throughput": 0.8970484165885967,
+          "late_throughput": 1.0043647159617546,
+          "peak_reaction_nn": 7.712409699378401,
+          "peak_driver_nn": 7.712409699378401,
+          "peak_follower_nn": 7.009033971421774,
+          "energy_error_fraction": 3.234955504858691e-08
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.7479710685695907,
+          "mount_heat_ev": 8.284844131645317,
+          "positive_work_ev": 64.67623349015255,
+          "net_work_ev": 64.44552445819879,
+          "load_work_ev": 53.48053908984423,
+          "throughput": 0.7244706747852356,
+          "late_throughput": 0.8051929314264417,
+          "peak_reaction_nn": 7.44692133400491,
+          "peak_driver_nn": 7.423746636390963,
+          "peak_follower_nn": 6.815830992282358,
+          "energy_error_fraction": 2.7012825865623304e-08
+        },
+        "worst_peak_nn": 12.103298923283196,
+        "passed_ids": [
+          16,
+          17,
+          24,
+          25,
+          29
+        ],
+        "by_tooth": {
+          "1": [
+            2,
+            8
+          ],
+          "3": [
+            3,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.07798242013631121,
+          "gained": 4,
+          "lost": 1,
+          "common": 1,
+          "left_common": {
+            "n": 1,
+            "delivery_fraction": 0.8301217069316396,
+            "mount_heat_ev": 10.212931910810532,
+            "positive_work_ev": 80.3559150662634,
+            "net_work_ev": 80.3559150662634,
+            "load_work_ev": 66.70518937686043,
+            "throughput": 0.9007655120413535,
+            "late_throughput": 1.0035128601329197,
+            "peak_reaction_nn": 7.50334048318216,
+            "peak_driver_nn": 7.50334048318216,
+            "peak_follower_nn": 6.689466603781717,
+            "energy_error_fraction": 3.2863017417245144e-08
+          },
+          "right_common": {
+            "n": 1,
+            "delivery_fraction": 0.8298950026816414,
+            "mount_heat_ev": 10.365306776462635,
+            "positive_work_ev": 80.65270599672169,
+            "net_work_ev": 80.65270599672169,
+            "load_work_ev": 66.93327765943098,
+            "throughput": 0.9004946463602442,
+            "late_throughput": 1.0226048038460682,
+            "peak_reaction_nn": 7.799997518982943,
+            "peak_driver_nn": 7.799997518982943,
+            "peak_follower_nn": 7.018461911458837,
+            "energy_error_fraction": 3.2661730878463645e-08
+          }
+        },
+        "mean_surcharge_ev": 0.13581265712581359,
+        "max_surcharge_ev": 0.18259693120592616,
+        "scored_with_surcharge": 0.1293403884545007,
+        "contact_missing": 0,
+        "stalled": 6,
+        "mean_first_pitch_progress": 0.2131771384624616
+      },
+      "selected": {
+        "offset": 0.25,
+        "n": 32,
+        "passed": 5,
+        "score": 0.12954109729743457,
+        "credit": 0.15625,
+        "failures": {
+          "support": 14,
+          "phase": 16,
+          "ratio": 6,
+          "throughput": 6,
+          "settled": 6
+        },
+        "passed_metrics": {
+          "n": 5,
+          "delivery_fraction": 0.8290630227035812,
+          "mount_heat_ev": 10.183655194805972,
+          "positive_work_ev": 79.95819746330145,
+          "net_work_ev": 79.95819746330145,
+          "load_work_ev": 66.29306877396006,
+          "throughput": 0.8970484165885967,
+          "late_throughput": 1.0043647159617546,
+          "peak_reaction_nn": 7.712409699378401,
+          "peak_driver_nn": 7.712409699378401,
+          "peak_follower_nn": 7.009033971421774,
+          "energy_error_fraction": 3.234955504858691e-08
+        },
+        "completed_metrics": {
+          "n": 32,
+          "delivery_fraction": 0.7479710685695907,
+          "mount_heat_ev": 8.284844131645317,
+          "positive_work_ev": 64.67623349015255,
+          "net_work_ev": 64.44552445819879,
+          "load_work_ev": 53.48053908984423,
+          "throughput": 0.7244706747852356,
+          "late_throughput": 0.8051929314264417,
+          "peak_reaction_nn": 7.44692133400491,
+          "peak_driver_nn": 7.423746636390963,
+          "peak_follower_nn": 6.815830992282358,
+          "energy_error_fraction": 2.7012825865623304e-08
+        },
+        "worst_peak_nn": 12.103298923283196,
+        "passed_ids": [
+          16,
+          17,
+          24,
+          25,
+          29
+        ],
+        "by_tooth": {
+          "1": [
+            2,
+            8
+          ],
+          "3": [
+            3,
+            8
+          ],
+          "5": [
+            0,
+            8
+          ],
+          "7": [
+            0,
+            8
+          ]
+        },
+        "minus_original": {
+          "n": 32,
+          "difference": 0.07798242013631121,
+          "gained": 4,
+          "lost": 1,
+          "common": 1,
+          "left_common": {
+            "n": 1,
+            "delivery_fraction": 0.8301217069316396,
+            "mount_heat_ev": 10.212931910810532,
+            "positive_work_ev": 80.3559150662634,
+            "net_work_ev": 80.3559150662634,
+            "load_work_ev": 66.70518937686043,
+            "throughput": 0.9007655120413535,
+            "late_throughput": 1.0035128601329197,
+            "peak_reaction_nn": 7.50334048318216,
+            "peak_driver_nn": 7.50334048318216,
+            "peak_follower_nn": 6.689466603781717,
+            "energy_error_fraction": 3.2863017417245144e-08
+          },
+          "right_common": {
+            "n": 1,
+            "delivery_fraction": 0.8298950026816414,
+            "mount_heat_ev": 10.365306776462635,
+            "positive_work_ev": 80.65270599672169,
+            "net_work_ev": 80.65270599672169,
+            "load_work_ev": 66.93327765943098,
+            "throughput": 0.9004946463602442,
+            "late_throughput": 1.0226048038460682,
+            "peak_reaction_nn": 7.799997518982943,
+            "peak_driver_nn": 7.799997518982943,
+            "peak_follower_nn": 7.018461911458837,
+            "energy_error_fraction": 3.2661730878463645e-08
+          }
+        },
+        "mean_surcharge_ev": 0.13581265712581359,
+        "max_surcharge_ev": 0.18259693120592616,
+        "scored_with_surcharge": 0.1293403884545007,
+        "contact_missing": 0,
+        "stalled": 6,
+        "mean_first_pitch_progress": 0.2131771384624616
+      }
+    }
+  },
+  "duration": {
+    "0.01": {
+      "original": {
+        "offset": 0,
+        "n": 4,
+        "passed": 0,
+        "score": 0.0,
+        "credit": 0.0,
+        "failures": {
+          "support": 2,
+          "phase": 2,
+          "ratio": 2,
+          "throughput": 2,
+          "settled": 2
+        },
+        "passed_metrics": {
+          "n": 0
+        },
+        "completed_metrics": {
+          "n": 4,
+          "delivery_fraction": 0.571704052458116,
+          "mount_heat_ev": 16.128126289052208,
+          "positive_work_ev": 128.70966891694675,
+          "net_work_ev": 128.30007243854953,
+          "load_work_ev": 110.23194359288745,
+          "throughput": 0.4802559047019133,
+          "late_throughput": 0.49938163279395853,
+          "peak_reaction_nn": 5.825250611147101,
+          "peak_driver_nn": 5.777876752146543,
+          "peak_follower_nn": 5.372622179398807,
+          "energy_error_fraction": 6.68881131179576e-08
+        },
+        "worst_peak_nn": 9.479435674512086,
+        "passed_ids": [],
+        "by_tooth": {
+          "1": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1
+          ],
+          "5": [
+            0,
+            1
+          ],
+          "7": [
+            0,
+            1
+          ]
+        },
+        "minus_original": {
+          "n": 4,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          }
+        },
+        "mean_surcharge_ev": 0.0,
+        "max_surcharge_ev": 0.0,
+        "scored_with_surcharge": 0.0,
+        "contact_missing": 0,
+        "stalled": 2,
+        "mean_first_pitch_progress": 0.1868734320864546
+      },
+      "quarter": {
+        "offset": 0.25,
+        "n": 4,
+        "passed": 0,
+        "score": 0.0,
+        "credit": 0.0,
+        "failures": {
+          "support": 2,
+          "phase": 1,
+          "ratio": 2,
+          "throughput": 2,
+          "settled": 2
+        },
+        "passed_metrics": {
+          "n": 0
+        },
+        "completed_metrics": {
+          "n": 4,
+          "delivery_fraction": 0.6284076317433953,
+          "mount_heat_ev": 16.741055518692594,
+          "positive_work_ev": 127.2639297855089,
+          "net_work_ev": 126.65307954474719,
+          "load_work_ev": 108.18107752805231,
+          "throughput": 0.47466916577859497,
+          "late_throughput": 0.48972328348104655,
+          "peak_reaction_nn": 6.451956467231803,
+          "peak_driver_nn": 6.387961141111818,
+          "peak_follower_nn": 6.076590352359041,
+          "energy_error_fraction": 7.239192104322583e-08
+        },
+        "worst_peak_nn": 8.871078995902055,
+        "passed_ids": [],
+        "by_tooth": {
+          "1": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1
+          ],
+          "5": [
+            0,
+            1
+          ],
+          "7": [
+            0,
+            1
+          ]
+        },
+        "minus_original": {
+          "n": 4,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          }
+        },
+        "mean_surcharge_ev": 0.14410470644630463,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.0,
+        "contact_missing": 0,
+        "stalled": 2,
+        "mean_first_pitch_progress": 0.21870403802757407
+      },
+      "selected": {
+        "offset": 0.25,
+        "n": 4,
+        "passed": 0,
+        "score": 0.0,
+        "credit": 0.0,
+        "failures": {
+          "support": 2,
+          "phase": 1,
+          "ratio": 2,
+          "throughput": 2,
+          "settled": 2
+        },
+        "passed_metrics": {
+          "n": 0
+        },
+        "completed_metrics": {
+          "n": 4,
+          "delivery_fraction": 0.6284076317433953,
+          "mount_heat_ev": 16.741055518692594,
+          "positive_work_ev": 127.2639297855089,
+          "net_work_ev": 126.65307954474719,
+          "load_work_ev": 108.18107752805231,
+          "throughput": 0.47466916577859497,
+          "late_throughput": 0.48972328348104655,
+          "peak_reaction_nn": 6.451956467231803,
+          "peak_driver_nn": 6.387961141111818,
+          "peak_follower_nn": 6.076590352359041,
+          "energy_error_fraction": 7.239192104322583e-08
+        },
+        "worst_peak_nn": 8.871078995902055,
+        "passed_ids": [],
+        "by_tooth": {
+          "1": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1
+          ],
+          "5": [
+            0,
+            1
+          ],
+          "7": [
+            0,
+            1
+          ]
+        },
+        "minus_original": {
+          "n": 4,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          }
+        },
+        "mean_surcharge_ev": 0.14410470644630463,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.0,
+        "contact_missing": 0,
+        "stalled": 2,
+        "mean_first_pitch_progress": 0.21870403802757407
+      }
+    },
+    "0.005": {
+      "original": {
+        "offset": 0,
+        "n": 4,
+        "passed": 0,
+        "score": 0.0,
+        "credit": 0.0,
+        "failures": {
+          "support": 2,
+          "phase": 2,
+          "ratio": 2,
+          "throughput": 2,
+          "settled": 2
+        },
+        "passed_metrics": {
+          "n": 0
+        },
+        "completed_metrics": {
+          "n": 4,
+          "delivery_fraction": 0.5713451410903155,
+          "mount_heat_ev": 16.375633073106734,
+          "positive_work_ev": 128.2130565460637,
+          "net_work_ev": 127.80346008218345,
+          "load_work_ev": 109.70898558752376,
+          "throughput": 0.4789258684840317,
+          "late_throughput": 0.49986357008778787,
+          "peak_reaction_nn": 5.8624205591998475,
+          "peak_driver_nn": 5.815046689201065,
+          "peak_follower_nn": 5.404055452707067,
+          "energy_error_fraction": 1.6840644752195943e-08
+        },
+        "worst_peak_nn": 9.8923346097878,
+        "passed_ids": [],
+        "by_tooth": {
+          "1": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1
+          ],
+          "5": [
+            0,
+            1
+          ],
+          "7": [
+            0,
+            1
+          ]
+        },
+        "minus_original": {
+          "n": 4,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          }
+        },
+        "mean_surcharge_ev": 0.0,
+        "max_surcharge_ev": 0.0,
+        "scored_with_surcharge": 0.0,
+        "contact_missing": 0,
+        "stalled": 2,
+        "mean_first_pitch_progress": 0.1868734324710456
+      },
+      "quarter": {
+        "offset": 0.25,
+        "n": 4,
+        "passed": 0,
+        "score": 0.0,
+        "credit": 0.0,
+        "failures": {
+          "support": 2,
+          "phase": 1,
+          "ratio": 2,
+          "throughput": 2,
+          "settled": 2
+        },
+        "passed_metrics": {
+          "n": 0
+        },
+        "completed_metrics": {
+          "n": 4,
+          "delivery_fraction": 0.6301646652390869,
+          "mount_heat_ev": 16.528375387445433,
+          "positive_work_ev": 127.40025867366894,
+          "net_work_ev": 126.78940845898627,
+          "load_work_ev": 108.74940671436768,
+          "throughput": 0.4756581434148562,
+          "late_throughput": 0.4917057585557453,
+          "peak_reaction_nn": 6.253258662701747,
+          "peak_driver_nn": 6.189263222893801,
+          "peak_follower_nn": 5.875269010511863,
+          "energy_error_fraction": 1.7689395885494712e-08
+        },
+        "worst_peak_nn": 8.551901234320983,
+        "passed_ids": [],
+        "by_tooth": {
+          "1": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1
+          ],
+          "5": [
+            0,
+            1
+          ],
+          "7": [
+            0,
+            1
+          ]
+        },
+        "minus_original": {
+          "n": 4,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          }
+        },
+        "mean_surcharge_ev": 0.14410470644630463,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.0,
+        "contact_missing": 0,
+        "stalled": 2,
+        "mean_first_pitch_progress": 0.2187040371298785
+      },
+      "selected": {
+        "offset": 0.25,
+        "n": 4,
+        "passed": 0,
+        "score": 0.0,
+        "credit": 0.0,
+        "failures": {
+          "support": 2,
+          "phase": 1,
+          "ratio": 2,
+          "throughput": 2,
+          "settled": 2
+        },
+        "passed_metrics": {
+          "n": 0
+        },
+        "completed_metrics": {
+          "n": 4,
+          "delivery_fraction": 0.6301646652390869,
+          "mount_heat_ev": 16.528375387445433,
+          "positive_work_ev": 127.40025867366894,
+          "net_work_ev": 126.78940845898627,
+          "load_work_ev": 108.74940671436768,
+          "throughput": 0.4756581434148562,
+          "late_throughput": 0.4917057585557453,
+          "peak_reaction_nn": 6.253258662701747,
+          "peak_driver_nn": 6.189263222893801,
+          "peak_follower_nn": 5.875269010511863,
+          "energy_error_fraction": 1.7689395885494712e-08
+        },
+        "worst_peak_nn": 8.551901234320983,
+        "passed_ids": [],
+        "by_tooth": {
+          "1": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1
+          ],
+          "5": [
+            0,
+            1
+          ],
+          "7": [
+            0,
+            1
+          ]
+        },
+        "minus_original": {
+          "n": 4,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          }
+        },
+        "mean_surcharge_ev": 0.14410470644630463,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.0,
+        "contact_missing": 0,
+        "stalled": 2,
+        "mean_first_pitch_progress": 0.2187040371298785
+      }
+    },
+    "0.0025": {
+      "original": {
+        "offset": 0,
+        "n": 4,
+        "passed": 0,
+        "score": 0.0,
+        "credit": 0.0,
+        "failures": {
+          "support": 2,
+          "phase": 2,
+          "ratio": 2,
+          "throughput": 2,
+          "settled": 2
+        },
+        "passed_metrics": {
+          "n": 0
+        },
+        "completed_metrics": {
+          "n": 4,
+          "delivery_fraction": 0.5727394850686411,
+          "mount_heat_ev": 15.786414827307123,
+          "positive_work_ev": 127.66711305160048,
+          "net_work_ev": 127.25751659141183,
+          "load_work_ev": 109.59399395619101,
+          "throughput": 0.4767938632191457,
+          "late_throughput": 0.4963123538424998,
+          "peak_reaction_nn": 5.870040347929791,
+          "peak_driver_nn": 5.822666471551071,
+          "peak_follower_nn": 5.417098505584181,
+          "energy_error_fraction": 4.1893752142740636e-09
+        },
+        "worst_peak_nn": 9.978504669557758,
+        "passed_ids": [],
+        "by_tooth": {
+          "1": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1
+          ],
+          "5": [
+            0,
+            1
+          ],
+          "7": [
+            0,
+            1
+          ]
+        },
+        "minus_original": {
+          "n": 4,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          }
+        },
+        "mean_surcharge_ev": 0.0,
+        "max_surcharge_ev": 0.0,
+        "scored_with_surcharge": 0.0,
+        "contact_missing": 0,
+        "stalled": 2,
+        "mean_first_pitch_progress": 0.18687343256734995
+      },
+      "quarter": {
+        "offset": 0.25,
+        "n": 4,
+        "passed": 0,
+        "score": 0.0,
+        "credit": 0.0,
+        "failures": {
+          "support": 2,
+          "phase": 1,
+          "ratio": 2,
+          "throughput": 2,
+          "settled": 2
+        },
+        "passed_metrics": {
+          "n": 0
+        },
+        "completed_metrics": {
+          "n": 4,
+          "delivery_fraction": 0.6294352917299633,
+          "mount_heat_ev": 16.625034036835324,
+          "positive_work_ev": 127.05457596901637,
+          "net_work_ev": 126.4437257608615,
+          "load_work_ev": 108.26508306555571,
+          "throughput": 0.47437653732586726,
+          "late_throughput": 0.48914461383503166,
+          "peak_reaction_nn": 6.344323575906413,
+          "peak_driver_nn": 6.280328103047241,
+          "peak_follower_nn": 5.975661748236298,
+          "energy_error_fraction": 4.446091227175007e-09
+        },
+        "worst_peak_nn": 8.551898604184707,
+        "passed_ids": [],
+        "by_tooth": {
+          "1": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1
+          ],
+          "5": [
+            0,
+            1
+          ],
+          "7": [
+            0,
+            1
+          ]
+        },
+        "minus_original": {
+          "n": 4,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          }
+        },
+        "mean_surcharge_ev": 0.14410470644630463,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.0,
+        "contact_missing": 0,
+        "stalled": 2,
+        "mean_first_pitch_progress": 0.21870403690606693
+      },
+      "selected": {
+        "offset": 0.25,
+        "n": 4,
+        "passed": 0,
+        "score": 0.0,
+        "credit": 0.0,
+        "failures": {
+          "support": 2,
+          "phase": 1,
+          "ratio": 2,
+          "throughput": 2,
+          "settled": 2
+        },
+        "passed_metrics": {
+          "n": 0
+        },
+        "completed_metrics": {
+          "n": 4,
+          "delivery_fraction": 0.6294352917299633,
+          "mount_heat_ev": 16.625034036835324,
+          "positive_work_ev": 127.05457596901637,
+          "net_work_ev": 126.4437257608615,
+          "load_work_ev": 108.26508306555571,
+          "throughput": 0.47437653732586726,
+          "late_throughput": 0.48914461383503166,
+          "peak_reaction_nn": 6.344323575906413,
+          "peak_driver_nn": 6.280328103047241,
+          "peak_follower_nn": 5.975661748236298,
+          "energy_error_fraction": 4.446091227175007e-09
+        },
+        "worst_peak_nn": 8.551898604184707,
+        "passed_ids": [],
+        "by_tooth": {
+          "1": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1
+          ],
+          "5": [
+            0,
+            1
+          ],
+          "7": [
+            0,
+            1
+          ]
+        },
+        "minus_original": {
+          "n": 4,
+          "difference": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "common": 0,
+          "left_common": {
+            "n": 0
+          },
+          "right_common": {
+            "n": 0
+          }
+        },
+        "mean_surcharge_ev": 0.14410470644630463,
+        "max_surcharge_ev": 0.1774263013067915,
+        "scored_with_surcharge": 0.0,
+        "contact_missing": 0,
+        "stalled": 2,
+        "mean_first_pitch_progress": 0.21870403690606693
+      }
+    }
+  },
+  "trials": 297,
+  "steps": 365280000,
+  "csv": "71aa1d10a793734164e3972355b7303d475c2437944dc930c311bbdc4fa32bfc",
+  "archive": "d1c7da50f268beefe25931b15f171f5525e4258cf5a45b84c4408d8d59ac4bc5"
+}

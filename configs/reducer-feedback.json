@@ -1,0 +1,120 @@
+{
+  "version": "reducer-feedback-v1",
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "layout": "scheduled winner of reducer-game-v1, including its three open-loop gains",
+  "commands": [
+    1620,
+    1944,
+    -1620
+  ],
+  "support_limit_nn": 8,
+  "feedback": {
+    "interval_ps": [
+      1,
+      10
+    ],
+    "speed": [
+      0,
+      3,
+      10,
+      25
+    ],
+    "relative": [
+      0,
+      2,
+      6,
+      18
+    ],
+    "omit": [
+      0,
+      0
+    ],
+    "min": 0,
+    "max": 1.5,
+    "equation": "clip(bias + speed * (1 - u) + relative * (v - u), 0, 1.5), u and v are signed fractions of target speeds on the driver and follower"
+  },
+  "development": {
+    "pitches": 32,
+    "dt_ps": [
+      0.01
+    ],
+    "cases": 9,
+    "setting": "nine frozen development cases of reducer-game-v1",
+    "reference": "repeat zero feedback and check the original trial on all nine starts"
+  },
+  "training": {
+    "rounds": 16384,
+    "rate": 1,
+    "objective": "half the uniform mean plus half the mean on three challenger-selected starts",
+    "shortlist": "best pure and two other policies by time-average probability, ties by interval then speed then relative"
+  },
+  "validation": {
+    "pitches": 32,
+    "dt_ps": [
+      0.005
+    ],
+    "seed": 311321,
+    "blocks": 2,
+    "selection": "half mean and half mean of worst six, then larger mean, then ascending controller parameters"
+  },
+  "profile": {
+    "dt_ps": 0.005,
+    "pitches": 32,
+    "indices": [
+      0,
+      5,
+      7
+    ],
+    "method": "calibration starts, store the next gain at each sample using only current velocities. Fill an incomplete cycle with the scheduled gain and repeat the same tape for longer trials."
+  },
+  "test": {
+    "pitches": 32,
+    "dt_ps": [
+      0.005,
+      0.0025
+    ],
+    "seed": 583852,
+    "blocks": 4,
+    "arms": [
+      "scheduled",
+      "active",
+      "tape",
+      "maximum"
+    ],
+    "primary": "paired change in admissible delivery from scheduled to active at 5 fs over 32 new starts",
+    "secondary": "active minus replay of calibration tape, same layout and cap",
+    "nominal": "separate",
+    "bootstrap": {
+      "draws": 8192,
+      "seed": 583853,
+      "quantiles": [
+        0.05,
+        0.95
+      ],
+      "strata": [
+        "mount",
+        "overload",
+        "reverse"
+      ]
+    }
+  },
+  "duration": {
+    "pitches": 96,
+    "dt_ps": [
+      0.01,
+      0.005,
+      0.0025
+    ],
+    "indices": [
+      0,
+      1,
+      5,
+      7
+    ],
+    "arms": [
+      "scheduled",
+      "active",
+      "tape"
+    ]
+  }
+}

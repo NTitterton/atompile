@@ -1,0 +1,16 @@
+{
+  "version": "atompile-cycle-play-v1",
+  "machines": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+  "recipe": "93c9c0533cad73f8a4f29d0554d1bdcbec3d96325c6ececdebcb1d9187e6ff99",
+  "epoch": 4,
+  "weights": "8cd4e758459ce3b0ae9d2dd75536c8a000f928c985feac20cf15827c7400232a",
+  "logp": "42144d175fdbd3b32d52bee1a5b0011b25472c4fca0694e2446ca8235b05ce3b",
+  "role": "play",
+  "tasks": ["gear", "bearing", "drive"],
+  "requests": 4800,
+  "width": 5,
+  "order": "Descending conditional log probability on the 75 legal actions, stable menu order for ties",
+  "conditions": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+  "phase": "primary",
+  "trials": 27724
+}

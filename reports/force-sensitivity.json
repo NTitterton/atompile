@@ -1,0 +1,186 @@
+{
+  "primary": "be20e577d4b4612367b4240b39e149e1750c689199f7a9bf68ae0dafcfc25681",
+  "lock": "3a17a319e777e3e5af77ad20e55b5cd61dd5ac87c16b83514f256bdbfaf6379b",
+  "reference": "ea8adb81b5d7d9d970bfdfedd9ab1a9f08b8cc90fcd5bf0d320344d7c5a7a08a",
+  "inputs": {
+    "train": {
+      "continuation_science": {
+        "total": 542,
+        "different_vector": 109,
+        "eligible": 536,
+        "ambiguous_or_outside_limits": 6,
+        "different_answer": 88
+      },
+      "tasks": {
+        "total": 37604,
+        "different_vector": 7722,
+        "eligible": 37046,
+        "ambiguous_or_outside_limits": 558,
+        "different_answer": 5985
+      },
+      "trial_science": {
+        "total": 54,
+        "different_vector": 14,
+        "eligible": 53,
+        "ambiguous_or_outside_limits": 1,
+        "different_answer": 11
+      }
+    },
+    "validation": {
+      "tasks": {
+        "total": 3082,
+        "different_vector": 557,
+        "eligible": 3034,
+        "ambiguous_or_outside_limits": 48,
+        "different_answer": 435
+      },
+      "trial_science": {
+        "total": 6,
+        "different_vector": 2,
+        "eligible": 6,
+        "ambiguous_or_outside_limits": 0,
+        "different_answer": 1
+      }
+    },
+    "test": {
+      "continuation_science": {
+        "total": 53,
+        "different_vector": 3,
+        "eligible": 53,
+        "ambiguous_or_outside_limits": 0,
+        "different_answer": 3
+      },
+      "tasks": {
+        "total": 4004,
+        "different_vector": 428,
+        "eligible": 3961,
+        "ambiguous_or_outside_limits": 43,
+        "different_answer": 309
+      }
+    }
+  },
+  "recommended": "self_play",
+  "selection": {
+    "gear": 0.25,
+    "drive": 0.25,
+    "bearing": 0.3,
+    "science": 0.2
+  },
+  "models": {
+    "pretrained": {
+      "as_scored": {
+        "rows": 500,
+        "correct": 85,
+        "accuracy": 0.17,
+        "science": 0.3322760416666667,
+        "composite": 0.4268711859157763
+      },
+      "omit_ani2x": {
+        "rows": 447,
+        "correct": 76,
+        "accuracy": 0.17002237136465326,
+        "science": 0.33227883808724834,
+        "composite": 0.4268717451998926
+      },
+      "eligible_original": {
+        "rows": 500,
+        "correct": 84,
+        "accuracy": 0.168,
+        "science": 0.3320260416666667,
+        "composite": 0.4268211859157763
+      }
+    },
+    "projection_sft": {
+      "as_scored": {
+        "rows": 500,
+        "correct": 92,
+        "accuracy": 0.184,
+        "science": 0.37291964285714285,
+        "composite": 0.4168082972278535
+      },
+      "omit_ani2x": {
+        "rows": 447,
+        "correct": 84,
+        "accuracy": 0.18791946308724833,
+        "science": 0.3734095757430489,
+        "composite": 0.4169062838050347
+      },
+      "eligible_original": {
+        "rows": 500,
+        "correct": 92,
+        "accuracy": 0.184,
+        "science": 0.37291964285714285,
+        "composite": 0.4168082972278535
+      }
+    },
+    "projection_rl": {
+      "as_scored": {
+        "rows": 500,
+        "correct": 93,
+        "accuracy": 0.186,
+        "science": 0.3999583333333333,
+        "composite": 0.42853378210150306
+      },
+      "omit_ani2x": {
+        "rows": 447,
+        "correct": 86,
+        "accuracy": 0.19239373601789708,
+        "science": 0.4007575503355704,
+        "composite": 0.4286936255019505
+      },
+      "eligible_original": {
+        "rows": 500,
+        "correct": 92,
+        "accuracy": 0.184,
+        "science": 0.39970833333333333,
+        "composite": 0.42848378210150306
+      }
+    },
+    "supervised": {
+      "as_scored": {
+        "rows": 500,
+        "correct": 87,
+        "accuracy": 0.174,
+        "science": 0.5669866071428571,
+        "composite": 0.4643853364808035
+      },
+      "omit_ani2x": {
+        "rows": 447,
+        "correct": 78,
+        "accuracy": 0.174496644295302,
+        "science": 0.5670486876797698,
+        "composite": 0.46439775258818605
+      },
+      "eligible_original": {
+        "rows": 500,
+        "correct": 87,
+        "accuracy": 0.174,
+        "science": 0.5669866071428571,
+        "composite": 0.4643853364808035
+      }
+    },
+    "self_play": {
+      "as_scored": {
+        "rows": 500,
+        "correct": 91,
+        "accuracy": 0.182,
+        "science": 0.5635438988095238,
+        "composite": 0.4800677505006524
+      },
+      "omit_ani2x": {
+        "rows": 447,
+        "correct": 81,
+        "accuracy": 0.18120805369127516,
+        "science": 0.5634449055209332,
+        "composite": 0.4800479518429343
+      },
+      "eligible_original": {
+        "rows": 500,
+        "correct": 90,
+        "accuracy": 0.18,
+        "science": 0.5632938988095239,
+        "composite": 0.48001775050065243
+      }
+    }
+  }
+}

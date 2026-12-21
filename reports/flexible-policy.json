@@ -1,0 +1,267 @@
+{
+  "protocol": {
+    "version": "policy-impact-v1",
+    "comparison": "configs/duty.json",
+    "opening": "open-interface",
+    "pairs": [
+      "model-full",
+      "uniform-full"
+    ],
+    "searches": [
+      "model_search",
+      "uniform_search"
+    ],
+    "windows": {
+      "policy-model": "model-full",
+      "policy-uniform": "uniform-full"
+    },
+    "duration_ps": 6,
+    "rule": "First maximum of instantaneous rigid contact on common travel, centered to nearest ps and clipped to recorded motion",
+    "primary": "peak_mean_0p1ps_contact_nn",
+    "direction": "model-full minus uniform-full",
+    "plans": [
+      {
+        "name": "warm-a",
+        "dt_fs": 0.1,
+        "seed": 32341,
+        "kelvin": 300,
+        "heat_ps": 1.0
+      },
+      {
+        "name": "warm-b",
+        "dt_fs": 0.1,
+        "seed": 55123,
+        "kelvin": 300,
+        "heat_ps": 1.0
+      }
+    ]
+  },
+  "sources": {
+    "model-full": {
+      "source": "standalone",
+      "program": [
+        4,
+        47,
+        0,
+        6,
+        11
+      ],
+      "pair_sha256": "18ab9ee7fc6730cb49f4a54d927dd363058bda333f13f9fbbfe14acce3e1f502",
+      "geometry_sha256": "4e03904dd16a1a681ed702b16554bcfbe74c1935a884b9dca4e3d5da9a5e75de",
+      "adapter": "b62b1c6925b19383d8c84d49a6d512f906144c1d6e697119de56e59149069ac6",
+      "mount": {
+        "span": 79.75,
+        "axial": 3,
+        "clock": 11,
+        "second": null,
+        "stagger": 0.0,
+        "trim": 0.0,
+        "separation": 76.0
+      },
+      "atoms": 15504,
+      "trace": "ef7b74115f60ca8ab0761fdb64d900b3bc7d8a7e8f4886154a4dea89410c5401"
+    },
+    "uniform-full": {
+      "source": "standalone",
+      "program": [
+        48,
+        55,
+        0,
+        6,
+        5
+      ],
+      "pair_sha256": "d58c75a6b71d6a36b53298357e1837e087379a5438c3e372841bf7a239f1388a",
+      "geometry_sha256": "42ae5366f99930f837dd65141ba48370572493233be7f880ce60f5feb1351ce2",
+      "adapter": null,
+      "mount": {
+        "span": 79.75,
+        "axial": 3,
+        "clock": 5,
+        "second": null,
+        "stagger": 0.0,
+        "trim": 0.0,
+        "separation": 76.0
+      },
+      "atoms": 15496,
+      "trace": "385dbb1ea26c8b25b7d753f8258a52b001f9d051f6f05d156ae13f35879fa9ef"
+    }
+  },
+  "peaks": {
+    "model-full": {
+      "step": 23163,
+      "force_nn": 7.491572463989517,
+      "start_ps": 229.0
+    },
+    "uniform-full": {
+      "step": 37719,
+      "force_nn": 6.5762147088662495,
+      "start_ps": 374.0
+    }
+  },
+  "last_common_step": 80000,
+  "windows": {
+    "policy-model": {
+      "start_ps": 229.0,
+      "manifest": "af5bfdb1af37391e8640a19769387527ce8d67494f4f6bc7c21ddd2a713a1d78",
+      "metrics": {
+        "model-full": {
+          "rigid": {
+            "peak_net_contact_nn": 7.491572463989517,
+            "peak_mean_0p1ps_contact_nn": 7.465050922615978,
+            "mean_contact_nn": 1.5024408612813163,
+            "output_travel_deg": -3.2141115150533253,
+            "max_relative_phase_teeth": 0.05275701567495743
+          },
+          "warm-a": {
+            "peak_net_contact_nn": 4.031186299821899,
+            "peak_mean_0p1ps_contact_nn": 1.7218729595078968,
+            "mean_contact_nn": 0.7611184336747856,
+            "output_travel_deg": -1.6795430672214933,
+            "max_relative_phase_teeth": 0.05616837138461267
+          },
+          "warm-b": {
+            "peak_net_contact_nn": 3.329128201941042,
+            "peak_mean_0p1ps_contact_nn": 2.1695472377777767,
+            "mean_contact_nn": 0.8767385285708391,
+            "output_travel_deg": -1.4275352141763804,
+            "max_relative_phase_teeth": 0.06745841996027285
+          }
+        },
+        "uniform-full": {
+          "rigid": {
+            "peak_net_contact_nn": 0.826046207773854,
+            "peak_mean_0p1ps_contact_nn": 0.8208033047971753,
+            "mean_contact_nn": 0.46538792503406273,
+            "output_travel_deg": -3.0609431574931305,
+            "max_relative_phase_teeth": 0.01674904258488931
+          },
+          "warm-a": {
+            "peak_net_contact_nn": 1.9114111507868552,
+            "peak_mean_0p1ps_contact_nn": 0.9375860376621186,
+            "mean_contact_nn": 0.30857744615677696,
+            "output_travel_deg": -2.3023212473317627,
+            "max_relative_phase_teeth": 0.01897776952358037
+          },
+          "warm-b": {
+            "peak_net_contact_nn": 1.0561168516664237,
+            "peak_mean_0p1ps_contact_nn": 0.4933391443362225,
+            "mean_contact_nn": 0.2789687783979336,
+            "output_travel_deg": -3.052741267732741,
+            "max_relative_phase_teeth": 0.01976358924676995
+          }
+        }
+      },
+      "delta": {
+        "rigid": {
+          "peak_net_contact_nn": 6.665526256215663,
+          "peak_mean_0p1ps_contact_nn": 6.644247617818802,
+          "mean_contact_nn": 1.0370529362472536,
+          "output_travel_deg": -0.15316835756019476,
+          "max_relative_phase_teeth": 0.03600797309006812
+        },
+        "warm-a": {
+          "peak_net_contact_nn": 2.1197751490350436,
+          "peak_mean_0p1ps_contact_nn": 0.7842869218457782,
+          "mean_contact_nn": 0.45254098751800864,
+          "output_travel_deg": 0.6227781801102694,
+          "max_relative_phase_teeth": 0.037190601861032305
+        },
+        "warm-b": {
+          "peak_net_contact_nn": 2.2730113502746185,
+          "peak_mean_0p1ps_contact_nn": 1.6762080934415542,
+          "mean_contact_nn": 0.5977697501729056,
+          "output_travel_deg": 1.6252060535563606,
+          "max_relative_phase_teeth": 0.0476948307135029
+        }
+      }
+    },
+    "policy-uniform": {
+      "start_ps": 374.0,
+      "manifest": "c276345f460c1e71d5a53110db68a2b374aed96eb5646f018424818af09599b7",
+      "metrics": {
+        "model-full": {
+          "rigid": {
+            "peak_net_contact_nn": 3.935583774680586,
+            "peak_mean_0p1ps_contact_nn": 3.9302152953879554,
+            "mean_contact_nn": 1.1965112754714826,
+            "output_travel_deg": -3.5814370163441214,
+            "max_relative_phase_teeth": 0.03917497850418271
+          },
+          "warm-a": {
+            "peak_net_contact_nn": 3.450471666786953,
+            "peak_mean_0p1ps_contact_nn": 2.4969376423154825,
+            "mean_contact_nn": 0.9404890906783103,
+            "output_travel_deg": -1.663184053266001,
+            "max_relative_phase_teeth": 0.05820496335980015
+          },
+          "warm-b": {
+            "peak_net_contact_nn": 3.9684283159527376,
+            "peak_mean_0p1ps_contact_nn": 2.504036949738558,
+            "mean_contact_nn": 0.7252700430635861,
+            "output_travel_deg": -1.7410411610897323,
+            "max_relative_phase_teeth": 0.05163805113273278
+          }
+        },
+        "uniform-full": {
+          "rigid": {
+            "peak_net_contact_nn": 6.5762147088662495,
+            "peak_mean_0p1ps_contact_nn": 6.563578564406555,
+            "mean_contact_nn": 1.619845825940448,
+            "output_travel_deg": -3.1547735869687203,
+            "max_relative_phase_teeth": 0.05258373523019028
+          },
+          "warm-a": {
+            "peak_net_contact_nn": 4.049137110294078,
+            "peak_mean_0p1ps_contact_nn": 2.789152717727011,
+            "mean_contact_nn": 0.8225852749344746,
+            "output_travel_deg": -0.9892735664988177,
+            "max_relative_phase_teeth": 0.07634890219740453
+          },
+          "warm-b": {
+            "peak_net_contact_nn": 4.439313244404595,
+            "peak_mean_0p1ps_contact_nn": 2.941505404874108,
+            "mean_contact_nn": 0.8107225568254581,
+            "output_travel_deg": -1.0748454504512066,
+            "max_relative_phase_teeth": 0.07485704883140146
+          }
+        }
+      },
+      "delta": {
+        "rigid": {
+          "peak_net_contact_nn": -2.6406309341856633,
+          "peak_mean_0p1ps_contact_nn": -2.6333632690185995,
+          "mean_contact_nn": -0.4233345504689654,
+          "output_travel_deg": -0.426663429375401,
+          "max_relative_phase_teeth": -0.013408756726007574
+        },
+        "warm-a": {
+          "peak_net_contact_nn": -0.5986654435071248,
+          "peak_mean_0p1ps_contact_nn": -0.29221507541152825,
+          "mean_contact_nn": 0.11790381574383568,
+          "output_travel_deg": -0.6739104867671832,
+          "max_relative_phase_teeth": -0.01814393883760438
+        },
+        "warm-b": {
+          "peak_net_contact_nn": -0.47088492845185703,
+          "peak_mean_0p1ps_contact_nn": -0.43746845513554966,
+          "mean_contact_nn": -0.08545251376187202,
+          "output_travel_deg": -0.6661957106385257,
+          "max_relative_phase_teeth": -0.023218997698668677
+        }
+      }
+    }
+  },
+  "distinct_starts": 2,
+  "primary_means_nn": {
+    "model-full": 2.2230986973349287,
+    "uniform-full": 1.790395826149865
+  },
+  "primary_differences_nn": [
+    0.7842869218457782,
+    1.6762080934415542,
+    -0.29221507541152825,
+    -0.43746845513554966
+  ],
+  "average_change_nn": 0.43270287118506356,
+  "repeats": "Two seeds on the same pair of designs and two selected rigid peaks"
+}

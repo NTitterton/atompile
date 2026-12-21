@@ -1,0 +1,37 @@
+{
+  "sha256": "324edfdaff532853a331ea040208078b6122a21f21d97d7c8858223512601f21",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "splits": {
+    "train": {
+      "checked": 24771736,
+      "retained": 1612398,
+      "sites": 89756235,
+      "groups": 357,
+      "sources": 32
+    },
+    "validation": {
+      "checked": 2428395,
+      "retained": 94194,
+      "sites": 9243749,
+      "groups": 37,
+      "sources": 16
+    },
+    "test": {
+      "checked": 2594220,
+      "retained": 355321,
+      "sites": 8097947,
+      "groups": 30,
+      "sources": 18
+    },
+    "audit": {
+      "checked": 11134,
+      "retained": 11134,
+      "sites": 2764936,
+      "groups": 2,
+      "sources": 2
+    }
+  },
+  "checked": 29805485,
+  "retained": 2073047,
+  "sites": 109862867
+}

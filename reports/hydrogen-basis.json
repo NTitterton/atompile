@@ -1,0 +1,24 @@
+{
+  "source": "a0370b765f23951e19f6ad9bfefce020afcf19f5e80e2499471117d5c59b9c63",
+  "identity": {
+    "hydrogen.json": "dee93fd6da4ff1c328fa10ed6bad2fc7bccd1539079ab5de5fd348e751b9dcb3",
+    "hydrogen_basis.py": "ad75cac49b8f923c5209e8de81b4b42b0f5b8231e231b805c8b3d6cf5bbb0ec8",
+    "hydrogen_basis.c": "063fdfdaf41c504f6d6477b75679842feb8f683dfb97cc205611186b1cd6ff38",
+    "hydrogen.py": "ecb9b5bbc40b40e096ba21d8257dc3bd7f3fc4710fc4b16cbc2333b679f5474d",
+    "contact_coverage.py": "b17f0572f96496003d02a79f8cda7ce24a1f565c70178e32706907d8bb8738c5",
+    "contact_coverage.c": "6d86b57d596f64c0c561cd8f6f8bde5ab1a0fd71b0783d3bea7972ccd5260d46"
+  },
+  "coefficient_count": 134,
+  "step_angstrom": 1e-06,
+  "counts": {
+    "isolated": 2440,
+    "opened": 2389,
+    "sites": 2446,
+    "damped": 57,
+    "periodic": 6
+  },
+  "maximum": {
+    "basis": 6.411537967210279e-15,
+    "finite_difference": 1.7509370620061304e-09
+  }
+}

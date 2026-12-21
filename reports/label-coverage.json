@@ -1,0 +1,211 @@
+{
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "cells": 1072,
+  "properties": {
+    "E": "energy_ev",
+    "F": "forces_ev_a",
+    "S": "stress_native",
+    "Q": "charges_e"
+  },
+  "by_labels": {
+    "all": {
+      "-": {
+        "frames": 7151,
+        "sites": 121671,
+        "carbon_frames": 4900,
+        "carbon_sites": 55606
+      },
+      "E": {
+        "frames": 84488,
+        "sites": 1103232,
+        "carbon_frames": 1377,
+        "carbon_sites": 34423
+      },
+      "F": {
+        "frames": 115199,
+        "sites": 23039800,
+        "carbon_frames": 115199,
+        "carbon_sites": 23039800
+      },
+      "EF": {
+        "frames": 5108271,
+        "sites": 279986250,
+        "carbon_frames": 245149,
+        "carbon_sites": 9701681
+      },
+      "EFS": {
+        "frames": 14837733,
+        "sites": 440236767,
+        "carbon_frames": 412951,
+        "carbon_sites": 53722125
+      },
+      "Q": {
+        "frames": 6131789,
+        "sites": 234222491,
+        "carbon_frames": 187713,
+        "carbon_sites": 6781461
+      },
+      "EFQ": {
+        "frames": 9684669,
+        "sites": 238811332,
+        "carbon_frames": 1299739,
+        "carbon_sites": 23399188
+      },
+      "EFSQ": {
+        "frames": 59613,
+        "sites": 217889,
+        "carbon_frames": 9,
+        "carbon_sites": 73
+      }
+    },
+    "train": {
+      "-": {
+        "frames": 6787,
+        "sites": 110051,
+        "carbon_frames": 4886,
+        "carbon_sites": 54902
+      },
+      "E": {
+        "frames": 73470,
+        "sites": 947550,
+        "carbon_frames": 706,
+        "carbon_sites": 12225
+      },
+      "F": {
+        "frames": 115199,
+        "sites": 23039800,
+        "carbon_frames": 115199,
+        "carbon_sites": 23039800
+      },
+      "EF": {
+        "frames": 4294910,
+        "sites": 234126880,
+        "carbon_frames": 219683,
+        "carbon_sites": 6756197
+      },
+      "EFS": {
+        "frames": 12444992,
+        "sites": 363750127,
+        "carbon_frames": 329109,
+        "carbon_sites": 42512183
+      },
+      "Q": {
+        "frames": 5095064,
+        "sites": 194563499,
+        "carbon_frames": 166855,
+        "carbon_sites": 6060603
+      },
+      "EFQ": {
+        "frames": 7866304,
+        "sites": 197644162,
+        "carbon_frames": 948398,
+        "carbon_sites": 17447982
+      },
+      "EFSQ": {
+        "frames": 50331,
+        "sites": 183705,
+        "carbon_frames": 9,
+        "carbon_sites": 73
+      }
+    },
+    "validation": {
+      "-": {
+        "frames": 203,
+        "sites": 5812,
+        "carbon_frames": 10,
+        "carbon_sites": 448
+      },
+      "E": {
+        "frames": 4211,
+        "sites": 49717,
+        "carbon_frames": 34,
+        "carbon_sites": 358
+      },
+      "EF": {
+        "frames": 384510,
+        "sites": 21232482,
+        "carbon_frames": 6778,
+        "carbon_sites": 88407
+      },
+      "EFS": {
+        "frames": 1249390,
+        "sites": 41596256,
+        "carbon_frames": 66712,
+        "carbon_sites": 8868248
+      },
+      "Q": {
+        "frames": 530530,
+        "sites": 20248058,
+        "carbon_frames": 10186,
+        "carbon_sites": 322641
+      },
+      "EFQ": {
+        "frames": 789825,
+        "sites": 18577102,
+        "carbon_frames": 20704,
+        "carbon_sites": 287094
+      },
+      "EFSQ": {
+        "frames": 4670,
+        "sites": 17216
+      }
+    },
+    "test": {
+      "-": {
+        "frames": 161,
+        "sites": 5808,
+        "carbon_frames": 4,
+        "carbon_sites": 256
+      },
+      "E": {
+        "frames": 5996,
+        "sites": 76769,
+        "carbon_frames": 57,
+        "carbon_sites": 960
+      },
+      "EF": {
+        "frames": 417717,
+        "sites": 21861952,
+        "carbon_frames": 7554,
+        "carbon_sites": 92141
+      },
+      "EFS": {
+        "frames": 1143351,
+        "sites": 34890384,
+        "carbon_frames": 17130,
+        "carbon_sites": 2341694
+      },
+      "Q": {
+        "frames": 506195,
+        "sites": 19410934,
+        "carbon_frames": 10672,
+        "carbon_sites": 398217
+      },
+      "EFQ": {
+        "frames": 1028540,
+        "sites": 22590068,
+        "carbon_frames": 330637,
+        "carbon_sites": 5664112
+      },
+      "EFSQ": {
+        "frames": 4612,
+        "sites": 16968
+      }
+    },
+    "audit": {
+      "E": {
+        "frames": 811,
+        "sites": 29196,
+        "carbon_frames": 580,
+        "carbon_sites": 20880
+      },
+      "EF": {
+        "frames": 11134,
+        "sites": 2764936,
+        "carbon_frames": 11134,
+        "carbon_sites": 2764936
+      }
+    }
+  },
+  "sha256": "7eb86dcbcaed9a4bcefe8bcbc2a4e35fef71b5f6dc34d80f971e37d8b7fb32cb"
+}

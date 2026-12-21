@@ -1,0 +1,13 @@
+{
+  "version": "edits-v1",
+  "seed": 8363,
+  "budget": 5,
+  "hidden": 48,
+  "message": 16,
+  "mix": {"gear": 0.3125, "drive": 0.3125, "bearing": 0.375},
+  "sft": {"epochs": 12, "learning_rate": 0.002, "batch": 160, "temperature": 0.14, "regression": 1.5},
+  "rl": {
+    "epochs": 12, "learning_rate": 0.00065, "batch": 72,
+    "trajectories": 4, "entropy": 0.008, "kl": 0.012, "shared_opening": 0.5
+  }
+}

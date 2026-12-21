@@ -1,0 +1,76 @@
+{
+  "protocol": "903ff2acc5f06f17f98a97b675fbfb88724be1e35fb5cd7324bbdc8c0b86b12c",
+  "machines": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+  "script": "b7f6038a599859bfba903b5d4b394dc8f0f42ea9affe9616f5f58cacd916e030",
+  "arrays": "82b142aadb039a9e9014ed703d5e9b4e29d8cb03b76ff212145c88999d2ed951",
+  "roles": {
+    "train": {
+      "short": {
+        "rows": 4800,
+        "sha256": "11170373994d00d59b5554225a1660bcd9aa9bbb1131ed5b17637bbafe6148a4",
+        "bytes": 18750573,
+        "order": "73108f2c8a0fa67630a919b7cdc24e4dd94784ab1867f94fd5d761d71474a399",
+        "columns": {
+          "delivery": "6a9c299d68a39277c87805af71960a797bfd9236784db8d4be35e24e06a0e23f",
+          "passed": "33780a2c446e83a30e29c83c827174be647ad72c8707cd34951acc139ec2115e",
+          "league": "9de7e348210fe55e160555d705360a9573568128b46b04db1550da9f7318d05a"
+        }
+      },
+      "grades": 12960000,
+      "passes": 5319609,
+      "placements": 17164,
+      "feasible": 1414
+    },
+    "play": {
+      "short": {
+        "rows": 4800,
+        "sha256": "ee951974c6cdadab387715fd2f62e9954ad6c0016f3aef7f221302c59c480da0",
+        "bytes": 18666333,
+        "order": "a0ebd914f91492a9b1c5a29f360c43e611d0e3cc17e4985bb7ad77c523405380",
+        "columns": {
+          "delivery": "0532cf981e3c4956a6e84feab49630822239d1667b869cf4947c36991e96829c",
+          "passed": "364841cee0fbe0939e01a39a872c86daa43ccd68c2ee22efafa4022f18879595",
+          "league": "bdd31a4b7fb659b75a6fb9b91689385a844c659200d99c15278ec8ea3e2fe060"
+        }
+      },
+      "grades": 12960000,
+      "passes": 5288035,
+      "placements": 17180,
+      "feasible": 1398
+    },
+    "validation": {
+      "short": {
+        "rows": 384,
+        "sha256": "462fa133d8c6939c098c4af0476d6cbc596f84cce8f63e624adb7843b0fe6a90",
+        "bytes": 1097941,
+        "order": "f3c59e3e40e1fd5e70eb946ce7ab06c6a4d300d064686305ac3e7112536ad31e",
+        "columns": {
+          "delivery": "08ae2faf63eb0a864eaca00c081b20d752cdf26b1e5fc28cb310c18d44d794cd",
+          "passed": "a7aa726c03dfec67773b797d0854eb5659fb878ea2cb28be173191ed88e97908",
+          "league": "60e4074bd78e61e00333cd4367d26cc14ff4013fac84b7ded63e066aeeee6fa7"
+        }
+      },
+      "grades": 1036800,
+      "passes": 368601,
+      "placements": 233,
+      "feasible": 61
+    },
+    "test": {
+      "short": {
+        "rows": 960,
+        "sha256": "6a2ad4cc54819c3e79dc59bd92591d95d7f286c1e2588c280667b9aca6eeae9d",
+        "bytes": 3433878,
+        "order": "92b41ab8d83b8ac48e880cd83a218e366110c7166ca63b86d3c50804054215c8",
+        "columns": {
+          "delivery": "54ff52aec1d6fdd2ba31ad35e835fc698514184449944e92bbae77ce5b5d0e98",
+          "passed": "572750665850fe380f1cc8a6b230e1385d00c9a7b647b57e6888f47de51649c5",
+          "league": "a82169fefa74f9ff78d13706c9acc45ab9c5e6bef8d6f3717def3aff1f7684af"
+        }
+      },
+      "grades": 2592000,
+      "passes": 1097828,
+      "placements": 4089,
+      "feasible": 241
+    }
+  }
+}

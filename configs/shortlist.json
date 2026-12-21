@@ -1,0 +1,75 @@
+{
+  "version": "drive-shortlist-v1",
+  "v1": "3d8ced55ae7cfb9a54ea3918ba0cc2fb321b73831ac6cadaaba637f3e3bf4047",
+  "selector": "dd09497db07f4d610fd300341568b533a05eb2a7c25aead8544830a6f1e35524",
+  "trial": "91fea13715f8fbead2109c71ad8520a98f4f3ffdf985a7d4f7cc52eac248eae9",
+  "test": {
+    "skip": 22,
+    "take": 4,
+    "cells": 24,
+    "reference": "v1",
+    "width": 5,
+    "menu": 75,
+    "salt": "nanollm-20261221-5of75",
+    "rules": [
+      "league",
+      "delivered",
+      "learned"
+    ],
+    "pools": [
+      "v1",
+      "uniform",
+      "all"
+    ],
+    "ties": "earlier proposal, uniform order by SHA256(salt:id:code), entire menu ordered by code",
+    "primary": "Change in mean credited delivery for the first five GPT-OSS-120B v1 proposals, learned minus league, failures zero",
+    "secondary": [
+      [
+        "v1.learned",
+        "uniform.learned"
+      ],
+      [
+        "v1.league",
+        "uniform.league"
+      ],
+      [
+        "v1.learned",
+        "v1.first"
+      ],
+      [
+        "v1.league",
+        "v1.first"
+      ],
+      [
+        "v1.learned",
+        "all.learned"
+      ],
+      [
+        "v1.league",
+        "all.league"
+      ],
+      [
+        "v1.learned",
+        "v1.delivered"
+      ],
+      [
+        "v1.ceiling",
+        "uniform.ceiling"
+      ],
+      [
+        "v1.learned",
+        "v1.ceiling"
+      ],
+      [
+        "all.learned",
+        "all.league"
+      ]
+    ],
+    "draws": 8192,
+    "seed": 207321,
+    "percentiles": [
+      5,
+      95
+    ]
+  }
+}

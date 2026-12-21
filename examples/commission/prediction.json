@@ -1,0 +1,65 @@
+{
+  "sha256": "2e2a9bff6ee8f713f94491ea0991b8c98810b6d783f1ea4430301b557470589d",
+  "observations": {
+    "format": "single-observation-v1",
+    "task": "drive",
+    "request": {
+      "version": "commission-v1",
+      "load": -1080,
+      "span": 140.918902,
+      "axial": 3.900001
+    },
+    "prompt": "Adjust a 16-tooth driver and 32-tooth follower. Reference output load -1080 pN nm. Constant input torque is half that. Target 150 ps per tooth. Output spring 100 N/m. Limit reaction to 8 nN. Measured spacing 140.918902 A and axial offset 3.900001 A.\nWith both teeth relieved, an eight-pitch warm trial at these settings was completed. mean speed / target 0.9300, second-half speed / target 0.9056, work / ideal 0.9085, delivered fraction 0.9575, least r / sigma 0.7801, peak error (teeth) 0.1825, peak reaction (nN) 1.7874, minimum travel (A) -0.0537, maximum travel (A) 0.0565. Maximize useful work and efficiency over a longer warm trial. Aim for mean speed within 20% and second-half speed within 10% of target.\nChoose one three-digit code. Digit 1 adds -0.4, 0 or +0.4 A to spacing (0, 1, 2). Digit 2 adds -1.5, 0 or +1.5 A to axial offset (0, 1, 2). Digit 3 selects stock (0) or relieved (1) follower. Driver stays relieved. Keep 111 for no change. Reply with the code only.",
+    "fields": [
+      {
+        "codes": [
+          "000",
+          "001",
+          "010",
+          "011",
+          "020",
+          "021",
+          "100",
+          "101",
+          "110",
+          "111",
+          "120",
+          "121",
+          "200",
+          "201",
+          "210",
+          "211",
+          "220",
+          "221"
+        ],
+        "logp": [
+          -10.856054306030273,
+          -7.643825054168701,
+          -7.597640514373779,
+          -1.6296839714050293,
+          -5.391509532928467,
+          -0.512996256351471,
+          -9.505716323852539,
+          -7.063018321990967,
+          -6.82687520980835,
+          -3.938354015350342,
+          -5.244227886199951,
+          -2.3243517875671387,
+          -10.890958786010742,
+          -10.246292114257812,
+          -8.403844833374023,
+          -3.1412463188171387,
+          -4.310092449188232,
+          -4.006587505340576
+        ],
+        "mass": 0.9316590805900147,
+        "top_is_legal": true
+      }
+    ],
+    "model": "gpt-oss",
+    "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "adapter_sha256": "6d00374b75d5a5c1138ea18cbefd723bedba7689ace7b6430a9bacc9f117b0c8",
+    "weights_sha256": "547a00807e18d7e4639e94217f9cabb53cc443f225b497c33c63b54999a8ac8e",
+    "checkpoint": "sft-5"
+  }
+}

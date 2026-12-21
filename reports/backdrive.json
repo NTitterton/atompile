@@ -1,0 +1,889 @@
+{
+  "plan": {
+    "version": "matched-shaft-swap-v1",
+    "screens": {
+      "parallel": "6c7db9744bd98ae259d4a19fc9149995dc6189f0959929457d2e88ee35d6ab3d",
+      "opposed": "b9e7792f43c8e12235c80f1fef776683d2ec23477522410e12a095d602a249d5"
+    },
+    "parallel": {
+      "small": 53,
+      "large": 59,
+      "span": 82.0,
+      "axial": -5,
+      "register": 0,
+      "stagger": 0.5,
+      "trim": 0.0,
+      "upper_axial": null
+    },
+    "opposed": null,
+    "primary": "Change in admissible delivery for the staggered tracks versus aligned copies on the 32 warm S16 input trials. Assign zero credit to failures.",
+    "comparisons": [
+      [
+        "staggered",
+        "aligned"
+      ],
+      [
+        "staggered",
+        "single"
+      ],
+      [
+        "staggered",
+        "intact"
+      ],
+      [
+        "opposed",
+        "staggered"
+      ]
+    ],
+    "seed": 2137907,
+    "pitch_ps": [
+      55,
+      65
+    ],
+    "load_pn_nm": [
+      -520,
+      -410,
+      410,
+      520
+    ],
+    "support_nn": 8,
+    "dt_ps": 0.02,
+    "load_convention": "Signed torques on the small follower. Negate and double them when driving from the small wheel for equal reference work.",
+    "spread": {
+      "span": 0.14,
+      "axial": 0.65,
+      "scale": 0.008
+    },
+    "starts": "Uniform within 4 quarters of a 16-pitch cycle. Repeat one per speed and signed load at half step and separately from rest.",
+    "bootstrap_seed": 563332,
+    "draws": 8192,
+    "resampling": "Pair installations within each signed torque and speed. Report central 95 percent intervals."
+  },
+  "study": "270d62dc98e99b784d6c3a02330771e38ec36b195bfc81912b376ceab202803c",
+  "observations": "0da78404437c508e8fce21a5dfa53b2aa930f4c9f745b14c08fcf9726bc35c39",
+  "steps": 17758025,
+  "trials": 480,
+  "setups": 32,
+  "repeated": 8,
+  "results": {
+    "single": {
+      "both": 0,
+      "S16": {
+        "warm": {
+          "count": 32,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 32
+          }
+        },
+        "half": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 8
+          }
+        },
+        "rest": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 8
+          }
+        },
+        "subset": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 8
+          }
+        },
+        "signs": {
+          "negative": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "collision": 16
+            }
+          },
+          "positive": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "collision": 16
+            }
+          }
+        },
+        "step_disagreements": 0
+      },
+      "S8": {
+        "warm": {
+          "count": 32,
+          "passed": 10,
+          "credit": 0.23826883566086515,
+          "delivery_if_pass": 0.7624602741147685,
+          "status": {
+            "completed": 29,
+            "collision": 3
+          }
+        },
+        "half": {
+          "count": 8,
+          "passed": 2,
+          "credit": 0.18453106707033018,
+          "delivery_if_pass": 0.7381242682813207,
+          "status": {
+            "completed": 7,
+            "collision": 1
+          }
+        },
+        "rest": {
+          "count": 8,
+          "passed": 2,
+          "credit": 0.18537959496929796,
+          "delivery_if_pass": 0.7415183798771918,
+          "status": {
+            "completed": 7,
+            "collision": 1
+          }
+        },
+        "subset": {
+          "count": 8,
+          "passed": 2,
+          "credit": 0.18453119600215576,
+          "delivery_if_pass": 0.738124784008623,
+          "status": {
+            "completed": 7,
+            "collision": 1
+          }
+        },
+        "signs": {
+          "negative": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "collision": 3,
+              "completed": 13
+            }
+          },
+          "positive": {
+            "count": 16,
+            "passed": 10,
+            "credit": 0.4765376713217303,
+            "delivery_if_pass": 0.7624602741147685,
+            "status": {
+              "completed": 16
+            }
+          }
+        },
+        "step_disagreements": 0
+      }
+    },
+    "aligned": {
+      "both": 0,
+      "S16": {
+        "warm": {
+          "count": 32,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 32
+          }
+        },
+        "half": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 8
+          }
+        },
+        "rest": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 8
+          }
+        },
+        "subset": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 8
+          }
+        },
+        "signs": {
+          "negative": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "collision": 16
+            }
+          },
+          "positive": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "collision": 16
+            }
+          }
+        },
+        "step_disagreements": 0
+      },
+      "S8": {
+        "warm": {
+          "count": 32,
+          "passed": 9,
+          "credit": 0.16126725472760423,
+          "delivery_if_pass": 0.5733946834759263,
+          "status": {
+            "completed": 30,
+            "collision": 2
+          }
+        },
+        "half": {
+          "count": 8,
+          "passed": 2,
+          "credit": 0.15199832383486533,
+          "delivery_if_pass": 0.6079932953394613,
+          "status": {
+            "completed": 8
+          }
+        },
+        "rest": {
+          "count": 8,
+          "passed": 1,
+          "credit": 0.0776479235358293,
+          "delivery_if_pass": 0.6211833882866344,
+          "status": {
+            "completed": 8
+          }
+        },
+        "subset": {
+          "count": 8,
+          "passed": 3,
+          "credit": 0.21783032816463044,
+          "delivery_if_pass": 0.5808808751056812,
+          "status": {
+            "completed": 8
+          }
+        },
+        "signs": {
+          "negative": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "completed": 14,
+              "collision": 2
+            }
+          },
+          "positive": {
+            "count": 16,
+            "passed": 9,
+            "credit": 0.32253450945520845,
+            "delivery_if_pass": 0.5733946834759263,
+            "status": {
+              "completed": 16
+            }
+          }
+        },
+        "step_disagreements": 1
+      }
+    },
+    "staggered": {
+      "both": 10,
+      "S16": {
+        "warm": {
+          "count": 32,
+          "passed": 12,
+          "credit": 0.2762934584646649,
+          "delivery_if_pass": 0.7367825559057731,
+          "status": {
+            "completed": 28,
+            "collision": 4
+          }
+        },
+        "half": {
+          "count": 8,
+          "passed": 3,
+          "credit": 0.2700722031132685,
+          "delivery_if_pass": 0.7201925416353827,
+          "status": {
+            "completed": 8
+          }
+        },
+        "rest": {
+          "count": 8,
+          "passed": 5,
+          "credit": 0.4843266153586872,
+          "delivery_if_pass": 0.7749225845738995,
+          "status": {
+            "completed": 8
+          }
+        },
+        "subset": {
+          "count": 8,
+          "passed": 3,
+          "credit": 0.2701392107020084,
+          "delivery_if_pass": 0.7203712285386891,
+          "status": {
+            "completed": 7,
+            "collision": 1
+          }
+        },
+        "signs": {
+          "negative": {
+            "count": 16,
+            "passed": 12,
+            "credit": 0.5525869169293298,
+            "delivery_if_pass": 0.7367825559057731,
+            "status": {
+              "completed": 16
+            }
+          },
+          "positive": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "completed": 12,
+              "collision": 4
+            }
+          }
+        },
+        "step_disagreements": 0
+      },
+      "S8": {
+        "warm": {
+          "count": 32,
+          "passed": 29,
+          "credit": 0.5714539484358807,
+          "delivery_if_pass": 0.6305698741361442,
+          "status": {
+            "completed": 32
+          }
+        },
+        "half": {
+          "count": 8,
+          "passed": 8,
+          "credit": 0.6073419284085937,
+          "delivery_if_pass": 0.6073419284085937,
+          "status": {
+            "completed": 8
+          }
+        },
+        "rest": {
+          "count": 8,
+          "passed": 6,
+          "credit": 0.46285360679913995,
+          "delivery_if_pass": 0.6171381423988532,
+          "status": {
+            "completed": 8
+          }
+        },
+        "subset": {
+          "count": 8,
+          "passed": 8,
+          "credit": 0.6073454584883244,
+          "delivery_if_pass": 0.6073454584883244,
+          "status": {
+            "completed": 8
+          }
+        },
+        "signs": {
+          "negative": {
+            "count": 16,
+            "passed": 16,
+            "credit": 0.6500500877451656,
+            "delivery_if_pass": 0.6500500877451656,
+            "status": {
+              "completed": 16
+            }
+          },
+          "positive": {
+            "count": 16,
+            "passed": 13,
+            "credit": 0.4928578091265958,
+            "delivery_if_pass": 0.6065942266173487,
+            "status": {
+              "completed": 16
+            }
+          }
+        },
+        "step_disagreements": 0
+      }
+    },
+    "intact": {
+      "both": 0,
+      "S16": {
+        "warm": {
+          "count": 32,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 28,
+            "completed": 4
+          }
+        },
+        "half": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 6,
+            "completed": 2
+          }
+        },
+        "rest": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 7,
+            "completed": 1
+          }
+        },
+        "subset": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 6,
+            "completed": 2
+          }
+        },
+        "signs": {
+          "negative": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "collision": 14,
+              "completed": 2
+            }
+          },
+          "positive": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "completed": 2,
+              "collision": 14
+            }
+          }
+        },
+        "step_disagreements": 0
+      },
+      "S8": {
+        "warm": {
+          "count": 32,
+          "passed": 7,
+          "credit": 0.12959357865829702,
+          "delivery_if_pass": 0.5924277881522148,
+          "status": {
+            "completed": 32
+          }
+        },
+        "half": {
+          "count": 8,
+          "passed": 1,
+          "credit": 0.07333353842057372,
+          "delivery_if_pass": 0.5866683073645897,
+          "status": {
+            "completed": 8
+          }
+        },
+        "rest": {
+          "count": 8,
+          "passed": 1,
+          "credit": 0.0662056518795557,
+          "delivery_if_pass": 0.5296452150364456,
+          "status": {
+            "completed": 8
+          }
+        },
+        "subset": {
+          "count": 8,
+          "passed": 1,
+          "credit": 0.07254926681724613,
+          "delivery_if_pass": 0.5803941345379691,
+          "status": {
+            "completed": 8
+          }
+        },
+        "signs": {
+          "negative": {
+            "count": 16,
+            "passed": 3,
+            "credit": 0.1138924205668769,
+            "delivery_if_pass": 0.6074262430233435,
+            "status": {
+              "completed": 16
+            }
+          },
+          "positive": {
+            "count": 16,
+            "passed": 4,
+            "credit": 0.1452947367497171,
+            "delivery_if_pass": 0.5811789469988684,
+            "status": {
+              "completed": 16
+            }
+          }
+        },
+        "step_disagreements": 0
+      }
+    },
+    "opposed": {
+      "both": 0,
+      "S16": {
+        "warm": {
+          "count": 32,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 32
+          }
+        },
+        "half": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 8
+          }
+        },
+        "rest": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 8
+          }
+        },
+        "subset": {
+          "count": 8,
+          "passed": 0,
+          "credit": 0.0,
+          "delivery_if_pass": null,
+          "status": {
+            "collision": 8
+          }
+        },
+        "signs": {
+          "negative": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "collision": 16
+            }
+          },
+          "positive": {
+            "count": 16,
+            "passed": 0,
+            "credit": 0.0,
+            "delivery_if_pass": null,
+            "status": {
+              "collision": 16
+            }
+          }
+        },
+        "step_disagreements": 0
+      },
+      "S8": {
+        "warm": {
+          "count": 32,
+          "passed": 9,
+          "credit": 0.1744217644371273,
+          "delivery_if_pass": 0.6201662735542305,
+          "status": {
+            "completed": 32
+          }
+        },
+        "half": {
+          "count": 8,
+          "passed": 2,
+          "credit": 0.16019698393618773,
+          "delivery_if_pass": 0.6407879357447509,
+          "status": {
+            "completed": 8
+          }
+        },
+        "rest": {
+          "count": 8,
+          "passed": 2,
+          "credit": 0.15966902653940845,
+          "delivery_if_pass": 0.6386761061576338,
+          "status": {
+            "completed": 8
+          }
+        },
+        "subset": {
+          "count": 8,
+          "passed": 2,
+          "credit": 0.16019583532590137,
+          "delivery_if_pass": 0.6407833413036055,
+          "status": {
+            "completed": 8
+          }
+        },
+        "signs": {
+          "negative": {
+            "count": 16,
+            "passed": 6,
+            "credit": 0.23394583692001814,
+            "delivery_if_pass": 0.6238555651200484,
+            "status": {
+              "completed": 16
+            }
+          },
+          "positive": {
+            "count": 16,
+            "passed": 3,
+            "credit": 0.11489769195423649,
+            "delivery_if_pass": 0.6127876904225947,
+            "status": {
+              "completed": 16
+            }
+          }
+        },
+        "step_disagreements": 0
+      }
+    }
+  },
+  "comparisons": {
+    "staggered_minus_aligned": {
+      "S16": {
+        "credit": {
+          "delta": 0.2762934584646649,
+          "interval": [
+            0.2081297333903126,
+            0.34365288279904554
+          ],
+          "wins": 12,
+          "losses": 0
+        },
+        "admissible": {
+          "delta": 0.375,
+          "interval": [
+            0.28125,
+            0.46875
+          ],
+          "wins": 12,
+          "losses": 0
+        },
+        "common": 0,
+        "delivery": null
+      },
+      "S8": {
+        "credit": {
+          "delta": 0.4101866937082765,
+          "interval": [
+            0.3661809629950799,
+            0.4528062144615633
+          ],
+          "wins": 29,
+          "losses": 0
+        },
+        "admissible": {
+          "delta": 0.625,
+          "interval": [
+            0.5625,
+            0.6875
+          ],
+          "wins": 20,
+          "losses": 0
+        },
+        "common": 9,
+        "delivery": [
+          0.6056962271386536,
+          0.5733946834759263
+        ]
+      }
+    },
+    "staggered_minus_single": {
+      "S16": {
+        "credit": {
+          "delta": 0.2762934584646649,
+          "interval": [
+            0.2081297333903126,
+            0.34365288279904554
+          ],
+          "wins": 12,
+          "losses": 0
+        },
+        "admissible": {
+          "delta": 0.375,
+          "interval": [
+            0.28125,
+            0.46875
+          ],
+          "wins": 12,
+          "losses": 0
+        },
+        "common": 0,
+        "delivery": null
+      },
+      "S8": {
+        "credit": {
+          "delta": 0.3331851127750156,
+          "interval": [
+            0.24845250950997141,
+            0.41695396735382134
+          ],
+          "wins": 22,
+          "losses": 10
+        },
+        "admissible": {
+          "delta": 0.59375,
+          "interval": [
+            0.5,
+            0.71875
+          ],
+          "wins": 22,
+          "losses": 3
+        },
+        "common": 7,
+        "delivery": [
+          0.5912282045806946,
+          0.78190892279269
+        ]
+      }
+    },
+    "staggered_minus_intact": {
+      "S16": {
+        "credit": {
+          "delta": 0.2762934584646649,
+          "interval": [
+            0.2081297333903126,
+            0.34365288279904554
+          ],
+          "wins": 12,
+          "losses": 0
+        },
+        "admissible": {
+          "delta": 0.375,
+          "interval": [
+            0.28125,
+            0.46875
+          ],
+          "wins": 12,
+          "losses": 0
+        },
+        "common": 0,
+        "delivery": null
+      },
+      "S8": {
+        "credit": {
+          "delta": 0.4418603697775837,
+          "interval": [
+            0.4042279503259905,
+            0.4883427034539726
+          ],
+          "wins": 29,
+          "losses": 0
+        },
+        "admissible": {
+          "delta": 0.6875,
+          "interval": [
+            0.625,
+            0.78125
+          ],
+          "wins": 22,
+          "losses": 0
+        },
+        "common": 7,
+        "delivery": [
+          0.6930444117407759,
+          0.5924277881522148
+        ]
+      }
+    },
+    "opposed_minus_staggered": {
+      "S16": {
+        "credit": {
+          "delta": -0.2762934584646649,
+          "interval": [
+            -0.3436528827990456,
+            -0.2081297333903126
+          ],
+          "wins": 0,
+          "losses": 12
+        },
+        "admissible": {
+          "delta": -0.375,
+          "interval": [
+            -0.46875,
+            -0.28125
+          ],
+          "wins": 0,
+          "losses": 12
+        },
+        "common": 0,
+        "delivery": null
+      },
+      "S8": {
+        "credit": {
+          "delta": -0.3970321839987534,
+          "interval": [
+            -0.4748596066622734,
+            -0.3086505599974837
+          ],
+          "wins": 4,
+          "losses": 26
+        },
+        "admissible": {
+          "delta": -0.625,
+          "interval": [
+            -0.75,
+            -0.46875
+          ],
+          "wins": 1,
+          "losses": 21
+        },
+        "common": 8,
+        "delivery": [
+          0.6269908773802164,
+          0.6191187009648523
+        ]
+      }
+    }
+  }
+}

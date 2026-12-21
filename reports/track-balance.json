@@ -1,0 +1,2612 @@
+{
+  "config": {
+    "version": "track-balance-v1",
+    "parent": "configs/backdrive.json",
+    "mechanism": "Two S8 and two S16 on parallel shafts. Cuts 53 and 59. Register 0.",
+    "objective": "Change in the fraction of fresh installations passing both applied signs on both shafts, selected self-play minus original staggered pair.",
+    "grid": {
+      "spans": [
+        81.25,
+        81.5,
+        81.75,
+        82,
+        82.25,
+        82.5,
+        82.75,
+        83
+      ],
+      "axial": [
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -1,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "stagger_sixteenths": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "trim_sixty_fourths": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "search": {
+      "seeds": [
+        21659,
+        46757,
+        67157,
+        75161
+      ],
+      "arms": [
+        "uniform",
+        "league"
+      ],
+      "rounds": 100,
+      "duels": 32,
+      "exploration": 0.16,
+      "learning_rate": 0.16,
+      "beta1": 0.85,
+      "beta2": 0.98,
+      "substeps": 512,
+      "loads": [
+        350,
+        450,
+        550
+      ],
+      "pitch": [
+        48,
+        56,
+        62,
+        68
+      ],
+      "starts": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "shortlist": 48,
+      "crossover_seed": 733108,
+      "crossover": 16,
+      "finalists": 6
+    },
+    "calibration": {
+      "examples": [
+        "reverse",
+        "ccw",
+        "forward",
+        "cw"
+      ],
+      "note": "Check the four existing reference motions before using the surrogate to generate candidates. The approximation can miss collisions."
+    },
+    "qualification": {
+      "seed": 731552,
+      "settings": [
+        [
+          405,
+          51
+        ],
+        [
+          525,
+          66
+        ]
+      ],
+      "ds": 0.08,
+      "dz": 0.4,
+      "scale": 0.005,
+      "per_seed": 2
+    },
+    "selection": {
+      "seed": 730118,
+      "settings": [
+        [
+          390,
+          57
+        ],
+        [
+          425,
+          64
+        ],
+        [
+          475,
+          51
+        ],
+        [
+          475,
+          66
+        ],
+        [
+          510,
+          57
+        ],
+        [
+          545,
+          64
+        ]
+      ],
+      "ds": 0.11,
+      "dz": 0.6,
+      "scale": 0.007,
+      "rule": "Rank by frequency of four passes, then minimum credited delivery averaged across installations, then average credit, then average utility."
+    },
+    "test": {
+      "seed": 853192,
+      "arms": [
+        "original",
+        "uniform",
+        "league"
+      ],
+      "loads": [
+        380,
+        480,
+        530
+      ],
+      "pitch": [
+        53,
+        63
+      ],
+      "per_cell": 8,
+      "ds": 0.15,
+      "dz": 0.7,
+      "scale": 0.009,
+      "starts": "Eight equal sectors of the full cycle with independent offsets in each load and speed cell.",
+      "repeats": 2,
+      "modes": [
+        "warm",
+        "half",
+        "rest"
+      ],
+      "draws": 8192,
+      "bootstrap_seed": 1325073
+    },
+    "condition": {
+      "support_nn": 8,
+      "pitches": 16,
+      "step_ps": 0.02,
+      "convention": "The torque setting on the small output in pN nm. Use both signs and both shafts with equal reference work."
+    }
+  },
+  "source": "f5a7ca6b5bd5a71b2a6c0acf3a64e7102e25034963d88ecf334ac15b37a94dfc",
+  "archive": "f184bf71a198aeed21331b0f6e50735ee3470c67a7875dd94b3cde92f4c8650d",
+  "search": {
+    "uniform-21659": {
+      "distinct": 6310,
+      "finalists": [
+        [
+          7,
+          2,
+          2,
+          9,
+          4
+        ],
+        [
+          6,
+          9,
+          9,
+          7,
+          3
+        ],
+        [
+          5,
+          2,
+          2,
+          9,
+          4
+        ],
+        [
+          6,
+          6,
+          5,
+          1,
+          3
+        ],
+        [
+          2,
+          1,
+          1,
+          9,
+          4
+        ],
+        [
+          4,
+          9,
+          9,
+          10,
+          5
+        ]
+      ]
+    },
+    "league-21659": {
+      "distinct": 3909,
+      "finalists": [
+        [
+          5,
+          5,
+          5,
+          1,
+          3
+        ],
+        [
+          3,
+          1,
+          1,
+          6,
+          2
+        ],
+        [
+          5,
+          6,
+          5,
+          1,
+          3
+        ],
+        [
+          2,
+          5,
+          5,
+          1,
+          3
+        ],
+        [
+          6,
+          5,
+          5,
+          6,
+          3
+        ],
+        [
+          2,
+          1,
+          1,
+          9,
+          4
+        ]
+      ]
+    },
+    "uniform-46757": {
+      "distinct": 6289,
+      "finalists": [
+        [
+          4,
+          6,
+          6,
+          1,
+          3
+        ],
+        [
+          4,
+          1,
+          1,
+          7,
+          3
+        ],
+        [
+          6,
+          5,
+          6,
+          1,
+          3
+        ],
+        [
+          6,
+          9,
+          9,
+          9,
+          4
+        ],
+        [
+          5,
+          9,
+          9,
+          7,
+          3
+        ],
+        [
+          5,
+          3,
+          3,
+          6,
+          2
+        ]
+      ]
+    },
+    "league-46757": {
+      "distinct": 3300,
+      "finalists": [
+        [
+          5,
+          5,
+          5,
+          1,
+          3
+        ],
+        [
+          3,
+          6,
+          6,
+          1,
+          3
+        ],
+        [
+          4,
+          1,
+          1,
+          7,
+          3
+        ],
+        [
+          5,
+          2,
+          2,
+          7,
+          3
+        ],
+        [
+          7,
+          9,
+          9,
+          7,
+          3
+        ],
+        [
+          3,
+          1,
+          1,
+          7,
+          3
+        ]
+      ]
+    },
+    "uniform-67157": {
+      "distinct": 6282,
+      "finalists": [
+        [
+          5,
+          2,
+          2,
+          8,
+          4
+        ],
+        [
+          3,
+          1,
+          1,
+          9,
+          4
+        ],
+        [
+          7,
+          5,
+          5,
+          7,
+          3
+        ],
+        [
+          2,
+          1,
+          1,
+          8,
+          4
+        ],
+        [
+          1,
+          10,
+          10,
+          10,
+          5
+        ],
+        [
+          7,
+          9,
+          9,
+          7,
+          4
+        ]
+      ]
+    },
+    "league-67157": {
+      "distinct": 4065,
+      "finalists": [
+        [
+          4,
+          2,
+          2,
+          6,
+          2
+        ],
+        [
+          6,
+          3,
+          3,
+          6,
+          2
+        ],
+        [
+          5,
+          2,
+          2,
+          6,
+          2
+        ],
+        [
+          7,
+          6,
+          6,
+          7,
+          3
+        ],
+        [
+          7,
+          4,
+          5,
+          6,
+          2
+        ],
+        [
+          7,
+          5,
+          6,
+          10,
+          5
+        ]
+      ]
+    },
+    "uniform-75161": {
+      "distinct": 6287,
+      "finalists": [
+        [
+          7,
+          5,
+          5,
+          8,
+          4
+        ],
+        [
+          0,
+          2,
+          2,
+          11,
+          6
+        ],
+        [
+          5,
+          2,
+          2,
+          6,
+          2
+        ],
+        [
+          6,
+          8,
+          8,
+          10,
+          5
+        ],
+        [
+          5,
+          3,
+          3,
+          7,
+          3
+        ],
+        [
+          3,
+          2,
+          2,
+          7,
+          3
+        ]
+      ]
+    },
+    "league-75161": {
+      "distinct": 4254,
+      "finalists": [
+        [
+          5,
+          2,
+          2,
+          9,
+          4
+        ],
+        [
+          7,
+          9,
+          9,
+          9,
+          4
+        ],
+        [
+          2,
+          5,
+          5,
+          1,
+          3
+        ],
+        [
+          7,
+          5,
+          5,
+          8,
+          4
+        ],
+        [
+          2,
+          1,
+          1,
+          7,
+          3
+        ],
+        [
+          6,
+          5,
+          5,
+          8,
+          4
+        ]
+      ]
+    }
+  },
+  "calibration": {
+    "S16/-450": {
+      "direct": {
+        "status": "completed",
+        "min_r_over_sigma": 0.7059641201499861,
+        "peak_reaction_nn": 6.552126445947504,
+        "delivery_fraction": 0.673933781582114,
+        "admissible": true
+      },
+      "approximate": {
+        "status": "completed",
+        "completion": 1.0,
+        "initial_phase_teeth": -0.17642999267578124,
+        "peak_phase_teeth": 0.24684573068599003,
+        "min_r_over_sigma": 0.7098341914581526,
+        "peak_reaction_nn": 6.404448151693097,
+        "ratio_fraction": 1.0046537026477234,
+        "positive_work_ev": 59.76677359222632,
+        "net_work_ev": 40.477949904783785,
+        "load_work_ev": 40.3923102845698,
+        "delta_energy_ev": 0.0867304854588341,
+        "energy_error_fraction": 1.8252035023587428e-05,
+        "delivery_fraction": 0.6758322033602882
+      }
+    },
+    "S8/900": {
+      "direct": {
+        "status": "completed",
+        "min_r_over_sigma": 0.6871478247663427,
+        "peak_reaction_nn": 6.021198272547163,
+        "delivery_fraction": 0.6220234829000189,
+        "admissible": true
+      },
+      "approximate": {
+        "status": "completed",
+        "completion": 1.0,
+        "initial_phase_teeth": 0.13008087158203124,
+        "peak_phase_teeth": 0.1818024282276433,
+        "min_r_over_sigma": 0.6865399705968921,
+        "peak_reaction_nn": 5.961327299094183,
+        "ratio_fraction": 1.001100850899553,
+        "positive_work_ev": 62.37186360294106,
+        "net_work_ev": 38.87973763187946,
+        "load_work_ev": 39.05282030593652,
+        "delta_energy_ev": -0.17268643881982731,
+        "energy_error_fraction": 6.352788169976345e-06,
+        "delivery_fraction": 0.6244000521206247
+      }
+    },
+    "S16/450": {
+      "direct": {
+        "status": "completed",
+        "min_r_over_sigma": 0.6354955213427073,
+        "peak_reaction_nn": 15.44025964787416,
+        "delivery_fraction": 0.7436963287770801,
+        "admissible": false
+      },
+      "approximate": {
+        "status": "collision",
+        "completion": 0.3907470703125,
+        "initial_phase_teeth": 0.11870098876953124,
+        "peak_phase_teeth": 0.19103081139912817,
+        "min_r_over_sigma": 0.6194266424597523,
+        "peak_reaction_nn": 20.883925620202973,
+        "ratio_fraction": null,
+        "positive_work_ev": null,
+        "net_work_ev": null,
+        "load_work_ev": null,
+        "delta_energy_ev": null,
+        "energy_error_fraction": null,
+        "delivery_fraction": null
+      }
+    },
+    "S8/-900": {
+      "direct": {
+        "status": "completed",
+        "min_r_over_sigma": 0.7167464327807715,
+        "peak_reaction_nn": 4.16039574494749,
+        "delivery_fraction": 0.5671994554445872,
+        "admissible": true
+      },
+      "approximate": {
+        "status": "completed",
+        "completion": 1.0,
+        "initial_phase_teeth": -0.16508099365234374,
+        "peak_phase_teeth": 0.24957098453245985,
+        "min_r_over_sigma": 0.7181390914711363,
+        "peak_reaction_nn": 4.244477545385725,
+        "ratio_fraction": 0.9997730804111307,
+        "positive_work_ev": 67.07615683284658,
+        "net_work_ev": 37.91624844547767,
+        "load_work_ev": 38.17458336815759,
+        "delta_energy_ev": -0.2578284749330773,
+        "energy_error_fraction": 7.550339356892086e-06,
+        "delivery_fraction": 0.5669437683461603
+      }
+    }
+  },
+  "qualification": {
+    "programs": {
+      "uniform-21659-0": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": -5
+      },
+      "uniform-21659-1": {
+        "small": 53,
+        "large": 59,
+        "span": 82.75,
+        "axial": 5,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": 5
+      },
+      "uniform-21659-2": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": -5
+      },
+      "uniform-21659-3": {
+        "small": 53,
+        "large": 59,
+        "span": 82.75,
+        "axial": 1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "uniform-21659-4": {
+        "small": 53,
+        "large": 59,
+        "span": 81.75,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": -6
+      },
+      "uniform-21659-5": {
+        "small": 53,
+        "large": 59,
+        "span": 82.25,
+        "axial": 5,
+        "register": 0,
+        "stagger": 0.625,
+        "trim": 0.015625,
+        "upper_axial": 5
+      },
+      "league-21659-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "league-21659-1": {
+        "small": 53,
+        "large": 59,
+        "span": 82,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.375,
+        "trim": -0.03125,
+        "upper_axial": -6
+      },
+      "league-21659-2": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": 1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "league-21659-3": {
+        "small": 53,
+        "large": 59,
+        "span": 81.75,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "league-21659-4": {
+        "small": 53,
+        "large": 59,
+        "span": 82.75,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.375,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "league-21659-5": {
+        "small": 53,
+        "large": 59,
+        "span": 81.75,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": -6
+      },
+      "uniform-46757-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.25,
+        "axial": 1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": 1
+      },
+      "uniform-46757-1": {
+        "small": 53,
+        "large": 59,
+        "span": 82.25,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -6
+      },
+      "uniform-46757-2": {
+        "small": 53,
+        "large": 59,
+        "span": 82.75,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": 1
+      },
+      "uniform-46757-3": {
+        "small": 53,
+        "large": 59,
+        "span": 82.75,
+        "axial": 5,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": 5
+      },
+      "uniform-46757-4": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": 5,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": 5
+      },
+      "uniform-46757-5": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -4,
+        "register": 0,
+        "stagger": 0.375,
+        "trim": -0.03125,
+        "upper_axial": -4
+      },
+      "league-46757-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "league-46757-1": {
+        "small": 53,
+        "large": 59,
+        "span": 82,
+        "axial": 1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": 1
+      },
+      "league-46757-2": {
+        "small": 53,
+        "large": 59,
+        "span": 82.25,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -6
+      },
+      "league-46757-3": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -5
+      },
+      "league-46757-4": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": 5,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": 5
+      },
+      "league-46757-5": {
+        "small": 53,
+        "large": 59,
+        "span": 82,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -6
+      },
+      "uniform-67157-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.5,
+        "trim": 0.0,
+        "upper_axial": -5
+      },
+      "uniform-67157-1": {
+        "small": 53,
+        "large": 59,
+        "span": 82,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": -6
+      },
+      "uniform-67157-2": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "uniform-67157-3": {
+        "small": 53,
+        "large": 59,
+        "span": 81.75,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.5,
+        "trim": 0.0,
+        "upper_axial": -6
+      },
+      "uniform-67157-4": {
+        "small": 53,
+        "large": 59,
+        "span": 81.5,
+        "axial": 6,
+        "register": 0,
+        "stagger": 0.625,
+        "trim": 0.015625,
+        "upper_axial": 6
+      },
+      "uniform-67157-5": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": 5,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": 0.0,
+        "upper_axial": 5
+      },
+      "league-67157-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.25,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.375,
+        "trim": -0.03125,
+        "upper_axial": -5
+      },
+      "league-67157-1": {
+        "small": 53,
+        "large": 59,
+        "span": 82.75,
+        "axial": -4,
+        "register": 0,
+        "stagger": 0.375,
+        "trim": -0.03125,
+        "upper_axial": -4
+      },
+      "league-67157-2": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.375,
+        "trim": -0.03125,
+        "upper_axial": -5
+      },
+      "league-67157-3": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": 1,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": 1
+      },
+      "league-67157-4": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": -3,
+        "register": 0,
+        "stagger": 0.375,
+        "trim": -0.03125,
+        "upper_axial": -1
+      },
+      "league-67157-5": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.625,
+        "trim": 0.015625,
+        "upper_axial": 1
+      },
+      "uniform-75161-0": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.5,
+        "trim": 0.0,
+        "upper_axial": -1
+      },
+      "uniform-75161-1": {
+        "small": 53,
+        "large": 59,
+        "span": 81.25,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.6875,
+        "trim": 0.03125,
+        "upper_axial": -5
+      },
+      "uniform-75161-2": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.375,
+        "trim": -0.03125,
+        "upper_axial": -5
+      },
+      "uniform-75161-3": {
+        "small": 53,
+        "large": 59,
+        "span": 82.75,
+        "axial": 4,
+        "register": 0,
+        "stagger": 0.625,
+        "trim": 0.015625,
+        "upper_axial": 4
+      },
+      "uniform-75161-4": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -4,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -4
+      },
+      "uniform-75161-5": {
+        "small": 53,
+        "large": 59,
+        "span": 82,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -5
+      },
+      "league-75161-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": -5
+      },
+      "league-75161-1": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": 5,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": 5
+      },
+      "league-75161-2": {
+        "small": 53,
+        "large": 59,
+        "span": 81.75,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "league-75161-3": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.5,
+        "trim": 0.0,
+        "upper_axial": -1
+      },
+      "league-75161-4": {
+        "small": 53,
+        "large": 59,
+        "span": 81.75,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -6
+      },
+      "league-75161-5": {
+        "small": 53,
+        "large": 59,
+        "span": 82.75,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.5,
+        "trim": 0.0,
+        "upper_axial": -1
+      }
+    },
+    "summary": {
+      "uniform-21659-0": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 6,
+        "by_direction": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "min_credit": 0.3667462621063923,
+        "mean_credit": 0.5586378279916406,
+        "utility": 0.3996650165487089
+      },
+      "uniform-21659-1": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 7,
+        "by_direction": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "min_credit": 0.35875279803290994,
+        "mean_credit": 0.62135020726945,
+        "utility": 0.498920477895661
+      },
+      "uniform-21659-2": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 6,
+        "by_direction": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "min_credit": 0.35188593230636006,
+        "mean_credit": 0.5396042765627395,
+        "utility": 0.3762839332858968
+      },
+      "uniform-21659-3": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 3,
+        "by_direction": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.2905640083897353,
+        "utility": -0.02792644175836187
+      },
+      "uniform-21659-4": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          2,
+          2,
+          0,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.4646550762968312,
+        "utility": 0.19299949849142523
+      },
+      "uniform-21659-5": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          0,
+          2,
+          2,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.4188526537847505,
+        "utility": 0.245061045804275
+      },
+      "league-21659-0": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 5,
+        "by_direction": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.3877769947760347,
+        "mean_credit": 0.4705173291269269,
+        "utility": 0.2533038058395049
+      },
+      "league-21659-1": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.483037557892321,
+        "utility": 0.27164307033015284
+      },
+      "league-21659-2": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 4,
+        "by_direction": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.39158800495014384,
+        "mean_credit": 0.39564101738945506,
+        "utility": 0.12025331576257556
+      },
+      "league-21659-3": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 5,
+        "by_direction": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.3598279637546385,
+        "mean_credit": 0.45354012639527863,
+        "utility": 0.3109579637919401
+      },
+      "league-21659-4": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 3,
+        "by_direction": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.23265340613879787,
+        "utility": 0.06660290071790012
+      },
+      "league-21659-5": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          2,
+          2,
+          0,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.4646550762968312,
+        "utility": 0.19299949849142523
+      },
+      "uniform-46757-0": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 4,
+        "by_direction": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.37911741235137886,
+        "mean_credit": 0.40450330589080813,
+        "utility": 0.17007171261857945
+      },
+      "uniform-46757-1": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 7,
+        "by_direction": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "min_credit": 0.35338117713168943,
+        "mean_credit": 0.6613553611181814,
+        "utility": 0.567373549758837
+      },
+      "uniform-46757-2": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 4,
+        "by_direction": [
+          2,
+          1,
+          0,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.35069127902436104,
+        "utility": 0.13380646977655355
+      },
+      "uniform-46757-3": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          0,
+          2,
+          1,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.44973521409000106,
+        "utility": 0.24636287664591658
+      },
+      "uniform-46757-4": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          0,
+          2,
+          1,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.43319186208679084,
+        "utility": 0.23291027896161914
+      },
+      "uniform-46757-5": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 4,
+        "by_direction": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.3490651614186065,
+        "utility": 0.16746488187265463
+      },
+      "league-46757-0": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 5,
+        "by_direction": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.3877769947760347,
+        "mean_credit": 0.4705173291269269,
+        "utility": 0.2533038058395049
+      },
+      "league-46757-1": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 4,
+        "by_direction": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.3673383519857681,
+        "mean_credit": 0.4012755321436755,
+        "utility": 0.20733166255559088
+      },
+      "league-46757-2": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 7,
+        "by_direction": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "min_credit": 0.35338117713168943,
+        "mean_credit": 0.6613553611181814,
+        "utility": 0.567373549758837
+      },
+      "league-46757-3": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 7,
+        "by_direction": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "min_credit": 0.3519741764216714,
+        "mean_credit": 0.618283975127258,
+        "utility": 0.4627895130103047
+      },
+      "league-46757-4": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.43815078798000506,
+        "utility": 0.3566191752104266
+      },
+      "league-46757-5": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.47136499222317474,
+        "utility": 0.3132886855662503
+      },
+      "uniform-67157-0": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 7,
+        "by_direction": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "min_credit": 0.33407257462470175,
+        "mean_credit": 0.6197403996220487,
+        "utility": 0.48513365669302433
+      },
+      "uniform-67157-1": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          2,
+          2,
+          0,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.47291741794998177,
+        "utility": 0.2818225643551877
+      },
+      "uniform-67157-2": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 6,
+        "by_direction": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "min_credit": 0.29511126023338013,
+        "mean_credit": 0.4768704418993563,
+        "utility": 0.370741986881461
+      },
+      "uniform-67157-3": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 7,
+        "by_direction": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "min_credit": 0.31765321476158964,
+        "mean_credit": 0.6425954617014662,
+        "utility": 0.5022204240363571
+      },
+      "uniform-67157-4": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 4,
+        "by_direction": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.32773490489916,
+        "utility": 0.12847902505016243
+      },
+      "uniform-67157-5": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 6,
+        "by_direction": [
+          0,
+          2,
+          2,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.5270337146562987,
+        "utility": 0.32879883848058894
+      },
+      "league-67157-0": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          1,
+          2,
+          0,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.4456104954665084,
+        "utility": 0.23819955447043673
+      },
+      "league-67157-1": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 4,
+        "by_direction": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.35575367556114107,
+        "mean_credit": 0.3742464860253741,
+        "utility": 0.176432562875277
+      },
+      "league-67157-2": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 4,
+        "by_direction": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.36883233896905543,
+        "utility": 0.19277985109000112
+      },
+      "league-67157-3": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 4,
+        "by_direction": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.2999168495957915,
+        "mean_credit": 0.3452864110360676,
+        "utility": 0.2421514109574402
+      },
+      "league-67157-4": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 5,
+        "by_direction": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "min_credit": 0.3109069645104778,
+        "mean_credit": 0.4269851348883445,
+        "utility": 0.19802414251593298
+      },
+      "league-67157-5": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 4,
+        "by_direction": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.30416417724914346,
+        "mean_credit": 0.33456107855463135,
+        "utility": 0.19601468796812418
+      },
+      "uniform-75161-0": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.3757310323543603,
+        "utility": 0.24974052573964026
+      },
+      "uniform-75161-1": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 3,
+        "by_direction": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.2553319578517445,
+        "utility": -0.037919520012140745
+      },
+      "uniform-75161-2": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 4,
+        "by_direction": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.36883233896905543,
+        "utility": 0.19277985109000112
+      },
+      "uniform-75161-3": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          0,
+          2,
+          2,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.42404980102792195,
+        "utility": 0.26197346281298556
+      },
+      "uniform-75161-4": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 5,
+        "by_direction": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "min_credit": 0.31825045310083017,
+        "mean_credit": 0.42978416771868944,
+        "utility": 0.27626548731745415
+      },
+      "uniform-75161-5": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.4297166193259576,
+        "utility": 0.25747321547182433
+      },
+      "league-75161-0": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 6,
+        "by_direction": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "min_credit": 0.35188593230636006,
+        "mean_credit": 0.5396042765627395,
+        "utility": 0.3762839332858968
+      },
+      "league-75161-1": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          0,
+          2,
+          1,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.45546659938550343,
+        "utility": 0.30245229841354215
+      },
+      "league-75161-2": {
+        "count": 2,
+        "all_four": 1,
+        "passes": 5,
+        "by_direction": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "min_credit": 0.3598279637546385,
+        "mean_credit": 0.45354012639527863,
+        "utility": 0.3109579637919401
+      },
+      "league-75161-3": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 5,
+        "by_direction": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.3757310323543603,
+        "utility": 0.24974052573964026
+      },
+      "league-75161-4": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 6,
+        "by_direction": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.5449602875874134,
+        "utility": 0.3843196977889819
+      },
+      "league-75161-5": {
+        "count": 2,
+        "all_four": 0,
+        "passes": 4,
+        "by_direction": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.30280553155778306,
+        "utility": 0.1309856535844524
+      }
+    },
+    "kept": [
+      "uniform-21659-0",
+      "uniform-21659-1",
+      "uniform-46757-0",
+      "uniform-46757-1",
+      "uniform-67157-0",
+      "uniform-67157-3",
+      "uniform-75161-4",
+      "uniform-75161-5",
+      "league-21659-2",
+      "league-21659-0",
+      "league-46757-0",
+      "league-46757-1",
+      "league-67157-1",
+      "league-67157-4",
+      "league-75161-2",
+      "league-75161-0"
+    ],
+    "trajectories": 384,
+    "steps": 17831995
+  },
+  "selection": {
+    "programs": {
+      "uniform-21659-0": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": -5
+      },
+      "uniform-21659-1": {
+        "small": 53,
+        "large": 59,
+        "span": 82.75,
+        "axial": 5,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": 5
+      },
+      "uniform-46757-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.25,
+        "axial": 1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": 1
+      },
+      "uniform-46757-1": {
+        "small": 53,
+        "large": 59,
+        "span": 82.25,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -6
+      },
+      "uniform-67157-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.5,
+        "trim": 0.0,
+        "upper_axial": -5
+      },
+      "uniform-67157-3": {
+        "small": 53,
+        "large": 59,
+        "span": 81.75,
+        "axial": -6,
+        "register": 0,
+        "stagger": 0.5,
+        "trim": 0.0,
+        "upper_axial": -6
+      },
+      "uniform-75161-4": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -4,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -4
+      },
+      "uniform-75161-5": {
+        "small": 53,
+        "large": 59,
+        "span": 82,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.4375,
+        "trim": -0.015625,
+        "upper_axial": -5
+      },
+      "league-21659-2": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": 1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "league-21659-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "league-46757-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "league-46757-1": {
+        "small": 53,
+        "large": 59,
+        "span": 82,
+        "axial": 1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": 1
+      },
+      "league-67157-1": {
+        "small": 53,
+        "large": 59,
+        "span": 82.75,
+        "axial": -4,
+        "register": 0,
+        "stagger": 0.375,
+        "trim": -0.03125,
+        "upper_axial": -4
+      },
+      "league-67157-4": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": -3,
+        "register": 0,
+        "stagger": 0.375,
+        "trim": -0.03125,
+        "upper_axial": -1
+      },
+      "league-75161-2": {
+        "small": 53,
+        "large": 59,
+        "span": 81.75,
+        "axial": -1,
+        "register": 0,
+        "stagger": 0.0625,
+        "trim": -0.015625,
+        "upper_axial": -1
+      },
+      "league-75161-0": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": -5
+      }
+    },
+    "summary": {
+      "uniform-21659-0": {
+        "count": 6,
+        "all_four": 3,
+        "passes": 18,
+        "by_direction": [
+          4,
+          6,
+          4,
+          4
+        ],
+        "min_credit": 0.34435884315334553,
+        "mean_credit": 0.546829223155812,
+        "utility": 0.459011632122085
+      },
+      "uniform-21659-1": {
+        "count": 6,
+        "all_four": 0,
+        "passes": 15,
+        "by_direction": [
+          4,
+          3,
+          5,
+          3
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.44077669902846434,
+        "utility": 0.33794746512752755
+      },
+      "uniform-46757-0": {
+        "count": 6,
+        "all_four": 3,
+        "passes": 20,
+        "by_direction": [
+          6,
+          3,
+          6,
+          5
+        ],
+        "min_credit": 0.3441489219784963,
+        "mean_credit": 0.5691638920183141,
+        "utility": 0.4905552590310232
+      },
+      "uniform-46757-1": {
+        "count": 6,
+        "all_four": 1,
+        "passes": 12,
+        "by_direction": [
+          3,
+          5,
+          1,
+          3
+        ],
+        "min_credit": 0.11357915298897615,
+        "mean_credit": 0.3689932502762587,
+        "utility": 0.19465982707784504
+      },
+      "uniform-67157-0": {
+        "count": 6,
+        "all_four": 2,
+        "passes": 19,
+        "by_direction": [
+          6,
+          5,
+          2,
+          6
+        ],
+        "min_credit": 0.21199842011753053,
+        "mean_credit": 0.5596942700115162,
+        "utility": 0.42340384246399304
+      },
+      "uniform-67157-3": {
+        "count": 6,
+        "all_four": 2,
+        "passes": 16,
+        "by_direction": [
+          4,
+          6,
+          2,
+          4
+        ],
+        "min_credit": 0.19809174481462155,
+        "mean_credit": 0.47320102349555104,
+        "utility": 0.2671316206265287
+      },
+      "uniform-75161-4": {
+        "count": 6,
+        "all_four": 1,
+        "passes": 14,
+        "by_direction": [
+          3,
+          4,
+          2,
+          5
+        ],
+        "min_credit": 0.10198726777039487,
+        "mean_credit": 0.37783726178238525,
+        "utility": 0.2651460148917791
+      },
+      "uniform-75161-5": {
+        "count": 6,
+        "all_four": 0,
+        "passes": 16,
+        "by_direction": [
+          6,
+          5,
+          0,
+          5
+        ],
+        "min_credit": 0.0,
+        "mean_credit": 0.4510722766922631,
+        "utility": 0.30388582819444826
+      },
+      "league-21659-2": {
+        "count": 6,
+        "all_four": 3,
+        "passes": 17,
+        "by_direction": [
+          4,
+          3,
+          6,
+          4
+        ],
+        "min_credit": 0.3533162054804883,
+        "mean_credit": 0.49803992171189054,
+        "utility": 0.3741407369958745
+      },
+      "league-21659-0": {
+        "count": 6,
+        "all_four": 3,
+        "passes": 18,
+        "by_direction": [
+          6,
+          4,
+          5,
+          3
+        ],
+        "min_credit": 0.35912923895531734,
+        "mean_credit": 0.5282100486969005,
+        "utility": 0.4012919297246505
+      },
+      "league-46757-0": {
+        "count": 6,
+        "all_four": 3,
+        "passes": 18,
+        "by_direction": [
+          6,
+          4,
+          5,
+          3
+        ],
+        "min_credit": 0.35912923895531734,
+        "mean_credit": 0.5282100486969005,
+        "utility": 0.4012919297246505
+      },
+      "league-46757-1": {
+        "count": 6,
+        "all_four": 3,
+        "passes": 17,
+        "by_direction": [
+          6,
+          3,
+          5,
+          3
+        ],
+        "min_credit": 0.3306329639807586,
+        "mean_credit": 0.4843336855297739,
+        "utility": 0.3869549010166155
+      },
+      "league-67157-1": {
+        "count": 6,
+        "all_four": 1,
+        "passes": 17,
+        "by_direction": [
+          4,
+          4,
+          5,
+          4
+        ],
+        "min_credit": 0.11127694947511176,
+        "mean_credit": 0.49341459633013685,
+        "utility": 0.3980775021363911
+      },
+      "league-67157-4": {
+        "count": 6,
+        "all_four": 2,
+        "passes": 15,
+        "by_direction": [
+          4,
+          4,
+          5,
+          2
+        ],
+        "min_credit": 0.20229080290740012,
+        "mean_credit": 0.4091522800796643,
+        "utility": 0.24291467226722277
+      },
+      "league-75161-2": {
+        "count": 6,
+        "all_four": 3,
+        "passes": 15,
+        "by_direction": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "min_credit": 0.3355396220278412,
+        "mean_credit": 0.43151550483584594,
+        "utility": 0.31640896961869264
+      },
+      "league-75161-0": {
+        "count": 6,
+        "all_four": 5,
+        "passes": 23,
+        "by_direction": [
+          6,
+          6,
+          5,
+          6
+        ],
+        "min_credit": 0.5387374127522409,
+        "mean_credit": 0.6701887332933363,
+        "utility": 0.586020286030046
+      }
+    },
+    "winners": {
+      "uniform": "uniform-21659-0",
+      "league": "league-75161-0"
+    },
+    "trajectories": 384,
+    "steps": 18340124
+  },
+  "test": {
+    "programs": {
+      "original": {
+        "small": 53,
+        "large": 59,
+        "span": 82.0,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.5,
+        "trim": 0.0,
+        "upper_axial": null
+      },
+      "uniform": {
+        "small": 53,
+        "large": 59,
+        "span": 83,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": -5
+      },
+      "league": {
+        "small": 53,
+        "large": 59,
+        "span": 82.5,
+        "axial": -5,
+        "register": 0,
+        "stagger": 0.5625,
+        "trim": 0.0,
+        "upper_axial": -5
+      }
+    },
+    "results": {
+      "original": {
+        "warm": {
+          "count": 48,
+          "all_four": 0,
+          "passes": 127,
+          "by_direction": [
+            37,
+            42,
+            0,
+            48
+          ],
+          "min_credit": 0.0,
+          "mean_credit": 0.43165846558625054,
+          "utility": 0.21630335552017602
+        },
+        "half": {
+          "count": 12,
+          "all_four": 0,
+          "passes": 29,
+          "by_direction": [
+            8,
+            9,
+            0,
+            12
+          ],
+          "min_credit": 0.0,
+          "mean_credit": 0.39250277203423356,
+          "utility": 0.17749608722378285
+        },
+        "rest": {
+          "count": 12,
+          "all_four": 2,
+          "passes": 32,
+          "by_direction": [
+            9,
+            5,
+            6,
+            12
+          ],
+          "min_credit": 0.0989119628995726,
+          "mean_credit": 0.45735719183688534,
+          "utility": 0.2859626509108594
+        },
+        "subset": {
+          "count": 12,
+          "all_four": 0,
+          "passes": 30,
+          "by_direction": [
+            9,
+            9,
+            0,
+            12
+          ],
+          "min_credit": 0.0,
+          "mean_credit": 0.4038518499218233,
+          "utility": 0.19952528577655892
+        },
+        "step_disagreements": 1,
+        "statuses": {
+          "completed": 270,
+          "collision": 18
+        },
+        "all_four_at": []
+      },
+      "uniform": {
+        "warm": {
+          "count": 48,
+          "all_four": 16,
+          "passes": 123,
+          "by_direction": [
+            22,
+            42,
+            25,
+            34
+          ],
+          "min_credit": 0.22475198235386173,
+          "mean_credit": 0.4579452963697615,
+          "utility": 0.3120529573862029
+        },
+        "half": {
+          "count": 12,
+          "all_four": 4,
+          "passes": 33,
+          "by_direction": [
+            6,
+            10,
+            8,
+            9
+          ],
+          "min_credit": 0.2198194357282439,
+          "mean_credit": 0.48620476744376573,
+          "utility": 0.37476525034723274
+        },
+        "rest": {
+          "count": 12,
+          "all_four": 3,
+          "passes": 33,
+          "by_direction": [
+            6,
+            10,
+            8,
+            9
+          ],
+          "min_credit": 0.17515301726835583,
+          "mean_credit": 0.4921980638995828,
+          "utility": 0.3447276386380332
+        },
+        "subset": {
+          "count": 12,
+          "all_four": 4,
+          "passes": 30,
+          "by_direction": [
+            5,
+            9,
+            7,
+            9
+          ],
+          "min_credit": 0.2274666836507382,
+          "mean_credit": 0.4481048543709239,
+          "utility": 0.32841665687010607
+        },
+        "step_disagreements": 5,
+        "statuses": {
+          "completed": 288
+        },
+        "all_four_at": [
+          2,
+          8,
+          11,
+          15,
+          23,
+          24,
+          26,
+          29,
+          30,
+          40,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      },
+      "league": {
+        "warm": {
+          "count": 48,
+          "all_four": 7,
+          "passes": 124,
+          "by_direction": [
+            34,
+            35,
+            14,
+            41
+          ],
+          "min_credit": 0.09621955429090401,
+          "mean_credit": 0.44330401385330065,
+          "utility": 0.3100834625464849
+        },
+        "half": {
+          "count": 12,
+          "all_four": 0,
+          "passes": 27,
+          "by_direction": [
+            9,
+            7,
+            2,
+            9
+          ],
+          "min_credit": 0.0,
+          "mean_credit": 0.3794692509105051,
+          "utility": 0.23824551976988262
+        },
+        "rest": {
+          "count": 12,
+          "all_four": 0,
+          "passes": 29,
+          "by_direction": [
+            9,
+            6,
+            5,
+            9
+          ],
+          "min_credit": 0.0,
+          "mean_credit": 0.4194189532760581,
+          "utility": 0.2765355964401411
+        },
+        "subset": {
+          "count": 12,
+          "all_four": 0,
+          "passes": 27,
+          "by_direction": [
+            9,
+            7,
+            2,
+            9
+          ],
+          "min_credit": 0.0,
+          "mean_credit": 0.38015375961765674,
+          "utility": 0.24665059766052932
+        },
+        "step_disagreements": 0,
+        "statuses": {
+          "completed": 288
+        },
+        "all_four_at": [
+          11,
+          24,
+          28,
+          29,
+          31,
+          41,
+          45
+        ]
+      }
+    },
+    "contrasts": {
+      "league_minus_original": {
+        "joint": {
+          "mean": 0.14583333333333334,
+          "interval": [
+            0.0625,
+            0.22916666666666666
+          ],
+          "wins": 7,
+          "losses": 0
+        },
+        "pass_rate": {
+          "mean": -0.015625,
+          "interval": [
+            -0.08333333333333333,
+            0.052083333333333336
+          ],
+          "wins": 17,
+          "losses": 15
+        },
+        "credit": {
+          "mean": 0.01164554826705004,
+          "interval": [
+            -0.03213178417937,
+            0.05486496028866315
+          ],
+          "wins": 33,
+          "losses": 15
+        },
+        "common": 98,
+        "common_delivery": [
+          0.6867796379207647,
+          0.6552414366353629
+        ]
+      },
+      "league_minus_uniform": {
+        "joint": {
+          "mean": -0.1875,
+          "interval": [
+            -0.3333333333333333,
+            -0.041666666666666664
+          ],
+          "wins": 3,
+          "losses": 12
+        },
+        "pass_rate": {
+          "mean": 0.005208333333333333,
+          "interval": [
+            -0.078125,
+            0.08333333333333333
+          ],
+          "wins": 15,
+          "losses": 17
+        },
+        "credit": {
+          "mean": -0.014641282516460864,
+          "interval": [
+            -0.07565681839344919,
+            0.04342466149624343
+          ],
+          "wins": 15,
+          "losses": 33
+        },
+        "common": 92,
+        "common_delivery": [
+          0.6800830931431208,
+          0.7121988733622604
+        ]
+      },
+      "uniform_minus_original": {
+        "joint": {
+          "mean": 0.3333333333333333,
+          "interval": [
+            0.22916666666666666,
+            0.4375
+          ],
+          "wins": 16,
+          "losses": 0
+        },
+        "pass_rate": {
+          "mean": -0.020833333333333332,
+          "interval": [
+            -0.10416666666666667,
+            0.06770833333333333
+          ],
+          "wins": 19,
+          "losses": 16
+        },
+        "credit": {
+          "mean": 0.026286830783510903,
+          "interval": [
+            -0.03528950255565943,
+            0.09017138740133696
+          ],
+          "wins": 32,
+          "losses": 16
+        },
+        "common": 92,
+        "common_delivery": [
+          0.7103844697485041,
+          0.6424160290838817
+        ]
+      }
+    },
+    "trajectories": 864,
+    "steps": 46450393
+  }
+}

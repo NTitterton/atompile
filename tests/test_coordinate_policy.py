@@ -1,0 +1,117 @@
+"""Toggle the prompt vector, physical addresses and the training objective independently."""
+
+import copy
+import gzip
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+torch = pytest.importorskip("torch")
+cp = pytest.importorskip("nanollm.posttrain.coordinate_policy", exc_type=ModuleNotFoundError)
+
+
+def example():
+    with gzip.open("examples/drive/cycle-questions.jsonl.gz", "rt") as f:
+        rows = [json.loads(next(f)) for _ in range(16)]
+    h = torch.randn(16, 2880, generator=cp.game.generator(42, 2))
+    cfg = json.loads(Path("configs/placement-coordinates.json").read_bytes())
+    cfg["optimization"].update(batch=8, epochs=2)
+    return rows, h, cfg
+
+
+def test_paired_initialization_and_input_isolation():
+    rows, h, cfg = example()
+    rows = [dict(prompt=r["prompt"]) for r in rows]
+    by_name = cfg["variants"]
+    nets = {k: cp.Network(cfg, k, 617) for k in by_name}
+    x = {k: cp.Batch.read(rows, h if spec["states"] else None, spec) for k, spec in by_name.items()}
+    assert all(torch.equal(z.context, x["index"].context) for z in x.values())
+    assert torch.equal(x["geometry"].moves, x["spatial"].moves)
+    assert not torch.equal(x["index"].moves, x["spatial"].moves)
+    assert x["geometry"].hidden is None
+    for key, net in nets.items():
+        for k, v in net.named_parameters():
+            assert torch.equal(v, nets["spatial"].state_dict()[k])
+        if key != "geometry":
+            with pytest.raises(ValueError):
+                net.forecast(x[key])
+        net.fit_scale(x[key])
+        assert torch.allclose(net.forecast(x[key]).exp(), torch.full((16, 75), 1 / 75))
+    with pytest.raises(ValueError):
+        nets["spatial"].fit_scale(x["spatial"])
+    with pytest.raises(ValueError):
+        cp.Batch.read(rows, h, by_name["geometry"])
+    with pytest.raises(ValueError):
+        nets["geometry"].forecast(x["index"])
+
+
+@pytest.mark.parametrize("mode", ["index", "geometry", "spatial"])
+def test_joint_training_and_permutation(mode):
+    rows, h, cfg = example()
+    x = cp.Batch.read(rows, None if mode == "geometry" else h, cfg["variants"][mode])
+    m = cp.Network(cfg, mode, 617)
+    t = cp.game.Outcomes(np.random.default_rng(635).uniform(size=(16, 75, 4)))
+    s = list(cp.train(m, x, t, cfg, 617, "sft"))
+    assert s[1]["updates"] == 2 and s[1]["samples"] == 0
+    actual = m.forecast(x)
+    assert actual.std() > 0
+    perm = torch.randperm(75, generator=cp.game.generator(1635, 11))
+    y = cp.Batch(x.context, x.moves[:, perm], x.hidden)
+    assert torch.allclose(m.forecast(y), actual[:, perm], atol=2e-6, rtol=0)
+    for stage in ("league", "direct"):
+        a = copy.deepcopy(m)
+        history = list(cp.train(a, x, t, cfg, 617, stage))
+        assert not torch.equal(a.forecast(x), actual)
+        assert all(e["samples"] == 256 for e in history)
+        assert sum(e["duels"] for e in history) == (512 if stage == "league" else 0)
+        if x.hidden is not None:
+            assert torch.equal(m.scale, a.scale) and torch.equal(m.center, a.center)
+
+
+@pytest.mark.parametrize("mode", ["index", "geometry", "spatial"])
+def test_numpy_selector(mode, tmp_path):
+    from atompile.fetch import digest
+    from nanollm.gears.coordinate_picker import SEEDS, CoordinatePicker
+
+    rows, h, cfg = example()
+    h = h.bfloat16().float()
+    x = cp.Batch.read(rows, None if mode == "geometry" else h, cfg["variants"][mode])
+    signals = cp.game.Outcomes(np.random.default_rng(417).uniform(size=(16, 75, 4)))
+    models = []
+    for seed in SEEDS:
+        net = cp.Network(cfg, mode, seed)
+        list(cp.train(net, x, signals, cfg, seed, "sft"))
+        models.append(net)
+    stacked = {
+        key: np.stack([m.state_dict()[key].numpy() for m in models])
+        for key in models[0].state_dict()
+    }
+    current = CoordinatePicker(mode, stacked)
+    path = tmp_path / "p.safetensors"
+    path.write_bytes(current.serialize())
+    saved = CoordinatePicker.open(path, mode=mode, sha256=digest(path))
+    assert saved.serialize() == current.serialize()
+    states = None if mode == "geometry" else h.numpy()
+    expected = torch.stack([m.forecast(x).exp() for m in models]).double().mean(0).numpy()
+    text = [q["prompt"] for q in rows]
+    actual = saved.predict(text, hidden=states)
+    assert np.allclose(actual, expected, rtol=1e-6, atol=1e-8)
+    chosen = saved.choose(text[0], hidden=None if states is None else states[0])
+    assert chosen.code == cp.ta.CODES[chosen.index] and np.allclose(chosen.probabilities, actual[0])
+    assert np.allclose(
+        [chosen.span_angstrom, chosen.axial_angstrom, chosen.tooth_offset],
+        cp.coords.parse(text[0]).poses[chosen.index],
+    )
+    with pytest.raises(ValueError):
+        saved.predict(text, hidden=h.numpy() if mode == "geometry" else None)
+    with pytest.raises(ValueError):
+        CoordinatePicker.open(
+            path, mode="spatial" if mode != "spatial" else "index", sha256=digest(path)
+        )
+    with pytest.raises(ValueError):
+        CoordinatePicker.open(path, mode=mode, sha256="a" * 64)
+    stacked["common.bias"][1, 1] = np.nan
+    with pytest.raises(ValueError):
+        CoordinatePicker(mode, stacked)

@@ -1,0 +1,50 @@
+{
+  "task": "library",
+  "files": {
+    "library_prompts-train.parquet": "42ca7ee099a366705dfd8bde48752dd33c4009e42f7328981106732e82e37482",
+    "library_scores-train.parquet": "f447cdcca9205743bdcb3fb6fa5182c8ef1dc5e67e034b1fce8cded6e04e8601",
+    "library_prompts-play.parquet": "582582744949f39311af4d55d9e1f145db994c4e39623b3ff9ac5226c5e4cf21",
+    "library_scores-play.parquet": "12e2bd146698544194b77ad00d46dc4297c375ee3709b8178e44fba83abc79e9",
+    "library_prompts-validation.parquet": "f2fabdc88c492eeff2de584aaceac2313345a69ded04e702356c8a202b0dd897",
+    "library_scores-validation.parquet": "033117f8eba177fe148ba9266b39e23c749c190eb92417eb93ec91b1fdb6db3c",
+    "library_prompts-test.parquet": "0bc0f02be5bdf68990217a17052862cbd13d9146ef8439df6810f4382a9873b4",
+    "library_scores-test.parquet": "9befce178e2f60742a6ae85ef47c1d8fc723b8f042b04b7a863eba3522bb85ba"
+  },
+  "code": {
+    "check_rl.py": "15fda310743bbc57c5f3180f2f3518c740951ce7a4e26c27bd56c53fc32a084c",
+    "rl.py": "3f5cdb0c53513d7cfc7a625946576667c5dd01e820db2a2d6443b5020a296f3e",
+    "arena.py": "49995f4902d1a4963a01954dbe9ae7cc6eb5d65dec5990c5e207c36c424483c8"
+  },
+  "versions": {
+    "gymnasium": "1.4.0",
+    "pettingzoo": "1.28.0",
+    "numpy": "2.4.6"
+  },
+  "all_actions_tested_per_player": true,
+  "splits": {
+    "train": {
+      "requests": 6912,
+      "matches": 110592,
+      "simultaneous_steps": 110592,
+      "maximum_bytes_seen": 658
+    },
+    "play": {
+      "requests": 768,
+      "matches": 12288,
+      "simultaneous_steps": 12288,
+      "maximum_bytes_seen": 658
+    },
+    "validation": {
+      "requests": 72,
+      "matches": 1152,
+      "simultaneous_steps": 1152,
+      "maximum_bytes_seen": 657
+    },
+    "test": {
+      "requests": 128,
+      "matches": 2048,
+      "simultaneous_steps": 2048,
+      "maximum_bytes_seen": 658
+    }
+  }
+}

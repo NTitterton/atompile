@@ -1,0 +1,58 @@
+{
+  "format": "nanollm-experiments-v1",
+  "v1_index": "2ca69b180210f846d83e59d0bd42fb960eabd5e724df458ffae33584a179f7a2",
+  "snapshots": {
+    "robust": {
+      "kind": "dataset",
+      "sha256": "5e285633cefb83ddc09534aa7e4497b547470dd0b4c3a5433e4298d4bb13c90e",
+      "files": 9,
+      "bytes": 95101347
+    },
+    "robust-cycles": {
+      "kind": "dataset",
+      "sha256": "761fa1fc2e68d47fde9af5c5d31510adf9a796ee9d21f4ea82fb58ff29a92c6e",
+      "files": 11,
+      "bytes": 3302811
+    },
+    "contact-training": {
+      "kind": "dataset",
+      "sha256": "a0370b765f23951e19f6ad9bfefce020afcf19f5e80e2499471117d5c59b9c63",
+      "files": 15,
+      "bytes": 3770062
+    },
+    "moving-contacts": {
+      "kind": "dataset",
+      "sha256": "6dc046f429a8c367c2739d0a28b738e8b02438cd74c7d55962655bd658e5f7de",
+      "files": 15,
+      "bytes": 68293318
+    },
+    "matched": {
+      "kind": "dataset",
+      "sha256": "1110f1fa4faefb2ba21bb52ef63506af5470d0351f75c89df2da164abf8cdbdf",
+      "files": 16,
+      "bytes": 47275257
+    },
+    "cycle-inputs": {
+      "kind": "dataset",
+      "sha256": "abc1973b815c9457459da74bd7b953343059e0cfcc5b2104579a0592832152f0",
+      "files": 12,
+      "bytes": 26792662
+    },
+    "placement-head": {
+      "kind": "adapter",
+      "sha256": "87b9cb315cd3d75d925081fb724f21968355cd6af5f3c14d405831217c6e6449",
+      "files": 9,
+      "bytes": 52460404,
+      "experiment": "placement-labels-v1"
+    },
+    "cycle-head": {
+      "kind": "adapter",
+      "sha256": "c09b25f50aead0b7c177a34f0dadf5a68f7d0b86b622c250b63a8845a034195e",
+      "files": 9,
+      "bytes": 52308453,
+      "experiment": "drive-teaching-v1"
+    }
+  },
+  "files": 96,
+  "bytes": 349304314
+}

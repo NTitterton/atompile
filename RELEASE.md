@@ -1,0 +1,30 @@
+# AtomPile and nanoLLM v1
+
+[AtomPile on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile) · [GPT-OSS adapters](https://huggingface.co/nicktitterton/nanollm) · [Source code](https://github.com/NTitterton/atompile)
+
+The release contains five dataset editions and seven trained adapters. Choose a **branch** on the Hub for a smaller dataset or specialized adapter. Each branch has its own card, manifest and example or table descriptions. The [v1 audit](reports/snapshots.json) records the exact original files. The [data guide](docs/data.md) explains how they were selected. Experiments after v1 are tracked separately.
+
+| Repository | Revision | Intended use |
+| --- | --- | --- |
+| [AtomPile](https://huggingface.co/datasets/nicktitterton/atompile) | `main` | 36,028,913 atomistic frames, measurements, questions and machine experiments |
+| [Machines](https://huggingface.co/datasets/nicktitterton/atompile/tree/machines) | `machines` | 38,528 requests, structures, simulations and design games |
+| [Carbon](https://huggingface.co/datasets/nicktitterton/atompile/tree/carbon) | `carbon` | 2,073,047 structures with aligned site forces |
+| [Supervised examples](https://huggingface.co/datasets/nicktitterton/atompile/tree/sft) | `sft` | 2,552,128 worked examples |
+| [Preferences](https://huggingface.co/datasets/nicktitterton/atompile/tree/preferences) | `preferences` | 118,171 paired comparisons |
+| [nanoLLM](https://huggingface.co/nicktitterton/nanollm) | `main` | Gear and bearing placement, science questions |
+| [Force](https://huggingface.co/nicktitterton/nanollm/tree/force) | `force` | Local atomic forces |
+| [Revision](https://huggingface.co/nicktitterton/nanollm/tree/revision) | `revision` | Change a mount in response to a trial |
+| [Assembly](https://huggingface.co/nicktitterton/nanollm/tree/assembly) | `assembly` | Tooth edits and mounting |
+| [Library](https://huggingface.co/nicktitterton/nanollm/tree/library) | `library` | Choose whole programs |
+| [Motor](https://huggingface.co/nicktitterton/nanollm/tree/motor) | `motor` | Choose programs under torque |
+| [Commission](https://huggingface.co/nicktitterton/nanollm/tree/commission) | `commission` | Adjust the installation of a larger gear pair |
+
+Use a single adapter at a time with [openai/gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a). The weights are LoRA updates. You need the original base to generate predictions on new prompts. The offline demos and recorded games work on CPU without those base weights. Results are from simulations. The [main evaluation](docs/training.md#held-out-placement-results) measures restricted choices on the specified tasks.
+
+## Licensing and attribution
+
+- **Code** is released under the [MIT license](LICENSE), copyright 2026 Nick Titterton.
+- **New AtomPile data** is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), copyright 2026 Nick Titterton. Credit Nick Titterton, AtomPile v1, link to this repository and indicate any changes. The new terms cover original data, annotations and compilation contributions only.
+- **New adapter weights** are released under [Apache 2.0](third_party/Apache-2.0.txt), copyright 2026 Nick Titterton. Follow the applicable terms of the base model and retain the notices accompanying each adapter.
+- **Upstream material** retains its own terms. Consult the [per-source credits and licenses](sources/catalog.json) and [object revisions](sources/objects.csv). Retain credit and links to each upstream source you use. The catalog identifies 57 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) sources, three [CC0](https://creativecommons.org/publicdomain/zero/1.0/) sources and [Tom Moore’s MIT-licensed CAD files](third_party/Diamond_Machine_Parts.LICENSE). Keep the CAD notice with derived designs. Also credit [Huddleston and colleagues, ANI-2x Release](https://doi.org/10.5281/zenodo.10108942), CC BY 4.0, for the independent correction of atom and force order.
+- Processing includes subsetting, unit conversions, atom-order alignment, grouped splits, structural and label checks, derived questions and new simulation results. The [data audit](docs/data.md) describes the differences from the source distributions. No endorsement by source authors is implied.

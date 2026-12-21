@@ -1,0 +1,276 @@
+{
+  "version": "source-comparison-v1",
+  "inventory": "0b63716368d7f9aae374b9e0c688f11c029590cf35d62874d33ba8182bf04278",
+  "index": "c87ad1a21c3e5b24fb6c01932d90d6022d201949d831bd3bc0dd0a6ab4c9867a",
+  "producer": "cd97997196bd1f792a9fd08c0222b117cf57664cba3c86e45aaa1efef02cca09",
+  "matched_geometries": 157849,
+  "files": {
+    "train-0000.parquet": {
+      "split": "train",
+      "rows": 25000,
+      "sha256": "59be2c3eed91892351d3f1ff9b33dd3dcd36062403810806a61e48805884a10e"
+    },
+    "train-0001.parquet": {
+      "split": "train",
+      "rows": 25000,
+      "sha256": "81fce48d332b0482321fea8390a007df0e7d0a3e9cdd12375ec38043ec6bdba8"
+    },
+    "train-0002.parquet": {
+      "split": "train",
+      "rows": 25000,
+      "sha256": "07a83287f7b608ff007a8d723227d540d871503d113cde43f585b24b54440cfb"
+    },
+    "train-0003.parquet": {
+      "split": "train",
+      "rows": 25000,
+      "sha256": "99007f1767646d49e473a97233b96f1901909f747ce9adf1d627a3578c392a99"
+    },
+    "train-0004.parquet": {
+      "split": "train",
+      "rows": 25000,
+      "sha256": "897cbf8e1b179ce86e1a509bb9fce0aaac0a6bf8a736c623e94e2dbe0c648598"
+    },
+    "audit-0005.parquet": {
+      "split": "audit",
+      "rows": 518,
+      "sha256": "beef1bb8149bd40a9ee66a23e3e1266ea7499e5a0b810efc5c45013980fd1e9c"
+    },
+    "test-0006.parquet": {
+      "split": "test",
+      "rows": 15031,
+      "sha256": "7b30ea26e0fbcb0d80f3df81c12fd2c34d11103a8a943d0d58612092dae2c851"
+    },
+    "train-0007.parquet": {
+      "split": "train",
+      "rows": 6484,
+      "sha256": "d4d8f2a6c6e22e31321250f752be034edb38249a4895752f2745bfc4be383098"
+    },
+    "validation-0008.parquet": {
+      "split": "validation",
+      "rows": 11044,
+      "sha256": "44437bd11e2cfc04eab0fa2565844461ca54f480ecd25d98d70e282817fd8154"
+    }
+  },
+  "summary": {
+    "alex-1d/lemat-rho": {
+      "pairs": 2,
+      "same_method_string": 0,
+      "energy_pairs": 2,
+      "equal_energy": 0,
+      "force_pairs": 2,
+      "equal_forces": 1,
+      "force_sites": 6,
+      "force_squared_error": 0.0002915708970280367,
+      "eligible": 0,
+      "same_direction": 0,
+      "cosine_sum": 0.0,
+      "max_abs_error_ev_a": 0.011274199699983,
+      "component_rmse_ev_a": 0.004024721501945726
+    },
+    "alex-2d/lemat-rho": {
+      "pairs": 6,
+      "same_method_string": 0,
+      "energy_pairs": 6,
+      "equal_energy": 0,
+      "force_pairs": 6,
+      "equal_forces": 1,
+      "force_sites": 21,
+      "force_squared_error": 0.0005971587703935002,
+      "eligible": 0,
+      "same_direction": 0,
+      "cosine_sum": 0.0,
+      "max_abs_error_ev_a": 0.016233909176662564,
+      "component_rmse_ev_a": 0.003078751474407551
+    },
+    "ani1x/ani2x": {
+      "pairs": 75534,
+      "same_method_string": 0,
+      "energy_pairs": 75534,
+      "equal_energy": 75534,
+      "force_pairs": 75534,
+      "equal_forces": 11519,
+      "force_sites": 1314073,
+      "force_squared_error": 39900380.98339491,
+      "eligible": 1178582,
+      "same_direction": 782745,
+      "cosine_sum": 690564.923994158,
+      "max_abs_error_ev_a": 90.07633781433105,
+      "component_rmse_ev_a": 3.181399056077276,
+      "direction_agreement": 0.6641413155809269,
+      "mean_cosine": 0.585928619301973
+    },
+    "carbon-24/carbon-x": {
+      "pairs": 1,
+      "same_method_string": 1
+    },
+    "carbon-layers/carbon-wen": {
+      "pairs": 2829,
+      "same_method_string": 0,
+      "energy_pairs": 2829,
+      "equal_energy": 2829,
+      "force_pairs": 2829,
+      "equal_forces": 2827,
+      "force_sites": 115316,
+      "force_squared_error": 1.4265049345230217e-12,
+      "eligible": 106099,
+      "same_direction": 106099,
+      "cosine_sum": 106099.0,
+      "max_abs_error_ev_a": 2.1979212760925293e-07,
+      "component_rmse_ev_a": 2.030632005872604e-09,
+      "direction_agreement": 1.0,
+      "mean_cosine": 1.0
+    },
+    "graphene-d2/graphene-d3": {
+      "pairs": 368,
+      "same_method_string": 0,
+      "energy_pairs": 368,
+      "equal_energy": 0
+    },
+    "graphene-d2/graphene-qmc": {
+      "pairs": 75,
+      "same_method_string": 0,
+      "energy_pairs": 75,
+      "equal_energy": 0
+    },
+    "graphene-d3/graphene-qmc": {
+      "pairs": 75,
+      "same_method_string": 0,
+      "energy_pairs": 75,
+      "equal_energy": 0
+    },
+    "lemat-rho/lemat-traj": {
+      "pairs": 4,
+      "same_method_string": 0,
+      "energy_pairs": 4,
+      "equal_energy": 0,
+      "force_pairs": 4,
+      "equal_forces": 2,
+      "force_sites": 23,
+      "force_squared_error": 0.0017970439727610162,
+      "eligible": 0,
+      "same_direction": 0,
+      "cosine_sum": 0.0,
+      "max_abs_error_ev_a": 0.014125520596280694,
+      "component_rmse_ev_a": 0.00510334356547363
+    },
+    "mad-pbe/mad-r2scan": {
+      "pairs": 78263,
+      "same_method_string": 0,
+      "energy_pairs": 78263,
+      "equal_energy": 0,
+      "force_pairs": 78263,
+      "equal_forces": 390,
+      "force_sites": 2039827,
+      "force_squared_error": 211512.4765600639,
+      "eligible": 1488953,
+      "same_direction": 1251940,
+      "cosine_sum": 1230385.7062191349,
+      "max_abs_error_ev_a": 3.7927627563476562,
+      "component_rmse_ev_a": 0.18591340276654478,
+      "direction_agreement": 0.8408190184646527,
+      "mean_cosine": 0.8263428773232835
+    },
+    "oc20-md/oc20-train": {
+      "pairs": 63,
+      "same_method_string": 63,
+      "energy_pairs": 63,
+      "equal_energy": 0,
+      "force_pairs": 63,
+      "equal_forces": 0,
+      "force_sites": 5081,
+      "force_squared_error": 464.6698359073742,
+      "eligible": 3282,
+      "same_direction": 3179,
+      "cosine_sum": 3185.4777166318318,
+      "max_abs_error_ev_a": 8.356750816106796,
+      "component_rmse_ev_a": 0.1745970959007075,
+      "direction_agreement": 0.9686166971358927,
+      "mean_cosine": 0.9705904072613747
+    },
+    "omat-rattle-1000/omat-rattle-300": {
+      "pairs": 200,
+      "same_method_string": 200,
+      "energy_pairs": 200,
+      "equal_energy": 170,
+      "force_pairs": 200,
+      "equal_forces": 152,
+      "force_sites": 2524,
+      "force_squared_error": 0.03763555368031828,
+      "eligible": 2294,
+      "same_direction": 2294,
+      "cosine_sum": 2293.9997131042755,
+      "max_abs_error_ev_a": 0.06316471099853516,
+      "component_rmse_ev_a": 0.002229430058010401,
+      "direction_agreement": 1.0,
+      "mean_cosine": 0.9999998749364758
+    },
+    "omat-rattle-1000/omat-rattle-500": {
+      "pairs": 211,
+      "same_method_string": 211,
+      "energy_pairs": 211,
+      "equal_energy": 168,
+      "force_pairs": 211,
+      "equal_forces": 142,
+      "force_sites": 2630,
+      "force_squared_error": 0.016429807943605986,
+      "eligible": 2395,
+      "same_direction": 2395,
+      "cosine_sum": 2394.9981397343654,
+      "max_abs_error_ev_a": 0.041324615478515625,
+      "component_rmse_ev_a": 0.0014430379140004733,
+      "direction_agreement": 1.0,
+      "mean_cosine": 0.9999992232711338
+    },
+    "omat-rattle-300/omat-rattle-500": {
+      "pairs": 442,
+      "same_method_string": 442,
+      "energy_pairs": 442,
+      "equal_energy": 345,
+      "force_pairs": 442,
+      "equal_forces": 323,
+      "force_sites": 5504,
+      "force_squared_error": 2.26542208446648,
+      "eligible": 5010,
+      "same_direction": 5010,
+      "cosine_sum": 5009.987884687361,
+      "max_abs_error_ev_a": 0.8674030303955078,
+      "component_rmse_ev_a": 0.011713177510918289,
+      "direction_agreement": 1.0,
+      "mean_cosine": 0.9999975817739243
+    },
+    "omat-rattle-300/omat-sample-300": {
+      "pairs": 4,
+      "same_method_string": 4,
+      "energy_pairs": 4,
+      "equal_energy": 2,
+      "force_pairs": 4,
+      "equal_forces": 0,
+      "force_sites": 64,
+      "force_squared_error": 9.504700892165596e-05,
+      "eligible": 57,
+      "same_direction": 57,
+      "cosine_sum": 56.99999428084444,
+      "max_abs_error_ev_a": 0.003303050994873047,
+      "component_rmse_ev_a": 0.0007035883063271386,
+      "direction_agreement": 1.0,
+      "mean_cosine": 0.9999998996639375
+    },
+    "total": {
+      "pairs": 158077,
+      "same_method_string": 921,
+      "energy_pairs": 158076,
+      "equal_energy": 79048,
+      "force_pairs": 157558,
+      "equal_forces": 15357,
+      "force_sites": 3485069,
+      "force_squared_error": 40112360.45205874,
+      "eligible": 2786672,
+      "same_direction": 2153719,
+      "cosine_sum": 2039991.0936617246,
+      "max_abs_error_ev_a": 90.07633781433105,
+      "component_rmse_ev_a": 1.958721957086365,
+      "direction_agreement": 0.7728641906905441,
+      "mean_cosine": 0.7320528191555105
+    }
+  }
+}

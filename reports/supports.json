@@ -1,0 +1,892 @@
+{
+  "source": "f2862e6394a73b4a95a081c15be5f60d13ae3cf008456656e14fc4e0dc9773ff",
+  "potential_sha256": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+  "stages": [
+    "FIRE",
+    "CG",
+    "preconditioned L-BFGS"
+  ],
+  "frames": {
+    "cad": {
+      "label": "cad",
+      "pose": [
+        0.0,
+        6.117616542783103,
+        77.54912678881186,
+        1.9861587936678262
+      ],
+      "initial": {
+        "reaction_nn": 1.1094013003321122,
+        "follower_torque_pn_nm": -1161.3761381162424,
+        "pair_force_residual_nn": 8.447274366184044e-13,
+        "min_distance_angstrom": 2.31525741064872,
+        "min_r_over_sigma": 0.8736820417542339
+      },
+      "rigid_contact_nn": 1.1094013003314616,
+      "target_ev_a": 0.01,
+      "supports": {
+        "whole": {
+          "input_sha256": "f0c31b3b8f28dfc0313a2a0dad5ce457c36e7d9a04323a4db9f6aa2575f20def",
+          "fixed": 1824,
+          "converged": true,
+          "max_force_check_error_ev_a": 1.471811082569014e-10,
+          "iterations": [
+            3500,
+            1800,
+            355
+          ],
+          "force_norm_ev_a": [
+            2.963025298580003,
+            0.7598198396101812,
+            0.009557330156969399
+          ],
+          "reaction_nn": [
+            1.4138058035843741,
+            1.218148248677218,
+            0.4308948577449766
+          ],
+          "energy_drop_ev": 289.7810154697654,
+          "final": {
+            "reaction_nn": 0.4308948577449766,
+            "follower_torque_pn_nm": -46.93998718288756,
+            "pair_force_residual_nn": 1.0310846648257663e-13,
+            "min_distance_angstrom": 2.370541413819678,
+            "min_r_over_sigma": 0.8945439297432747
+          },
+          "bonds": {
+            "CC": {
+              "count": 18904,
+              "maximum_angstrom": 1.7127351077719464,
+              "rms_change_angstrom": 0.022399827659689536,
+              "maximum_change_angstrom": 0.10919019474212655,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 2.0
+            },
+            "CH": {
+              "count": 4752,
+              "maximum_angstrom": 1.2873295327246044,
+              "rms_change_angstrom": 0.009104013752026787,
+              "maximum_change_angstrom": 0.20516892162668765,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 1.8
+            }
+          },
+          "close_contacts": [
+            {
+              "rotor": "S16",
+              "h_id": 15559,
+              "c_id": 5374,
+              "distance": 1.3002041047726374
+            },
+            {
+              "rotor": "S16",
+              "h_id": 15704,
+              "c_id": 4607,
+              "distance": 1.3002165980431033
+            }
+          ],
+          "displacement_angstrom": {
+            "ends": {
+              "count": 438,
+              "rms": 5.137727251357584e-14,
+              "max": 8.095589169773974e-14
+            },
+            "interface": {
+              "count": 1386,
+              "rms": 4.977617160290582e-14,
+              "max": 8.75475445408228e-14
+            },
+            "rim": {
+              "count": 14000,
+              "rms": 0.9620820039037926,
+              "max": 2.574980960165145
+            }
+          },
+          "driver": {
+            "angle_deg": 0.6672405191446057,
+            "translation_angstrom": [
+              0.008169520192856411,
+              -0.00933462571061236,
+              0.42994655434476625
+            ],
+            "rms_after_fit_angstrom": 0.3928809776649243,
+            "maximum_after_fit_angstrom": 1.11508791175437
+          },
+          "follower": {
+            "angle_deg": -0.06772824353652741,
+            "translation_angstrom": [
+              0.11719101075120557,
+              -0.010192739247541042,
+              -0.0764292107643903
+            ],
+            "rms_after_fit_angstrom": 1.042566890788395,
+            "maximum_after_fit_angstrom": 2.441632408408482
+          }
+        },
+        "ends": {
+          "input_sha256": "7990fa1c6165a8f777bd85e8215da5e4ef298d9720ebeaae0939b0a922fad6b4",
+          "fixed": 438,
+          "converged": true,
+          "max_force_check_error_ev_a": 8.27800196452459e-10,
+          "iterations": [
+            3500,
+            1800,
+            365
+          ],
+          "force_norm_ev_a": [
+            2.222817183824846,
+            0.9092104721461681,
+            0.00920764493204332
+          ],
+          "reaction_nn": [
+            1.48338113938652,
+            1.1755639263295565,
+            0.41071520190665833
+          ],
+          "energy_drop_ev": 325.50342082910356,
+          "final": {
+            "reaction_nn": 0.41071520190665833,
+            "follower_torque_pn_nm": -138.4173379197928,
+            "pair_force_residual_nn": 2.6616196407988687e-13,
+            "min_distance_angstrom": 2.375314420255008,
+            "min_r_over_sigma": 0.8963450642471729
+          },
+          "bonds": {
+            "CC": {
+              "count": 18904,
+              "maximum_angstrom": 1.7130153866322007,
+              "rms_change_angstrom": 0.024108294007061177,
+              "maximum_change_angstrom": 0.10689113200438083,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 2.0
+            },
+            "CH": {
+              "count": 4752,
+              "maximum_angstrom": 1.158408716259605,
+              "rms_change_angstrom": 0.008179023568621656,
+              "maximum_change_angstrom": 0.07666161460735421,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 1.8
+            }
+          },
+          "close_contacts": [
+            {
+              "rotor": "S16",
+              "h_id": 15704,
+              "c_id": 4607,
+              "distance": 1.3000719973097683
+            },
+            {
+              "rotor": "S16",
+              "h_id": 15559,
+              "c_id": 5374,
+              "distance": 1.3000740491925833
+            }
+          ],
+          "displacement_angstrom": {
+            "ends": {
+              "count": 438,
+              "rms": 5.137727251357584e-14,
+              "max": 8.095589169773974e-14
+            },
+            "interface": {
+              "count": 1386,
+              "rms": 0.21207016682661553,
+              "max": 0.44193924781379185
+            },
+            "rim": {
+              "count": 14000,
+              "rms": 0.9735155288757829,
+              "max": 2.551496934546009
+            }
+          },
+          "driver": {
+            "angle_deg": 0.7790402300724933,
+            "translation_angstrom": [
+              0.012941892378096093,
+              0.005024677567626257,
+              0.5295554420794938
+            ],
+            "rms_after_fit_angstrom": 0.46371759524529754,
+            "maximum_after_fit_angstrom": 1.2806434249237428
+          },
+          "follower": {
+            "angle_deg": -0.1508295166807253,
+            "translation_angstrom": [
+              0.1006658627057724,
+              -0.018812628476062427,
+              -0.09241476394286668
+            ],
+            "rms_after_fit_angstrom": 1.024311876268689,
+            "maximum_after_fit_angstrom": 2.4340578191128484
+          }
+        }
+      }
+    },
+    "original": {
+      "label": "original",
+      "pose": [
+        0.6120287910326782,
+        5.787936505085964,
+        77.54912678881186,
+        1.9861587936678262
+      ],
+      "initial": {
+        "reaction_nn": 37.481840008271746,
+        "follower_torque_pn_nm": 69913.08152732441,
+        "pair_force_residual_nn": 1.0031875095679433e-12,
+        "min_distance_angstrom": 1.6429305069555455,
+        "min_r_over_sigma": 0.6199737762096399
+      },
+      "rigid_contact_nn": 38.38376005083422,
+      "target_ev_a": 0.01,
+      "supports": {
+        "whole": {
+          "input_sha256": "c7eaf26bbf8f111b44d161d18947ccbe8310533f5208e1598a7ab6542891aec4",
+          "fixed": 1824,
+          "converged": true,
+          "max_force_check_error_ev_a": 1.8414691993484666e-10,
+          "iterations": [
+            3500,
+            1800,
+            354
+          ],
+          "force_norm_ev_a": [
+            2.449578701678911,
+            2.957454270765894,
+            0.008029748953079327
+          ],
+          "reaction_nn": [
+            1.8875959519297787,
+            0.6264486539879512,
+            0.9650630844710462
+          ],
+          "energy_drop_ev": 296.0801372416754,
+          "final": {
+            "reaction_nn": 0.9650630844710462,
+            "follower_torque_pn_nm": 751.4580835688726,
+            "pair_force_residual_nn": 1.0630858346865559e-13,
+            "min_distance_angstrom": 2.4860246171084475,
+            "min_r_over_sigma": 0.9381224970220556
+          },
+          "bonds": {
+            "CC": {
+              "count": 18904,
+              "maximum_angstrom": 1.7127351077718802,
+              "rms_change_angstrom": 0.022376633596567108,
+              "maximum_change_angstrom": 0.10919528904405018,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 2.0
+            },
+            "CH": {
+              "count": 4752,
+              "maximum_angstrom": 1.2864816155621432,
+              "rms_change_angstrom": 0.00909937137991294,
+              "maximum_change_angstrom": 0.20432100446422674,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 1.8
+            }
+          },
+          "close_contacts": [
+            {
+              "rotor": "S16",
+              "h_id": 15559,
+              "c_id": 5374,
+              "distance": 1.3002043179857699
+            },
+            {
+              "rotor": "S16",
+              "h_id": 15704,
+              "c_id": 4607,
+              "distance": 1.3002168876676017
+            },
+            {
+              "rotor": "S16",
+              "h_id": 15704,
+              "c_id": 4590,
+              "distance": 1.7995971963526274
+            }
+          ],
+          "displacement_angstrom": {
+            "ends": {
+              "count": 438,
+              "rms": 4.992810473427166e-14,
+              "max": 8.277284587277384e-14
+            },
+            "interface": {
+              "count": 1386,
+              "rms": 4.979316075098471e-14,
+              "max": 8.41100742956635e-14
+            },
+            "rim": {
+              "count": 14000,
+              "rms": 0.9607633319611016,
+              "max": 2.5862944735122864
+            }
+          },
+          "driver": {
+            "angle_deg": 0.68537371411666,
+            "translation_angstrom": [
+              0.018189225069226406,
+              -0.003125172090463202,
+              0.43211296613809147
+            ],
+            "rms_after_fit_angstrom": 0.3969116060855307,
+            "maximum_after_fit_angstrom": 1.1291809986584895
+          },
+          "follower": {
+            "angle_deg": -0.0365583464880668,
+            "translation_angstrom": [
+              0.10716250285552682,
+              -0.05205621257918466,
+              -0.08333942882160275
+            ],
+            "rms_after_fit_angstrom": 1.0393584982634192,
+            "maximum_after_fit_angstrom": 2.442189565362279
+          }
+        },
+        "ends": {
+          "input_sha256": "bc47c21c8924011121b0cfdf8373f5268c0e524583d61010d5015e22faf905ab",
+          "fixed": 438,
+          "converged": true,
+          "max_force_check_error_ev_a": 6.323458389128223e-10,
+          "iterations": [
+            3500,
+            1800,
+            363
+          ],
+          "force_norm_ev_a": [
+            2.73080237274163,
+            2.233452263213185,
+            0.008528759103410232
+          ],
+          "reaction_nn": [
+            1.2896225530767755,
+            0.6523804326053765,
+            0.9544708129672075
+          ],
+          "energy_drop_ev": 331.69956579769496,
+          "final": {
+            "reaction_nn": 0.9544708129672075,
+            "follower_torque_pn_nm": 675.1320964394482,
+            "pair_force_residual_nn": 1.1919103862905906e-13,
+            "min_distance_angstrom": 2.4515856756765078,
+            "min_r_over_sigma": 0.9251266700666068
+          },
+          "bonds": {
+            "CC": {
+              "count": 18904,
+              "maximum_angstrom": 1.7130653840396706,
+              "rms_change_angstrom": 0.024090435011538083,
+              "maximum_change_angstrom": 0.10708279038363377,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 2.0
+            },
+            "CH": {
+              "count": 4752,
+              "maximum_angstrom": 1.1586337237230453,
+              "rms_change_angstrom": 0.008165999512694895,
+              "maximum_change_angstrom": 0.07688662207079444,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 1.8
+            }
+          },
+          "close_contacts": [
+            {
+              "rotor": "S16",
+              "h_id": 15704,
+              "c_id": 4607,
+              "distance": 1.3000718765422856
+            },
+            {
+              "rotor": "S16",
+              "h_id": 15559,
+              "c_id": 5374,
+              "distance": 1.300074530992374
+            }
+          ],
+          "displacement_angstrom": {
+            "ends": {
+              "count": 438,
+              "rms": 4.992810473427166e-14,
+              "max": 8.277284587277384e-14
+            },
+            "interface": {
+              "count": 1386,
+              "rms": 0.21256840219148665,
+              "max": 0.44280002672226804
+            },
+            "rim": {
+              "count": 14000,
+              "rms": 0.970678096821458,
+              "max": 2.5612380849240446
+            }
+          },
+          "driver": {
+            "angle_deg": 0.8212899866008465,
+            "translation_angstrom": [
+              0.03050233203553622,
+              0.008460749181996796,
+              0.530816057059771
+            ],
+            "rms_after_fit_angstrom": 0.46772226031214337,
+            "maximum_after_fit_angstrom": 1.3003207756450594
+          },
+          "follower": {
+            "angle_deg": -0.04223740216049325,
+            "translation_angstrom": [
+              0.07624296393863485,
+              -0.06229124736819886,
+              -0.09550543062250032
+            ],
+            "rms_after_fit_angstrom": 1.021899992498019,
+            "maximum_after_fit_angstrom": 2.4571841651275137
+          }
+        }
+      }
+    },
+    "220": {
+      "label": "220",
+      "pose": [
+        4.643303030826581,
+        1.0571879428321664,
+        79.25,
+        0.0
+      ],
+      "initial": {
+        "reaction_nn": 18.74934818259528,
+        "follower_torque_pn_nm": -75697.7459102356,
+        "pair_force_residual_nn": 1.0020216251877015e-12,
+        "min_distance_angstrom": 1.8180221169525081,
+        "min_r_over_sigma": 0.6860460818688711
+      },
+      "rigid_contact_nn": 18.749348182594662,
+      "target_ev_a": 0.01,
+      "supports": {
+        "whole": {
+          "input_sha256": "94b1f59ee8b46e394bb97441dd8b727faa7dc540c165e4faf671a345424d2c81",
+          "fixed": 1824,
+          "converged": true,
+          "max_force_check_error_ev_a": 1.6651879874984843e-09,
+          "iterations": [
+            3500,
+            1800,
+            367
+          ],
+          "force_norm_ev_a": [
+            2.257593472723376,
+            1.3560863345563343,
+            0.009565609908397846
+          ],
+          "reaction_nn": [
+            2.2760440300639795,
+            0.8295875666175514,
+            0.5639592577430542
+          ],
+          "energy_drop_ev": 292.4245631543454,
+          "final": {
+            "reaction_nn": 0.5639592577430542,
+            "follower_torque_pn_nm": -1057.7449253541838,
+            "pair_force_residual_nn": 1.662870677923894e-13,
+            "min_distance_angstrom": 2.3767745226547383,
+            "min_r_over_sigma": 0.8968960462848069
+          },
+          "bonds": {
+            "CC": {
+              "count": 18904,
+              "maximum_angstrom": 1.712735107771951,
+              "rms_change_angstrom": 0.022399010280569936,
+              "maximum_change_angstrom": 0.10959289044647513,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 2.0
+            },
+            "CH": {
+              "count": 4752,
+              "maximum_angstrom": 1.2879420151492091,
+              "rms_change_angstrom": 0.009103793089391406,
+              "maximum_change_angstrom": 0.20578140405129242,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 1.8
+            }
+          },
+          "close_contacts": [
+            {
+              "rotor": "S16",
+              "h_id": 15559,
+              "c_id": 5374,
+              "distance": 1.3002038592558385
+            },
+            {
+              "rotor": "S16",
+              "h_id": 15704,
+              "c_id": 4607,
+              "distance": 1.3002165147538485
+            }
+          ],
+          "displacement_angstrom": {
+            "ends": {
+              "count": 438,
+              "rms": 5.011197797827171e-14,
+              "max": 7.747543241458339e-14
+            },
+            "interface": {
+              "count": 1386,
+              "rms": 5.00851146559239e-14,
+              "max": 8.318586334587575e-14
+            },
+            "rim": {
+              "count": 14000,
+              "rms": 0.9572074654571369,
+              "max": 2.6294702532356204
+            }
+          },
+          "driver": {
+            "angle_deg": 0.5284171161198281,
+            "translation_angstrom": [
+              -0.007601450243990615,
+              -0.018489240038698646,
+              0.4274630717214256
+            ],
+            "rms_after_fit_angstrom": 0.39266771448640314,
+            "maximum_after_fit_angstrom": 1.1209770175413176
+          },
+          "follower": {
+            "angle_deg": -0.10689927898385913,
+            "translation_angstrom": [
+              0.04922411417520059,
+              0.12049540919775689,
+              -0.06480985532256661
+            ],
+            "rms_after_fit_angstrom": 1.0386701437333041,
+            "maximum_after_fit_angstrom": 2.4943321326636814
+          }
+        },
+        "ends": {
+          "input_sha256": "6d5457ee8f758bfd5747179ac455a29c23e121377a3915eeace79c1323fef191",
+          "fixed": 438,
+          "converged": true,
+          "max_force_check_error_ev_a": 7.197617449966609e-10,
+          "iterations": [
+            3500,
+            1800,
+            372
+          ],
+          "force_norm_ev_a": [
+            1.874903210786704,
+            2.2469758708513003,
+            0.009399833148864606
+          ],
+          "reaction_nn": [
+            1.6438804758131025,
+            0.872652784222607,
+            0.5427650321905937
+          ],
+          "energy_drop_ev": 328.00957679787825,
+          "final": {
+            "reaction_nn": 0.5427650321905937,
+            "follower_torque_pn_nm": -679.2306799551171,
+            "pair_force_residual_nn": 1.089074637955576e-13,
+            "min_distance_angstrom": 2.3968790320775324,
+            "min_r_over_sigma": 0.9044826536141632
+          },
+          "bonds": {
+            "CC": {
+              "count": 18904,
+              "maximum_angstrom": 1.7129646880971905,
+              "rms_change_angstrom": 0.024122729199012292,
+              "maximum_change_angstrom": 0.10656945657850847,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 2.0
+            },
+            "CH": {
+              "count": 4752,
+              "maximum_angstrom": 1.1581838286128976,
+              "rms_change_angstrom": 0.008159310242808825,
+              "maximum_change_angstrom": 0.0764367269606463,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 1.8
+            }
+          },
+          "close_contacts": [
+            {
+              "rotor": "S16",
+              "h_id": 15704,
+              "c_id": 4607,
+              "distance": 1.3000719268417742
+            },
+            {
+              "rotor": "S16",
+              "h_id": 15559,
+              "c_id": 5374,
+              "distance": 1.3000732332357174
+            }
+          ],
+          "displacement_angstrom": {
+            "ends": {
+              "count": 438,
+              "rms": 5.011197797827171e-14,
+              "max": 7.747543241458339e-14
+            },
+            "interface": {
+              "count": 1386,
+              "rms": 0.21194827477277223,
+              "max": 0.4487244837096338
+            },
+            "rim": {
+              "count": 14000,
+              "rms": 0.9774872206200335,
+              "max": 2.6586415182821828
+            }
+          },
+          "driver": {
+            "angle_deg": 0.5550620827800302,
+            "translation_angstrom": [
+              0.022887393246197485,
+              -0.01677476180503601,
+              0.5316139634272313
+            ],
+            "rms_after_fit_angstrom": 0.46114512254686024,
+            "maximum_after_fit_angstrom": 1.2825346985032908
+          },
+          "follower": {
+            "angle_deg": -0.2383101464434349,
+            "translation_angstrom": [
+              0.04140267129391721,
+              0.11778028496447737,
+              -0.0910485539322049
+            ],
+            "rms_after_fit_angstrom": 1.0277665428681735,
+            "maximum_after_fit_angstrom": 2.501649048291725
+          }
+        }
+      }
+    },
+    "440": {
+      "label": "440",
+      "pose": [
+        7.64585112067416,
+        -0.5181873286179959,
+        80.25,
+        4.0
+      ],
+      "initial": {
+        "reaction_nn": 12.917229188865722,
+        "follower_torque_pn_nm": 41796.38613317659,
+        "pair_force_residual_nn": 2.4678569504744456e-12,
+        "min_distance_angstrom": 1.72618796156224,
+        "min_r_over_sigma": 0.6513916836083925
+      },
+      "rigid_contact_nn": 12.917229188874513,
+      "target_ev_a": 0.01,
+      "supports": {
+        "whole": {
+          "input_sha256": "06dd4bfbced2d6d64dc4ecd828c3ac790a4bd41dec7f4da83c17310debff1b7c",
+          "fixed": 1824,
+          "converged": true,
+          "max_force_check_error_ev_a": 2.0483934316003864e-10,
+          "iterations": [
+            3500,
+            1800,
+            321
+          ],
+          "force_norm_ev_a": [
+            2.4033092686460513,
+            1.5718506514318047,
+            0.009901712236154612
+          ],
+          "reaction_nn": [
+            0.6392583567425246,
+            0.6255889406186799,
+            0.32505350219349577
+          ],
+          "energy_drop_ev": 291.2933815814904,
+          "final": {
+            "reaction_nn": 0.32505350219349577,
+            "follower_torque_pn_nm": -1199.1668693566296,
+            "pair_force_residual_nn": 1.3254173278135173e-13,
+            "min_distance_angstrom": 3.292312349498806,
+            "min_r_over_sigma": 1.2423820186787946
+          },
+          "bonds": {
+            "CC": {
+              "count": 18904,
+              "maximum_angstrom": 1.7127351077719288,
+              "rms_change_angstrom": 0.022405642628605036,
+              "maximum_change_angstrom": 0.11001074849611658,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 2.0
+            },
+            "CH": {
+              "count": 4752,
+              "maximum_angstrom": 1.2872199880128132,
+              "rms_change_angstrom": 0.009100855381892975,
+              "maximum_change_angstrom": 0.2050593769148965,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 1.8
+            }
+          },
+          "close_contacts": [
+            {
+              "rotor": "S16",
+              "h_id": 15559,
+              "c_id": 5374,
+              "distance": 1.3002042548320496
+            },
+            {
+              "rotor": "S16",
+              "h_id": 15704,
+              "c_id": 4607,
+              "distance": 1.30021667232396
+            }
+          ],
+          "displacement_angstrom": {
+            "ends": {
+              "count": 438,
+              "rms": 5.129873862011524e-14,
+              "max": 8.092787190066933e-14
+            },
+            "interface": {
+              "count": 1386,
+              "rms": 5.048081593833602e-14,
+              "max": 8.423688708795914e-14
+            },
+            "rim": {
+              "count": 14000,
+              "rms": 0.9579241285792324,
+              "max": 2.5782913958385363
+            }
+          },
+          "driver": {
+            "angle_deg": 0.6394621324136854,
+            "translation_angstrom": [
+              0.011238515143065037,
+              -0.0013414402345962861,
+              0.43115516159000966
+            ],
+            "rms_after_fit_angstrom": 0.39543604542939537,
+            "maximum_after_fit_angstrom": 1.1383309049722647
+          },
+          "follower": {
+            "angle_deg": -0.10724985403115812,
+            "translation_angstrom": [
+              0.11254326944418154,
+              -0.04384433083381042,
+              -0.0800563906041653
+            ],
+            "rms_after_fit_angstrom": 1.0358728367183594,
+            "maximum_after_fit_angstrom": 2.4214372117543794
+          }
+        },
+        "ends": {
+          "input_sha256": "90808bc299235bce9fb1122898668fcb1eaca9856b987f9ccc8b5261d790c210",
+          "fixed": 438,
+          "converged": true,
+          "max_force_check_error_ev_a": 7.266605234235743e-10,
+          "iterations": [
+            3500,
+            1800,
+            335
+          ],
+          "force_norm_ev_a": [
+            1.872756285209157,
+            1.7189667118461807,
+            0.00946194094734952
+          ],
+          "reaction_nn": [
+            0.4591402264090155,
+            0.620106661426182,
+            0.3810204968022251
+          ],
+          "energy_drop_ev": 328.0136604697327,
+          "final": {
+            "reaction_nn": 0.3810204968022251,
+            "follower_torque_pn_nm": -1447.9391873834575,
+            "pair_force_residual_nn": 1.0315303227843933e-13,
+            "min_distance_angstrom": 3.180364303833699,
+            "min_r_over_sigma": 1.2001374731447922
+          },
+          "bonds": {
+            "CC": {
+              "count": 18904,
+              "maximum_angstrom": 1.7130098584230717,
+              "rms_change_angstrom": 0.024098025778338514,
+              "maximum_change_angstrom": 0.10546493577793958,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 2.0
+            },
+            "CH": {
+              "count": 4752,
+              "maximum_angstrom": 1.1567428714236325,
+              "rms_change_angstrom": 0.008103458019834791,
+              "maximum_change_angstrom": 0.07499576977138167,
+              "beyond_cutoff": 0,
+              "cutoff_angstrom": 1.8
+            }
+          },
+          "close_contacts": [
+            {
+              "rotor": "S16",
+              "h_id": 15704,
+              "c_id": 4607,
+              "distance": 1.3000678671322083
+            }
+          ],
+          "displacement_angstrom": {
+            "ends": {
+              "count": 438,
+              "rms": 5.129873862011524e-14,
+              "max": 8.092787190066933e-14
+            },
+            "interface": {
+              "count": 1386,
+              "rms": 0.21156928657506283,
+              "max": 0.45819355122060956
+            },
+            "rim": {
+              "count": 14000,
+              "rms": 0.975258598961579,
+              "max": 2.617365625685528
+            }
+          },
+          "driver": {
+            "angle_deg": 0.7064464855280841,
+            "translation_angstrom": [
+              0.002306539803929114,
+              -0.011673189596160982,
+              0.5308187577814015
+            ],
+            "rms_after_fit_angstrom": 0.4673333841536132,
+            "maximum_after_fit_angstrom": 1.3094848909129624
+          },
+          "follower": {
+            "angle_deg": -0.30868539961513186,
+            "translation_angstrom": [
+              0.0975422614253427,
+              -0.04429116489352831,
+              -0.1017136061316944
+            ],
+            "rms_after_fit_angstrom": 1.0140873734888052,
+            "maximum_after_fit_angstrom": 2.4821900931673286
+          }
+        }
+      }
+    }
+  },
+  "ascending_reaction_at_selected_pose": {
+    "whole": [
+      "440",
+      "220",
+      "original"
+    ],
+    "ends": [
+      "440",
+      "220",
+      "original"
+    ],
+    "before": [
+      "440",
+      "220",
+      "original"
+    ]
+  }
+}

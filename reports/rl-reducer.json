@@ -1,0 +1,28 @@
+{
+  "task": "reducer",
+  "files": {
+    "reducer_prompts-test.parquet": "f41d4e8e1550cc8108910e41a49136fb61331da3436a659961f6890a94b28616",
+    "reducer_scores-test.parquet": "3c3605a392f0e987439e36db66463305771aa752dda82f7395e916ee0fa48c62",
+    "reducer_motion-test.parquet": "f17d57b7776f0d3704d4e14c8455341aaff0b65e690b701e8760db0051858a28"
+  },
+  "code": {
+    "check_rl.py": "15fda310743bbc57c5f3180f2f3518c740951ce7a4e26c27bd56c53fc32a084c",
+    "rl.py": "3f5cdb0c53513d7cfc7a625946576667c5dd01e820db2a2d6443b5020a296f3e",
+    "arena.py": "49995f4902d1a4963a01954dbe9ae7cc6eb5d65dec5990c5e207c36c424483c8",
+    "reducer.py": "263177b42af589c98a48938f7ed4a5652ffc3bbdbedd900e1465913dbd3911bc"
+  },
+  "versions": {
+    "gymnasium": "1.4.0",
+    "pettingzoo": "1.28.0",
+    "numpy": "2.4.6"
+  },
+  "all_actions_tested_per_player": true,
+  "splits": {
+    "test": {
+      "requests": 64,
+      "matches": 16384,
+      "simultaneous_steps": 16384,
+      "maximum_bytes_seen": 793
+    }
+  }
+}

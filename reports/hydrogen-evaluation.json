@@ -1,0 +1,2887 @@
+{
+  "model": "86fdb1192d30bde788903da3c1353f35527cec138509e37f1e7d87939e5348ec",
+  "fit": "c156364d262d3700dbe5e0d484a788c57a395e99b51a1c4f95a47ea1d927eb8f",
+  "csv": "43167c64a6c7c0e2b43a02457e9066ace7ffd2020fb4bfe301ed2a04693fb272",
+  "scores": {
+    "validation": {
+      "overall": {
+        "sites": 4110125,
+        "directions": 1603070,
+        "min_force": 5.123221473949866e-06,
+        "max_force": 62.61949308414568,
+        "difference": -0.01686616635273472,
+        "arms": {
+          "angular": {
+            "mean_error": 0.0993316060780693,
+            "rms_error": 0.15197017112257483,
+            "component_mae": 0.04929354105436563,
+            "cosine": 0.5927775586059719,
+            "positive": 1388342,
+            "direction_given": 1603061,
+            "weighted_error2": 0.017395980494885117
+          },
+          "pair": {
+            "mean_error": 0.11619777243080402,
+            "rms_error": 0.21369448590786788,
+            "component_mae": 0.05775277008858343,
+            "cosine": 0.4906395024615667,
+            "positive": 1284985,
+            "direction_given": 1603061,
+            "weighted_error2": 0.03475388989411907
+          },
+          "small": {
+            "mean_error": 0.0997037507993059,
+            "rms_error": 0.15142268150867796,
+            "component_mae": 0.049477007329107196,
+            "cosine": 0.5920477661308216,
+            "positive": 1387429,
+            "direction_given": 1603061,
+            "weighted_error2": 0.017493688418003583
+          },
+          "omit": {
+            "mean_error": 0.09933095286101554,
+            "rms_error": 0.15197735949019509,
+            "component_mae": 0.04929322114841294,
+            "cosine": 0.5927823584573075,
+            "positive": 1388343,
+            "direction_given": 1603061,
+            "weighted_error2": 0.017395782612975762
+          },
+          "zero": {
+            "mean_error": 0.11481514193171857,
+            "rms_error": 0.49999472313661003,
+            "component_mae": 0.05688142506048896,
+            "cosine": 0.0,
+            "positive": 0,
+            "direction_given": 0,
+            "weighted_error2": 0.10915739960145845
+          }
+        }
+      },
+      "source": {
+        "alex-2d": {
+          "sites": 180,
+          "directions": 88,
+          "min_force": 0.002978363377456978,
+          "max_force": 4.086624340017161,
+          "difference": -0.8113703353542538,
+          "arms": {
+            "angular": {
+              "mean_error": 0.7741021960386942,
+              "rms_error": 0.9603754783415612,
+              "component_mae": 0.38304114832855984,
+              "cosine": 0.1946475956427145,
+              "positive": 56,
+              "direction_given": 88,
+              "weighted_error2": 0.8281649102171984
+            },
+            "pair": {
+              "mean_error": 1.585472531392948,
+              "rms_error": 1.6612040765733471,
+              "component_mae": 0.8556274843493312,
+              "cosine": 0.018897844461719597,
+              "positive": 44,
+              "direction_given": 88,
+              "weighted_error2": 2.647892988928812
+            },
+            "small": {
+              "mean_error": 0.8920801546548608,
+              "rms_error": 1.0193941114579819,
+              "component_mae": 0.40654905716839357,
+              "cosine": 0.28716449446642023,
+              "positive": 60,
+              "direction_given": 88,
+              "weighted_error2": 0.9422132198886781
+            },
+            "omit": {
+              "mean_error": 0.773764823007923,
+              "rms_error": 0.959975680993202,
+              "component_mae": 0.38296885885598775,
+              "cosine": 0.19431483632740232,
+              "positive": 56,
+              "direction_given": 88,
+              "weighted_error2": 0.8273886129670801
+            },
+            "zero": {
+              "mean_error": 0.4816615692362368,
+              "rms_error": 0.9747621641060497,
+              "component_mae": 0.2356388966840886,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.7095540913182873
+            }
+          }
+        },
+        "ani1x": {
+          "sites": 3972,
+          "directions": 3972,
+          "min_force": 0.05146404890015454,
+          "max_force": 57.589811541987565,
+          "difference": -0.4822333554412024,
+          "arms": {
+            "angular": {
+              "mean_error": 0.519871216328643,
+              "rms_error": 1.1389096179362972,
+              "component_mae": 0.2604376751313347,
+              "cosine": 0.965219123544565,
+              "positive": 3965,
+              "direction_given": 3972,
+              "weighted_error2": 0.16864231843434327
+            },
+            "pair": {
+              "mean_error": 1.0021045717698454,
+              "rms_error": 1.5664881203329952,
+              "component_mae": 0.4995061446944383,
+              "cosine": 0.918768151647197,
+              "positive": 3932,
+              "direction_given": 3972,
+              "weighted_error2": 0.7628901438078819
+            },
+            "small": {
+              "mean_error": 0.5145663580995168,
+              "rms_error": 1.1098188593290925,
+              "component_mae": 0.2576300962189481,
+              "cosine": 0.9653144154153813,
+              "positive": 3964,
+              "direction_given": 3972,
+              "weighted_error2": 0.1666228257135236
+            },
+            "omit": {
+              "mean_error": 0.5198489754502119,
+              "rms_error": 1.1389157680497166,
+              "component_mae": 0.2604269129839341,
+              "cosine": 0.9652193408128628,
+              "positive": 3965,
+              "direction_given": 3972,
+              "weighted_error2": 0.16863874975859156
+            },
+            "zero": {
+              "mean_error": 4.129199777058368,
+              "rms_error": 6.629300830449844,
+              "component_mae": 2.0327377188225375,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 7.443149540550627
+            }
+          }
+        },
+        "ani2x": {
+          "sites": 30650,
+          "directions": 30571,
+          "min_force": 0.005875509077851018,
+          "max_force": 57.589811541987565,
+          "difference": -0.2802580905841789,
+          "arms": {
+            "angular": {
+              "mean_error": 0.35763466002088423,
+              "rms_error": 0.5699794139663581,
+              "component_mae": 0.1767601282129415,
+              "cosine": 0.94374653035804,
+              "positive": 30372,
+              "direction_given": 30571,
+              "weighted_error2": 0.13826703538691212
+            },
+            "pair": {
+              "mean_error": 0.6378927506050631,
+              "rms_error": 0.9015482524861087,
+              "component_mae": 0.3188996484002792,
+              "cosine": 0.892319790480154,
+              "positive": 30143,
+              "direction_given": 30571,
+              "weighted_error2": 0.44027490047448065
+            },
+            "small": {
+              "mean_error": 0.356048171163081,
+              "rms_error": 0.5619140239775551,
+              "component_mae": 0.17593295718503096,
+              "cosine": 0.9438322179951427,
+              "positive": 30366,
+              "direction_given": 30571,
+              "weighted_error2": 0.13763299120271164
+            },
+            "omit": {
+              "mean_error": 0.35762306882877287,
+              "rms_error": 0.5699716462980566,
+              "component_mae": 0.17675426676916442,
+              "cosine": 0.9437464672108199,
+              "positive": 30372,
+              "direction_given": 30571,
+              "weighted_error2": 0.13825951846902043
+            },
+            "zero": {
+              "mean_error": 2.0384708013369677,
+              "rms_error": 3.174820640657747,
+              "component_mae": 1.0049166607589712,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 3.6751522672048647
+            }
+          }
+        },
+        "collisions": {
+          "sites": 6269,
+          "directions": 6217,
+          "min_force": 8.633174110528367e-06,
+          "max_force": 16.345202423941274,
+          "difference": -0.2118446401766128,
+          "arms": {
+            "angular": {
+              "mean_error": 0.489967404353627,
+              "rms_error": 0.622034203276086,
+              "component_mae": 0.24414700341439582,
+              "cosine": 0.9018233513974508,
+              "positive": 6098,
+              "direction_given": 6216,
+              "weighted_error2": 0.3101264690118001
+            },
+            "pair": {
+              "mean_error": 0.7018120445302398,
+              "rms_error": 0.9773472465798101,
+              "component_mae": 0.348193659271264,
+              "cosine": 0.82571005874168,
+              "positive": 5929,
+              "direction_given": 6216,
+              "weighted_error2": 0.7268030361620651
+            },
+            "small": {
+              "mean_error": 0.4883313561626594,
+              "rms_error": 0.6184230438519983,
+              "component_mae": 0.24330065722691238,
+              "cosine": 0.9018837301948671,
+              "positive": 6098,
+              "direction_given": 6216,
+              "weighted_error2": 0.3082724665731956
+            },
+            "omit": {
+              "mean_error": 0.4899598746555753,
+              "rms_error": 0.6219853908076518,
+              "component_mae": 0.24414491976949798,
+              "cosine": 0.9018249848455494,
+              "positive": 6098,
+              "direction_given": 6216,
+              "weighted_error2": 0.31010015370832783
+            },
+            "zero": {
+              "mean_error": 1.6040436647268321,
+              "rms_error": 2.0631299027194157,
+              "component_mae": 0.7981259402388075,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 2.7249263102715022
+            }
+          }
+        },
+        "lemat-traj": {
+          "sites": 3136,
+          "directions": 480,
+          "min_force": 0.0010545758563993235,
+          "max_force": 4.004556831066872,
+          "difference": -0.004461772085246632,
+          "arms": {
+            "angular": {
+              "mean_error": 0.05443586329780515,
+              "rms_error": 0.06349175142823843,
+              "component_mae": 0.027997235969428724,
+              "cosine": 0.7230778116746521,
+              "positive": 452,
+              "direction_given": 480,
+              "weighted_error2": 0.00400953522785606
+            },
+            "pair": {
+              "mean_error": 0.05889763538305178,
+              "rms_error": 0.09698076250318872,
+              "component_mae": 0.029933144724736696,
+              "cosine": 0.6268150716259594,
+              "positive": 420,
+              "direction_given": 480,
+              "weighted_error2": 0.007505453394990291
+            },
+            "small": {
+              "mean_error": 0.05446726127956251,
+              "rms_error": 0.06335135418357464,
+              "component_mae": 0.027849508873117813,
+              "cosine": 0.7338144346617916,
+              "positive": 460,
+              "direction_given": 480,
+              "weighted_error2": 0.003982658350368269
+            },
+            "omit": {
+              "mean_error": 0.05443522434637682,
+              "rms_error": 0.06349211790696532,
+              "component_mae": 0.027996949128769797,
+              "cosine": 0.7230838228687191,
+              "positive": 452,
+              "direction_given": 480,
+              "weighted_error2": 0.004009539012041596
+            },
+            "zero": {
+              "mean_error": 0.047417634994170656,
+              "rms_error": 0.2560917642437609,
+              "component_mae": 0.02377680582046991,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.04490407744770574
+            }
+          }
+        },
+        "mad-pbe": {
+          "sites": 272,
+          "directions": 101,
+          "min_force": 0.0014806798613544389,
+          "max_force": 2.351317217569594,
+          "difference": -0.0337580991118088,
+          "arms": {
+            "angular": {
+              "mean_error": 0.10086073457491171,
+              "rms_error": 0.12369955181551982,
+              "component_mae": 0.04887082331886313,
+              "cosine": 0.7425268561758829,
+              "positive": 95,
+              "direction_given": 101,
+              "weighted_error2": 0.015073813949747683
+            },
+            "pair": {
+              "mean_error": 0.1346188336867205,
+              "rms_error": 0.17902641943530287,
+              "component_mae": 0.06734421053373255,
+              "cosine": 0.8077987066094614,
+              "positive": 96,
+              "direction_given": 101,
+              "weighted_error2": 0.0315222255431446
+            },
+            "small": {
+              "mean_error": 0.10122655338419739,
+              "rms_error": 0.12406403671650343,
+              "component_mae": 0.04903649481792261,
+              "cosine": 0.7465298445786435,
+              "positive": 95,
+              "direction_given": 101,
+              "weighted_error2": 0.015164960707974531
+            },
+            "omit": {
+              "mean_error": 0.10085992914374642,
+              "rms_error": 0.12369888294508995,
+              "component_mae": 0.048870512969378596,
+              "cosine": 0.7425149237861455,
+              "positive": 95,
+              "direction_given": 101,
+              "weighted_error2": 0.015073651608423588
+            },
+            "zero": {
+              "mean_error": 0.14186354403403678,
+              "rms_error": 0.3489111497383953,
+              "component_mae": 0.0715442488231847,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.11234303850729153
+            }
+          }
+        },
+        "mad-r2scan": {
+          "sites": 226,
+          "directions": 226,
+          "min_force": 0.2271016535730294,
+          "max_force": 2.1288393843613536,
+          "difference": 0.007239135013607206,
+          "arms": {
+            "angular": {
+              "mean_error": 0.228093122780538,
+              "rms_error": 0.24046726105990202,
+              "component_mae": 0.11299879234025417,
+              "cosine": 0.6107463843873195,
+              "positive": 196,
+              "direction_given": 226,
+              "weighted_error2": 0.05718297127492264
+            },
+            "pair": {
+              "mean_error": 0.2208539877669308,
+              "rms_error": 0.24264070347638858,
+              "component_mae": 0.10932134767692873,
+              "cosine": 0.7707623546518617,
+              "positive": 210,
+              "direction_given": 226,
+              "weighted_error2": 0.05792731017646955
+            },
+            "small": {
+              "mean_error": 0.22739720657892207,
+              "rms_error": 0.23977627135609414,
+              "component_mae": 0.11263062807426813,
+              "cosine": 0.6163531943473327,
+              "positive": 196,
+              "direction_given": 226,
+              "weighted_error2": 0.05685682787904218
+            },
+            "omit": {
+              "mean_error": 0.22809462234219416,
+              "rms_error": 0.24046841166928465,
+              "component_mae": 0.11299949197794716,
+              "cosine": 0.6107373780145776,
+              "positive": 196,
+              "direction_given": 226,
+              "weighted_error2": 0.05718353409670292
+            },
+            "zero": {
+              "mean_error": 0.3644292591290339,
+              "rms_error": 0.46767358905625006,
+              "component_mae": 0.18082508603158612,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.20584208448306188
+            }
+          }
+        },
+        "oc20-md": {
+          "sites": 105,
+          "directions": 79,
+          "min_force": 0.04073718957460081,
+          "max_force": 3.5423603891357645,
+          "difference": -0.04079592879749777,
+          "arms": {
+            "angular": {
+              "mean_error": 0.36382535892710754,
+              "rms_error": 0.3743767524983942,
+              "component_mae": 0.1762535273461727,
+              "cosine": 0.3866981674682838,
+              "positive": 57,
+              "direction_given": 79,
+              "weighted_error2": 0.1321269184309246
+            },
+            "pair": {
+              "mean_error": 0.4046212877246053,
+              "rms_error": 0.4478406867938307,
+              "component_mae": 0.19378447175956848,
+              "cosine": 0.3602536858020149,
+              "positive": 57,
+              "direction_given": 79,
+              "weighted_error2": 0.1863021961604502
+            },
+            "small": {
+              "mean_error": 0.36550798828864584,
+              "rms_error": 0.3757519255580555,
+              "component_mae": 0.17709904898716541,
+              "cosine": 0.3866189775928378,
+              "positive": 57,
+              "direction_given": 79,
+              "weighted_error2": 0.1331933362048685
+            },
+            "omit": {
+              "mean_error": 0.36381701975643777,
+              "rms_error": 0.37436905469714715,
+              "component_mae": 0.17624891008013194,
+              "cosine": 0.386697505026688,
+              "positive": 57,
+              "direction_given": 79,
+              "weighted_error2": 0.13212168149212897
+            },
+            "zero": {
+              "mean_error": 0.6863156657394275,
+              "rms_error": 1.0186318310112499,
+              "component_mae": 0.33717709889123587,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.8939795045319462
+            }
+          }
+        },
+        "oc20-train": {
+          "sites": 1553,
+          "directions": 1410,
+          "min_force": 0.0016696256450501868,
+          "max_force": 4.794770588043691,
+          "difference": -0.11064714034410211,
+          "arms": {
+            "angular": {
+              "mean_error": 0.26999345322694884,
+              "rms_error": 0.44740969393025887,
+              "component_mae": 0.1278016438269042,
+              "cosine": 0.7797581207552873,
+              "positive": 1296,
+              "direction_given": 1410,
+              "weighted_error2": 0.16768685034655662
+            },
+            "pair": {
+              "mean_error": 0.38064059357105096,
+              "rms_error": 0.6112188891151089,
+              "component_mae": 0.18111053320170556,
+              "cosine": 0.6900961911415405,
+              "positive": 1263,
+              "direction_given": 1410,
+              "weighted_error2": 0.33440796971127396
+            },
+            "small": {
+              "mean_error": 0.2701858638623883,
+              "rms_error": 0.4498344257128073,
+              "component_mae": 0.12832110702383656,
+              "cosine": 0.7785204691490452,
+              "positive": 1294,
+              "direction_given": 1410,
+              "weighted_error2": 0.1692221029981538
+            },
+            "omit": {
+              "mean_error": 0.2699947045837508,
+              "rms_error": 0.4474109955204329,
+              "component_mae": 0.1278012070882815,
+              "cosine": 0.7797554577347046,
+              "positive": 1296,
+              "direction_given": 1410,
+              "weighted_error2": 0.16769016513583465
+            },
+            "zero": {
+              "mean_error": 0.3116590942050265,
+              "rms_error": 0.5266152046360549,
+              "component_mae": 0.14808374731360183,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.2362644276867773
+            }
+          }
+        },
+        "omat-rattle-1000": {
+          "sites": 24,
+          "directions": 24,
+          "min_force": 0.12895740422783722,
+          "max_force": 62.61949308414568,
+          "difference": -1.0557761974525754,
+          "arms": {
+            "angular": {
+              "mean_error": 3.587981801197324,
+              "rms_error": 9.53264416895921,
+              "component_mae": 1.8668439488368536,
+              "cosine": 0.7777797477108833,
+              "positive": 22,
+              "direction_given": 24,
+              "weighted_error2": 2.0641244449157
+            },
+            "pair": {
+              "mean_error": 4.6437579986499,
+              "rms_error": 9.715318193688882,
+              "component_mae": 2.3619124854009246,
+              "cosine": 0.3059555586573171,
+              "positive": 15,
+              "direction_given": 24,
+              "weighted_error2": 5.475838832110651
+            },
+            "small": {
+              "mean_error": 3.4738594600344954,
+              "rms_error": 9.288595162717943,
+              "component_mae": 1.8057230701335003,
+              "cosine": 0.7825801867749188,
+              "positive": 22,
+              "direction_given": 24,
+              "weighted_error2": 1.9771763090769214
+            },
+            "omit": {
+              "mean_error": 3.588238151876018,
+              "rms_error": 9.532574322138592,
+              "component_mae": 1.8669892343972831,
+              "cosine": 0.7777534914847425,
+              "positive": 22,
+              "direction_given": 24,
+              "weighted_error2": 2.0649039162022285
+            },
+            "zero": {
+              "mean_error": 7.551484831100648,
+              "rms_error": 15.858571043134054,
+              "component_mae": 3.7992651082297217,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 8.763484743501769
+            }
+          }
+        },
+        "omat-rattle-300": {
+          "sites": 16,
+          "directions": 16,
+          "min_force": 0.6397870767843975,
+          "max_force": 21.758085169966378,
+          "difference": -0.8652013761617416,
+          "arms": {
+            "angular": {
+              "mean_error": 1.4724934478203333,
+              "rms_error": 1.7664191695707363,
+              "component_mae": 0.7074562299844921,
+              "cosine": 0.5478223123254377,
+              "positive": 12,
+              "direction_given": 16,
+              "weighted_error2": 2.0116402554492585
+            },
+            "pair": {
+              "mean_error": 2.337694823982075,
+              "rms_error": 2.645656945546302,
+              "component_mae": 1.1942890129226111,
+              "cosine": 0.023573718731802498,
+              "positive": 7,
+              "direction_given": 16,
+              "weighted_error2": 5.000795882208697
+            },
+            "small": {
+              "mean_error": 1.4271690138934703,
+              "rms_error": 1.7490378351435254,
+              "component_mae": 0.6850571834869802,
+              "cosine": 0.5476547211431135,
+              "positive": 12,
+              "direction_given": 16,
+              "weighted_error2": 1.9232890025753946
+            },
+            "omit": {
+              "mean_error": 1.4725654896494613,
+              "rms_error": 1.7664054832745026,
+              "component_mae": 0.707496517601501,
+              "cosine": 0.5478818711095861,
+              "positive": 12,
+              "direction_given": 16,
+              "weighted_error2": 2.0115973122871442
+            },
+            "zero": {
+              "mean_error": 4.4452304530460545,
+              "rms_error": 7.257995300647228,
+              "component_mae": 2.1560989902354777,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 6.974119455400755
+            }
+          }
+        },
+        "omat-rattle-500": {
+          "sites": 40,
+          "directions": 40,
+          "min_force": 0.3577933913959521,
+          "max_force": 56.94573805683144,
+          "difference": -0.9622720265183471,
+          "arms": {
+            "angular": {
+              "mean_error": 2.175387538390206,
+              "rms_error": 5.88577698289632,
+              "component_mae": 0.9317663150271371,
+              "cosine": 0.742558713243746,
+              "positive": 36,
+              "direction_given": 40,
+              "weighted_error2": 1.886687815800561
+            },
+            "pair": {
+              "mean_error": 3.137659564908553,
+              "rms_error": 6.247795386937883,
+              "component_mae": 1.4372011041350987,
+              "cosine": 0.4616350813880875,
+              "positive": 31,
+              "direction_given": 40,
+              "weighted_error2": 4.790919205996412
+            },
+            "small": {
+              "mean_error": 2.1027148987091726,
+              "rms_error": 5.720416897603613,
+              "component_mae": 0.9039282013238822,
+              "cosine": 0.7496525876220772,
+              "positive": 36,
+              "direction_given": 40,
+              "weighted_error2": 1.74551354651251
+            },
+            "omit": {
+              "mean_error": 2.1752232034918135,
+              "rms_error": 5.88560966048793,
+              "component_mae": 0.9317188738724563,
+              "cosine": 0.742562120808032,
+              "positive": 36,
+              "direction_given": 40,
+              "weighted_error2": 1.8863204234586572
+            },
+            "zero": {
+              "mean_error": 4.679130745857825,
+              "rms_error": 10.058825230764377,
+              "component_mae": 2.1393349303941553,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 7.026451863915116
+            }
+          }
+        },
+        "omat-sample-1000": {
+          "sites": 32,
+          "directions": 32,
+          "min_force": 0.6662802220027193,
+          "max_force": 14.003261915154873,
+          "difference": -0.5863416529701666,
+          "arms": {
+            "angular": {
+              "mean_error": 1.7654766754105198,
+              "rms_error": 2.005567057110612,
+              "component_mae": 0.902448502349059,
+              "cosine": 0.5001065200727396,
+              "positive": 25,
+              "direction_given": 32,
+              "weighted_error2": 3.266797490269579
+            },
+            "pair": {
+              "mean_error": 2.3518183283806864,
+              "rms_error": 2.75730785695622,
+              "component_mae": 1.2001182985762777,
+              "cosine": 0.21882702259898962,
+              "positive": 21,
+              "direction_given": 32,
+              "weighted_error2": 5.210837511086902
+            },
+            "small": {
+              "mean_error": 1.7436573733458682,
+              "rms_error": 1.9645970704871598,
+              "component_mae": 0.8943572619551231,
+              "cosine": 0.5049229219072773,
+              "positive": 26,
+              "direction_given": 32,
+              "weighted_error2": 3.10553394529696
+            },
+            "omit": {
+              "mean_error": 1.7656459608343926,
+              "rms_error": 2.0058136765310324,
+              "component_mae": 0.9025527829842561,
+              "cosine": 0.5001161840168615,
+              "positive": 25,
+              "direction_given": 32,
+              "weighted_error2": 3.2676734927449216
+            },
+            "zero": {
+              "mean_error": 2.860580739850176,
+              "rms_error": 3.8247094155667516,
+              "component_mae": 1.4503956556048554,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 5.522953281289288
+            }
+          }
+        },
+        "omat-sample-300": {
+          "sites": 40,
+          "directions": 40,
+          "min_force": 0.6478272937520827,
+          "max_force": 20.88758611351458,
+          "difference": -0.3989993090073427,
+          "arms": {
+            "angular": {
+              "mean_error": 1.6669834449483059,
+              "rms_error": 1.9636354641274651,
+              "component_mae": 0.8286332490037351,
+              "cosine": 0.5507384296458686,
+              "positive": 33,
+              "direction_given": 40,
+              "weighted_error2": 2.766157954990707
+            },
+            "pair": {
+              "mean_error": 2.0659827539556486,
+              "rms_error": 2.5114464452169685,
+              "component_mae": 1.0252398760211254,
+              "cosine": 0.29007073177155307,
+              "positive": 26,
+              "direction_given": 40,
+              "weighted_error2": 4.106038588021373
+            },
+            "small": {
+              "mean_error": 1.6195530118854613,
+              "rms_error": 1.903748347176578,
+              "component_mae": 0.8128098536069295,
+              "cosine": 0.5693778484821267,
+              "positive": 33,
+              "direction_given": 40,
+              "weighted_error2": 2.599906797747612
+            },
+            "omit": {
+              "mean_error": 1.6668270396584013,
+              "rms_error": 1.9628015663525902,
+              "component_mae": 0.8283752821550101,
+              "cosine": 0.5507227598086228,
+              "positive": 33,
+              "direction_given": 40,
+              "weighted_error2": 2.765903915592428
+            },
+            "zero": {
+              "mean_error": 3.1837681569168845,
+              "rms_error": 4.761639396411755,
+              "component_mae": 1.57382330452092,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 5.829564460336515
+            }
+          }
+        },
+        "omc25": {
+          "sites": 3927568,
+          "directions": 1424521,
+          "min_force": 5.123221473949866e-06,
+          "max_force": 3.479440947654474,
+          "difference": -0.007914182939433745,
+          "arms": {
+            "angular": {
+              "mean_error": 0.08812345294557894,
+              "rms_error": 0.10320103545157432,
+              "component_mae": 0.04377436479165118,
+              "cosine": 0.5627028140086799,
+              "positive": 1217621,
+              "direction_given": 1424521,
+              "weighted_error2": 0.010645347598753647
+            },
+            "pair": {
+              "mean_error": 0.09603763588501268,
+              "rms_error": 0.12108371683082447,
+              "component_mae": 0.04773696437822037,
+              "cosine": 0.46480491644476285,
+              "positive": 1126591,
+              "direction_given": 1424521,
+              "weighted_error2": 0.014652856492366096
+            },
+            "small": {
+              "mean_error": 0.08857410377505978,
+              "rms_error": 0.10379691599928265,
+              "component_mae": 0.043999371593218276,
+              "cosine": 0.5616940607060827,
+              "positive": 1216599,
+              "direction_given": 1424521,
+              "weighted_error2": 0.010768644948284509
+            },
+            "omit": {
+              "mean_error": 0.08812289270221513,
+              "rms_error": 0.10320063277830852,
+              "component_mae": 0.04377409184654381,
+              "cosine": 0.5627086747395399,
+              "positive": 1217622,
+              "direction_given": 1424521,
+              "weighted_error2": 0.01064526447480294
+            },
+            "zero": {
+              "mean_error": 0.055420442762443616,
+              "rms_error": 0.08612498132749534,
+              "component_mae": 0.027574910896533193,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.007372455301930171
+            }
+          }
+        },
+        "omol25": {
+          "sites": 136042,
+          "directions": 135253,
+          "min_force": 0.002896300881401318,
+          "max_force": 47.72068928094472,
+          "difference": -0.19074304812751103,
+          "arms": {
+            "angular": {
+              "mean_error": 0.32997185912616495,
+              "rms_error": 0.47840774964312344,
+              "component_mae": 0.1626345490236234,
+              "cosine": 0.8028493175154953,
+              "positive": 128006,
+              "direction_given": 135245,
+              "weighted_error2": 0.16180354886438
+            },
+            "pair": {
+              "mean_error": 0.520714907253676,
+              "rms_error": 0.7852052713576638,
+              "component_mae": 0.25826271486776425,
+              "cosine": 0.6413063466014678,
+              "positive": 116200,
+              "direction_given": 135245,
+              "weighted_error2": 0.4588069059962918
+            },
+            "small": {
+              "mean_error": 0.3286984800773964,
+              "rms_error": 0.4751594192200278,
+              "component_mae": 0.16198295024810835,
+              "cosine": 0.8046917702616111,
+              "positive": 128111,
+              "direction_given": 135245,
+              "weighted_error2": 0.16146892268153884
+            },
+            "omit": {
+              "mean_error": 0.3299723593787864,
+              "rms_error": 0.4784864928255456,
+              "component_mae": 0.16263463994241092,
+              "cosine": 0.8028446594268421,
+              "positive": 128006,
+              "direction_given": 135245,
+              "weighted_error2": 0.16180381745874747
+            },
+            "zero": {
+              "mean_error": 1.2035263677345522,
+              "rms_error": 1.8683707755352525,
+              "component_mae": 0.5942719600162185,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 1.9007753470215778
+            }
+          }
+        }
+      },
+      "range": {
+        "(0.05,1]": {
+          "sites": 1515549,
+          "directions": 1515549,
+          "min_force": 0.050000030820513915,
+          "max_force": 0.9999929023014716,
+          "difference": -0.017169809370254543,
+          "arms": {
+            "angular": {
+              "mean_error": 0.10573476235856327,
+              "rms_error": 0.1319110102893495,
+              "component_mae": 0.05249351191331116,
+              "cosine": 0.5709816844560264,
+              "positive": 1301132,
+              "direction_given": 1515541,
+              "weighted_error2": 0.017301927492492025
+            },
+            "pair": {
+              "mean_error": 0.12290457172881782,
+              "rms_error": 0.17208795921867517,
+              "component_mae": 0.061053054122478606,
+              "cosine": 0.4653051890002127,
+              "positive": 1198195,
+              "direction_given": 1515541,
+              "weighted_error2": 0.029429922569106894
+            },
+            "small": {
+              "mean_error": 0.10607680535442959,
+              "rms_error": 0.13265755314667532,
+              "component_mae": 0.05266652440537796,
+              "cosine": 0.5701998005384971,
+              "positive": 1300215,
+              "direction_given": 1515541,
+              "weighted_error2": 0.01749923349875645
+            },
+            "omit": {
+              "mean_error": 0.10573432630300154,
+              "rms_error": 0.13191065690757703,
+              "component_mae": 0.05249329809055547,
+              "cosine": 0.5709868322844298,
+              "positive": 1301133,
+              "direction_given": 1515541,
+              "weighted_error2": 0.01730183455064594
+            },
+            "zero": {
+              "mean_error": 0.1317112637447483,
+              "rms_error": 0.18416069965414825,
+              "component_mae": 0.06545481694905776,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.0334905055855683
+            }
+          }
+        },
+        "(1,5]": {
+          "sites": 84365,
+          "directions": 84365,
+          "min_force": 1.00003044676668,
+          "max_force": 4.999335292906588,
+          "difference": -0.31373351539914685,
+          "arms": {
+            "angular": {
+              "mean_error": 0.41073470250349353,
+              "rms_error": 0.5474949062486655,
+              "component_mae": 0.2027709662511862,
+              "cosine": 0.9692359675021136,
+              "positive": 84054,
+              "direction_given": 84364,
+              "weighted_error2": 0.23126877696587297
+            },
+            "pair": {
+              "mean_error": 0.7244682179026404,
+              "rms_error": 0.9709406598686757,
+              "component_mae": 0.36087925137197824,
+              "cosine": 0.9284729508169111,
+              "positive": 83701,
+              "direction_given": 84364,
+              "weighted_error2": 0.7021211381277752
+            },
+            "small": {
+              "mean_error": 0.40843822892440534,
+              "rms_error": 0.5437795073997778,
+              "component_mae": 0.201567040761419,
+              "cosine": 0.9694188826668608,
+              "positive": 84058,
+              "direction_given": 84364,
+              "weighted_error2": 0.2284431567533571
+            },
+            "omit": {
+              "mean_error": 0.4107280295153789,
+              "rms_error": 0.547487304346107,
+              "component_mae": 0.20276742608348824,
+              "cosine": 0.9692346922154714,
+              "positive": 84054,
+              "direction_given": 84364,
+              "weighted_error2": 0.23126395923722937
+            },
+            "zero": {
+              "mean_error": 2.1397792919555005,
+              "rms_error": 2.338482446563412,
+              "component_mae": 1.0558190661624194,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 4.030597268427139
+            }
+          }
+        },
+        "(30,inf)": {
+          "sites": 85,
+          "directions": 85,
+          "min_force": 30.171412967531506,
+          "max_force": 62.61949308414568,
+          "difference": -0.26322018280339243,
+          "arms": {
+            "angular": {
+              "mean_error": 10.205236328298012,
+              "rms_error": 13.379489486299804,
+              "component_mae": 5.13205715999458,
+              "cosine": 0.9988277396432178,
+              "positive": 85,
+              "direction_given": 85,
+              "weighted_error2": 2.1192285321152444
+            },
+            "pair": {
+              "mean_error": 10.468456511101405,
+              "rms_error": 13.697205322809978,
+              "component_mae": 5.247368148620698,
+              "cosine": 0.9971498167625551,
+              "positive": 85,
+              "direction_given": 85,
+              "weighted_error2": 2.2681374236643097
+            },
+            "small": {
+              "mean_error": 9.849384024030957,
+              "rms_error": 12.950229699866307,
+              "component_mae": 4.949613675450412,
+              "cosine": 0.9991038070632101,
+              "positive": 85,
+              "direction_given": 85,
+              "weighted_error2": 1.9740230775021088
+            },
+            "omit": {
+              "mean_error": 10.207412009686008,
+              "rms_error": 13.384209120849684,
+              "component_mae": 5.13319366952514,
+              "cosine": 0.998823343881729,
+              "positive": 85,
+              "direction_given": 85,
+              "weighted_error2": 2.121586916804794
+            },
+            "zero": {
+              "mean_error": 38.17286336814207,
+              "rms_error": 38.74126423999285,
+              "component_mae": 19.5663866300355,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 24.548099758180236
+            }
+          }
+        },
+        "(5,30]": {
+          "sites": 3071,
+          "directions": 3071,
+          "min_force": 5.000507505876155,
+          "max_force": 29.728787167899092,
+          "difference": -0.7756557044915312,
+          "arms": {
+            "angular": {
+              "mean_error": 0.8206922159244586,
+              "rms_error": 1.0508562367906176,
+              "component_mae": 0.41150317429069055,
+              "cosine": 0.9959971418575346,
+              "positive": 3071,
+              "direction_given": 3071,
+              "weighted_error2": 0.3032531320727887
+            },
+            "pair": {
+              "mean_error": 1.5963479204159898,
+              "rms_error": 2.0974840917805566,
+              "component_mae": 0.7987518797740756,
+              "cosine": 0.9512455541799492,
+              "positive": 3004,
+              "direction_given": 3071,
+              "weighted_error2": 1.6270309647807233
+            },
+            "small": {
+              "mean_error": 0.817334114893937,
+              "rms_error": 1.0474251444319098,
+              "component_mae": 0.4095405501392472,
+              "cosine": 0.9958733589149632,
+              "positive": 3071,
+              "direction_given": 3071,
+              "weighted_error2": 0.306667668010606
+            },
+            "omit": {
+              "mean_error": 0.820654379203236,
+              "rms_error": 1.0507539210569532,
+              "component_mae": 0.4114855202281472,
+              "cosine": 0.9959973615539112,
+              "positive": 3071,
+              "direction_given": 3071,
+              "weighted_error2": 0.3031835226229475
+            },
+            "zero": {
+              "mean_error": 9.708315031975298,
+              "rms_error": 11.201794855645574,
+              "component_mae": 4.7437977279386025,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 17.561629886507955
+            }
+          }
+        },
+        "[0,0.05]": {
+          "sites": 2507055,
+          "directions": 0,
+          "min_force": 5.123221473949866e-06,
+          "max_force": 0.04999971453712163,
+          "difference": -0.0057548893616507085,
+          "arms": {
+            "angular": {
+              "mean_error": 0.0837555139453063,
+              "rms_error": 0.09916988457519586,
+              "component_mae": 0.04157842658607024,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.009834375496217549
+            },
+            "pair": {
+              "mean_error": 0.089510403306957,
+              "rms_error": 0.11614183249422748,
+              "component_mae": 0.04447355071215225,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.013488530722052717
+            },
+            "small": {
+              "mean_error": 0.08425230423098273,
+              "rms_error": 0.09985692780497622,
+              "component_mae": 0.041823720168393905,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.009971111519170886
+            },
+            "omit": {
+              "mean_error": 0.08375490378323289,
+              "rms_error": 0.09916937635127913,
+              "component_mae": 0.041578133606448055,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.009834274698324442
+            },
+            "zero": {
+              "mean_error": 0.0234172374996563,
+              "rms_error": 0.0270503319159708,
+              "component_mae": 0.011680742385615625,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.0007316801488101717
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "overall": {
+        "sites": 5110059,
+        "directions": 4325385,
+        "min_force": 0.0,
+        "max_force": 86.7258817976443,
+        "difference": -0.12282704504656103,
+        "arms": {
+          "angular": {
+            "mean_error": 0.21278094683597906,
+            "rms_error": 0.32621260432768645,
+            "component_mae": 0.10632809873138996,
+            "cosine": 0.7255136976493953,
+            "positive": 3922369,
+            "direction_given": 4325357,
+            "weighted_error2": 0.08615659341232551
+          },
+          "pair": {
+            "mean_error": 0.3356079918825401,
+            "rms_error": 0.4662659928909846,
+            "component_mae": 0.16774738117947025,
+            "cosine": 0.602496574046701,
+            "positive": 3803036,
+            "direction_given": 4325357,
+            "weighted_error2": 0.18290339299535013
+          },
+          "small": {
+            "mean_error": 0.21283713145316255,
+            "rms_error": 0.32526201879609606,
+            "component_mae": 0.10634922392529148,
+            "cosine": 0.7273626658527962,
+            "positive": 3927663,
+            "direction_given": 4325357,
+            "weighted_error2": 0.08621349274428386
+          },
+          "omit": {
+            "mean_error": 0.2127803300350307,
+            "rms_error": 0.32621850259500895,
+            "component_mae": 0.10632778717691885,
+            "cosine": 0.7255103039124917,
+            "positive": 3922359,
+            "direction_given": 4325357,
+            "weighted_error2": 0.0861567090770276
+          },
+          "zero": {
+            "mean_error": 0.6016594584230534,
+            "rms_error": 1.0807297631255712,
+            "component_mae": 0.3010325838519345,
+            "cosine": 0.0,
+            "positive": 0,
+            "direction_given": 0,
+            "weighted_error2": 0.7384925776178825
+          }
+        }
+      },
+      "source": {
+        "alex-2d": {
+          "sites": 1626,
+          "directions": 336,
+          "min_force": 0.0006685487729881189,
+          "max_force": 1.3538052588653677,
+          "difference": -0.2551314058207964,
+          "arms": {
+            "angular": {
+              "mean_error": 0.2713040329761265,
+              "rms_error": 0.2714776812701449,
+              "component_mae": 0.13596911125844924,
+              "cosine": 0.25815807093778914,
+              "positive": 218,
+              "direction_given": 336,
+              "weighted_error2": 0.07358716477750894
+            },
+            "pair": {
+              "mean_error": 0.5264354387969229,
+              "rms_error": 0.5265827658781277,
+              "component_mae": 0.2602275501842587,
+              "cosine": 0.13457403085904965,
+              "positive": 200,
+              "direction_given": 336,
+              "weighted_error2": 0.27692546572158355
+            },
+            "small": {
+              "mean_error": 0.2731320309181798,
+              "rms_error": 0.2732848706139832,
+              "component_mae": 0.13684335963594696,
+              "cosine": 0.25785714306035945,
+              "positive": 218,
+              "direction_given": 336,
+              "weighted_error2": 0.0745745965374388
+            },
+            "omit": {
+              "mean_error": 0.2712986405354894,
+              "rms_error": 0.2714722754960723,
+              "component_mae": 0.135966752176169,
+              "cosine": 0.25816145406690166,
+              "positive": 218,
+              "direction_given": 336,
+              "weighted_error2": 0.07358424078898497
+            },
+            "zero": {
+              "mean_error": 0.0615415835361604,
+              "rms_error": 0.18142580806227865,
+              "component_mae": 0.028496737575009385,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.03126165289317459
+            }
+          }
+        },
+        "ani1x": {
+          "sites": 1066,
+          "directions": 1066,
+          "min_force": 0.09405524133843758,
+          "max_force": 86.7258817976443,
+          "difference": -0.6247569873165104,
+          "arms": {
+            "angular": {
+              "mean_error": 0.835309848339925,
+              "rms_error": 3.7900866985682944,
+              "component_mae": 0.42596263820797853,
+              "cosine": 0.979696163347296,
+              "positive": 1066,
+              "direction_given": 1066,
+              "weighted_error2": 0.2572361481327862
+            },
+            "pair": {
+              "mean_error": 1.4600668356564355,
+              "rms_error": 3.983021388242994,
+              "component_mae": 0.7383043076590238,
+              "cosine": 0.9118084317814734,
+              "positive": 1054,
+              "direction_given": 1066,
+              "weighted_error2": 1.1529492649404056
+            },
+            "small": {
+              "mean_error": 0.8195490219513216,
+              "rms_error": 3.726737385885382,
+              "component_mae": 0.4176928235720405,
+              "cosine": 0.9795517772393334,
+              "positive": 1066,
+              "direction_given": 1066,
+              "weighted_error2": 0.24975606085203408
+            },
+            "omit": {
+              "mean_error": 0.8353510119192346,
+              "rms_error": 3.7902376418004002,
+              "component_mae": 0.4259784037460696,
+              "cosine": 0.9796962295327671,
+              "positive": 1066,
+              "direction_given": 1066,
+              "weighted_error2": 0.25726236012720793
+            },
+            "zero": {
+              "mean_error": 4.787450930734586,
+              "rms_error": 8.671932052728724,
+              "component_mae": 2.4080037853815677,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 7.8732241286326845
+            }
+          }
+        },
+        "ani2x": {
+          "sites": 39618,
+          "directions": 39588,
+          "min_force": 0.014080649404234945,
+          "max_force": 86.7258817976443,
+          "difference": -0.3624218703255325,
+          "arms": {
+            "angular": {
+              "mean_error": 0.4031021355815385,
+              "rms_error": 0.9868451436478829,
+              "component_mae": 0.2009806944686234,
+              "cosine": 0.9595578104409728,
+              "positive": 39429,
+              "direction_given": 39588,
+              "weighted_error2": 0.1539527975158599
+            },
+            "pair": {
+              "mean_error": 0.765524005907071,
+              "rms_error": 1.2565429083864104,
+              "component_mae": 0.38253734933664424,
+              "cosine": 0.8970660793790607,
+              "positive": 39079,
+              "direction_given": 39588,
+              "weighted_error2": 0.5650262811995374
+            },
+            "small": {
+              "mean_error": 0.40039949610765185,
+              "rms_error": 0.969119706027582,
+              "component_mae": 0.1996218302935656,
+              "cosine": 0.9594372525627838,
+              "positive": 39426,
+              "direction_given": 39588,
+              "weighted_error2": 0.15349556545997806
+            },
+            "omit": {
+              "mean_error": 0.40310558450369016,
+              "rms_error": 0.9868802778183812,
+              "component_mae": 0.2009815606075142,
+              "cosine": 0.9595583842073411,
+              "positive": 39429,
+              "direction_given": 39588,
+              "weighted_error2": 0.1539592710891163
+            },
+            "zero": {
+              "mean_error": 2.4181350985574452,
+              "rms_error": 3.847364398794266,
+              "component_mae": 1.22216705319922,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 4.417632145558003
+            }
+          }
+        },
+        "collisions": {
+          "sites": 17290,
+          "directions": 17103,
+          "min_force": 5.7445626889316247e-08,
+          "max_force": 34.39094755045599,
+          "difference": -0.21124603702468514,
+          "arms": {
+            "angular": {
+              "mean_error": 0.5135921928106607,
+              "rms_error": 0.6914612833326903,
+              "component_mae": 0.2562517180876061,
+              "cosine": 0.8849391628378694,
+              "positive": 16706,
+              "direction_given": 17097,
+              "weighted_error2": 0.35996259361934185
+            },
+            "pair": {
+              "mean_error": 0.7248382298353458,
+              "rms_error": 0.9943946371436354,
+              "component_mae": 0.3611935401926309,
+              "cosine": 0.8178178406689919,
+              "positive": 16287,
+              "direction_given": 17097,
+              "weighted_error2": 0.7266095252904589
+            },
+            "small": {
+              "mean_error": 0.5122935639528615,
+              "rms_error": 0.6844852276743432,
+              "component_mae": 0.25560450864649875,
+              "cosine": 0.8846325262069172,
+              "positive": 16703,
+              "direction_given": 17097,
+              "weighted_error2": 0.3568970871303371
+            },
+            "omit": {
+              "mean_error": 0.5135987793108332,
+              "rms_error": 0.6916040576466764,
+              "component_mae": 0.25625631645970876,
+              "cosine": 0.8849413397140384,
+              "positive": 16706,
+              "direction_given": 17097,
+              "weighted_error2": 0.35995299966715094
+            },
+            "zero": {
+              "mean_error": 1.5665348666730257,
+              "rms_error": 2.12284867932295,
+              "component_mae": 0.7814011503359098,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 2.596100513893662
+            }
+          }
+        },
+        "lemat-rho": {
+          "sites": 6,
+          "directions": 0,
+          "min_force": 0.0068757953351432175,
+          "max_force": 0.008618961282289408,
+          "difference": -0.08967440651189862,
+          "arms": {
+            "angular": {
+              "mean_error": 1.4414479224114158,
+              "rms_error": 1.6615400746457478,
+              "component_mae": 0.7213871523757762,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 2.7607072431118134
+            },
+            "pair": {
+              "mean_error": 1.5311223289233145,
+              "rms_error": 1.7816213931878269,
+              "component_mae": 0.7621580888482786,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 3.1741653779968395
+            },
+            "small": {
+              "mean_error": 1.4682374779257357,
+              "rms_error": 1.6906040706568286,
+              "component_mae": 0.7414191532519284,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 2.8581336597302944
+            },
+            "omit": {
+              "mean_error": 1.4414747322240749,
+              "rms_error": 1.6616242610176502,
+              "component_mae": 0.7214289822778552,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 2.760987007400404
+            },
+            "zero": {
+              "mean_error": 0.008037905966574012,
+              "rms_error": 0.008079800918793009,
+              "component_mae": 0.004290568901018964,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 6.528300592729497e-05
+            }
+          }
+        },
+        "lemat-traj": {
+          "sites": 243,
+          "directions": 55,
+          "min_force": 0.0,
+          "max_force": 0.3690965924284079,
+          "difference": -0.8715597169702274,
+          "arms": {
+            "angular": {
+              "mean_error": 0.4846168115920366,
+              "rms_error": 0.553066337950367,
+              "component_mae": 0.17113098708325736,
+              "cosine": 0.5906479559210372,
+              "positive": 43,
+              "direction_given": 55,
+              "weighted_error2": 0.30584060159409987
+            },
+            "pair": {
+              "mean_error": 1.356176528562264,
+              "rms_error": 1.7461371577714069,
+              "component_mae": 0.5076653266529347,
+              "cosine": 0.5078438366516558,
+              "positive": 41,
+              "direction_given": 55,
+              "weighted_error2": 3.0486958108050946
+            },
+            "small": {
+              "mean_error": 0.44932801834288677,
+              "rms_error": 0.49836762762224757,
+              "component_mae": 0.1588687018634347,
+              "cosine": 0.5919102425577324,
+              "positive": 43,
+              "direction_given": 55,
+              "weighted_error2": 0.24833309915066773
+            },
+            "omit": {
+              "mean_error": 0.4853073251518685,
+              "rms_error": 0.554153885345592,
+              "component_mae": 0.1713608069730321,
+              "cosine": 0.590647849166859,
+              "positive": 43,
+              "direction_given": 55,
+              "weighted_error2": 0.30704465587268
+            },
+            "zero": {
+              "mean_error": 0.040243481606423555,
+              "rms_error": 0.07718099032389515,
+              "component_mae": 0.017127420785658022,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.005937610520340433
+            }
+          }
+        },
+        "mad-pbe": {
+          "sites": 24,
+          "directions": 24,
+          "min_force": 0.6610448299509656,
+          "max_force": 2.5839902749479555,
+          "difference": -0.2808351917731412,
+          "arms": {
+            "angular": {
+              "mean_error": 0.6716641877051263,
+              "rms_error": 0.9002520470676433,
+              "component_mae": 0.3336831996931726,
+              "cosine": 0.6430783583415814,
+              "positive": 21,
+              "direction_given": 24,
+              "weighted_error2": 0.7095961896882531
+            },
+            "pair": {
+              "mean_error": 0.9524993794782675,
+              "rms_error": 1.2045438663151515,
+              "component_mae": 0.46223188613700283,
+              "cosine": 0.30449159240291085,
+              "positive": 21,
+              "direction_given": 24,
+              "weighted_error2": 1.2730642682846522
+            },
+            "small": {
+              "mean_error": 0.6642911761044318,
+              "rms_error": 0.8935025664246171,
+              "component_mae": 0.33008753388888246,
+              "cosine": 0.6453126985602765,
+              "positive": 21,
+              "direction_given": 24,
+              "weighted_error2": 0.6986235572812663
+            },
+            "omit": {
+              "mean_error": 0.6716633635057808,
+              "rms_error": 0.9002535628718975,
+              "component_mae": 0.3336826887396527,
+              "cosine": 0.6430736343343979,
+              "positive": 21,
+              "direction_given": 24,
+              "weighted_error2": 0.7095979471373418
+            },
+            "zero": {
+              "mean_error": 0.9004113459432105,
+              "rms_error": 0.992329928642662,
+              "component_mae": 0.4627398842765413,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.8967701229666184
+            }
+          }
+        },
+        "mad-r2scan": {
+          "sites": 24,
+          "directions": 24,
+          "min_force": 0.7517075007830012,
+          "max_force": 2.3355577609140643,
+          "difference": -0.20173821185597507,
+          "arms": {
+            "angular": {
+              "mean_error": 0.6733295573680663,
+              "rms_error": 0.883898919530273,
+              "component_mae": 0.3438567259030786,
+              "cosine": 0.7407765973499426,
+              "positive": 21,
+              "direction_given": 24,
+              "weighted_error2": 0.6957885067301386
+            },
+            "pair": {
+              "mean_error": 0.8750677692240414,
+              "rms_error": 1.140729748554549,
+              "component_mae": 0.4353627249205652,
+              "cosine": 0.5033266731121461,
+              "positive": 21,
+              "direction_given": 24,
+              "weighted_error2": 1.1527301003777461
+            },
+            "small": {
+              "mean_error": 0.6643724729215449,
+              "rms_error": 0.8762982317968468,
+              "component_mae": 0.33962280241172943,
+              "cosine": 0.7413415863593563,
+              "positive": 21,
+              "direction_given": 24,
+              "weighted_error2": 0.6834830134570008
+            },
+            "omit": {
+              "mean_error": 0.6733253379473957,
+              "rms_error": 0.8838983903746412,
+              "component_mae": 0.34385485180904113,
+              "cosine": 0.740773145294224,
+              "positive": 21,
+              "direction_given": 24,
+              "weighted_error2": 0.6957869623551347
+            },
+            "zero": {
+              "mean_error": 0.9809708088862266,
+              "rms_error": 1.0440025945651759,
+              "component_mae": 0.5123520080766563,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 1.009613297688775
+            }
+          }
+        },
+        "oc20-md": {
+          "sites": 257,
+          "directions": 182,
+          "min_force": 0.015095332114693378,
+          "max_force": 4.654651555189094,
+          "difference": -0.05486071175978996,
+          "arms": {
+            "angular": {
+              "mean_error": 0.38131328698940525,
+              "rms_error": 0.4824568188950151,
+              "component_mae": 0.19759571154514644,
+              "cosine": 0.34216611190899415,
+              "positive": 124,
+              "direction_given": 181,
+              "weighted_error2": 0.22063096886950564
+            },
+            "pair": {
+              "mean_error": 0.4361739987491952,
+              "rms_error": 0.6079940758452558,
+              "component_mae": 0.22483510672194712,
+              "cosine": 0.3035886124561078,
+              "positive": 124,
+              "direction_given": 181,
+              "weighted_error2": 0.3444345200432898
+            },
+            "small": {
+              "mean_error": 0.38248780132054955,
+              "rms_error": 0.48215437841926545,
+              "component_mae": 0.19778317271482532,
+              "cosine": 0.3434611989047586,
+              "positive": 124,
+              "direction_given": 181,
+              "weighted_error2": 0.22061885840599163
+            },
+            "omit": {
+              "mean_error": 0.38130928816454246,
+              "rms_error": 0.48246281549837644,
+              "component_mae": 0.19759363404684177,
+              "cosine": 0.3421611173142574,
+              "positive": 124,
+              "direction_given": 181,
+              "weighted_error2": 0.22063660581092776
+            },
+            "zero": {
+              "mean_error": 0.5313976016749479,
+              "rms_error": 0.9172516228996502,
+              "component_mae": 0.2745285540799237,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.6862664472639236
+            }
+          }
+        },
+        "oc20-rattled": {
+          "sites": 64,
+          "directions": 44,
+          "min_force": 0.03236308976416232,
+          "max_force": 5.341053348392603,
+          "difference": -0.01707662093641843,
+          "arms": {
+            "angular": {
+              "mean_error": 0.33185692416999696,
+              "rms_error": 0.3514917978742381,
+              "component_mae": 0.15917706679085986,
+              "cosine": -0.1416623054447206,
+              "positive": 19,
+              "direction_given": 44,
+              "weighted_error2": 0.11474419154828183
+            },
+            "pair": {
+              "mean_error": 0.3489335451064154,
+              "rms_error": 0.4104115491982198,
+              "component_mae": 0.16908400265677226,
+              "cosine": -0.20414215019870244,
+              "positive": 18,
+              "direction_given": 44,
+              "weighted_error2": 0.14744959996243812
+            },
+            "small": {
+              "mean_error": 0.3398224349137415,
+              "rms_error": 0.3717142238982533,
+              "component_mae": 0.16323478295201035,
+              "cosine": -0.1418713284148979,
+              "positive": 19,
+              "direction_given": 44,
+              "weighted_error2": 0.12627564740647723
+            },
+            "omit": {
+              "mean_error": 0.3318579994921707,
+              "rms_error": 0.3515108516232715,
+              "component_mae": 0.15920140235969618,
+              "cosine": -0.1417019230671259,
+              "positive": 19,
+              "direction_given": 44,
+              "weighted_error2": 0.11475318689928199
+            },
+            "zero": {
+              "mean_error": 0.5978599300589518,
+              "rms_error": 1.2063768627834002,
+              "component_mae": 0.2857847365125963,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 1.026729623313723
+            }
+          }
+        },
+        "oc20-train": {
+          "sites": 907,
+          "directions": 565,
+          "min_force": 0.002221808641942792,
+          "max_force": 3.6349095227252755,
+          "difference": -0.007899828223183747,
+          "arms": {
+            "angular": {
+              "mean_error": 0.30577680584219863,
+              "rms_error": 0.35955282077736267,
+              "component_mae": 0.1510575728451361,
+              "cosine": -0.0607720756337484,
+              "positive": 258,
+              "direction_given": 555,
+              "weighted_error2": 0.12645289004584856
+            },
+            "pair": {
+              "mean_error": 0.3136766340653824,
+              "rms_error": 0.4131655117309072,
+              "component_mae": 0.15635886588035042,
+              "cosine": -0.12449066585431244,
+              "positive": 250,
+              "direction_given": 555,
+              "weighted_error2": 0.16487408570515824
+            },
+            "small": {
+              "mean_error": 0.30859560400226105,
+              "rms_error": 0.36559194241135645,
+              "component_mae": 0.15229624793764157,
+              "cosine": -0.06068409273643914,
+              "positive": 258,
+              "direction_given": 555,
+              "weighted_error2": 0.1300656642345081
+            },
+            "omit": {
+              "mean_error": 0.3057562839356493,
+              "rms_error": 0.3595073257907669,
+              "component_mae": 0.15105647393468752,
+              "cosine": -0.06077673721798204,
+              "positive": 258,
+              "direction_given": 555,
+              "weighted_error2": 0.12642735454469273
+            },
+            "zero": {
+              "mean_error": 0.18272727533691221,
+              "rms_error": 0.37659867770919325,
+              "component_mae": 0.09093137089640653,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.12562899435583608
+            }
+          }
+        },
+        "omat-rattle-1000": {
+          "sites": 70,
+          "directions": 70,
+          "min_force": 0.43182567193374927,
+          "max_force": 14.031490365671162,
+          "difference": -0.7350797052189728,
+          "arms": {
+            "angular": {
+              "mean_error": 1.671811623659047,
+              "rms_error": 1.9200469886854972,
+              "component_mae": 0.8237848343390577,
+              "cosine": 0.6758117210316253,
+              "positive": 60,
+              "direction_given": 70,
+              "weighted_error2": 2.497095866275117
+            },
+            "pair": {
+              "mean_error": 2.40689132887802,
+              "rms_error": 2.7702512357153104,
+              "component_mae": 1.1879238836098631,
+              "cosine": 0.355422701751681,
+              "positive": 48,
+              "direction_given": 70,
+              "weighted_error2": 5.184933342433145
+            },
+            "small": {
+              "mean_error": 1.624519021457789,
+              "rms_error": 1.8722403625970223,
+              "component_mae": 0.8027177664292214,
+              "cosine": 0.6782573776706199,
+              "positive": 59,
+              "direction_given": 70,
+              "weighted_error2": 2.355284655508399
+            },
+            "omit": {
+              "mean_error": 1.6716771451916943,
+              "rms_error": 1.9199655235716373,
+              "component_mae": 0.8237458554438036,
+              "cosine": 0.6758256986909389,
+              "positive": 60,
+              "direction_given": 70,
+              "weighted_error2": 2.4968144787078885
+            },
+            "zero": {
+              "mean_error": 3.2083144239623467,
+              "rms_error": 4.083218849578146,
+              "component_mae": 1.6036188616262128,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 6.469271092648873
+            }
+          }
+        },
+        "omat-rattle-300": {
+          "sites": 10,
+          "directions": 10,
+          "min_force": 0.49624839750556826,
+          "max_force": 5.826703268828828,
+          "difference": -1.6111613811871235,
+          "arms": {
+            "angular": {
+              "mean_error": 1.74290984326077,
+              "rms_error": 2.2246599127895252,
+              "component_mae": 0.8421264974977003,
+              "cosine": 0.7760934858321307,
+              "positive": 9,
+              "direction_given": 10,
+              "weighted_error2": 3.423358152146877
+            },
+            "pair": {
+              "mean_error": 3.3540712244478934,
+              "rms_error": 4.035709416174745,
+              "component_mae": 1.592904726517581,
+              "cosine": -0.03624933218272521,
+              "positive": 5,
+              "direction_given": 10,
+              "weighted_error2": 13.44435008762215
+            },
+            "small": {
+              "mean_error": 1.9208841477177845,
+              "rms_error": 2.6518877700907897,
+              "component_mae": 0.8955160969943101,
+              "cosine": 0.7733614886654679,
+              "positive": 10,
+              "direction_given": 10,
+              "weighted_error2": 4.623025353939789
+            },
+            "omit": {
+              "mean_error": 1.742422629169991,
+              "rms_error": 2.2248006363311013,
+              "component_mae": 0.8418258367867903,
+              "cosine": 0.776041267973212,
+              "positive": 9,
+              "direction_given": 10,
+              "weighted_error2": 3.4217076262270822
+            },
+            "zero": {
+              "mean_error": 2.2002541213418443,
+              "rms_error": 2.7217780345572797,
+              "component_mae": 1.0539261566475033,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 4.273192258174877
+            }
+          }
+        },
+        "omat-rattle-500": {
+          "sites": 10,
+          "directions": 10,
+          "min_force": 0.7176847824779563,
+          "max_force": 3.6997966186598283,
+          "difference": -1.9476809180543853,
+          "arms": {
+            "angular": {
+              "mean_error": 1.5004069420167114,
+              "rms_error": 1.6547427847358427,
+              "component_mae": 0.7995201361514088,
+              "cosine": 0.874242495699772,
+              "positive": 10,
+              "direction_given": 10,
+              "weighted_error2": 2.201987009463482
+            },
+            "pair": {
+              "mean_error": 3.4480878600710967,
+              "rms_error": 4.145887733379048,
+              "component_mae": 1.7197055609416032,
+              "cosine": 0.2963116673250769,
+              "positive": 7,
+              "direction_given": 10,
+              "weighted_error2": 12.940151469155927
+            },
+            "small": {
+              "mean_error": 1.600443301384043,
+              "rms_error": 1.7879416277360642,
+              "component_mae": 0.8430272008889389,
+              "cosine": 0.8717319626844233,
+              "positive": 10,
+              "direction_given": 10,
+              "weighted_error2": 2.5459788979271356
+            },
+            "omit": {
+              "mean_error": 1.500633181050758,
+              "rms_error": 1.6547318915917892,
+              "component_mae": 0.7999145958663727,
+              "cosine": 0.8744071574627503,
+              "positive": 10,
+              "direction_given": 10,
+              "weighted_error2": 2.202052429672879
+            },
+            "zero": {
+              "mean_error": 2.1587144712319617,
+              "rms_error": 2.328405865682833,
+              "component_mae": 1.028767003212124,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 4.118795694054635
+            }
+          }
+        },
+        "omat-sample-1000": {
+          "sites": 8,
+          "directions": 8,
+          "min_force": 0.6768304056066043,
+          "max_force": 2.496321894795896,
+          "difference": -0.5086517068170158,
+          "arms": {
+            "angular": {
+              "mean_error": 1.4987221374343738,
+              "rms_error": 1.6110044082994421,
+              "component_mae": 0.7493088547548009,
+              "cosine": 0.7391446263999679,
+              "positive": 8,
+              "direction_given": 8,
+              "weighted_error2": 2.37821173998736
+            },
+            "pair": {
+              "mean_error": 2.0073738442513895,
+              "rms_error": 2.4193652722847854,
+              "component_mae": 1.0645835884139876,
+              "cosine": 0.5014803883688385,
+              "positive": 6,
+              "direction_given": 8,
+              "weighted_error2": 5.493607204244131
+            },
+            "small": {
+              "mean_error": 1.5624312117979222,
+              "rms_error": 1.6807897705975015,
+              "component_mae": 0.7884253683258233,
+              "cosine": 0.7475446357102407,
+              "positive": 8,
+              "direction_given": 8,
+              "weighted_error2": 2.5904610429707122
+            },
+            "omit": {
+              "mean_error": 1.4988105966303886,
+              "rms_error": 1.6110811474685776,
+              "component_mae": 0.7493599647457505,
+              "cosine": 0.7391652276521143,
+              "positive": 8,
+              "direction_given": 8,
+              "weighted_error2": 2.3784514720102523
+            },
+            "zero": {
+              "mean_error": 1.467184541671462,
+              "rms_error": 1.588336156127725,
+              "component_mae": 0.7740323605636755,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 2.186784802048615
+            }
+          }
+        },
+        "omat-sample-300": {
+          "sites": 10,
+          "directions": 10,
+          "min_force": 1.2140458958944973,
+          "max_force": 8.064564097256486,
+          "difference": -1.1193297191141776,
+          "arms": {
+            "angular": {
+              "mean_error": 2.2978256844708262,
+              "rms_error": 2.7864150269704813,
+              "component_mae": 1.1160628293318078,
+              "cosine": 0.8068556632385768,
+              "positive": 10,
+              "direction_given": 10,
+              "weighted_error2": 4.291410898666964
+            },
+            "pair": {
+              "mean_error": 3.417155403585004,
+              "rms_error": 4.113458471940201,
+              "component_mae": 1.6196744083512864,
+              "cosine": 0.4380030428223879,
+              "positive": 8,
+              "direction_given": 10,
+              "weighted_error2": 8.478460062808974
+            },
+            "small": {
+              "mean_error": 2.290330322531526,
+              "rms_error": 2.8362073208615453,
+              "component_mae": 1.085953172342269,
+              "cosine": 0.8227720806474906,
+              "positive": 10,
+              "direction_given": 10,
+              "weighted_error2": 4.325527137622731
+            },
+            "omit": {
+              "mean_error": 2.2995726068448943,
+              "rms_error": 2.788395761089853,
+              "component_mae": 1.1168485258458873,
+              "cosine": 0.806763386759671,
+              "positive": 10,
+              "direction_given": 10,
+              "weighted_error2": 4.297398163772312
+            },
+            "zero": {
+              "mean_error": 3.4848100440942695,
+              "rms_error": 4.071209901162004,
+              "component_mae": 1.7573674678802491,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 7.521152541220727
+            }
+          }
+        },
+        "omc25": {
+          "sites": 1172172,
+          "directions": 404085,
+          "min_force": 1.2929999684274662e-05,
+          "max_force": 2.2390225797655856,
+          "difference": -0.002658295374306993,
+          "arms": {
+            "angular": {
+              "mean_error": 0.09684361827234775,
+              "rms_error": 0.11057603218631523,
+              "component_mae": 0.04821058425723222,
+              "cosine": 0.5494350601636496,
+              "positive": 340399,
+              "direction_given": 404085,
+              "weighted_error2": 0.012222817417995446
+            },
+            "pair": {
+              "mean_error": 0.09950191364665474,
+              "rms_error": 0.11787533479834626,
+              "component_mae": 0.04954218871433265,
+              "cosine": 0.44229422653778855,
+              "positive": 314034,
+              "direction_given": 404085,
+              "weighted_error2": 0.013887759518105235
+            },
+            "small": {
+              "mean_error": 0.09724904326758393,
+              "rms_error": 0.11107468649955882,
+              "component_mae": 0.04841062038869367,
+              "cosine": 0.5489177284924414,
+              "positive": 340042,
+              "direction_given": 404085,
+              "weighted_error2": 0.01233332918479215
+            },
+            "omit": {
+              "mean_error": 0.09684233464623301,
+              "rms_error": 0.11057484178424512,
+              "component_mae": 0.04820998164486213,
+              "cosine": 0.5494431039309792,
+              "positive": 340405,
+              "direction_given": 404085,
+              "weighted_error2": 0.012222554212890223
+            },
+            "zero": {
+              "mean_error": 0.053314786768535606,
+              "rms_error": 0.08245149550254798,
+              "component_mae": 0.026539218794960004,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.00676388909783657
+            }
+          }
+        },
+        "omol25": {
+          "sites": 3876654,
+          "directions": 3862205,
+          "min_force": 0.00032178683227848226,
+          "max_force": 49.78229353067083,
+          "difference": -0.1560874885253157,
+          "arms": {
+            "angular": {
+              "mean_error": 0.24425301568161065,
+              "rms_error": 0.34686604857181086,
+              "component_mae": 0.12211875610649225,
+              "cosine": 0.7409470024451431,
+              "positive": 3523968,
+              "direction_given": 3862194,
+              "weighted_error2": 0.10643837916201872
+            },
+            "pair": {
+              "mean_error": 0.40034050420692635,
+              "rms_error": 0.50674139338699,
+              "component_mae": 0.20017664499265805,
+              "cosine": 0.6153812812831927,
+              "positive": 3431833,
+              "direction_given": 3862194,
+              "weighted_error2": 0.22697913041589976
+            },
+            "small": {
+              "mean_error": 0.24424289555909257,
+              "rms_error": 0.3463984178641595,
+              "component_mae": 0.12210534352387717,
+              "cosine": 0.7430743000422487,
+              "positive": 3529625,
+              "direction_given": 3862194,
+              "weighted_error2": 0.10650057026035135
+            },
+            "omit": {
+              "mean_error": 0.2442524772515847,
+              "rms_error": 0.3468705973280426,
+              "component_mae": 0.12211847879795412,
+              "cosine": 0.7409423453661137,
+              "positive": 3523952,
+              "direction_given": 3862194,
+              "weighted_error2": 0.10643850463672641
+            },
+            "zero": {
+              "mean_error": 0.7437394136881799,
+              "rms_error": 1.1597214495646613,
+              "component_mae": 0.37204415776763783,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.9122381019604785
+            }
+          }
+        }
+      },
+      "range": {
+        "(0.05,1]": {
+          "sites": 3384621,
+          "directions": 3384621,
+          "min_force": 0.05000063504781742,
+          "max_force": 0.9999982813846658,
+          "difference": -0.09189219821154357,
+          "arms": {
+            "angular": {
+              "mean_error": 0.21125689852774351,
+              "rms_error": 0.29131406449471425,
+              "component_mae": 0.10558630320303207,
+              "cosine": 0.6566710669140177,
+              "positive": 2984556,
+              "direction_given": 3384593,
+              "weighted_error2": 0.08398994022100639
+            },
+            "pair": {
+              "mean_error": 0.3031490967392871,
+              "rms_error": 0.37639660745705494,
+              "component_mae": 0.15155001859421613,
+              "cosine": 0.5128086909531892,
+              "positive": 2866636,
+              "direction_given": 3384593,
+              "weighted_error2": 0.13979085961283533
+            },
+            "small": {
+              "mean_error": 0.2113383192226157,
+              "rms_error": 0.2915094843750414,
+              "component_mae": 0.10561394395198062,
+              "cosine": 0.6590500414260687,
+              "positive": 2989829,
+              "direction_given": 3384593,
+              "weighted_error2": 0.08410364500744583
+            },
+            "omit": {
+              "mean_error": 0.21125705211225718,
+              "rms_error": 0.291314856448796,
+              "component_mae": 0.10558637590499688,
+              "cosine": 0.6566666299680728,
+              "positive": 2984545,
+              "direction_given": 3384593,
+              "weighted_error2": 0.08399040137035008
+            },
+            "zero": {
+              "mean_error": 0.36490864443534543,
+              "rms_error": 0.44129486410718943,
+              "component_mae": 0.18242926737009094,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.19105011878157196
+            }
+          }
+        },
+        "(1,5]": {
+          "sites": 926138,
+          "directions": 926138,
+          "min_force": 1.0000032510718793,
+          "max_force": 4.999849242302418,
+          "difference": -0.33545319321193917,
+          "arms": {
+            "angular": {
+              "mean_error": 0.3073456941865215,
+              "rms_error": 0.4270862457312324,
+              "component_mae": 0.15354930135277675,
+              "cosine": 0.9728102300153354,
+              "positive": 923190,
+              "direction_given": 926138,
+              "weighted_error2": 0.1522618565093986
+            },
+            "pair": {
+              "mean_error": 0.6427988873984607,
+              "rms_error": 0.7549957382797021,
+              "component_mae": 0.32129284863119123,
+              "cosine": 0.9242564137370022,
+              "positive": 921835,
+              "direction_given": 926138,
+              "weighted_error2": 0.4740741671613566
+            },
+            "small": {
+              "mean_error": 0.30701415021495676,
+              "rms_error": 0.4267015287293457,
+              "component_mae": 0.15339571502371419,
+              "cosine": 0.9727525907791665,
+              "positive": 923212,
+              "direction_given": 926138,
+              "weighted_error2": 0.1520561504440981
+            },
+            "omit": {
+              "mean_error": 0.30734108444298497,
+              "rms_error": 0.42708206487843,
+              "component_mae": 0.15354700752153844,
+              "cosine": 0.9728106073910517,
+              "positive": 923191,
+              "direction_given": 926138,
+              "weighted_error2": 0.15225899109346766
+            },
+            "zero": {
+              "mean_error": 1.8289580347978285,
+              "rms_error": 1.9819312078342202,
+              "component_mae": 0.914629412825998,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 3.1136624566658817
+            }
+          }
+        },
+        "(30,inf)": {
+          "sites": 291,
+          "directions": 291,
+          "min_force": 30.039198588591688,
+          "max_force": 86.7258817976443,
+          "difference": 0.8315163390740139,
+          "arms": {
+            "angular": {
+              "mean_error": 11.075523083261498,
+              "rms_error": 15.221885147993918,
+              "component_mae": 5.761542601888863,
+              "cosine": 0.9995478222463711,
+              "positive": 291,
+              "direction_given": 291,
+              "weighted_error2": 2.195626299318667
+            },
+            "pair": {
+              "mean_error": 10.244006744187484,
+              "rms_error": 14.60734038402455,
+              "component_mae": 5.300244901553943,
+              "cosine": 0.9993796489455982,
+              "positive": 291,
+              "direction_given": 291,
+              "weighted_error2": 1.9213212831569568
+            },
+            "small": {
+              "mean_error": 10.726885464526298,
+              "rms_error": 14.857385105742246,
+              "component_mae": 5.581131494126882,
+              "cosine": 0.9995508171456425,
+              "positive": 291,
+              "direction_given": 291,
+              "weighted_error2": 2.0702379597571516
+            },
+            "omit": {
+              "mean_error": 11.075686578466923,
+              "rms_error": 15.222306428611825,
+              "component_mae": 5.7616480377286,
+              "cosine": 0.9995482108551378,
+              "positive": 291,
+              "direction_given": 291,
+              "weighted_error2": 2.1957129287591988
+            },
+            "zero": {
+              "mean_error": 38.53770951254485,
+              "rms_error": 39.40806580286581,
+              "component_mae": 20.091951440712535,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 24.548279689446698
+            }
+          }
+        },
+        "(5,30]": {
+          "sites": 14335,
+          "directions": 14335,
+          "min_force": 5.0001164113781815,
+          "max_force": 29.98250815727284,
+          "difference": -0.48637660576911645,
+          "arms": {
+            "angular": {
+              "mean_error": 0.5312744724788802,
+              "rms_error": 0.7409929038001722,
+              "component_mae": 0.26476993065157334,
+              "cosine": 0.9972788779500328,
+              "positive": 14332,
+              "direction_given": 14335,
+              "weighted_error2": 0.14031425964519717
+            },
+            "pair": {
+              "mean_error": 1.0176510782479966,
+              "rms_error": 1.3983906838170022,
+              "component_mae": 0.5039984815827154,
+              "cosine": 0.9826838902623211,
+              "positive": 14274,
+              "direction_given": 14335,
+              "weighted_error2": 0.5928276811478969
+            },
+            "small": {
+              "mean_error": 0.5355064256256284,
+              "rms_error": 0.733125656202092,
+              "component_mae": 0.26683405026311996,
+              "cosine": 0.9972058577833677,
+              "positive": 14331,
+              "direction_given": 14335,
+              "weighted_error2": 0.14185111756196989
+            },
+            "omit": {
+              "mean_error": 0.5313738068352759,
+              "rms_error": 0.7418233311036845,
+              "component_mae": 0.26481794107136747,
+              "cosine": 0.9972780789722974,
+              "positive": 14332,
+              "direction_given": 14335,
+              "weighted_error2": 0.14042814009698484
+            },
+            "zero": {
+              "mean_error": 8.095401999521158,
+              "rms_error": 9.221137057557964,
+              "component_mae": 4.101007582939879,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 16.44322460463195
+            }
+          }
+        },
+        "[0,0.05]": {
+          "sites": 784674,
+          "directions": 0,
+          "min_force": 0.0,
+          "max_force": 0.049999770074816215,
+          "difference": 0.000985127152571888,
+          "arms": {
+            "angular": {
+              "mean_error": 0.09789458291356239,
+              "rms_error": 0.12533216209170442,
+              "component_mae": 0.04880155329803299,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.015707588993919958
+            },
+            "pair": {
+              "mean_error": 0.0969094557609905,
+              "rms_error": 0.1306460902499371,
+              "component_mae": 0.04833973560073738,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.01706780156298281
+            },
+            "small": {
+              "mean_error": 0.09835257245371579,
+              "rms_error": 0.12589464981918683,
+              "component_mae": 0.04903037461902587,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.015848896961133042
+            },
+            "omit": {
+              "mean_error": 0.09789346908660586,
+              "rms_error": 0.12533229590829406,
+              "component_mae": 0.048801001938809214,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.015707622540124023
+            },
+            "zero": {
+              "mean_error": 0.023332328902917147,
+              "rms_error": 0.02695531409290327,
+              "component_mae": 0.011638691155658775,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.0007265491404085129
+            }
+          }
+        }
+      }
+    },
+    "audit": {
+      "overall": {
+        "sites": 392264,
+        "directions": 392091,
+        "min_force": 0.007793764357682474,
+        "max_force": 5.729903893015759,
+        "difference": -0.09550142868319839,
+        "arms": {
+          "angular": {
+            "mean_error": 0.25443664542867445,
+            "rms_error": 0.27912065090603827,
+            "component_mae": 0.1288811137394187,
+            "cosine": 0.9011221248687972,
+            "positive": 389247,
+            "direction_given": 392091,
+            "weighted_error2": 0.07436277033668207
+          },
+          "pair": {
+            "mean_error": 0.34993807411187283,
+            "rms_error": 0.38526726657639027,
+            "component_mae": 0.17616766540833736,
+            "cosine": 0.8516326841521887,
+            "positive": 385836,
+            "direction_given": 392091,
+            "weighted_error2": 0.14109129442431587
+          },
+          "small": {
+            "mean_error": 0.2545709567329367,
+            "rms_error": 0.27909911131249987,
+            "component_mae": 0.12901097523964905,
+            "cosine": 0.9011417488411972,
+            "positive": 389248,
+            "direction_given": 392091,
+            "weighted_error2": 0.07435739223835923
+          },
+          "omit": {
+            "mean_error": 0.2544336890146192,
+            "rms_error": 0.2791177956012667,
+            "component_mae": 0.12887999952764384,
+            "cosine": 0.9011228435375688,
+            "positive": 389247,
+            "direction_given": 392091,
+            "weighted_error2": 0.07436127632464046
+          },
+          "zero": {
+            "mean_error": 0.8662378680072386,
+            "rms_error": 1.0123685541914365,
+            "component_mae": 0.4297257666597963,
+            "cosine": 0.0,
+            "positive": 0,
+            "direction_given": 0,
+            "weighted_error2": 0.9236240608141412
+          }
+        }
+      },
+      "source": {
+        "md22-cage": {
+          "sites": 170856,
+          "directions": 170818,
+          "min_force": 0.008399932287835839,
+          "max_force": 5.729903893015759,
+          "difference": -0.12120879087911224,
+          "arms": {
+            "angular": {
+              "mean_error": 0.2643711225531791,
+              "rms_error": 0.294144103906955,
+              "component_mae": 0.1337547169948071,
+              "cosine": 0.9281839929832955,
+              "positive": 170378,
+              "direction_given": 170818,
+              "weighted_error2": 0.0809317309709218
+            },
+            "pair": {
+              "mean_error": 0.38557991343229137,
+              "rms_error": 0.4201211088349973,
+              "component_mae": 0.19272858491857484,
+              "cosine": 0.8854306134448257,
+              "positive": 169283,
+              "direction_given": 170818,
+              "weighted_error2": 0.16486058885115396
+            },
+            "small": {
+              "mean_error": 0.26434598359351097,
+              "rms_error": 0.2939755087731481,
+              "component_mae": 0.13373883298234476,
+              "cosine": 0.9282791362201424,
+              "positive": 170376,
+              "direction_given": 170818,
+              "weighted_error2": 0.08084620427978745
+            },
+            "omit": {
+              "mean_error": 0.2643683586845521,
+              "rms_error": 0.2941413269163601,
+              "component_mae": 0.13375337486580707,
+              "cosine": 0.9281840252368109,
+              "positive": 170378,
+              "direction_given": 170818,
+              "weighted_error2": 0.08093023183933687
+            },
+            "zero": {
+              "mean_error": 1.0810211918634172,
+              "rms_error": 1.2491882572669901,
+              "component_mae": 0.5369284357996648,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 1.3638146080639804
+            }
+          }
+        },
+        "md22-tube": {
+          "sites": 221408,
+          "directions": 221273,
+          "min_force": 0.007793764357682474,
+          "max_force": 2.849545090439492,
+          "difference": -0.07566358598851242,
+          "arms": {
+            "angular": {
+              "mean_error": 0.24677041374967285,
+              "rms_error": 0.26695002038732646,
+              "component_mae": 0.12512025434046914,
+              "cosine": 0.8802309443470778,
+              "positive": 218869,
+              "direction_given": 221273,
+              "weighted_error2": 0.06929363851613507
+            },
+            "pair": {
+              "mean_error": 0.32243399973818526,
+              "rms_error": 0.3560465508730357,
+              "component_mae": 0.16338794442336338,
+              "cosine": 0.8255414091845709,
+              "positive": 216553,
+              "direction_given": 221273,
+              "weighted_error2": 0.12274901876764656
+            },
+            "small": {
+              "mean_error": 0.24702776954326755,
+              "rms_error": 0.26705341451024744,
+              "component_mae": 0.12536258465536115,
+              "cosine": 0.8801922690705221,
+              "positive": 218872,
+              "direction_given": 221273,
+              "weighted_error2": 0.06935010943850435
+            },
+            "omit": {
+              "mean_error": 0.24676730875227057,
+              "rms_error": 0.266947092317383,
+              "component_mae": 0.1251193160077294,
+              "cosine": 0.8802321929136738,
+              "positive": 218869,
+              "direction_given": 221273,
+              "weighted_error2": 0.06929214845473976
+            },
+            "zero": {
+              "mean_error": 0.7004939943406535,
+              "rms_error": 0.7820441693600696,
+              "component_mae": 0.3469996716742431,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.5839380687049198
+            }
+          }
+        }
+      },
+      "range": {
+        "(0.05,1]": {
+          "sites": 271670,
+          "directions": 271670,
+          "min_force": 0.05006927022363951,
+          "max_force": 0.9999988740742761,
+          "difference": -0.07596488661563172,
+          "arms": {
+            "angular": {
+              "mean_error": 0.24076533741170347,
+              "rms_error": 0.2629556903347503,
+              "component_mae": 0.12220046113797091,
+              "cosine": 0.8667006598414584,
+              "positive": 268826,
+              "direction_given": 271670,
+              "weighted_error2": 0.06790673294477372
+            },
+            "pair": {
+              "mean_error": 0.3167302240273352,
+              "rms_error": 0.34558195770873634,
+              "component_mae": 0.15990939324651943,
+              "cosine": 0.8037273532732157,
+              "positive": 265415,
+              "direction_given": 271670,
+              "weighted_error2": 0.11708974512578929
+            },
+            "small": {
+              "mean_error": 0.2410442101027917,
+              "rms_error": 0.26307439486933915,
+              "component_mae": 0.12241761741761074,
+              "cosine": 0.8667024773165791,
+              "positive": 268827,
+              "direction_given": 271670,
+              "weighted_error2": 0.06796918024714824
+            },
+            "omit": {
+              "mean_error": 0.24076345629460116,
+              "rms_error": 0.2629540816597692,
+              "component_mae": 0.12219981233121775,
+              "cosine": 0.8667016561450698,
+              "positive": 268826,
+              "direction_given": 271670,
+              "weighted_error2": 0.067905906664482
+            },
+            "zero": {
+              "mean_error": 0.594378852777378,
+              "rms_error": 0.635325479874567,
+              "component_mae": 0.29615664324225377,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.39452759738492427
+            }
+          }
+        },
+        "(1,5]": {
+          "sites": 120410,
+          "directions": 120410,
+          "min_force": 1.000003697168472,
+          "max_force": 4.8848776905878495,
+          "difference": -0.13973537050948903,
+          "arms": {
+            "angular": {
+              "mean_error": 0.28544840330156757,
+              "rms_error": 0.3126653616291257,
+              "component_mae": 0.14403673659143562,
+              "cosine": 0.97877511237878,
+              "positive": 120410,
+              "direction_given": 120410,
+              "weighted_error2": 0.08900577878886057
+            },
+            "pair": {
+              "mean_error": 0.4251837738110566,
+              "rms_error": 0.4626682464510048,
+              "component_mae": 0.21302182720263657,
+              "cosine": 0.9597035900182014,
+              "positive": 120410,
+              "direction_given": 120410,
+              "weighted_error2": 0.19542792148150484
+            },
+            "small": {
+              "mean_error": 0.2852552554497763,
+              "rms_error": 0.31237647277248304,
+              "component_mae": 0.14396905200502375,
+              "cosine": 0.9788349132396236,
+              "positive": 120410,
+              "direction_given": 120410,
+              "weighted_error2": 0.08884686180912066
+            },
+            "omit": {
+              "mean_error": 0.28544301697167673,
+              "rms_error": 0.31266011011547984,
+              "component_mae": 0.14403457156460717,
+              "cosine": 0.9787752047115127,
+              "positive": 120410,
+              "direction_given": 120410,
+              "weighted_error2": 0.08900277592752293
+            },
+            "zero": {
+              "mean_error": 1.480407299478775,
+              "rms_error": 1.5574538766354182,
+              "component_mae": 0.7315368972157678,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 2.117601500780545
+            }
+          }
+        },
+        "(5,30]": {
+          "sites": 11,
+          "directions": 11,
+          "min_force": 5.005321593792737,
+          "max_force": 5.729903893015759,
+          "difference": -0.07999382337521502,
+          "arms": {
+            "angular": {
+              "mean_error": 0.16268661184593539,
+              "rms_error": 0.16640345897022848,
+              "component_mae": 0.08380874146897878,
+              "cosine": 0.9995928430754328,
+              "positive": 11,
+              "direction_given": 11,
+              "weighted_error2": 0.013293898217892857
+            },
+            "pair": {
+              "mean_error": 0.2426804352211504,
+              "rms_error": 0.26540906052364494,
+              "component_mae": 0.11999704781305251,
+              "cosine": 0.9992203717915814,
+              "positive": 11,
+              "direction_given": 11,
+              "weighted_error2": 0.03410804573269896
+            },
+            "small": {
+              "mean_error": 0.16309603081496601,
+              "rms_error": 0.16716446171539295,
+              "component_mae": 0.08389878748367441,
+              "cosine": 0.9995935559899561,
+              "positive": 11,
+              "direction_given": 11,
+              "weighted_error2": 0.013414253993996587
+            },
+            "omit": {
+              "mean_error": 0.1626879133913495,
+              "rms_error": 0.16640519441708299,
+              "component_mae": 0.08380277386424649,
+              "cosine": 0.9995928404171859,
+              "positive": 11,
+              "direction_given": 11,
+              "weighted_error2": 0.013294101467004975
+            },
+            "zero": {
+              "mean_error": 5.190196098319415,
+              "rms_error": 5.1940229456693245,
+              "component_mae": 1.969721597040806,
+              "cosine": 0.0,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 12.956631745510805
+            }
+          }
+        },
+        "[0,0.05]": {
+          "sites": 173,
+          "directions": 0,
+          "min_force": 0.007793764357682474,
+          "max_force": 0.04997313165376843,
+          "difference": 0.011700699347634014,
+          "arms": {
+            "angular": {
+              "mean_error": 0.1444235463814888,
+              "rms_error": 0.15735860441353738,
+              "component_mae": 0.07419984621888315,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.024760389563440337
+            },
+            "pair": {
+              "mean_error": 0.13272284703385478,
+              "rms_error": 0.14046636690326647,
+              "component_mae": 0.05994254022377099,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.019729732055607588
+            },
+            "small": {
+              "mean_error": 0.14544420934528596,
+              "rms_error": 0.15844182117388692,
+              "component_mae": 0.0747435200933989,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.02510245095275954
+            },
+            "omit": {
+              "mean_error": 0.1444229795913918,
+              "rms_error": 0.1573586177348972,
+              "component_mae": 0.07419957273319415,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.02476039375581058
+            },
+            "zero": {
+              "mean_error": 0.03521985341261924,
+              "rms_error": 0.03697898860274736,
+              "component_mae": 0.017619260677523355,
+              "cosine": null,
+              "positive": 0,
+              "direction_given": 0,
+              "weighted_error2": 0.001367349422232564
+            }
+          }
+        }
+      }
+    }
+  }
+}

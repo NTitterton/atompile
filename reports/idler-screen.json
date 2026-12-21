@@ -1,0 +1,361 @@
+{
+  "fields": "1ea1bf78317752f57de910a886d401e2fe59b430ed978a3d02981153affadf24",
+  "method": {
+    "version": 1,
+    "script": "e275732aefc8fdc98181fad932b67af437ae0d99864915c603879f5ea5bc0c2b",
+    "fields": "762d90c50c42e21a3b335c62069e3e333db4131f7bb7fa948f9f3dbd874651c4",
+    "loads": [
+      1620,
+      1944,
+      -1620
+    ],
+    "columns": [
+      "bracketed",
+      "phase",
+      "tilted_ev",
+      "outer_residual_ev_per_tooth",
+      "energy_ev",
+      "fx_ev_a",
+      "fy_ev_a",
+      "fz_ev_a",
+      "drive_ev",
+      "output_ev",
+      "distance_a",
+      "r_over_sigma"
+    ],
+    "passes": 13
+  },
+  "input_sha256": "ea6838c2747b1a7ed7438c46a6d2df308b67b95caad9f3aefa8d3ea387c3c60e",
+  "script": "a170432c6deee090f4fa65ee572a78d4e907d91ed27eb0d9b7a35d1c0a7bf0c3",
+  "logical_sha256": "9b82c91d0c6b53827fce97a687bcb7b5afd9dbf5559c7f68aaaa00d77e538483",
+  "layouts": 7200,
+  "cells": 21600,
+  "loads": [
+    1620,
+    1944,
+    -1620
+  ],
+  "complete": 5566,
+  "missing_samples": 37626,
+  "complete_by_idler": {
+    "0": 1200,
+    "28": 1740,
+    "59": 1254,
+    "60": 1372
+  },
+  "inside_all_static_limits": 1039,
+  "choices": [
+    {
+      "left": 1,
+      "right": 82,
+      "layout": {
+        "edits": [
+          0,
+          0,
+          57
+        ],
+        "spans": [
+          79.0,
+          140.7
+        ],
+        "shifts": [
+          3.0,
+          4.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "ordinary",
+      "score": 1.0158258358
+    },
+    {
+      "left": 92,
+      "right": 169,
+      "layout": {
+        "edits": [
+          0,
+          28,
+          57
+        ],
+        "spans": [
+          79.0,
+          140.2
+        ],
+        "shifts": [
+          6.0,
+          4.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "ordinary",
+      "score": 0.999371209
+    },
+    {
+      "left": 210,
+      "right": 247,
+      "layout": {
+        "edits": [
+          59,
+          59,
+          0
+        ],
+        "spans": [
+          79.0,
+          140.7
+        ],
+        "shifts": [
+          0.0,
+          4.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "ordinary",
+      "score": 1.0632114218
+    },
+    {
+      "left": 273,
+      "right": 332,
+      "layout": {
+        "edits": [
+          0,
+          60,
+          0
+        ],
+        "spans": [
+          79.5,
+          139.7
+        ],
+        "shifts": [
+          0.0,
+          7.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "ordinary",
+      "score": 1.3748069977
+    },
+    {
+      "left": 5,
+      "right": 81,
+      "layout": {
+        "edits": [
+          0,
+          0,
+          57
+        ],
+        "spans": [
+          79.5,
+          140.7
+        ],
+        "shifts": [
+          6.0,
+          0.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "loads",
+      "score": 1.135141625
+    },
+    {
+      "left": 92,
+      "right": 170,
+      "layout": {
+        "edits": [
+          0,
+          28,
+          57
+        ],
+        "spans": [
+          79.0,
+          140.2
+        ],
+        "shifts": [
+          6.0,
+          7.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "loads",
+      "score": 1.0176185153
+    },
+    {
+      "left": 210,
+      "right": 262,
+      "layout": {
+        "edits": [
+          59,
+          59,
+          57
+        ],
+        "spans": [
+          79.0,
+          140.7
+        ],
+        "shifts": [
+          0.0,
+          4.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "loads",
+      "score": 1.0983276776
+    },
+    {
+      "left": 273,
+      "right": 331,
+      "layout": {
+        "edits": [
+          0,
+          60,
+          0
+        ],
+        "spans": [
+          79.5,
+          139.7
+        ],
+        "shifts": [
+          0.0,
+          4.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "loads",
+      "score": 1.4266516791
+    },
+    {
+      "left": 10,
+      "right": 83,
+      "layout": {
+        "edits": [
+          0,
+          0,
+          57
+        ],
+        "spans": [
+          80.5,
+          140.7
+        ],
+        "shifts": [
+          3.0,
+          7.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "smooth",
+      "score": 0.8036294378
+    },
+    {
+      "left": 92,
+      "right": 173,
+      "layout": {
+        "edits": [
+          0,
+          28,
+          57
+        ],
+        "spans": [
+          79.0,
+          140.7
+        ],
+        "shifts": [
+          6.0,
+          7.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "smooth",
+      "score": 0.6639818909
+    },
+    {
+      "left": 211,
+      "right": 262,
+      "layout": {
+        "edits": [
+          59,
+          59,
+          57
+        ],
+        "spans": [
+          79.0,
+          140.7
+        ],
+        "shifts": [
+          3.0,
+          4.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "smooth",
+      "score": 0.7266376318
+    },
+    {
+      "left": 273,
+      "right": 335,
+      "layout": {
+        "edits": [
+          0,
+          60,
+          0
+        ],
+        "spans": [
+          79.5,
+          140.2
+        ],
+        "shifts": [
+          0.0,
+          7.0
+        ],
+        "clocks": [
+          0,
+          3
+        ],
+        "wheel": "S32"
+      },
+      "method": "smooth",
+      "score": 1.2901437654
+    }
+  ]
+}

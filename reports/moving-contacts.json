@@ -1,0 +1,3132 @@
+{
+  "measurements": {
+    "airebo": {
+      "sha256": "3c1ca8e3e17f65a636a2174db89c01cfdad59c734e1a239e1b68a66c40c66a62",
+      "plan": {
+        "inputs": "0792707377db8bd71e191232e97b529d1d340efdd9cf01e1f1f12db1b873079e",
+        "method": "airebo",
+        "solver": {
+          "model": "AIREBO",
+          "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+          "library": "f2baffa73a1a4e58c5c8d82b6313045edbdcda543cc1d818ba29b9912fd38c3f",
+          "implementation": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+          "interface": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346"
+        },
+        "script": "4b8662f86f80d6343526a9bb4603ad875dd171ed322fd2468550b350431227ee",
+        "engine": "206e43bc6f0ff8f45fa117ec3b934e929e91e9ed7db73988109cf7a1da364e35"
+      },
+      "summary": {
+        "points": 14868,
+        "status": {
+          "computed": 14868
+        },
+        "max_force_ev_a": 65.79236185353804,
+        "max_net_ev_a": 7.270209589093861e-14,
+        "differences": 72,
+        "max_difference_ev_a": 1.5907056192506278e-05
+      }
+    },
+    "xtb": {
+      "sha256": "3d50426e6be8fbf341b76c0a626c75a87b96a6641f887c84fb4115d60b862a32",
+      "plan": {
+        "inputs": "0792707377db8bd71e191232e97b529d1d340efdd9cf01e1f1f12db1b873079e",
+        "method": "xtb",
+        "solver": {
+          "method": "xtb",
+          "spin": 0,
+          "charge": 0,
+          "max_cycle": 150,
+          "model": "GFN2-xTB",
+          "accuracy": 0.1,
+          "packages": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "tblite": "0.4.0"
+          }
+        },
+        "script": "4b8662f86f80d6343526a9bb4603ad875dd171ed322fd2468550b350431227ee",
+        "engine": "206e43bc6f0ff8f45fa117ec3b934e929e91e9ed7db73988109cf7a1da364e35"
+      },
+      "summary": {
+        "points": 14868,
+        "status": {
+          "computed": 14868
+        },
+        "max_force_ev_a": 11.473565414922456,
+        "max_net_ev_a": 6.87528522494988e-14,
+        "differences": 72,
+        "max_difference_ev_a": 2.4461572918910157e-05
+      }
+    },
+    "pbe": {
+      "sha256": "3f6dd2caaa55d4c302ea357749ec04a548c75b939d6c08f9d740938dc55e30a0",
+      "plan": {
+        "inputs": "0792707377db8bd71e191232e97b529d1d340efdd9cf01e1f1f12db1b873079e",
+        "method": "pbe",
+        "solver": {
+          "method": "pbe",
+          "spin": 0,
+          "charge": 0,
+          "max_cycle": 150,
+          "model": "RKS PBE-D3(BJ)",
+          "functional": "pbe,pbe",
+          "basis": "def2-svp",
+          "auxbasis": "def2-universal-jfit",
+          "grid": 1,
+          "conv_tol": 1e-09,
+          "atm": false,
+          "grid_response": true,
+          "memory_mb": 1800,
+          "packages": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "pyscf": "2.15.0",
+            "dftd3": "1.7.0"
+          }
+        },
+        "script": "4b8662f86f80d6343526a9bb4603ad875dd171ed322fd2468550b350431227ee",
+        "engine": "206e43bc6f0ff8f45fa117ec3b934e929e91e9ed7db73988109cf7a1da364e35"
+      },
+      "summary": {
+        "points": 24,
+        "status": {
+          "computed": 20,
+          "failed": 4
+        },
+        "max_force_ev_a": 9.852183792998504,
+        "max_net_ev_a": 1.8338795497637473e-10,
+        "differences": 0,
+        "max_difference_ev_a": null
+      }
+    }
+  },
+  "all_observations": {
+    "n": 5008,
+    "paired": 5008,
+    "unique": 4908,
+    "min_gap": 1.0838259086626738,
+    "max_gap": 2.336287009523048,
+    "confusion": {
+      "stay_to_toward": 1189,
+      "away_to_toward": 1280,
+      "toward_to_toward": 1449,
+      "stay_to_away": 1026,
+      "away_to_away": 32,
+      "toward_to_away": 25,
+      "toward_to_stay": 3,
+      "away_to_stay": 1,
+      "stay_to_stay": 3
+    },
+    "controls": {
+      "airebo": {
+        "n": 5008,
+        "agree": 1484,
+        "lower": 1481,
+        "higher": 1309,
+        "within_mev": 1528,
+        "mean_regret_ev": 0.01980627592592351,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.0005735168131186598
+      },
+      "stay": {
+        "n": 5008,
+        "agree": 7,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 74,
+        "mean_regret_ev": 0.020379792739042172,
+        "max_regret_ev": 0.04260779717606056,
+        "mean_delta_ev": 0.0
+      },
+      "away": {
+        "n": 5008,
+        "agree": 1083,
+        "lower": 1083,
+        "higher": 3925,
+        "within_mev": 1109,
+        "mean_regret_ev": 0.030163427256560987,
+        "max_regret_ev": 0.06725333675763068,
+        "mean_delta_ev": 0.009783634517518815
+      },
+      "toward": {
+        "n": 5008,
+        "agree": 3918,
+        "lower": 3918,
+        "higher": 1090,
+        "within_mev": 3932,
+        "mean_regret_ev": 0.011531148828432003,
+        "max_regret_ev": 0.08740566169490194,
+        "mean_delta_ev": -0.008848643910610167
+      },
+      "gap_rule": {
+        "n": 5008,
+        "agree": 3963,
+        "lower": 3963,
+        "higher": 1045,
+        "within_mev": 3989,
+        "mean_regret_ev": 0.0022936731259073405,
+        "max_regret_ev": 0.029428585057530654,
+        "mean_delta_ev": -0.018086119613134832
+      },
+      "full_force": {
+        "n": 5008,
+        "agree": 2624,
+        "lower": 2624,
+        "higher": 2384,
+        "within_mev": 2643,
+        "mean_regret_ev": 0.020030221239474337,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.00034957149956783514
+      },
+      "fragment_force": {
+        "n": 5008,
+        "agree": 2169,
+        "lower": 2169,
+        "higher": 2839,
+        "within_mev": 2188,
+        "mean_regret_ev": 0.025224533106326132,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": 0.004844740367283962
+      },
+      "xtb_force": {
+        "n": 5008,
+        "agree": 5001,
+        "lower": 5001,
+        "higher": 7,
+        "within_mev": 5008,
+        "mean_regret_ev": 1.533166986622217e-07,
+        "max_regret_ev": 0.00033095135404437315,
+        "mean_delta_ev": -0.02037963942234351
+      }
+    },
+    "methods": {
+      "airebo": {
+        "n": 5008,
+        "choice": {
+          "stay": 2218,
+          "away": 1313,
+          "toward": 1477
+        },
+        "away_ev": 0.05468357918993596,
+        "toward_ev": 0.013588828615609125,
+        "positive": 1845,
+        "negative": 3163,
+        "mean_projection_ev_a": -0.010243324126466686,
+        "mean_vector_error_vs_gear_ev_a": 0.015797505639023508,
+        "check_forces": 72,
+        "max_fd_error_ev_a": 1.5907056192506278e-05
+      },
+      "xtb": {
+        "n": 5008,
+        "choice": {
+          "toward": 3918,
+          "away": 1083,
+          "stay": 7
+        },
+        "away_ev": 0.009783634517518815,
+        "toward_ev": -0.008848643910610167,
+        "positive": 1085,
+        "negative": 3923,
+        "mean_projection_ev_a": -0.9317908051179588,
+        "mean_vector_error_vs_gear_ev_a": 3.580734569503965,
+        "check_forces": 72,
+        "max_fd_error_ev_a": 2.4461572918910157e-05
+      }
+    },
+    "same_sign": 2174,
+    "gear_vs_capped_sign": 4475
+  },
+  "all_distinct": {
+    "n": 4908,
+    "paired": 4908,
+    "unique": 4908,
+    "min_gap": 1.0838259086626738,
+    "max_gap": 2.336287009523048,
+    "confusion": {
+      "stay_to_toward": 1158,
+      "away_to_toward": 1265,
+      "toward_to_toward": 1419,
+      "stay_to_away": 1002,
+      "away_to_away": 32,
+      "toward_to_away": 25,
+      "toward_to_stay": 3,
+      "away_to_stay": 1,
+      "stay_to_stay": 3
+    },
+    "controls": {
+      "airebo": {
+        "n": 4908,
+        "agree": 1454,
+        "lower": 1451,
+        "higher": 1294,
+        "within_mev": 1497,
+        "mean_regret_ev": 0.01982373815253445,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.0005322798790424588
+      },
+      "stay": {
+        "n": 4908,
+        "agree": 7,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 73,
+        "mean_regret_ev": 0.02035601803157691,
+        "max_regret_ev": 0.04260779717606056,
+        "mean_delta_ev": 0.0
+      },
+      "away": {
+        "n": 4908,
+        "agree": 1059,
+        "lower": 1059,
+        "higher": 3849,
+        "within_mev": 1085,
+        "mean_regret_ev": 0.030155851841566283,
+        "max_regret_ev": 0.06725333675763068,
+        "mean_delta_ev": 0.009799833809989373
+      },
+      "toward": {
+        "n": 4908,
+        "agree": 3842,
+        "lower": 3842,
+        "higher": 1066,
+        "within_mev": 3856,
+        "mean_regret_ev": 0.01149018964656863,
+        "max_regret_ev": 0.08740566169490194,
+        "mean_delta_ev": -0.00886582838500828
+      },
+      "gap_rule": {
+        "n": 4908,
+        "agree": 3879,
+        "lower": 3879,
+        "higher": 1029,
+        "within_mev": 3905,
+        "mean_regret_ev": 0.002308299161704931,
+        "max_regret_ev": 0.029428585057530654,
+        "mean_delta_ev": -0.01804771886987198
+      },
+      "full_force": {
+        "n": 4908,
+        "agree": 2563,
+        "lower": 2563,
+        "higher": 2345,
+        "within_mev": 2582,
+        "mean_regret_ev": 0.0200731897650885,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.00028282826648841033
+      },
+      "fragment_force": {
+        "n": 4908,
+        "agree": 2111,
+        "lower": 2111,
+        "higher": 2797,
+        "within_mev": 2130,
+        "mean_regret_ev": 0.02531748079142483,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": 0.004961462759847918
+      },
+      "xtb_force": {
+        "n": 4908,
+        "agree": 4901,
+        "lower": 4901,
+        "higher": 7,
+        "within_mev": 4908,
+        "mean_regret_ev": 1.564405107784039e-07,
+        "max_regret_ev": 0.00033095135404437315,
+        "mean_delta_ev": -0.020355861591066133
+      }
+    },
+    "methods": {
+      "airebo": {
+        "n": 4908,
+        "choice": {
+          "stay": 2163,
+          "away": 1298,
+          "toward": 1447
+        },
+        "away_ev": 0.054583153796038716,
+        "toward_ev": 0.013713213457723587,
+        "positive": 1827,
+        "negative": 3081,
+        "mean_projection_ev_a": -0.006599703334251982,
+        "mean_vector_error_vs_gear_ev_a": 0.015782217219173018,
+        "check_forces": 72,
+        "max_fd_error_ev_a": 1.5907056192506278e-05
+      },
+      "xtb": {
+        "n": 4908,
+        "choice": {
+          "toward": 3842,
+          "away": 1059,
+          "stay": 7
+        },
+        "away_ev": 0.009799833809989373,
+        "toward_ev": -0.00886582838500828,
+        "positive": 1061,
+        "negative": 3847,
+        "mean_projection_ev_a": -0.9334612727645766,
+        "mean_vector_error_vs_gear_ev_a": 3.5913921739583006,
+        "check_forces": 72,
+        "max_fd_error_ev_a": 2.4461572918910157e-05
+      }
+    },
+    "same_sign": 2116,
+    "gear_vs_capped_sign": 4402
+  },
+  "primary": {
+    "n": 3360,
+    "paired": 3360,
+    "unique": 3360,
+    "min_gap": 1.1754068308467367,
+    "max_gap": 2.3312073163501434,
+    "confusion": {
+      "toward_to_toward": 1207,
+      "stay_to_toward": 1000,
+      "away_to_toward": 1091,
+      "stay_to_away": 29,
+      "away_to_away": 12,
+      "toward_to_away": 14,
+      "toward_to_stay": 3,
+      "away_to_stay": 1,
+      "stay_to_stay": 3
+    },
+    "controls": {
+      "airebo": {
+        "n": 3360,
+        "agree": 1222,
+        "lower": 1219,
+        "higher": 1109,
+        "within_mev": 1259,
+        "mean_regret_ev": 0.017998639950901105,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.000397577752725367
+      },
+      "stay": {
+        "n": 3360,
+        "agree": 7,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 63,
+        "mean_regret_ev": 0.018396217703626472,
+        "max_regret_ev": 0.032913884703702934,
+        "mean_delta_ev": 0.0
+      },
+      "away": {
+        "n": 3360,
+        "agree": 55,
+        "lower": 55,
+        "higher": 3305,
+        "within_mev": 80,
+        "mean_regret_ev": 0.03755455659522213,
+        "max_regret_ev": 0.0666723740357611,
+        "mean_delta_ev": 0.01915833889159566
+      },
+      "toward": {
+        "n": 3360,
+        "agree": 3298,
+        "lower": 3298,
+        "higher": 62,
+        "within_mev": 3309,
+        "mean_regret_ev": 7.968869431047259e-05,
+        "max_regret_ev": 0.01590360772547683,
+        "mean_delta_ev": -0.018316529009316
+      },
+      "gap_rule": {
+        "n": 3360,
+        "agree": 2455,
+        "lower": 2455,
+        "higher": 905,
+        "within_mev": 2480,
+        "mean_regret_ev": 0.0029647148147467933,
+        "max_regret_ev": 0.027419340303595163,
+        "mean_delta_ev": -0.01543150288887968
+      },
+      "full_force": {
+        "n": 3360,
+        "agree": 1767,
+        "lower": 1767,
+        "higher": 1593,
+        "within_mev": 1783,
+        "mean_regret_ev": 0.018087850410051537,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.0003083672935749367
+      },
+      "fragment_force": {
+        "n": 3360,
+        "agree": 1782,
+        "lower": 1782,
+        "higher": 1578,
+        "within_mev": 1798,
+        "mean_regret_ev": 0.017872329984490083,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.0005238877191363907
+      },
+      "xtb_force": {
+        "n": 3360,
+        "agree": 3353,
+        "lower": 3353,
+        "higher": 7,
+        "within_mev": 3360,
+        "mean_regret_ev": 2.2851488895845422e-07,
+        "max_regret_ev": 0.00033095135404437315,
+        "mean_delta_ev": -0.018395989188737513
+      }
+    },
+    "methods": {
+      "airebo": {
+        "n": 3360,
+        "choice": {
+          "toward": 1224,
+          "stay": 1032,
+          "away": 1104
+        },
+        "away_ev": 0.022352517760550094,
+        "toward_ev": 0.01697351218061275,
+        "positive": 1566,
+        "negative": 1794,
+        "mean_projection_ev_a": -0.01216856001655413,
+        "mean_vector_error_vs_gear_ev_a": 0.016910298916555204,
+        "check_forces": 56,
+        "max_fd_error_ev_a": 1.5015807098728295e-05
+      },
+      "xtb": {
+        "n": 3360,
+        "choice": {
+          "toward": 3298,
+          "away": 55,
+          "stay": 7
+        },
+        "away_ev": 0.01915833889159566,
+        "toward_ev": -0.018316529009316,
+        "positive": 57,
+        "negative": 3303,
+        "mean_projection_ev_a": -1.8740888903399515,
+        "mean_vector_error_vs_gear_ev_a": 3.818316034008399,
+        "check_forces": 56,
+        "max_fd_error_ev_a": 2.4461572918910157e-05
+      }
+    },
+    "same_sign": 1787,
+    "gear_vs_capped_sign": 3345
+  },
+  "primary_distinct": {
+    "n": 3360,
+    "paired": 3360,
+    "unique": 3360,
+    "min_gap": 1.1754068308467367,
+    "max_gap": 2.3312073163501434,
+    "confusion": {
+      "toward_to_toward": 1207,
+      "stay_to_toward": 1000,
+      "away_to_toward": 1091,
+      "stay_to_away": 29,
+      "away_to_away": 12,
+      "toward_to_away": 14,
+      "toward_to_stay": 3,
+      "away_to_stay": 1,
+      "stay_to_stay": 3
+    },
+    "controls": {
+      "airebo": {
+        "n": 3360,
+        "agree": 1222,
+        "lower": 1219,
+        "higher": 1109,
+        "within_mev": 1259,
+        "mean_regret_ev": 0.017998639950901105,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.000397577752725367
+      },
+      "stay": {
+        "n": 3360,
+        "agree": 7,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 63,
+        "mean_regret_ev": 0.018396217703626472,
+        "max_regret_ev": 0.032913884703702934,
+        "mean_delta_ev": 0.0
+      },
+      "away": {
+        "n": 3360,
+        "agree": 55,
+        "lower": 55,
+        "higher": 3305,
+        "within_mev": 80,
+        "mean_regret_ev": 0.03755455659522213,
+        "max_regret_ev": 0.0666723740357611,
+        "mean_delta_ev": 0.01915833889159566
+      },
+      "toward": {
+        "n": 3360,
+        "agree": 3298,
+        "lower": 3298,
+        "higher": 62,
+        "within_mev": 3309,
+        "mean_regret_ev": 7.968869431047259e-05,
+        "max_regret_ev": 0.01590360772547683,
+        "mean_delta_ev": -0.018316529009316
+      },
+      "gap_rule": {
+        "n": 3360,
+        "agree": 2455,
+        "lower": 2455,
+        "higher": 905,
+        "within_mev": 2480,
+        "mean_regret_ev": 0.0029647148147467933,
+        "max_regret_ev": 0.027419340303595163,
+        "mean_delta_ev": -0.01543150288887968
+      },
+      "full_force": {
+        "n": 3360,
+        "agree": 1767,
+        "lower": 1767,
+        "higher": 1593,
+        "within_mev": 1783,
+        "mean_regret_ev": 0.018087850410051537,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.0003083672935749367
+      },
+      "fragment_force": {
+        "n": 3360,
+        "agree": 1782,
+        "lower": 1782,
+        "higher": 1578,
+        "within_mev": 1798,
+        "mean_regret_ev": 0.017872329984490083,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.0005238877191363907
+      },
+      "xtb_force": {
+        "n": 3360,
+        "agree": 3353,
+        "lower": 3353,
+        "higher": 7,
+        "within_mev": 3360,
+        "mean_regret_ev": 2.2851488895845422e-07,
+        "max_regret_ev": 0.00033095135404437315,
+        "mean_delta_ev": -0.018395989188737513
+      }
+    },
+    "methods": {
+      "airebo": {
+        "n": 3360,
+        "choice": {
+          "toward": 1224,
+          "stay": 1032,
+          "away": 1104
+        },
+        "away_ev": 0.022352517760550094,
+        "toward_ev": 0.01697351218061275,
+        "positive": 1566,
+        "negative": 1794,
+        "mean_projection_ev_a": -0.01216856001655413,
+        "mean_vector_error_vs_gear_ev_a": 0.016910298916555204,
+        "check_forces": 56,
+        "max_fd_error_ev_a": 1.5015807098728295e-05
+      },
+      "xtb": {
+        "n": 3360,
+        "choice": {
+          "toward": 3298,
+          "away": 55,
+          "stay": 7
+        },
+        "away_ev": 0.01915833889159566,
+        "toward_ev": -0.018316529009316,
+        "positive": 57,
+        "negative": 3303,
+        "mean_projection_ev_a": -1.8740888903399515,
+        "mean_vector_error_vs_gear_ev_a": 3.818316034008399,
+        "check_forces": 56,
+        "max_fd_error_ev_a": 2.4461572918910157e-05
+      }
+    },
+    "same_sign": 1787,
+    "gear_vs_capped_sign": 3345
+  },
+  "bath": {
+    "n": 616,
+    "paired": 616,
+    "unique": 588,
+    "min_gap": 1.0838259086626738,
+    "max_gap": 2.336287009523048,
+    "confusion": {
+      "stay_to_toward": 178,
+      "away_to_toward": 174,
+      "toward_to_toward": 212,
+      "stay_to_away": 21,
+      "away_to_away": 20,
+      "toward_to_away": 11
+    },
+    "controls": {
+      "airebo": {
+        "n": 616,
+        "agree": 232,
+        "lower": 232,
+        "higher": 185,
+        "within_mev": 238,
+        "mean_regret_ev": 0.01790810600401785,
+        "max_regret_ev": 0.056436439136177796,
+        "mean_delta_ev": -0.0020723512941284985
+      },
+      "stay": {
+        "n": 616,
+        "agree": 0,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 10,
+        "mean_regret_ev": 0.019980457298146348,
+        "max_regret_ev": 0.04260779717606056,
+        "mean_delta_ev": 0.0
+      },
+      "away": {
+        "n": 616,
+        "agree": 52,
+        "lower": 52,
+        "higher": 564,
+        "within_mev": 53,
+        "mean_regret_ev": 0.03696959498935937,
+        "max_regret_ev": 0.06725333675763068,
+        "mean_delta_ev": 0.016989137691213015
+      },
+      "toward": {
+        "n": 616,
+        "agree": 564,
+        "lower": 564,
+        "higher": 52,
+        "within_mev": 567,
+        "mean_regret_ev": 0.0038894713009904967,
+        "max_regret_ev": 0.08740566169490194,
+        "mean_delta_ev": -0.016090985997155853
+      },
+      "gap_rule": {
+        "n": 616,
+        "agree": 492,
+        "lower": 492,
+        "higher": 124,
+        "within_mev": 493,
+        "mean_regret_ev": 0.002220276798861325,
+        "max_regret_ev": 0.029428585057530654,
+        "mean_delta_ev": -0.017760180499285023
+      },
+      "full_force": {
+        "n": 616,
+        "agree": 335,
+        "lower": 335,
+        "higher": 281,
+        "within_mev": 338,
+        "mean_regret_ev": 0.017948519511294277,
+        "max_regret_ev": 0.058417843466486374,
+        "mean_delta_ev": -0.00203193778685207
+      },
+      "fragment_force": {
+        "n": 616,
+        "agree": 349,
+        "lower": 349,
+        "higher": 267,
+        "within_mev": 352,
+        "mean_regret_ev": 0.017008091761949475,
+        "max_regret_ev": 0.058417843466486374,
+        "mean_delta_ev": -0.002972365536196873
+      },
+      "xtb_force": {
+        "n": 616,
+        "agree": 616,
+        "lower": 616,
+        "higher": 0,
+        "within_mev": 616,
+        "mean_regret_ev": 0.0,
+        "max_regret_ev": 0.0,
+        "mean_delta_ev": -0.019980457298146348
+      }
+    },
+    "methods": {
+      "airebo": {
+        "n": 616,
+        "choice": {
+          "stay": 199,
+          "away": 194,
+          "toward": 223
+        },
+        "away_ev": 0.01958542959123565,
+        "toward_ev": 0.011880230425925006,
+        "positive": 261,
+        "negative": 355,
+        "mean_projection_ev_a": 0.027182305343407074,
+        "mean_vector_error_vs_gear_ev_a": 0.018125188139744813,
+        "check_forces": 0,
+        "max_fd_error_ev_a": null
+      },
+      "xtb": {
+        "n": 616,
+        "choice": {
+          "toward": 564,
+          "away": 52
+        },
+        "away_ev": 0.016989137691213015,
+        "toward_ev": -0.016090985997155853,
+        "positive": 52,
+        "negative": 564,
+        "mean_projection_ev_a": -1.6543174839281305,
+        "mean_vector_error_vs_gear_ev_a": 3.4577537207596123,
+        "check_forces": 0,
+        "max_fd_error_ev_a": null
+      }
+    },
+    "same_sign": 349,
+    "gear_vs_capped_sign": 582
+  },
+  "driven_start": {
+    "n": 72,
+    "paired": 72,
+    "unique": 64,
+    "min_gap": 1.2667230639603608,
+    "max_gap": 2.276835598432521,
+    "confusion": {
+      "stay_to_toward": 11,
+      "toward_to_toward": 30,
+      "away_to_toward": 15,
+      "stay_to_away": 16
+    },
+    "controls": {
+      "airebo": {
+        "n": 72,
+        "agree": 30,
+        "lower": 30,
+        "higher": 15,
+        "within_mev": 31,
+        "mean_regret_ev": 0.016790260400973187,
+        "max_regret_ev": 0.05524040997283919,
+        "mean_delta_ev": -0.0036075354688591688
+      },
+      "stay": {
+        "n": 72,
+        "agree": 0,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 1,
+        "mean_regret_ev": 0.020397795869832355,
+        "max_regret_ev": 0.027689780397395225,
+        "mean_delta_ev": 0.0
+      },
+      "away": {
+        "n": 72,
+        "agree": 16,
+        "lower": 16,
+        "higher": 56,
+        "within_mev": 16,
+        "mean_regret_ev": 0.029192542048134682,
+        "max_regret_ev": 0.05579538976621734,
+        "mean_delta_ev": 0.008794746178302325
+      },
+      "toward": {
+        "n": 72,
+        "agree": 56,
+        "lower": 56,
+        "higher": 16,
+        "within_mev": 56,
+        "mean_regret_ev": 0.012538356920635528,
+        "max_regret_ev": 0.05666740006722648,
+        "mean_delta_ev": -0.007859438949196829
+      },
+      "gap_rule": {
+        "n": 72,
+        "agree": 56,
+        "lower": 56,
+        "higher": 16,
+        "within_mev": 56,
+        "mean_regret_ev": 0.002188649012446654,
+        "max_regret_ev": 0.018517921739430676,
+        "mean_delta_ev": -0.018209146857385703
+      },
+      "full_force": {
+        "n": 72,
+        "agree": 48,
+        "lower": 48,
+        "higher": 24,
+        "within_mev": 48,
+        "mean_regret_ev": 0.01459861117072276,
+        "max_regret_ev": 0.05666740006722648,
+        "mean_delta_ev": -0.005799184699109598
+      },
+      "fragment_force": {
+        "n": 72,
+        "agree": 38,
+        "lower": 38,
+        "higher": 34,
+        "within_mev": 38,
+        "mean_regret_ev": 0.022428961430907494,
+        "max_regret_ev": 0.05666740006722648,
+        "mean_delta_ev": 0.0020311655610751383
+      },
+      "xtb_force": {
+        "n": 72,
+        "agree": 72,
+        "lower": 72,
+        "higher": 0,
+        "within_mev": 72,
+        "mean_regret_ev": 0.0,
+        "max_regret_ev": 0.0,
+        "mean_delta_ev": -0.020397795869832355
+      }
+    },
+    "methods": {
+      "airebo": {
+        "n": 72,
+        "choice": {
+          "stay": 27,
+          "toward": 30,
+          "away": 15
+        },
+        "away_ev": 0.06035079636768535,
+        "toward_ev": 0.008805039694894705,
+        "positive": 18,
+        "negative": 54,
+        "mean_projection_ev_a": -0.2564741812262306,
+        "mean_vector_error_vs_gear_ev_a": 0.01619710654809116,
+        "check_forces": 0,
+        "max_fd_error_ev_a": null
+      },
+      "xtb": {
+        "n": 72,
+        "choice": {
+          "toward": 56,
+          "away": 16
+        },
+        "away_ev": 0.008794746178302325,
+        "toward_ev": -0.007859438949196829,
+        "positive": 16,
+        "negative": 56,
+        "mean_projection_ev_a": -0.8328621047310725,
+        "mean_vector_error_vs_gear_ev_a": 3.2004775005477266,
+        "check_forces": 0,
+        "max_fd_error_ev_a": null
+      }
+    },
+    "same_sign": 38,
+    "gear_vs_capped_sign": 62
+  },
+  "unheated": {
+    "n": 960,
+    "paired": 960,
+    "unique": 960,
+    "min_gap": 1.3000697751611807,
+    "max_gap": 1.3000776578622912,
+    "confusion": {
+      "stay_to_away": 960
+    },
+    "controls": {
+      "airebo": {
+        "n": 960,
+        "agree": 0,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 0,
+        "mean_regret_ev": 0.027577195369429337,
+        "max_regret_ev": 0.027933018535122756,
+        "mean_delta_ev": 0.0
+      },
+      "stay": {
+        "n": 960,
+        "agree": 0,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 0,
+        "mean_regret_ev": 0.027577195369429337,
+        "max_regret_ev": 0.027933018535122756,
+        "mean_delta_ev": 0.0
+      },
+      "away": {
+        "n": 960,
+        "agree": 960,
+        "lower": 960,
+        "higher": 0,
+        "within_mev": 960,
+        "mean_regret_ev": 0.0,
+        "max_regret_ev": 0.0,
+        "mean_delta_ev": -0.027577195369429337
+      },
+      "toward": {
+        "n": 960,
+        "agree": 0,
+        "lower": 0,
+        "higher": 960,
+        "within_mev": 0,
+        "mean_regret_ev": 0.05643912843771706,
+        "max_regret_ev": 0.057153500836193416,
+        "mean_delta_ev": 0.028861933068287726
+      },
+      "gap_rule": {
+        "n": 960,
+        "agree": 960,
+        "lower": 960,
+        "higher": 0,
+        "within_mev": 960,
+        "mean_regret_ev": 0.0,
+        "max_regret_ev": 0.0,
+        "mean_delta_ev": -0.027577195369429337
+      },
+      "full_force": {
+        "n": 960,
+        "agree": 474,
+        "lower": 474,
+        "higher": 486,
+        "within_mev": 474,
+        "mean_regret_ev": 0.02857164850652604,
+        "max_regret_ev": 0.05712226439254664,
+        "mean_delta_ev": 0.0009944531370967033
+      },
+      "fragment_force": {
+        "n": 960,
+        "agree": 0,
+        "lower": 0,
+        "higher": 960,
+        "within_mev": 0,
+        "mean_regret_ev": 0.05643912843771706,
+        "max_regret_ev": 0.057153500836193416,
+        "mean_delta_ev": 0.028861933068287726
+      },
+      "xtb_force": {
+        "n": 960,
+        "agree": 960,
+        "lower": 960,
+        "higher": 0,
+        "within_mev": 960,
+        "mean_regret_ev": 0.0,
+        "max_regret_ev": 0.0,
+        "mean_delta_ev": -0.027577195369429337
+      }
+    },
+    "methods": {
+      "airebo": {
+        "n": 960,
+        "choice": {
+          "stay": 960
+        },
+        "away_ev": 0.18993856556362132,
+        "toward_ev": 0.003197570812197329,
+        "positive": 0,
+        "negative": 960,
+        "mean_projection_ev_a": -0.00905246313851399,
+        "mean_vector_error_vs_gear_ev_a": 0.01037916282818634,
+        "check_forces": 16,
+        "max_fd_error_ev_a": 1.5907056192506278e-05
+      },
+      "xtb": {
+        "n": 960,
+        "choice": {
+          "away": 960
+        },
+        "away_ev": -0.027577195369429337,
+        "toward_ev": 0.028861933068287726,
+        "positive": 960,
+        "negative": 0,
+        "mean_projection_ev_a": 2.8224541261998595,
+        "mean_vector_error_vs_gear_ev_a": 2.8566314351877886,
+        "check_forces": 16,
+        "max_fd_error_ev_a": 1.422664586581135e-06
+      }
+    },
+    "same_sign": 0,
+    "gear_vs_capped_sign": 486
+  },
+  "primary_by_study": {
+    "collision": {
+      "n": 480,
+      "paired": 480,
+      "unique": 480,
+      "min_gap": 2.0819561427984308,
+      "max_gap": 2.2764075449049277,
+      "confusion": {
+        "toward_to_toward": 169,
+        "stay_to_toward": 116,
+        "away_to_toward": 195
+      },
+      "controls": {
+        "airebo": {
+          "n": 480,
+          "agree": 169,
+          "lower": 169,
+          "higher": 195,
+          "within_mev": 169,
+          "mean_regret_ev": 0.024105854198099054,
+          "max_regret_ev": 0.059827400769336236,
+          "mean_delta_ev": 0.00036374353014802333
+        },
+        "stay": {
+          "n": 480,
+          "agree": 0,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 0,
+          "mean_regret_ev": 0.023742110667951028,
+          "max_regret_ev": 0.031126087748361897,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 480,
+          "agree": 0,
+          "lower": 0,
+          "higher": 480,
+          "within_mev": 0,
+          "mean_regret_ev": 0.048506137878205395,
+          "max_regret_ev": 0.06313158723196466,
+          "mean_delta_ev": 0.02476402721025437
+        },
+        "toward": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023742110667951028
+        },
+        "gap_rule": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023742110667951028
+        },
+        "full_force": {
+          "n": 480,
+          "agree": 230,
+          "lower": 230,
+          "higher": 250,
+          "within_mev": 230,
+          "mean_regret_ev": 0.02379290337295146,
+          "max_regret_ev": 0.059827400769336236,
+          "mean_delta_ev": 5.0792705000427914e-05
+        },
+        "fragment_force": {
+          "n": 480,
+          "agree": 233,
+          "lower": 233,
+          "higher": 247,
+          "within_mev": 233,
+          "mean_regret_ev": 0.023488823137178372,
+          "max_regret_ev": 0.059827400769336236,
+          "mean_delta_ev": -0.0002532875307726575
+        },
+        "xtb_force": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023742110667951028
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 480,
+          "choice": {
+            "toward": 169,
+            "stay": 116,
+            "away": 195
+          },
+          "away_ev": 0.0042202067274561255,
+          "toward_ev": 0.0039056320974945415,
+          "positive": 247,
+          "negative": 233,
+          "mean_projection_ev_a": -0.005637884414417227,
+          "mean_vector_error_vs_gear_ev_a": 0.01986944210724527,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 1.2048846587120465e-08
+        },
+        "xtb": {
+          "n": 480,
+          "choice": {
+            "toward": 480
+          },
+          "away_ev": 0.02476402721025437,
+          "toward_ev": -0.023742110667951028,
+          "positive": 0,
+          "negative": 480,
+          "mean_projection_ev_a": -2.4255239307531054,
+          "mean_vector_error_vs_gear_ev_a": 2.9000507793019716,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 5.026826164211684e-06
+        }
+      },
+      "same_sign": 233,
+      "gear_vs_capped_sign": 477
+    },
+    "fast": {
+      "n": 480,
+      "paired": 480,
+      "unique": 480,
+      "min_gap": 2.103888396416789,
+      "max_gap": 2.2906965735848783,
+      "confusion": {
+        "stay_to_toward": 136,
+        "toward_to_toward": 178,
+        "away_to_toward": 166
+      },
+      "controls": {
+        "airebo": {
+          "n": 480,
+          "agree": 178,
+          "lower": 178,
+          "higher": 166,
+          "within_mev": 178,
+          "mean_regret_ev": 0.02243821777401299,
+          "max_regret_ev": 0.05479893317078677,
+          "mean_delta_ev": -0.0013568857630176013
+        },
+        "stay": {
+          "n": 480,
+          "agree": 0,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 0,
+          "mean_regret_ev": 0.023795103537030588,
+          "max_regret_ev": 0.030035901353130612,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 480,
+          "agree": 0,
+          "lower": 0,
+          "higher": 480,
+          "within_mev": 0,
+          "mean_regret_ev": 0.048608760472305806,
+          "max_regret_ev": 0.06101610554924264,
+          "mean_delta_ev": 0.02481365693527522
+        },
+        "toward": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023795103537030588
+        },
+        "gap_rule": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023795103537030588
+        },
+        "full_force": {
+          "n": 480,
+          "agree": 241,
+          "lower": 241,
+          "higher": 239,
+          "within_mev": 241,
+          "mean_regret_ev": 0.02299123235288363,
+          "max_regret_ev": 0.05551475493552971,
+          "mean_delta_ev": -0.0008038711841469611
+        },
+        "fragment_force": {
+          "n": 480,
+          "agree": 245,
+          "lower": 245,
+          "higher": 235,
+          "within_mev": 245,
+          "mean_regret_ev": 0.022598917884229762,
+          "max_regret_ev": 0.05551475493552971,
+          "mean_delta_ev": -0.001196185652800826
+        },
+        "xtb_force": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023795103537030588
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 480,
+          "choice": {
+            "stay": 136,
+            "toward": 178,
+            "away": 166
+          },
+          "away_ev": 0.004582033217221592,
+          "toward_ev": 0.003800694780910637,
+          "positive": 235,
+          "negative": 245,
+          "mean_projection_ev_a": -0.0283057041863608,
+          "mean_vector_error_vs_gear_ev_a": 0.01990310786730566,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 1.5138909237322196e-08
+        },
+        "xtb": {
+          "n": 480,
+          "choice": {
+            "toward": 480
+          },
+          "away_ev": 0.02481365693527522,
+          "toward_ev": -0.023795103537030588,
+          "positive": 0,
+          "negative": 480,
+          "mean_projection_ev_a": -2.4306513809189902,
+          "mean_vector_error_vs_gear_ev_a": 2.808373153005595,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 4.088655073175573e-06
+        }
+      },
+      "same_sign": 245,
+      "gear_vs_capped_sign": 476
+    },
+    "manual": {
+      "n": 480,
+      "paired": 480,
+      "unique": 480,
+      "min_gap": 1.1975702922345155,
+      "max_gap": 1.3104637212182066,
+      "confusion": {
+        "away_to_toward": 59,
+        "stay_to_toward": 221,
+        "toward_to_toward": 163,
+        "stay_to_away": 17,
+        "away_to_away": 7,
+        "toward_to_away": 9,
+        "toward_to_stay": 3,
+        "away_to_stay": 1
+      },
+      "controls": {
+        "airebo": {
+          "n": 480,
+          "agree": 170,
+          "lower": 170,
+          "higher": 72,
+          "within_mev": 188,
+          "mean_regret_ev": 0.003917895085674653,
+          "max_regret_ev": 0.02001426119113603,
+          "mean_delta_ev": -0.0011991956402733687
+        },
+        "stay": {
+          "n": 480,
+          "agree": 4,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 30,
+          "mean_regret_ev": 0.0051170907259480225,
+          "max_regret_ev": 0.01341507728079705,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 480,
+          "agree": 33,
+          "lower": 33,
+          "higher": 447,
+          "within_mev": 43,
+          "mean_regret_ev": 0.01027897925507754,
+          "max_regret_ev": 0.027419340303595163,
+          "mean_delta_ev": 0.005161888529129518
+        },
+        "toward": {
+          "n": 480,
+          "agree": 443,
+          "lower": 443,
+          "higher": 37,
+          "within_mev": 449,
+          "mean_regret_ev": 0.00034382813301760964,
+          "max_regret_ev": 0.01590360772547683,
+          "mean_delta_ev": -0.004773262592930413
+        },
+        "gap_rule": {
+          "n": 480,
+          "agree": 33,
+          "lower": 33,
+          "higher": 447,
+          "within_mev": 43,
+          "mean_regret_ev": 0.01027897925507754,
+          "max_regret_ev": 0.027419340303595163,
+          "mean_delta_ev": 0.005161888529129518
+        },
+        "full_force": {
+          "n": 480,
+          "agree": 311,
+          "lower": 311,
+          "higher": 169,
+          "within_mev": 319,
+          "mean_regret_ev": 0.003566722345867864,
+          "max_regret_ev": 0.027419340303595163,
+          "mean_delta_ev": -0.0015503683800801582
+        },
+        "fragment_force": {
+          "n": 480,
+          "agree": 311,
+          "lower": 311,
+          "higher": 169,
+          "within_mev": 319,
+          "mean_regret_ev": 0.003566722345867864,
+          "max_regret_ev": 0.027419340303595163,
+          "mean_delta_ev": -0.0015503683800801582
+        },
+        "xtb_force": {
+          "n": 480,
+          "agree": 476,
+          "lower": 476,
+          "higher": 4,
+          "within_mev": 480,
+          "mean_regret_ev": 8.810405901726881e-07,
+          "max_regret_ev": 0.00033095135404437315,
+          "mean_delta_ev": -0.0051162096853578495
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 480,
+          "choice": {
+            "away": 67,
+            "stay": 238,
+            "toward": 175
+          },
+          "away_ev": 0.06533139677616925,
+          "toward_ev": 0.04661067149647333,
+          "positive": 159,
+          "negative": 321,
+          "mean_projection_ev_a": -0.10928782444357368,
+          "mean_vector_error_vs_gear_ev_a": 0.009876805229390734,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 1.5015807098728295e-05
+        },
+        "xtb": {
+          "n": 480,
+          "choice": {
+            "toward": 443,
+            "away": 33,
+            "stay": 4
+          },
+          "away_ev": 0.005161888529129518,
+          "toward_ev": -0.004773262592930413,
+          "positive": 34,
+          "negative": 446,
+          "mean_projection_ev_a": -0.49742837397977974,
+          "mean_vector_error_vs_gear_ev_a": 6.012782027136674,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 1.6176637557152596e-05
+        }
+      },
+      "same_sign": 315,
+      "gear_vs_capped_sign": 480
+    },
+    "opened": {
+      "n": 480,
+      "paired": 480,
+      "unique": 480,
+      "min_gap": 2.088452510361245,
+      "max_gap": 2.3195948997652955,
+      "confusion": {
+        "toward_to_toward": 185,
+        "stay_to_toward": 90,
+        "away_to_toward": 205
+      },
+      "controls": {
+        "airebo": {
+          "n": 480,
+          "agree": 185,
+          "lower": 185,
+          "higher": 205,
+          "within_mev": 185,
+          "mean_regret_ev": 0.023727818675571655,
+          "max_regret_ev": 0.05898738837322526,
+          "mean_delta_ev": 2.5810982849350238e-05
+        },
+        "stay": {
+          "n": 480,
+          "agree": 0,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 0,
+          "mean_regret_ev": 0.023702007692722304,
+          "max_regret_ev": 0.03226899996980137,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 480,
+          "agree": 0,
+          "lower": 0,
+          "higher": 480,
+          "within_mev": 0,
+          "mean_regret_ev": 0.048426125256099795,
+          "max_regret_ev": 0.06567677309089959,
+          "mean_delta_ev": 0.02472411756337749
+        },
+        "toward": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023702007692722304
+        },
+        "gap_rule": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023702007692722304
+        },
+        "full_force": {
+          "n": 480,
+          "agree": 227,
+          "lower": 227,
+          "higher": 253,
+          "within_mev": 227,
+          "mean_regret_ev": 0.02408528148298501,
+          "max_regret_ev": 0.05898738837322526,
+          "mean_delta_ev": 0.0003832737902627059
+        },
+        "fragment_force": {
+          "n": 480,
+          "agree": 229,
+          "lower": 229,
+          "higher": 251,
+          "within_mev": 229,
+          "mean_regret_ev": 0.02389435320491818,
+          "max_regret_ev": 0.05898738837322526,
+          "mean_delta_ev": 0.00019234551219587576
+        },
+        "xtb_force": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023702007692722304
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 480,
+          "choice": {
+            "toward": 185,
+            "stay": 90,
+            "away": 205
+          },
+          "away_ev": 0.004066753554073917,
+          "toward_ev": 0.003845276564469084,
+          "positive": 251,
+          "negative": 229,
+          "mean_projection_ev_a": 0.0005325375356140718,
+          "mean_vector_error_vs_gear_ev_a": 0.019523680053104578,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 1.7829328902152497e-08
+        },
+        "xtb": {
+          "n": 480,
+          "choice": {
+            "toward": 480
+          },
+          "away_ev": 0.02472411756337749,
+          "toward_ev": -0.023702007692722304,
+          "positive": 0,
+          "negative": 480,
+          "mean_projection_ev_a": -2.4215210110565155,
+          "mean_vector_error_vs_gear_ev_a": 2.89817306305959,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 4.5683512341909704e-06
+        }
+      },
+      "same_sign": 229,
+      "gear_vs_capped_sign": 478
+    },
+    "policy-model": {
+      "n": 480,
+      "paired": 480,
+      "unique": 480,
+      "min_gap": 2.084327572134006,
+      "max_gap": 2.3312073163501434,
+      "confusion": {
+        "away_to_toward": 229,
+        "stay_to_toward": 67,
+        "toward_to_toward": 184
+      },
+      "controls": {
+        "airebo": {
+          "n": 480,
+          "agree": 184,
+          "lower": 184,
+          "higher": 229,
+          "within_mev": 184,
+          "mean_regret_ev": 0.024529944836753734,
+          "max_regret_ev": 0.06009004023439957,
+          "mean_delta_ev": 0.0010015337950851706
+        },
+        "stay": {
+          "n": 480,
+          "agree": 0,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 0,
+          "mean_regret_ev": 0.023528411041668564,
+          "max_regret_ev": 0.030877626932579005,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 480,
+          "agree": 0,
+          "lower": 0,
+          "higher": 480,
+          "within_mev": 0,
+          "mean_regret_ev": 0.048080801747758056,
+          "max_regret_ev": 0.06269246096098868,
+          "mean_delta_ev": 0.024552390706089493
+        },
+        "toward": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023528411041668564
+        },
+        "gap_rule": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023528411041668564
+        },
+        "full_force": {
+          "n": 480,
+          "agree": 217,
+          "lower": 217,
+          "higher": 263,
+          "within_mev": 217,
+          "mean_regret_ev": 0.02460093760931746,
+          "max_regret_ev": 0.06009004023439957,
+          "mean_delta_ev": 0.0010725265676488978
+        },
+        "fragment_force": {
+          "n": 480,
+          "agree": 220,
+          "lower": 220,
+          "higher": 260,
+          "within_mev": 220,
+          "mean_regret_ev": 0.024295545176211894,
+          "max_regret_ev": 0.06009004023439957,
+          "mean_delta_ev": 0.000767134134543331
+        },
+        "xtb_force": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023528411041668564
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 480,
+          "choice": {
+            "away": 229,
+            "stay": 67,
+            "toward": 184
+          },
+          "away_ev": 0.003912469614692545,
+          "toward_ev": 0.0036422036613327434,
+          "positive": 260,
+          "negative": 220,
+          "mean_projection_ev_a": 0.0002414569902757452,
+          "mean_vector_error_vs_gear_ev_a": 0.019623021489195393,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 1.042025399300428e-08
+        },
+        "xtb": {
+          "n": 480,
+          "choice": {
+            "toward": 480
+          },
+          "away_ev": 0.024552390706089493,
+          "toward_ev": -0.023528411041668564,
+          "positive": 0,
+          "negative": 480,
+          "mean_projection_ev_a": -2.40425114152037,
+          "mean_vector_error_vs_gear_ev_a": 2.9445981999776745,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 5.618610567914573e-06
+        }
+      },
+      "same_sign": 220,
+      "gear_vs_capped_sign": 477
+    },
+    "policy-uniform": {
+      "n": 480,
+      "paired": 480,
+      "unique": 480,
+      "min_gap": 2.0819144795738604,
+      "max_gap": 2.2904545383392456,
+      "confusion": {
+        "stay_to_toward": 123,
+        "away_to_toward": 181,
+        "toward_to_toward": 176
+      },
+      "controls": {
+        "airebo": {
+          "n": 480,
+          "agree": 176,
+          "lower": 176,
+          "higher": 181,
+          "within_mev": 176,
+          "mean_regret_ev": 0.023109754449363605,
+          "max_regret_ev": 0.05874243859602757,
+          "mean_delta_ev": -0.0006310289998902855
+        },
+        "stay": {
+          "n": 480,
+          "agree": 0,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 0,
+          "mean_regret_ev": 0.023740783449253892,
+          "max_regret_ev": 0.032913884703702934,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 480,
+          "agree": 0,
+          "lower": 0,
+          "higher": 480,
+          "within_mev": 0,
+          "mean_regret_ev": 0.04850706710895831,
+          "max_regret_ev": 0.0666723740357611,
+          "mean_delta_ev": 0.024766283659704413
+        },
+        "toward": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023740783449253892
+        },
+        "gap_rule": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023740783449253892
+        },
+        "full_force": {
+          "n": 480,
+          "agree": 231,
+          "lower": 231,
+          "higher": 249,
+          "within_mev": 231,
+          "mean_regret_ev": 0.023812391690758734,
+          "max_regret_ev": 0.05874243859602757,
+          "mean_delta_ev": 7.160824150484283e-05
+        },
+        "fragment_force": {
+          "n": 480,
+          "agree": 234,
+          "lower": 234,
+          "higher": 246,
+          "within_mev": 234,
+          "mean_regret_ev": 0.023496464127427903,
+          "max_regret_ev": 0.05874243859602757,
+          "mean_delta_ev": -0.00024431932182598833
+        },
+        "xtb_force": {
+          "n": 480,
+          "agree": 480,
+          "lower": 480,
+          "higher": 0,
+          "within_mev": 480,
+          "mean_regret_ev": 0.0,
+          "max_regret_ev": 0.0,
+          "mean_delta_ev": -0.023740783449253892
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 480,
+          "choice": {
+            "stay": 123,
+            "away": 181,
+            "toward": 176
+          },
+          "away_ev": 0.004467322770197057,
+          "toward_ev": 0.0036461727979999617,
+          "positive": 246,
+          "negative": 234,
+          "mean_projection_ev_a": -0.03361038701228427,
+          "mean_vector_error_vs_gear_ev_a": 0.019759929721591407,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 1.5285929882979943e-08
+        },
+        "xtb": {
+          "n": 480,
+          "choice": {
+            "toward": 480
+          },
+          "away_ev": 0.024766283659704413,
+          "toward_ev": -0.023740783449253892,
+          "positive": 0,
+          "negative": 480,
+          "mean_projection_ev_a": -2.425569110424969,
+          "mean_vector_error_vs_gear_ev_a": 2.847991737643239,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 5.5304306680881155e-06
+        }
+      },
+      "same_sign": 234,
+      "gear_vs_capped_sign": 477
+    },
+    "search": {
+      "n": 480,
+      "paired": 480,
+      "unique": 480,
+      "min_gap": 1.1754068308467367,
+      "max_gap": 1.3074374341638797,
+      "confusion": {
+        "stay_to_toward": 247,
+        "away_to_toward": 56,
+        "toward_to_toward": 152,
+        "toward_to_away": 5,
+        "stay_to_away": 12,
+        "away_to_away": 5,
+        "stay_to_stay": 3
+      },
+      "controls": {
+        "airebo": {
+          "n": 480,
+          "agree": 160,
+          "lower": 157,
+          "higher": 61,
+          "within_mev": 179,
+          "mean_regret_ev": 0.004160994636832053,
+          "max_regret_ev": 0.021336632077236573,
+          "mean_delta_ev": -0.0009870221739788575
+        },
+        "stay": {
+          "n": 480,
+          "agree": 3,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 33,
+          "mean_regret_ev": 0.005148016810810911,
+          "max_regret_ev": 0.011952979365787542,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 480,
+          "agree": 22,
+          "lower": 22,
+          "higher": 458,
+          "within_mev": 37,
+          "mean_regret_ev": 0.010474024448150014,
+          "max_regret_ev": 0.0245207316656888,
+          "mean_delta_ev": 0.005326007637339103
+        },
+        "toward": {
+          "n": 480,
+          "agree": 455,
+          "lower": 455,
+          "higher": 25,
+          "within_mev": 460,
+          "mean_regret_ev": 0.0002139927271556985,
+          "max_regret_ev": 0.014584906653681173,
+          "mean_delta_ev": -0.0049340240836552125
+        },
+        "gap_rule": {
+          "n": 480,
+          "agree": 22,
+          "lower": 22,
+          "higher": 458,
+          "within_mev": 37,
+          "mean_regret_ev": 0.010474024448150014,
+          "max_regret_ev": 0.0245207316656888,
+          "mean_delta_ev": 0.005326007637339103
+        },
+        "full_force": {
+          "n": 480,
+          "agree": 310,
+          "lower": 310,
+          "higher": 170,
+          "within_mev": 318,
+          "mean_regret_ev": 0.0037654840155965986,
+          "max_regret_ev": 0.02177988670769082,
+          "mean_delta_ev": -0.0013825327952143123
+        },
+        "fragment_force": {
+          "n": 480,
+          "agree": 310,
+          "lower": 310,
+          "higher": 170,
+          "within_mev": 318,
+          "mean_regret_ev": 0.0037654840155965986,
+          "max_regret_ev": 0.02177988670769082,
+          "mean_delta_ev": -0.0013825327952143123
+        },
+        "xtb_force": {
+          "n": 480,
+          "agree": 477,
+          "lower": 477,
+          "higher": 3,
+          "within_mev": 480,
+          "mean_regret_ev": 7.185636325364915e-07,
+          "max_regret_ev": 0.0002132935117060697,
+          "mean_delta_ev": -0.005147298247178374
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 480,
+          "choice": {
+            "stay": 262,
+            "away": 61,
+            "toward": 157
+          },
+          "away_ev": 0.06988744166404016,
+          "toward_ev": 0.053363933865608955,
+          "positive": 168,
+          "negative": 312,
+          "mean_projection_ev_a": 0.09088788541486724,
+          "mean_vector_error_vs_gear_ev_a": 0.00981610594805338,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 6.012921782705405e-06
+        },
+        "xtb": {
+          "n": 480,
+          "choice": {
+            "toward": 455,
+            "away": 22,
+            "stay": 3
+          },
+          "away_ev": 0.005326007637339103,
+          "toward_ev": -0.0049340240836552125,
+          "positive": 23,
+          "negative": 457,
+          "mean_projection_ev_a": -0.5136772837259297,
+          "mean_vector_error_vs_gear_ev_a": 6.316243277934049,
+          "check_forces": 8,
+          "max_fd_error_ev_a": 2.4461572918910157e-05
+        }
+      },
+      "same_sign": 311,
+      "gear_vs_capped_sign": 480
+    }
+  },
+  "primary_by_plan": {
+    "warm-a": {
+      "n": 1680,
+      "paired": 1680,
+      "unique": 1680,
+      "min_gap": 1.1754068308467367,
+      "max_gap": 2.2921058875908944,
+      "confusion": {
+        "toward_to_toward": 593,
+        "stay_to_toward": 497,
+        "away_to_toward": 553,
+        "stay_to_away": 16,
+        "away_to_away": 8,
+        "toward_to_away": 8,
+        "toward_to_stay": 3,
+        "away_to_stay": 1,
+        "stay_to_stay": 1
+      },
+      "controls": {
+        "airebo": {
+          "n": 1680,
+          "agree": 602,
+          "lower": 601,
+          "higher": 565,
+          "within_mev": 624,
+          "mean_regret_ev": 0.01811800570889158,
+          "max_regret_ev": 0.06009004023439957,
+          "mean_delta_ev": -0.00023023812471099822
+        },
+        "stay": {
+          "n": 1680,
+          "agree": 5,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 32,
+          "mean_regret_ev": 0.01834824383360258,
+          "max_regret_ev": 0.032913884703702934,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 1680,
+          "agree": 32,
+          "lower": 32,
+          "higher": 1648,
+          "within_mev": 44,
+          "mean_regret_ev": 0.03743269974790356,
+          "max_regret_ev": 0.0666723740357611,
+          "mean_delta_ev": 0.01908445591430098
+        },
+        "toward": {
+          "n": 1680,
+          "agree": 1643,
+          "lower": 1643,
+          "higher": 37,
+          "within_mev": 1649,
+          "mean_regret_ev": 0.00010911397778732819,
+          "max_regret_ev": 0.01590360772547683,
+          "mean_delta_ev": -0.018239129855815252
+        },
+        "gap_rule": {
+          "n": 1680,
+          "agree": 1232,
+          "lower": 1232,
+          "higher": 448,
+          "within_mev": 1244,
+          "mean_regret_ev": 0.0029599636560227456,
+          "max_regret_ev": 0.027419340303595163,
+          "mean_delta_ev": -0.015388280177579835
+        },
+        "full_force": {
+          "n": 1680,
+          "agree": 875,
+          "lower": 875,
+          "higher": 805,
+          "within_mev": 883,
+          "mean_regret_ev": 0.018380915925567634,
+          "max_regret_ev": 0.06009004023439957,
+          "mean_delta_ev": 3.2672091965055405e-05
+        },
+        "fragment_force": {
+          "n": 1680,
+          "agree": 884,
+          "lower": 884,
+          "higher": 796,
+          "within_mev": 892,
+          "mean_regret_ev": 0.01811975423495545,
+          "max_regret_ev": 0.06009004023439957,
+          "mean_delta_ev": -0.00022848959864713185
+        },
+        "xtb_force": {
+          "n": 1680,
+          "agree": 1675,
+          "lower": 1675,
+          "higher": 5,
+          "within_mev": 1680,
+          "mean_regret_ev": 3.058280261332887e-07,
+          "max_regret_ev": 0.00033095135404437315,
+          "mean_delta_ev": -0.018347938005576447
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 1680,
+          "choice": {
+            "toward": 604,
+            "stay": 514,
+            "away": 562
+          },
+          "away_ev": 0.023013219058067625,
+          "toward_ev": 0.01757345432400663,
+          "positive": 787,
+          "negative": 893,
+          "mean_projection_ev_a": -0.02758210897266873,
+          "mean_vector_error_vs_gear_ev_a": 0.01687577851037464,
+          "check_forces": 28,
+          "max_fd_error_ev_a": 6.012921782705405e-06
+        },
+        "xtb": {
+          "n": 1680,
+          "choice": {
+            "toward": 1643,
+            "away": 32,
+            "stay": 5
+          },
+          "away_ev": 0.01908445591430098,
+          "toward_ev": -0.018239129855815252,
+          "positive": 33,
+          "negative": 1647,
+          "mean_projection_ev_a": -1.8665205546421633,
+          "mean_vector_error_vs_gear_ev_a": 3.861649376505519,
+          "check_forces": 28,
+          "max_fd_error_ev_a": 2.1272837866015415e-05
+        }
+      },
+      "same_sign": 888,
+      "gear_vs_capped_sign": 1671
+    },
+    "warm-b": {
+      "n": 1680,
+      "paired": 1680,
+      "unique": 1680,
+      "min_gap": 1.1975702922345155,
+      "max_gap": 2.3312073163501434,
+      "confusion": {
+        "stay_to_toward": 503,
+        "toward_to_toward": 614,
+        "away_to_toward": 538,
+        "toward_to_away": 6,
+        "stay_to_away": 13,
+        "away_to_away": 4,
+        "stay_to_stay": 2
+      },
+      "controls": {
+        "airebo": {
+          "n": 1680,
+          "agree": 620,
+          "lower": 618,
+          "higher": 544,
+          "within_mev": 635,
+          "mean_regret_ev": 0.01787927419291063,
+          "max_regret_ev": 0.059827400769336236,
+          "mean_delta_ev": -0.0005649173807397357
+        },
+        "stay": {
+          "n": 1680,
+          "agree": 2,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 31,
+          "mean_regret_ev": 0.018444191573650365,
+          "max_regret_ev": 0.03226899996980137,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 1680,
+          "agree": 23,
+          "lower": 23,
+          "higher": 1657,
+          "within_mev": 36,
+          "mean_regret_ev": 0.037676413442540704,
+          "max_regret_ev": 0.06567677309089959,
+          "mean_delta_ev": 0.019232221868890335
+        },
+        "toward": {
+          "n": 1680,
+          "agree": 1655,
+          "lower": 1655,
+          "higher": 25,
+          "within_mev": 1660,
+          "mean_regret_ev": 5.026341083361699e-05,
+          "max_regret_ev": 0.01006158862492157,
+          "mean_delta_ev": -0.01839392816281675
+        },
+        "gap_rule": {
+          "n": 1680,
+          "agree": 1223,
+          "lower": 1223,
+          "higher": 457,
+          "within_mev": 1236,
+          "mean_regret_ev": 0.0029694659734708414,
+          "max_regret_ev": 0.02249395738408566,
+          "mean_delta_ev": -0.015474725600179524
+        },
+        "full_force": {
+          "n": 1680,
+          "agree": 892,
+          "lower": 892,
+          "higher": 788,
+          "within_mev": 900,
+          "mean_regret_ev": 0.017794784894535436,
+          "max_regret_ev": 0.059827400769336236,
+          "mean_delta_ev": -0.0006494066791149288
+        },
+        "fragment_force": {
+          "n": 1680,
+          "agree": 898,
+          "lower": 898,
+          "higher": 782,
+          "within_mev": 906,
+          "mean_regret_ev": 0.017624905734024716,
+          "max_regret_ev": 0.059827400769336236,
+          "mean_delta_ev": -0.0008192858396256497
+        },
+        "xtb_force": {
+          "n": 1680,
+          "agree": 1678,
+          "lower": 1678,
+          "higher": 2,
+          "within_mev": 1680,
+          "mean_regret_ev": 1.5120175178361975e-07,
+          "max_regret_ev": 0.0002132935117060697,
+          "mean_delta_ev": -0.018444040371898583
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 1680,
+          "choice": {
+            "stay": 518,
+            "toward": 620,
+            "away": 542
+          },
+          "away_ev": 0.02169181646303256,
+          "toward_ev": 0.01637357003721887,
+          "positive": 779,
+          "negative": 901,
+          "mean_projection_ev_a": 0.0032449889395604684,
+          "mean_vector_error_vs_gear_ev_a": 0.016944819322735765,
+          "check_forces": 28,
+          "max_fd_error_ev_a": 1.5015807098728295e-05
+        },
+        "xtb": {
+          "n": 1680,
+          "choice": {
+            "toward": 1655,
+            "away": 23,
+            "stay": 2
+          },
+          "away_ev": 0.019232221868890335,
+          "toward_ev": -0.01839392816281675,
+          "positive": 24,
+          "negative": 1656,
+          "mean_projection_ev_a": -1.8816572260377398,
+          "mean_vector_error_vs_gear_ev_a": 3.7749826915112785,
+          "check_forces": 28,
+          "max_fd_error_ev_a": 2.4461572918910157e-05
+        }
+      },
+      "same_sign": 899,
+      "gear_vs_capped_sign": 1674
+    }
+  },
+  "primary_by_contact": {
+    "h15558": {
+      "n": 1680,
+      "paired": 1680,
+      "unique": 1680,
+      "min_gap": 1.2140829499112047,
+      "max_gap": 2.2930699897591658,
+      "confusion": {
+        "toward_to_toward": 600,
+        "stay_to_toward": 493,
+        "away_to_toward": 547,
+        "stay_to_away": 21,
+        "toward_to_away": 7,
+        "away_to_away": 7,
+        "toward_to_stay": 2,
+        "stay_to_stay": 3
+      },
+      "controls": {
+        "airebo": {
+          "n": 1680,
+          "agree": 610,
+          "lower": 607,
+          "higher": 556,
+          "within_mev": 634,
+          "mean_regret_ev": 0.017935396488813163,
+          "max_regret_ev": 0.059827400769336236,
+          "mean_delta_ev": -0.0004076484602368932
+        },
+        "stay": {
+          "n": 1680,
+          "agree": 5,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 41,
+          "mean_regret_ev": 0.018343044949050057,
+          "max_regret_ev": 0.03226899996980137,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 1680,
+          "agree": 35,
+          "lower": 35,
+          "higher": 1645,
+          "within_mev": 53,
+          "mean_regret_ev": 0.03743250133864914,
+          "max_regret_ev": 0.06567677309089959,
+          "mean_delta_ev": 0.019089456389599083
+        },
+        "toward": {
+          "n": 1680,
+          "agree": 1640,
+          "lower": 1640,
+          "higher": 40,
+          "within_mev": 1648,
+          "mean_regret_ev": 9.564359122131399e-05,
+          "max_regret_ev": 0.014584906653681173,
+          "mean_delta_ev": -0.018247401357828742
+        },
+        "gap_rule": {
+          "n": 1680,
+          "agree": 1235,
+          "lower": 1235,
+          "higher": 445,
+          "within_mev": 1253,
+          "mean_regret_ev": 0.002904418654783366,
+          "max_regret_ev": 0.027419340303595163,
+          "mean_delta_ev": -0.015438626294266691
+        },
+        "full_force": {
+          "n": 1680,
+          "agree": 870,
+          "lower": 870,
+          "higher": 810,
+          "within_mev": 882,
+          "mean_regret_ev": 0.01829215533455524,
+          "max_regret_ev": 0.059827400769336236,
+          "mean_delta_ev": -5.088961449481693e-05
+        },
+        "fragment_force": {
+          "n": 1680,
+          "agree": 876,
+          "lower": 876,
+          "higher": 804,
+          "within_mev": 888,
+          "mean_regret_ev": 0.018119847284706853,
+          "max_regret_ev": 0.059827400769336236,
+          "mean_delta_ev": -0.0002231976643432041
+        },
+        "xtb_force": {
+          "n": 1680,
+          "agree": 1675,
+          "lower": 1675,
+          "higher": 5,
+          "within_mev": 1680,
+          "mean_regret_ev": 2.5564524408071604e-07,
+          "max_regret_ev": 0.0002132935117060697,
+          "mean_delta_ev": -0.018342789303805975
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 1680,
+          "choice": {
+            "toward": 609,
+            "stay": 517,
+            "away": 554
+          },
+          "away_ev": 0.021514246666955877,
+          "toward_ev": 0.0175531842451798,
+          "positive": 801,
+          "negative": 879,
+          "mean_projection_ev_a": 0.04109354090988314,
+          "mean_vector_error_vs_gear_ev_a": 0.016909158955626797,
+          "check_forces": 28,
+          "max_fd_error_ev_a": 1.5015807098728295e-05
+        },
+        "xtb": {
+          "n": 1680,
+          "choice": {
+            "toward": 1640,
+            "away": 35,
+            "stay": 5
+          },
+          "away_ev": 0.019089456389599083,
+          "toward_ev": -0.018247401357828742,
+          "positive": 36,
+          "negative": 1644,
+          "mean_projection_ev_a": -1.8671816715051843,
+          "mean_vector_error_vs_gear_ev_a": 3.9567193181422926,
+          "check_forces": 28,
+          "max_fd_error_ev_a": 2.4461572918910157e-05
+        }
+      },
+      "same_sign": 879,
+      "gear_vs_capped_sign": 1674
+    },
+    "h15703": {
+      "n": 1680,
+      "paired": 1680,
+      "unique": 1680,
+      "min_gap": 1.1754068308467367,
+      "max_gap": 2.3312073163501434,
+      "confusion": {
+        "toward_to_toward": 607,
+        "away_to_toward": 544,
+        "stay_to_toward": 507,
+        "away_to_away": 5,
+        "toward_to_away": 7,
+        "toward_to_stay": 1,
+        "stay_to_away": 8,
+        "away_to_stay": 1
+      },
+      "controls": {
+        "airebo": {
+          "n": 1680,
+          "agree": 612,
+          "lower": 612,
+          "higher": 553,
+          "within_mev": 625,
+          "mean_regret_ev": 0.018061883412989047,
+          "max_regret_ev": 0.06009004023439957,
+          "mean_delta_ev": -0.00038750704521384074
+        },
+        "stay": {
+          "n": 1680,
+          "agree": 2,
+          "lower": 0,
+          "higher": 0,
+          "within_mev": 22,
+          "mean_regret_ev": 0.01844939045820289,
+          "max_regret_ev": 0.032913884703702934,
+          "mean_delta_ev": 0.0
+        },
+        "away": {
+          "n": 1680,
+          "agree": 20,
+          "lower": 20,
+          "higher": 1660,
+          "within_mev": 27,
+          "mean_regret_ev": 0.03767661185179512,
+          "max_regret_ev": 0.0666723740357611,
+          "mean_delta_ev": 0.01922722139359223
+        },
+        "toward": {
+          "n": 1680,
+          "agree": 1658,
+          "lower": 1658,
+          "higher": 22,
+          "within_mev": 1661,
+          "mean_regret_ev": 6.37337973996312e-05,
+          "max_regret_ev": 0.01590360772547683,
+          "mean_delta_ev": -0.018385656660803256
+        },
+        "gap_rule": {
+          "n": 1680,
+          "agree": 1220,
+          "lower": 1220,
+          "higher": 460,
+          "within_mev": 1227,
+          "mean_regret_ev": 0.0030250109747102204,
+          "max_regret_ev": 0.022012684633409663,
+          "mean_delta_ev": -0.015424379483492668
+        },
+        "full_force": {
+          "n": 1680,
+          "agree": 897,
+          "lower": 897,
+          "higher": 783,
+          "within_mev": 901,
+          "mean_regret_ev": 0.017883545485547832,
+          "max_regret_ev": 0.06009004023439957,
+          "mean_delta_ev": -0.0005658449726550565
+        },
+        "fragment_force": {
+          "n": 1680,
+          "agree": 906,
+          "lower": 906,
+          "higher": 774,
+          "within_mev": 910,
+          "mean_regret_ev": 0.017624812684273312,
+          "max_regret_ev": 0.06009004023439957,
+          "mean_delta_ev": -0.0008245777739295775
+        },
+        "xtb_force": {
+          "n": 1680,
+          "agree": 1678,
+          "lower": 1678,
+          "higher": 2,
+          "within_mev": 1680,
+          "mean_regret_ev": 2.013845338361924e-07,
+          "max_regret_ev": 0.00033095135404437315,
+          "mean_delta_ev": -0.01844918907366905
+        }
+      },
+      "methods": {
+        "airebo": {
+          "n": 1680,
+          "choice": {
+            "toward": 615,
+            "away": 550,
+            "stay": 515
+          },
+          "away_ev": 0.023190788854144308,
+          "toward_ev": 0.016393840116045697,
+          "positive": 765,
+          "negative": 915,
+          "mean_projection_ev_a": -0.0654306609429914,
+          "mean_vector_error_vs_gear_ev_a": 0.01691143887748361,
+          "check_forces": 28,
+          "max_fd_error_ev_a": 2.579079781295235e-06
+        },
+        "xtb": {
+          "n": 1680,
+          "choice": {
+            "toward": 1658,
+            "away": 20,
+            "stay": 2
+          },
+          "away_ev": 0.01922722139359223,
+          "toward_ev": -0.018385656660803256,
+          "positive": 21,
+          "negative": 1659,
+          "mean_projection_ev_a": -1.8809961091747187,
+          "mean_vector_error_vs_gear_ev_a": 3.679912749874506,
+          "check_forces": 28,
+          "max_fd_error_ev_a": 1.441560884596349e-05
+        }
+      },
+      "same_sign": 908,
+      "gear_vs_capped_sign": 1671
+    }
+  },
+  "primary_near": {
+    "n": 960,
+    "paired": 960,
+    "unique": 960,
+    "min_gap": 1.1754068308467367,
+    "max_gap": 1.3104637212182066,
+    "confusion": {
+      "away_to_toward": 115,
+      "stay_to_toward": 468,
+      "toward_to_toward": 315,
+      "stay_to_away": 29,
+      "away_to_away": 12,
+      "toward_to_away": 14,
+      "toward_to_stay": 3,
+      "away_to_stay": 1,
+      "stay_to_stay": 3
+    },
+    "controls": {
+      "airebo": {
+        "n": 960,
+        "agree": 330,
+        "lower": 327,
+        "higher": 133,
+        "within_mev": 367,
+        "mean_regret_ev": 0.004039444861253353,
+        "max_regret_ev": 0.021336632077236573,
+        "mean_delta_ev": -0.0010931089071261131
+      },
+      "stay": {
+        "n": 960,
+        "agree": 7,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 63,
+        "mean_regret_ev": 0.005132553768379467,
+        "max_regret_ev": 0.01341507728079705,
+        "mean_delta_ev": 0.0
+      },
+      "away": {
+        "n": 960,
+        "agree": 55,
+        "lower": 55,
+        "higher": 905,
+        "within_mev": 80,
+        "mean_regret_ev": 0.010376501851613778,
+        "max_regret_ev": 0.027419340303595163,
+        "mean_delta_ev": 0.00524394808323431
+      },
+      "toward": {
+        "n": 960,
+        "agree": 898,
+        "lower": 898,
+        "higher": 62,
+        "within_mev": 909,
+        "mean_regret_ev": 0.00027891043008665406,
+        "max_regret_ev": 0.01590360772547683,
+        "mean_delta_ev": -0.0048536433382928125
+      },
+      "gap_rule": {
+        "n": 960,
+        "agree": 55,
+        "lower": 55,
+        "higher": 905,
+        "within_mev": 80,
+        "mean_regret_ev": 0.010376501851613778,
+        "max_regret_ev": 0.027419340303595163,
+        "mean_delta_ev": 0.00524394808323431
+      },
+      "full_force": {
+        "n": 960,
+        "agree": 621,
+        "lower": 621,
+        "higher": 339,
+        "within_mev": 637,
+        "mean_regret_ev": 0.0036661031807322312,
+        "max_regret_ev": 0.027419340303595163,
+        "mean_delta_ev": -0.0014664505876472351
+      },
+      "fragment_force": {
+        "n": 960,
+        "agree": 621,
+        "lower": 621,
+        "higher": 339,
+        "within_mev": 637,
+        "mean_regret_ev": 0.0036661031807322312,
+        "max_regret_ev": 0.027419340303595163,
+        "mean_delta_ev": -0.0014664505876472351
+      },
+      "xtb_force": {
+        "n": 960,
+        "agree": 953,
+        "lower": 953,
+        "higher": 7,
+        "within_mev": 960,
+        "mean_regret_ev": 7.998021113545898e-07,
+        "max_regret_ev": 0.00033095135404437315,
+        "mean_delta_ev": -0.005131753966268112
+      }
+    },
+    "methods": {
+      "airebo": {
+        "n": 960,
+        "choice": {
+          "away": 128,
+          "stay": 500,
+          "toward": 332
+        },
+        "away_ev": 0.0676094192201047,
+        "toward_ev": 0.04998730268104114,
+        "positive": 327,
+        "negative": 633,
+        "mean_projection_ev_a": -0.009199969514353219,
+        "mean_vector_error_vs_gear_ev_a": 0.009846455588722056,
+        "check_forces": 16,
+        "max_fd_error_ev_a": 1.5015807098728295e-05
+      },
+      "xtb": {
+        "n": 960,
+        "choice": {
+          "toward": 898,
+          "away": 55,
+          "stay": 7
+        },
+        "away_ev": 0.00524394808323431,
+        "toward_ev": -0.0048536433382928125,
+        "positive": 57,
+        "negative": 903,
+        "mean_projection_ev_a": -0.5055528288528547,
+        "mean_vector_error_vs_gear_ev_a": 6.164512652535362,
+        "check_forces": 16,
+        "max_fd_error_ev_a": 2.4461572918910157e-05
+      }
+    },
+    "same_sign": 626,
+    "gear_vs_capped_sign": 960
+  },
+  "primary_far": {
+    "n": 2400,
+    "paired": 2400,
+    "unique": 2400,
+    "min_gap": 2.0819144795738604,
+    "max_gap": 2.3312073163501434,
+    "confusion": {
+      "toward_to_toward": 892,
+      "stay_to_toward": 532,
+      "away_to_toward": 976
+    },
+    "controls": {
+      "airebo": {
+        "n": 2400,
+        "agree": 892,
+        "lower": 892,
+        "higher": 976,
+        "within_mev": 892,
+        "mean_regret_ev": 0.023582317986760207,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.0001193652909650685
+      },
+      "stay": {
+        "n": 2400,
+        "agree": 0,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 0,
+        "mean_regret_ev": 0.023701683277725275,
+        "max_regret_ev": 0.032913884703702934,
+        "mean_delta_ev": 0.0
+      },
+      "away": {
+        "n": 2400,
+        "agree": 0,
+        "lower": 0,
+        "higher": 2400,
+        "within_mev": 0,
+        "mean_regret_ev": 0.048425778492665474,
+        "max_regret_ev": 0.0666723740357611,
+        "mean_delta_ev": 0.024724095214940196
+      },
+      "toward": {
+        "n": 2400,
+        "agree": 2400,
+        "lower": 2400,
+        "higher": 0,
+        "within_mev": 2400,
+        "mean_regret_ev": 0.0,
+        "max_regret_ev": 0.0,
+        "mean_delta_ev": -0.023701683277725275
+      },
+      "gap_rule": {
+        "n": 2400,
+        "agree": 2400,
+        "lower": 2400,
+        "higher": 0,
+        "within_mev": 2400,
+        "mean_regret_ev": 0.0,
+        "max_regret_ev": 0.0,
+        "mean_delta_ev": -0.023701683277725275
+      },
+      "full_force": {
+        "n": 2400,
+        "agree": 1146,
+        "lower": 1146,
+        "higher": 1254,
+        "within_mev": 1146,
+        "mean_regret_ev": 0.02385654930177926,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": 0.0001548660240539827
+      },
+      "fragment_force": {
+        "n": 2400,
+        "agree": 1161,
+        "lower": 1161,
+        "higher": 1239,
+        "within_mev": 1161,
+        "mean_regret_ev": 0.023554820705993223,
+        "max_regret_ev": 0.06009004023439957,
+        "mean_delta_ev": -0.000146862571732053
+      },
+      "xtb_force": {
+        "n": 2400,
+        "agree": 2400,
+        "lower": 2400,
+        "higher": 0,
+        "within_mev": 2400,
+        "mean_regret_ev": 0.0,
+        "max_regret_ev": 0.0,
+        "mean_delta_ev": -0.023701683277725275
+      }
+    },
+    "methods": {
+      "airebo": {
+        "n": 2400,
+        "choice": {
+          "toward": 892,
+          "stay": 532,
+          "away": 976
+        },
+        "away_ev": 0.004249757176728247,
+        "toward_ev": 0.0037679959804413935,
+        "positive": 1239,
+        "negative": 1161,
+        "mean_projection_ev_a": -0.013355996217434496,
+        "mean_vector_error_vs_gear_ev_a": 0.01973583624768846,
+        "check_forces": 40,
+        "max_fd_error_ev_a": 1.7829328902152497e-08
+      },
+      "xtb": {
+        "n": 2400,
+        "choice": {
+          "toward": 2400
+        },
+        "away_ev": 0.024724095214940196,
+        "toward_ev": -0.023701683277725275,
+        "positive": 0,
+        "negative": 2400,
+        "mean_projection_ev_a": -2.42150331493479,
+        "mean_vector_error_vs_gear_ev_a": 2.8798373865976137,
+        "check_forces": 40,
+        "max_fd_error_ev_a": 5.618610567914573e-06
+      }
+    },
+    "same_sign": 1161,
+    "gear_vs_capped_sign": 2385
+  },
+  "trajectory_count": 28,
+  "equal_trajectory_regret_ev": 0.017998639950901108,
+  "pbe": {
+    "n": 8,
+    "cases": [
+      {
+        "study": "opened",
+        "design": "trim_league_uncut",
+        "plan": "warm-a",
+        "time_ps": 3.0,
+        "contact": "h15558",
+        "geometry": 2534,
+        "gap": 2.2211242610038924,
+        "gear": 0.8050327270907852,
+        "airebo": {
+          "force": 0.7936171599175385,
+          "deltas": [
+            0.0,
+            -0.007132955751274039,
+            0.008767279546020745
+          ],
+          "choice": "away"
+        },
+        "xtb": {
+          "force": -2.2246546404085015,
+          "deltas": [
+            0.0,
+            0.022751327172272795,
+            -0.021738335204418036
+          ],
+          "choice": "toward"
+        },
+        "pbe": {
+          "force": -2.0127553495709014,
+          "deltas": [
+            0.0,
+            0.020599260733433766,
+            -0.019650090776849538
+          ],
+          "choice": "toward"
+        }
+      },
+      {
+        "study": "opened",
+        "design": "trim_league_uncut",
+        "plan": "warm-a",
+        "time_ps": 3.0,
+        "contact": "h15703",
+        "geometry": 2535,
+        "gap": 2.152804832521627,
+        "gear": 1.9341907508831642,
+        "airebo": {
+          "force": 1.9225338733650241,
+          "deltas": [
+            0.0,
+            -0.018112899510981606,
+            0.020384758106672507
+          ],
+          "choice": "away"
+        },
+        "xtb": {
+          "force": -2.5333853909395847,
+          "deltas": [
+            0.0,
+            0.02585129076942394,
+            -0.024810154942542795
+          ],
+          "choice": "toward"
+        },
+        "pbe": {
+          "force": -2.515134161294665,
+          "deltas": [
+            0.0,
+            0.02563705470674904,
+            -0.024656912210048176
+          ],
+          "choice": "toward"
+        }
+      },
+      {
+        "study": "opened",
+        "design": "trim_league_uncut",
+        "plan": "warm-b",
+        "time_ps": 3.0,
+        "contact": "h15558",
+        "geometry": 2674,
+        "gap": 2.1948903817896093,
+        "gear": 1.618582953583363,
+        "airebo": {
+          "force": 1.6071679058161394,
+          "deltas": [
+            0.0,
+            -0.011621641199553778,
+            0.018105242581896164
+          ],
+          "choice": "away"
+        },
+        "xtb": {
+          "force": -2.0593362229802064,
+          "deltas": [
+            0.0,
+            0.021089895766408517,
+            -0.020094589346172143
+          ],
+          "choice": "toward"
+        },
+        "pbe": {
+          "force": -1.8381133389363349,
+          "deltas": [
+            0.0,
+            0.018826501098374138,
+            -0.0179316310059221
+          ],
+          "choice": "toward"
+        }
+      },
+      {
+        "study": "opened",
+        "design": "trim_league_uncut",
+        "plan": "warm-b",
+        "time_ps": 3.0,
+        "contact": "h15703",
+        "geometry": 2675,
+        "gap": 2.128389297967802,
+        "gear": 0.29645909283410715,
+        "airebo": {
+          "force": 0.2768602136240322,
+          "deltas": [
+            0.0,
+            0.0022952618796807656,
+            0.007829636655060312
+          ],
+          "choice": "stay"
+        },
+        "xtb": {
+          "force": -2.453207452428717,
+          "deltas": [
+            0.0,
+            0.02503725062842932,
+            -0.024022184203431607
+          ],
+          "choice": "toward"
+        },
+        "pbe": {
+          "force": -2.3182818192953505,
+          "deltas": [
+            0.0,
+            0.023654581360460725,
+            -0.02270573325222358
+          ],
+          "choice": "toward"
+        }
+      },
+      {
+        "study": "search",
+        "design": "trim_league_uncut",
+        "plan": "warm-a",
+        "time_ps": 3.0,
+        "contact": "h15558",
+        "geometry": 4706,
+        "gap": 1.281066367704246,
+        "gear": 13.811742135338777,
+        "airebo": {
+          "force": 13.803626166370089,
+          "deltas": [
+            0.0,
+            -0.06489293179049582,
+            0.23386058809484211
+          ],
+          "choice": "away"
+        },
+        "xtb": {
+          "force": -0.3380290175004216,
+          "deltas": [
+            0.0,
+            0.0035703570383702754,
+            -0.003173141630668397
+          ],
+          "choice": "toward"
+        }
+      },
+      {
+        "study": "search",
+        "design": "trim_league_uncut",
+        "plan": "warm-a",
+        "time_ps": 3.0,
+        "contact": "h15703",
+        "geometry": 4707,
+        "gap": 1.291200940600086,
+        "gear": -0.07064539141870643,
+        "airebo": {
+          "force": -0.07858977705773607,
+          "deltas": [
+            0.0,
+            0.014226967583283567,
+            0.035031106470228224
+          ],
+          "choice": "stay"
+        },
+        "xtb": {
+          "force": -0.6364274921185553,
+          "deltas": [
+            0.0,
+            0.006634474976181082,
+            -0.006080063137460456
+          ],
+          "choice": "toward"
+        },
+        "pbe": {
+          "force": 0.2480636564555712,
+          "deltas": [
+            0.0,
+            -0.0019012959746760316,
+            0.0030715171742485836
+          ],
+          "choice": "away"
+        }
+      },
+      {
+        "study": "search",
+        "design": "trim_league_uncut",
+        "plan": "warm-b",
+        "time_ps": 3.0,
+        "contact": "h15558",
+        "geometry": 4846,
+        "gap": 1.2756133804416283,
+        "gear": -1.236300182563883,
+        "airebo": {
+          "force": -1.2443543850299794,
+          "deltas": [
+            0.0,
+            0.013084951118628396,
+            -0.011795662043709854
+          ],
+          "choice": "toward"
+        },
+        "xtb": {
+          "force": -0.6790982222047586,
+          "deltas": [
+            0.0,
+            0.00702378180130836,
+            -0.006544807859427237
+          ],
+          "choice": "toward"
+        }
+      },
+      {
+        "study": "search",
+        "design": "trim_league_uncut",
+        "plan": "warm-b",
+        "time_ps": 3.0,
+        "contact": "h15703",
+        "geometry": 4847,
+        "gap": 1.279811016502454,
+        "gear": -1.4312885124127974,
+        "airebo": {
+          "force": -1.4393512534976067,
+          "deltas": [
+            0.0,
+            0.015097438304792377,
+            -0.013682340578327512
+          ],
+          "choice": "toward"
+        },
+        "xtb": {
+          "force": -0.6676018073180352,
+          "deltas": [
+            0.0,
+            0.006924042754462789,
+            -0.006411395457234903
+          ],
+          "choice": "toward"
+        },
+        "pbe": {
+          "force": 0.12381700894272168,
+          "deltas": [
+            0.0,
+            -0.0006771231528546195,
+            0.0018092945356329437
+          ],
+          "choice": "away"
+        }
+      }
+    ],
+    "controls": {
+      "airebo": {
+        "n": 6,
+        "agree": 0,
+        "lower": 0,
+        "higher": 4,
+        "within_mev": 0,
+        "mean_regret_ev": 0.02573248290779399,
+        "max_regret_ev": 0.05029396691679722,
+        "mean_delta_ev": 0.011145351845698315
+      },
+      "stay": {
+        "n": 6,
+        "agree": 0,
+        "lower": 0,
+        "higher": 0,
+        "within_mev": 1,
+        "mean_regret_ev": 0.014587131062095674,
+        "max_regret_ev": 0.024656912210048176,
+        "mean_delta_ev": 0.0
+      },
+      "away": {
+        "n": 6,
+        "agree": 2,
+        "lower": 2,
+        "higher": 4,
+        "within_mev": 2,
+        "mean_regret_ev": 0.02894362752401018,
+        "max_regret_ev": 0.05029396691679722,
+        "mean_delta_ev": 0.014356496461914503
+      },
+      "toward": {
+        "n": 6,
+        "agree": 4,
+        "lower": 4,
+        "higher": 2,
+        "within_mev": 4,
+        "mean_regret_ev": 0.0012432051395686965,
+        "max_regret_ev": 0.004972813148924615,
+        "mean_delta_ev": -0.013343925922526978
+      },
+      "gap_rule": {
+        "n": 6,
+        "agree": 6,
+        "lower": 6,
+        "higher": 0,
+        "within_mev": 6,
+        "mean_regret_ev": 0.0,
+        "max_regret_ev": 0.0,
+        "mean_delta_ev": -0.014587131062095674
+      },
+      "full_force": {
+        "n": 6,
+        "agree": 0,
+        "lower": 0,
+        "higher": 6,
+        "within_mev": 0,
+        "mean_regret_ev": 0.030186832663578873,
+        "max_regret_ev": 0.05029396691679722,
+        "mean_delta_ev": 0.015599701601483199
+      },
+      "fragment_force": {
+        "n": 6,
+        "agree": 0,
+        "lower": 0,
+        "higher": 6,
+        "within_mev": 0,
+        "mean_regret_ev": 0.030186832663578873,
+        "max_regret_ev": 0.05029396691679722,
+        "mean_delta_ev": 0.015599701601483199
+      },
+      "xtb_force": {
+        "n": 6,
+        "agree": 4,
+        "lower": 4,
+        "higher": 2,
+        "within_mev": 4,
+        "mean_regret_ev": 0.0012432051395686965,
+        "max_regret_ev": 0.004972813148924615,
+        "mean_delta_ev": -0.013343925922526978
+      },
+      "xtb": {
+        "n": 6,
+        "agree": 4,
+        "lower": 4,
+        "higher": 2,
+        "within_mev": 4,
+        "mean_regret_ev": 0.0012432051395686965,
+        "max_regret_ev": 0.004972813148924615,
+        "mean_delta_ev": -0.013343925922526978
+      }
+    }
+  },
+  "table": "ea84b45247d1e86e961b1f179e533e2e5e4e46a61b35b13dfc56b659388f882c",
+  "replication": "b8b5a13503bd88f0f04a6d43d4376d4680f7790dc5595d1cb98486cc4110706e",
+  "analysis": "2c0d929d3669ce1521c3d8a79318a41baccfca5ca704cf96c3b4dce0a767139d"
+}

@@ -1,0 +1,14 @@
+{
+  "version": "library-screen-v1",
+  "parent": "assembly-library-v1",
+  "primary": "Mean robust complete-cycle utility difference for the selected library adapter at four proposals versus one, over the 96 familiar-order requests",
+  "screen": {"pitches": 2, "dt": 0.02},
+  "budgets": [1, 2, 4, 8, 16],
+  "tie": "First in proposal order",
+  "controls": ["restricted", "supervised", "self_play", "neighbors", "uniform"],
+  "uniform": "Exact expectation over ordered samples of distinct programs",
+  "comparisons": [["recommended_4", "recommended_1"], ["recommended_4","uniform_4"], ["recommended_4","restricted_4"], ["recommended_4","neighbors_4"], ["self_play_4", "supervised_4"], ["recommended_16","recommended_1"]],
+  "measures": ["score", "pass_rate", "all_pass", "delivered_credit"],
+  "resampling": "Use the frozen library windows, load and pitch blocks, comparison draws and endpoints",
+  "cross_over": "Repeat separately on the 32 reversed requests without pooling"
+}

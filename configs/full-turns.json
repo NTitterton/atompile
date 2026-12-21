@@ -1,0 +1,75 @@
+{
+  "version": "atompile-full-turns-v1",
+  "machines": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+  "protocol": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+  "transfer": "91fea13715f8fbead2109c71ad8520a98f4f3ffdf985a7d4f7cc52eac248eae9",
+  "cad": "43426c26b3f87e520ab5b12c9e9355ee18a4cb226bc3846c5f70a346bac86327",
+  "actions": 75,
+  "cases": [
+    "nominal",
+    "near",
+    "far",
+    "reverse"
+  ],
+  "step_ps": 0.005,
+  "roles": {
+    "train": [
+      "train",
+      "play"
+    ],
+    "validation": [
+      "validation"
+    ],
+    "test": [
+      "test"
+    ]
+  },
+  "requests": {
+    "train": 4800,
+    "play": 4800,
+    "validation": 384,
+    "test": 960
+  },
+  "motions": {
+    "train": 75897,
+    "validation": 27510,
+    "test": 43665
+  },
+  "schedule": "All legal actions in original order on every v1 moving placement prompt. Share identical physical settings on one build. Regrade for each request. Exclude half-step repeats.",
+  "groups": {
+    "train": [
+      "P6-P6",
+      "B8-B8",
+      "S8-S8",
+      "S8-S16",
+      "S16-S16"
+    ],
+    "validation": [
+      "B8-S16",
+      "B8-S8"
+    ],
+    "test": [
+      "S8-H16",
+      "H16-S16",
+      "S16-S32"
+    ]
+  },
+  "test": {
+    "cells": 24,
+    "skip": 26,
+    "remaining": 336,
+    "primary_weighting": "equal requests with paired resampling within the 24 original cells",
+    "secondary_weighting": "equal weight for each cell",
+    "panels": [
+      72,
+      72,
+      384,
+      96
+    ],
+    "first": "3f5bb1b9e690aa2050b7988fa453acb3e09a4eaf22fd7b84a6a795af6420b893",
+    "second": "e091b81abd4469059e495435ccb6a61da8f13bf2bc8d036a837f5a0537cec654",
+    "third": "d586888687f03b3f0dc69f333238aeb3b0a7e07bc09d56ca7080db27e6e8a95b",
+    "fourth": "36815103bc3daf971dd5a3729bca741c3b88e1d98c9b440943565aecd88d2f97",
+    "note": "Reuse of physical trajectories across prompts is allowed. No test outcomes used to train or tune the decision."
+  }
+}

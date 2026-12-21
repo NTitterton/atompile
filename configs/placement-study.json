@@ -1,0 +1,30 @@
+{
+  "version": "placement-labels-v1",
+  "base": "gpt-oss",
+  "machines": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+  "labels": "5e285633cefb83ddc09534aa7e4497b547470dd0b4c3a5433e4298d4bb13c90e",
+  "arms": ["nominal_all", "nominal_subset", "robust_subset", "robust_all", "soft_all"],
+  "seeds": [617, 1279, 8029],
+  "sft": {
+    "epochs": 6, "batch": 128, "rank": 64, "lr": 0.0004, "decay": 0.01,
+    "full_weight": 0.15, "temperature": 0.10,
+    "weight": {"bearing": 20, "gear": 22, "drive": 25}
+  },
+  "rl": {
+    "epochs": 6, "lr": 0.00012, "batch": 96, "group": 16,
+    "format_weight": 0.10, "kl": 0.06, "entropy": 0.008, "temperature": 1.0,
+    "decay": 0.01
+  },
+  "selection": {"bearing": 0.375, "gear": 0.3125, "drive": 0.3125},
+  "primary": "mean across seeds of robust_subset minus nominal_subset at selected supervised epochs",
+  "secondaries": [["robust_all","nominal_all"],["soft_all","nominal_all"],["nominal_subset","nominal_all"]],
+  "bootstrap": {"draws": 4096, "seed": 556711, "quantiles": [0.05, 0.95]},
+  "full_cycles": {
+    "sample": "next three requests after the original three in each transfer cell",
+    "selection": ["nominal_all", "robust_subset", "validation_winner", "v1"],
+    "v1": "3d8ced55ae7cfb9a54ea3918ba0cc2fb321b73831ac6cadaaba637f3e3bf4047",
+    "steps_ps": [0.005, 0.0025],
+    "repeat": "nominal condition on the first request per cell",
+    "primary": "mean admissible delivery for robust_subset minus nominal_all across four conditions"
+  }
+}

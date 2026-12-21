@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Five placements, four full cycles · AtomPile</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:#f7f8f5;--sheet:#fff;--ink:#152930;--sub:#495e64;--rule:#ccd6d5;--faint:#eaf0ef;
+  --key:#005f69;--keytext:#fff;--select:#d9eeef;--fail:#9a361b;--failbg:#f8eae2;
+  --pass:#006349;--passbg:#e0f0e9;--mark:#137987;
+  font:16px/1.48 system-ui,-apple-system,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{
+  --paper:#10181d;--sheet:#16252a;--ink:#e4efef;--sub:#afc6c7;--rule:#395158;--faint:#21373d;
+  --key:#84d7e3;--keytext:#062932;--select:#204850;--fail:#ffb897;--failbg:#422b25;
+  --pass:#93dec9;--passbg:#103832;--mark:#60c4d4;
+}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main,header,footer{width:min(100% - 44px,1000px);margin:auto}
+header,.row,nav,.meta{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--rule);justify-content:space-between}
+nav{max-width:100%}
+strong{font-weight:610}
+small,.note{font-size:.85rem;line-height:1.5;color:var(--sub)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.65rem,3vw,2.22rem);line-height:1.17;letter-spacing:-.036em;font-weight:630}
+h2{font-size:1.15rem;line-height:1.3;letter-spacing:-.012em;font-weight:640}
+h3{font-size:1rem;line-height:1.4;font-weight:600}
+code,.label,.mono{font:500 .84rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{font-weight:600;color:var(--key)}
+.mono{overflow-wrap:anywhere;color:var(--sub)}
+.label{color:var(--key);letter-spacing:.075em;text-transform:uppercase;font-weight:600;font-size:.75rem}
+.intro{display:grid;gap:.56rem;margin:24px 0 19px}
+.brand{display:flex;align-items:center;gap:.6rem;letter-spacing:-.025em}
+.brand b{font-weight:700}
+.brand span{color:var(--sub);border-left:1px solid var(--rule);padding-left:.65rem;font-size:.9rem}
+.meta{gap:.4rem .9rem;font-size:.92rem;color:var(--sub)}
+.meta strong{color:var(--ink)}
+button,select{border-radius:7px;border:1px solid var(--rule);color:inherit;background:var(--sheet);font:inherit;font-size:.95rem;max-width:100%;padding:.48rem .8rem;min-height:40px}
+button:disabled{opacity:.55}
+button:enabled:hover,select:hover{border-color:var(--key)}
+button.primary{font-weight:560;color:var(--keytext);background:var(--key);border-color:transparent;padding:.65rem 1.2rem}
+button.primary:hover{filter:brightness(1.08)}
+summary,select,button:enabled,label:has(input){cursor:pointer}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:13px;overflow:hidden}
+section+section,details,footer{margin-top:16px}
+.pad{padding:18px 22px}
+.spread{justify-content:space-between}
+.vgap{display:grid;gap:.48rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;text-align:right}
+th{color:var(--sub);font-weight:530;font-size:.83rem}
+td,th{border-bottom:1px solid var(--rule);padding:.7rem .65rem}
+thead th{background:var(--faint)}
+tbody tr:last-child>*{border-bottom:none}
+tr>:first-child{text-align:left;padding-left:21px}
+tr>:last-child{padding-right:21px}
+tbody th{color:var(--ink);font-size:.98rem}
+tbody code{font-size:1rem}
+.options input{margin:0 .56rem 0 0;width:1rem;height:1rem;accent-color:var(--key)}
+.options label{display:flex;align-items:center}
+.options tr[data-active]{background:var(--select)}
+.options tbody tr:has(input:enabled):hover{background:var(--select)}
+.options tbody tr:has(input:enabled){cursor:pointer}
+.options .bar{display:inline-flex;gap:.55rem;align-items:center}
+.track{display:inline-block;width:clamp(3rem,6.8vw,6rem);background:var(--faint);height:7px;border-radius:3px;overflow:hidden}
+.fill{display:block;background:var(--mark);height:100%}
+.pitch{border-top:1px solid var(--rule);padding:14px 21px;display:flex;gap:.8rem;flex-wrap:wrap;justify-content:space-between;align-items:center}
+#preview{font-size:.95rem}
+.result{display:grid;gap:.55rem;margin:19px 0}
+#report{font-size:1.15rem;line-height:1.45}
+#report strong{color:var(--key)}
+#summary{color:var(--sub);font-size:.94rem}
+#matrix{table-layout:fixed}
+#matrix th,#matrix td{text-align:center;padding:4px}
+#matrix tbody th{padding:.45rem .25rem}
+#matrix thead th{height:42px}
+#matrix tr th:first-child{width:18%}
+#matrix tr td:last-child,#matrix tr th:last-child{padding-right:10px;width:14%}
+#matrix .badge{font-size:.76rem;display:block;color:var(--sub)}
+#matrix td button{width:100%;min-height:44px;padding:.45rem 0;font-size:.9rem;display:block;border:0}
+#matrix button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:-3px;font-weight:680}
+#matrix button:hover{text-decoration:underline}
+#matrix button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.pass{color:var(--pass);background:var(--passbg)}
+.fail{color:var(--fail);background:var(--failbg)}
+#trial{border-top:1px solid var(--rule);margin-top:4px;background:var(--paper)}
+#reason{font-weight:560;padding:4px 10px;border-radius:5px;font-size:.91rem}
+.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;padding:.45rem 0}
+.gates div{display:grid;align-content:start;gap:.1rem}
+.gates strong{font-size:1.17rem;line-height:1.3;overflow-wrap:anywhere}
+.warn{color:var(--fail)}
+.detail{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.91rem}
+pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere;font-size:.94rem;margin:.55rem 0}
+details{border-top:1px solid var(--rule);padding:13px 0 0}
+details p{max-width:81ch;margin:.65rem 0;font-size:.93rem}
+summary{font-weight:570}
+footer{margin:24px auto 32px;padding-top:15px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--sub)}
+[hidden]{display:none!important}
+.only-narrow{display:none}
+@media(max-width:760px){
+  main,header,footer{width:calc(100% - 28px)}
+  .track{display:none}
+  td,th{padding:.63rem .34rem}
+  tr>:first-child{padding-left:12px}
+  tr>:last-child{padding-right:12px}
+  .pad,.pitch{padding:14px}
+  .gates{grid-template-columns:repeat(3,1fr)}
+  .gates small{font-size:.78rem}
+  .gates strong{font-size:1rem}
+  #matrix tr th:first-child{width:15%}
+  #matrix .badge{font-size:.68rem}
+  .hide-s{display:none}
+  nav select{min-width:0;flex:1 1 112px}
+  nav{width:100%}
+}
+@media(max-width:570px){
+  main,header,footer{width:calc(100% - 18px)}
+  .hide-xs{display:none}
+  .only-narrow{display:inline}
+  .intro{margin:16px 4px}
+  #matrix td button{font-size:clamp(.7rem,2.55vw,.86rem);border-radius:4px}
+  #matrix th,#matrix td{padding:2px;font-size:.75rem}
+  #matrix tr th:first-child{width:15%}
+  #matrix tr td:last-child,#matrix tr th:last-child{width:15%;padding-right:4px}
+  #matrix tbody code{font-size:.8rem}
+  #matrix thead th{font-size:.71rem;overflow-wrap:anywhere}
+  #matrix .badge{font-size:.62rem}
+  .options{font-size:.84rem}
+  .options th{font-size:.76rem}
+  .options input{margin-right:.3rem}
+  .options code{font-size:.9rem}
+  .options th,.options td{padding:.64rem .27rem}
+  .options tr>:first-child{padding-left:9px}
+  .options tr>:last-child{padding-right:9px}
+  .intro p.note,.note,small{font-size:.83rem}
+  button,select{min-height:44px;font-size:1rem}
+  .gates{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .pad,.pitch{padding:13px 11px}
+}
+@media(max-width:390px){
+  .options input{margin:0 .2rem 0 0}
+  .options code,.options td{font-size:.8rem}
+  .options th{font-size:.71rem}
+  #matrix td button{font-size:.69rem}
+  .brand span{font-size:.83rem}
+  nav{gap:.35rem}
+  nav button{padding:.36rem .5rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>AtomPile</b><span>Drive cycles</span></div>
+  <nav aria-label="Choose request" id="nav" hidden>
+    <button id="back">Previous</button>
+    <select id="request" aria-label="Request"></select>
+    <button id="forward">Next</button>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div class="row spread"><span class="label" id="mesh"></span><span class="note" id="score"></span></div>
+    <h1>Which placement keeps turning?</h1>
+    <div class="meta" id="setup"></div>
+    <p>Pick one mounting for all four conditions. Maximize work delivered to the load. A failed trial earns zero.</p>
+  </div>
+  <section class="sheet" id="brief">
+    <div class="pad vgap">
+      <div class="row spread"><h2>Five proposals from GPT-OSS-120B</h2><small>In model rank order</small></div>
+      <p class="note">Each proposal has 36 short tests of two tooth pitches. The mean includes failures.</p>
+    </div>
+    <table class="options">
+      <thead><tr><th scope="col">Code</th><th scope="col">Spacing<br>Å</th><th scope="col">Axial<br>Å</th><th scope="col" class="hide-xs">Offset<br>teeth</th><th scope="col" class="hide-s">Model<br>probability</th><th scope="col">Passed<br>of 36</th><th scope="col">Mean<br>delivery</th></tr></thead>
+      <tbody id="options"></tbody>
+    </table>
+    <div class="pitch">
+      <div id="preview" aria-live="polite"></div>
+      <button id="test" class="primary">Show full cycles</button>
+      <button id="again" hidden>Try another code</button>
+      <button id="next" class="primary" hidden>Next request →</button>
+    </div>
+  </section>
+  <section id="comparison" hidden>
+    <div class="result" aria-live="polite">
+      <p id="report"></p><p id="summary"></p>
+    </div>
+    <div class="sheet">
+      <div class="pad vgap">
+        <h2>Work delivered over a full cycle</h2>
+        <p class="note">Choose a reading to inspect the shaft loads, motion and failure checks.</p>
+      </div>
+      <table id="matrix" aria-label="Credited delivery for each of four trials">
+        <thead><tr><th>Code</th><th>Nominal</th><th>Closer</th><th>Wider</th><th>Reverse</th><th>Mean</th></tr></thead>
+        <tbody id="cycles"></tbody>
+      </table>
+      <div id="trial" class="pad vgap" aria-live="polite">
+        <div class="row spread"><h3 id="setting"></h3><span id="reason"></span></div>
+        <p id="mount" class="note"></p>
+        <div class="gates" id="gates"></div>
+        <div id="energy" class="detail"></div>
+        <div id="fraction" class="note"></div>
+        <details><summary>Motion record</summary><div id="motion" class="mono"></div></details>
+      </div>
+    </div>
+  </section>
+  <details><summary>Original design request</summary><pre id="prompt"></pre><div id="identifier" class="mono"></div></details>
+  <details><summary>How the comparison works</summary>
+    <p>The three digits set center spacing, axial displacement and tooth register. Model probabilities refer to all 75 possible codes. Only the five most likely appear here. The original request can target tracking or reaction. Every full-cycle comparison here uses delivery.</p>
+    <p>Nominal uses the original load and speed. Closer moves the shafts 0.19 Å together, raises axial offset by 0.71 Å and increases contact diameter by 0.5%. Wider applies opposite shifts. Both increase load magnitude by 35% at 36 ps per pitch. Reverse changes direction from rest at 36 ps per pitch.</p>
+    <p>The window covers the least common multiple of the tooth counts in pitches. A cold start adds half a pitch for acceleration. The driver motion is prescribed. Each rigid-body simulation uses a 5 fs time step.</p>
+    <p>Divide work at the load by positive motor work plus any net decrease in stored energy. Only completed trials that satisfy energy, clearance, support, speed ratio and phase checks receive credit. The delivery number above averages the four credited fractions.</p>
+    <p>The duel against rank one combines two equally weighted scores. The first is the difference in utility, with each placement earning 75% mean and 25% worst delivery. The second gives +1 for a win, −1 for a loss and zero within one percentage point. It weights the average of the four verdicts by 75% and the verdict between each placement’s worst results by 25%. A positive reward favors your placement.</p>
+    <p id="held" hidden>Joint is the selection by the full-cycle policy using a frozen prompt state and short-test measurements. A choice reveals all five outcomes. Use a separate export without the answers for blind scoring. The text here uses rounded numbers, with judgments computed from the original values.</p>
+  </details>
+</main>
+<footer>AtomPile · Simulated rigid hydrocarbon gears from Tom Moore’s Diamond Machine Parts. These measurements do not establish physical durability.</footer>
+<script id="data" type="application/json">{"columns":["failed","span_angstrom","axial_angstrom","clock","load_pn_nm","pitch_ps","requested_pitches","peak_reaction_nn","ratio_fraction","peak_phase_teeth","min_r_over_sigma","energy_error_fraction","positive_work_ev","delta_energy_ev","load_work_ev","delivery_fraction","steps","token"],"rows":[{"id":"d5c62e68865ec4769aae71625f0fc8b06605e555f7637d34bc7ac6071aa3a7eb","mesh":"S8-S8","prompt":"Drive S8-S8. Hydrocarbon 8 to 8 teeth, radii 33.95 and 33.95 Å. Warm start, 54 ps per pitch, viscous load +810 pN nm.\nTrack the intended gear ratio within 5%, keep reaction under 6 nN and minimize peak reaction. Allow ±0.25 Å spacing, ±1 Å axial error, +1820 pN nm overload and both 18 and 54 ps per pitch.\nTrial 220 at nominal settings completed, ratio 0.996, phase peak 0.199 teeth, reaction 3.5 nN, closest r/σ 0.75, work fraction 0.905.\nReturn XYZ. X=0..4 sets spacing 58.95+0.50X Å. Y=0..4 sets axial offset -4+1Y Å. Z=0,1,2 indexes follower tooth offsets 0,1,3.","limit":6.0,"options":[{"code":"121","likelihood":0.233201278,"short":28,"mean":0.704872359,"utility":0.504090664,"score":0.6721208853,"reward":0.0,"readings":[[[],59.45,-2.0,1,810.0,54.0,8,2.848876913,0.999962924,0.1716914,0.750680437,1.21e-07,36.694156962,-0.006209318,33.642827065,0.916689136,86400,"6157d0d6d9308b8e9f5a835e13b48ea88cdb36782dec65fcdf35840217a5724c"],[["support"],59.26,-1.29,1,1093.5,36.0,8,6.286910257,0.999935435,0.17440456,0.711220885,2.16e-07,55.122042414,-0.103872681,46.482643116,0.841681718,57600,"11f258c453511b5b6dc688661f90b3eac5f70f3c91e726c45a68e6c510af7c12"],[[],59.64,-2.71,1,1093.5,36.0,8,4.322689503,1.000025584,0.177677337,0.741323441,2.08e-07,52.509414551,0.055981702,45.930392916,0.87470777,57600,"a8fe0f42c203e6990a88a61e761a2422b4506a1a0c485615f6b73d55c47955be"],[[],59.45,-2.0,1,-810.0,36.0,8,1.812149938,0.999716637,0.173989831,0.777726943,5.2e-08,36.241780344,0.290295546,32.512016766,0.897086635,61200,"70167969e13e416ea79a8b87e9d7d4e901a43a7eaaded432c8097279c4be196e"]]},{"code":"111","likelihood":0.110946138,"short":28,"mean":0.706016007,"utility":0.3404914466,"score":0.4539885954,"reward":-0.0817996087,"readings":[[[],59.45,-3.0,1,810.0,54.0,8,2.966744582,1.000017126,0.173862714,0.75095652,1.19e-07,36.581148628,-0.007018355,33.726366756,0.921783449,86400,"12d8cb52e6a360a01a195da5cc2b9f1ba1e8b537a4f09c50c0dbdea4c27d7a9e"],[["support"],59.26,-2.29,1,1093.5,36.0,8,6.346256088,1.000256831,0.170016622,0.717183535,2.42e-07,55.855493255,-0.10498865,47.034468406,0.840494342,57600,"b7887ba6e4c544484b55d5efa2763b35691c93e5599cf1af3368a122c5dead10"],[[],59.64,-3.71,1,1093.5,36.0,8,5.192881619,0.999987207,0.18309436,0.718303236,1.93e-07,51.207842722,0.065982103,45.788564489,0.894170933,57600,"364cd4f07be0212de0d454d6dec7d3832b9cc80b7f9078ad4abd13313011de98"],[["support"],59.45,-3.0,1,-810.0,36.0,8,11.91486391,0.969543029,0.174425191,0.70220431,1.85e-07,39.708384796,0.396802653,32.556185321,0.819881884,61200,"1221e47a89d0a7fa621f28baec8c1b7c8a0c3f75898787f4523d3ec39489ed11"]]},{"code":"241","likelihood":0.068984139,"short":26,"mean":0.645859614,"utility":0.3387163943,"score":0.4516218591,"reward":-0.2701871348,"readings":[[[],59.95,0.0,1,810.0,54.0,8,4.387304518,0.999999769,0.180143054,0.744882427,1.51e-07,37.083645998,-0.000481039,34.181335075,0.921724139,86400,"19f12436be323b87b34ffa78daa12b13ecd871ff5abcd2a2ef43a733beab5563"],[["support"],59.76,0.71,1,1093.5,36.0,8,7.337755857,0.99995321,0.185067424,0.724395827,2.88e-07,57.09936776,-0.041202953,46.961136178,0.821852768,57600,"5b6807e119f9a7938d43be31d0509a82d304058fdd940c19d9f9e8959a67d453"],[["clearance","support"],60.14,-0.71,1,1093.5,36.0,8,27.841597632,1.000331594,0.205637202,0.659786505,6.05e-07,74.760311757,-0.10002722,57.354113731,0.766148197,57600,"22dcd6ac8d2d2e67d1757428fa1fa9b27571e6244a9c424d2dc50f4292f9ca74"],[[],59.95,0.0,1,-810.0,36.0,8,1.424478074,0.99898813,0.178665359,0.78932002,6.6e-08,37.19662896,0.47705295,32.910212083,0.884763297,61200,"067d6cef76274759c9b82318e865efc3d6815f9c195b0447270a6a467db77504"]]},{"code":"120","likelihood":0.066825767,"short":23,"mean":0.583343509,"utility":0.3334971293,"score":0.444662839,"reward":-0.1790467674,"readings":[[[],59.45,-2.0,0,810.0,54.0,8,3.236375991,0.999962049,0.177540895,0.752083027,1.21e-07,36.898870652,0.004248312,33.700070017,0.913308983,86400,"e183044c0cffe7d308cf10fffb7111bb5cf9a1b2ba23662abeebc625a15ec3d9"],[["support"],59.26,-1.29,0,1093.5,36.0,8,8.362716529,0.999842434,0.175358005,0.705890245,2.19e-07,54.678685835,-0.065877476,46.522028784,0.849801806,57600,"db047a1f95dd81b5c0e70a2b1de6a8a7359488564d6c638a6df2db6a2cfe701b"],[[],59.64,-2.71,0,1093.5,36.0,8,5.333980418,0.999889546,0.185498623,0.724771637,2.21e-07,53.258565132,0.086107102,46.086893152,0.865342373,57600,"fb57c4f785a6611c1c45063e72bd4746b5615b81e28cacb01613867d183f1b08"],[["support"],59.45,-2.0,0,-810.0,36.0,8,7.421454375,0.999706144,0.177664305,0.717958626,2.45e-07,47.987334396,0.242559659,34.756543514,0.724285771,61200,"cabdbc302d7f536288bd2bba53140e66465f2eadbd5efcc2ac4babb05ebbd761"]]},{"code":"221","likelihood":0.064539764,"short":28,"mean":0.686585943,"utility":0.1656960051,"score":0.2209280068,"reward":-0.4504473295,"readings":[[["support"],59.95,-2.0,1,810.0,54.0,8,6.077548368,1.000008186,0.187708229,0.722153343,2.14e-07,39.585590636,-0.00421051,35.317174558,0.892077594,86400,"ada415808437037f100f15830ce418ae02371c3251656f8e1d145e18d084b801"],[["support"],59.76,-1.29,1,1093.5,36.0,8,7.20637244,1.000141701,0.185826685,0.715083796,3.09e-07,58.488182072,-0.041264355,47.398736369,0.809827177,57600,"7f09e24493b6632f5c24f0f1d043dacc914aec8ca82594a255366f484c8f3264"],[["clearance","support"],60.14,-2.71,1,1093.5,36.0,8,41.17719848,1.000136287,0.205049923,0.621028286,6.05e-07,71.447747906,0.102503961,58.089675007,0.813037173,57600,"108b4b97e274bd09ac997a2fd5e33a85b3f275b3ada759867649ec080c7c1937"],[[],59.95,-2.0,1,-810.0,36.0,8,1.995660734,0.998573639,0.183738928,0.763766405,6.8e-08,37.343101663,0.388746314,33.000548066,0.883712027,61200,"3e801c13236f5c27c4cddcddbe500bbf7b11846605f9c80875254ef1c16a53c5"]]}],"chosen":null}]}</script>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {columns,rows}=JSON.parse($("data").textContent);
+const cases=["Nominal","Closer","Wider","Reverse"];
+const reasons={collision:"Collision",unseated:"Failed to seat",slipped:"Slipped",balance:"Energy check",
+  clearance:"Clearance",support:"Support",ratio:"Gear ratio",phase:"Phase error",diverged:"Diverged"};
+const fmt=(x,n=2)=>x==null?"—":x.toFixed(n).replace(/^-/,"−");
+const pct=(x,n=1)=>x==null?"—":fmt(100*x,n)+"%";
+const sign=(x,n=1)=>x>0?"+"+fmt(x,n):fmt(x,n);
+const saved=new Map();
+let current=0, selected=0;
+function read(p,j) {
+  return Object.fromEntries(columns.map((key,i)=>[key,p.readings[j][i]]));
+}
+function words(failures) { return failures.map(x=>reasons[x]||x).join(" · "); }
+function labels(p,i) {
+  const labels=[];
+  if(i===selected)labels.push("You");
+  if(!i)labels.push("First");
+  if(rows[current].chosen===p.code)labels.push("Joint");
+  return labels;
+}
+function pick(i) {
+  if(saved.has(current))return;
+  selected=i;
+  showChoice();
+}
+function showChoice() {
+  const r=rows[current],p=r.options[selected],m=read(p,0);
+  const locked=saved.has(current);
+  Array.from($("options").rows).forEach((tr,i)=>{
+    tr.toggleAttribute("data-active",selected===i);
+    const input=tr.querySelector("input");
+    input.checked=selected===i;
+    input.disabled=locked;
+  });
+  $("preview").innerHTML=`<strong>${p.code}</strong> · tooth offset ${m.clock} · ${pct(p.likelihood,2)} model probability`;
+  $("test").textContent=`Test ${p.code} on four conditions`;
+  $("test").hidden=locked;
+  $("next").hidden=!locked||current===rows.length-1;
+  $("again").hidden=!locked||current!==0;
+}
+function visit(i) {
+  if(!Number.isInteger(i)||i<0||i>=rows.length)return;
+  current=i;
+  const r=rows[i], mounted=read(r.options[0],0);
+  selected=saved.get(i)??0;
+  $("request").value=String(i);
+  $("back").disabled=i===0;
+  $("forward").disabled=i===rows.length-1;
+  $("mesh").textContent=`${i?"Test "+i+" / "+(rows.length-1):"Practice"} · ${r.mesh.replace("-"," → ")}`;
+  $("setup").innerHTML=`<span>Load <strong>${sign(mounted.load_pn_nm,0)} pN nm</strong></span>
+    <span>Period <strong>${mounted.pitch_ps} ps per pitch</strong></span>
+    <span>Support limit <strong>${r.limit} nN</strong></span>
+    <span>Cycle <strong>${mounted.requested_pitches} pitches</strong></span>`;
+  $("prompt").textContent=r.prompt;
+  $("identifier").textContent=r.id;
+  $("options").replaceChildren();
+  r.options.forEach((p,k)=>{
+    const m=read(p,0), tr=$("options").insertRow();
+    tr.innerHTML=`<th scope="row"><label><input name="choice" type="radio" value="${p.code}" aria-label="Use proposal ${k+1}, code ${p.code}"><code>${p.code}</code></label></th>
+      <td>${fmt(m.span_angstrom)}</td><td>${fmt(m.axial_angstrom,0)}</td>
+      <td class="hide-xs">${m.clock}</td><td class="hide-s">${pct(p.likelihood,2)}</td>
+      <td>${p.short}<span class="hide-xs"> / 36</span></td>
+      <td><span class="bar"><span class="track" aria-hidden="true"><span class="fill" style="width:${Math.max(0,Math.min(100,p.mean*100))}%"></span></span>${pct(p.mean)}</span></td>`;
+    tr.querySelector("input").addEventListener("change",()=>pick(k));
+    tr.addEventListener("click",event=>{if(!event.target.closest("label"))pick(k)});
+  });
+  $("comparison").hidden=true;
+  $("cycles").replaceChildren();
+  showChoice();
+  if(saved.has(i))reveal();
+}
+function inspect(i,j) {
+  const r=rows[current],p=r.options[i],m=read(p,j);
+  const fail=m.failed;
+  for(const b of $("cycles").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.id===`t${i}-${j}`));
+  $("setting").textContent=`${p.code} · ${cases[j]} · ${fail.length?"0%":pct(m.delivery_fraction)} credited`;
+  $("reason").className=fail.length?"fail":"pass";
+  $("reason").textContent=fail.length?words(fail):"Passed";
+  $("mount").textContent=`${fmt(m.span_angstrom)} Å spacing · ${fmt(m.axial_angstrom)} Å axial · tooth offset ${m.clock} · ${sign(m.load_pn_nm,1)} pN nm · ${m.pitch_ps} ps per pitch`;
+  const rowsToShow=[
+    ["support","Peak reaction",fmt(m.peak_reaction_nn,3)+(m.peak_reaction_nn==null?"":" nN"),"≤ "+r.limit+" nN"],
+    ["ratio","Relative ratio",fmt(m.ratio_fraction,4),"0.95 to 1.05"],
+    ["phase","Peak phase",fmt(m.peak_phase_teeth,4),"≤ 0.30 tooth"],
+    ["clearance","Min. gap / σ",fmt(m.min_r_over_sigma,4),"≥ 0.68"],
+    ["balance","Energy error",pct(m.energy_error_fraction,4),"≤ 0.50%"]
+  ];
+  $("gates").innerHTML=rowsToShow.map(([key,name,x,limit])=>
+    `<div><small>${name}</small><strong class="${fail.includes(key)?"warn":""}">${x}</strong><small>${limit}</small></div>`).join("");
+  const work=[["Motor work (+)",m.positive_work_ev],["Stored change",m.delta_energy_ev],["Load work",m.load_work_ev]];
+  $("energy").innerHTML=work.map(([label,v])=>`<span>${label} <strong>${v==null?"—":fmt(v,3)+" eV"}</strong></span>`).join("");
+  const stop=fail.some(x=>!rowsToShow.some(g=>g[0]===x));
+  $("fraction").textContent=stop?"The trial stopped before the end. The readings, when available, cover only the attempted motion.":
+    `Raw delivery ${pct(m.delivery_fraction,2)}. ${fail.length?"This trial failed at least one limit and earned zero.":"All checks passed."}`;
+  $("motion").textContent=`${Number(m.steps).toLocaleString("en-US")} integration steps · 5 fs per step · ${m.token}`;
+}
+function reveal() {
+  const r=rows[current],p=r.options[selected],first=r.options[0];
+  saved.set(current,selected);
+  showChoice();
+  $("comparison").hidden=false;
+  const vals=Array.from(saved).filter(([i])=>i!==0);
+  $("score").textContent=vals.length?`${vals.length} tested · ${pct(vals.reduce((s,[i,k])=>s+rows[i].options[k].score,0)/vals.length)} mean delivery`:"";
+  const count=p.readings.filter(t=>!t[0].length).length;
+  $("report").innerHTML=`Your choice <strong>${p.code}</strong> passed <strong>${count} of 4</strong> and delivered <strong>${pct(p.score)}</strong> on average.`;
+  const rival=r.options.find(x=>x.code===r.chosen);
+  $("summary").textContent=`Rank one ${first.code} delivered ${pct(first.score)}. Your duel reward was ${sign(p.reward,4)}.`+
+    (rival?` Joint chose ${rival.code} and delivered ${pct(rival.score)}.`:"");
+  $("cycles").replaceChildren();
+  r.options.forEach((option,i)=>{
+    const tr=$("cycles").insertRow();
+    const tags=labels(option,i).map(t=>`<span class="badge">${t}</span>`).join("");
+    tr.innerHTML=`<th scope="row"><code>${option.code}</code>${tags}</th>`;
+    option.readings.forEach((_,j)=>{
+      const m=read(option,j),b=document.createElement("button");
+      b.id=`t${i}-${j}`;
+      b.className=m.failed.length?"fail":"pass";
+      b.textContent=m.failed.length?"Fail":pct(m.delivery_fraction);
+      b.setAttribute("aria-label",`${option.code} ${cases[j]} ${m.failed.length?"Failed. "+words(m.failed):"Passed. "+b.textContent}`);
+      b.addEventListener("click",()=>inspect(i,j));
+      tr.insertCell().append(b);
+    });
+    tr.insertCell().textContent=pct(option.score);
+  });
+  inspect(selected,Math.max(0,p.readings.findIndex(t=>t[0].length)));
+}
+rows.forEach((r,i)=>{
+  const o=document.createElement("option");
+  o.value=String(i);
+  o.textContent=i?`${i} · ${r.mesh}`:"Practice";
+  $("request").append(o);
+});
+$("nav").hidden=$("held").hidden=rows.length===1;
+function move(i){
+  if(i===current||i<0||i>=rows.length)return;
+  location.hash=String(i);
+  visit(i);
+}
+function openLink(){
+  const i=Number(location.hash.slice(1));
+  const target=Number.isInteger(i)&&i>=0&&i<rows.length?i:0;
+  if(!$("options").rows.length||target!==current)visit(target);
+}
+addEventListener("hashchange",openLink);
+$("back").onclick=()=>move(current-1);
+$("forward").onclick=()=>move(current+1);
+$("request").onchange=()=>move(Number($("request").value));
+$("test").onclick=()=>{
+  reveal();
+  $("cycles").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  $("comparison").scrollIntoView?.({block:"start"});
+};
+$("next").onclick=()=>{move(current+1);$("request").focus()};
+$("again").onclick=()=>{saved.delete(0);visit(0);$("options").querySelector("input").focus()};
+openLink();
+</script>
+</body>
+</html>

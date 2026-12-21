@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Eight into sixteen · nanoLLM</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1e302e;--dim:#54665f;--paper:#f5f5ef;--edge:#d4dcd2;--accent:#026c60;--bad:#a23d21;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.47 system-ui,sans-serif}
+main{max-width:1370px;margin:auto;padding:26px clamp(12px,3.1vw,58px)}
+header,.row,.nav,.controls,.legend,.live,.section{display:flex;align-items:center;gap:12px}
+header,.section,.live{justify-content:space-between}
+header{border-bottom:1px solid var(--edge);padding-bottom:15px;margin-bottom:20px}
+.brand{font-size:19px;font-weight:750;letter-spacing:-.8px}
+.tag{font:600 11px/1.4 var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(32px,4.3vw,56px)/1.06 Georgia,serif;letter-spacing:-1.5px}
+.intro{color:var(--dim);margin:9px 0 22px;font-size:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 317px;gap:26px;align-items:start}
+fieldset,select,button,input{font:inherit}
+button,select{cursor:pointer;min-height:36px;border-radius:7px;padding:7px 13px;color:inherit;background:transparent;border:1px solid var(--edge);font-weight:550;font-size:13px}
+button:hover,select:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ee943c;outline-offset:3px}
+button:disabled,select:disabled,input:disabled{cursor:default;opacity:.43}
+input[type=range]{min-width:0;flex:1;margin:0;accent-color:var(--accent);cursor:pointer}
+.stage{border-radius:14px;position:relative;background:#101e28;color:#ecf5ef;overflow:hidden;isolation:isolate}
+#scene{display:block;cursor:grab;width:100%;height:clamp(340px,36vw,508px);touch-action:none;outline-offset:-4px}
+#scene:active{cursor:grabbing}
+.top,.bottom{position:absolute;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.top{top:15px}.bottom{bottom:14px}
+.legend{font-size:12px;gap:15px;color:#edf4f1}.legend span{white-space:nowrap}.legend i{display:inline-block;vertical-align:1px;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.nav{gap:5px;pointer-events:auto;flex-wrap:wrap}
+.nav button{font-size:12px;min-height:31px;color:#edf4f1;background:#0c1e26b3;border-color:#63808280;padding:5px 10px}
+.nav button:hover,.nav button[aria-pressed=true]{background:#cee8df;color:#122628}
+.hint{font-size:12px;color:#c5d6d8}.time{font:13px var(--mono);white-space:nowrap}
+#bar{display:inline-block;text-align:center;font:11px var(--mono);color:#dfebe9}
+#scale{margin-top:4px;border:solid #b3cac9;border-width:0 1px 1px;height:5px}
+.controls{margin-top:14px;gap:11px}
+#play{min-width:76px;background:var(--accent);color:white;border-color:var(--accent)}
+#speed{padding:6px}
+#ending{color:var(--dim)}
+h2{font:500 25px/1.2 Georgia,serif;letter-spacing:-.5px}
+label{display:block;margin-bottom:5px;font-weight:600;font-size:13px}
+.picker{width:100%;background:#fffefa;margin:0 0 14px;padding:9px 7px;font-size:14px}
+.subtle{font-size:13px;color:var(--dim)}
+.panel{border-top:1px solid var(--edge);margin-top:16px;padding-top:15px}
+.panel p{margin-top:6px}
+.status{font-weight:650;color:var(--bad);font-size:17px}
+.ok{color:var(--accent)}
+dl{margin:10px 0 0}
+dl>div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--edge);padding:8px 0 7px;gap:8px}
+dd{margin:0;font:600 14px var(--mono);text-align:right}
+dt{font-size:13px;color:var(--dim)}
+.live{margin:20px 0 4px;gap:8px;flex-wrap:wrap}
+#metric{min-height:32px}
+#reading{font:600 16px var(--mono);letter-spacing:-.4px}
+#graph{display:block;width:100%;height:138px;touch-action:none;cursor:crosshair}
+.section{margin:29px 0 10px;flex-wrap:wrap}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th{font-size:12px;font-weight:600;color:var(--dim)}
+td,th{border-bottom:1px solid var(--edge);padding:10px 12px}td:first-child,th:first-child{text-align:left;padding-left:8px}
+tr.active{background:#e2ece3}td button{border:0;background:transparent;padding:0 3px;font-size:14px;min-height:26px;text-decoration:underline;text-decoration-color:#71918b;text-underline-offset:3px}
+#method{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:26px;color:var(--dim);font-size:14px}
+h3{color:var(--ink);font-size:14px;margin-bottom:6px}
+a{color:var(--accent)}
+details{margin:18px 0 0;font-size:13px;color:var(--dim)}
+summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#empty{position:absolute;top:50%;left:0;width:100%;text-align:center;background:#0c1e26d9;padding:14px}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr) 260px;gap:17px}.hint{display:none}#scene{height:350px}.legend{gap:8px}.nav button{padding:5px 8px}}
+@media(max-width:780px){main{padding-top:14px}.grid{display:flex;flex-direction:column}.grid>*{width:100%}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{margin-top:0}.chooser{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.picker{margin:0}.top,.bottom{left:11px;right:11px}.intro{font-size:14px}.tag{font-size:10px}#scene{height:clamp(254px,66vw,408px)}#graph{height:113px}#method{grid-template-columns:1fr;gap:14px}}
+@media(max-width:520px){aside{display:block}.panel{margin-top:13px}.controls{gap:6px}#play{min-width:61px;padding:6px 8px}.time{font-size:11px}.legend{font-size:11px}.legend i{margin-right:3px}.nav{gap:3px}.nav button{font-size:11px;padding:4px 6px}.nav button#reset{display:none}.picker{font-size:13px}#ending{display:none}.brand{font-size:16px}#metric{max-width:175px}#reading{font-size:13px}.section{margin-top:22px}.top{top:10px}.bottom{bottom:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">nanoLLM</div><div class="tag">Mechanical study &nbsp; / &nbsp; S8–S16</div></header>
+<h1>Eight into sixteen</h1>
+<p class="intro">Watch 15,824 atoms transmit a load. Change the mount or operating conditions to see when the gears lose contact or collide.</p>
+<div class="grid">
+<section aria-label="Trajectory playback">
+<div class="stage">
+<canvas id="scene" aria-label="Two rotating atomic gears. Drag to rotate the view or use the camera buttons." tabindex="0"></canvas>
+<div class="top">
+<div class="legend"><span><i style="background:#ffb469"></i>8 teeth</span><span><i style="background:#73d4c8"></i>16 teeth</span></div>
+<div class="nav">
+<button id="front" aria-pressed="false">Front</button>
+<button id="side" aria-pressed="false">Edge</button>
+<button id="contact" aria-pressed="false">Contact</button>
+<button id="reset">Reset</button>
+</div></div>
+<div class="bottom">
+<div id="bar"><span id="length">1 nm</span><div id="scale"></div></div>
+<span class="hint">Drag to rotate · Scroll to zoom</span>
+<output id="time" class="time">0.00 ps</output>
+</div>
+<div id="empty" hidden></div>
+</div>
+<div class="controls">
+<button id="play" type="button">Play</button>
+<input id="scrub" aria-label="Time in trajectory" type="range" min="0" max="10000" value="0" step="1">
+<span class="time" id="ending"></span>
+<select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value="1" selected>1×</option><option value="3">3×</option></select>
+</div>
+<div class="live">
+<select id="metric" aria-label="Telemetry">
+<option value="4">Support force</option><option value="3">Phase error</option><option value="5">Closest approach</option><option value="6">Work to load</option>
+</select>
+<output id="reading"></output>
+</div>
+<canvas id="graph" aria-label="Recorded trajectory. Click the graph to move through time."></canvas>
+<p class="subtle" id="threshold"></p>
+</section>
+<aside aria-label="Run selection and outcome">
+<div class="chooser">
+<div><label for="design">Mount</label><select class="picker" id="design"></select></div>
+<div><label for="condition">Test condition</label><select class="picker" id="condition"></select></div>
+</div>
+<div class="panel">
+<div class="tag">Run outcome</div>
+<p id="outcome" class="status" aria-live="polite"></p>
+<p id="detail" class="subtle"></p>
+<dl>
+<div><dt>Work delivered</dt><dd id="delivery"></dd></div>
+<div><dt>Peak support force</dt><dd id="peak"></dd></div>
+<div><dt>Peak phase error</dt><dd id="phase"></dd></div>
+<div><dt>Rotation ratio¹</dt><dd id="tracking"></dd></div>
+</dl>
+</div>
+<div class="panel">
+<div class="tag">Setup</div>
+<dl>
+<div><dt>Axis spacing</dt><dd id="span"></dd></div>
+<div><dt>Axial offset</dt><dd id="axial"></dd></div>
+<div><dt>Pitch time</dt><dd id="pitch"></dd></div>
+<div><dt>Nominal torque</dt><dd id="load"></dd></div>
+</dl>
+<p class="subtle" id="conditionNote"></p>
+</div>
+</aside>
+</div>
+<div class="section"><h2>Compare the mounts</h2><span id="compare" class="subtle"></span></div>
+<div class="table"><table>
+<thead><tr><th>Mount</th><th>Run</th><th>Peak force</th><th>Work delivered</th><th>Finished / 16</th><th>Passed / 16</th></tr></thead>
+<tbody id="summary"></tbody>
+</table></div>
+<p class="subtle">A matching three-digit code means two policies selected the same placement. They share one trajectory. The best of five uses the short screen to select the mount before these longer tests.</p>
+<div id="method">
+<section><h3>How to read the traces</h3>
+<p>One turn of the follower takes 16 pitches at the intended ratio. The driver follows a prescribed motion. Contact forces and a viscous load set the follower’s speed. Work delivered is the load’s share of positive drive work plus any energy released from storage. ¹The ratio compares the observed total motion with the target rotation of the follower.</p>
+</section>
+<section><h3>What this checks</h3>
+<p>These are rigid rotors on fixed parallel axes. The pins and beam are omitted. Changing the mount requires new supports. This is a training-family case study. Passing a run gives no guarantee of physical durability. The animation interpolates recorded states and retains peaks in the plotted force. Scores use every step.</p>
+</section>
+</div>
+<details><summary>CAD source, license and checksums</summary>
+<p>Adapted from Tom Moore’s <a href="https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3">Diamond Machine Parts</a>, gears_on_beam.mmp. Only the two connected rotors and their four bushings are shown.</p>
+<pre id="provenance"></pre><pre>@@NOTICE@@</pre></details>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), text=(id,s)=>{$(id).textContent=s};
+const data=JSON.parse($("data").textContent);
+function array(value) {
+  const raw=atob(value), bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  return new Float32Array(bytes.buffer);
+}
+const rotors=[data.first,data.last];
+for(const r of rotors)r.xyz=array(r.data);
+const scene=$("scene"), plot=$("graph"), ctx=scene.getContext("2d"), chart=plot.getContext("2d");
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
+const labels={original:"Original CAD",center:"Grid center",short_oracle:"Best short run",model:"120B first pick","model-five":"120B best of 5","model-editor":"120B + editor",editor:"Editor",feedback:"120B with feedback"};
+const conditions={nominal:"Nominal",half_step:"Half time step",cold:"Cold start",cold_exact:"Cold, as placed",fast:"Fast",intermediate:"Intermediate",reverse:"Reverse",overload:"Overload",small_sigma:"Contact −1%",large_sigma:"Contact +1%",near_below:"Near · below",near_above:"Near · above",far_below:"Far · below",far_above:"Far · above",joint_cold:"Cold + overload",joint_fast:"Fast + overload"};
+const pretty=name=>labels[name]||name.replaceAll("_"," ");
+const add=(id,value,label)=>$(id).add(new Option(label,value));
+for(const name of Object.keys(data.runs))add("design",name,pretty(name));
+for(const name of Object.keys(data.conditions))add("condition",name,conditions[name]||pretty(name));
+const unit={3:" teeth",4:" nN",5:" σ",6:" eV"};
+const digits={3:3,4:2,5:3,6:2};
+const caption={3:"Stay within ±0.30 teeth. The run stops if the error exceeds 0.45 teeth.",4:"The dashed line marks the 8 nN support limit. Peaks above it fail the run.",5:"Distance divided by the pair’s contact length. Values below 0.68 fail. Below 0.62 the run stops.",6:"Cumulative work absorbed by the viscous load, including any energy drawn from the initial motion."};
+let run, series, tick=0, playing=false, stamp=0, angle=-.11, tilt=.55, zoom=1, focal=false, drag=null, rect=null;
+@@ATOMS@@
+function sample(t){
+  let l=0,r=series.length/7-1;
+  while(r>l+1){
+    const m=(r+l)>>1;
+    if(series[7*m]<t)l=m;else r=m;
+  }
+  const a=l*7,b=r*7;
+  const ratio=clamp((t-series[a])/(series[b]-series[a]||1),0,1);
+  const result=[];
+  for(let i=0;i<7;i++)result.push(series[a+i]*(1-ratio)+series[b+i]*ratio);
+  return result;
+}
+function curve(frame,k){
+  const w=plot.clientWidth,h=plot.clientHeight;
+  const x0=42,y0=10,right=w-14,bottom=h-23;
+  const thresholds={3:[.30,-.30],4:[data.support],5:[.68],6:[]}[k];
+  let lo=k===3?-.344:k===5?.65:0,hi=k===3?.344:k===5?.8:k===4?data.support*1.14:.1;
+  for(let i=k;i<series.length;i+=7){lo=Math.min(lo,series[i]);hi=Math.max(hi,series[i])}
+  const gap=hi-lo;hi+=.07*gap;if(lo!==0)lo-=.06*gap;
+  const x=t=>x0+(right-x0)*t/(run.duration||1), y=v=>bottom-(bottom-y0)*(v-lo)/(hi-lo);
+  rect=[x0,right];
+  chart.setTransform(plot.width/w,0,0,plot.height/h,0,0);
+  chart.clearRect(0,0,w,h);
+  chart.font="11px ui-monospace, monospace";chart.fillStyle="#536961";
+  chart.textAlign="right";chart.textBaseline="middle";chart.lineWidth=1;
+  for(let i=0;i<=2;i++){
+    const v=lo+(hi-lo)*i/2,p=y(v);
+    chart.beginPath();chart.moveTo(x0,p);chart.lineTo(right,p);chart.strokeStyle="#d4dcd2";chart.stroke();
+    chart.fillText(v.toFixed(k===3||k===5?2:1),x0-6,p);
+  }
+  for(let i=0;i<=4;i++){
+    chart.textAlign=i===4?"right":i===0?"left":"center";
+    const t=run.duration*i/4;
+    chart.fillText(t.toFixed(run.duration>=100?0:1)+(i===4?" ps":""),x(t),bottom+15);
+  }
+  chart.strokeStyle="#076f65";chart.lineWidth=1.4;chart.beginPath();
+  for(let i=0;i<series.length;i+=7){
+    const tx=x(series[i]),ty=y(series[i+k]);
+    if(i)chart.lineTo(tx,ty);else chart.moveTo(tx,ty);
+  }
+  chart.stroke();chart.lineTo(right,bottom);chart.lineTo(x0,bottom);chart.closePath();
+  chart.fillStyle="rgba(19,123,103,.065)";chart.fill();
+  chart.setLineDash([5,4]);chart.strokeStyle="#b35632";chart.lineWidth=1.1;
+  for(const v of thresholds){chart.beginPath();chart.moveTo(x0,y(v));chart.lineTo(right,y(v));chart.stroke()}
+  chart.setLineDash([]);chart.strokeStyle="#293a34";chart.beginPath();
+  chart.moveTo(x(tick),y0);chart.lineTo(x(tick),bottom);chart.stroke();
+  chart.beginPath();chart.arc(x(tick),y(frame[k]),4,0,Math.PI*2);
+  chart.fillStyle="#0b6359";chart.fill();chart.strokeStyle="#f5f5ef";chart.stroke();
+}
+function paint(){
+  if(!run||!pixels)return;
+  if(!series){
+    ctx.clearRect(0,0,scene.width,scene.height);chart.clearRect(0,0,plot.width,plot.height);
+    text("time","—");text("reading","No trace");text("threshold","A failed initialization has no trajectory.");
+    return;
+  }
+  const frame=sample(tick),k=Number($("metric").value);
+  $("scrub").value=Math.round(10000*tick/(run.duration||1));
+  text("time",tick.toFixed(2)+" ps");
+  text("reading",frame[k].toFixed(digits[k])+unit[k]);
+  text("threshold",caption[k]);
+  draw(frame);curve(frame,k);
+}
+function pause(){
+  playing=false;text("play",series&&tick>=run.duration?"Replay":"Play");
+}
+function loop(now){
+  if(!playing)return;
+  const delay=stamp?Math.min(now-stamp,200):0;
+  stamp=now;
+  tick=Math.min(run.duration,tick+delay*Number($("speed").value)*Math.min(.067,run.duration/4500));
+  paint();
+  if(tick>=run.duration)pause();else requestAnimationFrame(loop);
+}
+$("play").onclick=()=>{
+  if(!series)return;
+  if(playing){pause();return}
+  if(tick>=run.duration)tick=0;
+  playing=true;stamp=0;text("play","Pause");requestAnimationFrame(loop);
+};
+function seek(ratio){if(!series)return;tick=run.duration*clamp(ratio,0,1);pause();paint()}
+$("scrub").oninput=()=>seek(+$("scrub").value/10000);
+$("metric").onchange=paint;
+function seekPlot(e){
+  if(rect)seek((e.clientX-plot.getBoundingClientRect().left-rect[0])/(rect[1]-rect[0]));
+}
+plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);seekPlot(e)};
+plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))seekPlot(e)};
+function view(x,y,close,key){
+  angle=x;tilt=y;zoom=1;focal=close;
+  for(const id of ["front","side","contact"])$(id).setAttribute("aria-pressed",String(id===key));
+  paint();
+}
+$("front").onclick=()=>view(0,0,false,"front");
+$("side").onclick=()=>view(0,Math.PI*.5,false,"side");
+$("reset").onclick=()=>view(-.11,.55,false);
+$("contact").onclick=()=>focal?view(-.11,.55,false):view(.12,.38,true,"contact");
+scene.onpointerdown=e=>{
+  scene.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt];scene.style.cursor="grabbing";
+};
+scene.onlostpointercapture=()=>{drag=null;scene.style.cursor="grab"};
+scene.onpointermove=e=>{
+  if(!drag)return;
+  angle=drag[2]+(e.clientX-drag[0])*.008;
+  tilt=clamp(drag[3]+(e.clientY-drag[1])*.008,-Math.PI/2,Math.PI/2);
+  for(const id of ["front","side"])$(id).setAttribute("aria-pressed","false");
+  paint();
+};
+scene.addEventListener("wheel",e=>{
+  e.preventDefault();zoom=clamp(zoom*Math.exp(-.0016*e.deltaY),.45,5);paint();
+},{passive:false});
+scene.onkeydown=e=>{
+  if(e.key===" "){e.preventDefault();$("play").click();return}
+  if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","0","+","-"].includes(e.key))return;
+  e.preventDefault();
+  if(e.key==="0")$("reset").click();
+  if(e.key==="+"||e.key==="-")zoom=clamp(zoom*(e.key==="+"?1.15:1/1.15),.45,5);
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight")angle+=e.key==="ArrowLeft"?.1:-.1;
+  if(e.key==="ArrowUp"||e.key==="ArrowDown")tilt=clamp(tilt+(e.key==="ArrowUp"?.1:-.1),-Math.PI/2,Math.PI/2);
+  paint();
+};
+const fmt=(v,d,s)=>v==null?"—":v.toFixed(d)+s;
+const percent=v=>v==null?"—":(100*v).toFixed(1)+"%";
+function title(r){return r.ok?"Passed":r.status==="completed"?"Over limit":r.status==="collision"?"Collision":r.status==="slipped"?"Slip":"Unseated"}
+function describe(r){
+  if(!r.trace)return r.reason||"The initial placement could not seat.";
+  if(r.status!=="completed")return "Stopped at "+r.duration.toFixed(2)+" ps. A full turn was requested.";
+  const why=[];
+  if(r.peak>data.support)why.push("support force");
+  if(r.gap<.68)why.push("closest approach");
+  if(Math.abs(r.tracking-1)>.05)why.push("rotation ratio");
+  if(r.phase>.30)why.push("phase error");
+  return r.ok?"Completed the requested motion within all limits.":"Completed the motion. Failed checks include "+(why.join(", ")||"numerical balance")+".";
+}
+function select(){
+  const name=$("design").value,cond=$("condition").value,opt=data.conditions[cond];
+  const chosen=data.runs[name];
+  run=chosen.cases[cond];series=run.trace?array(run.trace):null;
+  tick=0;pause();
+  for(const key of ["play","scrub","speed","metric"])$(key).disabled=!series;
+  $("empty").hidden=!!series;text("empty",series?"":"No initial engagement");
+  text("outcome",title(run));$("outcome").classList.toggle("ok",!!run.ok);
+  text("detail",describe(run));
+  text("ending",fmt(run.duration,2," ps"));
+  text("delivery",percent(run.delivery));text("tracking",percent(run.tracking));
+  text("peak",fmt(run.peak,2," nN"));text("phase",fmt(run.phase,3," teeth"));
+  text("span",fmt(run.span,3," Å"));text("axial",fmt(run.axial,3," Å"));
+  text("pitch",fmt(run.pitch,0," ps"));text("load",fmt(run.load,0," pN nm"));
+  const notes=[opt.cold?(opt.as_placed?"Starts at rest as placed":"Starts at rest after seating"):"Starts in motion at the target speed"];
+  if(run.step)notes.push("Δt "+run.step+" ps");
+  if(opt.scale)notes.push("σ × "+opt.scale);
+  text("conditionNote",notes.join(" · "));
+  text("compare",(conditions[cond]||cond)+" run and all 16 test conditions");
+  const rows=$("summary");rows.replaceChildren();
+  for(const [key,entry] of Object.entries(data.runs)){
+    const row=rows.insertRow(),r=entry.cases[cond],s=entry.summary;
+    row.classList.toggle("active",key===name);
+    const button=document.createElement("button");
+    button.textContent=pretty(key)+(entry.program==="original"?"":" · "+entry.program);
+    button.onclick=()=>{$("design").value=key;select()};
+    row.insertCell().appendChild(button);
+    for(const item of [title(r),fmt(r.peak,2," nN"),percent(r.delivery),s.completed,s.admissible])row.insertCell().textContent=item;
+  }
+  text("provenance","SHA-256\nCAD     "+data.source+"\nPanel   "+data.study+"\nTrace   "+(run.sha256||"no trajectory"));
+  paint();
+}
+$("condition").onchange=$("design").onchange=select;
+$("design").value=data.runs["model-five"]?"model-five":"short_oracle";
+$("condition").value="nominal";
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+select();resize();new ResizeObserver(resize).observe(scene);
+</script>
+</body>
+</html>

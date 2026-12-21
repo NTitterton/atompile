@@ -1,0 +1,20 @@
+{
+  "version": "nominal-turn-v1",
+  "motivation": "On the 72-request full-cycle comparison the validation-selected reviser had lower admissible delivery than the original ranking. Freeze every policy and all predictions. Diagnose selection within the same five proposals on disjoint requests.",
+  "revision_manifest": "5cb09f17577cb7909d9b70024df46fa595d263431ecb109ce271c4729d71c823",
+  "transfer_sha256": "91fea13715f8fbead2109c71ad8520a98f4f3ffdf985a7d4f7cc52eac248eae9",
+  "revision_sha256": "9a5ec6e63d5f36c58099cf35862aa522a7f62636ee9a21c97bfee651ee7dbf13",
+  "policies": ["ranking", "editor", "revised", "supervised", "self_play", "blind"],
+  "per_cell": 8,
+  "skip_per_cell": 3,
+  "calls": 5,
+  "selection": "For each original list, keep the highest short robust utility among proposals that pass a complete nominal cycle. If none pass, retain the original short-score winner. Earliest proposal breaks ties. Use neither the half-step check nor any stress outcome.",
+  "screen": ["nominal"],
+  "refine_per_cell": 1,
+  "challenge": ["near", "far", "reverse"],
+  "primary": "Selected self_play with nominal filter minus the same policy's original choice. Mean admissible delivery across the three hidden stresses with failures at zero.",
+  "secondary": "Pass fraction and success on all three. Also compare the six policies at equal budgets. Hindsight best over the five is diagnostic only. Sum load delivery over the same three challenges to choose the diagnostic best, breaking ties by first proposal.",
+  "draws": 4096,
+  "strata": ["mesh", "load", "pitch"],
+  "scope": "Follow-up within known test meshes and previously scored short grids. Installations and actions can overlap. Never use this study to update a checkpoint."
+}

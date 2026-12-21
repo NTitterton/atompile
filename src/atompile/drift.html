@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleeve length and shaft drift · AtomPile</title>
+<style>
+:root {color-scheme:light dark;--bg:#f8f8f5;--paper:#fff;--ink:#163339;--muted:#475f64;--line:#c9d5d3;--zero:#718784;--a:#086b8b;--b:#a74612;--pin:#73658e;--wall:#728487;--h:#e8edea;--glint:#fff;--shadow:#1d3338;--on:#fff;--accent:#165c56}
+@media(prefers-color-scheme:dark) {
+ :root {--bg:#0d191b;--paper:#122427;--ink:#e7f4f4;--muted:#b3c8c9;--line:#354d50;--zero:#84a1a3;--a:#64d3ef;--b:#ffad67;--pin:#c6a0f8;--wall:#8ba3a8;--h:#eee;--glint:#f8ffff;--shadow:#0b1b1f;--accent:#8ad8c7;--on:#0a2420}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:24px clamp(12px,3vw,36px)}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(28px,4vw,44px)/1.08 Georgia,serif;letter-spacing:-.023em}
+h2{font-size:18px;font-weight:620}h3{font-size:15px;font-weight:630}
+label,select,button,input{font:inherit;color:inherit}
+select,button{background:var(--paper);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:5px 10px;max-width:100%}
+select:hover,button:hover{border-color:var(--zero)}button{cursor:pointer}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 11%,var(--paper));border-color:var(--accent)}
+#play{background:var(--accent);color:var(--on);border-color:var(--accent);min-width:80px}
+input[type=range]{accent-color:var(--accent);margin:0;flex:1;min-width:100px}
+.small,footer{font-size:13px;color:var(--muted)}.tag{font-size:12px;font-weight:620;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}
+header{display:flex;gap:14px 20px;justify-content:space-between;flex-wrap:wrap;align-items:end}
+header label{display:grid;gap:5px;max-width:100%}header select{font-weight:520;padding-right:24px}
+.intro{color:var(--muted);margin:10px 0 17px;max-width:90ch}
+#stage{border:1px solid var(--line);background:var(--paper);border-radius:14px;overflow:hidden}
+.cameras{display:grid;grid-template-columns:1fr 1fr}
+.mech{min-width:0;position:relative}.mech + .mech{border-left:1px solid var(--line)}
+#left{--series:var(--a)}#right{--series:var(--b)}
+strong{font-weight:630}.mech h3,.mech .reading{color:var(--series)}.mech h3{margin-bottom:2px}
+.name{padding:15px 18px 0}.reading{font-size:19px;font-weight:620;min-width:6.5ch;text-align:right}
+canvas{width:100%;display:block}canvas.molecule{height:clamp(210px,26vw,304px);cursor:grab;touch-action:none}canvas.molecule:active{cursor:grabbing}
+.controls{border-top:1px solid var(--line);padding:12px 17px}
+.tools {margin:8px 0 14px;gap:9px 18px}.tools label{display:inline-flex;gap:7px;align-items:center}
+.timeline{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 17px 0}
+.time{flex:1;min-width:200px;display:flex;gap:12px;align-items:center}.time output{text-align:right;min-width:58px}
+button svg{height:14px;width:14px;fill:currentColor;vertical-align:-2px;margin-right:6px}
+#plot{height:144px;cursor:crosshair;touch-action:pan-y}
+#legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#legend span{display:flex;align-items:center;gap:6px}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--wall)}
+#legend .pin{background:var(--pin)}#legend .light{background:var(--h);border:1px solid var(--zero)}
+#legend .center{width:2px;height:12px;border-radius:0;background:var(--ink)}
+.overview{margin-top:18px}.overview p{margin-top:4px}.a{color:var(--a)}.b{color:var(--b)}
+.data{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.pair{display:grid;grid-template-columns:minmax(108px,140px) 1fr 72px;gap:6px;align-items:center}
+.pair span:last-child{text-align:right}.distribution{height:32px}
+footer{margin:24px 0 0;border-top:1px solid var(--line);padding-top:11px;overflow-wrap:anywhere}
+details summary{cursor:pointer}details p{margin-top:7px}dialog{color:inherit}
+@media(max-width:720px){
+ .cameras,.data{grid-template-columns:1fr}
+ .mech + .mech{border:0;border-top:1px solid var(--line)}
+ .name{padding:10px 12px 0}canvas.molecule{height:clamp(165px,52vw,242px)}
+ main{padding:16px 12px}.controls,.timeline{padding:10px 11px}.timeline{padding-bottom:0}
+ .time{flex-basis:100%}header label{width:100%}#plot{height:149px}
+ .intro{font-size:14px}.reading{font-size:17px}
+}
+@media(max-width:370px){.small,.pair{font-size:12px}.pair{grid-template-columns:102px 1fr 56px}.reading{font-size:16px}}
+@media(pointer:coarse){button,select,input{min-height:44px;font-size:16px}}
+</style>
+<main>
+<div class="tag">AtomPile &nbsp; / &nbsp; Nanotube bearing</div>
+<header>
+<h1>How far does the shaft drift?</h1>
+<label><span class="small">Compare sleeves</span>
+<select id="compare">
+<option value="03">Supervised and self-play</option>
+<option value="02">Change length at 0 Å</option>
+<option value="13">Change length at 0.35 Å</option>
+<option value="01">Shift the five-band sleeve</option>
+<option value="23">Shift the eight-band sleeve</option>
+<option value="12">Longer sleeve, remove shift</option>
+</select></label>
+</header>
+<p class="intro">The same carbon shaft spins inside two sleeves under a 4 nN side load. Each trace starts at the shaft’s position after heating. Drag a model to turn both views.</p>
+<section id="stage" aria-label="Two synchronized bearing runs">
+<div class="cameras">
+<section class="mech" id="left">
+<div class="row spread name"><div><h3 id="titleA"></h3><span class="small" id="metaA"></span></div><div class="reading" id="valueA"></div></div>
+<canvas class="molecule" id="modelA" role="img" aria-label="First bearing"></canvas>
+</section>
+<section class="mech" id="right">
+<div class="row spread name"><div><h3 id="titleB"></h3><span class="small" id="metaB"></span></div><div class="reading" id="valueB"></div></div>
+<canvas class="molecule" id="modelB" role="img" aria-label="Second bearing"></canvas>
+</section>
+</div>
+<div class="timeline">
+<button id="play" type="button">Play</button>
+<div class="time"><input type="range" min="0" max="640" step="1" id="scrub" aria-label="Time in tenths of a picosecond"><output for="scrub" id="time"></output></div>
+<button id="near" type="button">Peak drift</button><button id="release" type="button">Release</button>
+</div>
+<div class="controls" style="border:0;padding-bottom:0">
+<div class="row spread"><h3>Axial shift from release · Å</h3><div class="small" id="key"></div></div>
+<canvas id="plot" role="img" aria-label="Signed axial shift in angstroms versus time in picoseconds"></canvas>
+</div>
+</section>
+<div class="row spread tools">
+<div class="row">
+<label class="small">View<select id="angle"><option value="17">Angled</option><option value="0">Side</option><option value="90">End</option><option value="free" disabled>Custom</option></select></label>
+<label class="small">Sleeve<select id="sleeve"><option value="cut">Cutaway</option><option value="all">Whole</option><option value="none">Hidden</option></select></label>
+</div>
+<div id="legend" class="small"><span><i></i>Sleeve</span><span><i class="pin"></i>Clamped rim</span><span><i class="light"></i>Hydrogen</span><span><i class="center"></i>Center</span></div>
+</div>
+<section class="overview">
+<h2>Peak drift across eight heating seeds</h2>
+<p id="message" aria-live="polite"></p>
+<div class="data" id="data"></div>
+<p class="small">Each dot is one 64 ps run. The vertical mark shows the mean, printed at right. All strips use 0 to 5 Å. The two replays above show the first seed.</p>
+</section>
+<footer>
+<details><summary>Simulation, sampling and what the comparison measures</summary>
+<p>These are finite nanotubes with hydrogen ends. The shaft is A8x17 and each sleeve is Z22. The offset is set before heating. Two carbon rims stay fixed. Mobile atoms were heated to 300 K, then the bath was removed and the shaft was spun at an initial 0.5 rad/ps. The side load stays on. Sleeve length and initial offset both differ between the two model choices. Use the comparison menu to change one at a time.</p>
+<p id="note"></p>
+<p>The color identifies each shaft. A cutaway hides the front half of the sleeve for inspection. The dotted line marks the center at release. The colored tick follows its axial displacement. Each motion is drawn to the same scale. Atom display sizes are illustrative. The lines connect the original bonded neighbors.</p>
+<p>These short AIREBO trajectories are diagnostic for a single shaft and load. They cannot predict bearing lifetime. This follow-up was motivated by a previous comparison on the same shaft.</p>
+<p id="source"></p>
+</details>
+</footer>
+</main>
+<script type="application/json" id="archive">__MEASUREMENTS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),data=JSON.parse($('archive').textContent),G=data.groups;
+const titles=["Supervised","Shift only","Length only","Self-play"];
+const keys=["A","B"], all=["modelA","modelB","plot"], views={}, ctx={}, cs=getComputedStyle(document.documentElement);
+const color=name=>cs.getPropertyValue("--"+name).trim();
+function decode(s,n){
+ const v=atob(s),a=new Int16Array(n*3*data.frames),stride=n*3;
+ let p=0;
+ for(let j=0;j<a.length;j++){
+  if(p>=v.length)throw Error("Truncated motion");
+  let r=v.charCodeAt(p++);
+  if(r===128){if(p+1>=v.length)throw Error("Missing coordinate");r=v.charCodeAt(p++)+(v.charCodeAt(p++)<<8); if(r>=32768)r-=65536}
+  else if(r>127)r-=256;
+  a[j]=(j>=stride?a[j-stride]:0)+r;
+ }
+ if(p!==v.length)throw Error("Unexpected coordinate count");
+ return a;
+}
+function mean(list){return list.reduce((s,n)=>s+n,0)/list.length}
+G.forEach((g,i)=>{
+ g.xyz=decode(g.motion,g.z.length);delete g.motion;
+ g.wall=new Set(g.fixed);g.bands=i<2?5:8;g.offset=i%2?0.35:0;
+ g.index=i;g.title=g.bands+" bands · "+g.offset+" Å";
+ g.peak=Math.max(...g.displacement.map(Math.abs));
+ g.peakAt=g.displacement.findIndex(x=>Math.abs(x)===g.peak);
+ g.mean=mean(g.peaks);
+ const row=document.createElement("div");
+ row.className="pair";
+ row.innerHTML='<span>'+g.title+'</span><canvas role="img" class="distribution" id="spread'+i+'"></canvas><span>'+g.mean.toFixed(3)+' Å</span>';
+ $("data").appendChild(row);all.push("spread"+i);
+ $("spread"+i).setAttribute("aria-label",g.title+". Peak drift across all seeds in angstroms "+g.peaks.map(x=>x.toFixed(3)).join(", "));
+});
+$("scrub").max=data.frames-1;
+$("note").textContent="The first heating seed is "+G[0].seed+". Positions are recorded every 0.1 ps and rounded to 1/256 Å for display. The time plot uses measured centers at those instants. The peak drift comparison uses the original finer spacing of 0.01 ps. The simulator used 0.25 fs steps.";
+$("source").textContent="AtomPile manifest SHA-256 "+data.manifest;
+const pick=()=>Array.from($("compare").value,Number);
+let frame=0,yaw=17,roll=0,playID=null,origin=0,begin=null;
+const sign=x=>(x<0?"−":x>0?"+":"")+Math.abs(x).toFixed(3)+" Å";
+function surface(k){
+ const c=$(k),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,window.devicePixelRatio||1);
+ if(w<1||h<1)return;
+ if(!views[k]||views[k].w!==w||views[k].h!==h||views[k].d!==d){
+  c.width=Math.round(w*d);c.height=Math.round(h*d);
+  ctx[k]=c.getContext("2d");ctx[k].setTransform(d,0,0,d,0,0);
+  views[k]={w,h,d};
+ }
+ const a=ctx[k];a.clearRect(0,0,w,h);a.lineCap="round";a.lineJoin="round";
+ return [a,w,h]
+}
+const sprites=new Map();
+function bead(tone){
+ if(sprites.has(tone))return sprites.get(tone);
+ const s=document.createElement("canvas");s.width=s.height=56;
+ const a=s.getContext("2d"),g=a.createRadialGradient(18,15,2,27,27,29);
+ g.addColorStop(0,color("glint"));g.addColorStop(.37,tone);g.addColorStop(1,color("shadow"));
+ a.fillStyle=g;a.beginPath();a.arc(28,28,27,0,2*Math.PI);a.fill();sprites.set(tone,s);return s;
+}
+function line(a,x,y,u,v){a.beginPath();a.moveTo(x,y);a.lineTo(u,v);a.stroke()}
+function circle(a,x,y,r){a.beginPath();a.arc(x,y,r,0,Math.PI*2);a.fill()}
+function molecule(k,i,tone){
+ const box=surface("model"+k);if(!box)return;
+ const [a,w,h]=box,g=G[i],n=g.z.length,ox=w*.5,oy=h*.50-4;
+ const rad=Math.PI/180,ca=Math.cos(yaw*rad),sa=Math.sin(yaw*rad),cr=Math.cos(roll*rad),sr=Math.sin(roll*rad);
+ const scale=Math.min(w/32,(h-24)/20.5),mode=$("sleeve").value;
+ const pts=[],queue=[],hidden=[],start=3*n*frame;
+ for(let j=0;j<n;j++){
+  const m=start+j*3,x0=g.xyz[m]/data.scale,y0=g.xyz[m+1]/data.scale,z=g.xyz[m+2]/data.scale;
+  const x=x0*cr-y0*sr,y=y0*cr+x0*sr,d=x*ca+z*sa;
+  pts.push([ox+scale*(z*ca-x*sa),oy-scale*y,d]);
+  const outer=j>=g.n;
+  hidden.push(outer&&(mode==="none"||(mode==="cut"&&x>0)));
+  if(!hidden[j])queue.push([d,j,-1])
+ }
+ for(const [u,v] of g.bonds)if(!hidden[u]&&!hidden[v])queue.push([.5*(pts[u][2]+pts[v][2])-.1,u,v]);
+ queue.sort((s,t)=>s[0]-t[0]);
+ const base=ox+g.initial*scale*ca,now=base+g.displacement[frame]*scale*ca;
+ const side=color("wall"),cap=color("h"),pin=color("pin");
+ a.strokeStyle=color("line");a.lineWidth=1;
+ line(a,ox-14*scale*ca,oy,ox+14*scale*ca,oy);
+ if(Math.abs(ca)>.14){
+  a.setLineDash([2,4]);a.strokeStyle=color("zero");line(a,base,7,base,h-12);a.setLineDash([]);
+ }
+ for(const [d,u,v] of queue){
+  const p=pts[u],outer=u>=g.n,hyd=g.z[u]===1,shade=outer?side:tone;
+  a.globalAlpha=.61+.39*Math.max(0,Math.min(1,(d+10)/16));
+  if(v>=0){
+   const q=pts[v];
+   a.lineWidth=scale*((hyd||g.z[v]===1)?.085:outer?.145:.19);
+   a.strokeStyle=shade;line(a,p[0],p[1],q[0],q[1]);
+  }else{
+   const r=scale*(hyd?.21:g.wall.has(u)?.36:outer?.31:.391);
+   a.drawImage(bead(hyd?cap:g.wall.has(u)?pin:shade),p[0]-r,p[1]-r,2*r,2*r);
+  }
+ }
+ a.globalAlpha=1;
+ if(Math.abs(ca)>.14){
+  a.lineWidth=1.7;a.strokeStyle=tone;a.fillStyle=tone;
+  line(a,now,6,now,Math.max(10,oy-9*scale));line(a,now,Math.min(h-14,oy+9.4*scale),now,h-9);
+  a.beginPath();a.moveTo(now-4,4);a.lineTo(now+4,4);a.lineTo(now,10);a.fill();
+ }
+ a.strokeStyle=a.fillStyle=color("muted");a.lineWidth=1.3;
+ line(a,14,h-12,14+5*scale,h-12);line(a,14,h-15,14,h-9);line(a,14+5*scale,h-15,14+5*scale,h-9);
+ a.font="12px system-ui";a.textAlign="left";a.fillText("5 Å",21+5*scale,h-8);
+ a.textAlign="right";a.fillText(n+" atoms",w-14,h-8);
+ const value=sign(g.displacement[frame]);
+ $("value"+k).textContent=value;$("model"+k).setAttribute("aria-label",titles[i]+", "+g.title+", "+n+" atoms. Shaft shift "+value)
+}
+function chart(){
+ const box=surface("plot");if(!box)return;
+ const [a,w,h]=box,x0=31,end=w-14,y1=h-26,height=y1-8;
+ const x=t=>x0+(end-x0)*t/(data.frames-1),y=v=>8+height*(4-v)/8;
+ a.font="12px system-ui";a.lineWidth=1;
+ a.fillStyle=color("muted");a.textAlign="right";a.textBaseline="middle";
+ for(const v of [-4,-2,0,2,4]){
+  a.strokeStyle=color(v===0?"zero":"line");line(a,x0,y(v),end,y(v));a.fillText(String(v).replace("-","−"),x0-8,y(v))
+ }
+ a.textBaseline="alphabetic";a.textAlign="center";
+ for(let t=0;t<=64;t+=w<400?16:8){
+  a.fillText(t===64?"64 ps":t,x(t*10)-(t===64?5:0),h-7)
+ }
+ const list=pick();
+ list.forEach((id,j)=>{
+   const g=G[id];a.beginPath();g.displacement.forEach((v,t)=>{if(!t)a.moveTo(x(t),y(v));else a.lineTo(x(t),y(v))});
+   a.strokeStyle=color(j?"b":"a");a.lineWidth=1.9;a.setLineDash(j?[6,3]:[]);a.stroke();
+ });
+ a.setLineDash([]);a.strokeStyle=color("ink");a.lineWidth=1;line(a,x(frame),8,x(frame),y1);
+ list.forEach((id,j)=>{
+  const cy=y(G[id].displacement[frame]);a.fillStyle=color("paper");circle(a,x(frame),cy,5);
+  a.fillStyle=color(j?"b":"a");circle(a,x(frame),cy,3.8);
+ });
+}
+function dots(){
+ const [a,b]=pick();
+ G.forEach((g,i)=>{
+  const box=surface("spread"+i);if(!box)return;
+  const [d,w,h]=box,x=v=>6+(w-12)*v/5,mid=h*.5,active=(i===a||i===b);
+  const c=color(i===a?"a":i===b?"b":"muted");
+  $("spread"+i).parentNode.style.color=c;
+  $("spread"+i).parentNode.style.fontWeight=active?"620":"400";
+  d.strokeStyle=color("line");d.lineWidth=1;line(d,5,mid,w-5,mid);
+  d.fillStyle=c;g.peaks.forEach((p,j)=>circle(d,x(p),mid+[-3,3,7,-7,0,-5,5,0][j],2.7));
+  d.strokeStyle=c;d.lineWidth=2;line(d,x(g.mean),mid-12,x(g.mean),mid+12)
+ })
+}
+function paint(){
+ const [i,j]=pick();$("scrub").value=frame;$("time").textContent=(frame*data.dt).toFixed(1)+" ps";
+ molecule("A",i,color("a"));molecule("B",j,color("b"));chart()
+}
+function controls(){
+ const [i,j]=pick();
+ keys.forEach((k,r)=>{
+  const n=r?j:i,g=G[n];
+  $("title"+k).textContent=k+" · "+titles[n];$("meta"+k).textContent=g.title+" initial offset"
+ });
+ const diff=G[j].mean-G[i].mean;
+ const wins=G[i].peaks.filter((a,t)=>a>G[j].peaks[t]).length;
+ $("message").textContent="B moved "+Math.abs(diff).toFixed(3)+" Å "+(diff<0?"less":"more")+" at peak on average. B had less drift in "+wins+" of 8 paired runs.";
+ $("key").innerHTML='<span class="a">A ━ '+titles[i]+'</span> &nbsp; <span class="b">B ┄ '+titles[j]+'</span>';
+ dots();paint()
+}
+function pause(){
+ if(playID!==null)cancelAnimationFrame(playID);
+ playID=null;begin=null;$("play").textContent="Play"
+}
+function seek(j){pause();frame=Math.max(0,Math.min(data.frames-1,Math.round(j)));paint()}
+function play(ms){
+ if(begin===null)begin=ms;
+ const next=Math.min(data.frames-1,origin+Math.floor((ms-begin)*.032));
+ if(next!==frame){frame=next;paint()}
+ if(frame===data.frames-1){pause();return}
+ playID=requestAnimationFrame(play)
+}
+$("play").onclick=()=>{
+ if(playID!==null){pause();return}
+ if(frame===data.frames-1)frame=0;
+ origin=frame;begin=null;$("play").textContent="Pause";paint();playID=requestAnimationFrame(play)
+};
+$("compare").onchange=()=>{pause();controls()};
+$("angle").onchange=()=>{yaw=Number($("angle").value);roll=0;paint()};
+$("sleeve").onchange=paint;
+$("release").onclick=()=>seek(0);
+$("scrub").oninput=()=>seek(Number($("scrub").value));
+$("near").onclick=()=>{
+ const [a,b]=pick().map(i=>G[i]);seek((a.peak>b.peak?a:b).peakAt);
+};
+function inspect(e){const r=$("plot").getBoundingClientRect();seek((e.clientX-r.left-31)/(r.width-45)*(data.frames-1))}
+$("plot").onpointerdown=e=>{$("plot").setPointerCapture(e.pointerId);inspect(e)};
+$("plot").onpointermove=e=>{if($("plot").hasPointerCapture(e.pointerId))inspect(e)};
+for(const k of ["modelA","modelB"]){
+ let start=null;
+ $(k).onpointerdown=e=>{start=[e.clientX,e.clientY,yaw,roll];$(k).setPointerCapture(e.pointerId)};
+ $(k).onpointermove=e=>{
+  if(!start||!$(k).hasPointerCapture(e.pointerId))return;
+  yaw=Math.max(-90,Math.min(90,start[2]+(e.clientX-start[0])*.35));roll=start[3]+(e.clientY-start[1])*.35;
+  $("angle").value="free";paint()
+ };
+ $(k).onlostpointercapture=()=>{start=null};
+}
+const observer=new ResizeObserver(()=>{paint();dots()});observer.observe($("stage"));observer.observe($("data"));
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{sprites.clear();paint();dots()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+frame=G[0].peakAt;controls();
+</script>
+</html>

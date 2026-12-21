@@ -1,0 +1,288 @@
+{
+  "version": "designer-session-v1",
+  "policies": {
+    "placement": {
+      "forward": "e5e0678f7d2aed73ee32740b5a2e881e975baf9ace55a993ab0fda61deedafbe",
+      "weights": "053d0cc11b9b70cd7f73fbca2236dfbeb71e8f2eba9f09645df65a4eef039c2c"
+    },
+    "assembly": {
+      "forward": "8995588b5b24388cec66429e6cc28dc1760b36bd8afc191d81be2da9c39b8c22",
+      "weights": "cb504fa64ae3e92396b64b27d23b29db25b0cc6789c772b6f00658c8cedb8390"
+    },
+    "force": {
+      "forward": "3f083f0fc651e0b659c8a57fc48d945ed4b61a875d856ccb7c23e5921f603abd",
+      "weights": "01bf99a489ae26a59f3ebd6a4eaa82d6e7154f97cdf7cf9d11879207de97b8d2"
+    },
+    "revision": {
+      "forward": "d1050edd7a8a478ac998aa5863cb747e7c7fddfa96fb0792674e6b3b2634961d",
+      "weights": "8cea8f445027cc128cb66db7fc864d13518606daae2e28e0f311de4ae5a7ed83"
+    },
+    "library": {
+      "forward": "4cfdb1435caf2187fd7b469d11fb6b78c9e1802bb3329d4bbb3f296346695e01",
+      "weights": "3c2c1535ddcfc9ca8117fc5add60aced27cf49e600564bfbda3fa25fae7d247b"
+    },
+    "motor": {
+      "forward": "d041fc16d42eef38647feababbc6403963803340b69629ee632ca453998c26a4",
+      "weights": "2c1cf6d35dd05b1a95cd16187d45d76c1d4edb18d5524c1edd05f57844470aca"
+    },
+    "commission": {
+      "forward": "c9e9a1c0b75a7f560d30a49410a3280893b2c9f893b579d9ff646756bf4e75e3",
+      "weights": "547a00807e18d7e4639e94217f9cabb53cc443f225b497c33c63b54999a8ac8e"
+    }
+  },
+  "checks": [
+    {
+      "role": "placement",
+      "winners": [
+        "302"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "assembly",
+      "winners": [
+        "000",
+        "100",
+        "200",
+        "306",
+        "400"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "force",
+      "winners": [
+        "A"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "revision",
+      "winners": [
+        "421"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "library",
+      "winners": [
+        "060",
+        "159",
+        "200",
+        "303",
+        "400"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "motor",
+      "winners": [
+        "060",
+        "159",
+        "200",
+        "303",
+        "400"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "commission",
+      "winners": [
+        "021"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "motor",
+      "winners": [
+        "060",
+        "159",
+        "200",
+        "303",
+        "400"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "library",
+      "winners": [
+        "060",
+        "159",
+        "200",
+        "303",
+        "400"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "revision",
+      "winners": [
+        "421"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "force",
+      "winners": [
+        "A"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "assembly",
+      "winners": [
+        "000",
+        "100",
+        "200",
+        "306",
+        "400"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "placement",
+      "winners": [
+        "302"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "commission",
+      "winners": [
+        "021"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    },
+    {
+      "role": "placement",
+      "winners": [
+        "302"
+      ],
+      "max_probability_difference": 0.0,
+      "max_logit_change": 0.0
+    }
+  ],
+  "demonstrations": {
+    "site": {
+      "answer": "<75°",
+      "conditional": {
+        "<75°": 0.32865554094314575,
+        "75–100°": 0.18054579198360443,
+        "100–115°": 0.20018552243709564,
+        "115–140°": 0.17234669625759125,
+        "140–165°": 0.0842394232749939,
+        ">165°": 0.034027040004730225
+      },
+      "rotations": 1,
+      "agreeing_views": 1,
+      "mean_legal_mass": 0.9676908850669861,
+      "unconstrained_legal_count": 1,
+      "identity_answer": "<75°",
+      "identity_conditional": {
+        "<75°": 0.32865554094314575,
+        "75–100°": 0.18054579198360443,
+        "100–115°": 0.20018552243709564,
+        "115–140°": 0.17234669625759125,
+        "140–165°": 0.0842394232749939,
+        ">165°": 0.034027040004730225
+      },
+      "mean_total_variation": 0.0
+    },
+    "direction": {
+      "moves": [
+        "A",
+        "B",
+        "F",
+        "D",
+        "C",
+        "E"
+      ],
+      "probabilities": [
+        0.37775883078575134,
+        0.27480995655059814,
+        0.1066209003329277,
+        0.09522372484207153,
+        0.077881820499897,
+        0.06770479679107666
+      ],
+      "legal_mass": 0.9855673313140869,
+      "unconstrained_top_is_legal": true,
+      "unit_vector": [
+        0.03530286467945426,
+        -0.02477347285778639,
+        -0.9990695585333329
+      ]
+    },
+    "opening": "302",
+    "revision": {
+      "moves": [
+        "302",
+        "421",
+        "441",
+        "432",
+        "321"
+      ],
+      "best": "441"
+    },
+    "commission": {
+      "code": "021",
+      "program": [
+        60,
+        57,
+        140.518902,
+        5.400001,
+        3
+      ]
+    },
+    "assembly": {
+      "codes": [
+        "053",
+        "159",
+        "200",
+        "306",
+        "400"
+      ],
+      "coordinates": "2e43281446008657c1bc2b8bce8c09c975d4f148ae3c311734eb126ec2a96f38",
+      "bonds": "60555e6944d94a5aed476cb1c3e786c530226787f48e6bf135a27109a6d6b91f"
+    },
+    "library": {
+      "codes": [
+        "060",
+        "159",
+        "200",
+        "303",
+        "400"
+      ],
+      "coordinates": "33925d1a636d1c4cd70e498836aa5f19e569468c44b228698e4b82cff2f8359b",
+      "bonds": "ce73ce18e50a98997111efb02f76fee6e454c15e8eff34d53ade572f7ca9c398"
+    },
+    "motor": {
+      "codes": [
+        "060",
+        "159",
+        "200",
+        "303",
+        "400"
+      ],
+      "coordinates": "33925d1a636d1c4cd70e498836aa5f19e569468c44b228698e4b82cff2f8359b",
+      "bonds": "ce73ce18e50a98997111efb02f76fee6e454c15e8eff34d53ade572f7ca9c398",
+      "admissible": false
+    }
+  },
+  "load_seconds": 377.8311593539547,
+  "elapsed_seconds": 512.1861001730431
+}

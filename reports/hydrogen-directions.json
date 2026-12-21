@@ -1,0 +1,163 @@
+{
+  "model": "86fdb1192d30bde788903da3c1353f35527cec138509e37f1e7d87939e5348ec",
+  "archive": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "csv": "6fd110903d6b3f215feb18b5b81d6bbbf940bc5d008cc64583b46cebd7c3a2ba",
+  "all": {
+    "count": 512,
+    "actors": {
+      "away": {
+        "correct": 138,
+        "positive": 218,
+        "cosine": -0.1252616830240214
+      },
+      "radial": {
+        "correct": 367,
+        "positive": 486,
+        "cosine": 0.7166176528368506
+      },
+      "placement": {
+        "correct": 126,
+        "positive": 204,
+        "cosine": -0.15253956629058874
+      },
+      "force": {
+        "correct": 214,
+        "positive": 305,
+        "cosine": 0.16279864977969674
+      },
+      "pair_prompt": {
+        "correct": 393,
+        "positive": 496,
+        "cosine": 0.7625167569225635
+      },
+      "angular_prompt": {
+        "correct": 437,
+        "positive": 505,
+        "cosine": 0.8274435214594995
+      },
+      "angular_eight": {
+        "correct": 437,
+        "positive": 505,
+        "cosine": 0.8273541062266665
+      },
+      "angular_all": {
+        "correct": 437,
+        "positive": 505,
+        "cosine": 0.8273541062266665
+      },
+      "answer": {
+        "correct": 512,
+        "positive": 512,
+        "cosine": 0.8776459418422468
+      }
+    },
+    "rounding": 4,
+    "missing": 0
+  },
+  "sources": {
+    "md22-cage": {
+      "count": 256,
+      "actors": {
+        "away": {
+          "correct": 78,
+          "positive": 108,
+          "cosine": -0.12751404919597753
+        },
+        "radial": {
+          "correct": 190,
+          "positive": 241,
+          "cosine": 0.7228565287078726
+        },
+        "placement": {
+          "correct": 71,
+          "positive": 102,
+          "cosine": -0.13076777555307087
+        },
+        "force": {
+          "correct": 125,
+          "positive": 162,
+          "cosine": 0.23613631304849905
+        },
+        "pair_prompt": {
+          "correct": 204,
+          "positive": 248,
+          "cosine": 0.7843244118261321
+        },
+        "angular_prompt": {
+          "correct": 229,
+          "positive": 252,
+          "cosine": 0.8533650194256456
+        },
+        "angular_eight": {
+          "correct": 229,
+          "positive": 252,
+          "cosine": 0.8530961820958053
+        },
+        "angular_all": {
+          "correct": 229,
+          "positive": 252,
+          "cosine": 0.8530961820958053
+        },
+        "answer": {
+          "correct": 256,
+          "positive": 256,
+          "cosine": 0.8903345328973246
+        }
+      },
+      "rounding": 2,
+      "missing": 0
+    },
+    "md22-tube": {
+      "count": 256,
+      "actors": {
+        "away": {
+          "correct": 60,
+          "positive": 110,
+          "cosine": -0.1230093168520653
+        },
+        "radial": {
+          "correct": 177,
+          "positive": 245,
+          "cosine": 0.7103787769658285
+        },
+        "placement": {
+          "correct": 55,
+          "positive": 102,
+          "cosine": -0.17431135702810663
+        },
+        "force": {
+          "correct": 89,
+          "positive": 143,
+          "cosine": 0.08946098651089447
+        },
+        "pair_prompt": {
+          "correct": 189,
+          "positive": 248,
+          "cosine": 0.7407091020189949
+        },
+        "angular_prompt": {
+          "correct": 208,
+          "positive": 253,
+          "cosine": 0.8015220234933536
+        },
+        "angular_eight": {
+          "correct": 208,
+          "positive": 253,
+          "cosine": 0.8016120303575276
+        },
+        "angular_all": {
+          "correct": 208,
+          "positive": 253,
+          "cosine": 0.8016120303575276
+        },
+        "answer": {
+          "correct": 256,
+          "positive": 256,
+          "cosine": 0.8649573507871691
+        }
+      },
+      "rounding": 2,
+      "missing": 0
+    }
+  }
+}

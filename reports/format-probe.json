@@ -1,0 +1,221 @@
+{
+  "recipe": "9ec7c0a7994dfbb6d0382378fd924f6b951fd6d2826463f11482fc0064afbd82",
+  "versions": [
+    0,
+    0.02,
+    0.1
+  ],
+  "device": "cpu",
+  "results": {
+    "0": {
+      "mean": {
+        "score": 0.47486039302969046,
+        "gear_utility": -0.11833266356896421,
+        "gear_legal_mass": 0.11425241226843379,
+        "gear_verified5": 0.048363848005452965,
+        "gear_accuracy": 0.0390625,
+        "bearing_utility": 0.20550901892310566,
+        "bearing_legal_mass": 0.5402800118223124,
+        "bearing_verified5": 0.29191849729619307,
+        "bearing_accuracy": 0.24305555555555555,
+        "science": 0.3276058201058201
+      },
+      "records": [
+        {
+          "seed": 617,
+          "epoch": 5,
+          "metrics": {
+            "score": 0.47499543716711085,
+            "gear_utility": -0.10676458419531676,
+            "gear_legal_mass": 0.00014521110897547373,
+            "gear_verified5": 0.04552812826611516,
+            "gear_accuracy": 0.041015625,
+            "bearing_utility": 0.2103039022672652,
+            "bearing_legal_mass": 0.004277156842623039,
+            "bearing_verified5": 0.3216355170956432,
+            "bearing_accuracy": 0.29464285714285715,
+            "science": 0.31107142857142855
+          },
+          "parameters": "4c8c4bdc0288d8f5136ba2cd7c0f2fc3e4678fced80d50ba4d9e738315c35b86",
+          "predictions": "e3e594c2bd179c999fbeebd5b294c4f5662ef89df91f093cd9b80a3143610cee"
+        },
+        {
+          "seed": 1279,
+          "epoch": 1,
+          "metrics": {
+            "score": 0.47746632446197546,
+            "gear_utility": -0.10916974154190479,
+            "gear_legal_mass": 0.3010478598589543,
+            "gear_verified5": 0.04935235749668933,
+            "gear_accuracy": 0.0390625,
+            "bearing_utility": 0.20308627611134908,
+            "bearing_legal_mass": 0.8993176645821049,
+            "bearing_verified5": 0.2778972367396145,
+            "bearing_accuracy": 0.2767857142857143,
+            "science": 0.33244708994708994
+          },
+          "parameters": "383baf35fef277be7e084f421c7b7abd29a51fcc52c748505a15f4422598efe7",
+          "predictions": "bd98af8185879e2d9db22e2a4918bb5485eb4d30f0bc2bd8915051d4b3c89967"
+        },
+        {
+          "seed": 8029,
+          "epoch": 3,
+          "metrics": {
+            "score": 0.4721194174599853,
+            "gear_utility": -0.1390636649696711,
+            "gear_legal_mass": 0.04156416583737155,
+            "gear_verified5": 0.050211058253554416,
+            "gear_accuracy": 0.037109375,
+            "bearing_utility": 0.20313687839070274,
+            "bearing_legal_mass": 0.7172452140422094,
+            "bearing_verified5": 0.2762227380533214,
+            "bearing_accuracy": 0.15773809523809523,
+            "science": 0.3392989417989418
+          },
+          "parameters": "410c2b16b8ca2f4addaf93af63508588041f7d8f1ab4b53da39f0c299b4ac96f",
+          "predictions": "b814d3d8abbad6c0b672dd04b438581064115715a5ed96e101aa93ab66402abb"
+        }
+      ]
+    },
+    "0.02": {
+      "mean": {
+        "score": 0.47226912866071385,
+        "gear_utility": -0.1121001511637455,
+        "gear_legal_mass": 0.9780951126789054,
+        "gear_verified5": 0.05363814600234318,
+        "gear_accuracy": 0.042317708333333336,
+        "bearing_utility": 0.17307909030324584,
+        "bearing_legal_mass": 0.9930116032797193,
+        "bearing_verified5": 0.27469993566753553,
+        "bearing_accuracy": 0.25,
+        "science": 0.3360141093474427
+      },
+      "records": [
+        {
+          "seed": 617,
+          "epoch": 3,
+          "metrics": {
+            "score": 0.47644719842533284,
+            "gear_utility": -0.10567389306189848,
+            "gear_legal_mass": 0.9863311290973797,
+            "gear_verified5": 0.040451695254537484,
+            "gear_accuracy": 0.041015625,
+            "bearing_utility": 0.1870688678713572,
+            "bearing_legal_mass": 0.984060624170871,
+            "bearing_verified5": 0.2755386559123557,
+            "bearing_accuracy": 0.3005952380952381,
+            "science": 0.3374338624338625
+          },
+          "parameters": "250cb59897b22ea72031be4d4b63b144e4657bb1f280d0d7efdd6ab79fca5a20",
+          "predictions": "36e6dd26e0b6f9e3426fe82f46e1169edeced7743731b807509dbe836fd2337d"
+        },
+        {
+          "seed": 1279,
+          "epoch": 6,
+          "metrics": {
+            "score": 0.4683732957220584,
+            "gear_utility": -0.11638247586720515,
+            "gear_legal_mass": 0.9802286182530224,
+            "gear_verified5": 0.0509812750447121,
+            "gear_accuracy": 0.044921875,
+            "bearing_utility": 0.1290315246476775,
+            "bearing_legal_mass": 0.9983366580591315,
+            "bearing_verified5": 0.2778972367396145,
+            "bearing_accuracy": 0.2916666666666667,
+            "science": 0.3598941798941799
+          },
+          "parameters": "3b8d7a92f638a444a4ba0271eef74283e626556dabe777d40aa2e08d74377361",
+          "predictions": "a31b02a9f4bc1e7638f8d528abba23824c9109f62cc7d87863138f5bad25d6f7"
+        },
+        {
+          "seed": 8029,
+          "epoch": 5,
+          "metrics": {
+            "score": 0.4719868918347503,
+            "gear_utility": -0.11424408456213284,
+            "gear_legal_mass": 0.9677255906863138,
+            "gear_verified5": 0.06948146770777994,
+            "gear_accuracy": 0.041015625,
+            "bearing_utility": 0.20313687839070274,
+            "bearing_legal_mass": 0.9966375276091552,
+            "bearing_verified5": 0.27066391435063636,
+            "bearing_accuracy": 0.15773809523809523,
+            "science": 0.31071428571428567
+          },
+          "parameters": "b3b8285dd7f8d9fba5eaddaede1aa71bed2641cba93248c325d1197ee920dd62",
+          "predictions": "176a3f751660dc64109bbb1f3b2c667031a892e65bebcd8b4027302a88c16d84"
+        }
+      ]
+    },
+    "0.1": {
+      "mean": {
+        "score": 0.4745135631773569,
+        "gear_utility": -0.1157089802250695,
+        "gear_legal_mass": 0.9981585337469975,
+        "gear_verified5": 0.052575583041628134,
+        "gear_accuracy": 0.041015625,
+        "bearing_utility": 0.20658365808792753,
+        "bearing_legal_mass": 0.9994598928070259,
+        "bearing_verified5": 0.3008485661759195,
+        "bearing_accuracy": 0.24305555555555555,
+        "science": 0.3219797178130512
+      },
+      "records": [
+        {
+          "seed": 617,
+          "epoch": 5,
+          "metrics": {
+            "score": 0.4737292032423084,
+            "gear_utility": -0.11216041962825024,
+            "gear_legal_mass": 0.9962782826041803,
+            "gear_verified5": 0.06005561603826057,
+            "gear_accuracy": 0.041015625,
+            "bearing_utility": 0.20722422547203692,
+            "bearing_legal_mass": 0.9987294650858357,
+            "bearing_verified5": 0.3158719838689414,
+            "bearing_accuracy": 0.29464285714285715,
+            "science": 0.31350529100529095
+          },
+          "parameters": "b9bb3a01eb2beb79848f73d77261e37aa3d3e5c8f38ce22c4a913c9086a7aff9",
+          "predictions": "d1060ec39f380b26ccc5aa3b1d149d9ab4dd4e0fd271c643819c3605183b6bc4"
+        },
+        {
+          "seed": 1279,
+          "epoch": 1,
+          "metrics": {
+            "score": 0.4765344326503551,
+            "gear_utility": -0.11903732375302448,
+            "gear_legal_mass": 0.9993255741428584,
+            "gear_verified5": 0.04160764839745271,
+            "gear_accuracy": 0.041015625,
+            "bearing_utility": 0.2093898704010429,
+            "bearing_legal_mass": 0.9997476809436366,
+            "bearing_verified5": 0.2757997804333397,
+            "bearing_accuracy": 0.2767857142857143,
+            "science": 0.33337301587301593
+          },
+          "parameters": "a77d83ba872ad4ca6f4ccc1139295a3f7b34f65778fe5ede53fd234efc164af6",
+          "predictions": "f1adcb7403b082ee236d7b6dfe5939713e9fb4f3aba5987cf042fbf2f8d4f9c6"
+        },
+        {
+          "seed": 8029,
+          "epoch": 1,
+          "metrics": {
+            "score": 0.4732770536394072,
+            "gear_utility": -0.11592919729393378,
+            "gear_legal_mass": 0.9988717444939539,
+            "gear_verified5": 0.056063484689171134,
+            "gear_accuracy": 0.041015625,
+            "bearing_utility": 0.20313687839070274,
+            "bearing_legal_mass": 0.9999025323916049,
+            "bearing_verified5": 0.3108739342254774,
+            "bearing_accuracy": 0.15773809523809523,
+            "science": 0.3190608465608466
+          },
+          "parameters": "9c89c37144d406ed1bb321866bf66b0e1f5a1297d1cd5508138480e59519c8ff",
+          "predictions": "84dfbef39341a62fe983df5ea6411e715a0c0e6dec8f37072892bf24a20eb44c"
+        }
+      ]
+    }
+  }
+}

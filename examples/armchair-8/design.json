@@ -1,0 +1,111 @@
+{
+  "shaft": "A8x17",
+  "load_nn": 4.0,
+  "goal": "smooth",
+  "fresh": true,
+  "checkpoint": "model.safetensors",
+  "checked_in_lammps": true,
+  "selected": "A8x17_Z22x8_0.875",
+  "proposals": [
+    {
+      "rank": 1,
+      "id": "A8x17_Z22x8_0.875",
+      "sleeve_atoms": 396,
+      "gap_angstrom": 3.187756885916598,
+      "estimated_support_nn": 22.491992950439453,
+      "estimated_peak_torque_pn_nm": 0.19668731093406677,
+      "estimated_barrier_mev": 0.0669223889708519,
+      "measured": {
+        "support_nn": 22.443230561740116,
+        "peak_torque_pn_nm": 0.115428506558878,
+        "barrier_mev": 0.04562803678709315,
+        "weakest_binding_ev": 10.29102825017435,
+        "centering_mev": 1338.455813460163,
+        "coaxial_torque_pn_nm": 0.048232263687603104,
+        "feasible": true,
+        "cost": 0.7236707440210568,
+        "value": 0.5801572043087272
+      }
+    },
+    {
+      "rank": 2,
+      "id": "A8x17_Z22x8_0.175",
+      "sleeve_atoms": 396,
+      "gap_angstrom": 3.187756885916598,
+      "estimated_support_nn": 22.596660614013672,
+      "estimated_peak_torque_pn_nm": 0.24936743080615997,
+      "estimated_barrier_mev": 0.09757890552282333,
+      "measured": {
+        "support_nn": 22.5504231399448,
+        "peak_torque_pn_nm": 0.1728997834777848,
+        "barrier_mev": 0.0715136966391583,
+        "weakest_binding_ev": 10.43930411225665,
+        "centering_mev": 1340.0201723593882,
+        "coaxial_torque_pn_nm": 0.043966803340570106,
+        "feasible": true,
+        "cost": 0.8697353209387748,
+        "value": 0.5348350586316732
+      }
+    },
+    {
+      "rank": 3,
+      "id": "A8x17_Z22x8_0.525",
+      "sleeve_atoms": 396,
+      "gap_angstrom": 3.187756885916598,
+      "estimated_support_nn": 22.573904037475586,
+      "estimated_peak_torque_pn_nm": 0.25012198090553284,
+      "estimated_barrier_mev": 0.10128170251846313,
+      "measured": {
+        "support_nn": 22.513172712914738,
+        "peak_torque_pn_nm": 0.24294163469763747,
+        "barrier_mev": 0.08753498423175188,
+        "weakest_binding_ev": 10.373347121380903,
+        "centering_mev": 1339.6750836266397,
+        "coaxial_torque_pn_nm": 0.04641460600309658,
+        "feasible": true,
+        "cost": 1.0229908674513777,
+        "value": 0.4943176047353239
+      }
+    },
+    {
+      "rank": 4,
+      "id": "A8x17_Z22x5_0.875",
+      "sleeve_atoms": 264,
+      "gap_angstrom": 3.187756885916598,
+      "estimated_support_nn": 14.215229988098145,
+      "estimated_peak_torque_pn_nm": 0.4237222969532013,
+      "estimated_barrier_mev": 0.26487573981285095,
+      "measured": {
+        "support_nn": 14.205577042409722,
+        "peak_torque_pn_nm": 0.4772661264589497,
+        "barrier_mev": 0.24063411501629162,
+        "weakest_binding_ev": 7.132378290447832,
+        "centering_mev": 843.3644368941691,
+        "coaxial_torque_pn_nm": 0.07779382638994929,
+        "feasible": true,
+        "cost": 1.31052628313078,
+        "value": 0.4328018284410047
+      }
+    },
+    {
+      "rank": 5,
+      "id": "A8x17_Z22x5_0.525",
+      "sleeve_atoms": 264,
+      "gap_angstrom": 3.187756885916598,
+      "estimated_support_nn": 14.224093437194824,
+      "estimated_peak_torque_pn_nm": 0.531209409236908,
+      "estimated_barrier_mev": 0.3361303508281708,
+      "measured": {
+        "support_nn": 14.204015810435864,
+        "peak_torque_pn_nm": 0.6707577892548912,
+        "barrier_mev": 0.3312005269435758,
+        "weakest_binding_ev": 7.146949292739009,
+        "centering_mev": 843.3158104015721,
+        "coaxial_torque_pn_nm": 0.02249514074691581,
+        "feasible": true,
+        "cost": 1.5464308264016227,
+        "value": 0.3927065246115899
+      }
+    }
+  ]
+}

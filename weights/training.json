@@ -1,0 +1,379 @@
+{
+  "seed": 42,
+  "epochs": 120,
+  "rounds": 600,
+  "training_designs": 2200,
+  "validation_designs": 700,
+  "training_briefs": 230,
+  "pretraining": [
+    {
+      "epoch": 1,
+      "validation_loss": 0.058142367750406265
+    },
+    {
+      "epoch": 5,
+      "validation_loss": 0.05217182636260986
+    },
+    {
+      "epoch": 10,
+      "validation_loss": 0.04893944039940834
+    },
+    {
+      "epoch": 15,
+      "validation_loss": 0.050171442329883575
+    },
+    {
+      "epoch": 20,
+      "validation_loss": 0.04860518500208855
+    },
+    {
+      "epoch": 25,
+      "validation_loss": 0.044782161712646484
+    },
+    {
+      "epoch": 30,
+      "validation_loss": 0.044052574783563614
+    },
+    {
+      "epoch": 35,
+      "validation_loss": 0.0415109358727932
+    },
+    {
+      "epoch": 40,
+      "validation_loss": 0.04039039462804794
+    },
+    {
+      "epoch": 45,
+      "validation_loss": 0.04012434184551239
+    },
+    {
+      "epoch": 50,
+      "validation_loss": 0.040563080459833145
+    },
+    {
+      "epoch": 55,
+      "validation_loss": 0.040410369634628296
+    },
+    {
+      "epoch": 60,
+      "validation_loss": 0.03952513262629509
+    },
+    {
+      "epoch": 65,
+      "validation_loss": 0.03926800191402435
+    },
+    {
+      "epoch": 70,
+      "validation_loss": 0.04176931455731392
+    },
+    {
+      "epoch": 75,
+      "validation_loss": 0.04195830598473549
+    },
+    {
+      "epoch": 80,
+      "validation_loss": 0.04187599569559097
+    },
+    {
+      "epoch": 85,
+      "validation_loss": 0.0437484011054039
+    },
+    {
+      "epoch": 90,
+      "validation_loss": 0.04321471229195595
+    },
+    {
+      "epoch": 95,
+      "validation_loss": 0.04315124452114105
+    },
+    {
+      "epoch": 100,
+      "validation_loss": 0.043576668947935104
+    },
+    {
+      "epoch": 105,
+      "validation_loss": 0.045515984296798706
+    },
+    {
+      "epoch": 110,
+      "validation_loss": 0.04392429441213608
+    },
+    {
+      "epoch": 115,
+      "validation_loss": 0.042895764112472534
+    },
+    {
+      "epoch": 120,
+      "validation_loss": 0.042204685509204865
+    }
+  ],
+  "self_play": [
+    {
+      "round": 25,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 31,
+        "mean_rank": 2.2142856121063232,
+        "feasible_cost_gap": 0.0868789330124855
+      },
+      "expected_vs_start": 0.04905260354280472
+    },
+    {
+      "round": 50,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 31,
+        "mean_rank": 2.0428571701049805,
+        "feasible_cost_gap": 0.066228486597538
+      },
+      "expected_vs_start": 0.11976157128810883
+    },
+    {
+      "round": 75,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 30,
+        "mean_rank": 2.5714285373687744,
+        "feasible_cost_gap": 0.09374389052391052
+      },
+      "expected_vs_start": 0.1689070761203766
+    },
+    {
+      "round": 100,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 32,
+        "mean_rank": 2.5999999046325684,
+        "feasible_cost_gap": 0.09218747913837433
+      },
+      "expected_vs_start": 0.21130208671092987
+    },
+    {
+      "round": 125,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 38,
+        "mean_rank": 2.4857141971588135,
+        "feasible_cost_gap": 0.07643940299749374
+      },
+      "expected_vs_start": 0.23161129653453827
+    },
+    {
+      "round": 150,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 38,
+        "mean_rank": 2.4857141971588135,
+        "feasible_cost_gap": 0.07643940299749374
+      },
+      "expected_vs_start": 0.2512015998363495
+    },
+    {
+      "round": 175,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 38,
+        "mean_rank": 2.3142857551574707,
+        "feasible_cost_gap": 0.0681692436337471
+      },
+      "expected_vs_start": 0.27480313181877136
+    },
+    {
+      "round": 200,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 36,
+        "mean_rank": 2.528571367263794,
+        "feasible_cost_gap": 0.07099492847919464
+      },
+      "expected_vs_start": 0.290738582611084
+    },
+    {
+      "round": 225,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 35,
+        "mean_rank": 2.642857074737549,
+        "feasible_cost_gap": 0.07675797492265701
+      },
+      "expected_vs_start": 0.3074550926685333
+    },
+    {
+      "round": 250,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 38,
+        "mean_rank": 2.3714284896850586,
+        "feasible_cost_gap": 0.07092596590518951
+      },
+      "expected_vs_start": 0.3225088119506836
+    },
+    {
+      "round": 275,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 33,
+        "mean_rank": 2.5999999046325684,
+        "feasible_cost_gap": 0.0740070715546608
+      },
+      "expected_vs_start": 0.33065298199653625
+    },
+    {
+      "round": 300,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 36,
+        "mean_rank": 2.5142858028411865,
+        "feasible_cost_gap": 0.07083924859762192
+      },
+      "expected_vs_start": 0.34602227807044983
+    },
+    {
+      "round": 325,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 37,
+        "mean_rank": 2.357142925262451,
+        "feasible_cost_gap": 0.07024702429771423
+      },
+      "expected_vs_start": 0.3588586449623108
+    },
+    {
+      "round": 350,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 35,
+        "mean_rank": 2.557142972946167,
+        "feasible_cost_gap": 0.07580649852752686
+      },
+      "expected_vs_start": 0.3679969310760498
+    },
+    {
+      "round": 375,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 35,
+        "mean_rank": 2.414285659790039,
+        "feasible_cost_gap": 0.06920882314443588
+      },
+      "expected_vs_start": 0.3846004903316498
+    },
+    {
+      "round": 400,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 34,
+        "mean_rank": 2.5714285373687744,
+        "feasible_cost_gap": 0.07360177487134933
+      },
+      "expected_vs_start": 0.40195727348327637
+    },
+    {
+      "round": 425,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 34,
+        "mean_rank": 2.5428571701049805,
+        "feasible_cost_gap": 0.07275063544511795
+      },
+      "expected_vs_start": 0.41125527024269104
+    },
+    {
+      "round": 450,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 35,
+        "mean_rank": 2.5428571701049805,
+        "feasible_cost_gap": 0.07140962779521942
+      },
+      "expected_vs_start": 0.4209691286087036
+    },
+    {
+      "round": 475,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 36,
+        "mean_rank": 2.5,
+        "feasible_cost_gap": 0.07014379650354385
+      },
+      "expected_vs_start": 0.42849647998809814
+    },
+    {
+      "round": 500,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 36,
+        "mean_rank": 2.442857027053833,
+        "feasible_cost_gap": 0.06932739168405533
+      },
+      "expected_vs_start": 0.43310439586639404
+    },
+    {
+      "round": 525,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 35,
+        "mean_rank": 2.642857074737549,
+        "feasible_cost_gap": 0.07463830709457397
+      },
+      "expected_vs_start": 0.4411828815937042
+    },
+    {
+      "round": 550,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 36,
+        "mean_rank": 2.642857074737549,
+        "feasible_cost_gap": 0.07557247579097748
+      },
+      "expected_vs_start": 0.44501355290412903
+    },
+    {
+      "round": 575,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 35,
+        "mean_rank": 2.6571428775787354,
+        "feasible_cost_gap": 0.07893309742212296
+      },
+      "expected_vs_start": 0.45738479495048523
+    },
+    {
+      "round": 600,
+      "validation": {
+        "feasible": 70,
+        "tasks": 70,
+        "optimal": 36,
+        "mean_rank": 2.671428680419922,
+        "feasible_cost_gap": 0.07961203902959824
+      },
+      "expected_vs_start": 0.4711484909057617
+    }
+  ],
+  "selected_epoch": 65,
+  "selected_round": 50,
+  "parameters": 6388
+}

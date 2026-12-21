@@ -1,0 +1,34 @@
+{
+  "machines": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+  "supplement": "5e285633cefb83ddc09534aa7e4497b547470dd0b4c3a5433e4298d4bb13c90e",
+  "bytes": 95101347,
+  "counts": {
+    "bearing": {
+      "requests": 2208,
+      "actions": 158400,
+      "checks": 633600,
+      "all_pass": 2197,
+      "nominal_fails": 410,
+      "changed": 1087,
+      "rounded_argmax_changes": 0
+    },
+    "gear": {
+      "requests": 7000,
+      "actions": 525000,
+      "checks": 14175000,
+      "all_pass": 4952,
+      "nominal_fails": 2471,
+      "changed": 3690,
+      "rounded_argmax_changes": 0
+    },
+    "drive": {
+      "requests": 4800,
+      "actions": 360000,
+      "checks": 12960000,
+      "all_pass": 1414,
+      "nominal_fails": 871,
+      "changed": 1233,
+      "rounded_argmax_changes": 0
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "shaft-drift-v1",
+  "motivation": "Explore the single A8 sleeve change in the short bearing panel. This is conditional on selection of this shaft.",
+  "parent_sha256": "06577e0c130423f37409a4d6571cc2448193887a21bc0b3c833f7a9512ab85d6",
+  "shaft": "A8x17",
+  "sleeve": "Z22",
+  "bands": [5, 8],
+  "register_angstrom": [0, 0.35],
+  "load_nn": 4.0,
+  "temperature_k": 300,
+  "seeds": [48781, 53917, 62773, 71843, 79349, 85297, 90659, 96443],
+  "warmup_steps": 4000,
+  "steps": 256000,
+  "dt_ps": 0.00025,
+  "sample_every": 40,
+  "omega_rad_ps": 0.5,
+  "primary": "Self-play minus supervised mean maximum absolute axial displacement in angstrom from release to 64 ps. Negative favors self-play.",
+  "secondary": "Length effect averaged over registers, register effect averaged over lengths, difference in register effects between lengths. Also report pre-release shift, 16 ps peak, 64 ps absolute offset, angular momentum, rotation, radial and bond diagnostics.",
+  "resampling": "Keep all four sleeves together for each heating seed. Report 5th and 95th percentiles of paired mean differences.",
+  "draws": 8192
+}

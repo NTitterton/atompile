@@ -1,0 +1,336 @@
+{
+  "version": "md22-motion-v1",
+  "plan": "ab8236b89c0439e9ecd7e13dcf88bc3826bd839680382e6386acfc3eef7eeb56",
+  "prompts": "6c7cad9b6f2d35c91db6ee0da0b59ad590874b2466956966551c2fe119846f0a",
+  "adapter": {
+    "placement": {
+      "weights": "053d0cc11b9b70cd7f73fbca2236dfbeb71e8f2eba9f09645df65a4eef039c2c",
+      "manifest": "e3b40785c29e65909241a225ed9808554865e799dfc52304eb0e91a6c7063016",
+      "single_prompt_checks": [
+        {
+          "index": 0,
+          "total_variation": 0.13344183093198078,
+          "top_agrees": false
+        },
+        {
+          "index": 512,
+          "total_variation": 0.051008797712094434,
+          "top_agrees": true
+        },
+        {
+          "index": 1023,
+          "total_variation": 0.09427606138283802,
+          "top_agrees": true
+        }
+      ],
+      "budget": 8192
+    },
+    "force": {
+      "weights": "01bf99a489ae26a59f3ebd6a4eaa82d6e7154f97cdf7cf9d11879207de97b8d2",
+      "manifest": "6335fcc575f2825078717bd39fe0a9b7d36942069d7caa0fc7840cf6caa65eb3",
+      "single_prompt_checks": [
+        {
+          "index": 0,
+          "total_variation": 0.032613615146594194,
+          "top_agrees": true
+        },
+        {
+          "index": 512,
+          "total_variation": 0.06499811989902357,
+          "top_agrees": true
+        },
+        {
+          "index": 1023,
+          "total_variation": 0.1121182976239263,
+          "top_agrees": true
+        }
+      ],
+      "budget": 8192
+    }
+  },
+  "radial": {
+    "training": "39d888b4f33a4729f987a4eaf86a7e2a72b1ae6a52a84733a3aa218517fccd23",
+    "inputs": "6c7cad9b6f2d35c91db6ee0da0b59ad590874b2466956966551c2fe119846f0a",
+    "algorithm": "8ed202e0c9216e913271ec314c0cdad57243c9f600a11c402f88da6cdcac6cda"
+  },
+  "work": {
+    "md22-cage": {
+      "trajectory": {
+        "intervals": 6101,
+        "mae_ev": 0.0028893966550161305,
+        "rmse_ev": 0.003655969619380064,
+        "mean_abs_delta_ev": 0.14526228078388378,
+        "median_rms_step_angstrom": 0.0166224505158006,
+        "max_step_angstrom": 0.09263490322858216,
+        "sign_count": 4732,
+        "sign_correct": 4732
+      },
+      "source_row": {
+        "intervals": 6101,
+        "mae_ev": 3.831145209050544,
+        "rmse_ev": 6.332291790952135,
+        "mean_abs_delta_ev": 0.7160497582663752,
+        "median_rms_step_angstrom": 2.426587644345368,
+        "max_step_angstrom": 8.828317428334499,
+        "sign_count": 5802,
+        "sign_correct": 3689
+      },
+      "input": "sha256:8ff76340ff52dc5419cbdefbf6a5f25a177c8c69e5fb2cd0ecbc56a20de1e5e5",
+      "frames_sha256": "2ce049da2f20d8d65cffa4d02c8d6e49a470d81f1f12d72fdba1f90ac10bde9f",
+      "method": "DFT-PBE+MBE",
+      "composition": "composition/H7,C30"
+    },
+    "md22-tube": {
+      "trajectory": {
+        "intervals": 5031,
+        "mae_ev": 0.005777243745467725,
+        "rmse_ev": 0.007507795171736258,
+        "mean_abs_delta_ev": 0.18753745951266787,
+        "median_rms_step_angstrom": 0.012567840796383118,
+        "max_step_angstrom": 0.07886660373303465,
+        "sign_count": 4098,
+        "sign_correct": 4098
+      },
+      "source_row": {
+        "intervals": 5031,
+        "mae_ev": 1.7903668715513148,
+        "rmse_ev": 3.14122154239701,
+        "mean_abs_delta_ev": 3.5298193630199086,
+        "median_rms_step_angstrom": 0.6907899465565625,
+        "max_step_angstrom": 2.9638220834187186,
+        "sign_count": 4984,
+        "sign_correct": 4313
+      },
+      "input": "sha256:f697c985fec571bbaa744e03f717dabb362191d1d9f2540368f80d52079c0376",
+      "frames_sha256": "18d44376434e63f6c7e0551646e395dd1bcc7394a15333f6b5d326193a9adaa4",
+      "method": "DFT-PBE+MBE",
+      "composition": "composition/H22,C163"
+    }
+  },
+  "samples": 1024,
+  "scores": {
+    "by_policy": {
+      "away": {
+        "all": {
+          "sites": 1024,
+          "correct": 330,
+          "positive": 587,
+          "alignment": 0.0934544317908021,
+          "accuracy": 0.322265625,
+          "downhill": 0.5732421875
+        },
+        "md22-cage": {
+          "sites": 512,
+          "correct": 163,
+          "positive": 279,
+          "alignment": 0.049694834114256306,
+          "accuracy": 0.318359375,
+          "downhill": 0.544921875
+        },
+        "md22-tube": {
+          "sites": 512,
+          "correct": 167,
+          "positive": 308,
+          "alignment": 0.1372140294673479,
+          "accuracy": 0.326171875,
+          "downhill": 0.6015625
+        },
+        "C": {
+          "sites": 512,
+          "correct": 192,
+          "positive": 369,
+          "alignment": 0.3121705466056256,
+          "accuracy": 0.375,
+          "downhill": 0.720703125
+        },
+        "H": {
+          "sites": 512,
+          "correct": 138,
+          "positive": 218,
+          "alignment": -0.1252616830240214,
+          "accuracy": 0.26953125,
+          "downhill": 0.42578125
+        }
+      },
+      "radial": {
+        "all": {
+          "sites": 1024,
+          "correct": 628,
+          "positive": 916,
+          "alignment": 0.6118704253386404,
+          "accuracy": 0.61328125,
+          "downhill": 0.89453125
+        },
+        "md22-cage": {
+          "sites": 512,
+          "correct": 314,
+          "positive": 450,
+          "alignment": 0.5949529688637991,
+          "accuracy": 0.61328125,
+          "downhill": 0.87890625
+        },
+        "md22-tube": {
+          "sites": 512,
+          "correct": 314,
+          "positive": 466,
+          "alignment": 0.6287878818134817,
+          "accuracy": 0.61328125,
+          "downhill": 0.91015625
+        },
+        "C": {
+          "sites": 512,
+          "correct": 261,
+          "positive": 430,
+          "alignment": 0.5071231978404303,
+          "accuracy": 0.509765625,
+          "downhill": 0.83984375
+        },
+        "H": {
+          "sites": 512,
+          "correct": 367,
+          "positive": 486,
+          "alignment": 0.7166176528368505,
+          "accuracy": 0.716796875,
+          "downhill": 0.94921875
+        }
+      },
+      "placement": {
+        "all": {
+          "sites": 1024,
+          "correct": 286,
+          "positive": 522,
+          "alignment": 0.010935436061564016,
+          "accuracy": 0.279296875,
+          "downhill": 0.509765625
+        },
+        "md22-cage": {
+          "sites": 512,
+          "correct": 144,
+          "positive": 249,
+          "alignment": -0.022008816545432585,
+          "accuracy": 0.28125,
+          "downhill": 0.486328125
+        },
+        "md22-tube": {
+          "sites": 512,
+          "correct": 142,
+          "positive": 273,
+          "alignment": 0.04387968866856062,
+          "accuracy": 0.27734375,
+          "downhill": 0.533203125
+        },
+        "C": {
+          "sites": 512,
+          "correct": 160,
+          "positive": 318,
+          "alignment": 0.17441043841371678,
+          "accuracy": 0.3125,
+          "downhill": 0.62109375
+        },
+        "H": {
+          "sites": 512,
+          "correct": 126,
+          "positive": 204,
+          "alignment": -0.15253956629058874,
+          "accuracy": 0.24609375,
+          "downhill": 0.3984375
+        }
+      },
+      "force": {
+        "all": {
+          "sites": 1024,
+          "correct": 409,
+          "positive": 680,
+          "alignment": 0.245513720412743,
+          "accuracy": 0.3994140625,
+          "downhill": 0.6640625
+        },
+        "md22-cage": {
+          "sites": 512,
+          "correct": 213,
+          "positive": 339,
+          "alignment": 0.24787294338153432,
+          "accuracy": 0.416015625,
+          "downhill": 0.662109375
+        },
+        "md22-tube": {
+          "sites": 512,
+          "correct": 196,
+          "positive": 341,
+          "alignment": 0.24315449744395165,
+          "accuracy": 0.3828125,
+          "downhill": 0.666015625
+        },
+        "C": {
+          "sites": 512,
+          "correct": 195,
+          "positive": 375,
+          "alignment": 0.3282287910457892,
+          "accuracy": 0.380859375,
+          "downhill": 0.732421875
+        },
+        "H": {
+          "sites": 512,
+          "correct": 214,
+          "positive": 305,
+          "alignment": 0.16279864977969677,
+          "accuracy": 0.41796875,
+          "downhill": 0.595703125
+        }
+      }
+    },
+    "force_minus": {
+      "placement": {
+        "alignment": {
+          "mean": 0.23457828435117895,
+          "p05": 0.20248749873353775,
+          "p95": 0.26544439691407773
+        },
+        "accuracy": {
+          "mean": 0.1201171875,
+          "p05": 0.1015625,
+          "p95": 0.138671875
+        },
+        "downhill": {
+          "mean": 0.154296875,
+          "p05": 0.134765625,
+          "p95": 0.171875
+        }
+      },
+      "radial": {
+        "alignment": {
+          "mean": -0.36635670492589745,
+          "p05": -0.4022699873045063,
+          "p95": -0.32869974663987384
+        },
+        "accuracy": {
+          "mean": -0.2138671875,
+          "p05": -0.23828125,
+          "p95": -0.1875
+        },
+        "downhill": {
+          "mean": -0.23046875,
+          "p05": -0.2578125,
+          "p95": -0.2021484375
+        }
+      },
+      "away": {
+        "alignment": {
+          "mean": 0.15205928862194087,
+          "p05": 0.12483794144249462,
+          "p95": 0.1788454491547204
+        },
+        "accuracy": {
+          "mean": 0.0771484375,
+          "p05": 0.0615234375,
+          "p95": 0.091796875
+        },
+        "downhill": {
+          "mean": 0.0908203125,
+          "p05": 0.07421875,
+          "p95": 0.107421875
+        }
+      }
+    }
+  }
+}

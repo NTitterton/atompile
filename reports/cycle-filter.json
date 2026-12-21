@@ -1,0 +1,1320 @@
+{
+  "study": {
+    "version": "nominal-turn-v1",
+    "motivation": "On the 72-request full-cycle comparison the validation-selected reviser had lower admissible delivery than the original ranking. Freeze every policy and all predictions. Diagnose selection within the same five proposals on disjoint requests.",
+    "revision_manifest": "5cb09f17577cb7909d9b70024df46fa595d263431ecb109ce271c4729d71c823",
+    "transfer_sha256": "91fea13715f8fbead2109c71ad8520a98f4f3ffdf985a7d4f7cc52eac248eae9",
+    "revision_sha256": "9a5ec6e63d5f36c58099cf35862aa522a7f62636ee9a21c97bfee651ee7dbf13",
+    "policies": [
+      "ranking",
+      "editor",
+      "revised",
+      "supervised",
+      "self_play",
+      "blind"
+    ],
+    "per_cell": 8,
+    "skip_per_cell": 3,
+    "calls": 5,
+    "selection": "For each original list, keep the highest short robust utility among proposals that pass a complete nominal cycle. If none pass, retain the original short-score winner. Earliest proposal breaks ties. Use neither the half-step check nor any stress outcome.",
+    "screen": [
+      "nominal"
+    ],
+    "refine_per_cell": 1,
+    "challenge": [
+      "near",
+      "far",
+      "reverse"
+    ],
+    "primary": "Selected self_play with nominal filter minus the same policy's original choice. Mean admissible delivery across the three hidden stresses with failures at zero.",
+    "secondary": "Pass fraction and success on all three. Also compare the six policies at equal budgets. Hindsight best over the five is diagnostic only. Sum load delivery over the same three challenges to choose the diagnostic best, breaking ties by first proposal.",
+    "draws": 4096,
+    "strata": [
+      "mesh",
+      "load",
+      "pitch"
+    ],
+    "scope": "Follow-up within known test meshes and previously scored short grids. Installations and actions can overlap. Never use this study to update a checkpoint."
+  },
+  "proposals": "e34be193419b729698a0cb5b1bc7b620ec05c93d791deffd5abacfdd27db7ec4",
+  "lock": "a8e9715910784c8b2885419f92ad6ab4d663d807d18f7029b542521544c0f4b6",
+  "screen": {
+    "recipe": "1d52b4dc22fa63c47d308909741b2d8597ad7f3337716bb3546844b7b7d08bc5",
+    "motions": "eb726d111716f80893b97945a03a0e5a59df632cd73b7596ecf67418da2423c5",
+    "build": {
+      "os": "Darwin",
+      "arch": "arm64",
+      "contact": "ab3ad3c07da6b3c69cb317e7a9280c9eac48e7b279c0b89f448bb1d5a46b5ab9",
+      "trajectory": "6419db395d71031c7eb230a726afa677fec43b6a9b7b6ac335bc694d3d1f5f7c"
+    },
+    "distinct": 2597,
+    "trials": 2920,
+    "steps": 274014420
+  },
+  "challenge": {
+    "recipe": "a61fd0e5fe90e207688e7200aa3341c3263c149f8b19a73ae20a182263b92f5d",
+    "motions": "b3989c9f981bd5c01974725644d8369ddf3ca98a45142340c4b24328bb0b39c4",
+    "build": {
+      "os": "Darwin",
+      "arch": "arm64",
+      "contact": "ab3ad3c07da6b3c69cb317e7a9280c9eac48e7b279c0b89f448bb1d5a46b5ab9",
+      "trajectory": "6419db395d71031c7eb230a726afa677fec43b6a9b7b6ac335bc694d3d1f5f7c"
+    },
+    "distinct": 2597,
+    "trials": 7791,
+    "steps": 546262341
+  },
+  "requests": 192,
+  "policies": {
+    "ranking": {
+      "changes": 10,
+      "no_nominal_pass": 138,
+      "any_all_three": 52,
+      "original": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 152,
+        "all_three": 40,
+        "delivery": 0.16212495135193264
+      },
+      "filtered": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 153,
+        "all_three": 40,
+        "delivery": 0.16199855274826033
+      },
+      "hindsight": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 171,
+        "all_three": 52,
+        "delivery": 0.19454602591911888
+      },
+      "mesh": {
+        "H16-S16": {
+          "changes": 9,
+          "no_nominal_pass": 15,
+          "any_all_three": 52,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 152,
+            "all_three": 40,
+            "delivery": 0.4863748540557979
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 153,
+            "all_three": 40,
+            "delivery": 0.485995658244781
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 170,
+            "all_three": 52,
+            "delivery": 0.5805211389741091
+          }
+        },
+        "S16-S32": {
+          "changes": 0,
+          "no_nominal_pass": 64,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          }
+        },
+        "S8-H16": {
+          "changes": 1,
+          "no_nominal_pass": 59,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 1,
+            "all_three": 0,
+            "delivery": 0.003116938783247642
+          }
+        }
+      },
+      "filtered_minus_original": {
+        "delivery": {
+          "n": 192,
+          "left": 0.16199855274826033,
+          "right": 0.16212495135193264,
+          "difference": -0.00012639860367227632,
+          "p05": -0.004627640736758043,
+          "p95": 0.003905212574526813,
+          "wins": 5,
+          "ties": 184,
+          "losses": 3
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.265625,
+          "right": 0.2638888888888889,
+          "difference": 0.001736111111111111,
+          "p05": -0.0017361111111111119,
+          "p95": 0.006944444444444444,
+          "wins": 2,
+          "ties": 189,
+          "losses": 1
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.20833333333333334,
+          "right": 0.20833333333333334,
+          "difference": 0.0,
+          "p05": -0.010416666666666666,
+          "p95": 0.010416666666666666,
+          "wins": 1,
+          "ties": 190,
+          "losses": 1
+        }
+      },
+      "hindsight_minus_filtered": {
+        "delivery": {
+          "n": 192,
+          "left": 0.19454602591911888,
+          "right": 0.16199855274826033,
+          "difference": 0.03254747317085855,
+          "p05": 0.025427651534608502,
+          "p95": 0.03982883293657631,
+          "wins": 50,
+          "ties": 142,
+          "losses": 0
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.296875,
+          "right": 0.265625,
+          "difference": 0.03125,
+          "p05": 0.020833333333333332,
+          "p95": 0.041666666666666664,
+          "wins": 18,
+          "ties": 174,
+          "losses": 0
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.2708333333333333,
+          "right": 0.20833333333333334,
+          "difference": 0.0625,
+          "p05": 0.036458333333333336,
+          "p95": 0.08854166666666667,
+          "wins": 12,
+          "ties": 180,
+          "losses": 0
+        }
+      }
+    },
+    "editor": {
+      "changes": 13,
+      "no_nominal_pass": 135,
+      "any_all_three": 53,
+      "original": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 157,
+        "all_three": 47,
+        "delivery": 0.17768164873841166
+      },
+      "filtered": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 157,
+        "all_three": 47,
+        "delivery": 0.1762388027120805
+      },
+      "hindsight": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 172,
+        "all_three": 53,
+        "delivery": 0.19957067744434284
+      },
+      "mesh": {
+        "H16-S16": {
+          "changes": 9,
+          "no_nominal_pass": 14,
+          "any_all_three": 53,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 157,
+            "all_three": 47,
+            "delivery": 0.533044946215235
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 157,
+            "all_three": 47,
+            "delivery": 0.5287164081362415
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 170,
+            "all_three": 53,
+            "delivery": 0.5936070008478362
+          }
+        },
+        "S16-S32": {
+          "changes": 0,
+          "no_nominal_pass": 64,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          }
+        },
+        "S8-H16": {
+          "changes": 4,
+          "no_nominal_pass": 57,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 2,
+            "all_three": 0,
+            "delivery": 0.005105031485192302
+          }
+        }
+      },
+      "filtered_minus_original": {
+        "delivery": {
+          "n": 192,
+          "left": 0.17623880271208056,
+          "right": 0.17768164873841166,
+          "difference": -0.0014428460263311484,
+          "p05": -0.003992140227667946,
+          "p95": 0.0013697689948428714,
+          "wins": 3,
+          "ties": 183,
+          "losses": 6
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.2725694444444444,
+          "right": 0.2725694444444444,
+          "difference": 0.0,
+          "p05": -0.005208333333333333,
+          "p95": 0.006944444444444445,
+          "wins": 1,
+          "ties": 189,
+          "losses": 2
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.24479166666666666,
+          "right": 0.24479166666666666,
+          "difference": 0.0,
+          "p05": -0.010416666666666666,
+          "p95": 0.010416666666666666,
+          "wins": 1,
+          "ties": 190,
+          "losses": 1
+        }
+      },
+      "hindsight_minus_filtered": {
+        "delivery": {
+          "n": 192,
+          "left": 0.19957067744434284,
+          "right": 0.17623880271208056,
+          "difference": 0.02333187473226231,
+          "p05": 0.017881141808143125,
+          "p95": 0.02911671668389954,
+          "wins": 53,
+          "ties": 139,
+          "losses": 0
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.2986111111111111,
+          "right": 0.2725694444444444,
+          "difference": 0.026041666666666668,
+          "p05": 0.015625,
+          "p95": 0.036458333333333336,
+          "wins": 13,
+          "ties": 179,
+          "losses": 0
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.2760416666666667,
+          "right": 0.24479166666666666,
+          "difference": 0.03125,
+          "p05": 0.015625,
+          "p95": 0.052083333333333336,
+          "wins": 6,
+          "ties": 186,
+          "losses": 0
+        }
+      }
+    },
+    "revised": {
+      "changes": 12,
+      "no_nominal_pass": 136,
+      "any_all_three": 54,
+      "original": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 157,
+        "all_three": 44,
+        "delivery": 0.1714558232663581
+      },
+      "filtered": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 159,
+        "all_three": 45,
+        "delivery": 0.17246670635103759
+      },
+      "hindsight": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 175,
+        "all_three": 54,
+        "delivery": 0.20227693220796084
+      },
+      "mesh": {
+        "H16-S16": {
+          "changes": 9,
+          "no_nominal_pass": 14,
+          "any_all_three": 54,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 157,
+            "all_three": 44,
+            "delivery": 0.5143674697990743
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 159,
+            "all_three": 45,
+            "delivery": 0.5174001190531128
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 172,
+            "all_three": 54,
+            "delivery": 0.598712988018635
+          }
+        },
+        "S16-S32": {
+          "changes": 0,
+          "no_nominal_pass": 64,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          }
+        },
+        "S8-H16": {
+          "changes": 3,
+          "no_nominal_pass": 58,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 3,
+            "all_three": 0,
+            "delivery": 0.008117808605247512
+          }
+        }
+      },
+      "filtered_minus_original": {
+        "delivery": {
+          "n": 192,
+          "left": 0.17246670635103759,
+          "right": 0.1714558232663581,
+          "difference": 0.0010108830846794884,
+          "p05": -0.0017112017452488447,
+          "p95": 0.004003368592565202,
+          "wins": 4,
+          "ties": 184,
+          "losses": 4
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.2760416666666667,
+          "right": 0.2725694444444444,
+          "difference": 0.003472222222222222,
+          "p05": -0.0017361111111111112,
+          "p95": 0.010416666666666666,
+          "wins": 2,
+          "ties": 189,
+          "losses": 1
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.234375,
+          "right": 0.22916666666666666,
+          "difference": 0.005208333333333333,
+          "p05": -0.005208333333333333,
+          "p95": 0.020833333333333332,
+          "wins": 2,
+          "ties": 189,
+          "losses": 1
+        }
+      },
+      "hindsight_minus_filtered": {
+        "delivery": {
+          "n": 192,
+          "left": 0.20227693220796086,
+          "right": 0.17246670635103759,
+          "difference": 0.02981022585692324,
+          "p05": 0.02361157901715364,
+          "p95": 0.036419632211755835,
+          "wins": 56,
+          "ties": 136,
+          "losses": 0
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.3038194444444444,
+          "right": 0.2760416666666667,
+          "difference": 0.02777777777777778,
+          "p05": 0.01909722222222222,
+          "p95": 0.03819444444444444,
+          "wins": 16,
+          "ties": 176,
+          "losses": 0
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.28125,
+          "right": 0.234375,
+          "difference": 0.046875,
+          "p05": 0.026041666666666668,
+          "p95": 0.06770833333333333,
+          "wins": 9,
+          "ties": 183,
+          "losses": 0
+        }
+      }
+    },
+    "supervised": {
+      "changes": 10,
+      "no_nominal_pass": 139,
+      "any_all_three": 49,
+      "original": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 143,
+        "all_three": 38,
+        "delivery": 0.1564381875939713
+      },
+      "filtered": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 145,
+        "all_three": 38,
+        "delivery": 0.1561947814643975
+      },
+      "hindsight": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 168,
+        "all_three": 49,
+        "delivery": 0.19595956939911693
+      },
+      "mesh": {
+        "H16-S16": {
+          "changes": 9,
+          "no_nominal_pass": 14,
+          "any_all_three": 49,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 143,
+            "all_three": 38,
+            "delivery": 0.4693145627819139
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 145,
+            "all_three": 38,
+            "delivery": 0.46858434439319246
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 166,
+            "all_three": 49,
+            "delivery": 0.5811360008675113
+          }
+        },
+        "S16-S32": {
+          "changes": 0,
+          "no_nominal_pass": 64,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          }
+        },
+        "S8-H16": {
+          "changes": 1,
+          "no_nominal_pass": 61,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 2,
+            "all_three": 0,
+            "delivery": 0.006742707329839495
+          }
+        }
+      },
+      "filtered_minus_original": {
+        "delivery": {
+          "n": 192,
+          "left": 0.1561947814643975,
+          "right": 0.1564381875939713,
+          "difference": -0.00024340612957380494,
+          "p05": -0.004830845618315773,
+          "p95": 0.003978538948489468,
+          "wins": 4,
+          "ties": 184,
+          "losses": 4
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.2517361111111111,
+          "right": 0.24826388888888887,
+          "difference": 0.003472222222222222,
+          "p05": -0.0017361111111111112,
+          "p95": 0.010416666666666666,
+          "wins": 2,
+          "ties": 189,
+          "losses": 1
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.19791666666666666,
+          "right": 0.19791666666666666,
+          "difference": 0.0,
+          "p05": -0.010416666666666666,
+          "p95": 0.010416666666666666,
+          "wins": 1,
+          "ties": 190,
+          "losses": 1
+        }
+      },
+      "hindsight_minus_filtered": {
+        "delivery": {
+          "n": 192,
+          "left": 0.19595956939911693,
+          "right": 0.1561947814643975,
+          "difference": 0.03976478793471944,
+          "p05": 0.031427480135566795,
+          "p95": 0.0482947007002256,
+          "wins": 55,
+          "ties": 137,
+          "losses": 0
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.2916666666666667,
+          "right": 0.2517361111111111,
+          "difference": 0.03993055555555556,
+          "p05": 0.027777777777777776,
+          "p95": 0.05208333333333334,
+          "wins": 20,
+          "ties": 172,
+          "losses": 0
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.2552083333333333,
+          "right": 0.19791666666666666,
+          "difference": 0.057291666666666664,
+          "p05": 0.03125,
+          "p95": 0.08333333333333333,
+          "wins": 11,
+          "ties": 181,
+          "losses": 0
+        }
+      }
+    },
+    "self_play": {
+      "changes": 17,
+      "no_nominal_pass": 135,
+      "any_all_three": 52,
+      "original": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 145,
+        "all_three": 38,
+        "delivery": 0.1572961319129377
+      },
+      "filtered": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 150,
+        "all_three": 40,
+        "delivery": 0.1615400132523329
+      },
+      "hindsight": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 172,
+        "all_three": 52,
+        "delivery": 0.20005826968158655
+      },
+      "mesh": {
+        "H16-S16": {
+          "changes": 13,
+          "no_nominal_pass": 14,
+          "any_all_three": 52,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 145,
+            "all_three": 38,
+            "delivery": 0.4718883957388131
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 150,
+            "all_three": 40,
+            "delivery": 0.4846200397569987
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 171,
+            "all_three": 52,
+            "delivery": 0.5971620319247044
+          }
+        },
+        "S16-S32": {
+          "changes": 0,
+          "no_nominal_pass": 64,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          }
+        },
+        "S8-H16": {
+          "changes": 4,
+          "no_nominal_pass": 57,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 1,
+            "all_three": 0,
+            "delivery": 0.0030127771200552113
+          }
+        }
+      },
+      "filtered_minus_original": {
+        "delivery": {
+          "n": 192,
+          "left": 0.1615400132523329,
+          "right": 0.1572961319129377,
+          "difference": 0.00424388133939519,
+          "p05": -0.0016297126250704027,
+          "p95": 0.01055270176605033,
+          "wins": 7,
+          "ties": 180,
+          "losses": 5
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.2604166666666667,
+          "right": 0.2517361111111111,
+          "difference": 0.008680555555555558,
+          "p05": 0.0017361111111111108,
+          "p95": 0.017361111111111112,
+          "wins": 4,
+          "ties": 187,
+          "losses": 1
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.20833333333333334,
+          "right": 0.19791666666666666,
+          "difference": 0.010416666666666666,
+          "p05": -0.005208333333333333,
+          "p95": 0.026041666666666668,
+          "wins": 3,
+          "ties": 188,
+          "losses": 1
+        }
+      },
+      "hindsight_minus_filtered": {
+        "delivery": {
+          "n": 192,
+          "left": 0.20005826968158655,
+          "right": 0.1615400132523329,
+          "difference": 0.03851825642925364,
+          "p05": 0.029358447981217436,
+          "p95": 0.04781190148372022,
+          "wins": 51,
+          "ties": 141,
+          "losses": 0
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.2986111111111111,
+          "right": 0.2604166666666667,
+          "difference": 0.03819444444444445,
+          "p05": 0.024305555555555556,
+          "p95": 0.052083333333333336,
+          "wins": 18,
+          "ties": 174,
+          "losses": 0
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.2708333333333333,
+          "right": 0.20833333333333334,
+          "difference": 0.0625,
+          "p05": 0.036458333333333336,
+          "p95": 0.08854166666666667,
+          "wins": 12,
+          "ties": 180,
+          "losses": 0
+        }
+      }
+    },
+    "blind": {
+      "changes": 16,
+      "no_nominal_pass": 136,
+      "any_all_three": 54,
+      "original": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 147,
+        "all_three": 39,
+        "delivery": 0.16117634578799647
+      },
+      "filtered": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 153,
+        "all_three": 40,
+        "delivery": 0.16365545175001497
+      },
+      "hindsight": {
+        "requests": 192,
+        "trials": 576,
+        "passed": 175,
+        "all_three": 54,
+        "delivery": 0.20290550483603953
+      },
+      "mesh": {
+        "H16-S16": {
+          "changes": 13,
+          "no_nominal_pass": 14,
+          "any_all_three": 54,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 146,
+            "all_three": 39,
+            "delivery": 0.4820096558685187
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 152,
+            "all_three": 40,
+            "delivery": 0.48944697375457413
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 171,
+            "all_three": 54,
+            "delivery": 0.5975830257701242
+          }
+        },
+        "S16-S32": {
+          "changes": 0,
+          "no_nominal_pass": 64,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 0,
+            "all_three": 0,
+            "delivery": 0.0
+          }
+        },
+        "S8-H16": {
+          "changes": 3,
+          "no_nominal_pass": 58,
+          "any_all_three": 0,
+          "original": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 1,
+            "all_three": 0,
+            "delivery": 0.0015193814954707393
+          },
+          "filtered": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 1,
+            "all_three": 0,
+            "delivery": 0.0015193814954707393
+          },
+          "hindsight": {
+            "requests": 64,
+            "trials": 192,
+            "passed": 4,
+            "all_three": 0,
+            "delivery": 0.011133488737994347
+          }
+        }
+      },
+      "filtered_minus_original": {
+        "delivery": {
+          "n": 192,
+          "left": 0.16365545175001495,
+          "right": 0.16117634578799647,
+          "difference": 0.0024791059620184823,
+          "p05": -0.003527998290877202,
+          "p95": 0.008899680228079729,
+          "wins": 6,
+          "ties": 180,
+          "losses": 6
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.265625,
+          "right": 0.2552083333333333,
+          "difference": 0.010416666666666666,
+          "p05": -0.0017361111111111112,
+          "p95": 0.024305555555555552,
+          "wins": 4,
+          "ties": 186,
+          "losses": 2
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.20833333333333334,
+          "right": 0.203125,
+          "difference": 0.005208333333333333,
+          "p05": -0.010416666666666666,
+          "p95": 0.020833333333333332,
+          "wins": 3,
+          "ties": 187,
+          "losses": 2
+        }
+      },
+      "hindsight_minus_filtered": {
+        "delivery": {
+          "n": 192,
+          "left": 0.20290550483603953,
+          "right": 0.16365545175001495,
+          "difference": 0.03925005308602456,
+          "p05": 0.030595432074091367,
+          "p95": 0.04842054721134668,
+          "wins": 49,
+          "ties": 143,
+          "losses": 0
+        },
+        "pass_fraction": {
+          "n": 192,
+          "left": 0.3038194444444444,
+          "right": 0.265625,
+          "difference": 0.03819444444444444,
+          "p05": 0.026041666666666668,
+          "p95": 0.05034722222222223,
+          "wins": 19,
+          "ties": 173,
+          "losses": 0
+        },
+        "all_three": {
+          "n": 192,
+          "left": 0.28125,
+          "right": 0.20833333333333334,
+          "difference": 0.07291666666666667,
+          "p05": 0.046875,
+          "p95": 0.09895833333333333,
+          "wins": 14,
+          "ties": 178,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "filtered_self_play_minus": {
+    "ranking": {
+      "delivery": {
+        "n": 192,
+        "left": 0.1615400132523329,
+        "right": 0.16199855274826033,
+        "difference": -0.0004585394959274539,
+        "p05": -0.010395076931897947,
+        "p95": 0.010645289010926887,
+        "wins": 20,
+        "ties": 156,
+        "losses": 16
+      },
+      "pass_fraction": {
+        "n": 192,
+        "left": 0.2604166666666667,
+        "right": 0.265625,
+        "difference": -0.005208333333333332,
+        "p05": -0.017361111111111112,
+        "p95": 0.008680555555555556,
+        "wins": 5,
+        "ties": 178,
+        "losses": 9
+      },
+      "all_three": {
+        "n": 192,
+        "left": 0.20833333333333334,
+        "right": 0.20833333333333334,
+        "difference": 0.0,
+        "p05": -0.020833333333333332,
+        "p95": 0.020833333333333332,
+        "wins": 4,
+        "ties": 184,
+        "losses": 4
+      }
+    },
+    "editor": {
+      "delivery": {
+        "n": 192,
+        "left": 0.1615400132523329,
+        "right": 0.17623880271208056,
+        "difference": -0.014698789459747633,
+        "p05": -0.02543513049561469,
+        "p95": -0.0032160484110764173,
+        "wins": 23,
+        "ties": 144,
+        "losses": 25
+      },
+      "pass_fraction": {
+        "n": 192,
+        "left": 0.2604166666666667,
+        "right": 0.2725694444444444,
+        "difference": -0.012152777777777781,
+        "p05": -0.02777777777777778,
+        "p95": 0.005208333333333332,
+        "wins": 6,
+        "ties": 172,
+        "losses": 14
+      },
+      "all_three": {
+        "n": 192,
+        "left": 0.20833333333333334,
+        "right": 0.24479166666666666,
+        "difference": -0.036458333333333336,
+        "p05": -0.06770833333333333,
+        "p95": -0.005208333333333333,
+        "wins": 3,
+        "ties": 179,
+        "losses": 10
+      }
+    },
+    "revised": {
+      "delivery": {
+        "n": 192,
+        "left": 0.1615400132523329,
+        "right": 0.17246670635103759,
+        "difference": -0.010926693098704721,
+        "p05": -0.018967063430354345,
+        "p95": -0.00278784258846793,
+        "wins": 20,
+        "ties": 153,
+        "losses": 19
+      },
+      "pass_fraction": {
+        "n": 192,
+        "left": 0.2604166666666667,
+        "right": 0.2760416666666667,
+        "difference": -0.015625,
+        "p05": -0.02777777777777778,
+        "p95": -0.0034722222222222225,
+        "wins": 4,
+        "ties": 177,
+        "losses": 11
+      },
+      "all_three": {
+        "n": 192,
+        "left": 0.20833333333333334,
+        "right": 0.234375,
+        "difference": -0.026041666666666668,
+        "p05": -0.052083333333333336,
+        "p95": 0.0,
+        "wins": 3,
+        "ties": 181,
+        "losses": 8
+      }
+    },
+    "supervised": {
+      "delivery": {
+        "n": 192,
+        "left": 0.1615400132523329,
+        "right": 0.1561947814643975,
+        "difference": 0.0053452317879354,
+        "p05": 8.227259140296753e-05,
+        "p95": 0.010729555421690283,
+        "wins": 15,
+        "ties": 169,
+        "losses": 8
+      },
+      "pass_fraction": {
+        "n": 192,
+        "left": 0.2604166666666667,
+        "right": 0.2517361111111111,
+        "difference": 0.008680555555555558,
+        "p05": 0.0,
+        "p95": 0.019097222222222224,
+        "wins": 4,
+        "ties": 187,
+        "losses": 1
+      },
+      "all_three": {
+        "n": 192,
+        "left": 0.20833333333333334,
+        "right": 0.19791666666666666,
+        "difference": 0.010416666666666666,
+        "p05": -0.005208333333333333,
+        "p95": 0.026041666666666668,
+        "wins": 3,
+        "ties": 188,
+        "losses": 1
+      }
+    },
+    "blind": {
+      "delivery": {
+        "n": 192,
+        "left": 0.1615400132523329,
+        "right": 0.16365545175001495,
+        "difference": -0.0021154384976820673,
+        "p05": -0.007609638961396059,
+        "p95": 0.002992992022571132,
+        "wins": 10,
+        "ties": 167,
+        "losses": 15
+      },
+      "pass_fraction": {
+        "n": 192,
+        "left": 0.2604166666666667,
+        "right": 0.265625,
+        "difference": -0.005208333333333333,
+        "p05": -0.013888888888888888,
+        "p95": 0.0017361111111111117,
+        "wins": 2,
+        "ties": 186,
+        "losses": 4
+      },
+      "all_three": {
+        "n": 192,
+        "left": 0.20833333333333334,
+        "right": 0.20833333333333334,
+        "difference": 0.0,
+        "p05": -0.010416666666666666,
+        "p95": 0.010416666666666666,
+        "wins": 1,
+        "ties": 190,
+        "losses": 1
+      }
+    }
+  },
+  "refinement": {
+    "simulations": 323,
+    "nominal": 59,
+    "refined": 60,
+    "changed": 1
+  },
+  "primary": {
+    "n": 192,
+    "left": 0.1615400132523329,
+    "right": 0.1572961319129377,
+    "difference": 0.00424388133939519,
+    "p05": -0.0016297126250704027,
+    "p95": 0.01055270176605033,
+    "wins": 7,
+    "ties": 180,
+    "losses": 5
+  }
+}

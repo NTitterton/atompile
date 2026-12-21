@@ -1,0 +1,10 @@
+{
+  "version": "endurance-v1",
+  "origin": "tooth-v1",
+  "stages": {
+    "half": {"dt": 0.005, "pitches": 16},
+    "quarter": {"dt": 0.0025, "pitches": 16},
+    "ten_turns": {"dt": 0.005, "pitches": 160}
+  },
+  "block": 8
+}

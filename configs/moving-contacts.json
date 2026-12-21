@@ -1,0 +1,82 @@
+{
+  "version": "moving-contacts-1",
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "tables": [
+    "mobile_frames",
+    "mobile_topology"
+  ],
+  "split": "diagnostic",
+  "frames": 2504,
+  "topologies": 14,
+  "canonical": {
+    "study": "opened",
+    "design": "trim_league_uncut",
+    "driver_atoms": 4518,
+    "output_atoms": 11306
+  },
+  "contacts": {
+    "h15558": [
+      15558,
+      5632,
+      5373
+    ],
+    "h15703": [
+      15703,
+      5637,
+      4606
+    ]
+  },
+  "shell": 2,
+  "native": 32,
+  "atoms": 57,
+  "clearance_angstrom": 0.8,
+  "move_angstrom": 0.01,
+  "choices": [
+    "stay",
+    "away",
+    "toward"
+  ],
+  "criterion": "smallest energy on this frozen fragment, keeping the first option on ties",
+  "electronic_method": "GFN2-xTB",
+  "classical_method": "AIREBO",
+  "finite_difference": {
+    "step_angstrom": 0.00001,
+    "stage": "driven",
+    "time_ps": 3
+  },
+  "pbe": {
+    "studies": [
+      "search",
+      "opened"
+    ],
+    "design": "trim_league_uncut",
+    "plans": [
+      "warm-a",
+      "warm-b"
+    ],
+    "stage": "driven",
+    "time_ps": 3,
+    "reference": "RKS PBE-D3(BJ)",
+    "basis": "def2-svp",
+    "grid": 1,
+    "energy_positions": [
+      "stay",
+      "away",
+      "toward"
+    ],
+    "gradient_positions": [
+      "stay"
+    ]
+  },
+  "primary": {
+    "subset": "warm driven time > 0",
+    "unit": "each stored H observation",
+    "contrast": "GFN2-xTB change in eV after AIREBO choice relative to best electronic choice",
+    "sensitivity": [
+      "group duplicate geometries",
+      "equal trajectory weights",
+      "separate starting state",
+      "fixed midpoint PBE-D3(BJ)"
+    ]
+  }
+}

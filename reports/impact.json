@@ -1,0 +1,924 @@
+{
+  "config": "d2c4578315a792c6b048a191d007016e22a2846397ec4079a9bfd32b86908c42",
+  "replay_executable": "d114df29cc055a071e35bc01d1a51de4da6ea635c4604e5a7ba61c81066f4f84",
+  "source_index": "zero based S8 followed by S16. New caps use -1.",
+  "damped": {
+    "algorithm": "armijo-spring",
+    "source": "d85e8c040b0f33d1d450d0862da94d09aa64335d68fe45df5d313aa154c92c96",
+    "steps": 24,
+    "max_step_angstrom": 0.02,
+    "fixed_during_descent": "same end sites as free relaxation"
+  },
+  "opened": {
+    "algorithm": "open-interface",
+    "source": "01b4bdef8fa6a471bda9ca2a4f9ecb571a76169dc625b62a1cffd884ef7621a3",
+    "damped": {
+      "algorithm": "armijo-spring",
+      "source": "d85e8c040b0f33d1d450d0862da94d09aa64335d68fe45df5d313aa154c92c96",
+      "steps": 24,
+      "max_step_angstrom": 0.02,
+      "fixed_during_descent": "same end sites as free relaxation"
+    },
+    "settings": {
+      "target": 2.0,
+      "steps": 12,
+      "rings": 5
+    }
+  },
+  "groups": {
+    "trim_league": {
+      "attempts": [
+        {
+          "host": "spark",
+          "start_ps": 690,
+          "preparation": "direct",
+          "separation": {
+            "final": {
+              "gaps_angstrom": [
+                3.8796182961734877,
+                1.3000752096151753,
+                2.429315745906057,
+                2.1966741500249425,
+                2.1620182173365285,
+                2.1651102844025107,
+                2.4347671434819964,
+                2.194763727484868
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.3000752096151753,
+              "within_cutoff": 1,
+              "maximum_displacement_angstrom": 3.923072200571011,
+              "maximum_bond_length_change_angstrom": 3.346479864794048,
+              "longest_bond_angstrom": 4.428640475891965,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "3bf3053778452c063b3ec5cd4dfbc91ec42b831d52663f38b95aa5e90e8f057a",
+          "source": "08a403333d4bccd88cd8e2308a1065ce9f7c2efa4c837f55ef800e7edb99f93a",
+          "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+          "eligible": false,
+          "evaluations": 978,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15136,
+          "potential_ev": -89136.43360724814,
+          "energy_error_ev": 2.3283064365386963e-10,
+          "maximum_force_error_ev_a": 1.0300570482831527e-09,
+          "reaction_nn": 0.23103290591527642,
+          "force_norm_ev_a": 0.009808553503636233,
+          "minimum_gap_angstrom": 2.660928341536616,
+          "over_cutoff": 1,
+          "longest_bond_angstrom": 4.428640475891965,
+          "rms_displacement_angstrom": 0.9218054885252408,
+          "extra_contacts": [
+            [
+              14726,
+              4526,
+              1.3000752096151753
+            ]
+          ],
+          "changes": [
+            {
+              "sites": [
+                5552,
+                14588
+              ],
+              "source": [
+                5632,
+                15558
+              ],
+              "elements": [
+                6,
+                1
+              ],
+              "support": [
+                false,
+                false
+              ],
+              "initial_angstrom": 1.0821606110979167,
+              "final_angstrom": 4.428640475891965,
+              "cutoff_angstrom": 1.8
+            }
+          ]
+        },
+        {
+          "host": "spark",
+          "start_ps": 691,
+          "preparation": "direct",
+          "separation": {
+            "final": {
+              "gaps_angstrom": [
+                3.8920487335802516,
+                1.3000750119055466,
+                2.429342988006784,
+                2.1966564751928854,
+                2.162014781380429,
+                2.1651040077991923,
+                2.434730890328857,
+                2.1947505888218095
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.3000750119055466,
+              "within_cutoff": 1,
+              "maximum_displacement_angstrom": 3.93428224178638,
+              "maximum_bond_length_change_angstrom": 3.3557268634919466,
+              "longest_bond_angstrom": 4.437887474589863,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "9aa6dd0228d59f64eda9697a9a7ae9d92e52648d3957850dd04bc1dadcd41503",
+          "source": "08a403333d4bccd88cd8e2308a1065ce9f7c2efa4c837f55ef800e7edb99f93a",
+          "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+          "eligible": false,
+          "evaluations": 1023,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15136,
+          "potential_ev": -89136.42472578934,
+          "energy_error_ev": 7.8580342233181e-10,
+          "maximum_force_error_ev_a": 6.982702704929017e-10,
+          "reaction_nn": 0.21371805772992475,
+          "force_norm_ev_a": 0.008060654264013358,
+          "minimum_gap_angstrom": 2.6636850448037093,
+          "over_cutoff": 1,
+          "longest_bond_angstrom": 4.437887474589863,
+          "rms_displacement_angstrom": 0.9230756053610838,
+          "extra_contacts": [
+            [
+              14726,
+              4526,
+              1.3000750119055466
+            ]
+          ],
+          "changes": [
+            {
+              "sites": [
+                5552,
+                14588
+              ],
+              "source": [
+                5632,
+                15558
+              ],
+              "elements": [
+                6,
+                1
+              ],
+              "support": [
+                false,
+                false
+              ],
+              "initial_angstrom": 1.0821606110979167,
+              "final_angstrom": 4.437887474589863,
+              "cutoff_angstrom": 1.8
+            }
+          ]
+        },
+        {
+          "host": "spark",
+          "start_ps": 692,
+          "preparation": "direct",
+          "separation": {
+            "final": {
+              "gaps_angstrom": [
+                3.88409098633626,
+                1.3000755646250395,
+                2.4293620760959986,
+                2.1966369877605216,
+                2.16200900444391,
+                2.165096423775149,
+                2.4346986409918556,
+                2.1947376865626738
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.3000755646250397,
+              "within_cutoff": 1,
+              "maximum_displacement_angstrom": 3.9279875513163076,
+              "maximum_bond_length_change_angstrom": 3.3511434388940855,
+              "longest_bond_angstrom": 4.433304049992002,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "758975c475031eefe051cf75a9b93bdee0b058c56f48925f6b0dd2a0e81fc54d",
+          "source": "08a403333d4bccd88cd8e2308a1065ce9f7c2efa4c837f55ef800e7edb99f93a",
+          "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+          "eligible": false,
+          "evaluations": 1035,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 1.4210854715202004e-14,
+          "atoms": 15136,
+          "potential_ev": -89136.41757191284,
+          "energy_error_ev": 8.87666828930378e-10,
+          "maximum_force_error_ev_a": 4.3292135739995963e-10,
+          "reaction_nn": 0.19846138715616282,
+          "force_norm_ev_a": 0.00975201095540035,
+          "minimum_gap_angstrom": 2.6769194990336223,
+          "over_cutoff": 1,
+          "longest_bond_angstrom": 4.433304049992002,
+          "rms_displacement_angstrom": 0.9241590304170072,
+          "extra_contacts": [
+            [
+              14726,
+              4526,
+              1.3000755646250395
+            ]
+          ],
+          "changes": [
+            {
+              "sites": [
+                5552,
+                14588
+              ],
+              "source": [
+                5632,
+                15558
+              ],
+              "elements": [
+                6,
+                1
+              ],
+              "support": [
+                false,
+                false
+              ],
+              "initial_angstrom": 1.0821606110979167,
+              "final_angstrom": 4.433304049992002,
+              "cutoff_angstrom": 1.8
+            }
+          ]
+        },
+        {
+          "host": "mac",
+          "start_ps": 691,
+          "preparation": "direct",
+          "separation": {
+            "final": {
+              "gaps_angstrom": [
+                3.892399728103871,
+                1.3000753828164742,
+                2.4293381246234818,
+                2.1966576314653317,
+                2.162014606973694,
+                2.165103919864319,
+                2.4347350250377993,
+                2.1947516820299633
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.3000753828164742,
+              "within_cutoff": 1,
+              "maximum_displacement_angstrom": 3.9356894224643053,
+              "maximum_bond_length_change_angstrom": 3.357977635644015,
+              "longest_bond_angstrom": 4.440138246741932,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "a747976e9f20f32fa41e7dc47f049918459910eaff94873f384be2050680c841",
+          "source": "08a403333d4bccd88cd8e2308a1065ce9f7c2efa4c837f55ef800e7edb99f93a",
+          "library": "f2baffa73a1a4e58c5c8d82b6313045edbdcda543cc1d818ba29b9912fd38c3f",
+          "eligible": false,
+          "evaluations": 1021,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15136,
+          "potential_ev": -89136.42471270968,
+          "energy_error_ev": 2.1827872842550278e-10,
+          "maximum_force_error_ev_a": 1.027532601653429e-09,
+          "reaction_nn": 0.2137174653335952,
+          "force_norm_ev_a": 0.00943596164325068,
+          "minimum_gap_angstrom": 2.66109072630701,
+          "over_cutoff": 1,
+          "longest_bond_angstrom": 4.440138246741932,
+          "rms_displacement_angstrom": 0.9231386037623386,
+          "extra_contacts": [
+            [
+              14726,
+              4526,
+              1.3000753828164742
+            ]
+          ],
+          "changes": [
+            {
+              "sites": [
+                5552,
+                14588
+              ],
+              "source": [
+                5632,
+                15558
+              ],
+              "elements": [
+                6,
+                1
+              ],
+              "support": [
+                false,
+                false
+              ],
+              "initial_angstrom": 1.0821606110979167,
+              "final_angstrom": 4.440138246741932,
+              "cutoff_angstrom": 1.8
+            }
+          ]
+        },
+        {
+          "host": "spark",
+          "start_ps": 691,
+          "preparation": "damped",
+          "separation": {
+            "final": {
+              "gaps_angstrom": [
+                1.3000739918187758,
+                1.3000709674152617,
+                2.428877232271746,
+                2.196786092456198,
+                2.16208365199909,
+                2.165148293174645,
+                2.4342657399048644,
+                2.1948536677075117
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.3000709674152617,
+              "within_cutoff": 2,
+              "maximum_displacement_angstrom": 2.721950903218813,
+              "maximum_bond_length_change_angstrom": 0.1066549290502754,
+              "longest_bond_angstrom": 1.7130264695265984,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "d1cdbd3fbb8dcd573335823472ac58a5e5d7b15700f0c1cf4efd55a78e0bf99b",
+          "source": "08a403333d4bccd88cd8e2308a1065ce9f7c2efa4c837f55ef800e7edb99f93a",
+          "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+          "eligible": true,
+          "evaluations": 732,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15136,
+          "potential_ev": -89137.69821435478,
+          "energy_error_ev": 9.313225746154785e-10,
+          "maximum_force_error_ev_a": 1.2020844345969617e-09,
+          "reaction_nn": 0.214259249594379,
+          "force_norm_ev_a": 0.009929167196697387,
+          "minimum_gap_angstrom": 2.65506611373359,
+          "over_cutoff": 0,
+          "longest_bond_angstrom": 1.7130264695265984,
+          "rms_displacement_angstrom": 0.9196637168126824,
+          "extra_contacts": [
+            [
+              14588,
+              5293,
+              1.3000739918187758
+            ],
+            [
+              14726,
+              4526,
+              1.3000709674152617
+            ]
+          ],
+          "changes": []
+        },
+        {
+          "host": "spark",
+          "start_ps": 691,
+          "preparation": "opened",
+          "separation": {
+            "input_pairs": [
+              [
+                15558,
+                5373
+              ],
+              [
+                15703,
+                4606
+              ],
+              [
+                15817,
+                4895
+              ],
+              [
+                15817,
+                8789
+              ],
+              [
+                15818,
+                8757
+              ],
+              [
+                15819,
+                8773
+              ],
+              [
+                15820,
+                4805
+              ],
+              [
+                15820,
+                5748
+              ]
+            ],
+            "opened": {
+              "gaps_angstrom": [
+                2.0000575494125203,
+                2.0000473006229273,
+                2.0001297380890586,
+                2.0000681545317445,
+                2.0000556997900985,
+                2.0000576592557255,
+                2.000150856550571,
+                2.000036796970966
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.87704313378773,
+              "within_cutoff": 0,
+              "maximum_displacement_angstrom": 0.4901919549290101,
+              "maximum_bond_length_change_angstrom": 0.006053287866702339,
+              "longest_bond_angstrom": 1.7354439031523192,
+              "minimum_separation_angstrom": 1.0195087311747646
+            },
+            "maximum_seed_error_angstrom": 1.4210854715202004e-14,
+            "final": {
+              "gaps_angstrom": [
+                2.1803860607590972,
+                2.180522872821862,
+                2.428291605333532,
+                2.1967920275128034,
+                2.1619733225419457,
+                2.165046261296364,
+                2.4339668887764105,
+                2.1948323095579165
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 2.107145803451125,
+              "within_cutoff": 0,
+              "maximum_displacement_angstrom": 2.7206273101023517,
+              "maximum_bond_length_change_angstrom": 0.09956835408950315,
+              "longest_bond_angstrom": 1.7075407759180887,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "7ec5a612b01684446532e103dd40cb1f1619c8ff1f8b7b583da9c57310bcc390",
+          "source": "08a403333d4bccd88cd8e2308a1065ce9f7c2efa4c837f55ef800e7edb99f93a",
+          "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+          "eligible": true,
+          "evaluations": 785,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15136,
+          "potential_ev": -89139.42773695911,
+          "energy_error_ev": 9.167706593871117e-10,
+          "maximum_force_error_ev_a": 4.389844814560581e-10,
+          "reaction_nn": 0.21419041080174217,
+          "force_norm_ev_a": 0.009767667477823944,
+          "minimum_gap_angstrom": 2.6558437161677944,
+          "over_cutoff": 0,
+          "longest_bond_angstrom": 1.7075407759180887,
+          "rms_displacement_angstrom": 0.9193650091201645,
+          "extra_contacts": [],
+          "changes": []
+        }
+      ],
+      "damped_minus_direct_ev": -1.2734885654354002,
+      "opened_minus_damped_ev": -1.7295226043352159,
+      "across_hosts_same_changes": true
+    },
+    "trim_league_uncut": {
+      "attempts": [
+        {
+          "host": "spark",
+          "start_ps": 690,
+          "preparation": "direct",
+          "separation": {
+            "final": {
+              "gaps_angstrom": [
+                3.3324066584688565,
+                1.300075071672171,
+                2.429519478574368,
+                2.196654311884489,
+                2.162047038766578,
+                2.1651258699572535,
+                2.4348038506483003,
+                2.1946900829146574
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.300075071672171,
+              "within_cutoff": 1,
+              "maximum_displacement_angstrom": 3.4528997870823144,
+              "maximum_bond_length_change_angstrom": 2.9691501105970834,
+              "longest_bond_angstrom": 4.051310721695001,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "e1fa24f5970194971272692689d22e8d76e13dc0246d3f1646a168718b63a7e3",
+          "source": "d86c55f8b558d7ef2c86562e36a1acff6bd1bbbdcb7083401dc33e5ebeee4e98",
+          "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+          "eligible": false,
+          "evaluations": 947,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15824,
+          "potential_ev": -93182.55471448637,
+          "energy_error_ev": 2.9103830456733704e-11,
+          "maximum_force_error_ev_a": 6.074028870476332e-10,
+          "reaction_nn": 0.22600990765024973,
+          "force_norm_ev_a": 0.00906960291046393,
+          "minimum_gap_angstrom": 2.839625904232949,
+          "over_cutoff": 1,
+          "longest_bond_angstrom": 4.051310721695001,
+          "rms_displacement_angstrom": 0.955996105146725,
+          "extra_contacts": [
+            [
+              15703,
+              4606,
+              1.300075071672171
+            ]
+          ],
+          "changes": [
+            {
+              "sites": [
+                5632,
+                15558
+              ],
+              "source": [
+                5632,
+                15558
+              ],
+              "elements": [
+                6,
+                1
+              ],
+              "support": [
+                false,
+                false
+              ],
+              "initial_angstrom": 1.082160611097917,
+              "final_angstrom": 4.051310721695001,
+              "cutoff_angstrom": 1.8
+            }
+          ]
+        },
+        {
+          "host": "spark",
+          "start_ps": 691,
+          "preparation": "direct",
+          "separation": {
+            "final": {
+              "gaps_angstrom": [
+                3.172130773234437,
+                1.300075013532842,
+                2.429477616977318,
+                2.1966837770558216,
+                2.1620504899526254,
+                2.165133979701213,
+                2.434831214720483,
+                2.194706332278629
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.300075013532842,
+              "within_cutoff": 1,
+              "maximum_displacement_angstrom": 3.227242833489738,
+              "maximum_bond_length_change_angstrom": 2.706783795731396,
+              "longest_bond_angstrom": 3.7889444068293128,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "af146287ffa07dbfe8ecfa76e40a3b63094b87e8e21f80e7d77df069763b8b38",
+          "source": "d86c55f8b558d7ef2c86562e36a1acff6bd1bbbdcb7083401dc33e5ebeee4e98",
+          "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+          "eligible": false,
+          "evaluations": 921,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15824,
+          "potential_ev": -93182.56152744584,
+          "energy_error_ev": 4.511093720793724e-10,
+          "maximum_force_error_ev_a": 5.463613550789342e-10,
+          "reaction_nn": 0.26393936758417275,
+          "force_norm_ev_a": 0.009152819203858097,
+          "minimum_gap_angstrom": 2.688742424515296,
+          "over_cutoff": 1,
+          "longest_bond_angstrom": 3.7889444068293128,
+          "rms_displacement_angstrom": 0.9528619800291593,
+          "extra_contacts": [
+            [
+              15703,
+              4606,
+              1.300075013532842
+            ]
+          ],
+          "changes": [
+            {
+              "sites": [
+                5632,
+                15558
+              ],
+              "source": [
+                5632,
+                15558
+              ],
+              "elements": [
+                6,
+                1
+              ],
+              "support": [
+                false,
+                false
+              ],
+              "initial_angstrom": 1.0821606110979167,
+              "final_angstrom": 3.7889444068293128,
+              "cutoff_angstrom": 1.8
+            }
+          ]
+        },
+        {
+          "host": "spark",
+          "start_ps": 692,
+          "preparation": "direct",
+          "separation": {
+            "final": {
+              "gaps_angstrom": [
+                3.3356319137320294,
+                1.300074948307563,
+                2.4295015841036536,
+                2.1966590125248624,
+                2.16204321265633,
+                2.1651228196378427,
+                2.434758679094643,
+                2.1946960866933987
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.300074948307563,
+              "within_cutoff": 1,
+              "maximum_displacement_angstrom": 3.4571767391904036,
+              "maximum_bond_length_change_angstrom": 2.973220528266196,
+              "longest_bond_angstrom": 4.055381139364113,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "ece9d8ef562ec513989ffdd7bc1796c1fbb851341ab07745e96b28e5b65b8a39",
+          "source": "d86c55f8b558d7ef2c86562e36a1acff6bd1bbbdcb7083401dc33e5ebeee4e98",
+          "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+          "eligible": false,
+          "evaluations": 978,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15824,
+          "potential_ev": -93182.60225930755,
+          "energy_error_ev": 7.421476766467094e-10,
+          "maximum_force_error_ev_a": 3.185122954434453e-10,
+          "reaction_nn": 0.25651381166476445,
+          "force_norm_ev_a": 0.007401267176446915,
+          "minimum_gap_angstrom": 2.5264580648565547,
+          "over_cutoff": 1,
+          "longest_bond_angstrom": 4.055381139364113,
+          "rms_displacement_angstrom": 0.9542316791514736,
+          "extra_contacts": [
+            [
+              15703,
+              4606,
+              1.300074948307563
+            ]
+          ],
+          "changes": [
+            {
+              "sites": [
+                5632,
+                15558
+              ],
+              "source": [
+                5632,
+                15558
+              ],
+              "elements": [
+                6,
+                1
+              ],
+              "support": [
+                false,
+                false
+              ],
+              "initial_angstrom": 1.0821606110979167,
+              "final_angstrom": 4.055381139364113,
+              "cutoff_angstrom": 1.8
+            }
+          ]
+        },
+        {
+          "host": "mac",
+          "start_ps": 691,
+          "preparation": "direct",
+          "separation": {
+            "final": {
+              "gaps_angstrom": [
+                3.1696657980546923,
+                1.3000747962742885,
+                2.429479417359713,
+                2.1966832854046885,
+                2.162048280728546,
+                2.165135539274371,
+                2.4348252791511347,
+                2.1947114681575157
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.3000747962742885,
+              "within_cutoff": 1,
+              "maximum_displacement_angstrom": 3.2249520916774257,
+              "maximum_bond_length_change_angstrom": 2.704990287180155,
+              "longest_bond_angstrom": 3.787150898278072,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "b00d956089105856d0755a91e0662afdfa5be49160685611c936b08149049479",
+          "source": "d86c55f8b558d7ef2c86562e36a1acff6bd1bbbdcb7083401dc33e5ebeee4e98",
+          "library": "f2baffa73a1a4e58c5c8d82b6313045edbdcda543cc1d818ba29b9912fd38c3f",
+          "eligible": false,
+          "evaluations": 895,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15824,
+          "potential_ev": -93182.56151882884,
+          "energy_error_ev": 5.966285243630409e-10,
+          "maximum_force_error_ev_a": 2.3560177420112183e-10,
+          "reaction_nn": 0.2640306250624267,
+          "force_norm_ev_a": 0.00933063523002957,
+          "minimum_gap_angstrom": 2.6878753141020026,
+          "over_cutoff": 1,
+          "longest_bond_angstrom": 3.787150898278072,
+          "rms_displacement_angstrom": 0.9525051896131004,
+          "extra_contacts": [
+            [
+              15703,
+              4606,
+              1.3000747962742885
+            ]
+          ],
+          "changes": [
+            {
+              "sites": [
+                5632,
+                15558
+              ],
+              "source": [
+                5632,
+                15558
+              ],
+              "elements": [
+                6,
+                1
+              ],
+              "support": [
+                false,
+                false
+              ],
+              "initial_angstrom": 1.0821606110979167,
+              "final_angstrom": 3.787150898278072,
+              "cutoff_angstrom": 1.8
+            }
+          ]
+        },
+        {
+          "host": "spark",
+          "start_ps": 691,
+          "preparation": "damped",
+          "separation": {
+            "final": {
+              "gaps_angstrom": [
+                1.3000745019825668,
+                1.3000712141144748,
+                2.4290002784267526,
+                2.1968075931562088,
+                2.1621148997182824,
+                2.1651704228401174,
+                2.434346491849416,
+                2.194807593855814
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.3000712141144748,
+              "within_cutoff": 2,
+              "maximum_displacement_angstrom": 2.6695156226268573,
+              "maximum_bond_length_change_angstrom": 0.10671604062577678,
+              "longest_bond_angstrom": 1.7130384277991964,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "b7c4269925de542821e614009f1d34644e0973f18818e51ca3e481bfe2f86746",
+          "source": "d86c55f8b558d7ef2c86562e36a1acff6bd1bbbdcb7083401dc33e5ebeee4e98",
+          "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+          "eligible": true,
+          "evaluations": 711,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15824,
+          "potential_ev": -93183.83842040261,
+          "energy_error_ev": 3.346940502524376e-10,
+          "maximum_force_error_ev_a": 7.364597185127025e-10,
+          "reaction_nn": 0.26423388529381836,
+          "force_norm_ev_a": 0.009057115759212425,
+          "minimum_gap_angstrom": 2.686180496813607,
+          "over_cutoff": 0,
+          "longest_bond_angstrom": 1.7130384277991964,
+          "rms_displacement_angstrom": 0.9499213931604983,
+          "extra_contacts": [
+            [
+              15558,
+              5373,
+              1.3000745019825668
+            ],
+            [
+              15703,
+              4606,
+              1.3000712141144748
+            ]
+          ],
+          "changes": []
+        },
+        {
+          "host": "spark",
+          "start_ps": 691,
+          "preparation": "opened",
+          "separation": {
+            "input_pairs": [
+              [
+                15558,
+                5373
+              ],
+              [
+                15703,
+                4606
+              ],
+              [
+                15817,
+                4895
+              ],
+              [
+                15817,
+                8789
+              ],
+              [
+                15818,
+                8757
+              ],
+              [
+                15819,
+                8773
+              ],
+              [
+                15820,
+                4805
+              ],
+              [
+                15820,
+                5748
+              ]
+            ],
+            "opened": {
+              "gaps_angstrom": [
+                2.0000575494125212,
+                2.000047300622925,
+                2.0001297380890586,
+                2.0000681545317396,
+                2.000055699790099,
+                2.000057659255728,
+                2.000150856550568,
+                2.0000367969709667
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 1.877043133787692,
+              "within_cutoff": 0,
+              "maximum_displacement_angstrom": 0.4901919549289943,
+              "maximum_bond_length_change_angstrom": 0.0060532878666932355,
+              "longest_bond_angstrom": 1.7354439031523212,
+              "minimum_separation_angstrom": 1.0195087311747646
+            },
+            "maximum_seed_error_angstrom": 1.4210854715202004e-14,
+            "final": {
+              "gaps_angstrom": [
+                2.180370471608616,
+                2.1805480151867616,
+                2.4284207817168406,
+                2.196812200170108,
+                2.162004248337273,
+                2.1650675190601474,
+                2.4340437036535976,
+                2.1947873287036512
+              ],
+              "minimum_rim_h_to_bushing_carbon_angstrom": 2.107100344174558,
+              "within_cutoff": 0,
+              "maximum_displacement_angstrom": 2.6685701630594134,
+              "maximum_bond_length_change_angstrom": 0.09893799344615584,
+              "longest_bond_angstrom": 1.7075464637206321,
+              "minimum_separation_angstrom": 1.0195087311747646
+            }
+          },
+          "sha256": "7f2e5a5c72b0436137a86053f76e594b991a639e9fa1f362950188e15418969b",
+          "source": "d86c55f8b558d7ef2c86562e36a1acff6bd1bbbdcb7083401dc33e5ebeee4e98",
+          "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+          "eligible": true,
+          "evaluations": 723,
+          "clamped": 438,
+          "maximum_support_error_angstrom": 0.0,
+          "atoms": 15824,
+          "potential_ev": -93185.56768814812,
+          "energy_error_ev": 8.731149137020111e-10,
+          "maximum_force_error_ev_a": 3.781686261881967e-10,
+          "reaction_nn": 0.26384955633168655,
+          "force_norm_ev_a": 0.00776970119884455,
+          "minimum_gap_angstrom": 2.68775951600458,
+          "over_cutoff": 0,
+          "longest_bond_angstrom": 1.7075464637206321,
+          "rms_displacement_angstrom": 0.9495584911370608,
+          "extra_contacts": [],
+          "changes": []
+        }
+      ],
+      "damped_minus_direct_ev": -1.276892956768279,
+      "opened_minus_damped_ev": -1.7292677455116063,
+      "across_hosts_same_changes": true
+    }
+  }
+}

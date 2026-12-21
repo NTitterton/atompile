@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At the bushing · nanoLLM</title>
+<style>
+:root{--ink:#0c3334;--sub:#496766;--line:#c7d4cc;--paper:#f6f6f0;--blue:#2465b2;--red:#b94b2c;--jade:#006555;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.48 system-ui,-apple-system,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+main{max-width:1216px;margin:auto;padding:23px clamp(14px,4vw,54px) 56px}
+header,.row,.bar,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding-bottom:10px}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.045em}
+small,.key{font:600 11px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(38px,4.8vw,60px)/1.12 Georgia,serif;letter-spacing:-.052em;margin:25px 0 8px}
+h2{font:500 29px/1.2 Georgia,serif;letter-spacing:-.03em;margin:28px 0 8px}
+h3{font-size:16px;font-weight:660;letter-spacing:-.025em}
+p{color:var(--sub);max-width:80ch}
+.lead{font-size:16px;max-width:74ch}
+input,button,select{font:inherit;color:inherit;accent-color:var(--jade)}
+button,select{border:1px solid var(--line);padding:7px 12px;border-radius:7px;background:#fffdf9;cursor:pointer;font-size:14px}
+button:hover,select:hover{border-color:var(--jade);background:#edf5f0}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #d98a3b;outline-offset:3px}
+button.active{color:white;background:var(--jade);border-color:var(--jade)}
+label{display:inline-flex;align-items:center;gap:9px}
+.bar{padding:17px 0;margin:22px 0 0;border-top:1px solid var(--line)}
+.tab{display:inline-flex;gap:4px}
+.panel{background:#fffefa;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.19fr);gap:15px}
+.head{padding:16px 17px 10px;gap:7px}
+#scene,#graph{display:block;width:100%;touch-action:none}
+#scene{height:354px;cursor:grab}
+#scene:active{cursor:grabbing}
+#graph{height:229px;cursor:crosshair}
+.actions{padding:0 16px 13px;font-size:13px}
+.actions button{padding:5px 11px;font-size:13px}
+.description{padding:14px 17px;min-height:95px;background:#f0f4ed;border-top:1px solid var(--line)}
+.description p{font-size:13px;margin-top:4px}
+#atom{overflow-wrap:anywhere}
+.switches{display:flex;gap:5px;align-items:center}
+.switches button{padding:5px 10px;font-size:13px}
+.meter{padding:0 17px 13px}
+.meter label{display:flex;justify-content:space-between;font-size:13px}
+output{font:600 14px var(--mono);color:var(--ink)}
+.arrows{display:flex;align-items:center;gap:7px;margin-top:5px}
+.arrows button{padding:4px 9px;font-size:16px}
+input[type=range]{min-width:50px;flex:1;cursor:ew-resize}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-top:1px solid var(--line);padding:10px 15px;text-align:right}
+th{font-size:12px;font-weight:600;color:var(--sub)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+td:not(:first-child){font-family:var(--mono);font-size:13px;white-space:nowrap}
+tbody tr.current{background:#e9f1eb}
+.legend{display:inline-block;margin-right:8px;width:.68em;height:.68em;vertical-align:1px}
+.a{background:var(--red);border-radius:50%}
+.x{background:var(--blue)}
+.p{background:var(--ink);transform:rotate(45deg)}
+.tiny{font-size:13px;margin-top:10px}
+#summary{margin:16px 0 7px}
+#summary table{background:#fffefa}
+#summary th{border-top:none}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:20px 0 26px}
+.note p{font-size:14px;padding-top:5px}
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+a{color:var(--jade)}
+abbr{font-variant-numeric:tabular-nums}
+@media(max-width:860px){.split{grid-template-columns:1fr}#scene{height:315px}.description{min-height:0}.bar{justify-content:flex-start;gap:14px}.note{gap:16px}}
+@media(max-width:540px){main{padding:14px 12px 34px}header small{font-size:9px}h1{font-size:39px}.lead{font-size:15px}.bar{margin-top:15px;gap:9px}.bar label{flex:1;justify-content:space-between}.bar label select{width:115px}.bar .tab{width:100%}.bar button{flex:1}#scene{height:278px}#graph{height:202px}.head{padding:13px 12px 7px}.meter{padding:0 10px 12px}th,td{padding:9px 8px}.note{grid-template-columns:1fr;gap:21px}td,td:not(:first-child){font-size:12px}th{font-size:11px}.actions{padding:0 10px 10px}#summary th,#summary td{padding:9px 5px}#summary td:first-child{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">nanoLLM</span><small>AtomPile &nbsp; / &nbsp; Bushing contacts</small></header>
+<h1>At the bushing</h1>
+<p class="lead">A rim hydrogen sits close to a carbon on the same rotor. Move just that hydrogen and compare the energy and force from three different calculations.</p>
+<div class="bar">
+  <label><span class="key">Rim site</span><select id="site"><option value="15558">H 15558</option><option value="15703">H 15703</option></select></label>
+  <label><span class="key">Fragment</span><select id="size"><option value="1">30 atoms</option><option value="2" selected>57 atoms</option><option value="3">115 atoms</option></select></label>
+  <div class="tab" role="group" aria-label="Preparation"><button id="damped">Compressed</button><button id="opened">Opened</button></div>
+</div>
+<div class="split">
+  <section class="panel">
+    <div class="row head"><h3 id="formula">Local geometry</h3><small id="gap"></small></div>
+    <canvas id="scene" role="img" aria-label="Rotatable ball and stick view of the measured hydrogen, its parent and the nearby bushing carbon"></canvas>
+    <div class="actions"><label><input id="context" type="checkbox" checked>Rest of fragment</label><span class="switches"><button id="fit">Fit all</button><button id="reset">Reset view</button></span></div>
+    <div class="description"><strong id="atom"></strong><p id="details"></p></div>
+  </section>
+  <section class="panel">
+    <div class="row head"><h3 id="chartTitle">Force along the contact</h3><div class="switches" role="group" aria-label="Quantity"><button id="force">Force</button><button id="energy">Energy</button></div></div>
+    <canvas id="graph" role="img" aria-label="Energy or projected force versus displacement from the relaxed geometry"></canvas>
+    <div class="meter">
+      <label for="shift">H displacement <output id="offset" for="shift"></output></label>
+      <div class="arrows"><button id="prev" aria-label="Previous displacement">−</button><input id="shift" type="range" min="0" max="50" value="25"><button id="next" aria-label="Next displacement">+</button></div>
+      <div class="row" style="font-size:13px"><label><input id="near" type="checkbox">Zoom to ±0.01 Å</label><button id="zero">Return to zero</button></div>
+    </div>
+    <table aria-label="Measurements at current displacement">
+      <thead><tr><th>Calculation</th><th>ΔE (eV)</th><th>Force (eV/Å)</th></tr></thead>
+      <tbody id="readings" aria-live="polite"></tbody>
+    </table>
+  </section>
+</div>
+<p class="tiny">Drag the fragment to turn it. Click a site to identify it. The dotted line measures the gap from the bushing carbon to H. Positive displacement increases that gap. Positive force pushes H away from the bushing.</p>
+<h2>Does fragment size matter?</h2>
+<p>Compare the force in eV/Å at zero displacement before moving H. Each shell preserves more of the original rotor. The full-machine value uses the same hydrogen in the 15,824-atom control.</p>
+<div id="summary" class="panel"><table aria-label="Contact forces by fragment size at zero displacement">
+<thead><tr><th>Atoms</th><th>AIREBO</th><th>GFN2-xTB</th><th>PBE-D3(BJ)</th></tr></thead>
+<tbody id="shells"></tbody>
+</table></div>
+<div class="note"><section><h3>What was measured</h3><p id="compare"></p></section><section><h3>Where the comparison ends</h3><p>The two preparations differ in many atom positions. Each curve holds every atom except H fixed and has its own zero of energy. A low sample at an endpoint does not locate a minimum. No calculation here predicts how long the machine will run.</p></section></div>
+<footer><span>Intact S8–S16 control &nbsp;·&nbsp; 691 ps &nbsp;·&nbsp; <a href="../../docs/contacts.md">Protocol and sources</a></span><span id="hash"></span></footer>
+</main>
+<script type="application/json" id="dataset">%%MEASUREMENTS%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), set=(id,value)=>$(id).textContent=value;
+const study=JSON.parse($("dataset").textContent);
+const methods=[
+  {key:"airebo",label:"AIREBO",color:"#b94b2c",shape:"a"},
+  {key:"xtb",label:"GFN2-xTB",color:"#2465b2",shape:"x"},
+  {key:"pbe-def2-svp-1",label:"PBE-D3(BJ)",color:"#0c3334",shape:"p"}
+];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), norm=v=>Math.hypot(...v), unit=v=>v.map(x=>x/norm(v));
+const scale=(a,k)=>a.map(v=>v*k), plus=(a,b)=>a.map((v,i)=>v+b[i]), minus=(a,b)=>a.map((v,i)=>v-b[i]);
+const cross=([x,y,z],[X,Y,Z])=>[y*Z-z*Y,z*X-x*Z,x*Y-y*X];
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+const fmt=(v,places=3)=>v==null?"—":Math.abs(v)<.5*10**-places?(0).toFixed(places):(v<0?"−":"+")+Math.abs(v).toFixed(places);
+const selected=(id,state)=>{$(id).classList.toggle("active",state);$(id).setAttribute("aria-pressed",String(state))};
+let pose="damped", measure=2, entry, points, k=0, selectedAtom, yaw=0,pitch=0,whole=false, hits=[], chart={};
+const record=size=>study.records["h"+$("site").value+"-"+size+"-"+pose];
+const sample=(series,dx)=>series?.find(s=>Math.abs(s[0]-dx)<1e-10);
+function canvas(id){
+  const c=$(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(2.5,window.devicePixelRatio||1);
+  c.width=Math.round(d*w); c.height=Math.round(d*h);
+  const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);
+  g.fillStyle="#fffefa";g.fillRect(0,0,w,h);
+  return {g,w,h};
+}
+function line(g,a,b,color,width=1,dash=[]){
+  g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.lineCap="round";g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);
+}
+function label(g,text,x,y,color,side="center",font="12px system-ui"){
+  g.fillStyle=color;g.font=font;g.textBaseline="middle";g.textAlign=side;g.fillText(text,x,y);
+}
+function poseView(){
+  const {g,w,h}=canvas("scene"), [i,j,b]=entry.center;
+  const dx=points[k][0], xyz=entry.at.slice();xyz[i]=scale(entry.direction,dx);
+  const u=entry.direction, v=unit(cross(cross(u,entry.at[j]),u)), normal=unit(cross(u,v));
+  const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const projected=xyz.map(p=>{
+    const a=dot(p,u),b=dot(p,v),z=dot(p,normal);
+    const x=c*a+s*z,t=c*z-s*a;
+    return [x,sp*t-cp*b,sp*b+cp*t];
+  });
+  const use=whole?projected:entry.center.map(a=>projected[a]);
+  const bounds=[0,1].map(i=>{
+    const values=use.map(p=>p[i]); return [Math.min(...values),Math.max(...values)];
+  });
+  const origin=bounds.map(([a,b])=>(a+b)*.5);
+  const factor=whole?Math.min((w-32)/(bounds[0][1]-bounds[0][0]+.9),(h-28)/(bounds[1][1]-bounds[1][0]+.9)):Math.min(w/4.65,h/3.52);
+  const p=projected.map(([x,y,z])=>[w*.5+(x-origin[0])*factor,h*.49+(y-origin[1])*factor,z]);
+  const axis=new Set(entry.center), extra=$("context").checked;
+  const colors=["#cc5b25","#087462","#385ea4"];
+  const radius=a=>Math.max(whole?3.4:6,(entry.z[a]===6 ? .225 : .148)*factor)*(axis.has(a)?1.16:1);
+  const front=projected.map((a,i)=>i).sort((a,b)=>p[a][2]-p[b][2]);
+  const atoms=front.filter(a=>axis.has(a)||extra);
+  const layers=[false,true];
+  hits=[];
+  for(const focus of layers){
+    g.globalAlpha=focus?1:(whole ? .75 : .29);
+    for(const [a,d] of entry.bonds){
+      if((axis.has(a)&&axis.has(d))!==focus||(!extra&&!focus))continue;
+      line(g,p[a],p[d],focus?"#618682":"#91aca8",focus?Math.max(3,.087*factor):Math.max(1.4,.047*factor));
+    }
+    if(focus)line(g,p[i],p[b],"#2b4451",2,[2.3,5]);
+    for(const a of atoms){
+      if(axis.has(a)!==focus)continue;
+      const [x,y]=p[a],r=radius(a);
+      if(x<-r||x>w+r||y<-r||y>h+r)continue;
+      const color=focus?colors[entry.center.indexOf(a)]:(entry.z[a]===6?"#58827b":"#b4c8bd");
+      const grad=g.createRadialGradient(x-r*.36,y-r*.45,.05*r,x,y,r);
+      grad.addColorStop(0,"#fffef1");grad.addColorStop(.47,color);grad.addColorStop(1,focus?"#173c40":"#608682");
+      g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=grad;g.fill();
+      if(a===selectedAtom){g.strokeStyle=color;g.lineWidth=1.5;g.beginPath();g.arc(x,y,r+3,0,Math.PI*2);g.stroke()}
+      hits.push({x,y,r,a});
+    }
+  }
+  g.globalAlpha=1;
+  const markers=[["H "+entry.source[i],i,colors[0]],["Rim C",j,colors[1]],["Bushing C",b,colors[2]]];
+  if(!whole){
+    const used=[];
+    for(const [tag,a,color] of markers){
+      const [x,y]=p[a],right=tag.length*3.5+8;
+      const xx=clamp(x,right+2,w-right-2);
+      const sign=y<h*.46?-1:1;
+      const options=[y+sign*(radius(a)+24),y-sign*(radius(a)+24),22,h-22].map(q=>clamp(q,15,h-15));
+      const votes=q=>used.filter(m=>Math.abs(q-m[1])<24&&Math.abs(xx-m[0])<m[2]+right+3).length*5+entry.center.filter(d=>Math.abs(xx-p[d][0])<radius(d)+right&&Math.abs(q-p[d][1])<radius(d)+13).length;
+      const yy=options.sort((a,b)=>votes(a)-votes(b))[0];used.push([xx,yy,right]);
+      g.fillStyle="#fffefaed";g.fillRect(xx-right,yy-10,right*2,20);
+      label(g,tag,xx,yy,color,"center","600 12px system-ui");
+    }
+  }
+  const d=norm(minus(xyz[b],xyz[i]));
+  set("gap",d.toFixed(5)+" Å gap");
+  const a=selectedAtom,cap=a>=entry.source.length;
+  set("atom",(entry.z[a]===6?"Carbon":"Hydrogen")+(cap?" · added cap":" · source "+entry.source[a])+" · local "+a);
+  const neighbors=entry.bonds.filter(e=>e.includes(a)).map(e=>e[0]===a?e[1]:e[0]);
+  const info=a===i?"Rim bond "+norm(minus(xyz[j],xyz[i])).toFixed(4)+" Å. The nearest bushing carbon is source "+entry.source[b]+".":(cap?"Terminated cut edge. ":"")+"Connected local sites "+neighbors.join(", ")+". Distance to the selected H is "+norm(minus(xyz[a],xyz[i])).toFixed(4)+" Å.";
+  set("details",info);
+  $("scene").setAttribute("aria-label", $("atom").textContent+". "+info+" Contact gap "+d.toFixed(5)+" angstroms.");
+}
+
+function plot(){
+  const {g,w,h}=canvas("graph"),dx=points[k][0],extent=points.at(-1)[0];
+  const displayed=methods.map(m=>(entry.series[m.key]||[]).filter(r=>Math.abs(r[0])<=extent+1e-12));
+  const vals=displayed.flat().map(r=>r[measure]);
+  const lo=Math.min(0,...vals),hi=Math.max(0,...vals),range=Math.max(1e-8,hi-lo);
+  const l=w>=450?64:53,r=w-28,t=23,b=h-34;
+  const x=v=>l+(v+extent)*(r-l)/2/extent;
+  const y=v=>t+(hi+range*.075-v)*(b-t)/(range*1.15);
+  chart={l,r,extent};
+  const exp=10**Math.floor(Math.log10(range/4)),step=[1,2,2.5,5,10].find(a=>exp*a>=range/4)*exp;
+  for(let val=Math.ceil((lo-.035*range)/step)*step;val<=hi+.035*range;val+=step){
+    line(g,[l,y(val)],[r,y(val)],Math.abs(val)<1e-9?"#849990":"#e3e8e2");
+    const v=Math.abs(val)<1e-10?0:+val.toPrecision(3);
+    label(g,String(v).replace("-","−"),l-7,y(val),"#496766","right","11px ui-monospace,monospace");
+  }
+  label(g,measure===2?"eV/Å":"eV",l,11,"#496766","left","600 11px system-ui");
+  for(const q of w<380?[-1,0,1]:[-1,-.5,0,.5,1]){
+    const a=extent*q;
+    label(g,a===0?"0 Å":fmt(a,extent<.1?3:2),x(a),b+17,"#496766","center","11px ui-monospace,monospace");
+  }
+  line(g,[x(0),t],[x(0),b],"#acbeb6",1,[4,3]);
+  line(g,[x(dx),t-1],[x(dx),b+2],"#47615a",1.2);
+  const point=(m,X,Y,size)=>{
+    g.save();g.translate(X,Y);g.fillStyle=m.color;g.strokeStyle="#fffefa";g.lineWidth=1.1;
+    g.beginPath();if(m.shape==="a")g.arc(0,0,size,0,Math.PI*2);
+    else{if(m.shape==="p")g.rotate(Math.PI/4);g.rect(-size,-size,size*2,size*2)}
+    g.fill();g.stroke();g.restore();
+  };
+  displayed.forEach((data,i)=>{
+    const m=methods[i];
+    if(i!==2){
+      g.beginPath();g.lineJoin="round";g.strokeStyle=m.color;g.lineWidth=2.1;
+      data.forEach((row,n)=>g[n?"lineTo":"moveTo"](x(row[0]),y(row[measure])));
+      if(i===1)g.setLineDash([7,3]);g.stroke();g.setLineDash([]);
+    }else for(const row of data)point(m,x(row[0]),y(row[measure]),3.6);
+    const current=sample(data,dx);
+    if(current)point(m,x(dx),y(current[measure]),i===2?4.7:4.3);
+  });
+  const rows=methods.map(m=>{
+    const r=sample(entry.series[m.key],dx);
+    return '<tr><td><i class="legend '+m.shape+'"></i>'+m.label+'</td><td>'+fmt(r?.[1],4)+'</td><td>'+fmt(r?.[2])+'</td></tr>';
+  });
+  $("readings").innerHTML=rows.join("");
+  set("offset",fmt(dx,5)+" Å");
+  $("shift").value=String(k);$("shift").setAttribute("aria-valuetext",$("offset").textContent);
+  $("prev").disabled=k===0;$("next").disabled=k===points.length-1;
+  selected("force",measure===2);selected("energy",measure===1);
+  set("chartTitle",measure===2?"Force along the contact":"Energy change");
+}
+function redraw(){if(entry){poseView();plot()}}
+function choose(index){
+  k=clamp(Math.round(index),0,points.length-1);
+  redraw();
+}
+function range(dx){
+  points=entry.series.airebo.filter(row=>!$("near").checked||Math.abs(row[0])<=.010000000001);
+  $("shift").max=String(points.length-1);
+  const near=points.reduce((a,r,i)=>Math.abs(r[0]-dx)<Math.abs(points[a][0]-dx)?i:a,0);
+  choose(near);
+}
+function refresh(){
+  entry=record($("size").value);
+  selectedAtom=entry.center[0];
+  selected("damped",pose==="damped");selected("opened",pose==="opened");
+  set("formula",entry.formula+" · "+(pose==="damped"?"Compressed":"Opened"));
+  const row=(title,fn,active)=>'<tr'+(active?' class="current"':'')+'><td>'+title+'</td>'+methods.map(m=>'<td>'+fmt(fn(m))+'</td>').join("")+'</tr>';
+  $("shells").innerHTML=[1,2,3].map(n=>row(record(n).z.length,m=>record(n).central[m.key],entry.shell===n)).join("")+row("15,824",m=>m.key==="airebo"?entry.full:null,false);
+  const on=entry.series[methods[2].key], n=on?.length||0;
+  const p=n===0?"PBE is unavailable for this shell. One or more electronic states failed the reference checks, so all four 115-atom cases are excluded from the comparison.":n===1?"For this fragment the electronic calculation covers only the original position.":"Diamonds show the "+n+" PBE-D3(BJ) calculations. This method uses a neutral singlet and the def2-SVP basis.";
+  set("compare","AIREBO and GFN2-xTB each cover 51 positions. "+p+" A dash marks a displacement with no measurement.");
+  range(0);
+}
+function hitGraph(e){
+  const dx=(clamp((e.clientX-$("graph").getBoundingClientRect().left-chart.l)/(chart.r-chart.l),0,1)*2-1)*chart.extent;
+  choose(points.reduce((a,r,i)=>Math.abs(r[0]-dx)<Math.abs(points[a][0]-dx)?i:a,0));
+}
+let pressing=false;
+$("graph").onpointerdown=e=>{pressing=true;$("graph").setPointerCapture(e.pointerId);hitGraph(e)};
+$("graph").onpointermove=e=>{if(pressing)hitGraph(e)};
+$("graph").onpointerup=$("graph").onlostpointercapture=$("graph").onpointercancel=()=>{pressing=false};
+let drag=null;
+$("scene").onpointerdown=e=>{
+  drag={x:e.clientX,y:e.clientY,yaw,pitch};
+  $("scene").setPointerCapture(e.pointerId);
+};
+$("scene").onpointermove=e=>{
+  if(!drag)return;
+  yaw=drag.yaw+(e.clientX-drag.x)*.011;
+  pitch=clamp(drag.pitch+(e.clientY-drag.y)*.011,-1.55,1.55);
+  poseView();
+};
+$("scene").onpointerup=e=>{
+  if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5){
+    const rect=$("scene").getBoundingClientRect();
+    const match=hits.slice().reverse().find(p=>Math.hypot(e.clientX-rect.left-p.x,e.clientY-rect.top-p.y)<=p.r+3);
+    if(match)selectedAtom=match.a;
+    poseView();
+  }
+  drag=null;
+};
+$("scene").onpointercancel=$("scene").onlostpointercapture=()=>{drag=null};
+$("site").onchange=$("size").onchange=refresh;
+for(const id of ["damped","opened"])$(id).onclick=()=>{pose=id;refresh()};
+$("context").onchange=()=>{if(!$("context").checked&&!entry.center.includes(selectedAtom))selectedAtom=entry.center[0];poseView()};
+$("fit").onclick=()=>{whole=true;$("context").checked=true;poseView()};
+$("reset").onclick=()=>{whole=false;yaw=0;pitch=0;selectedAtom=entry.center[0];poseView()};
+$("near").onchange=()=>range(points[k][0]);
+$("shift").oninput=()=>choose(Number($("shift").value));
+$("zero").onclick=()=>range(0);
+$("prev").onclick=()=>choose(k-1);
+$("next").onclick=()=>choose(k+1);
+$("force").onclick=()=>{measure=2;plot()};
+$("energy").onclick=()=>{measure=1;plot()};
+set("hash","Contact manifest · "+study.sha256.slice(0,14));
+$("hash").title=study.sha256;
+refresh();
+new ResizeObserver(redraw).observe($("scene"));
+</script>
+</body>
+</html>

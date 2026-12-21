@@ -1,0 +1,32 @@
+{
+  "version": "continuation-v1",
+  "seed": 4099,
+  "base": "highest validation supervised seed of the chosen model",
+  "science": {
+    "train": {
+      "force": 7500, "species": 3500, "angle": 3300, "shell": 2200,
+      "density": 2300, "energy": 2100, "population": 3600, "phonon": 600
+    },
+    "validation": {"population": 275, "phonon": 100},
+    "test": {
+      "force": 500, "species": 500, "angle": 320, "shell": 320,
+      "density": 320, "energy": 200, "population": 300, "phonon": 100
+    }
+  },
+  "decoder": {
+    "gpt-oss": {"depth": 4, "rank": 32, "alpha": 64, "batch_tokens": 8192},
+    "inkling": {"depth": 4, "rank": 32, "alpha": 64, "batch_tokens": 6144}
+  },
+  "sft": {
+    "epochs": 4, "lr": 0.00010, "head_lr": 0.0004, "decay": 0.01, "batch": 112,
+    "full_weight": 0.15, "warmup": 0.05,
+    "weight": {"gear": 0.22, "drive": 0.25, "bearing": 0.20, "science": 0.33}
+  },
+  "rl": {
+    "epochs": 6, "lr": 0.000025, "head_lr": 0.00012, "batch": 96,
+    "group": 16, "format_weight": 0.10, "kl": 0.06, "entropy": 0.008, "temperature": 1.0,
+    "rehearsal": 0.1, "rehearsal_fraction": 0.25, "warmup": 0.05,
+    "decay": 0.01
+  },
+  "selection": {"gear": 0.25, "drive": 0.25, "bearing": 0.30, "science": 0.20}
+}

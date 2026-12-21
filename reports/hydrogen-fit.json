@@ -1,0 +1,251 @@
+{
+  "cfg": {
+    "version": "atompile-hydrogen-v1",
+    "carbon": "324edfdaff532853a331ea040208078b6122a21f21d97d7c8858223512601f21",
+    "contacts": "a0370b765f23951e19f6ad9bfefce020afcf19f5e80e2499471117d5c59b9c63",
+    "sites": {
+      "train": 32116391,
+      "validation": 4110125,
+      "test": 5110059,
+      "audit": 392264
+    },
+    "arms": {
+      "angular": "all hydrogen forces, 50 pair and 84 three-body coefficients",
+      "pair": "same observations with only the 50 pair functions",
+      "small": "angular on geometries for which the leading six digest bits are zero",
+      "omit": "angular excluding every training copy of the 56 matching compressed geometries"
+    },
+    "radius": 3.95,
+    "centers": [
+      0.4,
+      0.09,
+      25
+    ],
+    "hc": [
+      1.1,
+      0.45,
+      1.18,
+      1.9
+    ],
+    "cc": [
+      1.5,
+      0.4,
+      1.6,
+      2.05
+    ],
+    "scale": 5.0,
+    "penalties": [
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "fit": "weighted squared vector error per hydrogen site, ridge penalty times max(1, mean weighted squared basis norm), no intercept",
+    "selection": "smallest weighted squared error per site on validation for each arm, ties prefer larger penalty",
+    "primary": "angular minus pair in unweighted mean norm of force error, eV/angstrom on all Carbon test hydrogen sites",
+    "secondary": "same metric on reserved MD22, validation and by source, component error, cosine above 0.05 eV/angstrom and force range",
+    "diagnostic": "replay relative energies and projected forces on the 57-site moving contact fragments, including all eight PBE check locations, never fit to a gear, fragment or held-out label"
+  },
+  "code": {
+    "hydrogen.json": "dee93fd6da4ff1c328fa10ed6bad2fc7bccd1539079ab5de5fd348e751b9dcb3",
+    "hydrogen_basis.py": "ad75cac49b8f923c5209e8de81b4b42b0f5b8231e231b805c8b3d6cf5bbb0ec8",
+    "hydrogen_basis.c": "063fdfdaf41c504f6d6477b75679842feb8f683dfb97cc205611186b1cd6ff38",
+    "hydrogen.py": "ecb9b5bbc40b40e096ba21d8257dc3bd7f3fc4710fc4b16cbc2333b679f5474d",
+    "contact_coverage.py": "b17f0572f96496003d02a79f8cda7ce24a1f565c70178e32706907d8bb8738c5",
+    "contact_coverage.c": "6d86b57d596f64c0c561cd8f6f8bde5ab1a0fd71b0783d3bea7972ccd5260d46",
+    "hydrogen_fit.py": "2acbcabbd2c83d0613c312d49b5f8f1d11088c86b039c16714a3c253926df071"
+  },
+  "train": {
+    "sites": {
+      "alex-2d": 5523,
+      "ani1x": 126814,
+      "ani2x": 1334342,
+      "collisions": 153798,
+      "lemat-rho": 37,
+      "lemat-traj": 96835,
+      "mad-pbe": 2353,
+      "mad-r2scan": 1767,
+      "oc20-md": 3782,
+      "oc20-rattled": 2973,
+      "oc20-train": 23977,
+      "oc25": 1226,
+      "omat-1000-npt": 3822,
+      "omat-1000-nvt": 490,
+      "omat-3000-nvt": 1568,
+      "omat-rattle-1000": 1264,
+      "omat-rattle-300": 1170,
+      "omat-rattle-500": 1026,
+      "omat-rattle-relax": 32,
+      "omat-sample-1000": 162,
+      "omat-sample-300": 220,
+      "omat-sample-500": 192,
+      "omc25": 19624858,
+      "omol25": 10728160
+    },
+    "observations": 32116391,
+    "frames": 1434357,
+    "small_sites": 497722,
+    "small_frames": 22398,
+    "drop_sites": 894,
+    "drop_frames": 57
+  },
+  "validation": {
+    "sites": {
+      "alex-2d": 180,
+      "ani1x": 3972,
+      "ani2x": 30650,
+      "collisions": 6269,
+      "lemat-traj": 3136,
+      "mad-pbe": 272,
+      "mad-r2scan": 226,
+      "oc20-md": 105,
+      "oc20-train": 1553,
+      "omat-rattle-1000": 24,
+      "omat-rattle-300": 16,
+      "omat-rattle-500": 40,
+      "omat-sample-1000": 32,
+      "omat-sample-300": 40,
+      "omc25": 3927568,
+      "omol25": 136042
+    },
+    "observations": 4110125,
+    "frames": 94194
+  },
+  "zero": {
+    "train": 0.5416005105328852,
+    "validation": 0.10915739960145847
+  },
+  "search": {
+    "angular": [
+      {
+        "penalty": 1e-07,
+        "train": 0.05425949464615275,
+        "validation": 0.017395980494882946
+      },
+      {
+        "penalty": 1e-06,
+        "train": 0.054797416253772005,
+        "validation": 0.01762532022029007
+      },
+      {
+        "penalty": 1e-05,
+        "train": 0.05733700407460112,
+        "validation": 0.018647920212674488
+      },
+      {
+        "penalty": 0.0001,
+        "train": 0.06520742648376676,
+        "validation": 0.021240902377167498
+      },
+      {
+        "penalty": 0.001,
+        "train": 0.07941494646338,
+        "validation": 0.025024703370626407
+      },
+      {
+        "penalty": 0.01,
+        "train": 0.11332765366167566,
+        "validation": 0.031508761235631774
+      }
+    ],
+    "pair": [
+      {
+        "penalty": 1e-07,
+        "train": 0.12500577774108348,
+        "validation": 0.03475388989411893
+      },
+      {
+        "penalty": 1e-06,
+        "train": 0.1254262571872032,
+        "validation": 0.0349434383290642
+      },
+      {
+        "penalty": 1e-05,
+        "train": 0.12709387970994118,
+        "validation": 0.035692170986422356
+      },
+      {
+        "penalty": 0.0001,
+        "train": 0.13300388366975135,
+        "validation": 0.037680557620539075
+      },
+      {
+        "penalty": 0.001,
+        "train": 0.15700493450280587,
+        "validation": 0.043416470734744333
+      },
+      {
+        "penalty": 0.01,
+        "train": 0.2597562307349901,
+        "validation": 0.06576953135349226
+      }
+    ],
+    "small": [
+      {
+        "penalty": 1e-07,
+        "train": 0.053958226982200604,
+        "validation": 0.017493688418002216
+      },
+      {
+        "penalty": 1e-06,
+        "train": 0.054550107121637374,
+        "validation": 0.017714498475790274
+      },
+      {
+        "penalty": 1e-05,
+        "train": 0.05723248130977586,
+        "validation": 0.01874142946910925
+      },
+      {
+        "penalty": 0.0001,
+        "train": 0.06518193989654547,
+        "validation": 0.021381067667142015
+      },
+      {
+        "penalty": 0.001,
+        "train": 0.07941479907335948,
+        "validation": 0.025172733592476303
+      },
+      {
+        "penalty": 0.01,
+        "train": 0.1132722716082603,
+        "validation": 0.031666045344007014
+      }
+    ],
+    "omit": [
+      {
+        "penalty": 1e-07,
+        "train": 0.05425211694003283,
+        "validation": 0.017395782612973695
+      },
+      {
+        "penalty": 1e-06,
+        "train": 0.05478943665592029,
+        "validation": 0.017625255097901183
+      },
+      {
+        "penalty": 1e-05,
+        "train": 0.05732823489671579,
+        "validation": 0.018648158849562193
+      },
+      {
+        "penalty": 0.0001,
+        "train": 0.06519785699292895,
+        "validation": 0.021241184217192097
+      },
+      {
+        "penalty": 0.001,
+        "train": 0.07940386288629796,
+        "validation": 0.025025004561294265
+      },
+      {
+        "penalty": 0.01,
+        "train": 0.11330664685523661,
+        "validation": 0.0315089588723764
+      }
+    ]
+  },
+  "model": "86fdb1192d30bde788903da3c1353f35527cec138509e37f1e7d87939e5348ec"
+}

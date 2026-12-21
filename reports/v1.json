@@ -1,0 +1,971 @@
+{
+  "format": "nanollm-bundle-v1",
+  "base": "openai/gpt-oss-120b",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "trial": {
+    "winner": "gpt-oss",
+    "models": {
+      "inkling": {
+        "validation": 0.4366827234678299,
+        "exposure": {
+          "train": {
+            "examples": 21408,
+            "prompt_tokens": 3745260,
+            "files": 3
+          },
+          "validation": {
+            "examples": 2179,
+            "prompt_tokens": 381069,
+            "files": 3
+          }
+        }
+      },
+      "gpt-oss": {
+        "validation": 0.456985785723473,
+        "exposure": {
+          "train": {
+            "examples": 21408,
+            "prompt_tokens": 4977500,
+            "files": 3
+          },
+          "validation": {
+            "examples": 2179,
+            "prompt_tokens": 506784,
+            "files": 3
+          }
+        }
+      }
+    },
+    "play": {
+      "examples": 8208,
+      "prompt_tokens": 2030790,
+      "files": 2
+    },
+    "duels": 2363904,
+    "cloud_usd": 0
+  },
+  "models": {
+    "placement": {
+      "bytes": 63381235,
+      "files": 22,
+      "task": "placement",
+      "sha256": "8edff3e6dd65f11f62326ced5520f54f0c6a216572d5822b43fb3350fc8f5d9e",
+      "selected": "self_play",
+      "epoch": 4,
+      "exposure": {
+        "train": {
+          "examples": 51209,
+          "prompt_tokens": 11775500,
+          "files": 5
+        },
+        "validation": {
+          "examples": 2884,
+          "prompt_tokens": 662087,
+          "files": 5
+        },
+        "play": {
+          "examples": 13008,
+          "prompt_tokens": 3269818,
+          "files": 3
+        },
+        "test": {
+          "examples": 4934,
+          "prompt_tokens": 1180037,
+          "files": 4
+        }
+      },
+      "training": {
+        "sft": {
+          "parameters": 2904192,
+          "epochs": 4,
+          "updates": 1895,
+          "train_seconds": 8153.956348367501,
+          "tokens": 47102000,
+          "duels": 0,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.372768256,
+          "history_sha256": "b1bec9f10e192097b84f8550852bd6c8d847e31a972855500b70e07f30f46fab",
+          "recipe": "94f33afc994e2ba5727ad8e41a598f67843d4cc2d9c5ff9cddc182d54be7296e"
+        },
+        "rl": {
+          "parameters": 2904192,
+          "epochs": 6,
+          "updates": 814,
+          "train_seconds": 4412.548726024339,
+          "tokens": 23964853,
+          "duels": 1248768,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.372768256,
+          "history_sha256": "c4be5b6a52c12643164da4d86600a1a557ac11e29eb872b2b3bb1ac7eb0a6e3d",
+          "recipe": "93c9c0533cad73f8a4f29d0554d1bdcbec3d96325c6ececdebcb1d9187e6ff99"
+        }
+      },
+      "test_scores": {
+        "pretrained": 0.4268711859157763,
+        "projection_sft": 0.4168082972278535,
+        "projection_rl": 0.42853378210150306,
+        "supervised": 0.4643853364808035,
+        "self_play": 0.4800677505006524
+      }
+    },
+    "assembly": {
+      "bytes": 63056355,
+      "files": 18,
+      "task": "assembly",
+      "sha256": "35d51fdd623f763293602a5adbb1de3b8f4638ddb9443a50e26935692c6fa6f9",
+      "selected": "supervised",
+      "epoch": 5,
+      "exposure": {
+        "train": {
+          "examples": 6912,
+          "prompt_tokens": 1810902,
+          "files": 1
+        },
+        "play": {
+          "examples": 768,
+          "prompt_tokens": 201212,
+          "files": 1
+        },
+        "validation": {
+          "examples": 72,
+          "prompt_tokens": 18883,
+          "files": 1
+        },
+        "test": {
+          "examples": 96,
+          "prompt_tokens": 25118,
+          "files": 1
+        }
+      },
+      "training": {
+        "sft": {
+          "parameters": 2904192,
+          "epochs": 6,
+          "updates": 336,
+          "train_seconds": 1979.176163068274,
+          "tokens": 10865412,
+          "duels": 0,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.312377856,
+          "history_sha256": "048193605510ad05a09316b53805e131340486784ed3338f1ce1ba798d25646c",
+          "recipe": "5680a5434464455a82aee50f8e71345314d164768af44d63486816ef47a70bf0"
+        },
+        "rl": {
+          "parameters": 2904192,
+          "epochs": 4,
+          "updates": 96,
+          "train_seconds": 6405.46386570239,
+          "tokens": 804848,
+          "duels": 12288,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.312377856,
+          "history_sha256": "c78257212833188d3f532b589f5d9b358f6fdbe8b1575448ff896e6e01968724",
+          "recipe": "aab71bbc608bf62bda558ec6c3697af669e02e7c70956c67a4e2ae2dfbbac4cc"
+        }
+      },
+      "test_scores": {
+        "center": -0.4522630074770053,
+        "uniform": -0.5096466026668318,
+        "initial": -0.6433963130677457,
+        "supervised": -0.4042540453861871,
+        "self_play": -0.42415862090952566,
+        "supervised_uncut": -0.4042540453861871,
+        "self_play_uncut": -0.42496261300329924
+      }
+    },
+    "library": {
+      "bytes": 63029801,
+      "files": 20,
+      "task": "library",
+      "sha256": "dd8c57786e57895d091742d6f1f5dc3bc8ca2e9c3e2bd5b776fdc8ae175dc823",
+      "selected": "self_play",
+      "epoch": 7,
+      "exposure": {
+        "train": {
+          "examples": 6912,
+          "prompt_tokens": 1810902,
+          "files": 1
+        },
+        "play": {
+          "examples": 768,
+          "prompt_tokens": 201212,
+          "files": 1
+        },
+        "validation": {
+          "examples": 72,
+          "prompt_tokens": 18883,
+          "files": 1
+        },
+        "test": {
+          "examples": 128,
+          "prompt_tokens": 33501,
+          "files": 1
+        }
+      },
+      "training": {
+        "sft": {
+          "parameters": 2904192,
+          "epochs": 4,
+          "updates": 224,
+          "train_seconds": 1323.4864751790883,
+          "tokens": 7243608,
+          "duels": 0,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.318234624,
+          "history_sha256": "443fcb6b8679ad967b98a0013719dbe65e7d9aefe66be2db28ce88ee937adc78",
+          "recipe": "c6f85811fc596aeb3742d88d99fecc897f59562be9e6b7c0f9db7b725c86e1fe"
+        },
+        "rl": {
+          "parameters": 2904192,
+          "epochs": 8,
+          "updates": 104,
+          "train_seconds": 291.3969388662372,
+          "tokens": 1609696,
+          "duels": 98304,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.318234624,
+          "history_sha256": "8c25482c41dd6a948a437946640ec844856528921d88c09ce22dd74dfbfdc378",
+          "recipe": "8d73081fa45c445798ef423177639fa01a851cb58836237c47daae181bc562e7"
+        }
+      },
+      "test_scores": {
+        "original": -0.20304473465461434,
+        "adjusted": -0.12935220632305164,
+        "restricted": -0.3136561140747865,
+        "supervised": -0.10654743741979526,
+        "self_play": -0.0012434229621275013,
+        "recommended": -0.0012434229621275013,
+        "fixed": -0.014831895723498209,
+        "center": -0.3136561140747865,
+        "uniform": -0.21498352238178042,
+        "oracle": 0.30158090705196755
+      }
+    },
+    "motor": {
+      "bytes": 63054407,
+      "files": 20,
+      "task": "motor",
+      "sha256": "f69179473fc6ff4b2040167ca897840f5040cec11ec7a6b469ae01bc0c0ccbee",
+      "selected": "self_play",
+      "epoch": 5,
+      "exposure": {
+        "train": {
+          "examples": 6912,
+          "prompt_tokens": 1810902,
+          "files": 1
+        },
+        "play": {
+          "examples": 768,
+          "prompt_tokens": 201212,
+          "files": 1
+        },
+        "validation": {
+          "examples": 72,
+          "prompt_tokens": 18883,
+          "files": 1
+        },
+        "test": {
+          "examples": 128,
+          "prompt_tokens": 33501,
+          "files": 1
+        }
+      },
+      "training": {
+        "sft": {
+          "parameters": 2904192,
+          "epochs": 4,
+          "updates": 224,
+          "train_seconds": 1305.5098787271418,
+          "tokens": 7243608,
+          "duels": 0,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.318234624,
+          "history_sha256": "7039ee6a19911a5d510cc1d03972833f610c4ad64046d8bdf9a5d8cd8b6634b8",
+          "recipe": "f98dab8fe04fbc3172586401ce65d55252ccf274bfdd6f24957eac2bc04a032c"
+        },
+        "rl": {
+          "parameters": 2904192,
+          "epochs": 8,
+          "updates": 104,
+          "train_seconds": 289.46211854426656,
+          "tokens": 1609696,
+          "duels": 98304,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.318234624,
+          "history_sha256": "d8fb28d17b01ec373b88d75a0f0307fd450041cbd172d0ab9aa29aaa0a67e112",
+          "recipe": "2c0709f9322896f32875bb6b0e581245d27c92fb022db9c78aaf57f8d27ae3d7"
+        }
+      },
+      "test_scores": {
+        "supervised": 0.6119056173428642,
+        "self_play": 0.6470683027679972,
+        "powered": 0.6470683027679972,
+        "prescribed": 0.5864700659753268,
+        "restricted": 0.42210141692824177,
+        "fixed": 0.6229102177567487,
+        "center": 0.42210141692824177,
+        "oracle": 0.7632648110326192,
+        "uniform": 0.463868553359912
+      }
+    },
+    "force": {
+      "bytes": 62923652,
+      "files": 18,
+      "task": "force",
+      "sha256": "014a1c5c9e5d0d87ee054ada84bb3531d1ac170fe8187126d30aebbe123ef301",
+      "selected": "supervised",
+      "epoch": 3,
+      "exposure": {
+        "train": {
+          "examples": 16384,
+          "prompt_tokens": 4003773,
+          "files": 1
+        },
+        "validation": {
+          "examples": 1536,
+          "prompt_tokens": 375409,
+          "files": 1
+        },
+        "play": {
+          "examples": 4096,
+          "prompt_tokens": 1000619,
+          "files": 1
+        },
+        "test": {
+          "examples": 2048,
+          "prompt_tokens": 500246,
+          "files": 1
+        },
+        "test_cartesian": {
+          "examples": 2048,
+          "prompt_tokens": 490720,
+          "files": 1
+        },
+        "contacts_local": {
+          "examples": 128,
+          "prompt_tokens": 31980,
+          "files": 1
+        },
+        "contacts_file": {
+          "examples": 128,
+          "prompt_tokens": 31744,
+          "files": 1
+        }
+      },
+      "training": {
+        "sft": {
+          "parameters": 2904192,
+          "epochs": 4,
+          "updates": 658,
+          "train_seconds": 2882.252199891722,
+          "tokens": 16015092,
+          "duels": 0,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.325618688,
+          "history_sha256": "1fbc645995722f9c5d19e12bb7b701e00c1d86b765ad400dffcb982e3a6bdbdd",
+          "recipe": "e4c6704100e3151281fa8091dac71fd7a4ac4ce7c9f39402f8ada5ada6701935"
+        },
+        "rl": {
+          "parameters": 2904192,
+          "epochs": 4,
+          "updates": 165,
+          "train_seconds": 901.4104121290147,
+          "tokens": 5010624,
+          "duels": 262144,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.325618688,
+          "history_sha256": "5bd3cbe2c640b28f90d9b41706865f2285ca8f19a0f222d47d96665a669e558b",
+          "recipe": "0b9a0f22acb02e8fbaead2b6adf5f7e0925891c1374348179e7e45051d869243"
+        }
+      },
+      "test_scores": {
+        "pretrained": -0.1546521567635344,
+        "placement": 0.09012780663460399,
+        "supervised": 0.25693056493936817,
+        "self_play": 0.2768616231923417
+      }
+    },
+    "revision": {
+      "bytes": 62958251,
+      "files": 18,
+      "task": "revision",
+      "sha256": "e6a15bacd3545481d23cc2df6c6f3e041fda699c00739ea3ce77d84f19164baf",
+      "selected": "self_play",
+      "epoch": 4,
+      "exposure": {
+        "train": {
+          "examples": 19200,
+          "prompt_tokens": 7317890,
+          "files": 1
+        },
+        "play": {
+          "examples": 9600,
+          "prompt_tokens": 3658061,
+          "files": 4
+        },
+        "validation": {
+          "examples": 1536,
+          "prompt_tokens": 603425,
+          "files": 1
+        }
+      },
+      "training": {
+        "sft": {
+          "parameters": 2904192,
+          "epochs": 4,
+          "updates": 783,
+          "train_seconds": 5610.425716144149,
+          "tokens": 29271560,
+          "duels": 0,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.323971584,
+          "history_sha256": "a97af81080fc44b8f7092b46b64ec1ef53b7490b8ed3cde86f15c5eeb74efb34",
+          "recipe": "0c3688dc41cd9e3273906556e3ae3afd2afaacc1ed2b2861d7009c887d77c656"
+        },
+        "rl": {
+          "parameters": 2904192,
+          "epochs": 4,
+          "updates": 389,
+          "train_seconds": 2830.6634019868216,
+          "tokens": 14632244,
+          "duels": 614400,
+          "cloud_usd": 0,
+          "peak_allocated_gb": 65.374676992,
+          "history_sha256": "26fb4151916e392bf95aca0075dca7169dd17cea89a880c2887f640c11ee3a49",
+          "recipe": "84ded583dcdc8b031ffc4c9f57eb0135b17d1129cfe4cf3aa676ccb60fa39ea7"
+        }
+      },
+      "test_scores": {
+        "opening": -0.3375331643471761,
+        "ranking": -0.21292344265574725,
+        "editor": -0.20369414019340992,
+        "revised": -0.197270073906709,
+        "supervised": -0.2033873238680558,
+        "self_play": -0.20280087258081667,
+        "blind": -0.20331527314701636,
+        "screen": -0.09155507134375299
+      }
+    },
+    "commission": {
+      "bytes": 74568770,
+      "files": 18,
+      "task": "commission",
+      "sha256": "41413117e23b712f94cfff23c0cb9c9a92700a839125f6a5a69885fb956d8427",
+      "selected": "sft-5",
+      "training": {
+        "updates": 96,
+        "tokens": 583368,
+        "parameters": 2904192,
+        "duels": 12288,
+        "validation": {
+          "parent": 0.6635702422672206,
+          "sft-1": 0.5897760123313952,
+          "sft-2": 0.6464058108280737,
+          "sft-3": 0.6461535670125248,
+          "sft-4": 0.5056072969679115,
+          "sft-5": 0.6724083535000038,
+          "sft-6": 0.588628313017683,
+          "rl-1": 0.5897760123313952,
+          "rl-2": 0.5897760123313952,
+          "rl-3": 0.5897760123313952,
+          "rl-4": 0.5897760123313952,
+          "rl-5": 0.5897760123313952,
+          "rl-6": 0.5897760123313952,
+          "rl-7": 0.5897760123313952,
+          "rl-8": 0.5897760123313952
+        }
+      },
+      "exposure": {
+        "supervision": {
+          "rows": 128,
+          "tokens": 48616,
+          "encoded": "7148da936926a9f4df1e1fba02c53933524ed8c93ec55be58e720364044c456d"
+        },
+        "play": {
+          "rows": 96,
+          "tokens": 36459,
+          "encoded": "a08381eda9c8593122edff7414a034c00dd8a6b608e48dec57f32d7aaa1f41bd"
+        },
+        "validation": {
+          "rows": 32,
+          "tokens": 12166,
+          "encoded": "5db54f6f7fde3033ba36dfde4b955ee4d2da1bc647ee4f5d7d0dae968158d373"
+        },
+        "test": {
+          "rows": 64,
+          "tokens": 24317,
+          "encoded": "d09f4480b304385f6a234010687ce43aeed8202deec195114966a8a5ef5ff9ab"
+        }
+      },
+      "test_scores": {
+        "parent": 0.7119929890280289,
+        "supervised": 0.5637102571512531,
+        "self_play": 0.5508250406472327,
+        "recommended": 0.5637102571512531,
+        "control": 0.7119929890280289,
+        "fixed": 0.7119929890280289,
+        "oracle": 0.8699874896513371
+      }
+    }
+  },
+  "optimization": {
+    "scope": "Attention adapters. Repeated tokens in training batches count each time. Projection trials, prefix caching and evaluation are separate.",
+    "adapters": 7,
+    "sft": {
+      "tokens": 118032976,
+      "updates": 4168,
+      "duels": 0
+    },
+    "rl": {
+      "tokens": 47923633,
+      "updates": 1720,
+      "duels": 2346496
+    },
+    "combined": {
+      "tokens": 165956609,
+      "updates": 5888,
+      "duels": 2346496
+    }
+  },
+  "dataset": {
+    "sha256": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+    "files": 5004,
+    "bytes": 42846404129,
+    "counts": {
+      "inventory": {
+        "catalog": 2585
+      },
+      "frames": {
+        "pool": 36016968,
+        "audit": 11945
+      },
+      "density": {
+        "pool": 88845
+      },
+      "phonons": {
+        "pool": 6301
+      },
+      "population": {
+        "pool": 9684709
+      },
+      "orbitals": {
+        "pool": 6131789
+      },
+      "geometry_index": {
+        "audit": 11945,
+        "pool": 36016968
+      },
+      "source_comparisons": {
+        "train": 131484,
+        "audit": 518,
+        "test": 15031,
+        "validation": 11044
+      },
+      "isolated_forces": {
+        "audit": 11134,
+        "pool": 11429312
+      },
+      "ani_force_order": {
+        "train": 61658,
+        "test": 9031,
+        "validation": 4845
+      },
+      "ani_reference": {
+        "pool": 1556776
+      },
+      "cad": {
+        "reference": 91
+      },
+      "bearings": {
+        "train": 2200,
+        "validation": 700,
+        "test": 800
+      },
+      "gear_fields": {
+        "test": 2925,
+        "train": 4875,
+        "validation": 1950
+      },
+      "gear_loads": {
+        "test": 52650,
+        "train": 87750,
+        "validation": 35100
+      },
+      "gear_moving": {
+        "test": 35100,
+        "train": 58500,
+        "validation": 23400
+      },
+      "md22": {
+        "audit": 5032
+      },
+      "md22_aimnet": {
+        "audit": 5032
+      },
+      "classic": {
+        "audit": 2
+      },
+      "spin": {
+        "audit": 48
+      },
+      "pinion": {
+        "audit": 100
+      },
+      "design": {
+        "train": 14008,
+        "play": 13008,
+        "validation": 1232,
+        "test": 2432
+      },
+      "gear_cycles": {
+        "test": 2230
+      },
+      "gear_retrofits": {
+        "test": 102343
+      },
+      "bearing_retention": {
+        "test": 99
+      },
+      "bearing_drift": {
+        "diagnostic": 32
+      },
+      "bearing_drift_parts": {
+        "reference": 4
+      },
+      "bearing_drift_frames": {
+        "diagnostic": 2564
+      },
+      "md22_sequence": {
+        "audit": 11134
+      },
+      "md22_direction": {
+        "audit": 1024
+      },
+      "drive_revisions": {
+        "train": 19200,
+        "validation": 1536,
+        "play": 9600,
+        "test": 2304
+      },
+      "revision_requests": {
+        "test": 576
+      },
+      "revision_decisions": {
+        "test": 4608
+      },
+      "revision_cycles": {
+        "test": 1386
+      },
+      "integrated_drives": {
+        "test": 31295
+      },
+      "cycle_filter_choices": {
+        "test": 1152
+      },
+      "cycle_filter_trials": {
+        "test": 10711
+      },
+      "tasks": {
+        "test": 229966,
+        "train": 2482358,
+        "validation": 244095
+      },
+      "method_pairs": {
+        "test": 253088,
+        "train": 2547427,
+        "validation": 265254
+      },
+      "trial_science": {
+        "train": 12200,
+        "validation": 1331
+      },
+      "continuation_science": {
+        "train": 25001,
+        "validation": 321,
+        "test": 2502
+      },
+      "ani_force_labels": {
+        "train": 38200,
+        "validation": 3088,
+        "test": 4057
+      },
+      "tasks_aligned": {
+        "train": 2481800,
+        "validation": 244047,
+        "test": 229923
+      },
+      "science_examples": {
+        "train": 37201,
+        "validation": 1652,
+        "test": 2502
+      },
+      "rotor_edits": {
+        "reference": 88
+      },
+      "tooth_study": {
+        "training": 49152,
+        "qualification": 3072,
+        "selection": 384,
+        "evaluation": 432,
+        "refinement": 72
+      },
+      "endurance": {
+        "half": 432,
+        "quarter": 432,
+        "ten_turns": 432
+      },
+      "mount_game": {
+        "development": 4606,
+        "evaluation": 970,
+        "transfer": 490
+      },
+      "gear_confirmation": {
+        "confirm": 1544,
+        "refine": 196,
+        "long": 196
+      },
+      "surface_rows": {
+        "reference": 374
+      },
+      "row_search": {
+        "survey": 4476,
+        "training": 24576,
+        "qualification": 3600,
+        "selection": 888
+      },
+      "row_holdout": {
+        "confirm": 3465,
+        "refine": 388,
+        "long": 196
+      },
+      "assembly_parts": {
+        "reference": 88
+      },
+      "assembly_prompts": {
+        "train": 6912,
+        "play": 768,
+        "validation": 72,
+        "test": 96
+      },
+      "assembly_scores": {
+        "train": 221184
+      },
+      "assembly_motion": {
+        "train": 36864,
+        "play": 73728,
+        "validation": 2592,
+        "test": 2688
+      },
+      "library_prompts": {
+        "train": 6912,
+        "play": 768,
+        "validation": 72,
+        "test": 128
+      },
+      "library_scores": {
+        "train": 110592,
+        "play": 12288,
+        "validation": 1152,
+        "test": 2300
+      },
+      "library_motion": {
+        "train": 69336,
+        "play": 36864,
+        "validation": 4608,
+        "test": 9200
+      },
+      "library_games": {
+        "play": 98304
+      },
+      "assembly_edit_fields": {
+        "test": 448
+      },
+      "assembly_edits": {
+        "test": 5376
+      },
+      "powered_motion": {
+        "train": 36864,
+        "play": 24576,
+        "validation": 4608,
+        "test": 10240
+      },
+      "powered_prompts": {
+        "train": 6912,
+        "play": 768,
+        "validation": 72,
+        "test": 128
+      },
+      "powered_scores": {
+        "train": 110592,
+        "play": 12288,
+        "validation": 1152,
+        "test": 2048
+      },
+      "powered_games": {
+        "play": 98304
+      },
+      "idler_motion": {
+        "train": 9216,
+        "validation": 1216,
+        "test": 576
+      },
+      "shaft_motion": {
+        "diagnostic": 480,
+        "development": 8
+      },
+      "shaft_loads": {
+        "development": 174852
+      },
+      "load_steps": {
+        "diagnostic": 1440
+      },
+      "motor_response": {
+        "diagnostic": 2880
+      },
+      "radial_support": {
+        "diagnostic": 2976
+      },
+      "torque_support": {
+        "diagnostic": 2112
+      },
+      "large_cycles": {
+        "diagnostic": 1600
+      },
+      "large_parts": {
+        "reference": 4
+      },
+      "long_drive": {
+        "diagnostic": 384
+      },
+      "large_motor": {
+        "diagnostic": 384
+      },
+      "reducer_parts": {
+        "reference": 8
+      },
+      "reducer_prompts": {
+        "test": 64
+      },
+      "reducer_motion": {
+        "test": 5120
+      },
+      "reducer_scores": {
+        "test": 1024
+      },
+      "commission_prompts": {
+        "train": 128,
+        "play": 96,
+        "validation": 32,
+        "test": 64
+      },
+      "commission_motion": {
+        "train": 2432,
+        "play": 1824,
+        "validation": 608,
+        "test": 1792
+      },
+      "commission_duels": {
+        "play": 12288
+      },
+      "mobile_topology": {
+        "diagnostic": 14
+      },
+      "mobile_frames": {
+        "diagnostic": 2504
+      },
+      "mobile_steps": {
+        "diagnostic": 2680064
+      },
+      "rigid_control": {
+        "diagnostic": 1363831
+      },
+      "interface_forces": {
+        "diagnostic": 40
+      },
+      "interface_scans": {
+        "diagnostic": 1312
+      },
+      "interface_fermi": {
+        "diagnostic": 13
+      },
+      "interface_predictions": {
+        "diagnostic": 48
+      },
+      "contacts_local": {
+        "diagnostic": 128
+      },
+      "contacts_file": {
+        "diagnostic": 128
+      },
+      "contact_steps": {
+        "diagnostic": 3072
+      },
+      "force_local": {
+        "train": 16384,
+        "play": 4096,
+        "validation": 1536,
+        "test": 2048
+      },
+      "force_cartesian": {
+        "train": 16384,
+        "play": 4096,
+        "validation": 1536,
+        "test": 2048
+      },
+      "force_frames": {
+        "train": 16384,
+        "play": 4096,
+        "validation": 1536,
+        "test": 2048
+      }
+    },
+    "verified_sources": 61,
+    "complete_sources": 59,
+    "totals": {
+      "atoms": 1217739432,
+      "examined": 632130285,
+      "frames": 36028913,
+      "invalid_geometry": 3,
+      "sampled_out": 596101369,
+      "with_energy_ev": 29774774,
+      "with_forces_ev_a": 29805485,
+      "with_stress_native": 14897346,
+      "objects": 2585,
+      "source_bytes": 3357546620070,
+      "full_objects": 2404,
+      "verified_bytes": 2268438651571,
+      "view_files": 2403,
+      "processed_input_bytes": 2268306939172,
+      "view_bytes": 26325568594,
+      "side_bytes": 5243801735,
+      "charge_grid_points": 23693165951,
+      "missing_charge_grid": 3157,
+      "with_charges_e": 15876071,
+      "density_rows": 88845,
+      "mp_matched": 6295,
+      "mp_structures_only": 0,
+      "mp_summaries_only": 6,
+      "phonons_rows": 6301,
+      "with_movable": 2947835,
+      "with_site_tags": 2947835,
+      "xz_blocks": 37787,
+      "population_rows": 9684709,
+      "missing_population_pair": 40,
+      "pcq_frequency_records": 3065990,
+      "pcq_lowdin_absent": 3066020,
+      "pcq_mulliken_absent": 0,
+      "pcq_valid_frontiers": 6131789,
+      "orbitals_rows": 6131789
+    }
+  },
+  "recordings": {
+    "assembly-return.json": "ef27df2212b50f7bbcaab3290b3b4a0c3df51297b4bf19c64bce273c0b72c195",
+    "assembly-s16-s16.json": "cd1a5953cc6ace4c2c8eed954d77308797aa6357b303087c3b6b00bf4317a439",
+    "assembly-s16-s8.json": "3c544ee3046a0b978aa9756ae257261dd30f339991b25b0703b33bc9d3085fa1",
+    "assembly-s8-s8.json": "f8f60966a8dce6b2c539d35a2359553e334ef440962e06569c454e55cfd98478",
+    "assembly.json": "8c42d34c98df938af2fb1085239af8e6bba010e6f9c92499005befab4b97f96c",
+    "bearing.json": "bc99f44f4094d0ee7e3df55b2f59fd567f957ce7c003f6f518872789d61bf747",
+    "drive.json": "f4f9f3ae09abf9b4ad55d6856184dd8d25de9dd4bab04dba3771e03aabb80933",
+    "gear.json": "c87df275e447059e5472cf8e64f09b437b6da81f618c572c1bea3ac518991077"
+  }
+}

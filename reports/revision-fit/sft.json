@@ -1,0 +1,46 @@
+{
+  "recipe": "0c3688dc41cd9e3273906556e3ae3afd2afaacc1ed2b2861d7009c887d77c656",
+  "model": "gpt-oss",
+  "phase": "sft",
+  "parameters": 2904192,
+  "best": {
+    "epoch": 4,
+    "validation": {
+      "score": -0.2537451967812287,
+      "components": {
+        "after_2": -0.30081150378964683,
+        "after_3": -0.2635495049724936,
+        "after_4": -0.2293255788377805,
+        "after_5": -0.22129419952499374,
+        "improved": 0.3235677083333333,
+        "accuracy": 0.040364583333333336,
+        "legal_mass": 0.8913564935792238
+      },
+      "rows": 1536
+    },
+    "sha256": "1675d255c17640038443bbd6163206c4653930862b3088952945465f50c1126a",
+    "predictions": "328eefd1717fe48133ff3ef43ca1c0b3b0ad2ab890d4837a06085083e2537180",
+    "validation_seconds": 60.568,
+    "training": {
+      "updates": 195,
+      "loss": 3.0824149060994386,
+      "grad_norm": 10.305421278576055,
+      "attention_lr": 8.000000000000001e-06,
+      "rows": 19200,
+      "tokens": 7317890,
+      "reviewed": 0,
+      "seconds": 1397.7055345313856
+    }
+  },
+  "score": -0.2537451967812287,
+  "initial": -0.2650554303386933,
+  "best_update": 4,
+  "epochs": 4,
+  "updates": 783,
+  "train_seconds": 5610.425716144149,
+  "tokens": 29271560,
+  "duels": 0,
+  "peak_allocated_gb": 65.323971584,
+  "history_sha256": "a97af81080fc44b8f7092b46b64ec1ef53b7490b8ed3cde86f15c5eeb74efb34",
+  "cloud_usd": 0
+}

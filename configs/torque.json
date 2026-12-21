@@ -1,0 +1,26 @@
+{
+  "version": "constant-torque-panel-v1",
+  "seed": 887233,
+  "programs": {
+    "original": "learned",
+    "adjusted": "learned-prior",
+    "model_search": "model-full",
+    "uniform_search": "uniform-full",
+    "manual": "manual",
+    "stock": "manual-uncut",
+    "tip": "crossover/mix1",
+    "expanded": "speed/expanded"
+  },
+  "pitch_ps": [29, 41, 53],
+  "load_pn_nm": [640, 1280, -640, -1280],
+  "per_cell": 8,
+  "refine_per_cell": 2,
+  "pitches": 16,
+  "support_nn": 8,
+  "variation": {"span": 0.21, "axial": 0.87, "scale": 0.008},
+  "dt_ps": {"regular": 0.01, "refine": 0.005},
+  "conditions": ["warm", "rest", "prescribed"],
+  "contrasts": [["adjusted","original"],["model_search","uniform_search"],["manual","stock"],["expanded","tip"]],
+  "primary": "Change in constant-torque pass fraction for adjusted versus original. Pair both initial velocities within each installation.",
+  "bootstrap": {"seed": 6924773,"draws":8192,"interval":[0.025,0.975]}
+}

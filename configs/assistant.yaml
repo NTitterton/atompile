@@ -1,0 +1,24 @@
+model: HuggingFaceTB/SmolLM2-1.7B-Instruct
+data: artifacts/atompile/instructions
+adapter_path: .local/assistant
+seed: 112
+train: true
+fine_tune_type: lora
+num_layers: 12
+lora_parameters:
+  rank: 8
+  scale: 16.0
+  dropout: 0.0
+mask_prompt: true
+max_seq_length: 192
+batch_size: 4
+iters: 650
+steps_per_report: 25
+steps_per_eval: 100
+val_batches: 25
+save_every: 100
+lr_schedule:
+  name: cosine_decay
+  arguments: [0.00006, 650, 0.000002]
+  warmup: 40
+  warmup_init: 0.000001

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tooth cuts for a 4:1 drive · AtomPile</title>
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#faf9f5,#141817);--ink:light-dark(#192b2c,#eaf3ef);--sub:light-dark(#51615e,#b8c7c3);
+ --paper:light-dark(#fffefa,#1c2220);--rule:light-dark(#ced5cf,#424c48);--track:light-dark(#e9ece6,#28302d);
+ --teal:light-dark(#006c63,#62d4c5);--azure:light-dark(#1d6593,#85bde9);--ring:light-dark(#943c15,#ffbf89);
+ font:15px/1.48 system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}body{padding:clamp(12px,3vw,44px)}
+main{max-width:1192px;margin:auto}
+header{display:flex;align-items:end;gap:1em 3em;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:22px}
+header>div{flex:auto}header p{max-width:460px}
+.eyebrow{font-size:.76rem;font-weight:660;letter-spacing:.13em;color:var(--teal);text-transform:uppercase}
+h1{font-size:clamp(1.85rem,4.2vw,3.2rem);line-height:1.12;letter-spacing:-.05em;font-weight:620;margin:8px 0}
+h2{font-size:1.18rem;line-height:1.2;letter-spacing:-.02em;font-weight:640}
+p,summary{color:var(--sub)}strong{font-weight:640;color:var(--ink)}
+#evidence{font-size:.95rem}
+.groups{display:grid;gap:clamp(23px,3.4vw,46px);grid-template-columns:minmax(340px,.89fr) minmax(495px,1.3fr);padding:24px 0}
+section{min-width:0}
+.heading,.readout{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.heading{min-height:38px}.help{font-size:.86rem;margin:4px 0 12px}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:7px 11px;border-radius:6px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+#all{font-size:.83rem;font-weight:600}
+#all[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{width:100%;table-layout:fixed;border-spacing:0}
+th{font-size:.79rem;font-weight:560;line-height:1.24;color:var(--sub);padding:4px 1px}
+td{padding:2.5px}
+th[scope=row]{text-align:left}
+#edits{--fill:var(--teal)}
+#edits th span{display:block;color:var(--ink);font-weight:660;font-size:.9rem}
+#edits th:first-child{width:23%}
+#edits button{height:65px;font-weight:650;font-size:clamp(.92rem,1.38vw,1.18rem)}
+.grid{--strength:.58}
+@media(prefers-color-scheme:dark){.grid{--strength:.39}}
+.grid button{width:100%;border:0;padding:0;position:relative;background:var(--track);background:color-mix(in srgb,var(--fill) calc(var(--level) * var(--strength)),var(--track));border-radius:5px}
+.grid button[aria-pressed=true]{outline:2px solid var(--ring);outline-offset:1px}
+.grid button[aria-pressed=true]:after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:currentColor}
+.grid button:focus-visible{outline:3px double var(--ink);outline-offset:2px;z-index:1}
+@media(hover:hover){button:hover{box-shadow:inset 0 0 0 2px currentColor}}
+#installs{display:grid;grid-template-columns:calc(50% + 42px) calc(50% - 42px);--fill:var(--azure)}
+#installs .stub{width:84px;text-align:left}
+#installs table:nth-child(2) .stub{display:none}
+#installs th.stub{white-space:nowrap}
+#installs td{height:36px}
+#installs button{height:100%;min-height:31px;font-size:clamp(.72rem,1.2vw,.85rem);font-weight:600}
+#installs tbody tr:nth-child(2n+1)>th,.grid tr:first-child>th{color:var(--ink)}
+#installs thead tr:first-child th{padding-bottom:0}
+#installs tbody tr:nth-child(odd):not(:first-child) td{padding-top:5px}
+.axis{text-align:center;font-weight:580;font-size:.75rem;color:var(--sub)}
+.caption{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--sub);margin-top:9px;align-items:baseline;flex-wrap:wrap}
+#scope,#passes{font-weight:640;color:var(--ink)}
+.breakdown{border-block:1px solid var(--rule);padding:20px 0 16px}
+.readout{margin-bottom:7px}
+code{font:500 .94em/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.readout code{color:var(--teal);font-size:1.07rem}
+#outcome{margin:5px 0 13px}
+.data{border-collapse:collapse;font-size:.92rem;margin-bottom:8px}
+.data th,.data td{padding:8px 8px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:middle}
+.data th:first-child,.data td:first-child,.data th:last-child,.data td:last-child{text-align:left;padding-left:0}
+.data th:first-child{width:15%}.data th:nth-child(2){width:10%}.data th:nth-child(3){width:14%}
+.data th:nth-child(4){width:12%}.data th:last-child,.data td:last-child{width:44%;padding-left:17px;padding-right:0}
+.data th[scope=row]{font-size:.9rem;color:var(--ink)}
+#detail tr:last-child>*{border:0}
+.detailCell{font-size:.84rem;color:var(--sub);overflow-wrap:anywhere}
+.score{color:var(--teal);font-weight:660}
+details{padding:14px 0}details+details{border-top:1px solid var(--rule)}
+summary{font-size:.9rem;font-weight:560;cursor:pointer;color:var(--ink)}
+details p{max-width:85ch;margin-top:8px;font-size:.9rem}pre{white-space:pre-wrap;font:.75rem/1.6 ui-monospace,monospace;color:var(--sub)}
+#note{font-size:.82rem}
+@media(max-width:960px){main{max-width:680px}.groups{grid-template-columns:1fr}header p{max-width:unset}
+ .data th:first-child{width:20%}.data th:nth-child(2){width:13%}.data th:nth-child(3),.data th:nth-child(4){width:16%}
+ .data th:last-child,.data td:last-child{width:35%;padding-left:9px}}
+@media(pointer:coarse){#installs button,#all{min-height:44px}}
+@media(max-width:565px){
+ .data,.data tbody{display:block}.data thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ #detail tr{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--rule)}
+ #detail tr>*{border:0;padding:0;width:auto}
+ #detail tr td:last-child{grid-column:1/-1}
+ #detail tr td:not(:last-child):before{display:block;content:attr(data-name);font-size:.74rem;color:var(--sub);font-weight:430}
+ #edits button{height:56px;font-size:.8rem}
+ #edits th{font-size:.72rem}
+}
+@media(max-width:500px){
+ #installs{grid-template-columns:1fr;gap:12px}
+ #installs table:nth-child(2) .stub{display:table-cell}
+ #installs .stub{width:79px}
+ #edits th:first-child{width:21%}#edits td{padding:2px}
+ #edits button{font-size:.79rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="eyebrow">AtomPile &nbsp; / &nbsp; Transfer test</div>
+<h1>Tooth cuts for a 4:1 drive</h1>
+<p>8-tooth input &nbsp;·&nbsp; 32-tooth output &nbsp;·&nbsp; 8 nN support limit</p></div>
+<p id="evidence"></p>
+</header>
+<div class="groups">
+<section>
+<div class="heading"><h2>Output travel by tooth cut</h2></div>
+<p class="help">Select a pair of cuts. The values show mean travel as a percentage of one target turn, including failed attempts.</p>
+<table id="edits" class="grid" aria-label="Mean output travel by input row and output column"></table>
+<div class="caption"><span>Rows are input cuts. Columns are output cuts.</span><span id="scope"></span></div>
+</section>
+<section>
+<div class="heading"><h2>Output travel by installation</h2><button id="all" type="button">All 64</button></div>
+<p class="help">Each value averages four conditions. Select an installation to compare the 16 designs there.</p>
+<div class="axis">Center distance (Å) &nbsp; / &nbsp; axial offset (Å)</div>
+<div id="installs" class="grid"></div>
+<div class="caption"><span>Rows give signed load (pN nm) and time per tooth (ps).</span><span id="passes"></span></div>
+</section>
+</div>
+<section class="breakdown">
+<div aria-live="polite" aria-atomic="true">
+<div class="readout"><h2 id="design"></h2><code id="program"></code></div>
+<p id="outcome"></p>
+</div>
+<table class="data" aria-label="Condition results for the selected design">
+<thead><tr><th>Condition</th><th>Passes</th><th>Travel</th><th>Work (eV)</th><th id="explanation"></th></tr></thead>
+<tbody id="detail"></tbody></table>
+<p id="note"></p>
+</section>
+<details open>
+<summary>What the comparison measures</summary>
+<p id="choices"></p>
+<p>Each simulation gives the smaller gear constant input torque. The larger gear drives a viscous load and can slide on a 100 N/m spring. Nominal operation allows enough time for one output turn at the target speed. Misalignment adds mounting and contact errors. Overload adds 20% load and cuts pitch time by 20%. Reverse starts from rest with the load direction changed.</p>
+<p>On the input gear, the end cut removes four surface rows. Adding the flanks removes six rows in total. The full cut removes ten. On the output gear, upper and lower each remove two rows. Choosing both removes all four. Hydrogen caps replace the lost neighbors on exposed carbon bonds.</p>
+<p>Travel counts rotation toward the target as positive. Work measures energy received by the load. Both stop at the last simulated step, with zero assigned to an unseated pair. Credit is the fraction of target work achieved, capped at one and set to zero for a failed trial. This test used rigid rotors.</p>
+<p id="resolution"></p>
+</details>
+<details><summary>Inspect the atoms or repeat a trial</summary>
+<p>Select an installation. The last column gives zero-based rows in <code>reducer_motion</code>. Use a fresh output directory for each trial. This command exports the atoms, bonds and contacts of the nominal case using the corresponding AtomPile snapshot.</p>
+<p><code id="cmd"></code></p>
+<p>Append <code>--replay</code> to run the simulation. A different CPU may yield a different trajectory. The 10 fs checks repeat a subset of the same installations. They do not enter the main scores.</p>
+</details>
+<details><summary>Source and license</summary>
+<p>Tom Moore’s Diamond Machine Parts supplied the rotors. All measurements come from the four-to-one test in AtomPile.</p><pre>__NOTICE__</pre>
+</details>
+</main>
+<script id="archive" type="application/json">__RESULTS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), D=JSON.parse($("archive").textContent);
+const seq=n=>Array.from({length:n},(_,i)=>i), all=seq(64);
+const sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length;
+const pct=x=>(100*x).toFixed(1)+"%", signed=x=>x<0?"−"+Math.abs(x):"+"+x;
+const points=x=>(x>0?"+":"")+(x*100).toFixed(2).replace("-","−");
+const words=["Nominal","Misaligned","Overload","Reverse"];
+const cuts=[["Intact","Ends","Ends + flanks","Full"],["Intact","Upper","Lower","Both"]];
+const roles={motor:"Motor",library:"Library",assembly:"Assembly"};
+const reasons={completed:"stopped early",phase:"tracking",ratio:"ratio",support:"support",clearance:"clearance",throughput:"speed",settled:"late speed",energy:"energy",unseated:"could not seat"};
+let action=D.selected.motor, active=null;
+const verdict=q=>q[1].length===0, index=(w,a,k)=>64*w+4*a+k;
+const trial=(w,a,k)=>D.cases[index(w,a,k)];
+const duty=(w,a)=>seq(4).map(k=>trial(w,a,k));
+const travel=series=>mean(series.map(q=>q[6]));
+const shade=x=>Math.max(0,Math.min(1,x*2));
+const full=(w,a)=>duty(w,a).every(verdict);
+function describe(w){
+ const [load,time,span,axial]=D.windows[w];
+ return signed(load)+" pN nm · "+time+" ps · "+span.toFixed(2)+" Å · "+signed(axial)+" Å";
+}
+function add(parent,tag,value,attr={}){
+ const node=document.createElement(tag);
+ if(value!==null)node.textContent=value;
+ for(const [key,v] of Object.entries(attr))node.setAttribute(key,v);
+ parent.appendChild(node);
+ return node;
+}
+function tile(row,fn){
+ const b=add(add(row,"td",null),"button",null,{type:"button"});
+ b.onclick=()=>{fn();update()};
+ return b;
+}
+function paint(el,level,text,label,on){
+ el.textContent=text;
+ el.style.setProperty("--level",(level*100)+"%");
+ el.setAttribute("aria-label",label);
+ el.setAttribute("aria-pressed",on);
+}
+function editLabel(cell,axis,i){
+ add(cell,"span",D.programs[axis?i:4*i][axis]);
+ cell.append(cuts[axis][i]);
+}
+function edits(){
+ const t=$("edits"),tr=add(add(t,"thead",null),"tr",null);
+ add(tr,"th","Input ↓",{scope:"col"});
+ for(const i of seq(4))editLabel(add(tr,"th",null,{scope:"col"}),1,i);
+ const body=add(t,"tbody",null);
+ for(const i of seq(4)){
+  const row=add(body,"tr",null);
+  editLabel(add(row,"th",null,{scope:"row"}),0,i);
+  for(const j of seq(4)){
+   const a=4*i+j;
+   tile(row,()=>{action=a}).id="a"+a;
+  }
+ }
+}
+function setups(){
+ for(const start of [0,4]){
+  const t=add($("installs"),"table",null,{"aria-label":"Installations at "+D.windows[start][2]+" through "+D.windows[start+3][2]+" Å"});
+  const header=add(t,"thead",null),h=add(header,"tr",null),z=add(header,"tr",null);
+  add(h,"th","Load / ps",{class:"stub",rowspan:2,scope:"col"});
+  for(const i of [0,2])add(h,"th",D.windows[start+i][2].toFixed(2),{colspan:2,scope:"colgroup"});
+  for(const i of seq(4))add(z,"th",signed(D.windows[start+i][3]),{scope:"col"});
+  const body=add(t,"tbody",null);
+  for(const i of seq(8)){
+   const row=add(body,"tr",null),[load,time]=D.windows[8*i];
+   add(row,"th",signed(load)+" / "+time,{scope:"row",class:"stub"});
+   for(const j of seq(4)){
+    const w=i*8+start+j;
+    tile(row,()=>{active=active===w?null:w}).id="w"+w;
+   }
+  }
+ }
+}
+function commentary(series,k){
+ if(active===null){
+  const counts=new Map();
+  for(const q of series)for(const reason of q[1])counts.set(reason,(counts.get(reason)||0)+1);
+  const top=Array.from(counts).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  return top.length?top.map(([r,n])=>n+" "+(reasons[r]||r)).join(" · "):"All passed";
+ }
+ const [,miss,peak,late,,gap,,repeat]=series[0];
+ const parts=[miss.length?miss.map(k=>reasons[k]||k).join(", "):"Passed"];
+ if(peak!==null)parts.push(peak.toFixed(2)+" nN peak");
+ if(late!==null)parts.push(pct(late)+" late speed");
+ if(gap!==null)parts.push(gap.toFixed(3)+" gap ratio");
+ parts.push("Row "+index(active,action,k));
+ if(repeat)parts.push("10 fs "+(repeat[1]?"pass":"fail")+" (row "+repeat[0]+")");
+ return parts.join(" · ");
+}
+function update(){
+ const sample=active===null?all:[active];
+ for(const a of seq(16)){
+  const value=travel(sample.flatMap(w=>duty(w,a)));
+  const label="Input "+D.programs[a][0]+", output "+D.programs[a][1]+", "+pct(value)+" of a turn";
+  paint($("a"+a),shade(value),pct(value),label,a===action);
+ }
+ for(const w of all){
+  const value=travel(duty(w,action));
+  paint($("w"+w),shade(value),pct(value),describe(w)+", "+pct(value)+" of a turn",w===active);
+ }
+ $("all").setAttribute("aria-pressed",active===null);
+ $("scope").textContent=active===null?"Mean over 64 installations":"Installation "+active;
+ const robust=all.filter(w=>full(w,action)).length;
+ $("passes").textContent=robust+" of 64 passed all four";
+ const elected=Object.keys(roles).filter(k=>D.selected[k]===action).map(k=>roles[k]);
+ $("design").textContent=(elected.length?elected.join(" + ")+" choice":action===15?"Full cuts":"Alternative cuts")+" · "+D.atoms[action].toLocaleString("en-US")+" atoms";
+ $("program").textContent=D.programs[action].join(" ");
+ const panel=sample.flatMap(w=>duty(w,action)),passes=panel.filter(verdict);
+ $("outcome").textContent=(active===null?"All installations":describe(active))+" · "+passes.length+" of "+panel.length+" passed · "+pct(mean(panel.map(q=>q[0])))+" mean credit";
+ $("explanation").textContent=active===null?"Most frequent missed limits":"Verdict and trial row";
+ $("detail").replaceChildren();
+ for(const k of seq(4)){
+  const series=sample.map(w=>trial(w,action,k)),ok=series.filter(verdict);
+  const row=add($("detail"),"tr",null);
+  add(row,"th",words[k],{scope:"row"});
+  add(row,"td",ok.length+" / "+series.length,{"data-name":"Passes"});
+  add(row,"td",pct(travel(series)),{"data-name":"Travel",class:"score"});
+  add(row,"td",mean(series.map(x=>x[4])).toFixed(2),{"data-name":"Work (eV)"});
+  add(row,"td",commentary(series,k),{class:"detailCell"});
+ }
+ $("note").textContent=active===null?"One trial can miss several limits. Travel and work include failures. Darker shading in light mode and brighter shading in dark mode indicate more rotation, up to half a turn.":"Late speed uses the second half of the run. The closest contact must stay at or above 0.68 of its interaction diameter.";
+ $("cmd").textContent=active===null?"Select a numbered installation above.":"atompile pair artifacts/snapshots/v1/atompile artifacts/trial-"+index(active,action,0)+" --table reducer_motion --row "+index(active,action,0);
+}
+const c=D.comparison,prog=D.programs[D.selected.motor];
+if(!D.cases.some(verdict)){
+ add($("evidence"),"strong","No design passed. ");
+ $("evidence").append("The motor policy chose "+prog[0]+" and "+prog[1]+" every time. Every program earned zero work credit. Compare how far the gears turned before they stopped or ran out of time.");
+}else{
+ add($("evidence"),"strong","Motor policy versus uniform choice · "+points(c.mean)+" points");
+ $("evidence").append(" across the full grid. The paired 95% bootstrap interval runs from "+points(c.interval[0])+" to "+points(c.interval[1])+" points. The policy always chose "+prog[0]+" and "+prog[1]+".");
+}
+$("choices").textContent=Object.entries(roles).map(([key,name])=>name+" chose "+D.programs[D.selected[key]].slice(0,2).join(" ")).join(". ")+". Each policy chose the same cuts for all 64 installations. The uniform comparison averages all 16 designs at each installation.";
+$("resolution").textContent="At 10 fs, "+D.agreement.toLocaleString("en-US")+" of 1,024 repeated verdicts matched the 20 fs trials. The verdict requires at least 80% of target speed overall and 90% in the second half, along with mechanical and energy checks. Travel is a diagnostic on the held-out results.";
+$("all").onclick=()=>{active=null;update()};
+edits();setups();update();
+</script>
+</body>
+</html>

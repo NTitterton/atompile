@@ -1,0 +1,315 @@
+{
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "pair_table": "02b71e710ff7e96f4bc130352e767384a3f7dc373a558b6e3c1ac94b153faf3d",
+  "objects": 535,
+  "bytes": 594856820057,
+  "total": {
+    "frames": 1365,
+    "pairs": 1790,
+    "above_half": 0,
+    "largest_change": 1.2623808680611859e-05,
+    "minimum": 0.02010448048907068,
+    "maximum_force": 274459.2845559324
+  },
+  "by_source": {
+    "alex-1d": {
+      "frames": 1,
+      "pairs": 1,
+      "above_half": 0,
+      "largest_change": 3.2062180688186004e-09,
+      "minimum": 0.48659974019378194,
+      "maximum_force": 6927.046065571159
+    },
+    "alex-2d": {
+      "frames": 107,
+      "pairs": 268,
+      "above_half": 0,
+      "largest_change": 8.373623000546004e-07,
+      "minimum": 0.02010448048907068,
+      "maximum_force": 39379.62978688706
+    },
+    "carbon-gap": {
+      "frames": 116,
+      "pairs": 253,
+      "above_half": 0,
+      "largest_change": 7.856729231092707e-07,
+      "minimum": 0.0704947145927225,
+      "maximum_force": 46283.12683694946
+    },
+    "carbon-gardner": {
+      "frames": 170,
+      "pairs": 212,
+      "above_half": 0,
+      "largest_change": 9.397904774388621e-07,
+      "minimum": 0.037406462705567155,
+      "maximum_force": 323.0994163014508
+    },
+    "collisions": {
+      "frames": 1,
+      "pairs": 1,
+      "above_half": 0,
+      "largest_change": 3.8283474390610195e-08,
+      "minimum": 0.4707914364834744,
+      "maximum_force": 27.85951074638166
+    },
+    "mad-pbe": {
+      "frames": 8,
+      "pairs": 9,
+      "above_half": 0,
+      "largest_change": 3.7203616148895335e-07,
+      "minimum": 0.33507767576898245,
+      "maximum_force": 83.63555084135206
+    },
+    "mad-r2scan": {
+      "frames": 6,
+      "pairs": 7,
+      "above_half": 0,
+      "largest_change": 3.3537514110282274e-07,
+      "minimum": 0.3360145590248589,
+      "maximum_force": 83.13819797937076
+    },
+    "oc20-md": {
+      "frames": 14,
+      "pairs": 14,
+      "above_half": 0,
+      "largest_change": 2.9526826801351547e-06,
+      "minimum": 0.3796427248588175,
+      "maximum_force": 63.917003102617194
+    },
+    "oc20-train": {
+      "frames": 9,
+      "pairs": 10,
+      "above_half": 0,
+      "largest_change": 5.780844685721043e-07,
+      "minimum": 0.39911952501553144,
+      "maximum_force": 58.33023561701175
+    },
+    "oc22": {
+      "frames": 33,
+      "pairs": 46,
+      "above_half": 0,
+      "largest_change": 1.5707684499211005e-06,
+      "minimum": 0.04345295149999077,
+      "maximum_force": 274459.2845559324
+    },
+    "oc25": {
+      "frames": 101,
+      "pairs": 101,
+      "above_half": 0,
+      "largest_change": 2.5633827427928857e-06,
+      "minimum": 0.41930191378330234,
+      "maximum_force": 49.637409997043044
+    },
+    "omat-1000-npt": {
+      "frames": 48,
+      "pairs": 50,
+      "above_half": 0,
+      "largest_change": 3.048483925294221e-07,
+      "minimum": 0.1563918363284346,
+      "maximum_force": 986.8964125242304
+    },
+    "omat-1000-nvt": {
+      "frames": 23,
+      "pairs": 23,
+      "above_half": 0,
+      "largest_change": 2.5043575380134797e-07,
+      "minimum": 0.1413555640535147,
+      "maximum_force": 979.5011707106709
+    },
+    "omat-3000-npt": {
+      "frames": 82,
+      "pairs": 110,
+      "above_half": 0,
+      "largest_change": 8.28909273942191e-07,
+      "minimum": 0.1332287129821612,
+      "maximum_force": 970.457093302001
+    },
+    "omat-3000-nvt": {
+      "frames": 64,
+      "pairs": 72,
+      "above_half": 0,
+      "largest_change": 5.690835807592443e-07,
+      "minimum": 0.16086088428232262,
+      "maximum_force": 893.0895243890927
+    },
+    "omat-rattle-relax": {
+      "frames": 14,
+      "pairs": 14,
+      "above_half": 0,
+      "largest_change": 2.7480148312442054e-07,
+      "minimum": 0.34951112921105454,
+      "maximum_force": 991.2545668223906
+    },
+    "omol25": {
+      "frames": 442,
+      "pairs": 468,
+      "above_half": 0,
+      "largest_change": 1.2623808680611859e-05,
+      "minimum": 0.4127600499406405,
+      "maximum_force": 49.99226030240844
+    },
+    "sialti": {
+      "frames": 126,
+      "pairs": 131,
+      "above_half": 0,
+      "largest_change": 9.872037686209367e-07,
+      "minimum": 0.21085877599017677,
+      "maximum_force": 3425.781801370714
+    }
+  },
+  "shortest": [
+    {
+      "key": "alex-2d/co/co_40.parquet",
+      "geometry": "e760177de8456b84ee4b1455e4caa1b9adea71d9f97f25d284876ee2dcbede6b",
+      "source_row": 31685,
+      "i": 0,
+      "j": 3,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "published": 0.0201045097,
+      "upstream": 0.02010448048907068,
+      "peak": 35622.120443201624
+    },
+    {
+      "key": "alex-2d/co/co_40.parquet",
+      "geometry": "e760177de8456b84ee4b1455e4caa1b9adea71d9f97f25d284876ee2dcbede6b",
+      "source_row": 31685,
+      "i": 1,
+      "j": 5,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "published": 0.0201048485,
+      "upstream": 0.020104848441060474,
+      "peak": 35622.120443201624
+    },
+    {
+      "key": "alex-2d/co/co_40.parquet",
+      "geometry": "e760177de8456b84ee4b1455e4caa1b9adea71d9f97f25d284876ee2dcbede6b",
+      "source_row": 31685,
+      "i": 2,
+      "j": 4,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "published": 0.0201050147,
+      "upstream": 0.02010503929289568,
+      "peak": 35622.120443201624
+    },
+    {
+      "key": "carbon-gardner/co/co_0.parquet",
+      "geometry": "b643d038912106ee0df03a4c83b705d77c9599a6d2354d4e4219ebc5d398c410",
+      "source_row": 27609,
+      "i": 94,
+      "j": 111,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "published": 0.0374064638,
+      "upstream": 0.037406462705567155,
+      "peak": 316.7663171211284
+    },
+    {
+      "key": "oc22/co/co_57.parquet",
+      "geometry": "62bcbca6397abb5f59e8dd78419b4769566b885a2926ae7a16b02fd67bc80fdc",
+      "source_row": 64247,
+      "i": 144,
+      "j": 145,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "published": 0.0434521175,
+      "upstream": 0.04345295149999077,
+      "peak": 274459.2845559324
+    }
+  ],
+  "largest_changes": [
+    {
+      "key": "omol25/co/co_36.parquet",
+      "geometry": "8e682b36efd931ac63a10905bee9d427345bdfe7eeea0cdb4d77ec27f9f21d29",
+      "source_row": 410071,
+      "i": 43,
+      "j": 57,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "published": 0.4631529913,
+      "upstream": 0.46314036749131937,
+      "peak": 38.913861474335796
+    },
+    {
+      "key": "omol25/co/co_261.parquet",
+      "geometry": "d894fbca3cc13d28b7a70a26edd769e76083f3ae5d5ce03d337a42a8906e0361",
+      "source_row": 14816,
+      "i": 35,
+      "j": 92,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "published": 0.4650354838,
+      "upstream": 0.46504623426063807,
+      "peak": 34.021252011092606
+    },
+    {
+      "key": "omol25/co/co_180.parquet",
+      "geometry": "1ea854860471d6c1eab8db6b2352703dc4a9b2f71f4193ee6c746b99988fedf4",
+      "source_row": 68231,
+      "i": 14,
+      "j": 103,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "published": 0.4459018232,
+      "upstream": 0.445911426182388,
+      "peak": 39.00195396201698
+    },
+    {
+      "key": "omol25/co/co_270.parquet",
+      "geometry": "4696fcb78dc68db30f68127e159401d59a7e1b40ccda493fd8592a60712e7eda",
+      "source_row": 7256,
+      "i": 43,
+      "j": 57,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "published": 0.4597334772,
+      "upstream": 0.459724917749738,
+      "peak": 48.422108377320164
+    },
+    {
+      "key": "omol25/co/co_279.parquet",
+      "geometry": "14144deb56cf59c969888dd2c6a90131aefb49164a7b8acbab1b0f82dc87b4ad",
+      "source_row": 8469,
+      "i": 14,
+      "j": 101,
+      "shift": [
+        0,
+        0,
+        0
+      ],
+      "published": 0.4670098352,
+      "upstream": 0.4670171303067933,
+      "peak": 35.62951625708448
+    }
+  ],
+  "crossed": []
+}

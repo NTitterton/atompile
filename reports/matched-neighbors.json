@@ -1,0 +1,693 @@
+{
+  "config": "9721eef51dc4748550206f1cbaa16a59fad01dcc05d85e1d41a098273f00e0e9",
+  "script": "73e80f320ccd72f9d456715c0a0d172b4cf334124a4638a675787b34d3df0daa",
+  "validation": {
+    "score": {
+      "exam_sha256": "44424ac512f3e32761cf95aa0c4a71dd5a649f3be8afb0938d5dee533088e831",
+      "responses_sha256": "14f6ef5cc6709e8ee0c8744eec9bc6bcbee42a5364115919e2e8746a5279a4f5",
+      "parent": "1110f1fa4faefb2ba21bb52ef63506af5470d0351f75c89df2da164abf8cdbdf",
+      "split": "validation",
+      "questions": 4262,
+      "invalid": 0,
+      "science": {
+        "macro_accuracy": 0.4454711364035344,
+        "tasks": {
+          "force": {
+            "questions": 1152,
+            "invalid": 0,
+            "correct": 252,
+            "accuracy": 0.21875,
+            "uniform": 0.16666666666666666
+          },
+          "population": {
+            "questions": 138,
+            "invalid": 0,
+            "correct": 102,
+            "accuracy": 0.7391304347826086,
+            "uniform": 0.5
+          },
+          "species": {
+            "questions": 2972,
+            "invalid": 0,
+            "correct": 1125,
+            "accuracy": 0.3785329744279946,
+            "uniform": 0.25
+          }
+        }
+      }
+    },
+    "receipt": "248adc4212fa788725095c40dd9999272b27c19e7ef62b467532217b54609320",
+    "exact": [
+      {
+        "id": "14ab6f288d5cb645486d96dd5016b63d012934a184cf9bdc3e12a7733660c079",
+        "training": "3f044ba38d350843a04fadcc90cb293a161af3db3e60c7f106311168a745857c",
+        "task": "species",
+        "correct": false
+      },
+      {
+        "id": "386706a22de6f27e99b06f5c92d3f94cb46e9b0c59ecb2d107da568250b45ce8",
+        "training": "26f03c6751e4a7bc3c543c24ee4e1e6b77acf2a0506c2c320c3584f1882b567b",
+        "task": "species",
+        "correct": false
+      },
+      {
+        "id": "79edae660b38c52ff10b510fcbd2ce9427d52bd587baa95ab99ee65152a33706",
+        "training": "98718fb55a9895dfce17b2f6a85e225b9d9e608b8a123decc9d2bc3bbda657a6",
+        "task": "species",
+        "correct": false
+      },
+      {
+        "id": "beb9507f12c9124cf3ee72dea33a0da522f5d4d6583c654ae10ad7d3bd2f73bc",
+        "training": "d673ee0de61ab5a3e4b59db0f91c739a531472c8088a7c237d832012f61dd247",
+        "task": "species",
+        "correct": true
+      },
+      {
+        "id": "bf20a8dd239f3cc39eadcba73324d0dab71561425f674c0852704dc3c6edc0e9",
+        "training": "ac247a9f23870cde20e537a9bf3519d74c9249d9650cbcbbaf86a5819b21eef9",
+        "task": "species",
+        "correct": false
+      },
+      {
+        "id": "f910ed5550cef49d88fce8914120f2ad18c4d99ab411007dfda6020bf9b53977",
+        "training": "0b8aae035a39abd250dc835f8976c5e4bdac7769587085b867d9974e40a7e6f8",
+        "task": "species",
+        "correct": false
+      }
+    ],
+    "tasks": {
+      "force": {
+        "questions": 1152,
+        "correct": 252,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 6,
+        "retrieved": 972,
+        "blocks_by_correct": {
+          "0": 44,
+          "1": 78,
+          "2": 44,
+          "3": 20,
+          "4": 4,
+          "5": 2
+        }
+      },
+      "population": {
+        "questions": 138,
+        "correct": 102,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0,
+        "retrieved": 128,
+        "blocks_by_correct": {
+          "0": 4,
+          "1": 28,
+          "2": 37
+        }
+      },
+      "species": {
+        "questions": 2972,
+        "correct": 1125,
+        "exact": 6,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0,
+        "retrieved": 2764,
+        "blocks_by_correct": {
+          "0": 117,
+          "1": 261,
+          "2": 245,
+          "3": 106,
+          "4": 14
+        }
+      }
+    },
+    "by_source": [
+      {
+        "task": "force",
+        "source": "omat-3000-npt",
+        "questions": 6,
+        "correct": 4,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "force",
+        "source": "omat-3000-nvt",
+        "questions": 6,
+        "correct": 1,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "force",
+        "source": "omc25",
+        "questions": 552,
+        "correct": 126,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 5
+      },
+      {
+        "task": "force",
+        "source": "sialti",
+        "questions": 318,
+        "correct": 72,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 1
+      },
+      {
+        "task": "force",
+        "source": "silicon",
+        "questions": 234,
+        "correct": 37,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "force",
+        "source": "silicon-nitride",
+        "questions": 30,
+        "correct": 11,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "force",
+        "source": "vacancies",
+        "questions": 6,
+        "correct": 1,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "population",
+        "source": "omol25",
+        "questions": 136,
+        "correct": 101,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "population",
+        "source": "pcq-b3lyp",
+        "questions": 2,
+        "correct": 1,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "alex-2d",
+        "questions": 1200,
+        "correct": 468,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "ani2x",
+        "questions": 4,
+        "correct": 2,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "jarvis-layers",
+        "questions": 4,
+        "correct": 0,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "lemat-rho",
+        "questions": 156,
+        "correct": 43,
+        "exact": 5,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "lemat-traj",
+        "questions": 1252,
+        "correct": 472,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "mad-r2scan",
+        "questions": 4,
+        "correct": 1,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "mp-phonons",
+        "questions": 60,
+        "correct": 18,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "oc20-md",
+        "questions": 40,
+        "correct": 12,
+        "exact": 1,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "oc20-rattled",
+        "questions": 28,
+        "correct": 8,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "oc20-train",
+        "questions": 24,
+        "correct": 10,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "oc22",
+        "questions": 88,
+        "correct": 42,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "oc25",
+        "questions": 4,
+        "correct": 1,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "omat-1000-npt",
+        "questions": 20,
+        "correct": 6,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "omat-1000-nvt",
+        "questions": 36,
+        "correct": 17,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "omat-3000-npt",
+        "questions": 8,
+        "correct": 3,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "omat-3000-nvt",
+        "questions": 4,
+        "correct": 1,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "omat-rattle-relax",
+        "questions": 20,
+        "correct": 9,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "omc25",
+        "questions": 20,
+        "correct": 12,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      }
+    ]
+  },
+  "test": {
+    "score": {
+      "exam_sha256": "1f04c434445604237778d5b9931ade25eaa01770097b5258e659049cb3f27906",
+      "responses_sha256": "c0fdc4fc036e7a9eab3a6bb6087920e519ccf8ffadc18ce9bcf68522715623cd",
+      "parent": "1110f1fa4faefb2ba21bb52ef63506af5470d0351f75c89df2da164abf8cdbdf",
+      "split": "test",
+      "questions": 3278,
+      "invalid": 0,
+      "science": {
+        "macro_accuracy": 0.44858390394612374,
+        "tasks": {
+          "force": {
+            "questions": 354,
+            "invalid": 0,
+            "correct": 67,
+            "accuracy": 0.18926553672316385,
+            "uniform": 0.16666666666666666
+          },
+          "population": {
+            "questions": 124,
+            "invalid": 0,
+            "correct": 95,
+            "accuracy": 0.7661290322580645,
+            "uniform": 0.5
+          },
+          "species": {
+            "questions": 2800,
+            "invalid": 0,
+            "correct": 1093,
+            "accuracy": 0.39035714285714285,
+            "uniform": 0.25
+          }
+        }
+      }
+    },
+    "receipt": "eb57aeb6878acabad884b541282c8420ef736b5006ed4db4dd1192587db8d5b6",
+    "exact": [
+      {
+        "id": "011da15d961cb9598150f999a0108219f70a4fe39795f84c1f75e353150da047",
+        "training": "ead0b6494ef5442e5f7fae8ce9e55d5d0b82afa7dae61b0d06e4fd66fe646eec",
+        "task": "species",
+        "correct": false
+      },
+      {
+        "id": "0fab5a2ce637c461b247bebc2dcddd8efce90a42e4500ae67696f8414a66c0a2",
+        "training": "8190b94142599bf582935369cdf8c31cb39cbe352d8107362a557caa66cdac1b",
+        "task": "species",
+        "correct": false
+      },
+      {
+        "id": "59bb206e626caba9cca24b00f3914a17dce74cb82431fb9f80a539fc62109647",
+        "training": "d28a6e1d01a9443b18aa6d2162da70272d12723addc8de2f541cc44de5561850",
+        "task": "species",
+        "correct": false
+      },
+      {
+        "id": "bfb1e07ef54ced0c7e130faf6f56a4da2ec55b8fd93996b808e35b321fc98b07",
+        "training": "226e4b695175096d7a0efdbe10aeed7fe46aaf427dec87b2f4d42e99d1b0e5e2",
+        "task": "species",
+        "correct": false
+      }
+    ],
+    "tasks": {
+      "force": {
+        "questions": 354,
+        "correct": 67,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 2,
+        "retrieved": 336,
+        "blocks_by_correct": {
+          "0": 17,
+          "1": 21,
+          "2": 18,
+          "3": 2,
+          "4": 1
+        }
+      },
+      "population": {
+        "questions": 124,
+        "correct": 95,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0,
+        "retrieved": 113,
+        "blocks_by_correct": {
+          "0": 5,
+          "1": 19,
+          "2": 38
+        }
+      },
+      "species": {
+        "questions": 2800,
+        "correct": 1093,
+        "exact": 4,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0,
+        "retrieved": 2580,
+        "blocks_by_correct": {
+          "0": 102,
+          "1": 234,
+          "2": 246,
+          "3": 105,
+          "4": 13
+        }
+      }
+    },
+    "by_source": [
+      {
+        "task": "force",
+        "source": "omc25",
+        "questions": 300,
+        "correct": 56,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 2
+      },
+      {
+        "task": "force",
+        "source": "silicon-nitride",
+        "questions": 54,
+        "correct": 11,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "population",
+        "source": "omol25",
+        "questions": 122,
+        "correct": 94,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "population",
+        "source": "pcq-b3lyp",
+        "questions": 2,
+        "correct": 1,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "alex-2d",
+        "questions": 1036,
+        "correct": 459,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "lemat-rho",
+        "questions": 164,
+        "correct": 59,
+        "exact": 3,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "lemat-traj",
+        "questions": 1304,
+        "correct": 468,
+        "exact": 1,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "mad-pbe",
+        "questions": 4,
+        "correct": 2,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "mp-phonons",
+        "questions": 56,
+        "correct": 22,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "oc20-md",
+        "questions": 16,
+        "correct": 5,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "oc20-rattled",
+        "questions": 20,
+        "correct": 4,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "oc20-train",
+        "questions": 32,
+        "correct": 7,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "oc22",
+        "questions": 104,
+        "correct": 46,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "omat-1000-npt",
+        "questions": 16,
+        "correct": 5,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "omat-1000-nvt",
+        "questions": 28,
+        "correct": 11,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "omat-3000-nvt",
+        "questions": 12,
+        "correct": 2,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "omat-rattle-relax",
+        "questions": 4,
+        "correct": 1,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      },
+      {
+        "task": "species",
+        "source": "pcq-pm6",
+        "questions": 4,
+        "correct": 2,
+        "exact": 0,
+        "any_missing": 0,
+        "target_missing": 0,
+        "low_rank": 0
+      }
+    ]
+  }
+}

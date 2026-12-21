@@ -1,0 +1,16 @@
+{
+  "version":"assembly-library-v1",
+  "seed":841572,
+  "nominees":64,
+  "size":16,
+  "screen":{"per_pair":24,"pitches":2,"dt":0.02,"stresses":2},
+  "supervision":{"pitches":2,"dt":0.02,"stresses":2},
+  "play":{"pitches":3,"dt":0.02,"stresses":2},
+  "validation":{"pitches":6,"dt":0.02,"stresses":3},
+  "sft":{"epochs":4,"batch":112,"lr":0.000065,"head_lr":0.00032,"weight_decay":0.01,"format":0.05},
+  "rl":{"epochs":8,"batch":48,"rivals":16,"lr":0.00002,"head_lr":0.0001,"weight_decay":0.01,"format":0.05,"kl":0.04,"entropy":0.01},
+  "test":{"loads":[510,1260],"pitch_times":[32,52],"per_cell":4,"pitches":"cycle","dt":0.01,"stresses":3},
+  "primary":"Mean robust utility of the recommended whole-program policy minus the original assembly adapter constrained to the same 16 programs, on the three familiar mesh orders",
+  "contrasts":[["recommended","restricted"],["recommended","original"],["recommended","adjusted"],["recommended","fixed"],["recommended","uniform"],["self_play","supervised"],["restricted","original"],["recommended","oracle"]],
+  "bootstrap":{"draws":8192,"seed":5358627,"interval":[0.025,0.975]}
+}

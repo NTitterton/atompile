@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none'">
+<title>When the symbols agree · AtomPile Matched Science</title>
+<style>
+:root{
+ color-scheme:light dark;--page:#fafbf8;--surface:#fff;--text:#112f28;--dim:#50675d;
+ --line:#d2e0d8;--accent:#00644f;--warm:#ad400e;--wash:#e7f4ed;--axis:#3d5d51;
+ --site:#e3efe6;--edge:#799688;--mid:#007963;--halo:#d9ece5;--near:#305ba5;
+ --mono:ui-monospace,SFMono-Regular,Consolas,monospace
+}
+@media(prefers-color-scheme:dark){
+ :root{--page:#0e1916;--surface:#15241f;--text:#e6f5ed;--dim:#afc6bb;
+ --line:#365246;--accent:#83e8c5;--warm:#ffad78;--wash:#19372f;--axis:#acccbe;
+ --site:#234238;--edge:#6e9287;--mid:#94edd2;--halo:#254438;--near:#acceff}
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--page);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,1240px);margin:auto;padding:16px clamp(12px,3vw,42px) 48px}
+main,button,select{font-variant-numeric:tabular-nums}
+header,nav,.controls,.question,.pair,.fig,.bottom,.choices,.controls label{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+header,.controls,.question,.fig,.bottom{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:15px}
+.brand{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:650;letter-spacing:-.04em}
+.brand svg{color:var(--accent)}
+.brand span{font-weight:450;color:var(--dim);font-size:14px;letter-spacing:0}
+a{color:var(--accent);font-weight:550;text-underline-offset:4px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--accent);margin:0;max-width:100%;min-width:0}
+select,button{border:1px solid var(--line);padding:8px 14px;background:var(--surface);border-radius:7px;font-weight:500}
+button,select,summary{cursor:pointer}
+nav{gap:0}
+nav button{border-radius:0;flex:1 0 auto;min-width:82px;padding:8px 16px}
+nav button+button{border-left:0}
+nav button:first-child{border-radius:7px 0 0 7px}
+nav button:last-child{border-radius:0 7px 7px 0}
+nav button[aria-pressed=true]{background:var(--text);color:var(--page);border-color:var(--text)}
+button:hover,select:hover{border-color:var(--accent)}
+button.show{background:var(--accent);border-color:var(--accent);color:var(--page);min-width:160px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(27px,3.2vw,42px);font-weight:630;letter-spacing:-.048em;line-height:1.15;margin:24px 0 9px}
+.intro{max-width:810px;color:var(--dim);font-size:16px}
+.controls{margin-top:23px}
+.controls label{color:var(--dim);font-size:14px;gap:9px;min-width:0}
+.controls label select{color:var(--text)}
+.question{padding:15px 0}
+h2{font-size:20px;line-height:1.25;letter-spacing:-.022em;font-weight:600}
+.choices{gap:7px 19px;margin-top:8px;font-weight:550}
+.choices small{font:13px var(--mono);color:var(--dim);margin-right:6px}
+.controls label output{color:var(--text);font-size:13px;min-width:37px;text-align:right}
+#views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#views.force{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}
+.fig{padding:12px 16px 0}
+.serial{color:var(--dim);font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.result{font-weight:620;color:var(--accent);font-size:16px}
+canvas{display:block;width:100%;height:224px;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}
+.legend,.bottom,.small,footer{color:var(--dim);font-size:13px}
+#viewBar{margin-top:0;gap:9px 20px;margin-bottom:13px}
+#viewBar .pair{gap:10px 19px}
+input{width:108px}
+.near{color:var(--near);font-weight:600}
+details{background:var(--surface);font-size:13px;padding:0 16px}
+summary{padding:9px 0;color:var(--dim)}
+pre{white-space:pre-wrap;font:12px/1.55 var(--mono);overflow-wrap:anywhere}
+.address{white-space:pre-line;font:11px/1.6 var(--mono);margin:9px 0 16px;overflow-wrap:anywhere;color:var(--dim)}
+.figData{padding:0 16px 9px;font-size:13px;overflow-wrap:anywhere;min-height:32px}
+.figData+.trace{border-top:1px solid var(--line)}
+.digits{font:13px/1.55 var(--mono)}
+.bottom{margin-top:13px;gap:9px 24px;align-items:flex-start}
+#guide{flex:1 1 390px}
+#status{background:var(--wash);color:var(--accent);border-radius:6px;padding:7px 12px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:13px;max-width:100%}
+.chargeReads{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:16px}
+.chargeReads section{min-width:0;padding-right:10px}
+.chargeReads section+section{padding:0 0 0 16px;border-left:1px solid var(--line)}
+.chargeReads h3{font-weight:600;font-size:15px;margin:5px 0 10px}
+.chargeReads p{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:6px 0;font:13px/1.6 var(--mono)}
+.chargeReads .unit{font-size:12px;color:var(--dim)}
+.readout{padding:12px 0 0;margin-top:13px;border-top:1px solid var(--line);font-weight:600;color:var(--accent)}
+[hidden]{display:none!important}
+@media(max-width:890px){#views.force{grid-template-columns:repeat(2,minmax(0,1fr))}#viewBar{justify-content:start}}
+@media(max-width:620px){
+ #views,#views.force{grid-template-columns:1fr}
+ header{gap:10px;font-size:14px}h1{margin-top:19px}.controls{margin-top:16px}
+ .controls label,nav{width:100%} .controls label select{flex:1}
+ .question{align-items:flex-start;gap:15px}button.show{width:100%}
+ #viewBar .pair{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #viewBar .pair label{display:grid;grid-template-columns:1fr auto;row-gap:2px}
+ #viewBar input{grid-row:2;grid-column:1/-1;width:100%}
+ nav button{font-size:14px;min-width:0;padding-inline:10px;flex:1}
+ .chargeReads{margin:16px 12px}.chargeReads section+section{padding-left:10px}
+}
+@media(pointer:coarse){input,button,select,summary{min-height:44px}select{font-size:16px}}
+</style>
+</head>
+<body><main>
+<header>
+ <div class="brand"><svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+   <path d="M4 9.5 16 3l12 6.5v13L16 29 4 22.5z M4 9.5 16 16l12-6.5M16 16v13"/>
+   <g fill="currentColor"><circle r="2" cx="16" cy="16"/><circle r="2" cx="4" cy="9.5"/><circle r="2" cx="28" cy="9.5"/><circle r="2" cx="16" cy="29"/></g></svg>
+  AtomPile <span>Matched Science</span></div>
+ <a href="breakdown.html#science">Explore the collection</a>
+</header>
+<h1>Same symbols, different answers</h1>
+<p class="intro" id="intro"></p>
+<div class="controls">
+ <nav aria-label="Question type">
+  <button type="button" data-task="species" aria-pressed="true">Element</button>
+  <button type="button" data-task="force" aria-pressed="false">Force</button>
+  <button type="button" data-task="population" aria-pressed="false">Charge</button>
+ </nav>
+ <label>Source <select id="source"></select></label>
+</div>
+<div class="question">
+ <div><h2 id="task"></h2><p class="choices" id="choices"></p></div>
+ <button class="show" type="button" id="reveal">Reveal answers</button>
+</div>
+<div id="viewBar" class="controls">
+ <div class="pair">
+  <label>Rotate <input id="yaw" type="range" min="-180" max="180" step="1"><output id="yawV" for="yaw"></output></label>
+  <label>Tilt <input id="tilt" type="range" min="-90" max="90" step="1"><output id="tiltV" for="tilt"></output></label>
+ </div>
+ <p class="legend"><span class="near">Blue ring</span> marks the first listed site. Drag sideways to turn all views.</p>
+</div>
+<div id="views"></div>
+<div class="bottom"><p id="guide"></p><p id="status" role="status"></p></div>
+<footer>Training examples only. Each source shows its first group in question ID order. These examples illustrate the matching rule. <a href="../../docs/data.md#matched-science">Read the method</a></footer>
+</main>
+<script id="training" type="application/json"><!-- TRAINING_RECORDS --></script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {samples}=JSON.parse(el("training").textContent);
+const notes={
+ species:{
+  intro:"Each center has different surroundings, but the element symbols appear in exactly the same order. Each of the four menu elements is correct once.",
+  title:"Which element is at each origin?",
+  guide:"The menu rule always picks the element most likely to be correct when it appeared in the earlier training set. A question mark can also represent a periodic image of the center."
+ },
+ force:{
+  intro:"Every first neighbor has the same largest signed offset component. The calculated force takes all six possible answers across the group.",
+  title:"Which signed force component is largest?",
+  guide:"The simple rule points away from the first neighbor along its largest component. Reveal the answers to see the calculated force directions as equal-length orange arrows. Values are Cartesian components in eV/Å."
+ },
+ population:{
+  intro:"Both sites have the same central element. The neighbors match in type and order across questions. The distances are all the player can use to distinguish the two comparisons.",
+  title:"Which site has the more positive Löwdin charge?",
+  guide:"A vote using only the elements ties here and always picks A. Each column lists the printed distances from its center, in ångströms. The charge calculation uses the full structure."
+ }
+};
+let mode="species",shown=false,group,drag=null;
+const source=el("source"), grid=el("views"), reveal=el("reveal");
+const tasks=[...document.querySelectorAll("[data-task]")];
+const pretty=x=>String(x).replace(/-/g,"−");
+function add(parent,tag,text,cn){
+ const x=document.createElement(tag); if(cn)x.className=cn; if(text!==undefined)x.textContent=text;parent.append(x);return x;
+}
+function label(r,a){
+ if(mode==="population")return a;
+ const i=a.charCodeAt(0)-65;
+ return a+" · "+pretty(r.menu[i]);
+}
+function chargePanel(root,r){
+ const pair=add(root,"div",undefined,"chargeReads");
+ r.lists.forEach((sites,i)=>{
+  const s=add(pair,"section");
+  add(s,"h3",["A","B"][i]+" · "+r.center);
+  for(const [atom,d] of sites){
+   const line=add(s,"p");add(line,"span",atom);const v=add(line,"span",d);add(v,"span"," Å","unit");
+  }
+  if(shown)add(s,"div",pretty(r.charges[i].toFixed(4))+" e","readout");
+ });
+}
+function render(){
+ const rows=group.members, raw=mode==="population", vector=mode==="force";
+ grid.replaceChildren();grid.className=mode;
+ el("viewBar").hidden=raw;
+ reveal.setAttribute("aria-expanded",String(shown));
+ reveal.setAttribute("aria-controls","views");
+ reveal.textContent=shown?"Hide answers":"Reveal answers";
+ const noun=raw?"Comparison":"Site";
+ rows.forEach((r,i)=>{
+  const f=add(grid,"figure"), top=add(f,"figcaption",undefined,"fig");
+  add(top,"span",noun+" "+String(i+1).padStart(2,"0"),"serial");
+  add(top,"span",shown?((raw?"Site ":"")+label(r,r.answer)):(raw?"A or B":vector?r.center+" at origin":"Masked center"),"result");
+  if(raw)chargePanel(f,r);
+  else{
+   const cv=add(f,"canvas");cv.id="plot"+i;cv.setAttribute("role","img");
+   cv.setAttribute("aria-label","Center and "+r.sites.length+" neighbors. First site "+r.sites[0][0]+". Printed coordinates follow.");
+   cv.addEventListener("pointerdown",ev=>{
+    if(!ev.isPrimary||ev.button!==0)return;
+    drag={id:ev.pointerId,x:ev.clientX,yaw:Number(el("yaw").value)};
+    if(ev.isTrusted)cv.setPointerCapture?.(ev.pointerId)
+   });
+   cv.addEventListener("pointermove",ev=>{
+    if(!drag||drag.id!==ev.pointerId)return;
+    el("yaw").value=(Math.round(drag.yaw+ev.clientX-drag.x)+180+1080)%360-180;
+    draw();
+   });
+   for(const event of ["pointerup","lostpointercapture","pointercancel"])cv.addEventListener(event,()=>drag=null);
+  }
+  const info=add(f,"div",undefined,"figData");
+  if(raw)info.textContent="Center element "+r.center+" on both sites";
+  else if(shown&&vector){
+   add(info,"span","F = ("+r.force.map(x=>pretty(x.toFixed(4))).join(", ")+")","digits");
+  }else{
+   const n=r.sites[0];
+   const first=n[0]==="?"&&shown&&!vector?r.menu[r.answer.charCodeAt(0)-65]:n[0];
+   info.textContent="First site "+first+" · "+Math.hypot(...n.slice(1)).toFixed(3)+" Å";
+  }
+  const d=add(f,"details",undefined,"trace");
+  add(d,"summary","Original question and source");
+  add(d,"pre",r.prompt);
+  add(d,"p","matched_questions · train · row "+r.matched+"\ntasks_aligned · train · row "+r.parent+"\n"+r.id,"address");
+ });
+ el("status").textContent=shown?"Simple rule chose "+label(rows[0],rows[0].pick)+" · 1 of "+rows.length+" correct":rows.length+" questions · "+group.name;
+ draw();
+}
+function changeGroup(){
+ group=samples[mode][Number(source.value)];shown=false;drag=null;
+ const menu=group.members[0].menu||["Site A","Site B"];
+ el("task").textContent=notes[mode].title;el("guide").textContent=notes[mode].guide;
+ el("intro").textContent=notes[mode].intro;
+ el("choices").replaceChildren();
+ if(mode!=="population")menu.forEach((item,i)=>{
+  const x=add(el("choices"),"span");
+  add(x,"small","ABCDEF"[i]);x.append(pretty(item));
+ });
+ el("choices").hidden=mode==="population";
+ if(group.view){el("yaw").value=group.view[0];el("tilt").value=group.view[1]}
+ render()
+}
+function selectTask(next){
+ mode=next;
+ for(const button of tasks)button.setAttribute("aria-pressed",String(button.dataset.task===mode));
+ source.replaceChildren();
+ samples[mode].forEach((s,i)=>source.add(new Option(s.name,String(i))));
+ changeGroup()
+}
+function draw(){
+ if(!group||mode==="population")return;
+ const yaw=Number(el("yaw").value),pitch=Number(el("tilt").value),rad=Math.PI/180;
+ el("yawV").value=pretty(yaw)+"°";el("tiltV").value=pretty(pitch)+"°";
+ const C=Math.cos(rad*yaw),S=Math.sin(rad*yaw),P=Math.cos(rad*pitch),T=Math.sin(rad*pitch);
+ const spin=([x,y,z])=>[x*C+z*S,-y*P+(-x*S+z*C)*T,y*T+(-x*S+z*C)*P];
+ const max=Math.max(...group.members.flatMap(r=>r.sites.map(a=>Math.hypot(...a.slice(1)))));
+ const s=getComputedStyle(document.documentElement);
+ const clr=name=>s.getPropertyValue("--"+name).trim();
+ group.members.forEach((r,i)=>{
+  const cv=el("plot"+i),w=cv.clientWidth,h=cv.clientHeight;
+  if(!w||!h)return;
+  const dp=Math.min(3,window.devicePixelRatio||1);
+  cv.width=Math.round(dp*w);cv.height=Math.round(dp*h);
+  const g=cv.getContext("2d");g.scale(dp,dp);
+  const cx=w/2,cy=h/2,k=Math.min(w-52,h-46)/(max*2);
+  const xy=v=>{const [x,y,z]=spin(v);return [cx+x*k,cy+y*k,z]};
+  function dot(x,y,radius,fill,stroke,weight){
+   g.beginPath();g.arc(x,y,radius,0,Math.PI*2);
+   if(fill){g.fillStyle=fill;g.fill()}
+   if(stroke){g.lineWidth=weight;g.strokeStyle=stroke;g.stroke()}
+  }
+  function line(x,y,X,Y,color,size){
+   g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.lineWidth=size;g.strokeStyle=color;g.stroke()
+  }
+  function text(value,x,y,color,size=12){
+   g.fillStyle=color;g.textAlign="center";g.textBaseline="middle";
+   g.font="600 "+size+"px -apple-system, sans-serif";g.fillText(value,x,y+.7)
+  }
+  g.lineCap="round";g.lineJoin="round";
+  const species=mode==="species";
+  const name=species?(shown?r.menu[r.answer.charCodeAt(0)-65]:"?"):r.center;
+  const atoms=[["?",0,0,0],...r.sites].map(([a,...xyz],index)=>{
+   const [x,y,z]=xy(xyz);return {x,y,z,index,a:a==="?"?name:a}
+  });
+  atoms.sort((a,b)=>a.z-b.z);
+  for(const p of atoms){
+   if(!p.index)continue;
+   g.setLineDash([1.8,4]);line(cx,cy,p.x,p.y,clr("line"),1.35);g.setLineDash([]);
+  }
+  for(const p of atoms){
+   const {x,y,index,a}=p;
+   const size=index===0?16:11.5+1.3*(p.z/max);
+   if(index===1)dot(x,y,size+3,null,clr("near"),2);
+   dot(x,y,size,clr(index?"site":"mid"),index?clr("edge"):null,1);
+   text(a,x,y,clr(index?"text":"page"),index?12:14);
+  }
+  if(!species&&shown){
+   const norm=Math.hypot(...r.force);
+   const [x,y]=xy(r.force.map(c=>c/norm*max*.94));
+   const a=Math.atan2(y-cy,x-cx),d=Math.hypot(x-cx,y-cy);
+   if(d>15){
+    for(const [color,l] of [[clr("surface"),5.2],[clr("warm"),2.8]]){
+     line(cx+Math.cos(a)*14,cy+Math.sin(a)*14,x,y,color,l);
+     for(const e of [-.55,.55])line(x,y,x-9*Math.cos(a+e),y-9*Math.sin(a+e),color,l);
+    }
+   }else{
+    dot(cx,cy,20,null,clr("warm"),2);
+    text(spin(r.force)[2]>0?"out":"in",cx,cy-29,clr("warm"));
+   }
+  }
+  const labels=[];
+  for(const [j,b] of [[0,"x"],[1,"y"],[2,"z"]]){
+   const [x,y]=spin([0,1,2].map(d=>Number(d===j)));
+   const m=30,n=h-30,far=21;
+   const X=m+far*x,Y=n+far*y;
+   if(Math.hypot(x,y)>.45 && labels.every(([a,b])=>Math.hypot(X-a,Y-b)>12)){
+    line(m,n,m+far*x*.6,n+far*y*.6,clr("axis"),1.2);
+    text(b,X,Y,clr("axis"),11);labels.push([X,Y]);
+   }
+  }
+  dot(30,h-30,1.8,clr("axis"));
+  const l=2*k<70?2:k>70?.5:1;
+  const x1=w-19-l*k;
+  line(x1,h-13,w-19,h-13,clr("dim"),1.5);
+  line(x1,h-16,x1,h-10,clr("dim"),1.5);
+  line(w-19,h-16,w-19,h-10,clr("dim"),1.5);
+  text(l+" Å",w-19-l*k/2,h-25,clr("dim"),11);
+ });
+}
+for(const b of tasks)b.addEventListener("click",()=>selectTask(b.dataset.task));
+source.addEventListener("change",changeGroup);
+for(const id of ["yaw","tilt"])el(id).addEventListener("input",draw);
+window.addEventListener("resize",draw);
+window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change",draw);
+reveal.addEventListener("click",()=>{shown=!shown;render()});
+selectTask(Object.hasOwn(samples,location.hash.slice(1))?location.hash.slice(1):"species");
+</script>
+</body>
+</html>

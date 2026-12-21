@@ -1,0 +1,14 @@
+{
+  "version": "matched-science-1",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "table": "tasks_aligned",
+  "seed": 352187,
+  "splits": ["train", "validation", "test"],
+  "exclude": ["science_examples", "force_cartesian", "force_local"],
+  "blocked": "every shared source, object and row address and every identical printed question in excluded tables",
+  "species": "Unique masked text before the menu across all aligned rows. Match source and all printed symbols in order. Select four distinct targets and give the same menu to all four questions.",
+  "force": "Match source, printed header, listed symbols and the signed axis away from the first visible neighbor. Require a unique largest absolute component. Use one example of each of the six reference answers.",
+  "population": "Require the same element at both centers and nonempty neighborhoods. Match source, printed header and all symbols in both options. Include one win on each side.",
+  "packing": "Use the most frequent remaining targets, breaking ties by target string. Draw rows and order new menus by seeded digest. Keep complete blocks only.",
+  "visible": "Give the model each prompt and its legal choices. Hide keys, provenance, block membership, composition and selection metadata."
+}

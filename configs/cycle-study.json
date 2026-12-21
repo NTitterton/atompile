@@ -1,0 +1,44 @@
+{
+  "version": "drive-teaching-v1",
+  "settings": "a7b1e276d240f836d29b907bb7e8ce6414d13aa4c5d22cddebf0a10283c57a98",
+  "teachers": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+  "transfer": "91fea13715f8fbead2109c71ad8520a98f4f3ffdf985a7d4f7cc52eac248eae9",
+  "control": "a7404e61737b04baa467659506d08a17fff2f690891f5ced11422c5c706eb70c",
+  "simulator": "8a82ef68f8ccfd4aa2ad451415e7b0ec9be00455c4d99b419414c88c11981be2",
+  "physical": "b4c926aadb14b2f183e72c24b6c40d44fc4d37dab1550cd54c57151a0d85b423",
+  "training": {
+    "population": 8563,
+    "source": "primary",
+    "eligible": 1414,
+    "changed": 479,
+    "tie": "robust_target",
+    "arms": [
+      "robust_subset",
+      "cycle_subset"
+    ],
+    "seeds": [
+      617,
+      1279,
+      8029
+    ]
+  },
+  "test": {
+    "skip": 6,
+    "take": 16,
+    "cells": 24,
+    "step_ps": 0.005,
+    "refined_per_cell": 1,
+    "policies": [
+      "selected",
+      "sft"
+    ],
+    "reference": "v1",
+    "primary": "Average of the three paired changes in failure-zero full-cycle delivery, cycle_subset minus robust_subset at validation-selected checkpoints",
+    "draws": 8192,
+    "seed": 391657,
+    "percentiles": [
+      5,
+      95
+    ]
+  }
+}

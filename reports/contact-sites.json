@@ -1,0 +1,368 @@
+{
+  "census": "2b3e232a00d0a70162e62b83dfec9f526114ce37bd38eeb279809249c3f77dbf",
+  "ase": "3.30.0",
+  "checked": {
+    "train": {
+      "frames": 2549,
+      "sites": 31326,
+      "periodic": 91,
+      "anchors": 96
+    },
+    "validation": {
+      "frames": 87,
+      "sites": 1658,
+      "periodic": 42,
+      "anchors": 60
+    },
+    "test": {
+      "frames": 487,
+      "sites": 5689,
+      "periodic": 41,
+      "anchors": 60
+    },
+    "audit": {
+      "frames": 10,
+      "sites": 360,
+      "periodic": 0,
+      "anchors": 8
+    }
+  },
+  "summary": {
+    "train": {
+      "h15558-2-damped": {
+        "sites": 55,
+        "frames": 55,
+        "distinct_geometries": 54,
+        "distinct_sites": 54,
+        "sources": {
+          "collisions": 7,
+          "omat-rattle-300": 2,
+          "omat-rattle-500": 1,
+          "omat-sample-1000": 1,
+          "omol25": 44
+        }
+      },
+      "h15558-2-opened": {
+        "sites": 2385,
+        "frames": 2384,
+        "distinct_geometries": 2361,
+        "distinct_sites": 2362,
+        "sources": {
+          "ani1x": 17,
+          "ani2x": 227,
+          "collisions": 92,
+          "omat-rattle-1000": 1,
+          "omat-rattle-300": 1,
+          "omol25": 2047
+        }
+      },
+      "h15703-2-damped": {
+        "sites": 56,
+        "frames": 56,
+        "distinct_geometries": 55,
+        "distinct_sites": 55,
+        "sources": {
+          "collisions": 7,
+          "omat-rattle-300": 2,
+          "omat-rattle-500": 1,
+          "omat-sample-1000": 1,
+          "omol25": 45
+        }
+      },
+      "h15703-2-opened": {
+        "sites": 2374,
+        "frames": 2373,
+        "distinct_geometries": 2350,
+        "distinct_sites": 2351,
+        "sources": {
+          "ani1x": 17,
+          "ani2x": 224,
+          "collisions": 91,
+          "omat-rattle-1000": 1,
+          "omat-rattle-300": 1,
+          "omol25": 2040
+        }
+      },
+      "damped": {
+        "sites": 57,
+        "frames": 57,
+        "distinct_geometries": 56,
+        "distinct_sites": 56,
+        "sources": {
+          "collisions": 7,
+          "omat-rattle-300": 2,
+          "omat-rattle-500": 1,
+          "omat-sample-1000": 1,
+          "omol25": 46
+        }
+      },
+      "opened": {
+        "sites": 2389,
+        "frames": 2388,
+        "distinct_geometries": 2365,
+        "distinct_sites": 2366,
+        "sources": {
+          "ani1x": 17,
+          "ani2x": 227,
+          "collisions": 92,
+          "omat-rattle-1000": 1,
+          "omat-rattle-300": 1,
+          "omol25": 2051
+        }
+      },
+      "either": {
+        "sites": 2446,
+        "frames": 2445,
+        "distinct_geometries": 2421,
+        "distinct_sites": 2422,
+        "sources": {
+          "ani1x": 17,
+          "ani2x": 227,
+          "collisions": 99,
+          "omat-rattle-1000": 1,
+          "omat-rattle-300": 3,
+          "omat-rattle-500": 1,
+          "omat-sample-1000": 1,
+          "omol25": 2097
+        }
+      }
+    },
+    "validation": {
+      "h15558-2-damped": {
+        "sites": 4,
+        "frames": 4,
+        "distinct_geometries": 4,
+        "distinct_sites": 4,
+        "sources": {
+          "omol25": 4
+        }
+      },
+      "h15558-2-opened": {
+        "sites": 21,
+        "frames": 21,
+        "distinct_geometries": 20,
+        "distinct_sites": 20,
+        "sources": {
+          "ani1x": 1,
+          "ani2x": 6,
+          "collisions": 3,
+          "omol25": 11
+        }
+      },
+      "h15703-2-damped": {
+        "sites": 4,
+        "frames": 4,
+        "distinct_geometries": 4,
+        "distinct_sites": 4,
+        "sources": {
+          "omol25": 4
+        }
+      },
+      "h15703-2-opened": {
+        "sites": 21,
+        "frames": 21,
+        "distinct_geometries": 20,
+        "distinct_sites": 20,
+        "sources": {
+          "ani1x": 1,
+          "ani2x": 6,
+          "collisions": 3,
+          "omol25": 11
+        }
+      },
+      "damped": {
+        "sites": 4,
+        "frames": 4,
+        "distinct_geometries": 4,
+        "distinct_sites": 4,
+        "sources": {
+          "omol25": 4
+        }
+      },
+      "opened": {
+        "sites": 21,
+        "frames": 21,
+        "distinct_geometries": 20,
+        "distinct_sites": 20,
+        "sources": {
+          "ani1x": 1,
+          "ani2x": 6,
+          "collisions": 3,
+          "omol25": 11
+        }
+      },
+      "either": {
+        "sites": 25,
+        "frames": 25,
+        "distinct_geometries": 24,
+        "distinct_sites": 24,
+        "sources": {
+          "ani1x": 1,
+          "ani2x": 6,
+          "collisions": 3,
+          "omol25": 15
+        }
+      }
+    },
+    "test": {
+      "h15558-2-damped": {
+        "sites": 5,
+        "frames": 5,
+        "distinct_geometries": 4,
+        "distinct_sites": 4,
+        "sources": {
+          "collisions": 2,
+          "omol25": 3
+        }
+      },
+      "h15558-2-opened": {
+        "sites": 417,
+        "frames": 417,
+        "distinct_geometries": 411,
+        "distinct_sites": 411,
+        "sources": {
+          "ani2x": 10,
+          "collisions": 7,
+          "omol25": 400
+        }
+      },
+      "h15703-2-damped": {
+        "sites": 5,
+        "frames": 5,
+        "distinct_geometries": 4,
+        "distinct_sites": 4,
+        "sources": {
+          "collisions": 2,
+          "omol25": 3
+        }
+      },
+      "h15703-2-opened": {
+        "sites": 418,
+        "frames": 418,
+        "distinct_geometries": 412,
+        "distinct_sites": 412,
+        "sources": {
+          "ani2x": 10,
+          "collisions": 7,
+          "omol25": 401
+        }
+      },
+      "damped": {
+        "sites": 5,
+        "frames": 5,
+        "distinct_geometries": 4,
+        "distinct_sites": 4,
+        "sources": {
+          "collisions": 2,
+          "omol25": 3
+        }
+      },
+      "opened": {
+        "sites": 420,
+        "frames": 420,
+        "distinct_geometries": 414,
+        "distinct_sites": 414,
+        "sources": {
+          "ani2x": 10,
+          "collisions": 7,
+          "omol25": 403
+        }
+      },
+      "either": {
+        "sites": 425,
+        "frames": 425,
+        "distinct_geometries": 418,
+        "distinct_sites": 418,
+        "sources": {
+          "ani2x": 10,
+          "collisions": 9,
+          "omol25": 406
+        }
+      }
+    },
+    "audit": {
+      "h15558-2-damped": {
+        "sites": 0,
+        "frames": 0,
+        "distinct_geometries": 0,
+        "distinct_sites": 0,
+        "sources": {}
+      },
+      "h15558-2-opened": {
+        "sites": 0,
+        "frames": 0,
+        "distinct_geometries": 0,
+        "distinct_sites": 0,
+        "sources": {}
+      },
+      "h15703-2-damped": {
+        "sites": 0,
+        "frames": 0,
+        "distinct_geometries": 0,
+        "distinct_sites": 0,
+        "sources": {}
+      },
+      "h15703-2-opened": {
+        "sites": 0,
+        "frames": 0,
+        "distinct_geometries": 0,
+        "distinct_sites": 0,
+        "sources": {}
+      },
+      "damped": {
+        "sites": 0,
+        "frames": 0,
+        "distinct_geometries": 0,
+        "distinct_sites": 0,
+        "sources": {}
+      },
+      "opened": {
+        "sites": 0,
+        "frames": 0,
+        "distinct_geometries": 0,
+        "distinct_sites": 0,
+        "sources": {}
+      },
+      "either": {
+        "sites": 0,
+        "frames": 0,
+        "distinct_geometries": 0,
+        "distinct_sites": 0,
+        "sources": {}
+      }
+    }
+  },
+  "fitting": {
+    "questions": 57681,
+    "geometries": 59989,
+    "hits": [
+      {
+        "row": 665961,
+        "hydrogen": 16,
+        "preparation": "opened",
+        "source": "omol25",
+        "question": "ab5fe6bd360dcc0ec79c038803588e0f61f97d25ddd5c3908a001fe45104af57",
+        "stage": "continuation",
+        "role": "train",
+        "task": "population",
+        "question_source": "omol25",
+        "center": false,
+        "neighbor": false
+      },
+      {
+        "row": 736449,
+        "hydrogen": 11,
+        "preparation": "opened",
+        "source": "omol25",
+        "question": "bd4ee1dad249384974c5507c8d8098e4eb41d8cf6d186e25b5f9ded235af2c47",
+        "stage": "continuation",
+        "role": "train",
+        "task": "population",
+        "question_source": "omol25",
+        "center": false,
+        "neighbor": false
+      }
+    ]
+  },
+  "sites": "551c612652201e67d9f43c6f28c9edd0396aa5324d135c9815525b38ee9d5a4d"
+}

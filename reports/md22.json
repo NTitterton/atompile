@@ -1,0 +1,148 @@
+{
+  "theory": "PBE+MBD, 400K",
+  "colabfit_check": {
+    "max_abs_position_difference_angstrom": 5.000000000165983e-05,
+    "max_abs_force_difference_ev_a": 2.1717022693934496e-05,
+    "mean_energy_offset_ev": 0.002661345789273971,
+    "max_abs_centered_energy_difference_ev": 3.59520381086869e-07
+  },
+  "source": "https://sgdml.org/secure_proxy.php?file=repo/datasets/md22_double-walled_nanotube.npz",
+  "sha256": "8695d9505da709f125b6e7eb38377ff9debf490eb0fb80ad93bbf0620451ceff",
+  "frames": 5032,
+  "shaft": 216,
+  "sleeve": 154,
+  "methods": {
+    "airebo": {
+      "net_force_nn": {
+        "mae": 10.550570375743206,
+        "rmse": 15.544268853491527,
+        "zero_rmse": 3.534163566314761,
+        "pearson": 0.874841480130948,
+        "sign_accuracy": 0.7468203497615262
+      },
+      "axial_force_nn": {
+        "mae": 2.059627347998748,
+        "rmse": 2.7465184543487315,
+        "zero_rmse": 0.8219667549734228,
+        "pearson": 0.020628323350682824,
+        "sign_accuracy": 0.5089427662957074
+      },
+      "lateral_force_nn": {
+        "mae": 9.885182380030983,
+        "rmse": 15.463176893821036,
+        "zero_rmse": 3.5021568113625103,
+        "pearson": 0.8856079421280059,
+        "sign_accuracy": 0.8737413884472708
+      },
+      "axial_torque_pn_nm": {
+        "mae": 768.6115082985898,
+        "rmse": 1020.0355098626326,
+        "zero_rmse": 354.3413521695771,
+        "pearson": 0.06468724564631675,
+        "sign_accuracy": 0.5333863275039745
+      },
+      "site_force_ev_a": {
+        "mae": 0.7038627559906263,
+        "rmse": 1.0849282943857188,
+        "zero_rmse": 1.013546989405179,
+        "pearson": 0.7575709012514111,
+        "sign_accuracy": 0.81114954382045
+      },
+      "centered_energy_ev": {
+        "mae": 2.8109628844902157,
+        "rmse": 3.7746613859834444,
+        "zero_rmse": 3.3451345763155156,
+        "pearson": 0.6936949864750646,
+        "sign_accuracy": 0.7605325914149443
+      }
+    },
+    "kc": {
+      "net_force_nn": {
+        "mae": 2.3845275712143525,
+        "rmse": 3.309671365987973,
+        "zero_rmse": 3.534163566314761,
+        "pearson": 0.8090403387657789,
+        "sign_accuracy": 0.7160174880763116
+      },
+      "axial_force_nn": {
+        "mae": 1.742755468801046,
+        "rmse": 2.2238053372139666,
+        "zero_rmse": 0.8219667549734228,
+        "pearson": -0.10416853759142342,
+        "sign_accuracy": 0.48430047694753575
+      },
+      "lateral_force_nn": {
+        "mae": 1.8088428713959492,
+        "rmse": 3.0504897680372993,
+        "zero_rmse": 3.5021568113625103,
+        "pearson": 0.8376821364492115,
+        "sign_accuracy": 0.8387652358240594
+      },
+      "axial_torque_pn_nm": {
+        "mae": 756.5594470128345,
+        "rmse": 982.3561841915032,
+        "zero_rmse": 354.3413521695771,
+        "pearson": -0.5815474873916725,
+        "sign_accuracy": 0.3169713831478537
+      },
+      "site_force_ev_a": {
+        "mae": 0.623486819953221,
+        "rmse": 0.9054736565675854,
+        "zero_rmse": 1.013546989405179,
+        "pearson": 0.8315608923968363,
+        "sign_accuracy": 0.8333995760466348
+      },
+      "centered_energy_ev": {
+        "mae": 1.224704652020123,
+        "rmse": 1.654038413024789,
+        "zero_rmse": 3.3451345763155156,
+        "pearson": 0.903380174938949,
+        "sign_accuracy": 0.8602941176470589
+      }
+    },
+    "ilp": {
+      "net_force_nn": {
+        "mae": 1.494898608100023,
+        "rmse": 1.9583736831281284,
+        "zero_rmse": 3.534163566314761,
+        "pearson": 0.8530452718856247,
+        "sign_accuracy": 0.7301934287228405
+      },
+      "axial_force_nn": {
+        "mae": 1.3632037374044295,
+        "rmse": 1.7176724531302077,
+        "zero_rmse": 0.8219667549734228,
+        "pearson": -0.09562877120107877,
+        "sign_accuracy": 0.47237678855325915
+      },
+      "lateral_force_nn": {
+        "mae": 1.0435591183205892,
+        "rmse": 1.6887158624296101,
+        "zero_rmse": 3.5021568113625103,
+        "pearson": 0.8861793007844418,
+        "sign_accuracy": 0.864997350291468
+      },
+      "axial_torque_pn_nm": {
+        "mae": 513.3250394467423,
+        "rmse": 662.388978635881,
+        "zero_rmse": 354.3413521695771,
+        "pearson": -0.535200304283547,
+        "sign_accuracy": 0.3179650238473768
+      },
+      "site_force_ev_a": {
+        "mae": 0.5927493323716885,
+        "rmse": 0.8642536310369964,
+        "zero_rmse": 1.013546989405179,
+        "pearson": 0.8432842912522734,
+        "sign_accuracy": 0.8410169509732308
+      },
+      "centered_energy_ev": {
+        "mae": 1.0771263766823638,
+        "rmse": 1.4609314432766636,
+        "zero_rmse": 3.3451345763155156,
+        "pearson": 0.9231183382762803,
+        "sign_accuracy": 0.8767885532591415
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+[project]
+name = "nanollm"
+version = "0.3.0"
+description = "AtomPile, atomistic machine design and simulator-grounded self-play"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "httpx>=0.28,<1",
+    "numpy>=2.1,<3",
+    "scipy>=1.14,<2",
+    "pyarrow>=18,<26",
+    "safetensors>=0.5,<1",
+]
+
+[project.optional-dependencies]
+ase = ["ase==3.30.0"]
+rl = ["gymnasium>=1.4,<2", "pettingzoo>=1.28,<2"]
+hub = ["datasets>=4,<6", "huggingface-hub>=1,<3"]
+train = [
+    "torch>=2.9.1,<2.10",
+    "tinker==0.43.0",
+    "transformers==5.27.1",
+    "openai-harmony==0.0.8",
+    "peft==0.22.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1", "torch>=2.9.1,<2.10"]
+
+[project.scripts]
+nanollm = "nanollm.cli:main"
+atompile = "atompile.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/atompile", "src/nanollm"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"sources/catalog.json" = "atompile/_assets/sources/catalog.json"
+"sources/objects.csv" = "atompile/_assets/sources/objects.csv"
+"sources/v1.json" = "atompile/_assets/sources/v1.json"
+"reports/snapshots.json" = "atompile/_assets/reports/snapshots.json"
+"cards/machines.md" = "atompile/_assets/cards/machines.md"
+"cards/carbon.md" = "atompile/_assets/cards/carbon.md"
+"cards/sft.md" = "atompile/_assets/cards/sft.md"
+"cards/preferences.md" = "atompile/_assets/cards/preferences.md"
+"examples/drive/turn-questions.parquet" = "atompile/_assets/examples/drive/turn-questions.parquet"
+"examples/drive/preview.json.gz" = "atompile/_assets/examples/drive/preview.json.gz"
+"examples/drive/preview.json.gz.receipt.json" = "atompile/_assets/examples/drive/preview.json.gz.receipt.json"
+"examples/drive/policies.json" = "atompile/_assets/examples/drive/policies.json"
+"examples/drive/cycle-questions.jsonl.gz" = "atompile/_assets/examples/drive/cycle-questions.jsonl.gz"
+"examples/drive/cycle-play.json" = "atompile/_assets/examples/drive/cycle-play.json"
+"examples/drive/S8.mmp.gz" = "atompile/_assets/examples/drive/S8.mmp.gz"
+"examples/drive/S16.mmp.gz" = "atompile/_assets/examples/drive/S16.mmp.gz"
+"examples/briefs/assembly.json" = "atompile/_assets/examples/briefs/assembly.json"
+"examples/recordings/assembly.json" = "atompile/_assets/examples/recordings/assembly.json"
+"weights/gear-lookup.json.gz" = "atompile/_assets/weights/gear-lookup.json.gz"
+"weights/gear-motor-lookup.json.gz" = "atompile/_assets/weights/gear-motor-lookup.json.gz"
+"configs/beam.json" = "atompile/_assets/configs/beam.json"
+"third_party/Diamond_Machine_Parts.LICENSE" = "atompile/_assets/third_party/Diamond_Machine_Parts.LICENSE"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

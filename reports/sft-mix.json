@@ -1,0 +1,1137 @@
+{
+  "version": "atompile-mix-v1",
+  "sft": "f279c035ce10ea5995b1f77b25211b75dbf48cc6726a449dec2b4097c49a62d0",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "seed": 1900,
+  "per_task": 2048,
+  "available": 2552128,
+  "selected": 34816,
+  "assembly_requests": 2048,
+  "different_motor_targets": 1600,
+  "groups": {
+    "machines": {
+      "assembly": {
+        "available": 6912,
+        "selected": 2048,
+        "sources": {
+          "moore": {
+            "available": 6912,
+            "selected": 2048
+          }
+        }
+      },
+      "bearing": {
+        "available": 2208,
+        "selected": 2048,
+        "sources": {
+          "nanotube": {
+            "available": 2208,
+            "selected": 2048
+          }
+        }
+      },
+      "drive": {
+        "available": 4800,
+        "selected": 2048,
+        "sources": {
+          "moore": {
+            "available": 4800,
+            "selected": 2048
+          }
+        }
+      },
+      "gear": {
+        "available": 7000,
+        "selected": 2048,
+        "sources": {
+          "moore": {
+            "available": 7000,
+            "selected": 2048
+          }
+        }
+      }
+    },
+    "science": {
+      "angle": {
+        "available": 220454,
+        "selected": 2048,
+        "sources": {
+          "alex-1d": {
+            "available": 2527,
+            "selected": 42
+          },
+          "alex-2d": {
+            "available": 75567,
+            "selected": 42
+          },
+          "aluminum": {
+            "available": 661,
+            "selected": 42
+          },
+          "ani1x": {
+            "available": 109,
+            "selected": 42
+          },
+          "ani2x": {
+            "available": 10416,
+            "selected": 41
+          },
+          "brass-np": {
+            "available": 1572,
+            "selected": 42
+          },
+          "carbon-24": {
+            "available": 3646,
+            "selected": 41
+          },
+          "carbon-amorphous": {
+            "available": 2331,
+            "selected": 42
+          },
+          "carbon-chimes": {
+            "available": 127,
+            "selected": 42
+          },
+          "carbon-gap": {
+            "available": 3146,
+            "selected": 41
+          },
+          "carbon-gardner": {
+            "available": 3453,
+            "selected": 42
+          },
+          "carbon-layers": {
+            "available": 2887,
+            "selected": 42
+          },
+          "carbon-wen": {
+            "available": 958,
+            "selected": 42
+          },
+          "carbon-x": {
+            "available": 412,
+            "selected": 42
+          },
+          "collisions": {
+            "available": 113,
+            "selected": 42
+          },
+          "copper": {
+            "available": 1032,
+            "selected": 42
+          },
+          "graphene-adatoms": {
+            "available": 1,
+            "selected": 1
+          },
+          "hea25": {
+            "available": 1220,
+            "selected": 42
+          },
+          "iron-np": {
+            "available": 36,
+            "selected": 36
+          },
+          "jarvis-layers": {
+            "available": 677,
+            "selected": 42
+          },
+          "lemat-rho": {
+            "available": 3844,
+            "selected": 42
+          },
+          "lemat-traj": {
+            "available": 24025,
+            "selected": 42
+          },
+          "mad-pbe": {
+            "available": 1262,
+            "selected": 42
+          },
+          "mad-r2scan": {
+            "available": 1068,
+            "selected": 42
+          },
+          "mp-phonons": {
+            "available": 4051,
+            "selected": 42
+          },
+          "oc20-md": {
+            "available": 3051,
+            "selected": 42
+          },
+          "oc20-rattled": {
+            "available": 3135,
+            "selected": 41
+          },
+          "oc20-train": {
+            "available": 2971,
+            "selected": 42
+          },
+          "oc22": {
+            "available": 7481,
+            "selected": 41
+          },
+          "oc25": {
+            "available": 1316,
+            "selected": 42
+          },
+          "omat-1000-npt": {
+            "available": 6164,
+            "selected": 42
+          },
+          "omat-1000-nvt": {
+            "available": 5932,
+            "selected": 41
+          },
+          "omat-3000-npt": {
+            "available": 5362,
+            "selected": 42
+          },
+          "omat-3000-nvt": {
+            "available": 7383,
+            "selected": 41
+          },
+          "omat-rattle-1000": {
+            "available": 5613,
+            "selected": 42
+          },
+          "omat-rattle-300": {
+            "available": 399,
+            "selected": 41
+          },
+          "omat-rattle-500": {
+            "available": 454,
+            "selected": 42
+          },
+          "omat-rattle-relax": {
+            "available": 5530,
+            "selected": 42
+          },
+          "omat-sample-1000": {
+            "available": 236,
+            "selected": 42
+          },
+          "omat-sample-300": {
+            "available": 255,
+            "selected": 42
+          },
+          "omat-sample-500": {
+            "available": 507,
+            "selected": 42
+          },
+          "omc25": {
+            "available": 11689,
+            "selected": 42
+          },
+          "omol25": {
+            "available": 933,
+            "selected": 42
+          },
+          "pcq-b3lyp": {
+            "available": 5,
+            "selected": 5
+          },
+          "pcq-pm6": {
+            "available": 3297,
+            "selected": 41
+          },
+          "polymers": {
+            "available": 239,
+            "selected": 42
+          },
+          "qm24": {
+            "available": 252,
+            "selected": 41
+          },
+          "sialti": {
+            "available": 1400,
+            "selected": 42
+          },
+          "silica": {
+            "available": 364,
+            "selected": 42
+          },
+          "silicon-nitride": {
+            "available": 1209,
+            "selected": 42
+          },
+          "stacking-faults": {
+            "available": 136,
+            "selected": 42
+          }
+        }
+      },
+      "density": {
+        "available": 47787,
+        "selected": 2048,
+        "sources": {
+          "lemat-rho": {
+            "available": 27854,
+            "selected": 1024
+          },
+          "qm9-density": {
+            "available": 19933,
+            "selected": 1024
+          }
+        }
+      },
+      "energy": {
+        "available": 13846,
+        "selected": 2048,
+        "sources": {
+          "copper": {
+            "available": 6124,
+            "selected": 510
+          },
+          "lemat-traj": {
+            "available": 6470,
+            "selected": 510
+          },
+          "omat-1000-npt": {
+            "available": 115,
+            "selected": 115
+          },
+          "omat-1000-nvt": {
+            "available": 103,
+            "selected": 103
+          },
+          "omat-rattle-1000": {
+            "available": 17,
+            "selected": 17
+          },
+          "omat-rattle-300": {
+            "available": 2,
+            "selected": 2
+          },
+          "omat-rattle-500": {
+            "available": 4,
+            "selected": 4
+          },
+          "omat-rattle-relax": {
+            "available": 270,
+            "selected": 270
+          },
+          "omat-sample-1000": {
+            "available": 1,
+            "selected": 1
+          },
+          "omat-sample-300": {
+            "available": 2,
+            "selected": 2
+          },
+          "omat-sample-500": {
+            "available": 3,
+            "selected": 3
+          },
+          "sialti": {
+            "available": 735,
+            "selected": 511
+          }
+        }
+      },
+      "force": {
+        "available": 584000,
+        "selected": 2048,
+        "sources": {
+          "alex-1d": {
+            "available": 2838,
+            "selected": 48
+          },
+          "alex-2d": {
+            "available": 149023,
+            "selected": 48
+          },
+          "aluminum": {
+            "available": 1932,
+            "selected": 48
+          },
+          "ani1x": {
+            "available": 387,
+            "selected": 48
+          },
+          "ani2x": {
+            "available": 37046,
+            "selected": 48
+          },
+          "brass-np": {
+            "available": 6273,
+            "selected": 48
+          },
+          "carbon-amorphous": {
+            "available": 9598,
+            "selected": 48
+          },
+          "carbon-chimes": {
+            "available": 404,
+            "selected": 49
+          },
+          "carbon-gap": {
+            "available": 12218,
+            "selected": 48
+          },
+          "carbon-gardner": {
+            "available": 14242,
+            "selected": 48
+          },
+          "carbon-layers": {
+            "available": 9091,
+            "selected": 48
+          },
+          "carbon-wen": {
+            "available": 3278,
+            "selected": 49
+          },
+          "collisions": {
+            "available": 424,
+            "selected": 49
+          },
+          "copper": {
+            "available": 2301,
+            "selected": 48
+          },
+          "graphene-adatoms": {
+            "available": 14,
+            "selected": 14
+          },
+          "hea25": {
+            "available": 5080,
+            "selected": 48
+          },
+          "iron-np": {
+            "available": 152,
+            "selected": 49
+          },
+          "lemat-rho": {
+            "available": 6,
+            "selected": 6
+          },
+          "lemat-traj": {
+            "available": 31977,
+            "selected": 49
+          },
+          "mad-pbe": {
+            "available": 4211,
+            "selected": 48
+          },
+          "mad-r2scan": {
+            "available": 2498,
+            "selected": 48
+          },
+          "mp-phonons": {
+            "available": 14918,
+            "selected": 48
+          },
+          "nonbonded": {
+            "available": 3,
+            "selected": 3
+          },
+          "oc20-md": {
+            "available": 12530,
+            "selected": 48
+          },
+          "oc20-rattled": {
+            "available": 12486,
+            "selected": 48
+          },
+          "oc20-train": {
+            "available": 12573,
+            "selected": 48
+          },
+          "oc22": {
+            "available": 29290,
+            "selected": 48
+          },
+          "oc25": {
+            "available": 4956,
+            "selected": 48
+          },
+          "omat-1000-npt": {
+            "available": 24830,
+            "selected": 49
+          },
+          "omat-1000-nvt": {
+            "available": 25234,
+            "selected": 48
+          },
+          "omat-3000-npt": {
+            "available": 22557,
+            "selected": 48
+          },
+          "omat-3000-nvt": {
+            "available": 29656,
+            "selected": 48
+          },
+          "omat-rattle-1000": {
+            "available": 22863,
+            "selected": 48
+          },
+          "omat-rattle-300": {
+            "available": 1762,
+            "selected": 48
+          },
+          "omat-rattle-500": {
+            "available": 1712,
+            "selected": 48
+          },
+          "omat-rattle-relax": {
+            "available": 23005,
+            "selected": 48
+          },
+          "omat-sample-1000": {
+            "available": 973,
+            "selected": 48
+          },
+          "omat-sample-300": {
+            "available": 978,
+            "selected": 48
+          },
+          "omat-sample-500": {
+            "available": 1951,
+            "selected": 48
+          },
+          "omc25": {
+            "available": 33969,
+            "selected": 48
+          },
+          "omol25": {
+            "available": 3070,
+            "selected": 49
+          },
+          "sialti": {
+            "available": 5505,
+            "selected": 49
+          },
+          "silica": {
+            "available": 1235,
+            "selected": 49
+          },
+          "silicon-nitride": {
+            "available": 4828,
+            "selected": 48
+          },
+          "stacking-faults": {
+            "available": 123,
+            "selected": 48
+          }
+        }
+      },
+      "phonon": {
+        "available": 5042,
+        "selected": 2048,
+        "sources": {
+          "mp-phonons": {
+            "available": 5042,
+            "selected": 2048
+          }
+        }
+      },
+      "population": {
+        "available": 510428,
+        "selected": 2048,
+        "sources": {
+          "omol25": {
+            "available": 330810,
+            "selected": 1024
+          },
+          "pcq-b3lyp": {
+            "available": 179618,
+            "selected": 1024
+          }
+        }
+      },
+      "shell": {
+        "available": 104129,
+        "selected": 2048,
+        "sources": {
+          "alex-1d": {
+            "available": 1125,
+            "selected": 43
+          },
+          "alex-2d": {
+            "available": 30043,
+            "selected": 43
+          },
+          "aluminum": {
+            "available": 174,
+            "selected": 43
+          },
+          "ani1x": {
+            "available": 82,
+            "selected": 43
+          },
+          "ani2x": {
+            "available": 9125,
+            "selected": 43
+          },
+          "brass-np": {
+            "available": 527,
+            "selected": 43
+          },
+          "carbon-24": {
+            "available": 670,
+            "selected": 43
+          },
+          "carbon-amorphous": {
+            "available": 1526,
+            "selected": 43
+          },
+          "carbon-chimes": {
+            "available": 70,
+            "selected": 43
+          },
+          "carbon-gap": {
+            "available": 1870,
+            "selected": 43
+          },
+          "carbon-gardner": {
+            "available": 2301,
+            "selected": 43
+          },
+          "carbon-layers": {
+            "available": 1557,
+            "selected": 43
+          },
+          "carbon-wen": {
+            "available": 527,
+            "selected": 44
+          },
+          "carbon-x": {
+            "available": 68,
+            "selected": 44
+          },
+          "collisions": {
+            "available": 97,
+            "selected": 44
+          },
+          "copper": {
+            "available": 151,
+            "selected": 43
+          },
+          "graphene-adatoms": {
+            "available": 2,
+            "selected": 2
+          },
+          "hea25": {
+            "available": 414,
+            "selected": 43
+          },
+          "iron-np": {
+            "available": 9,
+            "selected": 9
+          },
+          "jarvis-layers": {
+            "available": 300,
+            "selected": 43
+          },
+          "lemat-rho": {
+            "available": 892,
+            "selected": 43
+          },
+          "lemat-traj": {
+            "available": 9561,
+            "selected": 43
+          },
+          "mad-pbe": {
+            "available": 684,
+            "selected": 43
+          },
+          "mad-r2scan": {
+            "available": 326,
+            "selected": 43
+          },
+          "mp-phonons": {
+            "available": 2026,
+            "selected": 43
+          },
+          "oc20-md": {
+            "available": 1189,
+            "selected": 43
+          },
+          "oc20-rattled": {
+            "available": 1151,
+            "selected": 43
+          },
+          "oc20-train": {
+            "available": 1184,
+            "selected": 43
+          },
+          "oc22": {
+            "available": 4540,
+            "selected": 43
+          },
+          "oc25": {
+            "available": 849,
+            "selected": 43
+          },
+          "omat-1000-npt": {
+            "available": 2244,
+            "selected": 44
+          },
+          "omat-1000-nvt": {
+            "available": 2185,
+            "selected": 43
+          },
+          "omat-3000-npt": {
+            "available": 2380,
+            "selected": 43
+          },
+          "omat-3000-nvt": {
+            "available": 3176,
+            "selected": 43
+          },
+          "omat-rattle-1000": {
+            "available": 2583,
+            "selected": 43
+          },
+          "omat-rattle-300": {
+            "available": 189,
+            "selected": 43
+          },
+          "omat-rattle-500": {
+            "available": 198,
+            "selected": 43
+          },
+          "omat-rattle-relax": {
+            "available": 2213,
+            "selected": 43
+          },
+          "omat-sample-1000": {
+            "available": 127,
+            "selected": 43
+          },
+          "omat-sample-300": {
+            "available": 95,
+            "selected": 43
+          },
+          "omat-sample-500": {
+            "available": 206,
+            "selected": 43
+          },
+          "omc25": {
+            "available": 9831,
+            "selected": 43
+          },
+          "omol25": {
+            "available": 784,
+            "selected": 43
+          },
+          "pcq-b3lyp": {
+            "available": 5,
+            "selected": 5
+          },
+          "pcq-pm6": {
+            "available": 2796,
+            "selected": 43
+          },
+          "polymers": {
+            "available": 179,
+            "selected": 43
+          },
+          "qm24": {
+            "available": 212,
+            "selected": 43
+          },
+          "sialti": {
+            "available": 436,
+            "selected": 43
+          },
+          "silica": {
+            "available": 303,
+            "selected": 44
+          },
+          "silicon-nitride": {
+            "available": 941,
+            "selected": 43
+          },
+          "stacking-faults": {
+            "available": 6,
+            "selected": 6
+          }
+        }
+      },
+      "species": {
+        "available": 823572,
+        "selected": 2048,
+        "sources": {
+          "alex-1d": {
+            "available": 13570,
+            "selected": 56
+          },
+          "alex-2d": {
+            "available": 369487,
+            "selected": 56
+          },
+          "ani1x": {
+            "available": 328,
+            "selected": 56
+          },
+          "ani2x": {
+            "available": 28550,
+            "selected": 56
+          },
+          "brass-np": {
+            "available": 2565,
+            "selected": 56
+          },
+          "collisions": {
+            "available": 322,
+            "selected": 56
+          },
+          "graphene-adatoms": {
+            "available": 6,
+            "selected": 6
+          },
+          "hea25": {
+            "available": 3527,
+            "selected": 56
+          },
+          "jarvis-layers": {
+            "available": 4374,
+            "selected": 56
+          },
+          "lemat-rho": {
+            "available": 25318,
+            "selected": 56
+          },
+          "lemat-traj": {
+            "available": 132034,
+            "selected": 56
+          },
+          "mad-pbe": {
+            "available": 3783,
+            "selected": 56
+          },
+          "mad-r2scan": {
+            "available": 4264,
+            "selected": 56
+          },
+          "mp-phonons": {
+            "available": 12025,
+            "selected": 56
+          },
+          "oc20-md": {
+            "available": 8294,
+            "selected": 56
+          },
+          "oc20-rattled": {
+            "available": 8444,
+            "selected": 56
+          },
+          "oc20-train": {
+            "available": 8497,
+            "selected": 56
+          },
+          "oc22": {
+            "available": 21273,
+            "selected": 56
+          },
+          "oc25": {
+            "available": 3647,
+            "selected": 56
+          },
+          "omat-1000-npt": {
+            "available": 17100,
+            "selected": 56
+          },
+          "omat-1000-nvt": {
+            "available": 16992,
+            "selected": 56
+          },
+          "omat-3000-npt": {
+            "available": 15463,
+            "selected": 56
+          },
+          "omat-3000-nvt": {
+            "available": 20885,
+            "selected": 56
+          },
+          "omat-rattle-1000": {
+            "available": 15765,
+            "selected": 56
+          },
+          "omat-rattle-300": {
+            "available": 1256,
+            "selected": 56
+          },
+          "omat-rattle-500": {
+            "available": 1205,
+            "selected": 56
+          },
+          "omat-rattle-relax": {
+            "available": 16064,
+            "selected": 56
+          },
+          "omat-sample-1000": {
+            "available": 686,
+            "selected": 56
+          },
+          "omat-sample-300": {
+            "available": 671,
+            "selected": 56
+          },
+          "omat-sample-500": {
+            "available": 1384,
+            "selected": 56
+          },
+          "omc25": {
+            "available": 36658,
+            "selected": 56
+          },
+          "omol25": {
+            "available": 2279,
+            "selected": 56
+          },
+          "pcq-b3lyp": {
+            "available": 26,
+            "selected": 26
+          },
+          "pcq-pm6": {
+            "available": 19242,
+            "selected": 56
+          },
+          "polymers": {
+            "available": 1386,
+            "selected": 56
+          },
+          "qm24": {
+            "available": 1482,
+            "selected": 56
+          },
+          "silica": {
+            "available": 937,
+            "selected": 56
+          },
+          "silicon-nitride": {
+            "available": 3783,
+            "selected": 56
+          }
+        }
+      },
+      "vibration": {
+        "available": 172542,
+        "selected": 2048,
+        "sources": {
+          "pcq-pm6": {
+            "available": 172542,
+            "selected": 2048
+          }
+        }
+      }
+    },
+    "local_forces": {
+      "force_local": {
+        "available": 16384,
+        "selected": 2048,
+        "sources": {
+          "alex-1d": {
+            "available": 254,
+            "selected": 51
+          },
+          "alex-2d": {
+            "available": 569,
+            "selected": 51
+          },
+          "aluminum": {
+            "available": 272,
+            "selected": 51
+          },
+          "ani1x": {
+            "available": 228,
+            "selected": 50
+          },
+          "brass-np": {
+            "available": 253,
+            "selected": 51
+          },
+          "carbon-amorphous": {
+            "available": 351,
+            "selected": 51
+          },
+          "carbon-chimes": {
+            "available": 234,
+            "selected": 51
+          },
+          "carbon-gap": {
+            "available": 330,
+            "selected": 50
+          },
+          "carbon-gardner": {
+            "available": 327,
+            "selected": 51
+          },
+          "carbon-layers": {
+            "available": 329,
+            "selected": 50
+          },
+          "carbon-wen": {
+            "available": 323,
+            "selected": 51
+          },
+          "collisions": {
+            "available": 285,
+            "selected": 51
+          },
+          "copper": {
+            "available": 221,
+            "selected": 50
+          },
+          "graphene-adatoms": {
+            "available": 1,
+            "selected": 1
+          },
+          "hea25": {
+            "available": 267,
+            "selected": 51
+          },
+          "iron-np": {
+            "available": 76,
+            "selected": 51
+          },
+          "lemat-traj": {
+            "available": 506,
+            "selected": 51
+          },
+          "mad-pbe": {
+            "available": 558,
+            "selected": 50
+          },
+          "mad-r2scan": {
+            "available": 364,
+            "selected": 50
+          },
+          "mp-phonons": {
+            "available": 378,
+            "selected": 50
+          },
+          "oc20-md": {
+            "available": 597,
+            "selected": 50
+          },
+          "oc20-rattled": {
+            "available": 596,
+            "selected": 50
+          },
+          "oc20-train": {
+            "available": 589,
+            "selected": 50
+          },
+          "oc22": {
+            "available": 604,
+            "selected": 50
+          },
+          "oc25": {
+            "available": 589,
+            "selected": 51
+          },
+          "omat-1000-npt": {
+            "available": 600,
+            "selected": 51
+          },
+          "omat-1000-nvt": {
+            "available": 598,
+            "selected": 50
+          },
+          "omat-3000-npt": {
+            "available": 601,
+            "selected": 51
+          },
+          "omat-3000-nvt": {
+            "available": 582,
+            "selected": 50
+          },
+          "omat-rattle-1000": {
+            "available": 583,
+            "selected": 51
+          },
+          "omat-rattle-300": {
+            "available": 391,
+            "selected": 50
+          },
+          "omat-rattle-500": {
+            "available": 379,
+            "selected": 51
+          },
+          "omat-rattle-relax": {
+            "available": 595,
+            "selected": 51
+          },
+          "omat-sample-1000": {
+            "available": 308,
+            "selected": 51
+          },
+          "omat-sample-300": {
+            "available": 290,
+            "selected": 51
+          },
+          "omat-sample-500": {
+            "available": 350,
+            "selected": 51
+          },
+          "omc25": {
+            "available": 590,
+            "selected": 50
+          },
+          "omol25": {
+            "available": 588,
+            "selected": 51
+          },
+          "sialti": {
+            "available": 272,
+            "selected": 51
+          },
+          "silica": {
+            "available": 276,
+            "selected": 51
+          },
+          "silicon-nitride": {
+            "available": 257,
+            "selected": 50
+          },
+          "stacking-faults": {
+            "available": 23,
+            "selected": 23
+          }
+        }
+      }
+    },
+    "revisions": {
+      "drive_revision": {
+        "available": 19200,
+        "selected": 2048,
+        "sources": {
+          "moore": {
+            "available": 19200,
+            "selected": 2048
+          }
+        }
+      }
+    },
+    "library": {
+      "assembly": {
+        "available": 6912,
+        "selected": 2048,
+        "sources": {
+          "moore": {
+            "available": 6912,
+            "selected": 2048
+          }
+        }
+      }
+    },
+    "powered": {
+      "assembly": {
+        "available": 6912,
+        "selected": 2048,
+        "sources": {
+          "moore": {
+            "available": 6912,
+            "selected": 2048
+          }
+        }
+      }
+    }
+  },
+  "sha256": "e14c75bdb5813766e6fbb05a19e0cb2ac63af5274ff5d144119fb2c9ebeef8bd",
+  "bytes": 40110328
+}

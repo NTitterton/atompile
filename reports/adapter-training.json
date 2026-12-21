@@ -1,0 +1,220 @@
+{
+  "validation": [
+    {
+      "iteration": 1,
+      "masked_loss": 2.647
+    },
+    {
+      "iteration": 100,
+      "masked_loss": 0.033
+    },
+    {
+      "iteration": 200,
+      "masked_loss": 0.005
+    },
+    {
+      "iteration": 300,
+      "masked_loss": 0.006
+    },
+    {
+      "iteration": 400,
+      "masked_loss": 0.005
+    },
+    {
+      "iteration": 500,
+      "masked_loss": 0.005
+    },
+    {
+      "iteration": 600,
+      "masked_loss": 0.002
+    },
+    {
+      "iteration": 650,
+      "masked_loss": 0.001
+    }
+  ],
+  "training": [
+    {
+      "iteration": 25,
+      "masked_loss": 0.793,
+      "learning_rate": 3.64e-05,
+      "response_tokens": 1440,
+      "peak_gb": 5.348
+    },
+    {
+      "iteration": 50,
+      "masked_loss": 0.105,
+      "learning_rate": 5.998e-05,
+      "response_tokens": 2749,
+      "peak_gb": 5.348
+    },
+    {
+      "iteration": 75,
+      "masked_loss": 0.063,
+      "learning_rate": 5.963e-05,
+      "response_tokens": 4225,
+      "peak_gb": 5.348
+    },
+    {
+      "iteration": 100,
+      "masked_loss": 0.046,
+      "learning_rate": 5.887e-05,
+      "response_tokens": 5592,
+      "peak_gb": 5.348
+    },
+    {
+      "iteration": 125,
+      "masked_loss": 0.021,
+      "learning_rate": 5.77e-05,
+      "response_tokens": 7163,
+      "peak_gb": 5.366
+    },
+    {
+      "iteration": 150,
+      "masked_loss": 0.032,
+      "learning_rate": 5.614e-05,
+      "response_tokens": 8581,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 175,
+      "masked_loss": 0.02,
+      "learning_rate": 5.421e-05,
+      "response_tokens": 10071,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 200,
+      "masked_loss": 0.005,
+      "learning_rate": 5.195e-05,
+      "response_tokens": 11430,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 225,
+      "masked_loss": 0.0,
+      "learning_rate": 4.938e-05,
+      "response_tokens": 12808,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 250,
+      "masked_loss": 0.001,
+      "learning_rate": 4.654e-05,
+      "response_tokens": 14132,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 275,
+      "masked_loss": 0.0,
+      "learning_rate": 4.347e-05,
+      "response_tokens": 15496,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 300,
+      "masked_loss": 0.002,
+      "learning_rate": 4.023e-05,
+      "response_tokens": 17089,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 325,
+      "masked_loss": 0.006,
+      "learning_rate": 3.685e-05,
+      "response_tokens": 18582,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 350,
+      "masked_loss": 0.001,
+      "learning_rate": 3.338e-05,
+      "response_tokens": 20003,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 375,
+      "masked_loss": 0.0,
+      "learning_rate": 2.988e-05,
+      "response_tokens": 21439,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 400,
+      "masked_loss": 0.0,
+      "learning_rate": 2.639e-05,
+      "response_tokens": 22876,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 425,
+      "masked_loss": 0.0,
+      "learning_rate": 2.298e-05,
+      "response_tokens": 24440,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 450,
+      "masked_loss": 0.0,
+      "learning_rate": 1.968e-05,
+      "response_tokens": 25846,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 475,
+      "masked_loss": 0.001,
+      "learning_rate": 1.654e-05,
+      "response_tokens": 27359,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 500,
+      "masked_loss": 0.0,
+      "learning_rate": 1.362e-05,
+      "response_tokens": 28857,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 525,
+      "masked_loss": 0.0,
+      "learning_rate": 1.094e-05,
+      "response_tokens": 30306,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 550,
+      "masked_loss": 0.0,
+      "learning_rate": 8.566e-06,
+      "response_tokens": 31796,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 575,
+      "masked_loss": 0.003,
+      "learning_rate": 6.514e-06,
+      "response_tokens": 33162,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 600,
+      "masked_loss": 0.001,
+      "learning_rate": 4.82e-06,
+      "response_tokens": 34723,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 625,
+      "masked_loss": 0.0,
+      "learning_rate": 3.507e-06,
+      "response_tokens": 35967,
+      "peak_gb": 5.37
+    },
+    {
+      "iteration": 650,
+      "masked_loss": 0.0,
+      "learning_rate": 2.595e-06,
+      "response_tokens": 37440,
+      "peak_gb": 5.37
+    }
+  ]
+}

@@ -1,0 +1,1566 @@
+{
+  "protocol": {
+    "version": "tooth-v1",
+    "source": "f2862e6394a73b4a95a081c15be5f60d13ae3cf008456656e14fc4e0dc9773ff",
+    "span": [
+      77.75,
+      78,
+      78.25,
+      78.5,
+      78.75,
+      79,
+      79.25,
+      79.5,
+      79.75,
+      80,
+      80.25,
+      80.5,
+      80.75,
+      81,
+      81.25,
+      81.5,
+      81.75
+    ],
+    "axial": [
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "registrations": 16,
+    "duty": {
+      "load": 810,
+      "pitch": 54,
+      "support": 8,
+      "goal": "delivery"
+    },
+    "arms": [
+      "mount_random",
+      "mount_league",
+      "trim_random",
+      "trim_league"
+    ],
+    "training": {
+      "seeds": [
+        913,
+        5783
+      ],
+      "rounds": 32,
+      "matches": 32,
+      "dt": 0.02,
+      "pitches": 2,
+      "rate": 0.165,
+      "uniform": 0.08,
+      "entropy": 0.015
+    },
+    "qualification": {
+      "seed": 17459,
+      "count": 64,
+      "cases": 12,
+      "pitches": 6,
+      "dt": 0.015
+    },
+    "selection": {
+      "seed": 647,
+      "count": 8,
+      "cases": 12,
+      "pitches": 16,
+      "dt": 0.01
+    },
+    "evaluation": {
+      "seed": 581867,
+      "cases": 48,
+      "pitches": 16,
+      "dt": 0.01,
+      "refine_count": 8
+    }
+  },
+  "recipe": "86cbedf4af8b507683904074603ed93fa78f85bc5657bfa15a30377e821cbc6e",
+  "lock": "26906c91db65ff5d12d77d888625f1d8f8d60d205df391760a8f405a0eb0c33e",
+  "test": "e1634958e6b91f2fa1a5fed2519945ab017d9542f6fe358cdd0e2b9f19896652",
+  "training": {
+    "mount_random": {
+      "seeds": {
+        "913": {
+          "games": 1024,
+          "simulations": 6144,
+          "passed": 2016,
+          "first_eight": -0.32447001875806825,
+          "last_eight": -0.2926088158256287,
+          "final_peak_probability": [
+            1.0,
+            1.0,
+            0.05882352941176471,
+            0.07692307692307693,
+            0.0625
+          ]
+        },
+        "5783": {
+          "games": 1024,
+          "simulations": 6144,
+          "passed": 1964,
+          "first_eight": -0.32365487492988165,
+          "last_eight": -0.30079235787334424,
+          "final_peak_probability": [
+            1.0,
+            1.0,
+            0.05882352941176471,
+            0.07692307692307693,
+            0.0625
+          ]
+        }
+      },
+      "unique_proposals": 2429,
+      "best_selection_utility": -0.3990138059722841,
+      "best_selection_passed": 3,
+      "selection_count": 12
+    },
+    "mount_league": {
+      "seeds": {
+        "913": {
+          "games": 1024,
+          "simulations": 6144,
+          "passed": 3596,
+          "first_eight": -0.22005354034534164,
+          "last_eight": 0.16942517057913073,
+          "final_peak_probability": [
+            1.0,
+            1.0,
+            0.8363284126334086,
+            0.8951274500304063,
+            0.23722495156206877
+          ]
+        },
+        "5783": {
+          "games": 1024,
+          "simulations": 6144,
+          "passed": 3320,
+          "first_eight": -0.1919155258304929,
+          "last_eight": 0.10711747255373304,
+          "final_peak_probability": [
+            1.0,
+            1.0,
+            0.4954801150714647,
+            0.7473315567888459,
+            0.45664363766020044
+          ]
+        }
+      },
+      "unique_proposals": 1273,
+      "best_selection_utility": -0.36902061022759824,
+      "best_selection_passed": 4,
+      "selection_count": 12
+    },
+    "trim_random": {
+      "seeds": {
+        "913": {
+          "games": 1024,
+          "simulations": 6144,
+          "passed": 3125,
+          "first_eight": -0.12446392718783915,
+          "last_eight": -0.11304516921685703,
+          "final_peak_probability": [
+            0.02272727272727273,
+            0.02272727272727273,
+            0.05882352941176471,
+            0.07692307692307693,
+            0.0625
+          ]
+        },
+        "5783": {
+          "games": 1024,
+          "simulations": 6144,
+          "passed": 3176,
+          "first_eight": -0.099125965558643,
+          "last_eight": -0.08902341826592813,
+          "final_peak_probability": [
+            0.02272727272727273,
+            0.02272727272727273,
+            0.05882352941176471,
+            0.07692307692307693,
+            0.0625
+          ]
+        }
+      },
+      "unique_proposals": 4095,
+      "best_selection_utility": -0.08106912923235035,
+      "best_selection_passed": 7,
+      "selection_count": 12
+    },
+    "trim_league": {
+      "seeds": {
+        "913": {
+          "games": 1024,
+          "simulations": 6144,
+          "passed": 4820,
+          "first_eight": 0.020307718411983085,
+          "last_eight": 0.3819585178828412,
+          "final_peak_probability": [
+            0.2084948648639498,
+            0.9092045476987705,
+            0.3981760059445162,
+            0.6423703219703776,
+            0.23247238690030145
+          ]
+        },
+        "5783": {
+          "games": 1024,
+          "simulations": 6144,
+          "passed": 4534,
+          "first_eight": 0.003048573418624658,
+          "last_eight": 0.3297538160908856,
+          "final_peak_probability": [
+            0.42868956351549176,
+            0.7623356623399822,
+            0.42099086974283273,
+            0.5506947864615472,
+            0.3280078492476333
+          ]
+        }
+      },
+      "unique_proposals": 3734,
+      "best_selection_utility": -0.1226357521306981,
+      "best_selection_passed": 9,
+      "selection_count": 12
+    }
+  },
+  "comparisons": {
+    "trim_league_vs_trim_league_uncut": {
+      "pass_fraction": {
+        "n": 48,
+        "left": 0.5208333333333334,
+        "right": 0.020833333333333332,
+        "difference": 0.5,
+        "p05": 0.3958333333333333,
+        "p95": 0.625,
+        "wins": 24,
+        "ties": 24,
+        "losses": 0
+      },
+      "completed": {
+        "n": 48,
+        "left": 0.7916666666666666,
+        "right": 0.625,
+        "difference": 0.16666666666666666,
+        "p05": 0.08333333333333333,
+        "p95": 0.25,
+        "wins": 8,
+        "ties": 40,
+        "losses": 0
+      },
+      "utility": {
+        "n": 48,
+        "left": 0.07068788198661458,
+        "right": -0.5786859495748563,
+        "difference": 0.6493738315614708,
+        "p05": 0.5268815882488197,
+        "p95": 0.7784674309715591,
+        "wins": 45,
+        "ties": 0,
+        "losses": 3
+      },
+      "delivered": {
+        "n": 48,
+        "left": 0.4196720433240704,
+        "right": 0.01551764672314772,
+        "difference": 0.4041543966009226,
+        "p05": 0.3197737275413678,
+        "p95": 0.4931713309859514,
+        "wins": 25,
+        "ties": 23,
+        "losses": 0
+      }
+    },
+    "trim_random_vs_trim_random_uncut": {
+      "pass_fraction": {
+        "n": 48,
+        "left": 0.4791666666666667,
+        "right": 0.0,
+        "difference": 0.4791666666666667,
+        "p05": 0.375,
+        "p95": 0.5833333333333334,
+        "wins": 23,
+        "ties": 25,
+        "losses": 0
+      },
+      "completed": {
+        "n": 48,
+        "left": 0.9166666666666666,
+        "right": 0.6666666666666666,
+        "difference": 0.25,
+        "p05": 0.14583333333333334,
+        "p95": 0.3541666666666667,
+        "wins": 13,
+        "ties": 34,
+        "losses": 1
+      },
+      "utility": {
+        "n": 48,
+        "left": 0.05632578553521886,
+        "right": -0.676843897108582,
+        "difference": 0.7331696826438009,
+        "p05": 0.6176720131255139,
+        "p95": 0.8481429995068469,
+        "wins": 44,
+        "ties": 0,
+        "losses": 4
+      },
+      "delivered": {
+        "n": 48,
+        "left": 0.3446549882818155,
+        "right": 0.0,
+        "difference": 0.3446549882818155,
+        "p05": 0.2713457340355278,
+        "p95": 0.41655411070395343,
+        "wins": 23,
+        "ties": 25,
+        "losses": 0
+      }
+    },
+    "trim_league_vs_mount_league": {
+      "pass_fraction": {
+        "n": 48,
+        "left": 0.5208333333333334,
+        "right": 0.16666666666666666,
+        "difference": 0.3541666666666667,
+        "p05": 0.22916666666666666,
+        "p95": 0.5,
+        "wins": 20,
+        "ties": 25,
+        "losses": 3
+      },
+      "completed": {
+        "n": 48,
+        "left": 0.7916666666666666,
+        "right": 0.625,
+        "difference": 0.16666666666666666,
+        "p05": 0.08333333333333333,
+        "p95": 0.25,
+        "wins": 8,
+        "ties": 40,
+        "losses": 0
+      },
+      "utility": {
+        "n": 48,
+        "left": 0.07068788198661458,
+        "right": -0.3943465659310326,
+        "difference": 0.4650344479176473,
+        "p05": 0.3274593475165726,
+        "p95": 0.6034467476326973,
+        "wins": 43,
+        "ties": 0,
+        "losses": 5
+      },
+      "delivered": {
+        "n": 48,
+        "left": 0.4196720433240704,
+        "right": 0.12870824647364024,
+        "difference": 0.2909637968504301,
+        "p05": 0.184308368408857,
+        "p95": 0.4004129054682304,
+        "wins": 25,
+        "ties": 20,
+        "losses": 3
+      }
+    },
+    "trim_random_vs_mount_random": {
+      "pass_fraction": {
+        "n": 48,
+        "left": 0.4791666666666667,
+        "right": 0.14583333333333334,
+        "difference": 0.3333333333333333,
+        "p05": 0.20833333333333334,
+        "p95": 0.4583333333333333,
+        "wins": 19,
+        "ties": 26,
+        "losses": 3
+      },
+      "completed": {
+        "n": 48,
+        "left": 0.9166666666666666,
+        "right": 0.6041666666666666,
+        "difference": 0.3125,
+        "p05": 0.20833333333333334,
+        "p95": 0.4166666666666667,
+        "wins": 15,
+        "ties": 33,
+        "losses": 0
+      },
+      "utility": {
+        "n": 48,
+        "left": 0.05632578553521886,
+        "right": -0.4523863264065116,
+        "difference": 0.5087121119417305,
+        "p05": 0.3608619482137408,
+        "p95": 0.6434583894085486,
+        "wins": 43,
+        "ties": 0,
+        "losses": 5
+      },
+      "delivered": {
+        "n": 48,
+        "left": 0.3446549882818155,
+        "right": 0.11538894182013852,
+        "difference": 0.229266046461677,
+        "p05": 0.12940059590417444,
+        "p95": 0.3216118461033613,
+        "wins": 20,
+        "ties": 22,
+        "losses": 6
+      }
+    },
+    "trim_league_vs_trim_random": {
+      "pass_fraction": {
+        "n": 48,
+        "left": 0.5208333333333334,
+        "right": 0.4791666666666667,
+        "difference": 0.041666666666666664,
+        "p05": -0.08333333333333333,
+        "p95": 0.16666666666666666,
+        "wins": 8,
+        "ties": 34,
+        "losses": 6
+      },
+      "completed": {
+        "n": 48,
+        "left": 0.7916666666666666,
+        "right": 0.9166666666666666,
+        "difference": -0.125,
+        "p05": -0.20833333333333334,
+        "p95": -0.041666666666666664,
+        "wins": 1,
+        "ties": 40,
+        "losses": 7
+      },
+      "utility": {
+        "n": 48,
+        "left": 0.07068788198661458,
+        "right": 0.05632578553521886,
+        "difference": 0.014362096451395717,
+        "p05": -0.11973261960392997,
+        "p95": 0.16122449095929775,
+        "wins": 29,
+        "ties": 0,
+        "losses": 19
+      },
+      "delivered": {
+        "n": 48,
+        "left": 0.4196720433240704,
+        "right": 0.3446549882818155,
+        "difference": 0.07501705504225477,
+        "p05": -0.018925540702487587,
+        "p95": 0.17524517912749144,
+        "wins": 24,
+        "ties": 17,
+        "losses": 7
+      }
+    },
+    "mount_league_vs_mount_random": {
+      "pass_fraction": {
+        "n": 48,
+        "left": 0.16666666666666666,
+        "right": 0.14583333333333334,
+        "difference": 0.020833333333333332,
+        "p05": -0.08333333333333333,
+        "p95": 0.10416666666666667,
+        "wins": 5,
+        "ties": 39,
+        "losses": 4
+      },
+      "completed": {
+        "n": 48,
+        "left": 0.625,
+        "right": 0.6041666666666666,
+        "difference": 0.020833333333333332,
+        "p05": -0.041666666666666664,
+        "p95": 0.08333333333333333,
+        "wins": 2,
+        "ties": 45,
+        "losses": 1
+      },
+      "utility": {
+        "n": 48,
+        "left": -0.3943465659310326,
+        "right": -0.4523863264065116,
+        "difference": 0.05803976047547896,
+        "p05": -0.04029702171175623,
+        "p95": 0.15292028020746465,
+        "wins": 24,
+        "ties": 0,
+        "losses": 24
+      },
+      "delivered": {
+        "n": 48,
+        "left": 0.12870824647364024,
+        "right": 0.11538894182013852,
+        "difference": 0.01331930465350171,
+        "p05": -0.06328983405674823,
+        "p95": 0.0787528714796265,
+        "wins": 6,
+        "ties": 36,
+        "losses": 6
+      }
+    },
+    "trim_league_vs_original": {
+      "pass_fraction": {
+        "n": 48,
+        "left": 0.5208333333333334,
+        "right": 0.0,
+        "difference": 0.5208333333333334,
+        "p05": 0.4166666666666667,
+        "p95": 0.625,
+        "wins": 25,
+        "ties": 23,
+        "losses": 0
+      },
+      "completed": {
+        "n": 48,
+        "left": 0.7916666666666666,
+        "right": 0.1875,
+        "difference": 0.6041666666666666,
+        "p05": 0.4791666666666667,
+        "p95": 0.7083333333333334,
+        "wins": 29,
+        "ties": 19,
+        "losses": 0
+      },
+      "utility": {
+        "n": 48,
+        "left": 0.07068788198661458,
+        "right": -0.8984832272135211,
+        "difference": 0.9691711092001358,
+        "p05": 0.8264672113952107,
+        "p95": 1.1185615148157257,
+        "wins": 48,
+        "ties": 0,
+        "losses": 0
+      },
+      "delivered": {
+        "n": 48,
+        "left": 0.4196720433240704,
+        "right": 0.0,
+        "difference": 0.4196720433240704,
+        "p05": 0.33573476776716876,
+        "p95": 0.5070987953984565,
+        "wins": 25,
+        "ties": 23,
+        "losses": 0
+      }
+    },
+    "trim_league_vs_short_oracle": {
+      "pass_fraction": {
+        "n": 48,
+        "left": 0.5208333333333334,
+        "right": 0.020833333333333332,
+        "difference": 0.5,
+        "p05": 0.3958333333333333,
+        "p95": 0.6041666666666666,
+        "wins": 24,
+        "ties": 24,
+        "losses": 0
+      },
+      "completed": {
+        "n": 48,
+        "left": 0.7916666666666666,
+        "right": 0.625,
+        "difference": 0.16666666666666666,
+        "p05": 0.08333333333333333,
+        "p95": 0.25,
+        "wins": 8,
+        "ties": 40,
+        "losses": 0
+      },
+      "utility": {
+        "n": 48,
+        "left": 0.07068788198661458,
+        "right": -0.7033934541622662,
+        "difference": 0.7740813361488806,
+        "p05": 0.6516711501423326,
+        "p95": 0.9009018508983604,
+        "wins": 47,
+        "ties": 0,
+        "losses": 1
+      },
+      "delivered": {
+        "n": 48,
+        "left": 0.4196720433240704,
+        "right": 0.015656954890950647,
+        "difference": 0.40401508843311973,
+        "p05": 0.32224732351257546,
+        "p95": 0.48922809089103086,
+        "wins": 25,
+        "ties": 23,
+        "losses": 0
+      }
+    },
+    "mount_league_vs_original": {
+      "pass_fraction": {
+        "n": 48,
+        "left": 0.16666666666666666,
+        "right": 0.0,
+        "difference": 0.16666666666666666,
+        "p05": 0.10416666666666667,
+        "p95": 0.22916666666666666,
+        "wins": 8,
+        "ties": 40,
+        "losses": 0
+      },
+      "completed": {
+        "n": 48,
+        "left": 0.625,
+        "right": 0.1875,
+        "difference": 0.4375,
+        "p05": 0.3333333333333333,
+        "p95": 0.5416666666666666,
+        "wins": 21,
+        "ties": 27,
+        "losses": 0
+      },
+      "utility": {
+        "n": 48,
+        "left": -0.3943465659310326,
+        "right": -0.8984832272135211,
+        "difference": 0.5041366612824886,
+        "p05": 0.4216700996522198,
+        "p95": 0.5908265050370088,
+        "wins": 45,
+        "ties": 0,
+        "losses": 3
+      },
+      "delivered": {
+        "n": 48,
+        "left": 0.12870824647364024,
+        "right": 0.0,
+        "difference": 0.12870824647364024,
+        "p05": 0.0795577633111463,
+        "p95": 0.17912588693171738,
+        "wins": 8,
+        "ties": 40,
+        "losses": 0
+      }
+    }
+  },
+  "results": {
+    "mount_random": {
+      "program": [
+        0,
+        0,
+        79.5,
+        -6,
+        13
+      ],
+      "driver": [],
+      "follower": [],
+      "composition": {
+        "tracks": 1,
+        "atoms": 15824,
+        "mass_da": 137775.80799999996,
+        "axial_extent_angstrom": 55.23115772555259,
+        "follower_inertia_amu_a2": 97888366.3887141
+      },
+      "objective": {
+        "utility": -0.6547351333556339,
+        "admissible": 7,
+        "completed": 29,
+        "count": 48,
+        "delivery_if_accurate": 0.7441375766621775,
+        "delivery_count": 29,
+        "delivered_with_pass_credit": 0.11538894182013852,
+        "mean_utility": -0.4523863264065116,
+        "worst_utility": -0.9822798611111111
+      },
+      "energy": {
+        "attempts": 48,
+        "states": {
+          "completed": 29,
+          "collision": 19
+        },
+        "passed": 7,
+        "balanced": 29,
+        "load_work_ev": 1306.3154116951775,
+        "positive_work_ev": 1761.7547435986544,
+        "drawdown_ev": 3.395588879531159,
+        "aggregate_delivery": 0.740059012345523,
+        "mean_delivery": 0.7441375766621775,
+        "unconditional_delivery": 0.11538894182013852
+      },
+      "resolution": {
+        "count": 8,
+        "changed_pass": 1,
+        "changed_outcome": 0,
+        "max_utility_change": 1.0199853021453342,
+        "jointly_accurate": 6,
+        "max_delivery_change": 0.024399988604322798
+      },
+      "operating_conditions": {
+        "mixed": {
+          "attempts": 31,
+          "states": {
+            "collision": 18,
+            "completed": 13
+          },
+          "passed": 3,
+          "balanced": 13,
+          "load_work_ev": 636.0733761273303,
+          "positive_work_ev": 862.4421475934612,
+          "drawdown_ev": 1.7405742790867578,
+          "aggregate_delivery": 0.7360403766798987,
+          "mean_delivery": 0.7398809591674376,
+          "unconditional_delivery": 0.07754040372909658
+        },
+        "mount": {
+          "attempts": 16,
+          "states": {
+            "completed": 15,
+            "collision": 1
+          },
+          "passed": 4,
+          "balanced": 15,
+          "load_work_ev": 626.3880872081218,
+          "positive_work_ev": 840.7132222216144,
+          "drawdown_ev": 1.655014600444401,
+          "aggregate_delivery": 0.7436036401031103,
+          "mean_delivery": 0.7475445575487335,
+          "unconditional_delivery": 0.19593229323529093
+        },
+        "nominal": {
+          "attempts": 1,
+          "states": {
+            "completed": 1
+          },
+          "passed": 0,
+          "balanced": 1,
+          "load_work_ev": 43.8539483597253,
+          "positive_work_ev": 58.5993737835791,
+          "drawdown_ev": 0.0,
+          "aggregate_delivery": 0.7483688907954541,
+          "mean_delivery": 0.7483688907954541,
+          "unconditional_delivery": 0.0
+        }
+      }
+    },
+    "mount_league": {
+      "program": [
+        0,
+        0,
+        79.75,
+        -6,
+        7
+      ],
+      "driver": [],
+      "follower": [],
+      "composition": {
+        "tracks": 1,
+        "atoms": 15824,
+        "mass_da": 137775.80799999996,
+        "axial_extent_angstrom": 55.23115772555259,
+        "follower_inertia_amu_a2": 97888366.3887141
+      },
+      "objective": {
+        "utility": -0.42911868007352016,
+        "admissible": 8,
+        "completed": 30,
+        "count": 48,
+        "delivery_if_accurate": 0.7507189107640502,
+        "delivery_count": 30,
+        "delivered_with_pass_credit": 0.12870824647364024,
+        "mean_utility": -0.3943465659310326,
+        "worst_utility": -0.9893100694444444
+      },
+      "energy": {
+        "attempts": 48,
+        "states": {
+          "completed": 30,
+          "collision": 18
+        },
+        "passed": 8,
+        "balanced": 30,
+        "load_work_ev": 1349.9181781110528,
+        "positive_work_ev": 1799.6881438406042,
+        "drawdown_ev": 2.611897774168554,
+        "aggregate_delivery": 0.7489974737511476,
+        "mean_delivery": 0.7507189107640502,
+        "unconditional_delivery": 0.12870824647364024
+      },
+      "resolution": {
+        "count": 8,
+        "changed_pass": 2,
+        "changed_outcome": 1,
+        "max_utility_change": 0.7575427250117962,
+        "jointly_accurate": 6,
+        "max_delivery_change": 0.028040918372750245
+      },
+      "operating_conditions": {
+        "mixed": {
+          "attempts": 31,
+          "states": {
+            "collision": 18,
+            "completed": 13
+          },
+          "passed": 0,
+          "balanced": 13,
+          "load_work_ev": 652.3894637614915,
+          "positive_work_ev": 876.9893645834519,
+          "drawdown_ev": 1.6298302388299948,
+          "aggregate_delivery": 0.7425167440069985,
+          "mean_delivery": 0.7422618386903691,
+          "unconditional_delivery": 0.0
+        },
+        "mount": {
+          "attempts": 16,
+          "states": {
+            "completed": 16
+          },
+          "passed": 7,
+          "balanced": 16,
+          "load_work_ev": 657.4621037055039,
+          "positive_work_ev": 869.4173177085161,
+          "drawdown_ev": 0.9820675353385592,
+          "aggregate_delivery": 0.7553568107372991,
+          "mean_delivery": 0.757511443584034,
+          "unconditional_delivery": 0.33912596925828586
+        },
+        "nominal": {
+          "attempts": 1,
+          "states": {
+            "completed": 1
+          },
+          "passed": 1,
+          "balanced": 1,
+          "load_work_ev": 40.06661064405801,
+          "positive_work_ev": 53.28146154863632,
+          "drawdown_ev": 0.0,
+          "aggregate_delivery": 0.7519803226021579,
+          "mean_delivery": 0.7519803226021579,
+          "unconditional_delivery": 0.7519803226021579
+        }
+      }
+    },
+    "trim_random": {
+      "program": [
+        60,
+        11,
+        78.75,
+        -4,
+        3
+      ],
+      "driver": [
+        "flank-",
+        "flank+",
+        "tip-",
+        "tip+",
+        "diagonal-",
+        "diagonal+",
+        "upper-",
+        "upper+",
+        "lower-",
+        "lower+"
+      ],
+      "follower": [
+        "flank-",
+        "flank+"
+      ],
+      "composition": {
+        "tracks": 1,
+        "atoms": 15104,
+        "mass_da": 131416.512,
+        "axial_extent_angstrom": 53.23115772555259,
+        "follower_inertia_amu_a2": 90352555.92941372
+      },
+      "objective": {
+        "utility": -0.2875931636880595,
+        "admissible": 23,
+        "completed": 44,
+        "count": 48,
+        "delivery_if_accurate": 0.6845666619980189,
+        "delivery_count": 44,
+        "delivered_with_pass_credit": 0.3446549882818155,
+        "mean_utility": 0.05632578553521886,
+        "worst_utility": -0.9435399305555555
+      },
+      "energy": {
+        "attempts": 48,
+        "states": {
+          "completed": 44,
+          "collision": 4
+        },
+        "passed": 23,
+        "balanced": 44,
+        "load_work_ev": 1667.9385713370261,
+        "positive_work_ev": 2480.411955154357,
+        "drawdown_ev": 4.995742597178204,
+        "aggregate_delivery": 0.6710925426222643,
+        "mean_delivery": 0.6845666619980189,
+        "unconditional_delivery": 0.34465498828181557
+      },
+      "resolution": {
+        "count": 8,
+        "changed_pass": 1,
+        "changed_outcome": 1,
+        "max_utility_change": 0.6897786471193614,
+        "jointly_accurate": 7,
+        "max_delivery_change": 0.010666123236931058
+      },
+      "operating_conditions": {
+        "mixed": {
+          "attempts": 31,
+          "states": {
+            "completed": 27,
+            "collision": 4
+          },
+          "passed": 9,
+          "balanced": 27,
+          "load_work_ev": 1083.6696122331377,
+          "positive_work_ev": 1695.7484373737923,
+          "drawdown_ev": 4.89882515828163,
+          "aggregate_delivery": 0.6372101000060851,
+          "mean_delivery": 0.6464991454150146,
+          "unconditional_delivery": 0.19776700475311912
+        },
+        "mount": {
+          "attempts": 16,
+          "states": {
+            "completed": 16
+          },
+          "passed": 13,
+          "balanced": 16,
+          "load_work_ev": 550.0575927137096,
+          "positive_work_ev": 739.6604841041675,
+          "drawdown_ev": 0.057979627687688065,
+          "aggregate_delivery": 0.7436039786524825,
+          "mean_delivery": 0.7441195026179807,
+          "unconditional_delivery": 0.6033198831475441
+        },
+        "nominal": {
+          "attempts": 1,
+          "states": {
+            "completed": 1
+          },
+          "passed": 1,
+          "balanced": 1,
+          "load_work_ev": 34.21136639017845,
+          "positive_work_ev": 45.00303367639667,
+          "drawdown_ev": 0.038937811208886515,
+          "aggregate_delivery": 0.7595441598197489,
+          "mean_delivery": 0.7595441598197489,
+          "unconditional_delivery": 0.7595441598197489
+        }
+      }
+    },
+    "trim_league": {
+      "program": [
+        5,
+        59,
+        80.5,
+        -6,
+        10
+      ],
+      "driver": [
+        "diagonal-"
+      ],
+      "follower": [
+        "flank-",
+        "flank+",
+        "upper-",
+        "upper+",
+        "lower-",
+        "lower+"
+      ],
+      "composition": {
+        "tracks": 1,
+        "atoms": 15136,
+        "mass_da": 131800.86399999997,
+        "axial_extent_angstrom": 55.23115772555259,
+        "follower_inertia_amu_a2": 84919040.16148922
+      },
+      "objective": {
+        "utility": -0.2671453972270837,
+        "admissible": 25,
+        "completed": 38,
+        "count": 48,
+        "delivery_if_accurate": 0.7872544954569201,
+        "delivery_count": 38,
+        "delivered_with_pass_credit": 0.4196720433240704,
+        "mean_utility": 0.07068788198661458,
+        "worst_utility": -0.9600618055555555
+      },
+      "energy": {
+        "attempts": 48,
+        "states": {
+          "completed": 38,
+          "collision": 10
+        },
+        "passed": 25,
+        "balanced": 38,
+        "load_work_ev": 1512.045124497615,
+        "positive_work_ev": 1932.8561889981538,
+        "drawdown_ev": 1.6582369958326701,
+        "aggregate_delivery": 0.781614809473804,
+        "mean_delivery": 0.7872544954569201,
+        "unconditional_delivery": 0.4196720433240703
+      },
+      "resolution": {
+        "count": 8,
+        "changed_pass": 0,
+        "changed_outcome": 0,
+        "max_utility_change": 5.1821802733498235e-05,
+        "jointly_accurate": 7,
+        "max_delivery_change": 2.5100951834833296e-06
+      },
+      "operating_conditions": {
+        "mixed": {
+          "attempts": 31,
+          "states": {
+            "collision": 10,
+            "completed": 21
+          },
+          "passed": 12,
+          "balanced": 21,
+          "load_work_ev": 907.8468811521483,
+          "positive_work_ev": 1219.9145915556294,
+          "drawdown_ev": 0.9453508664185435,
+          "aggregate_delivery": 0.7436126369672534,
+          "mean_delivery": 0.7388610836667863,
+          "unconditional_delivery": 0.2941851732342516
+        },
+        "mount": {
+          "attempts": 16,
+          "states": {
+            "completed": 16
+          },
+          "passed": 12,
+          "balanced": 16,
+          "load_work_ev": 569.3616951100769,
+          "positive_work_ev": 673.363208306471,
+          "drawdown_ev": 0.6553086300888593,
+          "aggregate_delivery": 0.8447270821250545,
+          "mean_delivery": 0.8450422204511572,
+          "unconditional_delivery": 0.6341003228844775
+        },
+        "nominal": {
+          "attempts": 1,
+          "states": {
+            "completed": 1
+          },
+          "passed": 1,
+          "balanced": 1,
+          "load_work_ev": 34.83654823538975,
+          "positive_work_ev": 39.5783891360536,
+          "drawdown_ev": 0.05757749932526727,
+          "aggregate_delivery": 0.8789125431419356,
+          "mean_delivery": 0.8789125431419356,
+          "unconditional_delivery": 0.8789125431419356
+        }
+      }
+    },
+    "trim_random_uncut": {
+      "program": [
+        0,
+        0,
+        78.75,
+        -4,
+        3
+      ],
+      "driver": [],
+      "follower": [],
+      "composition": {
+        "tracks": 1,
+        "atoms": 15824,
+        "mass_da": 137775.80799999996,
+        "axial_extent_angstrom": 53.23115772555259,
+        "follower_inertia_amu_a2": 97888366.3887141
+      },
+      "objective": {
+        "utility": -0.8376677403758026,
+        "admissible": 0,
+        "completed": 32,
+        "count": 48,
+        "delivery_if_accurate": 0.6395238242645862,
+        "delivery_count": 32,
+        "delivered_with_pass_credit": 0.0,
+        "mean_utility": -0.676843897108582,
+        "worst_utility": -0.9899652777777778
+      },
+      "energy": {
+        "attempts": 48,
+        "states": {
+          "completed": 32,
+          "collision": 16
+        },
+        "passed": 0,
+        "balanced": 32,
+        "load_work_ev": 1579.5878048649965,
+        "positive_work_ev": 2520.6666479021033,
+        "drawdown_ev": 1.1335148820650949,
+        "aggregate_delivery": 0.6263731076617381,
+        "mean_delivery": 0.6395238242645862,
+        "unconditional_delivery": 0.0
+      },
+      "resolution": {
+        "count": 8,
+        "changed_pass": 0,
+        "changed_outcome": 0,
+        "max_utility_change": 0.4931529835412084,
+        "jointly_accurate": 6,
+        "max_delivery_change": 0.0693845736512595
+      },
+      "operating_conditions": {
+        "mixed": {
+          "attempts": 31,
+          "states": {
+            "collision": 16,
+            "completed": 15
+          },
+          "passed": 0,
+          "balanced": 15,
+          "load_work_ev": 810.01256968148,
+          "positive_work_ev": 1325.8258603054733,
+          "drawdown_ev": 0.782888882249902,
+          "aggregate_delivery": 0.610588894560998,
+          "mean_delivery": 0.6274766840678396,
+          "unconditional_delivery": 0.0
+        },
+        "mount": {
+          "attempts": 16,
+          "states": {
+            "completed": 16
+          },
+          "passed": 0,
+          "balanced": 16,
+          "load_work_ev": 723.0259331020607,
+          "positive_work_ev": 1121.6961268665866,
+          "drawdown_ev": 0.3506259998151929,
+          "aggregate_delivery": 0.6443812891530633,
+          "mean_delivery": 0.6510132230428327,
+          "unconditional_delivery": 0.0
+        },
+        "nominal": {
+          "attempts": 1,
+          "states": {
+            "completed": 1
+          },
+          "passed": 0,
+          "balanced": 1,
+          "load_work_ev": 46.54930208145539,
+          "positive_work_ev": 73.14466073004365,
+          "drawdown_ev": 0.0,
+          "aggregate_delivery": 0.6364005467638404,
+          "mean_delivery": 0.6364005467638404,
+          "unconditional_delivery": 0.0
+        }
+      }
+    },
+    "trim_league_uncut": {
+      "program": [
+        0,
+        0,
+        80.5,
+        -6,
+        10
+      ],
+      "driver": [],
+      "follower": [],
+      "composition": {
+        "tracks": 1,
+        "atoms": 15824,
+        "mass_da": 137775.80799999996,
+        "axial_extent_angstrom": 55.23115772555259,
+        "follower_inertia_amu_a2": 97888366.3887141
+      },
+      "objective": {
+        "utility": -0.6782313128211281,
+        "admissible": 1,
+        "completed": 30,
+        "count": 48,
+        "delivery_if_accurate": 0.7474793080634482,
+        "delivery_count": 30,
+        "delivered_with_pass_credit": 0.01551764672314772,
+        "mean_utility": -0.5786859495748563,
+        "worst_utility": -0.9884423611111111
+      },
+      "energy": {
+        "attempts": 48,
+        "states": {
+          "completed": 30,
+          "collision": 18
+        },
+        "passed": 1,
+        "balanced": 30,
+        "load_work_ev": 1379.3748833214731,
+        "positive_work_ev": 1853.5560267431817,
+        "drawdown_ev": 1.030668867376825,
+        "aggregate_delivery": 0.7437640346424256,
+        "mean_delivery": 0.7474793080634482,
+        "unconditional_delivery": 0.01551764672314772
+      },
+      "resolution": {
+        "count": 8,
+        "changed_pass": 1,
+        "changed_outcome": 1,
+        "max_utility_change": 0.7540923367837443,
+        "jointly_accurate": 6,
+        "max_delivery_change": 0.022006419477197392
+      },
+      "operating_conditions": {
+        "mixed": {
+          "attempts": 31,
+          "states": {
+            "collision": 18,
+            "completed": 13
+          },
+          "passed": 0,
+          "balanced": 13,
+          "load_work_ev": 651.136269469239,
+          "positive_work_ev": 886.0615993108333,
+          "drawdown_ev": 0.0895337945334983,
+          "aggregate_delivery": 0.7347914426148077,
+          "mean_delivery": 0.737782051883375,
+          "unconditional_delivery": 0.0
+        },
+        "mount": {
+          "attempts": 16,
+          "states": {
+            "completed": 16
+          },
+          "passed": 1,
+          "balanced": 16,
+          "load_work_ev": 687.0928709514696,
+          "positive_work_ev": 910.1924146734424,
+          "drawdown_ev": 0.9411350728433266,
+          "aggregate_delivery": 0.75410774978355,
+          "mean_delivery": 0.7571976248637172,
+          "unconditional_delivery": 0.04655294016944316
+        },
+        "nominal": {
+          "attempts": 1,
+          "states": {
+            "completed": 1
+          },
+          "passed": 0,
+          "balanced": 1,
+          "load_work_ev": 41.14574290076432,
+          "positive_work_ev": 57.30201275890606,
+          "drawdown_ev": 0.0,
+          "aggregate_delivery": 0.7180505696000935,
+          "mean_delivery": 0.7180505696000935,
+          "unconditional_delivery": 0.0
+        }
+      }
+    },
+    "original": {
+      "program": [
+        0,
+        0,
+        77.54912678881186,
+        1.9861587936678262,
+        7.078382603594916
+      ],
+      "driver": [],
+      "follower": [],
+      "composition": {
+        "tracks": 1,
+        "atoms": 15824,
+        "mass_da": 137775.80799999996,
+        "axial_extent_angstrom": 48.60900115966797,
+        "follower_inertia_amu_a2": 97888366.3887141
+      },
+      "objective": {
+        "utility": -0.945135448007084,
+        "admissible": 0,
+        "completed": 9,
+        "count": 48,
+        "delivery_if_accurate": 0.36947531000734213,
+        "delivery_count": 9,
+        "delivered_with_pass_credit": 0.0,
+        "mean_utility": -0.8984832272135211,
+        "worst_utility": -0.9982173611111111
+      },
+      "energy": {
+        "attempts": 48,
+        "states": {
+          "collision": 39,
+          "completed": 9
+        },
+        "passed": 0,
+        "balanced": 9,
+        "load_work_ev": 433.49965690222206,
+        "positive_work_ev": 1178.8126678914068,
+        "drawdown_ev": 0.6935413298280086,
+        "aggregate_delivery": 0.3675263881725886,
+        "mean_delivery": 0.36947531000734213,
+        "unconditional_delivery": 0.0
+      },
+      "resolution": {
+        "count": 8,
+        "changed_pass": 0,
+        "changed_outcome": 0,
+        "max_utility_change": 0.00010286149818339307,
+        "jointly_accurate": 1,
+        "max_delivery_change": 0.001199387709001909
+      },
+      "operating_conditions": {
+        "mixed": {
+          "attempts": 31,
+          "states": {
+            "collision": 27,
+            "completed": 4
+          },
+          "passed": 0,
+          "balanced": 4,
+          "load_work_ev": 223.4067091067313,
+          "positive_work_ev": 612.658085691934,
+          "drawdown_ev": 0.1363462564278688,
+          "aggregate_delivery": 0.3645703966278157,
+          "mean_delivery": 0.36520619840833146,
+          "unconditional_delivery": 0.0
+        },
+        "mount": {
+          "attempts": 16,
+          "states": {
+            "collision": 11,
+            "completed": 5
+          },
+          "passed": 0,
+          "balanced": 5,
+          "load_work_ev": 210.0929477954908,
+          "positive_work_ev": 566.1545821994728,
+          "drawdown_ev": 0.5571950734001399,
+          "aggregate_delivery": 0.37072274870746263,
+          "mean_delivery": 0.37289059928655066,
+          "unconditional_delivery": 0.0
+        },
+        "nominal": {
+          "attempts": 1,
+          "states": {
+            "collision": 1
+          },
+          "passed": 0,
+          "balanced": 0,
+          "load_work_ev": 0.0,
+          "positive_work_ev": 0.0,
+          "drawdown_ev": 0.0,
+          "aggregate_delivery": null,
+          "mean_delivery": null,
+          "unconditional_delivery": 0.0
+        }
+      }
+    },
+    "center": {
+      "program": [
+        0,
+        0,
+        79.25,
+        0,
+        0
+      ],
+      "driver": [],
+      "follower": [],
+      "composition": {
+        "tracks": 1,
+        "atoms": 15824,
+        "mass_da": 137775.80799999996,
+        "axial_extent_angstrom": 49.23115772555259,
+        "follower_inertia_amu_a2": 97888366.3887141
+      },
+      "objective": {
+        "utility": -0.8588423526675266,
+        "admissible": 0,
+        "completed": 31,
+        "count": 48,
+        "delivery_if_accurate": 0.5797969852091606,
+        "delivery_count": 31,
+        "delivered_with_pass_credit": 0.0,
+        "mean_utility": -0.7545664155981742,
+        "worst_utility": -0.9884659722222222
+      },
+      "energy": {
+        "attempts": 48,
+        "states": {
+          "completed": 31,
+          "collision": 17
+        },
+        "passed": 0,
+        "balanced": 31,
+        "load_work_ev": 1817.781286243626,
+        "positive_work_ev": 3179.0123155699325,
+        "drawdown_ev": 1.055757008582285,
+        "aggregate_delivery": 0.5716170989917531,
+        "mean_delivery": 0.5797969852091606,
+        "unconditional_delivery": 0.0
+      },
+      "resolution": {
+        "count": 8,
+        "changed_pass": 0,
+        "changed_outcome": 1,
+        "max_utility_change": 0.16319787923444284,
+        "jointly_accurate": 6,
+        "max_delivery_change": 0.04222482466451338
+      },
+      "operating_conditions": {
+        "mixed": {
+          "attempts": 31,
+          "states": {
+            "collision": 17,
+            "completed": 14
+          },
+          "passed": 0,
+          "balanced": 14,
+          "load_work_ev": 880.8032841193958,
+          "positive_work_ev": 1572.5486819232099,
+          "drawdown_ev": 0.36859182468370555,
+          "aggregate_delivery": 0.5599806797344451,
+          "mean_delivery": 0.5742669583750825,
+          "unconditional_delivery": 0.0
+        },
+        "mount": {
+          "attempts": 16,
+          "states": {
+            "completed": 16
+          },
+          "passed": 0,
+          "balanced": 16,
+          "load_work_ev": 879.5737673103853,
+          "positive_work_ev": 1502.4716589043428,
+          "drawdown_ev": 0.6062692515216515,
+          "aggregate_delivery": 0.585181746624102,
+          "mean_delivery": 0.5863994879312878,
+          "unconditional_delivery": 0.0
+        },
+        "nominal": {
+          "attempts": 1,
+          "states": {
+            "completed": 1
+          },
+          "passed": 0,
+          "balanced": 1,
+          "load_work_ev": 57.40423481384513,
+          "positive_work_ev": 103.99197474237971,
+          "drawdown_ev": 0.08089593237692783,
+          "aggregate_delivery": 0.551577317332218,
+          "mean_delivery": 0.551577317332218,
+          "unconditional_delivery": 0.0
+        }
+      }
+    },
+    "short_oracle": {
+      "program": [
+        0,
+        0,
+        80.25,
+        4,
+        0
+      ],
+      "driver": [],
+      "follower": [],
+      "composition": {
+        "tracks": 1,
+        "atoms": 15824,
+        "mass_da": 137775.80799999996,
+        "axial_extent_angstrom": 50.62284236600014,
+        "follower_inertia_amu_a2": 97888366.3887141
+      },
+      "objective": {
+        "utility": -0.8431998918790261,
+        "admissible": 1,
+        "completed": 30,
+        "count": 48,
+        "delivery_if_accurate": 0.668699088882222,
+        "delivery_count": 30,
+        "delivered_with_pass_credit": 0.015656954890950647,
+        "mean_utility": -0.7033934541622662,
+        "worst_utility": -0.9920253472222222
+      },
+      "energy": {
+        "attempts": 48,
+        "states": {
+          "completed": 30,
+          "collision": 18
+        },
+        "passed": 1,
+        "balanced": 30,
+        "load_work_ev": 1506.5710056799405,
+        "positive_work_ev": 2289.7514967099037,
+        "drawdown_ev": 1.4823128682133557,
+        "aggregate_delivery": 0.6575370001009824,
+        "mean_delivery": 0.668699088882222,
+        "unconditional_delivery": 0.015656954890950647
+      },
+      "resolution": {
+        "count": 8,
+        "changed_pass": 0,
+        "changed_outcome": 1,
+        "max_utility_change": 0.3814774387538092,
+        "jointly_accurate": 6,
+        "max_delivery_change": 0.03778111998431943
+      },
+      "operating_conditions": {
+        "mixed": {
+          "attempts": 31,
+          "states": {
+            "collision": 18,
+            "completed": 13
+          },
+          "passed": 1,
+          "balanced": 13,
+          "load_work_ev": 722.0671973855707,
+          "positive_work_ev": 1137.345179307757,
+          "drawdown_ev": 0.5280917776750488,
+          "aggregate_delivery": 0.6345761129416297,
+          "mean_delivery": 0.6506851402759961,
+          "unconditional_delivery": 0.024243026927923583
+        },
+        "mount": {
+          "attempts": 16,
+          "states": {
+            "completed": 16
+          },
+          "passed": 0,
+          "balanced": 16,
+          "load_work_ev": 733.8920204177443,
+          "positive_work_ev": 1076.002210910643,
+          "drawdown_ev": 0.9542210905383066,
+          "aggregate_delivery": 0.6814500555552087,
+          "mean_delivery": 0.683727718219131,
+          "unconditional_delivery": 0.0
+        },
+        "nominal": {
+          "attempts": 1,
+          "states": {
+            "completed": 1
+          },
+          "passed": 0,
+          "balanced": 1,
+          "load_work_ev": 50.611787876625336,
+          "positive_work_ev": 76.40410649150417,
+          "drawdown_ev": 0.0,
+          "aggregate_delivery": 0.6624223513726081,
+          "mean_delivery": 0.6624223513726081,
+          "unconditional_delivery": 0.0
+        }
+      }
+    }
+  },
+  "uncertainty": {
+    "draws": 4096,
+    "percentiles": [
+      5,
+      95
+    ],
+    "unit": "matched operating condition",
+    "strata": {
+      "nominal": 1,
+      "mount": 16,
+      "mixed": 31
+    },
+    "nominal_fixed": true
+  }
+}

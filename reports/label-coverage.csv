@@ -1,0 +1,1073 @@
+source,split,chemistry,periodic_axes,labels,method,software,stress_convention,frames,sites,first,first_within_source,ani_reference,changed,min_atoms,max_atoms
+alex-1d,train,no_C,3,EFS,PBE,VASP,colabfit unnormalized,554978,5438542,513050,513050,0,0,2,40
+alex-1d,train,other_C,3,EFS,PBE,VASP,colabfit unnormalized,2484,18174,2468,2468,0,0,3,18
+alex-2d,train,C,3,EFS,PBE,VASP,colabfit unnormalized,364,2446,361,361,0,0,1,8
+alex-2d,train,CH,3,EFS,PBE,VASP,colabfit unnormalized,921,9467,918,918,0,0,4,14
+alex-2d,train,no_C,3,EFS,PBE,VASP,colabfit unnormalized,6436520,64790179,6355539,6355539,0,0,1,44
+alex-2d,train,other_C,3,EFS,PBE,VASP,colabfit unnormalized,26015,233168,25842,25842,0,0,2,162
+aluminum,train,no_C,3,EF,DFT-PBE,Quantum ESPRESSO,,2780,363285,2779,2779,0,0,55,249
+ani1x,train,CH,0,EF,wB97x,Gaussian 09,,12088,208810,12088,12088,0,0,4,35
+ani1x,train,no_C,0,EF,wB97x,Gaussian 09,,1414,11707,1414,1414,0,0,4,12
+ani1x,train,other_C,0,EF,wB97x,Gaussian 09,,51121,909819,51121,51121,0,0,3,51
+ani2x,train,CH,0,EF,DFT-wb97x,Gaussian 09,,141544,2237063,129457,141544,141544,36309,4,38
+ani2x,train,no_C,0,EF,DFT-wb97x,Gaussian 09,,6180,38774,4830,6180,6180,0,2,12
+ani2x,train,other_C,0,EF,DFT-wb97x,Gaussian 09,,1154833,18198578,1106612,1154833,1154833,405834,2,54
+brass-np,train,no_C,3,EF,DFT-PBE,VASP,,48975,2671284,48159,48159,0,0,24,349
+carbon-24,train,C,3,-,DFT-PBE,CASTEP,,4330,48260,4330,4330,0,0,6,24
+carbon-amorphous,train,C,3,EF,DFT-LDA,VASP,,13462,2907792,13462,13462,0,0,216,216
+carbon-chimes,train,C,3,EFS,DFT-PBE,ChIMES,colabfit ev/a3,601,117976,598,598,0,0,64,512
+carbon-gap,train,C,3,EF,DFT/optB88-vdW,VASP,,5485,203288,5470,5470,0,0,2,680
+carbon-gap,train,C,3,EFS,DFT/optB88-vdW,VASP,colabfit ev/a3,11789,1117546,11436,11436,0,0,1,289
+carbon-gardner,train,C,3,F,C-GAP-17,LAMMPS,,115199,23039800,115199,115199,0,0,200,200
+carbon-layers,train,C,3,EF,DFT-PBE,VASP 5.x.x,,14218,658120,14177,14177,0,0,2,76
+carbon-wen,train,C,3,EF,DFT-PBE+MDB,VASP,,4769,228396,1940,4769,0,0,2,76
+carbon-x,train,C,3,-,DFT-PBE,CASTEP,,480,2880,479,480,0,0,6,6
+collisions,train,C,0,EF,DFT-revPBE+D3,ORCA,,480,1394,475,475,0,0,2,4
+collisions,train,CH,0,EF,DFT-revPBE+D3,ORCA,,26944,252089,26934,26934,0,0,2,26
+collisions,train,no_C,0,EF,DFT-revPBE+D3,ORCA,,311,1020,310,310,0,0,2,8
+collisions,train,other_C,0,EF,DFT-revPBE+D3,ORCA,,1122,12242,1122,1122,0,0,2,24
+copper,train,no_C,0,EF,DFT-PBE,FHI-aims,,19962,79196,19947,19947,0,0,2,5
+copper,train,no_C,3,EF,DFT-PBE,FHI-aims,,26391,228397,26380,26380,0,0,1,128
+graphene-adatoms,train,other_C,3,EFS,DFT-PBE,VASP,colabfit unnormalized,23,989,15,15,0,0,43,43
+hea25,train,no_C,3,EFS,DFT-PBEsol,VASP,colabfit unnormalized,12812,540981,12812,12812,0,0,36,54
+iron-np,train,no_C,3,EFS,DFT-PBE,VASP,colabfit unnormalized,198,20097,198,198,0,0,3,200
+jarvis-layers,train,C,3,E,DFT-vdW-optB88,VASP,,4,19,4,4,0,0,1,8
+jarvis-layers,train,CH,3,E,DFT-vdW-optB88,VASP,,2,12,2,2,0,0,4,8
+jarvis-layers,train,no_C,3,-,DFT-vdW-optB88,VASP,,172,1463,172,172,0,0,2,40
+jarvis-layers,train,no_C,3,E,DFT-vdW-optB88,VASP,,4973,52103,4973,4973,0,0,1,40
+jarvis-layers,train,other_C,3,-,DFT-vdW-optB88,VASP,,1,30,1,1,0,0,30,30
+jarvis-layers,train,other_C,3,E,DFT-vdW-optB88,VASP,,227,2138,227,227,0,0,2,40
+lemat-rho,train,C,3,EFS,r2scan,VASP,lemat kbar,1,4,1,1,0,0,4,4
+lemat-rho,train,C,3,EFSQ,r2scan,VASP,lemat kbar,4,20,4,4,0,0,4,8
+lemat-rho,train,CH,3,EFSQ,r2scan,VASP,lemat kbar,5,53,5,5,0,0,6,14
+lemat-rho,train,no_C,3,EFS,r2scan,VASP,lemat kbar,7719,27944,7573,7573,0,0,1,14
+lemat-rho,train,no_C,3,EFSQ,r2scan,VASP,lemat kbar,48699,176613,48117,48124,0,0,1,16
+lemat-rho,train,other_C,3,EFS,r2scan,VASP,lemat kbar,256,1108,256,256,0,0,2,8
+lemat-rho,train,other_C,3,EFSQ,r2scan,VASP,lemat kbar,1623,7019,1619,1619,0,0,2,10
+lemat-traj,train,C,3,EFS,pbe,VASP,lemat kbar,2764,67897,2314,2314,0,0,1,240
+lemat-traj,train,C,3,EFS,pbesol,VASP,lemat kbar,51,260,38,38,0,0,2,14
+lemat-traj,train,C,3,EFS,r2scan,VASP,lemat kbar,317,1246,272,272,0,0,2,16
+lemat-traj,train,C,3,EFS,scan,VASP,lemat kbar,1068,31062,893,893,0,0,1,120
+lemat-traj,train,CH,3,EFS,pbe,VASP,lemat kbar,4430,94927,3109,3109,0,0,2,132
+lemat-traj,train,CH,3,EFS,pbesol,VASP,lemat kbar,653,59460,327,327,0,0,12,106
+lemat-traj,train,CH,3,EFS,r2scan,VASP,lemat kbar,34,168,34,34,0,0,4,12
+lemat-traj,train,no_C,3,EFS,pbe,VASP,lemat kbar,1492555,19543530,1441461,1441464,0,0,1,360
+lemat-traj,train,no_C,3,EFS,pbesol,VASP,lemat kbar,98032,2172926,89193,89193,0,0,1,184
+lemat-traj,train,no_C,3,EFS,r2scan,VASP,lemat kbar,6844,166471,6795,6795,0,0,1,160
+lemat-traj,train,no_C,3,EFS,scan,VASP,lemat kbar,3260,82998,3140,3140,0,0,1,108
+lemat-traj,train,other_C,3,EFS,pbe,VASP,lemat kbar,393120,5308918,237547,237547,0,0,2,444
+lemat-traj,train,other_C,3,EFS,pbesol,VASP,lemat kbar,7271,499585,6160,6160,0,0,2,236
+lemat-traj,train,other_C,3,EFS,r2scan,VASP,lemat kbar,346,15420,337,337,0,0,2,164
+lemat-traj,train,other_C,3,EFS,scan,VASP,lemat kbar,177,6230,162,162,0,0,2,82
+mad-pbe,train,C,0,EF,DFT-PBE,FHI-aims v250806,,35,198,35,35,0,0,1,60
+mad-pbe,train,C,3,EF,DFT-PBE,FHI-aims v250806,,12,399,12,12,0,0,1,60
+mad-pbe,train,C,3,EFS,DFT-PBE,FHI-aims v250806,colabfit unnormalized,82,1081,82,82,0,0,1,60
+mad-pbe,train,CH,0,EF,DFT-PBE,FHI-aims v250806,,76,2259,76,76,0,0,2,82
+mad-pbe,train,CH,3,EF,DFT-PBE,FHI-aims v250806,,1,48,1,1,0,0,48,48
+mad-pbe,train,CH,3,EFS,DFT-PBE,FHI-aims v250806,colabfit unnormalized,20,2264,20,20,0,0,8,192
+mad-pbe,train,no_C,0,EF,DFT-PBE,FHI-aims v250806,,7227,35162,7214,7214,0,0,1,8
+mad-pbe,train,no_C,3,EF,DFT-PBE,FHI-aims v250806,,6362,191373,6362,6362,0,0,1,88
+mad-pbe,train,no_C,3,EFS,DFT-PBE,FHI-aims v250806,colabfit unnormalized,55944,1054060,55938,55938,0,0,1,70
+mad-pbe,train,other_C,0,EF,DFT-PBE,FHI-aims v250806,,3000,60888,2999,2999,0,0,2,100
+mad-pbe,train,other_C,3,EF,DFT-PBE,FHI-aims v250806,,649,20596,649,649,0,0,3,112
+mad-pbe,train,other_C,3,EFS,DFT-PBE,FHI-aims v250806,colabfit unnormalized,12354,849270,12354,12354,0,0,2,200
+mad-r2scan,train,C,0,EF,DFT-r2SCAN,FHI-aims v250806,,38,199,8,38,0,0,1,60
+mad-r2scan,train,C,3,EF,DFT-r2SCAN,FHI-aims v250806,,8,255,0,8,0,0,1,60
+mad-r2scan,train,C,3,EFS,DFT-r2SCAN,FHI-aims v250806,colabfit unnormalized,77,965,6,77,0,0,1,120
+mad-r2scan,train,CH,0,EF,DFT-r2SCAN,FHI-aims v250806,,71,1853,9,71,0,0,2,82
+mad-r2scan,train,CH,3,EFS,DFT-r2SCAN,FHI-aims v250806,colabfit unnormalized,27,1657,12,27,0,0,2,192
+mad-r2scan,train,no_C,0,EF,DFT-r2SCAN,FHI-aims v250806,,32960,83478,27493,32952,0,0,1,8
+mad-r2scan,train,no_C,3,EF,DFT-r2SCAN,FHI-aims v250806,,4572,135661,3,4572,0,0,1,88
+mad-r2scan,train,no_C,3,EFS,DFT-r2SCAN,FHI-aims v250806,colabfit unnormalized,98709,1178262,55293,98706,0,0,1,336
+mad-r2scan,train,other_C,0,EF,DFT-r2SCAN,FHI-aims v250806,,2959,49686,572,2959,0,0,2,100
+mad-r2scan,train,other_C,3,EF,DFT-r2SCAN,FHI-aims v250806,,475,14850,0,475,0,0,3,112
+mad-r2scan,train,other_C,3,EFS,DFT-r2SCAN,FHI-aims v250806,colabfit unnormalized,11913,754505,2260,11913,0,0,2,240
+mp-phonons,train,C,3,EFS,PBEsol,VASP,"MP REF_stress, assumed ASE Voigt order",21,4864,21,21,0,0,32,512
+mp-phonons,train,no_C,3,EFS,PBEsol,VASP,"MP REF_stress, assumed ASE Voigt order",36383,7535834,36383,36383,0,0,7,576
+mp-phonons,train,no_C,3,EFS,PBEsol+U,VASP,"MP REF_stress, assumed ASE Voigt order",2019,547022,2019,2019,0,0,64,560
+mp-phonons,train,other_C,3,EFS,PBEsol,VASP,"MP REF_stress, assumed ASE Voigt order",1287,255814,1287,1287,0,0,11,576
+nonbonded,train,no_C,3,EF,DFT-PBE,VASP 5.4.4,,3,7,3,3,0,0,2,3
+oc20-md,train,C,3,EF,RPBE,VASP,,14,709,14,14,0,0,49,66
+oc20-md,train,CH,3,EF,RPBE,VASP,,70,7168,70,70,0,0,43,219
+oc20-md,train,no_C,3,EF,RPBE,VASP,,144034,9952888,144030,144030,0,0,7,225
+oc20-md,train,other_C,3,EF,RPBE,VASP,,356943,25653888,356912,356912,0,0,7,225
+oc20-rattled,train,C,3,EF,RPBE,VASP,,1,50,1,1,0,0,50,50
+oc20-rattled,train,CH,3,EF,RPBE,VASP,,43,4904,43,43,0,0,44,216
+oc20-rattled,train,no_C,3,EF,RPBE,VASP,,54646,3824918,54629,54629,0,0,8,225
+oc20-rattled,train,other_C,3,EF,RPBE,VASP,,164030,12011478,163986,163986,0,0,8,225
+oc20-train,train,C,3,EF,RPBE,VASP,,7,522,7,7,0,0,49,129
+oc20-train,train,CH,3,EF,RPBE,VASP,,304,38649,304,304,0,0,41,216
+oc20-train,train,no_C,3,EF,RPBE,VASP,,441062,31241940,440801,440815,0,0,7,225
+oc20-train,train,other_C,3,EF,RPBE,VASP,,1316374,97546282,1315965,1316001,0,0,7,225
+oc22,train,no_C,3,EF,DFT-PBE+U,VASP,,90081,7310065,90055,90055,0,0,17,214
+oc22,train,other_C,3,EF,DFT-PBE+U,VASP,,19821,1504651,19818,19818,0,0,20,194
+oc25,train,CH,3,EF,DFT-rPBE+D3,VASP 6.3.2,,13,2032,13,13,0,0,124,207
+oc25,train,no_C,3,EF,DFT-rPBE+D3,VASP 6.3.2,,5760,851623,5760,5760,0,0,42,300
+oc25,train,other_C,3,EF,DFT-rPBE+D3,VASP 6.3.2,,92005,13303276,92005,92005,0,0,22,300
+omat-1000-npt,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,381,2749,381,381,0,0,2,12
+omat-1000-npt,train,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,147,6174,147,147,0,0,4,106
+omat-1000-npt,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,275476,2362493,275476,275476,0,0,2,184
+omat-1000-npt,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,33357,359071,33357,33357,0,0,2,120
+omat-1000-nvt,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,317,3182,317,317,0,0,2,16
+omat-1000-nvt,train,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,147,1078,147,147,0,0,6,8
+omat-1000-nvt,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,262428,2203909,262428,262428,0,0,2,160
+omat-1000-nvt,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,23225,249432,23225,23225,0,0,2,138
+omat-3000-npt,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,284,19058,284,284,0,0,58,72
+omat-3000-npt,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,78995,5358624,78995,78995,0,0,50,136
+omat-3000-npt,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,14735,1155224,14735,14735,0,0,50,120
+omat-3000-nvt,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,271,20242,271,271,0,0,54,96
+omat-3000-nvt,train,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,49,3136,49,49,0,0,64,64
+omat-3000-nvt,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,102307,6924437,102307,102307,0,0,50,144
+omat-3000-nvt,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,14430,1113690,14430,14430,0,0,50,138
+omat-rattle-1000,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,232,3572,232,232,0,0,10,54
+omat-rattle-1000,train,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,165,2750,165,165,0,0,10,106
+omat-rattle-1000,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,147074,2087127,147074,147074,0,0,10,184
+omat-rattle-1000,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,12121,155154,12121,12121,0,0,10,156
+omat-rattle-300,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,230,3516,227,230,0,0,10,54
+omat-rattle-300,train,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,170,2544,163,170,0,0,10,52
+omat-rattle-300,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,82144,1171295,82115,82144,0,0,10,184
+omat-rattle-300,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,15870,194498,15722,15870,0,0,10,176
+omat-rattle-500,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,191,2798,158,191,0,0,10,54
+omat-rattle-500,train,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,127,2156,107,127,0,0,10,106
+omat-rattle-500,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,89496,1280830,89441,89496,0,0,10,144
+omat-rattle-500,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,15126,185721,14666,15126,0,0,10,104
+omat-rattle-relax,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,160,1602,160,160,0,0,2,16
+omat-rattle-relax,train,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,32,96,32,32,0,0,3,3
+omat-rattle-relax,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,121477,1025693,121477,121477,0,0,1,192
+omat-rattle-relax,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,13922,138738,13922,13922,0,0,2,104
+omat-sample-1000,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,80,1334,80,80,0,0,10,54
+omat-sample-1000,train,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,24,386,24,24,0,0,12,18
+omat-sample-1000,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,50386,725094,50386,50386,0,0,10,118
+omat-sample-1000,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,5004,62051,5004,5004,0,0,10,80
+omat-sample-300,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,24,434,24,24,0,0,12,46
+omat-sample-300,train,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,22,404,22,22,0,0,12,52
+omat-sample-300,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,44605,643817,44605,44605,0,0,10,124
+omat-sample-300,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,2359,30807,2355,2359,0,0,10,98
+omat-sample-500,train,C,3,EFS,PBE+U,VASP,colabfit unnormalized,48,860,48,48,0,0,12,54
+omat-sample-500,train,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,29,420,29,29,0,0,12,32
+omat-sample-500,train,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,51286,735015,51286,51286,0,0,10,126
+omat-sample-500,train,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,5101,64820,5101,5101,0,0,10,108
+omc25,train,CH,3,EFS,DFT-PBE,VASP 6.3,colabfit unnormalized,302759,40920402,302705,302705,0,0,16,296
+omc25,train,no_C,3,EFS,DFT-PBE,VASP 6.3,colabfit unnormalized,64,3940,64,64,0,0,20,144
+omc25,train,other_C,3,EFS,DFT-PBE,VASP 6.3,colabfit unnormalized,1365172,180391212,1365039,1365039,0,0,12,300
+omol25,train,C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,4042,8387,4028,4028,0,0,2,5
+omol25,train,C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 3",ORCA,,13,65,11,11,0,0,5,5
+omol25,train,C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 2",ORCA,,446,892,445,445,0,0,2,2
+omol25,train,C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 2",ORCA,,455,910,455,455,0,0,2,2
+omol25,train,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,885606,16078069,872802,872802,0,0,4,340
+omol25,train,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 2",ORCA,,692,16264,692,692,0,0,6,67
+omol25,train,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 3",ORCA,,6430,97601,3283,3283,0,0,4,35
+omol25,train,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 1",ORCA,,3888,192952,3822,3822,0,0,6,97
+omol25,train,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 2",ORCA,,23487,526360,23452,23452,0,0,5,272
+omol25,train,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 1",ORCA,,59,706,59,59,0,0,10,14
+omol25,train,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,245,11061,245,245,0,0,4,166
+omol25,train,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 2",ORCA,,22992,514330,22960,22960,0,0,5,260
+omol25,train,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 1",ORCA,,28,280,28,28,0,0,10,10
+omol25,train,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 2",ORCA,,15,105,15,15,0,0,7,7
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,34873,329396,34405,34405,0,0,2,144
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 10",ORCA,,3,150,3,3,0,0,46,52
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 11",ORCA,,1,26,1,1,0,0,26,26
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 2",ORCA,,527,11257,525,525,0,0,2,91
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 3",ORCA,,1320,16585,827,827,0,0,2,92
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 4",ORCA,,48,1029,48,48,0,0,2,63
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 5",ORCA,,24,371,24,24,0,0,2,75
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 6",ORCA,,25,529,25,25,0,0,2,60
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 7",ORCA,,13,235,13,13,0,0,5,48
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 8",ORCA,,2,6,2,2,0,0,3,3
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 9",ORCA,,3,33,3,3,0,0,5,18
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 1",ORCA,,4512,72228,4462,4462,0,0,2,94
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 10",ORCA,,2,26,2,2,0,0,13,13
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 11",ORCA,,1,20,1,1,0,0,20,20
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 2",ORCA,,525,7722,524,524,0,0,2,121
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 3",ORCA,,210,2756,160,160,0,0,2,77
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 4",ORCA,,80,1477,80,80,0,0,2,72
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 5",ORCA,,59,915,58,58,0,0,2,74
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 6",ORCA,,45,756,44,44,0,0,2,62
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 7",ORCA,,22,140,22,22,0,0,2,19
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 8",ORCA,,6,52,6,6,0,0,5,17
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 9",ORCA,,22,710,22,22,0,0,2,106
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 1",ORCA,,729,13369,727,727,0,0,2,99
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 2",ORCA,,373,6518,372,372,0,0,2,86
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 3",ORCA,,82,1230,82,82,0,0,2,58
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 4",ORCA,,50,1125,50,50,0,0,2,114
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 5",ORCA,,35,656,35,35,0,0,2,67
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 6",ORCA,,57,1460,57,57,0,0,2,78
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 7",ORCA,,12,138,12,12,0,0,2,46
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 8",ORCA,,6,60,6,6,0,0,3,18
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 9",ORCA,,1,19,1,1,0,0,19,19
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 1",ORCA,,419,5559,419,419,0,0,2,76
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 10",ORCA,,3,63,3,3,0,0,19,25
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 11",ORCA,,11,39,11,11,0,0,3,6
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 2",ORCA,,72,1182,68,68,0,0,2,48
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 3",ORCA,,44,497,44,44,0,0,3,55
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 4",ORCA,,39,1189,39,39,0,0,2,85
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 5",ORCA,,13,77,13,13,0,0,2,19
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 6",ORCA,,34,929,33,33,0,0,3,79
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 7",ORCA,,10,186,10,10,0,0,3,51
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 8",ORCA,,2,58,2,2,0,0,11,47
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 9",ORCA,,10,89,10,10,0,0,3,24
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 1",ORCA,,103,2033,103,103,0,0,4,107
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 10",ORCA,,1,3,1,1,0,0,3,3
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 2",ORCA,,51,655,51,51,0,0,2,45
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 3",ORCA,,4,25,4,4,0,0,3,14
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 4",ORCA,,4,51,4,4,0,0,3,27
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 5",ORCA,,7,100,7,7,0,0,4,28
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 6",ORCA,,6,226,6,6,0,0,3,50
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 7",ORCA,,15,618,15,15,0,0,4,123
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 8",ORCA,,1,32,1,1,0,0,32,32
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 9",ORCA,,1,3,1,1,0,0,3,3
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 1",ORCA,,77,1127,77,77,0,0,3,55
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 10",ORCA,,1,22,1,1,0,0,22,22
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 11",ORCA,,3,87,3,3,0,0,5,41
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 2",ORCA,,14,239,14,14,0,0,4,54
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 3",ORCA,,4,17,4,4,0,0,4,5
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 4",ORCA,,5,51,5,5,0,0,4,25
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 7",ORCA,,1,4,1,1,0,0,4,4
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 8",ORCA,,1,51,1,1,0,0,51,51
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 1",ORCA,,26,403,26,26,0,0,4,38
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 2",ORCA,,12,140,12,12,0,0,3,31
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 3",ORCA,,1,15,1,1,0,0,15,15
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 1",ORCA,,11,183,11,11,0,0,5,53
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 2",ORCA,,2,62,2,2,0,0,8,54
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 7",ORCA,,1,40,1,1,0,0,40,40
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 1",ORCA,,1,16,1,1,0,0,16,16
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 2",ORCA,,1,15,1,1,0,0,15,15
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+9 e, spin field 1",ORCA,,2,22,2,2,0,0,11,11
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,4155,100693,4144,4144,0,0,2,132
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 11",ORCA,,1,7,1,1,0,0,7,7
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 2",ORCA,,992,6071,991,991,0,0,2,69
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 3",ORCA,,98,1037,94,94,0,0,3,54
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 4",ORCA,,26,428,26,26,0,0,4,40
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 5",ORCA,,31,923,31,31,0,0,4,82
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 6",ORCA,,20,359,20,20,0,0,4,53
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 7",ORCA,,8,122,8,8,0,0,4,30
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 8",ORCA,,6,89,6,6,0,0,6,34
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 9",ORCA,,5,163,5,5,0,0,19,56
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-10 e, spin field 2",ORCA,,1,61,1,1,0,0,61,61
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 1",ORCA,,796,17943,796,796,0,0,2,128
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 10",ORCA,,1,29,1,1,0,0,29,29
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 11",ORCA,,1,26,1,1,0,0,26,26
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 2",ORCA,,126,3280,126,126,0,0,4,77
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 3",ORCA,,34,530,34,34,0,0,5,36
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 4",ORCA,,20,452,20,20,0,0,6,38
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 5",ORCA,,21,321,21,21,0,0,5,38
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 6",ORCA,,18,244,18,18,0,0,5,26
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 7",ORCA,,4,124,4,4,0,0,16,39
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 9",ORCA,,2,34,2,2,0,0,14,20
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 1",ORCA,,320,9960,320,320,0,0,5,141
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 2",ORCA,,44,1341,44,44,0,0,9,69
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 3",ORCA,,19,411,19,19,0,0,7,43
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 4",ORCA,,15,384,15,15,0,0,16,38
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 5",ORCA,,12,357,12,12,0,0,12,125
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 6",ORCA,,20,463,20,20,0,0,7,43
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 1",ORCA,,209,7679,208,208,0,0,7,130
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 2",ORCA,,18,537,18,18,0,0,7,55
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 3",ORCA,,7,156,7,7,0,0,16,31
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 4",ORCA,,3,73,3,3,0,0,22,26
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 5",ORCA,,10,329,10,10,0,0,13,43
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 6",ORCA,,9,246,9,9,0,0,23,31
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 1",ORCA,,61,2524,61,61,0,0,8,158
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 2",ORCA,,7,261,7,7,0,0,16,64
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 3",ORCA,,4,134,4,4,0,0,20,49
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 4",ORCA,,3,97,3,3,0,0,31,34
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 5",ORCA,,4,85,4,4,0,0,16,29
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 7",ORCA,,2,60,2,2,0,0,30,30
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 8",ORCA,,1,37,1,1,0,0,37,37
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 1",ORCA,,39,1675,39,39,0,0,11,92
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 11",ORCA,,1,53,1,1,0,0,53,53
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 2",ORCA,,2,113,2,2,0,0,45,68
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 3",ORCA,,1,41,1,1,0,0,41,41
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 4",ORCA,,1,36,1,1,0,0,36,36
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 5",ORCA,,1,60,1,1,0,0,60,60
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 6",ORCA,,2,90,2,2,0,0,36,54
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 7",ORCA,,1,28,1,1,0,0,28,28
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 1",ORCA,,10,551,10,10,0,0,17,83
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 2",ORCA,,1,68,1,1,0,0,68,68
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 5",ORCA,,1,37,1,1,0,0,37,37
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-8 e, spin field 1",ORCA,,7,403,7,7,0,0,35,73
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-8 e, spin field 3",ORCA,,1,51,1,1,0,0,51,51
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-8 e, spin field 6",ORCA,,1,12,1,1,0,0,12,12
+omol25,train,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-9 e, spin field 1",ORCA,,3,208,3,3,0,0,67,74
+omol25,train,other_C,0,EF,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,19,3953,19,19,0,0,66,343
+omol25,train,other_C,0,EF,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 1",ORCA,,2,276,2,2,0,0,91,185
+omol25,train,other_C,0,EF,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,4,703,4,4,0,0,106,243
+omol25,train,other_C,0,EF,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 1",ORCA,,3,584,3,3,0,0,120,287
+omol25,train,other_C,0,EF,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 1",ORCA,,4,1027,4,4,0,0,147,337
+omol25,train,other_C,0,EF,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 1",ORCA,,2,635,2,2,0,0,306,329
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,4725148,108851927,4672654,4672654,0,0,2,350
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 10",ORCA,,38,2708,38,38,0,0,21,285
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 11",ORCA,,64,6589,64,64,0,0,22,342
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 2",ORCA,,46967,1599115,46932,46932,0,0,4,315
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 3",ORCA,,62481,1462050,38783,38783,0,0,3,349
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 4",ORCA,,4624,323613,4619,4619,0,0,5,298
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 5",ORCA,,5337,351531,5333,5333,0,0,5,275
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 6",ORCA,,3557,247705,3555,3555,0,0,5,289
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 7",ORCA,,732,46139,732,732,0,0,4,314
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 8",ORCA,,739,44804,738,738,0,0,4,271
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 9",ORCA,,171,9793,171,171,0,0,4,324
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 1",ORCA,,1292864,34528487,1251582,1251582,0,0,4,349
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 10",ORCA,,26,1877,26,26,0,0,19,173
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 11",ORCA,,66,5499,66,66,0,0,25,209
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 2",ORCA,,81684,2841849,79425,79425,0,0,5,300
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 3",ORCA,,90331,1954677,49799,49799,0,0,4,270
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 4",ORCA,,4273,285022,4271,4271,0,0,5,259
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 5",ORCA,,5930,379584,5927,5927,0,0,5,282
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 6",ORCA,,3750,250330,3750,3750,0,0,5,320
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 7",ORCA,,914,46457,913,913,0,0,5,217
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 8",ORCA,,726,38711,725,725,0,0,5,266
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 9",ORCA,,265,12554,264,264,0,0,5,186
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+10 e, spin field 1",ORCA,,138,38032,130,130,0,0,160,343
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+10 e, spin field 2",ORCA,,22,5646,16,16,0,0,141,297
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+10 e, spin field 3",ORCA,,1,201,1,1,0,0,201,201
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 1",ORCA,,181229,5656365,174744,174744,0,0,5,350
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 10",ORCA,,19,1182,19,19,0,0,15,110
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 11",ORCA,,87,6646,87,87,0,0,17,204
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 2",ORCA,,40127,1185765,40096,40096,0,0,5,293
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 3",ORCA,,17793,564282,11182,11182,0,0,5,284
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 4",ORCA,,3504,221971,3500,3500,0,0,5,248
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 5",ORCA,,5872,361398,5871,5871,0,0,5,193
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 6",ORCA,,3152,183764,3150,3150,0,0,5,199
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 7",ORCA,,791,30769,790,790,0,0,5,224
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 8",ORCA,,693,29742,693,693,0,0,5,225
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 9",ORCA,,162,6475,161,161,0,0,5,183
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 1",ORCA,,12984,1021914,12956,12956,0,0,5,349
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 10",ORCA,,9,704,9,9,0,0,33,145
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 11",ORCA,,22,1548,22,22,0,0,12,114
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 2",ORCA,,5695,311547,5670,5670,0,0,5,300
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 3",ORCA,,1625,105331,1625,1625,0,0,5,201
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 4",ORCA,,1360,85960,1360,1360,0,0,5,260
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 5",ORCA,,2757,168941,2757,2757,0,0,6,182
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 6",ORCA,,1296,75095,1295,1295,0,0,5,172
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 7",ORCA,,409,17092,408,408,0,0,5,144
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 8",ORCA,,251,10581,249,249,0,0,5,218
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 9",ORCA,,65,1911,65,65,0,0,7,126
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 1",ORCA,,4173,433431,4140,4140,0,0,7,350
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 10",ORCA,,65,1788,65,65,0,0,14,84
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 11",ORCA,,23,745,23,23,0,0,13,67
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 2",ORCA,,1158,94918,1123,1123,0,0,7,300
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 3",ORCA,,541,34984,541,541,0,0,8,272
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 4",ORCA,,651,43529,650,650,0,0,9,241
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 5",ORCA,,1385,91124,1385,1385,0,0,10,201
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 6",ORCA,,561,32377,561,561,0,0,7,201
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 7",ORCA,,142,4313,142,142,0,0,9,105
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 8",ORCA,,108,2815,108,108,0,0,7,79
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 9",ORCA,,63,1778,63,63,0,0,9,88
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 1",ORCA,,1520,246578,1480,1480,0,0,11,349
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 10",ORCA,,2,134,2,2,0,0,66,68
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 2",ORCA,,196,28485,166,166,0,0,10,272
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 3",ORCA,,7,741,7,7,0,0,35,189
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 4",ORCA,,6,1101,6,6,0,0,78,224
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 5",ORCA,,5,743,5,5,0,0,45,222
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 6",ORCA,,4,535,4,4,0,0,12,238
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 7",ORCA,,1,139,1,1,0,0,139,139
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 1",ORCA,,916,171471,890,890,0,0,12,350
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 2",ORCA,,148,25407,119,119,0,0,15,272
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 3",ORCA,,1,245,1,1,0,0,245,245
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 4",ORCA,,2,403,2,2,0,0,147,256
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 6",ORCA,,1,106,1,1,0,0,106,106
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 1",ORCA,,464,93757,452,452,0,0,13,349
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 2",ORCA,,91,16976,67,67,0,0,18,283
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 4",ORCA,,1,132,1,1,0,0,132,132
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 1",ORCA,,305,68362,297,297,0,0,20,350
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 2",ORCA,,43,8405,36,36,0,0,112,281
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 6",ORCA,,1,169,1,1,0,0,169,169
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 7",ORCA,,1,136,1,1,0,0,136,136
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+9 e, spin field 1",ORCA,,211,51487,202,202,0,0,15,350
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+9 e, spin field 2",ORCA,,36,8616,25,25,0,0,147,300
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+9 e, spin field 5",ORCA,,1,197,1,1,0,0,197,197
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,110078,7355600,109773,109773,0,0,3,350
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 10",ORCA,,40,2226,40,40,0,0,17,292
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 11",ORCA,,30,2565,30,30,0,0,22,215
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 2",ORCA,,69194,2228025,67035,67035,0,0,4,300
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 3",ORCA,,5064,277829,4788,4788,0,0,4,236
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 4",ORCA,,2450,171280,2449,2449,0,0,6,256
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 5",ORCA,,2828,185357,2827,2827,0,0,6,239
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 6",ORCA,,1931,133375,1930,1930,0,0,6,220
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 7",ORCA,,318,20769,318,318,0,0,6,211
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 8",ORCA,,461,29433,461,461,0,0,7,222
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 9",ORCA,,42,2046,42,42,0,0,7,138
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 1",ORCA,,28201,2272644,28183,28183,0,0,6,349
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 10",ORCA,,20,858,20,20,0,0,20,101
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 11",ORCA,,16,1606,16,16,0,0,19,248
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 2",ORCA,,5233,382780,5224,5224,0,0,5,277
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 3",ORCA,,2001,132394,1987,1987,0,0,5,217
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 4",ORCA,,1351,94848,1351,1351,0,0,10,211
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 5",ORCA,,1468,92677,1467,1467,0,0,12,217
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 6",ORCA,,925,63582,925,925,0,0,14,226
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 7",ORCA,,132,10010,132,132,0,0,19,248
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 8",ORCA,,218,15053,218,218,0,0,20,134
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 9",ORCA,,22,1266,22,22,0,0,29,121
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 1",ORCA,,6456,677912,6455,6455,0,0,5,350
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 10",ORCA,,2,133,2,2,0,0,62,71
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 11",ORCA,,4,486,4,4,0,0,61,193
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 2",ORCA,,213,14699,213,213,0,0,13,244
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 3",ORCA,,83,4497,83,83,0,0,13,240
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 4",ORCA,,45,2153,45,45,0,0,12,214
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 5",ORCA,,52,3058,52,52,0,0,13,184
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 6",ORCA,,51,2763,51,51,0,0,22,181
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 7",ORCA,,10,680,10,10,0,0,40,123
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 8",ORCA,,4,226,4,4,0,0,37,66
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 9",ORCA,,5,356,5,5,0,0,22,159
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 1",ORCA,,2234,306666,2233,2233,0,0,13,341
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 2",ORCA,,57,4671,57,57,0,0,21,235
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 3",ORCA,,34,1542,34,34,0,0,29,94
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 4",ORCA,,14,670,14,14,0,0,21,98
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 5",ORCA,,23,1189,23,23,0,0,28,101
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 6",ORCA,,11,572,11,11,0,0,21,116
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 7",ORCA,,1,43,1,1,0,0,43,43
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 8",ORCA,,1,96,1,1,0,0,96,96
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 9",ORCA,,2,87,2,2,0,0,35,52
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 1",ORCA,,666,112506,666,666,0,0,30,337
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 2",ORCA,,17,1617,17,17,0,0,31,180
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 3",ORCA,,3,135,3,3,0,0,41,49
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 4",ORCA,,1,36,1,1,0,0,36,36
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 5",ORCA,,1,49,1,1,0,0,49,49
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 1",ORCA,,340,67755,340,340,0,0,31,326
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 2",ORCA,,3,266,3,3,0,0,50,143
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 3",ORCA,,1,49,1,1,0,0,49,49
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 1",ORCA,,69,14648,69,69,0,0,49,335
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 2",ORCA,,2,112,2,2,0,0,29,83
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-8 e, spin field 1",ORCA,,5,980,5,5,0,0,51,276
+omol25,train,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-9 e, spin field 1",ORCA,,3,697,3,3,0,0,68,323
+pcq-b3lyp,train,C,0,Q,"B3LYP/6-31G*//PM6, Q=+0 e, multiplicity=1",PubChemQC,,16,140,16,16,0,0,1,22
+pcq-b3lyp,train,CH,0,Q,"B3LYP/6-31G*//PM6, Q=+0 e, multiplicity=1",PubChemQC,,83373,3029004,83193,83193,0,0,3,65
+pcq-b3lyp,train,no_C,0,Q,"B3LYP/6-31G*//PM6, Q=+0 e, multiplicity=1",PubChemQC,,99,745,99,99,0,0,2,22
+pcq-b3lyp,train,other_C,0,Q,"B3LYP/6-31G*//PM6, Q=+0 e, multiplicity=1",PubChemQC,,2463939,94248964,2461340,2461340,0,0,2,64
+pcq-pm6,train,C,0,Q,"PM6, Q=+0 e, multiplicity=1",PubChemQC,,16,140,16,16,0,0,1,22
+pcq-pm6,train,CH,0,Q,"PM6, Q=+0 e, multiplicity=1",PubChemQC,,83450,3031319,83267,83267,0,0,3,65
+pcq-pm6,train,no_C,0,Q,"PM6, Q=+0 e, multiplicity=1",PubChemQC,,100,753,100,100,0,0,2,22
+pcq-pm6,train,other_C,0,Q,"PM6, Q=+0 e, multiplicity=1",PubChemQC,,2464071,94252434,2461472,2461472,0,0,2,64
+polymers,train,CH,3,-,DFT-HSE06,VASP,,38,1881,17,17,0,0,12,128
+polymers,train,CH,3,-,DFT-rPW86,VASP,,38,1881,21,21,0,0,12,128
+polymers,train,other_C,3,-,DFT-HSE06,VASP,,864,26828,423,423,0,0,4,135
+polymers,train,other_C,3,-,DFT-rPW86,VASP,,864,26828,441,441,0,0,4,135
+qm24,train,C,0,E,DFT-ωB97X+D3,Psi4,,4,16,4,4,0,0,3,5
+qm24,train,CH,0,E,DFT-ωB97X+D3,Psi4,,187,2267,187,187,0,0,4,17
+qm24,train,no_C,0,E,DFT-ωB97X+D3,Psi4,,9886,113730,9886,9886,0,0,3,17
+qm24,train,other_C,0,E,DFT-ωB97X+D3,Psi4,,38120,462605,38120,38120,0,0,3,17
+qm9-density,train,CH,0,E,PBE/TZV2P/400Ry,PySCF,,509,9911,509,509,0,0,4,29
+qm9-density,train,no_C,0,E,PBE/TZV2P/400Ry,PySCF,,2,9,2,2,0,0,4,5
+qm9-density,train,other_C,0,E,PBE/TZV2P/400Ry,PySCF,,19556,304740,19556,19556,0,0,3,27
+sialti,train,no_C,3,EFS,DFT-PBE,VASP,colabfit unnormalized,24243,1196986,24243,24243,0,0,1,136
+silica,train,no_C,3,EFS,SCAN,VASP,colabfit unnormalized,2877,267064,2877,2877,0,0,2,192
+silicon-nitride,train,no_C,3,EF,DFT-PBE,VASP,,18868,1053217,18865,18865,0,0,28,384
+silicon-nitride,train,no_C,3,EFS,DFT-PBE,VASP,colabfit ev/a3,1384,109175,1380,1380,0,0,28,384
+stacking-faults,train,no_C,3,EF,DFT-PBE,VASP,,273,3276,268,268,0,0,12,12
+alex-1d,validation,no_C,3,EFS,PBE,VASP,colabfit unnormalized,58560,545301,52585,52585,0,0,2,40
+alex-2d,validation,CH,3,EFS,PBE,VASP,colabfit unnormalized,45,450,45,45,0,0,10,10
+alex-2d,validation,no_C,3,EFS,PBE,VASP,colabfit unnormalized,632168,6330928,624178,624178,0,0,1,32
+alex-2d,validation,other_C,3,EFS,PBE,VASP,colabfit unnormalized,4290,42107,4271,4271,0,0,3,36
+ani1x,validation,CH,0,EF,wB97x,Gaussian 09,,407,7643,407,407,0,0,10,26
+ani1x,validation,no_C,0,EF,wB97x,Gaussian 09,,104,704,104,104,0,0,6,30
+ani1x,validation,other_C,0,EF,wB97x,Gaussian 09,,4594,81116,4594,4594,0,0,8,46
+ani2x,validation,CH,0,EF,DFT-wb97x,Gaussian 09,,4938,65792,4531,4938,4938,1794,9,26
+ani2x,validation,no_C,0,EF,DFT-wb97x,Gaussian 09,,5490,124851,5421,5490,5490,373,2,45
+ani2x,validation,other_C,0,EF,DFT-wb97x,Gaussian 09,,101026,1451411,96657,101026,101026,27922,4,49
+brass-np,validation,no_C,3,EF,DFT-PBE,VASP,,3829,191356,3829,3829,0,0,24,331
+collisions,validation,CH,0,EF,DFT-revPBE+D3,ORCA,,1398,11570,1398,1398,0,0,5,15
+collisions,validation,no_C,0,EF,DFT-revPBE+D3,ORCA,,7,36,7,7,0,0,3,6
+collisions,validation,other_C,0,EF,DFT-revPBE+D3,ORCA,,34,452,34,34,0,0,7,17
+graphene-adatoms,validation,other_C,3,EFS,DFT-PBE,VASP,colabfit unnormalized,4,172,2,2,0,0,43,43
+hea25,validation,no_C,3,EFS,DFT-PBEsol,VASP,colabfit unnormalized,1076,45612,1076,1076,0,0,36,54
+jarvis-layers,validation,no_C,3,-,DFT-vdW-optB88,VASP,,13,76,13,13,0,0,2,24
+jarvis-layers,validation,no_C,3,E,DFT-vdW-optB88,VASP,,481,5326,481,481,0,0,1,40
+jarvis-layers,validation,other_C,3,E,DFT-vdW-optB88,VASP,,16,158,16,16,0,0,3,32
+lemat-rho,validation,no_C,3,EFS,r2scan,VASP,lemat kbar,739,2692,726,726,0,0,2,12
+lemat-rho,validation,no_C,3,EFSQ,r2scan,VASP,lemat kbar,4532,16563,4492,4493,0,0,1,12
+lemat-rho,validation,other_C,3,EFS,r2scan,VASP,lemat kbar,27,113,27,27,0,0,2,5
+lemat-rho,validation,other_C,3,EFSQ,r2scan,VASP,lemat kbar,138,653,138,138,0,0,2,10
+lemat-traj,validation,CH,3,EFS,pbe,VASP,lemat kbar,365,7300,192,192,0,0,20,20
+lemat-traj,validation,CH,3,EFS,r2scan,VASP,lemat kbar,27,540,27,27,0,0,20,20
+lemat-traj,validation,no_C,3,EFS,pbe,VASP,lemat kbar,142214,1877890,137386,137386,0,0,1,360
+lemat-traj,validation,no_C,3,EFS,pbesol,VASP,lemat kbar,9399,199867,8540,8540,0,0,1,140
+lemat-traj,validation,no_C,3,EFS,r2scan,VASP,lemat kbar,613,14782,612,612,0,0,2,136
+lemat-traj,validation,no_C,3,EFS,scan,VASP,lemat kbar,668,11821,535,535,0,0,1,106
+lemat-traj,validation,other_C,3,EFS,pbe,VASP,lemat kbar,22293,300650,13224,13224,0,0,2,328
+lemat-traj,validation,other_C,3,EFS,pbesol,VASP,lemat kbar,334,12428,314,314,0,0,3,108
+lemat-traj,validation,other_C,3,EFS,r2scan,VASP,lemat kbar,17,631,17,17,0,0,3,96
+lemat-traj,validation,other_C,3,EFS,scan,VASP,lemat kbar,6,128,6,6,0,0,12,36
+mad-pbe,validation,CH,0,EF,DFT-PBE,FHI-aims v250806,,10,444,10,10,0,0,24,70
+mad-pbe,validation,CH,3,EFS,DFT-PBE,FHI-aims v250806,colabfit unnormalized,2,180,2,2,0,0,90,90
+mad-pbe,validation,no_C,0,EF,DFT-PBE,FHI-aims v250806,,866,3928,865,865,0,0,1,8
+mad-pbe,validation,no_C,3,EF,DFT-PBE,FHI-aims v250806,,554,16717,554,554,0,0,2,60
+mad-pbe,validation,no_C,3,EFS,DFT-PBE,FHI-aims v250806,colabfit unnormalized,5096,97233,5096,5096,0,0,1,70
+mad-pbe,validation,other_C,0,EF,DFT-PBE,FHI-aims v250806,,280,5407,280,280,0,0,2,88
+mad-pbe,validation,other_C,3,EF,DFT-PBE,FHI-aims v250806,,66,2140,66,66,0,0,8,60
+mad-pbe,validation,other_C,3,EFS,DFT-PBE,FHI-aims v250806,colabfit unnormalized,1152,79034,1152,1152,0,0,2,200
+mad-r2scan,validation,CH,0,EF,DFT-r2SCAN,FHI-aims v250806,,7,351,0,7,0,0,26,70
+mad-r2scan,validation,CH,3,EFS,DFT-r2SCAN,FHI-aims v250806,colabfit unnormalized,2,180,0,2,0,0,90,90
+mad-r2scan,validation,no_C,0,EF,DFT-r2SCAN,FHI-aims v250806,,3379,8666,2698,3379,0,0,1,8
+mad-r2scan,validation,no_C,3,EF,DFT-r2SCAN,FHI-aims v250806,,396,11810,0,396,0,0,3,60
+mad-r2scan,validation,no_C,3,EFS,DFT-r2SCAN,FHI-aims v250806,colabfit unnormalized,9053,108523,5136,9053,0,0,1,220
+mad-r2scan,validation,other_C,0,EF,DFT-r2SCAN,FHI-aims v250806,,302,4659,73,302,0,0,2,88
+mad-r2scan,validation,other_C,3,EF,DFT-r2SCAN,FHI-aims v250806,,40,1294,0,40,0,0,8,60
+mad-r2scan,validation,other_C,3,EFS,DFT-r2SCAN,FHI-aims v250806,colabfit unnormalized,1128,72442,226,1128,0,0,2,200
+mp-phonons,validation,no_C,3,EFS,PBEsol,VASP,"MP REF_stress, assumed ASE Voigt order",3122,615599,3122,3122,0,0,13,576
+mp-phonons,validation,no_C,3,EFS,PBEsol+U,VASP,"MP REF_stress, assumed ASE Voigt order",192,56155,192,192,0,0,88,456
+mp-phonons,validation,other_C,3,EFS,PBEsol,VASP,"MP REF_stress, assumed ASE Voigt order",126,24726,126,126,0,0,108,384
+oc20-md,validation,CH,3,EF,RPBE,VASP,,3,132,3,3,0,0,44,44
+oc20-md,validation,no_C,3,EF,RPBE,VASP,,13074,903099,13072,13072,0,0,8,225
+oc20-md,validation,other_C,3,EF,RPBE,VASP,,34599,2456764,34595,34595,0,0,10,225
+oc20-rattled,validation,no_C,3,EF,RPBE,VASP,,4984,348548,4983,4983,0,0,9,225
+oc20-rattled,validation,other_C,3,EF,RPBE,VASP,,15587,1133659,15584,15584,0,0,10,224
+oc20-train,validation,CH,3,EF,RPBE,VASP,,15,2475,15,15,0,0,44,199
+oc20-train,validation,no_C,3,EF,RPBE,VASP,,40538,2870936,40520,40520,0,0,8,225
+oc20-train,validation,other_C,3,EF,RPBE,VASP,,125183,9187075,125117,125122,0,0,10,225
+oc22,validation,no_C,3,EF,DFT-PBE+U,VASP,,8472,676599,8467,8467,0,0,22,198
+oc22,validation,other_C,3,EF,DFT-PBE+U,VASP,,1968,143869,1965,1965,0,0,24,199
+oc25,validation,no_C,3,EF,DFT-rPBE+D3,VASP 6.3.2,,545,80259,545,545,0,0,56,297
+oc25,validation,other_C,3,EF,DFT-rPBE+D3,VASP 6.3.2,,8787,1268100,8787,8787,0,0,27,300
+omat-1000-npt,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,26357,226340,26357,26357,0,0,2,112
+omat-1000-npt,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,1809,19635,1809,1809,0,0,3,92
+omat-1000-nvt,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,25604,216927,25604,25604,0,0,2,112
+omat-1000-nvt,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,1893,17879,1893,1893,0,0,2,96
+omat-3000-npt,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,7605,514511,7605,7605,0,0,50,96
+omat-3000-npt,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,1092,77605,1092,1092,0,0,52,96
+omat-3000-nvt,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,10130,686426,10130,10130,0,0,50,140
+omat-3000-nvt,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,1220,93092,1220,1220,0,0,50,96
+omat-rattle-1000,validation,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,3,60,3,3,0,0,20,20
+omat-rattle-1000,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,13750,195774,13750,13750,0,0,10,80
+omat-rattle-1000,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,807,11323,807,807,0,0,10,80
+omat-rattle-300,validation,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,2,40,2,2,0,0,20,20
+omat-rattle-300,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,7642,109994,7639,7642,0,0,10,96
+omat-rattle-300,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,687,8945,683,687,0,0,10,56
+omat-rattle-500,validation,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,5,100,5,5,0,0,20,20
+omat-rattle-500,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,8398,119929,8392,8398,0,0,10,112
+omat-rattle-500,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,377,5198,373,377,0,0,10,80
+omat-rattle-relax,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,11575,96974,11575,11575,0,0,1,136
+omat-rattle-relax,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,916,8220,916,916,0,0,2,80
+omat-sample-1000,validation,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,4,80,4,4,0,0,20,20
+omat-sample-1000,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,4846,69828,4846,4846,0,0,10,104
+omat-sample-1000,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,296,3978,296,296,0,0,10,80
+omat-sample-300,validation,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,5,100,5,5,0,0,20,20
+omat-sample-300,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,4315,62551,4315,4315,0,0,10,84
+omat-sample-300,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,246,3373,246,246,0,0,10,41
+omat-sample-500,validation,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,4947,70340,4947,4947,0,0,10,88
+omat-sample-500,validation,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,338,4582,338,338,0,0,10,48
+omc25,validation,CH,3,EFS,DFT-PBE,VASP 6.3,colabfit unnormalized,66252,8859218,66245,66245,0,0,30,288
+omc25,validation,other_C,3,EFS,DFT-PBE,VASP 6.3,colabfit unnormalized,143478,19084610,143466,143466,0,0,13,300
+omol25,validation,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,19220,246458,18840,18840,0,0,5,232
+omol25,validation,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 2",ORCA,,157,2551,157,157,0,0,13,43
+omol25,validation,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 3",ORCA,,705,9858,364,364,0,0,5,33
+omol25,validation,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 1",ORCA,,567,27065,560,560,0,0,13,79
+omol25,validation,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 2",ORCA,,3,344,1,1,0,0,92,136
+omol25,validation,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,6,426,6,6,0,0,71,71
+omol25,validation,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 2",ORCA,,46,392,46,46,0,0,5,92
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,13358,358938,13287,13287,0,0,2,122
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 2",ORCA,,70,1819,70,70,0,0,3,68
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 3",ORCA,,182,1896,103,103,0,0,3,27
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 4",ORCA,,6,63,6,6,0,0,2,42
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 5",ORCA,,1,5,1,1,0,0,5,5
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 6",ORCA,,1,26,1,1,0,0,26,26
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 7",ORCA,,1,2,1,1,0,0,2,2
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 1",ORCA,,757,13614,741,741,0,0,2,140
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 2",ORCA,,423,13596,422,422,0,0,2,120
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 3",ORCA,,64,583,45,45,0,0,2,80
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 4",ORCA,,5,98,5,5,0,0,6,52
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 5",ORCA,,6,124,6,6,0,0,6,26
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 6",ORCA,,15,264,15,15,0,0,2,61
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 7",ORCA,,2,4,2,2,0,0,2,2
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 9",ORCA,,3,44,3,3,0,0,2,40
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 1",ORCA,,75,1483,74,74,0,0,3,57
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 2",ORCA,,63,1321,63,63,0,0,5,58
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 3",ORCA,,12,161,11,11,0,0,2,19
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 4",ORCA,,4,43,3,3,0,0,2,21
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 5",ORCA,,4,29,4,4,0,0,4,13
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 6",ORCA,,3,15,3,3,0,0,2,11
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 7",ORCA,,2,4,2,2,0,0,2,2
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 8",ORCA,,2,11,2,2,0,0,4,7
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 1",ORCA,,21,492,21,21,0,0,3,50
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 11",ORCA,,1,6,1,1,0,0,6,6
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 2",ORCA,,4,48,4,4,0,0,6,15
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 3",ORCA,,2,29,2,2,0,0,7,22
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 4",ORCA,,3,25,3,3,0,0,3,19
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 9",ORCA,,3,9,3,3,0,0,3,3
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 1",ORCA,,14,174,14,14,0,0,3,29
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 2",ORCA,,4,47,4,4,0,0,3,37
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 3",ORCA,,1,6,1,1,0,0,6,6
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 6",ORCA,,1,15,1,1,0,0,15,15
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 1",ORCA,,12,88,12,12,0,0,4,21
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 11",ORCA,,2,6,2,2,0,0,3,3
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 2",ORCA,,2,42,2,2,0,0,13,29
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 6",ORCA,,2,96,2,2,0,0,48,48
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 1",ORCA,,4,128,4,4,0,0,8,51
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 2",ORCA,,2,8,2,2,0,0,4,4
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 4",ORCA,,1,9,1,1,0,0,9,9
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 1",ORCA,,1,16,1,1,0,0,16,16
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,486,10714,485,485,0,0,4,121
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 2",ORCA,,356,12504,356,356,0,0,3,120
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 3",ORCA,,7,51,7,7,0,0,4,9
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 4",ORCA,,2,10,2,2,0,0,5,5
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 5",ORCA,,2,31,2,2,0,0,2,29
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 6",ORCA,,1,5,1,1,0,0,5,5
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 1",ORCA,,97,2807,97,97,0,0,5,62
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 2",ORCA,,14,278,14,14,0,0,5,47
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 3",ORCA,,1,37,1,1,0,0,37,37
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 4",ORCA,,3,87,3,3,0,0,20,46
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 6",ORCA,,1,21,1,1,0,0,21,21
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 7",ORCA,,1,5,1,1,0,0,5,5
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 1",ORCA,,14,340,14,14,0,0,8,47
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 2",ORCA,,2,85,2,2,0,0,22,63
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 4",ORCA,,3,126,3,3,0,0,34,46
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 6",ORCA,,1,12,1,1,0,0,12,12
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 7",ORCA,,1,25,1,1,0,0,25,25
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 1",ORCA,,14,525,14,14,0,0,8,78
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 2",ORCA,,2,35,2,2,0,0,16,19
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 3",ORCA,,1,39,1,1,0,0,39,39
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 5",ORCA,,2,89,2,2,0,0,43,46
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 9",ORCA,,1,19,1,1,0,0,19,19
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 1",ORCA,,4,154,4,4,0,0,30,58
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 2",ORCA,,4,146,4,4,0,0,29,55
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 3",ORCA,,1,36,1,1,0,0,36,36
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 6",ORCA,,1,14,1,1,0,0,14,14
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 1",ORCA,,3,131,3,3,0,0,27,55
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 1",ORCA,,1,64,1,1,0,0,64,64
+omol25,validation,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 5",ORCA,,1,37,1,1,0,0,37,37
+omol25,validation,other_C,0,EF,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,2,265,2,2,0,0,109,156
+omol25,validation,other_C,0,EF,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 1",ORCA,,1,181,1,1,0,0,181,181
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,580533,11658241,568633,568633,0,0,4,350
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 10",ORCA,,4,483,4,4,0,0,42,307
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 11",ORCA,,6,499,6,6,0,0,54,113
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 2",ORCA,,3218,125862,3215,3215,0,0,5,268
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 3",ORCA,,8868,173579,5096,5096,0,0,4,321
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 4",ORCA,,480,33433,480,480,0,0,7,196
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 5",ORCA,,572,38270,572,572,0,0,6,256
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 6",ORCA,,320,21527,319,319,0,0,5,176
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 7",ORCA,,78,4627,78,78,0,0,8,178
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 8",ORCA,,63,3594,63,63,0,0,9,144
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 9",ORCA,,14,630,14,14,0,0,10,252
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 1",ORCA,,108160,3165100,104538,104538,0,0,5,347
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 10",ORCA,,1,55,1,1,0,0,55,55
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 11",ORCA,,4,294,4,4,0,0,61,79
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 2",ORCA,,3650,186089,3358,3358,0,0,5,294
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 3",ORCA,,7795,183759,4371,4371,0,0,5,336
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 4",ORCA,,441,28340,441,441,0,0,6,198
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 5",ORCA,,594,38465,594,594,0,0,5,210
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 6",ORCA,,330,21774,330,330,0,0,5,238
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 7",ORCA,,70,3824,69,69,0,0,8,189
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 8",ORCA,,81,4237,81,81,0,0,6,125
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 9",ORCA,,20,680,20,20,0,0,7,124
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+10 e, spin field 1",ORCA,,20,4185,19,19,0,0,190,309
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+10 e, spin field 2",ORCA,,3,495,3,3,0,0,162,171
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 1",ORCA,,9572,373641,9290,9290,0,0,5,300
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 10",ORCA,,6,490,6,6,0,0,51,97
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 11",ORCA,,6,368,6,6,0,0,24,119
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 2",ORCA,,2662,85932,2660,2660,0,0,5,290
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 3",ORCA,,1015,39621,751,751,0,0,6,158
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 4",ORCA,,323,20602,323,323,0,0,6,170
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 5",ORCA,,594,36320,593,593,0,0,5,137
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 6",ORCA,,318,17993,318,318,0,0,5,148
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 7",ORCA,,96,4504,96,96,0,0,7,248
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 8",ORCA,,86,3202,85,85,0,0,5,189
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 9",ORCA,,22,652,21,21,0,0,5,79
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 1",ORCA,,1176,91161,1174,1174,0,0,5,339
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 10",ORCA,,1,59,1,1,0,0,59,59
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 11",ORCA,,5,295,5,5,0,0,51,71
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 2",ORCA,,475,29649,474,474,0,0,6,277
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 3",ORCA,,172,11903,171,171,0,0,6,136
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 4",ORCA,,150,8954,150,150,0,0,6,249
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 5",ORCA,,231,14257,231,231,0,0,7,117
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 6",ORCA,,110,5762,110,110,0,0,8,150
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 7",ORCA,,43,2590,43,43,0,0,8,228
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 8",ORCA,,24,828,24,24,0,0,8,88
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 9",ORCA,,7,109,7,7,0,0,5,66
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 1",ORCA,,389,35474,389,389,0,0,9,342
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 10",ORCA,,6,223,6,6,0,0,23,48
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 11",ORCA,,2,49,2,2,0,0,24,25
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 2",ORCA,,112,9062,111,111,0,0,11,259
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 3",ORCA,,47,3105,47,47,0,0,11,161
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 4",ORCA,,38,2542,38,38,0,0,16,230
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 5",ORCA,,136,9022,136,136,0,0,11,111
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 6",ORCA,,43,2462,43,43,0,0,14,111
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 7",ORCA,,16,486,16,16,0,0,11,48
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 8",ORCA,,11,352,11,11,0,0,11,97
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 9",ORCA,,3,126,3,3,0,0,20,58
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 1",ORCA,,152,23805,149,149,0,0,14,341
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 2",ORCA,,18,2514,16,16,0,0,76,281
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 4",ORCA,,1,140,1,1,0,0,140,140
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 1",ORCA,,72,11091,71,71,0,0,48,335
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 2",ORCA,,14,2123,12,12,0,0,95,273
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 1",ORCA,,50,7699,47,47,0,0,13,253
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 2",ORCA,,13,1842,10,10,0,0,22,223
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 4",ORCA,,1,281,1,1,0,0,281,281
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 5",ORCA,,1,170,1,1,0,0,170,170
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 1",ORCA,,38,6827,36,36,0,0,128,274
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 2",ORCA,,11,1898,8,8,0,0,133,267
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+9 e, spin field 1",ORCA,,20,3619,19,19,0,0,158,257
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+9 e, spin field 2",ORCA,,4,748,3,3,0,0,152,216
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,10795,679968,10735,10735,0,0,5,338
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 10",ORCA,,2,136,2,2,0,0,62,74
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 11",ORCA,,3,215,3,3,0,0,32,102
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 2",ORCA,,2702,135057,2438,2438,0,0,7,264
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 3",ORCA,,597,30148,531,531,0,0,6,206
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 4",ORCA,,248,18277,247,247,0,0,13,276
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 5",ORCA,,263,17028,263,263,0,0,14,255
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 6",ORCA,,174,12067,174,174,0,0,11,244
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 7",ORCA,,42,2260,42,42,0,0,14,138
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 8",ORCA,,49,3015,49,49,0,0,10,108
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 9",ORCA,,5,218,5,5,0,0,23,69
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 1",ORCA,,2512,207680,2507,2507,0,0,6,328
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 10",ORCA,,1,48,1,1,0,0,48,48
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 11",ORCA,,3,363,3,3,0,0,87,138
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 2",ORCA,,457,35746,454,454,0,0,9,206
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 3",ORCA,,197,12724,196,196,0,0,11,141
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 4",ORCA,,108,7215,108,108,0,0,20,171
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 5",ORCA,,115,6571,115,115,0,0,16,128
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 6",ORCA,,86,6241,86,86,0,0,18,223
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 7",ORCA,,10,703,10,10,0,0,36,116
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 8",ORCA,,24,1702,24,24,0,0,22,115
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 9",ORCA,,2,100,2,2,0,0,44,56
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 1",ORCA,,537,57930,537,537,0,0,12,346
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 11",ORCA,,1,37,1,1,0,0,37,37
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 2",ORCA,,17,1185,17,17,0,0,22,135
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 3",ORCA,,7,503,7,7,0,0,26,208
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 4",ORCA,,4,182,4,4,0,0,37,54
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 5",ORCA,,3,143,3,3,0,0,29,82
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 6",ORCA,,1,36,1,1,0,0,36,36
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 1",ORCA,,219,31679,219,219,0,0,26,343
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 2",ORCA,,8,839,8,8,0,0,29,193
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 3",ORCA,,3,114,3,3,0,0,30,47
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 4",ORCA,,3,140,3,3,0,0,42,49
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 5",ORCA,,1,56,1,1,0,0,56,56
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 6",ORCA,,1,40,1,1,0,0,40,40
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 1",ORCA,,91,14767,91,91,0,0,43,295
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 11",ORCA,,1,32,1,1,0,0,32,32
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 5",ORCA,,1,57,1,1,0,0,57,57
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 6",ORCA,,1,27,1,1,0,0,27,27
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 1",ORCA,,32,6410,32,32,0,0,51,288
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 2",ORCA,,2,205,2,2,0,0,50,155
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 1",ORCA,,7,1460,7,7,0,0,71,245
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 2",ORCA,,1,33,1,1,0,0,33,33
+omol25,validation,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-8 e, spin field 1",ORCA,,2,243,2,2,0,0,41,202
+pcq-b3lyp,validation,CH,0,Q,"B3LYP/6-31G*//PM6, Q=+0 e, multiplicity=1",PubChemQC,,5089,161230,5058,5058,0,0,5,51
+pcq-b3lyp,validation,no_C,0,Q,"B3LYP/6-31G*//PM6, Q=+0 e, multiplicity=1",PubChemQC,,11,111,11,11,0,0,3,30
+pcq-b3lyp,validation,other_C,0,Q,"B3LYP/6-31G*//PM6, Q=+0 e, multiplicity=1",PubChemQC,,260154,9962422,259857,259857,0,0,4,61
+pcq-pm6,validation,CH,0,Q,"PM6, Q=+0 e, multiplicity=1",PubChemQC,,5097,161411,5066,5066,0,0,5,51
+pcq-pm6,validation,no_C,0,Q,"PM6, Q=+0 e, multiplicity=1",PubChemQC,,11,111,11,11,0,0,3,30
+pcq-pm6,validation,other_C,0,Q,"PM6, Q=+0 e, multiplicity=1",PubChemQC,,260168,9962773,259871,259871,0,0,4,61
+polymers,validation,CH,3,-,DFT-HSE06,VASP,,5,224,3,3,0,0,20,70
+polymers,validation,CH,3,-,DFT-rPW86,VASP,,5,224,2,2,0,0,20,70
+polymers,validation,other_C,3,-,DFT-HSE06,VASP,,90,2644,46,46,0,0,14,156
+polymers,validation,other_C,3,-,DFT-rPW86,VASP,,90,2644,44,44,0,0,14,156
+qm24,validation,CH,0,E,DFT-ωB97X+D3,Psi4,,26,226,26,26,0,0,5,9
+qm24,validation,no_C,0,E,DFT-ωB97X+D3,Psi4,,384,3821,384,384,0,0,4,14
+qm24,validation,other_C,0,E,DFT-ωB97X+D3,Psi4,,2285,24963,2285,2285,0,0,4,15
+qm9-density,validation,CH,0,E,PBE/TZV2P/400Ry,PySCF,,8,132,8,8,0,0,9,19
+qm9-density,validation,no_C,0,E,PBE/TZV2P/400Ry,PySCF,,1,3,1,1,0,0,3,3
+qm9-density,validation,other_C,0,E,PBE/TZV2P/400Ry,PySCF,,1010,15088,1010,1010,0,0,4,21
+sialti,validation,no_C,3,EFS,DFT-PBE,VASP,colabfit unnormalized,11909,577540,11909,11909,0,0,1,136
+silica,validation,no_C,3,EFS,SCAN,VASP,colabfit unnormalized,137,873,137,137,0,0,1,8
+silicon,validation,no_C,3,EF,DFT-PBE,VASP,,1117,71488,1110,1110,0,0,64,64
+silicon-nitride,validation,no_C,3,EF,DFT-PBE,VASP,,1690,85297,1690,1690,0,0,16,510
+silicon-nitride,validation,no_C,3,EFS,DFT-PBE,VASP,colabfit ev/a3,27,2727,27,27,0,0,101,101
+vacancies,validation,no_C,3,EF,DFT-PBE-GGA,VASP 5.4.4,,218,13389,218,218,0,0,12,96
+alex-1d,test,no_C,3,EFS,PBE,VASP,colabfit unnormalized,49132,489389,46318,46318,0,0,2,40
+alex-2d,test,CH,3,EFS,PBE,VASP,colabfit unnormalized,271,2168,271,271,0,0,8,8
+alex-2d,test,no_C,3,EFS,PBE,VASP,colabfit unnormalized,594697,5961787,586886,586886,0,0,1,36
+alex-2d,test,other_C,3,EFS,PBE,VASP,colabfit unnormalized,1244,10673,1236,1236,0,0,3,51
+ani1x,test,CH,0,EF,wB97x,Gaussian 09,,156,1535,156,156,0,0,8,34
+ani1x,test,no_C,0,EF,wB97x,Gaussian 09,,877,7483,877,877,0,0,2,10
+ani1x,test,other_C,0,EF,wB97x,Gaussian 09,,8315,144550,8315,8315,0,0,6,50
+ani2x,test,CH,0,EF,DFT-wb97x,Gaussian 09,,4758,63813,4602,4758,4758,2836,8,34
+ani2x,test,no_C,0,EF,DFT-wb97x,Gaussian 09,,3639,19577,2794,3639,3639,0,2,10
+ani2x,test,other_C,0,EF,DFT-wb97x,Gaussian 09,,134368,2026221,126338,134368,134368,23789,4,50
+brass-np,test,no_C,3,EF,DFT-PBE,VASP,,720,90284,720,720,0,0,28,344
+collisions,test,CH,0,EF,DFT-revPBE+D3,ORCA,,2606,25097,2606,2606,0,0,4,17
+collisions,test,no_C,0,EF,DFT-revPBE+D3,ORCA,,5,25,5,5,0,0,5,5
+collisions,test,other_C,0,EF,DFT-revPBE+D3,ORCA,,183,1729,183,183,0,0,4,24
+graphene-adatoms,test,other_C,3,EFS,DFT-PBE,VASP,colabfit unnormalized,2,86,1,1,0,0,43,43
+hea25,test,no_C,3,EFS,DFT-PBEsol,VASP,colabfit unnormalized,1116,46794,1116,1116,0,0,36,54
+jarvis-layers,test,no_C,3,-,DFT-vdW-optB88,VASP,,9,80,9,9,0,0,2,36
+jarvis-layers,test,no_C,3,E,DFT-vdW-optB88,VASP,,429,4602,429,429,0,0,1,40
+jarvis-layers,test,other_C,3,E,DFT-vdW-optB88,VASP,,24,288,24,24,0,0,3,38
+lemat-rho,test,CH,3,EFS,r2scan,VASP,lemat kbar,1,8,1,1,0,0,8,8
+lemat-rho,test,no_C,3,EFS,r2scan,VASP,lemat kbar,741,2704,736,736,0,0,2,10
+lemat-rho,test,no_C,3,EFSQ,r2scan,VASP,lemat kbar,4449,16280,4415,4415,0,0,2,11
+lemat-rho,test,other_C,3,EFS,r2scan,VASP,lemat kbar,20,89,20,20,0,0,3,6
+lemat-rho,test,other_C,3,EFSQ,r2scan,VASP,lemat kbar,163,688,163,163,0,0,2,8
+lemat-traj,test,CH,3,EFS,pbe,VASP,lemat kbar,89,368,80,80,0,0,4,5
+lemat-traj,test,no_C,3,EFS,pbe,VASP,lemat kbar,145729,1861244,140052,140053,0,0,1,256
+lemat-traj,test,no_C,3,EFS,pbesol,VASP,lemat kbar,9638,212289,8734,8734,0,0,2,160
+lemat-traj,test,no_C,3,EFS,r2scan,VASP,lemat kbar,813,21409,813,813,0,0,2,160
+lemat-traj,test,no_C,3,EFS,scan,VASP,lemat kbar,901,18656,878,878,0,0,1,160
+lemat-traj,test,other_C,3,EFS,pbe,VASP,lemat kbar,11343,175471,7694,7694,0,0,3,380
+lemat-traj,test,other_C,3,EFS,pbesol,VASP,lemat kbar,324,11529,316,316,0,0,3,144
+lemat-traj,test,other_C,3,EFS,r2scan,VASP,lemat kbar,17,431,17,17,0,0,10,52
+lemat-traj,test,other_C,3,EFS,scan,VASP,lemat kbar,6,107,6,6,0,0,5,40
+mad-pbe,test,CH,0,EF,DFT-PBE,FHI-aims v250806,,8,32,8,8,0,0,4,4
+mad-pbe,test,no_C,0,EF,DFT-PBE,FHI-aims v250806,,678,3372,675,675,0,0,1,8
+mad-pbe,test,no_C,3,EF,DFT-PBE,FHI-aims v250806,,571,17266,571,571,0,0,2,80
+mad-pbe,test,no_C,3,EFS,DFT-PBE,FHI-aims v250806,colabfit unnormalized,5016,93799,5016,5016,0,0,1,70
+mad-pbe,test,other_C,0,EF,DFT-PBE,FHI-aims v250806,,273,5577,273,273,0,0,2,84
+mad-pbe,test,other_C,3,EF,DFT-PBE,FHI-aims v250806,,67,2227,67,67,0,0,4,96
+mad-pbe,test,other_C,3,EFS,DFT-PBE,FHI-aims v250806,colabfit unnormalized,1113,75296,1113,1113,0,0,2,200
+mad-r2scan,test,CH,0,EF,DFT-r2SCAN,FHI-aims v250806,,8,32,0,8,0,0,4,4
+mad-r2scan,test,no_C,0,EF,DFT-r2SCAN,FHI-aims v250806,,3224,8173,2696,3224,0,0,1,8
+mad-r2scan,test,no_C,3,EF,DFT-r2SCAN,FHI-aims v250806,,403,12270,0,403,0,0,2,80
+mad-r2scan,test,no_C,3,EFS,DFT-r2SCAN,FHI-aims v250806,colabfit unnormalized,8989,105523,5133,8989,0,0,1,352
+mad-r2scan,test,other_C,0,EF,DFT-r2SCAN,FHI-aims v250806,,298,4431,86,298,0,0,2,82
+mad-r2scan,test,other_C,3,EF,DFT-r2SCAN,FHI-aims v250806,,49,1663,0,49,0,0,4,96
+mad-r2scan,test,other_C,3,EFS,DFT-r2SCAN,FHI-aims v250806,colabfit unnormalized,1097,68734,206,1097,0,0,2,208
+mp-phonons,test,no_C,3,EFS,PBEsol,VASP,"MP REF_stress, assumed ASE Voigt order",3138,645606,3138,3138,0,0,24,504
+mp-phonons,test,no_C,3,EFS,PBEsol+U,VASP,"MP REF_stress, assumed ASE Voigt order",91,29352,91,91,0,0,168,416
+mp-phonons,test,other_C,3,EFS,PBEsol,VASP,"MP REF_stress, assumed ASE Voigt order",115,27006,115,115,0,0,128,360
+oc20-md,test,CH,3,EF,RPBE,VASP,,4,345,4,4,0,0,82,99
+oc20-md,test,no_C,3,EF,RPBE,VASP,,13863,958353,13862,13862,0,0,9,225
+oc20-md,test,other_C,3,EF,RPBE,VASP,,34342,2479318,34339,34339,0,0,10,225
+oc20-rattled,test,CH,3,EF,RPBE,VASP,,1,82,1,1,0,0,82,82
+oc20-rattled,test,no_C,3,EF,RPBE,VASP,,5204,362149,5202,5202,0,0,9,219
+oc20-rattled,test,other_C,3,EF,RPBE,VASP,,15589,1143678,15587,15587,0,0,10,225
+oc20-train,test,CH,3,EF,RPBE,VASP,,13,1205,13,13,0,0,82,104
+oc20-train,test,no_C,3,EF,RPBE,VASP,,41288,2922072,41259,41262,0,0,9,221
+oc20-train,test,other_C,3,EF,RPBE,VASP,,126020,9351987,125982,125987,0,0,9,225
+oc22,test,no_C,3,EF,DFT-PBE+U,VASP,,8639,699880,8625,8625,0,0,20,198
+oc22,test,other_C,3,EF,DFT-PBE+U,VASP,,1774,136555,1774,1774,0,0,23,181
+oc25,test,no_C,3,EF,DFT-rPBE+D3,VASP 6.3.2,,507,72948,507,507,0,0,56,299
+oc25,test,other_C,3,EF,DFT-rPBE+D3,VASP 6.3.2,,8732,1263405,8732,8732,0,0,22,300
+omat-1000-npt,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,26450,225210,26450,26450,0,0,2,106
+omat-1000-npt,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,2301,21908,2301,2301,0,0,2,96
+omat-1000-nvt,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,25344,215613,25344,25344,0,0,2,100
+omat-1000-nvt,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,1780,16452,1780,1780,0,0,2,84
+omat-3000-npt,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,7878,537910,7878,7878,0,0,50,108
+omat-3000-npt,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,1058,82912,1058,1058,0,0,52,96
+omat-3000-nvt,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,9654,653846,9654,9654,0,0,50,106
+omat-3000-nvt,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,1313,99765,1313,1313,0,0,52,96
+omat-rattle-1000,test,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,10,130,10,10,0,0,10,16
+omat-rattle-1000,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,14609,208124,14609,14609,0,0,10,106
+omat-rattle-1000,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,1171,15018,1171,1171,0,0,10,64
+omat-rattle-300,test,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,5,50,5,5,0,0,10,10
+omat-rattle-300,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,8021,115452,8015,8021,0,0,10,160
+omat-rattle-300,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,213,2956,213,213,0,0,10,80
+omat-rattle-500,test,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,5,50,5,5,0,0,10,10
+omat-rattle-500,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,8467,122443,8461,8467,0,0,10,106
+omat-rattle-500,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,1053,13947,1023,1053,0,0,10,80
+omat-rattle-relax,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,11849,100578,11849,11849,0,0,2,80
+omat-rattle-relax,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,690,6213,690,690,0,0,3,75
+omat-sample-1000,test,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,4,40,4,4,0,0,10,10
+omat-sample-1000,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,4760,68593,4760,4760,0,0,10,96
+omat-sample-1000,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,342,4602,342,342,0,0,10,54
+omat-sample-300,test,CH,3,EFS,PBE+U,VASP,colabfit unnormalized,5,50,5,5,0,0,10,10
+omat-sample-300,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,4379,62894,4379,4379,0,0,10,92
+omat-sample-300,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,370,4917,370,370,0,0,10,58
+omat-sample-500,test,no_C,3,EFS,PBE+U,VASP,colabfit unnormalized,4923,71164,4923,4923,0,0,10,160
+omat-sample-500,test,other_C,3,EFS,PBE+U,VASP,colabfit unnormalized,350,4668,350,350,0,0,10,70
+omc25,test,CH,3,EFS,DFT-PBE,VASP 6.3,colabfit unnormalized,16740,2338830,16740,16740,0,0,43,296
+omc25,test,other_C,3,EFS,DFT-PBE,VASP 6.3,colabfit unnormalized,153904,20035350,153887,153887,0,0,12,300
+omol25,test,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,288728,4935304,286875,286875,0,0,8,260
+omol25,test,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 2",ORCA,,62,2035,62,62,0,0,21,47
+omol25,test,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 3",ORCA,,689,11614,345,345,0,0,8,34
+omol25,test,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 1",ORCA,,494,21481,485,485,0,0,36,63
+omol25,test,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 2",ORCA,,20427,348231,20425,20425,0,0,8,212
+omol25,test,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,6,408,6,6,0,0,68,68
+omol25,test,CH,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 2",ORCA,,20231,345039,20228,20228,0,0,8,260
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,8813,57067,8696,8696,0,0,2,106
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 11",ORCA,,1,29,1,1,0,0,29,29
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 2",ORCA,,66,1579,66,66,0,0,2,49
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 3",ORCA,,252,2433,147,147,0,0,3,55
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 4",ORCA,,15,284,15,15,0,0,2,78
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 5",ORCA,,1,42,1,1,0,0,42,42
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 6",ORCA,,3,58,3,3,0,0,7,31
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 7",ORCA,,1,5,1,1,0,0,5,5
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 8",ORCA,,2,13,2,2,0,0,6,7
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 1",ORCA,,619,10392,606,606,0,0,2,126
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 10",ORCA,,1,10,1,1,0,0,10,10
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 2",ORCA,,199,736,198,198,0,0,2,108
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 3",ORCA,,25,244,17,17,0,0,3,59
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 4",ORCA,,6,112,6,6,0,0,7,32
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 5",ORCA,,3,55,3,3,0,0,8,27
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 6",ORCA,,8,187,8,8,0,0,6,105
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 7",ORCA,,5,65,5,5,0,0,5,24
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 9",ORCA,,2,98,2,2,0,0,49,49
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 1",ORCA,,50,886,50,50,0,0,2,59
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 2",ORCA,,41,1120,41,41,0,0,2,71
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 3",ORCA,,9,167,9,9,0,0,5,23
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 4",ORCA,,3,92,3,3,0,0,6,59
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 5",ORCA,,6,115,6,6,0,0,5,38
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 6",ORCA,,4,72,4,4,0,0,7,24
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 1",ORCA,,34,587,34,34,0,0,2,58
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 11",ORCA,,1,9,1,1,0,0,9,9
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 2",ORCA,,10,202,10,10,0,0,3,42
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 4",ORCA,,1,14,1,1,0,0,14,14
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 5",ORCA,,8,48,8,8,0,0,3,27
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 6",ORCA,,1,6,1,1,0,0,6,6
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 9",ORCA,,1,12,1,1,0,0,12,12
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 1",ORCA,,15,394,15,15,0,0,10,88
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 2",ORCA,,5,106,5,5,0,0,2,42
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 3",ORCA,,1,19,1,1,0,0,19,19
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 4",ORCA,,1,3,1,1,0,0,3,3
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 6",ORCA,,1,3,1,1,0,0,3,3
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 9",ORCA,,1,6,1,1,0,0,6,6
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 1",ORCA,,4,41,4,4,0,0,4,19
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 11",ORCA,,1,3,1,1,0,0,3,3
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 2",ORCA,,1,10,1,1,0,0,10,10
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 6",ORCA,,1,45,1,1,0,0,45,45
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 1",ORCA,,2,24,2,2,0,0,12,12
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 7",ORCA,,1,45,1,1,0,0,45,45
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 1",ORCA,,1,14,1,1,0,0,14,14
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 1",ORCA,,2,29,2,2,0,0,7,22
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+9 e, spin field 1",ORCA,,1,15,1,1,0,0,15,15
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,272,5552,272,272,0,0,3,127
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 2",ORCA,,198,606,198,198,0,0,2,47
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 3",ORCA,,6,51,6,6,0,0,4,16
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 4",ORCA,,4,42,4,4,0,0,3,30
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 5",ORCA,,1,6,1,1,0,0,6,6
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 6",ORCA,,1,7,1,1,0,0,7,7
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 7",ORCA,,1,13,1,1,0,0,13,13
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 1",ORCA,,73,2134,72,72,0,0,3,126
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 2",ORCA,,10,171,10,10,0,0,7,37
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 3",ORCA,,4,62,4,4,0,0,6,24
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 4",ORCA,,1,15,1,1,0,0,15,15
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 5",ORCA,,1,15,1,1,0,0,15,15
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 7",ORCA,,2,96,2,2,0,0,45,51
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 1",ORCA,,42,1083,42,42,0,0,5,102
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 11",ORCA,,1,39,1,1,0,0,39,39
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 2",ORCA,,5,95,5,5,0,0,6,27
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 3",ORCA,,2,48,2,2,0,0,23,25
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 4",ORCA,,5,125,5,5,0,0,25,25
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 5",ORCA,,3,67,3,3,0,0,9,32
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 6",ORCA,,1,26,1,1,0,0,26,26
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 1",ORCA,,24,671,24,24,0,0,6,65
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 2",ORCA,,5,215,5,5,0,0,25,55
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 4",ORCA,,1,25,1,1,0,0,25,25
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 5",ORCA,,2,50,2,2,0,0,25,25
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 6",ORCA,,3,90,3,3,0,0,18,43
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 1",ORCA,,16,812,16,16,0,0,29,65
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 2",ORCA,,2,78,2,2,0,0,31,47
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 4",ORCA,,2,72,2,2,0,0,29,43
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 1",ORCA,,10,439,10,10,0,0,27,74
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 3",ORCA,,1,33,1,1,0,0,33,33
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 1",ORCA,,2,113,2,2,0,0,34,79
+omol25,test,no_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-8 e, spin field 3",ORCA,,1,16,1,1,0,0,16,16
+omol25,test,other_C,0,EF,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,2,435,2,2,0,0,138,297
+omol25,test,other_C,0,EF,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,1,135,1,1,0,0,135,135
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 1",ORCA,,415659,9095372,412148,412148,0,0,4,350
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 10",ORCA,,1,30,1,1,0,0,30,30
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 11",ORCA,,1,35,1,1,0,0,35,35
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 2",ORCA,,6020,178974,6018,6018,0,0,5,242
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 3",ORCA,,6495,149404,3990,3990,0,0,4,322
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 4",ORCA,,407,30345,406,406,0,0,8,184
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 5",ORCA,,559,37564,559,559,0,0,7,233
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 6",ORCA,,294,20468,294,294,0,0,8,227
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 7",ORCA,,85,4808,85,85,0,0,5,213
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 8",ORCA,,79,4784,79,79,0,0,8,281
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+0 e, spin field 9",ORCA,,19,834,18,18,0,0,6,148
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 1",ORCA,,180987,4173641,174776,174776,0,0,5,344
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 10",ORCA,,2,247,2,2,0,0,74,173
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 11",ORCA,,4,341,4,4,0,0,47,148
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 2",ORCA,,8344,235866,8271,8271,0,0,5,288
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 3",ORCA,,13188,255572,7062,7062,0,0,5,203
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 4",ORCA,,410,27384,409,409,0,0,7,205
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 5",ORCA,,531,34831,531,531,0,0,7,192
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 6",ORCA,,336,21802,336,336,0,0,5,202
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 7",ORCA,,97,4416,97,97,0,0,5,158
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 8",ORCA,,65,3696,65,65,0,0,6,125
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+1 e, spin field 9",ORCA,,23,804,23,23,0,0,6,109
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+10 e, spin field 1",ORCA,,5,1282,5,5,0,0,166,340
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 1",ORCA,,16554,527045,15963,15963,0,0,6,325
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 10",ORCA,,2,147,2,2,0,0,71,76
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 11",ORCA,,4,299,4,4,0,0,21,115
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 2",ORCA,,5249,141185,5247,5247,0,0,5,197
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 3",ORCA,,1614,50396,1047,1047,0,0,6,183
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 4",ORCA,,355,22628,354,354,0,0,7,203
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 5",ORCA,,548,33781,548,548,0,0,5,137
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 6",ORCA,,295,17357,294,294,0,0,7,157
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 7",ORCA,,60,2311,60,60,0,0,7,113
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 8",ORCA,,71,3201,71,71,0,0,8,111
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+2 e, spin field 9",ORCA,,15,512,15,15,0,0,8,90
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 1",ORCA,,1296,101070,1294,1294,0,0,7,337
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 10",ORCA,,2,148,2,2,0,0,64,84
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 2",ORCA,,532,28888,528,528,0,0,7,292
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 3",ORCA,,130,7593,130,130,0,0,8,132
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 4",ORCA,,155,9714,155,155,0,0,9,177
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 5",ORCA,,261,16123,261,261,0,0,6,161
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 6",ORCA,,143,7988,143,143,0,0,6,118
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 7",ORCA,,44,1823,44,44,0,0,9,104
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 8",ORCA,,28,1064,28,28,0,0,11,93
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+3 e, spin field 9",ORCA,,3,277,3,3,0,0,76,125
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 1",ORCA,,373,36372,372,372,0,0,8,326
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 10",ORCA,,2,65,2,2,0,0,21,44
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 11",ORCA,,2,87,2,2,0,0,41,46
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 2",ORCA,,87,6521,85,85,0,0,12,235
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 3",ORCA,,48,3039,48,48,0,0,14,114
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 4",ORCA,,53,3578,53,53,0,0,18,115
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 5",ORCA,,114,7042,114,114,0,0,10,109
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 6",ORCA,,61,3322,61,61,0,0,7,121
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 7",ORCA,,11,285,11,11,0,0,14,40
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 8",ORCA,,7,237,7,7,0,0,18,99
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+4 e, spin field 9",ORCA,,7,212,7,7,0,0,11,105
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 1",ORCA,,110,17586,107,107,0,0,11,343
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 2",ORCA,,26,3585,24,24,0,0,22,280
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 5",ORCA,,1,123,1,1,0,0,123,123
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+5 e, spin field 6",ORCA,,1,12,1,1,0,0,12,12
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 1",ORCA,,84,15211,83,83,0,0,16,347
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+6 e, spin field 2",ORCA,,13,2221,12,12,0,0,57,294
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 1",ORCA,,28,5127,28,28,0,0,59,345
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+7 e, spin field 2",ORCA,,11,1606,9,9,0,0,14,234
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 1",ORCA,,46,7784,46,46,0,0,14,327
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+8 e, spin field 2",ORCA,,3,670,3,3,0,0,148,261
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+9 e, spin field 1",ORCA,,10,2846,10,10,0,0,224,306
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=+9 e, spin field 2",ORCA,,10,1750,9,9,0,0,126,231
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 1",ORCA,,10597,693374,10552,10552,0,0,6,328
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 10",ORCA,,1,74,1,1,0,0,74,74
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 11",ORCA,,3,199,3,3,0,0,23,103
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 2",ORCA,,7058,171378,6995,6995,0,0,6,288
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 3",ORCA,,529,27232,478,478,0,0,6,238
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 4",ORCA,,222,16294,222,222,0,0,9,257
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 5",ORCA,,266,19155,265,265,0,0,4,233
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 6",ORCA,,187,12394,187,187,0,0,8,148
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 7",ORCA,,33,2544,33,33,0,0,20,159
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 8",ORCA,,33,2274,33,33,0,0,23,122
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-1 e, spin field 9",ORCA,,7,244,7,7,0,0,29,54
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 1",ORCA,,3548,282161,3547,3547,0,0,7,336
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 2",ORCA,,454,34020,454,454,0,0,9,246
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 3",ORCA,,186,13173,186,186,0,0,11,173
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 4",ORCA,,140,9908,140,140,0,0,10,125
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 5",ORCA,,107,7017,107,107,0,0,11,164
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 6",ORCA,,94,6973,94,94,0,0,21,150
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 7",ORCA,,15,1180,15,15,0,0,29,126
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-2 e, spin field 8",ORCA,,18,1231,18,18,0,0,23,122
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 1",ORCA,,991,104117,991,991,0,0,19,325
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 10",ORCA,,1,22,1,1,0,0,22,22
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 2",ORCA,,20,1480,20,20,0,0,18,325
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 3",ORCA,,5,304,5,5,0,0,35,117
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 4",ORCA,,10,488,10,10,0,0,26,127
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 5",ORCA,,5,229,5,5,0,0,34,62
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 6",ORCA,,6,376,6,6,0,0,31,103
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-3 e, spin field 7",ORCA,,2,123,2,2,0,0,46,77
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 1",ORCA,,194,26228,194,194,0,0,14,311
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 2",ORCA,,6,423,6,6,0,0,51,116
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 3",ORCA,,2,149,2,2,0,0,51,98
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 4",ORCA,,2,98,2,2,0,0,49,49
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 5",ORCA,,4,207,4,4,0,0,43,66
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 6",ORCA,,1,105,1,1,0,0,105,105
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-4 e, spin field 7",ORCA,,2,65,2,2,0,0,30,35
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 1",ORCA,,96,16009,96,96,0,0,35,284
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-5 e, spin field 2",ORCA,,2,198,2,2,0,0,86,112
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-6 e, spin field 1",ORCA,,36,6912,36,36,0,0,57,324
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-7 e, spin field 1",ORCA,,7,1778,7,7,0,0,239,273
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-8 e, spin field 1",ORCA,,1,33,1,1,0,0,33,33
+omol25,test,other_C,0,EFQ,"ωB97M-V/def2-TZVPD, Q=-9 e, spin field 1",ORCA,,1,93,1,1,0,0,93,93
+pcq-b3lyp,test,CH,0,Q,"B3LYP/6-31G*//PM6, Q=+0 e, multiplicity=1",PubChemQC,,5334,199040,5316,5316,0,0,8,53
+pcq-b3lyp,test,no_C,0,Q,"B3LYP/6-31G*//PM6, Q=+0 e, multiplicity=1",PubChemQC,,54,386,54,54,0,0,2,16
+pcq-b3lyp,test,other_C,0,Q,"B3LYP/6-31G*//PM6, Q=+0 e, multiplicity=1",PubChemQC,,247700,9505779,247462,247462,0,0,4,62
+pcq-pm6,test,CH,0,Q,"PM6, Q=+0 e, multiplicity=1",PubChemQC,,5338,199177,5320,5320,0,0,8,53
+pcq-pm6,test,no_C,0,Q,"PM6, Q=+0 e, multiplicity=1",PubChemQC,,54,386,54,54,0,0,2,16
+pcq-pm6,test,other_C,0,Q,"PM6, Q=+0 e, multiplicity=1",PubChemQC,,247715,9506166,247477,247477,0,0,4,62
+polymers,test,CH,3,-,DFT-HSE06,VASP,,2,128,1,1,0,0,64,64
+polymers,test,CH,3,-,DFT-rPW86,VASP,,2,128,1,1,0,0,64,64
+polymers,test,other_C,3,-,DFT-HSE06,VASP,,74,2736,37,37,0,0,9,108
+polymers,test,other_C,3,-,DFT-rPW86,VASP,,74,2736,37,37,0,0,9,108
+qm24,test,no_C,0,E,DFT-ωB97X+D3,Psi4,,458,4035,458,458,0,0,2,14
+qm24,test,other_C,0,E,DFT-ωB97X+D3,Psi4,,3286,40846,3286,3286,0,0,4,16
+qm9-density,test,CH,0,E,PBE/TZV2P/400Ry,PySCF,,57,960,57,57,0,0,8,17
+qm9-density,test,other_C,0,E,PBE/TZV2P/400Ry,PySCF,,1742,26038,1742,1742,0,0,4,24
+silica,test,no_C,3,EFS,SCAN,VASP,colabfit unnormalized,60,181,60,60,0,0,1,6
+silicon-nitride,test,no_C,3,EF,DFT-PBE,VASP,,532,34048,532,532,0,0,64,64
+graphene-d2,audit,C,3,E,DFT-PBE+D2,Quantum ESPRESSO,,268,9648,268,268,0,0,36,36
+graphene-d2,audit,other_C,3,E,DFT-PBE+D2,Quantum ESPRESSO,,100,3600,100,100,0,0,36,36
+graphene-d3,audit,C,3,E,DFT-PBE+D3,Quantum ESPRESSO,,268,9648,0,268,0,0,36,36
+graphene-d3,audit,other_C,3,E,DFT-PBE+D3,Quantum ESPRESSO,,100,3600,0,100,0,0,36,36
+graphene-qmc,audit,C,3,E,IP-QMC,QMCPACK,,44,1584,0,44,0,0,36,36
+graphene-qmc,audit,other_C,3,E,IP-QMC,QMCPACK,,31,1116,0,31,0,0,36,36
+md22-cage,audit,CH,0,EF,DFT-PBE+MBE,FHI-aims,,6102,903096,6102,6102,0,0,148,148
+md22-tube,audit,CH,0,EF,DFT-PBE+MBE,FHI-aims,,5032,1861840,5032,5032,0,0,370,370

@@ -1,0 +1,210 @@
+{
+  "sha256": "0752c71c6234e3d00c6de4d9ea2e6102104bcc93aec3d6c5d352e422ae2340a9",
+  "source": {
+    "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+    "builder": "032142736f55951bb09691843e6b5937bdf2bd4d24fc17e6978ca8bc87f13528",
+    "script": "7cc0695cd97690441b45ac7f673aabf2fc8f1c8d9806757117e1df8684fd1e63",
+    "kernel": "d699f4e6345233e10ac450e07b1942a941626373e4db4204a7f38f5b92f922bf"
+  },
+  "development": "41408c767d81dea6fa83d72fc35d15fa65ef2e3263486156a87a391aa1551609",
+  "reference_runs": 3,
+  "rows": 51,
+  "steps": 22848000,
+  "largest_contact_error": 4.96811480843462e-10,
+  "tracks": {
+    "2": {
+      "all": {
+        "rows": 3,
+        "passing": 1,
+        "completed": 3,
+        "failures": {
+          "support": 1,
+          "clearance": 1,
+          "phase": 1
+        },
+        "peak_nn": [
+          6.161437452907095,
+          10.621323095506838
+        ],
+        "under_limit": 2,
+        "mean_credit": 0.28366475024480026
+      },
+      "nominal": {
+        "rows": 1,
+        "passing": 1,
+        "completed": 1,
+        "failures": {},
+        "peak_nn": [
+          6.161437452907095,
+          6.161437452907095
+        ],
+        "under_limit": 1,
+        "mean_credit": 0.8509942507344007
+      },
+      "overload": {
+        "rows": 1,
+        "passing": 0,
+        "completed": 1,
+        "failures": {
+          "support": 1,
+          "clearance": 1
+        },
+        "peak_nn": [
+          10.621323095506838,
+          10.621323095506838
+        ],
+        "under_limit": 0,
+        "mean_credit": 0.0
+      },
+      "reverse": {
+        "rows": 1,
+        "passing": 0,
+        "completed": 1,
+        "failures": {
+          "phase": 1
+        },
+        "peak_nn": [
+          7.885507431912919,
+          7.885507431912919
+        ],
+        "under_limit": 1,
+        "mean_credit": 0.0
+      }
+    },
+    "3": {
+      "all": {
+        "rows": 24,
+        "passing": 0,
+        "completed": 24,
+        "failures": {
+          "support": 20,
+          "ratio": 4,
+          "throughput": 4,
+          "settled": 11,
+          "clearance": 9
+        },
+        "peak_nn": [
+          0.6438538959848981,
+          17.39584337136702
+        ],
+        "under_limit": 4,
+        "mean_credit": 0.0
+      },
+      "nominal": {
+        "rows": 8,
+        "passing": 0,
+        "completed": 8,
+        "failures": {
+          "support": 8,
+          "settled": 4,
+          "clearance": 2
+        },
+        "peak_nn": [
+          9.28246820122908,
+          12.063518916717824
+        ],
+        "under_limit": 0,
+        "mean_credit": 0.0
+      },
+      "overload": {
+        "rows": 8,
+        "passing": 0,
+        "completed": 8,
+        "failures": {
+          "support": 8,
+          "clearance": 7,
+          "settled": 1
+        },
+        "peak_nn": [
+          11.089376563722734,
+          17.39584337136702
+        ],
+        "under_limit": 0,
+        "mean_credit": 0.0
+      },
+      "reverse": {
+        "rows": 8,
+        "passing": 0,
+        "completed": 8,
+        "failures": {
+          "ratio": 4,
+          "throughput": 4,
+          "settled": 6,
+          "support": 4
+        },
+        "peak_nn": [
+          0.6438538959848981,
+          11.49234467166961
+        ],
+        "under_limit": 4,
+        "mean_credit": 0.0
+      }
+    },
+    "4": {
+      "all": {
+        "rows": 24,
+        "passing": 0,
+        "completed": 24,
+        "failures": {
+          "support": 24,
+          "clearance": 20,
+          "settled": 7
+        },
+        "peak_nn": [
+          9.11761060185022,
+          16.984315365231758
+        ],
+        "under_limit": 0,
+        "mean_credit": 0.0
+      },
+      "nominal": {
+        "rows": 8,
+        "passing": 0,
+        "completed": 8,
+        "failures": {
+          "support": 8,
+          "clearance": 6,
+          "settled": 1
+        },
+        "peak_nn": [
+          9.295116382292125,
+          13.701778241672061
+        ],
+        "under_limit": 0,
+        "mean_credit": 0.0
+      },
+      "overload": {
+        "rows": 8,
+        "passing": 0,
+        "completed": 8,
+        "failures": {
+          "support": 8,
+          "clearance": 8,
+          "settled": 3
+        },
+        "peak_nn": [
+          11.96718244060823,
+          16.984315365231758
+        ],
+        "under_limit": 0,
+        "mean_credit": 0.0
+      },
+      "reverse": {
+        "rows": 8,
+        "passing": 0,
+        "completed": 8,
+        "failures": {
+          "support": 8,
+          "clearance": 6,
+          "settled": 3
+        },
+        "peak_nn": [
+          9.11761060185022,
+          14.232011068117156
+        ],
+        "under_limit": 0,
+        "mean_credit": 0.0
+      }
+    }
+  }
+}

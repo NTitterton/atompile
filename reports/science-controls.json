@@ -1,0 +1,482 @@
+{
+  "scores": "9404c6b236b634a0258f0338c37445db8950db07c26172c9c8b038c33cd54876",
+  "priors": "f565a764e88a8deda6d447bcf3023b998aac52cec6e6c2d5b7f5889955aba640",
+  "script": "c316b02fffbdcccceea9bc49cf4e11a9f2c56a501fadb7c265080cbee3fd83ad",
+  "csv_sha256": "20024a7ad7c8e376a10210a1c4a3317e8574946d64d941ea46814fcf2562f7ec",
+  "validation": {
+    "total": {
+      "questions": 1652,
+      "rule_correct": 1252,
+      "ties": 130,
+      "random_tie_expected": 1245.5,
+      "macro_accuracy": 0.7390165631469979
+    },
+    "tasks": {
+      "species": {
+        "method": "menu precision",
+        "questions": 300,
+        "rule_correct": 205,
+        "ties": 0,
+        "random_tie_expected": 205.0
+      },
+      "population": {
+        "method": "paired element votes",
+        "questions": 275,
+        "rule_correct": 264,
+        "ties": 23,
+        "random_tie_expected": 261.5
+      },
+      "density": {
+        "method": "shorter printed distance",
+        "questions": 225,
+        "rule_correct": 159,
+        "ties": 89,
+        "random_tie_expected": 156.5
+      },
+      "force": {
+        "method": "away from the nearest printed offset",
+        "questions": 300,
+        "rule_correct": 116,
+        "ties": 18,
+        "random_tie_expected": 114.5
+      },
+      "shell": {
+        "method": "count radii",
+        "questions": 225,
+        "rule_correct": 225,
+        "ties": 0,
+        "random_tie_expected": 225.0
+      },
+      "angle": {
+        "method": "angle from the first two vectors",
+        "questions": 225,
+        "rule_correct": 225,
+        "ties": 0,
+        "random_tie_expected": 225.0
+      },
+      "energy": {
+        "method": "larger minimum printed separation",
+        "questions": 56,
+        "rule_correct": 22,
+        "ties": 0,
+        "random_tie_expected": 22.0
+      },
+      "phonon": {
+        "method": "training majority",
+        "questions": 46,
+        "rule_correct": 36,
+        "ties": 0,
+        "random_tie_expected": 36.0
+      }
+    },
+    "groups": [
+      {
+        "task": "species",
+        "group": "common_menu",
+        "questions": 63,
+        "rule_correct": 35,
+        "ties": 0,
+        "random_tie_expected": 35.0
+      },
+      {
+        "task": "species",
+        "group": "other_menu",
+        "questions": 237,
+        "rule_correct": 170,
+        "ties": 0,
+        "random_tie_expected": 170.0
+      },
+      {
+        "task": "population",
+        "group": "different_elements",
+        "questions": 256,
+        "rule_correct": 253,
+        "ties": 4,
+        "random_tie_expected": 252.0
+      },
+      {
+        "task": "population",
+        "group": "same_element",
+        "questions": 19,
+        "rule_correct": 11,
+        "ties": 19,
+        "random_tie_expected": 9.5
+      },
+      {
+        "task": "density",
+        "group": "different_pairs",
+        "questions": 211,
+        "rule_correct": 147,
+        "ties": 89,
+        "random_tie_expected": 144.5
+      },
+      {
+        "task": "density",
+        "group": "same_pair",
+        "questions": 14,
+        "rule_correct": 12,
+        "ties": 0,
+        "random_tie_expected": 12.0
+      },
+      {
+        "task": "force",
+        "group": "all",
+        "questions": 300,
+        "rule_correct": 116,
+        "ties": 18,
+        "random_tie_expected": 114.5
+      },
+      {
+        "task": "shell",
+        "group": "all",
+        "questions": 225,
+        "rule_correct": 225,
+        "ties": 0,
+        "random_tie_expected": 225.0
+      },
+      {
+        "task": "angle",
+        "group": "all",
+        "questions": 225,
+        "rule_correct": 225,
+        "ties": 0,
+        "random_tie_expected": 225.0
+      },
+      {
+        "task": "energy",
+        "group": "cell",
+        "questions": 56,
+        "rule_correct": 22,
+        "ties": 0,
+        "random_tie_expected": 22.0
+      },
+      {
+        "task": "phonon",
+        "group": "all",
+        "questions": 46,
+        "rule_correct": 36,
+        "ties": 0,
+        "random_tie_expected": 36.0
+      }
+    ],
+    "outputs": "293786a67b3ac7eacc710c1b788a70703e6a3916f80877a6c1be426d5ec33787"
+  },
+  "test": {
+    "total": {
+      "questions": 2502,
+      "rule_correct": 1750,
+      "ties": 161,
+      "random_tie_expected": 1755.8333333333333,
+      "pretrained_correct": 684,
+      "supervised_correct": 1346,
+      "self_play_correct": 1339,
+      "same_answer": 1331,
+      "both_correct": 1077,
+      "rule_only": 673,
+      "model_only": 262,
+      "neither": 490,
+      "macro_accuracy": 0.7210230654761904
+    },
+    "tasks": {
+      "species": {
+        "method": "menu precision",
+        "questions": 500,
+        "rule_correct": 347,
+        "ties": 0,
+        "random_tie_expected": 347.0,
+        "pretrained_correct": 149,
+        "supervised_correct": 378,
+        "self_play_correct": 382,
+        "same_answer": 377,
+        "both_correct": 310,
+        "rule_only": 37,
+        "model_only": 72,
+        "neither": 81
+      },
+      "population": {
+        "method": "paired element votes",
+        "questions": 300,
+        "rule_correct": 286,
+        "ties": 26,
+        "random_tie_expected": 287.0,
+        "pretrained_correct": 77,
+        "supervised_correct": 287,
+        "self_play_correct": 288,
+        "same_answer": 290,
+        "both_correct": 282,
+        "rule_only": 4,
+        "model_only": 6,
+        "neither": 8
+      },
+      "density": {
+        "method": "shorter printed distance",
+        "questions": 320,
+        "rule_correct": 219,
+        "ties": 120,
+        "random_tie_expected": 222.0,
+        "pretrained_correct": 159,
+        "supervised_correct": 212,
+        "self_play_correct": 211,
+        "same_answer": 174,
+        "both_correct": 142,
+        "rule_only": 77,
+        "model_only": 69,
+        "neither": 32
+      },
+      "force": {
+        "method": "away from the nearest printed offset",
+        "questions": 500,
+        "rule_correct": 133,
+        "ties": 14,
+        "random_tie_expected": 134.33333333333334,
+        "pretrained_correct": 84,
+        "supervised_correct": 87,
+        "self_play_correct": 90,
+        "same_answer": 117,
+        "both_correct": 31,
+        "rule_only": 102,
+        "model_only": 59,
+        "neither": 308
+      },
+      "shell": {
+        "method": "count radii",
+        "questions": 320,
+        "rule_correct": 320,
+        "ties": 0,
+        "random_tie_expected": 320.0,
+        "pretrained_correct": 29,
+        "supervised_correct": 142,
+        "self_play_correct": 131,
+        "same_answer": 131,
+        "both_correct": 131,
+        "rule_only": 189,
+        "model_only": 0,
+        "neither": 0
+      },
+      "angle": {
+        "method": "angle from the first two vectors",
+        "questions": 320,
+        "rule_correct": 320,
+        "ties": 0,
+        "random_tie_expected": 320.0,
+        "pretrained_correct": 59,
+        "supervised_correct": 108,
+        "self_play_correct": 105,
+        "same_answer": 105,
+        "both_correct": 105,
+        "rule_only": 215,
+        "model_only": 0,
+        "neither": 0
+      },
+      "energy": {
+        "method": "larger minimum printed separation",
+        "questions": 200,
+        "rule_correct": 96,
+        "ties": 1,
+        "random_tie_expected": 96.5,
+        "pretrained_correct": 99,
+        "supervised_correct": 103,
+        "self_play_correct": 103,
+        "same_answer": 95,
+        "both_correct": 47,
+        "rule_only": 49,
+        "model_only": 56,
+        "neither": 48
+      },
+      "phonon": {
+        "method": "training majority",
+        "questions": 42,
+        "rule_correct": 29,
+        "ties": 0,
+        "random_tie_expected": 29.0,
+        "pretrained_correct": 28,
+        "supervised_correct": 29,
+        "self_play_correct": 29,
+        "same_answer": 42,
+        "both_correct": 29,
+        "rule_only": 0,
+        "model_only": 0,
+        "neither": 13
+      }
+    },
+    "groups": [
+      {
+        "task": "species",
+        "group": "common_menu",
+        "questions": 148,
+        "rule_correct": 85,
+        "ties": 0,
+        "random_tie_expected": 85.0,
+        "pretrained_correct": 37,
+        "supervised_correct": 117,
+        "self_play_correct": 117,
+        "same_answer": 91,
+        "both_correct": 78,
+        "rule_only": 7,
+        "model_only": 39,
+        "neither": 24
+      },
+      {
+        "task": "species",
+        "group": "other_menu",
+        "questions": 352,
+        "rule_correct": 262,
+        "ties": 0,
+        "random_tie_expected": 262.0,
+        "pretrained_correct": 112,
+        "supervised_correct": 261,
+        "self_play_correct": 265,
+        "same_answer": 286,
+        "both_correct": 232,
+        "rule_only": 30,
+        "model_only": 33,
+        "neither": 57
+      },
+      {
+        "task": "population",
+        "group": "different_elements",
+        "questions": 276,
+        "rule_correct": 275,
+        "ties": 2,
+        "random_tie_expected": 275.0,
+        "pretrained_correct": 64,
+        "supervised_correct": 273,
+        "self_play_correct": 274,
+        "same_answer": 275,
+        "both_correct": 274,
+        "rule_only": 1,
+        "model_only": 0,
+        "neither": 1
+      },
+      {
+        "task": "population",
+        "group": "same_element",
+        "questions": 24,
+        "rule_correct": 11,
+        "ties": 24,
+        "random_tie_expected": 12.0,
+        "pretrained_correct": 13,
+        "supervised_correct": 14,
+        "self_play_correct": 14,
+        "same_answer": 15,
+        "both_correct": 8,
+        "rule_only": 3,
+        "model_only": 6,
+        "neither": 7
+      },
+      {
+        "task": "density",
+        "group": "different_pairs",
+        "questions": 294,
+        "rule_correct": 197,
+        "ties": 120,
+        "random_tie_expected": 200.0,
+        "pretrained_correct": 147,
+        "supervised_correct": 196,
+        "self_play_correct": 197,
+        "same_answer": 160,
+        "both_correct": 130,
+        "rule_only": 67,
+        "model_only": 67,
+        "neither": 30
+      },
+      {
+        "task": "density",
+        "group": "same_pair",
+        "questions": 26,
+        "rule_correct": 22,
+        "ties": 0,
+        "random_tie_expected": 22.0,
+        "pretrained_correct": 12,
+        "supervised_correct": 16,
+        "self_play_correct": 14,
+        "same_answer": 14,
+        "both_correct": 12,
+        "rule_only": 10,
+        "model_only": 2,
+        "neither": 2
+      },
+      {
+        "task": "force",
+        "group": "all",
+        "questions": 500,
+        "rule_correct": 133,
+        "ties": 14,
+        "random_tie_expected": 134.33333333333334,
+        "pretrained_correct": 84,
+        "supervised_correct": 87,
+        "self_play_correct": 90,
+        "same_answer": 117,
+        "both_correct": 31,
+        "rule_only": 102,
+        "model_only": 59,
+        "neither": 308
+      },
+      {
+        "task": "shell",
+        "group": "all",
+        "questions": 320,
+        "rule_correct": 320,
+        "ties": 0,
+        "random_tie_expected": 320.0,
+        "pretrained_correct": 29,
+        "supervised_correct": 142,
+        "self_play_correct": 131,
+        "same_answer": 131,
+        "both_correct": 131,
+        "rule_only": 189,
+        "model_only": 0,
+        "neither": 0
+      },
+      {
+        "task": "angle",
+        "group": "all",
+        "questions": 320,
+        "rule_correct": 320,
+        "ties": 0,
+        "random_tie_expected": 320.0,
+        "pretrained_correct": 59,
+        "supervised_correct": 108,
+        "self_play_correct": 105,
+        "same_answer": 105,
+        "both_correct": 105,
+        "rule_only": 215,
+        "model_only": 0,
+        "neither": 0
+      },
+      {
+        "task": "energy",
+        "group": "cell",
+        "questions": 200,
+        "rule_correct": 96,
+        "ties": 1,
+        "random_tie_expected": 96.5,
+        "pretrained_correct": 99,
+        "supervised_correct": 103,
+        "self_play_correct": 103,
+        "same_answer": 95,
+        "both_correct": 47,
+        "rule_only": 49,
+        "model_only": 56,
+        "neither": 48
+      },
+      {
+        "task": "phonon",
+        "group": "all",
+        "questions": 42,
+        "rule_correct": 29,
+        "ties": 0,
+        "random_tie_expected": 29.0,
+        "pretrained_correct": 28,
+        "supervised_correct": 29,
+        "self_play_correct": 29,
+        "same_answer": 42,
+        "both_correct": 29,
+        "rule_only": 0,
+        "model_only": 0,
+        "neither": 13
+      }
+    ],
+    "outputs": "3c15c0d26c87e0415266d63f12f4fdb94764c112fcfd52e6bfa34830e7b46aa7"
+  }
+}

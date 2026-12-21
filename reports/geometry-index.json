@@ -1,0 +1,755 @@
+{
+  "version": "cartesian-f32-v1",
+  "inventory": "0b63716368d7f9aae374b9e0c688f11c029590cf35d62874d33ba8182bf04278",
+  "records": "2f4f00f510fc944899f395a7c8ee1e767a42fb58c72682600d70ed9b20a79029",
+  "procedure": "0cd0bb1bbc796e7e2e53ef197516db213cc1e52872aeeabf0b8495ee4967f5f4",
+  "totals": {
+    "frames": 36028913,
+    "distinct": 35226727,
+    "repeated": 632719,
+    "across_sources": 157849,
+    "within_source_extras": 644223,
+    "across_source_extras": 157963,
+    "pool_only": 35215225,
+    "audit_only": 11502,
+    "shared_with_audit": 0,
+    "maximum_copies": 465,
+    "multiplicities": {
+      "1": 34594008,
+      "2": 615780,
+      "3": 6491,
+      "4": 3808,
+      "5": 1457,
+      "6": 1214,
+      "7": 914,
+      "8": 645,
+      "10+": 1921,
+      "9": 489
+    }
+  },
+  "splits": {
+    "pool": {
+      "train": 29947057,
+      "validation": 2963339,
+      "test": 3106572
+    },
+    "unique_without_audit": {
+      "train": 29270154,
+      "validation": 2897388,
+      "test": 3047683
+    }
+  },
+  "frame_files": 2403,
+  "sources": {
+    "graphene-d2": {
+      "role": "audit",
+      "frames": 368,
+      "distinct": 368,
+      "repeated_rows": 0,
+      "present_in_other_sources": 368,
+      "matched_to_audit": 368
+    },
+    "graphene-d3": {
+      "role": "audit",
+      "frames": 368,
+      "distinct": 368,
+      "repeated_rows": 0,
+      "present_in_other_sources": 368,
+      "matched_to_audit": 368
+    },
+    "graphene-qmc": {
+      "role": "audit",
+      "frames": 75,
+      "distinct": 75,
+      "repeated_rows": 0,
+      "present_in_other_sources": 75,
+      "matched_to_audit": 75
+    },
+    "md22-cage": {
+      "role": "audit",
+      "frames": 6102,
+      "distinct": 6102,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 6102
+    },
+    "md22-tube": {
+      "role": "audit",
+      "frames": 5032,
+      "distinct": 5032,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 5032
+    },
+    "alex-1d": {
+      "role": "pool",
+      "frames": 665154,
+      "distinct": 614421,
+      "repeated_rows": 50733,
+      "present_in_other_sources": 2,
+      "matched_to_audit": 0
+    },
+    "alex-2d": {
+      "role": "pool",
+      "frames": 7696535,
+      "distinct": 7599547,
+      "repeated_rows": 96988,
+      "present_in_other_sources": 6,
+      "matched_to_audit": 0
+    },
+    "aluminum": {
+      "role": "pool",
+      "frames": 2780,
+      "distinct": 2779,
+      "repeated_rows": 1,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "ani1x": {
+      "role": "pool",
+      "frames": 79076,
+      "distinct": 79076,
+      "repeated_rows": 0,
+      "present_in_other_sources": 75534,
+      "matched_to_audit": 0
+    },
+    "ani2x": {
+      "role": "pool",
+      "frames": 1556776,
+      "distinct": 1556776,
+      "repeated_rows": 0,
+      "present_in_other_sources": 75534,
+      "matched_to_audit": 0
+    },
+    "brass-np": {
+      "role": "pool",
+      "frames": 53524,
+      "distinct": 52708,
+      "repeated_rows": 816,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "carbon-24": {
+      "role": "pool",
+      "frames": 4330,
+      "distinct": 4330,
+      "repeated_rows": 0,
+      "present_in_other_sources": 1,
+      "matched_to_audit": 0
+    },
+    "carbon-amorphous": {
+      "role": "pool",
+      "frames": 13462,
+      "distinct": 13462,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "carbon-chimes": {
+      "role": "pool",
+      "frames": 601,
+      "distinct": 598,
+      "repeated_rows": 3,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "carbon-gap": {
+      "role": "pool",
+      "frames": 17274,
+      "distinct": 16906,
+      "repeated_rows": 368,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "carbon-gardner": {
+      "role": "pool",
+      "frames": 115199,
+      "distinct": 115199,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "carbon-layers": {
+      "role": "pool",
+      "frames": 14218,
+      "distinct": 14177,
+      "repeated_rows": 41,
+      "present_in_other_sources": 2829,
+      "matched_to_audit": 0
+    },
+    "carbon-wen": {
+      "role": "pool",
+      "frames": 4769,
+      "distinct": 4769,
+      "repeated_rows": 0,
+      "present_in_other_sources": 2829,
+      "matched_to_audit": 0
+    },
+    "carbon-x": {
+      "role": "pool",
+      "frames": 480,
+      "distinct": 480,
+      "repeated_rows": 0,
+      "present_in_other_sources": 1,
+      "matched_to_audit": 0
+    },
+    "collisions": {
+      "role": "pool",
+      "frames": 33090,
+      "distinct": 33074,
+      "repeated_rows": 16,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "copper": {
+      "role": "pool",
+      "frames": 46353,
+      "distinct": 46327,
+      "repeated_rows": 26,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "graphene-adatoms": {
+      "role": "pool",
+      "frames": 29,
+      "distinct": 18,
+      "repeated_rows": 11,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "hea25": {
+      "role": "pool",
+      "frames": 15004,
+      "distinct": 15004,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "iron-np": {
+      "role": "pool",
+      "frames": 198,
+      "distinct": 198,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "jarvis-layers": {
+      "role": "pool",
+      "frames": 6351,
+      "distinct": 6351,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "lemat-rho": {
+      "role": "pool",
+      "frames": 69117,
+      "distinct": 68301,
+      "repeated_rows": 816,
+      "present_in_other_sources": 12,
+      "matched_to_audit": 0
+    },
+    "lemat-traj": {
+      "role": "pool",
+      "frames": 2355718,
+      "distinct": 2111229,
+      "repeated_rows": 244489,
+      "present_in_other_sources": 4,
+      "matched_to_audit": 0
+    },
+    "mad-pbe": {
+      "role": "pool",
+      "frames": 101514,
+      "distinct": 101490,
+      "repeated_rows": 24,
+      "present_in_other_sources": 78263,
+      "matched_to_audit": 0
+    },
+    "mad-r2scan": {
+      "role": "pool",
+      "frames": 180184,
+      "distinct": 180173,
+      "repeated_rows": 11,
+      "present_in_other_sources": 78263,
+      "matched_to_audit": 0
+    },
+    "mp-phonons": {
+      "role": "pool",
+      "frames": 46494,
+      "distinct": 46494,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "nonbonded": {
+      "role": "pool",
+      "frames": 3,
+      "distinct": 3,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "oc20-md": {
+      "role": "pool",
+      "frames": 596946,
+      "distinct": 596901,
+      "repeated_rows": 45,
+      "present_in_other_sources": 63,
+      "matched_to_audit": 0
+    },
+    "oc20-rattled": {
+      "role": "pool",
+      "frames": 260085,
+      "distinct": 260016,
+      "repeated_rows": 69,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "oc20-train": {
+      "role": "pool",
+      "frames": 2090804,
+      "distinct": 2090046,
+      "repeated_rows": 758,
+      "present_in_other_sources": 63,
+      "matched_to_audit": 0
+    },
+    "oc22": {
+      "role": "pool",
+      "frames": 130755,
+      "distinct": 130704,
+      "repeated_rows": 51,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "oc25": {
+      "role": "pool",
+      "frames": 116349,
+      "distinct": 116349,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "omat-1000-npt": {
+      "role": "pool",
+      "frames": 366278,
+      "distinct": 366278,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "omat-1000-nvt": {
+      "role": "pool",
+      "frames": 340738,
+      "distinct": 340738,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "omat-3000-npt": {
+      "role": "pool",
+      "frames": 111647,
+      "distinct": 111647,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "omat-3000-nvt": {
+      "role": "pool",
+      "frames": 139374,
+      "distinct": 139374,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "omat-rattle-1000": {
+      "role": "pool",
+      "frames": 189942,
+      "distinct": 189942,
+      "repeated_rows": 0,
+      "present_in_other_sources": 372,
+      "matched_to_audit": 0
+    },
+    "omat-rattle-300": {
+      "role": "pool",
+      "frames": 114984,
+      "distinct": 114984,
+      "repeated_rows": 0,
+      "present_in_other_sources": 607,
+      "matched_to_audit": 0
+    },
+    "omat-rattle-500": {
+      "role": "pool",
+      "frames": 123245,
+      "distinct": 123245,
+      "repeated_rows": 0,
+      "present_in_other_sources": 614,
+      "matched_to_audit": 0
+    },
+    "omat-rattle-relax": {
+      "role": "pool",
+      "frames": 160621,
+      "distinct": 160621,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "omat-sample-1000": {
+      "role": "pool",
+      "frames": 65746,
+      "distinct": 65746,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "omat-sample-300": {
+      "role": "pool",
+      "frames": 56330,
+      "distinct": 56330,
+      "repeated_rows": 0,
+      "present_in_other_sources": 4,
+      "matched_to_audit": 0
+    },
+    "omat-sample-500": {
+      "role": "pool",
+      "frames": 67022,
+      "distinct": 67022,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "omc25": {
+      "role": "pool",
+      "frames": 2048369,
+      "distinct": 2048146,
+      "repeated_rows": 223,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "omol25": {
+      "role": "pool",
+      "frames": 9684709,
+      "distinct": 9443796,
+      "repeated_rows": 240913,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "pcq-b3lyp": {
+      "role": "pool",
+      "frames": 3065769,
+      "distinct": 3062406,
+      "repeated_rows": 3363,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "pcq-pm6": {
+      "role": "pool",
+      "frames": 3066020,
+      "distinct": 3062654,
+      "repeated_rows": 3366,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "polymers": {
+      "role": "pool",
+      "frames": 2146,
+      "distinct": 1073,
+      "repeated_rows": 1073,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "qm24": {
+      "role": "pool",
+      "frames": 54636,
+      "distinct": 54636,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "qm9-density": {
+      "role": "pool",
+      "frames": 22885,
+      "distinct": 22885,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "sialti": {
+      "role": "pool",
+      "frames": 36152,
+      "distinct": 36152,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "silica": {
+      "role": "pool",
+      "frames": 3074,
+      "distinct": 3074,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "silicon": {
+      "role": "pool",
+      "frames": 1117,
+      "distinct": 1110,
+      "repeated_rows": 7,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "silicon-nitride": {
+      "role": "pool",
+      "frames": 22501,
+      "distinct": 22494,
+      "repeated_rows": 7,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "stacking-faults": {
+      "role": "pool",
+      "frames": 273,
+      "distinct": 268,
+      "repeated_rows": 5,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    },
+    "vacancies": {
+      "role": "pool",
+      "frames": 218,
+      "distinct": 218,
+      "repeated_rows": 0,
+      "present_in_other_sources": 0,
+      "matched_to_audit": 0
+    }
+  },
+  "files": {
+    "audit-0000.parquet": {
+      "role": "audit",
+      "rows": 11945,
+      "bytes": 421971,
+      "sha256": "698ab3620c8e51c4aa047fea00d5259d377159a56ad88734127c009b0d1a0270"
+    },
+    "pool-0000.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 39549878,
+      "sha256": "5d30bdbb935c42803f35a6e6d0cb578090c5864c46be045745c4a70a176f2dbb"
+    },
+    "pool-0001.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 42125019,
+      "sha256": "29b2699b674da39acefebb5f6d1f63fc488d06e0bd6e3a9d606f1ad8361176df"
+    },
+    "pool-0002.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 42121626,
+      "sha256": "5b38b55f4a8e18fa80a82bf32634cbcbb685acf4191ecaf0f2b7bdd21921a4a8"
+    },
+    "pool-0003.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 42166369,
+      "sha256": "e900e296a8380c6fd24538601147c5e826b570169f6d2c427045038a42bfb952"
+    },
+    "pool-0004.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 42156887,
+      "sha256": "b952f140420f2f221dc0b20e9378ec9f0f02122192251050e8912fcd4381bab1"
+    },
+    "pool-0005.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 42127478,
+      "sha256": "8ac7a012a3374011142646215388e9514e19efd96e6423c2bc58461cc9067b44"
+    },
+    "pool-0006.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 42117975,
+      "sha256": "3cadb6de403820d86815cffce7852937efecf7bc7f0601ae14d23200cfd82dcf"
+    },
+    "pool-0007.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 42177824,
+      "sha256": "3226612736bfb68686e9b01091881bd9c368e6ac4e5ed468a9df50afa84da554"
+    },
+    "pool-0008.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40263026,
+      "sha256": "588de02e216d4fcab04ed549742d049274608fd38bb791a5bdc06b7899bbeaab"
+    },
+    "pool-0009.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 39324319,
+      "sha256": "722e9269a1e0bd5895071d60a7d3b9e1685b6d259f08bba5e054cb2e0fe4b660"
+    },
+    "pool-0010.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 39812623,
+      "sha256": "6247ac55fa0bc2a79389ae390a9a491c9d60d80fce22ee7b4d07cbc3902c7e57"
+    },
+    "pool-0011.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 38760856,
+      "sha256": "8c69afdd9b25d47f493060a0a2d01cb9854ef41aef89e9eeff3ee3693e4ad816"
+    },
+    "pool-0012.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40892867,
+      "sha256": "ced0800ecc598800782d9b6b93b1d70908c1bb5df0312381345d1f841ea302a4"
+    },
+    "pool-0013.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 44576739,
+      "sha256": "0f7a21642432a97ba3556448dda7cf40b54a794fb3b415d8c3aa33095acd73f5"
+    },
+    "pool-0014.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 47721666,
+      "sha256": "aafdfeb8ad2017d24fdfaa2e6c0a90f0936f4307277ceb081d7586856686d467"
+    },
+    "pool-0015.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 47777960,
+      "sha256": "f532f4369e71b3060c02dd1efe6a60a3f75b04463f36fc9916aebc4a78491806"
+    },
+    "pool-0016.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 46567202,
+      "sha256": "d6165ebfd5ba3cc45dc413d42b0982d1758434ea66fd18707da0e94e8e7b224b"
+    },
+    "pool-0017.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 45693837,
+      "sha256": "7887787e83b3c162075c0c320eefaa29cb1be8ef34378d9cfcf4c921f425f78b"
+    },
+    "pool-0018.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 39809648,
+      "sha256": "0dab46c0e36f73f8458ad234780715a821aa974236d40d9fa26a6f4cba65bc50"
+    },
+    "pool-0019.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40120795,
+      "sha256": "c19ca93d7fbcba5d9bff7fc83f09f4fbc8a5e73111e44fe9bb67d7ba4d048c82"
+    },
+    "pool-0020.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40528906,
+      "sha256": "f09a28447d75ebd14dc3a6c23e701605075da1128a860697a29b4ffd64c38a4b"
+    },
+    "pool-0021.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40557652,
+      "sha256": "bac562fc7fe2161e4bd595c07519fce8371950537e90fb254dacc966cc37b1e6"
+    },
+    "pool-0022.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40644486,
+      "sha256": "e54dd9ef56d3c22505ea5b8bf0881e07846b7b1394226a67fedb47400ba15b67"
+    },
+    "pool-0023.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40659586,
+      "sha256": "b773ed50c046b5c143a91b67f041be9b03695988ad294b16d2b457cfc16bf41d"
+    },
+    "pool-0024.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40606520,
+      "sha256": "c514db5af7b2f768a1ff1ca711a6b0270aa35c9d4020dee7098f540dfcc55c4e"
+    },
+    "pool-0025.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40644528,
+      "sha256": "9bf9b0d9a411dd350124cb10ee1da035fd91537b8f1b7ae671ec8c9e3e7e96b8"
+    },
+    "pool-0026.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40586699,
+      "sha256": "6be61a91f7e81360ae38fd8c2438bb9c363c19a6c49dbe55968ea9677648773c"
+    },
+    "pool-0027.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40643256,
+      "sha256": "14f36e8327f5f3b5b93207705bf5534bf685c3f6ab0606b4beb39bf9a7a6b868"
+    },
+    "pool-0028.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40644720,
+      "sha256": "8c402032453be8b1388d4c28b2b54d783dc925eb6f1c9ad3ef483c4c5cc1af5f"
+    },
+    "pool-0029.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 40423281,
+      "sha256": "5f7b44ca6ab19a6716c5433dda36ec37f1fceab2232400ed78715576d947a227"
+    },
+    "pool-0030.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 39361089,
+      "sha256": "ff5a39bdf3bea9f3c2fa87feaf8566a051016f036631c762b286b824168da3aa"
+    },
+    "pool-0031.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 38948597,
+      "sha256": "6b646c98477aecc8147c7766f2d77f0f544f87286d56e80aeb2df6ad5439a771"
+    },
+    "pool-0032.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 39343213,
+      "sha256": "3f633f5c3950b66f6be01fa4022756da098737c834909a147519e82639d89fce"
+    },
+    "pool-0033.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 39378063,
+      "sha256": "3b2a2b157d8b1fcb9baedcda05de809659de45f29c2d4410eecf6add85b3e6a3"
+    },
+    "pool-0034.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 38954100,
+      "sha256": "c037caefa73f33ccc395c85793a1510115414aa0fbdb0cc67d9f0bf46e3dfdfa"
+    },
+    "pool-0035.parquet": {
+      "role": "pool",
+      "rows": 1000000,
+      "bytes": 39005992,
+      "sha256": "62b90132b23062b6847e598a782d793419697d4272588f8e0ace78e9805a52bc"
+    },
+    "pool-0036.parquet": {
+      "role": "pool",
+      "rows": 16968,
+      "bytes": 643274,
+      "sha256": "3a3d7fba4c67612686fabfea8b20b57dbc0e9357712f226f38e5b18bf7ec749a"
+    }
+  }
+}

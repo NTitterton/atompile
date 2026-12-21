@@ -1,0 +1,1976 @@
+{
+  "snapshots": {
+    "machines": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+    "atompile": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122"
+  },
+  "placements": {
+    "train": {
+      "bearing": {
+        "total": {
+          "requests": 2208,
+          "legal_choices": 158400,
+          "checks": 633600,
+          "nominal_choices": 73525,
+          "robust_choices": 67022,
+          "nominal_possible": 2208,
+          "robust_possible": 2197,
+          "one_robust_choice": 1,
+          "nominal_best_passed_nominal": 2208,
+          "nominal_best_passed_all": 1787,
+          "robust_best_passed_all": 2197,
+          "reference_passed_all": 1538
+        },
+        "by_part": {
+          "A10x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3810,
+            "robust_choices": 3396,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 47,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 89
+          },
+          "A13x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 2913,
+            "robust_choices": 2597,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 85,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "A14x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 4029,
+            "robust_choices": 3675,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 61,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "A16x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3222,
+            "robust_choices": 3000,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 80,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "A18x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 4122,
+            "robust_choices": 3856,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 75,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "A5x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 1959,
+            "robust_choices": 1528,
+            "nominal_possible": 96,
+            "robust_possible": 85,
+            "one_robust_choice": 1,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 75,
+            "robust_best_passed_all": 85,
+            "reference_passed_all": 48
+          },
+          "A7x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 2809,
+            "robust_choices": 2490,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 45,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 64
+          },
+          "A9x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 2796,
+            "robust_choices": 2412,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 68,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 78
+          },
+          "Z10x11": {
+            "requests": 96,
+            "legal_choices": 5760,
+            "checks": 23040,
+            "nominal_choices": 2089,
+            "robust_choices": 1884,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 83,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 26
+          },
+          "Z12x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 2517,
+            "robust_choices": 2255,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 76,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 51
+          },
+          "Z13x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3353,
+            "robust_choices": 3216,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 88,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 29
+          },
+          "Z15x11": {
+            "requests": 96,
+            "legal_choices": 5760,
+            "checks": 23040,
+            "nominal_choices": 2207,
+            "robust_choices": 2031,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 84,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 37
+          },
+          "Z17x11": {
+            "requests": 96,
+            "legal_choices": 5760,
+            "checks": 23040,
+            "nominal_choices": 2625,
+            "robust_choices": 2393,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 93,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 43
+          },
+          "Z18x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3536,
+            "robust_choices": 3369,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 96,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 46
+          },
+          "Z20x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3704,
+            "robust_choices": 3509,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 80,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 48
+          },
+          "Z21x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3472,
+            "robust_choices": 3192,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 63,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "Z22x11": {
+            "requests": 96,
+            "legal_choices": 5760,
+            "checks": 23040,
+            "nominal_choices": 2710,
+            "robust_choices": 2412,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 83,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 53
+          },
+          "Z24x11": {
+            "requests": 96,
+            "legal_choices": 5760,
+            "checks": 23040,
+            "nominal_choices": 3318,
+            "robust_choices": 2924,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 77,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 82
+          },
+          "Z26x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3639,
+            "robust_choices": 3330,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 67,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "Z27x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3950,
+            "robust_choices": 3663,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 92,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 55
+          },
+          "Z28x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3780,
+            "robust_choices": 3548,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 95,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "Z31x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3698,
+            "robust_choices": 3309,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 96,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "Z8x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3267,
+            "robust_choices": 3033,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 78,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 21
+          }
+        }
+      },
+      "gear": {
+        "total": {
+          "requests": 7000,
+          "legal_choices": 525000,
+          "checks": 14175000,
+          "nominal_choices": 315311,
+          "robust_choices": 110766,
+          "nominal_possible": 6648,
+          "robust_possible": 4952,
+          "one_robust_choice": 224,
+          "nominal_best_passed_nominal": 6648,
+          "nominal_best_passed_all": 2481,
+          "robust_best_passed_all": 4952,
+          "reference_passed_all": 1884
+        },
+        "by_part": {
+          "B8-B8": {
+            "requests": 1400,
+            "legal_choices": 105000,
+            "checks": 2835000,
+            "nominal_choices": 81098,
+            "robust_choices": 29406,
+            "nominal_possible": 1375,
+            "robust_possible": 1201,
+            "one_robust_choice": 36,
+            "nominal_best_passed_nominal": 1375,
+            "nominal_best_passed_all": 679,
+            "robust_best_passed_all": 1201,
+            "reference_passed_all": 530
+          },
+          "P6-P6": {
+            "requests": 1400,
+            "legal_choices": 105000,
+            "checks": 2835000,
+            "nominal_choices": 33215,
+            "robust_choices": 5825,
+            "nominal_possible": 1202,
+            "robust_possible": 595,
+            "one_robust_choice": 77,
+            "nominal_best_passed_nominal": 1202,
+            "nominal_best_passed_all": 276,
+            "robust_best_passed_all": 595,
+            "reference_passed_all": 63
+          },
+          "S16-S16": {
+            "requests": 1400,
+            "legal_choices": 105000,
+            "checks": 2835000,
+            "nominal_choices": 67543,
+            "robust_choices": 27566,
+            "nominal_possible": 1371,
+            "robust_possible": 1237,
+            "one_robust_choice": 22,
+            "nominal_best_passed_nominal": 1371,
+            "nominal_best_passed_all": 577,
+            "robust_best_passed_all": 1237,
+            "reference_passed_all": 441
+          },
+          "S8-S16": {
+            "requests": 1400,
+            "legal_choices": 105000,
+            "checks": 2835000,
+            "nominal_choices": 57906,
+            "robust_choices": 24268,
+            "nominal_possible": 1331,
+            "robust_possible": 761,
+            "one_robust_choice": 48,
+            "nominal_best_passed_nominal": 1331,
+            "nominal_best_passed_all": 324,
+            "robust_best_passed_all": 761,
+            "reference_passed_all": 367
+          },
+          "S8-S8": {
+            "requests": 1400,
+            "legal_choices": 105000,
+            "checks": 2835000,
+            "nominal_choices": 75549,
+            "robust_choices": 23701,
+            "nominal_possible": 1369,
+            "robust_possible": 1158,
+            "one_robust_choice": 41,
+            "nominal_best_passed_nominal": 1369,
+            "nominal_best_passed_all": 625,
+            "robust_best_passed_all": 1158,
+            "reference_passed_all": 483
+          }
+        }
+      },
+      "drive": {
+        "total": {
+          "requests": 4800,
+          "legal_choices": 360000,
+          "checks": 12960000,
+          "nominal_choices": 146599,
+          "robust_choices": 17164,
+          "nominal_possible": 4361,
+          "robust_possible": 1414,
+          "one_robust_choice": 240,
+          "nominal_best_passed_nominal": 4361,
+          "nominal_best_passed_all": 543,
+          "robust_best_passed_all": 1414,
+          "reference_passed_all": 123
+        },
+        "by_part": {
+          "B8-B8": {
+            "requests": 960,
+            "legal_choices": 72000,
+            "checks": 2592000,
+            "nominal_choices": 32213,
+            "robust_choices": 960,
+            "nominal_possible": 954,
+            "robust_possible": 330,
+            "one_robust_choice": 91,
+            "nominal_best_passed_nominal": 954,
+            "nominal_best_passed_all": 35,
+            "robust_best_passed_all": 330,
+            "reference_passed_all": 4
+          },
+          "P6-P6": {
+            "requests": 960,
+            "legal_choices": 72000,
+            "checks": 2592000,
+            "nominal_choices": 10961,
+            "robust_choices": 898,
+            "nominal_possible": 569,
+            "robust_possible": 142,
+            "one_robust_choice": 30,
+            "nominal_best_passed_nominal": 569,
+            "nominal_best_passed_all": 32,
+            "robust_best_passed_all": 142,
+            "reference_passed_all": 0
+          },
+          "S16-S16": {
+            "requests": 960,
+            "legal_choices": 72000,
+            "checks": 2592000,
+            "nominal_choices": 54681,
+            "robust_choices": 14616,
+            "nominal_possible": 960,
+            "robust_possible": 722,
+            "one_robust_choice": 54,
+            "nominal_best_passed_nominal": 960,
+            "nominal_best_passed_all": 444,
+            "robust_best_passed_all": 722,
+            "reference_passed_all": 110
+          },
+          "S8-S16": {
+            "requests": 960,
+            "legal_choices": 72000,
+            "checks": 2592000,
+            "nominal_choices": 16951,
+            "robust_choices": 0,
+            "nominal_possible": 919,
+            "robust_possible": 0,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 919,
+            "nominal_best_passed_all": 0,
+            "robust_best_passed_all": 0,
+            "reference_passed_all": 0
+          },
+          "S8-S8": {
+            "requests": 960,
+            "legal_choices": 72000,
+            "checks": 2592000,
+            "nominal_choices": 31793,
+            "robust_choices": 690,
+            "nominal_possible": 959,
+            "robust_possible": 220,
+            "one_robust_choice": 65,
+            "nominal_best_passed_nominal": 959,
+            "nominal_best_passed_all": 32,
+            "robust_best_passed_all": 220,
+            "reference_passed_all": 9
+          }
+        }
+      }
+    },
+    "play": {
+      "bearing": {
+        "total": {
+          "requests": 2208,
+          "legal_choices": 158400,
+          "checks": 633600,
+          "nominal_choices": 72834,
+          "robust_choices": 66657,
+          "nominal_possible": 2208,
+          "robust_possible": 2197,
+          "one_robust_choice": 0,
+          "nominal_best_passed_nominal": 2208,
+          "nominal_best_passed_all": 1810,
+          "robust_best_passed_all": 2197,
+          "reference_passed_all": 1532
+        },
+        "by_part": {
+          "A10x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3915,
+            "robust_choices": 3536,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 54,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 86
+          },
+          "A13x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 2889,
+            "robust_choices": 2652,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 92,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "A14x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 4062,
+            "robust_choices": 3723,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 66,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "A16x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3174,
+            "robust_choices": 2967,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 84,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "A18x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 4116,
+            "robust_choices": 3870,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 75,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "A5x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 1791,
+            "robust_choices": 1383,
+            "nominal_possible": 96,
+            "robust_possible": 85,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 81,
+            "robust_best_passed_all": 85,
+            "reference_passed_all": 47
+          },
+          "A7x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 2946,
+            "robust_choices": 2637,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 43,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 68
+          },
+          "A9x17": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 2571,
+            "robust_choices": 2216,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 75,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 85
+          },
+          "Z10x11": {
+            "requests": 96,
+            "legal_choices": 5760,
+            "checks": 23040,
+            "nominal_choices": 1969,
+            "robust_choices": 1812,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 85,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 22
+          },
+          "Z12x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 2388,
+            "robust_choices": 2097,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 76,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 51
+          },
+          "Z13x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3336,
+            "robust_choices": 3192,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 80,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 29
+          },
+          "Z15x11": {
+            "requests": 96,
+            "legal_choices": 5760,
+            "checks": 23040,
+            "nominal_choices": 2198,
+            "robust_choices": 2007,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 84,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 41
+          },
+          "Z17x11": {
+            "requests": 96,
+            "legal_choices": 5760,
+            "checks": 23040,
+            "nominal_choices": 2822,
+            "robust_choices": 2502,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 94,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 53
+          },
+          "Z18x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3580,
+            "robust_choices": 3411,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 96,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 46
+          },
+          "Z20x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3575,
+            "robust_choices": 3369,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 84,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 39
+          },
+          "Z21x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3627,
+            "robust_choices": 3405,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 74,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "Z22x11": {
+            "requests": 96,
+            "legal_choices": 5760,
+            "checks": 23040,
+            "nominal_choices": 2516,
+            "robust_choices": 2253,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 78,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 54
+          },
+          "Z24x11": {
+            "requests": 96,
+            "legal_choices": 5760,
+            "checks": 23040,
+            "nominal_choices": 3117,
+            "robust_choices": 2739,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 74,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 69
+          },
+          "Z26x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3629,
+            "robust_choices": 3321,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 64,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "Z27x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 4035,
+            "robust_choices": 3768,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 90,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 61
+          },
+          "Z28x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3778,
+            "robust_choices": 3588,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 93,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 96
+          },
+          "Z31x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3611,
+            "robust_choices": 3213,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 96,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 93
+          },
+          "Z8x11": {
+            "requests": 96,
+            "legal_choices": 7200,
+            "checks": 28800,
+            "nominal_choices": 3189,
+            "robust_choices": 2996,
+            "nominal_possible": 96,
+            "robust_possible": 96,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 96,
+            "nominal_best_passed_all": 72,
+            "robust_best_passed_all": 96,
+            "reference_passed_all": 16
+          }
+        }
+      },
+      "gear": {
+        "total": {
+          "requests": 6000,
+          "legal_choices": 450000,
+          "checks": 12150000,
+          "nominal_choices": 271712,
+          "robust_choices": 96663,
+          "nominal_possible": 5701,
+          "robust_possible": 4179,
+          "one_robust_choice": 182,
+          "nominal_best_passed_nominal": 5701,
+          "nominal_best_passed_all": 2151,
+          "robust_best_passed_all": 4179,
+          "reference_passed_all": 1570
+        },
+        "by_part": {
+          "B8-B8": {
+            "requests": 1200,
+            "legal_choices": 90000,
+            "checks": 2430000,
+            "nominal_choices": 69425,
+            "robust_choices": 24394,
+            "nominal_possible": 1177,
+            "robust_possible": 1006,
+            "one_robust_choice": 26,
+            "nominal_best_passed_nominal": 1177,
+            "nominal_best_passed_all": 579,
+            "robust_best_passed_all": 1006,
+            "reference_passed_all": 428
+          },
+          "P6-P6": {
+            "requests": 1200,
+            "legal_choices": 90000,
+            "checks": 2430000,
+            "nominal_choices": 28696,
+            "robust_choices": 5584,
+            "nominal_possible": 1028,
+            "robust_possible": 536,
+            "one_robust_choice": 75,
+            "nominal_best_passed_nominal": 1028,
+            "nominal_best_passed_all": 249,
+            "robust_best_passed_all": 536,
+            "reference_passed_all": 63
+          },
+          "S16-S16": {
+            "requests": 1200,
+            "legal_choices": 90000,
+            "checks": 2430000,
+            "nominal_choices": 59180,
+            "robust_choices": 25373,
+            "nominal_possible": 1180,
+            "robust_possible": 1035,
+            "one_robust_choice": 20,
+            "nominal_best_passed_nominal": 1180,
+            "nominal_best_passed_all": 512,
+            "robust_best_passed_all": 1035,
+            "reference_passed_all": 388
+          },
+          "S8-S16": {
+            "requests": 1200,
+            "legal_choices": 90000,
+            "checks": 2430000,
+            "nominal_choices": 49888,
+            "robust_choices": 21941,
+            "nominal_possible": 1141,
+            "robust_possible": 630,
+            "one_robust_choice": 31,
+            "nominal_best_passed_nominal": 1141,
+            "nominal_best_passed_all": 290,
+            "robust_best_passed_all": 630,
+            "reference_passed_all": 320
+          },
+          "S8-S8": {
+            "requests": 1200,
+            "legal_choices": 90000,
+            "checks": 2430000,
+            "nominal_choices": 64523,
+            "robust_choices": 19371,
+            "nominal_possible": 1175,
+            "robust_possible": 972,
+            "one_robust_choice": 30,
+            "nominal_best_passed_nominal": 1175,
+            "nominal_best_passed_all": 521,
+            "robust_best_passed_all": 972,
+            "reference_passed_all": 371
+          }
+        }
+      },
+      "drive": {
+        "total": {
+          "requests": 4800,
+          "legal_choices": 360000,
+          "checks": 12960000,
+          "nominal_choices": 146014,
+          "robust_choices": 17180,
+          "nominal_possible": 4343,
+          "robust_possible": 1398,
+          "one_robust_choice": 227,
+          "nominal_best_passed_nominal": 4343,
+          "nominal_best_passed_all": 545,
+          "robust_best_passed_all": 1398,
+          "reference_passed_all": 129
+        },
+        "by_part": {
+          "B8-B8": {
+            "requests": 960,
+            "legal_choices": 72000,
+            "checks": 2592000,
+            "nominal_choices": 32836,
+            "robust_choices": 1050,
+            "nominal_possible": 955,
+            "robust_possible": 335,
+            "one_robust_choice": 85,
+            "nominal_best_passed_nominal": 955,
+            "nominal_best_passed_all": 31,
+            "robust_best_passed_all": 335,
+            "reference_passed_all": 2
+          },
+          "P6-P6": {
+            "requests": 960,
+            "legal_choices": 72000,
+            "checks": 2592000,
+            "nominal_choices": 10903,
+            "robust_choices": 896,
+            "nominal_possible": 562,
+            "robust_possible": 144,
+            "one_robust_choice": 28,
+            "nominal_best_passed_nominal": 562,
+            "nominal_best_passed_all": 38,
+            "robust_best_passed_all": 144,
+            "reference_passed_all": 0
+          },
+          "S16-S16": {
+            "requests": 960,
+            "legal_choices": 72000,
+            "checks": 2592000,
+            "nominal_choices": 54830,
+            "robust_choices": 14611,
+            "nominal_possible": 960,
+            "robust_possible": 712,
+            "one_robust_choice": 51,
+            "nominal_best_passed_nominal": 960,
+            "nominal_best_passed_all": 441,
+            "robust_best_passed_all": 712,
+            "reference_passed_all": 119
+          },
+          "S8-S16": {
+            "requests": 960,
+            "legal_choices": 72000,
+            "checks": 2592000,
+            "nominal_choices": 17812,
+            "robust_choices": 0,
+            "nominal_possible": 919,
+            "robust_possible": 0,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 919,
+            "nominal_best_passed_all": 0,
+            "robust_best_passed_all": 0,
+            "reference_passed_all": 0
+          },
+          "S8-S8": {
+            "requests": 960,
+            "legal_choices": 72000,
+            "checks": 2592000,
+            "nominal_choices": 29633,
+            "robust_choices": 623,
+            "nominal_possible": 947,
+            "robust_possible": 207,
+            "one_robust_choice": 63,
+            "nominal_best_passed_nominal": 947,
+            "nominal_best_passed_all": 35,
+            "robust_best_passed_all": 207,
+            "reference_passed_all": 8
+          }
+        }
+      }
+    },
+    "validation": {
+      "bearing": {
+        "total": {
+          "requests": 336,
+          "legal_choices": 25200,
+          "checks": 100800,
+          "nominal_choices": 11672,
+          "robust_choices": 10844,
+          "nominal_possible": 336,
+          "robust_possible": 336,
+          "one_robust_choice": 0,
+          "nominal_best_passed_nominal": 336,
+          "nominal_best_passed_all": 273,
+          "robust_best_passed_all": 336,
+          "reference_passed_all": 224
+        },
+        "by_part": {
+          "A12x17": {
+            "requests": 48,
+            "legal_choices": 3600,
+            "checks": 14400,
+            "nominal_choices": 1551,
+            "robust_choices": 1419,
+            "nominal_possible": 48,
+            "robust_possible": 48,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 48,
+            "nominal_best_passed_all": 47,
+            "robust_best_passed_all": 48,
+            "reference_passed_all": 48
+          },
+          "A17x17": {
+            "requests": 48,
+            "legal_choices": 4320,
+            "checks": 17280,
+            "nominal_choices": 1659,
+            "robust_choices": 1590,
+            "nominal_possible": 48,
+            "robust_possible": 48,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 48,
+            "nominal_best_passed_all": 44,
+            "robust_best_passed_all": 48,
+            "reference_passed_all": 48
+          },
+          "A6x17": {
+            "requests": 48,
+            "legal_choices": 3600,
+            "checks": 14400,
+            "nominal_choices": 1641,
+            "robust_choices": 1446,
+            "nominal_possible": 48,
+            "robust_possible": 48,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 48,
+            "nominal_best_passed_all": 22,
+            "robust_best_passed_all": 48,
+            "reference_passed_all": 32
+          },
+          "Z11x11": {
+            "requests": 48,
+            "legal_choices": 3600,
+            "checks": 14400,
+            "nominal_choices": 1698,
+            "robust_choices": 1607,
+            "nominal_possible": 48,
+            "robust_possible": 48,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 48,
+            "nominal_best_passed_all": 34,
+            "robust_best_passed_all": 48,
+            "reference_passed_all": 17
+          },
+          "Z16x11": {
+            "requests": 48,
+            "legal_choices": 3600,
+            "checks": 14400,
+            "nominal_choices": 1786,
+            "robust_choices": 1674,
+            "nominal_possible": 48,
+            "robust_possible": 48,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 48,
+            "nominal_best_passed_all": 40,
+            "robust_best_passed_all": 48,
+            "reference_passed_all": 24
+          },
+          "Z23x11": {
+            "requests": 48,
+            "legal_choices": 3600,
+            "checks": 14400,
+            "nominal_choices": 1787,
+            "robust_choices": 1704,
+            "nominal_possible": 48,
+            "robust_possible": 48,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 48,
+            "nominal_best_passed_all": 46,
+            "robust_best_passed_all": 48,
+            "reference_passed_all": 25
+          },
+          "Z29x11": {
+            "requests": 48,
+            "legal_choices": 2880,
+            "checks": 11520,
+            "nominal_choices": 1550,
+            "robust_choices": 1404,
+            "nominal_possible": 48,
+            "robust_possible": 48,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 48,
+            "nominal_best_passed_all": 40,
+            "robust_best_passed_all": 48,
+            "reference_passed_all": 30
+          }
+        }
+      },
+      "gear": {
+        "total": {
+          "requests": 512,
+          "legal_choices": 38400,
+          "checks": 1036800,
+          "nominal_choices": 23390,
+          "robust_choices": 7927,
+          "nominal_possible": 497,
+          "robust_possible": 313,
+          "one_robust_choice": 16,
+          "nominal_best_passed_nominal": 497,
+          "nominal_best_passed_all": 152,
+          "robust_best_passed_all": 313,
+          "reference_passed_all": 127
+        },
+        "by_part": {
+          "B8-S16": {
+            "requests": 256,
+            "legal_choices": 19200,
+            "checks": 518400,
+            "nominal_choices": 9850,
+            "robust_choices": 3933,
+            "nominal_possible": 248,
+            "robust_possible": 115,
+            "one_robust_choice": 7,
+            "nominal_best_passed_nominal": 248,
+            "nominal_best_passed_all": 53,
+            "robust_best_passed_all": 115,
+            "reference_passed_all": 45
+          },
+          "B8-S8": {
+            "requests": 256,
+            "legal_choices": 19200,
+            "checks": 518400,
+            "nominal_choices": 13540,
+            "robust_choices": 3994,
+            "nominal_possible": 249,
+            "robust_possible": 198,
+            "one_robust_choice": 9,
+            "nominal_best_passed_nominal": 249,
+            "nominal_best_passed_all": 99,
+            "robust_best_passed_all": 198,
+            "reference_passed_all": 82
+          }
+        }
+      },
+      "drive": {
+        "total": {
+          "requests": 384,
+          "legal_choices": 28800,
+          "checks": 1036800,
+          "nominal_choices": 9372,
+          "robust_choices": 233,
+          "nominal_possible": 375,
+          "robust_possible": 61,
+          "one_robust_choice": 12,
+          "nominal_best_passed_nominal": 375,
+          "nominal_best_passed_all": 13,
+          "robust_best_passed_all": 61,
+          "reference_passed_all": 7
+        },
+        "by_part": {
+          "B8-S16": {
+            "requests": 192,
+            "legal_choices": 14400,
+            "checks": 518400,
+            "nominal_choices": 3069,
+            "robust_choices": 0,
+            "nominal_possible": 183,
+            "robust_possible": 0,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 183,
+            "nominal_best_passed_all": 0,
+            "robust_best_passed_all": 0,
+            "reference_passed_all": 0
+          },
+          "B8-S8": {
+            "requests": 192,
+            "legal_choices": 14400,
+            "checks": 518400,
+            "nominal_choices": 6303,
+            "robust_choices": 233,
+            "nominal_possible": 192,
+            "robust_possible": 61,
+            "one_robust_choice": 12,
+            "nominal_best_passed_nominal": 192,
+            "nominal_best_passed_all": 13,
+            "robust_best_passed_all": 61,
+            "reference_passed_all": 7
+          }
+        }
+      }
+    },
+    "test": {
+      "bearing": {
+        "total": {
+          "requests": 512,
+          "legal_choices": 38400,
+          "checks": 153600,
+          "nominal_choices": 17513,
+          "robust_choices": 15921,
+          "nominal_possible": 512,
+          "robust_possible": 512,
+          "one_robust_choice": 0,
+          "nominal_best_passed_nominal": 512,
+          "nominal_best_passed_all": 471,
+          "robust_best_passed_all": 512,
+          "reference_passed_all": 397
+        },
+        "by_part": {
+          "A11x17": {
+            "requests": 64,
+            "legal_choices": 4800,
+            "checks": 19200,
+            "nominal_choices": 2211,
+            "robust_choices": 1989,
+            "nominal_possible": 64,
+            "robust_possible": 64,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 64,
+            "nominal_best_passed_all": 63,
+            "robust_best_passed_all": 64,
+            "reference_passed_all": 62
+          },
+          "A15x17": {
+            "requests": 64,
+            "legal_choices": 4800,
+            "checks": 19200,
+            "nominal_choices": 2367,
+            "robust_choices": 2142,
+            "nominal_possible": 64,
+            "robust_possible": 64,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 64,
+            "nominal_best_passed_all": 48,
+            "robust_best_passed_all": 64,
+            "reference_passed_all": 64
+          },
+          "A8x17": {
+            "requests": 64,
+            "legal_choices": 4800,
+            "checks": 19200,
+            "nominal_choices": 1800,
+            "robust_choices": 1605,
+            "nominal_possible": 64,
+            "robust_possible": 64,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 64,
+            "nominal_best_passed_all": 57,
+            "robust_best_passed_all": 64,
+            "reference_passed_all": 50
+          },
+          "Z14x11": {
+            "requests": 64,
+            "legal_choices": 4800,
+            "checks": 19200,
+            "nominal_choices": 2038,
+            "robust_choices": 1833,
+            "nominal_possible": 64,
+            "robust_possible": 64,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 64,
+            "nominal_best_passed_all": 64,
+            "robust_best_passed_all": 64,
+            "reference_passed_all": 62
+          },
+          "Z19x11": {
+            "requests": 64,
+            "legal_choices": 4800,
+            "checks": 19200,
+            "nominal_choices": 2114,
+            "robust_choices": 1878,
+            "nominal_possible": 64,
+            "robust_possible": 64,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 64,
+            "nominal_best_passed_all": 60,
+            "robust_best_passed_all": 64,
+            "reference_passed_all": 57
+          },
+          "Z25x11": {
+            "requests": 64,
+            "legal_choices": 4800,
+            "checks": 19200,
+            "nominal_choices": 2460,
+            "robust_choices": 2304,
+            "nominal_possible": 64,
+            "robust_possible": 64,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 64,
+            "nominal_best_passed_all": 61,
+            "robust_best_passed_all": 64,
+            "reference_passed_all": 36
+          },
+          "Z30x11": {
+            "requests": 64,
+            "legal_choices": 4800,
+            "checks": 19200,
+            "nominal_choices": 2598,
+            "robust_choices": 2478,
+            "nominal_possible": 64,
+            "robust_possible": 64,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 64,
+            "nominal_best_passed_all": 63,
+            "robust_best_passed_all": 64,
+            "reference_passed_all": 50
+          },
+          "Z9x11": {
+            "requests": 64,
+            "legal_choices": 4800,
+            "checks": 19200,
+            "nominal_choices": 1925,
+            "robust_choices": 1692,
+            "nominal_possible": 64,
+            "robust_possible": 64,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 64,
+            "nominal_best_passed_all": 55,
+            "robust_best_passed_all": 64,
+            "reference_passed_all": 16
+          }
+        }
+      },
+      "gear": {
+        "total": {
+          "requests": 960,
+          "legal_choices": 72000,
+          "checks": 1944000,
+          "nominal_choices": 29900,
+          "robust_choices": 12483,
+          "nominal_possible": 712,
+          "robust_possible": 450,
+          "one_robust_choice": 12,
+          "nominal_best_passed_nominal": 712,
+          "nominal_best_passed_all": 202,
+          "robust_best_passed_all": 450,
+          "reference_passed_all": 190
+        },
+        "by_part": {
+          "H16-S16": {
+            "requests": 320,
+            "legal_choices": 24000,
+            "checks": 648000,
+            "nominal_choices": 15132,
+            "robust_choices": 6840,
+            "nominal_possible": 314,
+            "robust_possible": 281,
+            "one_robust_choice": 2,
+            "nominal_best_passed_nominal": 314,
+            "nominal_best_passed_all": 135,
+            "robust_best_passed_all": 281,
+            "reference_passed_all": 110
+          },
+          "S16-S32": {
+            "requests": 320,
+            "legal_choices": 24000,
+            "checks": 648000,
+            "nominal_choices": 2384,
+            "robust_choices": 78,
+            "nominal_possible": 97,
+            "robust_possible": 13,
+            "one_robust_choice": 1,
+            "nominal_best_passed_nominal": 97,
+            "nominal_best_passed_all": 0,
+            "robust_best_passed_all": 13,
+            "reference_passed_all": 1
+          },
+          "S8-H16": {
+            "requests": 320,
+            "legal_choices": 24000,
+            "checks": 648000,
+            "nominal_choices": 12384,
+            "robust_choices": 5565,
+            "nominal_possible": 301,
+            "robust_possible": 156,
+            "one_robust_choice": 9,
+            "nominal_best_passed_nominal": 301,
+            "nominal_best_passed_all": 67,
+            "robust_best_passed_all": 156,
+            "reference_passed_all": 79
+          }
+        }
+      },
+      "drive": {
+        "total": {
+          "requests": 960,
+          "legal_choices": 72000,
+          "checks": 2592000,
+          "nominal_choices": 29221,
+          "robust_choices": 4089,
+          "nominal_possible": 927,
+          "robust_possible": 241,
+          "one_robust_choice": 17,
+          "nominal_best_passed_nominal": 927,
+          "nominal_best_passed_all": 131,
+          "robust_best_passed_all": 241,
+          "reference_passed_all": 24
+        },
+        "by_part": {
+          "H16-S16": {
+            "requests": 320,
+            "legal_choices": 24000,
+            "checks": 864000,
+            "nominal_choices": 18132,
+            "robust_choices": 4089,
+            "nominal_possible": 320,
+            "robust_possible": 241,
+            "one_robust_choice": 17,
+            "nominal_best_passed_nominal": 320,
+            "nominal_best_passed_all": 131,
+            "robust_best_passed_all": 241,
+            "reference_passed_all": 24
+          },
+          "S16-S32": {
+            "requests": 320,
+            "legal_choices": 24000,
+            "checks": 864000,
+            "nominal_choices": 4058,
+            "robust_choices": 0,
+            "nominal_possible": 301,
+            "robust_possible": 0,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 301,
+            "nominal_best_passed_all": 0,
+            "robust_best_passed_all": 0,
+            "reference_passed_all": 0
+          },
+          "S8-H16": {
+            "requests": 320,
+            "legal_choices": 24000,
+            "checks": 864000,
+            "nominal_choices": 7031,
+            "robust_choices": 0,
+            "nominal_possible": 306,
+            "robust_possible": 0,
+            "one_robust_choice": 0,
+            "nominal_best_passed_nominal": 306,
+            "nominal_best_passed_all": 0,
+            "robust_best_passed_all": 0,
+            "reference_passed_all": 0
+          }
+        }
+      }
+    }
+  },
+  "programs": {
+    "assembly": {
+      "train": {
+        "total": {
+          "requests": 6912,
+          "tested": 221184,
+          "passed": 102723,
+          "with_pass": 6786,
+          "one_passing": 270,
+          "teacher_passed": 6786
+        },
+        "by_pair": {
+          "S16-S16": {
+            "requests": 2304,
+            "tested": 73728,
+            "passed": 59052,
+            "with_pass": 2304,
+            "one_passing": 0,
+            "teacher_passed": 2304
+          },
+          "S8-S16": {
+            "requests": 2304,
+            "tested": 73728,
+            "passed": 19194,
+            "with_pass": 2190,
+            "one_passing": 201,
+            "teacher_passed": 2190
+          },
+          "S8-S8": {
+            "requests": 2304,
+            "tested": 73728,
+            "passed": 24477,
+            "with_pass": 2292,
+            "one_passing": 69,
+            "teacher_passed": 2292
+          }
+        }
+      },
+      "play": {
+        "total": {
+          "requests": 768,
+          "attempts": 24576,
+          "distinct_choices_in_requests": 24527,
+          "conditions": 73728,
+          "individual_passes": 36249,
+          "all_conditions_passed": 8229,
+          "with_pass": 601,
+          "with_partial_or_full": 767
+        },
+        "by_pair": {
+          "S16-S16": {
+            "requests": 256,
+            "attempts": 8192,
+            "distinct_choices_in_requests": 8165,
+            "conditions": 24576,
+            "individual_passes": 20347,
+            "all_conditions_passed": 5661,
+            "with_pass": 253,
+            "with_partial_or_full": 256
+          },
+          "S8-S16": {
+            "requests": 256,
+            "attempts": 8192,
+            "distinct_choices_in_requests": 8190,
+            "conditions": 24576,
+            "individual_passes": 6296,
+            "all_conditions_passed": 771,
+            "with_pass": 141,
+            "with_partial_or_full": 255
+          },
+          "S8-S8": {
+            "requests": 256,
+            "attempts": 8192,
+            "distinct_choices_in_requests": 8172,
+            "conditions": 24576,
+            "individual_passes": 9606,
+            "all_conditions_passed": 1797,
+            "with_pass": 207,
+            "with_partial_or_full": 256
+          }
+        }
+      },
+      "validation": {
+        "total": {
+          "requests": 72,
+          "attempts": 864,
+          "distinct_choices_in_requests": 505,
+          "conditions": 2592,
+          "individual_passes": 1112,
+          "all_conditions_passed": 267,
+          "with_pass": 34,
+          "with_partial_or_full": 55
+        },
+        "by_pair": {
+          "S16-S16": {
+            "requests": 24,
+            "attempts": 288,
+            "distinct_choices_in_requests": 142,
+            "conditions": 864,
+            "individual_passes": 724,
+            "all_conditions_passed": 208,
+            "with_pass": 22,
+            "with_partial_or_full": 24
+          },
+          "S8-S16": {
+            "requests": 24,
+            "attempts": 288,
+            "distinct_choices_in_requests": 191,
+            "conditions": 864,
+            "individual_passes": 38,
+            "all_conditions_passed": 0,
+            "with_pass": 0,
+            "with_partial_or_full": 10
+          },
+          "S8-S8": {
+            "requests": 24,
+            "attempts": 288,
+            "distinct_choices_in_requests": 172,
+            "conditions": 864,
+            "individual_passes": 350,
+            "all_conditions_passed": 59,
+            "with_pass": 12,
+            "with_partial_or_full": 21
+          }
+        }
+      },
+      "test": {
+        "total": {
+          "requests": 96,
+          "attempts": 672,
+          "distinct_choices_in_requests": 487,
+          "conditions": 2688,
+          "individual_passes": 750,
+          "all_conditions_passed": 124,
+          "with_pass": 32,
+          "with_partial_or_full": 54
+        },
+        "by_pair": {
+          "S16-S16": {
+            "requests": 24,
+            "attempts": 168,
+            "distinct_choices_in_requests": 112,
+            "conditions": 672,
+            "individual_passes": 476,
+            "all_conditions_passed": 93,
+            "with_pass": 19,
+            "with_partial_or_full": 23
+          },
+          "S16-S8": {
+            "requests": 24,
+            "attempts": 168,
+            "distinct_choices_in_requests": 134,
+            "conditions": 672,
+            "individual_passes": 0,
+            "all_conditions_passed": 0,
+            "with_pass": 0,
+            "with_partial_or_full": 0
+          },
+          "S8-S16": {
+            "requests": 24,
+            "attempts": 168,
+            "distinct_choices_in_requests": 121,
+            "conditions": 672,
+            "individual_passes": 21,
+            "all_conditions_passed": 1,
+            "with_pass": 1,
+            "with_partial_or_full": 8
+          },
+          "S8-S8": {
+            "requests": 24,
+            "attempts": 168,
+            "distinct_choices_in_requests": 120,
+            "conditions": 672,
+            "individual_passes": 253,
+            "all_conditions_passed": 30,
+            "with_pass": 12,
+            "with_partial_or_full": 23
+          }
+        }
+      }
+    },
+    "library": {
+      "play": {
+        "total": {
+          "requests": 768,
+          "attempts": 12288,
+          "distinct_choices_in_requests": 12288,
+          "conditions": 36864,
+          "individual_passes": 18901,
+          "all_conditions_passed": 4645,
+          "with_pass": 574,
+          "with_partial_or_full": 758
+        },
+        "by_pair": {
+          "S16-S16": {
+            "requests": 256,
+            "attempts": 4096,
+            "distinct_choices_in_requests": 4096,
+            "conditions": 12288,
+            "individual_passes": 10564,
+            "all_conditions_passed": 3080,
+            "with_pass": 251,
+            "with_partial_or_full": 256
+          },
+          "S8-S16": {
+            "requests": 256,
+            "attempts": 4096,
+            "distinct_choices_in_requests": 4096,
+            "conditions": 12288,
+            "individual_passes": 3161,
+            "all_conditions_passed": 469,
+            "with_pass": 145,
+            "with_partial_or_full": 249
+          },
+          "S8-S8": {
+            "requests": 256,
+            "attempts": 4096,
+            "distinct_choices_in_requests": 4096,
+            "conditions": 12288,
+            "individual_passes": 5176,
+            "all_conditions_passed": 1096,
+            "with_pass": 178,
+            "with_partial_or_full": 253
+          }
+        }
+      },
+      "validation": {
+        "total": {
+          "requests": 72,
+          "attempts": 1152,
+          "distinct_choices_in_requests": 1152,
+          "conditions": 4608,
+          "individual_passes": 2038,
+          "all_conditions_passed": 305,
+          "with_pass": 44,
+          "with_partial_or_full": 66
+        },
+        "by_pair": {
+          "S16-S16": {
+            "requests": 24,
+            "attempts": 384,
+            "distinct_choices_in_requests": 384,
+            "conditions": 1536,
+            "individual_passes": 1307,
+            "all_conditions_passed": 258,
+            "with_pass": 24,
+            "with_partial_or_full": 24
+          },
+          "S8-S16": {
+            "requests": 24,
+            "attempts": 384,
+            "distinct_choices_in_requests": 384,
+            "conditions": 1536,
+            "individual_passes": 244,
+            "all_conditions_passed": 14,
+            "with_pass": 9,
+            "with_partial_or_full": 20
+          },
+          "S8-S8": {
+            "requests": 24,
+            "attempts": 384,
+            "distinct_choices_in_requests": 384,
+            "conditions": 1536,
+            "individual_passes": 487,
+            "all_conditions_passed": 33,
+            "with_pass": 11,
+            "with_partial_or_full": 22
+          }
+        }
+      },
+      "test": {
+        "total": {
+          "requests": 128,
+          "attempts": 2048,
+          "distinct_choices_in_requests": 2048,
+          "conditions": 8192,
+          "individual_passes": 2785,
+          "all_conditions_passed": 416,
+          "with_pass": 64,
+          "with_partial_or_full": 112
+        },
+        "by_pair": {
+          "S16-S16": {
+            "requests": 32,
+            "attempts": 512,
+            "distinct_choices_in_requests": 512,
+            "conditions": 2048,
+            "individual_passes": 1618,
+            "all_conditions_passed": 335,
+            "with_pass": 28,
+            "with_partial_or_full": 31
+          },
+          "S16-S8": {
+            "requests": 32,
+            "attempts": 512,
+            "distinct_choices_in_requests": 512,
+            "conditions": 2048,
+            "individual_passes": 75,
+            "all_conditions_passed": 8,
+            "with_pass": 8,
+            "with_partial_or_full": 24
+          },
+          "S8-S16": {
+            "requests": 32,
+            "attempts": 512,
+            "distinct_choices_in_requests": 512,
+            "conditions": 2048,
+            "individual_passes": 282,
+            "all_conditions_passed": 14,
+            "with_pass": 8,
+            "with_partial_or_full": 26
+          },
+          "S8-S8": {
+            "requests": 32,
+            "attempts": 512,
+            "distinct_choices_in_requests": 512,
+            "conditions": 2048,
+            "individual_passes": 810,
+            "all_conditions_passed": 59,
+            "with_pass": 20,
+            "with_partial_or_full": 31
+          }
+        }
+      }
+    },
+    "powered": {
+      "play": {
+        "total": {
+          "requests": 768,
+          "attempts": 12288,
+          "distinct_choices_in_requests": 12288,
+          "conditions": 24576,
+          "individual_passes": 8852,
+          "all_conditions_passed": 1960,
+          "with_pass": 284,
+          "with_partial_or_full": 695
+        },
+        "by_pair": {
+          "S16-S16": {
+            "requests": 256,
+            "attempts": 4096,
+            "distinct_choices_in_requests": 4096,
+            "conditions": 8192,
+            "individual_passes": 4823,
+            "all_conditions_passed": 1174,
+            "with_pass": 91,
+            "with_partial_or_full": 256
+          },
+          "S8-S16": {
+            "requests": 256,
+            "attempts": 4096,
+            "distinct_choices_in_requests": 4096,
+            "conditions": 8192,
+            "individual_passes": 544,
+            "all_conditions_passed": 41,
+            "with_pass": 36,
+            "with_partial_or_full": 187
+          },
+          "S8-S8": {
+            "requests": 256,
+            "attempts": 4096,
+            "distinct_choices_in_requests": 4096,
+            "conditions": 8192,
+            "individual_passes": 3485,
+            "all_conditions_passed": 745,
+            "with_pass": 157,
+            "with_partial_or_full": 252
+          }
+        }
+      },
+      "validation": {
+        "total": {
+          "requests": 72,
+          "attempts": 1152,
+          "distinct_choices_in_requests": 1152,
+          "conditions": 4608,
+          "individual_passes": 2169,
+          "all_conditions_passed": 301,
+          "with_pass": 41,
+          "with_partial_or_full": 67
+        },
+        "by_pair": {
+          "S16-S16": {
+            "requests": 24,
+            "attempts": 384,
+            "distinct_choices_in_requests": 384,
+            "conditions": 1536,
+            "individual_passes": 1289,
+            "all_conditions_passed": 222,
+            "with_pass": 16,
+            "with_partial_or_full": 24
+          },
+          "S8-S16": {
+            "requests": 24,
+            "attempts": 384,
+            "distinct_choices_in_requests": 384,
+            "conditions": 1536,
+            "individual_passes": 124,
+            "all_conditions_passed": 5,
+            "with_pass": 5,
+            "with_partial_or_full": 19
+          },
+          "S8-S8": {
+            "requests": 24,
+            "attempts": 384,
+            "distinct_choices_in_requests": 384,
+            "conditions": 1536,
+            "individual_passes": 756,
+            "all_conditions_passed": 74,
+            "with_pass": 20,
+            "with_partial_or_full": 24
+          }
+        }
+      },
+      "test": {
+        "total": {
+          "requests": 128,
+          "attempts": 2048,
+          "distinct_choices_in_requests": 2048,
+          "conditions": 8192,
+          "individual_passes": 3134,
+          "all_conditions_passed": 520,
+          "with_pass": 73,
+          "with_partial_or_full": 119
+        },
+        "by_pair": {
+          "S16-S16": {
+            "requests": 32,
+            "attempts": 512,
+            "distinct_choices_in_requests": 512,
+            "conditions": 2048,
+            "individual_passes": 1856,
+            "all_conditions_passed": 398,
+            "with_pass": 31,
+            "with_partial_or_full": 32
+          },
+          "S16-S8": {
+            "requests": 32,
+            "attempts": 512,
+            "distinct_choices_in_requests": 512,
+            "conditions": 2048,
+            "individual_passes": 85,
+            "all_conditions_passed": 9,
+            "with_pass": 9,
+            "with_partial_or_full": 28
+          },
+          "S8-S16": {
+            "requests": 32,
+            "attempts": 512,
+            "distinct_choices_in_requests": 512,
+            "conditions": 2048,
+            "individual_passes": 130,
+            "all_conditions_passed": 6,
+            "with_pass": 6,
+            "with_partial_or_full": 27
+          },
+          "S8-S8": {
+            "requests": 32,
+            "attempts": 512,
+            "distinct_choices_in_requests": 512,
+            "conditions": 2048,
+            "individual_passes": 1063,
+            "all_conditions_passed": 107,
+            "with_pass": 27,
+            "with_partial_or_full": 32
+          }
+        }
+      }
+    }
+  }
+}

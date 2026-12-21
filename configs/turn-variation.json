@@ -1,0 +1,54 @@
+{
+  "version": "atompile-turn-variation-1",
+  "policy": "903ff2acc5f06f17f98a97b675fbfb88724be1e35fb5cd7324bbdc8c0b86b12c",
+  "baseline": "040b770e70d388bc9a5c3ca80a5a0a043317675a7da877f0699122b44696715f",
+  "validation_seen": "d8d24b4d9a585e012c5029936a87aed820e9345c5e7a8bdc105efaad787cb94a",
+  "conditions": {
+    "raw": 0,
+    "half": 0.5,
+    "swap": 1
+  },
+  "objective": [
+    "delivery",
+    "pass"
+  ],
+  "horizons": [
+    "short",
+    "full"
+  ],
+  "steps": [
+    "sft",
+    "league"
+  ],
+  "fit": "For the LoRA residual only, scale the projection onto the mean direction of the supervised hidden states by (perpendicular energy / parallel energy)^condition. Normalize the resulting input by its RMS. Leave native logits unchanged. No fit on play or validation.",
+  "pass": "Add one to the supervised utility for any action passing all conditions. Award +1 to the sole all-pass player in a duel, -1 to the other. Use original payoffs otherwise.",
+  "reference": "Reuse both raw delivery controls for each horizon from the full-turn study.",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "selection": "Keep all six combinations separately. Use the three-seed mean probability for decisions. No winner selection or tuning.",
+  "controls": [
+    "training_mean",
+    "training_pass",
+    "training_utility",
+    "training_league_mode"
+  ],
+  "metric": "Held-out all-pass requests using one choice, ties reported alongside mean credited delivery. Also show support by mesh, number of codes used, most frequent code, and change relative to always using the modal code on supervised requests.",
+  "contrasts": [
+    [
+      "swap.delivery.league",
+      "raw.delivery.league"
+    ],
+    [
+      "swap.pass.league",
+      "swap.delivery.league"
+    ],
+    [
+      "swap.pass.league",
+      "swap.pass.sft"
+    ]
+  ],
+  "primary": "The 336 remaining requests, trained and evaluated on full cycles. Compare in pairs by the same 24-cell rule as full-policy. Separately evaluate short-trained choices on short and full trials. The original v1 short results have been seen. Treat as follow-up analysis."
+}

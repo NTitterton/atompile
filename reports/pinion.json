@@ -1,0 +1,316 @@
+{
+  "source": "Diamondback Blocks/3nm_pinion_bearing.mmp",
+  "model": "model.safetensors",
+  "summary": {
+    "policy": {
+      "feasible": 10,
+      "tasks": 10,
+      "optimal": 6,
+      "mean_rank": 2.299999952316284,
+      "feasible_cost_gap": 0.030476713553071022
+    },
+    "gap_rule": {
+      "feasible": 8,
+      "tasks": 10,
+      "optimal": 0,
+      "mean_rank": 19.0,
+      "feasible_cost_gap": 0.9172857999801636
+    },
+    "policy_verify5": {
+      "feasible": 10,
+      "tasks": 10,
+      "optimal": 10,
+      "mean_rank": 1.0,
+      "feasible_cost_gap": 0.0
+    },
+    "oracle": {
+      "feasible": 10,
+      "tasks": 10,
+      "optimal": 10,
+      "mean_rank": 1.0,
+      "feasible_cost_gap": 0.0
+    }
+  },
+  "tasks": [
+    {
+      "load_nn": 1.0,
+      "goal": "smooth",
+      "policy": {
+        "id": "pinion_A9x13_Z25x6_0",
+        "support_nn": 1.0868801042870788,
+        "peak_torque_pn_nm": 14.850849447551516,
+        "feasible": true
+      },
+      "gap_rule": {
+        "id": "pinion_A9x13_A14x10_0",
+        "support_nn": 6.09042899164823,
+        "peak_torque_pn_nm": 58.10945165334481,
+        "feasible": true
+      },
+      "policy_verify5": {
+        "id": "pinion_A9x13_Z25x6_0",
+        "support_nn": 1.0868801042870788,
+        "peak_torque_pn_nm": 14.850849447551516,
+        "feasible": true
+      },
+      "oracle": {
+        "id": "pinion_A9x13_Z25x6_0",
+        "support_nn": 1.0868801042870788,
+        "peak_torque_pn_nm": 14.850849447551516,
+        "feasible": true
+      }
+    },
+    {
+      "load_nn": 1.0,
+      "goal": "light",
+      "policy": {
+        "id": "pinion_A9x13_A14x6_0",
+        "support_nn": 3.285622802107018,
+        "peak_torque_pn_nm": 32.27233245681069,
+        "feasible": true
+      },
+      "gap_rule": {
+        "id": "pinion_A9x13_A14x10_0",
+        "support_nn": 6.09042899164823,
+        "peak_torque_pn_nm": 58.10945165334481,
+        "feasible": true
+      },
+      "policy_verify5": {
+        "id": "pinion_A9x13_A14x6_0.35",
+        "support_nn": 3.2949986470649146,
+        "peak_torque_pn_nm": 30.585352072206728,
+        "feasible": true
+      },
+      "oracle": {
+        "id": "pinion_A9x13_A14x6_0.35",
+        "support_nn": 3.2949986470649146,
+        "peak_torque_pn_nm": 30.585352072206728,
+        "feasible": true
+      }
+    },
+    {
+      "load_nn": 2.0,
+      "goal": "smooth",
+      "policy": {
+        "id": "pinion_A9x13_A14x6_0",
+        "support_nn": 3.285622802107018,
+        "peak_torque_pn_nm": 32.27233245681069,
+        "feasible": true
+      },
+      "gap_rule": {
+        "id": "pinion_A9x13_A14x10_0",
+        "support_nn": 6.09042899164823,
+        "peak_torque_pn_nm": 58.10945165334481,
+        "feasible": true
+      },
+      "policy_verify5": {
+        "id": "pinion_A9x13_A14x6_0.35",
+        "support_nn": 3.2949986470649146,
+        "peak_torque_pn_nm": 30.585352072206728,
+        "feasible": true
+      },
+      "oracle": {
+        "id": "pinion_A9x13_A14x6_0.35",
+        "support_nn": 3.2949986470649146,
+        "peak_torque_pn_nm": 30.585352072206728,
+        "feasible": true
+      }
+    },
+    {
+      "load_nn": 2.0,
+      "goal": "light",
+      "policy": {
+        "id": "pinion_A9x13_A14x6_0",
+        "support_nn": 3.285622802107018,
+        "peak_torque_pn_nm": 32.27233245681069,
+        "feasible": true
+      },
+      "gap_rule": {
+        "id": "pinion_A9x13_A14x10_0",
+        "support_nn": 6.09042899164823,
+        "peak_torque_pn_nm": 58.10945165334481,
+        "feasible": true
+      },
+      "policy_verify5": {
+        "id": "pinion_A9x13_A14x6_0.35",
+        "support_nn": 3.2949986470649146,
+        "peak_torque_pn_nm": 30.585352072206728,
+        "feasible": true
+      },
+      "oracle": {
+        "id": "pinion_A9x13_A14x6_0.35",
+        "support_nn": 3.2949986470649146,
+        "peak_torque_pn_nm": 30.585352072206728,
+        "feasible": true
+      }
+    },
+    {
+      "load_nn": 4.0,
+      "goal": "smooth",
+      "policy": {
+        "id": "pinion_A9x13_A14x8_0.35",
+        "support_nn": 4.525423771441274,
+        "peak_torque_pn_nm": 41.144249255476936,
+        "feasible": true
+      },
+      "gap_rule": {
+        "id": "pinion_A9x13_A14x10_0",
+        "support_nn": 6.09042899164823,
+        "peak_torque_pn_nm": 58.10945165334481,
+        "feasible": true
+      },
+      "policy_verify5": {
+        "id": "pinion_A9x13_A14x8_0.35",
+        "support_nn": 4.525423771441274,
+        "peak_torque_pn_nm": 41.144249255476936,
+        "feasible": true
+      },
+      "oracle": {
+        "id": "pinion_A9x13_A14x8_0.35",
+        "support_nn": 4.525423771441274,
+        "peak_torque_pn_nm": 41.144249255476936,
+        "feasible": true
+      }
+    },
+    {
+      "load_nn": 4.0,
+      "goal": "light",
+      "policy": {
+        "id": "pinion_A9x13_A14x8_0.35",
+        "support_nn": 4.525423771441274,
+        "peak_torque_pn_nm": 41.144249255476936,
+        "feasible": true
+      },
+      "gap_rule": {
+        "id": "pinion_A9x13_A14x10_0",
+        "support_nn": 6.09042899164823,
+        "peak_torque_pn_nm": 58.10945165334481,
+        "feasible": true
+      },
+      "policy_verify5": {
+        "id": "pinion_A9x13_Z24x4_0",
+        "support_nn": 6.211144157611474,
+        "peak_torque_pn_nm": 48.488605898280284,
+        "feasible": true
+      },
+      "oracle": {
+        "id": "pinion_A9x13_Z24x4_0",
+        "support_nn": 6.211144157611474,
+        "peak_torque_pn_nm": 48.488605898280284,
+        "feasible": true
+      }
+    },
+    {
+      "load_nn": 6.0,
+      "goal": "smooth",
+      "policy": {
+        "id": "pinion_A9x13_Z24x4_0",
+        "support_nn": 6.211144157611474,
+        "peak_torque_pn_nm": 48.488605898280284,
+        "feasible": true
+      },
+      "gap_rule": {
+        "id": "pinion_A9x13_A14x10_0",
+        "support_nn": 6.09042899164823,
+        "peak_torque_pn_nm": 58.10945165334481,
+        "feasible": true
+      },
+      "policy_verify5": {
+        "id": "pinion_A9x13_Z24x4_0",
+        "support_nn": 6.211144157611474,
+        "peak_torque_pn_nm": 48.488605898280284,
+        "feasible": true
+      },
+      "oracle": {
+        "id": "pinion_A9x13_Z24x4_0",
+        "support_nn": 6.211144157611474,
+        "peak_torque_pn_nm": 48.488605898280284,
+        "feasible": true
+      }
+    },
+    {
+      "load_nn": 6.0,
+      "goal": "light",
+      "policy": {
+        "id": "pinion_A9x13_Z24x4_0",
+        "support_nn": 6.211144157611474,
+        "peak_torque_pn_nm": 48.488605898280284,
+        "feasible": true
+      },
+      "gap_rule": {
+        "id": "pinion_A9x13_A14x10_0",
+        "support_nn": 6.09042899164823,
+        "peak_torque_pn_nm": 58.10945165334481,
+        "feasible": true
+      },
+      "policy_verify5": {
+        "id": "pinion_A9x13_Z24x4_0",
+        "support_nn": 6.211144157611474,
+        "peak_torque_pn_nm": 48.488605898280284,
+        "feasible": true
+      },
+      "oracle": {
+        "id": "pinion_A9x13_Z24x4_0",
+        "support_nn": 6.211144157611474,
+        "peak_torque_pn_nm": 48.488605898280284,
+        "feasible": true
+      }
+    },
+    {
+      "load_nn": 8.0,
+      "goal": "smooth",
+      "policy": {
+        "id": "pinion_A9x13_Z24x5_0",
+        "support_nn": 8.034809967889174,
+        "peak_torque_pn_nm": 58.21408034592671,
+        "feasible": true
+      },
+      "gap_rule": {
+        "id": "pinion_A9x13_A14x10_0",
+        "support_nn": 6.09042899164823,
+        "peak_torque_pn_nm": 58.10945165334481,
+        "feasible": false
+      },
+      "policy_verify5": {
+        "id": "pinion_A9x13_Z24x5_0",
+        "support_nn": 8.034809967889174,
+        "peak_torque_pn_nm": 58.21408034592671,
+        "feasible": true
+      },
+      "oracle": {
+        "id": "pinion_A9x13_Z24x5_0",
+        "support_nn": 8.034809967889174,
+        "peak_torque_pn_nm": 58.21408034592671,
+        "feasible": true
+      }
+    },
+    {
+      "load_nn": 8.0,
+      "goal": "light",
+      "policy": {
+        "id": "pinion_A9x13_Z24x5_0",
+        "support_nn": 8.034809967889174,
+        "peak_torque_pn_nm": 58.21408034592671,
+        "feasible": true
+      },
+      "gap_rule": {
+        "id": "pinion_A9x13_A14x10_0",
+        "support_nn": 6.09042899164823,
+        "peak_torque_pn_nm": 58.10945165334481,
+        "feasible": false
+      },
+      "policy_verify5": {
+        "id": "pinion_A9x13_Z24x5_0",
+        "support_nn": 8.034809967889174,
+        "peak_torque_pn_nm": 58.21408034592671,
+        "feasible": true
+      },
+      "oracle": {
+        "id": "pinion_A9x13_Z24x5_0",
+        "support_nn": 8.034809967889174,
+        "peak_torque_pn_nm": 58.21408034592671,
+        "feasible": true
+      }
+    }
+  ]
+}

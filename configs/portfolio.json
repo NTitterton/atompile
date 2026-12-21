@@ -1,0 +1,26 @@
+{
+  "version": "drive-portfolio-v1",
+  "study": "0af05cd0a679de5e1b6c8681dc618db2c02201cae10010331f857bf3eba1cf72",
+  "measurements": "b4c926aadb14b2f183e72c24b6c40d44fc4d37dab1550cd54c57151a0d85b423",
+  "train": {
+    "gears": ["B8-B8", "P6-P6", "S16-S16", "S8-S8"],
+    "pairs": 1233,
+    "target": "paired differences in full-cycle mean delivered fraction at 5 fs, with zero for failures",
+    "normalization": "RMS of training feature differences within each fit, discard columns below 1e-10",
+    "strengths": [0.0001, 0.001, 0.01, 0.1, 1.0],
+    "criterion": "minimum pooled mean squared error holding out each training mesh, prefer larger penalty on a tie",
+    "groups": ["all", "nominal", "closer", "wider", "overload", "alternate_speed"],
+    "summaries": ["passed", "delivered", "completed", "reaction", "ratio", "phase", "gap", "utility"],
+    "other": ["minimum", "league"]
+  },
+  "test": {
+    "policies": ["v1", "robust_subset.617.selected", "robust_subset.1279.selected", "robust_subset.8029.selected", "cycle_subset.617.selected", "cycle_subset.1279.selected", "cycle_subset.8029.selected"],
+    "order": "first occurrence, compare scores rounded to 10 decimal places, retain duplicate votes only for plurality",
+    "controls": ["v1", "plurality", "league", "delivered"],
+    "primary": "learned minus league, change in mean delivered fraction across all 384 requests, averaged over four cases, failures zero",
+    "ceiling": "best mean among proposals per request with full knowledge of the four outcomes",
+    "draws": 8192,
+    "seed": 613597,
+    "percentiles": [5, 95]
+  }
+}

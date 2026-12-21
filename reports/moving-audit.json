@@ -1,0 +1,42 @@
+{
+  "sha256": "6dc046f429a8c367c2739d0a28b738e8b02438cd74c7d55962655bd658e5f7de",
+  "fragments": 4908,
+  "observations": 5008,
+  "midpoints": 72,
+  "parent_frames": 2504,
+  "points": {
+    "airebo": 14868,
+    "pbe": 20,
+    "xtb": 14868
+  },
+  "failed": [
+    [
+      "pbe",
+      4706,
+      "toward"
+    ],
+    [
+      "pbe",
+      4846,
+      "stay"
+    ],
+    [
+      "pbe",
+      4846,
+      "away"
+    ],
+    [
+      "pbe",
+      4846,
+      "toward"
+    ]
+  ],
+  "force_vectors": 1678935,
+  "questions": 9822,
+  "distinct_prompts": 9458,
+  "primary": {
+    "n": 3360,
+    "mean_regret_ev": 0.017998639950901105,
+    "agree": 1222
+  }
+}

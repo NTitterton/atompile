@@ -1,0 +1,630 @@
+{
+  "inputs": {
+    "script": "aa2ccfc71e417b3c1dbb12cf48811b77036aa7eb42ea1c169288857c70944130",
+    "budget": "4777a1f1821250788e5a6662db6a092cac9152ae0afe0ad5e5cc1c14e565cd94",
+    "choices": "1811e0822bbfd01bb4fb63f019174b3a23a77799b5f021afc1d29dc17a723ecc"
+  },
+  "replays": {
+    "requests": 128,
+    "trials": 2240,
+    "steps": 255415200,
+    "receipts": "9fd4d13dc8c80cb6ed23a650ee685ed84e3d25515758c8c22cf438dab1fa4fb4"
+  },
+  "receipts": "47ef40be785fb45696043660f327240d4695fc5bc586a7b183690d61f828e336",
+  "independent_checks": 32,
+  "independent_steps": 892800,
+  "familiar": {
+    "league1": {
+      "total": {
+        "n": 384,
+        "four": 216,
+        "one": 259,
+        "two": 260,
+        "late": 2,
+        "recovered": 3,
+        "lost_after_four": 13,
+        "late_reasons": {
+          "settled": 2,
+          "support": 1,
+          "clearance": 1
+        },
+        "recovered_reasons": {
+          "throughput": 1,
+          "settled": 2
+        }
+      },
+      "duties": {
+        "warm": {
+          "n": 96,
+          "four": 73,
+          "one": 69,
+          "two": 71,
+          "late": 0,
+          "recovered": 2,
+          "lost_after_four": 5,
+          "late_reasons": {},
+          "recovered_reasons": {
+            "settled": 2
+          }
+        },
+        "overload_and_faster": {
+          "n": 96,
+          "four": 75,
+          "one": 73,
+          "two": 72,
+          "late": 1,
+          "recovered": 0,
+          "lost_after_four": 5,
+          "late_reasons": {
+            "settled": 1,
+            "support": 1,
+            "clearance": 1
+          },
+          "recovered_reasons": {}
+        },
+        "cold": {
+          "n": 96,
+          "four": 37,
+          "one": 57,
+          "two": 58,
+          "late": 0,
+          "recovered": 1,
+          "lost_after_four": 3,
+          "late_reasons": {},
+          "recovered_reasons": {
+            "throughput": 1
+          }
+        },
+        "cold_reverse": {
+          "n": 96,
+          "four": 31,
+          "one": 60,
+          "two": 59,
+          "late": 1,
+          "recovered": 0,
+          "lost_after_four": 0,
+          "late_reasons": {
+            "settled": 1
+          },
+          "recovered_reasons": {}
+        }
+      }
+    },
+    "league4": {
+      "total": {
+        "n": 384,
+        "four": 226,
+        "one": 267,
+        "two": 266,
+        "late": 7,
+        "recovered": 6,
+        "lost_after_four": 18,
+        "late_reasons": {
+          "settled": 7,
+          "throughput": 2,
+          "support": 3,
+          "clearance": 3
+        },
+        "recovered_reasons": {
+          "settled": 4,
+          "throughput": 3
+        }
+      },
+      "duties": {
+        "warm": {
+          "n": 96,
+          "four": 82,
+          "one": 77,
+          "two": 77,
+          "late": 2,
+          "recovered": 2,
+          "lost_after_four": 8,
+          "late_reasons": {
+            "settled": 2
+          },
+          "recovered_reasons": {
+            "settled": 2
+          }
+        },
+        "overload_and_faster": {
+          "n": 96,
+          "four": 83,
+          "one": 79,
+          "two": 76,
+          "late": 4,
+          "recovered": 1,
+          "lost_after_four": 7,
+          "late_reasons": {
+            "throughput": 2,
+            "settled": 4,
+            "support": 3,
+            "clearance": 3
+          },
+          "recovered_reasons": {
+            "settled": 1
+          }
+        },
+        "cold": {
+          "n": 96,
+          "four": 35,
+          "one": 58,
+          "two": 60,
+          "late": 0,
+          "recovered": 2,
+          "lost_after_four": 2,
+          "late_reasons": {},
+          "recovered_reasons": {
+            "throughput": 2,
+            "settled": 1
+          }
+        },
+        "cold_reverse": {
+          "n": 96,
+          "four": 26,
+          "one": 53,
+          "two": 53,
+          "late": 1,
+          "recovered": 1,
+          "lost_after_four": 1,
+          "late_reasons": {
+            "settled": 1
+          },
+          "recovered_reasons": {
+            "throughput": 1
+          }
+        }
+      }
+    },
+    "lookup1": {
+      "total": {
+        "n": 384,
+        "four": 215,
+        "one": 264,
+        "two": 263,
+        "late": 6,
+        "recovered": 5,
+        "lost_after_four": 20,
+        "late_reasons": {
+          "support": 5,
+          "settled": 5,
+          "clearance": 3,
+          "throughput": 1
+        },
+        "recovered_reasons": {
+          "settled": 3,
+          "throughput": 3
+        }
+      },
+      "duties": {
+        "warm": {
+          "n": 96,
+          "four": 75,
+          "one": 74,
+          "two": 73,
+          "late": 2,
+          "recovered": 1,
+          "lost_after_four": 8,
+          "late_reasons": {
+            "settled": 2,
+            "support": 1
+          },
+          "recovered_reasons": {
+            "settled": 1
+          }
+        },
+        "overload_and_faster": {
+          "n": 96,
+          "four": 77,
+          "one": 72,
+          "two": 70,
+          "late": 3,
+          "recovered": 1,
+          "lost_after_four": 10,
+          "late_reasons": {
+            "settled": 3,
+            "support": 3,
+            "clearance": 3,
+            "throughput": 1
+          },
+          "recovered_reasons": {
+            "settled": 1
+          }
+        },
+        "cold": {
+          "n": 96,
+          "four": 29,
+          "one": 55,
+          "two": 57,
+          "late": 1,
+          "recovered": 3,
+          "lost_after_four": 2,
+          "late_reasons": {
+            "support": 1
+          },
+          "recovered_reasons": {
+            "throughput": 3,
+            "settled": 1
+          }
+        },
+        "cold_reverse": {
+          "n": 96,
+          "four": 34,
+          "one": 63,
+          "two": 63,
+          "late": 0,
+          "recovered": 0,
+          "lost_after_four": 0,
+          "late_reasons": {},
+          "recovered_reasons": {}
+        }
+      }
+    },
+    "lookup4": {
+      "total": {
+        "n": 384,
+        "four": 223,
+        "one": 266,
+        "two": 267,
+        "late": 5,
+        "recovered": 6,
+        "lost_after_four": 21,
+        "late_reasons": {
+          "settled": 5,
+          "support": 3,
+          "clearance": 3,
+          "throughput": 1
+        },
+        "recovered_reasons": {
+          "settled": 4,
+          "throughput": 3
+        }
+      },
+      "duties": {
+        "warm": {
+          "n": 96,
+          "four": 82,
+          "one": 77,
+          "two": 78,
+          "late": 1,
+          "recovered": 2,
+          "lost_after_four": 8,
+          "late_reasons": {
+            "settled": 1
+          },
+          "recovered_reasons": {
+            "settled": 2
+          }
+        },
+        "overload_and_faster": {
+          "n": 96,
+          "four": 83,
+          "one": 76,
+          "two": 74,
+          "late": 3,
+          "recovered": 1,
+          "lost_after_four": 10,
+          "late_reasons": {
+            "settled": 3,
+            "support": 3,
+            "clearance": 3,
+            "throughput": 1
+          },
+          "recovered_reasons": {
+            "settled": 1
+          }
+        },
+        "cold": {
+          "n": 96,
+          "four": 27,
+          "one": 57,
+          "two": 59,
+          "late": 0,
+          "recovered": 2,
+          "lost_after_four": 1,
+          "late_reasons": {},
+          "recovered_reasons": {
+            "throughput": 2,
+            "settled": 1
+          }
+        },
+        "cold_reverse": {
+          "n": 96,
+          "four": 31,
+          "one": 56,
+          "two": 56,
+          "late": 1,
+          "recovered": 1,
+          "lost_after_four": 2,
+          "late_reasons": {
+            "settled": 1
+          },
+          "recovered_reasons": {
+            "throughput": 1
+          }
+        }
+      }
+    }
+  },
+  "reversed": {
+    "league1": {
+      "total": {
+        "n": 128,
+        "four": 40,
+        "one": 37,
+        "two": 35,
+        "late": 2,
+        "recovered": 0,
+        "lost_after_four": 10,
+        "late_reasons": {
+          "settled": 2,
+          "throughput": 1
+        },
+        "recovered_reasons": {}
+      },
+      "duties": {
+        "warm": {
+          "n": 32,
+          "four": 13,
+          "one": 10,
+          "two": 10,
+          "late": 0,
+          "recovered": 0,
+          "lost_after_four": 3,
+          "late_reasons": {},
+          "recovered_reasons": {}
+        },
+        "overload_and_faster": {
+          "n": 32,
+          "four": 13,
+          "one": 10,
+          "two": 10,
+          "late": 0,
+          "recovered": 0,
+          "lost_after_four": 3,
+          "late_reasons": {},
+          "recovered_reasons": {}
+        },
+        "cold": {
+          "n": 32,
+          "four": 9,
+          "one": 8,
+          "two": 8,
+          "late": 0,
+          "recovered": 0,
+          "lost_after_four": 2,
+          "late_reasons": {},
+          "recovered_reasons": {}
+        },
+        "cold_reverse": {
+          "n": 32,
+          "four": 5,
+          "one": 9,
+          "two": 7,
+          "late": 2,
+          "recovered": 0,
+          "lost_after_four": 2,
+          "late_reasons": {
+            "settled": 2,
+            "throughput": 1
+          },
+          "recovered_reasons": {}
+        }
+      }
+    },
+    "league4": {
+      "total": {
+        "n": 128,
+        "four": 42,
+        "one": 41,
+        "two": 39,
+        "late": 2,
+        "recovered": 0,
+        "lost_after_four": 8,
+        "late_reasons": {
+          "settled": 2,
+          "throughput": 1
+        },
+        "recovered_reasons": {}
+      },
+      "duties": {
+        "warm": {
+          "n": 32,
+          "four": 13,
+          "one": 11,
+          "two": 11,
+          "late": 0,
+          "recovered": 0,
+          "lost_after_four": 2,
+          "late_reasons": {},
+          "recovered_reasons": {}
+        },
+        "overload_and_faster": {
+          "n": 32,
+          "four": 13,
+          "one": 11,
+          "two": 11,
+          "late": 0,
+          "recovered": 0,
+          "lost_after_four": 2,
+          "late_reasons": {},
+          "recovered_reasons": {}
+        },
+        "cold": {
+          "n": 32,
+          "four": 10,
+          "one": 9,
+          "two": 9,
+          "late": 0,
+          "recovered": 0,
+          "lost_after_four": 2,
+          "late_reasons": {},
+          "recovered_reasons": {}
+        },
+        "cold_reverse": {
+          "n": 32,
+          "four": 6,
+          "one": 10,
+          "two": 8,
+          "late": 2,
+          "recovered": 0,
+          "lost_after_four": 2,
+          "late_reasons": {
+            "settled": 2,
+            "throughput": 1
+          },
+          "recovered_reasons": {}
+        }
+      }
+    },
+    "lookup1": {
+      "total": {
+        "n": 128,
+        "four": 53,
+        "one": 58,
+        "two": 53,
+        "late": 7,
+        "recovered": 2,
+        "lost_after_four": 7,
+        "late_reasons": {
+          "settled": 7,
+          "throughput": 1
+        },
+        "recovered_reasons": {
+          "settled": 2
+        }
+      },
+      "duties": {
+        "warm": {
+          "n": 32,
+          "four": 20,
+          "one": 17,
+          "two": 16,
+          "late": 3,
+          "recovered": 2,
+          "lost_after_four": 4,
+          "late_reasons": {
+            "settled": 3
+          },
+          "recovered_reasons": {
+            "settled": 2
+          }
+        },
+        "overload_and_faster": {
+          "n": 32,
+          "four": 19,
+          "one": 19,
+          "two": 18,
+          "late": 1,
+          "recovered": 0,
+          "lost_after_four": 1,
+          "late_reasons": {
+            "settled": 1
+          },
+          "recovered_reasons": {}
+        },
+        "cold": {
+          "n": 32,
+          "four": 8,
+          "one": 13,
+          "two": 11,
+          "late": 2,
+          "recovered": 0,
+          "lost_after_four": 0,
+          "late_reasons": {
+            "settled": 2
+          },
+          "recovered_reasons": {}
+        },
+        "cold_reverse": {
+          "n": 32,
+          "four": 6,
+          "one": 9,
+          "two": 8,
+          "late": 1,
+          "recovered": 0,
+          "lost_after_four": 2,
+          "late_reasons": {
+            "throughput": 1,
+            "settled": 1
+          },
+          "recovered_reasons": {}
+        }
+      }
+    },
+    "lookup4": {
+      "total": {
+        "n": 128,
+        "four": 60,
+        "one": 64,
+        "two": 63,
+        "late": 4,
+        "recovered": 3,
+        "lost_after_four": 7,
+        "late_reasons": {
+          "settled": 4,
+          "throughput": 1
+        },
+        "recovered_reasons": {
+          "settled": 3
+        }
+      },
+      "duties": {
+        "warm": {
+          "n": 32,
+          "four": 22,
+          "one": 19,
+          "two": 19,
+          "late": 2,
+          "recovered": 2,
+          "lost_after_four": 3,
+          "late_reasons": {
+            "settled": 2
+          },
+          "recovered_reasons": {
+            "settled": 2
+          }
+        },
+        "overload_and_faster": {
+          "n": 32,
+          "four": 22,
+          "one": 21,
+          "two": 21,
+          "late": 0,
+          "recovered": 0,
+          "lost_after_four": 1,
+          "late_reasons": {},
+          "recovered_reasons": {}
+        },
+        "cold": {
+          "n": 32,
+          "four": 9,
+          "one": 15,
+          "two": 14,
+          "late": 1,
+          "recovered": 0,
+          "lost_after_four": 1,
+          "late_reasons": {
+            "settled": 1
+          },
+          "recovered_reasons": {}
+        },
+        "cold_reverse": {
+          "n": 32,
+          "four": 7,
+          "one": 9,
+          "two": 9,
+          "late": 1,
+          "recovered": 1,
+          "lost_after_four": 2,
+          "late_reasons": {
+            "throughput": 1,
+            "settled": 1
+          },
+          "recovered_reasons": {
+            "settled": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "reference": "324798836db3ffc223089526c35e03579c242ca112658f0cb9738a723ed90b85",
+  "comparison": "9643030deb9383ce35ec1abf30df55fe2309f6d0d3c744b021e239d5289cf604",
+  "grade_differences": 0,
+  "roles": {
+    "train": {
+      "questions": 4800,
+      "grades": 12960000,
+      "comparison_sha256": "1d8779d09ce7ec998badf72c47b25f8f79dc97d164183c37e516f86701bdba74",
+      "composite_differences": 72,
+      "largest_change": 1.1102230246251565e-16,
+      "changed_moves": 0,
+      "changed_after_rounding": 0
+    },
+    "play": {
+      "questions": 4800,
+      "grades": 12960000,
+      "comparison_sha256": "1e3afe07e29637e160e96a8819a4efcfa66bf358aec1eaea02c707d4063649a4",
+      "composite_differences": 80,
+      "largest_change": 1.1102230246251565e-16,
+      "changed_moves": 0,
+      "changed_after_rounding": 0
+    },
+    "validation": {
+      "questions": 384,
+      "grades": 1036800,
+      "comparison_sha256": "46e18af96986c7a0b1deee803bdc072e12b3e443ea516215999f2589ebb5d4f8",
+      "composite_differences": 2,
+      "largest_change": 2.7755575615628914e-17,
+      "changed_moves": 0,
+      "changed_after_rounding": 0
+    },
+    "test": {
+      "questions": 960,
+      "grades": 2592000,
+      "comparison_sha256": "48f1159df8a868293b8c6dc8c3f7a3c019f6bffee2bbecb475ae6540da99adf5",
+      "composite_differences": 7,
+      "largest_change": 5.551115123125783e-17,
+      "changed_moves": 0,
+      "changed_after_rounding": 0
+    }
+  }
+}

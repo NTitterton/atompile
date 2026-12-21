@@ -1,0 +1,68 @@
+{
+  "theory": "PBE+MBD, 400K",
+  "colabfit_check": {
+    "max_abs_position_difference_angstrom": 5.000000000165983e-05,
+    "max_abs_force_difference_ev_a": 2.1717022693934496e-05,
+    "mean_energy_offset_ev": 0.002661345789273971,
+    "max_abs_centered_energy_difference_ev": 3.59520381086869e-07
+  },
+  "source": "https://sgdml.org/secure_proxy.php?file=repo/datasets/md22_double-walled_nanotube.npz",
+  "sha256": "8695d9505da709f125b6e7eb38377ff9debf490eb0fb80ad93bbf0620451ceff",
+  "model": "isayevlab/aimnet2-wb97m-d3",
+  "revision": "9f251a1400101048e2a71f4d28e3c5116bde18eb",
+  "members": 4,
+  "frames": 5032,
+  "metrics": {
+    "net_force_nn": {
+      "mae": 6.362596190229173,
+      "rmse": 8.693621583299743,
+      "zero_rmse": 3.534163566314761,
+      "pearson": 0.6365367634862715,
+      "sign_accuracy": 0.6838235294117647
+    },
+    "axial_force_nn": {
+      "mae": 2.836892755876351,
+      "rmse": 3.7978984154070483,
+      "zero_rmse": 0.8219667549734228,
+      "pearson": 0.25354295132993243,
+      "sign_accuracy": 0.5864467408585056
+    },
+    "lateral_force_nn": {
+      "mae": 5.429927296371881,
+      "rmse": 8.412552849305891,
+      "zero_rmse": 3.5021568113625103,
+      "pearson": 0.6495291963045771,
+      "sign_accuracy": 0.745561738208797
+    },
+    "axial_torque_pn_nm": {
+      "mae": 989.3322707995345,
+      "rmse": 1258.6146031259036,
+      "zero_rmse": 354.3413521695771,
+      "pearson": 0.22423872840880044,
+      "sign_accuracy": 0.5864467408585056
+    },
+    "site_force_ev_a": {
+      "mae": 0.5499367923667378,
+      "rmse": 0.7681812283930752,
+      "zero_rmse": 1.013546989405179,
+      "pearson": 0.7704795379298197,
+      "sign_accuracy": 0.8075484466978903
+    },
+    "centered_energy_ev": {
+      "mae": 1.489539274612283,
+      "rmse": 2.0259932044005513,
+      "zero_rmse": 3.3451345763155156,
+      "pearson": 0.8350281763684443,
+      "sign_accuracy": 0.8209459459459459
+    }
+  },
+  "device": "NVIDIA GB10",
+  "torch": "2.12.1+cu130",
+  "max_translation_batch_difference_ev_a": 5.1975250244140625e-05,
+  "member_torque_rmse": [
+    1418.8951787310903,
+    1537.5874763006914,
+    4577.688712427542,
+    1822.6560594881314
+  ]
+}

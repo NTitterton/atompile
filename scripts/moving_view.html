@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where should the hydrogen move? · AtomPile</title>
+<style>
+:root{color-scheme:light dark;--paper:#faf9f6;--ink:#222c34;--muted:#4d616d;--grid:#d4d8d8;--panel:#fff;--warm:#a34518;--cool:#006664;--link:#295b98;--h:#ffb547;--soft:#ebefed;--carbon:#36566a;--good:#087053;--bad:#a93232}
+@media(prefers-color-scheme:dark){:root{--paper:#161b1f;--ink:#eff3f2;--muted:#b1c1cc;--grid:#3e4b50;--panel:#20272b;--warm:#ffac7a;--cool:#6cd2c6;--link:#95c6fd;--h:#ffbd61;--soft:#293336;--carbon:#87b3c8;--good:#6bd7ae;--bad:#ff9e93}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:32px clamp(14px,3vw,36px) 24px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(28px,4.4vw,50px)/1.1 Georgia,serif;letter-spacing:-.02em;margin:.28em 0}
+h2{font-size:17px;font-weight:620}
+p{max-width:88ch}
+small,.small,summary{font-size:13px;color:var(--muted)}
+.kicker{letter-spacing:.17em;text-transform:uppercase;font-size:11px;font-weight:670;color:var(--cool)}
+a{color:var(--link);text-underline-offset:.18em}
+select,button,input{font:inherit;color:inherit;accent-color:var(--cool)}
+select,button{background:var(--panel);border:1px solid var(--grid);border-radius:6px;min-height:40px;padding:7px 10px;max-width:100%}
+button:hover,select:hover{border-color:var(--cool)}
+button:disabled{opacity:.42}
+select{display:block;width:100%;text-overflow:ellipsis;margin-top:5px;font-size:15px}
+label{min-width:0;font-weight:550}
+.fields{display:grid;grid-template-columns:2.25fr 1fr 1fr 1fr;gap:12px;padding:20px 0}
+.fields label{color:var(--muted);font-size:12px}
+.fields select{color:var(--ink);font-weight:400}
+.exhibit{background:var(--panel);border:1px solid var(--grid);border-radius:10px;overflow:hidden}
+.upper{display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.22fr)}
+.upper>section,.lower{padding:clamp(14px,2vw,23px);min-width:0}
+.upper section+section{border-left:1px solid var(--grid)}
+.between,.runner{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+canvas{display:block;width:100%}
+#triangle{height:206px}
+#trace{height:190px;touch-action:pan-y}
+#decision{font:500 clamp(22px,2.55vw,30px)/1.18 Georgia,serif;min-height:2.35em}
+table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+td,th{text-align:right;padding:9px 5px;border-top:1px solid var(--grid);line-height:1.2}
+thead th{font-size:12px;color:var(--muted);border:0;vertical-align:bottom}
+th{font-weight:580}
+tr> :first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+td.best{font-weight:750;color:var(--good);background:color-mix(in srgb,var(--good) 9%,transparent)}
+td:last-child{font-weight:600}
+#verdict{font-size:14px;min-height:3.0em}
+.lower{border-top:1px solid var(--grid)}
+#time,#value,#address,#distance{font-variant-numeric:tabular-nums}
+#value{font-weight:610;color:var(--warm)}
+.runner{flex-wrap:nowrap;margin:4px 0 6px}
+.runner input{flex:1;min-width:25px;width:100%}
+.runner button{font-size:18px;width:44px}
+#time{font-size:14px;font-weight:600;min-width:58px}
+#summary{padding:12px 0 2px}
+footer{margin:14px 0;display:grid;gap:12px}
+summary{cursor:pointer}
+details>p{margin:.65em 0}
+code{overflow-wrap:anywhere}
+#mid{font-size:13px}
+#compare{font:inherit;max-width:100%;width:auto;margin:0}
+#meter{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#values .selected{color:var(--link)}
+#values .selected:before{content:"› "}
+#permalink{white-space:nowrap}
+@media(max-width:840px){.upper{grid-template-columns:1fr}.upper section+section{border-left:0;border-top:1px solid var(--grid)}.fields{grid-template-columns:1.75fr 1fr}#triangle{height:175px}#decision{min-height:0}#verdict{min-height:0}}
+@media(max-width:490px){main{padding-top:20px}.fields{grid-template-columns:1fr 1fr;gap:10px}.fields label:first-child,.fields label:last-child{grid-column:1/-1}select{font-size:16px}table{font-size:12px}td,th{padding:9px 2px}thead th{font-size:11px}.small,small{font-size:12px}#triangle{height:160px}.runner{gap:3px}}
+@media(max-width:355px){.fields{grid-template-columns:1fr}.upper>section,.lower{padding:12px}td,th{font-size:11.5px}#time{font-size:12px;min-width:49px}main{padding-left:10px;padding-right:10px}}
+@media(pointer:coarse){select,button,input[type=range]{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">AtomPile  ·  Moving contacts</div>
+<h1>Where should the hydrogen move?</h1>
+<p>Move a rim hydrogen 0.01 Å along the line to the bushing carbon, or leave it still. Compare the energy of each choice at one instant of the same gear simulation.</p>
+</header>
+<div class="fields">
+<label>Study and assembly<select id="assembly"></select></label>
+<label>Preparation<select id="plan"></select></label>
+<label>Motion<select id="stage"></select></label>
+<label>Rim site<select id="contact"></select></label>
+</div>
+<div class="exhibit">
+<div class="upper">
+<section>
+<div class="between"><h2>Contact geometry</h2><span class="small" id="distance"></span></div>
+<canvas id="triangle" role="img" aria-label="Contact in the plane of the three atoms"></canvas>
+<p class="small" id="atomNote">Three of 57 atoms, with distances to scale. The dashed line marks the tested direction.</p>
+</section>
+<section>
+<h2 id="decision"></h2>
+<table aria-label="Energy changes in millielectronvolts relative to no move">
+<thead><tr><th>Method</th><th>Away<br>meV</th><th>Toward<br>meV</th><th>Best move</th></tr></thead>
+<tbody id="values"></tbody>
+</table>
+<div id="verdict" role="status" aria-live="polite"></div>
+</section>
+</div>
+<section class="lower">
+<div class="between"><h2 id="meter"><label for="compare">Cost of choosing with</label> <select id="compare"><option value="6">AIREBO</option></select> <span>under GFN2-xTB</span></h2><span id="value"></span></div>
+<p class="small">Extra energy above the lowest of the three choices. The two rows below show the preferred moves at every sampled time.</p>
+<canvas id="trace" role="img" aria-label="Energy penalty over time and preferred moves"></canvas>
+<div class="runner">
+<button id="back" aria-label="Previous frame">−</button>
+<input id="step" type="range" aria-label="Time within this stage" value="30" min="0" max="60" step="1">
+<button id="next" aria-label="Next frame">+</button>
+<output id="time" for="step"></output>
+</div>
+<div class="between"><div class="small">↑ Away &nbsp; · Stay &nbsp; ↓ Toward &nbsp; <span id="rate"></span></div><button id="mid">Next PBE check</button></div>
+</section>
+</div>
+<footer class="small">
+<div class="between"><span id="address"></span><a id="permalink" href="#">Link to this frame</a><a href="forces.html">Compare stationary fragments</a></div>
+<details><summary>Forces at the selected position</summary>
+<p>Positive force points away from the bushing along the dashed line, in eV/Å. The direction at the starting point can differ from the best finite step.</p>
+<p id="forces"></p>
+<p id="edges"></p>
+</details>
+<details><summary>Methods and interpretation</summary>
+<p>The motion comes from AIREBO trajectories of mobile carbon and hydrogen atoms. At each saved time we recover the same two sites, isolate 32 native atoms per contact, add 25 boundary hydrogens and test three positions of the selected hydrogen. Only that one atom moves in the energy comparison. Staying still defines zero energy change. Lower is better. Each method has its own energy reference.</p>
+<p>GFN2-xTB is a semiempirical electronic method. The eight PBE checks use PBE-D3(BJ)/def2-SVP at 3 ps in the uncut assembly, for both warm starts in the Search and Opened studies. A result applies to that instant and boundary. Nearby frames are correlated. This comparison cannot predict the lifetime of a working gear.</p>
+<p id="fitDetails" hidden>Angular and Pair are predictions from <a href="../../docs/hydrogen.md">AtomPile Carbon</a>. Both use every training hydrogen force. Angular includes three-atom interactions. Neither uses these motion labels for fitting. Model <code id="fit"></code></p>
+<p>Time is measured from the start of the chosen stage. A and B identify independent thermal seeds. Cold starts use the indicated integration step without a bath. Index values are zero-based. Distances are in ångströms, energy changes in millielectronvolts. Differences use the full coordinates. The displayed triangle omits the other atoms and may rotate as the contact changes.</p>
+<p>Parts by Tom Moore, Diamond Machine Parts. <span id="intro"></span> Data manifest <code id="pin"></code></p>
+</details>
+</footer>
+</main>
+<script type="application/json" id="records">__MOVING_CONTACTS__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("records").textContent);
+const profiles = data.series, choices = ["Stay","Away","Toward"];
+const methods = ["AIREBO","GFN2-xTB","PBE-D3","Angular","Pair"];
+if(data.fit){
+ $("compare").add(new Option("Angular","10"));
+ $("compare").add(new Option("Pair","11"));
+ $("fitDetails").hidden=false;
+ $("fit").textContent=data.fit;
+}else{
+ $("compare").disabled=true;
+}
+const selected=()=>Number($("compare").value);
+const actor=key=>methods[key>=10?key-7:key-6];
+const names = {"warm-a":"300 K · A","warm-b":"300 K · B",zero:"Cold · 0.1 fs",half:"Cold · 0.05 fs",bath:"Heating",driven:"Driven"};
+const title = s => names[s] || s.replace(/[-_]/g," ").replace(/^./,a=>a.toUpperCase());
+const namesKey = g => g.study+"/"+g.design;
+const keys = ["assembly","plan","stage","contact"];
+const unique = a => Array.from(new Set(a));
+const electronic = [];
+profiles.forEach((g,idx)=>g.points.forEach((p,j)=>{if(p[9]) electronic.push([idx,j]);}));
+let g;
+function options(key,values,current,text){
+ const select=$(key);
+ select.replaceChildren(...values.map(v=>new Option(text(v),v)));
+ select.value=values.includes(current)?current:values[0];
+}
+function choose(wanted,i) {
+ let list=profiles;
+ for(const k of keys){
+  const val=x=>k==="assembly"?namesKey(x):x[k];
+  const format=v=>k==="assembly"?v.split("/").map(title).join(" · "):k==="contact"?v.toUpperCase():title(v);
+  options(k,unique(list.map(val)),k==="assembly"?namesKey(wanted):wanted[k],format);
+  list=list.filter(x=>val(x)===$(k).value);
+ }
+ g=list[0];
+ $("step").max=g.points.length-1;
+ draw(Math.min(i,g.points.length-1));
+}
+function color(token){return getComputedStyle(document.documentElement).getPropertyValue("--"+token).trim()}
+function context(id) {
+ const canvas=$(id), w=canvas.clientWidth||400, h=canvas.clientHeight||190, d=Math.min(window.devicePixelRatio||1,3);
+ canvas.width=Math.round(w*d); canvas.height=Math.round(h*d);
+ const c=canvas.getContext("2d");c.scale(d,d);
+ c.lineCap="round";c.lineJoin="round";c.textBaseline="middle";
+ return {c,w,h};
+}
+function line(c,x,y,X,Y,ink,width=1,dash=[]){
+ c.beginPath();c.strokeStyle=ink;c.lineWidth=width;c.setLineDash(dash);c.moveTo(x,y);c.lineTo(X,Y);c.stroke();c.setLineDash([]);
+}
+function dot(c,x,y,r,ink){c.beginPath();c.fillStyle=ink;c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function text(c,str,x,y,ink,align="center",size=12,bold=false){
+ c.fillStyle=ink;c.font=(bold?"600 ":"")+size+"px system-ui, sans-serif";c.textAlign=align;c.fillText(str,x,y)
+}
+function triangle(row) {
+ const {c,w,h}=context("triangle");
+ const a=row[2]/1e6,b=row[3]/1e6,d=row[4]/1e6;
+ const X=(a*a+d*d-b*b)/(2*d), Y=Math.sqrt(Math.max(0,a*a-X*X));
+ const lo=Math.min(0,X),hi=Math.max(d,X), scale=Math.min((w-95)/(hi-lo),(h-84)/Math.max(Y,0.01),110);
+ const left=(w-(hi+lo)*scale)/2,right=left+d*scale,y=h/2+Y*scale/2+1;
+ const x=left+X*scale,v=y-Y*scale;
+ const carbon=color("carbon"),ink=color("ink"),cool=color("cool"),fg=color("panel");
+ line(c,left,y,x,v,carbon,4);
+ line(c,x,v,right,y,cool,2,[4,5]);
+ for(const [cx,label,col] of [[left,"Rim",carbon],[right,"Bushing",cool]]){
+   dot(c,cx,y,14,col);text(c,"C",cx,y,fg,"center",13,true);text(c,label,cx,y+30,ink)
+ }
+ dot(c,x,v,11,color("h"));text(c,"H",x,v,"#382300","center",12,true);
+ const tx=Math.max(38, Math.min(w-38,x));
+ text(c,"H"+g.contact.slice(1),tx,v-24,ink,"center",12,true);
+ $("distance").textContent=b.toFixed(3)+" Å to bushing";
+ $("triangle").setAttribute("aria-label","Hydrogen to rim "+a.toFixed(4)+" Å, to bushing "+b.toFixed(4)+" Å, carbons "+d.toFixed(4)+" Å apart");
+}
+function loss(r){return ([0,r[7][0],r[7][1]][r[selected()][3]]-Math.min(0,r[7][0],r[7][1]))/1e5}
+function ylim(v){const u=10**Math.floor(Math.log10(Math.max(1,v)));return [1,2,3,4,5,6,8,10].find(q=>q*u>=v)*u}
+function timeline(i){
+ const {c,w,h}=context("trace"), n=g.points.length,vs=g.points.map(loss);
+ const x0=65,x1=w-12,y0=20,y1=h-84,top=ylim(Math.max(...vs));
+ const x=j=>x0+(x1-x0)*j/(n-1), y=v=>y1-(y1-y0)*v/top;
+ const gray=color("muted"),ink=color("ink"),warm=color("warm"),cool=color("cool");
+ for(const v of [0,top/2,top]){
+   text(c,v+(v===top?" meV":""),x0-8,y(v),gray,"right",11);line(c,x0,y(v),x1,y(v),color("grid"))
+ }
+ c.beginPath();c.moveTo(x0,y1);
+ vs.forEach((v,k)=>c.lineTo(x(k),y(v)));
+ c.lineTo(x1,y1);c.closePath();c.save();c.globalAlpha=0.095;c.fillStyle=warm;c.fill();c.restore();
+ vs.forEach((v,k)=>{if(k)line(c,x(k-1),y(vs[k-1]),x(k),y(v),warm,1.6)});
+ const thin=(x1-x0)/(n-1)<9;
+ [selected(),7].forEach((key,r)=>{
+   const mid=y1+22+24*r;
+   text(c,[actor(selected()),"xTB"][r],x0-8,mid,ink,"right",11,true);
+   line(c,x0,mid,x1,mid,color("grid"));
+   g.points.forEach((point,k)=>{
+     const dir=[0,-1,1][point[key][3]],cx=x(k);
+     if(!dir){dot(c,cx,mid,thin?1.15:2,gray);return}
+     const shade=dir<0?warm:cool,end=mid+dir*6;
+     line(c,cx,mid,cx,end,shade,thin?1.5:2.3);
+     if(!thin) {line(c,cx-2,end-2*dir,cx,end,shade,1.5);line(c,cx+2,end-2*dir,cx,end,shade,1.5)}
+   })
+ });
+ line(c,x(i),y0-5,x(i),y1+55,ink,1,[2,4]);
+ dot(c,x(i),y(vs[i]),4.4,warm);
+ const ticks=n===11?2:w<510?3:6;
+ for(let t=0;t<=ticks;t++){
+  const j=t*(n-1)/ticks;
+  text(c,(j/10).toFixed(n===11?1:0)+(t===ticks?" ps":""),x(j),h-13,gray,t===ticks?"right":"center",11)
+ }
+ $("trace").setAttribute("aria-label","Penalty over "+((n-1)/10)+" ps. Maximum "+Math.max(...vs).toFixed(2)+" meV.");
+}
+function signed(x){return (x<0?"−":x>0?"+":"")+(Math.abs(x)/1e5).toFixed(2)}
+function draw(i){
+ i=Math.max(0,Math.min(g.points.length-1,i));
+ const row=g.points[i],a=row[6],b=row[7],p=row[8];
+ $("step").value=i;
+ $("time").textContent=(i/10).toFixed(1)+" ps";
+ $("back").disabled=!i;$("next").disabled=i===g.points.length-1;
+ const pick=selected();
+ $("decision").textContent=actor(pick)+" and xTB "+(row[pick][3]===b[3]?"agree":"disagree");
+ $("values").replaceChildren();
+ [a,b,p,...row.slice(10)].forEach((v,k)=>{
+   const tr=document.createElement("tr"),header=document.createElement("th");
+   header.scope="row";header.textContent=methods[k];if(v===row[pick])header.classList.add("selected");tr.append(header);
+   if(v) {
+     [signed(v[0]),signed(v[1]),choices[v[3]]].forEach((label,j)=>{
+        const cell=document.createElement("td");cell.textContent=label;
+        if(j+1===v[3])cell.className="best";
+        tr.append(cell)
+     })
+   } else {
+     const cell=document.createElement("td");cell.colSpan=3;cell.className="small";
+     cell.textContent=row[9]?"No converged triplet":"Not sampled here";tr.append(cell)
+   }
+   $("values").append(tr)
+ });
+ $("forces").textContent=[row[5],a[2],b[2],p?p[2]:null,...row.slice(10).map(t=>t[2])].map((v,i)=>{const label=["Full gear AIREBO","Fragment AIREBO",...methods.slice(1)][i];return label+" "+(v==null?"unavailable":(v>=0?"+":"−")+(Math.abs(v)/1e6).toFixed(4))}).join("  ·  ");
+ $("edges").textContent="H to rim "+(row[2]/1e6).toFixed(5)+" Å  ·  H to bushing "+(row[3]/1e6).toFixed(5)+" Å  ·  Rim to bushing "+(row[4]/1e6).toFixed(5)+" Å";
+ const l=loss(row);
+ $("value").textContent=l.toFixed(2)+" meV";
+ $("verdict").textContent="Staying costs 0 meV. "+(p?"The PBE check favors "+["staying still","moving away","moving toward the bushing"][p[3]]+".":row[9]?"At least one PBE calculation failed here.":"Only selected midpoints have a PBE check.");
+ const agree=g.points.filter(q=>q[pick][3]===q[7][3]).length;
+ $("rate").textContent=" · "+agree+" of "+g.points.length+" moves agree.";
+ $("address").textContent="Observation "+row[0]+" · Geometry "+row[1]+" · Frame "+Math.floor(row[0]/2);
+ $("permalink").href="#"+row[0]+"-"+pick;
+ triangle(row);timeline(i)
+}
+for(const key of keys)$(key).addEventListener("change",()=>{
+ const [study,design]=$("assembly").value.split("/");
+ choose({study,design,plan:$("plan").value,stage:$("stage").value,contact:$("contact").value},Number($("step").value))
+});
+$("compare").addEventListener("change",()=>draw(Number($("step").value)));
+$("step").addEventListener("input",e=>draw(Number(e.target.value)));
+$("back").addEventListener("click",()=>draw(Number($("step").value)-1));
+$("next").addEventListener("click",()=>draw(Number($("step").value)+1));
+$("trace").addEventListener("pointerdown",e=>{
+ const r=$("trace").getBoundingClientRect();
+ draw(Math.round((e.clientX-r.left-65)/(r.width-77)*(g.points.length-1)))
+});
+$("mid").addEventListener("click",()=>{
+ const index=electronic.findIndex(v=>g===profiles[v[0]]&&Number($("step").value)===v[1]);
+ const [id,j]=electronic[(index+1)%electronic.length];choose(profiles[id],j)
+});
+$("mid").hidden=!electronic.length;
+$("pin").textContent=data.pin;
+$("intro").textContent=data.observations.toLocaleString("en-US")+" contact observations from "+data.fragments.toLocaleString("en-US")+" fragment geometries.";
+const opening=profiles.find(q=>q.study==="opened"&&q.design==="trim_league_uncut"&&q.plan==="warm-a"&&q.stage==="driven"&&q.contact==="h15558")||profiles[0];
+function locate(){
+ const match=location.hash.match(/^#(\d+)(?:-(6|10|11))?$/);
+ if(!match)return false;
+ const site=Number(match[1]);
+ for(const q of profiles){
+  const j=q.points.findIndex(p=>p[0]===site);
+  if(j<0)continue;
+  $("compare").value=data.fit&&match[2]?match[2]:"6";
+  choose(q,j);
+  return true;
+ }
+ return false;
+}
+if(!locate())choose(opening,30);
+window.addEventListener("hashchange",locate);
+window.addEventListener("resize",()=>draw(Number($("step").value)));
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>draw(Number($("step").value)));
+</script>
+</body>
+</html>

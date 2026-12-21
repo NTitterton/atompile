@@ -1,0 +1,153 @@
+{
+  "design": {
+    "table": "assembly",
+    "program": [
+      0,
+      0,
+      0,
+      6,
+      0
+    ],
+    "mount": {
+      "span": 79.75,
+      "axial": 3,
+      "clock": 0,
+      "second": null,
+      "stagger": 0.0,
+      "trim": 0.0,
+      "separation": 76.0
+    },
+    "atoms": 15824,
+    "driver": "S8",
+    "follower": "S16"
+  },
+  "installation": {
+    "case": 8,
+    "group": 1,
+    "start": 0,
+    "pitch_ps": 29,
+    "load_pn_nm": 1280,
+    "span_delta": 0.120424,
+    "axial_delta": 0.703681,
+    "scale": 1.004585,
+    "refine": false
+  },
+  "steps": 46400,
+  "regular_dt_ps": 0.01,
+  "source_sha256": "2705432acca1edd943a438fb85c0c26a3e9ce2d12788b93d471c2d445015b7c2",
+  "ratio": 1.003729315853782,
+  "peak_nn": 29.190115004842095,
+  "clearance": 0.6320747940713645,
+  "regrouped": {
+    "fields": {
+      "time": {
+        "first": null,
+        "at_first": 0.0,
+        "maximum": 0.0
+      },
+      "driver": {
+        "first": null,
+        "at_first": 0.0,
+        "maximum": 0.0
+      },
+      "follower": {
+        "first": 13852,
+        "at_first": 2.220446049250313e-16,
+        "maximum": 0.0010468827813072679
+      },
+      "velocity": {
+        "first": 7122,
+        "at_first": 1.734723475976807e-18,
+        "maximum": 0.0026872573602406847
+      },
+      "phase": {
+        "first": 13852,
+        "at_first": 8.881784197001252e-16,
+        "maximum": 0.0026658651117230647
+      },
+      "energy": {
+        "first": 13852,
+        "at_first": 2.55351295663786e-15,
+        "maximum": 0.1624278037348807
+      },
+      "output_torque": {
+        "first": 2,
+        "at_first": 1.7763568394002505e-15,
+        "maximum": 55.113076425594784
+      },
+      "closest": {
+        "first": 13852,
+        "at_first": 3.885780586188048e-15,
+        "maximum": 0.019016407339571773
+      }
+    },
+    "angle_thresholds_rad": {
+      "1e-14": 15926,
+      "1e-10": 25171,
+      "1e-08": 29527,
+      "1e-06": 40551,
+      "0.0001": 44669
+    },
+    "ratio": 1.0035664515554001,
+    "peak_nn": 29.1901150048573,
+    "delivery": 0.509704429148833,
+    "relative_balance_error": 1.173905064671719e-06,
+    "admissible": false
+  },
+  "aligned": {
+    "fields": {
+      "time": {
+        "first": null,
+        "at_first": 0.0,
+        "maximum": 0.0
+      },
+      "driver": {
+        "first": null,
+        "at_first": 0.0,
+        "maximum": 0.0
+      },
+      "follower": {
+        "first": null,
+        "at_first": 0.0,
+        "maximum": 0.0
+      },
+      "velocity": {
+        "first": null,
+        "at_first": 0.0,
+        "maximum": 0.0
+      },
+      "phase": {
+        "first": null,
+        "at_first": 0.0,
+        "maximum": 0.0
+      },
+      "energy": {
+        "first": null,
+        "at_first": 0.0,
+        "maximum": 0.0
+      },
+      "output_torque": {
+        "first": null,
+        "at_first": 0.0,
+        "maximum": 0.0
+      },
+      "closest": {
+        "first": null,
+        "at_first": 0.0,
+        "maximum": 0.0
+      }
+    },
+    "angle_thresholds_rad": {
+      "1e-14": null,
+      "1e-10": null,
+      "1e-08": null,
+      "1e-06": null,
+      "0.0001": null
+    },
+    "ratio": 1.003729315853782,
+    "peak_nn": 29.190115004842095,
+    "delivery": 0.5098964665419119,
+    "relative_balance_error": 1.1719064786175136e-06,
+    "admissible": false
+  }
+}

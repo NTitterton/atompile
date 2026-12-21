@@ -1,0 +1,290 @@
+{
+  "compact_both": {
+    "source": {
+      "study": "large-cycle-v1",
+      "config_sha256": "f1bdb6d3e6e8aad660e3bd8238d3141b4c080e5c56332e01baf99ec672ce907a",
+      "program": [
+        60,
+        57,
+        140.7,
+        4.0,
+        3
+      ],
+      "variant": "compact_both"
+    },
+    "composition": {
+      "tracks": 1,
+      "atoms": 73560,
+      "mass_da": 708185.3519999998,
+      "axial_extent_angstrom": 48.10900115966797,
+      "follower_inertia_amu_a2": 2073441785.8320694
+    },
+    "operation": {
+      "load_pn_nm": 900,
+      "pitch_ps": 150,
+      "goal": "delivery",
+      "support_nn": 8,
+      "pitches": 32,
+      "max_dt_ps": 0.02
+    },
+    "simulation": {
+      "mesh": "S16.flank-.flank+.tip-.tip+.diagonal-.diagonal+.upper-.upper+.lower-.lower+-S32.upper-.upper+.lower-.lower+",
+      "span_angstrom": 140.7,
+      "axial_angstrom": 4.0,
+      "clock": 3,
+      "load_pn_nm": 900,
+      "pitch_ps": 150,
+      "dt_ps": 0.02,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 240000,
+      "initial_phase_teeth": 0.16008758544921875,
+      "requested_pitches": 32,
+      "elapsed_ps": 4800.0,
+      "status": "completed",
+      "ratio_fraction": 1.0000194319247362,
+      "peak_phase_teeth": 0.23535365232791605,
+      "phase_std_teeth": 0.04474714837072257,
+      "min_r_over_sigma": 0.7135374357776723,
+      "peak_reaction_nn": 4.370717737468191,
+      "peak_motor_torque_pn_nm": 20562.257160179553,
+      "rms_motor_torque_pn_nm": 1815.637023362031,
+      "positive_work_ev": 63.67132220529744,
+      "net_work_ev": 39.15444655989734,
+      "load_work_ev": 39.11200295965972,
+      "delta_energy_ev": 0.04244927419616575,
+      "energy_error_ev": -5.673958547468272e-06,
+      "energy_error_fraction": 8.911325147565728e-08,
+      "delivery_fraction": 0.6142797354443129,
+      "admissible": true,
+      "accurate": true,
+      "utility": 0.5664800032327056
+    },
+    "assumptions": [
+      "fixed parallel axes",
+      "rigid C/H rotors",
+      "warm start",
+      "linear viscous load"
+    ],
+    "geometry": {
+      "pair.xyz": "29be84d7c778f2f49a4bf61562e67b1ebc03a033acaf7d8e8e7f5f05c83bc953",
+      "pair.mol": "7666e2147a907fbbdb83b36abbacb54b2f03537ada2b1bf0e8c51d00e7ad860b"
+    }
+  },
+  "compact_driver": {
+    "source": {
+      "study": "large-cycle-v1",
+      "config_sha256": "f1bdb6d3e6e8aad660e3bd8238d3141b4c080e5c56332e01baf99ec672ce907a",
+      "program": [
+        60,
+        0,
+        140.7,
+        4.0,
+        3
+      ],
+      "variant": "compact_driver"
+    },
+    "composition": {
+      "tracks": 1,
+      "atoms": 74392,
+      "mass_da": 715361.736,
+      "axial_extent_angstrom": 48.10900115966797,
+      "follower_inertia_amu_a2": 2129914467.4230733
+    },
+    "operation": {
+      "load_pn_nm": 900,
+      "pitch_ps": 150,
+      "goal": "delivery",
+      "support_nn": 8,
+      "pitches": 32,
+      "max_dt_ps": 0.02
+    },
+    "simulation": {
+      "mesh": "S16.flank-.flank+.tip-.tip+.diagonal-.diagonal+.upper-.upper+.lower-.lower+-S32",
+      "span_angstrom": 140.7,
+      "axial_angstrom": 4.0,
+      "clock": 3,
+      "load_pn_nm": 900,
+      "pitch_ps": 150,
+      "dt_ps": 0.02,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 240000,
+      "initial_phase_teeth": 0.16108514404296875,
+      "requested_pitches": 32,
+      "elapsed_ps": 4800.0,
+      "status": "completed",
+      "ratio_fraction": 1.000009583695887,
+      "peak_phase_teeth": 0.23745264230473495,
+      "phase_std_teeth": 0.044954331038555506,
+      "min_r_over_sigma": 0.7536794076685889,
+      "peak_reaction_nn": 5.007961378971541,
+      "peak_motor_torque_pn_nm": 23810.54402338757,
+      "rms_motor_torque_pn_nm": 1905.813497937888,
+      "positive_work_ev": 66.10839731680583,
+      "net_work_ev": 39.00971805716479,
+      "load_work_ev": 38.99457440517258,
+      "delta_energy_ev": 0.015149670811466514,
+      "energy_error_ev": -6.018819255054417e-06,
+      "energy_error_fraction": 9.104470081479853e-08,
+      "delivery_fraction": 0.5898581116450621,
+      "admissible": true,
+      "accurate": true,
+      "utility": 0.5443036347301996
+    },
+    "assumptions": [
+      "fixed parallel axes",
+      "rigid C/H rotors",
+      "warm start",
+      "linear viscous load"
+    ],
+    "geometry": {
+      "pair.xyz": "f99c8aa0f1c0dcacc617eab2d78842b0011e32c94d7d8dab0ba5c377d68d3a1f",
+      "pair.mol": "5d13b014ced2df7db5d736e8ae8ea60ad94904c1692ba09f2b968daedb9f9eb3"
+    }
+  },
+  "compact_stock": {
+    "source": {
+      "study": "large-cycle-v1",
+      "config_sha256": "f1bdb6d3e6e8aad660e3bd8238d3141b4c080e5c56332e01baf99ec672ce907a",
+      "program": [
+        0,
+        0,
+        140.7,
+        4.0,
+        3
+      ],
+      "variant": "compact_stock"
+    },
+    "composition": {
+      "tracks": 1,
+      "atoms": 75192,
+      "mass_da": 721801.6719999998,
+      "axial_extent_angstrom": 48.10900115966797,
+      "follower_inertia_amu_a2": 2129914467.4230733
+    },
+    "operation": {
+      "load_pn_nm": 900,
+      "pitch_ps": 150,
+      "goal": "delivery",
+      "support_nn": 8,
+      "pitches": 32,
+      "max_dt_ps": 0.02
+    },
+    "simulation": {
+      "mesh": "S16-S32",
+      "span_angstrom": 140.7,
+      "axial_angstrom": 4.0,
+      "clock": 3,
+      "load_pn_nm": 900,
+      "pitch_ps": 150,
+      "dt_ps": 0.02,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 240000,
+      "initial_phase_teeth": 0.09664178466796879,
+      "requested_pitches": 32,
+      "elapsed_ps": 4800.0,
+      "status": "completed",
+      "ratio_fraction": 1.0000146107726025,
+      "peak_phase_teeth": 0.16606470097789838,
+      "phase_std_teeth": 0.056517568667501385,
+      "min_r_over_sigma": 0.7212842125778022,
+      "peak_reaction_nn": 8.294868021706513,
+      "peak_motor_torque_pn_nm": 39162.99251976533,
+      "rms_motor_torque_pn_nm": 3524.4473193874564,
+      "positive_work_ev": 99.53298886922562,
+      "net_work_ev": 45.692644707494665,
+      "load_work_ev": 45.74119272231597,
+      "delta_energy_ev": -0.04852389369632225,
+      "energy_error_ev": -2.4121124984857745e-05,
+      "energy_error_fraction": 2.4234301872065756e-07,
+      "delivery_fraction": 0.4593341821509985,
+      "admissible": false,
+      "accurate": true,
+      "utility": -0.12872828702116546
+    },
+    "assumptions": [
+      "fixed parallel axes",
+      "rigid C/H rotors",
+      "warm start",
+      "linear viscous load"
+    ],
+    "geometry": {
+      "pair.xyz": "9f6b4445a2c648e886169eee5cb4929e1d79cae1f5248571a8622558f1a638d3",
+      "pair.mol": "5856ab748550de3125aec93f682eda5d74a191b29e66d1fd5191d90a1b90f6ac"
+    }
+  },
+  "wide_stock": {
+    "source": {
+      "study": "large-cycle-v1",
+      "config_sha256": "f1bdb6d3e6e8aad660e3bd8238d3141b4c080e5c56332e01baf99ec672ce907a",
+      "program": [
+        0,
+        0,
+        141.55,
+        -5.7,
+        13
+      ],
+      "variant": "wide_stock"
+    },
+    "composition": {
+      "tracks": 1,
+      "atoms": 75192,
+      "mass_da": 721801.6719999998,
+      "axial_extent_angstrom": 48.10900115966797,
+      "follower_inertia_amu_a2": 2129914467.4230733
+    },
+    "operation": {
+      "load_pn_nm": 900,
+      "pitch_ps": 150,
+      "goal": "delivery",
+      "support_nn": 8,
+      "pitches": 32,
+      "max_dt_ps": 0.02
+    },
+    "simulation": {
+      "mesh": "S16-S32",
+      "span_angstrom": 141.55,
+      "axial_angstrom": -5.7,
+      "clock": 13,
+      "load_pn_nm": 900,
+      "pitch_ps": 150,
+      "dt_ps": 0.02,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 240000,
+      "initial_phase_teeth": 0.05254241943359379,
+      "requested_pitches": 32,
+      "elapsed_ps": 4800.0,
+      "status": "completed",
+      "ratio_fraction": 1.0025917605211352,
+      "peak_phase_teeth": 0.18807222893131126,
+      "phase_std_teeth": 0.06220155628863297,
+      "min_r_over_sigma": 0.74553263362131,
+      "peak_reaction_nn": 7.298743364465183,
+      "peak_motor_torque_pn_nm": 38063.810511037256,
+      "rms_motor_torque_pn_nm": 3104.923818698018,
+      "positive_work_ev": 89.02593666937247,
+      "net_work_ev": 44.03799190605302,
+      "load_work_ev": 43.7624092776618,
+      "delta_energy_ev": 0.27559991247646143,
+      "energy_error_ev": -1.7284085241486835e-05,
+      "energy_error_fraction": 1.941466261194988e-07,
+      "delivery_fraction": 0.4915692090967615,
+      "admissible": true,
+      "accurate": true,
+      "utility": 0.45302538737907033
+    },
+    "assumptions": [
+      "fixed parallel axes",
+      "rigid C/H rotors",
+      "warm start",
+      "linear viscous load"
+    ],
+    "geometry": {
+      "pair.xyz": "1ced8f1da278974f6a9262955e0e8084a8cc9a4e8848e707b003360600d8c056",
+      "pair.mol": "7aea231cc0e118c8bf59e04f7bedd96a0b3fd83197b551c3403488ac7d609164"
+    }
+  }
+}

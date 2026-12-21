@@ -1,0 +1,38 @@
+{
+  "model": "gpt-oss",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "settings": "4b4286a367425fd705077cf311aa19f042ded0c1a50b03a23417ce76d2a4e2b7",
+  "origin": "1548a86cfec65ce96a6603cbdf446eef457aa39ce7a8ca7885a158c026e1ef2f",
+  "tables": {
+    "screen": "e2066c4105c07130ddc7f9d156f485de78381fb5ab489bb622dfd4860eac8aff",
+    "supervision": "5c13f2fc6cacaded0ccc3b1082008126de38596eb351e55cf8b83d8de9a99acd",
+    "play": "9a749557dbfc765fd55d5398a726e18c975e188dde5dff515a466f5ffd7b1a11",
+    "validation": "c5ca7cbd20c08fe24c43458888b1379b3bf6ebaf33a2dbc49829b5cbb10c821e"
+  },
+  "archive": "fc322f7246c4371c77fe6d4e7a58efb4db94d0a48957adda3c145f091255e304",
+  "contests": {
+    "duels": 98304,
+    "updates": 104,
+    "measurements": 12288,
+    "records": "851c97b6863aabe424ae7faab904b9656daf43439ee12a2bb863040cb686318c"
+  },
+  "alternatives": {
+    "supervised": {
+      "phase": "sft",
+      "epoch": 1,
+      "sha256": "cdd87111faeca445704317e42208cd94cfbe862e52144acf916ca7b659d7fe4e",
+      "validation": 0.05873088962274542
+    },
+    "self_play": {
+      "phase": "rl",
+      "epoch": 7,
+      "sha256": "a472f88b185ee1dd7a598b8a0366577887a5bafeb91901c08cf68e8211e80b41",
+      "validation": 0.12542063354391145
+    }
+  },
+  "recommended": "self_play",
+  "training": {
+    "sft": "301cb5094523a0a722a5619a2da35bc184a54c552bfbd39fe299357cdeb87976",
+    "rl": "bf9edc7b89f1e4e54264b154b19ca5fdf0f65e38f38004ab61d98ce41944edb4"
+  }
+}

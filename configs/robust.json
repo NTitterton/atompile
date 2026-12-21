@@ -1,0 +1,15 @@
+{
+  "version": "placement-teachers-v1",
+  "source": "5e285633cefb83ddc09534aa7e4497b547470dd0b4c3a5433e4298d4bb13c90e",
+  "machines": "d830a58c9809a4da57c4e49cc23cf3e899a9e8b57647a546e5fb2f0b96b5d737",
+  "selection": "every training drive with a non-null robust_target",
+  "primary": "paired difference in mean full-cycle delivery with failures scored zero",
+  "contrast": ["robust_target", "nominal_target"],
+  "dt_ps": [0.005, 0.0025],
+  "cases": {
+    "nominal": {},
+    "near": {"span_delta": -0.19, "axial_delta": 0.71, "scale": 1.005, "load_multiplier": 1.35, "pitch_ps": 36},
+    "far": {"span_delta": 0.19, "axial_delta": -0.71, "scale": 0.995, "load_multiplier": 1.35, "pitch_ps": 36},
+    "reverse": {"cold": true, "load_multiplier": -1, "pitch_ps": 36}
+  }
+}

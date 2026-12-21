@@ -1,0 +1,1270 @@
+{
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "validation": {
+    "format": "atompile-exam-v1",
+    "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+    "split": "validation",
+    "questions": 4564,
+    "sections": {
+      "science": 1652,
+      "local_forces": 1536,
+      "placement": 1232,
+      "library": 72,
+      "powered": 72
+    },
+    "aligned": 6,
+    "changed": 1,
+    "files": {
+      "prompts.jsonl": "bf2b4b0e37103d71d1b8e16060acd09858c9539016b2024ee94f59470a55c944",
+      "key.jsonl": "0e14084f49f4b2d7d1f69d92047d6605aa059a0213ac29980d190dd8f16d7db0",
+      "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+      "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+      "force-reference.json": "74728e5c48bc72570b4413020a84e88a2cd6e5293c8b418c18c952220b4e2aac"
+    },
+    "sha256": "4fd5cb359ae39fd6d3cc84b4e54d526635a1f18ac7652ca057c8317a47921c78"
+  },
+  "test": {
+    "format": "atompile-exam-v1",
+    "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+    "split": "test",
+    "questions": 7238,
+    "sections": {
+      "science": 2502,
+      "local_forces": 2048,
+      "placement": 2432,
+      "library": 128,
+      "powered": 128
+    },
+    "aligned": 53,
+    "changed": 3,
+    "files": {
+      "prompts.jsonl": "a27a778ce29df5e04c6a7d53dd9b82a007861b39d610d918d011e2f1f55d971c",
+      "key.jsonl": "96ba254e6af10917fe9857f2d7c68f927e7235ca72b78bd5b981ef928cda6aa8",
+      "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+      "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+      "force-reference.json": "74728e5c48bc72570b4413020a84e88a2cd6e5293c8b418c18c952220b4e2aac"
+    },
+    "sha256": "719884e271e08e6c01ec55691527e5b2dc781ac9a190e7bf3d4e097ff9ffe671"
+  },
+  "shared_questions": 0,
+  "programs_before_menu": 200,
+  "training": {
+    "sft": {
+      "sha256": "f279c035ce10ea5995b1f77b25211b75dbf48cc6726a449dec2b4097c49a62d0",
+      "checked": {
+        "machines": 20920,
+        "science": 2481800,
+        "local_forces": 16384,
+        "revisions": 19200,
+        "library": 6912,
+        "powered": 6912
+      },
+      "matched": 0,
+      "matched_without_menus": 0
+    },
+    "preferences": {
+      "sha256": "bcea4992a612c817fb237286e2b1b337f1e3c9e510717c605ec8a318144af362",
+      "checked": {
+        "assembly": 12286,
+        "library": 54840,
+        "powered": 51045
+      },
+      "matched": 0,
+      "matched_without_menus": 0
+    }
+  },
+  "frozen_decisions": {
+    "supervised": {
+      "exam_sha256": "719884e271e08e6c01ec55691527e5b2dc781ac9a190e7bf3d4e097ff9ffe671",
+      "responses_sha256": "4e6128ec296b1bc63413f1bef04f068d1aac27876688a8a4e10d161b426a3813",
+      "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+      "split": "test",
+      "questions": 7238,
+      "invalid": 0,
+      "science": {
+        "macro_accuracy": 0.5669866071428571,
+        "tasks": {
+          "angle": {
+            "questions": 320,
+            "invalid": 0,
+            "correct": 108,
+            "accuracy": 0.3375,
+            "uniform": 0.16666666666666666
+          },
+          "density": {
+            "questions": 320,
+            "invalid": 0,
+            "correct": 212,
+            "accuracy": 0.6625,
+            "uniform": 0.5
+          },
+          "energy": {
+            "questions": 200,
+            "invalid": 0,
+            "correct": 103,
+            "accuracy": 0.515,
+            "uniform": 0.5
+          },
+          "force": {
+            "questions": 500,
+            "invalid": 0,
+            "correct": 87,
+            "accuracy": 0.174,
+            "uniform": 0.16666666666666666
+          },
+          "phonon": {
+            "questions": 42,
+            "invalid": 0,
+            "correct": 29,
+            "accuracy": 0.6904761904761905,
+            "uniform": 0.5
+          },
+          "population": {
+            "questions": 300,
+            "invalid": 0,
+            "correct": 287,
+            "accuracy": 0.9566666666666667,
+            "uniform": 0.5
+          },
+          "shell": {
+            "questions": 320,
+            "invalid": 0,
+            "correct": 142,
+            "accuracy": 0.44375,
+            "uniform": 0.16666666666666666
+          },
+          "species": {
+            "questions": 500,
+            "invalid": 0,
+            "correct": 378,
+            "accuracy": 0.756,
+            "uniform": 0.25
+          }
+        }
+      },
+      "local_forces": {
+        "questions": 2048,
+        "invalid": 0,
+        "correct": 844,
+        "accuracy": 0.412109375,
+        "uniform": 0.16666666666666666,
+        "alignment": 0.2569305649393681,
+        "downhill": 0.65966796875
+      },
+      "placement": {
+        "bearing": {
+          "questions": 512,
+          "invalid": 0,
+          "trials": 2048,
+          "passes": 2028,
+          "all_pass": 504,
+          "solvable": 512,
+          "utility": 0.3163936277569805,
+          "uniform_utility": -0.34650434751900944,
+          "best_utility": 0.3512315391714043,
+          "groups": {
+            "shaft/A11x17": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.3442140634323594,
+              "uniform_utility": -0.3325998681893246,
+              "best_utility": 0.3859129656243125
+            },
+            "shaft/A15x17": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 248,
+              "all_pass": 62,
+              "solvable": 64,
+              "utility": 0.26787706915132814,
+              "uniform_utility": -0.3542966858551933,
+              "best_utility": 0.30277050135540623
+            },
+            "shaft/A8x17": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.27046072378498437,
+              "uniform_utility": -0.42296648316122815,
+              "best_utility": 0.34854116367557814
+            },
+            "shaft/Z14x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.42686000948804687,
+              "uniform_utility": -0.3854493258401979,
+              "best_utility": 0.4273756978431875
+            },
+            "shaft/Z19x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.35524139268892185,
+              "uniform_utility": -0.36356437646120104,
+              "best_utility": 0.35842585809607813
+            },
+            "shaft/Z25x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.3441914708839219,
+              "uniform_utility": -0.2387945531071402,
+              "best_utility": 0.34758088849746877
+            },
+            "shaft/Z30x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.3481829003607656,
+              "uniform_utility": -0.22156854390854583,
+              "best_utility": 0.3938391329253437
+            },
+            "shaft/Z9x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 244,
+              "all_pass": 58,
+              "solvable": 64,
+              "utility": 0.17412139226551562,
+              "uniform_utility": -0.4527949436292446,
+              "best_utility": 0.24540610535385937
+            }
+          }
+        },
+        "drive": {
+          "questions": 960,
+          "invalid": 0,
+          "trials": 34560,
+          "passes": 15724,
+          "all_pass": 86,
+          "solvable": 241,
+          "utility": -0.3992019059227802,
+          "uniform_utility": -0.44542421587517533,
+          "best_utility": -0.06461085092645935,
+          "groups": {
+            "mesh/H16-S16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 11520,
+              "passes": 10069,
+              "all_pass": 86,
+              "solvable": 241,
+              "utility": 0.11458076331687812,
+              "uniform_utility": -0.05170092216382529,
+              "best_utility": 0.46790697991837504
+            },
+            "mesh/S16-S32": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 11520,
+              "passes": 2022,
+              "all_pass": 0,
+              "solvable": 0,
+              "utility": -0.7090602592445625,
+              "uniform_utility": -0.6756898426315978,
+              "best_utility": -0.33808689451380936
+            },
+            "mesh/S8-H16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 11520,
+              "passes": 3633,
+              "all_pass": 0,
+              "solvable": 0,
+              "utility": -0.6031262218406562,
+              "uniform_utility": -0.6088818828301028,
+              "best_utility": -0.32365263818394374
+            }
+          }
+        },
+        "gear": {
+          "questions": 960,
+          "invalid": 0,
+          "trials": 25920,
+          "passes": 12366,
+          "all_pass": 196,
+          "solvable": 450,
+          "utility": -0.37256632696775105,
+          "uniform_utility": -0.37594173991361296,
+          "best_utility": 0.03807962976109897,
+          "groups": {
+            "mesh/H16-S16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 8640,
+              "passes": 7435,
+              "all_pass": 148,
+              "solvable": 281,
+              "utility": 0.11238583852388437,
+              "uniform_utility": -0.08510236775455783,
+              "best_utility": 0.48422798275599066
+            },
+            "mesh/S16-S32": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 8640,
+              "passes": 388,
+              "all_pass": 0,
+              "solvable": 13,
+              "utility": -0.9071940316971094,
+              "uniform_utility": -0.7901714791677877,
+              "best_utility": -0.4970756803425531
+            },
+            "mesh/S8-H16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 8640,
+              "passes": 4543,
+              "all_pass": 48,
+              "solvable": 156,
+              "utility": -0.3228907877300281,
+              "uniform_utility": -0.25255137281849344,
+              "best_utility": 0.12708658686985938
+            }
+          }
+        }
+      },
+      "composite": {
+        "weights": {
+          "gear": 0.25,
+          "drive": 0.25,
+          "bearing": 0.3,
+          "science": 0.2
+        },
+        "components": {
+          "bearing": 0.6581968138784903,
+          "drive": 0.30039904703860987,
+          "gear": 0.3137168365161245,
+          "science": 0.5669866071428571
+        },
+        "score": 0.46438533648080205
+      },
+      "powered": {
+        "familiar": {
+          "questions": 96,
+          "invalid": 0,
+          "trials": 384,
+          "passes": 250,
+          "all_pass": 48,
+          "solvable": 64,
+          "utility": 0.3027987117665643,
+          "uniform_utility": 0.039667136650484665,
+          "best_utility": 0.5627793937603022,
+          "target_work": 0.6119056173428642
+        },
+        "reversed": {
+          "questions": 32,
+          "invalid": 0,
+          "trials": 128,
+          "passes": 37,
+          "all_pass": 7,
+          "solvable": 9,
+          "utility": -0.2645122751407186,
+          "uniform_utility": -0.6212765811917206,
+          "best_utility": 0.06062085003287502,
+          "target_work": 0.2787000032398005
+        }
+      },
+      "library": {
+        "familiar": {
+          "questions": 96,
+          "invalid": 0,
+          "trials": 384,
+          "passes": 198,
+          "all_pass": 34,
+          "solvable": 56,
+          "utility": -0.10654743741979528,
+          "uniform_utility": -0.21498352238178045,
+          "best_utility": 0.30158090705196755,
+          "delivery": 0.4161407856944083
+        },
+        "reversed": {
+          "questions": 32,
+          "invalid": 0,
+          "trials": 128,
+          "passes": 44,
+          "all_pass": 8,
+          "solvable": 8,
+          "utility": -0.43735192438365444,
+          "uniform_utility": -0.9342102133730377,
+          "best_utility": -0.21843570064450543,
+          "delivery": 0.330710372087037
+        }
+      },
+      "paired": {
+        "requests": 128,
+        "both_valid": 128,
+        "changed": 70,
+        "fixed_speed_with_motor_answers": {
+          "familiar": {
+            "questions": 96,
+            "invalid": 0,
+            "trials": 384,
+            "passes": 226,
+            "all_pass": 38,
+            "solvable": 56,
+            "utility": 0.020537739714446685,
+            "uniform_utility": -0.21498352238178045,
+            "best_utility": 0.30158090705196755,
+            "delivery": 0.4745007917750534
+          },
+          "reversed": {
+            "questions": 32,
+            "invalid": 0,
+            "trials": 128,
+            "passes": 37,
+            "all_pass": 7,
+            "solvable": 8,
+            "utility": -0.5255562358271428,
+            "uniform_utility": -0.9342102133730377,
+            "best_utility": -0.21843570064450543,
+            "delivery": 0.27662566811929684
+          }
+        },
+        "motor_with_fixed_speed_answers": {
+          "familiar": {
+            "questions": 96,
+            "invalid": 0,
+            "trials": 384,
+            "passes": 217,
+            "all_pass": 34,
+            "solvable": 64,
+            "utility": 0.126257292666044,
+            "uniform_utility": 0.039667136650484665,
+            "best_utility": 0.5627793937603022,
+            "target_work": 0.5318704175799189
+          },
+          "reversed": {
+            "questions": 32,
+            "invalid": 0,
+            "trials": 128,
+            "passes": 45,
+            "all_pass": 9,
+            "solvable": 9,
+            "utility": -0.16035079417347942,
+            "uniform_utility": -0.6212765811917206,
+            "best_utility": 0.06062085003287502,
+            "target_work": 0.3392678186134754
+          }
+        }
+      }
+    },
+    "self_play": {
+      "exam_sha256": "719884e271e08e6c01ec55691527e5b2dc781ac9a190e7bf3d4e097ff9ffe671",
+      "responses_sha256": "d85f0e1717136901cad44df82b2ac552075e5f6cfecaaa85b00cddd134e31311",
+      "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+      "split": "test",
+      "questions": 7238,
+      "invalid": 0,
+      "science": {
+        "macro_accuracy": 0.5632938988095239,
+        "tasks": {
+          "angle": {
+            "questions": 320,
+            "invalid": 0,
+            "correct": 105,
+            "accuracy": 0.328125,
+            "uniform": 0.16666666666666666
+          },
+          "density": {
+            "questions": 320,
+            "invalid": 0,
+            "correct": 211,
+            "accuracy": 0.659375,
+            "uniform": 0.5
+          },
+          "energy": {
+            "questions": 200,
+            "invalid": 0,
+            "correct": 103,
+            "accuracy": 0.515,
+            "uniform": 0.5
+          },
+          "force": {
+            "questions": 500,
+            "invalid": 0,
+            "correct": 90,
+            "accuracy": 0.18,
+            "uniform": 0.16666666666666666
+          },
+          "phonon": {
+            "questions": 42,
+            "invalid": 0,
+            "correct": 29,
+            "accuracy": 0.6904761904761905,
+            "uniform": 0.5
+          },
+          "population": {
+            "questions": 300,
+            "invalid": 0,
+            "correct": 288,
+            "accuracy": 0.96,
+            "uniform": 0.5
+          },
+          "shell": {
+            "questions": 320,
+            "invalid": 0,
+            "correct": 131,
+            "accuracy": 0.409375,
+            "uniform": 0.16666666666666666
+          },
+          "species": {
+            "questions": 500,
+            "invalid": 0,
+            "correct": 382,
+            "accuracy": 0.764,
+            "uniform": 0.25
+          }
+        }
+      },
+      "local_forces": {
+        "questions": 2048,
+        "invalid": 0,
+        "correct": 875,
+        "accuracy": 0.42724609375,
+        "uniform": 0.16666666666666666,
+        "alignment": 0.2768616231923417,
+        "downhill": 0.67041015625
+      },
+      "placement": {
+        "bearing": {
+          "questions": 512,
+          "invalid": 0,
+          "trials": 2048,
+          "passes": 1988,
+          "all_pass": 491,
+          "solvable": 512,
+          "utility": 0.3006560448124922,
+          "uniform_utility": -0.34650434751900944,
+          "best_utility": 0.3512315391714043,
+          "groups": {
+            "shaft/A11x17": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.3058687152607969,
+              "uniform_utility": -0.3325998681893246,
+              "best_utility": 0.3859129656243125
+            },
+            "shaft/A15x17": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 218,
+              "all_pass": 54,
+              "solvable": 64,
+              "utility": 0.19152163590389062,
+              "uniform_utility": -0.3542966858551933,
+              "best_utility": 0.30277050135540623
+            },
+            "shaft/A8x17": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 254,
+              "all_pass": 63,
+              "solvable": 64,
+              "utility": 0.2776035544354375,
+              "uniform_utility": -0.42296648316122815,
+              "best_utility": 0.34854116367557814
+            },
+            "shaft/Z14x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.42686000948804687,
+              "uniform_utility": -0.3854493258401979,
+              "best_utility": 0.4273756978431875
+            },
+            "shaft/Z19x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.35524139268892185,
+              "uniform_utility": -0.36356437646120104,
+              "best_utility": 0.35842585809607813
+            },
+            "shaft/Z25x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.3441914708839219,
+              "uniform_utility": -0.2387945531071402,
+              "best_utility": 0.34758088849746877
+            },
+            "shaft/Z30x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.34345128736059377,
+              "uniform_utility": -0.22156854390854583,
+              "best_utility": 0.3938391329253437
+            },
+            "shaft/Z9x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 236,
+              "all_pass": 54,
+              "solvable": 64,
+              "utility": 0.16051029247832813,
+              "uniform_utility": -0.4527949436292446,
+              "best_utility": 0.24540610535385937
+            }
+          }
+        },
+        "drive": {
+          "questions": 960,
+          "invalid": 0,
+          "trials": 34560,
+          "passes": 16705,
+          "all_pass": 175,
+          "solvable": 241,
+          "utility": -0.3221653189101354,
+          "uniform_utility": -0.44542421587517533,
+          "best_utility": -0.06461085092645935,
+          "groups": {
+            "mesh/H16-S16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 11520,
+              "passes": 10717,
+              "all_pass": 175,
+              "solvable": 241,
+              "utility": 0.2965207185919875,
+              "uniform_utility": -0.05170092216382529,
+              "best_utility": 0.46790697991837504
+            },
+            "mesh/S16-S32": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 11520,
+              "passes": 2004,
+              "all_pass": 0,
+              "solvable": 0,
+              "utility": -0.6912264822877281,
+              "uniform_utility": -0.6756898426315978,
+              "best_utility": -0.33808689451380936
+            },
+            "mesh/S8-H16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 11520,
+              "passes": 3984,
+              "all_pass": 0,
+              "solvable": 0,
+              "utility": -0.5717901930346656,
+              "uniform_utility": -0.6088818828301028,
+              "best_utility": -0.32365263818394374
+            }
+          }
+        },
+        "gear": {
+          "questions": 960,
+          "invalid": 0,
+          "trials": 25920,
+          "passes": 13526,
+          "all_pass": 245,
+          "solvable": 450,
+          "utility": -0.2997501689548625,
+          "uniform_utility": -0.37594173991361296,
+          "best_utility": 0.03807962976109897,
+          "groups": {
+            "mesh/H16-S16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 8640,
+              "passes": 7670,
+              "all_pass": 159,
+              "solvable": 281,
+              "utility": 0.14959042145469376,
+              "uniform_utility": -0.08510236775455783,
+              "best_utility": 0.48422798275599066
+            },
+            "mesh/S16-S32": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 8640,
+              "passes": 394,
+              "all_pass": 0,
+              "solvable": 13,
+              "utility": -0.9044492649682375,
+              "uniform_utility": -0.7901714791677877,
+              "best_utility": -0.4970756803425531
+            },
+            "mesh/S8-H16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 8640,
+              "passes": 5462,
+              "all_pass": 86,
+              "solvable": 156,
+              "utility": -0.14439166335104375,
+              "uniform_utility": -0.25255137281849344,
+              "best_utility": 0.12708658686985938
+            }
+          }
+        }
+      },
+      "composite": {
+        "weights": {
+          "gear": 0.25,
+          "drive": 0.25,
+          "bearing": 0.3,
+          "science": 0.2
+        },
+        "components": {
+          "bearing": 0.6503280224062461,
+          "drive": 0.3389173405449323,
+          "gear": 0.35012491552256875,
+          "science": 0.5632938988095239
+        },
+        "score": 0.4800177505006539
+      },
+      "powered": {
+        "familiar": {
+          "questions": 96,
+          "invalid": 0,
+          "trials": 384,
+          "passes": 265,
+          "all_pass": 49,
+          "solvable": 64,
+          "utility": 0.34908138898282953,
+          "uniform_utility": 0.039667136650484665,
+          "best_utility": 0.5627793937603022,
+          "target_work": 0.6470683027679972
+        },
+        "reversed": {
+          "questions": 32,
+          "invalid": 0,
+          "trials": 128,
+          "passes": 41,
+          "all_pass": 8,
+          "solvable": 9,
+          "utility": -0.21279950916246007,
+          "uniform_utility": -0.6212765811917206,
+          "best_utility": 0.06062085003287502,
+          "target_work": 0.30880308594937234
+        }
+      },
+      "library": {
+        "familiar": {
+          "questions": 96,
+          "invalid": 0,
+          "trials": 384,
+          "passes": 217,
+          "all_pass": 36,
+          "solvable": 56,
+          "utility": -0.0012434229621274748,
+          "uniform_utility": -0.21498352238178045,
+          "best_utility": 0.30158090705196755,
+          "delivery": 0.4684793562913747
+        },
+        "reversed": {
+          "questions": 32,
+          "invalid": 0,
+          "trials": 128,
+          "passes": 44,
+          "all_pass": 8,
+          "solvable": 8,
+          "utility": -0.4522667689309426,
+          "uniform_utility": -0.9342102133730377,
+          "best_utility": -0.21843570064450543,
+          "delivery": 0.330710372087037
+        }
+      },
+      "paired": {
+        "requests": 128,
+        "both_valid": 128,
+        "changed": 76,
+        "fixed_speed_with_motor_answers": {
+          "familiar": {
+            "questions": 96,
+            "invalid": 0,
+            "trials": 384,
+            "passes": 235,
+            "all_pass": 40,
+            "solvable": 56,
+            "utility": 0.062412990427693514,
+            "uniform_utility": -0.21498352238178045,
+            "best_utility": 0.30158090705196755,
+            "delivery": 0.4905812283651283
+          },
+          "reversed": {
+            "questions": 32,
+            "invalid": 0,
+            "trials": 128,
+            "passes": 40,
+            "all_pass": 7,
+            "solvable": 8,
+            "utility": -0.4942995512576197,
+            "uniform_utility": -0.9342102133730377,
+            "best_utility": -0.21843570064450543,
+            "delivery": 0.30037153446723147
+          }
+        },
+        "motor_with_fixed_speed_answers": {
+          "familiar": {
+            "questions": 96,
+            "invalid": 0,
+            "trials": 384,
+            "passes": 240,
+            "all_pass": 46,
+            "solvable": 64,
+            "utility": 0.275913023217117,
+            "uniform_utility": 0.039667136650484665,
+            "best_utility": 0.5627793937603022,
+            "target_work": 0.5864700659753268
+          },
+          "reversed": {
+            "questions": 32,
+            "invalid": 0,
+            "trials": 128,
+            "passes": 45,
+            "all_pass": 9,
+            "solvable": 9,
+            "utility": -0.1654814483148593,
+            "uniform_utility": -0.6212765811917206,
+            "best_utility": 0.06062085003287502,
+            "target_work": 0.3392678186134754
+          }
+        }
+      }
+    },
+    "selected": {
+      "exam_sha256": "719884e271e08e6c01ec55691527e5b2dc781ac9a190e7bf3d4e097ff9ffe671",
+      "responses_sha256": "abec36a85c9b8ec9db1046e6646e67a9fa1763375bcb23337df9a3f6f2bece1f",
+      "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+      "split": "test",
+      "questions": 7238,
+      "invalid": 0,
+      "science": {
+        "macro_accuracy": 0.5632938988095239,
+        "tasks": {
+          "angle": {
+            "questions": 320,
+            "invalid": 0,
+            "correct": 105,
+            "accuracy": 0.328125,
+            "uniform": 0.16666666666666666
+          },
+          "density": {
+            "questions": 320,
+            "invalid": 0,
+            "correct": 211,
+            "accuracy": 0.659375,
+            "uniform": 0.5
+          },
+          "energy": {
+            "questions": 200,
+            "invalid": 0,
+            "correct": 103,
+            "accuracy": 0.515,
+            "uniform": 0.5
+          },
+          "force": {
+            "questions": 500,
+            "invalid": 0,
+            "correct": 90,
+            "accuracy": 0.18,
+            "uniform": 0.16666666666666666
+          },
+          "phonon": {
+            "questions": 42,
+            "invalid": 0,
+            "correct": 29,
+            "accuracy": 0.6904761904761905,
+            "uniform": 0.5
+          },
+          "population": {
+            "questions": 300,
+            "invalid": 0,
+            "correct": 288,
+            "accuracy": 0.96,
+            "uniform": 0.5
+          },
+          "shell": {
+            "questions": 320,
+            "invalid": 0,
+            "correct": 131,
+            "accuracy": 0.409375,
+            "uniform": 0.16666666666666666
+          },
+          "species": {
+            "questions": 500,
+            "invalid": 0,
+            "correct": 382,
+            "accuracy": 0.764,
+            "uniform": 0.25
+          }
+        }
+      },
+      "local_forces": {
+        "questions": 2048,
+        "invalid": 0,
+        "correct": 844,
+        "accuracy": 0.412109375,
+        "uniform": 0.16666666666666666,
+        "alignment": 0.2569305649393681,
+        "downhill": 0.65966796875
+      },
+      "placement": {
+        "bearing": {
+          "questions": 512,
+          "invalid": 0,
+          "trials": 2048,
+          "passes": 1988,
+          "all_pass": 491,
+          "solvable": 512,
+          "utility": 0.3006560448124922,
+          "uniform_utility": -0.34650434751900944,
+          "best_utility": 0.3512315391714043,
+          "groups": {
+            "shaft/A11x17": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.3058687152607969,
+              "uniform_utility": -0.3325998681893246,
+              "best_utility": 0.3859129656243125
+            },
+            "shaft/A15x17": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 218,
+              "all_pass": 54,
+              "solvable": 64,
+              "utility": 0.19152163590389062,
+              "uniform_utility": -0.3542966858551933,
+              "best_utility": 0.30277050135540623
+            },
+            "shaft/A8x17": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 254,
+              "all_pass": 63,
+              "solvable": 64,
+              "utility": 0.2776035544354375,
+              "uniform_utility": -0.42296648316122815,
+              "best_utility": 0.34854116367557814
+            },
+            "shaft/Z14x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.42686000948804687,
+              "uniform_utility": -0.3854493258401979,
+              "best_utility": 0.4273756978431875
+            },
+            "shaft/Z19x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.35524139268892185,
+              "uniform_utility": -0.36356437646120104,
+              "best_utility": 0.35842585809607813
+            },
+            "shaft/Z25x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.3441914708839219,
+              "uniform_utility": -0.2387945531071402,
+              "best_utility": 0.34758088849746877
+            },
+            "shaft/Z30x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 256,
+              "all_pass": 64,
+              "solvable": 64,
+              "utility": 0.34345128736059377,
+              "uniform_utility": -0.22156854390854583,
+              "best_utility": 0.3938391329253437
+            },
+            "shaft/Z9x11": {
+              "questions": 64,
+              "invalid": 0,
+              "trials": 256,
+              "passes": 236,
+              "all_pass": 54,
+              "solvable": 64,
+              "utility": 0.16051029247832813,
+              "uniform_utility": -0.4527949436292446,
+              "best_utility": 0.24540610535385937
+            }
+          }
+        },
+        "drive": {
+          "questions": 960,
+          "invalid": 0,
+          "trials": 34560,
+          "passes": 16705,
+          "all_pass": 175,
+          "solvable": 241,
+          "utility": -0.3221653189101354,
+          "uniform_utility": -0.44542421587517533,
+          "best_utility": -0.06461085092645935,
+          "groups": {
+            "mesh/H16-S16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 11520,
+              "passes": 10717,
+              "all_pass": 175,
+              "solvable": 241,
+              "utility": 0.2965207185919875,
+              "uniform_utility": -0.05170092216382529,
+              "best_utility": 0.46790697991837504
+            },
+            "mesh/S16-S32": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 11520,
+              "passes": 2004,
+              "all_pass": 0,
+              "solvable": 0,
+              "utility": -0.6912264822877281,
+              "uniform_utility": -0.6756898426315978,
+              "best_utility": -0.33808689451380936
+            },
+            "mesh/S8-H16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 11520,
+              "passes": 3984,
+              "all_pass": 0,
+              "solvable": 0,
+              "utility": -0.5717901930346656,
+              "uniform_utility": -0.6088818828301028,
+              "best_utility": -0.32365263818394374
+            }
+          }
+        },
+        "gear": {
+          "questions": 960,
+          "invalid": 0,
+          "trials": 25920,
+          "passes": 13526,
+          "all_pass": 245,
+          "solvable": 450,
+          "utility": -0.2997501689548625,
+          "uniform_utility": -0.37594173991361296,
+          "best_utility": 0.03807962976109897,
+          "groups": {
+            "mesh/H16-S16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 8640,
+              "passes": 7670,
+              "all_pass": 159,
+              "solvable": 281,
+              "utility": 0.14959042145469376,
+              "uniform_utility": -0.08510236775455783,
+              "best_utility": 0.48422798275599066
+            },
+            "mesh/S16-S32": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 8640,
+              "passes": 394,
+              "all_pass": 0,
+              "solvable": 13,
+              "utility": -0.9044492649682375,
+              "uniform_utility": -0.7901714791677877,
+              "best_utility": -0.4970756803425531
+            },
+            "mesh/S8-H16": {
+              "questions": 320,
+              "invalid": 0,
+              "trials": 8640,
+              "passes": 5462,
+              "all_pass": 86,
+              "solvable": 156,
+              "utility": -0.14439166335104375,
+              "uniform_utility": -0.25255137281849344,
+              "best_utility": 0.12708658686985938
+            }
+          }
+        }
+      },
+      "composite": {
+        "weights": {
+          "gear": 0.25,
+          "drive": 0.25,
+          "bearing": 0.3,
+          "science": 0.2
+        },
+        "components": {
+          "bearing": 0.6503280224062461,
+          "drive": 0.3389173405449323,
+          "gear": 0.35012491552256875,
+          "science": 0.5632938988095239
+        },
+        "score": 0.4800177505006539
+      },
+      "powered": {
+        "familiar": {
+          "questions": 96,
+          "invalid": 0,
+          "trials": 384,
+          "passes": 265,
+          "all_pass": 49,
+          "solvable": 64,
+          "utility": 0.34908138898282953,
+          "uniform_utility": 0.039667136650484665,
+          "best_utility": 0.5627793937603022,
+          "target_work": 0.6470683027679972
+        },
+        "reversed": {
+          "questions": 32,
+          "invalid": 0,
+          "trials": 128,
+          "passes": 41,
+          "all_pass": 8,
+          "solvable": 9,
+          "utility": -0.21279950916246007,
+          "uniform_utility": -0.6212765811917206,
+          "best_utility": 0.06062085003287502,
+          "target_work": 0.30880308594937234
+        }
+      },
+      "library": {
+        "familiar": {
+          "questions": 96,
+          "invalid": 0,
+          "trials": 384,
+          "passes": 217,
+          "all_pass": 36,
+          "solvable": 56,
+          "utility": -0.0012434229621274748,
+          "uniform_utility": -0.21498352238178045,
+          "best_utility": 0.30158090705196755,
+          "delivery": 0.4684793562913747
+        },
+        "reversed": {
+          "questions": 32,
+          "invalid": 0,
+          "trials": 128,
+          "passes": 44,
+          "all_pass": 8,
+          "solvable": 8,
+          "utility": -0.4522667689309426,
+          "uniform_utility": -0.9342102133730377,
+          "best_utility": -0.21843570064450543,
+          "delivery": 0.330710372087037
+        }
+      },
+      "paired": {
+        "requests": 128,
+        "both_valid": 128,
+        "changed": 76,
+        "fixed_speed_with_motor_answers": {
+          "familiar": {
+            "questions": 96,
+            "invalid": 0,
+            "trials": 384,
+            "passes": 235,
+            "all_pass": 40,
+            "solvable": 56,
+            "utility": 0.062412990427693514,
+            "uniform_utility": -0.21498352238178045,
+            "best_utility": 0.30158090705196755,
+            "delivery": 0.4905812283651283
+          },
+          "reversed": {
+            "questions": 32,
+            "invalid": 0,
+            "trials": 128,
+            "passes": 40,
+            "all_pass": 7,
+            "solvable": 8,
+            "utility": -0.4942995512576197,
+            "uniform_utility": -0.9342102133730377,
+            "best_utility": -0.21843570064450543,
+            "delivery": 0.30037153446723147
+          }
+        },
+        "motor_with_fixed_speed_answers": {
+          "familiar": {
+            "questions": 96,
+            "invalid": 0,
+            "trials": 384,
+            "passes": 240,
+            "all_pass": 46,
+            "solvable": 64,
+            "utility": 0.275913023217117,
+            "uniform_utility": 0.039667136650484665,
+            "best_utility": 0.5627793937603022,
+            "target_work": 0.5864700659753268
+          },
+          "reversed": {
+            "questions": 32,
+            "invalid": 0,
+            "trials": 128,
+            "passes": 45,
+            "all_pass": 9,
+            "solvable": 9,
+            "utility": -0.1654814483148593,
+            "uniform_utility": -0.6212765811917206,
+            "best_utility": 0.06062085003287502,
+            "target_work": 0.3392678186134754
+          }
+        }
+      }
+    }
+  },
+  "scope": "Replay of archived actions. The whole-program models used structured menus and the original brief, without the added text descriptions."
+}

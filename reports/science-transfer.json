@@ -1,0 +1,68 @@
+{
+  "version": "science-transfer-v1",
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "predictions": {
+    "pretrained": "b49712be10e813c61dca6c19f772648aa1d438f8e31f7aa31c16e636c212b6a1",
+    "supervised": "7bad32e43f47ee2eff0120b90ad55641dbae316665f8cd47acfeb62a24fd6f64",
+    "self_play": "3d8ced55ae7cfb9a54ea3918ba0cc2fb321b73831ac6cadaaba637f3e3bf4047"
+  },
+  "scores": "9404c6b236b634a0258f0338c37445db8950db07c26172c9c8b038c33cd54876",
+  "csv_sha256": "d746be9e844fcf64a2d73871cc8c22cf41213317e76f4e433c38624304a60d90",
+  "training_questions": 37201,
+  "training_formulas": 20113,
+  "training_systems": 15246,
+  "test": {
+    "questions": 2502,
+    "formulas": 1734,
+    "systems": 1569,
+    "sources": 35,
+    "expected_uniform": 746.0,
+    "pretrained": 684,
+    "pretrained_macro_formula": 0.28379324,
+    "supervised": 1346,
+    "supervised_macro_formula": 0.49846065,
+    "self_play": 1339,
+    "self_play_macro_formula": 0.49291208
+  },
+  "exposure": {
+    "same_task": {
+      "questions": 902,
+      "formulas": 355,
+      "systems": 229,
+      "sources": 30,
+      "expected_uniform": 299.08333333,
+      "pretrained": 220,
+      "pretrained_macro_formula": 0.27656568,
+      "supervised": 583,
+      "supervised_macro_formula": 0.59121643,
+      "self_play": 589,
+      "self_play_macro_formula": 0.591382
+    },
+    "other_task": {
+      "questions": 343,
+      "formulas": 285,
+      "systems": 278,
+      "sources": 26,
+      "expected_uniform": 88.0,
+      "pretrained": 85,
+      "pretrained_macro_formula": 0.23441938,
+      "supervised": 161,
+      "supervised_macro_formula": 0.44857978,
+      "self_play": 145,
+      "self_play_macro_formula": 0.40121136
+    },
+    "new_system": {
+      "questions": 1257,
+      "formulas": 1121,
+      "systems": 1102,
+      "sources": 29,
+      "expected_uniform": 358.91666667,
+      "pretrained": 379,
+      "pretrained_macro_formula": 0.29850474,
+      "supervised": 602,
+      "supervised_macro_formula": 0.48148294,
+      "self_play": 605,
+      "self_play_macro_formula": 0.48377554
+    }
+  }
+}

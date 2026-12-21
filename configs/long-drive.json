@@ -1,0 +1,22 @@
+{
+  "version": "long-drive-v1",
+  "predecessor_sha256": "6a3b008141d59aca107ec77df5e9fef0ea680f91b47b6ccdbb6b07a7efa53d85",
+  "seed": 993251,
+  "pair": "S16-S32",
+  "arms": ["compact_both", "wide_stock", "compact_stock", "compact_driver"],
+  "pitch_ps": 150,
+  "loads": [-1080, -720, 720, 1080],
+  "starts": "All even starts in [0,32) in order for each load",
+  "half_step_and_cold_starts": [2, 10, 18, 26],
+  "spread": {"span": 0.24, "axial": 0.9, "scale": 0.01},
+  "support_nn": 8.0,
+  "stepsize_ps": 0.02,
+  "pitches_per_cycle": 32,
+  "cycles": 3,
+  "success": "Require the original mechanical gates on each cycle and the full run. Initial load equilibrium, except for cold stress runs.",
+  "primary": "Mean delivery with failures set to zero, compact_both minus wide_stock on the 64 warm setups at regular dt.",
+  "secondary": "Compare success fraction and delivery on shared successes. Report first versus final cycle, compact controls, numerical and start-from-rest sensitivities separately.",
+  "draws": 8192,
+  "bootstrap_seed": 176219,
+  "bootstrap": "Paired within signed load at the installation level, 5th and 95th percentiles"
+}

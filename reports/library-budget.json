@@ -1,0 +1,1006 @@
+{
+  "version": "library-screen-v1",
+  "objective": "Mean robust complete-cycle utility difference for the selected library adapter at four proposals versus one, over the 96 familiar-order requests",
+  "settings": {
+    "version": "library-screen-v1",
+    "parent": "assembly-library-v1",
+    "primary": "Mean robust complete-cycle utility difference for the selected library adapter at four proposals versus one, over the 96 familiar-order requests",
+    "screen": {
+      "pitches": 2,
+      "dt": 0.02
+    },
+    "budgets": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "tie": "First in proposal order",
+    "controls": [
+      "restricted",
+      "supervised",
+      "self_play",
+      "neighbors",
+      "uniform"
+    ],
+    "uniform": "Exact expectation over ordered samples of distinct programs",
+    "comparisons": [
+      [
+        "recommended_4",
+        "recommended_1"
+      ],
+      [
+        "recommended_4",
+        "uniform_4"
+      ],
+      [
+        "recommended_4",
+        "restricted_4"
+      ],
+      [
+        "recommended_4",
+        "neighbors_4"
+      ],
+      [
+        "self_play_4",
+        "supervised_4"
+      ],
+      [
+        "recommended_16",
+        "recommended_1"
+      ]
+    ],
+    "measures": [
+      "score",
+      "pass_rate",
+      "all_pass",
+      "delivered_credit"
+    ],
+    "resampling": "Use the frozen library windows, load and pitch blocks, comparison draws and endpoints",
+    "cross_over": "Repeat separately on the 32 reversed requests without pooling"
+  },
+  "parent": "c6132949e4f21efba814e026fde3973cf9a6e2985321d4317097d8568543318b",
+  "selections": "9f7fcec24a861f3d567c402d2aa14cfeead71cf5fee59e448120bd5b34e3bd65",
+  "proposals": 2048,
+  "extra": 1920,
+  "steps": 6457101,
+  "familiar": {
+    "requests": 96,
+    "means": {
+      "restricted_1": {
+        "score": -0.3136561140747865,
+        "pass_rate": 0.3463541666666667,
+        "all_pass": 0.19791666666666666,
+        "delivered_credit": 0.2765756104874943,
+        "extra": 0.0
+      },
+      "restricted_2": {
+        "score": -0.0771050632874255,
+        "pass_rate": 0.5078125,
+        "all_pass": 0.3125,
+        "delivered_credit": 0.4076930018209454,
+        "extra": 1.0
+      },
+      "restricted_4": {
+        "score": -0.11713915861975917,
+        "pass_rate": 0.4713541666666667,
+        "all_pass": 0.2916666666666667,
+        "delivered_credit": 0.3868219564133885,
+        "extra": 3.0
+      },
+      "restricted_8": {
+        "score": -0.007219984188456578,
+        "pass_rate": 0.5703125,
+        "all_pass": 0.3333333333333333,
+        "delivered_credit": 0.46204564425653,
+        "extra": 7.0
+      },
+      "restricted_16": {
+        "score": 0.00930696226397639,
+        "pass_rate": 0.609375,
+        "all_pass": 0.3333333333333333,
+        "delivered_credit": 0.4942708256944662,
+        "extra": 15.0
+      },
+      "supervised_1": {
+        "score": -0.10654743741979526,
+        "pass_rate": 0.515625,
+        "all_pass": 0.3541666666666667,
+        "delivered_credit": 0.4161407856944083,
+        "extra": 1.0
+      },
+      "supervised_2": {
+        "score": -0.0023142899629995752,
+        "pass_rate": 0.5911458333333334,
+        "all_pass": 0.375,
+        "delivered_credit": 0.47747479519315145,
+        "extra": 2.0
+      },
+      "supervised_4": {
+        "score": 0.018888191680644335,
+        "pass_rate": 0.6015625,
+        "all_pass": 0.3645833333333333,
+        "delivered_credit": 0.48395952175404044,
+        "extra": 4.0
+      },
+      "supervised_8": {
+        "score": 0.0327635958449037,
+        "pass_rate": 0.609375,
+        "all_pass": 0.34375,
+        "delivered_credit": 0.4936874219565508,
+        "extra": 7.947916666666667
+      },
+      "supervised_16": {
+        "score": 0.00930696226397639,
+        "pass_rate": 0.609375,
+        "all_pass": 0.3333333333333333,
+        "delivered_credit": 0.4942708256944662,
+        "extra": 15.0
+      },
+      "self_play_1": {
+        "score": -0.0012434229621275013,
+        "pass_rate": 0.5651041666666666,
+        "all_pass": 0.375,
+        "delivered_credit": 0.46847935629137466,
+        "extra": 1.0
+      },
+      "self_play_2": {
+        "score": 0.11093258599828389,
+        "pass_rate": 0.6432291666666666,
+        "all_pass": 0.4270833333333333,
+        "delivered_credit": 0.5275084820003983,
+        "extra": 2.0
+      },
+      "self_play_4": {
+        "score": 0.048406393030699636,
+        "pass_rate": 0.6223958333333334,
+        "all_pass": 0.3854166666666667,
+        "delivered_credit": 0.5035602070017393,
+        "extra": 4.0
+      },
+      "self_play_8": {
+        "score": 0.04281144844925664,
+        "pass_rate": 0.625,
+        "all_pass": 0.375,
+        "delivered_credit": 0.5056519260979698,
+        "extra": 7.958333333333333
+      },
+      "self_play_16": {
+        "score": 0.00930696226397639,
+        "pass_rate": 0.609375,
+        "all_pass": 0.3333333333333333,
+        "delivered_credit": 0.4942708256944662,
+        "extra": 15.0
+      },
+      "recommended_1": {
+        "score": -0.0012434229621275013,
+        "pass_rate": 0.5651041666666666,
+        "all_pass": 0.375,
+        "delivered_credit": 0.46847935629137466,
+        "extra": 1.0
+      },
+      "recommended_2": {
+        "score": 0.11093258599828389,
+        "pass_rate": 0.6432291666666666,
+        "all_pass": 0.4270833333333333,
+        "delivered_credit": 0.5275084820003983,
+        "extra": 2.0
+      },
+      "recommended_4": {
+        "score": 0.048406393030699636,
+        "pass_rate": 0.6223958333333334,
+        "all_pass": 0.3854166666666667,
+        "delivered_credit": 0.5035602070017393,
+        "extra": 4.0
+      },
+      "recommended_8": {
+        "score": 0.04281144844925664,
+        "pass_rate": 0.625,
+        "all_pass": 0.375,
+        "delivered_credit": 0.5056519260979698,
+        "extra": 7.958333333333333
+      },
+      "recommended_16": {
+        "score": 0.00930696226397639,
+        "pass_rate": 0.609375,
+        "all_pass": 0.3333333333333333,
+        "delivered_credit": 0.4942708256944662,
+        "extra": 15.0
+      },
+      "neighbors_1": {
+        "score": 0.12194655837759383,
+        "pass_rate": 0.6614583333333334,
+        "all_pass": 0.4166666666666667,
+        "delivered_credit": 0.5255572497821239,
+        "extra": 1.0
+      },
+      "neighbors_2": {
+        "score": 0.05673413732382373,
+        "pass_rate": 0.6432291666666666,
+        "all_pass": 0.375,
+        "delivered_credit": 0.5157182571670488,
+        "extra": 2.0
+      },
+      "neighbors_4": {
+        "score": 0.026904975835923772,
+        "pass_rate": 0.6223958333333334,
+        "all_pass": 0.34375,
+        "delivered_credit": 0.5023701870538027,
+        "extra": 3.9791666666666665
+      },
+      "neighbors_8": {
+        "score": 0.02670500473546548,
+        "pass_rate": 0.6171875,
+        "all_pass": 0.3541666666666667,
+        "delivered_credit": 0.49872709519630165,
+        "extra": 7.854166666666667
+      },
+      "neighbors_16": {
+        "score": 0.00930696226397639,
+        "pass_rate": 0.609375,
+        "all_pass": 0.3333333333333333,
+        "delivered_credit": 0.4942708256944662,
+        "extra": 15.0
+      },
+      "uniform_1": {
+        "score": -0.2149835223817805,
+        "pass_rate": 0.4410807291666667,
+        "all_pass": 0.265625,
+        "delivered_credit": 0.35643148063946023,
+        "extra": 0.9375
+      },
+      "uniform_2": {
+        "score": -0.11188570845909755,
+        "pass_rate": 0.50078125,
+        "all_pass": 0.3013888888888889,
+        "delivered_credit": 0.40616725324916914,
+        "extra": 1.875
+      },
+      "uniform_4": {
+        "score": -0.05600850180773518,
+        "pass_rate": 0.5408567994505495,
+        "all_pass": 0.32025526556776557,
+        "delivered_credit": 0.4389984687310759,
+        "extra": 3.75
+      },
+      "uniform_8": {
+        "score": -0.02510674916883458,
+        "pass_rate": 0.569811294030044,
+        "all_pass": 0.33079270266770266,
+        "delivered_credit": 0.46187040118789024,
+        "extra": 7.5
+      },
+      "uniform_16": {
+        "score": 0.00930696226397639,
+        "pass_rate": 0.609375,
+        "all_pass": 0.3333333333333333,
+        "delivered_credit": 0.4942708256944662,
+        "extra": 15.0
+      }
+    },
+    "comparisons": {
+      "recommended_4-recommended_1": {
+        "score": {
+          "difference": 0.04964981599282714,
+          "interval": [
+            -0.020670883894804433,
+            0.11717075687196109
+          ],
+          "wins": 38,
+          "losses": 30,
+          "ties": 28
+        },
+        "pass_rate": {
+          "difference": 0.057291666666666664,
+          "interval": [
+            0.010416666666666666,
+            0.1015625
+          ],
+          "wins": 20,
+          "losses": 14,
+          "ties": 62
+        },
+        "all_pass": {
+          "difference": 0.010416666666666666,
+          "interval": [
+            -0.041666666666666664,
+            0.0625
+          ],
+          "wins": 6,
+          "losses": 5,
+          "ties": 85
+        },
+        "delivered_credit": {
+          "difference": 0.035080850710364625,
+          "interval": [
+            0.00014422748089197284,
+            0.06989724427170461
+          ],
+          "wins": 28,
+          "losses": 31,
+          "ties": 37
+        }
+      },
+      "recommended_4-uniform_4": {
+        "score": {
+          "difference": 0.10441489483843487,
+          "interval": [
+            0.06571371303178244,
+            0.14216356022318916
+          ],
+          "wins": 65,
+          "losses": 31,
+          "ties": 0
+        },
+        "pass_rate": {
+          "difference": 0.08153903388278388,
+          "interval": [
+            0.054906099759615384,
+            0.10844715831043952
+          ],
+          "wins": 59,
+          "losses": 21,
+          "ties": 16
+        },
+        "all_pass": {
+          "difference": 0.06516140109890109,
+          "interval": [
+            0.025473758012820515,
+            0.10707675137362636
+          ],
+          "wins": 29,
+          "losses": 19,
+          "ties": 48
+        },
+        "delivered_credit": {
+          "difference": 0.06456173827066346,
+          "interval": [
+            0.04387904313390109,
+            0.08547550404574132
+          ],
+          "wins": 59,
+          "losses": 29,
+          "ties": 8
+        }
+      },
+      "recommended_4-restricted_4": {
+        "score": {
+          "difference": 0.1655455516504588,
+          "interval": [
+            0.10886315243762675,
+            0.22053715844891345
+          ],
+          "wins": 55,
+          "losses": 24,
+          "ties": 17
+        },
+        "pass_rate": {
+          "difference": 0.15104166666666666,
+          "interval": [
+            0.10677083333333333,
+            0.1953125
+          ],
+          "wins": 37,
+          "losses": 8,
+          "ties": 51
+        },
+        "all_pass": {
+          "difference": 0.09375,
+          "interval": [
+            0.03125,
+            0.15625
+          ],
+          "wins": 13,
+          "losses": 4,
+          "ties": 79
+        },
+        "delivered_credit": {
+          "difference": 0.11673825058835076,
+          "interval": [
+            0.08393794557210678,
+            0.1499400837385746
+          ],
+          "wins": 50,
+          "losses": 16,
+          "ties": 30
+        }
+      },
+      "recommended_4-neighbors_4": {
+        "score": {
+          "difference": 0.02150141719477591,
+          "interval": [
+            -0.01922092089476558,
+            0.0617359270478294
+          ],
+          "wins": 26,
+          "losses": 15,
+          "ties": 55
+        },
+        "pass_rate": {
+          "difference": 0.0,
+          "interval": [
+            -0.028645833333333332,
+            0.028645833333333332
+          ],
+          "wins": 11,
+          "losses": 8,
+          "ties": 77
+        },
+        "all_pass": {
+          "difference": 0.041666666666666664,
+          "interval": [
+            0.010416666666666666,
+            0.08333333333333333
+          ],
+          "wins": 4,
+          "losses": 0,
+          "ties": 92
+        },
+        "delivered_credit": {
+          "difference": 0.001190019947936715,
+          "interval": [
+            -0.023431641438333286,
+            0.025203529637863376
+          ],
+          "wins": 17,
+          "losses": 20,
+          "ties": 59
+        }
+      },
+      "self_play_4-supervised_4": {
+        "score": {
+          "difference": 0.02951820135005533,
+          "interval": [
+            -0.0071874589239514924,
+            0.06501598958370589
+          ],
+          "wins": 20,
+          "losses": 11,
+          "ties": 65
+        },
+        "pass_rate": {
+          "difference": 0.020833333333333332,
+          "interval": [
+            -0.005208333333333333,
+            0.046875
+          ],
+          "wins": 10,
+          "losses": 5,
+          "ties": 81
+        },
+        "all_pass": {
+          "difference": 0.020833333333333332,
+          "interval": [
+            -0.010416666666666666,
+            0.052083333333333336
+          ],
+          "wins": 3,
+          "losses": 1,
+          "ties": 92
+        },
+        "delivered_credit": {
+          "difference": 0.019600685247698823,
+          "interval": [
+            -0.0006324077850128215,
+            0.03950145421699565
+          ],
+          "wins": 16,
+          "losses": 10,
+          "ties": 70
+        }
+      },
+      "recommended_16-recommended_1": {
+        "score": {
+          "difference": 0.010550385226103872,
+          "interval": [
+            -0.057564418641287904,
+            0.07534256307226397
+          ],
+          "wins": 42,
+          "losses": 36,
+          "ties": 18
+        },
+        "pass_rate": {
+          "difference": 0.044270833333333336,
+          "interval": [
+            -0.0026041666666666665,
+            0.08854166666666667
+          ],
+          "wins": 24,
+          "losses": 20,
+          "ties": 52
+        },
+        "all_pass": {
+          "difference": -0.041666666666666664,
+          "interval": [
+            -0.10416666666666667,
+            0.020833333333333332
+          ],
+          "wins": 4,
+          "losses": 8,
+          "ties": 84
+        },
+        "delivered_credit": {
+          "difference": 0.02579146940309145,
+          "interval": [
+            -0.009169701439457991,
+            0.05920294517601792
+          ],
+          "wins": 33,
+          "losses": 34,
+          "ties": 29
+        }
+      }
+    }
+  },
+  "reversed": {
+    "requests": 32,
+    "means": {
+      "restricted_1": {
+        "score": -0.9950009895129082,
+        "pass_rate": 0.0,
+        "all_pass": 0.0,
+        "delivered_credit": 0.0,
+        "extra": 0.0
+      },
+      "restricted_2": {
+        "score": -0.7786486582860167,
+        "pass_rate": 0.125,
+        "all_pass": 0.03125,
+        "delivered_credit": 0.12299502279750846,
+        "extra": 1.0
+      },
+      "restricted_4": {
+        "score": -0.5190980114494606,
+        "pass_rate": 0.28125,
+        "all_pass": 0.1875,
+        "delivered_credit": 0.27656164353028434,
+        "extra": 3.0
+      },
+      "restricted_8": {
+        "score": -0.39346536415213407,
+        "pass_rate": 0.375,
+        "all_pass": 0.25,
+        "delivered_credit": 0.3608869273265876,
+        "extra": 7.0
+      },
+      "restricted_16": {
+        "score": -0.23925349301849402,
+        "pass_rate": 0.4921875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.47148839882716265,
+        "extra": 15.0
+      },
+      "supervised_1": {
+        "score": -0.43735192438365444,
+        "pass_rate": 0.34375,
+        "all_pass": 0.25,
+        "delivered_credit": 0.330710372087037,
+        "extra": 1.0
+      },
+      "supervised_2": {
+        "score": -0.4203244035099103,
+        "pass_rate": 0.34375,
+        "all_pass": 0.25,
+        "delivered_credit": 0.330710372087037,
+        "extra": 2.0
+      },
+      "supervised_4": {
+        "score": -0.4222893016597861,
+        "pass_rate": 0.34375,
+        "all_pass": 0.25,
+        "delivered_credit": 0.330710372087037,
+        "extra": 4.0
+      },
+      "supervised_8": {
+        "score": -0.36837417796136207,
+        "pass_rate": 0.3671875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.35187092905158224,
+        "extra": 7.96875
+      },
+      "supervised_16": {
+        "score": -0.23925349301849402,
+        "pass_rate": 0.4921875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.47148839882716265,
+        "extra": 15.0
+      },
+      "self_play_1": {
+        "score": -0.4522667689309426,
+        "pass_rate": 0.34375,
+        "all_pass": 0.25,
+        "delivered_credit": 0.330710372087037,
+        "extra": 1.0
+      },
+      "self_play_2": {
+        "score": -0.4397632010408351,
+        "pass_rate": 0.34375,
+        "all_pass": 0.25,
+        "delivered_credit": 0.330710372087037,
+        "extra": 2.0
+      },
+      "self_play_4": {
+        "score": -0.40486237499690586,
+        "pass_rate": 0.359375,
+        "all_pass": 0.25,
+        "delivered_credit": 0.34545119543058056,
+        "extra": 4.0
+      },
+      "self_play_8": {
+        "score": -0.27767263257704394,
+        "pass_rate": 0.46875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.4492475922573375,
+        "extra": 8.0
+      },
+      "self_play_16": {
+        "score": -0.23925349301849402,
+        "pass_rate": 0.4921875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.47148839882716265,
+        "extra": 15.0
+      },
+      "recommended_1": {
+        "score": -0.4522667689309426,
+        "pass_rate": 0.34375,
+        "all_pass": 0.25,
+        "delivered_credit": 0.330710372087037,
+        "extra": 1.0
+      },
+      "recommended_2": {
+        "score": -0.4397632010408351,
+        "pass_rate": 0.34375,
+        "all_pass": 0.25,
+        "delivered_credit": 0.330710372087037,
+        "extra": 2.0
+      },
+      "recommended_4": {
+        "score": -0.40486237499690586,
+        "pass_rate": 0.359375,
+        "all_pass": 0.25,
+        "delivered_credit": 0.34545119543058056,
+        "extra": 4.0
+      },
+      "recommended_8": {
+        "score": -0.27767263257704394,
+        "pass_rate": 0.46875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.4492475922573375,
+        "extra": 8.0
+      },
+      "recommended_16": {
+        "score": -0.23925349301849402,
+        "pass_rate": 0.4921875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.47148839882716265,
+        "extra": 15.0
+      },
+      "neighbors_1": {
+        "score": -0.39780278611731734,
+        "pass_rate": 0.3984375,
+        "all_pass": 0.21875,
+        "delivered_credit": 0.3795317513358927,
+        "extra": 1.0
+      },
+      "neighbors_2": {
+        "score": -0.30067899028247996,
+        "pass_rate": 0.4453125,
+        "all_pass": 0.21875,
+        "delivered_credit": 0.4249135735735948,
+        "extra": 2.0
+      },
+      "neighbors_4": {
+        "score": -0.2458294121190358,
+        "pass_rate": 0.4921875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.47148839882716265,
+        "extra": 4.0
+      },
+      "neighbors_8": {
+        "score": -0.24157030637515026,
+        "pass_rate": 0.4921875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.47148839882716265,
+        "extra": 7.9375
+      },
+      "neighbors_16": {
+        "score": -0.23925349301849402,
+        "pass_rate": 0.4921875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.47148839882716265,
+        "extra": 15.0
+      },
+      "uniform_1": {
+        "score": -0.9342102133730377,
+        "pass_rate": 0.03662109375,
+        "all_pass": 0.015625,
+        "delivered_credit": 0.03513408520742771,
+        "extra": 0.9375
+      },
+      "uniform_2": {
+        "score": -0.8764565541976044,
+        "pass_rate": 0.06998697916666667,
+        "all_pass": 0.03125,
+        "delivered_credit": 0.06714926778369411,
+        "extra": 1.875
+      },
+      "uniform_4": {
+        "score": -0.7704162641513366,
+        "pass_rate": 0.1337396978021978,
+        "all_pass": 0.0625,
+        "delivered_credit": 0.12829408007800686,
+        "extra": 3.75
+      },
+      "uniform_8": {
+        "score": -0.5787282058127472,
+        "pass_rate": 0.25863077894327896,
+        "all_pass": 0.125,
+        "delivered_credit": 0.24797907688836285,
+        "extra": 7.5
+      },
+      "uniform_16": {
+        "score": -0.23925349301849402,
+        "pass_rate": 0.4921875,
+        "all_pass": 0.25,
+        "delivered_credit": 0.47148839882716265,
+        "extra": 15.0
+      }
+    },
+    "comparisons": {
+      "recommended_4-recommended_1": {
+        "score": {
+          "difference": 0.04740439393403674,
+          "interval": [
+            0.020464160716318094,
+            0.07817346811383544
+          ],
+          "wins": 12,
+          "losses": 2,
+          "ties": 18
+        },
+        "pass_rate": {
+          "difference": 0.015625,
+          "interval": [
+            0.0,
+            0.046875
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 31
+        },
+        "all_pass": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "delivered_credit": {
+          "difference": 0.014740823343543534,
+          "interval": [
+            0.0,
+            0.0442224700306306
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 31
+        }
+      },
+      "recommended_4-uniform_4": {
+        "score": {
+          "difference": 0.36555388915443066,
+          "interval": [
+            0.20407420005680557,
+            0.5279481450035753
+          ],
+          "wins": 16,
+          "losses": 16,
+          "ties": 0
+        },
+        "pass_rate": {
+          "difference": 0.2256353021978022,
+          "interval": [
+            0.11977217118818682,
+            0.3337351905906593
+          ],
+          "wins": 14,
+          "losses": 10,
+          "ties": 8
+        },
+        "all_pass": {
+          "difference": 0.1875,
+          "interval": [
+            0.09375,
+            0.28125
+          ],
+          "wins": 8,
+          "losses": 0,
+          "ties": 24
+        },
+        "delivered_credit": {
+          "difference": 0.2171571153525737,
+          "interval": [
+            0.11511353302268071,
+            0.32026183805710584
+          ],
+          "wins": 14,
+          "losses": 10,
+          "ties": 8
+        }
+      },
+      "recommended_4-restricted_4": {
+        "score": {
+          "difference": 0.11423563645255477,
+          "interval": [
+            0.011858915285972566,
+            0.23920719040491992
+          ],
+          "wins": 14,
+          "losses": 4,
+          "ties": 14
+        },
+        "pass_rate": {
+          "difference": 0.078125,
+          "interval": [
+            0.0,
+            0.171875
+          ],
+          "wins": 3,
+          "losses": 0,
+          "ties": 29
+        },
+        "all_pass": {
+          "difference": 0.0625,
+          "interval": [
+            0.0,
+            0.15625
+          ],
+          "wins": 2,
+          "losses": 0,
+          "ties": 30
+        },
+        "delivered_credit": {
+          "difference": 0.06888955190029622,
+          "interval": [
+            0.0,
+            0.14616514564596605
+          ],
+          "wins": 3,
+          "losses": 0,
+          "ties": 29
+        }
+      },
+      "recommended_4-neighbors_4": {
+        "score": {
+          "difference": -0.15903296287787,
+          "interval": [
+            -0.22719186942501418,
+            -0.09049662569499817
+          ],
+          "wins": 1,
+          "losses": 15,
+          "ties": 16
+        },
+        "pass_rate": {
+          "difference": -0.1328125,
+          "interval": [
+            -0.2109375,
+            -0.0625
+          ],
+          "wins": 0,
+          "losses": 7,
+          "ties": 25
+        },
+        "all_pass": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "delivered_credit": {
+          "difference": -0.12603720339658206,
+          "interval": [
+            -0.1987498797045761,
+            -0.05721444280798089
+          ],
+          "wins": 0,
+          "losses": 7,
+          "ties": 25
+        }
+      },
+      "self_play_4-supervised_4": {
+        "score": {
+          "difference": 0.01742692666288022,
+          "interval": [
+            -3.0278895451471555e-05,
+            0.04670391109279744
+          ],
+          "wins": 4,
+          "losses": 1,
+          "ties": 27
+        },
+        "pass_rate": {
+          "difference": 0.015625,
+          "interval": [
+            0.0,
+            0.046875
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 31
+        },
+        "all_pass": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "delivered_credit": {
+          "difference": 0.014740823343543534,
+          "interval": [
+            0.0,
+            0.0442224700306306
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 31
+        }
+      },
+      "recommended_16-recommended_1": {
+        "score": {
+          "difference": 0.21301327591244862,
+          "interval": [
+            0.13661023971269926,
+            0.2868546630959712
+          ],
+          "wins": 17,
+          "losses": 0,
+          "ties": 15
+        },
+        "pass_rate": {
+          "difference": 0.1484375,
+          "interval": [
+            0.078125,
+            0.21875
+          ],
+          "wins": 8,
+          "losses": 0,
+          "ties": 24
+        },
+        "all_pass": {
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 32
+        },
+        "delivered_credit": {
+          "difference": 0.1407780267401256,
+          "interval": [
+            0.07360564838401934,
+            0.2079194439659381
+          ],
+          "wins": 8,
+          "losses": 0,
+          "ties": 24
+        }
+      }
+    }
+  }
+}

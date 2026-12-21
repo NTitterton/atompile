@@ -1,0 +1,24 @@
+{
+  "version": "confirmation-v1",
+  "origin": "mount-game-v1",
+  "seed": 84519914,
+  "primary": "Difference in stress pass fraction of mix1 minus trim_league on the confirm split",
+  "contrasts": [
+    ["mix1", "trim_league"], ["mix1", "trim_random"], ["mix1", "pure"],
+    ["mix1", "candidate_intact"], ["trim_league", "prior_intact"],
+    ["mix1", "prior_cuts_new_mount"], ["mix1", "new_cuts_prior_mount"],
+    ["prior_cuts_new_mount", "trim_league"], ["new_cuts_prior_mount", "trim_league"]
+  ],
+  "protocol": {
+    "confirm": {"dt": 0.005, "pitches": 16},
+    "refine": {"dt": 0.0025, "pitches": 16},
+    "long": {"dt": 0.005, "pitches": 160}
+  },
+  "subset": ["mix1", "trim_league", "trim_random", "candidate_intact"],
+  "load": [720,1170,-900],
+  "pitch": [21,30,39,48],
+  "repeats": 4,
+  "variation": {"span": 0.23, "axial": 0.92, "scale": 0.01},
+  "block": 8,
+  "uncertainty": {"draws": 8192, "seed": 3823285, "interval": [0.025,0.975]}
+}

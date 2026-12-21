@@ -1,0 +1,1409 @@
+{
+  "version": "long-drive-v1",
+  "recipe": "b7d56fbfef0ef26bef493b320c834cc006c270aac31b5714f7fa96da11f45b54",
+  "parent": "6a3b008141d59aca107ec77df5e9fef0ea680f91b47b6ccdbb6b07a7efa53d85",
+  "rows": 384,
+  "steps": 322800000,
+  "samples": 370496,
+  "measured": "b9f15eb5e0acd035039ca699da8aa7f1f9ea9807fefdd124f807e66ba1128eb6",
+  "summary": {
+    "compact_both": {
+      "attempts": 64,
+      "status": {
+        "completed": 64
+      },
+      "passed": 64,
+      "whole_only_gate": 64,
+      "lost_after_first": 0,
+      "credit": 0.6173317982099277,
+      "delivery_on_passes": 0.6173317982099277,
+      "peak_nn_on_passes": 4.138780823954507,
+      "by_turn": [
+        {
+          "turn": 1,
+          "started": 64,
+          "completed": 64,
+          "passed": 64,
+          "passed_so_far": 64,
+          "delivery_on_all_turn_passes": 0.6179265110793161,
+          "peak_nn_on_all_turn_passes": 4.136285718795749
+        },
+        {
+          "turn": 2,
+          "started": 64,
+          "completed": 64,
+          "passed": 64,
+          "passed_so_far": 64,
+          "delivery_on_all_turn_passes": 0.6170506750134062,
+          "peak_nn_on_all_turn_passes": 4.135301723041175
+        },
+        {
+          "turn": 3,
+          "started": 64,
+          "completed": 64,
+          "passed": 64,
+          "passed_so_far": 64,
+          "delivery_on_all_turn_passes": 0.6170509190953003,
+          "peak_nn_on_all_turn_passes": 4.13530089766087
+        }
+      ]
+    },
+    "wide_stock": {
+      "attempts": 64,
+      "status": {
+        "completed": 64
+      },
+      "passed": 29,
+      "whole_only_gate": 29,
+      "lost_after_first": 13,
+      "credit": 0.25435180799295914,
+      "delivery_on_passes": 0.5613281279844615,
+      "peak_nn_on_passes": 5.990417945989324,
+      "by_turn": [
+        {
+          "turn": 1,
+          "started": 64,
+          "completed": 64,
+          "passed": 42,
+          "passed_so_far": 42,
+          "delivery_on_all_turn_passes": 0.5604131854873797,
+          "peak_nn_on_all_turn_passes": 5.886455299507613
+        },
+        {
+          "turn": 2,
+          "started": 64,
+          "completed": 64,
+          "passed": 39,
+          "passed_so_far": 32,
+          "delivery_on_all_turn_passes": 0.561805729712466,
+          "peak_nn_on_all_turn_passes": 5.803399118862322
+        },
+        {
+          "turn": 3,
+          "started": 64,
+          "completed": 64,
+          "passed": 40,
+          "passed_so_far": 29,
+          "delivery_on_all_turn_passes": 0.5617484808622384,
+          "peak_nn_on_all_turn_passes": 5.7821028444205735
+        }
+      ]
+    },
+    "compact_stock": {
+      "attempts": 64,
+      "status": {
+        "completed": 64
+      },
+      "passed": 9,
+      "whole_only_gate": 9,
+      "lost_after_first": 6,
+      "credit": 0.07873838635806972,
+      "delivery_on_passes": 0.5599174141018292,
+      "peak_nn_on_passes": 7.067176520749545,
+      "by_turn": [
+        {
+          "turn": 1,
+          "started": 64,
+          "completed": 64,
+          "passed": 15,
+          "passed_so_far": 15,
+          "delivery_on_all_turn_passes": 0.5628343876229018,
+          "peak_nn_on_all_turn_passes": 6.952314171657446
+        },
+        {
+          "turn": 2,
+          "started": 64,
+          "completed": 64,
+          "passed": 16,
+          "passed_so_far": 10,
+          "delivery_on_all_turn_passes": 0.558193135135854,
+          "peak_nn_on_all_turn_passes": 7.016313317462207
+        },
+        {
+          "turn": 3,
+          "started": 64,
+          "completed": 64,
+          "passed": 14,
+          "passed_so_far": 9,
+          "delivery_on_all_turn_passes": 0.558643594085685,
+          "peak_nn_on_all_turn_passes": 7.045811071295119
+        }
+      ]
+    },
+    "compact_driver": {
+      "attempts": 64,
+      "status": {
+        "completed": 64
+      },
+      "passed": 64,
+      "whole_only_gate": 64,
+      "lost_after_first": 0,
+      "credit": 0.5850684333703855,
+      "delivery_on_passes": 0.5850684333703855,
+      "peak_nn_on_passes": 4.813926487868275,
+      "by_turn": [
+        {
+          "turn": 1,
+          "started": 64,
+          "completed": 64,
+          "passed": 64,
+          "passed_so_far": 64,
+          "delivery_on_all_turn_passes": 0.5861405817198403,
+          "peak_nn_on_all_turn_passes": 4.809187702620868
+        },
+        {
+          "turn": 2,
+          "started": 64,
+          "completed": 64,
+          "passed": 64,
+          "passed_so_far": 64,
+          "delivery_on_all_turn_passes": 0.5845446853354399,
+          "peak_nn_on_all_turn_passes": 4.8103380983830215
+        },
+        {
+          "turn": 3,
+          "started": 64,
+          "completed": 64,
+          "passed": 64,
+          "passed_so_far": 64,
+          "delivery_on_all_turn_passes": 0.5845446902500857,
+          "peak_nn_on_all_turn_passes": 4.810338117330856
+        }
+      ]
+    }
+  },
+  "paired": {
+    "compact_both_vs_wide_stock": {
+      "credit": {
+        "n": 64,
+        "left": 0.6173317982099277,
+        "right": 0.25435180799295914,
+        "difference": 0.36297999021696853,
+        "p05": 0.3304098828337171,
+        "p95": 0.3964369470103115,
+        "wins": 64,
+        "ties": 0,
+        "losses": 0
+      },
+      "pass_fraction": {
+        "n": 64,
+        "left": 1.0,
+        "right": 0.453125,
+        "difference": 0.546875,
+        "p05": 0.484375,
+        "p95": 0.609375,
+        "wins": 35,
+        "ties": 29,
+        "losses": 0
+      },
+      "common_delivery": {
+        "shared": 29,
+        "left": 0.696489734707581,
+        "right": 0.5613281279844615,
+        "difference": 0.13516160672311936,
+        "p05": 0.12832900903988387,
+        "p95": 0.14224670810698034,
+        "empty_draws": 0
+      }
+    },
+    "compact_both_vs_compact_stock": {
+      "credit": {
+        "n": 64,
+        "left": 0.6173317982099277,
+        "right": 0.07873838635806972,
+        "difference": 0.5385934118518579,
+        "p05": 0.5040280502756865,
+        "p95": 0.5724643498909643,
+        "wins": 64,
+        "ties": 0,
+        "losses": 0
+      },
+      "pass_fraction": {
+        "n": 64,
+        "left": 1.0,
+        "right": 0.140625,
+        "difference": 0.859375,
+        "p05": 0.796875,
+        "p95": 0.921875,
+        "wins": 55,
+        "ties": 9,
+        "losses": 0
+      },
+      "common_delivery": {
+        "shared": 9,
+        "left": 0.7252173465922496,
+        "right": 0.5599174141018292,
+        "difference": 0.16529993249042046,
+        "p05": 0.14484693050454908,
+        "p95": 0.18709669952502245,
+        "empty_draws": 0
+      }
+    },
+    "compact_both_vs_compact_driver": {
+      "credit": {
+        "n": 64,
+        "left": 0.6173317982099277,
+        "right": 0.5850684333703855,
+        "difference": 0.0322633648395422,
+        "p05": 0.029754094411159452,
+        "p95": 0.03469045168964199,
+        "wins": 60,
+        "ties": 0,
+        "losses": 4
+      },
+      "pass_fraction": {
+        "n": 64,
+        "left": 1.0,
+        "right": 1.0,
+        "difference": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "wins": 0,
+        "ties": 64,
+        "losses": 0
+      },
+      "common_delivery": {
+        "shared": 64,
+        "left": 0.6173317982099277,
+        "right": 0.5850684333703855,
+        "difference": 0.0322633648395422,
+        "p05": 0.029754094411159452,
+        "p95": 0.03469045168964199,
+        "empty_draws": 0
+      }
+    }
+  },
+  "primary": {
+    "n": 64,
+    "left": 0.6173317982099277,
+    "right": 0.25435180799295914,
+    "difference": 0.36297999021696853,
+    "p05": 0.3304098828337171,
+    "p95": 0.3964369470103115,
+    "wins": 64,
+    "ties": 0,
+    "losses": 0
+  },
+  "by_load": {
+    "-1080": {
+      "compact_both": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 16,
+        "whole_only_gate": 16,
+        "lost_after_first": 0,
+        "credit": 0.7270797530705165,
+        "delivery_on_passes": 0.7270797530705165,
+        "peak_nn_on_passes": 4.07950356283336,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.7280869665741041,
+            "peak_nn_on_all_turn_passes": 4.078746633382695
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.72658103559002,
+            "peak_nn_on_all_turn_passes": 4.079497700714829
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.726581035590229,
+            "peak_nn_on_all_turn_passes": 4.079497700711246
+          }
+        ]
+      },
+      "wide_stock": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 11,
+        "whole_only_gate": 11,
+        "lost_after_first": 2,
+        "credit": 0.40622101113478326,
+        "delivery_on_passes": 0.5908669252869575,
+        "peak_nn_on_passes": 4.81829690981719,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 13,
+            "passed_so_far": 13,
+            "delivery_on_all_turn_passes": 0.5902990201142404,
+            "peak_nn_on_all_turn_passes": 4.764542528751357
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 12,
+            "passed_so_far": 12,
+            "delivery_on_all_turn_passes": 0.5911839339190844,
+            "peak_nn_on_all_turn_passes": 4.662371343731542
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 12,
+            "passed_so_far": 11,
+            "delivery_on_all_turn_passes": 0.5911841889776569,
+            "peak_nn_on_all_turn_passes": 4.66237075000864
+          }
+        ]
+      },
+      "compact_stock": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 7,
+        "whole_only_gate": 7,
+        "lost_after_first": 2,
+        "credit": 0.24619038690196232,
+        "delivery_on_passes": 0.5627208843473425,
+        "peak_nn_on_passes": 6.855412878558221,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 9,
+            "passed_so_far": 9,
+            "delivery_on_all_turn_passes": 0.5650896249693443,
+            "peak_nn_on_all_turn_passes": 6.707734245744527
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 7,
+            "passed_so_far": 7,
+            "delivery_on_all_turn_passes": 0.5622103367310101,
+            "peak_nn_on_all_turn_passes": 6.817011521495678
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 7,
+            "passed_so_far": 7,
+            "delivery_on_all_turn_passes": 0.5609350561015425,
+            "peak_nn_on_all_turn_passes": 6.852740733483418
+          }
+        ]
+      },
+      "compact_driver": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 16,
+        "whole_only_gate": 16,
+        "lost_after_first": 0,
+        "credit": 0.683449609830924,
+        "delivery_on_passes": 0.683449609830924,
+        "peak_nn_on_passes": 4.546898861583898,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.684253744960767,
+            "peak_nn_on_all_turn_passes": 4.546290432356018
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.6830503736298512,
+            "peak_nn_on_all_turn_passes": 4.546826795329801
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.6830503736297711,
+            "peak_nn_on_all_turn_passes": 4.546826795316274
+          }
+        ]
+      }
+    },
+    "-720": {
+      "compact_both": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 16,
+        "whole_only_gate": 16,
+        "lost_after_first": 0,
+        "credit": 0.5455753325109939,
+        "delivery_on_passes": 0.5455753325109939,
+        "peak_nn_on_passes": 4.187147735532578,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.5466625816233105,
+            "peak_nn_on_all_turn_passes": 4.178087676139619
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.5450371855962347,
+            "peak_nn_on_all_turn_passes": 4.185895444156049
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.5450371855938104,
+            "peak_nn_on_all_turn_passes": 4.1858954441589
+          }
+        ]
+      },
+      "wide_stock": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 1,
+        "whole_only_gate": 1,
+        "lost_after_first": 6,
+        "credit": 0.026904733941049922,
+        "delivery_on_passes": 0.43047574305679875,
+        "peak_nn_on_passes": 7.8558606155839845,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 7,
+            "passed_so_far": 7,
+            "delivery_on_all_turn_passes": 0.43493733264362133,
+            "peak_nn_on_all_turn_passes": 7.8558606155839845
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 4,
+            "passed_so_far": 2,
+            "delivery_on_all_turn_passes": 0.41683618629642205,
+            "peak_nn_on_all_turn_passes": 7.595726853562666
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 4,
+            "passed_so_far": 1,
+            "delivery_on_all_turn_passes": 0.4391864358764623,
+            "peak_nn_on_all_turn_passes": 6.768138926979459
+          }
+        ]
+      },
+      "compact_stock": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 0,
+        "whole_only_gate": 0,
+        "lost_after_first": 0,
+        "credit": 0.0,
+        "delivery_on_passes": null,
+        "peak_nn_on_passes": null,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 0,
+            "passed_so_far": 0,
+            "delivery_on_all_turn_passes": null,
+            "peak_nn_on_all_turn_passes": null
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 0,
+            "passed_so_far": 0,
+            "delivery_on_all_turn_passes": null,
+            "peak_nn_on_all_turn_passes": null
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 0,
+            "passed_so_far": 0,
+            "delivery_on_all_turn_passes": null,
+            "peak_nn_on_all_turn_passes": null
+          }
+        ]
+      },
+      "compact_driver": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 16,
+        "whole_only_gate": 16,
+        "lost_after_first": 0,
+        "credit": 0.49364843341337833,
+        "delivery_on_passes": 0.49364843341337833,
+        "peak_nn_on_passes": 4.914376562425484,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.4951034441227935,
+            "peak_nn_on_all_turn_passes": 4.9111926288714765
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.4929451298401297,
+            "peak_nn_on_all_turn_passes": 4.913261568051094
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.49294512981981564,
+            "peak_nn_on_all_turn_passes": 4.913261568046114
+          }
+        ]
+      }
+    },
+    "720": {
+      "compact_both": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 16,
+        "whole_only_gate": 16,
+        "lost_after_first": 0,
+        "credit": 0.4917213604356612,
+        "delivery_on_passes": 0.4917213604356612,
+        "peak_nn_on_passes": 4.305473037354267,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.491581940845865,
+            "peak_nn_on_all_turn_passes": 4.305458036515565
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.49184390352490887,
+            "peak_nn_on_all_turn_passes": 4.293119820559526
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.4918448798546327,
+            "peak_nn_on_all_turn_passes": 4.293116519046335
+          }
+        ]
+      },
+      "wide_stock": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 1,
+        "whole_only_gate": 1,
+        "lost_after_first": 5,
+        "credit": 0.025799196787929145,
+        "delivery_on_passes": 0.4127871486068663,
+        "peak_nn_on_passes": 7.12888853728482,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 6,
+            "passed_so_far": 6,
+            "delivery_on_all_turn_passes": 0.4148619669353452,
+            "peak_nn_on_all_turn_passes": 6.124331160571545
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 7,
+            "passed_so_far": 2,
+            "delivery_on_all_turn_passes": 0.4167957365846391,
+            "peak_nn_on_all_turn_passes": 4.6934560154571034
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 8,
+            "passed_so_far": 1,
+            "delivery_on_all_turn_passes": 0.4059505846578432,
+            "peak_nn_on_all_turn_passes": 7.12888853728482
+          }
+        ]
+      },
+      "compact_stock": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 0,
+        "whole_only_gate": 0,
+        "lost_after_first": 2,
+        "credit": 0.0,
+        "delivery_on_passes": null,
+        "peak_nn_on_passes": null,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 2,
+            "passed_so_far": 2,
+            "delivery_on_all_turn_passes": null,
+            "peak_nn_on_all_turn_passes": null
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 1,
+            "passed_so_far": 0,
+            "delivery_on_all_turn_passes": null,
+            "peak_nn_on_all_turn_passes": null
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 0,
+            "passed_so_far": 0,
+            "delivery_on_all_turn_passes": null,
+            "peak_nn_on_all_turn_passes": null
+          }
+        ]
+      },
+      "compact_driver": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 16,
+        "whole_only_gate": 16,
+        "lost_after_first": 0,
+        "credit": 0.4828421244152469,
+        "delivery_on_passes": 0.4828421244152469,
+        "peak_nn_on_passes": 5.008883816665738,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.4844242699089532,
+            "peak_nn_on_all_turn_passes": 4.9939651055152705
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.48207156248700644,
+            "peak_nn_on_all_turn_passes": 4.996195077032681
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.4820715821659008,
+            "peak_nn_on_all_turn_passes": 4.996195152841037
+          }
+        ]
+      }
+    },
+    "1080": {
+      "compact_both": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 16,
+        "whole_only_gate": 16,
+        "lost_after_first": 0,
+        "credit": 0.7049507468225392,
+        "delivery_on_passes": 0.7049507468225392,
+        "peak_nn_on_passes": 3.9829989600978206,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.7053745552739848,
+            "peak_nn_on_all_turn_passes": 3.982850529145117
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.7047405753424608,
+            "peak_nn_on_all_turn_passes": 3.9826939267342945
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.7047405753425291,
+            "peak_nn_on_all_turn_passes": 3.9826939267269967
+          }
+        ]
+      },
+      "wide_stock": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 16,
+        "whole_only_gate": 16,
+        "lost_after_first": 0,
+        "credit": 0.5584822901080743,
+        "delivery_on_passes": 0.5584822901080743,
+        "peak_nn_on_passes": 6.608506579552032,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.5568058661436501,
+            "peak_nn_on_all_turn_passes": 6.519815255831269
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.5597319353544079,
+            "peak_nn_on_all_turn_passes": 6.545206674808789
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.5589089278572739,
+            "peak_nn_on_all_turn_passes": 6.4061172983648325
+          }
+        ]
+      },
+      "compact_stock": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 2,
+        "whole_only_gate": 2,
+        "lost_after_first": 2,
+        "credit": 0.06876315853031659,
+        "delivery_on_passes": 0.5501052682425327,
+        "peak_nn_on_passes": 7.808349268419174,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 4,
+            "passed_so_far": 4,
+            "delivery_on_all_turn_passes": 0.5549410569103528,
+            "peak_nn_on_all_turn_passes": 7.80834391235266
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 8,
+            "passed_so_far": 3,
+            "delivery_on_all_turn_passes": 0.5441329295528075,
+            "peak_nn_on_all_turn_passes": 7.713869603345062
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 7,
+            "passed_so_far": 2,
+            "delivery_on_all_turn_passes": 0.5506234770301836,
+            "peak_nn_on_all_turn_passes": 7.721557253636071
+          }
+        ]
+      },
+      "compact_driver": {
+        "attempts": 16,
+        "status": {
+          "completed": 16
+        },
+        "passed": 16,
+        "whole_only_gate": 16,
+        "lost_after_first": 0,
+        "credit": 0.6803335658219928,
+        "delivery_on_passes": 0.6803335658219928,
+        "peak_nn_on_passes": 4.7855467107979806,
+        "by_turn": [
+          {
+            "turn": 1,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.6807808678868476,
+            "peak_nn_on_all_turn_passes": 4.785302643740705
+          },
+          {
+            "turn": 2,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.6801116753847725,
+            "peak_nn_on_all_turn_passes": 4.785068953118511
+          },
+          {
+            "turn": 3,
+            "started": 16,
+            "completed": 16,
+            "passed": 16,
+            "passed_so_far": 16,
+            "delivery_on_all_turn_passes": 0.6801116753848554,
+            "peak_nn_on_all_turn_passes": 4.78506895312
+          }
+        ]
+      }
+    }
+  },
+  "checks": {
+    "half": {
+      "compact_both": {
+        "matched": 16,
+        "agreement": 16,
+        "warm_pass": 16,
+        "repeat_pass": 16,
+        "warm_credit": 0.620500145792304,
+        "repeat_credit": 0.6204980963799305,
+        "common_delivery": {
+          "shared": 16,
+          "left": 0.620500145792304,
+          "right": 0.6204980963799305,
+          "difference": 2.049412373465731e-06
+        },
+        "repeat": {
+          "attempts": 16,
+          "status": {
+            "completed": 16
+          },
+          "passed": 16,
+          "whole_only_gate": 16,
+          "lost_after_first": 0,
+          "credit": 0.6204980963799305,
+          "delivery_on_passes": 0.6204980963799305,
+          "peak_nn_on_passes": 4.087022736145379,
+          "by_turn": [
+            {
+              "turn": 1,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.6211537977387801,
+              "peak_nn_on_all_turn_passes": 4.083293346621833
+            },
+            {
+              "turn": 2,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.620171769038077,
+              "peak_nn_on_all_turn_passes": 4.086758427440174
+            },
+            {
+              "turn": 3,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.6201727318526763,
+              "peak_nn_on_all_turn_passes": 4.086755005010017
+            }
+          ]
+        }
+      },
+      "wide_stock": {
+        "matched": 16,
+        "agreement": 12,
+        "warm_pass": 6,
+        "repeat_pass": 8,
+        "warm_credit": 0.21210878325779892,
+        "repeat_credit": 0.2592957785443644,
+        "common_delivery": {
+          "shared": 5,
+          "left": 0.5599403308560296,
+          "right": 0.5596774089581703,
+          "difference": 0.0002629218978593251
+        },
+        "repeat": {
+          "attempts": 16,
+          "status": {
+            "completed": 16
+          },
+          "passed": 8,
+          "whole_only_gate": 8,
+          "lost_after_first": 2,
+          "credit": 0.2592957785443644,
+          "delivery_on_passes": 0.5185915570887288,
+          "peak_nn_on_passes": 6.403490184328286,
+          "by_turn": [
+            {
+              "turn": 1,
+              "started": 16,
+              "completed": 16,
+              "passed": 10,
+              "passed_so_far": 10,
+              "delivery_on_all_turn_passes": 0.5177008794989492,
+              "peak_nn_on_all_turn_passes": 6.38265131896067
+            },
+            {
+              "turn": 2,
+              "started": 16,
+              "completed": 16,
+              "passed": 10,
+              "passed_so_far": 9,
+              "delivery_on_all_turn_passes": 0.5194186479452954,
+              "peak_nn_on_all_turn_passes": 6.215953662056684
+            },
+            {
+              "turn": 3,
+              "started": 16,
+              "completed": 16,
+              "passed": 9,
+              "passed_so_far": 8,
+              "delivery_on_all_turn_passes": 0.5186921859318666,
+              "peak_nn_on_all_turn_passes": 6.24728764565837
+            }
+          ]
+        }
+      },
+      "compact_stock": {
+        "matched": 16,
+        "agreement": 14,
+        "warm_pass": 1,
+        "repeat_pass": 3,
+        "warm_credit": 0.03500583722494353,
+        "repeat_credit": 0.1046967030749194,
+        "common_delivery": {
+          "shared": 1,
+          "left": 0.5600933955990964,
+          "right": 0.5643846123137531,
+          "difference": -0.004291216714656709
+        },
+        "repeat": {
+          "attempts": 16,
+          "status": {
+            "completed": 16
+          },
+          "passed": 3,
+          "whole_only_gate": 3,
+          "lost_after_first": 1,
+          "credit": 0.1046967030749194,
+          "delivery_on_passes": 0.5583824163995702,
+          "peak_nn_on_passes": 7.693365692919682,
+          "by_turn": [
+            {
+              "turn": 1,
+              "started": 16,
+              "completed": 16,
+              "passed": 4,
+              "passed_so_far": 4,
+              "delivery_on_all_turn_passes": 0.5629097738565664,
+              "peak_nn_on_all_turn_passes": 7.212087459675142
+            },
+            {
+              "turn": 2,
+              "started": 16,
+              "completed": 16,
+              "passed": 4,
+              "passed_so_far": 3,
+              "delivery_on_all_turn_passes": 0.5572826887895777,
+              "peak_nn_on_all_turn_passes": 7.673193016493049
+            },
+            {
+              "turn": 3,
+              "started": 16,
+              "completed": 16,
+              "passed": 5,
+              "passed_so_far": 3,
+              "delivery_on_all_turn_passes": 0.554797174209592,
+              "peak_nn_on_all_turn_passes": 7.693365692919682
+            }
+          ]
+        }
+      },
+      "compact_driver": {
+        "matched": 16,
+        "agreement": 16,
+        "warm_pass": 16,
+        "repeat_pass": 16,
+        "warm_credit": 0.5868840241656089,
+        "repeat_credit": 0.586883835771377,
+        "common_delivery": {
+          "shared": 16,
+          "left": 0.5868840241656089,
+          "right": 0.586883835771377,
+          "difference": 1.883942318814391e-07
+        },
+        "repeat": {
+          "attempts": 16,
+          "status": {
+            "completed": 16
+          },
+          "passed": 16,
+          "whole_only_gate": 16,
+          "lost_after_first": 0,
+          "credit": 0.586883835771377,
+          "delivery_on_passes": 0.586883835771377,
+          "peak_nn_on_passes": 4.756062936869057,
+          "by_turn": [
+            {
+              "turn": 1,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.5882776952217702,
+              "peak_nn_on_all_turn_passes": 4.752502151102308
+            },
+            {
+              "turn": 2,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.5861936552989913,
+              "peak_nn_on_all_turn_passes": 4.755251939046032
+            },
+            {
+              "turn": 3,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.5861936516470485,
+              "peak_nn_on_all_turn_passes": 4.755252024849221
+            }
+          ]
+        }
+      }
+    },
+    "cold": {
+      "compact_both": {
+        "matched": 16,
+        "agreement": 16,
+        "warm_pass": 16,
+        "repeat_pass": 16,
+        "warm_credit": 0.620500145792304,
+        "repeat_credit": 0.6183978077354501,
+        "common_delivery": {
+          "shared": 16,
+          "left": 0.620500145792304,
+          "right": 0.6183978077354501,
+          "difference": 0.002102338056853871
+        },
+        "repeat": {
+          "attempts": 16,
+          "status": {
+            "completed": 16
+          },
+          "passed": 16,
+          "whole_only_gate": 16,
+          "lost_after_first": 0,
+          "credit": 0.6183978077354501,
+          "delivery_on_passes": 0.6183978077354501,
+          "peak_nn_on_passes": 4.375199468298899,
+          "by_turn": [
+            {
+              "turn": 1,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.6149438397995117,
+              "peak_nn_on_all_turn_passes": 4.368135759113327
+            },
+            {
+              "turn": 2,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.6201669237284548,
+              "peak_nn_on_all_turn_passes": 4.086779848423349
+            },
+            {
+              "turn": 3,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.6201745604479705,
+              "peak_nn_on_all_turn_passes": 4.0867627285992905
+            }
+          ]
+        }
+      },
+      "wide_stock": {
+        "matched": 16,
+        "agreement": 12,
+        "warm_pass": 6,
+        "repeat_pass": 8,
+        "warm_credit": 0.21210878325779892,
+        "repeat_credit": 0.2614839087201838,
+        "common_delivery": {
+          "shared": 5,
+          "left": 0.5668752495278492,
+          "right": 0.5665054673528347,
+          "difference": 0.00036978217501448807
+        },
+        "repeat": {
+          "attempts": 16,
+          "status": {
+            "completed": 16
+          },
+          "passed": 8,
+          "whole_only_gate": 8,
+          "lost_after_first": 2,
+          "credit": 0.2614839087201838,
+          "delivery_on_passes": 0.5229678174403676,
+          "peak_nn_on_passes": 6.945543224793955,
+          "by_turn": [
+            {
+              "turn": 1,
+              "started": 16,
+              "completed": 16,
+              "passed": 10,
+              "passed_so_far": 10,
+              "delivery_on_all_turn_passes": 0.5188772041400612,
+              "peak_nn_on_all_turn_passes": 6.787232336330071
+            },
+            {
+              "turn": 2,
+              "started": 16,
+              "completed": 16,
+              "passed": 9,
+              "passed_so_far": 8,
+              "delivery_on_all_turn_passes": 0.5246737502005935,
+              "peak_nn_on_all_turn_passes": 6.3286654246126135
+            },
+            {
+              "turn": 3,
+              "started": 16,
+              "completed": 16,
+              "passed": 10,
+              "passed_so_far": 8,
+              "delivery_on_all_turn_passes": 0.525397038677245,
+              "peak_nn_on_all_turn_passes": 6.053171144120741
+            }
+          ]
+        }
+      },
+      "compact_stock": {
+        "matched": 16,
+        "agreement": 14,
+        "warm_pass": 1,
+        "repeat_pass": 3,
+        "warm_credit": 0.03500583722494353,
+        "repeat_credit": 0.10394936949079908,
+        "common_delivery": {
+          "shared": 1,
+          "left": 0.5600933955990964,
+          "right": 0.5657628937182722,
+          "difference": -0.00566949811917572
+        },
+        "repeat": {
+          "attempts": 16,
+          "status": {
+            "completed": 16
+          },
+          "passed": 3,
+          "whole_only_gate": 3,
+          "lost_after_first": 1,
+          "credit": 0.10394936949079908,
+          "delivery_on_passes": 0.5543966372842618,
+          "peak_nn_on_passes": 7.873091832583028,
+          "by_turn": [
+            {
+              "turn": 1,
+              "started": 16,
+              "completed": 16,
+              "passed": 4,
+              "passed_so_far": 4,
+              "delivery_on_all_turn_passes": 0.553018874641134,
+              "peak_nn_on_all_turn_passes": 7.873076029298715
+            },
+            {
+              "turn": 2,
+              "started": 16,
+              "completed": 16,
+              "passed": 3,
+              "passed_so_far": 3,
+              "delivery_on_all_turn_passes": 0.5554758636768984,
+              "peak_nn_on_all_turn_passes": 7.770571960647953
+            },
+            {
+              "turn": 3,
+              "started": 16,
+              "completed": 16,
+              "passed": 4,
+              "passed_so_far": 3,
+              "delivery_on_all_turn_passes": 0.5548991506698742,
+              "peak_nn_on_all_turn_passes": 7.565363070798004
+            }
+          ]
+        }
+      },
+      "compact_driver": {
+        "matched": 16,
+        "agreement": 16,
+        "warm_pass": 16,
+        "repeat_pass": 16,
+        "warm_credit": 0.5868840241656089,
+        "repeat_credit": 0.5850659046044014,
+        "common_delivery": {
+          "shared": 16,
+          "left": 0.5868840241656089,
+          "right": 0.5850659046044014,
+          "difference": 0.001818119561207518
+        },
+        "repeat": {
+          "attempts": 16,
+          "status": {
+            "completed": 16
+          },
+          "passed": 16,
+          "whole_only_gate": 16,
+          "lost_after_first": 0,
+          "credit": 0.5850659046044014,
+          "delivery_on_passes": 0.5850659046044014,
+          "peak_nn_on_passes": 4.951722621100554,
+          "by_turn": [
+            {
+              "turn": 1,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.5829317149532418,
+              "peak_nn_on_all_turn_passes": 4.950563013082931
+            },
+            {
+              "turn": 2,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.5861939461694191,
+              "peak_nn_on_all_turn_passes": 4.755255408165164
+            },
+            {
+              "turn": 3,
+              "started": 16,
+              "completed": 16,
+              "passed": 16,
+              "passed_so_far": 16,
+              "delivery_on_all_turn_passes": 0.586193953260304,
+              "peak_nn_on_all_turn_passes": 4.755254482693306
+            }
+          ]
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "draws": 8192,
+    "seed": 176219,
+    "unit": "installation",
+    "strata": "signed load",
+    "percentiles": [
+      5,
+      95
+    ]
+  }
+}

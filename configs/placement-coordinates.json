@@ -1,0 +1,92 @@
+{
+  "version": "atompile-placement-coordinates-1",
+  "policy": "903ff2acc5f06f17f98a97b675fbfb88724be1e35fb5cd7324bbdc8c0b86b12c",
+  "schedule": "9b7336e4e30d86dbc37a03bb57ac8ac2e358d466822312cef7a74abc57b36d9e",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "variants": {
+    "index": {
+      "states": true,
+      "physical": false
+    },
+    "spatial": {
+      "states": true,
+      "physical": true
+    },
+    "geometry": {
+      "states": false,
+      "physical": true
+    }
+  },
+  "feedback": [
+    "short",
+    "full"
+  ],
+  "steps": [
+    "sft",
+    "league",
+    "direct"
+  ],
+  "inputs": "Use only numeric and categorical information written in the prompt, known code conventions, and where specified its frozen final GPT-OSS-120B hidden state. Exclude all unprinted motion, old model logits, and action targets at inference. Preserve one explicitly supplied trial.",
+  "local": "Represent each legal placement with shared coordinates. Replace true spacing and axial shift with centered code coordinates in the index control. Retain tooth offset in both. Include span half-width, center overlap, axial center and stride and all other common context even in the index control.",
+  "fit": "Center hidden states by the supervised mean and normalize the residual by a single root mean square. Scale the structured inputs by fixed physical units, without fitting any test statistics.",
+  "model": {
+    "width": 64,
+    "inner": 32,
+    "activation": "SiLU",
+    "head": "Add the projection of the request, the candidate and the optional prompt representation. Apply the same nonlinear network and scalar output to every action. Initialize the final layer to zero. No dropout.",
+    "dtype": "float32",
+    "rms_floor": 0.000001
+  },
+  "optimization": {
+    "batch": 96,
+    "epochs": 8,
+    "sft_lr": 0.002,
+    "rl_lr": 0.0003,
+    "decay": 0.01,
+    "gradient_clip": 1,
+    "temperature": 0.08,
+    "kl": 0.03,
+    "entropy": 0.005,
+    "group": 16,
+    "current": 0.5,
+    "optimizer": "AdamW"
+  },
+  "comparison": {
+    "controls": [
+      "base",
+      "center",
+      "v1",
+      "short_delivery",
+      "short_league",
+      "short.sft",
+      "short.league",
+      "full.sft",
+      "full.league"
+    ],
+    "primary": "Mean credited delivery including failures on the 336 reserved full-turn requests, with first choices frozen. Secondary outcomes include all-pass requests, common successes, per-mesh failures, and all 960 requests.",
+    "pairs": [
+      [
+        "spatial.league",
+        "index.league"
+      ],
+      [
+        "spatial.league",
+        "geometry.league"
+      ],
+      [
+        "spatial.league",
+        "spatial.sft"
+      ],
+      [
+        "spatial.league",
+        "spatial.direct"
+      ]
+    ],
+    "extra": "Compare spatial.league to the original GPT-OSS output update trained on that same feedback. Use the original 24-cell bootstrap and comparisons by equal cell weights. Repeat with short training and full evaluation. Report the two outcomes on the original short validation for diagnostics.",
+    "selection": "Keep all final checkpoints. Average three conditional action distributions, round to ten decimal places for selection and use menu order for ties. Report all three seeds. Do not tune on earlier short validation. No checkpoint selection."
+  }
+}

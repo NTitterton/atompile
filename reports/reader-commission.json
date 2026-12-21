@@ -1,0 +1,73 @@
+{
+  "version": "adapter-forward-v1",
+  "weights": {
+    "adapter_config.json": "d5e15a5d04df242dced72550641217defd3ab295e3c8bfd91dd648d820eb68e3",
+    "adapter_model.safetensors": "547a00807e18d7e4639e94217f9cabb53cc443f225b497c33c63b54999a8ac8e"
+  },
+  "selected": "sft-5",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "peft_version": "0.22.0",
+  "torch_version": "2.12.1+cu130",
+  "peft_output_dtype": "torch.bfloat16",
+  "vocabulary": 201088,
+  "last_hidden_max_absolute_difference": 0.0,
+  "maximum_difference_at_peft_precision": 0.0,
+  "prompt_tokens": 379,
+  "example_sha256": "b76efc3acb5d4393d5e5a43798d73c822d46e8d9f6bf2805c10e33f7116bda9c",
+  "maximum_absolute_logit_difference": 0.06209754943847656,
+  "same_greedy_action": true,
+  "fields": [
+    {
+      "field": "adjustment",
+      "choices": 18,
+      "peft": {
+        "moves": [
+          "021",
+          "011",
+          "121",
+          "211",
+          "111"
+        ],
+        "probabilities": [
+          0.6023704409599304,
+          0.19556103646755219,
+          0.09237650036811829,
+          0.043635569512844086,
+          0.02061198092997074
+        ],
+        "legal_mass": 0.9311181306838989,
+        "unconstrained_top_is_legal": true
+      },
+      "native": {
+        "moves": [
+          "021",
+          "011",
+          "121",
+          "211",
+          "111"
+        ],
+        "probabilities": [
+          0.5986990332603455,
+          0.19599148631095886,
+          0.09784684330224991,
+          0.0432288832962513,
+          0.019480250775814056
+        ],
+        "legal_mass": 0.9316599369049072,
+        "unconstrained_top_is_legal": true
+      },
+      "same_top_one": true,
+      "total_variation": 0.006048367034928568
+    }
+  ],
+  "sealed_action": "021",
+  "replayed_action": "021",
+  "agrees_with_seal": true,
+  "program": [
+    60,
+    57,
+    140.518902,
+    5.400001,
+    3
+  ]
+}

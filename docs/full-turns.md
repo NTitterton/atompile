@@ -1,0 +1,300 @@
+# Full Turns
+
+Can a long-horizon reward change the model’s **first proposal** when every placement is available? A policy choosing between five moves can only reorder the proposals it sees. This study expands the [five-action training game](robust.md#can-gpt-oss-learn-from-the-consequences-of-full-turns) to all **75** legal actions. It also measures how much room there is to improve within the current mounting grid, including on difficult gear pairs.
+
+## What is fixed?
+
+Use the [frozen schedule](../configs/full-turns.json), the original v1 prompts and the unedited rotors in [AtomPile Machines](data.md#build-atompile-machines). Keep the 5 fs step and the same [four operating conditions](../configs/robust.json) used in the earlier transfer tests. For each placement, run until both gears have covered their joint tooth cycle or until the simulation stops early. A reverse start includes half a pitch for acceleration. Measure work, ratio, phase, reaction, clearance and energy balance. Preserve every failure, including collisions and failed seating. Grade the four conditions with a **single** choice of placement.
+
+| Role | Meshes | Requests | Placements | Grades | Distinct physical runs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Supervision | 5 | 4,800 | 360,000 | 1,440,000 | 75,762 |
+| Self-play | Same 5 | 4,800 | 360,000 | 1,440,000 | 75,810 |
+| Validation | 2 | 384 | 28,800 | 115,200 | 27,510 |
+| Test | 3 | 960 | 72,000 | 288,000 | 43,665 |
+| Total | 10 | 10,944 | 820,800 | 3,283,200 | **147,072** |
+
+These are schedule counts. The two fitting roles share 75,675 physical runs. Their union contains 75,897. Use the same solver and compiled kernels across the schedule. Reuse a motion only after confirming all settings, source and compilation records. Apply the prompt’s support limit and objective anew. A scheduled repetition is useful for ranking under different constraints but adds no independent physics evidence. Keep whole gear pairs together when splitting data for a new study.
+
+## What remains reserved?
+
+Order the test prompts within each of 24 cells by the [original transfer rule](../src/nanollm/gears/transfer.py). Each cell holds gear pair, load and period fixed. Earlier complete-turn tests used the first 3, next 3, next 16 and next 4 prompts. The remaining **336 requests** range from one to 30 per cell. Each gear pair contributes 112. Match all four earlier ID sets exactly before accepting this partition.
+
+Use equal weight for each remaining request. Resample whole requests in pairs within each cell, preserving its original count. A cell containing one prompt has no within-cell variation under resampling. Also report the equally weighted average of the 24 cell means as a sensitivity check.
+
+All 960 had short tests in v1. The machine families and some individual trajectories are familiar. What is new is evaluating the selected designs on the final 336 combinations of request and mounting menu. Report performance on all 960 separately. Choose the models and freeze the decisions before opening any new test grades. Use only the two validation pairs to select a checkpoint.
+
+S8–H16, H16–S16 and S16–S32 refer to existing rigid gear models. The driver follows prescribed motion. A perfect choice on this grid establishes a bound for these options and these operating conditions. It says nothing about the best achievable design after editing teeth, changing supports or allowing different speeds.
+
+## Recover the schedule
+
+Use the [v1 snapshots](../README.md#use-the-v1-snapshots) under `artifacts/snapshots/v1`. The builder recreates the placement grid, compares every setting with the supplied geometry and checks the IDs against earlier decisions. Both computers recovered the [same set of addresses](../reports/full-menu.json), with SHA-256 `9b7336e4e30d86dbc37a03bb57ac8ac2e358d466822312cef7a74abc57b36d9e` for the report.
+
+```sh
+python scripts/full_menu.py
+python scripts/full_motions.py validation
+python scripts/full_motions.py validation --measure --workers 2
+python scripts/full_motions.py validation --verify
+```
+
+Repeat with `train` for both fitting roles and `test` for the three test meshes. The simulation needs the [compiled kernels](../AGENTS.md#checks). A command without `--measure` or `--verify` prints the plan and exits. Add `--reuse runs/league-motions/CONTEXT` to both commands for a compatible, complete earlier measurement directory. Repeat this option for other runs using the same compiled solver. The order of the inputs is part of the run identity. Every overlapping measurement must match exactly. A run with a different build gets a different directory.
+
+Workers use short exclusive locks on groups of twelve settings, and register one result per unique setting. Multiple invocations with the same settings can share work on one computer. Verify when all have finished. A completed worker can have passed over settings that another process still holds.
+
+## Which part of training benefits from longer runs?
+
+Fix the [model comparison](../configs/full-policy.json) before opening the new test measurements. Use the original **GPT-OSS-120B** checkpoint’s final hidden states on all four sets of prompts. Keep the 2,880-dimensional input fixed. Fit a rank-64 update to the 75 output rows for legal three-digit placements, **189,120 trainable parameters** in each policy. Use the original logits including the log partition over the rest of the vocabulary. This is an output-layer fine-tune of the base model. The earlier [attention-tuned v1 policy](training.md#held-out-placement-results) is a separate reference. No proposal list or short simulation result beyond the trial already written into the prompt is given to the new policy at inference.
+
+For each request and code, form a vector of credited deliveries, one per operating condition. Replace an inadmissible delivery with zero. Define utility as 75% of the mean plus 25% of the minimum. Two sources of feedback use the same formula. **Short** uses all 36 original two-pitch stresses. **Full** uses the four full-cycle cases. They differ in stress settings as well as duration.
+
+| Policy | Supervised target | Next stage |
+| --- | --- | --- |
+| `short.sft` | Short | Stop at supervision |
+| `full.sft` | Full | Stop at supervision |
+| `short.league` | Short | Duel on short stresses |
+| `short.transfer` | Short | Duel on full cycles |
+| `full.league` | Full | Duel on full cycles |
+| `full.direct` | Full | Use own full-cycle utility without an opponent |
+
+1. Start each pair of supervised fits with identical parameters, using seeds 617, 1279 and 8029. Normalize the input scale by its RMS over the 4,800 supervised prompts. Target the softmax of the 75 utilities divided by 0.08. When all placements fail every condition, use the resulting uniform target. Minimize cross-entropy to this target plus 0.15 times the negative log probability mass on legal codes. Use eight epochs, batches of 96 and AdamW with learning rate 0.0007, weight decay 0.01 and a maximum gradient norm of one.
+2. Continue each fit into its two specified arms with identical starting parameters. Train on the 4,800 self-play prompts for eight epochs with the same optimizer settings except for a fresh optimizer and learning rate 0.00015. Draw 16 independent moves per prompt at unit temperature. For a duel, draw the rival’s moves from the current policy half the time and otherwise from a uniformly sampled earlier snapshot, choosing the opponent once per prompt. The supervised checkpoint is the first snapshot. Add one after every epoch.
+3. The duel payoff is half the difference in utilities plus half a weighted verdict. Compare the two deliveries in each condition. Award +1 or −1 beyond a 0.01 absolute margin and zero within it. Use 75% of the mean verdict plus 25% of the verdict between the two worst deliveries. The direct control gets its own utility. Use a leave-one-out baseline within the 16 samples, KL penalty 0.03 to the supervised policy, entropy bonus 0.005 and legal-mass penalty 0.05. Keep separate streams for shuffling and sampling both players.
+4. Use the final checkpoint for each comparison. Average the three conditional probability distributions and choose the most likely action, rounding to ten decimal places and taking the earlier code on a tie. Report individual seeds. For deployment, select one `full.league` checkpoint by mean full-cycle delivery on the two validation pairs, taking the earlier seed in a tie. This export choice does not change the three-seed comparison.
+
+The primary comparison is the change in delivery from `full.sft` to `full.league` on the **first proposal** on 336 requests. Use the mean of the four cases including failures. Report the 5th and 95th percentiles of 8,192 paired resamples as described above. Count individual passes and the number of requests passing all four. Also report differences in work on common passes and failures by gear pair. The full grid can distinguish cases in which no placement passed from failures of the selected action.
+
+Compare with the other training arms, the original v1 proposal, the unmodified base model, center code `220`, a uniform random draw evaluated in expectation, the best short mean delivery and the best original short league score. The last two use 75 × 36 short tests. An upper bound uses the greatest mean full-cycle delivery among all 75 actions with hindsight. A second upper bound counts requests with a single placement passing all four conditions. These can favor different actions. Keep test grades out of every selection.
+
+## What information does each player get?
+
+A player sees its request. Each request is a design brief with a trial measurement, plus a menu of 75 placements. There are 10,944 requests, 2,829,263 input tokens with the original tokenizer and 820,800 choices. The 36 short tests include nine mounting positions, two loads and two speeds. These results provide training feedback or a separate search baseline. They are hidden from the new language policy at prediction time.
+
+| Role | Short tests | Individual passes | Placements passing 36 | Requests with such a placement |
+| --- | ---: | ---: | ---: | ---: |
+| Supervision | 12,960,000 | 5,319,609 | 17,164 | 1,414 |
+| Self-play | 12,960,000 | 5,288,035 | 17,180 | 1,398 |
+| Validation | 1,036,800 | 368,601 | 233 | 61 |
+| Test | 2,592,000 | 1,097,828 | 4,089 | 241 |
+| **Total** | **29,548,800** | **12,074,073** | **38,666** | **3,114** |
+
+A placement in this table means a request and an action. Many request constraints refer to the same trajectory. A failure earns zero credit even if work was delivered. A pass can also carry zero credit, so keep the pass flag.
+
+To make this model comparison reproducible on a CPU, retain the following lossless tables.
+
+- [Prompt states](../reports/full-states.json) use 54,534,580 bytes. Store the exact 2,880 BF16 components as float32, 75 original logits in menu order, the log sum of exponentials for all remaining tokens, and their maximum. Only the 75 logits can change. These two scalars recover the full-vocabulary denominator and identify when the top token lies outside the menu. All 10,944 recomputed log denominators equal the original values at float32 precision. The inputs let someone refit the final layer. New prompts or changes to earlier layers still require a full forward pass through the model.
+- Prompts, IDs, cohort membership, position and mechanical specifications use 819,710 bytes. The prompt ID is the hash of the exact text. All tables within a role use the same order.
+- [Short labels](../reports/full-short.json) use 41,948,725 bytes. Store the credited delivery and pass bit for each action and condition, plus the original short league score for each action. Full-cycle measurements are held separately.
+
+The two [independent reconstructions](../reports/full-replay.json) agreed on every pass bit and delivery. The Spark copy supplies the reference tables. Of 820,800 short composite scores, 161 differed on the Mac by at most 1.12 × 10⁻¹⁶. No winning code changed, before or after rounding. The state and prompt files were byte identical.
+
+To rebuild the inputs from the v1 placement cache and the Machines snapshot, run the following from the repository root. The first command needs the checkpoint's cached projections. The second reads the original short trajectories. For the third command copy an independent build's `short` directory and `short.json` to `runs/second-build`. The reference files must be in `runs/full-inputs`.
+
+```sh
+python scripts/turn_inputs.py states
+python scripts/turn_inputs.py short
+python scripts/turn_replay.py runs/second-build --out runs/my-comparison.json
+```
+
+## Trace a grade to the underlying simulation
+
+Each split has a motion table. The `train` motion table is shared by supervision and self-play. In a request's full-cycle row, the element `motion[action][condition]` is a zero-based row number in that split's motion table. Both `delivery` and `passed` have the same shape. Each motion also has a token derived from its settings. The compressed CSV for archival replay is sorted by this token. Its line numbers differ from those of the motion table.
+
+The [label builder](../scripts/turn_labels.py) reconstructs all four operating conditions from the brief, checks every motion against the solver's recording rules and calls the kinetic referee for each combination of support limit and goal. A second check applies the physical limits independently. For example, a peak reaction of 7 nN satisfies an 8 nN limit and fails a 6 nN limit on an otherwise identical motion. Both requests refer to the same reading.
+
+After verifying a completed run, archive its physical measurements and then check the portable copy on a machine without the compiled solver. Replace `CONTEXT` with the run identifier printed by the simulation. For earlier or independent experiments use separate `--cache` and `--out` locations.
+
+```sh
+python scripts/turn_labels.py validation --raw runs/full-turns/validation/CONTEXT
+python scripts/turn_labels.py validation
+```
+
+## Does short self-play concentrate on too few moves?
+
+The [first six fits](../reports/full-fits-short.json) used the original 36 short tests. Each supervised run made 400 updates. Each continuation made 400 more with 614,400 matches. Together the three seeds used 2,400 updates and 1,843,200 matches. Only the rank-64 output update changed. The original forward passes through GPT-OSS supplied the prompt states.
+
+The table compares **one proposed placement per request** on the [384 validation briefs](../reports/full-validation-short.json) from B8–S16 and B8–S8. These rows evaluate the short trials. The two search rules have access to all 2,700 short grades per brief. The two trained choices use the three-seed average and only the prompt as input.
+
+| Choice | Mean delivery | Pass all 36 | Distinct codes | Most frequent choice |
+| --- | ---: | ---: | ---: | --- |
+| Center | 24.44% | 7 | 1 | `220` on 384 |
+| Base GPT-OSS | 27.29% | 1 | 1 | `202` on 384 |
+| Supervised | 31.62% | 6 | 31 | `021` on 70 |
+| Supervised then self-play | **34.00%** | **1** | **7** | `102` on 307 |
+| Search by original short league score | 44.99% | 61 | 73 | `131` on 18 |
+| Search by short mean delivery | 48.99% | 57 | 69 | `002` on 20 |
+
+Self-play increased average delivery by 2.37 percentage points and reduced the number of successes under all 36 tests by five. The drop in variety is also visible in the individual policies. They picked 24–29 different codes before play and 6–8 afterwards. Each of the three continued policies passed all 36 tests on only one validation request. The best short league search found all 61 such requests. Even choosing the highest mean from the full table misses four of them. Report both metrics whenever robustness matters.
+
+Run the following on the checked inputs. Keep a separate copy of the receipts under `--reports` and a new `--out` for independent training. The experiment stores the original scaling factor separately from the weights so that a continuation starts from the same parameters.
+
+```sh
+python scripts/turn_learn.py short
+python scripts/turn_learn.py short --verify
+python scripts/turn_choices.py short
+```
+
+## Does the request change the answer?
+
+A useful reference for the short league model is the code it uses most often. Holding `102` fixed for all 384 validation prompts gives **34.28%** delivery, slightly higher than the model's **34.00%**. This particular code was identified on validation. The single code with the highest short mean on the separate 4,800 supervised requests is `002`. It gives **33.47%** on validation. Constant choices are strong here.
+
+On the 4,800 supervised requests, the squared norm of the mean final hidden state is **96.77%** of the average squared norm of the individual states. A large shared component is unsurprising given the common task and closing instructions. This observation by itself does not show why the policy uses so few codes. Test the following [separate study](../configs/turn-variation.json) after seeing short validation but before examining the full-cycle test. Leave the original comparison and export rule intact.
+
+1. Let `u` be a unit vector along the mean supervised prompt state. Split each state into its projection onto `u` and its perpendicular remainder. Across supervision, let `r` be the sum of squared lengths of the remainders divided by the sum for the projections. Scale the projection by 1, √r or r. This keeps the original shares, makes the two parts equal in total power, or exchanges their shares. Apply RMS normalization to each variant. Only the trainable update sees this change. A fixed linear map can be absorbed into the first low-rank matrix after training.
+2. Cross these three inputs with two objectives. The delivery game is unchanged. In the pass game add one to supervised utility for passing every condition. When exactly one player passes all conditions, award that player +1 and the other −1. Otherwise play the original game. This tests whether explicitly prioritizing robust designs helps beyond adjusting the input.
+3. Fit on the two horizons separately. Retain the matched seeds, initial weights before scaling, training budgets, action set and probability averaging rule. Reuse the original delivery runs where the training is identical. Record the most frequent training action for every policy. Compare with using it on every validation or test request. Also compare with the single actions that maximize mean delivery, pass count, and utility on supervision alone. Break ties by menu order.
+4. Report all results without selecting a new model. The main outcome is the number of all-pass first choices on the remaining 336 requests with full supervision and full self-play. Record mean delivery, including failures, alongside it. Use three paired comparisons. Change the input from the original to exchanged shares. Then prioritize passes at the exchanged shares. Finally compare that league with its own supervised starting point. The earlier short trials are a diagnostic. Distinguish these findings from the primary Full Turns experiment.
+
+### Short feedback and the shared direction
+
+The [additional fits](../reports/variation-short-fits.json) used 9,216,000 more matches and 12,000 updates. The three treatments assigned the supervised mean direction 96.79%, 50.00% or 3.21% of the total squared input magnitude. The first number includes both the average projection and its variance. All 12 ensemble decisions use the same three seeds. Each column below describes 384 validation requests using short trials.
+
+| Shared direction | Objective | Stage | Codes used | Most common | Pass all 36 | Mean delivery | Hold training mode fixed |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: |
+| 96.79% | Delivery | Supervised | 31 | `021` × 70 | 6 | 31.62% | 32.81% |
+| 96.79% | Delivery | League | 7 | `102` × 307 | 1 | 34.00% | 34.28% |
+| 96.79% | Pass | Supervised | 18 | `122` × 108 | 0 | 31.91% | 32.81% |
+| 96.79% | Pass | League | 4 | `102` × 173 | 0 | 33.53% | 33.47% |
+| 50.00% | Delivery | Supervised | 26 | `102` × 79 | 10 | 33.31% | 32.81% |
+| 50.00% | Delivery | League | 7 | `102` × 310 | 1 | 34.05% | 32.81% |
+| 50.00% | Pass | Supervised | 17 | `102` × 113 | 0 | 32.67% | 32.81% |
+| 50.00% | Pass | League | 8 | `102` × 237 | 2 | 33.50% | 32.81% |
+| 3.21% | Delivery | Supervised | 37 | `122` × 63 | 7 | 34.73% | 32.81% |
+| 3.21% | Delivery | League | 10 | `102` × 181 | 7 | 34.62% | 34.28% |
+| 3.21% | Pass | Supervised | 26 | `042` × 76 | 6 | 33.14% | 33.47% |
+| 3.21% | Pass | League | 9 | `102` × 170 | 6 | 33.26% | 33.47% |
+
+The last column always uses the action the corresponding model picked most often on supervision. The most common validation action is shown separately. Choosing one code for the whole training set by mean delivery, number of complete passes or utility gave `002` in all three cases. On validation that constant passes all trials on just one request and delivers 33.47% on average.
+
+Exchanging the shares gave the delivery league six more all-pass requests than the original league. It still missed 54 of 61 possible. Its own supervised starting point got the same count and delivered 0.12 points more. Giving all-pass outcomes explicit priority did not improve the top result on either measure here. All 61 possible successes come from B8–S8. No choice in the B8–S16 menu passed every short stress.
+
+The [decision table](../reports/variation-short-choices.csv.gz) has one row per validation and test request. All 86,016 entries across models and controls were identical on the Mac and Spark. The [report](../reports/variation-short.json) also checks an alternative inference path with the projection absorbed into the weights. Arithmetic in float32 changed four of 221,184 individual decisions across the supervised, validation and test inputs. Maximum absolute logit error stayed below 0.000058. Use the original calculation order in [the decision script](../scripts/variation_choices.py) for exact replay.
+
+```sh
+python scripts/variation_fit.py short
+python scripts/variation_fit.py short --verify
+python scripts/variation_choices.py short
+pytest -q tests/test_turn_records.py
+```
+
+## How to interpret a gain
+
+The [score report](../scripts/turn_results.py) reads the decision files for the original study and both follow-ups before joining any new test grade. Each row represents one request. A successful condition counts once, and a successful request requires passing every condition with the same chosen placement.
+
+The comparison breaks the change in delivery into three signed terms. Sum the change on shared passes, add delivery on newly passed conditions and subtract delivery on lost passes. Divide each sum by **all** evaluated conditions. The sum of those contributions has to recover the primary difference. For the shared passes alone also compare the fraction delivered, load work, positive input work and net motor work. A shift in the mean among a policy's own passes can come entirely from gaining or losing harder requests.
+
+Each pair of policies uses the same draws. Sample whole requests with replacement within each gear pair, commanded load and pitch period. Report the result over all requests and separately the mean of the 24 cell averages. No independent draws of the 75 candidate moves are involved. The interval measures variation over requests on these meshes, with shared physical settings and a fixed simulation model. It does not measure uncertainty over new gear families.
+
+The [revision comparison](revision.md#prospective-comparison) shares no prompt or exact brief with the 960 test requests. Its schedule overlaps at **8,339** of its 8,791 physical settings. Check those readings by token. The [five-choice comparison](robust.md#can-gpt-oss-narrow-the-search) shares 96 exact requests and 4,428 comparable grades. Check both flags and delivery, leaving any smaller time-step repeats separate.
+
+## Build or check a local snapshot
+
+The [dataset card](../cards/full-turns.md) documents the five tables. Once the full measurements are checked, the [packager](../scripts/full_package.py) copies the data, upstream notices, input hashes, solver records, protocol and action mapping. Use a fresh output directory.
+
+```sh
+python scripts/full_package.py
+python scripts/full_package.py --verify
+```
+
+To check a copy independently of the run directories, use the trusted SHA-256 of its manifest in `TURN_SHA`. The [checker](../scripts/check_turns.py) reconstructs the physical addresses from all the briefs, rechecks each stored measurement, recalculates the full-cycle rewards, verifies the frozen model states by digest and replays one ordered pair of actions per request in both directions. Checking stored data requires neither a compiled gear solver nor model inference. It cannot prove that a different integration or physical model produces the same results.
+
+```sh
+python scripts/check_turns.py artifacts/experiments/full-turns --sha256 "$TURN_SHA" --out runs/checked-turns.json
+python scripts/check_release.py artifacts/experiments/full-turns --sha256 "$TURN_SHA"
+```
+
+## Try the placement questions offline
+
+The CPU wheel includes the [test questions](../examples/drive/turn-questions.parquet). The [reader](../src/nanollm/gears/turn_exam.py) verifies the Parquet digest and checks that each printed request agrees with the recorded operating conditions. Exporting reads no grades. Each JSON line contains just the ID, prompt and legal codes. The two comparison files illustrate the required submission format.
+
+```sh
+nanollm turns export questions.jsonl
+nanollm turns choose center.json
+nanollm turns choose fixed.json --code 102
+```
+
+Generate exactly one code for each of the 960 IDs, preserving zeros on the left. Use a JSON object mapping each digest to a string. Avoid changing a policy after inspecting evaluation results. The [five-choice exam](robust.md#can-gpt-oss-narrow-the-search) has 96 of these prompts and a smaller action set. It also gives each of its players the short-screen results of the five proposals.
+
+## Play all 75 moves
+
+Install the `rl` extra. The [parallel environment](../src/nanollm/turn_duel.py) lets both agents choose a placement before either receives feedback. The default split is `play`. Choose `role="train"` to use the supervised prompts. The learning API rejects held-out data. With a verified snapshot, one CPU can run either a full-cycle or short-feedback game without loading the transformer.
+
+```python
+import os
+from nanollm import rl
+from nanollm.gears.turn_arrays import CODES
+from nanollm.turn_duel import TurnDuel
+
+duel = TurnDuel.open(
+    "artifacts/experiments/full-turns",
+    sha256=os.environ["TURN_SHA"],
+    horizon="cycles",
+    states=True,
+)
+views, info = duel.reset(options={"index": 0})
+print(rl.text(views["left"]))
+print(views["left"]["moves"].shape, views["left"]["hidden"].shape)
+moves = {"left": CODES.index("102"), "right": CODES.index("220")}
+_, reward, terminated, truncated, results = duel.step(moves)
+print(reward, results["left"])
+duel.close()
+```
+
+- Each view contains the text as bytes, 75 legal codes, the action mask, steps remaining, 33 [request fields](../src/nanollm/gears/coordinate_inputs.py) and eight physical features of each placement. The optional `hidden` field has 2,880 values. The only simulation observation before play is the trial already in the text. Each player has its own copy.
+- Submit the **index** in `CODES`. For example, index 36 selects `220`. Each side sees its own pass flags, credited deliveries and utility after both moves. Rewards sum to zero. For one Gymnasium learner, use `env = rl.Against(duel)` to play against a random opponent, or supply a function of the opponent view and a NumPy random generator.
+- With `horizon="short"` there are 36 conditions. Across all 4,800 self-play briefs in a temporary short-only snapshot, `102` against `220` had 3,076 wins, 1,090 losses and 634 ties. The mean left reward was 0.11782948. Replaying the two-player interface with saved GPT-OSS states matched the array calculation on every request. This is a training check.
+
+## Refit from the snapshot
+
+The [standalone trainer](../scripts/fit_turns.py) uses CPU Torch and a local copy of Full Turns. No original model, solver, prior training directory or network service is needed. It learns the same rank-64 output update for each of the three seeds. Run the following from a checkout with the training dependencies. Use distinct output paths.
+
+```sh
+python scripts/fit_turns.py runs/my-league --sha256 "$TURN_SHA" --policy full.league
+python scripts/fit_turns.py runs/my-supervisor --sha256 "$TURN_SHA" --policy full.sft
+```
+
+Other arms are `short.sft`, `short.league`, `full.direct` and `short.transfer`. Both full-only arms above read full-cycle labels for supervision. Only the first also reads the self-play rewards. The transfer arm uses short supervision followed by full-cycle self-play. The script never loads test or validation rewards.
+
+- `train-SEED.safetensors` and, where applicable, `play-SEED.safetensors` hold the two low-rank factors. To resume, use the `scale` in `training.json`. To predict, add `((hidden @ A.T) @ B.T) * scale` to the saved 75 native logits, applying the scale last in float32.
+- `validation.json` and `test.json` map prompt digests to three-character strings. Keep leading zeros. Each decision averages the three conditional distributions before choosing a code.
+- `training.json` records the manifest digest, Torch version, settings, weight digests, learning curves, total duels and hashes of the decisions. The outputs are specific to the model, readout and action mapping recorded with Full Turns.
+
+### Does refitting reproduce the same policy?
+
+Before collecting all the long runs, we made a temporary input-only snapshot containing the prompts, states, short grades and the two required configuration files. Both machines received identical data. [Each new short league](../reports/portable-short.json) played 1,843,200 matches. The Spark used CPU Torch 2.12.1 with the CUDA build and the Mac used Torch 2.9.1. This comparison changes hardware and software together.
+
+| Independent retraining | Files matching all bytes / 6 | Identical epoch logs / 48 | Same validation answers / 384 | Same test answers / 960 | Short validation delivery |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Spark | 6 | 48 | 384 | 960 | 34.00% |
+| Mac | 0 | 0 | 340 | 899 | 34.11% |
+
+The reference is the original Spark experiment in each case. Both retrained policies passed all 36 conditions once on validation. Loading either set of saved weights on the Mac **reproduced every decision for that set**, including the Spark decisions. The differences arose while fitting. The [comparison script](../scripts/turn_refit.py) reads short validation outcomes and checks test choices without reading test scores.
+
+## Export one model for inference
+
+The [exporter](../scripts/turn_export.py) uses the validation winner of the three single full-cycle leagues. It writes a rank-64 PEFT adapter targeting `lm_head` in `artifacts/experiments/full-head`. The [adapter card](../cards/full-head.md) describes the inference contract. Only 75 token rows in the output factor may be nonzero. Explicitly check that all 201,013 remaining rows are zero and verify the original tokenizer using every placement code.
+
+```sh
+python scripts/turn_export.py
+python scripts/turn_export.py --verify
+pytest -q tests/test_decoder.py -k placement_only_peft
+```
+
+The exported adapter absorbs the input scale into A. Check logits and decisions on all 10,944 recorded prompts. A trial of this procedure using the short league member with seed 617 on the Mac reproduced all decisions, with maximum logit change below 0.000050. This tests the saved final hidden states. The separate unit test exercises PEFT with a miniature GPT-OSS network, checks every excluded row and verifies rejection of an altered weight. Neither check re-runs the full transformer.
+
+## What if each code is converted to a physical position?
+
+Consider `102`. The first digit takes one spacing step from the left edge of the request's window. It can select a different center distance on the same machine when the window changes. The second digit takes the first offered axial position, which also varies. A final linear layer predicting code tokens directly has to learn this mapping. A policy can instead compare physical placements with a common scoring function.
+
+The [coordinate comparison](../configs/placement-coordinates.json) tests three models after observing the short validation results above and before any of these new fits. These are placement selectors. The model scores a menu of legal actions with a shared nonlinear function. This output cannot be used as a standard language-model LoRA. A deployment with GPT-OSS would read the last hidden state and pass it and the printed request to the selector.
+
+| Input | Per-candidate spacing and axial position | Common numeric context | GPT-OSS-120B prompt state |
+| --- | --- | --- | --- |
+| `index` | Centered menu indices | Yes | Yes |
+| `spatial` | Positions in Å relative to rotor size and alignment | Yes | Yes |
+| `geometry` | As in `spatial` | Yes | No |
+
+All three get the same tooth offsets and the explicit trial reading at the center. All see the request's two gear labels, sizes, period, load, support limit, objective and mounting window. Read these from the text. No policy sees unprinted trial results, proposal scores or answers at inference. Apply the same scoring network to each move. Permuting the candidate rows must permute the predictions. Check the physical inputs against all 820,800 mechanical addresses.
+
+Learn a separate 64-dimensional projection of each input, add the projections and use SiLU, a 32-unit layer with SiLU and a scalar score. Center the language states on the supervised mean and divide by one common RMS. Start with equal probability on the menu. Use short and full feedback separately, with the original soft targets and eight supervised epochs followed by either eight direct policy-gradient epochs or eight epochs of league play. Use the same seeds, utility and opponents as the original comparison. All actions are legal, so there is no vocabulary penalty. The three policies using a particular representation and feedback source share their supervised starting point for a given seed.
+
+Compare full-cycle delivery of the spatial league with each of the other two leagues, with supervision alone and with direct policy gradients. Use the same 336 reserved requests and paired uncertainty rule. Also report the 960-request panel, each seed, complete passes, work on shared passes and the earlier output-layer update. Keep short and long feedback separate. The input effect within this comparison is the difference between the two GPT-OSS selectors. Changing from the original output adapter also changes the architecture and optimizer.

@@ -1,0 +1,50 @@
+{
+  "task": "powered",
+  "files": {
+    "powered_prompts-train.parquet": "c52ac547387fe8e4b15b013b0c98c5dc80f6fbef61c27f9a03f0d6df0cd4031f",
+    "powered_scores-train.parquet": "714bd24476601866f0b525ebf98a68a19d437498e8d39df5b5bf0d33c538b9de",
+    "powered_prompts-play.parquet": "582582744949f39311af4d55d9e1f145db994c4e39623b3ff9ac5226c5e4cf21",
+    "powered_scores-play.parquet": "cc7a84621694302c4cd3d2823a3947ea29a56e60367fa0ae2163c9f6a9810ac3",
+    "powered_prompts-validation.parquet": "f2fabdc88c492eeff2de584aaceac2313345a69ded04e702356c8a202b0dd897",
+    "powered_scores-validation.parquet": "1fe8f99b6d10de6f02831a6e0ad0333e9b822184533a5b05ec135819d188155c",
+    "powered_prompts-test.parquet": "0bc0f02be5bdf68990217a17052862cbd13d9146ef8439df6810f4382a9873b4",
+    "powered_scores-test.parquet": "d886d0351c035ad2e6c7b9dea94c231feb2e360137fa752b3e96484689482306"
+  },
+  "code": {
+    "check_rl.py": "15fda310743bbc57c5f3180f2f3518c740951ce7a4e26c27bd56c53fc32a084c",
+    "rl.py": "3f5cdb0c53513d7cfc7a625946576667c5dd01e820db2a2d6443b5020a296f3e",
+    "arena.py": "49995f4902d1a4963a01954dbe9ae7cc6eb5d65dec5990c5e207c36c424483c8"
+  },
+  "versions": {
+    "gymnasium": "1.4.0",
+    "pettingzoo": "1.28.0",
+    "numpy": "2.4.6"
+  },
+  "all_actions_tested_per_player": true,
+  "splits": {
+    "train": {
+      "requests": 6912,
+      "matches": 110592,
+      "simultaneous_steps": 110592,
+      "maximum_bytes_seen": 658
+    },
+    "play": {
+      "requests": 768,
+      "matches": 12288,
+      "simultaneous_steps": 12288,
+      "maximum_bytes_seen": 658
+    },
+    "validation": {
+      "requests": 72,
+      "matches": 1152,
+      "simultaneous_steps": 1152,
+      "maximum_bytes_seen": 657
+    },
+    "test": {
+      "requests": 128,
+      "matches": 2048,
+      "simultaneous_steps": 2048,
+      "maximum_bytes_seen": 658
+    }
+  }
+}

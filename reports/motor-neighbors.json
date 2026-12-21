@@ -1,0 +1,225 @@
+{
+  "version": "motor-neighbor-control-v1",
+  "forecast": "8d881bcf661941d00983117aee0eccbd09051339ad3aaf453db8c092db5b6d68",
+  "motion": "86f6c525c656f901d8402b912cb555c686c6c79ad8e5b241b0efaedb80514176",
+  "results": {
+    "familiar": {
+      "requests": 96,
+      "results": {
+        "adapter": {
+          "credit": 0.6470683027679972,
+          "delivery": 0.6740790115202545,
+          "passes": 265,
+          "panels": 49
+        },
+        "motor_lookup": {
+          "credit": 0.6658163004409962,
+          "delivery": 0.6939017182407813,
+          "passes": 273,
+          "panels": 51
+        },
+        "speed_lookup": {
+          "credit": 0.6342222889055421,
+          "delivery": 0.6598337461493169,
+          "passes": 259,
+          "panels": 42
+        }
+      },
+      "paired": {
+        "adapter_vs_motor_lookup": {
+          "credit": {
+            "difference": -0.018747997672998982,
+            "interval": [
+              -0.05238861684350877,
+              0.01549358778185844
+            ],
+            "wins": 29,
+            "losses": 33,
+            "ties": 34
+          },
+          "passed": {
+            "difference": -0.020833333333333332,
+            "interval": [
+              -0.057291666666666664,
+              0.015625
+            ],
+            "wins": 12,
+            "losses": 17,
+            "ties": 67
+          },
+          "all_pass": {
+            "difference": -0.020833333333333332,
+            "interval": [
+              -0.09375,
+              0.052083333333333336
+            ],
+            "wins": 7,
+            "losses": 9,
+            "ties": 80
+          },
+          "delivery": {
+            "difference": -0.019822706720526564,
+            "interval": [
+              -0.05534645023986026,
+              0.01650403889788882
+            ],
+            "wins": 29,
+            "losses": 33,
+            "ties": 34
+          }
+        },
+        "adapter_vs_speed_lookup": {
+          "credit": {
+            "difference": 0.012846013862454994,
+            "interval": [
+              -0.022048700948235078,
+              0.04601938787751417
+            ],
+            "wins": 38,
+            "losses": 32,
+            "ties": 26
+          },
+          "passed": {
+            "difference": 0.015625,
+            "interval": [
+              -0.0234375,
+              0.052083333333333336
+            ],
+            "wins": 19,
+            "losses": 10,
+            "ties": 67
+          },
+          "all_pass": {
+            "difference": 0.07291666666666667,
+            "interval": [
+              0.0,
+              0.14583333333333334
+            ],
+            "wins": 11,
+            "losses": 4,
+            "ties": 81
+          },
+          "delivery": {
+            "difference": 0.014245265370937675,
+            "interval": [
+              -0.022770554260943397,
+              0.04931119060843412
+            ],
+            "wins": 38,
+            "losses": 32,
+            "ties": 26
+          }
+        }
+      }
+    },
+    "reversed": {
+      "requests": 32,
+      "results": {
+        "adapter": {
+          "credit": 0.30880308594937234,
+          "delivery": 0.31603924100192293,
+          "passes": 41,
+          "panels": 8
+        },
+        "motor_lookup": {
+          "credit": 0.4416641257027929,
+          "delivery": 0.45958191621358147,
+          "passes": 60,
+          "panels": 9
+        },
+        "speed_lookup": {
+          "credit": 0.36583296841532326,
+          "delivery": 0.3829891600836472,
+          "passes": 50,
+          "panels": 7
+        }
+      },
+      "paired": {
+        "adapter_vs_motor_lookup": {
+          "credit": {
+            "difference": -0.13286103975342056,
+            "interval": [
+              -0.21144269375060745,
+              -0.06092577310939369
+            ],
+            "wins": 0,
+            "losses": 9,
+            "ties": 23
+          },
+          "passed": {
+            "difference": -0.1484375,
+            "interval": [
+              -0.234375,
+              -0.0703125
+            ],
+            "wins": 0,
+            "losses": 9,
+            "ties": 23
+          },
+          "all_pass": {
+            "difference": -0.03125,
+            "interval": [
+              -0.09375,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 1,
+            "ties": 31
+          },
+          "delivery": {
+            "difference": -0.14354267521165856,
+            "interval": [
+              -0.22725922220369615,
+              -0.06714957355791752
+            ],
+            "wins": 0,
+            "losses": 9,
+            "ties": 23
+          }
+        },
+        "adapter_vs_speed_lookup": {
+          "credit": {
+            "difference": -0.0570298824659509,
+            "interval": [
+              -0.14685011984513013,
+              0.03355072559399479
+            ],
+            "wins": 4,
+            "losses": 7,
+            "ties": 21
+          },
+          "passed": {
+            "difference": -0.0703125,
+            "interval": [
+              -0.1640625,
+              0.0234375
+            ],
+            "wins": 4,
+            "losses": 7,
+            "ties": 21
+          },
+          "all_pass": {
+            "difference": 0.03125,
+            "interval": [
+              -0.0625,
+              0.125
+            ],
+            "wins": 2,
+            "losses": 1,
+            "ties": 29
+          },
+          "delivery": {
+            "difference": -0.06694991908172429,
+            "interval": [
+              -0.15951392497764494,
+              0.0260004104776832
+            ],
+            "wins": 4,
+            "losses": 7,
+            "ties": 21
+          }
+        }
+      }
+    }
+  }
+}

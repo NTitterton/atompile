@@ -1,0 +1,20 @@
+{
+  "version": "integrated-drive-v1",
+  "seed": 520965,
+  "source": "All 72 requests in the frozen full-cycle subset of the revision test",
+  "placement": "Locked opening and recommended four revision moves. Keep the first highest robust utility.",
+  "edit": "Always include the intact incumbent. Add the first three distinct nonzero joint cuts, keeping the inferred driver and follower placement fixed.",
+  "budget": 8,
+  "policies": ["revision", "extra_mounts", "uniform", "shuffled", "integrated"],
+  "extra_mounts": "Three intact mount codes sampled without replacement from the 70 unused codes",
+  "uniform": "Three distinct nonzero uniform joint cuts at the selected mount",
+  "shuffled": "The three learned cuts assigned by a random nonzero cyclic shift within each mesh",
+  "primary": "Mean complete-cycle admissible delivery with failures set to zero, integrated minus uniform across all 72 briefs",
+  "contrasts": [
+    ["integrated", "uniform"], ["integrated", "shuffled"], ["integrated", "extra_mounts"],
+    ["integrated", "revision"], ["uniform", "extra_mounts"], ["shuffled", "uniform"]
+  ],
+  "bootstrap": {"draws": 4096, "strata": ["mesh", "load", "pitch"], "interval": [0.05, 0.95]},
+  "qualification": "Use the same four cases and nominal half-step slots as the revision test",
+  "secondary": "Count full-panel wins, edits, successful trials, net site changes and useful work on common successes. Compare each mesh separately."
+}

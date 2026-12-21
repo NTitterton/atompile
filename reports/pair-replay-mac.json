@@ -1,0 +1,2093 @@
+{
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "rotors": 88,
+  "tables": {
+    "assembly_motion/train": {
+      "rows": 36864,
+      "states": {
+        "completed": 30377,
+        "collision": 6414,
+        "slipped": 71,
+        "unseated": 2
+      },
+      "contact_checks": 9
+    },
+    "assembly_motion/play": {
+      "rows": 73728,
+      "states": {
+        "completed": 61589,
+        "collision": 12050,
+        "slipped": 43,
+        "unseated": 46
+      },
+      "contact_checks": 10
+    },
+    "assembly_motion/validation": {
+      "rows": 2592,
+      "states": {
+        "completed": 2157,
+        "collision": 432,
+        "unseated": 3
+      },
+      "contact_checks": 7
+    },
+    "assembly_motion/test": {
+      "rows": 2688,
+      "states": {
+        "collision": 1182,
+        "completed": 1502,
+        "slipped": 2,
+        "unseated": 2
+      },
+      "contact_checks": 20
+    },
+    "assembly_edits/test": {
+      "rows": 5376,
+      "states": {
+        "collision": 2173,
+        "completed": 3201,
+        "slipped": 2
+      },
+      "contact_checks": 32
+    },
+    "library_motion/train": {
+      "rows": 69336,
+      "states": {
+        "completed": 60732,
+        "collision": 8582,
+        "unseated": 22
+      },
+      "contact_checks": 7
+    },
+    "library_motion/play": {
+      "rows": 36864,
+      "states": {
+        "completed": 30146,
+        "collision": 6708,
+        "unseated": 10
+      },
+      "contact_checks": 7
+    },
+    "library_motion/validation": {
+      "rows": 4608,
+      "states": {
+        "completed": 3614,
+        "collision": 993,
+        "unseated": 1
+      },
+      "contact_checks": 13
+    },
+    "library_motion/test": {
+      "rows": 9200,
+      "states": {
+        "collision": 3556,
+        "completed": 5642,
+        "slipped": 2
+      },
+      "contact_checks": 17
+    },
+    "powered_motion/train": {
+      "rows": 36864,
+      "states": {
+        "completed": 36763,
+        "unseated": 6,
+        "collision": 95
+      },
+      "contact_checks": 10
+    },
+    "powered_motion/play": {
+      "rows": 24576,
+      "states": {
+        "completed": 24489,
+        "collision": 85,
+        "unseated": 2
+      },
+      "contact_checks": 10
+    },
+    "powered_motion/validation": {
+      "rows": 4608,
+      "states": {
+        "completed": 4597,
+        "unseated": 1,
+        "collision": 10
+      },
+      "contact_checks": 8
+    },
+    "powered_motion/test": {
+      "rows": 10240,
+      "states": {
+        "completed": 10236,
+        "collision": 4
+      },
+      "contact_checks": 19
+    }
+  },
+  "mounts": 317544,
+  "sampled_poses": 169,
+  "contact_edges": 1753750,
+  "max_abs_error": {
+    "energy_ev": 4.085620730620576e-14,
+    "fx_ev_a": 7.389644451905042e-13,
+    "fy_ev_a": 7.105427357601002e-13,
+    "fz_ev_a": 1.1723955140041653e-13,
+    "drive_ev": 2.7284841053187847e-11,
+    "output_ev": 8.731149137020111e-11,
+    "distance_a": 5.10702591327572e-15,
+    "r_over_sigma": 1.887379141862766e-15
+  },
+  "reruns": [
+    {
+      "table": "assembly_motion",
+      "index": 0,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 19957,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 3,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 32036,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 8,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.7000439367500209,
+          "replay": 0.7000442927332848
+        },
+        "delta_energy_ev": {
+          "snapshot": -0.0070905463279289085,
+          "replay": -0.007101891053833377
+        },
+        "load_work_ev": {
+          "snapshot": 63.690103460903565,
+          "replay": 63.6902237633402
+        },
+        "net_work_ev": {
+          "snapshot": 63.68282761591084,
+          "replay": 63.682936570979734
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.20546716796697773,
+          "replay": 0.205467773486113
+        },
+        "peak_reaction_nn": {
+          "snapshot": 26.735438247384867,
+          "replay": 26.736092291594137
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.09247111745785194,
+          "replay": 0.09247108725721234
+        },
+        "positive_work_ev": {
+          "snapshot": 90.97306100899752,
+          "replay": 90.97317524921851
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 8332.899966127914,
+          "replay": 8332.932322847171
+        },
+        "utility": {
+          "snapshot": -0.6904519893266333,
+          "replay": -0.6904526337011031
+        }
+      }
+    },
+    {
+      "table": "assembly_motion",
+      "index": 28,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 24000,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 31,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25500,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 32,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 1389,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 35,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 6005,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 59,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 13902,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 112,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 115,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 196,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.6676824570658031,
+          "replay": 0.6676746299512201
+        },
+        "delta_energy_ev": {
+          "snapshot": -0.1966366548796744,
+          "replay": -0.19668830993104405
+        },
+        "energy_error_ev": {
+          "snapshot": -0.00027011731635562253,
+          "replay": -0.0002700746985662972
+        },
+        "load_work_ev": {
+          "snapshot": 81.59153752345082,
+          "replay": 81.59080363909081
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.6477009850615488,
+          "replay": 0.6476992731596838
+        },
+        "net_work_ev": {
+          "snapshot": 81.3946307512548,
+          "replay": 81.3938452544612
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 106393.71420250449,
+          "replay": 106347.55248623823
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.14520079038327438,
+          "replay": 0.14521395492392486
+        },
+        "peak_reaction_nn": {
+          "snapshot": 39.28866651681492,
+          "replay": 39.27114883772728
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.05287473448985496,
+          "replay": 0.052874239836239414
+        },
+        "positive_work_ev": {
+          "snapshot": 122.0044735585187,
+          "replay": 122.00475529599387
+        },
+        "ratio_fraction": {
+          "snapshot": 1.0019954101957007,
+          "replay": 1.0019945380528186
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 5753.665150639183,
+          "replay": 5753.269728797035
+        },
+        "utility": {
+          "snapshot": -0.7207971080344013,
+          "replay": -0.7207889215582555
+        }
+      }
+    },
+    {
+      "table": "assembly_motion",
+      "index": 199,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.6720169412229517,
+          "replay": 0.6778119036326358
+        },
+        "delta_energy_ev": {
+          "snapshot": 1.0397473359104965,
+          "replay": 0.398658872238496
+        },
+        "energy_error_ev": {
+          "snapshot": -0.0001419349369684575,
+          "replay": -0.0001529152630121433
+        },
+        "energy_error_fraction": {
+          "snapshot": 1.3537833004141397e-06,
+          "replay": 1.439857550190844e-06
+        },
+        "load_work_ev": {
+          "snapshot": 70.45638852616699,
+          "replay": 71.98474981292988
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.6695520903284652,
+          "replay": 0.6724723490218845
+        },
+        "net_work_ev": {
+          "snapshot": 71.49599392714052,
+          "replay": 72.38325576990536
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 55941.752367854686,
+          "replay": 57229.848732208004
+        },
+        "peak_reaction_nn": {
+          "snapshot": 20.35997783867366,
+          "replay": 20.92730197769453
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.04956384156665697,
+          "replay": 0.05073008854449924
+        },
+        "positive_work_ev": {
+          "snapshot": 104.84317314671985,
+          "replay": 106.20166070725216
+        },
+        "ratio_fraction": {
+          "snapshot": 0.997121086874826,
+          "replay": 0.999463107862565
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 4287.874183968767,
+          "replay": 4433.945187822946
+        },
+        "utility": {
+          "snapshot": -0.620824947671604,
+          "replay": -0.6206257589749284
+        }
+      }
+    },
+    {
+      "table": "assembly_motion",
+      "index": 287,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 346,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 8017,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 420,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 7388,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 423,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 3062,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 767,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 8229,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 1102,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "unseated",
+      "actual": "unseated",
+      "steps": 0,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 1882,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 1825,
+      "differences": {}
+    },
+    {
+      "table": "assembly_motion",
+      "index": 2217,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "unseated",
+      "actual": "unseated",
+      "steps": 0,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 0,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 472,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 8007,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 24,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 24000,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 27,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25500,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 31,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 5794,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 52,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 35150,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 96,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 99,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 168,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.6782613541136345,
+          "replay": 0.6782612775508485
+        },
+        "delta_energy_ev": {
+          "snapshot": 0.4997704296531088,
+          "replay": 0.49976908735455206
+        },
+        "positive_work_ev": {
+          "snapshot": 90.20345982359385,
+          "replay": 90.20347208960763
+        }
+      }
+    },
+    {
+      "table": "assembly_edits",
+      "index": 171,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {
+        "delta_energy_ev": {
+          "snapshot": 0.6171112501920297,
+          "replay": 0.6171111838695105
+        }
+      }
+    },
+    {
+      "table": "assembly_edits",
+      "index": 190,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 30646,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 296,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 19134,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 341,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 76800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 363,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 17896,
+      "differences": {
+        "delta_energy_ev": {
+          "snapshot": 5.052048583646918,
+          "replay": 5.052047918308407
+        },
+        "peak_reaction_nn": {
+          "snapshot": 53.05378003160108,
+          "replay": 53.0537711660388
+        }
+      }
+    },
+    {
+      "table": "assembly_edits",
+      "index": 971,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 79200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 2304,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25600,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 2307,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 27200,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 2308,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 11087,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 2339,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 2491,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3072,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 12031,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3075,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 13545,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3076,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.5512304400615486,
+          "replay": 0.551434415672109
+        },
+        "delta_energy_ev": {
+          "snapshot": -0.4312481794103612,
+          "replay": -0.4180214933564418
+        },
+        "energy_error_ev": {
+          "snapshot": -2.2021438002117755e-05,
+          "replay": -2.2010518431536674e-05
+        },
+        "load_work_ev": {
+          "snapshot": 28.055778537347745,
+          "replay": 28.060400541846906
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.6358308614743284,
+          "replay": 0.6358312839446914
+        },
+        "net_work_ev": {
+          "snapshot": 27.62450833649938,
+          "replay": 27.642357037972033
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 55278.92789104683,
+          "replay": 55239.797977887734
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.22908231790673206,
+          "replay": 0.22906624042963664
+        },
+        "peak_reaction_nn": {
+          "snapshot": 18.389860458350356,
+          "replay": 18.376844824065238
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.10063955645628919,
+          "replay": 0.10064810387594532
+        },
+        "positive_work_ev": {
+          "snapshot": 50.46539412904983,
+          "replay": 50.46817592985994
+        },
+        "ratio_fraction": {
+          "snapshot": 1.0025443616989949,
+          "replay": 1.0027350970132543
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 3479.838435213981,
+          "replay": 3479.245334337636
+        },
+        "utility": {
+          "snapshot": -0.6925587554417183,
+          "replay": -0.6925025748053046
+        }
+      }
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3091,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.44551391414396346,
+          "replay": 0.47129495626287976
+        },
+        "delta_energy_ev": {
+          "snapshot": 1.2834110884709715,
+          "replay": 0.6299103322834099
+        },
+        "energy_error_ev": {
+          "snapshot": -1.4139900135656802e-05,
+          "replay": -1.066562303853047e-05
+        },
+        "energy_error_fraction": {
+          "snapshot": 2.591052155362643e-07,
+          "replay": 2.108796146262652e-07
+        },
+        "load_work_ev": {
+          "snapshot": 24.312603055879215,
+          "replay": 23.836606266419587
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.6444438317700361,
+          "replay": 0.6552821923978919
+        },
+        "net_work_ev": {
+          "snapshot": 25.59600000445005,
+          "replay": 24.466505933079958
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 39540.08637721871,
+          "replay": 31223.11828529923
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.18594526527002486,
+          "replay": 0.18612778634633642
+        },
+        "peak_reaction_nn": {
+          "snapshot": 14.29235134894856,
+          "replay": 11.501152225994677
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.07981679174151032,
+          "replay": 0.07984789534646394
+        },
+        "positive_work_ev": {
+          "snapshot": 54.57203980395287,
+          "replay": 50.57683293585676
+        },
+        "ratio_fraction": {
+          "snapshot": 1.0063403898677397,
+          "replay": 1.013626995311377
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 2615.0423377332795,
+          "replay": 2324.7223397008997
+        },
+        "utility": {
+          "snapshot": -0.6164511816150422,
+          "replay": -0.4693406698040622
+        }
+      }
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3840,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.34483755470779953,
+          "replay": 0.3447506441266122
+        },
+        "delta_energy_ev": {
+          "snapshot": 0.43479967687167553,
+          "replay": 0.4488531924160928
+        },
+        "energy_error_ev": {
+          "snapshot": -1.0214219190007867e-05,
+          "replay": -1.0115706367885835e-05
+        },
+        "load_work_ev": {
+          "snapshot": 22.362650894692223,
+          "replay": 22.363618893041984
+        },
+        "net_work_ev": {
+          "snapshot": 22.79744035734471,
+          "replay": 22.81246196975171
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 39171.573293175825,
+          "replay": 39171.5681319667
+        },
+        "peak_reaction_nn": {
+          "snapshot": 7.941909580397914,
+          "replay": 7.941908513809474
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.029246196559819124,
+          "replay": 0.029248185977115194
+        },
+        "positive_work_ev": {
+          "snapshot": 64.84981287389469,
+          "replay": 64.86896913477203
+        },
+        "ratio_fraction": {
+          "snapshot": 0.9994483974278051,
+          "replay": 0.9994661655276418
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 5214.307249302994,
+          "replay": 5215.37972492207
+        },
+        "utility": {
+          "snapshot": 0.48333145870343,
+          "replay": 0.4835130527944236
+        }
+      }
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3843,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.3497423599678977,
+          "replay": 0.3504922543536104
+        },
+        "delta_energy_ev": {
+          "snapshot": 1.6205037821314,
+          "replay": 1.5580476665891407
+        },
+        "energy_error_ev": {
+          "snapshot": -9.00639989520613e-06,
+          "replay": -7.559313961680303e-06
+        },
+        "energy_error_fraction": {
+          "snapshot": 1.4306249779576524e-07,
+          "replay": 1.2059610576385663e-07
+        },
+        "load_work_ev": {
+          "snapshot": 22.01778665056454,
+          "replay": 21.969871871187042
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.7338699817657465,
+          "replay": 0.7342761859663732
+        },
+        "net_work_ev": {
+          "snapshot": 23.638281426296043,
+          "replay": 23.52791197846222
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 36273.85661806326,
+          "replay": 35676.94420551667
+        },
+        "peak_reaction_nn": {
+          "snapshot": 7.171112669238172,
+          "replay": 7.068367183430098
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.02995958191881352,
+          "replay": 0.029937133479246057
+        },
+        "positive_work_ev": {
+          "snapshot": 62.95430342662958,
+          "replay": 62.68290268412527
+        },
+        "ratio_fraction": {
+          "snapshot": 0.9975411071328378,
+          "replay": 0.9968945626618049
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 4775.898982398899,
+          "replay": 4739.436829725917
+        },
+        "utility": {
+          "snapshot": 0.46375808102502897,
+          "replay": 0.45760834449737975
+        }
+      }
+    },
+    {
+      "table": "assembly_edits",
+      "index": 3926,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 10728,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 4475,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 21879,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 4608,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 255,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 4611,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 1492,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 4677,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.5662533136016626,
+          "replay": 0.5645087677143635
+        },
+        "delta_energy_ev": {
+          "snapshot": -0.010741361302235464,
+          "replay": -0.15851534183025073
+        },
+        "energy_error_ev": {
+          "snapshot": -0.00018333708107765023,
+          "replay": -0.00016987432435122685
+        },
+        "energy_error_fraction": {
+          "snapshot": 1.7334039727267126e-06,
+          "replay": 1.6139719393902305e-06
+        },
+        "load_work_ev": {
+          "snapshot": 59.897043295925,
+          "replay": 59.505352415112206
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.664257987252215,
+          "replay": 0.6642582546276004
+        },
+        "net_work_ev": {
+          "snapshot": 59.88611859754169,
+          "replay": 59.346667198957604
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 88082.89210856137,
+          "replay": 88082.4344642652
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.15987831652516782,
+          "replay": 0.16080770993910498
+        },
+        "peak_reaction_nn": {
+          "snapshot": 22.453258455064688,
+          "replay": 22.453136920861304
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.06482761507608675,
+          "replay": 0.06474825238136041
+        },
+        "positive_work_ev": {
+          "snapshot": 105.76708255101885,
+          "replay": 105.25234064193614
+        },
+        "ratio_fraction": {
+          "snapshot": 0.9993600650280932,
+          "replay": 1.000906992970021
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 8250.456671357202,
+          "replay": 8066.279387883375
+        },
+        "utility": {
+          "snapshot": -0.6658631558479331,
+          "replay": -0.6659204739078208
+        }
+      }
+    },
+    {
+      "table": "assembly_edits",
+      "index": 5195,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {}
+    },
+    {
+      "table": "assembly_edits",
+      "index": 5332,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 2269,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 0,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 1215,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 3,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 27200,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 4,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25600,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 19,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 2676,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 2300,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 8456,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 2303,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 9581,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 2304,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.5355200556657211,
+          "replay": 0.5283834241693836
+        },
+        "delta_energy_ev": {
+          "snapshot": 0.08319682849363956,
+          "replay": 0.35704326264811614
+        },
+        "energy_error_ev": {
+          "snapshot": -6.701789287563709e-06,
+          "replay": -6.742164846418319e-06
+        },
+        "load_work_ev": {
+          "snapshot": 23.09934990796077,
+          "replay": 22.91482582887616
+        },
+        "net_work_ev": {
+          "snapshot": 23.182540034665124,
+          "replay": 23.27186234935943
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.12914729019210772,
+          "replay": 0.12860956934516762
+        },
+        "positive_work_ev": {
+          "snapshot": 43.13442543107984,
+          "replay": 43.36779842194741
+        },
+        "ratio_fraction": {
+          "snapshot": 1.02016399015625,
+          "replay": 1.015607370463279
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 1914.7317785734074,
+          "replay": 1915.515620459381
+        },
+        "utility": {
+          "snapshot": 0.17984823400397956,
+          "replay": 0.18266650552254593
+        }
+      }
+    },
+    {
+      "table": "library_motion",
+      "index": 2343,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {
+        "admissible": {
+          "snapshot": false,
+          "replay": true
+        },
+        "delivery_fraction": {
+          "snapshot": 0.5343530000207889,
+          "replay": 0.5648909879064655
+        },
+        "delta_energy_ev": {
+          "snapshot": 3.3003369257058957,
+          "replay": 0.790920808279359
+        },
+        "energy_error_ev": {
+          "snapshot": -1.4985393903543809e-05,
+          "replay": -1.129740123240186e-05
+        },
+        "energy_error_fraction": {
+          "snapshot": 3.073113254037894e-07,
+          "replay": 2.499373253095223e-07
+        },
+        "load_work_ev": {
+          "snapshot": 26.056606206525235,
+          "replay": 25.53360181415076
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.6591508298292291,
+          "replay": 0.7036924241022898
+        },
+        "net_work_ev": {
+          "snapshot": 29.356928146837227,
+          "replay": 26.324511325028887
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 42792.38455694323,
+          "replay": 22999.02109860249
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.2649501806484267,
+          "replay": 0.2505192746796947
+        },
+        "peak_reaction_nn": {
+          "snapshot": 15.174951095258695,
+          "replay": 9.45275472256661
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.09798293792284749,
+          "replay": 0.09984537219003282
+        },
+        "positive_work_ev": {
+          "snapshot": 48.76290805050502,
+          "replay": 45.20093674848749
+        },
+        "ratio_fraction": {
+          "snapshot": 1.006253950167533,
+          "replay": 1.0110521270049286
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 2646.8659319806825,
+          "replay": 2330.4026251496416
+        },
+        "utility": {
+          "snapshot": -0.5699078172365571,
+          "replay": 0.21086649095744156
+        }
+      }
+    },
+    {
+      "table": "library_motion",
+      "index": 4604,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.28275503900144594,
+          "replay": 0.29587325828813765
+        },
+        "delta_energy_ev": {
+          "snapshot": 2.009717732116733,
+          "replay": 0.4025552537423574
+        },
+        "energy_error_ev": {
+          "snapshot": -2.1396159119557723e-05,
+          "replay": -1.8791158432895916e-05
+        },
+        "energy_error_fraction": {
+          "snapshot": 2.47193972377798e-07,
+          "replay": 2.299227792258412e-07
+        },
+        "load_work_ev": {
+          "snapshot": 24.47418821800957,
+          "replay": 24.18116765667844
+        },
+        "net_work_ev": {
+          "snapshot": 26.483884553967183,
+          "replay": 24.583704119262364
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.09930317181311388,
+          "replay": 0.09423480595019385
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.04218417196576414,
+          "replay": 0.04074257763020882
+        },
+        "positive_work_ev": {
+          "snapshot": 86.55615229507693,
+          "replay": 81.72812844454327
+        },
+        "ratio_fraction": {
+          "snapshot": 1.0010065084414093,
+          "replay": 1.0047248329341463
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 7479.907723256369,
+          "replay": 7308.750692739777
+        },
+        "utility": {
+          "snapshot": -0.22492273824047143,
+          "replay": -0.22691026480854853
+        }
+      }
+    },
+    {
+      "table": "library_motion",
+      "index": 4607,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.31297762269938467,
+          "replay": 0.2505080347894691
+        },
+        "delta_energy_ev": {
+          "snapshot": 1.1676921331165753,
+          "replay": 3.785818935529553
+        },
+        "energy_error_ev": {
+          "snapshot": -2.1848543938496334e-05,
+          "replay": -4.502308782994291e-05
+        },
+        "energy_error_fraction": {
+          "snapshot": 2.83157664024483e-07,
+          "replay": 4.128483537394848e-07
+        },
+        "load_work_ev": {
+          "snapshot": 24.14946233177846,
+          "replay": 27.31909949567027
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.6991911530461478,
+          "replay": 0.6742045762442309
+        },
+        "net_work_ev": {
+          "snapshot": 25.317132616351095,
+          "replay": 31.10487340811199
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 66781.0440455913,
+          "replay": 92991.3779772992
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.10812986561993654,
+          "replay": 0.10800108722531832
+        },
+        "peak_reaction_nn": {
+          "snapshot": 13.384349756749371,
+          "replay": 21.172418667414956
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.041637059388713406,
+          "replay": 0.0428251359055082
+        },
+        "positive_work_ev": {
+          "snapshot": 77.16034815362516,
+          "replay": 109.05478348680381
+        },
+        "ratio_fraction": {
+          "snapshot": 1.0042898049517759,
+          "replay": 1.0043880407095434
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 7188.28210353902,
+          "replay": 11229.489027270916
+        },
+        "utility": {
+          "snapshot": -0.3114062718569147,
+          "replay": -0.6249130407573551
+        }
+      }
+    },
+    {
+      "table": "library_motion",
+      "index": 4698,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 13441,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 5343,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "completed",
+      "steps": 52800,
+      "differences": {
+        "accurate": {
+          "snapshot": false,
+          "replay": true
+        },
+        "delivery_fraction": {
+          "snapshot": null,
+          "replay": 0.27427158391979806
+        },
+        "delta_energy_ev": {
+          "snapshot": 3.767310679524218,
+          "replay": 0.8539991052416762
+        },
+        "elapsed_ps": {
+          "snapshot": 510.92,
+          "replay": 528.0
+        },
+        "energy_error_ev": {
+          "snapshot": -0.00014856302907828578,
+          "replay": -5.730425950600804e-05
+        },
+        "energy_error_fraction": {
+          "snapshot": 1.3719436316881464e-06,
+          "replay": 5.436398736406532e-07
+        },
+        "load_work_ev": {
+          "snapshot": 28.5022448523336,
+          "replay": 28.910554177732894
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.6191512068022488,
+          "replay": 0.6202878936361242
+        },
+        "net_work_ev": {
+          "snapshot": 32.26940696882874,
+          "replay": 29.764495978715065
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 120075.08057957076,
+          "replay": 120340.5012515058
+        },
+        "peak_reaction_nn": {
+          "snapshot": 30.293533750607374,
+          "replay": 30.431598623785018
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.05733503604168299,
+          "replay": 0.05666222850852682
+        },
+        "positive_work_ev": {
+          "snapshot": 108.28654009311028,
+          "replay": 105.408492431308
+        },
+        "ratio_fraction": {
+          "snapshot": 1.0013461697845394,
+          "replay": 0.9999896317934959
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 11921.72783911213,
+          "replay": 11534.96870920429
+        },
+        "status": {
+          "snapshot": "collision",
+          "replay": "completed"
+        },
+        "steps": {
+          "snapshot": 51092,
+          "replay": 52800
+        },
+        "utility": {
+          "snapshot": -0.8354992424242424,
+          "replay": -0.7303828952448125
+        }
+      }
+    },
+    {
+      "table": "library_motion",
+      "index": 6896,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 390,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 6899,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 1934,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 6911,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "collision",
+      "steps": 46804,
+      "differences": {
+        "accurate": {
+          "snapshot": true,
+          "replay": false
+        },
+        "delivery_fraction": {
+          "snapshot": 0.4909153491001852,
+          "replay": null
+        },
+        "delta_energy_ev": {
+          "snapshot": 0.5853724370416181,
+          "replay": 5.3145211814017825
+        },
+        "elapsed_ps": {
+          "snapshot": 528.0,
+          "replay": 468.04
+        },
+        "energy_error_ev": {
+          "snapshot": -0.00028671267067681416,
+          "replay": -0.00038435786737078814
+        },
+        "energy_error_fraction": {
+          "snapshot": 2.182416638020096e-06,
+          "replay": 3.1673350379366894e-06
+        },
+        "load_work_ev": {
+          "snapshot": 64.49348321704767,
+          "replay": 57.62240482917381
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.6350329546300946,
+          "replay": 0.619958174281799
+        },
+        "net_work_ev": {
+          "snapshot": 65.07856894141861,
+          "replay": 62.93654165270822
+        },
+        "peak_motor_torque_pn_nm": {
+          "snapshot": 142282.06114455932,
+          "replay": 207575.38613984984
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.18266724323519057,
+          "replay": 0.18266767323528477
+        },
+        "peak_reaction_nn": {
+          "snapshot": 31.67748800254206,
+          "replay": 49.68162437309395
+        },
+        "phase_std_teeth": {
+          "snapshot": 0.05981180016785169,
+          "replay": 0.06336398345070986
+        },
+        "positive_work_ev": {
+          "snapshot": 131.37393918373073,
+          "replay": 121.35055583547361
+        },
+        "ratio_fraction": {
+          "snapshot": 0.9999542030113266,
+          "replay": 0.9996893189699697
+        },
+        "rms_motor_torque_pn_nm": {
+          "snapshot": 11233.249623320899,
+          "replay": 12167.927576765538
+        },
+        "status": {
+          "snapshot": "completed",
+          "replay": "collision"
+        },
+        "steps": {
+          "snapshot": 52800,
+          "replay": 46804
+        },
+        "utility": {
+          "snapshot": -0.7097083387591758,
+          "replay": -0.849305303030303
+        }
+      }
+    },
+    {
+      "table": "library_motion",
+      "index": 6936,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "library_motion",
+      "index": 9124,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 2269,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 0,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25600,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 3,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 25600,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 1835,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 1196,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 2048,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 2051,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 3110,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 25375,
+      "differences": {
+        "delta_contact_ev": {
+          "snapshot": 1.7002351310085484,
+          "replay": 1.7060342398018467
+        },
+        "delta_driver_ev": {
+          "snapshot": -0.19434193589124305,
+          "replay": -0.208804677309553
+        },
+        "delta_energy_ev": {
+          "snapshot": 0.8308466675117522,
+          "replay": 0.8309062375599763
+        },
+        "delta_follower_ev": {
+          "snapshot": -0.7500077232774848,
+          "replay": -0.7429556833498355
+        },
+        "delta_spring_ev": {
+          "snapshot": 0.001438549403149939,
+          "replay": 0.001415758296507695
+        },
+        "delta_translation_ev": {
+          "snapshot": 0.07352264626878165,
+          "replay": 0.07521660012101046
+        },
+        "driver_turns": {
+          "snapshot": -0.9530086595634141,
+          "replay": -0.9530059273008542
+        },
+        "energy_error_ev": {
+          "snapshot": -0.0005978811857100252,
+          "replay": -0.000607758883128362
+        },
+        "energy_error_fraction": {
+          "snapshot": 1.6702115095585725e-05,
+          "replay": 1.697801399551493e-05
+        },
+        "final_driver_rad_ps": {
+          "snapshot": -0.027571170379307442,
+          "replay": -0.027148547470852536
+        },
+        "final_follower_rad_ps": {
+          "snapshot": 0.010473413299007531,
+          "replay": 0.010544114742178538
+        },
+        "final_travel_angstrom": {
+          "snapshot": -0.02147002673767072,
+          "replay": -0.02129927164039312
+        },
+        "final_velocity_angstrom_ps": {
+          "snapshot": 0.12163846929751694,
+          "replay": 0.123031758307475
+        },
+        "follower_turns": {
+          "snapshot": 0.4691383440017154,
+          "replay": 0.4691338701486304
+        },
+        "late_throughput": {
+          "snapshot": 0.6561353283555534,
+          "replay": 0.6561217882205899
+        },
+        "load_work_ev": {
+          "snapshot": 28.476279749456534,
+          "replay": 28.475980174099824
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.6190496728013326,
+          "replay": 0.6189021956578012
+        },
+        "mount_heat_ev": {
+          "snapshot": 3.6570920440970833,
+          "replay": 3.6572474208616836
+        },
+        "net_work_ev": {
+          "snapshot": 32.96362057987966,
+          "replay": 32.963526073638356
+        },
+        "peak_driver_nn": {
+          "snapshot": 22.83348483585978,
+          "replay": 22.90835053188014
+        },
+        "peak_follower_nn": {
+          "snapshot": 17.389960098476983,
+          "replay": 17.439820165346607
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.19289501808533416,
+          "replay": 0.19294474163421604
+        },
+        "peak_reaction_nn": {
+          "snapshot": 22.83348483585978,
+          "replay": 22.90835053188014
+        },
+        "peak_speed_ratio": {
+          "snapshot": 2.0070927521705753,
+          "replay": 2.007188333950611
+        },
+        "positive_work_ev": {
+          "snapshot": 35.79673486192428,
+          "replay": 35.796818361023455
+        },
+        "ratio_fraction": {
+          "snapshot": 0.9845416183660575,
+          "replay": 0.9845350521110234
+        },
+        "rms_travel_angstrom": {
+          "snapshot": 0.07246712106613433,
+          "replay": 0.07246769374976174
+        },
+        "throughput": {
+          "snapshot": 0.7099472870804285,
+          "replay": 0.7099405167963511
+        },
+        "work_vs_ideal": {
+          "snapshot": 0.4116377496764865,
+          "replay": 0.41163341917661855
+        }
+      }
+    },
+    {
+      "table": "powered_motion",
+      "index": 4096,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 4099,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 6144,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 6147,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 8192,
+      "pair": "S8-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 8195,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 51200,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 8683,
+      "pair": "S8-S8",
+      "cold": true,
+      "recorded": "collision",
+      "actual": "collision",
+      "steps": 2392,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 8704,
+      "pair": "S8-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {
+        "delivery_fraction": {
+          "snapshot": 0.6200882831300502,
+          "replay": 0.618979037301994
+        },
+        "delta_contact_ev": {
+          "snapshot": -0.26545465038509075,
+          "replay": -0.26559155168386794
+        },
+        "delta_driver_ev": {
+          "snapshot": -0.40217914507636493,
+          "replay": -0.4021590523753608
+        },
+        "delta_energy_ev": {
+          "snapshot": -1.4299248996337441,
+          "replay": -1.430059314583439
+        },
+        "delta_follower_ev": {
+          "snapshot": -0.7639408306741502,
+          "replay": -0.763936113549279
+        },
+        "delta_spring_ev": {
+          "snapshot": 0.0016497239429255318,
+          "replay": 0.0016256609386793037
+        },
+        "delta_translation_ev": {
+          "snapshot": 2.5589361535695088e-09,
+          "replay": 1.7420863894040371e-06
+        },
+        "driver_turns": {
+          "snapshot": -0.6790947975666786,
+          "replay": -0.6790804608134822
+        },
+        "final_driver_rad_ps": {
+          "snapshot": -7.215375540211938e-05,
+          "replay": -0.00018788612957513045
+        },
+        "final_follower_rad_ps": {
+          "snapshot": -9.548973703105963e-06,
+          "replay": -3.1954419765634916e-05
+        },
+        "final_travel_angstrom": {
+          "snapshot": 0.022991951434820128,
+          "replay": 0.02282365426814246
+        },
+        "final_velocity_angstrom_ps": {
+          "snapshot": 2.239559955204453e-05,
+          "replay": 0.0005843429546462437
+        },
+        "follower_turns": {
+          "snapshot": 0.35262090128676815,
+          "replay": 0.352623203561866
+        },
+        "halfway_follower_turns": {
+          "snapshot": 0.3055609531361334,
+          "replay": 0.3055646221642355
+        },
+        "late_throughput": {
+          "snapshot": 0.0941198963012694,
+          "replay": 0.09411716279526101
+        },
+        "load_work_ev": {
+          "snapshot": 5.459527634678816,
+          "replay": 5.469740017104885
+        },
+        "max_travel_angstrom": {
+          "snapshot": 0.3470955878625843,
+          "replay": 0.34588156295049427
+        },
+        "min_r_over_sigma": {
+          "snapshot": 0.699411983041757,
+          "replay": 0.6994106200084751
+        },
+        "min_travel_angstrom": {
+          "snapshot": -0.13238833090379848,
+          "replay": -0.1323644148834554
+        },
+        "mount_heat_ev": {
+          "snapshot": 2.7615045169459616,
+          "replay": 2.751283174390132
+        },
+        "net_work_ev": {
+          "snapshot": 6.79109895091959,
+          "replay": 6.790955580200301
+        },
+        "peak_driver_nn": {
+          "snapshot": 8.433635380974785,
+          "replay": 8.433908686414822
+        },
+        "peak_phase_teeth": {
+          "snapshot": 0.18482650305849369,
+          "replay": 0.18382584680716896
+        },
+        "peak_reaction_nn": {
+          "snapshot": 8.433635380974785,
+          "replay": 8.433908686414822
+        },
+        "peak_speed_ratio": {
+          "snapshot": 1.6876389515635495,
+          "replay": 1.6876489069722262
+        },
+        "positive_work_ev": {
+          "snapshot": 7.37451115118226,
+          "replay": 7.406653542359811
+        },
+        "ratio_fraction": {
+          "snapshot": 1.0385027320199582,
+          "replay": 1.0385314374660481
+        },
+        "rms_travel_angstrom": {
+          "snapshot": 0.049135516100482696,
+          "replay": 0.049443255534178256
+        },
+        "throughput": {
+          "snapshot": 0.35262090128676815,
+          "replay": 0.352623203561866
+        },
+        "work_vs_ideal": {
+          "snapshot": 0.2729703131022599,
+          "replay": 0.27348092087181436
+        }
+      }
+    },
+    {
+      "table": "powered_motion",
+      "index": 8707,
+      "pair": "S8-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 9216,
+      "pair": "S16-S16",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 9219,
+      "pair": "S16-S16",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 9728,
+      "pair": "S16-S8",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    },
+    {
+      "table": "powered_motion",
+      "index": 9731,
+      "pair": "S16-S8",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 102400,
+      "differences": {}
+    }
+  ],
+  "different": 19,
+  "steps": 3250215
+}

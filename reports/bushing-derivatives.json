@@ -1,0 +1,732 @@
+{
+  "force_field": "AIREBO",
+  "sha256": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+  "binary": "d114df29cc055a071e35bc01d1a51de4da6ea635c4604e5a7ba61c81066f4f84",
+  "protocol": "b2866863216191bd82109cb6a51ff3f1e95d606bd7bd1ae0fe857def10550d3c",
+  "frames": {
+    "cad": {
+      "input_sha256": "1b64d5906a02f2afe5a6a9a00db79f682113d79d3a36b6669fdc83744040bcbc",
+      "contacts": [
+        {
+          "h_id": 15559,
+          "c_id": 5374,
+          "as_found": {
+            "distance_angstrom": 1.300117598917879,
+            "force_ev_a": 0.38560530139049787,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.9626888584462,
+                "force_error_ev_a": 9.348294159836698,
+                "left_force_ev_a": 0.8458951541849583,
+                "right_force_ev_a": -36.21541465357373,
+                "left_delta_ev": 0.008603401322034188,
+                "right_delta_ev": 0.18785717849095818
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": -0.42257472523488104,
+                "force_error_ev_a": 0.8081800266253789,
+                "left_force_ev_a": 0.8771373109097755,
+                "right_force_ev_a": -3.7564922421364653,
+                "left_delta_ev": 0.0008497489034198225,
+                "right_delta_ev": 0.0016948983538895845
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.38579455576837063,
+                "force_error_ev_a": -0.00018925437787276067,
+                "left_force_ev_a": 0.8060782661575283,
+                "right_force_ev_a": -0.03372263604170935,
+                "left_delta_ev": 5.957423127256334e-05,
+                "right_delta_ev": -1.7584679881110787e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.3856002877000719,
+                "force_error_ev_a": 5.013690425992312e-06,
+                "left_force_ev_a": 0.42760103705599306,
+                "right_force_ev_a": 0.3436210159949389,
+                "left_delta_ev": 4.065776010975242e-06,
+                "right_delta_ev": -3.646229743026197e-06
+              }
+            ]
+          },
+          "at_switch": {
+            "distance_angstrom": 1.3,
+            "force_ev_a": 0.8801956036342099,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.745863144577015,
+                "force_error_ev_a": 9.626058748211225,
+                "left_force_ev_a": 0.8454873370127389,
+                "right_force_ev_a": -35.84390707194389,
+                "left_delta_ev": 0.008628441137261689,
+                "right_delta_ev": 0.183545704028802
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": -0.16427227819804102,
+                "force_error_ev_a": 1.0444678818322508,
+                "left_force_ev_a": 0.8767295652443916,
+                "right_force_ev_a": -3.275259150788547,
+                "left_delta_ev": 0.0008784629171714187,
+                "right_delta_ev": 0.0012070074735675007
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.7748915231786668,
+                "force_error_ev_a": 0.10530408045554307,
+                "left_force_ev_a": 0.8798491306003811,
+                "right_force_ev_a": 0.45952090938641477,
+                "left_delta_ev": 8.800241630524397e-05,
+                "right_delta_ev": -6.69758883304894e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.8696522854734211,
+                "force_error_ev_a": 0.010543318160788795,
+                "left_force_ev_a": 0.8801609577213055,
+                "right_force_ev_a": 0.8380765315026946,
+                "left_delta_ev": 8.801987860351801e-06,
+                "right_delta_ev": -8.591057849116623e-06
+              }
+            ]
+          }
+        },
+        {
+          "h_id": 15704,
+          "c_id": 4607,
+          "as_found": {
+            "distance_angstrom": 1.3002062004311854,
+            "force_ev_a": 0.06849052955732994,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -9.070692536624847,
+                "force_error_ev_a": 9.139183066182177,
+                "left_force_ev_a": 0.907438652143443,
+                "right_force_ev_a": -36.43766361625088,
+                "left_delta_ev": 0.009123345444095321,
+                "right_delta_ev": 0.19053719617659226
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": -0.5812533781863749,
+                "force_error_ev_a": 0.6497439077437048,
+                "left_force_ev_a": 0.9323098900050163,
+                "right_force_ev_a": -4.063194999188455,
+                "left_delta_ev": 0.0008442829421255738,
+                "right_delta_ev": 0.0020067896984983236
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.06868074706289917,
+                "force_error_ev_a": -0.00019021750556923178,
+                "left_force_ev_a": 0.48791036054674175,
+                "right_force_ev_a": -0.34978644875411924,
+                "left_delta_ev": 2.781060175038874e-05,
+                "right_delta_ev": 1.4074452337808907e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.06850314093753695,
+                "force_error_ev_a": -1.2611380207014355e-05,
+                "left_force_ev_a": 0.1103810497517701,
+                "right_force_ev_a": 0.026611437888070903,
+                "left_delta_ev": 8.945498848333955e-07,
+                "right_delta_ev": -4.755129339173436e-07
+              }
+            ]
+          },
+          "at_switch": {
+            "distance_angstrom": 1.3,
+            "force_ev_a": 0.9345897136662782,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.689016678545158,
+                "force_error_ev_a": 9.623606392211437,
+                "left_force_ev_a": 0.9068667765238736,
+                "right_force_ev_a": -35.78714122414041,
+                "left_delta_ev": 0.00920706641045399,
+                "right_delta_ev": 0.18298739998135716
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": -0.1096449195756577,
+                "force_error_ev_a": 1.0442346332419359,
+                "left_force_ev_a": 0.9317438146337705,
+                "right_force_ev_a": -3.2204909538482696,
+                "left_delta_ev": 0.0009331330948043615,
+                "right_delta_ev": 0.0011524229339556769
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.8293072460219264,
+                "force_error_ev_a": 0.10528246764435178,
+                "left_force_ev_a": 0.9342846419760702,
+                "right_force_ev_a": 0.5139538736942137,
+                "left_delta_ev": 9.344382851850241e-05,
+                "right_delta_ev": -7.241762068588287e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.9240706276614218,
+                "force_error_ev_a": 0.010519086004856404,
+                "left_force_ev_a": 0.9345592079781528,
+                "right_force_ev_a": 0.8924745413120438,
+                "left_delta_ev": 9.345894795842469e-06,
+                "right_delta_ev": -9.13551775738597e-06
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "original": {
+      "input_sha256": "d825b02524b42580023b8a361107337a51439690127828d95f61a941612d0416",
+      "contacts": [
+        {
+          "h_id": 15704,
+          "c_id": 4607,
+          "as_found": {
+            "distance_angstrom": 1.287209497169797,
+            "force_ev_a": 0.895376047528154,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": 0.895411638339283,
+                "force_error_ev_a": -3.5590811128916044e-05,
+                "left_force_ev_a": 0.8675146650039398,
+                "right_force_ev_a": 0.9234518848272932,
+                "left_delta_ev": 0.008813989130430855,
+                "right_delta_ev": -0.009094243636354804
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": 0.8953764263424091,
+                "force_error_ev_a": -3.788142550753548e-07,
+                "left_force_ev_a": 0.8925690105108726,
+                "right_force_ev_a": 0.8981852340001206,
+                "left_delta_ev": 0.0008939723775256425,
+                "right_delta_ev": -0.0008967804751591757
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.8953767246566713,
+                "force_error_ev_a": -6.771285172568753e-07,
+                "left_force_ev_a": 0.8950952374408521,
+                "right_force_ev_a": 0.8956568787506082,
+                "left_delta_ev": 8.952351345214993e-05,
+                "right_delta_ev": -8.955183147918433e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.8953742508310824,
+                "force_error_ev_a": 1.7966970716765118e-06,
+                "left_force_ev_a": 0.8953479655559697,
+                "right_force_ev_a": 0.8954041297097733,
+                "left_delta_ev": 8.953487849794328e-06,
+                "right_delta_ev": -8.953997166827321e-06
+              }
+            ]
+          },
+          "at_switch": {
+            "distance_angstrom": 1.3,
+            "force_ev_a": 0.9315200878243342,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.691625871142605,
+                "force_error_ev_a": 9.623145958966939,
+                "left_force_ev_a": 0.9032182337882351,
+                "right_force_ev_a": -35.787646771060125,
+                "left_delta_ev": 0.00917264775489457,
+                "right_delta_ev": 0.18300516517774668
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": -0.11269419337622821,
+                "force_error_ev_a": 1.0442142812005624,
+                "left_force_ev_a": 0.9284498607934369,
+                "right_force_ev_a": -3.2232982608881935,
+                "left_delta_ev": 0.0009299731900682673,
+                "right_delta_ev": 0.0011553615768207237
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.8262413030024618,
+                "force_error_ev_a": 0.10527878482187236,
+                "left_force_ev_a": 0.9312105238553527,
+                "right_force_ev_a": 0.5109105373152534,
+                "left_delta_ev": 9.313655027654022e-05,
+                "right_delta_ev": -7.211171032395214e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.9209921699948608,
+                "force_error_ev_a": 0.010527917829473377,
+                "left_force_ev_a": 0.9314891327860633,
+                "right_force_ev_a": 0.8894075450660954,
+                "left_delta_ev": 9.315204806625843e-06,
+                "right_delta_ev": -9.104638593271375e-06
+              }
+            ]
+          }
+        },
+        {
+          "h_id": 15559,
+          "c_id": 5374,
+          "as_found": {
+            "distance_angstrom": 1.2968139385097468,
+            "force_ev_a": 0.8669845606359334,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -3.733209085476119,
+                "force_error_ev_a": 4.600193646112053,
+                "left_force_ev_a": 0.8320107200839093,
+                "right_force_ev_a": -25.268304083299974,
+                "left_delta_ev": 0.008494839741615579,
+                "right_delta_ev": 0.08315902145113796
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": 0.8669842791277915,
+                "force_error_ev_a": 2.815081419083043e-07,
+                "left_force_ev_a": 0.8634831892961957,
+                "right_force_ev_a": 0.8704847566692532,
+                "left_delta_ev": 0.0008652339311083779,
+                "right_delta_ev": -0.0008687346271472052
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.8669844100950286,
+                "force_error_ev_a": 1.5054090485300264e-07,
+                "left_force_ev_a": 0.8666344671743242,
+                "right_force_ev_a": 0.8673346423433619,
+                "left_delta_ev": 8.668092777952552e-05,
+                "right_delta_ev": -8.67159542394802e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.8669820090290158,
+                "force_error_ev_a": 2.5516069176445555e-06,
+                "left_force_ev_a": 0.8669495518094759,
+                "right_force_ev_a": 0.8670195693448165,
+                "left_delta_ev": 8.669710950925946e-06,
+                "right_delta_ev": -8.669929229654372e-06
+              }
+            ]
+          },
+          "at_switch": {
+            "distance_angstrom": 1.3,
+            "force_ev_a": 0.8781295984084627,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.747586865501944,
+                "force_error_ev_a": 9.625716463910408,
+                "left_force_ev_a": 0.8431320951436512,
+                "right_force_ev_a": -35.844325620566416,
+                "left_delta_ev": 0.008606321382103488,
+                "right_delta_ev": 0.18355805869214237
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": -0.16630337631795555,
+                "force_error_ev_a": 1.0444329747264183,
+                "left_force_ev_a": 0.8746339127118199,
+                "right_force_ev_a": -3.277156764366107,
+                "left_delta_ev": 0.0008763820223975927,
+                "right_delta_ev": 0.0012089887750335038
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.7728292985120788,
+                "force_error_ev_a": 0.1053002998963839,
+                "left_force_ev_a": 0.8777801533647083,
+                "right_force_ev_a": 0.457471779180725,
+                "left_delta_ev": 8.779541531112045e-05,
+                "right_delta_ev": -6.677044439129531e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.8675844583194702,
+                "force_error_ev_a": 0.010545140088992544,
+                "left_force_ev_a": 0.8780946552217426,
+                "right_force_ev_a": 0.8360122143152652,
+                "left_delta_ev": 8.781207725405693e-06,
+                "right_delta_ev": -8.570481440983713e-06
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "220": {
+      "input_sha256": "92d6b28dad8dbb08735fd665585deed91865f4327911770e35e091eeb3eb7c86",
+      "contacts": [
+        {
+          "h_id": 15704,
+          "c_id": 4607,
+          "as_found": {
+            "distance_angstrom": 1.2995243768281457,
+            "force_ev_a": 0.9260813341412648,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -7.838869454280939,
+                "force_error_ev_a": 8.764950788422205,
+                "left_force_ev_a": 0.895284698471293,
+                "right_force_ev_a": -34.26332511651537,
+                "left_delta_ev": 0.00910284042765852,
+                "right_delta_ev": 0.1658802295132773
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": 0.6377940808306448,
+                "force_error_ev_a": 0.28828725331062,
+                "left_force_ev_a": 0.9228592721919557,
+                "right_force_ev_a": -1.2645497157505488,
+                "left_delta_ev": 0.000924470296013169,
+                "right_delta_ev": -0.00035111786564812064
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.9260806837119162,
+                "force_error_ev_a": 6.504293486031543e-07,
+                "left_force_ev_a": 0.9257592109220106,
+                "right_force_ev_a": 0.9264034369570084,
+                "left_delta_ev": 9.259195940103382e-05,
+                "right_delta_ev": -9.262417734134942e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.9260817023459821,
+                "force_error_ev_a": -3.6820471727150306e-07,
+                "left_force_ev_a": 0.9260491227286716,
+                "right_force_ev_a": 0.9261135453498243,
+                "left_delta_ev": 9.260591468773782e-06,
+                "right_delta_ev": -9.261042578145862e-06
+              }
+            ]
+          },
+          "at_switch": {
+            "distance_angstrom": 1.3,
+            "force_ev_a": 0.9276131383360022,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.69305854648701,
+                "force_error_ev_a": 9.620671684823012,
+                "left_force_ev_a": 0.8966640365283688,
+                "right_force_ev_a": -35.77858467843427,
+                "left_delta_ev": 0.009117524459725246,
+                "right_delta_ev": 0.18297869538946543
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": -0.11629905930021778,
+                "force_error_ev_a": 1.04391219763622,
+                "left_force_ev_a": 0.9243919800014473,
+                "right_force_ev_a": -3.225871096479755,
+                "left_delta_ev": 0.0009260027436539531,
+                "right_delta_ev": 0.0011586008622543886
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.8223683835240081,
+                "force_error_ev_a": 0.10524475481199413,
+                "left_force_ev_a": 0.9272911169418506,
+                "right_force_ev_a": 0.5071373649457415,
+                "left_delta_ev": 9.274516196455806e-05,
+                "right_delta_ev": -7.172851474024355e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.9170995326712726,
+                "force_error_ev_a": 0.010513605664729586,
+                "left_force_ev_a": 0.9275809372204569,
+                "right_force_ev_a": 0.8855139770286139,
+                "left_delta_ev": 9.275870979763567e-06,
+                "right_delta_ev": -9.066119673661888e-06
+              }
+            ]
+          }
+        },
+        {
+          "h_id": 15559,
+          "c_id": 5374,
+          "as_found": {
+            "distance_angstrom": 1.2998544289068732,
+            "force_ev_a": 0.8745239509865387,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.48298961063847,
+                "force_error_ev_a": 9.357513561625009,
+                "left_force_ev_a": 0.8383745726918783,
+                "right_force_ev_a": -35.37518584600961,
+                "left_delta_ev": 0.008564432428102009,
+                "right_delta_ev": 0.1782242246408714
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": 0.11120884300908074,
+                "force_error_ev_a": 0.7633151079774579,
+                "left_force_ev_a": 0.8709090934932951,
+                "right_force_ev_a": -2.681461021194977,
+                "left_delta_ev": 0.000872716773301363,
+                "right_delta_ev": 0.0006502990872832015
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.8745251398067921,
+                "force_error_ev_a": -1.1888202534615644e-06,
+                "left_force_ev_a": 0.8741625483418739,
+                "right_force_ev_a": 0.8748853331443079,
+                "left_delta_ev": 8.74343968462199e-05,
+                "right_delta_ev": -8.747063111513853e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.8745279046706854,
+                "force_error_ev_a": -3.953684146740244e-06,
+                "left_force_ev_a": 0.8744878116349074,
+                "right_force_ev_a": 0.8745600901333173,
+                "left_delta_ev": 8.745031664147973e-06,
+                "right_delta_ev": -8.745526429265738e-06
+              }
+            ]
+          },
+          "at_switch": {
+            "distance_angstrom": 1.3,
+            "force_ev_a": 0.875050011999223,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.74825474456884,
+                "force_error_ev_a": 9.623304756568063,
+                "left_force_ev_a": 0.8388996342296433,
+                "right_force_ev_a": -35.836712903919526,
+                "left_delta_ev": 0.008569694778998382,
+                "right_delta_ev": 0.18353478967037518
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": -0.16913725266931579,
+                "force_error_ev_a": 1.0441872646685388,
+                "left_force_ev_a": 0.8714354184836495,
+                "right_force_ev_a": -3.2791347168688936,
+                "left_delta_ev": 0.0008732429414521903,
+                "right_delta_ev": 0.0012115174467908219
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.7697748515056446,
+                "force_error_ev_a": 0.10527516049357843,
+                "left_force_ev_a": 0.8746886393600817,
+                "right_force_ev_a": 0.4545026758898971,
+                "left_delta_ev": 8.748701657168567e-05,
+                "right_delta_ev": -6.646795372944325e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.8645081834401934,
+                "force_error_ev_a": 0.010541828559029631,
+                "left_force_ev_a": 0.875013875684187,
+                "right_force_ev_a": 0.8329436795896533,
+                "left_delta_ev": 8.750343113206327e-06,
+                "right_delta_ev": -8.539820555597544e-06
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "440": {
+      "input_sha256": "58113f9f168b04b4e6df2b14e9f9be4c04713c2051d62ce431033db106f638a9",
+      "contacts": [
+        {
+          "h_id": 15704,
+          "c_id": 4607,
+          "as_found": {
+            "distance_angstrom": 1.2935603365977475,
+            "force_ev_a": 0.8954293862911176,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -0.3969523990235757,
+                "force_error_ev_a": 1.2923817853146933,
+                "left_force_ev_a": 0.8667147012626619,
+                "right_force_ev_a": -13.36429487767022,
+                "left_delta_ev": 0.008810545186861418,
+                "right_delta_ev": 0.016749593167332932
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": 0.8954292352427728,
+                "force_error_ev_a": 1.5104834472090545e-07,
+                "left_force_ev_a": 0.8925524622932012,
+                "right_force_ev_a": 0.8983050859870432,
+                "left_delta_ev": 0.0008939909312175587,
+                "right_delta_ev": -0.000896867539267987
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.8954284567153081,
+                "force_error_ev_a": 9.29575809438532e-07,
+                "left_force_ev_a": 0.895141738175242,
+                "right_force_ev_a": 0.8957170221610383,
+                "left_delta_ev": 8.952862117439508e-05,
+                "right_delta_ev": -8.955707016866654e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.8954229997470974,
+                "force_error_ev_a": 6.386544020187124e-06,
+                "left_force_ev_a": 0.895400622019576,
+                "right_force_ev_a": 0.8954581504396626,
+                "left_delta_ev": 8.954069926403463e-06,
+                "right_delta_ev": -8.954390068538487e-06
+              }
+            ]
+          },
+          "at_switch": {
+            "distance_angstrom": 1.3,
+            "force_ev_a": 0.915372447508779,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.705353159894003,
+                "force_error_ev_a": 9.620725607402782,
+                "left_force_ev_a": 0.8851856056805324,
+                "right_force_ev_a": -35.79181626917809,
+                "left_delta_ev": 0.00899895430484321,
+                "right_delta_ev": 0.18310601750272326
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": -0.12855492968810722,
+                "force_error_ev_a": 1.0439273771968862,
+                "left_force_ev_a": 0.9121877761858397,
+                "right_force_ev_a": -3.2382086960452474,
+                "left_delta_ev": 0.0009137801680481061,
+                "right_delta_ev": 0.0011708900274243206
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.810123747214675,
+                "force_error_ev_a": 0.10524870029410405,
+                "left_force_ev_a": 0.9150540682459226,
+                "right_force_ev_a": 0.4948870052235661,
+                "left_delta_ev": 9.15213895495981e-05,
+                "right_delta_ev": -7.050335989333689e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.9048453648574649,
+                "force_error_ev_a": 0.01052708265131408,
+                "left_force_ev_a": 0.9153406105403175,
+                "right_force_ev_a": 0.8732723194728291,
+                "left_delta_ev": 9.15341661311686e-06,
+                "right_delta_ev": -8.94349068403244e-06
+              }
+            ]
+          }
+        },
+        {
+          "h_id": 15559,
+          "c_id": 5374,
+          "as_found": {
+            "distance_angstrom": 1.299665803710854,
+            "force_ev_a": 0.8762644840530327,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.142725112702465,
+                "force_error_ev_a": 9.018989596755498,
+                "left_force_ev_a": 0.8406366255678688,
+                "right_force_ev_a": -34.7757767839817,
+                "left_delta_ev": 0.00858446212077979,
+                "right_delta_ev": 0.17143896437482908
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": 0.4119340956094675,
+                "force_error_ev_a": 0.4643303884435652,
+                "left_force_ev_a": 0.8727026887723097,
+                "right_force_ev_a": -1.9013392537124651,
+                "left_delta_ev": 0.0008744838851271197,
+                "right_delta_ev": 5.061569390818477e-05
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.8762643847148865,
+                "force_error_ev_a": 9.933814615337155e-08,
+                "left_force_ev_a": 0.875908396896234,
+                "right_force_ev_a": 0.8766205486591243,
+                "left_delta_ev": 8.760880155023187e-05,
+                "right_delta_ev": -8.764407539274544e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.8762624929659067,
+                "force_error_ev_a": 1.9910871259520846e-06,
+                "left_force_ev_a": 0.8762288763430397,
+                "right_force_ev_a": 0.8763000915375374,
+                "left_delta_ev": 8.762624929659069e-06,
+                "right_delta_ev": -8.762624929659069e-06
+              }
+            ]
+          },
+          "at_switch": {
+            "distance_angstrom": 1.3,
+            "force_ev_a": 0.8774543473804614,
+            "checks": [
+              {
+                "step_angstrom": 0.01,
+                "negative_central_derivative_ev_a": -8.746772380982293,
+                "force_error_ev_a": 9.624226728362753,
+                "left_force_ev_a": 0.8418250426623796,
+                "right_force_ev_a": -35.83848066517656,
+                "left_delta_ev": 0.008596368817961775,
+                "right_delta_ev": 0.18353181643760763
+              },
+              {
+                "step_angstrom": 0.001,
+                "negative_central_derivative_ev_a": -0.1668265467742458,
+                "force_error_ev_a": 1.0442808941547073,
+                "left_force_ev_a": 0.8738932443235,
+                "right_force_ev_a": -3.2771588198473474,
+                "left_delta_ev": 0.0008756739989621565,
+                "right_delta_ev": 0.001209327092510648
+              },
+              {
+                "step_angstrom": 0.0001,
+                "negative_central_derivative_ev_a": 0.7721684232819825,
+                "force_error_ev_a": 0.10528592409847881,
+                "left_force_ev_a": 0.877098337745497,
+                "right_force_ev_a": 0.4568640570880076,
+                "left_delta_ev": 8.772737055551261e-05,
+                "right_delta_ev": -6.67063141008839e-05
+              },
+              {
+                "step_angstrom": 1e-05,
+                "negative_central_derivative_ev_a": 0.8669194357935338,
+                "force_error_ev_a": 0.010534911586927542,
+                "left_force_ev_a": 0.8774187475055542,
+                "right_force_ev_a": 0.8353437183225794,
+                "left_delta_ev": 8.774484740570188e-06,
+                "right_delta_ev": -8.563903975300491e-06
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

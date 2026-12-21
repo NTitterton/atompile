@@ -1,0 +1,367 @@
+{
+  "partition": "validation",
+  "controls": {
+    "k": 5,
+    "priority": {
+      "gear": {
+        "frequency": [
+          "040",
+          "041",
+          "000",
+          "001",
+          "002"
+        ],
+        "fixed": [
+          "141",
+          "140",
+          "101",
+          "131",
+          "130"
+        ]
+      },
+      "bearing": {
+        "frequency": [
+          "201",
+          "101",
+          "002",
+          "301",
+          "310"
+        ],
+        "fixed": [
+          "212",
+          "211",
+          "210",
+          "231",
+          "232"
+        ]
+      }
+    },
+    "tasks": {
+      "gear": {
+        "solvable": 0.611328125,
+        "random": -0.22335951378710428,
+        "random_k": 0.0997487493155735,
+        "random_feasible": 0.20643229166666666,
+        "random_feasible_k": 0.44292973342156067,
+        "rule": -0.1359324200992475,
+        "teacher": 0.02896948290438356,
+        "rule_feasible": 0.248046875,
+        "teacher_feasible": 0.296875,
+        "oracle": 0.28087615116632875,
+        "frequency": -0.35537935042990826,
+        "frequency_k": -0.20340979152530103,
+        "frequency_feasible": 0.1328125,
+        "frequency_feasible_k": 0.224609375,
+        "fixed": -0.10212554810913105,
+        "fixed_k": 0.043376474033463036,
+        "fixed_feasible": 0.244140625,
+        "fixed_feasible_k": 0.36328125
+      },
+      "bearing": {
+        "solvable": 1.0,
+        "random": -0.3324291545578242,
+        "random_k": 0.2367822150222993,
+        "random_feasible": 0.4337301587301587,
+        "random_feasible_k": 0.9155938373192526,
+        "rule": 0.09614112020905265,
+        "teacher": 0.32226412583120617,
+        "rule_feasible": 0.6666666666666666,
+        "teacher_feasible": 0.8125000000000001,
+        "oracle": 0.37664300279424545,
+        "frequency": 0.20313687839070274,
+        "frequency_k": 0.34518120104382477,
+        "frequency_feasible": 0.9047619047619049,
+        "frequency_feasible_k": 0.9940476190476192,
+        "fixed": 0.033874470857373946,
+        "fixed_k": 0.07243449334664447,
+        "fixed_feasible": 0.7767857142857143,
+        "fixed_feasible_k": 0.800595238095238
+      }
+    }
+  },
+  "models": {
+    "gpt-oss": {
+      "untrained": {
+        "score": 0.4627705961902137,
+        "metrics": {
+          "gear": {
+            "greedy": -0.12024505847989235,
+            "verified_k": 0.1160512629193367,
+            "feasible": 0.240234375,
+            "feasible_k": 0.458984375,
+            "unique_actions": 1.0,
+            "most_frequent_fraction": 1.0,
+            "shuffled": -0.12024505847989228,
+            "shuffled_k": 0.11096020151022729,
+            "context_gain": -6.938893903907228e-17,
+            "context_gain_k": 0.005091061409109417
+          },
+          "bearing": {
+            "greedy": 0.19566330436304827,
+            "verified_k": 0.3100705285086151,
+            "feasible": 0.9047619047619049,
+            "feasible_k": 0.9940476190476192,
+            "unique_actions": 1.0,
+            "most_frequent_fraction": 1.0,
+            "shuffled": 0.19566330436304827,
+            "shuffled_k": 0.3106080880463899,
+            "context_gain": -9.912705577010326e-19,
+            "context_gain_k": -0.000537559537774784
+          }
+        }
+      },
+      "sft": {
+        "score": 0.456985785723473,
+        "std": 0.01826099399735622,
+        "metrics": {
+          "gear": {
+            "greedy": -0.19346610372961215,
+            "verified_k": 0.07671348623456724,
+            "feasible": 0.20247395833333334,
+            "feasible_k": 0.3834635416666667,
+            "unique_actions": 5.833333333333333,
+            "most_frequent_fraction": 0.6373697916666666,
+            "shuffled": -0.20406434824848166,
+            "shuffled_k": 0.07528237372047501,
+            "context_gain": 0.010598244518869515,
+            "context_gain_k": 0.0014311125140922243
+          },
+          "bearing": {
+            "greedy": 0.20146514173358013,
+            "verified_k": 0.32408532644759896,
+            "feasible": 0.9156746031746031,
+            "feasible_k": 0.9980158730158729,
+            "unique_actions": 1.6666666666666667,
+            "most_frequent_fraction": 0.9305555555555555,
+            "shuffled": 0.2042634666781918,
+            "shuffled_k": 0.3249341718270602,
+            "context_gain": -0.002798324944611696,
+            "context_gain_k": -0.0008488453794611612
+          }
+        },
+        "seeds": [
+          {
+            "seed": 617,
+            "epoch": 5,
+            "score": 0.4755371000508272,
+            "metrics": {
+              "gear": {
+                "greedy": -0.12781853153844025,
+                "verified_k": 0.055590839740595144,
+                "feasible": 0.21875,
+                "feasible_k": 0.35546875,
+                "unique_actions": 4.0,
+                "most_frequent_fraction": 0.876953125,
+                "shuffled": -0.13182997346394154,
+                "shuffled_k": 0.059400007128113795,
+                "context_gain": 0.004011441925501293,
+                "context_gain_k": -0.0038091673875186513
+              },
+              "bearing": {
+                "greedy": 0.2402417222457601,
+                "verified_k": 0.3225287119571996,
+                "feasible": 0.9702380952380951,
+                "feasible_k": 0.9970238095238094,
+                "unique_actions": 2.0,
+                "most_frequent_fraction": 0.9345238095238094,
+                "shuffled": 0.24481292664267545,
+                "shuffled_k": 0.32278601625812214,
+                "context_gain": -0.004571204396915345,
+                "context_gain_k": -0.0002573043009224634
+              }
+            }
+          },
+          {
+            "seed": 1279,
+            "epoch": 6,
+            "score": 0.46326912612400284,
+            "metrics": {
+              "gear": {
+                "greedy": -0.16123747589717619,
+                "verified_k": 0.12269439829831628,
+                "feasible": 0.20703125,
+                "feasible_k": 0.419921875,
+                "unique_actions": 8.0,
+                "most_frequent_fraction": 0.544921875,
+                "shuffled": -0.16818429646973465,
+                "shuffled_k": 0.11954156822104377,
+                "context_gain": 0.006946820572558479,
+                "context_gain_k": 0.0031528300772725205
+              },
+              "bearing": {
+                "greedy": 0.17342368858545612,
+                "verified_k": 0.32164457596669754,
+                "feasible": 0.8839285714285714,
+                "feasible_k": 0.9970238095238094,
+                "unique_actions": 1.8571428571428572,
+                "most_frequent_fraction": 0.869047619047619,
+                "shuffled": 0.17715677153273096,
+                "shuffled_k": 0.32284666468178713,
+                "context_gain": -0.0037330829472748245,
+                "context_gain_k": -0.0012020887150895648
+              }
+            }
+          },
+          {
+            "seed": 8029,
+            "epoch": 1,
+            "score": 0.432151130995589,
+            "metrics": {
+              "gear": {
+                "greedy": -0.29134230375322007,
+                "verified_k": 0.051855220664790286,
+                "feasible": 0.181640625,
+                "feasible_k": 0.375,
+                "unique_actions": 5.5,
+                "most_frequent_fraction": 0.490234375,
+                "shuffled": -0.3121787748117688,
+                "shuffled_k": 0.04690554581226748,
+                "context_gain": 0.020836471058548772,
+                "context_gain_k": 0.0049496748525228035
+              },
+              "bearing": {
+                "greedy": 0.19073001436952414,
+                "verified_k": 0.3280826914188998,
+                "feasible": 0.8928571428571429,
+                "feasible_k": 1.0,
+                "unique_actions": 1.1428571428571428,
+                "most_frequent_fraction": 0.9880952380952381,
+                "shuffled": 0.19082070185916905,
+                "shuffled_k": 0.3291698345412713,
+                "context_gain": -9.068748964491887e-05,
+                "context_gain_k": -0.001087143122371455
+              }
+            }
+          }
+        ],
+        "result_sha256": "2b184108ebe2db74df4b34e81d5b755edb6ccca9b0041ac7419c4ef81cadc991"
+      },
+      "rl": {
+        "score": 0.4730980247458548,
+        "std": 0.0060211621258575475,
+        "metrics": {
+          "gear": {
+            "greedy": -0.1200397171864163,
+            "verified_k": 0.07149394389454182,
+            "feasible": 0.22330729166666666,
+            "feasible_k": 0.3880208333333333,
+            "unique_actions": 2.3333333333333335,
+            "most_frequent_fraction": 0.9615885416666666,
+            "shuffled": -0.12582176575970824,
+            "shuffled_k": 0.07215865358338969,
+            "context_gain": 0.005782048573291946,
+            "context_gain_k": -0.000664709688847874
+          },
+          "bearing": {
+            "greedy": 0.18662279617996178,
+            "verified_k": 0.28481926781463857,
+            "feasible": 0.9017857142857144,
+            "feasible_k": 1.0,
+            "unique_actions": 1.5238095238095237,
+            "most_frequent_fraction": 0.9117063492063493,
+            "shuffled": 0.19009852251510814,
+            "shuffled_k": 0.28658875285886176,
+            "context_gain": -0.00347572633514639,
+            "context_gain_k": -0.0017694850442232107
+          }
+        },
+        "seeds": [
+          {
+            "seed": 617,
+            "epoch": 6,
+            "score": 0.4714895037344483,
+            "metrics": {
+              "gear": {
+                "greedy": -0.10967624689092559,
+                "verified_k": 0.0860759143448261,
+                "feasible": 0.23046875,
+                "feasible_k": 0.40234375,
+                "unique_actions": 2.5,
+                "most_frequent_fraction": 0.939453125,
+                "shuffled": -0.12441444077188542,
+                "shuffled_k": 0.08379228610254746,
+                "context_gain": 0.014738193880959824,
+                "context_gain_k": 0.0022836282422786305
+              },
+              "bearing": {
+                "greedy": 0.16417229341942097,
+                "verified_k": 0.2945951839427997,
+                "feasible": 0.886904761904762,
+                "feasible_k": 1.0,
+                "unique_actions": 1.5714285714285714,
+                "most_frequent_fraction": 0.9166666666666667,
+                "shuffled": 0.16903466625519256,
+                "shuffled_k": 0.2986114021750241,
+                "context_gain": -0.0048623728357716335,
+                "context_gain_k": -0.00401621823222444
+              }
+            }
+          },
+          {
+            "seed": 1279,
+            "epoch": 7,
+            "score": 0.4811439069715659,
+            "metrics": {
+              "gear": {
+                "greedy": -0.11135091536063293,
+                "verified_k": 0.07360733538347035,
+                "feasible": 0.224609375,
+                "feasible_k": 0.384765625,
+                "unique_actions": 2.5,
+                "most_frequent_fraction": 0.970703125,
+                "shuffled": -0.11453013449569699,
+                "shuffled_k": 0.0778850926922926,
+                "context_gain": 0.0031792191350640507,
+                "context_gain_k": -0.004277757308822253
+              },
+              "bearing": {
+                "greedy": 0.19255921672976156,
+                "verified_k": 0.2872593358016419,
+                "feasible": 0.9136904761904763,
+                "feasible_k": 1.0,
+                "unique_actions": 2.0,
+                "most_frequent_fraction": 0.818452380952381,
+                "shuffled": 0.19812402289942907,
+                "shuffled_k": 0.28837811546173686,
+                "context_gain": -0.00556480616966754,
+                "context_gain_k": -0.0011187796600949324
+              }
+            }
+          },
+          {
+            "seed": 8029,
+            "epoch": 3,
+            "score": 0.4666606635315501,
+            "metrics": {
+              "gear": {
+                "greedy": -0.13909198930769034,
+                "verified_k": 0.05479858195532901,
+                "feasible": 0.21484375,
+                "feasible_k": 0.376953125,
+                "unique_actions": 2.0,
+                "most_frequent_fraction": 0.974609375,
+                "shuffled": -0.1385207220115423,
+                "shuffled_k": 0.05479858195532901,
+                "context_gain": -0.0005712672961480409,
+                "context_gain_k": 0.0
+              },
+              "bearing": {
+                "greedy": 0.20313687839070274,
+                "verified_k": 0.27260328369947406,
+                "feasible": 0.9047619047619049,
+                "feasible_k": 1.0,
+                "unique_actions": 1.0,
+                "most_frequent_fraction": 1.0,
+                "shuffled": 0.20313687839070274,
+                "shuffled_k": 0.27277674093982435,
+                "context_gain": 2.9738116731030977e-18,
+                "context_gain_k": -0.0001734572403502594
+              }
+            }
+          }
+        ],
+        "result_sha256": "41ee3409a19e8cfb98991fb92e39c4473ae14988b505913e22b389f6e8fb23e8"
+      }
+    }
+  }
+}

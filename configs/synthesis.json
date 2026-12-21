@@ -1,0 +1,17 @@
+{
+  "version": "assembly-v1",
+  "seed": 36149,
+  "training_pairs": ["S8-S8", "S8-S16", "S16-S16"],
+  "transfer_pairs": ["S16-S8"],
+  "supervision": {
+    "windows_per_pair": 384, "programs": 32, "pitches": 2, "dt": 0.02,
+    "support": [6, 10], "goals": ["delivery", "tracking", "reaction"]
+  },
+  "play": {"requests_per_pair": 256, "pitches": 2, "dt": 0.02, "stresses": 2},
+  "validation": {"requests_per_pair": 24, "pitches": 4, "dt": 0.02, "stresses": 2},
+  "test": {"requests_per_pair": 24, "pitches": "cycle", "dt": 0.01, "stresses": 3},
+  "sft": {"epochs": 6, "batch": 112, "lr": 0.00008, "head_lr": 0.0004, "weight_decay": 0.01, "format": 0.05},
+  "rl": {"epochs": 4, "batch": 44, "rivals": 4, "lr": 0.00003, "head_lr": 0.00015, "weight_decay": 0.01, "format": 0.05, "entropy": 0.01, "kl": 0.035},
+  "loads": {"train": [360, 810, 1350], "validation": [620, 1020], "test": [480, 1170]},
+  "pitch_times": {"train": [18, 36, 54], "validation": [24, 42], "test": [30, 48]}
+}

@@ -1,0 +1,2482 @@
+{
+  "version": "large-cycle-v1",
+  "recipe": "aa5a5d1d377ece10b207040445e1439fb9cf60a9aa52044e861b9196ec30b789",
+  "programs": {
+    "compact_stock": [
+      0,
+      0,
+      140.7,
+      4.0,
+      3
+    ],
+    "compact_driver": [
+      60,
+      0,
+      140.7,
+      4.0,
+      3
+    ],
+    "compact_follower": [
+      0,
+      57,
+      140.7,
+      4.0,
+      3
+    ],
+    "compact_both": [
+      60,
+      57,
+      140.7,
+      4.0,
+      3
+    ],
+    "wide_stock": [
+      0,
+      0,
+      141.55,
+      -5.7,
+      13
+    ],
+    "wide_driver": [
+      60,
+      0,
+      141.55,
+      -5.7,
+      13
+    ],
+    "wide_follower": [
+      0,
+      57,
+      141.55,
+      -5.7,
+      13
+    ],
+    "wide_both": [
+      60,
+      57,
+      141.55,
+      -5.7,
+      13
+    ]
+  },
+  "rows": 1600,
+  "steps": 282864873,
+  "measured": "ff20d359400568521b1d9493afe618cf7e00161630b03b268afd03d73dbd2877",
+  "parts": {
+    "stock": {
+      "atoms": 75192,
+      "drive_inertia": 97888452.32083641,
+      "output_inertia": 2129914467.4230733
+    },
+    "driver": {
+      "atoms": 74392,
+      "drive_inertia": 81511211.57844591,
+      "output_inertia": 2129914467.4230733
+    },
+    "follower": {
+      "atoms": 74360,
+      "drive_inertia": 97888452.32083641,
+      "output_inertia": 2073441785.8320694
+    },
+    "both": {
+      "atoms": 73560,
+      "drive_inertia": 81511211.57844591,
+      "output_inertia": 2073441785.8320694
+    }
+  },
+  "speeds": {
+    "50": {
+      "summary": {
+        "compact_stock": {
+          "attempts": 32,
+          "states": {
+            "collision": 31,
+            "completed": 1
+          },
+          "passed": 0,
+          "balanced": 1,
+          "load_work_ev": 35.56497069481162,
+          "positive_work_ev": 270.9972625813725,
+          "drawdown_ev": 0.47175246911773594,
+          "aggregate_delivery": 0.13100931864432824,
+          "mean_delivery": 0.13100931864432824,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "compact_driver": {
+          "attempts": 32,
+          "states": {
+            "collision": 30,
+            "completed": 2
+          },
+          "passed": 0,
+          "balanced": 2,
+          "load_work_ev": 109.29218986056455,
+          "positive_work_ev": 354.89189219665906,
+          "drawdown_ev": 0.7522552107710434,
+          "aggregate_delivery": 0.30730771378435795,
+          "mean_delivery": 0.3173017867360196,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "compact_follower": {
+          "attempts": 32,
+          "states": {
+            "collision": 32
+          },
+          "passed": 0,
+          "balanced": 0,
+          "load_work_ev": 0.0,
+          "positive_work_ev": 0.0,
+          "drawdown_ev": 0.0,
+          "aggregate_delivery": null,
+          "mean_delivery": null,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "compact_both": {
+          "attempts": 32,
+          "states": {
+            "collision": 30,
+            "completed": 2
+          },
+          "passed": 0,
+          "balanced": 2,
+          "load_work_ev": 112.73720839849585,
+          "positive_work_ev": 364.72512746487087,
+          "drawdown_ev": 0.0,
+          "aggregate_delivery": 0.3091018411100681,
+          "mean_delivery": 0.32403995626321225,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "wide_stock": {
+          "attempts": 32,
+          "states": {
+            "completed": 7,
+            "collision": 25
+          },
+          "passed": 0,
+          "balanced": 7,
+          "load_work_ev": 339.8111241770286,
+          "positive_work_ev": 1862.4237859622538,
+          "drawdown_ev": 2.304509275126945,
+          "aggregate_delivery": 0.18223090465507763,
+          "mean_delivery": 0.18528331464326803,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "wide_driver": {
+          "attempts": 32,
+          "states": {
+            "collision": 30,
+            "completed": 2
+          },
+          "passed": 0,
+          "balanced": 2,
+          "load_work_ev": 93.06955667818946,
+          "positive_work_ev": 306.65151016481747,
+          "drawdown_ev": 0.0,
+          "aggregate_delivery": 0.3035026849473753,
+          "mean_delivery": 0.3009243706419613,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "wide_follower": {
+          "attempts": 32,
+          "states": {
+            "collision": 29,
+            "completed": 3
+          },
+          "passed": 0,
+          "balanced": 3,
+          "load_work_ev": 148.77291092214827,
+          "positive_work_ev": 688.6185928987231,
+          "drawdown_ev": 2.5696974626812574,
+          "aggregate_delivery": 0.2152422328282772,
+          "mean_delivery": 0.21398302475675324,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "wide_both": {
+          "attempts": 32,
+          "states": {
+            "collision": 31,
+            "completed": 1
+          },
+          "passed": 0,
+          "balanced": 1,
+          "load_work_ev": 51.61591599475563,
+          "positive_work_ev": 115.08383138826386,
+          "drawdown_ev": 0.387915071232119,
+          "aggregate_delivery": 0.44700039254070645,
+          "mean_delivery": 0.44700039254070645,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        }
+      },
+      "paired": {
+        "compact_both_vs_wide_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.0,
+            "right": 0.0,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 32,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.0,
+            "right": 0.0,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 32,
+            "losses": 0
+          },
+          "both_pass": 0,
+          "common_delivery_left": null,
+          "common_delivery_right": null
+        },
+        "compact_both_vs_compact_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.0,
+            "right": 0.0,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 32,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.0,
+            "right": 0.0,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 32,
+            "losses": 0
+          },
+          "both_pass": 0,
+          "common_delivery_left": null,
+          "common_delivery_right": null
+        },
+        "wide_both_vs_wide_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.0,
+            "right": 0.0,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 32,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.0,
+            "right": 0.0,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 32,
+            "losses": 0
+          },
+          "both_pass": 0,
+          "common_delivery_left": null,
+          "common_delivery_right": null
+        }
+      },
+      "refinement": {
+        "compact_stock": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "collision": 8
+            },
+            "passed": 0,
+            "balanced": 0,
+            "load_work_ev": 0.0,
+            "positive_work_ev": 0.0,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": null,
+            "mean_delivery": null,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "collision": 8
+            },
+            "passed": 0,
+            "balanced": 0,
+            "load_work_ev": 0.0,
+            "positive_work_ev": 0.0,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": null,
+            "mean_delivery": null,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "compact_driver": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "collision": 7,
+              "completed": 1
+            },
+            "passed": 0,
+            "balanced": 1,
+            "load_work_ev": 50.58782463821368,
+            "positive_work_ev": 139.22688167772338,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": 0.3633481122942355,
+            "mean_delivery": 0.3633481122942355,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "collision": 8
+            },
+            "passed": 0,
+            "balanced": 0,
+            "load_work_ev": 0.0,
+            "positive_work_ev": 0.0,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": null,
+            "mean_delivery": null,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "compact_follower": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "collision": 8
+            },
+            "passed": 0,
+            "balanced": 0,
+            "load_work_ev": 0.0,
+            "positive_work_ev": 0.0,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": null,
+            "mean_delivery": null,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "collision": 8
+            },
+            "passed": 0,
+            "balanced": 0,
+            "load_work_ev": 0.0,
+            "positive_work_ev": 0.0,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": null,
+            "mean_delivery": null,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "compact_both": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "collision": 8
+            },
+            "passed": 0,
+            "balanced": 0,
+            "load_work_ev": 0.0,
+            "positive_work_ev": 0.0,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": null,
+            "mean_delivery": null,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "collision": 8
+            },
+            "passed": 0,
+            "balanced": 0,
+            "load_work_ev": 0.0,
+            "positive_work_ev": 0.0,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": null,
+            "mean_delivery": null,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_stock": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "collision": 7,
+              "completed": 1
+            },
+            "passed": 0,
+            "balanced": 1,
+            "load_work_ev": 41.389077323411655,
+            "positive_work_ev": 301.94232296402424,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": 0.13707610419471758,
+            "mean_delivery": 0.13707610419471758,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "collision": 6,
+              "completed": 2
+            },
+            "passed": 0,
+            "balanced": 2,
+            "load_work_ev": 104.97908654270618,
+            "positive_work_ev": 712.3549312550922,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": 0.14736907394989798,
+            "mean_delivery": 0.15050816859989152,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_driver": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 1,
+              "collision": 7
+            },
+            "passed": 0,
+            "balanced": 1,
+            "load_work_ev": 56.87747603971642,
+            "positive_work_ev": 160.82057624606875,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": 0.35367039073836665,
+            "mean_delivery": 0.35367039073836665,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "collision": 8
+            },
+            "passed": 0,
+            "balanced": 0,
+            "load_work_ev": 0.0,
+            "positive_work_ev": 0.0,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": null,
+            "mean_delivery": null,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_follower": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "collision": 8
+            },
+            "passed": 0,
+            "balanced": 0,
+            "load_work_ev": 0.0,
+            "positive_work_ev": 0.0,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": null,
+            "mean_delivery": null,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "collision": 7,
+              "completed": 1
+            },
+            "passed": 0,
+            "balanced": 1,
+            "load_work_ev": 57.58496088709464,
+            "positive_work_ev": 260.1396119999436,
+            "drawdown_ev": 1.3358327966902503,
+            "aggregate_delivery": 0.22023085545138718,
+            "mean_delivery": 0.22023085545138718,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_both": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "collision": 7,
+              "completed": 1
+            },
+            "passed": 0,
+            "balanced": 1,
+            "load_work_ev": 51.61591599475563,
+            "positive_work_ev": 115.08383138826386,
+            "drawdown_ev": 0.387915071232119,
+            "aggregate_delivery": 0.44700039254070645,
+            "mean_delivery": 0.44700039254070645,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 1,
+              "collision": 7
+            },
+            "passed": 0,
+            "balanced": 1,
+            "load_work_ev": 47.00043913188775,
+            "positive_work_ev": 80.82164629491425,
+            "drawdown_ev": 0.3320115506874176,
+            "aggregate_delivery": 0.5791536743951594,
+            "mean_delivery": 0.5791536743951594,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        }
+      }
+    },
+    "80": {
+      "summary": {
+        "compact_stock": {
+          "attempts": 32,
+          "states": {
+            "completed": 26,
+            "collision": 6
+          },
+          "passed": 0,
+          "balanced": 26,
+          "load_work_ev": 1328.526047581956,
+          "positive_work_ev": 5981.9431635386145,
+          "drawdown_ev": 2.9675832627410945,
+          "aggregate_delivery": 0.22197925813546823,
+          "mean_delivery": 0.23067081685918714,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "compact_driver": {
+          "attempts": 32,
+          "states": {
+            "completed": 27,
+            "collision": 5
+          },
+          "passed": 0,
+          "balanced": 27,
+          "load_work_ev": 1253.987834538716,
+          "positive_work_ev": 3105.184675095532,
+          "drawdown_ev": 3.130972981365993,
+          "aggregate_delivery": 0.40343001693362546,
+          "mean_delivery": 0.40657891862907003,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "compact_follower": {
+          "attempts": 32,
+          "states": {
+            "collision": 8,
+            "completed": 24
+          },
+          "passed": 0,
+          "balanced": 24,
+          "load_work_ev": 1206.818157610218,
+          "positive_work_ev": 4885.770652506127,
+          "drawdown_ev": 5.710069729251253,
+          "aggregate_delivery": 0.24671837141754266,
+          "mean_delivery": 0.25611535062804375,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "compact_both": {
+          "attempts": 32,
+          "states": {
+            "collision": 9,
+            "completed": 23
+          },
+          "passed": 1,
+          "balanced": 23,
+          "load_work_ev": 1071.7509322887338,
+          "positive_work_ev": 2381.4505187688246,
+          "drawdown_ev": 1.4385295005419154,
+          "aggregate_delivery": 0.44976954888735593,
+          "mean_delivery": 0.4521162754799344,
+          "unconditional_delivery": 0.01671502191869737,
+          "mean_peak_nn_on_passes": 7.6170027197183705,
+          "mean_delivery_on_passes": 0.5348807013983159
+        },
+        "wide_stock": {
+          "attempts": 32,
+          "states": {
+            "completed": 30,
+            "collision": 2
+          },
+          "passed": 0,
+          "balanced": 30,
+          "load_work_ev": 1491.38037176665,
+          "positive_work_ev": 5115.876822256691,
+          "drawdown_ev": 2.7672637661636825,
+          "aggregate_delivery": 0.2913623894732326,
+          "mean_delivery": 0.29895428047367467,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "wide_driver": {
+          "attempts": 32,
+          "states": {
+            "completed": 17,
+            "collision": 15
+          },
+          "passed": 0,
+          "balanced": 17,
+          "load_work_ev": 876.5934771763577,
+          "positive_work_ev": 1747.5179597654196,
+          "drawdown_ev": 2.3142306477056827,
+          "aggregate_delivery": 0.5009585959036443,
+          "mean_delivery": 0.4997076003518803,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "wide_follower": {
+          "attempts": 32,
+          "states": {
+            "completed": 30,
+            "collision": 2
+          },
+          "passed": 0,
+          "balanced": 30,
+          "load_work_ev": 1488.7983182607832,
+          "positive_work_ev": 4475.791062793044,
+          "drawdown_ev": 5.212746078903318,
+          "aggregate_delivery": 0.3322466085195261,
+          "mean_delivery": 0.336720481754891,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "wide_both": {
+          "attempts": 32,
+          "states": {
+            "completed": 23,
+            "collision": 9
+          },
+          "passed": 0,
+          "balanced": 23,
+          "load_work_ev": 1098.3025592412948,
+          "positive_work_ev": 1989.7949179067393,
+          "drawdown_ev": 1.2116562916275466,
+          "aggregate_delivery": 0.5516318094949039,
+          "mean_delivery": 0.5547057579402717,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        }
+      },
+      "paired": {
+        "compact_both_vs_wide_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.01671502191869737,
+            "right": 0.0,
+            "difference": 0.01671502191869737,
+            "p05": 0.0,
+            "p95": 0.050145065756092115,
+            "wins": 1,
+            "ties": 31,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.03125,
+            "right": 0.0,
+            "difference": 0.03125,
+            "p05": 0.0,
+            "p95": 0.09375,
+            "wins": 1,
+            "ties": 31,
+            "losses": 0
+          },
+          "both_pass": 0,
+          "common_delivery_left": null,
+          "common_delivery_right": null
+        },
+        "compact_both_vs_compact_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.01671502191869737,
+            "right": 0.0,
+            "difference": 0.01671502191869737,
+            "p05": 0.0,
+            "p95": 0.050145065756092115,
+            "wins": 1,
+            "ties": 31,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.03125,
+            "right": 0.0,
+            "difference": 0.03125,
+            "p05": 0.0,
+            "p95": 0.09375,
+            "wins": 1,
+            "ties": 31,
+            "losses": 0
+          },
+          "both_pass": 0,
+          "common_delivery_left": null,
+          "common_delivery_right": null
+        },
+        "wide_both_vs_wide_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.0,
+            "right": 0.0,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 32,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.0,
+            "right": 0.0,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 32,
+            "losses": 0
+          },
+          "both_pass": 0,
+          "common_delivery_left": null,
+          "common_delivery_right": null
+        }
+      },
+      "refinement": {
+        "compact_stock": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 0,
+            "balanced": 7,
+            "load_work_ev": 354.8338183222024,
+            "positive_work_ev": 1594.9304291237172,
+            "drawdown_ev": 0.606036282757335,
+            "aggregate_delivery": 0.22239154417057205,
+            "mean_delivery": 0.23174241648723642,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 6,
+              "collision": 2
+            },
+            "passed": 0,
+            "balanced": 6,
+            "load_work_ev": 304.8273417165021,
+            "positive_work_ev": 1461.5981282123698,
+            "drawdown_ev": 1.6956454765027433,
+            "aggregate_delivery": 0.20831588789450756,
+            "mean_delivery": 0.22014930948283815,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "compact_driver": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 0,
+            "balanced": 7,
+            "load_work_ev": 318.61795928963943,
+            "positive_work_ev": 751.9892820703756,
+            "drawdown_ev": 0.02278901741616364,
+            "aggregate_delivery": 0.42368729378074466,
+            "mean_delivery": 0.42583024748986154,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 0,
+            "balanced": 7,
+            "load_work_ev": 332.9710677581485,
+            "positive_work_ev": 822.2338401682491,
+            "drawdown_ev": 0.16674273099501755,
+            "aggregate_delivery": 0.4048769841386922,
+            "mean_delivery": 0.4100253296958546,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "compact_follower": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 0,
+            "balanced": 7,
+            "load_work_ev": 338.34028891489993,
+            "positive_work_ev": 1332.4732572211,
+            "drawdown_ev": 1.8845075073719424,
+            "aggregate_delivery": 0.2535604002602321,
+            "mean_delivery": 0.258172363021312,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 6,
+              "collision": 2
+            },
+            "passed": 0,
+            "balanced": 6,
+            "load_work_ev": 285.88095329836625,
+            "positive_work_ev": 1189.7654943299708,
+            "drawdown_ev": 1.341752289946815,
+            "aggregate_delivery": 0.24001277308120592,
+            "mean_delivery": 0.2465314401280533,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "compact_both": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 5,
+              "collision": 3
+            },
+            "passed": 1,
+            "balanced": 5,
+            "load_work_ev": 223.02233906400105,
+            "positive_work_ev": 479.06266944524407,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": 0.4655389644997001,
+            "mean_delivery": 0.46628115383232,
+            "unconditional_delivery": 0.06686008767478949
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 366.8911297165811,
+            "positive_work_ev": 838.2086313125992,
+            "drawdown_ev": 1.2549019268040928,
+            "aggregate_delivery": 0.4370542795358674,
+            "mean_delivery": 0.4425865102599861,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 7
+        },
+        "wide_stock": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 0,
+            "balanced": 7,
+            "load_work_ev": 356.4830393448244,
+            "positive_work_ev": 1178.5694608509402,
+            "drawdown_ev": 0.525791626080783,
+            "aggregate_delivery": 0.30233608234443454,
+            "mean_delivery": 0.3027978797878406,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 0,
+            "balanced": 7,
+            "load_work_ev": 357.45614404172693,
+            "positive_work_ev": 1198.1727263009088,
+            "drawdown_ev": 0.5941188450880245,
+            "aggregate_delivery": 0.29818654518943805,
+            "mean_delivery": 0.3090276920500058,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_driver": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "collision": 5,
+              "completed": 3
+            },
+            "passed": 0,
+            "balanced": 3,
+            "load_work_ev": 152.84641567367265,
+            "positive_work_ev": 314.64787509018737,
+            "drawdown_ev": 0.13790315287715144,
+            "aggregate_delivery": 0.4855569286730959,
+            "mean_delivery": 0.4805138275797099,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 2,
+              "collision": 6
+            },
+            "passed": 0,
+            "balanced": 2,
+            "load_work_ev": 100.44139519246576,
+            "positive_work_ev": 229.2464651068247,
+            "drawdown_ev": 0.0,
+            "aggregate_delivery": 0.4381371601331427,
+            "mean_delivery": 0.43410891984981215,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_follower": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 6,
+              "collision": 2
+            },
+            "passed": 0,
+            "balanced": 6,
+            "load_work_ev": 323.2280349799914,
+            "positive_work_ev": 945.704758424267,
+            "drawdown_ev": 1.388023325102821,
+            "aggregate_delivery": 0.34128444563051014,
+            "mean_delivery": 0.34527787459043396,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 0,
+            "balanced": 7,
+            "load_work_ev": 353.70466354097925,
+            "positive_work_ev": 1042.4239789847315,
+            "drawdown_ev": 0.6892923209896535,
+            "aggregate_delivery": 0.339085575143942,
+            "mean_delivery": 0.33897640343400154,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_both": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 6,
+              "collision": 2
+            },
+            "passed": 0,
+            "balanced": 6,
+            "load_work_ev": 293.3127860898918,
+            "positive_work_ev": 542.9429789457831,
+            "drawdown_ev": 0.3661373830968954,
+            "aggregate_delivery": 0.5398635459529847,
+            "mean_delivery": 0.5423853036061095,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 5,
+              "collision": 3
+            },
+            "passed": 0,
+            "balanced": 5,
+            "load_work_ev": 248.93380143926967,
+            "positive_work_ev": 438.0798951846225,
+            "drawdown_ev": 0.5624769868976206,
+            "aggregate_delivery": 0.5675097009140064,
+            "mean_delivery": 0.5664718734936994,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        }
+      }
+    },
+    "100": {
+      "summary": {
+        "compact_stock": {
+          "attempts": 32,
+          "states": {
+            "collision": 1,
+            "completed": 31
+          },
+          "passed": 0,
+          "balanced": 31,
+          "load_work_ev": 1501.2523274553234,
+          "positive_work_ev": 5246.9478744676235,
+          "drawdown_ev": 2.2508435391954276,
+          "aggregate_delivery": 0.28599647452961474,
+          "mean_delivery": 0.2935425903831611,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "compact_driver": {
+          "attempts": 32,
+          "states": {
+            "completed": 30,
+            "collision": 2
+          },
+          "passed": 5,
+          "balanced": 30,
+          "load_work_ev": 1334.0459727556017,
+          "positive_work_ev": 3056.7506891984895,
+          "drawdown_ev": 1.326167913571086,
+          "aggregate_delivery": 0.4362369015196784,
+          "mean_delivery": 0.4346597977897089,
+          "unconditional_delivery": 0.07311270705638825,
+          "mean_peak_nn_on_passes": 7.054422098741992,
+          "mean_delivery_on_passes": 0.4679213251608848
+        },
+        "compact_follower": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 0,
+          "balanced": 32,
+          "load_work_ev": 1512.9564997870586,
+          "positive_work_ev": 4741.5838077965545,
+          "drawdown_ev": 3.5813772605737477,
+          "aggregate_delivery": 0.31884169270892176,
+          "mean_delivery": 0.32595775402843985,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "compact_both": {
+          "attempts": 32,
+          "states": {
+            "completed": 30,
+            "collision": 2
+          },
+          "passed": 11,
+          "balanced": 30,
+          "load_work_ev": 1283.2751545722854,
+          "positive_work_ev": 2723.460509221227,
+          "drawdown_ev": 1.6704510112769178,
+          "aggregate_delivery": 0.47090403114527696,
+          "mean_delivery": 0.4683722553222644,
+          "unconditional_delivery": 0.1665128034908679,
+          "mean_peak_nn_on_passes": 6.075103131851281,
+          "mean_delivery_on_passes": 0.4844008828825247
+        },
+        "wide_stock": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 0,
+          "balanced": 32,
+          "load_work_ev": 1550.8498051356555,
+          "positive_work_ev": 4285.636127721498,
+          "drawdown_ev": 1.7530286569869271,
+          "aggregate_delivery": 0.36172359181074265,
+          "mean_delivery": 0.36720573996472033,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "wide_driver": {
+          "attempts": 32,
+          "states": {
+            "completed": 27,
+            "collision": 5
+          },
+          "passed": 3,
+          "balanced": 27,
+          "load_work_ev": 1251.161660048044,
+          "positive_work_ev": 2563.702842897425,
+          "drawdown_ev": 1.1951682941802058,
+          "aggregate_delivery": 0.48780171944021156,
+          "mean_delivery": 0.4858019197788706,
+          "unconditional_delivery": 0.04777787213552372,
+          "mean_peak_nn_on_passes": 6.501872771063179,
+          "mean_delivery_on_passes": 0.5096306361122531
+        },
+        "wide_follower": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 0,
+          "balanced": 32,
+          "load_work_ev": 1525.1798882004302,
+          "positive_work_ev": 3695.3859842077823,
+          "drawdown_ev": 2.2587941431420204,
+          "aggregate_delivery": 0.4124733390103065,
+          "mean_delivery": 0.4153384956215888,
+          "unconditional_delivery": 0.0,
+          "mean_peak_nn_on_passes": null,
+          "mean_delivery_on_passes": null
+        },
+        "wide_both": {
+          "attempts": 32,
+          "states": {
+            "completed": 26,
+            "collision": 6
+          },
+          "passed": 5,
+          "balanced": 26,
+          "load_work_ev": 1183.4936234465763,
+          "positive_work_ev": 2135.278904571897,
+          "drawdown_ev": 1.263046564514135,
+          "aggregate_delivery": 0.5539295040834956,
+          "mean_delivery": 0.5516430326012169,
+          "unconditional_delivery": 0.08674505816955679,
+          "mean_peak_nn_on_passes": 6.620533961871525,
+          "mean_delivery_on_passes": 0.5551683722851634
+        }
+      },
+      "paired": {
+        "compact_both_vs_wide_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.1665128034908679,
+            "right": 0.0,
+            "difference": 0.1665128034908679,
+            "p05": 0.11978625369719778,
+            "p95": 0.217369040114704,
+            "wins": 11,
+            "ties": 21,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.34375,
+            "right": 0.0,
+            "difference": 0.34375,
+            "p05": 0.25,
+            "p95": 0.4375,
+            "wins": 11,
+            "ties": 21,
+            "losses": 0
+          },
+          "both_pass": 0,
+          "common_delivery_left": null,
+          "common_delivery_right": null
+        },
+        "compact_both_vs_compact_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.1665128034908679,
+            "right": 0.0,
+            "difference": 0.1665128034908679,
+            "p05": 0.11978625369719778,
+            "p95": 0.217369040114704,
+            "wins": 11,
+            "ties": 21,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.34375,
+            "right": 0.0,
+            "difference": 0.34375,
+            "p05": 0.25,
+            "p95": 0.4375,
+            "wins": 11,
+            "ties": 21,
+            "losses": 0
+          },
+          "both_pass": 0,
+          "common_delivery_left": null,
+          "common_delivery_right": null
+        },
+        "wide_both_vs_wide_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.08674505816955677,
+            "right": 0.0,
+            "difference": 0.08674505816955677,
+            "p05": 0.03543121828656348,
+            "p95": 0.13752177059260387,
+            "wins": 5,
+            "ties": 27,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.15625,
+            "right": 0.0,
+            "difference": 0.15625,
+            "p05": 0.0625,
+            "p95": 0.25,
+            "wins": 5,
+            "ties": 27,
+            "losses": 0
+          },
+          "both_pass": 0,
+          "common_delivery_left": null,
+          "common_delivery_right": null
+        }
+      },
+      "refinement": {
+        "compact_stock": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 382.68438864795877,
+            "positive_work_ev": 1284.1073770893172,
+            "drawdown_ev": 0.46801738137736726,
+            "aggregate_delivery": 0.2979073009612197,
+            "mean_delivery": 0.30241926712177775,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 382.27440002571603,
+            "positive_work_ev": 1269.72545066484,
+            "drawdown_ev": 0.6363372238415163,
+            "aggregate_delivery": 0.3009177414420259,
+            "mean_delivery": 0.3076187685194614,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "compact_driver": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 2,
+            "balanced": 8,
+            "load_work_ev": 351.8160555809884,
+            "positive_work_ev": 809.1178842682305,
+            "drawdown_ev": 0.46526645023686836,
+            "aggregate_delivery": 0.43456444871508015,
+            "mean_delivery": 0.4337423239685571,
+            "unconditional_delivery": 0.11587058370033348
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 2,
+            "balanced": 8,
+            "load_work_ev": 351.93271253300384,
+            "positive_work_ev": 812.220218070029,
+            "drawdown_ev": 0.13582437447296342,
+            "aggregate_delivery": 0.4332247120043389,
+            "mean_delivery": 0.43323532059610426,
+            "unconditional_delivery": 0.11006214654517046
+          },
+          "agree": 8
+        },
+        "compact_follower": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 384.0211172145112,
+            "positive_work_ev": 1218.1051283512516,
+            "drawdown_ev": 0.8000742995573691,
+            "aggregate_delivery": 0.31505412921313564,
+            "mean_delivery": 0.32175985557305925,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 381.4883015016459,
+            "positive_work_ev": 1202.117842834122,
+            "drawdown_ev": 0.24494587139511453,
+            "aggregate_delivery": 0.3172821922677449,
+            "mean_delivery": 0.32537600232019975,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "compact_both": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 4,
+            "balanced": 8,
+            "load_work_ev": 334.4325651882036,
+            "positive_work_ev": 719.8798921003855,
+            "drawdown_ev": 0.36414801906836924,
+            "aggregate_delivery": 0.46433229094507655,
+            "mean_delivery": 0.4619587531957684,
+            "unconditional_delivery": 0.24111473126518745
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 6,
+            "balanced": 8,
+            "load_work_ev": 334.7816637860572,
+            "positive_work_ev": 717.4242761820908,
+            "drawdown_ev": 0.27777007524236624,
+            "aggregate_delivery": 0.4664632984284689,
+            "mean_delivery": 0.46443890991265024,
+            "unconditional_delivery": 0.3616554684612101
+          },
+          "agree": 6
+        },
+        "wide_stock": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 384.25913405216954,
+            "positive_work_ev": 1058.398901024545,
+            "drawdown_ev": 0.5401162730863996,
+            "aggregate_delivery": 0.36287182526599404,
+            "mean_delivery": 0.3686622025833368,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 386.17844792316816,
+            "positive_work_ev": 1055.7224971313985,
+            "drawdown_ev": 0.299840033881021,
+            "aggregate_delivery": 0.3656915524720826,
+            "mean_delivery": 0.3692546913479964,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_driver": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 1,
+            "balanced": 7,
+            "load_work_ev": 324.4616795544923,
+            "positive_work_ev": 664.0603815989581,
+            "drawdown_ev": 0.6344209312080916,
+            "aggregate_delivery": 0.4881363271074579,
+            "mean_delivery": 0.48522682699339337,
+            "unconditional_delivery": 0.06203564877545145
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 1,
+            "balanced": 7,
+            "load_work_ev": 328.28923649653655,
+            "positive_work_ev": 665.8534464598215,
+            "drawdown_ev": 0.790063139039066,
+            "aggregate_delivery": 0.492450960325224,
+            "mean_delivery": 0.4914634788249558,
+            "unconditional_delivery": 0.06203257975139315
+          },
+          "agree": 8
+        },
+        "wide_follower": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 393.63910582646486,
+            "positive_work_ev": 975.5720830730096,
+            "drawdown_ev": 0.43390507025400227,
+            "aggregate_delivery": 0.40331628146597426,
+            "mean_delivery": 0.40795881069871814,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 380.5797265897951,
+            "positive_work_ev": 938.83905249147,
+            "drawdown_ev": 0.4920572447918241,
+            "aggregate_delivery": 0.4051603557521387,
+            "mean_delivery": 0.40972421848912194,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_both": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 2,
+            "balanced": 7,
+            "load_work_ev": 315.4960542407868,
+            "positive_work_ev": 573.6101842908151,
+            "drawdown_ev": 0.48993162265244133,
+            "aggregate_delivery": 0.5495488426069933,
+            "mean_delivery": 0.5474237391981701,
+            "unconditional_delivery": 0.14002915547003447
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 7,
+              "collision": 1
+            },
+            "passed": 2,
+            "balanced": 7,
+            "load_work_ev": 318.0816506242129,
+            "positive_work_ev": 582.6838453562859,
+            "drawdown_ev": 0.749752213955971,
+            "aggregate_delivery": 0.5451891216907813,
+            "mean_delivery": 0.5421873585377099,
+            "unconditional_delivery": 0.14014328997315692
+          },
+          "agree": 8
+        }
+      }
+    },
+    "125": {
+      "summary": {
+        "compact_stock": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 1,
+          "balanced": 32,
+          "load_work_ev": 1502.4561078955685,
+          "positive_work_ev": 3917.902857581686,
+          "drawdown_ev": 1.4341938484296382,
+          "aggregate_delivery": 0.3833444503955947,
+          "mean_delivery": 0.3880527167145413,
+          "unconditional_delivery": 0.015259884866226564,
+          "mean_peak_nn_on_passes": 7.663001956520989,
+          "mean_delivery_on_passes": 0.48831631571925005
+        },
+        "compact_driver": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 28,
+          "balanced": 32,
+          "load_work_ev": 1326.8570383718188,
+          "positive_work_ev": 2931.1145236134244,
+          "drawdown_ev": 0.5865500776501772,
+          "aggregate_delivery": 0.4525894711022762,
+          "mean_delivery": 0.4530848191161376,
+          "unconditional_delivery": 0.40498624753662565,
+          "mean_peak_nn_on_passes": 6.106514091771524,
+          "mean_delivery_on_passes": 0.46284142575614357
+        },
+        "compact_follower": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 2,
+          "balanced": 32,
+          "load_work_ev": 1484.281264741123,
+          "positive_work_ev": 3601.905206472655,
+          "drawdown_ev": 1.9827966910226513,
+          "aggregate_delivery": 0.4118555469643188,
+          "mean_delivery": 0.41705036000264845,
+          "unconditional_delivery": 0.02771070341817479,
+          "mean_peak_nn_on_passes": 7.309668078360835,
+          "mean_delivery_on_passes": 0.44337125469079663
+        },
+        "compact_both": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 25,
+          "balanced": 32,
+          "load_work_ev": 1328.4256554772978,
+          "positive_work_ev": 2738.6274522727836,
+          "drawdown_ev": 1.0539280166460283,
+          "aggregate_delivery": 0.48488326600115755,
+          "mean_delivery": 0.4839308191852444,
+          "unconditional_delivery": 0.39310843072664564,
+          "mean_peak_nn_on_passes": 4.95722252422752,
+          "mean_delivery_on_passes": 0.5031787913301065
+        },
+        "wide_stock": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 2,
+          "balanced": 32,
+          "load_work_ev": 1463.9169781827784,
+          "positive_work_ev": 3508.7825929438113,
+          "drawdown_ev": 1.1744031340489025,
+          "aggregate_delivery": 0.4170754740923056,
+          "mean_delivery": 0.41764052690597264,
+          "unconditional_delivery": 0.02935216166668815,
+          "mean_peak_nn_on_passes": 7.492356646394139,
+          "mean_delivery_on_passes": 0.4696345866670104
+        },
+        "wide_driver": {
+          "attempts": 32,
+          "states": {
+            "completed": 31,
+            "collision": 1
+          },
+          "passed": 3,
+          "balanced": 31,
+          "load_work_ev": 1386.7707355491793,
+          "positive_work_ev": 2814.8409616237645,
+          "drawdown_ev": 2.2146645909792833,
+          "aggregate_delivery": 0.4922766602988854,
+          "mean_delivery": 0.4900802370598226,
+          "unconditional_delivery": 0.04684198026163948,
+          "mean_peak_nn_on_passes": 6.671202793275451,
+          "mean_delivery_on_passes": 0.4996477894574878
+        },
+        "wide_follower": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 8,
+          "balanced": 32,
+          "load_work_ev": 1461.3619850772207,
+          "positive_work_ev": 3139.7175632812787,
+          "drawdown_ev": 1.2228505699451717,
+          "aggregate_delivery": 0.4652625623309391,
+          "mean_delivery": 0.4647414998251145,
+          "unconditional_delivery": 0.12739243710267636,
+          "mean_peak_nn_on_passes": 7.584718153146026,
+          "mean_delivery_on_passes": 0.5095697484107053
+        },
+        "wide_both": {
+          "attempts": 32,
+          "states": {
+            "completed": 29,
+            "collision": 3
+          },
+          "passed": 3,
+          "balanced": 29,
+          "load_work_ev": 1298.2033948568694,
+          "positive_work_ev": 2378.265327253492,
+          "drawdown_ev": 1.3681379844983903,
+          "aggregate_delivery": 0.5455476290030382,
+          "mean_delivery": 0.5429223195294312,
+          "unconditional_delivery": 0.0509388848365244,
+          "mean_peak_nn_on_passes": 6.013880236557534,
+          "mean_delivery_on_passes": 0.543348104922927
+        }
+      },
+      "paired": {
+        "compact_both_vs_wide_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.3931084307266457,
+            "right": 0.02935216166668815,
+            "difference": 0.3637562690599575,
+            "p05": 0.32169628671213,
+            "p95": 0.40564560577791137,
+            "wins": 25,
+            "ties": 7,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.78125,
+            "right": 0.0625,
+            "difference": 0.71875,
+            "p05": 0.625,
+            "p95": 0.8125,
+            "wins": 23,
+            "ties": 9,
+            "losses": 0
+          },
+          "both_pass": 2,
+          "common_delivery_left": 0.5463357795339854,
+          "common_delivery_right": 0.4696345866670104
+        },
+        "compact_both_vs_compact_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.3931084307266457,
+            "right": 0.015259884866226564,
+            "difference": 0.3778485458604191,
+            "p05": 0.33574392100502753,
+            "p95": 0.41885384582374385,
+            "wins": 25,
+            "ties": 7,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.78125,
+            "right": 0.03125,
+            "difference": 0.75,
+            "p05": 0.65625,
+            "p95": 0.84375,
+            "wins": 24,
+            "ties": 8,
+            "losses": 0
+          },
+          "both_pass": 1,
+          "common_delivery_left": 0.5315652991930543,
+          "common_delivery_right": 0.48831631571925005
+        },
+        "wide_both_vs_wide_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.0509388848365244,
+            "right": 0.02935216166668815,
+            "difference": 0.02158672316983625,
+            "p05": -0.04015795370056814,
+            "p95": 0.08280646897945139,
+            "wins": 3,
+            "ties": 27,
+            "losses": 2
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.09375,
+            "right": 0.0625,
+            "difference": 0.03125,
+            "p05": -0.09375,
+            "p95": 0.15625,
+            "wins": 3,
+            "ties": 27,
+            "losses": 2
+          },
+          "both_pass": 0,
+          "common_delivery_left": null,
+          "common_delivery_right": null
+        }
+      },
+      "refinement": {
+        "compact_stock": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 371.53302173637496,
+            "positive_work_ev": 963.6246490849783,
+            "drawdown_ev": 0.056610218442643204,
+            "aggregate_delivery": 0.3855351737408806,
+            "mean_delivery": 0.38980141976252203,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 372.1477748347454,
+            "positive_work_ev": 959.3210109065914,
+            "drawdown_ev": 0.13419114388075776,
+            "aggregate_delivery": 0.3878740498143326,
+            "mean_delivery": 0.3925119752502866,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "compact_driver": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 7,
+            "balanced": 8,
+            "load_work_ev": 331.1062924589112,
+            "positive_work_ev": 721.7564115150219,
+            "drawdown_ev": 0.14073430385681918,
+            "aggregate_delivery": 0.4586613125936704,
+            "mean_delivery": 0.4575596174862796,
+            "unconditional_delivery": 0.4084780005647211
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 8,
+            "balanced": 8,
+            "load_work_ev": 330.6842740709824,
+            "positive_work_ev": 725.9842120559941,
+            "drawdown_ev": 0.3739782045725253,
+            "aggregate_delivery": 0.4552633652445716,
+            "mean_delivery": 0.4545951512628113,
+            "unconditional_delivery": 0.4545951512628113
+          },
+          "agree": 7
+        },
+        "compact_follower": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 1,
+            "balanced": 8,
+            "load_work_ev": 370.9382090868731,
+            "positive_work_ev": 897.7745539536311,
+            "drawdown_ev": 0.17418469291087985,
+            "aggregate_delivery": 0.4130950834075227,
+            "mean_delivery": 0.4200545844775558,
+            "unconditional_delivery": 0.04687463720940291
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 1,
+            "balanced": 8,
+            "load_work_ev": 365.0001436065006,
+            "positive_work_ev": 857.9525331961727,
+            "drawdown_ev": 0.2620203435868887,
+            "aggregate_delivery": 0.4253017408071615,
+            "mean_delivery": 0.4270136705017799,
+            "unconditional_delivery": 0.06580526499311642
+          },
+          "agree": 6
+        },
+        "compact_both": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 6,
+            "balanced": 8,
+            "load_work_ev": 333.3459114750285,
+            "positive_work_ev": 690.748811616084,
+            "drawdown_ev": 0.39693817622703087,
+            "aggregate_delivery": 0.48230913895542116,
+            "mean_delivery": 0.4821168231546097,
+            "unconditional_delivery": 0.3779592162594456
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 7,
+            "balanced": 8,
+            "load_work_ev": 331.9746886018232,
+            "positive_work_ev": 690.7114138753808,
+            "drawdown_ev": 0.17106742951285236,
+            "aggregate_delivery": 0.4805081871157177,
+            "mean_delivery": 0.48020914030119466,
+            "unconditional_delivery": 0.4299165559961863
+          },
+          "agree": 7
+        },
+        "wide_stock": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 369.25032899168144,
+            "positive_work_ev": 895.4524289385679,
+            "drawdown_ev": 0.31438825109981605,
+            "aggregate_delivery": 0.41221702111063707,
+            "mean_delivery": 0.41317525742566286,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 370.3945226924289,
+            "positive_work_ev": 889.3829151937424,
+            "drawdown_ev": 0.6427283155071158,
+            "aggregate_delivery": 0.41616163016608587,
+            "mean_delivery": 0.41734037235669286,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_driver": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 358.6932954634354,
+            "positive_work_ev": 739.6799285116002,
+            "drawdown_ev": 0.5224026603454226,
+            "aggregate_delivery": 0.48458817320329756,
+            "mean_delivery": 0.4823436972794133,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 357.10327792091846,
+            "positive_work_ev": 740.8359044454425,
+            "drawdown_ev": 0.42600691103146404,
+            "aggregate_delivery": 0.4817504750344403,
+            "mean_delivery": 0.4797842568724423,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_follower": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 2,
+            "balanced": 8,
+            "load_work_ev": 367.928462905491,
+            "positive_work_ev": 783.8985582227185,
+            "drawdown_ev": 0.1419581622776683,
+            "aggregate_delivery": 0.4692722572577142,
+            "mean_delivery": 0.4691499417428828,
+            "unconditional_delivery": 0.1331020710751126
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 1,
+            "balanced": 8,
+            "load_work_ev": 363.24827309980134,
+            "positive_work_ev": 777.2218842287225,
+            "drawdown_ev": 0.25042369091639105,
+            "aggregate_delivery": 0.46721699203895944,
+            "mean_delivery": 0.4667853222909464,
+            "unconditional_delivery": 0.06580608667882044
+          },
+          "agree": 7
+        },
+        "wide_both": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 353.40701902193206,
+            "positive_work_ev": 658.2244041229796,
+            "drawdown_ev": 0.3747350760761111,
+            "aggregate_delivery": 0.5366041313866915,
+            "mean_delivery": 0.5356433014927661,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 350.4880564219815,
+            "positive_work_ev": 658.3906375539369,
+            "drawdown_ev": 0.34129782115716883,
+            "aggregate_delivery": 0.5320647711157456,
+            "mean_delivery": 0.5293509001661696,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        }
+      }
+    },
+    "150": {
+      "summary": {
+        "compact_stock": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 8,
+          "balanced": 32,
+          "load_work_ev": 1446.317278053379,
+          "positive_work_ev": 3135.094755643377,
+          "drawdown_ev": 0.35005179589357416,
+          "aggregate_delivery": 0.4612797758779851,
+          "mean_delivery": 0.4652161334086703,
+          "unconditional_delivery": 0.12938219101012013,
+          "mean_peak_nn_on_passes": 7.343347028297048,
+          "mean_delivery_on_passes": 0.5175287640404806
+        },
+        "compact_driver": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 32,
+          "balanced": 32,
+          "load_work_ev": 1242.4561233367722,
+          "positive_work_ev": 2096.503316172997,
+          "drawdown_ev": 0.7116064009635095,
+          "aggregate_delivery": 0.5924314718359324,
+          "mean_delivery": 0.5899919575307362,
+          "unconditional_delivery": 0.5899919575307361,
+          "mean_peak_nn_on_passes": 4.833016312224808,
+          "mean_delivery_on_passes": 0.5899919575307362
+        },
+        "compact_follower": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 12,
+          "balanced": 32,
+          "load_work_ev": 1420.0841150419733,
+          "positive_work_ev": 2867.3090487833406,
+          "drawdown_ev": 1.0281086901091139,
+          "aggregate_delivery": 0.4950896763799003,
+          "mean_delivery": 0.49933745559589715,
+          "unconditional_delivery": 0.21910088624729324,
+          "mean_peak_nn_on_passes": 6.528797024272652,
+          "mean_delivery_on_passes": 0.584269029992782
+        },
+        "compact_both": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 32,
+          "balanced": 32,
+          "load_work_ev": 1245.545779999046,
+          "positive_work_ev": 2001.9240967995743,
+          "drawdown_ev": 0.5420872071373778,
+          "aggregate_delivery": 0.6220058994988109,
+          "mean_delivery": 0.6215836296961419,
+          "unconditional_delivery": 0.6215836296961419,
+          "mean_peak_nn_on_passes": 4.115808101413732,
+          "mean_delivery_on_passes": 0.6215836296961419
+        },
+        "wide_stock": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 19,
+          "balanced": 32,
+          "load_work_ev": 1365.5981476328795,
+          "positive_work_ev": 2816.991845813944,
+          "drawdown_ev": 0.6180296414350358,
+          "aggregate_delivery": 0.4846654462453476,
+          "mean_delivery": 0.4865373513592717,
+          "unconditional_delivery": 0.3053301842396663,
+          "mean_peak_nn_on_passes": 6.259323243546375,
+          "mean_delivery_on_passes": 0.5142403102983854
+        },
+        "wide_driver": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 4,
+          "balanced": 32,
+          "load_work_ev": 1338.7536442702963,
+          "positive_work_ev": 2391.841345637805,
+          "drawdown_ev": 0.6267420333430705,
+          "aggregate_delivery": 0.5595701155510302,
+          "mean_delivery": 0.5593966275534531,
+          "unconditional_delivery": 0.07225802051459118,
+          "mean_peak_nn_on_passes": 4.999980584170169,
+          "mean_delivery_on_passes": 0.5780641641167295
+        },
+        "wide_follower": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 28,
+          "balanced": 32,
+          "load_work_ev": 1338.1488750047442,
+          "positive_work_ev": 2552.1310249785975,
+          "drawdown_ev": 0.7958682324342898,
+          "aggregate_delivery": 0.524162630180781,
+          "mean_delivery": 0.5235811845439693,
+          "unconditional_delivery": 0.46101587341881506,
+          "mean_peak_nn_on_passes": 5.702175830244315,
+          "mean_delivery_on_passes": 0.5268752839072172
+        },
+        "wide_both": {
+          "attempts": 32,
+          "states": {
+            "completed": 32
+          },
+          "passed": 5,
+          "balanced": 32,
+          "load_work_ev": 1343.1064811318477,
+          "positive_work_ev": 2246.977058856981,
+          "drawdown_ev": 0.788969353621247,
+          "aggregate_delivery": 0.5975294867326852,
+          "mean_delivery": 0.5958089898633082,
+          "unconditional_delivery": 0.09028851294034397,
+          "mean_peak_nn_on_passes": 4.620751496242257,
+          "mean_delivery_on_passes": 0.5778464828182014
+        }
+      },
+      "paired": {
+        "compact_both_vs_wide_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.6215836296961419,
+            "right": 0.3053301842396663,
+            "difference": 0.31625344545647555,
+            "p05": 0.25796020758355,
+            "p95": 0.37878760550081303,
+            "wins": 32,
+            "ties": 0,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 1.0,
+            "right": 0.59375,
+            "difference": 0.40625,
+            "p05": 0.28125,
+            "p95": 0.53125,
+            "wins": 13,
+            "ties": 19,
+            "losses": 0
+          },
+          "both_pass": 19,
+          "common_delivery_left": 0.6495561216156361,
+          "common_delivery_right": 0.5142403102983854
+        },
+        "compact_both_vs_compact_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.6215836296961419,
+            "right": 0.12938219101012013,
+            "difference": 0.49220143868602173,
+            "p05": 0.43078371531721604,
+            "p95": 0.5538361571840527,
+            "wins": 32,
+            "ties": 0,
+            "losses": 0
+          },
+          "pass": {
+            "n": 32,
+            "left": 1.0,
+            "right": 0.25,
+            "difference": 0.75,
+            "p05": 0.625,
+            "p95": 0.875,
+            "wins": 24,
+            "ties": 8,
+            "losses": 0
+          },
+          "both_pass": 8,
+          "common_delivery_left": 0.6664407177099996,
+          "common_delivery_right": 0.5175287640404806
+        },
+        "wide_both_vs_wide_stock": {
+          "credit": {
+            "n": 32,
+            "left": 0.09028851294034397,
+            "right": 0.3053301842396663,
+            "difference": -0.21504167129932233,
+            "p05": -0.30190897645966763,
+            "p95": -0.11946678825644556,
+            "wins": 5,
+            "ties": 10,
+            "losses": 17
+          },
+          "pass": {
+            "n": 32,
+            "left": 0.15625,
+            "right": 0.59375,
+            "difference": -0.4375,
+            "p05": -0.59375,
+            "p95": -0.25,
+            "wins": 3,
+            "ties": 12,
+            "losses": 17
+          },
+          "both_pass": 2,
+          "common_delivery_left": 0.6020033273346158,
+          "common_delivery_right": 0.50208572257751
+        }
+      },
+      "refinement": {
+        "compact_stock": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 2,
+            "balanced": 8,
+            "load_work_ev": 363.57484953894857,
+            "positive_work_ev": 787.3907665393758,
+            "drawdown_ev": 0.1591990664008236,
+            "aggregate_delivery": 0.46165305747844193,
+            "mean_delivery": 0.46478371980234245,
+            "unconditional_delivery": 0.13848896491129958
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 2,
+            "balanced": 8,
+            "load_work_ev": 361.889001045373,
+            "positive_work_ev": 781.1711572762463,
+            "drawdown_ev": 0.1847815877002363,
+            "aggregate_delivery": 0.4631551166956534,
+            "mean_delivery": 0.4652533973021612,
+            "unconditional_delivery": 0.13849001661313065
+          },
+          "agree": 8
+        },
+        "compact_driver": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 8,
+            "balanced": 8,
+            "load_work_ev": 310.4349910101311,
+            "positive_work_ev": 518.8750332019247,
+            "drawdown_ev": 0.18499648073939878,
+            "aggregate_delivery": 0.5980714623700089,
+            "mean_delivery": 0.5948327566610521,
+            "unconditional_delivery": 0.5948327566610521
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 8,
+            "balanced": 8,
+            "load_work_ev": 310.43496153978055,
+            "positive_work_ev": 518.8748103636628,
+            "drawdown_ev": 0.18499496079766564,
+            "aggregate_delivery": 0.598071664103773,
+            "mean_delivery": 0.5948329251866424,
+            "unconditional_delivery": 0.5948329251866423
+          },
+          "agree": 8
+        },
+        "compact_follower": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 4,
+            "balanced": 8,
+            "load_work_ev": 352.2472748141478,
+            "positive_work_ev": 709.084996204831,
+            "drawdown_ev": 0.10991599723113771,
+            "aggregate_delivery": 0.49668612782403365,
+            "mean_delivery": 0.5040337923609806,
+            "unconditional_delivery": 0.3040477146671276
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 5,
+            "balanced": 8,
+            "load_work_ev": 349.8841787193787,
+            "positive_work_ev": 702.5449115706384,
+            "drawdown_ev": 0.16691521153178168,
+            "aggregate_delivery": 0.4979056355455896,
+            "mean_delivery": 0.5045489694882668,
+            "unconditional_delivery": 0.35472640159727287
+          },
+          "agree": 7
+        },
+        "compact_both": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 8,
+            "balanced": 8,
+            "load_work_ev": 311.3706502088979,
+            "positive_work_ev": 497.13104072116647,
+            "drawdown_ev": 0.14230675461703313,
+            "aggregate_delivery": 0.6261559196555597,
+            "mean_delivery": 0.6240809662110396,
+            "unconditional_delivery": 0.6240809662110397
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 8,
+            "balanced": 8,
+            "load_work_ev": 311.37061776163404,
+            "positive_work_ev": 497.131033646399,
+            "drawdown_ev": 0.1423102378001103,
+            "aggregate_delivery": 0.6261558589276474,
+            "mean_delivery": 0.624080862811154,
+            "unconditional_delivery": 0.6240808628111542
+          },
+          "agree": 8
+        },
+        "wide_stock": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 4,
+            "balanced": 8,
+            "load_work_ev": 341.66186356258027,
+            "positive_work_ev": 703.8847748992737,
+            "drawdown_ev": 0.07585329580799555,
+            "aggregate_delivery": 0.4853422902905571,
+            "mean_delivery": 0.4887066134362458,
+            "unconditional_delivery": 0.28657597103901766
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 5,
+            "balanced": 8,
+            "load_work_ev": 338.32742098925996,
+            "positive_work_ev": 697.262746919633,
+            "drawdown_ev": 0.31165525145115736,
+            "aggregate_delivery": 0.48500549896365497,
+            "mean_delivery": 0.4884604707010283,
+            "unconditional_delivery": 0.33682088123701526
+          },
+          "agree": 7
+        },
+        "wide_driver": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 335.76093113610847,
+            "positive_work_ev": 603.7052829172621,
+            "drawdown_ev": 0.12714378418253913,
+            "aggregate_delivery": 0.5560498513971329,
+            "mean_delivery": 0.5553136553930716,
+            "unconditional_delivery": 0.0
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 0,
+            "balanced": 8,
+            "load_work_ev": 335.75673466724646,
+            "positive_work_ev": 603.6931364308116,
+            "drawdown_ev": 0.12713966293525444,
+            "aggregate_delivery": 0.5560540908618281,
+            "mean_delivery": 0.5553163334041797,
+            "unconditional_delivery": 0.0
+          },
+          "agree": 8
+        },
+        "wide_follower": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 7,
+            "balanced": 8,
+            "load_work_ev": 333.2240768001478,
+            "positive_work_ev": 632.822704108466,
+            "drawdown_ev": 0.3841743514151799,
+            "aggregate_delivery": 0.5262483528458074,
+            "mean_delivery": 0.524969630327182,
+            "unconditional_delivery": 0.4672044183257647
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 7,
+            "balanced": 8,
+            "load_work_ev": 334.8526006730437,
+            "positive_work_ev": 643.3882578772863,
+            "drawdown_ev": 0.11914070634843206,
+            "aggregate_delivery": 0.5203554790668409,
+            "mean_delivery": 0.5203863497436951,
+            "unconditional_delivery": 0.46472693985339303
+          },
+          "agree": 6
+        },
+        "wide_both": {
+          "regular": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 1,
+            "balanced": 8,
+            "load_work_ev": 332.459216802778,
+            "positive_work_ev": 560.2931578907333,
+            "drawdown_ev": 0.28688092270680715,
+            "aggregate_delivery": 0.5930628880516021,
+            "mean_delivery": 0.591561871351456,
+            "unconditional_delivery": 0.06262515171900848
+          },
+          "fine": {
+            "attempts": 8,
+            "states": {
+              "completed": 8
+            },
+            "passed": 1,
+            "balanced": 8,
+            "load_work_ev": 332.46081539677533,
+            "positive_work_ev": 560.3015355857708,
+            "drawdown_ev": 0.2868760594744281,
+            "aggregate_delivery": 0.5930568818236026,
+            "mean_delivery": 0.5915571387171391,
+            "unconditional_delivery": 0.06262517500910807
+          },
+          "agree": 8
+        }
+      }
+    }
+  },
+  "primary": {
+    "n": 32,
+    "left": 0.3931084307266457,
+    "right": 0.02935216166668815,
+    "difference": 0.3637562690599575,
+    "p05": 0.32169628671213,
+    "p95": 0.40564560577791137,
+    "wins": 25,
+    "ties": 7,
+    "losses": 0
+  },
+  "bootstrap": {
+    "draws": 8192,
+    "unit": "setup",
+    "strata": "signed load",
+    "percentiles": [
+      5,
+      95
+    ]
+  }
+}

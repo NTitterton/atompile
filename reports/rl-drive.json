@@ -1,0 +1,43 @@
+{
+  "task": "drive",
+  "files": {
+    "drive.json.gz": "e3d904131629f0f91b23e7e361a818bdaf3f71d9ee719f9a65ee1c81582dcb75"
+  },
+  "code": {
+    "check_rl.py": "15fda310743bbc57c5f3180f2f3518c740951ce7a4e26c27bd56c53fc32a084c",
+    "rl.py": "3f5cdb0c53513d7cfc7a625946576667c5dd01e820db2a2d6443b5020a296f3e",
+    "drive_game.py": "c6af398f92a603bec76755c77812333fe7b3e3eb846ecb772f188db5c34738d5"
+  },
+  "versions": {
+    "gymnasium": "1.4.0",
+    "pettingzoo": "1.28.0",
+    "numpy": "2.4.6"
+  },
+  "all_actions_tested_per_player": true,
+  "splits": {
+    "train": {
+      "requests": 4800,
+      "matches": 72000,
+      "simultaneous_steps": 360000,
+      "maximum_bytes_seen": 1167
+    },
+    "play": {
+      "requests": 4800,
+      "matches": 72000,
+      "simultaneous_steps": 360000,
+      "maximum_bytes_seen": 1167
+    },
+    "validation": {
+      "requests": 384,
+      "matches": 5760,
+      "simultaneous_steps": 28800,
+      "maximum_bytes_seen": 1161
+    },
+    "test": {
+      "requests": 960,
+      "matches": 14400,
+      "simultaneous_steps": 72000,
+      "maximum_bytes_seen": 1165
+    }
+  }
+}

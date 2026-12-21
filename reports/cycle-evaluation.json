@@ -1,0 +1,4088 @@
+{
+  "plan": {
+    "requests": "ce65b341f84da54082529a0863de14440e313d2dc28ec887a23cf61ac62c0ba6",
+    "keys": "8a1e72c4fb69488e3e0391e07b447a2d70e0389d244fb7659c20a36862138dbb",
+    "solver": {
+      "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+      "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+      "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+      "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+      "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+      "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+      "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+      "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc"
+    },
+    "code": {
+      "cycle_panel.py": "c9256f6313e7e40e53db922662b572a5c1ea15288da7e9e1edf476a0bae837d0",
+      "robust_turns.py": "014eb260fabc6750b8fadab39c96e54b4b547b4d1d5e8911ead3a6e16ab7f549"
+    },
+    "compiled": {
+      "os": "Linux",
+      "arch": "aarch64",
+      "contact": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+      "trajectory": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+    },
+    "context": "ec1c670316188e5ca47a76af23f56b4a62677c26c695824711723112d0c0fe93",
+    "counts": {
+      "selected": 5529,
+      "sft": 4264
+    },
+    "meshes": {
+      "S8-H16": 3431,
+      "H16-S16": 3218,
+      "S16-S32": 3144
+    }
+  },
+  "inputs": {
+    "excluded": "a88e6341933d2ce119265af123dc7518bd665430b633885050ba764494d31300",
+    "report": "fc2031f073f76ce326de5f82cc5fd56816902d49e9b2a625c8cca6bcc0e860f8",
+    "predictions": "8d819aa523b367da61899b726fddd98f14c43b06ff2adb90a06e4f1f65d6b9dc",
+    "cad": "43426c26b3f87e520ab5b12c9e9355ee18a4cb226bc3846c5f70a346bac86327",
+    "test": "d73ffeee3b59f946ceb406c2352d5d55bcee218b3c38ee5346d62b007fceae82",
+    "v1": "3d8ced55ae7cfb9a54ea3918ba0cc2fb321b73831ac6cadaaba637f3e3bf4047"
+  },
+  "files": {
+    "cycle-proposals.csv.gz": "da948a887b9086632efb72e3c38e0442a306b20094abf8eddbac66daa5ddb6fb",
+    "cycle-motions.csv.gz": "1a74cb46b934ef5fda501f8bcace69ba20df6e04b50a05f41bb0c2e5edf39c85"
+  },
+  "results": {
+    "study": "drive-teaching-v1",
+    "primary": "Average of the three paired changes in failure-zero full-cycle delivery, cycle_subset minus robust_subset at validation-selected checkpoints",
+    "requests": 384,
+    "policies": 13,
+    "proposals": 4992,
+    "measurements": 9793,
+    "status": {
+      "collision": 5714,
+      "completed": 4066,
+      "unseated": 13
+    },
+    "steps": 726423519,
+    "assigned": 13252,
+    "unique_proposals": 3260,
+    "scored": 20280,
+    "short_solvable": 93,
+    "readings": "9ac75d1c35436adc5145504fb71a21d404f04d9a1ab3003f59afe2120af0c1ca",
+    "labels": {
+      "selected": {
+        "names": [
+          "cycle_subset.617.selected",
+          "cycle_subset.1279.selected",
+          "cycle_subset.8029.selected"
+        ],
+        "reference": [
+          "robust_subset.617.selected",
+          "robust_subset.1279.selected",
+          "robust_subset.8029.selected"
+        ],
+        "by_seed": [
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 352,
+              "all_passed": 50,
+              "delivery": 0.14509282158716177,
+              "passed_delivery": 0.6331323123803423,
+              "status": {
+                "collision": 927,
+                "completed": 609
+              },
+              "failures": {
+                "collision": 927,
+                "clearance": 174,
+                "support": 238
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 353,
+              "all_passed": 50,
+              "delivery": 0.14586781380604444,
+              "passed_delivery": 0.6347109405271508,
+              "status": {
+                "collision": 923,
+                "completed": 613
+              },
+              "failures": {
+                "collision": 923,
+                "clearance": 178,
+                "support": 239
+              }
+            },
+            "difference": -0.0007749922188826754,
+            "won": 4,
+            "tied": 372,
+            "lost": 8,
+            "gained": 2,
+            "dropped": 3,
+            "common": 350,
+            "common_left": 0.6348013336709408,
+            "common_right": 0.6357269511169159,
+            "identical": 1360
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 362,
+              "all_passed": 49,
+              "delivery": 0.14696217726679492,
+              "passed_delivery": 0.6235743212204338,
+              "status": {
+                "collision": 885,
+                "completed": 651
+              },
+              "failures": {
+                "collision": 885,
+                "clearance": 200,
+                "support": 273
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 345,
+              "all_passed": 45,
+              "delivery": 0.13713318247979756,
+              "passed_delivery": 0.6105407776491857,
+              "status": {
+                "collision": 897,
+                "completed": 639
+              },
+              "failures": {
+                "collision": 897,
+                "clearance": 197,
+                "support": 276
+              }
+            },
+            "difference": 0.009828994786997359,
+            "won": 85,
+            "tied": 258,
+            "lost": 41,
+            "gained": 41,
+            "dropped": 24,
+            "common": 321,
+            "common_left": 0.6402323214657494,
+            "common_right": 0.623767058392072,
+            "identical": 128
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 335,
+              "all_passed": 53,
+              "delivery": 0.14057603044788713,
+              "passed_delivery": 0.6445515903521034,
+              "status": {
+                "collision": 922,
+                "completed": 614
+              },
+              "failures": {
+                "collision": 922,
+                "clearance": 200,
+                "support": 255
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 352,
+              "all_passed": 50,
+              "delivery": 0.14509282158716177,
+              "passed_delivery": 0.6331323123803423,
+              "status": {
+                "collision": 926,
+                "completed": 610
+              },
+              "failures": {
+                "collision": 926,
+                "clearance": 175,
+                "support": 238
+              }
+            },
+            "difference": -0.004516791139274634,
+            "won": 61,
+            "tied": 265,
+            "lost": 58,
+            "gained": 38,
+            "dropped": 55,
+            "common": 297,
+            "common_left": 0.6655136184416752,
+            "common_right": 0.6527129720121688,
+            "identical": 180
+          }
+        ],
+        "overall": {
+          "left": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 1049,
+            "all_passed": 152,
+            "delivery": 0.14421034310061462,
+            "passed_delivery": 0.6334807063943109,
+            "status": {
+              "collision": 2734,
+              "completed": 1874
+            },
+            "failures": {
+              "collision": 2734,
+              "clearance": 574,
+              "support": 766
+            }
+          },
+          "right": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 1050,
+            "all_passed": 145,
+            "delivery": 0.14269793929100125,
+            "passed_delivery": 0.6262400992885083,
+            "status": {
+              "collision": 2746,
+              "completed": 1862
+            },
+            "failures": {
+              "collision": 2746,
+              "clearance": 550,
+              "support": 753
+            }
+          },
+          "difference": 0.0015124038096133497,
+          "won": 150,
+          "tied": 895,
+          "lost": 107,
+          "gained": 81,
+          "dropped": 82,
+          "common": 968,
+          "common_left": 0.6460253994344136,
+          "common_right": 0.6369725323578408,
+          "identical": 1668
+        },
+        "percentiles": [
+          -0.0016701729133169851,
+          0.004712707487191993
+        ],
+        "requests": {
+          "better": 76,
+          "worse": 53,
+          "equal": 255
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 1045,
+              "all_passed": 152,
+              "delivery": 0.4311371510663213,
+              "passed_delivery": 0.6337097263520282,
+              "status": {
+                "completed": 1469,
+                "collision": 67
+              },
+              "failures": {
+                "clearance": 185,
+                "support": 395,
+                "collision": 67
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 1044,
+              "all_passed": 145,
+              "delivery": 0.425505795512601,
+              "passed_delivery": 0.6260315152369302,
+              "status": {
+                "completed": 1484,
+                "collision": 52
+              },
+              "failures": {
+                "clearance": 192,
+                "support": 408,
+                "collision": 52
+              }
+            },
+            "difference": 0.005631355553720254,
+            "won": 148,
+            "tied": 133,
+            "lost": 103,
+            "gained": 79,
+            "dropped": 78,
+            "common": 966,
+            "common_left": 0.6459543224181239,
+            "common_right": 0.6368827123455333,
+            "identical": 472
+          },
+          "S16-S32": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1535,
+                "completed": 1
+              },
+              "failures": {
+                "collision": 1535,
+                "clearance": 1,
+                "support": 1
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1532,
+                "completed": 4
+              },
+              "failures": {
+                "collision": 1532,
+                "clearance": 4,
+                "support": 4
+              }
+            },
+            "difference": 0.0,
+            "won": 0,
+            "tied": 384,
+            "lost": 0,
+            "gained": 0,
+            "dropped": 0,
+            "common": 0,
+            "common_left": null,
+            "common_right": null,
+            "identical": 644
+          },
+          "S8-H16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 4,
+              "all_passed": 0,
+              "delivery": 0.0014938782355225465,
+              "passed_delivery": 0.5736492424406578,
+              "status": {
+                "collision": 1132,
+                "completed": 404
+              },
+              "failures": {
+                "collision": 1132,
+                "clearance": 388,
+                "support": 370
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 6,
+              "all_passed": 0,
+              "delivery": 0.0025880223604027503,
+              "passed_delivery": 0.6625337242631041,
+              "status": {
+                "collision": 1162,
+                "completed": 374
+              },
+              "failures": {
+                "collision": 1162,
+                "clearance": 354,
+                "support": 341
+              }
+            },
+            "difference": -0.0010941441248802043,
+            "won": 2,
+            "tied": 378,
+            "lost": 4,
+            "gained": 2,
+            "dropped": 4,
+            "common": 2,
+            "common_left": 0.680355598302347,
+            "common_right": 0.680355598302347,
+            "identical": 552
+          }
+        },
+        "by_case": {
+          "nominal": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 207,
+              "all_passed": 207,
+              "delivery": 0.1271161490274084,
+              "passed_delivery": 0.7074290032829684,
+              "status": {
+                "collision": 660,
+                "completed": 492
+              },
+              "failures": {
+                "collision": 660,
+                "clearance": 231,
+                "support": 255
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 212,
+              "all_passed": 212,
+              "delivery": 0.12999155658776895,
+              "passed_delivery": 0.7063692131561785,
+              "status": {
+                "collision": 663,
+                "completed": 489
+              },
+              "failures": {
+                "collision": 663,
+                "clearance": 233,
+                "support": 252
+              }
+            },
+            "difference": -0.0028754075603605617,
+            "won": 85,
+            "tied": 996,
+            "lost": 71,
+            "gained": 10,
+            "dropped": 15,
+            "common": 197,
+            "common_left": 0.7261157045130133,
+            "common_right": 0.7213715111309587,
+            "identical": 417
+          },
+          "near": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 291,
+              "all_passed": 291,
+              "delivery": 0.170781398954372,
+              "passed_delivery": 0.6760830639018438,
+              "status": {
+                "collision": 690,
+                "completed": 462
+              },
+              "failures": {
+                "collision": 690,
+                "clearance": 121,
+                "support": 162
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 296,
+              "all_passed": 296,
+              "delivery": 0.17068352230093523,
+              "passed_delivery": 0.6642818165225588,
+              "status": {
+                "collision": 691,
+                "completed": 461
+              },
+              "failures": {
+                "collision": 691,
+                "clearance": 113,
+                "support": 155
+              }
+            },
+            "difference": 9.787665343675429e-05,
+            "won": 129,
+            "tied": 930,
+            "lost": 93,
+            "gained": 16,
+            "dropped": 21,
+            "common": 275,
+            "common_left": 0.6806746589463111,
+            "common_right": 0.6725547636236775,
+            "identical": 417
+          },
+          "far": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 292,
+              "all_passed": 292,
+              "delivery": 0.16355392861722284,
+              "passed_delivery": 0.6452538553665778,
+              "status": {
+                "collision": 658,
+                "completed": 494
+              },
+              "failures": {
+                "collision": 658,
+                "clearance": 132,
+                "support": 192
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 289,
+              "all_passed": 289,
+              "delivery": 0.15936121743831244,
+              "passed_delivery": 0.635239178162408,
+              "status": {
+                "collision": 665,
+                "completed": 487
+              },
+              "failures": {
+                "collision": 665,
+                "clearance": 115,
+                "support": 189
+              }
+            },
+            "difference": 0.004192711178910381,
+            "won": 129,
+            "tied": 926,
+            "lost": 97,
+            "gained": 28,
+            "dropped": 25,
+            "common": 264,
+            "common_left": 0.6558799728219488,
+            "common_right": 0.6440108470084763,
+            "identical": 417
+          },
+          "reverse": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 259,
+              "all_passed": 259,
+              "delivery": 0.11538989580345518,
+              "passed_delivery": 0.5132399998671057,
+              "status": {
+                "collision": 726,
+                "completed": 426
+              },
+              "failures": {
+                "collision": 726,
+                "clearance": 90,
+                "support": 157
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 253,
+              "all_passed": 253,
+              "delivery": 0.11075546083698837,
+              "passed_delivery": 0.5043094501352198,
+              "status": {
+                "collision": 727,
+                "completed": 425
+              },
+              "failures": {
+                "collision": 727,
+                "clearance": 89,
+                "support": 157
+              }
+            },
+            "difference": 0.004634434966466826,
+            "won": 120,
+            "tied": 949,
+            "lost": 83,
+            "gained": 27,
+            "dropped": 21,
+            "common": 232,
+            "common_left": 0.5257325380526672,
+            "common_right": 0.5151198276846634,
+            "identical": 417
+          }
+        }
+      },
+      "sft": {
+        "names": [
+          "cycle_subset.617.sft",
+          "cycle_subset.1279.sft",
+          "cycle_subset.8029.sft"
+        ],
+        "reference": [
+          "robust_subset.617.sft",
+          "robust_subset.1279.sft",
+          "robust_subset.8029.sft"
+        ],
+        "by_seed": [
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 324,
+              "all_passed": 47,
+              "delivery": 0.13296253898475072,
+              "passed_delivery": 0.6303409255573367,
+              "status": {
+                "collision": 914,
+                "completed": 622
+              },
+              "failures": {
+                "collision": 914,
+                "clearance": 196,
+                "support": 275
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 298,
+              "all_passed": 35,
+              "delivery": 0.11835086321883247,
+              "passed_delivery": 0.6100232412890156,
+              "status": {
+                "collision": 905,
+                "completed": 631
+              },
+              "failures": {
+                "collision": 905,
+                "clearance": 225,
+                "support": 290
+              }
+            },
+            "difference": 0.014611675765918243,
+            "won": 61,
+            "tied": 301,
+            "lost": 22,
+            "gained": 58,
+            "dropped": 32,
+            "common": 266,
+            "common_left": 0.6326674167199049,
+            "common_right": 0.6171778048829663,
+            "identical": 496
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 359,
+              "all_passed": 54,
+              "delivery": 0.14321571078916692,
+              "passed_delivery": 0.6127557988082463,
+              "status": {
+                "collision": 873,
+                "completed": 663
+              },
+              "failures": {
+                "collision": 873,
+                "clearance": 209,
+                "support": 280
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 334,
+              "all_passed": 39,
+              "delivery": 0.1345355789045313,
+              "passed_delivery": 0.618702542507066,
+              "status": {
+                "collision": 893,
+                "completed": 643
+              },
+              "failures": {
+                "collision": 893,
+                "clearance": 193,
+                "support": 286
+              }
+            },
+            "difference": 0.008680131884635647,
+            "won": 65,
+            "tied": 260,
+            "lost": 59,
+            "gained": 71,
+            "dropped": 46,
+            "common": 288,
+            "common_left": 0.6408502089464254,
+            "common_right": 0.6270914607250089,
+            "identical": 60
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 360,
+              "all_passed": 54,
+              "delivery": 0.14835141987369896,
+              "passed_delivery": 0.6329660581277822,
+              "status": {
+                "collision": 892,
+                "completed": 644
+              },
+              "failures": {
+                "collision": 892,
+                "clearance": 200,
+                "support": 257
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 300,
+              "all_passed": 43,
+              "delivery": 0.12146508382513928,
+              "passed_delivery": 0.6219012291847131,
+              "status": {
+                "collision": 942,
+                "completed": 594
+              },
+              "failures": {
+                "collision": 942,
+                "clearance": 211,
+                "support": 276
+              }
+            },
+            "difference": 0.026886336048559667,
+            "won": 77,
+            "tied": 264,
+            "lost": 43,
+            "gained": 99,
+            "dropped": 39,
+            "common": 261,
+            "common_left": 0.6601300668886219,
+            "common_right": 0.6337535463012643,
+            "identical": 64
+          }
+        ],
+        "overall": {
+          "left": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 1043,
+            "all_passed": 155,
+            "delivery": 0.14150988988253885,
+            "passed_delivery": 0.6251942210726165,
+            "status": {
+              "collision": 2679,
+              "completed": 1929
+            },
+            "failures": {
+              "collision": 2679,
+              "clearance": 605,
+              "support": 812
+            }
+          },
+          "right": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 932,
+            "all_passed": 117,
+            "delivery": 0.12478384198283433,
+            "passed_delivery": 0.6169570213056873,
+            "status": {
+              "collision": 2740,
+              "completed": 1868
+            },
+            "failures": {
+              "collision": 2740,
+              "clearance": 629,
+              "support": 852
+            }
+          },
+          "difference": 0.01672604789970452,
+          "won": 203,
+          "tied": 825,
+          "lost": 124,
+          "gained": 228,
+          "dropped": 117,
+          "common": 815,
+          "common_left": 0.6443537920024486,
+          "common_right": 0.6259893403341124,
+          "identical": 620
+        },
+        "percentiles": [
+          0.01021311225149865,
+          0.023280470433376305
+        ],
+        "requests": {
+          "better": 88,
+          "worse": 46,
+          "equal": 250
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 1037,
+              "all_passed": 155,
+              "delivery": 0.4218889311805989,
+              "passed_delivery": 0.6249000947863066,
+              "status": {
+                "completed": 1485,
+                "collision": 51
+              },
+              "failures": {
+                "clearance": 181,
+                "support": 411,
+                "collision": 51
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 923,
+              "all_passed": 117,
+              "delivery": 0.3707943378344983,
+              "passed_delivery": 0.6170531992565432,
+              "status": {
+                "completed": 1443,
+                "collision": 93
+              },
+              "failures": {
+                "support": 466,
+                "clearance": 224,
+                "collision": 93
+              }
+            },
+            "difference": 0.05109459334610061,
+            "won": 199,
+            "tied": 68,
+            "lost": 117,
+            "gained": 224,
+            "dropped": 110,
+            "common": 813,
+            "common_left": 0.6443064783984904,
+            "common_right": 0.6258968497272802,
+            "identical": 196
+          },
+          "S16-S32": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1534,
+                "completed": 2
+              },
+              "failures": {
+                "collision": 1534,
+                "clearance": 2,
+                "support": 2
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1533,
+                "completed": 3
+              },
+              "failures": {
+                "collision": 1533,
+                "clearance": 3,
+                "support": 3
+              }
+            },
+            "difference": 0.0,
+            "won": 0,
+            "tied": 384,
+            "lost": 0,
+            "gained": 0,
+            "dropped": 0,
+            "common": 0,
+            "common_left": null,
+            "common_right": null,
+            "identical": 140
+          },
+          "S8-H16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 6,
+              "all_passed": 0,
+              "delivery": 0.002640738467017715,
+              "passed_delivery": 0.676029047556535,
+              "status": {
+                "collision": 1094,
+                "completed": 442
+              },
+              "failures": {
+                "collision": 1094,
+                "clearance": 422,
+                "support": 399
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 9,
+              "all_passed": 0,
+              "delivery": 0.0035571881140047602,
+              "passed_delivery": 0.6070934381234792,
+              "status": {
+                "collision": 1114,
+                "completed": 422
+              },
+              "failures": {
+                "collision": 1114,
+                "clearance": 402,
+                "support": 383
+              }
+            },
+            "difference": -0.0009164496469870453,
+            "won": 4,
+            "tied": 373,
+            "lost": 7,
+            "gained": 4,
+            "dropped": 7,
+            "common": 2,
+            "common_left": 0.6635867720113904,
+            "common_right": 0.6635867720113904,
+            "identical": 284
+          }
+        },
+        "by_case": {
+          "nominal": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 225,
+              "all_passed": 225,
+              "delivery": 0.13561236327610532,
+              "passed_delivery": 0.6943352999736592,
+              "status": {
+                "collision": 655,
+                "completed": 497
+              },
+              "failures": {
+                "collision": 655,
+                "clearance": 222,
+                "support": 244
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 212,
+              "all_passed": 212,
+              "delivery": 0.12711809380330857,
+              "passed_delivery": 0.6907549248179786,
+              "status": {
+                "collision": 691,
+                "completed": 461
+              },
+              "failures": {
+                "collision": 691,
+                "clearance": 210,
+                "support": 228
+              }
+            },
+            "difference": 0.008494269472796731,
+            "won": 133,
+            "tied": 938,
+            "lost": 81,
+            "gained": 31,
+            "dropped": 18,
+            "common": 194,
+            "common_left": 0.7310901107603782,
+            "common_right": 0.7078004503561439,
+            "identical": 155
+          },
+          "near": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 290,
+              "all_passed": 290,
+              "delivery": 0.16626322355494663,
+              "passed_delivery": 0.6604663225355121,
+              "status": {
+                "collision": 673,
+                "completed": 479
+              },
+              "failures": {
+                "collision": 673,
+                "clearance": 129,
+                "support": 173
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 259,
+              "all_passed": 259,
+              "delivery": 0.14229920028463655,
+              "passed_delivery": 0.6329292614976885,
+              "status": {
+                "collision": 678,
+                "completed": 474
+              },
+              "failures": {
+                "collision": 678,
+                "clearance": 126,
+                "support": 205
+              }
+            },
+            "difference": 0.023964023270310074,
+            "won": 178,
+            "tied": 862,
+            "lost": 112,
+            "gained": 64,
+            "dropped": 33,
+            "common": 226,
+            "common_left": 0.6575327435807895,
+            "common_right": 0.6389934564824753,
+            "identical": 155
+          },
+          "far": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 272,
+              "all_passed": 272,
+              "delivery": 0.15169140144223392,
+              "passed_delivery": 0.6424577002259318,
+              "status": {
+                "collision": 638,
+                "completed": 514
+              },
+              "failures": {
+                "collision": 638,
+                "clearance": 156,
+                "support": 226
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 249,
+              "all_passed": 249,
+              "delivery": 0.13577311663202335,
+              "passed_delivery": 0.6281551420083972,
+              "status": {
+                "collision": 648,
+                "completed": 504
+              },
+              "failures": {
+                "collision": 648,
+                "clearance": 166,
+                "support": 232
+              }
+            },
+            "difference": 0.01591828481021057,
+            "won": 166,
+            "tied": 871,
+            "lost": 115,
+            "gained": 58,
+            "dropped": 35,
+            "common": 214,
+            "common_left": 0.6543664084849252,
+            "common_right": 0.6350749122760946,
+            "identical": 155
+          },
+          "reverse": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 256,
+              "all_passed": 256,
+              "delivery": 0.11247257125686962,
+              "passed_delivery": 0.5061265706559133,
+              "status": {
+                "collision": 713,
+                "completed": 439
+              },
+              "failures": {
+                "collision": 713,
+                "clearance": 98,
+                "support": 169
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 212,
+              "all_passed": 212,
+              "delivery": 0.09394495721136892,
+              "passed_delivery": 0.5104933523938537,
+              "status": {
+                "collision": 723,
+                "completed": 429
+              },
+              "failures": {
+                "collision": 723,
+                "clearance": 127,
+                "support": 187
+              }
+            },
+            "difference": 0.0185276140455007,
+            "won": 155,
+            "tied": 890,
+            "lost": 107,
+            "gained": 75,
+            "dropped": 31,
+            "common": 181,
+            "common_left": 0.5230941852455787,
+            "common_right": 0.5113230530999229,
+            "identical": 155
+          }
+        }
+      }
+    },
+    "league": {
+      "robust_subset": {
+        "names": [
+          "robust_subset.617.selected",
+          "robust_subset.1279.selected",
+          "robust_subset.8029.selected"
+        ],
+        "reference": [
+          "robust_subset.617.sft",
+          "robust_subset.1279.sft",
+          "robust_subset.8029.sft"
+        ],
+        "by_seed": [
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 353,
+              "all_passed": 50,
+              "delivery": 0.14586781380604444,
+              "passed_delivery": 0.6347109405271508,
+              "status": {
+                "collision": 923,
+                "completed": 613
+              },
+              "failures": {
+                "collision": 923,
+                "clearance": 178,
+                "support": 239
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 298,
+              "all_passed": 35,
+              "delivery": 0.11835086321883247,
+              "passed_delivery": 0.6100232412890156,
+              "status": {
+                "collision": 905,
+                "completed": 631
+              },
+              "failures": {
+                "collision": 905,
+                "clearance": 225,
+                "support": 290
+              }
+            },
+            "difference": 0.027516950587211975,
+            "won": 93,
+            "tied": 257,
+            "lost": 34,
+            "gained": 97,
+            "dropped": 42,
+            "common": 256,
+            "common_left": 0.6516583560135,
+            "common_right": 0.6269845285503253,
+            "identical": 0
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 345,
+              "all_passed": 45,
+              "delivery": 0.13713318247979756,
+              "passed_delivery": 0.6105407776491857,
+              "status": {
+                "collision": 897,
+                "completed": 639
+              },
+              "failures": {
+                "collision": 897,
+                "clearance": 197,
+                "support": 276
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 334,
+              "all_passed": 39,
+              "delivery": 0.1345355789045313,
+              "passed_delivery": 0.618702542507066,
+              "status": {
+                "collision": 893,
+                "completed": 643
+              },
+              "failures": {
+                "collision": 893,
+                "clearance": 193,
+                "support": 286
+              }
+            },
+            "difference": 0.002597603575266277,
+            "won": 54,
+            "tied": 265,
+            "lost": 65,
+            "gained": 54,
+            "dropped": 43,
+            "common": 291,
+            "common_left": 0.633045499119764,
+            "common_right": 0.6329133638163866,
+            "identical": 40
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 352,
+              "all_passed": 50,
+              "delivery": 0.14509282158716177,
+              "passed_delivery": 0.6331323123803423,
+              "status": {
+                "collision": 926,
+                "completed": 610
+              },
+              "failures": {
+                "collision": 926,
+                "clearance": 175,
+                "support": 238
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 300,
+              "all_passed": 43,
+              "delivery": 0.12146508382513928,
+              "passed_delivery": 0.6219012291847131,
+              "status": {
+                "collision": 942,
+                "completed": 594
+              },
+              "failures": {
+                "collision": 942,
+                "clearance": 211,
+                "support": 276
+              }
+            },
+            "difference": 0.02362773776202248,
+            "won": 75,
+            "tied": 261,
+            "lost": 48,
+            "gained": 96,
+            "dropped": 44,
+            "common": 256,
+            "common_left": 0.6535800529103236,
+            "common_right": 0.639093300634857,
+            "identical": 16
+          }
+        ],
+        "overall": {
+          "left": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 1050,
+            "all_passed": 145,
+            "delivery": 0.14269793929100125,
+            "passed_delivery": 0.6262400992885083,
+            "status": {
+              "collision": 2746,
+              "completed": 1862
+            },
+            "failures": {
+              "collision": 2746,
+              "clearance": 550,
+              "support": 753
+            }
+          },
+          "right": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 932,
+            "all_passed": 117,
+            "delivery": 0.12478384198283433,
+            "passed_delivery": 0.6169570213056873,
+            "status": {
+              "collision": 2740,
+              "completed": 1868
+            },
+            "failures": {
+              "collision": 2740,
+              "clearance": 629,
+              "support": 852
+            }
+          },
+          "difference": 0.017914097308166912,
+          "won": 222,
+          "tied": 783,
+          "lost": 147,
+          "gained": 247,
+          "dropped": 129,
+          "common": 803,
+          "common_left": 0.6455258691511211,
+          "common_right": 0.6329934161170302,
+          "identical": 56
+        },
+        "percentiles": [
+          0.010624355086271742,
+          0.025118812168185792
+        ],
+        "requests": {
+          "better": 90,
+          "worse": 45,
+          "equal": 249
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 1044,
+              "all_passed": 145,
+              "delivery": 0.425505795512601,
+              "passed_delivery": 0.6260315152369302,
+              "status": {
+                "completed": 1484,
+                "collision": 52
+              },
+              "failures": {
+                "clearance": 192,
+                "support": 408,
+                "collision": 52
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 923,
+              "all_passed": 117,
+              "delivery": 0.3707943378344983,
+              "passed_delivery": 0.6170531992565432,
+              "status": {
+                "completed": 1443,
+                "collision": 93
+              },
+              "failures": {
+                "support": 466,
+                "clearance": 224,
+                "collision": 93
+              }
+            },
+            "difference": 0.05471145767810274,
+            "won": 216,
+            "tied": 30,
+            "lost": 138,
+            "gained": 241,
+            "dropped": 120,
+            "common": 803,
+            "common_left": 0.6455258691511211,
+            "common_right": 0.6329934161170302,
+            "identical": 28
+          },
+          "S16-S32": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1532,
+                "completed": 4
+              },
+              "failures": {
+                "collision": 1532,
+                "clearance": 4,
+                "support": 4
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1533,
+                "completed": 3
+              },
+              "failures": {
+                "collision": 1533,
+                "clearance": 3,
+                "support": 3
+              }
+            },
+            "difference": 0.0,
+            "won": 0,
+            "tied": 384,
+            "lost": 0,
+            "gained": 0,
+            "dropped": 0,
+            "common": 0,
+            "common_left": null,
+            "common_right": null,
+            "identical": 20
+          },
+          "S8-H16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 6,
+              "all_passed": 0,
+              "delivery": 0.0025880223604027503,
+              "passed_delivery": 0.6625337242631041,
+              "status": {
+                "collision": 1162,
+                "completed": 374
+              },
+              "failures": {
+                "collision": 1162,
+                "clearance": 354,
+                "support": 341
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 9,
+              "all_passed": 0,
+              "delivery": 0.0035571881140047602,
+              "passed_delivery": 0.6070934381234792,
+              "status": {
+                "collision": 1114,
+                "completed": 422
+              },
+              "failures": {
+                "collision": 1114,
+                "clearance": 402,
+                "support": 383
+              }
+            },
+            "difference": -0.0009691657536020099,
+            "won": 6,
+            "tied": 369,
+            "lost": 9,
+            "gained": 6,
+            "dropped": 9,
+            "common": 0,
+            "common_left": null,
+            "common_right": null,
+            "identical": 8
+          }
+        },
+        "by_case": {
+          "nominal": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 212,
+              "all_passed": 212,
+              "delivery": 0.12999155658776895,
+              "passed_delivery": 0.7063692131561785,
+              "status": {
+                "collision": 663,
+                "completed": 489
+              },
+              "failures": {
+                "collision": 663,
+                "clearance": 233,
+                "support": 252
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 212,
+              "all_passed": 212,
+              "delivery": 0.12711809380330857,
+              "passed_delivery": 0.6907549248179786,
+              "status": {
+                "collision": 691,
+                "completed": 461
+              },
+              "failures": {
+                "collision": 691,
+                "clearance": 210,
+                "support": 228
+              }
+            },
+            "difference": 0.0028734627844603853,
+            "won": 145,
+            "tied": 914,
+            "lost": 93,
+            "gained": 29,
+            "dropped": 29,
+            "common": 183,
+            "common_left": 0.7436103018220628,
+            "common_right": 0.7278942740699074,
+            "identical": 14
+          },
+          "near": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 296,
+              "all_passed": 296,
+              "delivery": 0.17068352230093523,
+              "passed_delivery": 0.6642818165225588,
+              "status": {
+                "collision": 691,
+                "completed": 461
+              },
+              "failures": {
+                "collision": 691,
+                "clearance": 113,
+                "support": 155
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 259,
+              "all_passed": 259,
+              "delivery": 0.14229920028463655,
+              "passed_delivery": 0.6329292614976885,
+              "status": {
+                "collision": 678,
+                "completed": 474
+              },
+              "failures": {
+                "collision": 678,
+                "clearance": 126,
+                "support": 205
+              }
+            },
+            "difference": 0.028384322016298695,
+            "won": 197,
+            "tied": 829,
+            "lost": 126,
+            "gained": 69,
+            "dropped": 32,
+            "common": 227,
+            "common_left": 0.6599932172609114,
+            "common_right": 0.643117944858353,
+            "identical": 14
+          },
+          "far": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 289,
+              "all_passed": 289,
+              "delivery": 0.15936121743831244,
+              "passed_delivery": 0.635239178162408,
+              "status": {
+                "collision": 665,
+                "completed": 487
+              },
+              "failures": {
+                "collision": 665,
+                "clearance": 115,
+                "support": 189
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 249,
+              "all_passed": 249,
+              "delivery": 0.13577311663202335,
+              "passed_delivery": 0.6281551420083972,
+              "status": {
+                "collision": 648,
+                "completed": 504
+              },
+              "failures": {
+                "collision": 648,
+                "clearance": 166,
+                "support": 232
+              }
+            },
+            "difference": 0.023588100806289102,
+            "won": 188,
+            "tied": 837,
+            "lost": 127,
+            "gained": 71,
+            "dropped": 31,
+            "common": 218,
+            "common_left": 0.6451394347277805,
+            "common_right": 0.6318362603408068,
+            "identical": 14
+          },
+          "reverse": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 253,
+              "all_passed": 253,
+              "delivery": 0.11075546083698837,
+              "passed_delivery": 0.5043094501352198,
+              "status": {
+                "collision": 727,
+                "completed": 425
+              },
+              "failures": {
+                "collision": 727,
+                "clearance": 89,
+                "support": 157
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 212,
+              "all_passed": 212,
+              "delivery": 0.09394495721136892,
+              "passed_delivery": 0.5104933523938537,
+              "status": {
+                "collision": 723,
+                "completed": 429
+              },
+              "failures": {
+                "collision": 723,
+                "clearance": 127,
+                "support": 187
+              }
+            },
+            "difference": 0.01681050362561946,
+            "won": 161,
+            "tied": 866,
+            "lost": 125,
+            "gained": 78,
+            "dropped": 37,
+            "common": 175,
+            "common_left": 0.5246727463201695,
+            "common_right": 0.5220627585716578,
+            "identical": 14
+          }
+        }
+      },
+      "cycle_subset": {
+        "names": [
+          "cycle_subset.617.selected",
+          "cycle_subset.1279.selected",
+          "cycle_subset.8029.selected"
+        ],
+        "reference": [
+          "cycle_subset.617.sft",
+          "cycle_subset.1279.sft",
+          "cycle_subset.8029.sft"
+        ],
+        "by_seed": [
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 352,
+              "all_passed": 50,
+              "delivery": 0.14509282158716177,
+              "passed_delivery": 0.6331323123803423,
+              "status": {
+                "collision": 927,
+                "completed": 609
+              },
+              "failures": {
+                "collision": 927,
+                "clearance": 174,
+                "support": 238
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 324,
+              "all_passed": 47,
+              "delivery": 0.13296253898475072,
+              "passed_delivery": 0.6303409255573367,
+              "status": {
+                "collision": 914,
+                "completed": 622
+              },
+              "failures": {
+                "collision": 914,
+                "clearance": 196,
+                "support": 275
+              }
+            },
+            "difference": 0.012130282602411058,
+            "won": 30,
+            "tied": 341,
+            "lost": 13,
+            "gained": 38,
+            "dropped": 10,
+            "common": 314,
+            "common_left": 0.6443768591084565,
+            "common_right": 0.6387554238553864,
+            "identical": 984
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 362,
+              "all_passed": 49,
+              "delivery": 0.14696217726679492,
+              "passed_delivery": 0.6235743212204338,
+              "status": {
+                "collision": 885,
+                "completed": 651
+              },
+              "failures": {
+                "collision": 885,
+                "clearance": 200,
+                "support": 273
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 359,
+              "all_passed": 54,
+              "delivery": 0.14321571078916692,
+              "passed_delivery": 0.6127557988082463,
+              "status": {
+                "collision": 873,
+                "completed": 663
+              },
+              "failures": {
+                "collision": 873,
+                "clearance": 209,
+                "support": 280
+              }
+            },
+            "difference": 0.0037464664776279896,
+            "won": 45,
+            "tied": 292,
+            "lost": 47,
+            "gained": 36,
+            "dropped": 33,
+            "common": 326,
+            "common_left": 0.629875928842714,
+            "common_right": 0.6311042421723578,
+            "identical": 308
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 335,
+              "all_passed": 53,
+              "delivery": 0.14057603044788713,
+              "passed_delivery": 0.6445515903521034,
+              "status": {
+                "collision": 922,
+                "completed": 614
+              },
+              "failures": {
+                "collision": 922,
+                "clearance": 200,
+                "support": 255
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 360,
+              "all_passed": 54,
+              "delivery": 0.14835141987369896,
+              "passed_delivery": 0.6329660581277822,
+              "status": {
+                "collision": 892,
+                "completed": 644
+              },
+              "failures": {
+                "collision": 892,
+                "clearance": 200,
+                "support": 257
+              }
+            },
+            "difference": -0.007775389425811827,
+            "won": 30,
+            "tied": 313,
+            "lost": 41,
+            "gained": 30,
+            "dropped": 55,
+            "common": 305,
+            "common_left": 0.6508417652295394,
+            "common_right": 0.6481150564672115,
+            "identical": 356
+          }
+        ],
+        "overall": {
+          "left": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 1049,
+            "all_passed": 152,
+            "delivery": 0.14421034310061462,
+            "passed_delivery": 0.6334807063943109,
+            "status": {
+              "collision": 2734,
+              "completed": 1874
+            },
+            "failures": {
+              "collision": 2734,
+              "clearance": 574,
+              "support": 766
+            }
+          },
+          "right": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 1043,
+            "all_passed": 155,
+            "delivery": 0.14150988988253885,
+            "passed_delivery": 0.6251942210726165,
+            "status": {
+              "collision": 2679,
+              "completed": 1929
+            },
+            "failures": {
+              "collision": 2679,
+              "clearance": 605,
+              "support": 812
+            }
+          },
+          "difference": 0.0027004532180757404,
+          "won": 105,
+          "tied": 946,
+          "lost": 101,
+          "gained": 104,
+          "dropped": 98,
+          "common": 945,
+          "common_left": 0.6414609787913118,
+          "common_right": 0.6391368023928883,
+          "identical": 1648
+        },
+        "percentiles": [
+          -0.0016938096792431774,
+          0.007191997231280302
+        ],
+        "requests": {
+          "better": 60,
+          "worse": 56,
+          "equal": 268
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 1045,
+              "all_passed": 152,
+              "delivery": 0.4311371510663213,
+              "passed_delivery": 0.6337097263520282,
+              "status": {
+                "completed": 1469,
+                "collision": 67
+              },
+              "failures": {
+                "clearance": 185,
+                "support": 395,
+                "collision": 67
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 1037,
+              "all_passed": 155,
+              "delivery": 0.4218889311805989,
+              "passed_delivery": 0.6249000947863066,
+              "status": {
+                "completed": 1485,
+                "collision": 51
+              },
+              "failures": {
+                "clearance": 181,
+                "support": 411,
+                "collision": 51
+              }
+            },
+            "difference": 0.009248219885722391,
+            "won": 103,
+            "tied": 184,
+            "lost": 97,
+            "gained": 102,
+            "dropped": 94,
+            "common": 943,
+            "common_left": 0.6413784875516277,
+            "common_right": 0.6390493818289235,
+            "identical": 680
+          },
+          "S16-S32": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1535,
+                "completed": 1
+              },
+              "failures": {
+                "collision": 1535,
+                "clearance": 1,
+                "support": 1
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1534,
+                "completed": 2
+              },
+              "failures": {
+                "collision": 1534,
+                "clearance": 2,
+                "support": 2
+              }
+            },
+            "difference": 0.0,
+            "won": 0,
+            "tied": 384,
+            "lost": 0,
+            "gained": 0,
+            "dropped": 0,
+            "common": 0,
+            "common_left": null,
+            "common_right": null,
+            "identical": 608
+          },
+          "S8-H16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 4,
+              "all_passed": 0,
+              "delivery": 0.0014938782355225465,
+              "passed_delivery": 0.5736492424406578,
+              "status": {
+                "collision": 1132,
+                "completed": 404
+              },
+              "failures": {
+                "collision": 1132,
+                "clearance": 388,
+                "support": 370
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 6,
+              "all_passed": 0,
+              "delivery": 0.002640738467017715,
+              "passed_delivery": 0.676029047556535,
+              "status": {
+                "collision": 1094,
+                "completed": 442
+              },
+              "failures": {
+                "collision": 1094,
+                "clearance": 422,
+                "support": 399
+              }
+            },
+            "difference": -0.001146860231495169,
+            "won": 2,
+            "tied": 378,
+            "lost": 4,
+            "gained": 2,
+            "dropped": 4,
+            "common": 2,
+            "common_left": 0.680355598302347,
+            "common_right": 0.680355598302347,
+            "identical": 360
+          }
+        },
+        "by_case": {
+          "nominal": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 207,
+              "all_passed": 207,
+              "delivery": 0.1271161490274084,
+              "passed_delivery": 0.7074290032829684,
+              "status": {
+                "collision": 660,
+                "completed": 492
+              },
+              "failures": {
+                "collision": 660,
+                "clearance": 231,
+                "support": 255
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 225,
+              "all_passed": 225,
+              "delivery": 0.13561236327610532,
+              "passed_delivery": 0.6943352999736592,
+              "status": {
+                "collision": 655,
+                "completed": 497
+              },
+              "failures": {
+                "collision": 655,
+                "clearance": 222,
+                "support": 244
+              }
+            },
+            "difference": -0.008496214248696907,
+            "won": 63,
+            "tied": 1013,
+            "lost": 76,
+            "gained": 12,
+            "dropped": 30,
+            "common": 195,
+            "common_left": 0.7281402269678413,
+            "common_right": 0.7291350668911457,
+            "identical": 412
+          },
+          "near": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 291,
+              "all_passed": 291,
+              "delivery": 0.170781398954372,
+              "passed_delivery": 0.6760830639018438,
+              "status": {
+                "collision": 690,
+                "completed": 462
+              },
+              "failures": {
+                "collision": 690,
+                "clearance": 121,
+                "support": 162
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 290,
+              "all_passed": 290,
+              "delivery": 0.16626322355494663,
+              "passed_delivery": 0.6604663225355121,
+              "status": {
+                "collision": 673,
+                "completed": 479
+              },
+              "failures": {
+                "collision": 673,
+                "clearance": 129,
+                "support": 173
+              }
+            },
+            "difference": 0.004518175399425377,
+            "won": 96,
+            "tied": 970,
+            "lost": 86,
+            "gained": 25,
+            "dropped": 24,
+            "common": 266,
+            "common_left": 0.6771601263366744,
+            "common_right": 0.6702617891632238,
+            "identical": 412
+          },
+          "far": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 292,
+              "all_passed": 292,
+              "delivery": 0.16355392861722284,
+              "passed_delivery": 0.6452538553665778,
+              "status": {
+                "collision": 658,
+                "completed": 494
+              },
+              "failures": {
+                "collision": 658,
+                "clearance": 132,
+                "support": 192
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 272,
+              "all_passed": 272,
+              "delivery": 0.15169140144223392,
+              "passed_delivery": 0.6424577002259318,
+              "status": {
+                "collision": 638,
+                "completed": 514
+              },
+              "failures": {
+                "collision": 638,
+                "clearance": 156,
+                "support": 226
+              }
+            },
+            "difference": 0.011862527174988912,
+            "won": 104,
+            "tied": 976,
+            "lost": 72,
+            "gained": 34,
+            "dropped": 14,
+            "common": 258,
+            "common_left": 0.6492807496979276,
+            "common_right": 0.6479729960601129,
+            "identical": 412
+          },
+          "reverse": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 259,
+              "all_passed": 259,
+              "delivery": 0.11538989580345518,
+              "passed_delivery": 0.5132399998671057,
+              "status": {
+                "collision": 726,
+                "completed": 426
+              },
+              "failures": {
+                "collision": 726,
+                "clearance": 90,
+                "support": 157
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 256,
+              "all_passed": 256,
+              "delivery": 0.11247257125686962,
+              "passed_delivery": 0.5061265706559133,
+              "status": {
+                "collision": 713,
+                "completed": 439
+              },
+              "failures": {
+                "collision": 713,
+                "clearance": 98,
+                "support": 169
+              }
+            },
+            "difference": 0.002917324546585582,
+            "won": 82,
+            "tied": 985,
+            "lost": 85,
+            "gained": 33,
+            "dropped": 30,
+            "common": 226,
+            "common_left": 0.5157267861568138,
+            "common_right": 0.5147622624627408,
+            "identical": 412
+          }
+        }
+      }
+    },
+    "profiles": {
+      "robust_subset.selected": {
+        "overall": {
+          "requests": 1152,
+          "attempts": 4608,
+          "passed": 1050,
+          "all_passed": 145,
+          "delivery": 0.14269793929100125,
+          "passed_delivery": 0.6262400992885083,
+          "status": {
+            "collision": 2746,
+            "completed": 1862
+          },
+          "failures": {
+            "collision": 2746,
+            "clearance": 550,
+            "support": 753
+          }
+        },
+        "by_short": {
+          "pass": {
+            "requests": 104,
+            "attempts": 416,
+            "passed": 349,
+            "all_passed": 66,
+            "delivery": 0.5553449578501255,
+            "passed_delivery": 0.6619584597869691,
+            "status": {
+              "completed": 410,
+              "collision": 6
+            },
+            "failures": {
+              "support": 48,
+              "clearance": 53,
+              "collision": 6
+            }
+          },
+          "fail": {
+            "requests": 1048,
+            "attempts": 4192,
+            "passed": 701,
+            "all_passed": 79,
+            "delivery": 0.10174823515917976,
+            "passed_delivery": 0.6084573491972632,
+            "status": {
+              "collision": 2740,
+              "completed": 1452
+            },
+            "failures": {
+              "collision": 2740,
+              "clearance": 497,
+              "support": 705
+            }
+          }
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 1044,
+            "all_passed": 145,
+            "delivery": 0.425505795512601,
+            "passed_delivery": 0.6260315152369302,
+            "status": {
+              "completed": 1484,
+              "collision": 52
+            },
+            "failures": {
+              "clearance": 192,
+              "support": 408,
+              "collision": 52
+            }
+          },
+          "S16-S32": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 0,
+            "all_passed": 0,
+            "delivery": 0.0,
+            "passed_delivery": null,
+            "status": {
+              "collision": 1532,
+              "completed": 4
+            },
+            "failures": {
+              "collision": 1532,
+              "clearance": 4,
+              "support": 4
+            }
+          },
+          "S8-H16": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 6,
+            "all_passed": 0,
+            "delivery": 0.0025880223604027503,
+            "passed_delivery": 0.6625337242631041,
+            "status": {
+              "collision": 1162,
+              "completed": 374
+            },
+            "failures": {
+              "collision": 1162,
+              "clearance": 354,
+              "support": 341
+            }
+          }
+        },
+        "half_step": {
+          "left": {
+            "requests": 72,
+            "attempts": 72,
+            "passed": 12,
+            "all_passed": 12,
+            "delivery": 0.11424507373902526,
+            "passed_delivery": 0.6854704424341516,
+            "status": {
+              "collision": 39,
+              "completed": 33
+            },
+            "failures": {
+              "collision": 39,
+              "clearance": 16,
+              "support": 18
+            }
+          },
+          "right": {
+            "requests": 72,
+            "attempts": 72,
+            "passed": 12,
+            "all_passed": 12,
+            "delivery": 0.11365792701096196,
+            "passed_delivery": 0.6819475620657718,
+            "status": {
+              "collision": 40,
+              "completed": 32
+            },
+            "failures": {
+              "collision": 40,
+              "clearance": 15,
+              "support": 20
+            }
+          },
+          "difference": 0.0005871467280632931,
+          "won": 4,
+          "tied": 60,
+          "lost": 8,
+          "gained": 0,
+          "dropped": 0,
+          "common": 12,
+          "common_left": 0.6854704424341516,
+          "common_right": 0.6819475620657718,
+          "identical": 0
+        }
+      },
+      "robust_subset.sft": {
+        "overall": {
+          "requests": 1152,
+          "attempts": 4608,
+          "passed": 932,
+          "all_passed": 117,
+          "delivery": 0.12478384198283433,
+          "passed_delivery": 0.6169570213056873,
+          "status": {
+            "collision": 2740,
+            "completed": 1868
+          },
+          "failures": {
+            "collision": 2740,
+            "clearance": 629,
+            "support": 852
+          }
+        },
+        "by_short": {
+          "pass": {
+            "requests": 74,
+            "attempts": 296,
+            "passed": 225,
+            "all_passed": 38,
+            "delivery": 0.5069679930202693,
+            "passed_delivery": 0.6669445597066653,
+            "status": {
+              "completed": 269,
+              "collision": 27
+            },
+            "failures": {
+              "collision": 27,
+              "support": 38,
+              "clearance": 34
+            }
+          },
+          "fail": {
+            "requests": 1078,
+            "attempts": 4312,
+            "passed": 707,
+            "all_passed": 79,
+            "delivery": 0.0985485663086505,
+            "passed_delivery": 0.6010486816448387,
+            "status": {
+              "collision": 2713,
+              "completed": 1599
+            },
+            "failures": {
+              "collision": 2713,
+              "clearance": 595,
+              "support": 814
+            }
+          }
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 923,
+            "all_passed": 117,
+            "delivery": 0.3707943378344983,
+            "passed_delivery": 0.6170531992565432,
+            "status": {
+              "completed": 1443,
+              "collision": 93
+            },
+            "failures": {
+              "support": 466,
+              "clearance": 224,
+              "collision": 93
+            }
+          },
+          "S16-S32": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 0,
+            "all_passed": 0,
+            "delivery": 0.0,
+            "passed_delivery": null,
+            "status": {
+              "collision": 1533,
+              "completed": 3
+            },
+            "failures": {
+              "collision": 1533,
+              "clearance": 3,
+              "support": 3
+            }
+          },
+          "S8-H16": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 9,
+            "all_passed": 0,
+            "delivery": 0.0035571881140047602,
+            "passed_delivery": 0.6070934381234792,
+            "status": {
+              "collision": 1114,
+              "completed": 422
+            },
+            "failures": {
+              "collision": 1114,
+              "clearance": 402,
+              "support": 383
+            }
+          }
+        },
+        "half_step": {
+          "left": {
+            "requests": 72,
+            "attempts": 72,
+            "passed": 12,
+            "all_passed": 12,
+            "delivery": 0.12295252288165555,
+            "passed_delivery": 0.7377151372899333,
+            "status": {
+              "collision": 40,
+              "completed": 32
+            },
+            "failures": {
+              "collision": 40,
+              "clearance": 18,
+              "support": 20
+            }
+          },
+          "right": {
+            "requests": 72,
+            "attempts": 72,
+            "passed": 12,
+            "all_passed": 12,
+            "delivery": 0.12308190865783603,
+            "passed_delivery": 0.7384914519470162,
+            "status": {
+              "collision": 43,
+              "completed": 29
+            },
+            "failures": {
+              "collision": 43,
+              "clearance": 14,
+              "support": 17
+            }
+          },
+          "difference": -0.00012938577618047984,
+          "won": 5,
+          "tied": 60,
+          "lost": 7,
+          "gained": 0,
+          "dropped": 0,
+          "common": 12,
+          "common_left": 0.7377151372899333,
+          "common_right": 0.7384914519470162,
+          "identical": 0
+        }
+      },
+      "cycle_subset.selected": {
+        "overall": {
+          "requests": 1152,
+          "attempts": 4608,
+          "passed": 1049,
+          "all_passed": 152,
+          "delivery": 0.14421034310061462,
+          "passed_delivery": 0.6334807063943109,
+          "status": {
+            "collision": 2734,
+            "completed": 1874
+          },
+          "failures": {
+            "collision": 2734,
+            "clearance": 574,
+            "support": 766
+          }
+        },
+        "by_short": {
+          "pass": {
+            "requests": 120,
+            "attempts": 480,
+            "passed": 378,
+            "all_passed": 67,
+            "delivery": 0.5027459505144395,
+            "passed_delivery": 0.6384075562088121,
+            "status": {
+              "completed": 461,
+              "collision": 19
+            },
+            "failures": {
+              "support": 67,
+              "clearance": 64,
+              "collision": 19
+            }
+          },
+          "fail": {
+            "requests": 1032,
+            "attempts": 4128,
+            "passed": 671,
+            "all_passed": 85,
+            "delivery": 0.10252015619203031,
+            "passed_delivery": 0.6307052231903146,
+            "status": {
+              "collision": 2715,
+              "completed": 1413
+            },
+            "failures": {
+              "collision": 2715,
+              "clearance": 510,
+              "support": 699
+            }
+          }
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 1045,
+            "all_passed": 152,
+            "delivery": 0.4311371510663213,
+            "passed_delivery": 0.6337097263520282,
+            "status": {
+              "completed": 1469,
+              "collision": 67
+            },
+            "failures": {
+              "clearance": 185,
+              "support": 395,
+              "collision": 67
+            }
+          },
+          "S16-S32": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 0,
+            "all_passed": 0,
+            "delivery": 0.0,
+            "passed_delivery": null,
+            "status": {
+              "collision": 1535,
+              "completed": 1
+            },
+            "failures": {
+              "collision": 1535,
+              "clearance": 1,
+              "support": 1
+            }
+          },
+          "S8-H16": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 4,
+            "all_passed": 0,
+            "delivery": 0.0014938782355225465,
+            "passed_delivery": 0.5736492424406578,
+            "status": {
+              "collision": 1132,
+              "completed": 404
+            },
+            "failures": {
+              "collision": 1132,
+              "clearance": 388,
+              "support": 370
+            }
+          }
+        },
+        "half_step": {
+          "left": {
+            "requests": 72,
+            "attempts": 72,
+            "passed": 12,
+            "all_passed": 12,
+            "delivery": 0.11139255201667107,
+            "passed_delivery": 0.6683553121000264,
+            "status": {
+              "collision": 37,
+              "completed": 35
+            },
+            "failures": {
+              "collision": 37,
+              "clearance": 14,
+              "support": 18
+            }
+          },
+          "right": {
+            "requests": 72,
+            "attempts": 72,
+            "passed": 12,
+            "all_passed": 12,
+            "delivery": 0.1110815402402074,
+            "passed_delivery": 0.6664892414412444,
+            "status": {
+              "collision": 38,
+              "completed": 34
+            },
+            "failures": {
+              "collision": 38,
+              "clearance": 13,
+              "support": 20
+            }
+          },
+          "difference": 0.000311011776463678,
+          "won": 4,
+          "tied": 60,
+          "lost": 8,
+          "gained": 0,
+          "dropped": 0,
+          "common": 12,
+          "common_left": 0.6683553121000264,
+          "common_right": 0.6664892414412444,
+          "identical": 0
+        }
+      },
+      "cycle_subset.sft": {
+        "overall": {
+          "requests": 1152,
+          "attempts": 4608,
+          "passed": 1043,
+          "all_passed": 155,
+          "delivery": 0.14150988988253885,
+          "passed_delivery": 0.6251942210726165,
+          "status": {
+            "collision": 2679,
+            "completed": 1929
+          },
+          "failures": {
+            "collision": 2679,
+            "clearance": 605,
+            "support": 812
+          }
+        },
+        "by_short": {
+          "pass": {
+            "requests": 97,
+            "attempts": 388,
+            "passed": 323,
+            "all_passed": 59,
+            "delivery": 0.5415710570443418,
+            "passed_delivery": 0.650555944684844,
+            "status": {
+              "completed": 382,
+              "collision": 6
+            },
+            "failures": {
+              "support": 47,
+              "clearance": 43,
+              "collision": 6
+            }
+          },
+          "fail": {
+            "requests": 1055,
+            "attempts": 4220,
+            "passed": 720,
+            "all_passed": 96,
+            "delivery": 0.10472701479752,
+            "passed_delivery": 0.6138166700632423,
+            "status": {
+              "collision": 2673,
+              "completed": 1547
+            },
+            "failures": {
+              "collision": 2673,
+              "clearance": 562,
+              "support": 765
+            }
+          }
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 1037,
+            "all_passed": 155,
+            "delivery": 0.4218889311805989,
+            "passed_delivery": 0.6249000947863066,
+            "status": {
+              "completed": 1485,
+              "collision": 51
+            },
+            "failures": {
+              "clearance": 181,
+              "support": 411,
+              "collision": 51
+            }
+          },
+          "S16-S32": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 0,
+            "all_passed": 0,
+            "delivery": 0.0,
+            "passed_delivery": null,
+            "status": {
+              "collision": 1534,
+              "completed": 2
+            },
+            "failures": {
+              "collision": 1534,
+              "clearance": 2,
+              "support": 2
+            }
+          },
+          "S8-H16": {
+            "requests": 384,
+            "attempts": 1536,
+            "passed": 6,
+            "all_passed": 0,
+            "delivery": 0.002640738467017715,
+            "passed_delivery": 0.676029047556535,
+            "status": {
+              "collision": 1094,
+              "completed": 442
+            },
+            "failures": {
+              "collision": 1094,
+              "clearance": 422,
+              "support": 399
+            }
+          }
+        },
+        "half_step": {
+          "left": {
+            "requests": 72,
+            "attempts": 72,
+            "passed": 12,
+            "all_passed": 12,
+            "delivery": 0.11367458519686596,
+            "passed_delivery": 0.6820475111811958,
+            "status": {
+              "collision": 37,
+              "completed": 35
+            },
+            "failures": {
+              "collision": 37,
+              "clearance": 17,
+              "support": 19
+            }
+          },
+          "right": {
+            "requests": 72,
+            "attempts": 72,
+            "passed": 12,
+            "all_passed": 12,
+            "delivery": 0.11319293016054378,
+            "passed_delivery": 0.6791575809632627,
+            "status": {
+              "collision": 40,
+              "completed": 32
+            },
+            "failures": {
+              "collision": 40,
+              "clearance": 14,
+              "support": 18
+            }
+          },
+          "difference": 0.0004816550363221843,
+          "won": 4,
+          "tied": 60,
+          "lost": 8,
+          "gained": 0,
+          "dropped": 0,
+          "common": 12,
+          "common_left": 0.6820475111811958,
+          "common_right": 0.6791575809632627,
+          "identical": 0
+        }
+      },
+      "v1": {
+        "overall": {
+          "requests": 384,
+          "attempts": 1536,
+          "passed": 399,
+          "all_passed": 57,
+          "delivery": 0.1655476834819162,
+          "passed_delivery": 0.6372963454341436,
+          "status": {
+            "collision": 860,
+            "completed": 660,
+            "unseated": 16
+          },
+          "failures": {
+            "collision": 860,
+            "clearance": 186,
+            "support": 239,
+            "phase": 1,
+            "unseated": 16
+          }
+        },
+        "by_short": {
+          "pass": {
+            "requests": 70,
+            "attempts": 280,
+            "passed": 246,
+            "all_passed": 41,
+            "delivery": 0.5490446343227692,
+            "passed_delivery": 0.6249288520746966,
+            "status": {
+              "completed": 279,
+              "collision": 1
+            },
+            "failures": {
+              "support": 27,
+              "clearance": 23,
+              "collision": 1
+            }
+          },
+          "fail": {
+            "requests": 314,
+            "attempts": 1256,
+            "passed": 153,
+            "all_passed": 16,
+            "delivery": 0.08005473265752226,
+            "passed_delivery": 0.6571813347571762,
+            "status": {
+              "collision": 859,
+              "completed": 381,
+              "unseated": 16
+            },
+            "failures": {
+              "collision": 859,
+              "clearance": 163,
+              "support": 212,
+              "phase": 1,
+              "unseated": 16
+            }
+          }
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "requests": 128,
+            "attempts": 512,
+            "passed": 388,
+            "all_passed": 57,
+            "delivery": 0.4840193752318492,
+            "passed_delivery": 0.6387059796873886,
+            "status": {
+              "collision": 5,
+              "completed": 507
+            },
+            "failures": {
+              "collision": 5,
+              "support": 111,
+              "clearance": 51
+            }
+          },
+          "S16-S32": {
+            "requests": 128,
+            "attempts": 512,
+            "passed": 0,
+            "all_passed": 0,
+            "delivery": 0.0,
+            "passed_delivery": null,
+            "status": {
+              "collision": 496,
+              "unseated": 16
+            },
+            "failures": {
+              "collision": 496,
+              "unseated": 16
+            }
+          },
+          "S8-H16": {
+            "requests": 128,
+            "attempts": 512,
+            "passed": 11,
+            "all_passed": 0,
+            "delivery": 0.012623675213899465,
+            "passed_delivery": 0.5875747008651387,
+            "status": {
+              "collision": 359,
+              "completed": 153
+            },
+            "failures": {
+              "collision": 359,
+              "clearance": 135,
+              "support": 128,
+              "phase": 1
+            }
+          }
+        },
+        "half_step": {
+          "left": {
+            "requests": 24,
+            "attempts": 24,
+            "passed": 4,
+            "all_passed": 4,
+            "delivery": 0.13169882528445234,
+            "passed_delivery": 0.790192951706714,
+            "status": {
+              "collision": 13,
+              "completed": 11
+            },
+            "failures": {
+              "collision": 13,
+              "clearance": 4,
+              "support": 7
+            }
+          },
+          "right": {
+            "requests": 24,
+            "attempts": 24,
+            "passed": 5,
+            "all_passed": 5,
+            "delivery": 0.154984691638153,
+            "passed_delivery": 0.7439265198631345,
+            "status": {
+              "collision": 13,
+              "completed": 11
+            },
+            "failures": {
+              "collision": 13,
+              "clearance": 3,
+              "support": 6
+            }
+          },
+          "difference": -0.023285866353700682,
+          "won": 2,
+          "tied": 19,
+          "lost": 3,
+          "gained": 0,
+          "dropped": 1,
+          "common": 4,
+          "common_left": 0.790192951706714,
+          "common_right": 0.7900424370608886,
+          "identical": 0
+        }
+      }
+    },
+    "against_v1": {
+      "robust_subset": {
+        "names": [
+          "robust_subset.617.selected",
+          "robust_subset.1279.selected",
+          "robust_subset.8029.selected"
+        ],
+        "reference": [
+          "v1",
+          "v1",
+          "v1"
+        ],
+        "by_seed": [
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 353,
+              "all_passed": 50,
+              "delivery": 0.14586781380604444,
+              "passed_delivery": 0.6347109405271508,
+              "status": {
+                "collision": 923,
+                "completed": 613
+              },
+              "failures": {
+                "collision": 923,
+                "clearance": 178,
+                "support": 239
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 399,
+              "all_passed": 57,
+              "delivery": 0.1655476834819162,
+              "passed_delivery": 0.6372963454341436,
+              "status": {
+                "collision": 860,
+                "completed": 660,
+                "unseated": 16
+              },
+              "failures": {
+                "collision": 860,
+                "clearance": 186,
+                "support": 239,
+                "phase": 1,
+                "unseated": 16
+              }
+            },
+            "difference": -0.01967986967587178,
+            "won": 50,
+            "tied": 246,
+            "lost": 88,
+            "gained": 31,
+            "dropped": 77,
+            "common": 322,
+            "common_left": 0.6447778126703813,
+            "common_right": 0.6612823923328979,
+            "identical": 28
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 345,
+              "all_passed": 45,
+              "delivery": 0.13713318247979756,
+              "passed_delivery": 0.6105407776491857,
+              "status": {
+                "collision": 897,
+                "completed": 639
+              },
+              "failures": {
+                "collision": 897,
+                "clearance": 197,
+                "support": 276
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 399,
+              "all_passed": 57,
+              "delivery": 0.1655476834819162,
+              "passed_delivery": 0.6372963454341436,
+              "status": {
+                "collision": 860,
+                "completed": 660,
+                "unseated": 16
+              },
+              "failures": {
+                "collision": 860,
+                "clearance": 186,
+                "support": 239,
+                "phase": 1,
+                "unseated": 16
+              }
+            },
+            "difference": -0.028414501002118658,
+            "won": 41,
+            "tied": 249,
+            "lost": 94,
+            "gained": 27,
+            "dropped": 81,
+            "common": 318,
+            "common_left": 0.6237826472453565,
+            "common_right": 0.658357798016141,
+            "identical": 12
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 352,
+              "all_passed": 50,
+              "delivery": 0.14509282158716177,
+              "passed_delivery": 0.6331323123803423,
+              "status": {
+                "collision": 926,
+                "completed": 610
+              },
+              "failures": {
+                "collision": 926,
+                "clearance": 175,
+                "support": 238
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 399,
+              "all_passed": 57,
+              "delivery": 0.1655476834819162,
+              "passed_delivery": 0.6372963454341436,
+              "status": {
+                "collision": 860,
+                "completed": 660,
+                "unseated": 16
+              },
+              "failures": {
+                "collision": 860,
+                "clearance": 186,
+                "support": 239,
+                "phase": 1,
+                "unseated": 16
+              }
+            },
+            "difference": -0.020454861894754456,
+            "won": 49,
+            "tied": 248,
+            "lost": 87,
+            "gained": 30,
+            "dropped": 77,
+            "common": 322,
+            "common_left": 0.6440943619987097,
+            "common_right": 0.6616516758979042,
+            "identical": 24
+          }
+        ],
+        "overall": {
+          "left": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 1050,
+            "all_passed": 145,
+            "delivery": 0.14269793929100125,
+            "passed_delivery": 0.6262400992885083,
+            "status": {
+              "collision": 2746,
+              "completed": 1862
+            },
+            "failures": {
+              "collision": 2746,
+              "clearance": 550,
+              "support": 753
+            }
+          },
+          "right": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 1197,
+            "all_passed": 171,
+            "delivery": 0.1655476834819162,
+            "passed_delivery": 0.6372963454341436,
+            "status": {
+              "collision": 2580,
+              "completed": 1980,
+              "unseated": 48
+            },
+            "failures": {
+              "collision": 2580,
+              "clearance": 558,
+              "support": 717,
+              "phase": 3,
+              "unseated": 48
+            }
+          },
+          "difference": -0.022849744190914963,
+          "won": 140,
+          "tied": 743,
+          "lost": 269,
+          "gained": 88,
+          "dropped": 235,
+          "common": 962,
+          "common_left": 0.6376088586979944,
+          "common_right": 0.6604392408934003,
+          "identical": 64
+        },
+        "percentiles": [
+          -0.030716857920432567,
+          -0.015085425962293083
+        ],
+        "requests": {
+          "better": 49,
+          "worse": 91,
+          "equal": 244
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 1044,
+              "all_passed": 145,
+              "delivery": 0.425505795512601,
+              "passed_delivery": 0.6260315152369302,
+              "status": {
+                "completed": 1484,
+                "collision": 52
+              },
+              "failures": {
+                "clearance": 192,
+                "support": 408,
+                "collision": 52
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 1164,
+              "all_passed": 171,
+              "delivery": 0.4840193752318492,
+              "passed_delivery": 0.6387059796873886,
+              "status": {
+                "collision": 15,
+                "completed": 1521
+              },
+              "failures": {
+                "collision": 15,
+                "support": 333,
+                "clearance": 153
+              }
+            },
+            "difference": -0.05851357971924818,
+            "won": 134,
+            "tied": 9,
+            "lost": 241,
+            "gained": 82,
+            "dropped": 202,
+            "common": 962,
+            "common_left": 0.6376088586979944,
+            "common_right": 0.6604392408934003,
+            "identical": 8
+          },
+          "S16-S32": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1532,
+                "completed": 4
+              },
+              "failures": {
+                "collision": 1532,
+                "clearance": 4,
+                "support": 4
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1488,
+                "unseated": 48
+              },
+              "failures": {
+                "collision": 1488,
+                "unseated": 48
+              }
+            },
+            "difference": 0.0,
+            "won": 0,
+            "tied": 384,
+            "lost": 0,
+            "gained": 0,
+            "dropped": 0,
+            "common": 0,
+            "common_left": null,
+            "common_right": null,
+            "identical": 0
+          },
+          "S8-H16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 6,
+              "all_passed": 0,
+              "delivery": 0.0025880223604027503,
+              "passed_delivery": 0.6625337242631041,
+              "status": {
+                "collision": 1162,
+                "completed": 374
+              },
+              "failures": {
+                "collision": 1162,
+                "clearance": 354,
+                "support": 341
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 33,
+              "all_passed": 0,
+              "delivery": 0.012623675213899463,
+              "passed_delivery": 0.5875747008651386,
+              "status": {
+                "collision": 1077,
+                "completed": 459
+              },
+              "failures": {
+                "collision": 1077,
+                "clearance": 405,
+                "support": 384,
+                "phase": 3
+              }
+            },
+            "difference": -0.010035652853496715,
+            "won": 6,
+            "tied": 350,
+            "lost": 28,
+            "gained": 6,
+            "dropped": 33,
+            "common": 0,
+            "common_left": null,
+            "common_right": null,
+            "identical": 56
+          }
+        },
+        "by_case": {
+          "nominal": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 212,
+              "all_passed": 212,
+              "delivery": 0.12999155658776895,
+              "passed_delivery": 0.7063692131561785,
+              "status": {
+                "collision": 663,
+                "completed": 489
+              },
+              "failures": {
+                "collision": 663,
+                "clearance": 233,
+                "support": 252
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 243,
+              "all_passed": 243,
+              "delivery": 0.1432982972232608,
+              "passed_delivery": 0.6793400757250883,
+              "status": {
+                "collision": 621,
+                "completed": 522,
+                "unseated": 9
+              },
+              "failures": {
+                "collision": 621,
+                "clearance": 207,
+                "support": 246,
+                "unseated": 9
+              }
+            },
+            "difference": -0.013306740635491837,
+            "won": 105,
+            "tied": 885,
+            "lost": 162,
+            "gained": 25,
+            "dropped": 56,
+            "common": 187,
+            "common_left": 0.7384041990001232,
+            "common_right": 0.7424340976644126,
+            "identical": 16
+          },
+          "near": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 296,
+              "all_passed": 296,
+              "delivery": 0.17068352230093523,
+              "passed_delivery": 0.6642818165225588,
+              "status": {
+                "collision": 691,
+                "completed": 461
+              },
+              "failures": {
+                "collision": 691,
+                "clearance": 113,
+                "support": 155
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 318,
+              "all_passed": 318,
+              "delivery": 0.18311925553704372,
+              "passed_delivery": 0.6633754162851395,
+              "status": {
+                "collision": 603,
+                "completed": 519,
+                "unseated": 30
+              },
+              "failures": {
+                "collision": 603,
+                "clearance": 153,
+                "support": 186,
+                "unseated": 30
+              }
+            },
+            "difference": -0.012435733236108493,
+            "won": 169,
+            "tied": 813,
+            "lost": 170,
+            "gained": 23,
+            "dropped": 45,
+            "common": 273,
+            "common_left": 0.674315502381792,
+            "common_right": 0.6719437729140185,
+            "identical": 16
+          },
+          "far": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 289,
+              "all_passed": 289,
+              "delivery": 0.15936121743831244,
+              "passed_delivery": 0.635239178162408,
+              "status": {
+                "collision": 665,
+                "completed": 487
+              },
+              "failures": {
+                "collision": 665,
+                "clearance": 115,
+                "support": 189
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 336,
+              "all_passed": 336,
+              "delivery": 0.20007013646883434,
+              "passed_delivery": 0.6859547536074321,
+              "status": {
+                "collision": 666,
+                "completed": 486
+              },
+              "failures": {
+                "collision": 666,
+                "clearance": 120,
+                "support": 138
+              }
+            },
+            "difference": -0.04070891903052191,
+            "won": 97,
+            "tied": 804,
+            "lost": 251,
+            "gained": 14,
+            "dropped": 61,
+            "common": 275,
+            "common_left": 0.641563873127955,
+            "common_right": 0.7024940550976936,
+            "identical": 16
+          },
+          "reverse": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 253,
+              "all_passed": 253,
+              "delivery": 0.11075546083698837,
+              "passed_delivery": 0.5043094501352198,
+              "status": {
+                "collision": 727,
+                "completed": 425
+              },
+              "failures": {
+                "collision": 727,
+                "clearance": 89,
+                "support": 157
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 300,
+              "all_passed": 300,
+              "delivery": 0.13570304469852598,
+              "passed_delivery": 0.5210996916423397,
+              "status": {
+                "collision": 690,
+                "completed": 453,
+                "unseated": 9
+              },
+              "failures": {
+                "collision": 690,
+                "clearance": 78,
+                "support": 147,
+                "phase": 3,
+                "unseated": 9
+              }
+            },
+            "difference": -0.024947583861537607,
+            "won": 126,
+            "tied": 828,
+            "lost": 198,
+            "gained": 26,
+            "dropped": 73,
+            "common": 227,
+            "common_left": 0.5056385004142323,
+            "common_right": 0.5281095080123926,
+            "identical": 16
+          }
+        }
+      },
+      "cycle_subset": {
+        "names": [
+          "cycle_subset.617.selected",
+          "cycle_subset.1279.selected",
+          "cycle_subset.8029.selected"
+        ],
+        "reference": [
+          "v1",
+          "v1",
+          "v1"
+        ],
+        "by_seed": [
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 352,
+              "all_passed": 50,
+              "delivery": 0.14509282158716177,
+              "passed_delivery": 0.6331323123803423,
+              "status": {
+                "collision": 927,
+                "completed": 609
+              },
+              "failures": {
+                "collision": 927,
+                "clearance": 174,
+                "support": 238
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 399,
+              "all_passed": 57,
+              "delivery": 0.1655476834819162,
+              "passed_delivery": 0.6372963454341436,
+              "status": {
+                "collision": 860,
+                "completed": 660,
+                "unseated": 16
+              },
+              "failures": {
+                "collision": 860,
+                "clearance": 186,
+                "support": 239,
+                "phase": 1,
+                "unseated": 16
+              }
+            },
+            "difference": -0.020454861894754456,
+            "won": 49,
+            "tied": 248,
+            "lost": 87,
+            "gained": 30,
+            "dropped": 77,
+            "common": 322,
+            "common_left": 0.6440943619987097,
+            "common_right": 0.6616516758979042,
+            "identical": 36
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 362,
+              "all_passed": 49,
+              "delivery": 0.14696217726679492,
+              "passed_delivery": 0.6235743212204338,
+              "status": {
+                "collision": 885,
+                "completed": 651
+              },
+              "failures": {
+                "collision": 885,
+                "clearance": 200,
+                "support": 273
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 399,
+              "all_passed": 57,
+              "delivery": 0.1655476834819162,
+              "passed_delivery": 0.6372963454341436,
+              "status": {
+                "collision": 860,
+                "completed": 660,
+                "unseated": 16
+              },
+              "failures": {
+                "collision": 860,
+                "clearance": 186,
+                "support": 239,
+                "phase": 1,
+                "unseated": 16
+              }
+            },
+            "difference": -0.018585506215121297,
+            "won": 48,
+            "tied": 246,
+            "lost": 90,
+            "gained": 31,
+            "dropped": 68,
+            "common": 331,
+            "common_left": 0.6338833934232205,
+            "common_right": 0.6565298610103768,
+            "identical": 8
+          },
+          {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 335,
+              "all_passed": 53,
+              "delivery": 0.14057603044788713,
+              "passed_delivery": 0.6445515903521034,
+              "status": {
+                "collision": 922,
+                "completed": 614
+              },
+              "failures": {
+                "collision": 922,
+                "clearance": 200,
+                "support": 255
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 399,
+              "all_passed": 57,
+              "delivery": 0.1655476834819162,
+              "passed_delivery": 0.6372963454341436,
+              "status": {
+                "collision": 860,
+                "completed": 660,
+                "unseated": 16
+              },
+              "failures": {
+                "collision": 860,
+                "clearance": 186,
+                "support": 239,
+                "phase": 1,
+                "unseated": 16
+              }
+            },
+            "difference": -0.024971653034029092,
+            "won": 46,
+            "tied": 252,
+            "lost": 86,
+            "gained": 26,
+            "dropped": 90,
+            "common": 309,
+            "common_left": 0.6572890778375293,
+            "common_right": 0.6662835902225194,
+            "identical": 24
+          }
+        ],
+        "overall": {
+          "left": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 1049,
+            "all_passed": 152,
+            "delivery": 0.14421034310061462,
+            "passed_delivery": 0.6334807063943109,
+            "status": {
+              "collision": 2734,
+              "completed": 1874
+            },
+            "failures": {
+              "collision": 2734,
+              "clearance": 574,
+              "support": 766
+            }
+          },
+          "right": {
+            "requests": 1152,
+            "attempts": 4608,
+            "passed": 1197,
+            "all_passed": 171,
+            "delivery": 0.1655476834819162,
+            "passed_delivery": 0.6372963454341436,
+            "status": {
+              "collision": 2580,
+              "completed": 1980,
+              "unseated": 48
+            },
+            "failures": {
+              "collision": 2580,
+              "clearance": 558,
+              "support": 717,
+              "phase": 3,
+              "unseated": 48
+            }
+          },
+          "difference": -0.021337340381301615,
+          "won": 143,
+          "tied": 746,
+          "lost": 263,
+          "gained": 87,
+          "dropped": 235,
+          "common": 962,
+          "common_left": 0.6448192441148306,
+          "common_right": 0.661377186083491,
+          "identical": 68
+        },
+        "percentiles": [
+          -0.02856547432078678,
+          -0.014452337351023147
+        ],
+        "requests": {
+          "better": 46,
+          "worse": 93,
+          "equal": 245
+        },
+        "by_mesh": {
+          "H16-S16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 1045,
+              "all_passed": 152,
+              "delivery": 0.4311371510663213,
+              "passed_delivery": 0.6337097263520282,
+              "status": {
+                "completed": 1469,
+                "collision": 67
+              },
+              "failures": {
+                "clearance": 185,
+                "support": 395,
+                "collision": 67
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 1164,
+              "all_passed": 171,
+              "delivery": 0.4840193752318492,
+              "passed_delivery": 0.6387059796873886,
+              "status": {
+                "collision": 15,
+                "completed": 1521
+              },
+              "failures": {
+                "collision": 15,
+                "support": 333,
+                "clearance": 153
+              }
+            },
+            "difference": -0.05288222416552792,
+            "won": 140,
+            "tied": 10,
+            "lost": 234,
+            "gained": 84,
+            "dropped": 203,
+            "common": 961,
+            "common_left": 0.6448898450300518,
+            "common_right": 0.6613624670288543,
+            "identical": 4
+          },
+          "S16-S32": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1535,
+                "completed": 1
+              },
+              "failures": {
+                "collision": 1535,
+                "clearance": 1,
+                "support": 1
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 0,
+              "all_passed": 0,
+              "delivery": 0.0,
+              "passed_delivery": null,
+              "status": {
+                "collision": 1488,
+                "unseated": 48
+              },
+              "failures": {
+                "collision": 1488,
+                "unseated": 48
+              }
+            },
+            "difference": 0.0,
+            "won": 0,
+            "tied": 384,
+            "lost": 0,
+            "gained": 0,
+            "dropped": 0,
+            "common": 0,
+            "common_left": null,
+            "common_right": null,
+            "identical": 16
+          },
+          "S8-H16": {
+            "left": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 4,
+              "all_passed": 0,
+              "delivery": 0.0014938782355225465,
+              "passed_delivery": 0.5736492424406578,
+              "status": {
+                "collision": 1132,
+                "completed": 404
+              },
+              "failures": {
+                "collision": 1132,
+                "clearance": 388,
+                "support": 370
+              }
+            },
+            "right": {
+              "requests": 384,
+              "attempts": 1536,
+              "passed": 33,
+              "all_passed": 0,
+              "delivery": 0.012623675213899463,
+              "passed_delivery": 0.5875747008651386,
+              "status": {
+                "collision": 1077,
+                "completed": 459
+              },
+              "failures": {
+                "collision": 1077,
+                "clearance": 405,
+                "support": 384,
+                "phase": 3
+              }
+            },
+            "difference": -0.011129796978376919,
+            "won": 3,
+            "tied": 352,
+            "lost": 29,
+            "gained": 3,
+            "dropped": 32,
+            "common": 1,
+            "common_left": 0.576971764587304,
+            "common_right": 0.6755221975894449,
+            "identical": 48
+          }
+        },
+        "by_case": {
+          "nominal": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 207,
+              "all_passed": 207,
+              "delivery": 0.1271161490274084,
+              "passed_delivery": 0.7074290032829684,
+              "status": {
+                "collision": 660,
+                "completed": 492
+              },
+              "failures": {
+                "collision": 660,
+                "clearance": 231,
+                "support": 255
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 243,
+              "all_passed": 243,
+              "delivery": 0.1432982972232608,
+              "passed_delivery": 0.6793400757250883,
+              "status": {
+                "collision": 621,
+                "completed": 522,
+                "unseated": 9
+              },
+              "failures": {
+                "collision": 621,
+                "clearance": 207,
+                "support": 246,
+                "unseated": 9
+              }
+            },
+            "difference": -0.0161821481958524,
+            "won": 101,
+            "tied": 888,
+            "lost": 163,
+            "gained": 22,
+            "dropped": 58,
+            "common": 185,
+            "common_left": 0.7382060519243461,
+            "common_right": 0.7400943275575359,
+            "identical": 17
+          },
+          "near": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 291,
+              "all_passed": 291,
+              "delivery": 0.170781398954372,
+              "passed_delivery": 0.6760830639018438,
+              "status": {
+                "collision": 690,
+                "completed": 462
+              },
+              "failures": {
+                "collision": 690,
+                "clearance": 121,
+                "support": 162
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 318,
+              "all_passed": 318,
+              "delivery": 0.18311925553704372,
+              "passed_delivery": 0.6633754162851395,
+              "status": {
+                "collision": 603,
+                "completed": 519,
+                "unseated": 30
+              },
+              "failures": {
+                "collision": 603,
+                "clearance": 153,
+                "support": 186,
+                "unseated": 30
+              }
+            },
+            "difference": -0.01233785658267174,
+            "won": 171,
+            "tied": 816,
+            "lost": 165,
+            "gained": 19,
+            "dropped": 46,
+            "common": 272,
+            "common_left": 0.6852045930663436,
+            "common_right": 0.6766019258945223,
+            "identical": 17
+          },
+          "far": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 292,
+              "all_passed": 292,
+              "delivery": 0.16355392861722284,
+              "passed_delivery": 0.6452538553665778,
+              "status": {
+                "collision": 658,
+                "completed": 494
+              },
+              "failures": {
+                "collision": 658,
+                "clearance": 132,
+                "support": 192
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 336,
+              "all_passed": 336,
+              "delivery": 0.20007013646883434,
+              "passed_delivery": 0.6859547536074321,
+              "status": {
+                "collision": 666,
+                "completed": 486
+              },
+              "failures": {
+                "collision": 666,
+                "clearance": 120,
+                "support": 138
+              }
+            },
+            "difference": -0.03651620785161153,
+            "won": 102,
+            "tied": 797,
+            "lost": 253,
+            "gained": 20,
+            "dropped": 64,
+            "common": 272,
+            "common_left": 0.6534650726175755,
+            "common_right": 0.7047491576699199,
+            "identical": 17
+          },
+          "reverse": {
+            "left": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 259,
+              "all_passed": 259,
+              "delivery": 0.11538989580345518,
+              "passed_delivery": 0.5132399998671057,
+              "status": {
+                "collision": 726,
+                "completed": 426
+              },
+              "failures": {
+                "collision": 726,
+                "clearance": 90,
+                "support": 157
+              }
+            },
+            "right": {
+              "requests": 1152,
+              "attempts": 1152,
+              "passed": 300,
+              "all_passed": 300,
+              "delivery": 0.13570304469852598,
+              "passed_delivery": 0.5210996916423397,
+              "status": {
+                "collision": 690,
+                "completed": 453,
+                "unseated": 9
+              },
+              "failures": {
+                "collision": 690,
+                "clearance": 78,
+                "support": 147,
+                "phase": 3,
+                "unseated": 9
+              }
+            },
+            "difference": -0.020313148895070784,
+            "won": 135,
+            "tied": 827,
+            "lost": 190,
+            "gained": 26,
+            "dropped": 67,
+            "common": 233,
+            "common_left": 0.513432807581275,
+            "common_right": 0.5304717068010556,
+            "identical": 17
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "version": "free-idler-v1",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "scope": "Engineering screen. Same-sense 4:1 drive with a translating output and an intact S32 flywheel on the input. All rotations free.",
+  "static": {
+    "input": "scripts/idler_screen.py",
+    "coverage": "Three distinct placements per middle cut by ordinary, loads and smooth, in this order",
+    "tolerance_eV_per_tooth": 0.1,
+    "score": "Use rounded ten-place costs. Break ties by input field number, then output field number."
+  },
+  "control": {
+    "edits": [
+      0,
+      0,
+      0
+    ],
+    "spans": [
+      79.75,
+      140.7
+    ],
+    "shifts": [
+      6,
+      4
+    ],
+    "clocks": [
+      0,
+      3
+    ],
+    "wheel": "S32"
+  },
+  "gains": [
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5
+  ],
+  "stiffness_n_m": 100,
+  "damping_ratio": 0.3,
+  "pitches": 32,
+  "conditions": [
+    {
+      "label": "ordinary",
+      "load": 1620,
+      "pitch": 150,
+      "cold": false
+    },
+    {
+      "label": "overload",
+      "load": 1944,
+      "pitch": 120,
+      "cold": false
+    },
+    {
+      "label": "reverse",
+      "load": -1620,
+      "pitch": 150,
+      "cold": true
+    }
+  ],
+  "limits": {
+    "dx": 0.25,
+    "dz": 0.9,
+    "scale": 0.01,
+    "support": 8
+  },
+  "installation": "Each block uses teeth 1,3,5,7 ordinary twice, then overload once and reverse once. Per stage and row seed, draw five independent uniform errors in (-1,1) for dx1, dz1, dx2, dz2 and scale. Same physical idler, same contact strength on both meshes.",
+  "nominal": {
+    "dt_ps": [
+      0.01
+    ],
+    "selection": "One design and fixed gain per middle cut and one gain for the intact control. Sort by pass, delivery with failures, number of failed checks ascending, achieved output travel clipped to target, lower gain, lower menu index."
+  },
+  "validation": {
+    "blocks": 1,
+    "seed": 371187,
+    "dt_ps": [
+      0.01
+    ],
+    "selection": "Maximize mean delivery with failures of the four challengers. Then pass count, nominal rank and earlier menu entry. Compare the winner with the intact control. Keep the control gain fixed."
+  },
+  "test": {
+    "blocks": 2,
+    "seed": 187319,
+    "dt_ps": [
+      0.005,
+      0.0025
+    ],
+    "metric": "Mean difference in delivery with failures at 5 fs over all 32 installations. Repeat at 2.5 fs, with no new selection.",
+    "resamples": 8192,
+    "resample_seed": 519761,
+    "interval": "5th and 95th percentiles of paired means resampled independently within starting tooth and load."
+  }
+}

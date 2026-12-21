@@ -1,0 +1,3055 @@
+{
+  "config": {
+    "version": "retrofit-v1",
+    "purpose": "Choose tooth rows at fixed mounts on 72 unseen placement requests",
+    "selection": "No changes to either adapter. Use the validation winners.",
+    "anchors": [
+      "self_play",
+      "screen_75"
+    ],
+    "budget": 8,
+    "seed": 873341,
+    "policies": [
+      "intact",
+      "uniform",
+      "model",
+      "shuffled",
+      "uniform_8",
+      "model_8",
+      "shuffled_8"
+    ],
+    "primary": [
+      "self_play",
+      "model_8",
+      "uniform_8",
+      "delivery"
+    ],
+    "contrasts": [
+      [
+        "model_8",
+        "uniform_8"
+      ],
+      [
+        "model_8",
+        "shuffled_8"
+      ],
+      [
+        "model_8",
+        "intact"
+      ],
+      [
+        "model",
+        "uniform"
+      ],
+      [
+        "model",
+        "intact"
+      ],
+      [
+        "model",
+        "shuffled"
+      ],
+      [
+        "uniform_8",
+        "intact"
+      ],
+      [
+        "model_8",
+        "model"
+      ]
+    ],
+    "short": {
+      "pitches": 2,
+      "dt": 0.02,
+      "cases": 36
+    },
+    "qualification": "Use the entire original transfer plan, cases and half steps",
+    "bootstrap": {
+      "draws": 4096,
+      "within": [
+        "mesh",
+        "load",
+        "pitch"
+      ]
+    }
+  },
+  "plan": "f15cb18b17241fae483334f2058f96ce89b22af0d9bae488fed7eeac68cf6cad",
+  "study": "cd7a526e93268be1522cf7594184d9dd846f2a4db15b032855e11845a6565274",
+  "policy": "b037dd7bca393117781c93fb0410aaf66f55c9fe87bb1432982fa6dc72f5ae7e",
+  "lock": "02b41bfc23b7036921e170d4f1d47e9a99e63401f80245859403a506c5c45ad0",
+  "short": {
+    "build": {
+      "os": "Linux",
+      "arch": "aarch64",
+      "contact": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+      "trajectory": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+    },
+    "configurations": 2772,
+    "sha256": "17e3d183df0892f7dc134240f1d9aa148609ee35a61514a6f7c20d076aad972f",
+    "simulations": 99792,
+    "steps": 350122296
+  },
+  "cycles": {
+    "build": {
+      "os": "Linux",
+      "arch": "aarch64",
+      "contact": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+      "trajectory": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+    },
+    "configurations": 589,
+    "sha256": "0361fe67ab499cb9e5ebb1f315ba717546b1619a14de5614eb3e788732b82d7b",
+    "simulations": 2551,
+    "steps": 219495667
+  },
+  "anchors": {
+    "self_play": {
+      "config": {
+        "version": "held-out-turns-v1",
+        "primary": "Mean admissible delivery, with failures scored zero, self_play minus supervised",
+        "per_cell": 3,
+        "dt_ps": 0.005,
+        "refine_per_cell": 1,
+        "policies": [
+          "intact",
+          "uniform",
+          "model",
+          "shuffled",
+          "uniform_8",
+          "model_8",
+          "shuffled_8"
+        ],
+        "contrasts": [
+          [
+            "model_8",
+            "uniform_8"
+          ],
+          [
+            "model_8",
+            "shuffled_8"
+          ],
+          [
+            "model_8",
+            "intact"
+          ],
+          [
+            "model",
+            "uniform"
+          ],
+          [
+            "model",
+            "intact"
+          ],
+          [
+            "model",
+            "shuffled"
+          ],
+          [
+            "uniform_8",
+            "intact"
+          ],
+          [
+            "model_8",
+            "model"
+          ]
+        ],
+        "cases": {
+          "nominal": {},
+          "near": {
+            "span_delta": -0.19,
+            "axial_delta": 0.71,
+            "scale": 1.005,
+            "load_multiplier": 1.35,
+            "pitch_ps": 36
+          },
+          "far": {
+            "span_delta": 0.19,
+            "axial_delta": -0.71,
+            "scale": 0.995,
+            "load_multiplier": 1.35,
+            "pitch_ps": 36
+          },
+          "reverse": {
+            "cold": true,
+            "load_multiplier": -1,
+            "pitch_ps": 36
+          }
+        },
+        "bootstrap": {
+          "draws": 4096,
+          "strata": [
+            "mesh",
+            "load",
+            "pitch"
+          ],
+          "interval": [
+            0.05,
+            0.95
+          ]
+        }
+      },
+      "requests": 72,
+      "evaluated_placements": 313,
+      "simulations": 1357,
+      "steps": 118137314,
+      "policies": {
+        "intact": {
+          "calls": 1,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.32370593655606483,
+          "short_nominal_passes": 33,
+          "short_all_passes": 13,
+          "lost_nominal": 18,
+          "gained_nominal": 0,
+          "entire_panel": 7,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 153,
+              "completed": 131,
+              "unseated": 4
+            },
+            "passed": 70,
+            "balanced": 131,
+            "load_work_ev": 4530.24314987942,
+            "positive_work_ev": 8898.430042072689,
+            "drawdown_ev": 13.160260581563474,
+            "aggregate_delivery": 0.5083540643166821,
+            "mean_delivery": 0.5588435383902312,
+            "unconditional_delivery": 0.1613864755169353
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 93,
+                "collision": 3
+              },
+              "passed": 68,
+              "balanced": 93,
+              "load_work_ev": 2714.5695993405684,
+              "positive_work_ev": 5225.71572659489,
+              "drawdown_ev": 9.65805787189636,
+              "aggregate_delivery": 0.5185054040257113,
+              "mean_delivery": 0.5773209470278592,
+              "unconditional_delivery": 0.47283265001782127
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 92,
+                "unseated": 4
+              },
+              "passed": 0,
+              "balanced": 0,
+              "load_work_ev": 0.0,
+              "positive_work_ev": 0.0,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": null,
+              "mean_delivery": null,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 58,
+                "completed": 38
+              },
+              "passed": 2,
+              "balanced": 38,
+              "load_work_ev": 1815.6735505388542,
+              "positive_work_ev": 3672.714315477795,
+              "drawdown_ev": 3.502202709667111,
+              "aggregate_delivery": 0.4938973375360551,
+              "mean_delivery": 0.5136225119876151,
+              "unconditional_delivery": 0.011326776532984717
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 40,
+                "completed": 31,
+                "unseated": 1
+              },
+              "passed": 15,
+              "balanced": 31,
+              "load_work_ev": 946.2747219527549,
+              "positive_work_ev": 2148.9811939141205,
+              "drawdown_ev": 4.342193822228598,
+              "aggregate_delivery": 0.43944849498314925,
+              "mean_delivery": 0.5499085513412971,
+              "unconditional_delivery": 0.147723221936232
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "completed": 34,
+                "collision": 36,
+                "unseated": 2
+              },
+              "passed": 18,
+              "balanced": 34,
+              "load_work_ev": 1313.7478725320568,
+              "positive_work_ev": 2435.803411689032,
+              "drawdown_ev": 4.880571793995111,
+              "aggregate_delivery": 0.5382703706922543,
+              "mean_delivery": 0.5728615637183728,
+              "unconditional_delivery": 0.16955863816495928
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "completed": 34,
+                "collision": 38
+              },
+              "passed": 21,
+              "balanced": 34,
+              "load_work_ev": 1314.3638209209614,
+              "positive_work_ev": 2146.0820426889113,
+              "drawdown_ev": 3.9374949653397633,
+              "aggregate_delivery": 0.6113264544353768,
+              "mean_delivery": 0.6327113472651219,
+              "unconditional_delivery": 0.2012875054312354
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 39,
+                "completed": 32,
+                "unseated": 1
+              },
+              "passed": 16,
+              "balanced": 32,
+              "load_work_ev": 955.8567344736507,
+              "positive_work_ev": 2167.563393780619,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.4409821356165575,
+              "mean_delivery": 0.4741206082531638,
+              "unconditional_delivery": 0.12697653653531465
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 4,
+            "refined": 5,
+            "changed": 1
+          },
+          "edited": 0,
+          "net_atom_reduction": 0.0
+        },
+        "uniform": {
+          "calls": 1,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.3526337090537752,
+          "short_nominal_passes": 29,
+          "short_all_passes": 8,
+          "lost_nominal": 17,
+          "gained_nominal": 1,
+          "entire_panel": 6,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 169,
+              "completed": 119
+            },
+            "passed": 66,
+            "balanced": 119,
+            "load_work_ev": 4036.35406983593,
+            "positive_work_ev": 7140.5209035456455,
+            "drawdown_ev": 7.775771481229293,
+            "aggregate_delivery": 0.5646595620376591,
+            "mean_delivery": 0.5961701261845115,
+            "unconditional_delivery": 0.15312432965456024
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 89,
+                "collision": 7
+              },
+              "passed": 62,
+              "balanced": 89,
+              "load_work_ev": 2571.249177383762,
+              "positive_work_ev": 4694.832902970602,
+              "drawdown_ev": 6.035191679956214,
+              "aggregate_delivery": 0.5469732665568224,
+              "mean_delivery": 0.5913083587652046,
+              "unconditional_delivery": 0.43313497510254145
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 96
+              },
+              "passed": 0,
+              "balanced": 0,
+              "load_work_ev": 0.0,
+              "positive_work_ev": 0.0,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": null,
+              "mean_delivery": null,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 66,
+                "completed": 30
+              },
+              "passed": 4,
+              "balanced": 30,
+              "load_work_ev": 1465.104892452169,
+              "positive_work_ev": 2445.688000575045,
+              "drawdown_ev": 1.7405798012730795,
+              "aggregate_delivery": 0.5986302947507843,
+              "mean_delivery": 0.6105933695284546,
+              "unconditional_delivery": 0.02623801386113936
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 45,
+                "completed": 27
+              },
+              "passed": 13,
+              "balanced": 27,
+              "load_work_ev": 769.522205771472,
+              "positive_work_ev": 1556.4366851987916,
+              "drawdown_ev": 2.791879413317565,
+              "aggregate_delivery": 0.49352751946466994,
+              "mean_delivery": 0.607125595128295,
+              "unconditional_delivery": 0.1471592279671894
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "collision": 40,
+                "completed": 32
+              },
+              "passed": 17,
+              "balanced": 32,
+              "load_work_ev": 1271.4782608831513,
+              "positive_work_ev": 2129.1540073680626,
+              "drawdown_ev": 2.1047676902440378,
+              "aggregate_delivery": 0.5965855839577089,
+              "mean_delivery": 0.6055724986714084,
+              "unconditional_delivery": 0.15199630188008953
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 41,
+                "completed": 31
+              },
+              "passed": 18,
+              "balanced": 31,
+              "load_work_ev": 1178.7731730300577,
+              "positive_work_ev": 1867.0915788555315,
+              "drawdown_ev": 2.879124377667691,
+              "aggregate_delivery": 0.6303698614058212,
+              "mean_delivery": 0.6416377271405791,
+              "unconditional_delivery": 0.16960721992458255
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 43,
+                "completed": 29
+              },
+              "passed": 18,
+              "balanced": 29,
+              "load_work_ev": 816.5804301512494,
+              "positive_work_ev": 1587.8386321232592,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.5142716732236936,
+              "mean_delivery": 0.5269918775396504,
+              "unconditional_delivery": 0.14373456884637958
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 4,
+            "refined": 4,
+            "changed": 0
+          },
+          "edited": 72,
+          "net_atom_reduction": 476.1111111111111
+        },
+        "model": {
+          "calls": 1,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.32370593655606483,
+          "short_nominal_passes": 33,
+          "short_all_passes": 13,
+          "lost_nominal": 18,
+          "gained_nominal": 0,
+          "entire_panel": 7,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 153,
+              "completed": 131,
+              "unseated": 4
+            },
+            "passed": 70,
+            "balanced": 131,
+            "load_work_ev": 4530.24314987942,
+            "positive_work_ev": 8898.430042072689,
+            "drawdown_ev": 13.160260581563474,
+            "aggregate_delivery": 0.5083540643166821,
+            "mean_delivery": 0.5588435383902312,
+            "unconditional_delivery": 0.1613864755169353
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 93,
+                "collision": 3
+              },
+              "passed": 68,
+              "balanced": 93,
+              "load_work_ev": 2714.5695993405684,
+              "positive_work_ev": 5225.71572659489,
+              "drawdown_ev": 9.65805787189636,
+              "aggregate_delivery": 0.5185054040257113,
+              "mean_delivery": 0.5773209470278592,
+              "unconditional_delivery": 0.47283265001782127
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 92,
+                "unseated": 4
+              },
+              "passed": 0,
+              "balanced": 0,
+              "load_work_ev": 0.0,
+              "positive_work_ev": 0.0,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": null,
+              "mean_delivery": null,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 58,
+                "completed": 38
+              },
+              "passed": 2,
+              "balanced": 38,
+              "load_work_ev": 1815.6735505388542,
+              "positive_work_ev": 3672.714315477795,
+              "drawdown_ev": 3.502202709667111,
+              "aggregate_delivery": 0.4938973375360551,
+              "mean_delivery": 0.5136225119876151,
+              "unconditional_delivery": 0.011326776532984717
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 40,
+                "completed": 31,
+                "unseated": 1
+              },
+              "passed": 15,
+              "balanced": 31,
+              "load_work_ev": 946.2747219527549,
+              "positive_work_ev": 2148.9811939141205,
+              "drawdown_ev": 4.342193822228598,
+              "aggregate_delivery": 0.43944849498314925,
+              "mean_delivery": 0.5499085513412971,
+              "unconditional_delivery": 0.147723221936232
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "completed": 34,
+                "collision": 36,
+                "unseated": 2
+              },
+              "passed": 18,
+              "balanced": 34,
+              "load_work_ev": 1313.7478725320568,
+              "positive_work_ev": 2435.803411689032,
+              "drawdown_ev": 4.880571793995111,
+              "aggregate_delivery": 0.5382703706922543,
+              "mean_delivery": 0.5728615637183728,
+              "unconditional_delivery": 0.16955863816495928
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "completed": 34,
+                "collision": 38
+              },
+              "passed": 21,
+              "balanced": 34,
+              "load_work_ev": 1314.3638209209614,
+              "positive_work_ev": 2146.0820426889113,
+              "drawdown_ev": 3.9374949653397633,
+              "aggregate_delivery": 0.6113264544353768,
+              "mean_delivery": 0.6327113472651219,
+              "unconditional_delivery": 0.2012875054312354
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 39,
+                "completed": 32,
+                "unseated": 1
+              },
+              "passed": 16,
+              "balanced": 32,
+              "load_work_ev": 955.8567344736507,
+              "positive_work_ev": 2167.563393780619,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.4409821356165575,
+              "mean_delivery": 0.4741206082531638,
+              "unconditional_delivery": 0.12697653653531465
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 4,
+            "refined": 5,
+            "changed": 1
+          },
+          "edited": 0,
+          "net_atom_reduction": 0.0
+        },
+        "shuffled": {
+          "calls": 1,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.32370593655606483,
+          "short_nominal_passes": 33,
+          "short_all_passes": 13,
+          "lost_nominal": 18,
+          "gained_nominal": 0,
+          "entire_panel": 7,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 153,
+              "completed": 131,
+              "unseated": 4
+            },
+            "passed": 70,
+            "balanced": 131,
+            "load_work_ev": 4530.24314987942,
+            "positive_work_ev": 8898.430042072689,
+            "drawdown_ev": 13.160260581563474,
+            "aggregate_delivery": 0.5083540643166821,
+            "mean_delivery": 0.5588435383902312,
+            "unconditional_delivery": 0.1613864755169353
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 93,
+                "collision": 3
+              },
+              "passed": 68,
+              "balanced": 93,
+              "load_work_ev": 2714.5695993405684,
+              "positive_work_ev": 5225.71572659489,
+              "drawdown_ev": 9.65805787189636,
+              "aggregate_delivery": 0.5185054040257113,
+              "mean_delivery": 0.5773209470278592,
+              "unconditional_delivery": 0.47283265001782127
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 92,
+                "unseated": 4
+              },
+              "passed": 0,
+              "balanced": 0,
+              "load_work_ev": 0.0,
+              "positive_work_ev": 0.0,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": null,
+              "mean_delivery": null,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 58,
+                "completed": 38
+              },
+              "passed": 2,
+              "balanced": 38,
+              "load_work_ev": 1815.6735505388542,
+              "positive_work_ev": 3672.714315477795,
+              "drawdown_ev": 3.502202709667111,
+              "aggregate_delivery": 0.4938973375360551,
+              "mean_delivery": 0.5136225119876151,
+              "unconditional_delivery": 0.011326776532984717
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 40,
+                "completed": 31,
+                "unseated": 1
+              },
+              "passed": 15,
+              "balanced": 31,
+              "load_work_ev": 946.2747219527549,
+              "positive_work_ev": 2148.9811939141205,
+              "drawdown_ev": 4.342193822228598,
+              "aggregate_delivery": 0.43944849498314925,
+              "mean_delivery": 0.5499085513412971,
+              "unconditional_delivery": 0.147723221936232
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "completed": 34,
+                "collision": 36,
+                "unseated": 2
+              },
+              "passed": 18,
+              "balanced": 34,
+              "load_work_ev": 1313.7478725320568,
+              "positive_work_ev": 2435.803411689032,
+              "drawdown_ev": 4.880571793995111,
+              "aggregate_delivery": 0.5382703706922543,
+              "mean_delivery": 0.5728615637183728,
+              "unconditional_delivery": 0.16955863816495928
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "completed": 34,
+                "collision": 38
+              },
+              "passed": 21,
+              "balanced": 34,
+              "load_work_ev": 1314.3638209209614,
+              "positive_work_ev": 2146.0820426889113,
+              "drawdown_ev": 3.9374949653397633,
+              "aggregate_delivery": 0.6113264544353768,
+              "mean_delivery": 0.6327113472651219,
+              "unconditional_delivery": 0.2012875054312354
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 39,
+                "completed": 32,
+                "unseated": 1
+              },
+              "passed": 16,
+              "balanced": 32,
+              "load_work_ev": 955.8567344736507,
+              "positive_work_ev": 2167.563393780619,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.4409821356165575,
+              "mean_delivery": 0.4741206082531638,
+              "unconditional_delivery": 0.12697653653531465
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 4,
+            "refined": 5,
+            "changed": 1
+          },
+          "edited": 0,
+          "net_atom_reduction": 0.0
+        },
+        "uniform_8": {
+          "calls": 8,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.11081065171461843,
+          "short_nominal_passes": 55,
+          "short_all_passes": 18,
+          "lost_nominal": 30,
+          "gained_nominal": 0,
+          "entire_panel": 14,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 138,
+              "completed": 149,
+              "slipped": 1
+            },
+            "passed": 91,
+            "balanced": 149,
+            "load_work_ev": 4814.3114543278325,
+            "positive_work_ev": 8693.022729300445,
+            "drawdown_ev": 9.448238646307194,
+            "aggregate_delivery": 0.5532120097912505,
+            "mean_delivery": 0.5845465441644855,
+            "unconditional_delivery": 0.20169361722075432
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 94,
+                "collision": 2
+              },
+              "passed": 79,
+              "balanced": 94,
+              "load_work_ev": 2674.0492650631527,
+              "positive_work_ev": 4765.393584719407,
+              "drawdown_ev": 7.241213368563815,
+              "aggregate_delivery": 0.5602878448052299,
+              "mean_delivery": 0.610360740801585,
+              "unconditional_delivery": 0.5412951313781846
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 95,
+                "slipped": 1
+              },
+              "passed": 0,
+              "balanced": 0,
+              "load_work_ev": 0.0,
+              "positive_work_ev": 0.0,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": null,
+              "mean_delivery": null,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 41,
+                "completed": 55
+              },
+              "passed": 12,
+              "balanced": 55,
+              "load_work_ev": 2140.2621892646803,
+              "positive_work_ev": 3927.6291445810402,
+              "drawdown_ev": 2.2070252777433823,
+              "aggregate_delivery": 0.5446186804631068,
+              "mean_delivery": 0.5404277353665337,
+              "unconditional_delivery": 0.06378572028407842
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 38,
+                "completed": 34
+              },
+              "passed": 25,
+              "balanced": 34,
+              "load_work_ev": 883.0101876787924,
+              "positive_work_ev": 1855.9172033067825,
+              "drawdown_ev": 4.050183453379231,
+              "aggregate_delivery": 0.4747449842208735,
+              "mean_delivery": 0.5769697276696624,
+              "unconditional_delivery": 0.22604992550230169
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "collision": 34,
+                "completed": 38
+              },
+              "passed": 21,
+              "balanced": 38,
+              "load_work_ev": 1409.1813399471782,
+              "positive_work_ev": 2381.2049853249564,
+              "drawdown_ev": 2.40474139778039,
+              "aggregate_delivery": 0.5911963372815583,
+              "mean_delivery": 0.6093628156847568,
+              "unconditional_delivery": 0.20446530824016465
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 33,
+                "completed": 38,
+                "slipped": 1
+              },
+              "passed": 21,
+              "balanced": 38,
+              "load_work_ev": 1392.669452551068,
+              "positive_work_ev": 2236.1641554308235,
+              "drawdown_ev": 2.993313795147576,
+              "aggregate_delivery": 0.6219613723873043,
+              "mean_delivery": 0.628418390563466,
+              "unconditional_delivery": 0.19815618903144075
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "completed": 39,
+                "collision": 33
+              },
+              "passed": 24,
+              "balanced": 39,
+              "load_work_ev": 1129.4504741507942,
+              "positive_work_ev": 2219.736385237884,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.5088218950962294,
+              "mean_delivery": 0.5242250898027522,
+              "unconditional_delivery": 0.1781030461091103
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 7,
+            "refined": 7,
+            "changed": 0
+          },
+          "edited": 72,
+          "net_atom_reduction": 536.1111111111111
+        },
+        "model_8": {
+          "calls": 8,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.14121542475612386,
+          "short_nominal_passes": 53,
+          "short_all_passes": 17,
+          "lost_nominal": 34,
+          "gained_nominal": 0,
+          "entire_panel": 11,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 126,
+              "completed": 158,
+              "unseated": 4
+            },
+            "passed": 98,
+            "balanced": 158,
+            "load_work_ev": 5057.140883065466,
+            "positive_work_ev": 9551.644305091042,
+            "drawdown_ev": 15.017043498462385,
+            "aggregate_delivery": 0.5286212920886014,
+            "mean_delivery": 0.5686806541330397,
+            "unconditional_delivery": 0.2212019299196174
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 95,
+                "collision": 1
+              },
+              "passed": 75,
+              "balanced": 95,
+              "load_work_ev": 2711.4340933998997,
+              "positive_work_ev": 4875.422289906759,
+              "drawdown_ev": 10.01817816347337,
+              "aggregate_delivery": 0.5550029953534418,
+              "mean_delivery": 0.603858808445774,
+              "unconditional_delivery": 0.5223409234041372
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 91,
+                "unseated": 4,
+                "completed": 1
+              },
+              "passed": 0,
+              "balanced": 1,
+              "load_work_ev": 54.5065287051367,
+              "positive_work_ev": 332.8940023063535,
+              "drawdown_ev": 1.7409222923400343,
+              "aggregate_delivery": 0.16288356264816928,
+              "mean_delivery": 0.16288356264816928,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 34,
+                "completed": 62
+              },
+              "passed": 23,
+              "balanced": 62,
+              "load_work_ev": 2291.200260960432,
+              "positive_work_ev": 4343.328012877926,
+              "drawdown_ev": 3.2579430426489777,
+              "aggregate_delivery": 0.5271264123603815,
+              "mean_delivery": 0.5213237578713481,
+              "unconditional_delivery": 0.14126486635471508
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 36,
+                "completed": 35,
+                "unseated": 1
+              },
+              "passed": 19,
+              "balanced": 35,
+              "load_work_ev": 912.8170686565908,
+              "positive_work_ev": 2047.574288933934,
+              "drawdown_ev": 5.877100037617168,
+              "aggregate_delivery": 0.44452820921841507,
+              "mean_delivery": 0.5414712500405744,
+              "unconditional_delivery": 0.18705667623408836
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "completed": 42,
+                "collision": 28,
+                "unseated": 2
+              },
+              "passed": 27,
+              "balanced": 42,
+              "load_work_ev": 1502.9781967645915,
+              "positive_work_ev": 2644.1429526743545,
+              "drawdown_ev": 2.7053115966692465,
+              "aggregate_delivery": 0.5678369315887215,
+              "mean_delivery": 0.5820433460503983,
+              "unconditional_delivery": 0.24692060691373152
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 31,
+                "completed": 41
+              },
+              "passed": 27,
+              "balanced": 41,
+              "load_work_ev": 1532.3673792211225,
+              "positive_work_ev": 2703.332075439239,
+              "drawdown_ev": 6.434631864175966,
+              "aggregate_delivery": 0.5654978988010505,
+              "mean_delivery": 0.6172632665303043,
+              "unconditional_delivery": 0.2492288026602369
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 31,
+                "completed": 40,
+                "unseated": 1
+              },
+              "passed": 25,
+              "balanced": 40,
+              "load_work_ev": 1108.9782384231626,
+              "positive_work_ev": 2156.5949880435137,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.5142264748696461,
+              "mean_delivery": 0.5286608784935243,
+              "unconditional_delivery": 0.20160163387041286
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 5,
+            "refined": 5,
+            "changed": 0
+          },
+          "edited": 69,
+          "net_atom_reduction": 377.0
+        },
+        "shuffled_8": {
+          "calls": 8,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.1614196508617657,
+          "short_nominal_passes": 51,
+          "short_all_passes": 16,
+          "lost_nominal": 31,
+          "gained_nominal": 0,
+          "entire_panel": 13,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 123,
+              "completed": 161,
+              "unseated": 4
+            },
+            "passed": 97,
+            "balanced": 161,
+            "load_work_ev": 5259.067146913821,
+            "positive_work_ev": 10423.878168109228,
+            "drawdown_ev": 18.2852509903761,
+            "aggregate_delivery": 0.5036376980362651,
+            "mean_delivery": 0.5676689960549944,
+            "unconditional_delivery": 0.22016397459894213
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 94,
+                "collision": 2
+              },
+              "passed": 73,
+              "balanced": 94,
+              "load_work_ev": 2695.2449318374724,
+              "positive_work_ev": 5049.509396270638,
+              "drawdown_ev": 14.245004605676776,
+              "aggregate_delivery": 0.5322621751503279,
+              "mean_delivery": 0.6092385462014777,
+              "unconditional_delivery": 0.5127761663480089
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 90,
+                "completed": 2,
+                "unseated": 4
+              },
+              "passed": 0,
+              "balanced": 2,
+              "load_work_ev": 112.27455268734084,
+              "positive_work_ev": 676.2063047013611,
+              "drawdown_ev": 0.6696944884569743,
+              "aggregate_delivery": 0.16587167047099774,
+              "mean_delivery": 0.1670204107152367,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 31,
+                "completed": 65
+              },
+              "passed": 24,
+              "balanced": 65,
+              "load_work_ev": 2451.547662389011,
+              "positive_work_ev": 4698.162467137223,
+              "drawdown_ev": 3.3705518962423433,
+              "aggregate_delivery": 0.5214358066750314,
+              "mean_delivery": 0.5198806800074571,
+              "unconditional_delivery": 0.14771575744881735
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 37,
+                "completed": 34,
+                "unseated": 1
+              },
+              "passed": 20,
+              "balanced": 34,
+              "load_work_ev": 902.1680846799272,
+              "positive_work_ev": 2261.0232353243764,
+              "drawdown_ev": 9.5319446179459,
+              "aggregate_delivery": 0.3973336973483483,
+              "mean_delivery": 0.5389417849753126,
+              "unconditional_delivery": 0.1969378467389344
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "completed": 43,
+                "collision": 27,
+                "unseated": 2
+              },
+              "passed": 25,
+              "balanced": 43,
+              "load_work_ev": 1560.3530962879001,
+              "positive_work_ev": 2716.8008790630283,
+              "drawdown_ev": 3.8718823752214657,
+              "aggregate_delivery": 0.5735173734981045,
+              "mean_delivery": 0.5904952598122026,
+              "unconditional_delivery": 0.2368287602597363
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 29,
+                "completed": 43
+              },
+              "passed": 26,
+              "balanced": 43,
+              "load_work_ev": 1653.260505929563,
+              "positive_work_ev": 3163.2930990001228,
+              "drawdown_ev": 4.881423997208729,
+              "aggregate_delivery": 0.5218337859637397,
+              "mean_delivery": 0.6086272424774671,
+              "unconditional_delivery": 0.24566497056956094
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 30,
+                "completed": 41,
+                "unseated": 1
+              },
+              "passed": 26,
+              "balanced": 41,
+              "load_work_ev": 1143.2854600164321,
+              "positive_work_ev": 2282.760954721693,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.5008345081650557,
+              "mean_delivery": 0.524595611639943,
+              "unconditional_delivery": 0.20122432082753686
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 6,
+            "refined": 5,
+            "changed": 1
+          },
+          "edited": 69,
+          "net_atom_reduction": 364.55555555555554
+        }
+      },
+      "contrasts": {
+        "model_8_vs_uniform_8": {
+          "delivery": {
+            "n": 72,
+            "left": 0.2212019299196174,
+            "right": 0.20169361722075432,
+            "difference": 0.01950831269886308,
+            "p05": 0.0008611851819730141,
+            "p95": 0.038524483736762594,
+            "wins": 21,
+            "ties": 34,
+            "losses": 17
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.3402777777777778,
+            "right": 0.3159722222222222,
+            "difference": 0.024305555555555556,
+            "p05": -0.010416666666666666,
+            "p95": 0.059027777777777776,
+            "wins": 14,
+            "ties": 47,
+            "losses": 11
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.1527777777777778,
+            "right": 0.19444444444444445,
+            "difference": -0.041666666666666664,
+            "p05": -0.09722222222222222,
+            "p95": 0.013888888888888888,
+            "wins": 4,
+            "ties": 61,
+            "losses": 7
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.4865165240381729,
+            "right": -0.47862597363270076,
+            "difference": -0.007890550405472088,
+            "p05": -0.05284272384532855,
+            "p95": 0.03932022496376902,
+            "wins": 40,
+            "ties": 1,
+            "losses": 31
+          }
+        },
+        "model_8_vs_shuffled_8": {
+          "delivery": {
+            "n": 72,
+            "left": 0.2212019299196174,
+            "right": 0.2201639745989421,
+            "difference": 0.0010379553206753059,
+            "p05": -0.011887865177867041,
+            "p95": 0.014432240845445546,
+            "wins": 13,
+            "ties": 47,
+            "losses": 12
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.3402777777777778,
+            "right": 0.3368055555555556,
+            "difference": 0.003472222222222222,
+            "p05": -0.017361111111111112,
+            "p95": 0.024305555555555556,
+            "wins": 4,
+            "ties": 63,
+            "losses": 5
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.1527777777777778,
+            "right": 0.18055555555555555,
+            "difference": -0.027777777777777776,
+            "p05": -0.05555555555555555,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 70,
+            "losses": 2
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.4865165240381729,
+            "right": -0.4935493495624286,
+            "difference": 0.007032825524255683,
+            "p05": -0.023714484523726403,
+            "p95": 0.036152906786060195,
+            "wins": 23,
+            "ties": 30,
+            "losses": 19
+          }
+        },
+        "model_8_vs_intact": {
+          "delivery": {
+            "n": 72,
+            "left": 0.2212019299196174,
+            "right": 0.1613864755169353,
+            "difference": 0.0598154544026821,
+            "p05": 0.043326267266304924,
+            "p95": 0.07743102940638141,
+            "wins": 29,
+            "ties": 37,
+            "losses": 6
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.3402777777777778,
+            "right": 0.24305555555555555,
+            "difference": 0.09722222222222222,
+            "p05": 0.06597222222222222,
+            "p95": 0.1284722222222222,
+            "wins": 21,
+            "ties": 47,
+            "losses": 4
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.1527777777777778,
+            "right": 0.09722222222222222,
+            "difference": 0.05555555555555555,
+            "p05": 0.0,
+            "p95": 0.1111111111111111,
+            "wins": 6,
+            "ties": 64,
+            "losses": 2
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.4865165240381729,
+            "right": -0.6034691610112156,
+            "difference": 0.1169526369730427,
+            "p05": 0.07524155461453008,
+            "p95": 0.15916651346083477,
+            "wins": 50,
+            "ties": 3,
+            "losses": 19
+          }
+        },
+        "model_vs_uniform": {
+          "delivery": {
+            "n": 72,
+            "left": 0.1613864755169353,
+            "right": 0.15312432965456027,
+            "difference": 0.008262145862375055,
+            "p05": -0.010473346855573813,
+            "p95": 0.026687975019819364,
+            "wins": 14,
+            "ties": 44,
+            "losses": 14
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.24305555555555555,
+            "right": 0.22916666666666666,
+            "difference": 0.013888888888888888,
+            "p05": -0.006944444444444444,
+            "p95": 0.034722222222222224,
+            "wins": 10,
+            "ties": 56,
+            "losses": 6
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.09722222222222222,
+            "right": 0.08333333333333333,
+            "difference": 0.013888888888888888,
+            "p05": -0.041666666666666664,
+            "p95": 0.06944444444444445,
+            "wins": 4,
+            "ties": 65,
+            "losses": 3
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.6034691610112156,
+            "right": -0.6479665042223306,
+            "difference": 0.044497343211115044,
+            "p05": 0.0034146916803031104,
+            "p95": 0.08508937857512829,
+            "wins": 40,
+            "ties": 0,
+            "losses": 32
+          }
+        },
+        "model_vs_intact": {
+          "delivery": {
+            "n": 72,
+            "left": 0.1613864755169353,
+            "right": 0.1613864755169353,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.24305555555555555,
+            "right": 0.24305555555555555,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.09722222222222222,
+            "right": 0.09722222222222222,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.6034691610112156,
+            "right": -0.6034691610112156,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          }
+        },
+        "model_vs_shuffled": {
+          "delivery": {
+            "n": 72,
+            "left": 0.1613864755169353,
+            "right": 0.1613864755169353,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.24305555555555555,
+            "right": 0.24305555555555555,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.09722222222222222,
+            "right": 0.09722222222222222,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.6034691610112156,
+            "right": -0.6034691610112156,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          }
+        },
+        "uniform_8_vs_intact": {
+          "delivery": {
+            "n": 72,
+            "left": 0.20169361722075432,
+            "right": 0.1613864755169353,
+            "difference": 0.04030714170381902,
+            "p05": 0.02896988879635004,
+            "p95": 0.051938870094895465,
+            "wins": 25,
+            "ties": 40,
+            "losses": 7
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.3159722222222222,
+            "right": 0.24305555555555555,
+            "difference": 0.07291666666666667,
+            "p05": 0.05555555555555555,
+            "p95": 0.09027777777777778,
+            "wins": 18,
+            "ties": 54,
+            "losses": 0
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.19444444444444445,
+            "right": 0.09722222222222222,
+            "difference": 0.09722222222222222,
+            "p05": 0.06944444444444445,
+            "p95": 0.125,
+            "wins": 7,
+            "ties": 65,
+            "losses": 0
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.47862597363270076,
+            "right": -0.6034691610112156,
+            "difference": 0.1248431873785148,
+            "p05": 0.09024072620715035,
+            "p95": 0.15805536478679358,
+            "wins": 52,
+            "ties": 0,
+            "losses": 20
+          }
+        },
+        "model_8_vs_model": {
+          "delivery": {
+            "n": 72,
+            "left": 0.2212019299196174,
+            "right": 0.1613864755169353,
+            "difference": 0.0598154544026821,
+            "p05": 0.043326267266304924,
+            "p95": 0.07743102940638141,
+            "wins": 29,
+            "ties": 37,
+            "losses": 6
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.3402777777777778,
+            "right": 0.24305555555555555,
+            "difference": 0.09722222222222222,
+            "p05": 0.06597222222222222,
+            "p95": 0.1284722222222222,
+            "wins": 21,
+            "ties": 47,
+            "losses": 4
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.1527777777777778,
+            "right": 0.09722222222222222,
+            "difference": 0.05555555555555555,
+            "p05": 0.0,
+            "p95": 0.1111111111111111,
+            "wins": 6,
+            "ties": 64,
+            "losses": 2
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.4865165240381729,
+            "right": -0.6034691610112156,
+            "difference": 0.1169526369730427,
+            "p05": 0.07524155461453008,
+            "p95": 0.15916651346083477,
+            "wins": 50,
+            "ties": 3,
+            "losses": 19
+          }
+        }
+      }
+    },
+    "screen_75": {
+      "config": {
+        "version": "held-out-turns-v1",
+        "primary": "Mean admissible delivery, with failures scored zero, self_play minus supervised",
+        "per_cell": 3,
+        "dt_ps": 0.005,
+        "refine_per_cell": 1,
+        "policies": [
+          "intact",
+          "uniform",
+          "model",
+          "shuffled",
+          "uniform_8",
+          "model_8",
+          "shuffled_8"
+        ],
+        "contrasts": [
+          [
+            "model_8",
+            "uniform_8"
+          ],
+          [
+            "model_8",
+            "shuffled_8"
+          ],
+          [
+            "model_8",
+            "intact"
+          ],
+          [
+            "model",
+            "uniform"
+          ],
+          [
+            "model",
+            "intact"
+          ],
+          [
+            "model",
+            "shuffled"
+          ],
+          [
+            "uniform_8",
+            "intact"
+          ],
+          [
+            "model_8",
+            "model"
+          ]
+        ],
+        "cases": {
+          "nominal": {},
+          "near": {
+            "span_delta": -0.19,
+            "axial_delta": 0.71,
+            "scale": 1.005,
+            "load_multiplier": 1.35,
+            "pitch_ps": 36
+          },
+          "far": {
+            "span_delta": 0.19,
+            "axial_delta": -0.71,
+            "scale": 0.995,
+            "load_multiplier": 1.35,
+            "pitch_ps": 36
+          },
+          "reverse": {
+            "cold": true,
+            "load_multiplier": -1,
+            "pitch_ps": 36
+          }
+        },
+        "bootstrap": {
+          "draws": 4096,
+          "strata": [
+            "mesh",
+            "load",
+            "pitch"
+          ],
+          "interval": [
+            0.05,
+            0.95
+          ]
+        }
+      },
+      "requests": 72,
+      "evaluated_placements": 280,
+      "simulations": 1210,
+      "steps": 102936049,
+      "policies": {
+        "intact": {
+          "calls": 1,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.07129743217236065,
+          "short_nominal_passes": 69,
+          "short_all_passes": 19,
+          "lost_nominal": 53,
+          "gained_nominal": 0,
+          "entire_panel": 11,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 167,
+              "completed": 121
+            },
+            "passed": 70,
+            "balanced": 121,
+            "load_work_ev": 4068.0759568703334,
+            "positive_work_ev": 7681.898907686033,
+            "drawdown_ev": 11.597156314204755,
+            "aggregate_delivery": 0.5287681858844202,
+            "mean_delivery": 0.5755303150578537,
+            "unconditional_delivery": 0.14983559308649685
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 87,
+                "collision": 9
+              },
+              "passed": 67,
+              "balanced": 87,
+              "load_work_ev": 2453.122352844566,
+              "positive_work_ev": 4444.135516850235,
+              "drawdown_ev": 8.552099019572928,
+              "aggregate_delivery": 0.5509307107243279,
+              "mean_delivery": 0.5877804767419389,
+              "unconditional_delivery": 0.4313965353679674
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 95,
+                "completed": 1
+              },
+              "passed": 0,
+              "balanced": 1,
+              "load_work_ev": 44.30794826000875,
+              "positive_work_ev": 233.75679646678472,
+              "drawdown_ev": 1.2243245172218258,
+              "aggregate_delivery": 0.18855960885055303,
+              "mean_delivery": 0.18855960885055303,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 63,
+                "completed": 33
+              },
+              "passed": 3,
+              "balanced": 33,
+              "load_work_ev": 1570.6456557657589,
+              "positive_work_ev": 3004.0065943690133,
+              "drawdown_ev": 1.820732777409997,
+              "aggregate_delivery": 0.5225335605877429,
+              "mean_delivery": 0.5549608192909414,
+              "unconditional_delivery": 0.018110243891523155
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 42,
+                "completed": 30
+              },
+              "passed": 16,
+              "balanced": 30,
+              "load_work_ev": 849.2362210205729,
+              "positive_work_ev": 1916.4599632424759,
+              "drawdown_ev": 6.3300457244595805,
+              "aggregate_delivery": 0.4416687298457751,
+              "mean_delivery": 0.5608237707207903,
+              "unconditional_delivery": 0.14853628623673124
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "completed": 31,
+                "collision": 41
+              },
+              "passed": 18,
+              "balanced": 31,
+              "load_work_ev": 1167.125458949786,
+              "positive_work_ev": 2122.662645754389,
+              "drawdown_ev": 1.9866714853772653,
+              "aggregate_delivery": 0.5493261638424427,
+              "mean_delivery": 0.5876492683588465,
+              "unconditional_delivery": 0.1608465078740672
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 39,
+                "completed": 33
+              },
+              "passed": 18,
+              "balanced": 33,
+              "load_work_ev": 1305.0934108150752,
+              "positive_work_ev": 2133.3395472580887,
+              "drawdown_ev": 3.280439104367906,
+              "aggregate_delivery": 0.6108214933610936,
+              "mean_delivery": 0.6420426985613862,
+              "unconditional_delivery": 0.1725458113201397
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 45,
+                "completed": 27
+              },
+              "passed": 18,
+              "balanced": 27,
+              "load_work_ev": 746.6208660849016,
+              "positive_work_ev": 1509.4367514310793,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.494635409782516,
+              "mean_delivery": 0.4966636529158005,
+              "unconditional_delivery": 0.1174137669150492
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 5,
+            "refined": 7,
+            "changed": 2
+          },
+          "edited": 0,
+          "net_atom_reduction": 0.0
+        },
+        "uniform": {
+          "calls": 1,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.3072823394487202,
+          "short_nominal_passes": 41,
+          "short_all_passes": 8,
+          "lost_nominal": 29,
+          "gained_nominal": 1,
+          "entire_panel": 7,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 175,
+              "completed": 113
+            },
+            "passed": 57,
+            "balanced": 113,
+            "load_work_ev": 3878.2465416749355,
+            "positive_work_ev": 6639.0400367216525,
+            "drawdown_ev": 9.48542631472491,
+            "aggregate_delivery": 0.5833243120202691,
+            "mean_delivery": 0.6032840335702215,
+            "unconditional_delivery": 0.1243687066544869
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "collision": 14,
+                "completed": 82
+              },
+              "passed": 56,
+              "balanced": 82,
+              "load_work_ev": 2427.330092316714,
+              "positive_work_ev": 4216.2218629049,
+              "drawdown_ev": 7.869332154280735,
+              "aggregate_delivery": 0.5746396041723494,
+              "mean_delivery": 0.5961195412656056,
+              "unconditional_delivery": 0.3663108858696074
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 96
+              },
+              "passed": 0,
+              "balanced": 0,
+              "load_work_ev": 0.0,
+              "positive_work_ev": 0.0,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": null,
+              "mean_delivery": null,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 65,
+                "completed": 31
+              },
+              "passed": 1,
+              "balanced": 31,
+              "load_work_ev": 1450.9164493582214,
+              "positive_work_ev": 2422.818173816753,
+              "drawdown_ev": 1.6160941604441743,
+              "aggregate_delivery": 0.598455676246805,
+              "mean_delivery": 0.6222352712792054,
+              "unconditional_delivery": 0.006795234093853314
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 45,
+                "completed": 27
+              },
+              "passed": 13,
+              "balanced": 27,
+              "load_work_ev": 802.4631015890747,
+              "positive_work_ev": 1519.6505094616525,
+              "drawdown_ev": 4.472007132354882,
+              "aggregate_delivery": 0.5265082648226718,
+              "mean_delivery": 0.6040241809439872,
+              "unconditional_delivery": 0.13143489913824208
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "collision": 44,
+                "completed": 28
+              },
+              "passed": 12,
+              "balanced": 28,
+              "load_work_ev": 1055.3487386281513,
+              "positive_work_ev": 1650.0074967392898,
+              "drawdown_ev": 1.4277614872268602,
+              "aggregate_delivery": 0.6390494167851877,
+              "mean_delivery": 0.629909653200352,
+              "unconditional_delivery": 0.1077047402976962
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 40,
+                "completed": 32
+              },
+              "passed": 15,
+              "balanced": 32,
+              "load_work_ev": 1291.9639785049105,
+              "positive_work_ev": 1987.6631208969175,
+              "drawdown_ev": 3.585657695143168,
+              "aggregate_delivery": 0.6488209772655384,
+              "mean_delivery": 0.6617736268283505,
+              "unconditional_delivery": 0.1423535261137488
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 46,
+                "completed": 26
+              },
+              "passed": 17,
+              "balanced": 26,
+              "load_work_ev": 728.4707229527979,
+              "positive_work_ev": 1481.7189096237942,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.491638945971038,
+              "mean_delivery": 0.5018544830703963,
+              "unconditional_delivery": 0.11598166106826056
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 4,
+            "refined": 4,
+            "changed": 0
+          },
+          "edited": 72,
+          "net_atom_reduction": 472.44444444444446
+        },
+        "model": {
+          "calls": 1,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.07129743217236065,
+          "short_nominal_passes": 69,
+          "short_all_passes": 19,
+          "lost_nominal": 53,
+          "gained_nominal": 0,
+          "entire_panel": 11,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 167,
+              "completed": 121
+            },
+            "passed": 70,
+            "balanced": 121,
+            "load_work_ev": 4068.0759568703334,
+            "positive_work_ev": 7681.898907686033,
+            "drawdown_ev": 11.597156314204755,
+            "aggregate_delivery": 0.5287681858844202,
+            "mean_delivery": 0.5755303150578537,
+            "unconditional_delivery": 0.14983559308649685
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 87,
+                "collision": 9
+              },
+              "passed": 67,
+              "balanced": 87,
+              "load_work_ev": 2453.122352844566,
+              "positive_work_ev": 4444.135516850235,
+              "drawdown_ev": 8.552099019572928,
+              "aggregate_delivery": 0.5509307107243279,
+              "mean_delivery": 0.5877804767419389,
+              "unconditional_delivery": 0.4313965353679674
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 95,
+                "completed": 1
+              },
+              "passed": 0,
+              "balanced": 1,
+              "load_work_ev": 44.30794826000875,
+              "positive_work_ev": 233.75679646678472,
+              "drawdown_ev": 1.2243245172218258,
+              "aggregate_delivery": 0.18855960885055303,
+              "mean_delivery": 0.18855960885055303,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 63,
+                "completed": 33
+              },
+              "passed": 3,
+              "balanced": 33,
+              "load_work_ev": 1570.6456557657589,
+              "positive_work_ev": 3004.0065943690133,
+              "drawdown_ev": 1.820732777409997,
+              "aggregate_delivery": 0.5225335605877429,
+              "mean_delivery": 0.5549608192909414,
+              "unconditional_delivery": 0.018110243891523155
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 42,
+                "completed": 30
+              },
+              "passed": 16,
+              "balanced": 30,
+              "load_work_ev": 849.2362210205729,
+              "positive_work_ev": 1916.4599632424759,
+              "drawdown_ev": 6.3300457244595805,
+              "aggregate_delivery": 0.4416687298457751,
+              "mean_delivery": 0.5608237707207903,
+              "unconditional_delivery": 0.14853628623673124
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "completed": 31,
+                "collision": 41
+              },
+              "passed": 18,
+              "balanced": 31,
+              "load_work_ev": 1167.125458949786,
+              "positive_work_ev": 2122.662645754389,
+              "drawdown_ev": 1.9866714853772653,
+              "aggregate_delivery": 0.5493261638424427,
+              "mean_delivery": 0.5876492683588465,
+              "unconditional_delivery": 0.1608465078740672
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 39,
+                "completed": 33
+              },
+              "passed": 18,
+              "balanced": 33,
+              "load_work_ev": 1305.0934108150752,
+              "positive_work_ev": 2133.3395472580887,
+              "drawdown_ev": 3.280439104367906,
+              "aggregate_delivery": 0.6108214933610936,
+              "mean_delivery": 0.6420426985613862,
+              "unconditional_delivery": 0.1725458113201397
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 45,
+                "completed": 27
+              },
+              "passed": 18,
+              "balanced": 27,
+              "load_work_ev": 746.6208660849016,
+              "positive_work_ev": 1509.4367514310793,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.494635409782516,
+              "mean_delivery": 0.4966636529158005,
+              "unconditional_delivery": 0.1174137669150492
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 5,
+            "refined": 7,
+            "changed": 2
+          },
+          "edited": 0,
+          "net_atom_reduction": 0.0
+        },
+        "shuffled": {
+          "calls": 1,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.07129743217236065,
+          "short_nominal_passes": 69,
+          "short_all_passes": 19,
+          "lost_nominal": 53,
+          "gained_nominal": 0,
+          "entire_panel": 11,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 167,
+              "completed": 121
+            },
+            "passed": 70,
+            "balanced": 121,
+            "load_work_ev": 4068.0759568703334,
+            "positive_work_ev": 7681.898907686033,
+            "drawdown_ev": 11.597156314204755,
+            "aggregate_delivery": 0.5287681858844202,
+            "mean_delivery": 0.5755303150578537,
+            "unconditional_delivery": 0.14983559308649685
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 87,
+                "collision": 9
+              },
+              "passed": 67,
+              "balanced": 87,
+              "load_work_ev": 2453.122352844566,
+              "positive_work_ev": 4444.135516850235,
+              "drawdown_ev": 8.552099019572928,
+              "aggregate_delivery": 0.5509307107243279,
+              "mean_delivery": 0.5877804767419389,
+              "unconditional_delivery": 0.4313965353679674
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 95,
+                "completed": 1
+              },
+              "passed": 0,
+              "balanced": 1,
+              "load_work_ev": 44.30794826000875,
+              "positive_work_ev": 233.75679646678472,
+              "drawdown_ev": 1.2243245172218258,
+              "aggregate_delivery": 0.18855960885055303,
+              "mean_delivery": 0.18855960885055303,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 63,
+                "completed": 33
+              },
+              "passed": 3,
+              "balanced": 33,
+              "load_work_ev": 1570.6456557657589,
+              "positive_work_ev": 3004.0065943690133,
+              "drawdown_ev": 1.820732777409997,
+              "aggregate_delivery": 0.5225335605877429,
+              "mean_delivery": 0.5549608192909414,
+              "unconditional_delivery": 0.018110243891523155
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 42,
+                "completed": 30
+              },
+              "passed": 16,
+              "balanced": 30,
+              "load_work_ev": 849.2362210205729,
+              "positive_work_ev": 1916.4599632424759,
+              "drawdown_ev": 6.3300457244595805,
+              "aggregate_delivery": 0.4416687298457751,
+              "mean_delivery": 0.5608237707207903,
+              "unconditional_delivery": 0.14853628623673124
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "completed": 31,
+                "collision": 41
+              },
+              "passed": 18,
+              "balanced": 31,
+              "load_work_ev": 1167.125458949786,
+              "positive_work_ev": 2122.662645754389,
+              "drawdown_ev": 1.9866714853772653,
+              "aggregate_delivery": 0.5493261638424427,
+              "mean_delivery": 0.5876492683588465,
+              "unconditional_delivery": 0.1608465078740672
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 39,
+                "completed": 33
+              },
+              "passed": 18,
+              "balanced": 33,
+              "load_work_ev": 1305.0934108150752,
+              "positive_work_ev": 2133.3395472580887,
+              "drawdown_ev": 3.280439104367906,
+              "aggregate_delivery": 0.6108214933610936,
+              "mean_delivery": 0.6420426985613862,
+              "unconditional_delivery": 0.1725458113201397
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 45,
+                "completed": 27
+              },
+              "passed": 18,
+              "balanced": 27,
+              "load_work_ev": 746.6208660849016,
+              "positive_work_ev": 1509.4367514310793,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.494635409782516,
+              "mean_delivery": 0.4966636529158005,
+              "unconditional_delivery": 0.1174137669150492
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 5,
+            "refined": 7,
+            "changed": 2
+          },
+          "edited": 0,
+          "net_atom_reduction": 0.0
+        },
+        "uniform_8": {
+          "calls": 8,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.07576957180921093,
+          "short_nominal_passes": 63,
+          "short_all_passes": 16,
+          "lost_nominal": 46,
+          "gained_nominal": 0,
+          "entire_panel": 11,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 159,
+              "completed": 129
+            },
+            "passed": 76,
+            "balanced": 129,
+            "load_work_ev": 4361.477473891008,
+            "positive_work_ev": 7709.319835873637,
+            "drawdown_ev": 12.421611923212819,
+            "aggregate_delivery": 0.5648308096531017,
+            "mean_delivery": 0.61425275683816,
+            "unconditional_delivery": 0.1710535958341982
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 89,
+                "collision": 7
+              },
+              "passed": 69,
+              "balanced": 89,
+              "load_work_ev": 2550.055117521055,
+              "positive_work_ev": 4233.999474396087,
+              "drawdown_ev": 8.187479529144834,
+              "aggregate_delivery": 0.6011180424666402,
+              "mean_delivery": 0.627478001355674,
+              "unconditional_delivery": 0.4718132621679141
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 95,
+                "completed": 1
+              },
+              "passed": 0,
+              "balanced": 1,
+              "load_work_ev": 46.59797594555152,
+              "positive_work_ev": 333.51710589329616,
+              "drawdown_ev": 1.071184757069094,
+              "aggregate_delivery": 0.13926959564238012,
+              "mean_delivery": 0.13926959564238012,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 57,
+                "completed": 39
+              },
+              "passed": 7,
+              "balanced": 39,
+              "load_work_ev": 1764.8243804244007,
+              "positive_work_ev": 3141.8032555842515,
+              "drawdown_ev": 3.1629476369988914,
+              "aggregate_delivery": 0.5611584565254688,
+              "mean_delivery": 0.5962511260468017,
+              "unconditional_delivery": 0.041347525334680606
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 41,
+                "completed": 31
+              },
+              "passed": 17,
+              "balanced": 31,
+              "load_work_ev": 857.9202184916938,
+              "positive_work_ev": 1800.3301120780561,
+              "drawdown_ev": 6.40927442553906,
+              "aggregate_delivery": 0.4748444766856732,
+              "mean_delivery": 0.6201372086344253,
+              "unconditional_delivery": 0.17985434507259293
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "collision": 34,
+                "completed": 38
+              },
+              "passed": 20,
+              "balanced": 38,
+              "load_work_ev": 1479.8595108508366,
+              "positive_work_ev": 2564.3242996408985,
+              "drawdown_ev": 2.4733245482350488,
+              "aggregate_delivery": 0.5765392241697795,
+              "mean_delivery": 0.6144568894678678,
+              "unconditional_delivery": 0.175788620805427
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 37,
+                "completed": 35
+              },
+              "passed": 21,
+              "balanced": 35,
+              "load_work_ev": 1373.585798112323,
+              "positive_work_ev": 2148.7228917143752,
+              "drawdown_ev": 3.5390129494387104,
+              "aggregate_delivery": 0.6382056919447631,
+              "mean_delivery": 0.6597640860849776,
+              "unconditional_delivery": 0.19280337772390155
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "collision": 47,
+                "completed": 25
+              },
+              "passed": 18,
+              "balanced": 25,
+              "load_work_ev": 650.1119464361536,
+              "positive_work_ev": 1195.9425324403046,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.5435979813424722,
+              "mean_delivery": 0.5429298940680898,
+              "unconditional_delivery": 0.13576803973487142
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 5,
+            "refined": 5,
+            "changed": 0
+          },
+          "edited": 72,
+          "net_atom_reduction": 471.6666666666667
+        },
+        "model_8": {
+          "calls": 8,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.020667870079611732,
+          "short_nominal_passes": 69,
+          "short_all_passes": 19,
+          "lost_nominal": 50,
+          "gained_nominal": 0,
+          "entire_panel": 13,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 137,
+              "completed": 151
+            },
+            "passed": 91,
+            "balanced": 151,
+            "load_work_ev": 4871.762264904438,
+            "positive_work_ev": 8920.454943476561,
+            "drawdown_ev": 8.070351494316046,
+            "aggregate_delivery": 0.5456401929721283,
+            "mean_delivery": 0.5806561454372555,
+            "unconditional_delivery": 0.1980829225122584
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "completed": 88,
+                "collision": 8
+              },
+              "passed": 71,
+              "balanced": 88,
+              "load_work_ev": 2492.0439058011902,
+              "positive_work_ev": 4324.173537678939,
+              "drawdown_ev": 6.264013535934051,
+              "aggregate_delivery": 0.5754716183592268,
+              "mean_delivery": 0.6115880211704924,
+              "unconditional_delivery": 0.473067593268455
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 96
+              },
+              "passed": 0,
+              "balanced": 0,
+              "load_work_ev": 0.0,
+              "positive_work_ev": 0.0,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": null,
+              "mean_delivery": null,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 33,
+                "completed": 63
+              },
+              "passed": 20,
+              "balanced": 63,
+              "load_work_ev": 2379.718359103247,
+              "positive_work_ev": 4596.281405797622,
+              "drawdown_ev": 1.8063379583819967,
+              "aggregate_delivery": 0.5175452256940503,
+              "mean_delivery": 0.5374497158416232,
+              "unconditional_delivery": 0.12118117426832022
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 41,
+                "completed": 31
+              },
+              "passed": 19,
+              "balanced": 31,
+              "load_work_ev": 808.0050257054687,
+              "positive_work_ev": 1684.5321488044863,
+              "drawdown_ev": 2.4414209143189756,
+              "aggregate_delivery": 0.47896721099202033,
+              "mean_delivery": 0.5749953690372441,
+              "unconditional_delivery": 0.17941410747082154
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "completed": 40,
+                "collision": 32
+              },
+              "passed": 26,
+              "balanced": 40,
+              "load_work_ev": 1461.8819840222338,
+              "positive_work_ev": 2474.528020206677,
+              "drawdown_ev": 2.3129001526240685,
+              "aggregate_delivery": 0.5902203779038692,
+              "mean_delivery": 0.6062936318337343,
+              "unconditional_delivery": 0.2285867245900003
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 29,
+                "completed": 43
+              },
+              "passed": 22,
+              "balanced": 43,
+              "load_work_ev": 1613.8387073828408,
+              "positive_work_ev": 2702.6369916167782,
+              "drawdown_ev": 3.3160304273730037,
+              "aggregate_delivery": 0.5964030765632815,
+              "mean_delivery": 0.6228993513028523,
+              "unconditional_delivery": 0.20598807308470313
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "completed": 37,
+                "collision": 35
+              },
+              "passed": 24,
+              "balanced": 37,
+              "load_work_ev": 988.0365477938942,
+              "positive_work_ev": 2058.757782848617,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.47991879181959396,
+              "mean_delivery": 0.5085893011215946,
+              "unconditional_delivery": 0.17834278490350866
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 6,
+            "refined": 7,
+            "changed": 1
+          },
+          "edited": 51,
+          "net_atom_reduction": 287.0
+        },
+        "shuffled_8": {
+          "calls": 8,
+          "requests": 72,
+          "unique_codes": 72,
+          "mean_short_utility": -0.025078016669739814,
+          "short_nominal_passes": 70,
+          "short_all_passes": 19,
+          "lost_nominal": 51,
+          "gained_nominal": 0,
+          "entire_panel": 12,
+          "overall": {
+            "attempts": 288,
+            "states": {
+              "collision": 137,
+              "completed": 150,
+              "slipped": 1
+            },
+            "passed": 87,
+            "balanced": 150,
+            "load_work_ev": 4903.799193370863,
+            "positive_work_ev": 8858.9073705342,
+            "drawdown_ev": 13.321791126971183,
+            "aggregate_delivery": 0.552713315224233,
+            "mean_delivery": 0.5866025024973696,
+            "unconditional_delivery": 0.1931574485484553
+          },
+          "mesh": {
+            "H16-S16": {
+              "attempts": 96,
+              "states": {
+                "collision": 8,
+                "completed": 88
+              },
+              "passed": 71,
+              "balanced": 88,
+              "load_work_ev": 2514.3293019212465,
+              "positive_work_ev": 4313.814324169586,
+              "drawdown_ev": 10.134478540732378,
+              "aggregate_delivery": 0.5814891472223782,
+              "mean_delivery": 0.615831121219803,
+              "unconditional_delivery": 0.47506004093627513
+            },
+            "S16-S32": {
+              "attempts": 96,
+              "states": {
+                "collision": 95,
+                "slipped": 1
+              },
+              "passed": 0,
+              "balanced": 0,
+              "load_work_ev": 0.0,
+              "positive_work_ev": 0.0,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": null,
+              "mean_delivery": null,
+              "unconditional_delivery": 0.0
+            },
+            "S8-H16": {
+              "attempts": 96,
+              "states": {
+                "collision": 34,
+                "completed": 62
+              },
+              "passed": 16,
+              "balanced": 62,
+              "load_work_ev": 2389.4698914496134,
+              "positive_work_ev": 4545.093046364615,
+              "drawdown_ev": 3.1873125862388063,
+              "aggregate_delivery": 0.5253567728619064,
+              "mean_delivery": 0.5451167210848834,
+              "unconditional_delivery": 0.10441230470909069
+            }
+          },
+          "cases": {
+            "nominal": {
+              "attempts": 72,
+              "states": {
+                "collision": 42,
+                "completed": 30
+              },
+              "passed": 19,
+              "balanced": 30,
+              "load_work_ev": 817.0911182811859,
+              "positive_work_ev": 1609.8008167889855,
+              "drawdown_ev": 6.293673817705085,
+              "aggregate_delivery": 0.5055961288343019,
+              "mean_delivery": 0.595480453149674,
+              "unconditional_delivery": 0.18008431221165858
+            },
+            "near": {
+              "attempts": 72,
+              "states": {
+                "completed": 39,
+                "collision": 33
+              },
+              "passed": 23,
+              "balanced": 39,
+              "load_work_ev": 1425.028306980522,
+              "positive_work_ev": 2497.038914528981,
+              "drawdown_ev": 2.8610509059944724,
+              "aggregate_delivery": 0.5700341320387878,
+              "mean_delivery": 0.6040524370592247,
+              "unconditional_delivery": 0.21220659292455926
+            },
+            "far": {
+              "attempts": 72,
+              "states": {
+                "collision": 29,
+                "completed": 42,
+                "slipped": 1
+              },
+              "passed": 22,
+              "balanced": 42,
+              "load_work_ev": 1592.3073998798848,
+              "positive_work_ev": 2566.9632074526317,
+              "drawdown_ev": 4.167066403271626,
+              "aggregate_delivery": 0.6193024974545199,
+              "mean_delivery": 0.6325348730916042,
+              "unconditional_delivery": 0.20711837242813302
+            },
+            "reverse": {
+              "attempts": 72,
+              "states": {
+                "completed": 39,
+                "collision": 33
+              },
+              "passed": 23,
+              "balanced": 39,
+              "load_work_ev": 1069.3723682292657,
+              "positive_work_ev": 2185.1044317636,
+              "drawdown_ev": 0.0,
+              "aggregate_delivery": 0.48939188108559833,
+              "mean_delivery": 0.5128577452553353,
+              "unconditional_delivery": 0.17322051662947027
+            }
+          },
+          "refinement": {
+            "attempts": 24,
+            "original": 5,
+            "refined": 6,
+            "changed": 1
+          },
+          "edited": 50,
+          "net_atom_reduction": 273.3333333333333
+        }
+      },
+      "contrasts": {
+        "model_8_vs_uniform_8": {
+          "delivery": {
+            "n": 72,
+            "left": 0.1980829225122584,
+            "right": 0.1710535958341982,
+            "difference": 0.027029326678060177,
+            "p05": 0.007239751203743236,
+            "p95": 0.04738600118240824,
+            "wins": 19,
+            "ties": 40,
+            "losses": 13
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.3159722222222222,
+            "right": 0.2638888888888889,
+            "difference": 0.052083333333333336,
+            "p05": 0.017361111111111112,
+            "p95": 0.09027777777777778,
+            "wins": 15,
+            "ties": 52,
+            "losses": 5
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.18055555555555555,
+            "right": 0.1527777777777778,
+            "difference": 0.027777777777777776,
+            "p05": -0.013888888888888888,
+            "p95": 0.06944444444444445,
+            "wins": 3,
+            "ties": 68,
+            "losses": 1
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.495813520348679,
+            "right": -0.5750065039591967,
+            "difference": 0.07919298361051766,
+            "p05": 0.0416835952918429,
+            "p95": 0.11833368205004477,
+            "wins": 42,
+            "ties": 0,
+            "losses": 30
+          }
+        },
+        "model_8_vs_shuffled_8": {
+          "delivery": {
+            "n": 72,
+            "left": 0.1980829225122584,
+            "right": 0.19315744854845526,
+            "difference": 0.00492547396380312,
+            "p05": -0.005579331338109029,
+            "p95": 0.01597783936221573,
+            "wins": 11,
+            "ties": 54,
+            "losses": 7
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.3159722222222222,
+            "right": 0.3020833333333333,
+            "difference": 0.013888888888888888,
+            "p05": -0.003472222222222222,
+            "p95": 0.034722222222222224,
+            "wins": 5,
+            "ties": 64,
+            "losses": 3
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.18055555555555555,
+            "right": 0.16666666666666666,
+            "difference": 0.013888888888888888,
+            "p05": -0.027777777777777776,
+            "p95": 0.05555555555555555,
+            "wins": 3,
+            "ties": 67,
+            "losses": 2
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.495813520348679,
+            "right": -0.5067649988396353,
+            "difference": 0.010951478490956366,
+            "p05": -0.03692514883188469,
+            "p95": 0.05757644122116677,
+            "wins": 21,
+            "ties": 40,
+            "losses": 11
+          }
+        },
+        "model_8_vs_intact": {
+          "delivery": {
+            "n": 72,
+            "left": 0.1980829225122584,
+            "right": 0.14983559308649685,
+            "difference": 0.04824732942576155,
+            "p05": 0.03351095432061438,
+            "p95": 0.0632983208325059,
+            "wins": 21,
+            "ties": 46,
+            "losses": 5
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.3159722222222222,
+            "right": 0.24305555555555555,
+            "difference": 0.07291666666666667,
+            "p05": 0.04513888888888889,
+            "p95": 0.10069444444444445,
+            "wins": 14,
+            "ties": 55,
+            "losses": 3
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.18055555555555555,
+            "right": 0.1527777777777778,
+            "difference": 0.027777777777777776,
+            "p05": -0.013888888888888888,
+            "p95": 0.06944444444444445,
+            "wins": 3,
+            "ties": 68,
+            "losses": 1
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.495813520348679,
+            "right": -0.5950496954354433,
+            "difference": 0.0992361750867643,
+            "p05": 0.06809540514203881,
+            "p95": 0.13094293789445913,
+            "wins": 37,
+            "ties": 21,
+            "losses": 14
+          }
+        },
+        "model_vs_uniform": {
+          "delivery": {
+            "n": 72,
+            "left": 0.14983559308649685,
+            "right": 0.1243687066544869,
+            "difference": 0.025466886432009936,
+            "p05": 0.011848299075188532,
+            "p95": 0.03899770826260393,
+            "wins": 15,
+            "ties": 47,
+            "losses": 10
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.24305555555555555,
+            "right": 0.19791666666666666,
+            "difference": 0.04513888888888889,
+            "p05": 0.024305555555555556,
+            "p95": 0.06597222222222222,
+            "wins": 13,
+            "ties": 55,
+            "losses": 4
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.1527777777777778,
+            "right": 0.09722222222222222,
+            "difference": 0.05555555555555555,
+            "p05": 0.013888888888888888,
+            "p95": 0.1111111111111111,
+            "wins": 5,
+            "ties": 66,
+            "losses": 1
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.5950496954354433,
+            "right": -0.660473252646608,
+            "difference": 0.06542355721116468,
+            "p05": 0.023145071128445154,
+            "p95": 0.10755875409760286,
+            "wins": 42,
+            "ties": 0,
+            "losses": 30
+          }
+        },
+        "model_vs_intact": {
+          "delivery": {
+            "n": 72,
+            "left": 0.14983559308649685,
+            "right": 0.14983559308649685,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.24305555555555555,
+            "right": 0.24305555555555555,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.1527777777777778,
+            "right": 0.1527777777777778,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.5950496954354433,
+            "right": -0.5950496954354433,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          }
+        },
+        "model_vs_shuffled": {
+          "delivery": {
+            "n": 72,
+            "left": 0.14983559308649685,
+            "right": 0.14983559308649685,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.24305555555555555,
+            "right": 0.24305555555555555,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.1527777777777778,
+            "right": 0.1527777777777778,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.5950496954354433,
+            "right": -0.5950496954354433,
+            "difference": 0.0,
+            "p05": 0.0,
+            "p95": 0.0,
+            "wins": 0,
+            "ties": 72,
+            "losses": 0
+          }
+        },
+        "uniform_8_vs_intact": {
+          "delivery": {
+            "n": 72,
+            "left": 0.1710535958341982,
+            "right": 0.14983559308649685,
+            "difference": 0.021218002747701376,
+            "p05": 0.008078919300281952,
+            "p95": 0.033993920215935544,
+            "wins": 19,
+            "ties": 45,
+            "losses": 8
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.2638888888888889,
+            "right": 0.24305555555555555,
+            "difference": 0.020833333333333332,
+            "p05": -0.003472222222222222,
+            "p95": 0.04513888888888889,
+            "wins": 7,
+            "ties": 60,
+            "losses": 5
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.1527777777777778,
+            "right": 0.1527777777777778,
+            "difference": 0.0,
+            "p05": -0.027777777777777776,
+            "p95": 0.027777777777777776,
+            "wins": 1,
+            "ties": 70,
+            "losses": 1
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.5750065039591967,
+            "right": -0.5950496954354433,
+            "difference": 0.02004319147624664,
+            "p05": -0.005020491013875526,
+            "p95": 0.04519842616663623,
+            "wins": 43,
+            "ties": 0,
+            "losses": 29
+          }
+        },
+        "model_8_vs_model": {
+          "delivery": {
+            "n": 72,
+            "left": 0.1980829225122584,
+            "right": 0.14983559308649685,
+            "difference": 0.04824732942576155,
+            "p05": 0.03351095432061438,
+            "p95": 0.0632983208325059,
+            "wins": 21,
+            "ties": 46,
+            "losses": 5
+          },
+          "pass_fraction": {
+            "n": 72,
+            "left": 0.3159722222222222,
+            "right": 0.24305555555555555,
+            "difference": 0.07291666666666667,
+            "p05": 0.04513888888888889,
+            "p95": 0.10069444444444445,
+            "wins": 14,
+            "ties": 55,
+            "losses": 3
+          },
+          "all_passed": {
+            "n": 72,
+            "left": 0.18055555555555555,
+            "right": 0.1527777777777778,
+            "difference": 0.027777777777777776,
+            "p05": -0.013888888888888888,
+            "p95": 0.06944444444444445,
+            "wins": 3,
+            "ties": 68,
+            "losses": 1
+          },
+          "robust": {
+            "n": 72,
+            "left": -0.495813520348679,
+            "right": -0.5950496954354433,
+            "difference": 0.0992361750867643,
+            "p05": 0.06809540514203881,
+            "p95": 0.13094293789445913,
+            "wins": 37,
+            "ties": 21,
+            "losses": 14
+          }
+        }
+      }
+    }
+  }
+}

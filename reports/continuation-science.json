@@ -1,0 +1,173 @@
+{
+  "version": "continuation-v1",
+  "curriculum": "ccb65de7bb773e35131f91f22d455b2777b6c86d4bc063f9322c2d714f23d66a",
+  "recipe": "d908c739528b3bf02878cad02a05fd423f0da8521590f0d1585fb197caf77831",
+  "comparison_questions": 13531,
+  "train": {
+    "rows": 25001,
+    "repeated_observations_removed": 1,
+    "tasks": {
+      "force": 7500,
+      "density": 2300,
+      "population": 3600,
+      "shell": 2200,
+      "species": 3499,
+      "angle": 3300,
+      "energy": 2100,
+      "phonon": 502
+    },
+    "sources": {
+      "carbon-gap": 472,
+      "lemat-rho": 2394,
+      "omol25": 3805,
+      "carbon-layers": 377,
+      "alex-2d": 2850,
+      "brass-np": 384,
+      "mad-pbe": 382,
+      "oc22": 993,
+      "ani2x": 1150,
+      "lemat-traj": 2488,
+      "mad-r2scan": 318,
+      "qm9-density": 285,
+      "carbon-amorphous": 441,
+      "omc25": 98,
+      "alex-1d": 484,
+      "omat-3000-nvt": 71,
+      "oc20-rattled": 623,
+      "mp-phonons": 660,
+      "copper": 1281,
+      "omat-1000-npt": 647,
+      "jarvis-layers": 172,
+      "carbon-gardner": 510,
+      "oc25": 404,
+      "qm24": 76,
+      "omat-sample-300": 74,
+      "carbon-24": 132,
+      "silicon-nitride": 401,
+      "stacking-faults": 41,
+      "hea25": 365,
+      "oc20-md": 607,
+      "aluminum": 191,
+      "carbon-wen": 225,
+      "iron-np": 41,
+      "ani1x": 101,
+      "sialti": 329,
+      "omat-rattle-500": 75,
+      "carbon-chimes": 83,
+      "collisions": 123,
+      "omat-sample-500": 70,
+      "silica": 197,
+      "omat-rattle-relax": 70,
+      "polymers": 106,
+      "omat-3000-npt": 74,
+      "omat-sample-1000": 74,
+      "omat-rattle-300": 72,
+      "omat-1000-nvt": 72,
+      "omat-rattle-1000": 72,
+      "graphene-adatoms": 3,
+      "carbon-x": 35,
+      "nonbonded": 3
+    },
+    "groups": 14032,
+    "sha256": "1a6b75bd2670f30f9c9fed2b267d557b2a611a30cb673eb29479647a2de2bb46",
+    "tokens": {
+      "inkling": {
+        "total": 4069953,
+        "maximum": 450
+      },
+      "gpt-oss": {
+        "total": 5560351,
+        "maximum": 512
+      }
+    }
+  },
+  "validation": {
+    "rows": 321,
+    "repeated_observations_removed": 0,
+    "tasks": {
+      "population": 275,
+      "phonon": 46
+    },
+    "sources": {
+      "omol25": 275,
+      "mp-phonons": 46
+    },
+    "groups": 127,
+    "sha256": "181002042bc18f65be30492f677803d51bb5d6d104e8bc9f9f6b01ac4fe871ed",
+    "tokens": {
+      "inkling": {
+        "total": 35648,
+        "maximum": 112
+      },
+      "gpt-oss": {
+        "total": 54948,
+        "maximum": 172
+      }
+    }
+  },
+  "test": {
+    "rows": 2502,
+    "repeated_observations_removed": 0,
+    "tasks": {
+      "shell": 320,
+      "density": 320,
+      "species": 500,
+      "force": 500,
+      "angle": 320,
+      "energy": 200,
+      "phonon": 42,
+      "population": 300
+    },
+    "sources": {
+      "oc22": 118,
+      "lemat-rho": 314,
+      "omat-sample-500": 12,
+      "oc20-rattled": 75,
+      "alex-2d": 359,
+      "omat-1000-npt": 73,
+      "jarvis-layers": 25,
+      "mp-phonons": 59,
+      "lemat-traj": 395,
+      "omol25": 322,
+      "ani2x": 151,
+      "omat-rattle-1000": 12,
+      "mad-r2scan": 40,
+      "mad-pbe": 49,
+      "oc25": 50,
+      "qm9-density": 61,
+      "alex-1d": 59,
+      "collisions": 15,
+      "oc20-md": 74,
+      "omc25": 15,
+      "brass-np": 16,
+      "omat-3000-npt": 9,
+      "omat-sample-1000": 14,
+      "omat-3000-nvt": 13,
+      "silica": 4,
+      "qm24": 12,
+      "polymers": 16,
+      "hea25": 43,
+      "omat-rattle-relax": 9,
+      "omat-rattle-500": 11,
+      "omat-1000-nvt": 12,
+      "omat-rattle-300": 11,
+      "omat-sample-300": 12,
+      "ani1x": 18,
+      "silicon-nitride": 24
+    },
+    "groups": 1734,
+    "sha256": "8393fbe41525f3108a015f480b983830362c568233145d53fedb012dacb51d36",
+    "tokens": {
+      "inkling": {
+        "total": 410731,
+        "maximum": 450
+      },
+      "gpt-oss": {
+        "total": 560891,
+        "maximum": 514
+      }
+    }
+  },
+  "comparison_prompts_present": 13511,
+  "comparison_prompts_outside_expanded_pool": 20
+}

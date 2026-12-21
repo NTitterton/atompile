@@ -1,0 +1,28 @@
+{
+  "version": "atompile-hydrogen-v1",
+  "carbon": "324edfdaff532853a331ea040208078b6122a21f21d97d7c8858223512601f21",
+  "contacts": "a0370b765f23951e19f6ad9bfefce020afcf19f5e80e2499471117d5c59b9c63",
+  "sites": {
+    "train": 32116391,
+    "validation": 4110125,
+    "test": 5110059,
+    "audit": 392264
+  },
+  "arms": {
+    "angular": "all hydrogen forces, 50 pair and 84 three-body coefficients",
+    "pair": "same observations with only the 50 pair functions",
+    "small": "angular on geometries for which the leading six digest bits are zero",
+    "omit": "angular excluding every training copy of the 56 matching compressed geometries"
+  },
+  "radius": 3.95,
+  "centers": [0.4, 0.09, 25],
+  "hc": [1.10, 0.45, 1.18, 1.90],
+  "cc": [1.50, 0.40, 1.60, 2.05],
+  "scale": 5.0,
+  "penalties": [0.0000001, 0.000001, 0.00001, 0.0001, 0.001, 0.01],
+  "fit": "weighted squared vector error per hydrogen site, ridge penalty times max(1, mean weighted squared basis norm), no intercept",
+  "selection": "smallest weighted squared error per site on validation for each arm, ties prefer larger penalty",
+  "primary": "angular minus pair in unweighted mean norm of force error, eV/angstrom on all Carbon test hydrogen sites",
+  "secondary": "same metric on reserved MD22, validation and by source, component error, cosine above 0.05 eV/angstrom and force range",
+  "diagnostic": "replay relative energies and projected forces on the 57-site moving contact fragments, including all eight PBE check locations, never fit to a gear, fragment or held-out label"
+}

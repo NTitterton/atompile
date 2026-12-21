@@ -1,0 +1,51 @@
+{
+  "sha256": "bcea4992a612c817fb237286e2b1b337f1e3c9e510717c605ec8a318144af362",
+  "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "leagues": {
+    "assembly": {
+      "duels": 12288,
+      "ties": 2,
+      "rows": 12286,
+      "policy_wins": 6203,
+      "chosen_all_pass": 5457,
+      "neither_all_pass": 6829,
+      "requests": 768,
+      "unique_pairs": 12286,
+      "contradictions": 0
+    },
+    "library": {
+      "duels": 98304,
+      "ties": 43464,
+      "rows": 54840,
+      "policy_wins": 29496,
+      "chosen_all_pass": 34072,
+      "neither_all_pass": 20768,
+      "requests": 768,
+      "unique_pairs": 17328,
+      "contradictions": 0
+    },
+    "powered": {
+      "duels": 98304,
+      "ties": 47259,
+      "rows": 51045,
+      "policy_wins": 27591,
+      "chosen_all_pass": 15690,
+      "neither_all_pass": 35355,
+      "requests": 768,
+      "unique_pairs": 14084,
+      "contradictions": 0
+    }
+  },
+  "counts": {
+    "assembly": {
+      "train": 12286
+    },
+    "library": {
+      "train": 54840
+    },
+    "powered": {
+      "train": 51045
+    }
+  },
+  "bytes": 12914772
+}

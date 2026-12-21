@@ -1,0 +1,20 @@
+{
+  "version": "powered-program-v1",
+  "base": "configs/library.json",
+  "seed": 4923081,
+  "stiffness_n_m": 100.0,
+  "damping_ratio": 0.3,
+  "supervision": {"pitches": 4, "dt": 0.02, "cases": [0, 3]},
+  "play": {"pitches": 4, "dt": 0.02, "cases": [0, 3]},
+  "validation": {"pitches": 8, "dt": 0.01, "cases": [0, 1, 2, 3]},
+  "test": {"pitches": "cycle", "dt": 0.01, "cases": [0, 1, 2, 3]},
+  "refine": {"stride": 4, "slot": 0, "dt": 0.005},
+  "choices": "Same library, questions, prefix states, initialization, optimizer, schedule, play rivals, training and validation splits as assembly-library-v1. Train from the locked assembly checkpoint. Change the simulator, training targets, reward and validation metric.",
+  "reward": "For a pass give 0.5 + 0.25 * work credit + 0.25 * goal satisfaction. For failure give -1 plus 0.25 each for elapsed fraction, speed match and peak support margin. No credit for an unseated assembly. Aggregate by the assembly robust score.",
+  "selection": "Greedy robust score on 72 validation requests. Compare supervised and league epochs, retaining initialization as a candidate.",
+  "test_cases": "Use the same nominal, misaligned, overloaded and cold reversed disturbances as the full library comparison. Seal every prediction before measuring any powered test program. Test all 16 programs once on all 128 windows, and at half the time step for one window in each cell.",
+  "primary": "Mean successful load work relative to the ideal target, capped at one per run with failures worth zero, for the selected powered policy minus the selected prescribed-speed policy over the 96 familiar windows.",
+  "secondary": "Robust utility, whole-panel, per-condition and overall passes, delivery, shared successes, reactions, starts, numerical sensitivity, reversed mesh and exact 16-entry uniform expectation. Compare with the single best fixed index from training, the intact center and a per-window hindsight upper bound.",
+  "contrasts": [["powered","prescribed"],["powered","fixed"],["powered","uniform"],["powered","center"],["self_play","supervised"],["powered","oracle"]],
+  "bootstrap": {"draws": 8192, "seed": 4923082, "interval": [0.025,0.975], "strata": ["pair","load","pitch"]}
+}

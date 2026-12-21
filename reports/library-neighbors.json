@@ -1,0 +1,953 @@
+{
+  "version": "assembly-neighbor-control-v1",
+  "settings": {
+    "version": "assembly-neighbor-control-v1",
+    "base": "assembly-library-v1",
+    "k": 8,
+    "scales": {
+      "span": 3.0,
+      "axial": 6.0,
+      "load": 1000.0,
+      "pitch": 36.0
+    },
+    "target": "Mean robust utility across the eight closest supervision windows sharing mesh, load sign, support and objective",
+    "reverse": "S8-S16 with opposite axial offset and unchanged load sign",
+    "contrast": "Selected whole-program policy minus nearest windows, first on familiar orders, separately on reversed",
+    "resampling": "Use the registered assembly library stratification and draws"
+  },
+  "sha256": "306866503b6451ccf8f0b3bc93b84469722740d84fb1cd31d35c3f1e1d9ed2cb",
+  "results": {
+    "familiar": {
+      "requests": 96,
+      "recommended": -0.0012434229621275013,
+      "neighbors": 0.12194655837759383,
+      "mean_payoff": -0.17321596939129172,
+      "same_program": 17,
+      "paired": {
+        "difference": -0.1231899813397213,
+        "interval": [
+          -0.19920333048105904,
+          -0.04821687330269999
+        ],
+        "wins": 30,
+        "losses": 49,
+        "ties": 17
+      }
+    },
+    "reversed": {
+      "requests": 32,
+      "recommended": -0.4522667689309426,
+      "neighbors": -0.39780278611731734,
+      "mean_payoff": -0.19778562350765821,
+      "same_program": 11,
+      "paired": {
+        "difference": -0.05446398281362519,
+        "interval": [
+          -0.18086744405173652,
+          0.07525281047388559
+        ],
+        "wins": 6,
+        "losses": 15,
+        "ties": 11
+      }
+    }
+  },
+  "decisions": [
+    {
+      "request_id": "674d5dbab12cca8972d22a63e7c98fd9b7ac796a97c9a0847e7ababfecc9968e",
+      "model": 3,
+      "neighbors": 15,
+      "model_utility": -0.811105042670757,
+      "neighbors_utility": -0.09112453477567467
+    },
+    {
+      "request_id": "ff526a4099adf5fd018d34d72d95f9dd62fe7d6fae9dc59895f6c305f226c7de",
+      "model": 3,
+      "neighbors": 11,
+      "model_utility": -0.8898009240522242,
+      "neighbors_utility": 0.1432535736724949
+    },
+    {
+      "request_id": "6051456a4c3cbc819e5b9bfbea7a4ddc49f731befedfa5ea871c5bcd2f1a5609",
+      "model": 3,
+      "neighbors": 11,
+      "model_utility": -0.7362684792922667,
+      "neighbors_utility": 0.50502195034034
+    },
+    {
+      "request_id": "0def47c82c660ab6288e3407c074b90731466e5353f0661283657fc278c7f8e2",
+      "model": 3,
+      "neighbors": 15,
+      "model_utility": -0.973930859375,
+      "neighbors_utility": -0.5484365933846728
+    },
+    {
+      "request_id": "f4f5e5bbbc5aee4ae2e8d5d5ce93fbe8753bc7a984bfbe5c88881a0068e590d5",
+      "model": 3,
+      "neighbors": 3,
+      "model_utility": 0.6867094526563707,
+      "neighbors_utility": 0.6867094526563707
+    },
+    {
+      "request_id": "be4c4963308e0385e21832a65da910eb803d5b6b9236c44cef41b13f1a0216a8",
+      "model": 1,
+      "neighbors": 15,
+      "model_utility": -0.7810522332609122,
+      "neighbors_utility": 0.7093390403687192
+    },
+    {
+      "request_id": "0e9f0ab2886be7fecea9a9ccc0478ef50d4db1b2b4e5a4be89db0882a95dfd6d",
+      "model": 1,
+      "neighbors": 15,
+      "model_utility": -0.7934257889162233,
+      "neighbors_utility": 0.6499787639718879
+    },
+    {
+      "request_id": "6fb1302da5c439ea4e0c230962f9bacdbfb4dad46b101efe497613e3084c6362",
+      "model": 1,
+      "neighbors": 13,
+      "model_utility": 0.453631454641088,
+      "neighbors_utility": 0.14099238387342822
+    },
+    {
+      "request_id": "ebad685fe5dfcb0687af02845ec6d390e2d904f2dcfac3a8cec93b45098e5d65",
+      "model": 3,
+      "neighbors": 1,
+      "model_utility": -0.3114929753344486,
+      "neighbors_utility": 0.4134774300023216
+    },
+    {
+      "request_id": "4b55a13d5ad267cacd1beca31aa5e12d567c10070d26161eaa1ba57c352c09a3",
+      "model": 3,
+      "neighbors": 1,
+      "model_utility": -0.013378836640164732,
+      "neighbors_utility": 0.17086393103195008
+    },
+    {
+      "request_id": "39a8992e4dd14abc90057d070c76a26585a208ab3c14f6e08015a98bca445168",
+      "model": 3,
+      "neighbors": 1,
+      "model_utility": -0.665063500428202,
+      "neighbors_utility": 0.12485809523995386
+    },
+    {
+      "request_id": "3d64e72d1c1382e94b7bd9a033c514898b1970c4e30ea4a818591820b7a41dec",
+      "model": 3,
+      "neighbors": 1,
+      "model_utility": -0.27870782780320275,
+      "neighbors_utility": -0.1515788921892016
+    },
+    {
+      "request_id": "f8038e40c7c5095ab0d3022cad04d302e1d46c7d127fd5c0aaa0ba1a61a1b54c",
+      "model": 1,
+      "neighbors": 8,
+      "model_utility": -0.37092006434917935,
+      "neighbors_utility": 0.543537045472708
+    },
+    {
+      "request_id": "53f5ca665065f7c1b2f878748cc5bed51217bba3b1eb6fa637cbb61f26e7739a",
+      "model": 3,
+      "neighbors": 10,
+      "model_utility": -0.1600260145678656,
+      "neighbors_utility": -0.1489436524644967
+    },
+    {
+      "request_id": "5b26588b5b1c552792393051a87ee9926c208881406905373ecc92e1dba2eab5",
+      "model": 3,
+      "neighbors": 3,
+      "model_utility": -0.5654981332080706,
+      "neighbors_utility": -0.5654981332080706
+    },
+    {
+      "request_id": "3b25b467cb019e5f6f80b2c93435c0d7adbe7c9de4d4ea99c7449382150d6bc6",
+      "model": 3,
+      "neighbors": 12,
+      "model_utility": 0.6508594835492125,
+      "neighbors_utility": 0.7023379995171923
+    },
+    {
+      "request_id": "b4cc8cb072721aef98c27988f108eda9509f6af4565d827040e314215181d492",
+      "model": 3,
+      "neighbors": 11,
+      "model_utility": -0.9373590418619404,
+      "neighbors_utility": 0.022850677845778655
+    },
+    {
+      "request_id": "61880f155e5ed0e36601cab391cde33eaf769a2cb4b2db7335ca17cb05acdc42",
+      "model": 3,
+      "neighbors": 11,
+      "model_utility": -0.8855612288552597,
+      "neighbors_utility": -0.31726128570733003
+    },
+    {
+      "request_id": "f5a46208d8d63dc989c3a965a0313626dd95f5472ad861034ce37184de24d531",
+      "model": 5,
+      "neighbors": 11,
+      "model_utility": -0.47981183396190835,
+      "neighbors_utility": -0.5580609127697493
+    },
+    {
+      "request_id": "263195088704b3f4292f2c4b4a27a48c13007b0df7d6ac8371592cd042a4e492",
+      "model": 3,
+      "neighbors": 13,
+      "model_utility": 0.7883019778735525,
+      "neighbors_utility": -0.04851401355492366
+    },
+    {
+      "request_id": "d8f67805c08a5c8704f7e383a97c4523c66ed09e22a595c407c498a998ef9036",
+      "model": 3,
+      "neighbors": 14,
+      "model_utility": 0.5328645070089792,
+      "neighbors_utility": -0.290786532958679
+    },
+    {
+      "request_id": "ac897b47aec462350a99572762f3c94edf1984ab4932399d2a63c8094e6b2370",
+      "model": 3,
+      "neighbors": 15,
+      "model_utility": 0.8394165086313214,
+      "neighbors_utility": -0.10389260658149468
+    },
+    {
+      "request_id": "a003231afedae32a5bcc16674db56da1efea268b05118d385ad462f0283a8b71",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": -0.9469023759653601,
+      "neighbors_utility": -0.9212730217298486
+    },
+    {
+      "request_id": "ec6d6bb10a0f75dea52417ae2c0dbd34fd04f6fac42b7edc8264fafb84bddc2b",
+      "model": 3,
+      "neighbors": 11,
+      "model_utility": 0.6845046808107691,
+      "neighbors_utility": -0.21901737701783314
+    },
+    {
+      "request_id": "9449fbde7cce7c5128e0f17b3d569a986bc26ba211ec5d385db34ba19327c72e",
+      "model": 3,
+      "neighbors": 10,
+      "model_utility": 0.5880330903712384,
+      "neighbors_utility": -0.278977095512089
+    },
+    {
+      "request_id": "fd00d2ef4b94c1d3c991582891746b88ad6e8462ef98a8eeb8903bce1fe8f05d",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": 0.19055833884116066,
+      "neighbors_utility": 0.7596268320509333
+    },
+    {
+      "request_id": "166cdd6dcdc97b987545e3815e51268d3f6d53ca7f633a339c1d37cb85de7b40",
+      "model": 1,
+      "neighbors": 8,
+      "model_utility": -0.24025283743049602,
+      "neighbors_utility": -0.17367263630914143
+    },
+    {
+      "request_id": "f70fd8521c3e07867d81455b97bea0aea79d4e0d41fc6465b2bfc7f4efd7d42f",
+      "model": 1,
+      "neighbors": 12,
+      "model_utility": -0.28112527345284555,
+      "neighbors_utility": -0.6074242897075488
+    },
+    {
+      "request_id": "823d1ab5b701179e83eb920b9270cbebec54ab041b1b9bc4b672589e2ee02857",
+      "model": 3,
+      "neighbors": 1,
+      "model_utility": -0.026038044480512335,
+      "neighbors_utility": -0.35683278330045787
+    },
+    {
+      "request_id": "f021e9b6d9c7e8ffe0937dcf8c32e6f30e531cc9d91eb58b6e0e153191c0832f",
+      "model": 3,
+      "neighbors": 8,
+      "model_utility": 0.11610157359259834,
+      "neighbors_utility": -0.243996075781471
+    },
+    {
+      "request_id": "407e36b48446197aaa347d14cf160b6bf464f74308ce878d245edb7c731de94c",
+      "model": 3,
+      "neighbors": 8,
+      "model_utility": -0.35195653284933703,
+      "neighbors_utility": 0.1340937547063327
+    },
+    {
+      "request_id": "e60dac0ed85dfb2a7af15fdcf7a0b1d4e4882c6671eccbf5bb81c98064fd6529",
+      "model": 3,
+      "neighbors": 12,
+      "model_utility": -0.044090767986968815,
+      "neighbors_utility": 0.8212114407070821
+    },
+    {
+      "request_id": "345f2578d7a5824329acacab85fc71cd4a08a9f00ffb7322a2d442a54c8f5200",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": -0.5909490436034441,
+      "neighbors_utility": -0.7978926832821625
+    },
+    {
+      "request_id": "422b198bd6d4a3d780d2733e5e88f4a4a81ef872b2c7c119c387581598f187f4",
+      "model": 10,
+      "neighbors": 8,
+      "model_utility": -0.9358154499267527,
+      "neighbors_utility": -0.8435344553575389
+    },
+    {
+      "request_id": "5a6b2bc253315376d956930401bebdb091710be58fe1955bb8964516f47f7a2e",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": -0.6707281056179533,
+      "neighbors_utility": -0.6707281056179533
+    },
+    {
+      "request_id": "cb9848867178e327ce5c11f9740264afe32d7dc5b2bd1c5a5480e5655f1fa725",
+      "model": 1,
+      "neighbors": 4,
+      "model_utility": -0.6396640227648425,
+      "neighbors_utility": -0.9334591126426681
+    },
+    {
+      "request_id": "96d77453e8dfbbb7683635750d7d587386c46f25d8e71952a9ea401a529650af",
+      "model": 1,
+      "neighbors": 2,
+      "model_utility": -0.227577763548211,
+      "neighbors_utility": -0.6453479781445939
+    },
+    {
+      "request_id": "e5ca707b26e1322fb0226bb129858576f35dae8d4a2333be4bfc2257ce9aeb35",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": -0.6096352565153893,
+      "neighbors_utility": 0.07249583919887478
+    },
+    {
+      "request_id": "5f2efd8db342cafaf96123820e6e358c5c300fba0fb320610d92bc391bf2b889",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": 0.521709808892818,
+      "neighbors_utility": -0.07253660393825045
+    },
+    {
+      "request_id": "56599792afee2f6c840741ec22d58966193b9d65e305f9c487a37b000b5d87c9",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": -0.49272140595970615,
+      "neighbors_utility": 0.07184461476518339
+    },
+    {
+      "request_id": "d2f3b137150fb62cdaccc31b97a7d88a9735ab5c15aca3c5b8b6633e2b630c80",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": -0.8186205326584877,
+      "neighbors_utility": -0.8186205326584877
+    },
+    {
+      "request_id": "eadd251defe551970c8a29470711834806abef6f53fd68f5fc222235806a91e4",
+      "model": 1,
+      "neighbors": 9,
+      "model_utility": -0.9349993029401028,
+      "neighbors_utility": -0.8606080084143087
+    },
+    {
+      "request_id": "7bb26ef1e805f2cafcdeaae3f8174ca49b9277245bb0a42658ff276f1a861d22",
+      "model": 1,
+      "neighbors": 9,
+      "model_utility": -0.8883990128125323,
+      "neighbors_utility": -0.8867069261142129
+    },
+    {
+      "request_id": "861cf292a945a71c180483780d0f00df8a285fd7bb61b946dc8edd3dd8f37587",
+      "model": 1,
+      "neighbors": 12,
+      "model_utility": -0.8481134986680312,
+      "neighbors_utility": -0.8777404479885498
+    },
+    {
+      "request_id": "94066433b007b5a7ba969d70248b7a02bd6fc03271aa445d0d96f2b3fe25bbb2",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": -0.006766600199787545,
+      "neighbors_utility": -0.5587126656557193
+    },
+    {
+      "request_id": "d9f684f2cfccd003b53c41f9f51d7f8d17cd32b1593fdbea55b0e217ae9c3faf",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": -0.6657759209582179,
+      "neighbors_utility": -0.22557456574443274
+    },
+    {
+      "request_id": "43a60ae8beaf87ab13752e19070e6c9adfb4b86f20c82b2c2342741e72603203",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.5068474548780102,
+      "neighbors_utility": 0.5068474548780102
+    },
+    {
+      "request_id": "0831cad9bb9b0480fcf349e68b3d472a1463e7237734c07af1fe6f7fa9814d8b",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.5168374906688646,
+      "neighbors_utility": 0.5168374906688646
+    },
+    {
+      "request_id": "f1ea59ae0e55690e889d36b6e969d41703de925b965ef4657e9152d00f7a7fc4",
+      "model": 10,
+      "neighbors": 8,
+      "model_utility": -0.15193227318251917,
+      "neighbors_utility": -0.18045211261288407
+    },
+    {
+      "request_id": "a13e161dd830a5f2091cbfc125bbaa81122d770cf319da8c6300090d4e2f6a25",
+      "model": 10,
+      "neighbors": 10,
+      "model_utility": -0.12318686180880586,
+      "neighbors_utility": -0.12318686180880586
+    },
+    {
+      "request_id": "f45b437de33aef14825332ab7a2b363af1a77c96929da651ce0724eea4fba395",
+      "model": 1,
+      "neighbors": 4,
+      "model_utility": -0.771016678001339,
+      "neighbors_utility": -0.28074136166846075
+    },
+    {
+      "request_id": "44ec6b63114f340c3aaced1510e49f956e4a8c170af47b2c15ab9cd87c6a233a",
+      "model": 1,
+      "neighbors": 8,
+      "model_utility": -0.8034794292849214,
+      "neighbors_utility": -0.2613914001762228
+    },
+    {
+      "request_id": "2f0e19841476ed5b5ede9c2dde46cd2ee561578efea45063b1d471a4bb296d2c",
+      "model": 10,
+      "neighbors": 10,
+      "model_utility": 0.16570699863411398,
+      "neighbors_utility": 0.16570699863411398
+    },
+    {
+      "request_id": "fffe3c5a3128e637f3ffe8705483251c26fe2d295a92f92f3c1848387a035d0d",
+      "model": 1,
+      "neighbors": 4,
+      "model_utility": -0.5791456885682023,
+      "neighbors_utility": 0.13332275076725825
+    },
+    {
+      "request_id": "ee92fabc3c71e5a922346802c61b8a947d29140d20a4d86daf39e9a1b41f1ef1",
+      "model": 10,
+      "neighbors": 10,
+      "model_utility": 0.1818661792681267,
+      "neighbors_utility": 0.1818661792681267
+    },
+    {
+      "request_id": "8e9edfde58e5ec77a01e1809258c3db6d21883356180358db394fd2da62c6ac0",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": -0.17521463913084226,
+      "neighbors_utility": 0.7172196056364724
+    },
+    {
+      "request_id": "bbcab63cf61ff946799a3b3830c8ea616eb058360402dd4e51b500a036767a66",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": -0.40316969165306543,
+      "neighbors_utility": -0.47985259561191945
+    },
+    {
+      "request_id": "4048e68f1985ba7316dbda01d8d1b91aaf0d2f327b91d2ae1fe2cfc5ef3cc9d2",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.1666026771091645,
+      "neighbors_utility": 0.1666026771091645
+    },
+    {
+      "request_id": "b1992742c2d6a7574b19a0d6ca0f1f403ccb16966eb272c43d9a6e68ee7ef71b",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": -0.947532086622177,
+      "neighbors_utility": -0.5373136520939105
+    },
+    {
+      "request_id": "338dd4de299f46dad0dd78161e3dae97c54c3005fe014de4b794671e3892826d",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": -0.5647865540975399,
+      "neighbors_utility": -0.5740559841062371
+    },
+    {
+      "request_id": "5a9739ba6896e304cff8a2003a5173125fb70bc710617b1fcde3df5d9a90014b",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.688125144685386,
+      "neighbors_utility": 0.688125144685386
+    },
+    {
+      "request_id": "1e0e8c2b1e9442132392d95c625291882547e41bc16e508a2ffc5a36fee9f229",
+      "model": 1,
+      "neighbors": 12,
+      "model_utility": 0.824714526476249,
+      "neighbors_utility": 0.0910254288519122
+    },
+    {
+      "request_id": "8a6b8eee9f4629bc229ebb2b906fbe51d6d4b23175b8f33f2262a602883ee5e1",
+      "model": 1,
+      "neighbors": 7,
+      "model_utility": -0.08082470541279169,
+      "neighbors_utility": 0.054278209113542086
+    },
+    {
+      "request_id": "a42d72a113f356a95df6b071a39615b70c19f3773c9d3efb0d7664877ae52506",
+      "model": 1,
+      "neighbors": 7,
+      "model_utility": -0.2174327121225792,
+      "neighbors_utility": -0.06544720072124216
+    },
+    {
+      "request_id": "76aea0a328815617c5a5e3e084c7bbd2565ae4382f3c9b73ed8a1da83339fb60",
+      "model": 9,
+      "neighbors": 9,
+      "model_utility": 0.5513763561149205,
+      "neighbors_utility": 0.5513763561149205
+    },
+    {
+      "request_id": "d22bb55a071488dbc6260a5901685a5d8f064874fe437874aba77c42f4e4ef7d",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": 0.0061443429994932006,
+      "neighbors_utility": 0.5804977513478223
+    },
+    {
+      "request_id": "ccacbfcb4db64e2f6ab0bbdd732891d71e1a407c47a1c5e00693c2c97ee56e04",
+      "model": 3,
+      "neighbors": 7,
+      "model_utility": 0.07427204120904954,
+      "neighbors_utility": -0.33013339991377144
+    },
+    {
+      "request_id": "995be3a835a400743ef815a43ccc83bfa86a64e9c366f892c783854efa2b076c",
+      "model": 3,
+      "neighbors": 3,
+      "model_utility": -0.6524388971740074,
+      "neighbors_utility": -0.6524388971740074
+    },
+    {
+      "request_id": "d1c9ab59dc7f3539ddb58fd796806cfe095ebf88b8c973ec733f58b9c713c9a5",
+      "model": 9,
+      "neighbors": 3,
+      "model_utility": 0.8230647888309945,
+      "neighbors_utility": 0.8216416570160906
+    },
+    {
+      "request_id": "4a17636d7bfd3c93ca1b9469f0e860eaf769bff13f7234ee4a162eb80bd36d3a",
+      "model": 3,
+      "neighbors": 7,
+      "model_utility": 0.7745383906755428,
+      "neighbors_utility": 0.7812643443354199
+    },
+    {
+      "request_id": "5f5861926e79fcf61de64e39edd61be82a1e060275d9d8187a778af0cab88e42",
+      "model": 9,
+      "neighbors": 3,
+      "model_utility": 0.8303197455329919,
+      "neighbors_utility": 0.8875385332848524
+    },
+    {
+      "request_id": "6037e6491f95b65df85020dfd5b1dafebf2b1f41c97117338a0650b5f25ce6c1",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.6232385186664491,
+      "neighbors_utility": 0.6232385186664491
+    },
+    {
+      "request_id": "c452707fda317b19c2dab53cb83ba138a357481ad6c6961e661154c6233be3b8",
+      "model": 3,
+      "neighbors": 7,
+      "model_utility": 0.6136948133677211,
+      "neighbors_utility": 0.4908557397751542
+    },
+    {
+      "request_id": "10dcdba80af520232dbbb24ff21e9a6532c8186c88797b9cb4e6e6dce04f1e8f",
+      "model": 9,
+      "neighbors": 6,
+      "model_utility": 0.041235490048211004,
+      "neighbors_utility": 0.6293296526502422
+    },
+    {
+      "request_id": "d121cd8f0a8f06a4018fcb6d00c3f21cda965423cb94928c3bb6422ce3516bb4",
+      "model": 9,
+      "neighbors": 7,
+      "model_utility": -0.19805670320606983,
+      "neighbors_utility": 0.530825672304575
+    },
+    {
+      "request_id": "19cda0fca2670cf198d795620eaae06462d8ec55f41293aea38904ab30726525",
+      "model": 9,
+      "neighbors": 7,
+      "model_utility": 0.4924067670294529,
+      "neighbors_utility": 0.5687927809238412
+    },
+    {
+      "request_id": "8740cb25c815fde86be8afe60f04fd0acabecc935cf449e01381a80a9bf46c28",
+      "model": 1,
+      "neighbors": 7,
+      "model_utility": 0.8220441289462228,
+      "neighbors_utility": 0.7960842980674221
+    },
+    {
+      "request_id": "50ea8e068903221768db09b7d1da4958f47e21810862ee2b19c998e308a45dca",
+      "model": 1,
+      "neighbors": 4,
+      "model_utility": 0.8460531811072375,
+      "neighbors_utility": 0.8069395993006445
+    },
+    {
+      "request_id": "2c24ad4fb1eea960558a305db832d51c97aa2b3beea9b1ed9835ec7616119526",
+      "model": 1,
+      "neighbors": 7,
+      "model_utility": 0.7102224444859839,
+      "neighbors_utility": 0.656926323465671
+    },
+    {
+      "request_id": "f9aa5c8bb5c52b8dce57e95b8591acbf156a42345af55193e05a0e3a95fe7db3",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.6051206535059627,
+      "neighbors_utility": 0.6051206535059627
+    },
+    {
+      "request_id": "011a313869a51c73576202e35a1454692ca34f56a18798a1acbef797c1910126",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": 0.7120191288811062,
+      "neighbors_utility": 0.7431297160638781
+    },
+    {
+      "request_id": "7ede531f891e0de4fb5bae2b3a85d2e016ce70e7bb194c316cac86fc95a29b40",
+      "model": 1,
+      "neighbors": 4,
+      "model_utility": -0.5097874951027455,
+      "neighbors_utility": 0.06562082789523088
+    },
+    {
+      "request_id": "3cb805aa8c3d97697c62ff712e4c2d692838d6fd40baa5a654e8d065dd472796",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": 0.712728978333933,
+      "neighbors_utility": 0.7692822578433804
+    },
+    {
+      "request_id": "3bd02c88d64eeee346dcd33697e87e4286a9807745b047cb75049f8254695ed1",
+      "model": 3,
+      "neighbors": 4,
+      "model_utility": -0.23420294966479138,
+      "neighbors_utility": -0.34970466193365257
+    },
+    {
+      "request_id": "a41a29d0e33e5323ae462472ede874799cc5a297451304dfd5cd07051d4f2af3",
+      "model": 1,
+      "neighbors": 6,
+      "model_utility": 0.8857221704172962,
+      "neighbors_utility": 0.9297987522136698
+    },
+    {
+      "request_id": "be5e04b475187bcde4c5e613947860e3afd1ff546a4e62f0bdd33d4dfed55020",
+      "model": 9,
+      "neighbors": 11,
+      "model_utility": 0.7142495793366882,
+      "neighbors_utility": 0.7438752426650205
+    },
+    {
+      "request_id": "947215e4fec2ca189f2f851312a3780ff3f3951b828cff09e9c200136d8bbfec",
+      "model": 9,
+      "neighbors": 9,
+      "model_utility": 0.7005101816545323,
+      "neighbors_utility": 0.7005101816545323
+    },
+    {
+      "request_id": "2cf97ba949f4e68c5e508cb28a74380fef23862d82ac272ea05cc5e6a5b19a77",
+      "model": 1,
+      "neighbors": 6,
+      "model_utility": 0.8934903799078111,
+      "neighbors_utility": 0.9386449099604077
+    },
+    {
+      "request_id": "fed4d42163fecc33e9571c51c850a461da266a424c1e73027bf1301672f67f0e",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.6359003656444777,
+      "neighbors_utility": 0.6359003656444777
+    },
+    {
+      "request_id": "0a419fc1280ae7390cd80cb2ae39e5e1192d0e06db8572cea9a3049885526a11",
+      "model": 14,
+      "neighbors": 9,
+      "model_utility": 0.2128320958350081,
+      "neighbors_utility": 0.6481119263950087
+    },
+    {
+      "request_id": "ab1c5d59bd76830c0fb1211859f9f9a25a97110e1063edd9152a51ce62c2031a",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": -0.160073569394156,
+      "neighbors_utility": 0.005306575836058258
+    },
+    {
+      "request_id": "fd35d4c8494df6a4828e342369ad8a70174350001fd12ee6aa1400f06c8da710",
+      "model": 1,
+      "neighbors": 6,
+      "model_utility": 0.8369216028510228,
+      "neighbors_utility": 0.8306964361632644
+    },
+    {
+      "request_id": "6359386753c8c475b09227b1082e65d1a2b117a812911d9fe2b67885fc97dffa",
+      "model": 1,
+      "neighbors": 8,
+      "model_utility": 0.6801407567880593,
+      "neighbors_utility": 0.6831013428463928
+    },
+    {
+      "request_id": "25d23841e340135d3e2d8f6eb08b26f9d7a47d89bf34a17aa13334c9e77404eb",
+      "model": 1,
+      "neighbors": 7,
+      "model_utility": 0.9009852057821938,
+      "neighbors_utility": 0.8917167800552459
+    },
+    {
+      "request_id": "426162dbea25309c53b6189e987ada47321b31bb9e6d489e8944b68684a6da61",
+      "model": 1,
+      "neighbors": 7,
+      "model_utility": 0.909482035889067,
+      "neighbors_utility": 0.895985762371572
+    },
+    {
+      "request_id": "6a91f65e2e0cfb1882c9aceee25dcc64395c2ebff43441c12372c2e76be2ee30",
+      "model": 1,
+      "neighbors": 8,
+      "model_utility": 0.6143413705484664,
+      "neighbors_utility": 0.6519025311800722
+    },
+    {
+      "request_id": "ddd1a2762c4129aac7780c68d08c19ac5bb7c25f54db8264282eaa9da6d6ed37",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": -0.9978522357362689,
+      "neighbors_utility": -0.39480894300915104
+    },
+    {
+      "request_id": "57c18894e3f9829f7d95916a90c61fa9fe15261c457eaede67b504b7454f4646",
+      "model": 1,
+      "neighbors": 12,
+      "model_utility": -0.9955103149414062,
+      "neighbors_utility": -0.9775907204367897
+    },
+    {
+      "request_id": "15ceb19c80d333f6788c36e609553f4c6f94d26bf09bda41228555e0033be3e8",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": -0.945100928104285,
+      "neighbors_utility": -0.3697329533527029
+    },
+    {
+      "request_id": "e1c35ba3e59c3b9bfd300ecd15247b35d069b50e2bac30c6dd126c244cd840e2",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": -0.9099561941185291,
+      "neighbors_utility": -0.9099561941185291
+    },
+    {
+      "request_id": "4f6cb3726ca3c50daaadd05cabe61b482fb6aabfa735463b591abf0c328db57c",
+      "model": 1,
+      "neighbors": 2,
+      "model_utility": -0.9961403766480915,
+      "neighbors_utility": -0.8266758296252927
+    },
+    {
+      "request_id": "aa1fa42b6adb495f7b3c7f57d10896e9791e9c8f8c46ecda0f547b7991cc0ca6",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": -0.9957460450356934,
+      "neighbors_utility": -0.1997481455933367
+    },
+    {
+      "request_id": "b017fd7cdcab0b4c13382d2187316a1ad72db8c5cb300712652236c175d553fb",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.5873998788773949,
+      "neighbors_utility": 0.5873998788773949
+    },
+    {
+      "request_id": "a3953ee792e69c1cf9a345e8dae147000c3c74957717df7cb0470c86c372fe15",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": -0.9969885307400932,
+      "neighbors_utility": -0.2508537949124936
+    },
+    {
+      "request_id": "9d542b957036f497c4ddb3a50edbc64f689715a3984a7ca30e9a16ab4406b567",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": -0.9669646765506629,
+      "neighbors_utility": -0.9669646765506629
+    },
+    {
+      "request_id": "dda2ab6c76c3de5b9111f4a6255e2f4180755bae546ca6ad05817a8d61c5512a",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": -0.9964865308357007,
+      "neighbors_utility": -0.9632125221946023
+    },
+    {
+      "request_id": "c53d86ec00cff3b675b521226f5bd46de3cc937240c4351f99e91d2909c28e06",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.3838507713888458,
+      "neighbors_utility": 0.3838507713888458
+    },
+    {
+      "request_id": "85fa45ff874a60c4da275d503e1964aa5698253364843a3fd960ed825ba60fae",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": -0.9960639581853693,
+      "neighbors_utility": -0.9889763361150568
+    },
+    {
+      "request_id": "9115cf44a6e44a6a25a2c6f1bbeca7c4e4a54ec46b8d360e9763730ca8d8eef9",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.8719413278087609,
+      "neighbors_utility": 0.8719413278087609
+    },
+    {
+      "request_id": "ab7919d1645a6c6707f516ec5b8d7f6db29c4ca3d0abcb72f092b9cd3fdb2594",
+      "model": 1,
+      "neighbors": 7,
+      "model_utility": -0.9968315550335082,
+      "neighbors_utility": -0.9643616079817566
+    },
+    {
+      "request_id": "1b37525333a5dfbddfb1ae72fd2b01b3ccb3d8ebcfc0b91ae8e13c203f12773a",
+      "model": 1,
+      "neighbors": 7,
+      "model_utility": -0.993916839215472,
+      "neighbors_utility": -0.9517325208515377
+    },
+    {
+      "request_id": "36f7558fcc8d7e51162470a4f63ba90e06547dfe27922e18daa266d358a02930",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.5964491591643986,
+      "neighbors_utility": 0.5964491591643986
+    },
+    {
+      "request_id": "4157a7242ae14e814813805b4b2fab0c62b679f85daea588319bcab0d6ddef08",
+      "model": 1,
+      "neighbors": 8,
+      "model_utility": -0.9960077707001658,
+      "neighbors_utility": -0.9978796597567472
+    },
+    {
+      "request_id": "ab887d2343fab55d88df3d1e1d4fcbcc33915a98c04e40acef191e25f7604265",
+      "model": 1,
+      "neighbors": 8,
+      "model_utility": -0.8369935020536684,
+      "neighbors_utility": -0.9979693710789537
+    },
+    {
+      "request_id": "ce6d8113ce582f4718a2485f29e44872dbf3aa70f02c67b201d44eccc2ed5a4c",
+      "model": 1,
+      "neighbors": 4,
+      "model_utility": -0.9964010956735322,
+      "neighbors_utility": -0.8825814611072973
+    },
+    {
+      "request_id": "b114295ab83c1fc1d7899ed49b61f0f73e328f8490f8018bc638fef2cf615069",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": 0.2865527550972659,
+      "neighbors_utility": -0.8358473265627746
+    },
+    {
+      "request_id": "28e25b7b4935063be36495a1508fa9fc13d50c45a94e959d9ff74de6a6713845",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": 0.6530134276566883,
+      "neighbors_utility": -0.3872578458425669
+    },
+    {
+      "request_id": "2cfbbde6437b9ddab6707b265aa105cf58848558fe9bfbbf869f8b6a04e9cefa",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": -0.9967816265115093,
+      "neighbors_utility": -0.19449543061740798
+    },
+    {
+      "request_id": "7109a25ce1bffec37bda0a031cb6bf4b3e06816c0f2582a36ec6e066f790d19c",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": 0.09194105817615919,
+      "neighbors_utility": -0.5083300211545917
+    },
+    {
+      "request_id": "650cc6f848cac9a88068036b82a6a682ccf5ec092db2423deaafb8e0cee1584d",
+      "model": 1,
+      "neighbors": 10,
+      "model_utility": -0.9972162082058567,
+      "neighbors_utility": -0.28590112824078906
+    },
+    {
+      "request_id": "99a974801cdc89a9c5d06ed6f002bef01ec2424205b755af82082e66034ad275",
+      "model": 1,
+      "neighbors": 3,
+      "model_utility": -0.9953079896869081,
+      "neighbors_utility": -0.9829985410748106
+    },
+    {
+      "request_id": "881869c53a530af03bd6b635210c9088de9327578e11aa387d29956153d927dd",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.6024671777344426,
+      "neighbors_utility": 0.6024671777344426
+    },
+    {
+      "request_id": "cbd2cb5eae515f7b6d0f5b3a4560aaee93b77440f17dd9ea34f95c425a923c18",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.22177327565010171,
+      "neighbors_utility": 0.22177327565010171
+    },
+    {
+      "request_id": "b6bf0466884b523bf60197c58dc126b43aae9228c10c2d3cbe5ca6d910004528",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.4413225140712687,
+      "neighbors_utility": 0.4413225140712687
+    },
+    {
+      "request_id": "828b0ff1e61e6076a52ba5d16b1641365b9537ad81b68180f76e983587e5dda9",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": 0.4676292530513502,
+      "neighbors_utility": 0.4676292530513502
+    },
+    {
+      "request_id": "10b4d6d242be588c75b75502f9033b7019928f4e4457c1b121f4743dc42a9917",
+      "model": 1,
+      "neighbors": 1,
+      "model_utility": -0.07712098023611219,
+      "neighbors_utility": -0.07712098023611219
+    },
+    {
+      "request_id": "f55c7e9b43e97206690b8352a14b6a43162489b26ceea64423790f106e855a4e",
+      "model": 1,
+      "neighbors": 7,
+      "model_utility": -0.9959426323025933,
+      "neighbors_utility": -0.9962922906195367
+    },
+    {
+      "request_id": "f95d981a66e53a0fa8fc201ebf46ec091f577b4824df39f950d1d4d244678bb2",
+      "model": 1,
+      "neighbors": 7,
+      "model_utility": -0.9975472139514132,
+      "neighbors_utility": -0.9912342124672202
+    }
+  ]
+}

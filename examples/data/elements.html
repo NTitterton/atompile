@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Element coverage · AtomPile v1</title>
+<style>
+:root {
+ color-scheme:light dark;
+ --bg:Canvas; --ink:CanvasText;
+ --quiet:color-mix(in srgb,var(--ink) 72%,var(--bg));
+ --rule:color-mix(in srgb,var(--ink) 17%,var(--bg));
+ --first:#0e695e; --active:#b13717; --tile-ink:var(--bg);
+ font-family:ui-sans-serif,system-ui,sans-serif;
+ background:var(--bg);color:var(--ink);
+}
+@media(prefers-color-scheme:dark){:root{--first:#92e5c5;--active:#ffae87}}
+*{box-sizing:border-box}
+body{max-width:1150px;margin:0 auto;padding:clamp(12px,3.8vw,44px)}
+header,section,.scale,.key{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header{justify-content:space-between}
+header{align-items:end;margin-bottom:1.45rem}
+a{color:var(--first)}
+h1{font-size:clamp(24px,3.3vw,38px);letter-spacing:-.04em;font-weight:650;margin:.1em 0 0}
+p,label,#ordinal{font-size:.9rem;color:var(--quiet);line-height:1.55;margin:0}
+.eyebrow{letter-spacing:.1em;font-size:.75rem;font-weight:680;color:var(--first)}
+label{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select{font:inherit;font-size:1rem;background:var(--bg);color:var(--ink);border:1px solid var(--rule);max-width:100%;padding:10px;border-radius:6px}
+section{border-block:1px solid var(--rule);padding:14px 0;margin-bottom:20px;gap:clamp(14px,3vw,34px);font-variant-numeric:tabular-nums}
+#symbol{font-size:2.6rem;font-weight:580;line-height:1;color:var(--first)}
+#count{font-size:clamp(22px,2.6vw,32px);font-weight:560;letter-spacing:-.02em}
+#detail{flex:1 1 200px;font-size:.95rem;line-height:1.45;color:var(--quiet)}
+#grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:5px}
+button{font:560 1rem ui-sans-serif,system-ui,sans-serif;min-height:44px;border-radius:6px;padding:0;border:0;color:var(--ink);grid-column:var(--col);grid-row:var(--period);aspect-ratio:1.07;cursor:pointer;width:100%}
+button:hover{font-weight:800;text-decoration:underline}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
+button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--active);z-index:1;font-weight:800}
+button:focus-visible[aria-pressed=true]{outline-style:dotted}
+[data-band="0"]{background:color-mix(in srgb,var(--ink) 5%,var(--bg));color:var(--quiet)}
+[data-band="1"]{background:color-mix(in srgb,var(--first) 15%,var(--bg))}
+[data-band="2"]{background:color-mix(in srgb,var(--first) 33%,var(--bg))}
+[data-band="3"]{background:color-mix(in srgb,var(--first) 51%,var(--bg))}
+[data-band="4"]{background:color-mix(in srgb,var(--first) 88%,var(--bg));color:var(--tile-ink)}
+[data-band="5"]{background:var(--first);color:var(--tile-ink)}
+#grid>span{align-self:center;text-align:center;line-height:1;font-size:11px;color:var(--quiet)}
+.key{gap:6px}.key i{width:16px;height:16px;border-radius:4px}
+.scale{margin:22px 0;gap:8px 18px;font-size:13px;color:var(--quiet)}
+footer{border-top:1px solid var(--rule);padding-top:16px;max-width:76ch}
+@media(max-width:940px){
+ #grid{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+ button{grid-row:auto;grid-column:auto}
+ #grid>span{display:none}
+ section{background:var(--bg);position:sticky;top:0;z-index:2;padding:9px 0}
+ #detail{font-size:.85rem}
+}
+@media(max-width:430px){#detail{flex-basis:100%}section{gap:6px 14px}label{gap:5px}}
+@media(forced-colors:active){button{border:1px solid ButtonText}button[aria-pressed=true]{text-decoration:underline;outline:3px solid Highlight}}
+</style>
+</head>
+<body>
+<header>
+ <div><p class="eyebrow">ATOMPILE &nbsp; / &nbsp; V1</p><h1>Element coverage</h1></div>
+ <label>Count
+ <select id="metric">
+  <option value="sites">Atom positions</option>
+  <option value="sites_with_forces">Positions with forces</option>
+  <option value="frames">Physical frames</option>
+  <option value="geometries">Distinct geometries</option>
+  <option value="fit_geometries">Geometries used for fitting</option>
+  <option value="sites_in_fit_geometries">Positions in fitting geometries</option>
+ </select></label>
+</header>
+<section aria-live="polite" aria-atomic="true" aria-label="Selected element">
+ <div><div id="symbol"></div><div id="ordinal"></div></div>
+ <div><div id="count"></div><p id="share"></p></div>
+ <div id="detail"></div>
+</section>
+<div id="grid" role="group" aria-label="Elements in atomic-number order"></div>
+<div class="scale" id="scale" role="group" aria-label="Count scale"></div>
+<footer>
+ <p id="note"></p>
+ <p><a href="pairs.html">Compare separations between two elements</a> · <a href="breakdown.html">Explore the data</a></p>
+ <p>Fitting covers the distinct structures behind the placement and force questions used in supervision and self-play. A prompt can show only a few sites from a structure. The CAD and machine simulations are separate.</p>
+</footer>
+<noscript>Open reports/elements.csv in the checkout for the numeric table.</noscript>
+<script id="element-data" type="application/json">{"snapshot":"20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122","rows":[{"Z":1,"element":"H","sources":35,"frames":22885412,"geometries":22516087,"sites":423686936,"sites_with_forces":293221731,"fit_geometries":18274,"sites_in_fit_geometries":286285},{"Z":2,"element":"He","sources":10,"frames":3848,"geometries":3271,"sites":9253,"sites_with_forces":9253,"fit_geometries":22,"sites_in_fit_geometries":287},{"Z":3,"element":"Li","sources":22,"frames":525957,"geometries":514106,"sites":2668274,"sites_with_forces":2667636,"fit_geometries":1912,"sites_in_fit_geometries":13509},{"Z":4,"element":"Be","sources":22,"frames":265563,"geometries":261265,"sites":1159491,"sites_with_forces":1159266,"fit_geometries":1029,"sites_in_fit_geometries":6826},{"Z":5,"element":"B","sources":28,"frames":905037,"geometries":719756,"sites":6152267,"sites_with_forces":6149500,"fit_geometries":3244,"sites_in_fit_geometries":43516},{"Z":6,"element":"C","sources":48,"frames":22711086,"geometries":22198140,"sites":338899590,"sites_with_forces":253286482,"fit_geometries":24814,"sites_in_fit_geometries":1016947},{"Z":7,"element":"N","sources":37,"frames":18449564,"geometries":18123902,"sites":66655159,"sites_with_forces":49718959,"fit_geometries":11210,"sites_in_fit_geometries":73356},{"Z":8,"element":"O","sources":35,"frames":5843105,"geometries":5787839,"sites":34718310,"sites_with_forces":33040845,"fit_geometries":11833,"sites_in_fit_geometries":240632},{"Z":9,"element":"F","sources":28,"frames":1283059,"geometries":1259547,"sites":6951738,"sites_with_forces":6708078,"fit_geometries":1493,"sites_in_fit_geometries":17129},{"Z":10,"element":"Ne","sources":4,"frames":3572,"geometries":3026,"sites":5259,"sites_with_forces":5259,"fit_geometries":28,"sites_in_fit_geometries":30},{"Z":11,"element":"Na","sources":25,"frames":560508,"geometries":544685,"sites":6138215,"sites_with_forces":6137987,"fit_geometries":1281,"sites_in_fit_geometries":15788},{"Z":12,"element":"Mg","sources":24,"frames":377138,"geometries":368661,"sites":2176362,"sites_with_forces":2175650,"fit_geometries":1462,"sites_in_fit_geometries":16353},{"Z":13,"element":"Al","sources":29,"frames":655548,"geometries":646983,"sites":10444052,"sites_with_forces":10443354,"fit_geometries":3218,"sites_in_fit_geometries":150691},{"Z":14,"element":"Si","sources":32,"frames":1071442,"geometries":1035713,"sites":11494054,"sites_with_forces":11400021,"fit_geometries":3744,"sites_in_fit_geometries":68772},{"Z":15,"element":"P","sources":28,"frames":1221680,"geometries":1198644,"sites":10436043,"sites_with_forces":10418868,"fit_geometries":1928,"sites_in_fit_geometries":22956},{"Z":16,"element":"S","sources":30,"frames":1924348,"geometries":1902359,"sites":19015260,"sites_with_forces":18789836,"fit_geometries":2499,"sites_in_fit_geometries":35787},{"Z":17,"element":"Cl","sources":30,"frames":1724465,"geometries":1699294,"sites":12615249,"sites_with_forces":12480163,"fit_geometries":2042,"sites_in_fit_geometries":19315},{"Z":18,"element":"Ar","sources":7,"frames":3642,"geometries":3084,"sites":4677,"sites_with_forces":4677,"fit_geometries":21,"sites_in_fit_geometries":25},{"Z":19,"element":"K","sources":25,"frames":561870,"geometries":548374,"sites":4759093,"sites_with_forces":4758885,"fit_geometries":1444,"sites_in_fit_geometries":13580},{"Z":20,"element":"Ca","sources":26,"frames":480249,"geometries":471332,"sites":6041151,"sites_with_forces":6040634,"fit_geometries":1528,"sites_in_fit_geometries":17727},{"Z":21,"element":"Sc","sources":26,"frames":373662,"geometries":366516,"sites":4063372,"sites_with_forces":4063144,"fit_geometries":1481,"sites_in_fit_geometries":12503},{"Z":22,"element":"Ti","sources":28,"frames":460445,"geometries":454838,"sites":8199390,"sites_with_forces":8198922,"fit_geometries":1893,"sites_in_fit_geometries":45466},{"Z":23,"element":"V","sources":26,"frames":440051,"geometries":431613,"sites":4704167,"sites_with_forces":4703393,"fit_geometries":1157,"sites_in_fit_geometries":12284},{"Z":24,"element":"Cr","sources":27,"frames":527760,"geometries":517300,"sites":3566084,"sites_with_forces":3565677,"fit_geometries":1242,"sites_in_fit_geometries":10291},{"Z":25,"element":"Mn","sources":26,"frames":576734,"geometries":565172,"sites":3715976,"sites_with_forces":3715579,"fit_geometries":1350,"sites_in_fit_geometries":9221},{"Z":26,"element":"Fe","sources":27,"frames":488188,"geometries":477325,"sites":3507000,"sites_with_forces":3506609,"fit_geometries":1516,"sites_in_fit_geometries":28343},{"Z":27,"element":"Co","sources":26,"frames":485437,"geometries":474649,"sites":3995433,"sites_with_forces":3995103,"fit_geometries":1907,"sites_in_fit_geometries":11659},{"Z":28,"element":"Ni","sources":26,"frames":572354,"geometries":563517,"sites":6013177,"sites_with_forces":6012881,"fit_geometries":1462,"sites_in_fit_geometries":14505},{"Z":29,"element":"Cu","sources":29,"frames":939131,"geometries":926447,"sites":9496473,"sites_with_forces":9495865,"fit_geometries":7084,"sites_in_fit_geometries":96991},{"Z":30,"element":"Zn","sources":28,"frames":575769,"geometries":567167,"sites":6279726,"sites_with_forces":6278979,"fit_geometries":2613,"sites_in_fit_geometries":29509},{"Z":31,"element":"Ga","sources":25,"frames":490232,"geometries":480597,"sites":7494200,"sites_with_forces":7493635,"fit_geometries":1105,"sites_in_fit_geometries":16586},{"Z":32,"element":"Ge","sources":25,"frames":455153,"geometries":442000,"sites":5496520,"sites_with_forces":5495739,"fit_geometries":1139,"sites_in_fit_geometries":14476},{"Z":33,"element":"As","sources":26,"frames":1472667,"geometries":1449570,"sites":9980318,"sites_with_forces":9979155,"fit_geometries":1791,"sites_in_fit_geometries":15350},{"Z":34,"element":"Se","sources":25,"frames":1779721,"geometries":1758860,"sites":15755662,"sites_with_forces":15752796,"fit_geometries":2147,"sites_in_fit_geometries":24536},{"Z":35,"element":"Br","sources":23,"frames":1298747,"geometries":1281426,"sites":6748169,"sites_with_forces":6743999,"fit_geometries":1445,"sites_in_fit_geometries":8780},{"Z":36,"element":"Kr","sources":10,"frames":3555,"geometries":2927,"sites":5500,"sites_with_forces":5500,"fit_geometries":32,"sites_in_fit_geometries":37},{"Z":37,"element":"Rb","sources":25,"frames":423774,"geometries":414624,"sites":3153971,"sites_with_forces":3153840,"fit_geometries":986,"sites_in_fit_geometries":9115},{"Z":38,"element":"Sr","sources":25,"frames":380627,"geometries":372220,"sites":3872495,"sites_with_forces":3871996,"fit_geometries":1096,"sites_in_fit_geometries":12086},{"Z":39,"element":"Y","sources":26,"frames":405513,"geometries":398560,"sites":4338531,"sites_with_forces":4338257,"fit_geometries":1548,"sites_in_fit_geometries":13261},{"Z":40,"element":"Zr","sources":27,"frames":349292,"geometries":343579,"sites":4780256,"sites_with_forces":4780004,"fit_geometries":1323,"sites_in_fit_geometries":13163},{"Z":41,"element":"Nb","sources":27,"frames":378812,"geometries":374282,"sites":4083016,"sites_with_forces":4082470,"fit_geometries":1239,"sites_in_fit_geometries":13154},{"Z":42,"element":"Mo","sources":27,"frames":324350,"geometries":319878,"sites":3408249,"sites_with_forces":3407855,"fit_geometries":1123,"sites_in_fit_geometries":10571},{"Z":43,"element":"Tc","sources":23,"frames":160982,"geometries":158634,"sites":1595818,"sites_with_forces":1595665,"fit_geometries":615,"sites_in_fit_geometries":3560},{"Z":44,"element":"Ru","sources":27,"frames":342907,"geometries":338357,"sites":3209099,"sites_with_forces":3208971,"fit_geometries":1211,"sites_in_fit_geometries":9169},{"Z":45,"element":"Rh","sources":27,"frames":415947,"geometries":409736,"sites":4989857,"sites_with_forces":4989718,"fit_geometries":1426,"sites_in_fit_geometries":14362},{"Z":46,"element":"Pd","sources":26,"frames":613462,"geometries":607769,"sites":7580493,"sites_with_forces":7580257,"fit_geometries":1605,"sites_in_fit_geometries":17613},{"Z":47,"element":"Ag","sources":26,"frames":1024530,"geometries":1015767,"sites":6951375,"sites_with_forces":6950960,"fit_geometries":2036,"sites_in_fit_geometries":16206},{"Z":48,"element":"Cd","sources":26,"frames":544867,"geometries":538715,"sites":3857688,"sites_with_forces":3857222,"fit_geometries":1264,"sites_in_fit_geometries":11777},{"Z":49,"element":"In","sources":25,"frames":1159021,"geometries":1147690,"sites":8566472,"sites_with_forces":8565867,"fit_geometries":1503,"sites_in_fit_geometries":14158},{"Z":50,"element":"Sn","sources":26,"frames":600961,"geometries":594737,"sites":5804774,"sites_with_forces":5803485,"fit_geometries":1166,"sites_in_fit_geometries":12274},{"Z":51,"element":"Sb","sources":26,"frames":579235,"geometries":571482,"sites":5208006,"sites_with_forces":5206567,"fit_geometries":1523,"sites_in_fit_geometries":13812},{"Z":52,"element":"Te","sources":26,"frames":1456292,"geometries":1436457,"sites":12312923,"sites_with_forces":12309858,"fit_geometries":1846,"sites_in_fit_geometries":17782},{"Z":53,"element":"I","sources":22,"frames":1223997,"geometries":1207527,"sites":6236752,"sites_with_forces":6233934,"fit_geometries":1160,"sites_in_fit_geometries":7201},{"Z":54,"element":"Xe","sources":13,"frames":4282,"geometries":3603,"sites":7581,"sites_with_forces":7578,"fit_geometries":32,"sites_in_fit_geometries":62},{"Z":55,"element":"Cs","sources":24,"frames":337611,"geometries":328670,"sites":2058086,"sites_with_forces":2058086,"fit_geometries":939,"sites_in_fit_geometries":6512},{"Z":56,"element":"Ba","sources":22,"frames":285943,"geometries":278776,"sites":1366333,"sites_with_forces":1365922,"fit_geometries":929,"sites_in_fit_geometries":7466},{"Z":57,"element":"La","sources":21,"frames":315086,"geometries":298950,"sites":1354112,"sites_with_forces":1353963,"fit_geometries":939,"sites_in_fit_geometries":6006},{"Z":58,"element":"Ce","sources":22,"frames":170124,"geometries":162571,"sites":472347,"sites_with_forces":472254,"fit_geometries":354,"sites_in_fit_geometries":1458},{"Z":59,"element":"Pr","sources":20,"frames":161456,"geometries":158792,"sites":847796,"sites_with_forces":847748,"fit_geometries":462,"sites_in_fit_geometries":3710},{"Z":60,"element":"Nd","sources":21,"frames":216658,"geometries":212782,"sites":983723,"sites_with_forces":983651,"fit_geometries":526,"sites_in_fit_geometries":4790},{"Z":61,"element":"Pm","sources":18,"frames":169376,"geometries":166646,"sites":786207,"sites_with_forces":786207,"fit_geometries":449,"sites_in_fit_geometries":2821},{"Z":62,"element":"Sm","sources":20,"frames":200684,"geometries":196539,"sites":847210,"sites_with_forces":847160,"fit_geometries":424,"sites_in_fit_geometries":3242},{"Z":63,"element":"Eu","sources":19,"frames":105235,"geometries":93311,"sites":268244,"sites_with_forces":268214,"fit_geometries":104,"sites_in_fit_geometries":265},{"Z":64,"element":"Gd","sources":19,"frames":79699,"geometries":71012,"sites":197659,"sites_with_forces":197625,"fit_geometries":108,"sites_in_fit_geometries":239},{"Z":65,"element":"Tb","sources":20,"frames":197490,"geometries":194117,"sites":752095,"sites_with_forces":752020,"fit_geometries":378,"sites_in_fit_geometries":2702},{"Z":66,"element":"Dy","sources":20,"frames":206288,"geometries":202498,"sites":856305,"sites_with_forces":856266,"fit_geometries":441,"sites_in_fit_geometries":3394},{"Z":67,"element":"Ho","sources":20,"frames":210244,"geometries":204665,"sites":853484,"sites_with_forces":853433,"fit_geometries":409,"sites_in_fit_geometries":3149},{"Z":68,"element":"Er","sources":20,"frames":217839,"geometries":209162,"sites":865051,"sites_with_forces":864987,"fit_geometries":417,"sites_in_fit_geometries":3266},{"Z":69,"element":"Tm","sources":20,"frames":192448,"geometries":188326,"sites":746184,"sites_with_forces":746137,"fit_geometries":378,"sites_in_fit_geometries":2867},{"Z":70,"element":"Yb","sources":19,"frames":80064,"geometries":66027,"sites":173340,"sites_with_forces":173294,"fit_geometries":72,"sites_in_fit_geometries":485},{"Z":71,"element":"Lu","sources":22,"frames":89313,"geometries":82141,"sites":296424,"sites_with_forces":296372,"fit_geometries":642,"sites_in_fit_geometries":3780},{"Z":72,"element":"Hf","sources":27,"frames":318436,"geometries":314726,"sites":5529866,"sites_with_forces":5529655,"fit_geometries":1253,"sites_in_fit_geometries":12617},{"Z":73,"element":"Ta","sources":27,"frames":358901,"geometries":354382,"sites":4060900,"sites_with_forces":4060366,"fit_geometries":1233,"sites_in_fit_geometries":11173},{"Z":74,"element":"W","sources":27,"frames":279098,"geometries":275763,"sites":2188855,"sites_with_forces":2188449,"fit_geometries":1062,"sites_in_fit_geometries":8469},{"Z":75,"element":"Re","sources":26,"frames":293917,"geometries":286787,"sites":1948451,"sites_with_forces":1948203,"fit_geometries":618,"sites_in_fit_geometries":3748},{"Z":76,"element":"Os","sources":26,"frames":214288,"geometries":211713,"sites":1555995,"sites_with_forces":1555872,"fit_geometries":631,"sites_in_fit_geometries":4322},{"Z":77,"element":"Ir","sources":27,"frames":343042,"geometries":339043,"sites":3235029,"sites_with_forces":3234892,"fit_geometries":1418,"sites_in_fit_geometries":10786},{"Z":78,"element":"Pt","sources":26,"frames":491802,"geometries":487237,"sites":6030350,"sites_with_forces":6030153,"fit_geometries":1739,"sites_in_fit_geometries":17040},{"Z":79,"element":"Au","sources":26,"frames":667255,"geometries":662644,"sites":5860474,"sites_with_forces":5860197,"fit_geometries":1757,"sites_in_fit_geometries":14959},{"Z":80,"element":"Hg","sources":25,"frames":683947,"geometries":678601,"sites":4758339,"sites_with_forces":4757993,"fit_geometries":1336,"sites_in_fit_geometries":12799},{"Z":81,"element":"Tl","sources":25,"frames":1130823,"geometries":1118534,"sites":6421612,"sites_with_forces":6420948,"fit_geometries":1421,"sites_in_fit_geometries":11464},{"Z":82,"element":"Pb","sources":26,"frames":526348,"geometries":519049,"sites":3879256,"sites_with_forces":3878436,"fit_geometries":969,"sites_in_fit_geometries":6990},{"Z":83,"element":"Bi","sources":25,"frames":452579,"geometries":446449,"sites":3726218,"sites_with_forces":3724659,"fit_geometries":1106,"sites_in_fit_geometries":9204},{"Z":84,"element":"Po","sources":2,"frames":3575,"geometries":2959,"sites":4456,"sites_with_forces":4456,"fit_geometries":21,"sites_in_fit_geometries":22},{"Z":85,"element":"At","sources":2,"frames":3285,"geometries":2801,"sites":3845,"sites_with_forces":3845,"fit_geometries":19,"sites_in_fit_geometries":20},{"Z":86,"element":"Rn","sources":2,"frames":3497,"geometries":2940,"sites":4061,"sites_with_forces":4061,"fit_geometries":27,"sites_in_fit_geometries":34},{"Z":87,"element":"Fr","sources":2,"frames":3227,"geometries":2822,"sites":3758,"sites_with_forces":3758,"fit_geometries":20,"sites_in_fit_geometries":20},{"Z":88,"element":"Ra","sources":2,"frames":3237,"geometries":2774,"sites":3765,"sites_with_forces":3765,"fit_geometries":21,"sites_in_fit_geometries":23},{"Z":89,"element":"Ac","sources":18,"frames":144421,"geometries":142374,"sites":609447,"sites_with_forces":609446,"fit_geometries":445,"sites_in_fit_geometries":1946},{"Z":90,"element":"Th","sources":18,"frames":98410,"geometries":96307,"sites":320321,"sites_with_forces":320275,"fit_geometries":297,"sites_in_fit_geometries":1775},{"Z":91,"element":"Pa","sources":18,"frames":81538,"geometries":79597,"sites":211509,"sites_with_forces":211499,"fit_geometries":207,"sites_in_fit_geometries":635},{"Z":92,"element":"U","sources":18,"frames":68006,"geometries":65450,"sites":157373,"sites_with_forces":157246,"fit_geometries":202,"sites_in_fit_geometries":893},{"Z":93,"element":"Np","sources":17,"frames":68423,"geometries":66363,"sites":157663,"sites_with_forces":157642,"fit_geometries":214,"sites_in_fit_geometries":510},{"Z":94,"element":"Pu","sources":17,"frames":119764,"geometries":115214,"sites":306499,"sites_with_forces":306485,"fit_geometries":266,"sites_in_fit_geometries":790},{"Z":95,"element":"Am","sources":2,"frames":2885,"geometries":2469,"sites":3426,"sites_with_forces":3426,"fit_geometries":21,"sites_in_fit_geometries":25},{"Z":96,"element":"Cm","sources":2,"frames":2703,"geometries":2322,"sites":3159,"sites_with_forces":3159,"fit_geometries":20,"sites_in_fit_geometries":20},{"Z":97,"element":"Bk","sources":2,"frames":2792,"geometries":2402,"sites":3263,"sites_with_forces":3263,"fit_geometries":18,"sites_in_fit_geometries":19},{"Z":98,"element":"Cf","sources":2,"frames":2928,"geometries":2470,"sites":3436,"sites_with_forces":3436,"fit_geometries":19,"sites_in_fit_geometries":21},{"Z":99,"element":"Es","sources":2,"frames":3033,"geometries":2514,"sites":3517,"sites_with_forces":3517,"fit_geometries":16,"sites_in_fit_geometries":19},{"Z":100,"element":"Fm","sources":2,"frames":2961,"geometries":2464,"sites":3407,"sites_with_forces":3407,"fit_geometries":22,"sites_in_fit_geometries":24},{"Z":101,"element":"Md","sources":2,"frames":3146,"geometries":2623,"sites":3578,"sites_with_forces":3578,"fit_geometries":12,"sites_in_fit_geometries":12},{"Z":102,"element":"No","sources":2,"frames":3471,"geometries":2905,"sites":4048,"sites_with_forces":4048,"fit_geometries":19,"sites_in_fit_geometries":24},{"Z":103,"element":"Lr","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":104,"element":"Rf","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":105,"element":"Db","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":106,"element":"Sg","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":107,"element":"Bh","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":108,"element":"Hs","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":109,"element":"Mt","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":110,"element":"Ds","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":111,"element":"Rg","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":112,"element":"Cn","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":113,"element":"Nh","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":114,"element":"Fl","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":115,"element":"Mc","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":116,"element":"Lv","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":117,"element":"Ts","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0},{"Z":118,"element":"Og","sources":0,"frames":0,"geometries":0,"sites":0,"sites_with_forces":0,"fit_geometries":0,"sites_in_fit_geometries":0}],"totals":{"frames":36028913,"geometries":35226727,"sites":1217739432,"sites_with_forces":982292038,"fit_geometries":59989,"sites_in_fit_geometries":2805929}}</script>
+<script>
+"use strict";
+{
+ const $=id=>document.getElementById(id);
+ const data=JSON.parse($("element-data").textContent);
+ const fmt=new Intl.NumberFormat("en-US");
+ const pc=new Intl.NumberFormat("en-US",{style:"percent",maximumSignificantDigits:3});
+ const buttons=new Map();
+ const cutoffs=[0,1,1000,100000,1000000,10000000];
+ const bands=["0","1 – 999","1K – 99K","100K – 999K","1M – 9.9M","10M+"];
+ let selected="C";
+ function pos(n) {
+   if(n===1||n===2)return [1,n===1?1:18];
+   for(const [start,p] of [[3,2],[11,3]])if(n>=start&&n<start+8)return [p,n-start+(n-start<2?1:11)];
+   if(n<=36)return [4,n-18];
+   if(n<=54)return [5,n-36];
+   const i=n-(n<87?55:87),p=n<87?6:7;
+   if(i<2)return [p,i+1];
+   if(i<17)return [p+2,i+2];
+   return [p,i-13];
+ }
+ function display() {
+   const m=$("metric").value, total=data.totals[m], label=$("metric").selectedOptions[0].textContent.toLowerCase();
+   let coverage=0;
+   for(const r of data.rows){
+     const b=buttons.get(r.element),n=r[m];
+     if(n) coverage++;
+     b.dataset.band=String(cutoffs.filter(k=>n>=k).length-1);
+     b.setAttribute("aria-pressed",String(r.element===selected));
+     b.setAttribute("aria-label",r.element+", atomic number "+r.Z+", "+fmt.format(n)+" "+label);
+     if(r.element!==selected)continue;
+     $("symbol").textContent=r.element;
+     $("ordinal").textContent="Z = "+r.Z;
+     $("count").textContent=fmt.format(n);
+     $("share").textContent=pc.format(n/total)+" of "+fmt.format(total);
+     $("detail").textContent=r.sites?
+       fmt.format(r.frames)+" frames in "+fmt.format(r.sources)+(r.sources===1?" source. ":" sources. ")+
+       pc.format(r.sites_with_forces/r.sites)+" of positions have a force vector. "+
+       fmt.format(r.fit_geometries)+" fitting geometries contain "+r.element+".":
+       "No physical frame in this collection contains "+r.element+".";
+   }
+   $("note").textContent=coverage+" elements have "+label+". "+
+      (["frames","geometries","fit_geometries"].includes(m)?
+      "Each structure counts once per element it contains. Percentages can sum to more than 100%.":"Each atom position contributes once to the total.");
+ }
+ for(const r of data.rows){
+   const b=document.createElement("button"), [period,col]=pos(r.Z);
+   b.type="button";b.textContent=r.element;
+   b.style.setProperty("--col",col);b.style.setProperty("--period",period);
+   b.addEventListener("click",()=>{ selected=r.element; display(); });
+   buttons.set(r.element,b);$("grid").append(b);
+ }
+ for(const [line,range] of [[6,"57–71"],[7,"89–103"]]){
+   const span=document.createElement("span");
+   span.style.gridArea=line+" / 3";span.textContent=range;$("grid").append(span);
+ }
+ bands.forEach((label,i)=>{
+   const key=document.createElement("span"), swatch=document.createElement("i");
+   swatch.dataset.band=String(i);key.className="key";key.append(swatch,label);$("scale").append(key);
+ });
+ $("metric").addEventListener("change",display);
+ display();
+}
+</script>
+</body>
+</html>

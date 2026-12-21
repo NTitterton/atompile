@@ -1,0 +1,77 @@
+{
+  "version": "tasks-v1",
+  "counts": {
+    "repeated_inputs": 441,
+    "ambiguous_inputs": 187,
+    "train": 26217,
+    "validation": 2643,
+    "test": 2509,
+    "train_files": 2,
+    "validation_files": 1,
+    "test_files": 1
+  },
+  "tasks": {
+    "train": {
+      "population": 10174,
+      "species": 2039,
+      "vibration": 13365,
+      "angle": 355,
+      "shell": 284
+    },
+    "validation": {
+      "population": 1024,
+      "species": 291,
+      "vibration": 1244,
+      "shell": 38,
+      "angle": 46
+    },
+    "test": {
+      "population": 970,
+      "vibration": 1279,
+      "angle": 29,
+      "species": 207,
+      "shell": 24
+    }
+  },
+  "sources": {
+    "train": {
+      "pcq-b3lyp": 10177,
+      "pcq-pm6": 16040
+    },
+    "validation": {
+      "pcq-b3lyp": 1025,
+      "pcq-pm6": 1618
+    },
+    "test": {
+      "pcq-b3lyp": 970,
+      "pcq-pm6": 1539
+    }
+  },
+  "groups": {
+    "train": 3939,
+    "validation": 378,
+    "test": 363
+  },
+  "files": {
+    "train/0000.parquet": {
+      "rows": 25000,
+      "bytes": 3992873,
+      "sha256": "45433d1ee5c361b529eaa0ffa472f46c9835162ed58ae60bf6500cc349227d1a"
+    },
+    "train/0001.parquet": {
+      "rows": 1217,
+      "bytes": 243398,
+      "sha256": "9e1077373adec8623b5aca0e8a7344b1559657f5d6c39d26783f637c4e04cd2f"
+    },
+    "validation/0000.parquet": {
+      "rows": 2643,
+      "bytes": 431444,
+      "sha256": "98b68e3a45a76fe09dffd27e650a61604b38140a3d25e7e489a802795233ce88"
+    },
+    "test/0000.parquet": {
+      "rows": 2509,
+      "bytes": 411912,
+      "sha256": "037bc64e1b2ee9d83436dd22cdc63842c95515274ec9c6a988a35a5dfb24b7c8"
+    }
+  }
+}

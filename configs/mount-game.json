@@ -1,0 +1,15 @@
+{
+  "version": "mount-game-v1",
+  "origin": "tooth-v1",
+  "refine": {"first": 4, "span": 0.125, "axial": 0.75},
+  "protocol": {
+    "development": {"seed": 2857342, "pitch": [18,27,36,54], "load": [810,1350,-810], "dt": 0.01, "pitches": 16, "repeats": 1},
+    "evaluation": {"seed": 3394578, "pitch": [18,27,36,54], "load": [810,1350,-810], "dt": 0.005, "pitches": 16, "repeats": 2},
+    "transfer": {"seed": 9473209, "pitch": [24,42], "load": [540,1080,-1080], "dt": 0.005, "pitches": 16, "repeats": 2}
+  },
+  "variation": {"span": 0.23, "axial": 0.92, "scale": 0.01},
+  "weights": {"nominal": 0.15, "mean": 0.50, "challenger": 0.35},
+  "optimization": {"steps": 4096, "rate": 1.6, "support": 4},
+  "paired": {"seed": 83217, "draws": 4096},
+  "block": 12
+}

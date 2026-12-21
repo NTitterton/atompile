@@ -1,0 +1,30 @@
+{
+  "model": "86fdb1192d30bde788903da3c1353f35527cec138509e37f1e7d87939e5348ec",
+  "replica": "7281b621f1bbc12bde54fe2d8a76156002cd84f9fa803b5a46f9f172b2997c4d",
+  "arms": {
+    "angular": {
+      "penalty": 1e-07,
+      "sites": 32116391,
+      "max_coefficient_difference": 7.342428887113783e-10,
+      "max_loss_difference": 2.3703261575747092e-14
+    },
+    "pair": {
+      "penalty": 1e-07,
+      "sites": 32116391,
+      "max_coefficient_difference": 1.1496581464598421e-11,
+      "max_loss_difference": 6.63358257213531e-15
+    },
+    "small": {
+      "penalty": 1e-07,
+      "sites": 497722,
+      "max_coefficient_difference": 4.0657344158034903e-10,
+      "max_loss_difference": 1.091488011084607e-14
+    },
+    "omit": {
+      "penalty": 1e-07,
+      "sites": 32115497,
+      "max_coefficient_difference": 1.190297638231641e-09,
+      "max_loss_difference": 2.155914335943976e-14
+    }
+  }
+}

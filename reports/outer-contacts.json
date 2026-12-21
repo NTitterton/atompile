@@ -1,0 +1,578 @@
+{
+  "scheme": "outer-fragments-v1",
+  "method": "pbe-def2-svp-1",
+  "atoms": 115,
+  "analysis": "diagnostic",
+  "positive_gap": 1,
+  "excluded": 3,
+  "fractional_checked": 4,
+  "cases": {
+    "h15558-3-damped": {
+      "reference_57": {
+        "key": "h15558-2-damped",
+        "projected_ev_a": 3.688468498201172,
+        "force_check_error_ev_a": 0.00019109434803699088,
+        "sha256": "f0fd482e916a86cb659e33b640105d8c9b870ed822c9f7261034927c5ba40fc8"
+      },
+      "integer": null,
+      "rejection": {
+        "input_sha256": "e84ec57b741be88ce752567fe140e484c4ff95dcda33a24260f25d78d7518451",
+        "log_sha256": "aac779b3216bee4235f926f27b76ec01edad8e693c4af0a2894e28c5e0f950b3",
+        "script_sha256": "f1c90f4f6a12275afc619622051e2973e7c88373759953ed3741640a2342b09d",
+        "method": "pbe-def2-svp-1",
+        "control": {
+          "sha256": "7665bb68adbbe85c1623f6dd4460019d405aaea5cc25a95546aadc2bb61d7d54",
+          "source": "5a60be3f37e3de54a44d1555ab0aa05f37578368fe7e2641300fdbb9f5ea13d1",
+          "reference": "fda1855475cedcb39ef2cfa091cc16bca1214cf05ac5d8b6c1b6cb7b577daebc",
+          "max_force_error_ev_a": 6.804250939718148e-05,
+          "energy_error_ev": 2.5684130378067493e-09,
+          "orbital_residual": 1.9201428118950165e-06
+        },
+        "gap_hartree": -0.003232679027870805,
+        "orbital_residual": 1.6387023872484233e-06,
+        "energy_check_hartree": 1.2732925824820995e-11,
+        "newton": [
+          {
+            "energy_hartree": -2426.91025945142,
+            "gradient": 4.8e-05,
+            "seconds": 5839.2
+          },
+          {
+            "energy_hartree": -2426.91025945174,
+            "gradient": 1.8032e-05,
+            "seconds": 6955.8
+          },
+          {
+            "energy_hartree": -2426.91025945172,
+            "gradient": 1.639e-06,
+            "seconds": 7356.7
+          }
+        ],
+        "excluded": "Nonpositive gap with integer occupations"
+      },
+      "fractional": {
+        "atoms": 115,
+        "source": "e84ec57b741be88ce752567fe140e484c4ff95dcda33a24260f25d78d7518451",
+        "electronic_kelvin": 300,
+        "settings": {
+          "method": "pbe",
+          "spin": 0,
+          "charge": 0,
+          "max_cycle": 150,
+          "model": "RKS PBE-D3(BJ)",
+          "functional": "pbe,pbe",
+          "basis": "def2-svp",
+          "auxbasis": "def2-universal-jfit",
+          "grid": 1,
+          "conv_tol": 1e-09,
+          "atm": false,
+          "grid_response": true,
+          "memory_mb": 1800,
+          "packages": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "pyscf": "2.15.0",
+            "dftd3": "1.7.0"
+          }
+        },
+        "protocol": "thermal-rks-density-v3",
+        "guess": null,
+        "projected_force_ev_a": 2.981501106798776,
+        "free_slope_ev_a": 2.9814759218425024,
+        "internal_slope_ev_a": 2.869070009182906,
+        "error_ev_a": 2.5184956273349712e-05,
+        "net_force_ev_a": 3.7378021193923787e-10,
+        "orbitals": 1142,
+        "entropy_kb": 2.387356258863732,
+        "frontier_occupation": [
+          1.999999999999639,
+          1.4316809115410072,
+          0.5683190884593377,
+          0.0
+        ],
+        "gap_ev": 0.047771446228812645,
+        "states": {
+          "base": {
+            "sha256": "21c98ab53ac13f4191db45ecbd9ea6a45ebb666b593821a2d8d386206369f38e",
+            "steps": 43,
+            "density": "046018b1f045d06699f90688e11735185a729c7e721e082dc7f9f59b7f103863",
+            "energy_ev": -66046.95783573484,
+            "free_energy_ev": -66047.01955366833,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.993847698077486e-07,
+              "occupation": 7.958825916087875e-06,
+              "density": 2.5452483112379416e-05
+            }
+          },
+          "minus": {
+            "sha256": "992c891def6de3928353deaafa2fed6a2a0290decdadeb48109218f98e2187a6",
+            "steps": 29,
+            "density": "6a9ededeef274eaa058c27517e7a4513541c5b8c11fba214b561f3bd5053e412",
+            "energy_ev": -66046.95206986726,
+            "free_energy_ev": -66047.0135613677,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.462338049843523e-07,
+              "occupation": 7.733304645540784e-06,
+              "density": 2.569107895493241e-05
+            }
+          },
+          "plus": {
+            "sha256": "7823bbbfd4dbf9df72dbea021f902d49136e55fb0eed8b9c0cf735dc0fd9d75a",
+            "steps": 17,
+            "density": "fca2eb287b950bf06522b0645321b56985c3487d0f1c845be93a577074534fa3",
+            "energy_ev": -66046.9635461473,
+            "free_energy_ev": -66047.02548727138,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.1821244068037164e-07,
+              "occupation": 7.499725280024627e-06,
+              "density": 2.4379949471144473e-05
+            }
+          }
+        }
+      },
+      "changes": {
+        "fractional_minus_57_ev_a": -0.7069673914023964
+      }
+    },
+    "h15558-3-opened": {
+      "reference_57": {
+        "key": "h15558-2-opened",
+        "projected_ev_a": -2.2428639686449694,
+        "force_check_error_ev_a": 3.909822683478836e-05,
+        "sha256": "2ed471c92188823e10ec61373c8ede0e7b5601f0a9e6fd720fdcc7818e2ac9e0"
+      },
+      "integer": null,
+      "rejection": {
+        "input_sha256": "8f7044aa9025c440e951c6b753e55a0cac96c1fa665e538d4d5bd6a2e992d585",
+        "log_sha256": "2fce06592b00e5d160065b715a742031c263ea7541ff748450bd8b6bfbf2efe7",
+        "script_sha256": "f1c90f4f6a12275afc619622051e2973e7c88373759953ed3741640a2342b09d",
+        "method": "pbe-def2-svp-1",
+        "control": {
+          "sha256": "7665bb68adbbe85c1623f6dd4460019d405aaea5cc25a95546aadc2bb61d7d54",
+          "source": "5a60be3f37e3de54a44d1555ab0aa05f37578368fe7e2641300fdbb9f5ea13d1",
+          "reference": "fda1855475cedcb39ef2cfa091cc16bca1214cf05ac5d8b6c1b6cb7b577daebc",
+          "max_force_error_ev_a": 6.804250939718148e-05,
+          "energy_error_ev": 2.5684130378067493e-09,
+          "orbital_residual": 1.9201428118950165e-06
+        },
+        "gap_hartree": -0.0007863507305329864,
+        "orbital_residual": 1.196281925731628e-06,
+        "energy_check_hartree": 1.2732925824820995e-11,
+        "newton": [
+          {
+            "energy_hartree": -2426.92673787496,
+            "gradient": 0.000213172,
+            "seconds": 5210.1
+          },
+          {
+            "energy_hartree": -2426.92673789108,
+            "gradient": 2.1705e-05,
+            "seconds": 6847.3
+          },
+          {
+            "energy_hartree": -2426.92673789107,
+            "gradient": 1.196e-06,
+            "seconds": 7232.7
+          }
+        ],
+        "excluded": "Nonpositive gap with integer occupations"
+      },
+      "fractional": {
+        "atoms": 115,
+        "source": "8f7044aa9025c440e951c6b753e55a0cac96c1fa665e538d4d5bd6a2e992d585",
+        "electronic_kelvin": 300,
+        "settings": {
+          "method": "pbe",
+          "spin": 0,
+          "charge": 0,
+          "max_cycle": 150,
+          "model": "RKS PBE-D3(BJ)",
+          "functional": "pbe,pbe",
+          "basis": "def2-svp",
+          "auxbasis": "def2-universal-jfit",
+          "grid": 1,
+          "conv_tol": 1e-09,
+          "atm": false,
+          "grid_response": true,
+          "memory_mb": 1800,
+          "packages": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "pyscf": "2.15.0",
+            "dftd3": "1.7.0"
+          }
+        },
+        "protocol": "thermal-rks-density-v3",
+        "guess": "0b391fb38a2ebf22145f534bca976a967848b71fa8012f9bd71a0157d0830096",
+        "projected_force_ev_a": -2.2422274281299903,
+        "free_slope_ev_a": -2.2422144247684628,
+        "internal_slope_ev_a": -2.2446368348028045,
+        "error_ev_a": 1.3003361527541557e-05,
+        "net_force_ev_a": 4.3707661949128603e-10,
+        "orbitals": 1142,
+        "entropy_kb": 2.7318698331735005,
+        "frontier_occupation": [
+          2.0,
+          1.1424439036794307,
+          0.8575560963205836,
+          0.0
+        ],
+        "gap_ev": 0.014831751370434494,
+        "states": {
+          "base": {
+            "sha256": "0503a760d05862af8a404e75d4fff67868a9b0cec00abf7a1ecc22b9501d0ef3",
+            "steps": 31,
+            "density": "e69de62c771c3ffad21cb59b28f4b0036e9cb3cad83d0117ddadcaaf09c18477",
+            "energy_ev": -66047.33956677152,
+            "free_energy_ev": -66047.41019106985,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.064692274998473e-07,
+              "occupation": 1.0018823149771094e-05,
+              "density": 2.0382553734439082e-05
+            }
+          },
+          "minus": {
+            "sha256": "d8b068dfaa922349b1db3d21d0edb67d9ffdfe952323463cc8123c9854346c4a",
+            "steps": 34,
+            "density": "462bb041f10fb7667e3f41bab91e5632d581a724b3a17c1c4ccbd88eaa070f0c",
+            "energy_ev": -66047.34403729286,
+            "free_energy_ev": -66047.41465669416,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.790178705225592e-07,
+              "occupation": 1.2202451607823406e-05,
+              "density": 2.4959140359515737e-05
+            }
+          },
+          "plus": {
+            "sha256": "9289b673b2aa7854c250509d0dae16efda1d310a37c761a7a73b8e86d16c67a9",
+            "steps": 18,
+            "density": "f8e478e93f49978c69da34dd5556949a6ee080ba4a6171844c65c626cfc21db3",
+            "energy_ev": -66047.33505874552,
+            "free_energy_ev": -66047.40568783646,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.4894227836553183e-07,
+              "occupation": 1.132341730403219e-05,
+              "density": 2.302249385333135e-05
+            }
+          }
+        }
+      },
+      "changes": {
+        "fractional_minus_57_ev_a": 0.0006365405149790782
+      }
+    },
+    "h15703-3-damped": {
+      "reference_57": {
+        "key": "h15703-2-damped",
+        "projected_ev_a": 3.65649795929958,
+        "force_check_error_ev_a": 0.0002099952226704005,
+        "sha256": "541da7178c7f65f2949f445955f5403caebcafb8f3573e23c3e941295ee78141"
+      },
+      "integer": null,
+      "rejection": {
+        "input_sha256": "d3c25fb9959a18a2888b238d31625111e4a77d13ef9cc79df36123681c9dcc85",
+        "log_sha256": "11f23a85e7d8cb68c10a5100697743a9358a946b5a84a05d85361e68cabdd3e2",
+        "script_sha256": "f1c90f4f6a12275afc619622051e2973e7c88373759953ed3741640a2342b09d",
+        "method": "pbe-def2-svp-1",
+        "control": {
+          "sha256": "7665bb68adbbe85c1623f6dd4460019d405aaea5cc25a95546aadc2bb61d7d54",
+          "source": "5a60be3f37e3de54a44d1555ab0aa05f37578368fe7e2641300fdbb9f5ea13d1",
+          "reference": "fda1855475cedcb39ef2cfa091cc16bca1214cf05ac5d8b6c1b6cb7b577daebc",
+          "max_force_error_ev_a": 6.804250939718148e-05,
+          "energy_error_ev": 2.5684130378067493e-09,
+          "orbital_residual": 1.9201428118950165e-06
+        },
+        "gap_hartree": -0.00022522125643079094,
+        "orbital_residual": 1.7955845950677903e-06,
+        "energy_check_hartree": 2.546585164964199e-11,
+        "newton": [
+          {
+            "energy_hartree": -2426.91032275125,
+            "gradient": 0.001162128,
+            "seconds": 6040.5
+          },
+          {
+            "energy_hartree": -2426.91032297557,
+            "gradient": 6.054e-06,
+            "seconds": 8430.9
+          },
+          {
+            "energy_hartree": -2426.91032297552,
+            "gradient": 1.795e-06,
+            "seconds": 8832.9
+          }
+        ],
+        "excluded": "Nonpositive gap with integer occupations"
+      },
+      "fractional": {
+        "atoms": 115,
+        "source": "d3c25fb9959a18a2888b238d31625111e4a77d13ef9cc79df36123681c9dcc85",
+        "electronic_kelvin": 300,
+        "settings": {
+          "method": "pbe",
+          "spin": 0,
+          "charge": 0,
+          "max_cycle": 150,
+          "model": "RKS PBE-D3(BJ)",
+          "functional": "pbe,pbe",
+          "basis": "def2-svp",
+          "auxbasis": "def2-universal-jfit",
+          "grid": 1,
+          "conv_tol": 1e-09,
+          "atm": false,
+          "grid_response": true,
+          "memory_mb": 1800,
+          "packages": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "pyscf": "2.15.0",
+            "dftd3": "1.7.0"
+          }
+        },
+        "protocol": "thermal-rks-density-v3",
+        "guess": null,
+        "projected_force_ev_a": 3.2371024877275976,
+        "free_slope_ev_a": 3.2370763801736757,
+        "internal_slope_ev_a": 3.2661465666024014,
+        "error_ev_a": 2.610755392185027e-05,
+        "net_force_ev_a": 2.6471214936961364e-10,
+        "orbitals": 1142,
+        "entropy_kb": 2.551306549883264,
+        "frontier_occupation": [
+          1.9999999999986762,
+          1.3295228035265252,
+          0.670477196474816,
+          0.0
+        ],
+        "gap_ev": 0.03539676466512565,
+        "states": {
+          "base": {
+            "sha256": "e4df79757d6b867da73d6d0173aa0136bff0d87ccd43bb4a738df1c690a36c9b",
+            "steps": 45,
+            "density": "4638f4e4f6ecac1a5a9d65d6fde8d6f791acedd98dabc82255c5490ef74a9313",
+            "energy_ev": -66046.86485910775,
+            "free_energy_ev": -66046.93081548413,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.8183984399508054e-07,
+              "occupation": 8.167526848623652e-06,
+              "density": 2.305625034434851e-05
+            }
+          },
+          "minus": {
+            "sha256": "f22d6bc039cd1726a6ccf6101c020a02e652ff802437e378cf3b07ce9d79a99d",
+            "steps": 19,
+            "density": "af8ad947b79d88ccd7a7b07dd74e326149d3b37b2d190cc9a40f4c5e13e57f27",
+            "energy_ev": -66046.85829611502,
+            "free_energy_ev": -66046.924310299,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.3249274403974505e-07,
+              "occupation": 7.11319099022667e-06,
+              "density": 1.929565664428231e-05
+            }
+          },
+          "plus": {
+            "sha256": "65ccfd3d777cc4438c71a171319b5bad9a629cb50b897735997948b85bc5778d",
+            "steps": 18,
+            "density": "9a0baa468132900d9b7a61ebed89f0af795530ef8156b25e29de18129cc45e41",
+            "energy_ev": -66046.87136070129,
+            "free_energy_ev": -66046.93725860452,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.9356196829895353e-07,
+              "occupation": 7.804924007981384e-06,
+              "density": 2.174726434713954e-05
+            }
+          }
+        }
+      },
+      "changes": {
+        "fractional_minus_57_ev_a": -0.41939547157198254
+      }
+    },
+    "h15703-3-opened": {
+      "reference_57": {
+        "key": "h15703-2-opened",
+        "projected_ev_a": -2.255935111639931,
+        "force_check_error_ev_a": 2.93919185905267e-05,
+        "sha256": "dff7bcba96d008ad2ad0f841bd6bfaabf578717a39949f64637a4113b6133122"
+      },
+      "integer": {
+        "input_sha256": "8761b48bd4f69c431f5eb28b7b6fe6800ff4925bb93200ad55a4f006cbd72fa1",
+        "h_to_bushing_angstrom": 2.1805480151867616,
+        "h_to_parent_angstrom": 1.1006480341006775,
+        "projected_ev_a": -2.2393135076811324,
+        "energy_ev": -66047.27411938057,
+        "net_force_ev_a": 1.2884105606536434e-10,
+        "dispersion_ev": -7.278458903051905,
+        "scf_gap_ev": 0.008141405985906262,
+        "retry": {
+          "solver": {
+            "version": "newton-scf-1",
+            "guess_grid": 0,
+            "guess_shift_hartree": 0.35,
+            "guess_steps": 12,
+            "max_macro": 14,
+            "max_inner": 8,
+            "convergence": 1e-10,
+            "gradient_tolerance": 5e-06,
+            "residual_limit": 0.0001,
+            "config_script": "206e43bc6f0ff8f45fa117ec3b934e929e91e9ed7db73988109cf7a1da364e35"
+          },
+          "script": "f1c90f4f6a12275afc619622051e2973e7c88373759953ed3741640a2342b09d",
+          "cycles": 3,
+          "history": [
+            {
+              "cycle": 1,
+              "energy_hartree": -2426.925076747233,
+              "gradient": 0.0007890615684102709
+            },
+            {
+              "cycle": 2,
+              "energy_hartree": -2426.925077006408,
+              "gradient": 4.988579175068338e-06
+            },
+            {
+              "cycle": 3,
+              "energy_hartree": -2426.92507700637,
+              "gradient": 9.463600640773395e-07
+            }
+          ],
+          "orbital_residual": 9.471831330723587e-07,
+          "energy_check_hartree": 7.275957614183426e-12,
+          "gap_ev": 0.008141405985906262,
+          "control": {
+            "sha256": "7665bb68adbbe85c1623f6dd4460019d405aaea5cc25a95546aadc2bb61d7d54",
+            "source": "5a60be3f37e3de54a44d1555ab0aa05f37578368fe7e2641300fdbb9f5ea13d1",
+            "reference": "fda1855475cedcb39ef2cfa091cc16bca1214cf05ac5d8b6c1b6cb7b577daebc",
+            "max_force_error_ev_a": 6.804250939718148e-05,
+            "energy_error_ev": 2.5684130378067493e-09,
+            "orbital_residual": 1.9201428118950165e-06
+          }
+        },
+        "formula": "C63H52",
+        "sha256": "2bb1cf09cfd032fde6319c929510b61f57b05ecaa8904e25875a0040aeaa7469"
+      },
+      "rejection": null,
+      "fractional": {
+        "atoms": 115,
+        "source": "8761b48bd4f69c431f5eb28b7b6fe6800ff4925bb93200ad55a4f006cbd72fa1",
+        "electronic_kelvin": 300,
+        "settings": {
+          "method": "pbe",
+          "spin": 0,
+          "charge": 0,
+          "max_cycle": 150,
+          "model": "RKS PBE-D3(BJ)",
+          "functional": "pbe,pbe",
+          "basis": "def2-svp",
+          "auxbasis": "def2-universal-jfit",
+          "grid": 1,
+          "conv_tol": 1e-09,
+          "atm": false,
+          "grid_response": true,
+          "memory_mb": 1800,
+          "packages": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "pyscf": "2.15.0",
+            "dftd3": "1.7.0"
+          }
+        },
+        "protocol": "thermal-rks-density-v3",
+        "guess": null,
+        "projected_force_ev_a": -2.2561059398485073,
+        "free_slope_ev_a": -2.2560941251867916,
+        "internal_slope_ev_a": -2.253512884635711,
+        "error_ev_a": 1.1814661715625618e-05,
+        "net_force_ev_a": 2.4635504295151473e-10,
+        "orbitals": 1142,
+        "entropy_kb": 2.7134493553642773,
+        "frontier_occupation": [
+          2.0,
+          1.1715332793060371,
+          0.8284667206939628,
+          0.0
+        ],
+        "gap_ev": 0.017914671871136253,
+        "states": {
+          "base": {
+            "sha256": "0d1f3e05544a4beb7c6b81412066fbf67f45dfbad0f31c475752ebd4eaf69154",
+            "steps": 33,
+            "density": "6af2569ee91e90a9b1e62a8b1ba7a2da6fbaa176b4ea08023d9551671bd7cdfe",
+            "energy_ev": -66047.2633827144,
+            "free_energy_ev": -66047.33353080656,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 3.223171230029768e-07,
+              "occupation": 3.286911157029948e-06,
+              "density": 1.6611398504430552e-05
+            }
+          },
+          "minus": {
+            "sha256": "5df15f399effda531a3bbdb89f202553c83bde4b47b7d4e014d539d34a8b6851",
+            "steps": 33,
+            "density": "8e60d55fc8fcdcc2609a9fb760e7b6b813f52dfe3fcd444120c61705b7dc05f7",
+            "energy_ev": -66047.26787058605,
+            "free_energy_ev": -66047.338023873,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 2.663759151669077e-07,
+              "occupation": 3.736213918914544e-06,
+              "density": 1.790053582768593e-05
+            }
+          },
+          "plus": {
+            "sha256": "e61c58094e16b126710ab8e2053e8ab2232d690a6c321db98d0e642b22628ef3",
+            "steps": 18,
+            "density": "abb462c76fd435d0951ee892675eb819c13febebfe2e7006328edb845f1ce543",
+            "energy_ev": -66047.2588565345,
+            "free_energy_ev": -66047.3289994965,
+            "checks": {
+              "energy_ha": 0.0,
+              "free_ha": 0.0,
+              "particle": 0.0,
+              "orbital": 4.3156314885172855e-07,
+              "occupation": 5.783015306848327e-06,
+              "density": 2.7875407922174446e-05
+            }
+          }
+        }
+      },
+      "changes": {
+        "newton_minus_57_ev_a": 0.016621603958798747,
+        "fractional_minus_57_ev_a": -0.0001708282085761681,
+        "fractional_minus_newton_ev_a": -0.016792432167374916
+      }
+    }
+  }
+}

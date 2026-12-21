@@ -1,0 +1,1552 @@
+# Experiment log
+
+Times use UTC. [Design](../project-design.md) · [Usage](../README.md)
+
+Follow an experiment through the log using the links below. Each entry describes what was known at the time. The guides in the first column collect later checks and corrections.
+
+| Experiment | Milestones in order |
+| --- | --- |
+| [AtomPile](data.md) | [2.268 TB acquired](#2026-12-19--frozen-inputs-and-matched-inference-budgets) → [Raw files rechecked](#2026-12-19--final-source-recheck) → [All structures streamed](#2026-12-19--reading-the-whole-physical-pool) |
+| [Force labels](data.md#verify-force-labels-before-fitting) | [Atom ordering](#2026-12-19--attention-selection-and-an-atom-ordering-problem) → [ANI-2x alignment](#2026-12-19--independent-ani-2x-alignment) → [Carbon edition](#2026-12-20--make-the-force-data-usable-independently) → [MD22 time order](#2026-12-20--recover-both-trajectories-in-time-order) |
+| [Placement](training.md) | [Matched comparison](#2026-12-19--matched-model-choice) → [Selection](#2026-12-19--placement-model-selection) → [Held-out machines](#2026-12-19--held-out-placement) → [Full cycles](#2026-12-19--complete-cycle-placement-results) |
+| [Tooth edits](synthesis.md) | [Five-field designer](#2026-12-20--the-five-field-designer) → [Installed shafts](#2026-12-20--editing-teeth-on-installed-shafts) → [Teacher frequencies](#2026-12-20--tooth-frequency-adjustment) |
+| [Feedback](revision.md) | [Three policies](#2026-12-20--combining-three-policies) → [Validation decision](#2026-12-20--seal-the-revision-policy) → [Five calls](#2026-12-20--compare-five-proposals-on-new-requests) → [Full cycles](#2026-12-20--test-the-revised-mounts-over-complete-cycles) → [Add tooth edits](#2026-12-20--combine-the-three-learned-decisions) |
+| [Whole programs](library.md) | [Candidate library](#2026-12-20--ranking-complete-assemblies) → [Steady torque](#2026-12-20--training-reward-under-a-steady-torque) → [Powered test](#2026-12-20--finish-the-steady-torque-comparison) → [Transfer to 4:1](#2026-12-20--freeze-the-41-extrapolation-test) |
+| [Large gears](commission.md) | [Three turns](#2026-12-20--three-turns-on-the-32-tooth-output) → [Motor and guide](#2026-12-20--complete-the-powered-large-pair-and-the-longer-bearing-crossover) → [Calibration data](#2026-12-20--measure-commissioning-choices-before-training) |
+| [Distribution](data.md#install-just-the-reader) | [Offline reader](#2026-12-20--check-the-atom-records-and-portable-reader) → [Game](#2026-12-20--run-a-measured-contest-outside-the-checkout) → [Individual snapshots](#2026-12-20--verify-one-copied-folder) |
+
+## 2026-12-19 · Reset and pilot
+
+Preserved local commit `a9c9bf7` on `main` and `archive/lammps-v0.2`. It was two commits ahead of the previous remote main. Moved the previous training material under ignored `.legacy/` before replacing the script-generation project on a new `atompile` branch.
+
+- Parsed 93 MMP assemblies from [Tom Moore's source](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). Retained 91 distinct ordered structures containing 2,478,276 physical atoms, plus 39,174 placeholder sites. Kept provenance for the two aliases. Matched the classic hydrocarbon bearing against its XYZ export. X was inaccessible, so the actual CAD files supplied the geometry.
+- Scanned 3,700 generated shaft and sleeve pairs with LAMMPS, giving 1,080,400 rigid placements. A 6,388-parameter policy and a separate 1.7B text adapter provided early baselines. Neither is the target design model.
+- On 80 static briefs across eight held-out shaft sizes, direct self-play picks matched the best catalog score 36 times versus 38 for supervised picks. Selecting the measured best of the top five gave 77 and 74 hits. Repeating five seeds gave averages of 76.8 and 74.6. These are [catalog results](../reports/test.json) and [seed repeats](../reports/replicates.json). On the repurposed Moore pinion shaft, five-candidate verification found the catalog best in all ten briefs. One part is a case study.
+- The [small text adapter](../reports/adapter-test.json) parsed 90/96 templated briefs and classified 120/120 hidden atom sites. It mapped an unseen armchair size to the wrong number of rings in six cases. A simple neighbor-count rule solved 110/120 site examples. This task says little about machine design.
+- [Flexible 300 K runs](../reports/stress.json) changed the interpretation. In 48 trajectories at 4 nN, only 17/24 policy trials stayed within 0.20 Å lateral offset versus 19/24 for the gap rule. The policy median was lower but the worst was 0.401 Å versus 0.284 Å. All minimizations reached the force threshold. The 2 ps measurement window is too short to infer service life or friction.
+
+## 2026-12-19 · Scale and validation
+
+The revised goal is to curate terabytes across sources, compare pretrained and post-trained open weights under a fixed budget, and continue the stronger designer through simulator-based self-play. The small bearing experiments serve as controls. The budget covers a matched Tinker trial of Inkling 2 Mini Base and GPT-OSS-120B and a larger run on the winner.
+
+- Pinned 1,763 objects from 49 inputs totaling 2,062,623,816,606 bytes. This is the source inventory. Collected bytes and processed training material must be measured independently. Began retrieval on the DGX Spark with 900 GB of disk headroom. Anonymous public data requests need no AWS account.
+- Reserved the MD22 nanotube and host–guest trajectories for independent checks. Matched frame numbers, all atomic identities and positions within 0.000051 Å against the [original archive](https://www.sgdml.org/). The official nanotube file reports PBE+MBD, 400 K. The ColabFit method field spells it MBE. The original NPZ supplies the highest precision values for the replay.
+- The [MD22 replay](../reports/md22.json) exposes a serious limitation. In all 5,032 frames, the inner wall has 216 sites and the outer wall 154. The median closest C–C contact across walls is only 2.26 Å. For lateral force, Pearson correlation is about 0.89 with either AIREBO or REBO + ILP. For axial torque, errors exceed a zero predictor in all three classical models. Use this compressed trajectory as a stress case. Do not extrapolate it to ordinary clearances or claim that a low static torque establishes low friction.
+- Replayed every frame on the Spark with a [four-member AIMNet2 ensemble](../reports/md22-aimnet.json). The per-site force RMSE was 0.768 eV/Å. The axial torque RMSE was 1,259 pN nm, well above 354 for zero. Agreement on the per-site target did not transfer to net torque.
+
+## 2026-12-19 · Machine controls and matched trial
+
+The preferred provider changed to the DGX Spark. Suspended its vLLM container temporarily with permission. The two [pinned public releases](../configs/models.json) totaled 84,832,640,432 bytes including configs and tokenizers. Acquired both without paid compute. The [packed expert check](../reports/mxfp4-check.json) tests the on-device unpacking used to fit GPT-OSS-120B in memory.
+
+- Frozen [12,200 nominal science questions and 1,331 validation questions](../reports/trial-science.json). Pre-registered [three seeds and a fixed validation metric](comparison.md). Matched inputs have different token counts under the two native prompt formats. The comparison updates only the output projection with rank-64 LoRA.
+- Added actual gear pairs. On [three benchmark cases](../reports/gear-checks.json) agreement with LAMMPS single-point forces and torques was within 1e-8 in the native units. The free follower simulation of the six-tooth pair at 600 pN nm and 18 ps per pitch reached about 43 nN, versus 2.1 nN in the static screen. Load delivery and peak contact need separate measurements.
+- Expanded the lock without changing the preceding 1,763 objects. Added ten CC BY 4.0 collections including low-dimensional crystals, amorphous carbon, vacancies, nonbonded interactions and [Open Molecules](https://huggingface.co/datasets/colabfit/OMol25_train). The revised lock is 2,374,876,174,567 bytes across 59 sources. At 09:09, 271,277,486,713 bytes were verified, 198,367,364 frames examined and 11,398,183 retained. This is an in-progress count.
+- In the first phonon file, mp-1432 had a summary and no matching static supercells. Kept the summary, counted the orphan and joined the other 718 matching MP IDs. In the first 500,000 OMol25 rows, 47,626 retained geometries had a charge table. The population task compares sites only when both Löwdin and Mulliken partitions agree and differ by at least 0.06 e within each scheme.
+
+## 2026-12-19 · Transfer checks and moving tests
+
+- Rehashed a [complete core subset](../reports/atompile-core.json) of 664 objects and 223,749,454,964 verified bytes. The frame readers examined 184,938,776 structures. Sampling omitted 172,641,522 and validation rejected three invalid geometries, leaving 12,297,251 frames. The separate CAD archive is included in the bytes. A [smaller local mirror](../reports/atompile-sample.json) generated [158,253 deduplicated science tasks](../reports/tasks-sample.json). An offline Hugging Face client opened 27 configuration and split combinations in a local snapshot including machine briefs and some moving traces.
+- [Inkling](../reports/checkpoint-inkling.json) occupied 52.186 GB and [GPT-OSS](../reports/checkpoint-gpt-oss.json) 65.296 GB on the Spark. In a changed-suffix check, GPT-OSS changed two of 80 prefix argmaxes across executions. The first changed activations appeared in the first expert layer. Attention weights on future positions were exactly zero across all 36 layers. Equal prefixes with unequal suffixes matched bitwise when batched together. The forward KL across calls was 0.00407 nats per token. Reuse fixed layouts and report numerical sensitivity. The earlier Inkling probe measured 0.044 relative state difference across batches. No label token is processed when building a prompt state.
+- The first three P6–P6 moving tables contained 18,424,864 integration steps. Out of 11,700 warm starts, 2,970 completed, 7,012 collided and 1,718 slipped. Maximum relative work residual among completions was 0.000177. Of 960 training briefs, 569 had an admissible nominal action and 142 allowed an action admissible at all 36 conditions. Under an initial flat penalty for aborted runs, 333 briefs had no nominal preference. Added a small credit for surviving longer before failure. All failures still score below any completed run. The [motion protocol](motion.md) records the scoring thresholds.
+- Started a separate, private [Materials Project grid check](data.md#independent-real-space-check). On the first manual example, mp-1523378, charge and localization grids matched 10 positions and the integrated valence charge was 68.00000003 electrons. This pack is outside the public-source catalog and excluded from training.
+
+## 2026-12-19 · Expanded science and larger gears
+
+- Locked two [PubChemQC subsets](data.md#comparing-computational-methods), bringing the public catalog to 3,357,546,620,070 bytes in 2,585 objects across 61 inputs. The first complete file from each method yielded 24,176 matches across 747,507 sites. Taking a mean absolute Mulliken charge difference per molecule and then averaging molecules gave 0.053 e. Eleven retained B3LYP inputs had no match in the first PM6 file.
+- A [50-source curriculum](../reports/curr-a.json) yielded 1,692,368 unique examples. Dropped 101 ambiguous questions. The [second-stage set](../reports/continuation-science.json) adds 25,001 training questions, 321 validation questions and a separate 2,502-question test with eight tasks. Twenty of the 13,531 exact comparison prompts differed on regeneration across machines, including one changed angle label after a nearest-neighbor tie. Kept both competitors on the original frozen bytes, excluded a repeated source observation from the supplement and added coordinate tie breaks to future builds.
+- Finished the three registrations of all ten gear pairs. The 9,750 mounting configurations cover 81,408,600 static poses and 175,500 signed load cases. Froze 960 held-out gear briefs and 512 held-out shaft briefs. No score from these groups enters model selection.
+- A second Mac snapshot passed 33 offline Hugging Face configuration and split checks including frozen science and machine test data. At 10:25 UTC, 634,367,430,521 bytes had passed verification on the Spark. At that time the physical readers had examined 323,831,621 structures and retained 20,446,081.
+- The three supervised GPT-OSS projection adapters averaged 0.4570 versus 0.4628 before training on the matched validation score. The best seed chose one code for 449 of the 512 gear problems. Added comparisons against a fixed priority list, random sets of five and shuffling ranked choices within the same part group.
+- [Strict repeatability failed](../reports/prefix-inkling.json) on Inkling. In [follow-up tests](../reports/inkling-mask.json), exact duplicates placed in different batch slots had relative state differences of 0.037–0.038 versus 0.032–0.033 for shared prefixes with changed endings. Both first differed in the first expert layer. At prefix lengths 10 and 23, future attention, future gradients and cross-row gradients were zero. Resumed frozen input collection under fixed batch layouts.
+
+## 2026-12-19 · The assembled eight- and sixteen-tooth gears
+
+- Matched the 15,824 sites of both rotors with their four attached bushings in Moore's 83,540-site [beam assembly](../reports/beam-reference.json). Used the assembly coordinates. The mounting structure is excluded from the simulation. Changing the axes would require new supports.
+- In the [beam panel](../reports/beam-panel.json), 25 of the 75 placements passed the nominal two-pitch condition. None passed all 36 perturbations. Expanding to all 759 interior positions and registers raised the maximum to 20 simultaneous passes. In the 16-case full-turn panel, the original axes completed 2 runs, the central placement 14, and the best short-run choice 13. None passed every constraint on any long trajectory. A completed run can still violate reaction, contact, phase, ratio or numerical limits.
+- A second staggered contact improved the short-run pass count from 30 to 34 across 132 attempts, with completions falling from 103 to 99. On full turns the selected single pair completed 13 of 16 cases and passed one. Its doubled counterpart completed eight and passed none. This does not justify its extra rotor mass.
+- In a separate four-bushing AIREBO check, FIRE on the initial CAD pose reached 3,500 steps with a mobile force norm of 2.963 eV/Å against a target of 0.01. Added a separate restart check with conjugate gradients and per-atom force diagnostics.
+- At 11:04 UTC on the Spark, 858,906,907,244 bytes were verified, 825,999,382,268 processed, 388,093,030 structures examined and 23,447,158 retained. Unfinished files are excluded from this total.
+
+## 2026-12-19 · Matched model choice
+
+- At 11:05 UTC the [selection rule](comparison.md#result-on-the-spark) chose GPT-OSS-120B for further training. Mean validation scores were 0.456986 and 0.436683. Both full models ran on the Spark for $0 in cloud fees. The GPT-OSS projection update averaged below the unadapted policy. Began encoding 8,208 fresh training briefs for its league experiment.
+- The isolated Materials Project pilot verified 883,138,568 bytes from 48 matched systems and produced 3,149 site pairs without a rejection. These private inputs and observations stay outside the public corpus.
+
+## 2026-12-19 · Tooth editing and simulation checks
+
+- The [offline playback](../examples/beam/gears.html) compares the original, middle and short-run choices under 16 conditions. Checked both screen sizes, the reported 42.08 ps stop, changing the sign of load and the terminal work against the original simulator. Rendered from the 15,824 rotor atoms.
+- The initial assembly's additional 1,800 CG steps reduced the force norm to 0.760 eV/Å but still missed 0.01. In the unmodified follower, two hydrogen sites sit just 1.341 and 1.382 Å from bushing carbons other than their bonded parents. Both approach 1.300 Å during relaxation. Treat this interface separately from the inter-gear contact.
+- At 11:20 UTC began the [four-way tooth study](motion.md#reshaping-teeth). Each rotor has ten repeated surface rows. All-program checks on both rotors admitted 44 choices including the original, rejected 15 for carbon coordination, and removed two duplicate programs. Both hosts agreed on the initial contact and counts. A short preliminary calibration used 44 matched edits for timing. Final selection uses independent, full-turn trajectories and is separate from the model comparison.
+
+## 2026-12-19 · First language-model league and format correction
+
+- At 11:28 UTC, 1,002,628,644,619 bytes in 2,023 complete objects had passed verification. The readers had examined 415,525,311 structures, retaining 25,865,888 with 635,314,257 atoms. Partial OC20 training data is excluded.
+- The GPT-OSS projection league processed 2,030,790 new prompt tokens and played 2,363,904 matches over three seeds. Mean validation improved by 0.0161 with mixed seed results. The best constrained seed lost nearly all full-vocabulary probability on allowed machine answers.
+- [Testing a loss for valid codes](training.md#retaining-valid-outputs) recovered over 99.8% average legal mass for both machine tasks on CPU. Two replays agreed on every aggregate. Added weight 0.10 to the decoder self-play settings before fitting attention. Tests compare the exact gradient against a dense full vocabulary.
+- All four original FIRE trials reached their iteration limit. The peak-contact forces for the middle and short-run choices fell from 18.75 to 2.28 nN and from 12.92 to 0.64 nN. The residual forces leave both estimates provisional. The [beam report](../reports/beam-panel.json) records each terminal norm.
+- Restored all splits of frozen science, gears and bearings from a 115,387,984-byte snapshot subset and played two complete five-call episodes from the new directory. The tooth study pipeline test exported 88 rotor variants and all five trial stages. The Hugging Face Datasets streaming client opened 38 configuration/split combinations offline. These small test episodes are excluded from the principal tournament.
+
+## 2026-12-19 · Decoder and coordinate checks
+
+- On the Spark the [attention replay check](../reports/decoder-gpt-oss.json) reproduced the final states exactly for the first, middle and last bearing training batches. All sixteen attention projections had nonzero gradients. The adapter has 2,904,192 trainable parameters. Peak measured CUDA allocation was 70.65 GB. The three gradient checks processed 5,690 to 7,009 tokens/s.
+- Began caching the nonmoving training, self-play and validation inputs. Implemented the [coordinate checks](training.md#does-the-model-read-the-coordinates) separately from policy selection. Testing the transformation rules on 1,050 validation prompts produced 3,536 distinct variants. The final evaluation awaits the lock.
+
+## 2026-12-19 · Static solver follow-up
+
+- On the original CAD pose, near contact 15559–5374, moving the H from 1.300 to 1.301 Å changed the projected force from +0.880 to −3.275 eV/Å. The central energy derivative at the previously relaxed distance matched the projected force within 0.00001 eV/Å. Added a [graph preconditioner](motion.md#static-force-convergence) with extra stiffness only in these directions.
+- The original CAD pose reached a free force norm of 0.00956 eV/Å after 395 new evaluations. At the original axes' high-reaction pose it reached 0.00803 in 413 evaluations. In a separate LAMMPS process the maximum final force-component difference for the CAD pose was below 1.5 × 10⁻¹⁰ eV/Å. The CAD rim displacement was 0.962 Å RMS. These static, freely relaxing endpoints do not constitute a successful drive.
+
+## 2026-12-19 · Extending control to both rotor surfaces
+
+- Froze 384 moving validation requests. A feasible nominal placement exists for 375. A program passing all 36 tests exists for only 61. The [query-budget controls](motion.md#a-five-call-editor) now distinguish visiting a valid solution from returning one.
+- At 12:07 UTC began the [joint assembly experiment](synthesis.md) on S8–S8. Each training window has 32 physical proposals. The first 256 trials completed 178 motions. The 120B model will control 44 possible edits on each part and three mount fields. The reverse S16–S8 direction is reserved for transfer testing.
+- With only 438 support sites clamped, the initial CAD pose reached a mobile force norm of 0.00921 eV/Å and a reaction of 0.411 nN. With 1,824 sites clamped the corresponding reaction was 0.431 nN. All 23,656 original CAD bonds remained within the outer switching distances.
+
+## 2026-12-19 · Motion and corpus milestones
+
+- At 12:13 UTC, the Spark had 1,517,284,800,897 verified bytes across 2,199 source objects, including all 316,671,932,040 bytes of the three OC20 collections. At that time 1,187,319,054,990 bytes had been processed and 29,644,752 frames retained from 455,559,851 examined.
+- Completed the [matched motion survey](motion.md#comparing-the-screens). Of 31,611 static passes at the common load support, only 8,659 at the faster speed and 19,232 at the slower speed also passed in motion. The training and play splits contain 4,800 moving requests each. Validation contains 384 and test contains 960.
+- With full bushings clamped, all four selected frames met the free-atom force tolerance after preconditioning. In the [local force scans](../reports/bushing-derivatives.json) the two short contacts had strong changes in slope as the H–C separation passed 1.30 Å. The check using remote supports is still underway.
+- At 12:21 UTC locked the [standalone editor](../reports/editor.json) after 624,384 duels. Its validation utility averaged over five budgets rose from 0.0682 after supervision to 0.0972 after self-play. Hiding feedback gave 0.0933, with a similar score on the fifth call. The editor is a separate control for the 120B proposal model.
+
+## 2026-12-19 · Full-cycle assembly checks
+
+- At 12:30 UTC the verified input count reached 1,624,241,858,342 bytes and 30,480,836 retained structures. Froze the 768 center measurements for joint self-play alongside 72 validation measurements. Tested two-stage optimization, restart, checkpoint selection, export and corruption detection on a miniature native network with synthetic outcomes.
+- Ran an [edited pair](synthesis.md#worked-manual-example) and its uncut control on the same mount for 80,000 steps each. The two repeated flank cuts lowered peak support reaction from 28.31 to 6.99 nN. Delivery fell from 59.19% to 46.91%. These programs were supplied by hand.
+
+- The portable pair now carries body-frame coordinates for further experiments. Under the [operating conditions](synthesis.md#worked-manual-example) excluding numerical refinement, the edited pair passed 8/15 to the uncut control's 0/15. At half step the nominal verdicts were unchanged and utility moved by less than 0.0024 for either. The rigid uncut trace had its maximum reaction at 781.13 ps. Chose the same 777 to 783 ps interval of both trajectories for a local flexibility check.
+
+## 2026-12-19 · Introducing flexible motion
+
+- At the common start of the [mobile-atom check](motion.md#short-flexible-transmission-test), the two relaxed geometries met the 0.01 eV/Å force criterion with all original bonds inside the outer cutoffs. Both keep 438 sites on the two supports per shaft. The remaining 15,146 edited and 15,386 intact sites are free. Began matched driven trials with the preset 0.1 fs step at 12:41 and 12:42 UTC.
+- Tested analytic damping, second-order energy convergence, paired noise, checkpoint restart and detection of a damaged checkpoint on a small controlled system. Also exercised the thermal and moving paths with the real atom count over 30 pilot steps.
+
+## 2026-12-19 · Orbital units and a paired control
+
+- The [PubChemQC audit](data.md#comparing-computational-methods) checked the published water record against both input objects. All 10,256,100 frontier values and gaps available during the pilot lay on the expected eV grid. The maximum discrepancy was 3.6 × 10⁻¹⁵ eV.
+- On the first paired shard's 1,863 singlet test molecules in 269 held-out composition groups, direct PM6 substitution gave 3.664 eV mean absolute error against B3LYP. A constant gave 1.084 and a linear fit 0.306 eV. Reserve the same split and formulas in the full study. This pilot is a subset of the later analysis.
+
+## 2026-12-19 · Paired controls and playable environment
+
+- At 13:00 UTC all eight [static support checks](motion.md#relaxed-reactions) had converged and passed the force replay. Both boundary choices preserve the ranking of the three loaded poses. The largest initial force fell from 37.48 nN to 0.965 or 0.954 nN when free to relax.
+- Added `nanollm cuts`, `synthesize`, `design`, `challenge` and `match`. The manual pair beat the unchanged pair by mean payoff +0.854 across two [short rounds](synthesis.md#play-a-match). Both proposals are committed before the first score is returned. Checked all 143 tests locally.
+- At 13:02 UTC, 2,297 verified source files contained 1,825,759,086,122 bytes. Of those, the preprocessing pipeline had examined 1,418,961,433,871 bytes and retained 31,526,878 geometries with 964,515,921 sites.
+
+## 2026-12-19 · Atomic contact inspection
+
+- Built the [offline contact explorer](../examples/assembly/teeth.html) from the two verified trajectory folders. Recomputed the minimum normalized distance from the full three-dimensional coordinates at both extrema. The edited pair has 192 new H sites. Its minimum occurred 352.41 ps after its peak force. Both events coincide for the intact pair. Tested both player sizes, seeking, picking, switching designs, force and gap extrema, playback and tamper checks.
+- At 13:10 UTC all 149 PM6 files passed source verification. The 397,251,368,577 input bytes remain separate from the normalized sample. The B3LYP set had 97 of 149 verified.
+
+## 2026-12-19 · Mobile trajectory pilot
+
+- Replayed the first 7,000 unheated steps of both designs. Independently recomputed the energy and every force component at each retained 0.1 ps frame. Both runs agreed with those saved values. Maximum absolute work-balance errors were below 2.5 × 10⁻⁸ eV in that early interval.
+- Opened four pilot configurations with the offline Hugging Face reader. The sample included 16 full coordinate, velocity and force frames, 14,002 scalar rows, both topologies and 160,002 rigid reference samples. The release check rejected the deliberately truncated study.
+
+## 2026-12-19 · An edited transmission under reserved conditions
+
+- At 13:17 UTC the [independent tooth study](motion.md#measured-tooth-changes) finished all four arms. Verified the training updates on the Spark and copied the records and 88 rotor geometries to the Mac. Recreated each objective and both paired controls. The self-play edits passed 25 of 48 challenges. Keeping that mount and removing both edits passed one. Uniform search over edits passed 23 and finished more often.
+- At 13:20 UTC started the [follow-up on all nine designs](motion.md#secondary-integration-checks). Five of the 72 original numerical repeats had a different pass verdict. The new measurements use the same conditions and frozen programs. They also extend the finer-step trajectories to ten cycles. Keep this analysis separate from the original selection and panel.
+
+## 2026-12-19 · Four portable machines
+
+- Exported the four [nominal mechanisms](../examples/assembly/search.html), replayed their on-disk atom arrays and verified the force peaks, load-work totals and closest atom pairs. The edited league contender passed ten of the 15 portable challenges to its intact control's zero. The edited nominal reaction peaked at 1.665 nN. The intact version peaked at 10.962 nN.
+- Set aside the common 691 to 697 ps interval for a second mobile-atom check, based on the intact control's peak at 694.75 ps. Kept the manual and optimizer studies distinct in the dataset. Began step refinement for both earlier manual runs at 13:27 UTC.
+
+## 2026-12-19 · Assembly supervision and two terabytes
+
+- Finished all 36,864 two-pitch trials for the assembly teacher. Of the 12,288 proposals per pair, 8,502 completed for S8–S8, 9,787 for S8–S16 and 12,088 for S16–S16. Expanded the measurements into 221,184 scores for six objectives. Verified the operating windows and proposals independently on the Spark. The supervised, self-play and validation sets contain 6,912, 768 and 72 prompts respectively.
+- At 13:37 UTC, 2,352 complete source files held 2,038,255,458,832 verified bytes. The processed portion covered 1,641,136,931,948 bytes with 32,905,119 retained geometries and 1,017,633,239 atom sites. These measurements include incomplete collections and sampled views. Frozen model inputs have separate receipts.
+
+## 2026-12-19 · A common failure before transmission
+
+- Neither direct 691 ps relaxation of the selected [tooth pair](motion.md#sensitivity-to-the-path-of-relaxation) passed the original CAD edge check. The same C–H edge failed at 690 and 692 ps and on a separate machine at 691 ps. Retain all eight failures. Tested a different minimization path on both machines at 691 ps with the original forces and constraints. Both new preparations passed, with ~1.28 eV less potential energy than their direct counterparts.
+- Started the Spark dynamics from the two new preparations at 13:42 UTC. Recomputed all ten static states on the Mac with the standalone executable. Maximum force difference was 1.21 × 10⁻⁹ eV/Å. The largest cross-platform difference in reconstructed support positions was below 10⁻¹¹ Å. Both early 300 K manual runs showed a different C–C edge over cutoff at 0.2 ps. Track its persistence and identify the site types before drawing conclusions.
+
+## 2026-12-19 · Model packaging checks
+
+- Prepared [two local model card layouts and an export audit](training.md#private-adapter-snapshots). Verified the prompt templates and legal menus with the pinned GPT-OSS tokenizer. Checked the archive path and the standard PEFT and sparse readers on a small synthetic Transformer. Deliberate extra weights and changed epochs failed verification. Full-size forward comparisons require the validation locks and final exports.
+- At 13:48 UTC both new warm runs showed one or more cutoff crossings during the initial heat bath. In the manual pair, edge 4606–4607 stretched to 2.28 and 2.25 Å by 0.2 ps. This bushing bond adjoins one of the two short extra H–C contacts. Check an alternative initial geometry with the same topology. Keep this targeted experiment separate from the selected machine and existing tests.
+
+## 2026-12-19 · A different interface minimum
+
+- The [contact separation trial](motion.md#separating-the-contacts-before-heating) retains the same atom count and CAD edges. A 2.0 Å temporary target cleared all eight initial non-parent contacts shorter than 1.8 Å. Both 691 ps local minima were about 1.73 eV lower than after the damped approach alone. Started two pairs of heated comparisons at 13:57 UTC.
+- At 14:01 UTC all 298 pinned PubChemQC objects had passed verification. Across the collection 2,377 files held 2,136,702,589,511 bytes. The remaining incomplete sources were MP phonons and QM9 density. Conversion was still running.
+- Added edge IDs and distances, non-parent hydrogen–carbon separations and time-resolved extensions to the motion data. The offline Datasets client opened four pilot configurations after the change. The release validator rejected the partial study. Replayed both new contact preparations with standalone LAMMPS and reconstructed their starting displacements to within 1.5 × 10⁻¹⁴ Å on another host.
+
+## 2026-12-19 · Transfer to two bushing sites
+
+- Took the two compressed H contacts in the uncut control at 691 ps. Prepared three fragment sizes, with matched termination between the damped and opened geometries. Finished 1,224 AIREBO and GFN2-xTB displacement measurements. For each of the four 30-atom poses, the PBE-D3(BJ) radial force agreed with a central energy difference within 0.00008 eV/Å. Larger fragments and sensitivity calculations were still running.
+- Added [site queries](contacts.md) and four small sample frames. Checked byte parity with the frozen training questions for four tasks and verified axis remapping through all 24 proper signed permutations. Defined the 512-question transfer diagnostic in advance of the final checkpoint.
+- Finished the PM6 and B3LYP conversions. Limited the QM9 density mirror to 23 complete archives to preserve Spark training space. At 14:29 UTC the inventory had 2,395 complete files totaling 2,256,042,414,771 bytes. MP phonons continued. The model inputs were already frozen.
+
+## 2026-12-19 · Matched molecules and displacement tests
+
+- At 14:38 UTC the two 149-object collections produced [3,065,769 matched PM6 and B3LYP records](data.md#measured-across-the-two-complete-collections). A linear correction of the PM6 frontier gap yielded 0.2282 eV MAE on 2,468 reserved reduced compositions. The training-mean control yielded 0.8691 eV. Use the [full report](../reports/spectra-final.json) for per-split results.
+- At the first compressed contact in the 57-atom fragment, moving H outward by 0.01 Å raised AIREBO energy by 0.190 eV and lowered the GFN2-xTB result by 0.028 eV. At zero displacement, PBE-D3(BJ) forces on the two H sites were +3.688 and +3.656 eV/Å in compressed poses, −2.243 and −2.256 after opening. Specified ten more direct displacements per site and preparation at two fragment sizes. Keep this follow-up separate from the validation metric.
+
+## 2026-12-19 · Attention training and frame replay
+
+- At 14:47 UTC the final 9,984 moving prompts finished encoding and the Spark started loading GPT-OSS-120B for training. Total exposure for the supervised attention stage is 11,775,500 input tokens per epoch. The complete frozen-prefix replay gave zero measured relative error. Before the first update the expanded validation score was 0.426665, including a moving-drive component of 0.24345.
+- Regenerated all 38,853 supervised and validation science examples on the Spark and checked the resulting records on the Mac. Solving equal-radius neighbors in the original order made the check independent of the later sorting change. Maximum angle discrepancy was 1.21 × 10⁻⁶ degrees. The [compact training configuration](data.md#recover-the-geometry-behind-a-science-question) covered 50 sources in 61.61 MB, including both frames for energy comparisons.
+- The Mac's first Datasets single-row read succeeded but Arrow hung while shutting down. Limiting its thread pools and closing the stream explicitly allowed the reader to exit. Applied the same precautions in the offline release checker.
+
+## 2026-12-19 · Self-play against load and misalignment
+
+- At 15:03 UTC started the [mount game](motion.md#playing-against-operating-conditions). The prior selection tables yield 94 distinct machines including nearby placements. Use 4,606 development trials to pick both individual machines and a four-machine portfolio, then lock before evaluation and load transfer.
+- Checked the optimizer on a game with a known mixed equilibrium and a dominated option. Verified all three condition generators and the same-mount controls. The GPU continued attention training on the Spark with no paid service.
+
+## 2026-12-19 · Portable choices and grid convergence
+
+- The four 57-atom PBE-D3(BJ) force projections at grid level two changed by 0.0049–0.0106 eV/Å relative to level one. Started the 30-atom fixed displacements at 15:11 UTC. A +0.01 Å change at the two compressed sites lowered the electronic energy by 0.0357 and 0.0327 eV in these smaller fragments.
+- At 15:16 UTC the 120B run was at supervised update 328 of 1,895. Added [single-observation replay](training.md#replay-the-proposals-on-a-cpu) to the deployment commands. With fixture logits, all 32 leading assemblies matched direct prediction. Replaying the five manual codes gave the same 15,584-atom motion summary field for field. This checked the replay implementation before the trained checkpoints were selected.
+- Independently audited the first 49 stress trials including 26 collisions, 23 completions and four passes. Wrote and read the typed table and checked machine IDs, condition identity and delivery credit.
+
+## 2026-12-19 · Frozen inputs and matched inference budgets
+
+- The two remaining phonon downloads finished. At 15:22 UTC there were 2,404 complete files and **2,268,438,651,571** verified bytes with no pending partial files. Kept 20 of 90 MP phonon and 23 of 134 QM9 density archives. The other 59 sources were complete. Started a fresh rehash of every object and normalized table and a final curriculum merge. The separate supervised run kept its frozen curriculum.
+- Fixed a [deployment study](synthesis.md#does-the-learned-proposal-help-at-a-fixed-search-budget) for the selected assembly model before the first supervised attention epoch ended. Four search methods, three seeds, four pair requests, 111 screening and refinement measurements per search. The checks passed on short fixture runs with a controlled input distribution, including cold reversal and independent replay. The full comparison follows the primary and assembly tests.
+
+## 2026-12-19 · First attention epoch and exact coordinates
+
+- At 15:26 UTC the first pass over 51,209 supervised examples raised mean science accuracy from 0.36887 to 0.49996 and the moving-drive component from 0.24345 to 0.26669. The bearing component fell from 0.61937 to 0.55020 and static gears from 0.42486 to 0.34600. Overall validation fell from 0.426665 to 0.418224. Keep the initial state in the original selection rule.
+- The [merged question pool](data.md#question-pool) contains 2,956,419 prompts across 55 sources. It is larger than the frozen model inputs.
+- The 1,015,758-frame Mac pilot yielded 928,851 distinct coordinate records. The offline reader opened both halves of the [geometry index](data.md#get-coordinates-and-labels-from-a-local-snapshot). Extracted three distinct periodic carbon cells with energies and forces. Tested cross-source duplicates, evaluation overlap, atom ordering, signed zero, method changes, input corruption and reproducible sampling.
+
+## 2026-12-19 · Replaying questions
+
+- Recovered all 1,652 validation prompts from their full source frames for an [offline quiz](data.md#try-the-science-questions-in-a-browser). Tested answer reveal across all eight tasks and examined phone and desktop layouts. Added checks for a changed prediction file, wrong label, invalid menu choice and mismatched density-probe distance. Test outcomes stay hidden until the model selection is frozen.
+
+## 2026-12-19 · Two signs of the energy change
+
+- Completed all 40 nonzero 30-atom PBE displacements and verified the four zero-displacement forces by independent finite differences. The largest absolute discrepancy was below 0.000072 eV/Å.
+- The default SCF solver did not converge in 150 cycles on the damped H15558 fragment at −0.15 Å. A [shifted iteration](../scripts/cluster_retry.py) converged in 36 cycles with unshifted orbital-gradient norm 0.0000161 and projection +6.21194 eV/Å. The other 39 points used the original solver. The audit accepts a retry only with the corresponding method and provenance.
+- For both sites and both preparations AIREBO and the electronic methods disagreed on the sign of a 0.01 Å [energy change](contacts.md#what-changed-at-001-å). This challenges the contact model locally. It gives no quantitative correction for transmission efficiency.
+
+## 2026-12-19 · Second attention epoch and full-cycle selection
+
+- The second supervised pass reached 0.466099 validation against 0.426665 at the start. Components were 0.55169 science, 0.62671 bearings, 0.39901 static gears and 0.27199 moving gears. The held-out comparisons remain sealed.
+- Added `nanollm optimize` for [a new brief](synthesis.md#optimizing-a-new-brief). Verified each individual strategy follows the same proposals and decisions as in the matched deployment study. Added a separate, optional full-cycle qualification after a short-run winner collided at 322.59 ps. The alternative design passed eight primary cases against two for the original on the same 15-case panel. This was uniform initialization with physical feedback. It used no language model.
+
+## 2026-12-19 · A fourth local force model
+
+- At 16:12 UTC the four 0.1 fs unheated motion runs had finished on the two hosts. None of the four final blocks showed an edge over its cutoff. Half-step and heated runs continue.
+- Evaluated the four [AIMNet2 members](https://huggingface.co/isayevlab/aimnet2-wb97m-d3) at 13 positions per fragment. The largest component difference on rotating, translating and reordering the central inputs was 0.000039 eV/Å. The largest central derivative discrepancy was 0.00559 eV/Å or less. At the compressed H sites of the 57-atom fragments the models overestimated the outward projection relative to PBE. GFN2-xTB gave the smallest native-site component error of the [three inexpensive methods](contacts.md#how-well-do-cheaper-models-reproduce-these-forces).
+- The 115-atom default iteration was still oscillating at step 36. Started independent shifted iterations for the other three centers using the same geometries and Hamiltonian in a separate directory. No forces from unconverged calculations enter the comparison.
+
+## 2026-12-19 · Portable assembly training inputs
+
+- Recovered the [assembly workspace](data.md#recover-the-assembly-training-inputs) from an independent local release candidate. The train and validation subset occupied 53,959,448 bytes in 11 files, including the original CAD parts. Read all 6,912 supervised labels, 768 play requests and 72 validation requests from a new directory. The native loader reconstructed the legal codes and measurement text. A changed final decision was rejected on test restoration in a fixture. Original test inputs have a separate destination.
+
+## 2026-12-19 · Connecting the data and adapter releases
+
+- Replayed the initial [comparison](comparison.md) receipts against the pilot release. The same 21,408 training and 2,179 validation prompts produced 5,484,284 GPT-OSS tokens and 4,126,329 Inkling tokens. The projection league reused 8,208 requests.
+- Matched the active attention run to the exact local source files using their SHA-256 digests and row counts. Its three self-play files contain 13,008 requests and 3,269,818 prompt tokens. The five validation files contain 2,884 questions and 662,087 tokens.
+- Added a [combined verification](training.md#match-model-snapshots-to-atompile) step. The offline dataset client also opened the revised assembly partitions from the pilot snapshot. A complete release check requires both final evaluations.
+
+## 2026-12-19 · Third attention pass and local coordinates
+
+- The third supervised pass ended with 0.475063 validation, comprising 0.63611 bearings, 0.40232 static gears, 0.57226 science and 0.27679 moving gears. Force accuracy fell from 20.3% to 16.3%. The fourth pass is running. At 16:47 UTC the 94-design game had locked its mixture on development conditions with a 0.000666 gap between the equilibrium bounds.
+- Generated a [matched local force set](training.md#local-force-study) from the verified frame tables. The 584,558 training force questions included 11,636 frames excluded by the original training corpus. Of 25,600 candidates, 537 lacked unique axes and 63 had repeated questions or frames. Reproduced all 22,016 retained training, play and validation pairs from the saved frames on the Mac. Kept the mechanical experiments independent.
+- Repeated each of the 128 contact questions after eight random proper rotations, translations and atom permutations. Each gave the same printed prompt and rotated the moves back correctly. The [energy evaluations](contacts.md#does-a-small-move-lower-the-energy) included both axis systems. The maximum centered force discrepancy at 0.005 Å was 0.000954 eV/Å or less. All 128 exported native sites reproduced the calculated local prompts from XYZ.
+- Completed the eight independent 57-atom finite-difference calculations. The maximum absolute difference from the analytic PBE projection was 0.000210 eV/Å. Started the longer displacement profiles and a separate shifted solver for H15558 after 51 oscillating iterations on its largest boundary.
+
+## 2026-12-19 · Final source recheck
+
+- Finished the [second pass over all downloaded bytes](../reports/atompile.json) at 16:55 UTC after 91 minutes. Rechecked every raw checksum and normalized file, then matched all 2,585 inventory rows to the source lock on a separate host. There were 2,404 verified objects, 2,403 physical views and one separate Moore CAD archive. The 61 sources include two partial collections described in [the data guide](data.md).
+- Verified the force pairs' six new dataset configurations in the offline client on a development snapshot. Tested supervised and league updates, resume, rotation covariance, deterministic geometry export and mismatched recording rejection. The previously verified training inputs stay unchanged.
+
+## 2026-12-19 · Exact geometries and a second electronic solver
+
+- Verified the [source selection](../sources/v1.json) on both machines and against all 2,404 receipts. The [full coordinate index](../reports/geometry-index.json) took 464 seconds on the Spark and occupies 1,487,860,527 bytes in 38 pieces. Of 35,226,727 distinct keys, 632,719 occurred more than once. The maximum multiplicity was 465. No audit key appeared in the ordinary pool. The definition is sensitive to rotation, translation and atom order.
+- Tested [PySCF's second-order solver](https://pyscf.org/user/scf.html) to address the largest clusters where the ordinary iteration oscillated. On the earlier difficult H15558 point at −0.15 Å, a shifted coarse-grid guess followed by a full-grid Newton calculation gave a 1.92 × 10⁻⁶ orbital residual. Across all 90 components, the maximum difference from the independent shifted calculation was 0.0000681 eV/Å. Their energies differed by less than 3 × 10⁻⁹ eV. This checks the implementation on 30 atoms. It does not establish convergence of the larger fragments.
+
+## 2026-12-19 · Attention selection and an atom ordering problem
+
+- Fourth supervised validation was 0.473331. Selected epoch three at 0.475063. The league resumed from that state and captured opponent zero. All choices still use validation. Stopped the oscillating default H15558 three-shell damped calculation after 2 h 52 min. The last printed energy was cycle 56. The shifted run continued separately and the second-order calculation started on the three-shell opened state.
+- The [cross-source comparison](../reports/source-comparisons.json) found 75,534 exact geometric overlaps between two ANI collections with identical stored energies and only 66.41% agreement on screened force directions. Re-reading all 1,635,852 retained ANI rows from 94 verified raw objects reproduced their positions, atomic numbers, energies, configuration IDs and forces. In 47,769 of the shared cases the vectors matched only after permutation. ANI-1x had smaller residual torque in every one. The [independent checks](../reports/force-diagnostics.json) include the nonperiodic frames with forces from every source.
+- Preserved the pilot, then excluded all raw `ani2x` forces from the new study and [rebuilt](training.md#local-force-study) the 22,016 pairs. Replayed every pair on the Spark and the Mac. On validation, the radial control now scores 0.286 alignment and the constant negative x choice scores 0.206. The original placement run had seen 596 force examples from this source during supervised training. Preserved its inputs and scoring. Began downloading the [authors’ release](https://zenodo.org/records/10108942) to check site order independently.
+
+## 2026-12-19 · First league epoch and a new challenger
+
+- The first attention self-play pass scored 0.468817 against a supervised 0.475063. Moving gear credit rose to 0.30061 and static gear credit to 0.45005. Bearing credit fell to 0.56489. Force accuracy rose to 21.3% and energy comparison accuracy fell to 44.6%. Selection still uses the predeclared aggregate.
+- At 17:29 UTC the [load-and-alignment game](motion.md#measured-load-game) finished 6,066 simulations. The four-machine fleet raised the mean credit of its weakest group from zero for the robust single machine to 0.129 in evaluation and 0.048 in transfer. The earlier champion had more passes on transfer. The second fleet member passed 42 of 96 evaluation cases and 19 of 48 transfer cases.
+- After observing this result, fixed [a prospective test](motion.md#fresh-crossover-study). Its primary endpoint is the new design's paired difference in pass fraction against the earlier league champion over 192 new stress trials. Started the new cases at 17:32 UTC. Keep these measurements separate from the data that suggested the candidate.
+
+## 2026-12-19 · Duration, duty and chemistry checks
+
+- The [1,296 follow-up simulations](../reports/endurance.json) finished at 17:40 UTC. The original league edits passed the same 25 conditions at each one-turn timestep. Of those, 24 also passed the ten-turn run. Taking the intersection across settings gave 19 of 48 for uniform cuts, one each for the placement searches and zero for intact teeth at either selected cut placement.
+- Replayed both primary designs from the new study independently on the Mac. The nominated program passed 98 of 192 stresses and the previous champion passed 59. The new program won 45 previously failed cases and lost six. The paired 95% interval was +14.1 to +26.6 percentage points. On the 53 common passes the new design delivered 71.05% of the work supplied versus 74.09%. Crossover controls and repeated long runs remained in progress.
+- Stopped the stalled shifted solve on H15558 opened at cycle 31. Its independent Newton solve continued. Started a separate shifted solve on the other opened contact. Added checks of orbital history, unshifted energy, gap and residuals for Newton results and replayed the independent 30-atom control.
+
+## 2026-12-19 · Geometry and validation cross-checks
+
+- At 17:54 UTC, self-play epoch two reached 0.474568 on validation. The supervised leader remained at 0.475063. Drive and gear utility improved relative to that checkpoint, while energy answer accuracy fell from 62.5% to 42.9%.
+- Compared six [portable assemblies](motion.md#inspect-the-geometry). Both cut choices passed 13 of 15 at the new placement and 10 of 15 at the old placement. The two intact controls passed seven and zero. Exported the new tip-cut pair to XYZ and V3000 and verified the site counts, caps, edges and both sizes of the offline replay.
+- The level-shifted H15558 damped calculation was also oscillating at cycle 21. Replaced that individual run with the second-order protocol. The H15703 damped calculation approached a stable energy with the shifted method.
+
+## 2026-12-19 · Independent ANI-2x alignment
+
+- Verified the 3.706 GB archive against the authors’ MD5 and recorded the archive and member SHA-256. Matched 1,556,776 structures by original ID and all sites by position and element alone. All 498,857 changed frames had a different coordinate sequence but retained the authors’ vector sequence. Applying the position map reduced the maximum error from 96.33 to 0.00000763 eV/Å. See [the independent test](data.md#independent-alignment-with-the-authors-archive).
+- The separate labels preserve the frozen experiment and allow a sensitivity check on unchanged predictions. A full development build retained 2,481,800 training and 244,047 validation questions. It changed 5,985 and 435 answers respectively and omitted 558 and 48 newly ineligible questions. The original source is excluded completely from the independent force study.
+
+## 2026-12-19 · Testing a larger library of gear teeth
+
+- Verified all 1,544 initial runs from the fresh crossover. On the new placement the tip cuts, diagonal cut and intact controls passed 98, 87 and six of 192 stresses. On the previous placement they passed 48, 59 and zero. The direction of the difference between cuts depended on the placement. The tip cuts on the new placement passed none of the 48 fastest cases.
+- Enumerated 187 geometries per rotor including all 44 earlier designs. Retired the first 32-program speed pilot after finding a filename mismatch in replay. Restarted the [one-rotor survey](motion.md#the-complete-surface-row-library) with explicit record names. Tested the new policy loop and a replay of a short pilot before launching three equal-budget searches at 18:11 UTC. Fixed the speed comparison before any of the three winners were known.
+- The third GPT-OSS-120B self-play epoch reached 0.476296 against 0.475063 for the leading supervised pass. Its mean utility improved from −0.4464 to −0.3738 for moving drives and −0.1954 to −0.0503 for static gear mounts. Bearing utility fell from 0.2722 to 0.1313. These are validation measurements.
+- Verified `nanollm cuts S16 --all-rows` returned 187 distinct masks with 963 corresponding to the older edit 59. Rebuilt the crossover candidate with `nanollm carve`. Its XYZ, connection table and every step of the motion file were byte-identical on the Mac.
+- Replayed the 48 paired cases with half the integration step. The tip-cut design changed three outcomes, passing 23 versus 24 on the original step. The previous winner retained the same 13 passes.
+- The 4,476-run speed survey finished at 18:20 UTC. Reconstructed all 373 rankings and work checks on the Mac. Masks 588 and 963 led with 0.59557 credit. Added the larger shape library and the training duels to the snapshot builder and checked a complete toy replay with failed engagements.
+
+## 2026-12-19 · Thermal checks of the crossover candidate
+
+- At 18:25 UTC, the [matched turn screen](motion.md#the-tip-cuts-under-flexible-motion) found that the intact design hit the collision limit at the first three speeds. The tip edits passed all four. Selected 701–707 ps of the 54 ps per pitch run. Added a separate check of the interval leading to the first collision at 39 ps per pitch.
+- All four minimizations passed the edge and mobile-force checks. Started the two fresh paired heat seeds on both machines and both windows. These results cannot establish full-cycle flexible operation.
+- At 18:29 UTC the fourth self-play epoch reached 0.481268 on validation. Bearing, gear, science and drive components were 0.57507, 0.47728, 0.54942 and 0.31818.
+
+## 2026-12-19 · Releasing all tables together
+
+- Passed 264 tests before adding the [complete release recipe](data.md#assemble-the-complete-edition). The Spark input check found all files required for the original design and placement studies. The 12 locations still outstanding at 18:38 UTC cover test labels, assembly, speed, longer checks and flexible motion.
+- Added coverage checks for every listed Parquet file and rejection of extra shards in the data directory. The offline reader opened all 27 splits of the earlier design snapshot. Passed nine focused release tests, including a relabeled partition, false row counts, an unexpected file and a missing mechanical table.
+- At 18:41 UTC, replayed the first two programs of the 160-pitch crossover. The tip cuts passed 19 of 48 disturbances versus eight for the former league winner. Both lost five cases relative to one full engagement cycle. The nominal measurement is separate.
+
+## 2026-12-19 · Full cycles on reserved sizes
+
+- At 18:44 UTC chose a separate [long-duration comparison](motion.md#complete-cycles-on-held-out-meshes) of ten deployment methods, including the root model, single-move supervision, self-play, five-call policies and exhaustive short screening. Recorded the rule in `c1edbeb` before finishing placement training. No outcome filters enter request selection.
+- The fifth self-play pass reached 0.477527, behind 0.481268 at epoch four. Its science and moving scores increased slightly. Added a separate complete-cycle table to the v1 build.
+- Ran the deployment protocol on two development placements from the S8–S16 library. On 220, all four conditions and the time refinement reached completion but none passed. On 440, two cases collided. These development checks do not enter the 72-request benchmark. Thirteen tests of the new panel and dataset staging passed.
+
+## 2026-12-19 · Solver and environment checks
+
+- Stopped the level-shifted H15703 opened calculation at cycle 21. Its energy had risen from −2426.8981 to −2426.6192 Hartree. Retained the input for the [second-order solver](contacts.md#measuring-forces). The first Newton iteration on H15558 opened reduced the reported orbital-gradient norm to 0.000213. No force is accepted until the final unshifted checks pass.
+- At 18:54 UTC started independent PBE-D3(BJ)/def2-TZVP measurements on the four 57-atom fragments. This tests the basis at the original level-1 grid and fixed locations.
+- Passed 272 local tests. Checked [the direct GPU dependencies](../configs/spark.txt) against the running environment with an offline dry run and `pip check`. All requirements present. The comparison and both subsequent placement stages used the Spark with zero paid API calls.
+
+## 2026-12-19 · Training directly on physical labels
+
+- Added the [streaming reader](data.md#stream-structures-for-training) for composition-separated batches of coordinates, forces and other measurements. It can distribute entire source objects between workers, retain all measurements or select the first copy of a geometry and verify every opened object. The ANI-2x path checks the keyed independent forces and the site permutation before yielding a batch.
+- Built a local hard-linked test snapshot on the Spark. At 19:05 UTC the independent reader had rehashed all 1,302,557 training geometries from ANI-2x, covering 20,474,415 sites. All were joined to original vectors. The independent comparison flagged 442,143 rows with a force difference above the threshold. The training split had 1,240,899 first occurrences across sources.
+- The larger search selected the masks 64 and 963 at 80 Å, −5.25 Å axial offset, register zero. The independent `nanollm carve` replay on the Mac passed one nominal cycle of the 15,160-atom assembly at 54 ps per pitch with 61.75% delivery and peak reaction 4.39 nN. No independent speed results contributed to the selection.
+
+## 2026-12-19 · Final question audit
+
+- After placement selection, recovered the 2,502 science test questions from 2,691 unique source frames. The [separate checker](../reports/science-evidence.json) verified all 41,355 questions across the frozen splits, including the raw force answers.
+- The [author-aligned labels](../reports/ani-labels.json) differ for three of the 53 ANI-2x force test questions in this experiment. All 53 still qualify. Leave the original test intact for comparison and measure the effect of the corrections separately.
+- Across the complete 55-source question pool, realignment changes 6,729 answers and disqualifies 649 questions. The default `tasks_aligned` view retains 2,955,770 prompts with the same group assignments.
+
+## 2026-12-19 · Placement model selection
+
+- At 19:06 UTC the last of six GPT-OSS-120B league passes finished on the Spark. Across the two attention stages the model processed 71,066,853 positions and completed 1,248,768 self-play duels. With cached frozen layers, the two optimizations took 3 hours 29 minutes in total. No paid calls.
+- The [validation rule](training.md#placement-selection) retained supervised epoch three and self-play epoch four. At 19:07 UTC locked `8cd4e758459ce3b0ae9d2dd75536c8a000f928c985feac20cf15827c7400232a` before starting held-out inference. Matched the [lock](../reports/placement/locked.json) to both training results and their validation curve digests after transfer.
+
+## 2026-12-19 · Confirmation runs
+
+- Finished the [crossover study](motion.md#confirmed-results) on the Spark and checked all 1,936 simulations on the Mac. The new tip-cut assembly passed 98 of 192 individual stresses and 19 of 48 ten-turn trials. The prior league choice passed 59 and eight respectively. On common passes it retained the higher aggregate delivery.
+- Added the three tables to AtomPile. The six-assembly viewer uses a different set of 15 tests. Neither protocol accounts for a flexible thermal rotor over a complete turn.
+
+## 2026-12-19 · Electronic convergence and three rotors
+
+- The 115-atom H15558 opened Newton calculation converged in three macro iterations, yet its unshifted gap was negative, −0.00078635 Hartree. The independently checked orbital-gradient norm was 1.20 × 10⁻⁶ and the energy discrepancy 1.27 × 10⁻¹¹ Hartree. Rejected the solution before gradient evaluation. At 19:17 UTC began the corresponding H15703 calculation separately.
+- Added [coupled motion with a shared idler](idler.md). The C implementation advances the angular rates of the idler and output and sums both simultaneous contact forces on the middle support. All six Mac tests passed. At 5 fs, two pitches of the manual example gave delivery 0.58489300 and peak reaction 5.89199 nN on both hosts. The 16-pitch Mac check then gave **8.11766 nN**, above the 8 nN limit.
+- Fixed the [idler study](../configs/idler.json) before the joint assembly model trained. The baseline is an intact 27,130-atom machine. The edited control `28 59 28 0 6 0 8 0 7` was chosen from six nominal development trials. Measure whether the model helps on this coupled system with the same simulation budget as a uniform prior.
+
+## 2026-12-19 · Reading the whole physical pool
+
+- At 19:26 UTC the first full batch-reader check completed on the hard-linked snapshot on the Spark. [All four partitions](data.md#stream-structures-for-training) matched the frame index, including composition assignments, distinct first occurrences and ANI-2x reference counts. The check rehashed every one of the 36,028,913 geometries. This is a preflight for the combined dataset.
+- The unchanged three-rotor control balanced its energy to 4.53 × 10⁻⁶ over two pitches at 20 fs. Its peak force rose to 33.68 nN over 16 pitches at 5 fs. The minimum reduced distance fell to 0.6366. These results informed no model selection.
+
+## 2026-12-19 · Thermal handoff
+
+- At 19:31 UTC the independent replay stopped on a strict scalar comparison. The original files, completion hashes and every integrated time step checked out. In all seven completed warm driven stages examined, only a fresh evaluation of the starting forces differed in the displayed reaction or torque. The largest reaction discrepancy was 5.65 × 10⁻¹⁴ nN. Reconstructing from the verified terminal bath forces matched all seven exactly.
+- The [updated checker](motion.md#replay-diagnostics-and-data) checks the bath handoff first and retains the exact comparison of every scalar with the original history. No trajectories changed. Fifteen thermal and dataset tests passed before the replay.
+
+## 2026-12-19 · Flexible gears after heating
+
+- The [mobile comparison](../reports/flexible-search.json) passed the exact scalar replay across 640,000 integrated steps on the Spark. The maximum component difference on independent force evaluation was 5.85 × 10⁻¹¹ eV/Å. In both thermal seeds the edited gear reduced peak net contact by just over 1 nN. Both assemblies had the same two original C–C edges over 2 Å in the bushing. High work residuals preclude a delivery claim.
+- The [shared-idler study](idler.md) started its uniform control arms on five Spark CPU workers. A development replay tested the proposal updates, saved seeds, qualification and typed dataset rows. All 29 tests in the combined transmission, release and flexible-motion check passed.
+
+## 2026-12-19 · Separating the bushing contacts
+
+- Audited all 280,000 integration steps after the revised preparation. No original edge exceeded its cutoff in any of 288 archived frames. The [second warm comparison](motion.md#separating-the-contacts-before-heating) showed smaller maximum work residuals and lower peak contact forces for both edited runs than for their intact controls. Peak support forces remained high.
+- The new three-rotor export reproduced both control cycles from explicit programs on the Mac. The reader checks XYZ order and V3000 bonds, the independent force samples and the extrema in playback. All 11 tests passed. Exercised the motion and close-up controls at desktop and narrow widths for both two- and three-rotor designs.
+
+## 2026-12-19 · Independent temperature check
+
+- A 3,000 K electronic-temperature control on the 30-atom H15558 fragment gave a fractional-occupation force within 0.000016 eV/Å of a free energy difference. A difference of internal energies was off by 0.758 eV/Å. At 19:53 UTC began the separate [300 K electronic check](contacts.md#sensitivity-to-orbital-occupations) on the 115-site opened fragment. This preserves the failed integer-occupation calculation.
+
+## 2026-12-19 · Excluding an incomplete reference panel
+
+- Both 115-atom H15558 cases failed the positive-gap check after three Newton iterations. Preserved [the rejection evidence](../reports/rejected-contacts.json) separately. For the integer-occupation comparison require complete 30- and 57-atom panels. The [contact protocol](contacts.md) keeps all 12 geometries for the computed AIREBO, GFN2-xTB and AIMNet2 predictions.
+- Rebuilt the smaller panel with the dense-grid control. Verified 36 central measurements and 1,224 points from AIREBO and xTB. The PBE displacements and larger basis runs are separate calculations.
+
+## 2026-12-19 · Held-out placement
+
+- Opened the 4,934 test questions after locking the supervised and league selections. The [self-play continuation](training.md#held-out-placement-results) gained 0.01568 over supervision. All 241 solvable drive requests came from H16–S16. The original model retained a static-gear advantage. Replacing three incorrect force labels lowered the overall score by 0.00005.
+- The [five-call test](motion.md#five-calls-on-held-out-machines) found almost identical utility from the standalone editor and the language model followed by the editor. Prepared the 72-request complete-cycle study from these exact proposal traces and launched disjoint partitions on the Mac and Spark.
+- Exercised all 2,502 held-out science questions in the offline reader and checked narrow and wide layouts.
+
+## 2026-12-19 · Coordinate interventions and fixed installations
+
+- Measured three model states on 5,471 variations of 1,640 held-out site prompts. The [paired results](training.md#paired-coordinate-results) show strong hidden-element performance. With the same physical force in rotated axes the placement policy got both signed directions right on 14 of 500 pairs.
+- Defined the [fixed-mount edit experiment](synthesis.md#can-the-designer-improve-a-fixed-installation) and checked the recurring bond paths on the H16 and S32 parts. Found 44 and 12 distinct valid choices including the intact part. Started the uncut and uniform controls before training the assembly adapter.
+
+## 2026-12-19 · Replaying the exported designer
+
+- The [PEFT comparison](../reports/reader-placement.json) agreed on the five leading moves. The verified placement snapshot contains 22 files totaling 63,381,235 bytes. Its manifest SHA-256 is `8edff3e6dd65f11f62326ced5520f54f0c6a216572d5822b43fb3350fc8f5d9e`. Base model files remain separate.
+- The [three recorded requests](../examples/recordings) replayed on CPU. The bearing returned a passing Z17 shaft and four-band Z25 sleeve. Neither gear example cleared all short-screen constraints within five calls. Launched complete turns and relaxation checks for three different selected placements on the beam.
+- The independent full-cycle partition for S16–S32 finished 174 distinct placements. Before collecting tooth-edit scores, an independent local replay reproduced the short utility of all six intact reference choices in three sampled requests across both mount policies.
+
+## 2026-12-19 · Feedback on mounting choices
+
+- Committed the [revision protocol](revision.md) before building the extra held-out grids. It keeps the original opening for every language arm and compares visible measurements to hidden ones.
+- Reconstructed the 4,800 training, 4,800 league and 384 validation sources. Checked that measured rewards agree with the original motion tables on sampled histories. Exercised supervised updates, the league, per-call replay and treatment comparisons on test fixtures.
+- The separate joint tooth and placement experiment completed native prompt capture on 6,912 supervised rows, 768 league requests and 72 validation requests.
+
+## 2026-12-19 · Portable measured matches
+
+- The [drive environment](../examples/drive/README.md) now runs in an isolated Python 3.12 interpreter, with no third-party imports. The 850,554-byte preview reproduces all four history lengths for two policies on each of 168 requests. One-call league and supervised programs passed 13 and 9 of the 72 deployment prompts. With five choices they passed 14 and 15. These are the short tests.
+- Exported 10,944 requests with 820,800 action measurements on the Spark. Verified the SHA-256 of the 58,019,374-byte archive on the Mac and matched all example IDs to the original four Parquet files before including it in the AtomPile build.
+- The first joint-assembly epoch improved mean validation utility from −0.3260 to −0.2062. Two mesh families improved while S8–S16 became worse. Native forward replay on the 251 cached batches had zero observed relative error.
+- The larger orbital basis preserved the signs in all four [57-atom fragment probes](contacts.md#what-changes-with-the-basis). The maximum difference in projected force was 0.0772 eV/Å when rounded up.
+
+## 2026-12-19 · Independent replay and mounting tests
+
+- Built the [placement lab](../examples/drive/lab.html) from 5,400 short-screen placements. Checked all 194,400 pass marks and the histories of five policies for each of 72 requests. Tested the scene and controls at two sizes using a local JavaScript DOM and canvas.
+- Rechecked source split labels in every stored Parquet row that carries one. The reader now accepts internal `train` labels for revision league play. Three smaller snapshots with 83 combined splits passed.
+- Restored a 47-file demonstration workspace of 364,026,903 bytes from the machine data. The isolated [CPU replay](training.md#check-the-release-in-a-clean-directory) selected the same bearing, gear and beam designs with identical JSON and coordinate hashes. The seven-case replay waits for the remaining weights.
+- All three new mounts on [the original beam](motion.md#what-the-trained-model-changed-on-the-beam) passed only the overload case. They exceeded 8 nN in nominal operation. FIRE ended at the 3,500-iteration limit on all three. Started the same CG and preconditioned relaxations used on the control mounts.
+
+## 2026-12-19 · Reference forces on the follower
+
+- Completed the 40 displaced PBE-D3(BJ) calculations on the 57-atom boundaries. The [force reference](contacts.md#what-changed-at-001-å) now includes 40 central calculations and 1,312 scan positions. Profiles share the undisplaced geometry with the force table. The classical model and the two electronic methods agree on the sign of a 0.01 Å move in the opened 57-atom fragments. They still disagree in the compressed ones.
+- Checked the [interactive profiles](../examples/contacts/forces.html) at both contact sites and two screen sizes. The missing 115-atom PBE values remain explicitly unavailable. All 24 tests of the contact tables and site questions passed. The electronic calculations are diagnostics outside training.
+
+- Neither the original 115-atom Fermi iteration on opened H15558 nor the experimental density mixing control passed. Retained the standard iterations, added an independent population test and checked the free energy derivative again on the 30-atom control. Both control gradients agree with finite differences within 0.00003 eV/Å. Added four offline checks of the [thermal audit](contacts.md#checking-the-electron-density).
+
+## 2026-12-19 · Speed and placement
+
+- Verified [4,049 full-cycle integrations](motion.md#results-at-higher-speed). The expanded surface search improved coverage over the earlier tip cuts, 65 versus 37 passes in 240 cases. Uniform mutations yielded 70. On the cases passed by both the expanded and earlier pairs the earlier one delivered a higher fraction of the input work.
+- Audited 4,032 displayed results for the 384 primary and secondary starts and two smaller panels. Repeated 161 on the Mac with both catalog entries and a locally exported pair. The expanded design gave identical answers from the two geometry paths. Also reproduced a cold collision on 4 with the halved step. All 12 speed tests passed.
+
+## 2026-12-19 · Machine training data
+
+- Added [AtomPile Machines](data.md#build-atompile-machines) to recover a focused training dataset from the full edition. Verified the first 36,000 prompts before assembly selection, covering supervision, play and validation. The 14,008 placement targets each contain one code. The 6,912 assembly targets each contain five. All 13,776 play and 1,304 validation targets were absent. The 23 packaging, reader, workspace and prompt tests passed.
+
+## 2026-12-19 · Changes in load
+
+- Checked unbroken motion through three changes of the drag coefficient over four turns. The reversed example delivered 0.64214 with 172,801 trace samples. Its first turn matched the constant run exactly. All seven tests passed, including analytic flywheel decay, early collision and comparison to an uninterrupted native trajectory in both directions.
+- Fixed [the load-step protocol](motion.md#prospective-comparison) before measuring its results. The primary comparison uses the existing S8–S16 brief and two searches with 131 calls apiece.
+- The temporary, combined AtomPile build had 4,458 listed files in 47 configurations. The offline client opened all 94 splits on the Spark. The check excluded work still in progress.
+
+## 2026-12-19 · Paired mobile controls
+
+- Independently checked all 138 completed changing-load records available at the first audit. The tests included three collisions. Turn boundaries, energy accounting, the final decisions and zero credit on failure matched. The first 26 table and integration tests passed.
+- The opened H15703 contact passed the unshifted check at the 115-atom boundary. Its integer gap was only 0.00814 eV. The projected force of −2.2393 eV/Å differs from the 57-atom result by +0.0166 eV/Å. Keep these results outside the scored panel.
+- The five-field training recipe and simulator digests matched after changing the test runner to free the decoder once proposals are fixed. Eleven assembly and replay tests passed.
+- Fixed the [two-window comparison](motion.md#testing-two-policies-with-mobile-atoms) before the model-guided search. The uniform control has a 377.19 ps rigid peak. The opening procedure put all eight close non-parent H–C contacts outside the 1.8 Å cutoff at 374 ps. Twenty-six tests of window choice, mobile trajectories and release assembly passed.
+
+## 2026-12-19 · Complete-cycle placement results
+
+- Reconstructed and verified all 514 placements across two builds. The [full-cycle comparison](motion.md#what-survived-a-full-cycle) measured 70/288 passes following self-play versus 69 after supervision. The difference in mean credit was +0.00225 (paired 5th–95th percentile range −0.01319 to +0.01792). The five-call small editor passed 78. No policy passed an S16–S32 trial.
+- Created a fresh checkout from the tracked files and installed the pinned environments offline. All 315 tests needing no external data passed. The other 32 required local assets. The included standalone replay reproduced 13 versus 9 of 72 at one call.
+
+## 2026-12-19 · Inspecting AtomPile offline
+
+- Scanned the complete index in a temporary snapshot. The [source browser](data.md#browse-the-sources-offline) resolved 183 examples across all 61 sources with 13,328 sites, 147 labeled with forces. The train plus audit subset had 177 examples. Both silicon collections were absent from that subset.
+- Checked saved JSON and extended XYZ against every included row at two canvas widths. Rotating the view preserves the original coordinate and force axes. The eight geometry-index tests passed. The initial audit preview exposed a role mismatch on two graphene controls. The reader now applies the same reserved-source rules as the geometry index.
+
+## 2026-12-19 · Cross-checking electronic occupations
+
+- The last integer-occupation Newton solve failed the unassisted check. [Three of four](../reports/outer-contacts.json) 115-site fragments failed in total. The accepted H15703 opened case differed from the 57-site result by about 0.017 eV/Å. The whole shell stays outside the scored comparison.
+- Tried a [potential mixer](contacts.md#producing-an-independent-starting-point) to initialize a separate Fermi-occupation calculation. Repeated the gradients and free-energy differences on a 30-atom control. The change from the original density-checked force was below 2 × 10⁻⁸ eV/Å. The six thermal solver and audit tests passed.
+
+## 2026-12-19 · Manual transmission in motion
+
+- Replayed the 640,000 steps of the paired [manual edit](motion.md#what-the-manual-edit-changed) and packaged 532 frames with velocities and forces. The edited peak was lower on both heated runs, by 0.73 and 2.23 nN. The intact follower ended with positive travel under both seeds, opposite to the target of −2.7°. The two incoming speeds differ. Both preparations still show extended bushing bonds.
+
+## 2026-12-19 · Provenance check on the contact questions
+
+- The first model run on the fragment panel stopped before inference. An outer-shell diagnostic had changed the code digest of the original contact-table writer. Moved the diagnostic's alternate input directory handling into its own script and restored the original writer. The retained tables and force labels are byte-identical. The outer-shell report also reproduced exactly.
+- Both hosts verified the contact table digest and all fragments. Added a regression check against the published local receipt. All 31 contact, thermal and single-site tests passed.
+
+## 2026-12-19 · Joint assembly choice at 23:22 UTC
+
+- Locked the supervised weights from epoch 5 at −0.12894 on validation. The fourth self-play epoch reached −0.15934. All 12,288 duels finished, covering 222,843,117 integration steps. Started the original test on 96 reserved briefs.
+- The supervised policy proposed intact teeth on every validation example. While the test inputs were caching, specified a [secondary correction for biased code frequencies](synthesis.md#does-the-teacher-overrepresent-intact-gears) with controls at identical mounts. Keep that measurement independent of the main selection.
+
+## 2026-12-19 · Two mobile stress intervals
+
+- Replayed 576 saved frames in the [54 and 39 ps/pitch studies](motion.md#did-the-rigid-collision-survive). No tracked edge exceeded its cutoff in the saved configurations. The largest absolute work residual in the driven intervals was 0.02085 eV.
+- The rigid collision reached 22.10 nN for the intact part. After heating, its instantaneous contact stayed below 1 nN in both six-ps comparisons. The unedited follower came closer to the requested angle at both speeds. Tip removal lowered the largest 0.1 ps average force on all four comparisons.
+
+## 2026-12-19 · Scoring the joint edit distribution
+
+- Implemented the paired adjustment and a uniform tooth control, with a fixed mount per model. The analysis replays each unadjusted result and checks the original full-cycle outcomes. Of the 6,912 supervised target programs, 6,162 changed at least one gear, even though the most frequent individual edit code is zero on each gear.
+- Fifteen assembly and replay tests passed, including an actual cold reversal. The brief recorder can now reuse the loaded joint model for the fixed-mount experiment in one invocation.
+
+## 2026-12-19 · Operating rate of the largest follower
+
+- Among 695 exploratory trials with some repeated controls, all seven passing programs used 125 ps per pitch. Fixed [two mounts and two independent cuts](motion.md#large-rotor-protocol) before generating 32 new installations. The five-rate comparison includes 1,280 full-cycle attempts and 320 numerical repeats.
+- The four-part graph catalog and paired outcome table now have an exporter. The first 192 measurements round-tripped through Arrow exactly, preserving each program and metric hash. All 22 large-rotor and release tests passed. Added the missing load-step option to the subset packager.
+
+## 2026-12-19 · The recorded assembly policy
+
+- Saved [five sets of predictions](../examples/recordings/) and used the model's own codes at 900 pN nm, 50 ps per pitch. Its first eight proposals kept both gears intact. The prior adjustment proposed `053 159 200 306 400` at the same first-choice mount. It took peak reaction from 24.51 to 4.58 nN and delivery fraction from 0.640 to 0.594.
+- Added optional `--adjust-edit-prior` decoding and kept the original default. Verified exact top-k order and both log probabilities against a complete small product space. Both code paths produced byte-identical coordinates and trajectories for the adjusted example. The fingerprint of the training code stayed unchanged. Eighteen tests passed.
+- The model and uniform 131-trial searches produced different edits. Both passed the nominal test. Their rigid force peaks were at 231.63 and 377.19 ps respectively. Started the crossed thermal comparisons at 229 and 374 ps.
+
+- Replayed the S8–S16 example under 15 conditions and a separate half-step repeat. The adjusted design passed 9, the original passed none and uniform search earned more delivery credit than either. All six nominal decisions held at the finer step. The [comparison](synthesis.md#six-designs-for-one-request) opens each design and jumps to its peak at desktop and phone widths. Added the adjusted proposal to snapshot replay.
+
+## 2026-12-20 · A motor that can slow down
+
+- The rigid, prescribed input reached a motor torque of 64,388 pN nm at the first proposal. Wrote the [fixed-torque protocol](torque.md) before testing it on the rotors. The input and output now both have inertia. Constant torque and freely decaying flywheels agree with analytic solutions in both directions. A second integrator agreed on all 14 trace columns through contact and aborts. Nine tests passed.
+
+## 2026-12-20 · The five-field designer
+
+- Opened the [assembly test](synthesis.md#complete-cycles-on-reserved-requests) with supervised epoch 5 locked. Its 119 passes in 384 conditions came entirely from changing placement. Self-play edited 20 of the 96 assemblies and passed 116 conditions. Neither trained proposal passed on the reversed pair.
+- Replayed the assembly adapter through PEFT and the project reader. The five greedy codes and final hidden states matched. Built and verified a private 18-file model snapshot.
+- Compared all 6,912 teacher winners on the two machines. All programs and physical values matched. Seven reference utilities and three winner utilities differed by at most 1.11 × 10⁻¹⁶. The portability check now allows up to two binary64 spacings only for those re-evaluated utilities, keeping the originally recorded values. Altering a single bit of the contact clearance still fails validation.
+
+- Rebuilt all eight [constant-torque machines](torque.md#reproduction) from the recorded decisions and matched the original coordinates and bonds. A 450 pN nm input on the adjusted example gave 85.8% of target output speed in the second half. This misses the 90% threshold even though the reaction stayed under 8 nN. Started the paired trials. Twenty torque and changing-load tests passed.
+
+- Added the `motor_response` diagnostic table. Independent checks of the first 114 saved measurements recovered their net work, both kinetic energy changes, output displacement, pass criteria and credit. Verified the fixed-torque and prescribed controls against synthetic cases and checked the paired resampling units. All 25 tests in the focused run passed.
+
+## 2026-12-20 · Transfer to the bushing
+
+- Compared the base model and placement checkpoint on 512 questions from the four 57-atom PBE fragments. The placement adapter gave hydrogen for 123 of 128 masked sites, including 105 carbons. It scored 17/128 on force direction. Its 0.005 Å steps reduced the GFN2-xTB energy at 49 sites.
+- Verified the labels and movements independently. Added [recorded prediction replay](contacts.md#replay-the-contact-predictions) to the query command and checked every question for both sites and both preparations. Started the separate local-axis force continuation on the Spark.
+
+## 2026-12-20 · Ranking complete assemblies
+
+- Registered a [follow-up](library.md) using 16 whole assemblies per mesh. Nominations and the selection panel use the training partition only. The primary test compares retraining with the earlier adapter restricted to this same library. The new loads and periods are distinct from all earlier assembly partitions.
+
+- Generated 64 admissible nominations with different edit pairs on each of the three training meshes. Verified legal projections for every nomination in all 72 training screens and on the 128 new window definitions, including the reversal. This checks inputs only. The training simulator now records each candidate's nominal and perturbed motion.
+
+## 2026-12-20 · Relaxing the model-selected mounts
+
+- Completed the six [supplementary bushing tests](motion.md#do-the-models-choices-relax-the-same-way). The first proposal moved from fourth among six peak poses to first under either support arrangement, measured by least reaction. The moving panel and static relaxations answer different questions.
+
+## 2026-12-20 · Whole-program implementation
+
+- Verified the original supervised epoch 5 and all 7,752 cached prefixes across 251 batches. Prepared a joint categorical loss and a league over complete programs. Reordered validation trials by request so the simulator's physical ordering cannot be confused with the shuffled model input.
+- Checked training restarts, individual duel returns, manual probability products, exact uniform expectations, corrupted measurements, CPU prediction replay and a round trip through the Hugging Face and PEFT readers. These checks use fixtures and an old training window. The [whole-program follow-up](library.md) still needs training and fresh test measurements.
+
+- Added four tables for [complete programs](../cards/atompile.md#whole-gear-programs). Tested typed menus and blank targets outside supervision, the exact margin reward for both opponents, and rejection of a partial motion panel. The bundle verifies each feature-cache digest against the archived assembly input or the separate library test input.
+
+## 2026-12-20 · Movable output axis
+
+- Added [passive radial travel](radial.md) and compared the native implementation to direct force evaluation, the fixed-shaft integrator, potential differences and energy accounting. The 15,104-site example passed at three trial stiffnesses. The softest increased the maximum reaction from 4.577 to 4.954 nN.
+- Fixed the 96-installation comparison before measuring the new conditions. The script checks each locked release against the same initial position and angular speed used in the motor experiment. Recovered the work and support metrics for the first 27 moving cases after Parquet serialization. The 41 focused simulation and data checks passed.
+
+## 2026-12-20 · Checking two releases together
+
+- Fixed the [combined conditions](radial.md#release-both-constraints) during the separate motor and support runs, before measuring any machine with both degrees of freedom released. Reuse every installation. Estimate the risk missed by testing each change separately.
+
+- Verified all 17 columns of the combined trajectory against direct contact calculations and the fixed-axis limit against the motor run. The focused integrator suite passed 36 checks. In an 800 ps test on the adjusted pair, the peak fell by 0.94 nN with the moving axis. It still missed the speed requirement by 1.47 percentage points. Halving the step changed the peak by 0.0002 nN.
+
+- Added a diagnostic table for the simultaneous releases. Verified the energy and speed calculations after Arrow conversion on the first 16 recorded trajectories and checked that all eight designs share each resampled installation. All 55 focused checks passed.
+
+## 2026-12-20 · Reproduction and inference
+
+- Built a clean Git archive. The offline install passed 401 tests and skipped 35 that need external data or simulators. With the two pinned source files restored, the README built 17,274 carbon frames and 91 CAD assemblies. It reproduced both the 15,104- and 15,072-atom exports byte for byte and recovered the nine passes on the adjusted design. Updated the copy of the assembly command on the Spark to match the decoder option and checked the adjusted files there too.
+- Added a [single-backbone session](training.md#change-tasks-without-reloading-gpt-oss). On small fixtures, alternating policies produced identical logits to loading each independently. Tests cover failed and interrupted updates, incompatible parents, changed token IDs, nonfinite factors and attempts to use a closed session. The 25 focused checks passed. Full-size task switching still needs all the final adapters.
+
+## 2026-12-20 · A failed numerical control
+
+- One clamped trajectory failed the fixed-rate comparison on case 8. Isolated the [switching gradient order](radial.md#reproducing-the-fixed-axis-trajectory) with two builds. Matching the original grouping recovered eight identical columns across 46,401 frames. Preserved 130 earlier support and 105 joint case files outside the release and restarted both dependent studies. The constant-torque and prescribed baselines remain unchanged.
+- Added a regression in the switching region that distinguishes the two orders even on two three-atom fixtures. The previous implementation differed on 207 of 730 torque readings in that fixture. The corrected build matched every one. All 56 focused tests passed.
+
+## 2026-12-20 · Intermittent load and warm bearings
+
+- Verified the [changing-load panel](motion.md#load-results) and its 1,440 table rows. Both standalone searches scored zero on the new stepped profiles. Most failures preceded the first change in load. Fixed beam edits passed 73 of 96.
+- Rebuilt the [spin comparison](bearings.md#what-changed-when-the-shaft-could-move) from 99 distinct records. Overlapping workers returned identical bytes on the repeated seed, counted once. Supervision and self-play made the same choice on seven of eight shafts. The one change reduced peak axial drift for all three seeds. This secondary observation motivates a targeted length and register comparison.
+
+- Locked the [sleeve crossover](bearings.md#separating-sleeve-length-and-register) in `c7ce119` before starting any longer trajectories. Rechecked all 99 short measurements with the shared simulator path. Thirty focused tests passed, including the paired interaction estimate, missing seeds and a corrupted follow-up summary.
+
+## 2026-12-20 · Electronic solution check
+
+- Compared [three converged density pairs](contacts.md#do-the-two-solvers-find-the-same-density) at the same nuclei. On both 115-atom H15558 geometries the normalized distance was below 1.6 × 10⁻⁸, starting the alternative potential mixer from intermediate densities. Added checks for the metric under a basis change, particle conservation, individual occupations and the first valid stopping iteration.
+
+## 2026-12-20 · Counting training data
+
+- Counted the coordinates behind the [selected science inputs](data.md#how-much-of-the-collection-reached-the-model). Across supervised and play inputs, 57,681 questions point to 60,077 rows and 59,989 distinct geometries. Found 39 shared geometries between placement and force fitting despite disjoint frame addresses. None of the checks on the available validation or original test partitions found a shared composition or coordinate with fitting.
+- Added a per-source CSV, an exact coordinate reuse list and an independent reader for the complete staged dataset. Verified 35 tests with a synthetic seven-frame release and cases for duplicated geometry, repeated rows and incorrect partitions. The complete reader check still awaits the local force test.
+
+## 2026-12-20 · Reproducing numerical tests on Linux
+
+- Two checks in the clean Spark CPU build failed initially. Python’s aggregate score differed by the last bit with all seven joint design programs in identical order. The test now compares against an exhaustive accurate sum, requires the exact program order and allows at most one floating-point spacing in each sum.
+- Compared optimizer updates on the interrupted and uninterrupted paths. The first difference occurred on update one, before the interruption. Only the uninterrupted fixture had reloaded the inference representation, which scales the output factor and rounds it. Starting both paths from that file gave bitwise matching parameters at the end of both stages. Strengthened the test to require exact recovery of every parameter, Adam buffer and step. No model or training code changed.
+- Reran the archived CPU suite on the DGX Spark with CUDA hidden. It passed 424 tests and skipped 35 with absent inputs. Python 3.12 warned about the start method in the optional paired-grid conversion.
+
+## 2026-12-20 · The 32-tooth transmission
+
+- The [large-rotor study](motion.md#the-large-pair-at-five-speeds) finished 1,600 measurements on the Spark. Revalidated all trial records, rebuilt the graph-checked parts and checked the exported tables with the same Linux binaries. The strict study verifier detected the Mac's different native libraries as intended. Only the hashes of `_contact.so` and `_trajectory.so` differed.
+- In the planned comparison at 125 ps per pitch the compact edited pair passed 25 of 32 against two for the wide intact control. At 150 ps the corresponding counts were 32 and 19. On the 19 shared passes the edited pair delivered an additional 13.5 percentage points of supplied work. This second measurement motivates a longer test on new setups.
+
+## 2026-12-20 · Three output rotations
+
+- Froze the [three-cycle comparison](motion.md#can-the-large-pair-keep-turning) in `b17ab5b`. A single native call keeps the load work and all state variables continuous across cycles. It saves one sample every tenth of a pitch time plus the exact peak of each cycle and the final step. Six P6 checks reproduced all ten motion columns exactly, including both directions, smaller steps and starts from rest. All 22 focused checks passed.
+
+- Checked the full-size final training states of placement and assembly [against their inference factors](training.md#check-an-interrupted-training-run). The four runs ended at 1,895, 814, 336 and 96 updates. All 2,904,192 parameters per run matched after applying the saved feature normalization. Six focused tests passed, including deliberate one-bit changes, skipped steps and damaged optimizer buffers.
+
+## 2026-12-20 · Rebuild the large transmission
+
+- Added `nanollm large` and [four nominal simulations](motion.md#turn-the-s16s32-gears). Each finished 240,000 integration steps on the Mac. The compact intact installation exceeded the support limit even though the gear completed a rotation. Checked the full and narrow layouts, peak times, pass flags and delivered work for all four designs. Sixteen command and exchange tests passed.
+
+- One second thermal seed stopped before dynamics because the reader for the initial pose changed between seeds. Restored the exact reader used for all relaxations (SHA-256 prefix `df1556b8`), then resumed the second seed on its own. The large viewer now checks the program against the original CAD independently. Rebuilding the four-design page produced identical bytes. All 17 focused tests passed.
+
+- The whole-design library completed its separate validation panel of 72 installations and 41,006,578 steps. Reassigned those CPU slots to the three-rotation comparison. Checked two full trajectories across machines without opening their outcomes for model selection. A [typed archive](../src/atompile/long_drive.py) now rechecks signed motion, each turn’s work and the planned within-load bootstrap. The 28 focused tests include a complete 384-row failure archive, a changed credit field and an altered trajectory.
+
+## 2026-12-20 · Offline reading and supervision
+
+- Staged a private preview of the completed tables on the Spark. The 4,524 payload files formed 59 configurations and 121 splits. The offline Hugging Face reader checked hashes, schemas and counts and opened each split. Across the science questions used for fitting, validation and final scoring, all three pairs of partitions were disjoint by question, composition, original row and indexed geometry.
+- Built an [SFT preview](data.md#train-from-conversation-pairs) with 20,920 machine programs, 2,481,800 aligned science pairs and 16,384 local forces. The three train-only configurations occupied 266 MiB. Checked every conversion and sample reads through Datasets. All 24 focused tests passed. This preview precedes the separate revision experiment.
+
+- Rechecked the 39 GiB preview on the Mac with an external manifest digest. The 121 split reads, the [science account](../reports/science-sources.json) and the placement and assembly training receipts agreed across hosts. A streaming [loss-mask check](data.md#check-the-loss-mask) reproduced the separate prompt and answer encodings under both tokenizers for 150 examples per configuration, 900 in total. Fifteen focused tests passed.
+
+## 2026-12-20 · Free input velocity
+
+- Completed [2,880 torque and speed controls](torque.md#steady-motor-results) for eight existing programs. The edit-frequency correction improved the original mounting from 0 to 33 steady-motor passes in 192. The earlier beam search still passed more often, at 74 of 192. Halving the step changed 17 decisions out of 576 repeats.
+- The first package check detected a source filename collision between the speed config and its report. Matched each against the pre-run commit, verified both selected programs and stored the paths separately. Checked the exported Parquet results on both hosts. The 48 focused checks passed.
+
+## 2026-12-20 · Local force selection and transfer
+
+- Completed [four supervised epochs and 262,144 league duels](training.md#did-learning-the-local-axes-help). Selected supervision on validation by 0.0010 in mean alignment. On 2,048 held-out sites the parent, supervised and league policies chose 578, 844 and 875 best directions. A radial regression got 823 and scored higher in mean alignment than either new policy. The paired intervals against the selected model include zero for both the regression and the league.
+- On [128 bushing sites](contacts.md#does-a-small-move-lower-the-energy), 83 supervised moves lowered GFN2-xTB energy at 0.005 Å, 49 at 0.025 Å. The parent did better on these fragments. Replayed all 128 recorded moves, checked the parent and source links, compared inference factors with the last resumable states and opened the packaged PEFT adapter. The two readers agreed on the example. All 43 focused tests passed.
+- The [revision study](revision.md) started on the Spark after the force reader released the device. No external compute charges.
+
+## 2026-12-20 · Loaded shaft exchange
+
+- Matched the [energies and reversed torque signs](backdrive.md) for a second gear track turned over by a proper rotation. On the same 104 development mounts that gave five long passes with staggered copies, the opposed track gave none at the selected speed and torque. The best ordinary two-track mounting passed three of four motor and direction combinations.
+- Locked a follow-up across both inputs, five designs and 32 installations, with 160 additional half-step and stationary-start trials. Twelve checks passed, including translation of both tracks by the same shaft error.
+
+## 2026-12-20 · Pairwise training
+
+- Checked both supervised tokenizers on every example in the three-configuration preview. The 2,519,104 pairs occupied 587,423,889 GPT-OSS tokens and 437,686,767 Inkling tokens. No complete sequence exceeded 983 or 966 tokens respectively. These counts measure potential training inputs, separate from actual exposure.
+- Added [preference examples](data.md#train-on-self-play-comparisons) from recorded self-play. Reconstructed all 12,288 assembly duels from 73,728 measurements and removed two ties. The Hugging Face reader opened the training split. Both tokenizers verified every pair of prefixes and answer suffixes. Checked 150 streamed pairs per tokenizer against separate encodings. The 29 focused tests passed.
+- Extended the offline replay to include the fifth policy's complete-program menu and the rank selected after one and four screens. All 20 focused checks passed, including a tampered program list.
+
+## 2026-12-20 · Fractional occupations
+
+- The [115-site audit](contacts.md#results-for-all-four-outer-fragments) accepted four central solutions and all eight displacements at fixed nuclei and 300 K electronic occupations. Maximum force versus free-energy discrepancy was 0.0000262 eV/Å. The integer-occupation rejections remain separate. The 3,000 K control and all four outer calculations reproduced their original audit after adding support for the smaller fragments.
+- Started the same 300 K calculations on 30 and 57 sites to isolate changing the shell. The [portable reader](../src/atompile/thermal.py) compares electronic states, gradients, entropy and free energies against the original coordinates. All 41 focused tests passed.
+
+## 2026-12-20 · Replaying both shafts
+
+- Added [two-track exports](backdrive.md#measure-each-track). Rebuilt the five nominal S16 installations and all four load and input combinations for the staggered pair. Recovered the resultant force from the signed vectors of the individual tracks at all 40,001 samples of the 800 ps reference run.
+- The [viewer](../examples/backdrive/assembly.html) can trace both contributions and identify the CAD source of an atom in either copy. Checked every design, the closest contact, both force views and time controls at widths 327 and 800. All 19 targeted tests passed.
+
+## 2026-12-20 · The matched installations
+
+- Completed and [verified all 480 shaft swaps](backdrive.md#what-survived-a-shaft-swap). The staggered design worked in both drive orders on 10 of 32 installations. None of the controls passed in both orders. With S16 driving, every positive warm-start load failed the clearance rule.
+- Reconstructed all 488 initial geometries from the assembly catalog including rotated copies, plus the peak and terminal poses for the eight development runs. Verified the original motion and force hashes on both hosts for all 174,852 samples. The reader checks signed forces even if they cancel. All 28 archive and packaging tests passed.
+
+## 2026-12-20 · Matched shell sizes
+
+- Finished all eight smaller fragments with the same 300 K occupations as the 115-atom calculations. Checked 39 states including the separate hot control. The maximum absolute difference between projected force and free-energy derivative was 0.0000281 eV/Å.
+- The [new comparison](contacts.md#hold-the-electronic-conditions-fixed) isolates a 0.42–0.71 eV/Å change with boundary size on damped geometries. Changing the occupation protocol on the small systems accounts for less than 0.0002 eV/Å. Enabled the 13-row diagnostic in the full private build.
+
+## 2026-12-20 · Two-track follow-up protocol
+
+- Locked the [two-track design game](backdrive.md#can-self-play-recover-the-missing-direction) to test whether equal-budget self-play can address the failed S16 clearance condition. The primary outcome requires every combination of shaft and sign to pass on a fresh installation.
+- A shorter time-step check on a quadratic well exposed a finite-step damping effect. Added a test for its analytic scale and convergence. Checked the mixed proposal gradient numerically, tested superposition in both orientations, and checked all 144 axial pairs for separation. Ten focused tests passed. The screening model disagreed with one reference trajectory on how the failure occurred, so the finalists require the unabbreviated simulation.
+
+## 2026-12-20 · Shared idler and independent replay
+
+- A clean Spark checkout of `a0f0c0f` with both native builds, CUDA hidden and deprecation warnings treated as errors passed 500 tests and skipped 49. The clean checkout has no private training runs or large source data.
+- Completed [all 11,008 shared-idler motions](idler.md#what-survived-a-full-turn). Self-play from the model prior passed 4/96 versus 7/96 from a uniform prior and 9/96 for the frozen model distribution. The 95% sensitivity interval includes zero. The manual example passed 6/24.
+- A second host exposed arithmetic differences up to 2.22 × 10⁻¹⁶ in match payoffs. Changed the three aggregate sums to `math.fsum` for identical summaries and added an independent decision replay. Reproduced all moves, opponent epochs and selections on Linux and on macOS with Python 3.11 and 3.12. The stored run records and native game code stayed unchanged.
+- Added matched case selection to `nanollm idler` and rebuilt the sole passing four-cycle case. Its peak changed from 7.276 to 7.970 nN across hosts. Started a follow-up on time-step and mounting sensitivity. Checked all eight nominal viewer choices at 327 and 870 px, including force peaks and playback.
+
+## 2026-12-20 · Reusable RL interfaces
+
+- Added [PettingZoo and Gymnasium interfaces](../examples/drive/README.md#gymnasium-and-pettingzoo) for measured placement and whole-program contests. The original standard-library match still runs without installing either framework.
+- The first parallel seed check repeated a used placement because it sampled without supplying a mask. Each side's discrete action space now uses its own mask when sampling by default. Both games passed the parallel API, parallel seed and Gymnasium checks. The suite also runs three vector environments, tests observation isolation and verifies illegal actions leave both histories unchanged.
+- [Checked all 820,800 placement actions per player](../reports/rl-drive.json) against the original environment in 164,160 five-step matches across all four splits. Both examples in the guide and the preview audit passed. These replays compare behavior, without any policy updates.
+
+## 2026-12-20 · Additional calls to the simulator
+
+- Isolated checkouts of `ff37e27` passed 512 tests each on macOS and Linux, with 50 skips each. Both built the contact and interpolation kernels. Linux used the locked optional RL packages in a separate directory with CUDA disabled.
+- Locked the [screening budget protocol](library.md#does-screening-four-proposals-help) during training-set measurement, before any library model fit or reserved prediction. Compare four calls to one for the selected adapter, with the previous adapter, nearby training conditions and an exact uniform expectation as controls.
+
+## 2026-12-20 · H15703 density checks
+
+- Completed the [potential-mixing comparisons](contacts.md#do-the-two-solvers-find-the-same-density) at the two remaining 115-site contacts. Verified the hashes of the starting states. The damped calculation reused iteration 38 and the opened one started from the converged reference. The final matrices differed from the references by 1.61 × 10⁻⁸ and 1.04 × 10⁻⁸ in relative norm. This tests local solver stability. The measured dependence on fragment size remains.
+
+## 2026-12-20 · Editing teeth on installed shafts
+
+- Reconstructed all 102,343 [fixed-mount measurements](synthesis.md#measured-edits-at-fixed-mounts) on the Mac from the exported tables. Screening eight proposals from the assembly adapter on top of the placement adapter gave 98 passes in 288 tests, compared with 70 intact and 91 with eight random proposals. Reassigning the predictions within a mesh gave 97 passes. The main benefit was in the proposal distribution.
+- Built `nanollm retrofit` and [two replays](synthesis.md#replay-two-installed-machines). The Mac matched both prompts and selections, plus 16 pass decisions. Checked both comparisons at widths of 327 and 800 pixels, including playback, peak selection, metric readings and the five case rows. Kept the extra time-step repeat out of the four-condition pass count.
+- All four [whole-design training tables](library.md#form-a-library-from-training-measurements) passed their independent integrity checks, including 1,152 supervised windows and 768 league windows. Reserved evaluation still awaits the policy lock.
+
+## 2026-12-20 · Combining three policies
+
+- At 05:31 UTC, during revision training, fixed the [integrated design protocol](revision.md#when-to-edit-the-teeth). The eight-call test allocates five trials to placement and feedback. It compares using the final three for model edits, reassigned edits, uniform edits or more mounting trials. No revision test predictions were available. The two previous studies informed the choice of controls.
+
+## 2026-12-20 · Three-rotor sensitivity
+
+- Recomputed the peaks in all eleven [four-turn idler traces](idler.md) on the Mac. The two finer time steps give very similar nominal peaks near 7.276 nN. Three of the eight 0.01 Å shifts at 5 fs crossed the 8 nN threshold. Began both finer steps on every displacement to separate a change in verdict from numerical sensitivity.
+
+## 2026-12-20 · Passive support results
+
+- Checked the [radial panel](radial.md#what-changed-when-the-output-could-slide) on the Mac and Spark. In the 100 N/m condition the adjusted model passed 67/96 versus 1/96 for its original proposal. The same adjustment with a clamp had passed 58/96. Allowing motion helped the uniform search as well. It still led the model-initialized search in that comparison.
+- Recomputed the work accounts for 2,976 runs and compared 96 independently repeated fixed controls. At the smaller step, 20 of the 576 decisions for moving supports changed. This experiment still prescribes the driver's angular speed.
+
+## 2026-12-20 · Flexible motion at the two policies’ highest loads
+
+- Completed and rechecked [eight mobile-atom runs](motion.md#measured-peak-contacts) with two seeds per design and window. The mean of the 0.1 ps peak forces was 2.223 nN from model-guided search and 1.790 nN from uniform search. The ordering changed between the selected contacts. All outputs moved in the intended direction. Their angular travel varied from 0.99° to 3.05° against a target of 2.70°.
+- Verified the stored frames on the Spark and staged the two new panels for AtomPile. They contribute 576 frames and 560,016 step rows, including the initial states and thermal preparation.
+
+## 2026-12-20 · Tooth frequency adjustment
+
+- The [secondary comparison](synthesis.md#measurements-on-all-96-requests) passed its exact baseline replay on the original host. The adjusted supervised model passed 133/384, up from 119. The primary robust utility interval still included zero. For self-play the same correction raised passes from 116 to 148 and delivery with failures set to zero by 5.33 points.
+- Before fitting the library or scoring its 128 requests, fixed the [new contrast](../configs/edit-repeat.json) of adjusted self-play against adjusted supervision on the library's test conditions. Their apparent order on the earlier 96 is a post hoc observation.
+
+## 2026-12-20 · End-to-end design and replay
+
+- Added [one command](revision.md#from-one-drive-brief-to-both-rotors) for the three adapters. It measures fresh contact feedback and saves all six model observations and eight short tests. A synthetic failure case exercised both the session and the CPU replay, including rejection of a changed prompt and a changed recording.
+- The two real example briefs produced identical first prompts, IDs and rounded feedback between the fresh simulator and original drive tables. The new portable checker also recovered all 102,343 earlier retrofit measurements from Parquet and regenerated each row. A synthetic 72-request comparison passed selection, export and tamper checks. Model decisions for the new comparison are still pending.
+
+## 2026-12-20 · Fixed-budget assembly search
+
+- Finished the [four-brief comparison](synthesis.md#what-did-the-feedback-buy) and regenerated its decisions from the saved draws and outcomes. Among searches updated from feedback, the learned starting distribution improved the primary utility by 0.1020. It passed 76/156 compared with 80/156 for uniform initialization.
+- Keeping the model distribution fixed led this panel on utility, passes and delivery. Its 93 passes included 29/39 in the original unequal order and none in the reverse. Four briefs and three seeds per brief limit this observation.
+
+## 2026-12-20 · Replaying edit probabilities without the model
+
+- Created the [AtomPile edit tables](data.md#reproduce-the-six-choices-on-a-held-out-assembly). Both machines independently selected 576 programs from 192 policy responses and recovered 2,304 physical outcomes from the first panel. The two pairs of Parquet files matched byte for byte. All 768 original controls matched the joint assembly experiment.
+- An artificial all-failure panel exercised the full 128-request format, including comparisons with extra candidates outside the program library. Changing a single control spacing by 0.01 Å or one forecast failed the check. The fresh panel awaits the two frozen models' predictions.
+
+## 2026-12-20 · Three turns on the 32-tooth output
+
+- Verified [384 trajectories](motion.md#three-turns-without-a-reset) on the Spark and independently checked the exported archive on the Mac. The two-cut and driver-only designs each passed 64/64 installations over three turns. The wide intact machine lost 13 of its 42 initial successes.
+- The gain in delivery for both cuts versus wide intact was 36.30 percentage points with failure at zero. On 29 common successes the gain was 13.52 points. Against driver-only on the same mounts, adding the follower edit increased delivery by 3.23 points across 64 shared passes. These designs came from simulation search on one mesh.
+
+## 2026-12-20 · Training reward under a steady torque
+
+- Fixed the [paired motor study](library.md#will-a-real-motor-constraint-change-which-gears-the-model-picks) before making the first physical measurement. Both training regimens use the same GPT-OSS weights, input cache and nominated programs. The first 1,920 trials passed the checks on the Spark in the separate training environment.
+- Checked all four gear orders with the independent work calculation. Verified the first two 16-action boards on the Mac against site masses and inertias from the exported standalone parts. Altered motor torque, inertia and load work each failed validation. The full training trials are running.
+
+## 2026-12-20 · Two-track layouts
+
+- Restored the [matched 48-installation results](backdrive.md#did-double-track-self-play-recover-the-missing-direction) after replaying all eight search runs and checking the 192 interaction fields on the Mac. The original pair passed no four-drive panels. A categorical league found a design passing seven and equal-budget uniform search found one passing 16.
+- None of the league’s seven successes were in the original 12-installation step check. Defined a follow-up covering every combination of two step sizes and two initial velocities before collecting the remaining cases.
+
+## 2026-12-20 · Motor and spring acting together
+
+- Both hosts validated [2,112 measured runs](radial.md#a-failure-the-separate-tests-missed). Of the 108 warm starts that passed all three earlier conditions, 25 failed when both degrees of freedom were released together. All 25 failed the late-speed requirement. Nine of 384 step repeats changed decisions.
+- The older beam tip cuts passed 89/192, compared with 55/192 for the expanded search. Correcting the tooth frequencies on the supervised example raised joint passes from zero to 30/192. The comparison covers the fixed eight designs and their original installations.
+
+## 2026-12-20 · Paired motor conversations and games
+
+- Added the same 16-entry program menu to both conversational training formats, with separate instructions for prescribed speed and steady torque. The original 120B models share the same text and carry their action menus separately. The SFT builder now verifies the label is the best of all 16 measured rewards on each training request. The preference builder regrades both torque starts and checks the recorded signed margin.
+- Exercised all three preference configurations and both new SFT configurations on generated fixtures. Checked two actual powered boards and 64 responses against the portable record format on the Mac. Cross-platform tests for 41 motor, paired edit and RL cases passed in the Spark CPU environment. The real league outcomes still require training.
+
+## 2026-12-20 · Displaced idler under smaller steps
+
+- Tested every one of the eight 0.01 Å displacements at 2.5 fs and 2 fs. Read all saved motions back through the independent checks. Only two shifts passed at all three tested steps. The two finer steps disagreed on three verdicts. [Results and procedure](idler.md#repeat-a-particular-installation) include a failure on clearance despite staying under the support limit.
+
+## 2026-12-20 · Reconstructing an assembly from a dataset row
+
+- Added [an atom and contact reader](data.md#from-a-program-to-its-atoms-and-contacts). The proposal path builds an unseated graph from the menu. The diagnostic path preserves starting errors, equilibrium phase and failed placements. Both work from the dataset files alone.
+- On the preview, checked every original rotor variant and all 115,872 original mounting records on both computers. Compared 497,486 interaction edges across 46 sampled starts with the native total energy, reaction, torques and closest pair. The largest absolute torque difference was 1.11 × 10⁻¹⁰ eV.
+- Recomputed 619,310 steps in 20 distinct test strata on both hosts. All verdicts matched. The original host reproduced every metric within tolerance. Three Mac trajectories had numerical differences. The largest absolute change in delivery was 0.005795 on a cold reverse start. Also replayed 32 warm starts and 32 starts from rest from the first two powered training blocks on the Mac. All matched within tolerance.
+
+## 2026-12-20 · One program under both drive conditions
+
+- Extended [the adapter release checks](training.md#private-adapter-snapshots) to the paired motor study. For each program policy the PEFT comparison now checks the 16 complete designs as well as five fields. The session can load either policy from the common assembly parent.
+- Added [constant-torque evaluation to compose](library.md#measure-the-same-proposal-under-both-drives) and tested it on the adjusted five-field proposal with the same initial pose, including an independent run from the exported coordinates. All 31 publication, session, replay and motor deployment tests passed on each CPU host. The six-policy GPU and recorded examples still await the selection runs.
+
+## 2026-12-20 · Extending the 32-tooth trial to free angular speeds
+
+- Froze the [constant-torque comparison](motion.md#can-the-32-tooth-output-maintain-its-speed-without-an-imposed-input) before taking powered measurements on this pair. Test all four arms and 64 earlier installations, plus the same 16 half-step and cold checks per arm. The 96-pitch window fixes the intended run time. Actual shaft travel is an outcome.
+
+## 2026-12-20 · Matched measurements on the large pair
+
+- Implemented the 14.4 ns torque-driven check with the existing two-rotor motor and translating support. Added a typed table and an independent verifier for the paired geometry, reactions, angular travel, dissipated heat, work and mechanical verdicts. Recomputed the moments directly from the released atom graphs. All 34 tests passed on each host.
+- At the first installation the updated code measured 2.784 output turns for both cuts, 2.747 for driver-only and less than one quarter turn for each intact design. Both intact designs missed the speed target. These four examples are part of the planned 384 trials.
+
+## 2026-12-20 · Reconstructing the 32-tooth follower
+
+- Added [frame selection by actual integration step](data.md#follow-an-individual-atom-on-the-large-gears) to the snapshot reader. Verified 7,722 saved starts, endpoints, extremes and intermediate poses for four large machines under both drives using the direct contact evaluator. The largest discrepancy in recorded torque was below 2 × 10⁻¹¹ eV.
+- Independently integrated the first 32-pitch run and the first 73,560-atom drive under each constraint on the Mac. The prescribed results matched within tolerance. The constant-torque verdict agreed. Final guide travel differed by about 10⁻⁸ Å and the two kinetic energy changes by at most 6.14 × 10⁻⁸ eV.
+
+## 2026-12-20 · Four ways to start each shaft swap
+
+- Completed [all 2,304 trajectories](backdrive.md#sensitivity-to-starting-velocity-and-step-size) at two integration steps and two starting conditions. Across all four directions, the original design passed at all settings on 0 of 48 installations, self-play on 4 and uniform search on 10. Replayed the portable measurements on both hosts. This is a sensitivity check on the same 48 installations.
+
+## 2026-12-20 · Two drives on the same clock
+
+- Added [`atompile turns`](data.md#compare-the-two-drive-conditions) for side-by-side inspection of matched calculations. Checked 41 tests on both hosts, then checked the two shaft directions, graphs, time controls, zoom and hydrogen labels on the first installation. Verified the 300 px and 534 px panels using the offline canvas renderer.
+
+## 2026-12-20 · Freeze the 4:1 extrapolation test
+
+- Registered the [new pairing](four-to-one.md) of an S8 driver with the S32 output. No S8–S32 performance measurements preceded the protocol. The terms use the existing cut catalogs and earlier S16–S32 operating range. The first three policy choices per installation will be fixed before the 4,096 full trials and 1,024 smaller-step repetitions.
+
+## 2026-12-20 · Observe the unmodified S8–S32 combination
+
+- Measured one intact two-pitch reference for each of the 64 requests in the new [4:1 test](four-to-one.md). Thirty-three met the collision cutoff and 31 finished the observation period. This is the input to all three models. The full motor tests remain unmeasured.
+- The Mac and Spark recovered identical observations, program catalogs and source receipts, SHA-256 `42a9020dfa1962cd5d8a2fefbf0a432f3071aea43b7b113ba9d5700577f5b781` over the canonical JSON. Checked 19 tests on each machine, including independent torque balance on an ideal fixture.
+
+## 2026-12-20 · Reconstruct the 4:1 test without CAD
+
+- Added the [test-only game and geometry reader](four-to-one.md#test-a-new-policy). Recovered 67,172 atoms and 112,845 bonds for both full edits from the eight-part table. Checked the table joins, resampling, work identity and all 5,120 measurement slots using synthetic fixtures in temporary folders. No new integration or policy prediction was used in these tests. All 87 targeted tests passed on the Mac and Spark.
+
+## 2026-12-20 · Check messages independently of prompt identifiers
+
+- Verified 2,519,104 distinct visible prompts across the initial three supervised configurations. Found 12,286 distinct strict comparisons on 768 assembly requests and no exact message overlap with supervision. This preview predates the two whole-program leagues and revision examples.
+- Added [weights for repeated duels](data.md#repeated-encounters-and-different-winners) and an audit that distinguishes a repeated encounter, conflicting choices under repeated stresses and different preferences after changing the motor experiment. Checked 24 tests including two different labels for the same installation under different operating constraints.
+
+## 2026-12-20 · A specialist for the larger motor
+
+- Verified all 256 primary warm measurements in the large motor experiment. The uncut designs passed zero of 64 each, the driver cut 31 and the two-cut program 49. All 15 misses of the last design failed the late-speed constraint. The half-step and cold repetitions are separate.
+- Registered a [specialist model](../configs/commission.json) for this known pair. Give the selected 120B placement adapter a short powered trial and let it change spacing, axial position and the 32-tooth surface. Train and play on new installations, then test under fresh errors for three nominal turns. Neither the six earlier model selections nor the [4:1 test](four-to-one.md) can use these updates. The specialist addresses a known design. It cannot measure transfer to unseen pairs.
+
+## 2026-12-20 · Check the steady motor and large-drive training inputs
+
+- Verified the paired motor data for 6,912 supervised requests, 768 self-play requests and 72 validation requests. These reuse the whole-program menus and prompt states, with fresh outcomes for steady input torque.
+- Began [commissioning](commission.md) with a fixed plan and 320 new installations. The first training reading returned a work score of 0.910012688773 on the Mac and Spark. Ten of 18 adjustments passed one nominal revolution for this first case. All 19 original measurements were recovered by hash from Parquet.
+- Verified the policy-gradient estimator on an exactly enumerable game and the full selection sequence with artificial scores. Ran 34 targeted model and mechanics tests and a separate 33-test release suite on both machines. Rehearsed the full commissioning package with 19 real records and unseated fixtures elsewhere in a temporary folder. Model selection and the longer test still require actual measurements.
+
+## 2026-12-20 · Complete the powered large pair and the longer bearing crossover
+
+- [Large motor](motion.md#when-the-motor-must-supply-the-torque). Reconstructed all 384 trials from the archived motion, verified the work accounts against the speed-controlled parent and checked the tables independently on the Mac and Spark. Of 64 warm setups, both edits passed 49, versus 31 with the driver alone and zero for either intact control. All 64 paired half-step verdicts agreed. From rest the compact two-cut drive passed 11 of 16.
+- [Bearing crossover](bearings.md#what-kept-the-shaft-centered). Verified 32 LAMMPS runs, four sleeves by eight fresh seeds. On A8x17, the mean peak displacement fell from 3.334 Å for the supervised choice to 0.344 Å for self-play. Extending the sleeve at zero offset alone gave 0.317 Å. Selected the first registered seed for a replay with atomic dumps, independent of the means.
+- Added a commissioning command and adapter receipts. The new code passed switching, snapshot and replay tests with miniature weights. A manual CPU test on a teaching case exported 73,560 atoms and 122,783 bonds. GPU selection and the fresh three-turn test are pending.
+
+## 2026-12-20 · Check the atom records and portable reader
+
+- Reproduced every thermodynamic reading and final position for [four bearing runs](bearings.md#watch-the-shaft-move). From the dumps, verified 1,625,576 site records, with velocities and forces, in 2,564 frames on both systems. Checked the controls and rendered six sleeve comparisons using the first registered seed.
+- The existing checkout passed 709 tests with all local inputs. Isolated source archives ran 642 tests on each machine with 67 missing optional fixtures, including LAMMPS, parts and trained predictions.
+- Built the [standalone reader](data.md#install-just-the-reader) and checked its source selection outside the repository on macOS and Linux. Both reconstructed the same manifests for the 20,920 machine conversations and 12,286 assembly comparisons in a development snapshot. The fresh Mac installation also recovered 17,274 carbon structures and all 38,528 machine prompts. These checks used no Torch. Added two tests for bundled sources, cards and explicit overrides.
+
+## 2026-12-20 · Register the moving-system check
+
+- In the retained MD22 source objects, row zero is frame 1,114 for the buckyball catcher and 1,987 for the nanotube. The normalized collection retained source row and configuration but no numerical frame label. Specified the [order, work and force test](training.md#transfer-to-two-moving-carbon-systems) before scoring transitions or predicting on these sites. All model checkpoints in that comparison were already fixed.
+
+## 2026-12-20 · Make the force data usable independently
+
+- From a development snapshot, built [AtomPile Carbon](data.md#train-on-carbon-sites-and-forces) in 3.10 GB. A second pass inspected atomic numbers on all 29,805,485 force-bearing records and checked every output field for the 2,073,047 retained structures. All 109,862,867 site forces matched the aligned reader.
+- Found a macOS Arrow shutdown hang after a check stopped at one row. Reading the first Parquet shard to completion solved it in eight repeated runs across the Torch and reader-only installations. The latter also reopened all 121 splits of the earlier preview. Checked 78 targeted tests on the Mac and 39 on the Spark. Independently opened all 137 splits in the later Linux preview.
+
+## 2026-12-20 · Recover both trajectories in time order
+
+- The [work calculation](training.md#check-the-recorded-work) agreed on the energy change sign for 8,830 of 8,830 adjacent changes at least 0.05 eV in magnitude. The mean absolute errors for the catcher and nanotube were 0.00289 and 0.00578 eV, versus 3.831 and 1.790 eV for file order. This uses the two reference forces. No policy participated.
+- Both systems independently created the same 1,024 prompts with SHA-256 `6c7cad9b6f2d35c91db6ee0da0b59ad590874b2466956966551c2fe119846f0a`. No exact prompt match was found in the training inputs of the radial control. Verified the example join over all 5,032 tube records, 46 tests on each machine and a rehearsal of the two tables with artificial model responses in an isolated temporary directory. The two GPU predictions remain pending.
+
+## 2026-12-20 · Run a measured contest outside the checkout
+
+- Added the 168-request preview, its digest, five recorded opponents and the upstream notice to the wheel. The [installation example](../examples/drive/README.md#gymnasium-and-pettingzoo) works in an empty directory. A local file named like the preview cannot override the installed game.
+- A separate environment on the Mac and the same extracted wheel on Linux passed both API checks on all four splits without Torch. Repeated the [complete placement audit](../reports/rl-drive.json) against all 820,800 actions per player. The split counts, matches and longest observations were unchanged.
+- Repeated the README walkthrough from a clean archive. Rebuilt 91 part assemblies and reproduced both sets of XYZ and MOL files byte for byte.
+
+## 2026-12-20 · Verify one copied folder
+
+- [The reader](data.md#verify-a-single-copy) verified the 41,581,515,817-byte development parent on the Mac, three smaller datasets and the first three adapter exports. The later Spark development parent passed with 42,715,547,898 bytes in 4,625 files, counting the README and manifest.
+- The direct game tests found a missing receipt in the Spark development checkout. Added that asset to the checkout and repeated all 20 integrity and interface tests on both systems. The synthetic 12-folder check rejected an edition tied to a different parent.
+
+## 2026-12-20 · Measure commissioning choices before training
+
+- The Spark finished all 320 initial readings and 4,608 calibration trials in 111 minutes 46 seconds. A second pass verified [the inputs](commission.md#before-model-fitting) and reproduced the fixed choice `111`. Twelve supervised installations gave all 18 choices equal utility and carry no preferred answer. The 64 long-test installations have only the short reading at this stage.
+
+## 2026-12-20 · Seal the revision policy
+
+- The [fourth self-play epoch](revision.md#which-model-advanced) gave mean validation utility −0.2463, up from −0.2537 for the fourth supervised epoch. The [lock](../reports/revision-fit/locked.json) has SHA-256 `52af64c93914d77e039e5721f585911c83d12893911b8d3c714eae54229abf27`. Verified both training records against it. These one-step results predate the comparison on 576 fresh requests.
+- The Spark ran 1,172 optimizer updates across both stages. Peak GPU allocation was 65.38 GB. Cloud cost remained $0.
+
+## 2026-12-20 · Compare five proposals on new requests
+
+- The [selected reviser](revision.md#five-calls-on-new-requests) and the original top five each returned 103 robust placements. The reviser increased mean utility by 0.0101. The comparison with its own hidden-feedback control was inconclusive. The largest utility gain came from S16–S32, where the grid had no fully robust move.
+- Recovered all 576 decisions in 24 cells from the saved actions on the Mac, including 4,096 paired bootstrap draws. The [report](../reports/revision.json) refers to the same pre-test lock. The selected 72-request subset and full-cycle plan matched the Spark under SHA-256 `2cefec45726db3e954af9e578914a75b25925ac903620b47c1833e2479d351e8`.
+
+## 2026-12-20 · Replay the measured corrections
+
+- The [five calls](revision.md#replay-the-measured-s8s16-example) for the 810 pN nm brief chose `441`. It passed the nominal case and 15 of 36 conditions in all. Matched the controller key order when writing saved and live results. The full JSON files and 15,824-site XYZ were byte-identical in both CPU replays and the original 120B run. Thirteen regression tests passed on each host.
+
+## 2026-12-20 · Package the fourth adapter
+
+- Compared the feedback model to [PEFT 0.22.0](../reports/reader-revision.json) on the Spark and matched the predicted action. The [standalone replay](revision.md#check-the-adapter-from-a-portable-copy) using the development Machines edition passed on the Mac. Verified all 19 snapshot files totaling 62,960,844 bytes, including the manifest.
+
+## 2026-12-20 · Reproduce the first four studies with just the reader and C kernels
+
+- With a development index, [replayed eight cases](training.md#replay-without-torch-or-the-full-dataset) using the portable Machines dataset in a fresh environment without Torch or Transformers. Compared against the original model audit path. All 29 files from the cases were byte-identical. The summary separately records the input index digest.
+- Added checks for swapped adapters, changed parentage and loading the CPU modules without the training dependencies. The Mac passed 48 relevant regression tests.
+
+## 2026-12-20 · Test the revised mounts over complete cycles
+
+- The [72 reserved drives](revision.md#what-survived-complete-rotations) gave 71 passes for the chosen reviser, 79 for the original ranking and 82 for the smaller editor across 288 trial conditions. Admissible delivery fell 1.44 percentage points relative to the original ranking. Six of 13 robust short selections survived all four longer cases.
+- Recomputed all 322 mount records on the Mac from the measurements. Python 3.11 gave 26 last-bit differences, all in unconditional delivery averages. Python 3.12 reproduced the Spark report exactly. Rechecked the archive in Python 3.11 including every prefix, all 4,608 recorded decisions and 1,386 motion results. No archived measurement or scoring rule changed.
+
+## 2026-12-20 · Register a follow-up on the selection rule
+
+- The short-screen ranking reversed over full turns. Before measuring any further full turns, set aside 192 other [requests for a nominal check](revision.md#does-one-nominal-turn-help-choose-among-five). This uses the same model weights and saved proposals. The primary outcome uses only stresses hidden during selection. Costs are local CPU time.
+
+## 2026-12-20 · Ship a small example that simulates the gears
+
+- Bundled the original two [MMP gear files](../examples/drive/README.md#try-your-own-tooth-cuts) with the fixed operating point, model prediction and MIT notice. They compress to 241,130 bytes. Both parsed records matched the original 91-assembly table.
+- The Mac ran the installed wheel without Torch or a checkout in its working directory. Linux used the same wheel on the Spark. Both reproduced the XYZ and MOL files for the adjusted design byte for byte. In the Mac nominal trial, peak reaction fell from 24.51 to 4.58 nN at the 8 nN limit. The unadjusted pair would deliver more work if we ignored the support limit.
+- The Linux demo passed 0, 9 and 8 of the 15 stress tests for the original, adjusted and manual `001 102 204 303 404` programs, respectively. On the Mac the player switched between all three designs at two widths. Nineteen relevant tests passed.
+
+## 2026-12-20 · Count the work behind the adapters
+
+- Added separate totals for [supervised and league training](training.md#match-model-snapshots-to-atompile), with checks on the epoch history of the commissioning model. Across the four snapshots already packaged, the run receipts record 103,254,064 supervised token exposures and 44,412,569 self-play tokens, 5,136 updates and 2,137,600 duels. The initial comparison is separate. These totals precede the whole-program and commissioning snapshots.
+- Ran the new `uv run --isolated` example in a fresh archive with uv and the model libraries in offline mode. It matched both adjusted geometry files and left the checkout without a Python environment.
+
+## 2026-12-20 · Combine the three learned decisions
+
+- On the 72 revision requests, [trying three proposed edits](revision.md#what-three-extra-calls-bought) increased mean admissible delivery over uniform editing by 2.10 percentage points with a paired range of +0.53 to +3.78. The reassignment control scored 0.94 points higher than the matched model. No S16–S32 proposal passed.
+- The [report](../reports/integrated.json) covers 31,295 tests and 188,211,908 integration steps. Verified the short-trial choices and full-cycle outcomes on both hosts. The Spark also exported and rechecked the trial table for AtomPile.
+
+## 2026-12-20 · Freeze the whole-program ranking
+
+- The [seventh self-play epoch](library.md#which-model-advanced) improved six-pitch validation utility to 0.1254 from the supervised 0.0587. It passed all four validation cases for 32 requests, up from 29 of 72. The [selection record](../reports/library-fit/locked.json) has SHA-256 `020319543d8e9b72dc2fe0a8fcb12124f375edfa6077a7faba0bf833a59774c8`.
+- Matched both training receipts and checked all 251 input comparisons. Maximum absolute discrepancy was zero. The whole-program fit ran locally on the Spark at $0 cloud cost.
+
+## 2026-12-20 · Audit the 128 complete programs before simulation
+
+- Verified all five batches against the reference cache. On the Mac, independently mapped the menu to each mounting window and summed the five raw log probabilities over each legal program. Matched the [sealed forecast](../reports/library-fit/forecast.json), both unconstrained controls and the hashes of all four adapter files. The 128 windows have 2,300 distinct window and action combinations across the library and controls.
+- Checked [assignment frequencies](library.md#which-programs-did-the-model-actually-use) before measuring the outcomes. Self-play makes the same choice as the single engineering rule for each mesh on 90 requests. The reversal contributes 32 of those matches.
+
+## 2026-12-20 · Check every demo verdict on two platforms
+
+- Repeated [45 cases at 10, 5 and 2.5 fs](synthesis.md#do-the-demo-verdicts-survive-a-smaller-time-step) on the Mac and Spark. Reproduced the original challenge panels on their respective hosts and rechecked the records independently. All 270 decisions matched their corresponding 10 fs verdicts. The largest cross-platform discrepancy in peak force occurred at the finest time step, 11.32 nN for an already failing uncut case.
+- The full rerun recorded 20,666,328 integration steps on the Mac and 20,666,329 on the Spark. A collision in the original `joint_cold` trial stopped one step later on Linux.
+
+## 2026-12-20 · Select the steady-torque policy
+
+- Matched all 251 training input comparisons with zero maximum absolute difference. Fitted 2,904,192 parameters on the Spark in 224 supervised and 104 self-play updates at $0 cloud cost. Verified the two training receipts against the [selection lock](../reports/motor-fit/locked.json), SHA-256 `9251ba0d880423c7b2cc28ffc0213d0b7e21d3f484ea2e4ad405c7a2eed51c05`.
+- [Validation](library.md#which-steady-torque-policy-advanced) advanced self-play epoch five. It passed all four conditions on 30 of 72 requests compared with 28 after supervised learning. Five of the successes came from S8–S16. Complete cycles and fresh requests remain separate tests.
+
+## 2026-12-20 · Audit the sealed motor proposals
+
+- Locked all 128 decisions before running the powered test. Independently reconstructed the two trained checkpoints' actions on the Mac from the field log probabilities and the original 16 programs per request. Verified five input batches, the speed-controlled selections and all adapter hashes. The decisions have SHA-256 `0c68b72fcc61b0979bcaaed5a073186f139c01559f73112856754af9f66f3ac3`.
+- The motor and prescribed-speed models [selected different tooth edits and mounts](library.md#did-steady-torque-change-the-proposals) on 68 of the 96 familiar windows and eight of the 32 reversed windows.
+
+## 2026-12-20 · Seal the three 4:1 predictions
+
+- Ran all three adapters with one GPT-OSS backbone on the Spark, verified their joint record there and recovered all 192 actions on the Mac before starting the one-turn simulations. Matched each adapter manifest and its actual weight file. The [forecast file](../reports/four-to-one-forecast.json) has SHA-256 `35fe9910d1a5a76abaf5fd3a61b3242ac3b656e6c0bab7e06804c1c9c3cedd28`. Its canonical content hash is `37f0f246a654a4ab54eaa9725d4ea1c86aad08fb9e0c5737b60f272938e2cb0c`.
+- The [64 distinct prompts](four-to-one.md#what-the-models-chose-before-the-test) changed scores, yet the assembly policy always chose index 0 and both library policies always chose index 9. The permutation control therefore ties the motor model by construction.
+
+## 2026-12-20 · Repeat the edit-frequency correction on 128 fresh requests
+
+- Measured 2,828 distinct cycles in 105,359,006 steps on the Spark. Verified the saved prediction and 32 measurement file hashes on the Mac. Recomputed pass counts, admissible delivery and shared-success delivery from work and changes in stored energy. Each arm kept its original mounting for all 128 requests.
+- [The adjustment](synthesis.md#does-the-corrected-self-play-model-generalize) improved self-play from 156 to 197 passes in 512 trials. Among the 138 common passes, delivery rose from 77.80% to 82.44%. The [primary comparison](../reports/edit-repeat.json) with adjusted supervision gave +2.29 percentage points across all trials [−0.66, +5.27]. The reversal still had zero self-play passes.
+- Verified the duplicate measurements against the independent whole-program evaluation. All 1,024 original and adjusted supervised control trajectories matched exactly, including failures.
+
+## 2026-12-20 · Measure every library entry over complete gear cycles
+
+- Verified and exported [9,200 motions](library.md#full-cycles-on-96-familiar-and-32-reversed-requests) across 128 requests on the Spark. Compared the chosen adapter against its restricted parent, unrestricted controls, supervision, random choices and fixed designs. Mean robust utility on familiar pairs improved by 0.3124 [0.2319, 0.3951] over the restricted parent. Self-play beat supervision by 19 passes in 384 tests. Eight-neighbor regression beat self-play by 37 passes.
+- Verified [the short screens](library.md#what-the-extra-tests-bought) before analyzing the budget contrast. Four proposals raised self-play passes from 217 to 239. Its utility interval for that change included zero. The lookup started at 254 and slipped to 239.
+- Reconstructed the [neighbor score](../reports/library-neighbors.json) from the exported tables on the Mac and verified all 448 recorded edit distributions and 5,376 program outcomes on both hosts. Tested [both RL interfaces](../reports/rl-library.json) across all 7,880 library requests at 16 joint moves per request.
+
+## 2026-12-20 · Select the large motor adapter
+
+- Trained the seventh adapter on the Spark. All 20 cached input comparisons matched and the [selection](commission.md#what-changed-during-training) favored supervision at epoch five, 0.6724 against 0.6636 for the original setting. All eight self-play epochs returned the same code for all 32 validation windows.
+- Locked 64 test predictions under SHA-256 `93fe822f95f5903bdd9115d5a5edc9057633a6c0d7cad6d89eb9b0eb7df9c8a2`. Matched the model manifest, training history, choices and duel file digests on the Mac. An independent PEFT load chose `021` on the reference prompt.
+
+## 2026-12-20 · Make the lookup usable on new briefs
+
+- Exported the [eight-neighbor control](library.md#build-a-gear-pair-from-nearby-training-examples) from the training split and menu alone. Rebuilt the same model on Linux with uncompressed SHA-256 `ddc275d8fee7a8dcf7a9703e4e8fa7e7c107a61d0da4805f6cdf55676cd2a760`. Its first choices match the original regression on all 128 benchmark requests.
+- Used a single wheel in private working directories on macOS and Linux. The two hosts emitted byte-identical XYZ and MOL files for the 15,544-atom first choice and the 15,344-atom winner under steady-torque screening. Checked the standalone snapshots and [combined viewer](../examples/library/lookup.html) at 327 and 800 pixels with contact display, peak selection, seeking and playback.
+- Fixed the notice path after an out-of-checkout test caught a missing license in the private simulator build. Repeated the two CPU examples in the wheel on both hosts and ran 34 focused Mac tests.
+
+## 2026-12-20 · Check local force predictions on two reserved carbon trajectories
+
+- Ran the placement and selected force adapters on the 1,024 preselected site questions. Scored on the Mac, verified the same predictions and 11,134 sequence entries on Linux and independently reconstructed all six direction scores per site from the saved local axes and original force vectors.
+- [Force training improved alignment](training.md#did-the-force-adapter-transfer) from 0.0109 to 0.2455. The radial control reached 0.6119. It chose an axis with a positive projection on 916 of 1,024 sites against the force adapter's 680. These are single-site projections on correlated frames of two systems.
+
+## 2026-12-20 · Lock the nominal-turn choices
+
+- Measured 2,597 distinct request and placement combinations and 323 half-step repeats in 274,014,420 integration steps. Locked 1,152 decisions at SHA-256 `748b47d1096d212671b10a23dca67b4d4a0408a0eaaa12fa3a5fdfa092e1c2a4` before starting any hidden challenges. An independent reconstruction matched all decisions and the concatenated measurement hashes.
+- The [nominal screen](revision.md#how-often-did-a-nominal-run-change-the-decision) changed the self-play recommendation on 17 of 192 requests. One of 323 numerical checks changed a verdict. Isolated [request 96, code 002](../reports/clearance/registration.json) for a separate six-step-size comparison without changing the benchmark.
+- Rechecked clean source archives on macOS and Linux. Both passed 699 tests with the same 67 asset-dependent skips. A separate Mac rebuild of the first 17,274 carbon frames and 91 CAD assemblies reproduced the two example designs' XYZ and MOL exports byte for byte.
+
+## 2026-12-20 · Replay the selected library adapter
+
+- Exported and verified a [library adapter](library.md#check-the-selected-program-on-the-example) with 20 files and 63,029,801 bytes at manifest SHA-256 `dd8c57786e57895d091742d6f1f5dc3bc8ca2e9c3e2bd5b776fdc8ae175dc823`. Native and PEFT readers agreed on the complete program. PEFT tied two choices apiece for separation and register.
+- Rebuilt the 14,816-atom choice from the recording and compared both XYZ and MOL to the live Spark output. The top choice passed one of 15 stresses on the Mac and screening four found a different proposal passing two. Both exceeded the nominal force limit. Clarified that `challenge` uses 15 conditions and a separate numerical sensitivity repeat.
+
+## 2026-12-20 · Repeat the one clearance reversal on both hosts
+
+- Replayed the locked H16–S16 request at six step sizes each on macOS and Linux and checked all 12 saved trajectories' summary measurements. The [minimum separation failed to converge](revision.md#did-the-clearance-reversal-converge). The two builds disagreed at 0.625 fs and both stopped for collision near 269.6 ps at 0.15625 fs.
+- Retained the original benchmark choices and kept these measurements outside training and checkpoint selection.
+
+## 2026-12-20 · Replay the motor design under both drives
+
+- Verified the [torque model's probabilities](../reports/reader-motor.json) with an independent PEFT load on the Spark. Reproduced its 14,816-atom first choice on the Mac with identical XYZ and MOL. The choice missed the lower speed limit. Simulating four proposals selected a different program that earned 91.07% of target work. Under the separate prescribed-speed challenge the two passed 1 and 11 of 15 trials.
+- Added [synchronized replay](library.md#watch-both-motors-on-the-same-clock) of the measured torque and speed-controlled trajectories. Reconstructed the motor verdicts from the complete traces. Tested one and two designs, the large reference pair, common timing, chart selections, program and drive switches, narrow and wide canvases and the new hydrogens. All 25 targeted Python tests passed.
+
+## 2026-12-20 · Verify the whole collection with the installed reader
+
+- Added `atompile verify DIRECTORY --all --index INDEX` to check a complete transfer with one command. It verifies each file against the manifest selected by the index, checks that the four smaller datasets came from the same parent and compares logical totals. One-folder verification still works on a renamed copy.
+- Tested the twelve-folder check on small fixtures, including moved directories, repeated entries, a linked directory and a changed byte count. All 11 integrity tests passed. The full transfer depends on the remaining simulation tables.
+
+## 2026-12-20 · Run the three adapters from one drive brief
+
+- Ran an H16–S16 [feedback episode](revision.md#when-the-short-test-misses-an-impact) on the Spark, saved all six calls and reintegrated it on the Mac. The two builds agreed on every pass and termination across the sensor reading, 288 short stresses, four complete trials and the nominal refinement. The coordinates and bonds matched exactly. The changed mount passed three long conditions, including the one that defeated the fixed-mount tooth edit. It overloaded at nominal speed after passing its two-pitch check.
+- Compared both strategies in the same player. Corrected the displayed parent part names for the two hexagonal-gear installations and labeled the retained, intact program separately from the three proposed edits. Verified the previous four traces and their entire measurement records were unchanged. All 30 targeted tests passed.
+- Checked the additional [self-play reader](../reports/reader-assembly-rl.json) and put its forecast step before the library test in the reproduction guide. The separate adapter leaves the original supervised choice in place.
+- Clean archives at `c653df5` passed 702 tests with 67 skips on each of macOS and Linux. The offline wheel reproduced both the one- and two-design motor players byte for byte. A fresh Mac build of the overview commands also reproduced both assembly examples' positions and bonds.
+
+## 2026-12-20 · Verify all seven adapters on one backbone
+
+- The [shared session](training.md#change-tasks-without-reloading-gpt-oss) ran for 512.2 s, including 377.8 s of initial loading. All 15 comparisons against independent native loads had zero probability error. Every repeated policy produced identical logits, including the final placement check after exercising the designers. Rechecked the seven adapter and reader hashes and the three pairs of exported coordinates and bonds. All 12 session tests passed.
+- The [commissioning example](commission.md#repeat-a-model-adjustment-without-the-gpu) chose `021`. The model and unchanged installation both passed in the Mac replay. They respectively supplied 114.81 eV and 111.60 eV to the load over 14.4 ns. This is the first test window, counted within the existing panel.
+- Finished the last Spark GPU job at 14:18 UTC. Restored the original vLLM service and confirmed a successful health response. The remaining calculations use CPUs. Paid compute to date totals $0.
+
+## 2026-12-20 · Freeze a secondary engineering control under steady torque
+
+- Before reading motor test outcomes, rebuilt the eight-neighbor choice using 1,152 motor supervision windows with six operating objectives and limits per window. Kept the same distances, neighbors, menus and tie rules. Reproduced the original 128 prescribed-speed choices exactly. The motor labels changed 100 of them.
+- Sealed [the additional decisions](../reports/motor-fit/neighbors.json) at SHA-256 `f450187503915b984a09dbeca27288464c253e5feae4dfcb3fde5d4c80be4208`. This secondary analysis was added during test integration and leaves the registered primary comparison unchanged. Seven lookup tests passed.
+
+## 2026-12-20 · Inspect a partial copy of AtomPile
+
+- Added `atompile inspect` and a [Python reader](data.md#read-a-few-rows-before-copying-everything) for the data tables. Planning a copy uses just the manifest. Reading rows checks each selected file against it.
+- A range test caught an offset error at the last short row group of a shard. After the fix all 75 combinations of starting row and length matched, including ranges extending past the end of a split. The 30 reader and integrity tests passed on both hosts. Seven real questions across two files matched a full read of both files with the same three columns.
+- Read one record from each of the 121 splits in the earlier Mac preview and 137 splits in the later Linux preview. The latter covered 72 configurations. The Mac suite with local assets before this addition passed 771 tests.
+
+## 2026-12-20 · Verify the handoff to self-play
+
+- Rebuilt inference factors from all six resumable policies' optimizer states on both hosts. Each supervised selection matched both the league recipe and its starting weights. The [audit](../reports/restarts.json) covered 4,120 supervised updates and 1,672 league updates.
+- The placement scale differed in one final double-precision bit between the original reports on Python 3.11 and 3.12. All model tensors already matched exactly. The checker now sums the squared norms with `math.fsum` and records the float32 multiplier applied to the factor. Both hosts produced identical reports. No training state or deployment weights changed.
+- Five checkpoint tests passed on each host. They include separate cases where the starting tensors disagree with the recipe and where both mistakenly use the final supervised epoch. The [separate commissioning run](commission.md#reproduce-the-study) preserves epoch weights and has no Adam restart.
+
+## 2026-12-20 · Transfer site labels to ASE
+
+- Added an optional [Atomic Simulation Environment reader](data.md#use-atompile-with-ase). It works with aligned Arrow batches and preserves single-point energies and forces. The optional dependency left the existing 85 dependency records unchanged.
+- Tested an installed wheel without Torch or Datasets. Read five examples, saved and reloaded an ASE trajectory and verified the procedure for reading seven aligned training prompts from two files. The optional test environment passed 36 checks covering the reader, carbon selection and ASE.
+- The [trajectory check](../scripts/check_ase.py) read the carbon development copy and round-tripped 76 representatives from all 34 sources. They covered 4,364 sites, 75 energies, 52 periodic cells, three corrected ANI-2x examples and a flagged torque residual. ASE 3.30.0 preserved all tested coordinates, site forces and present energies and left one missing energy absent.
+
+## 2026-12-20 · Finish the steady-torque comparison
+
+- Verified [76,288 measurements](../reports/motor-policy.json) spanning 1,236,871,600 integration steps, including 8,192 complete-cycle tests and 2,048 smaller-step repeats. The original Linux and independent Mac readers recovered the same motor tables and paired conclusions. The [arena check](../reports/rl-powered.json) exercised both players on all 16 choices across 7,880 requests and 126,080 matches.
+- The prespecified contrast on familiar meshes was +6.06 percentage points [2.17, 10.00] of useful work compared with learning from prescribed speed. The self-play gain over motor supervision was +3.52 points [0.38, 6.78]. On 243 common passes the fraction of input work delivered fell slightly, from 97.84% to 97.78%. The [full results](library.md#full-cycles-under-steady-torque) include the reversed order, the original drive and a half-step check. Seven verdicts changed across 2,048 repeats. None involved the selected policies.
+- Recreated all forecast neighbors and program choices from the motor training split. The [torque lookup](../reports/motor-neighbors.json) passed 273 versus 265 conditions on familiar meshes and 60 versus 41 on the reversal. Its interval for the familiar comparison included zero.
+- Packaged the sixth private adapter. The complete model's [PEFT readout](../reports/reader-motor.json) and the project reader again chose the same program for the example. The checkout with ASE passed 736 tests before adding local assets and 803 with them. A fresh README walkthrough matched both reference geometries and bond graphs.
+
+## 2026-12-20 · Run the motor lookup without a GPU
+
+- Exported the [torque-based control](library.md#choose-the-ranking-and-the-drive-separately) from the training split. Rebuilding it on both machines gave the same 2,979,509 uncompressed bytes. All 128 first actions and eight neighbor IDs per action agreed with the forecasts saved before reading the outcomes. The speed-based control retained its original data and behavior.
+- The command `nanollm compose … --motor-neighbors` uses the motor scores to rank the 16 programs and simulates the winner with constant torque. The two motor controls can also be applied to the other drive. Test runs covered all four combinations.
+- On the example brief, the motor lookup found the same 15,344-atom assembly in one proposal as the speed lookup in four. Linux and macOS produced identical XYZ and MOL files. Both CPU builds credited 91.07% of the target work. With the gear order reversed, the first proposal missed the speed tests. A wheel installed outside the checkout reproduced the original controls, coordinates, both traces and ranking receipts.
+
+## 2026-12-20 · Check the motor descriptions in training pairs
+
+- Built a temporary machine-only text dataset from the complete supervision and play tables on the Mac. Its three supervised configurations held 34,744 different prompts. Recomputed the teacher decisions and every strict preference before looking for matching menus.
+- The [pair comparison](data.md#repeated-encounters-and-different-winners) found 2,381 changes of winner among 6,196 shared comparisons. For 67 of these, only the preferred design passed its whole panel in each study. The studies differ in drive, support, disturbances and run length. A changed winner cannot isolate the physical reason.
+- Added their row addresses to the audit. Reopened all 134 records, confirmed the pair identities and exchanged winners, and verified the actual pass counts. Checked the [first example](data.md#two-programs-that-exchange-places) through both CLI queries. The 25 preference and supervision tests passed.
+
+## 2026-12-20 · Check the specialist over three turns
+
+- The Spark finished 1,728 longer trials after sealing the choices. Verified [6,656 total measurements](../reports/commission.json) and 2,576,640,000 integration steps from the fitting and test tables on both machines. Two fresh Mac replays reproduced all verdicts for the example, with absolute differences below 3 × 10⁻⁹ eV for work delivered to the load.
+- The [selected adjustments](commission.md#what-happened-over-three-turns) cost 14.83 percentage points of target work relative to unchanged `111`. Of 64 warm installations, 52 passed unchanged, 41 with supervision and 40 after self-play. Fifteen of the selected model’s 18 tracking failures occurred with negative loads. The finer-step check changed six of 288 outcomes including one selected action.
+- Packaged the seventh adapter with the validation decision intact and a warning on the card. Recommend retaining `111` on this test. The saved `021` example happens to be a success.
+
+## 2026-12-20 · Set the motor screening test
+
+- Froze the [one versus four proposal comparison](library.md#is-it-worth-screening-four-proposals-under-torque) after the original motor test, before generating any of the new challenges. Use the saved motor and supervision rankings, the shipped lookup and one seeded random order per request. The primary contrast, step repeats and test conditions are in the [plan](../configs/motor-budget.json).
+- This follow-up uses only CPU time. The main dataset and adapter selections stay fixed.
+
+## 2026-12-20 · Locate the first tracking error
+
+- Reintegrated the [64 unchanged and 64 selected motors](commission.md#when-did-the-adjusted-gears-lose-tracking) for 92,160,000 steps. All 128 final hashes matched and all 64 unchanged eight-pitch prefixes reproduced their original observations. Checked prefix scoring against independent runs in both directions.
+- The short test would have favored adjustment by 45 to 33 passes. Seventeen of the 18 tracking failures passed the short test and all 18 crossed the bound between 9.26 and 31.92 nominal pitch periods. At 32 periods, the original training duration, the unadjusted installations already led 47 to 41. This is a retrospective explanation on the same test data.
+
+## 2026-12-20 · Seal the four motor proposals
+
+- Checked all 128 top choices from each trained policy and all 1,024 neighbor IDs before scoring the deployment screens. CPU integration measured 1,190 distinct candidates in 10,036,000 steps. The Mac rechecked every screen against the deployment grading and recomputed the [decisions](library.md#the-choices-before-two-cycles).
+- The four-call rule changed the first choice on 68 requests for self-play and 60 for the motor lookup. Sealed 560 distinct programs within windows for the longer comparison, plus 142 for a repeat at half the step.
+
+## 2026-12-20 · Play the full assembly space from an installed wheel
+
+- Added [live two-player design](../examples/drive/README.md#simulate-your-own-assemblies-during-play) with the five independent menus, private measurements after each round and optional steady torque. The installed package builds the kernels in a temporary directory, keeps them resident for subsequent games and exports the selected geometry, trajectory, source license and match history. The two measured games are still available. The original training module is unchanged.
+- Checked the fixed-speed step against the training arena, including shared work when both players submit the same move. Twenty interface and isolation tests passed, including PettingZoo's parallel and seeding checks and Gymnasium's environment checker. The isolated wheel replayed the original two rounds with mean payoff 0.85381.
+- The [Mac wheel](../reports/rl-live.json) and [Linux simulator](../reports/rl-live-linux.json) performed the same full-cycle four-condition match. The screened motor design passed three trials and the original first pick passed none. Both hosts exported identical coordinate and bond files with 15,344 atoms and 22,888 bonds. Rewards differed by under 2 × 10⁻¹². The command line and both Python interfaces gave identical measurements on the Mac. The replay required no Torch or GPU.
+
+## 2026-12-20 · Check labeled exports from all 60 structure sources
+
+- Added [per-source sampling and extended XYZ](data.md#export-a-labeled-sample-for-ase). Exports carry calculation methods, source credits, aligned ANI-2x forces and file addresses. Kept the default limit and individual geometry files available.
+- In a local preview, read all 550 sampled structures back through ASE. All 26,587 positions, 501 energies and 24,282 force vectors matched their Parquet records exactly. The sample included 303 cells with off-diagonal entries and 12 ANI-2x structures. One of the 12 had a discrepancy between the two upstream force arrays.
+- Rebuilt 540 distinct coordinate keys from ASE. The three ordinary splits shared neither coordinates nor reduced compositions. The reserved trajectories shared one composition with training and no matching geometry. The remaining source supplies CAD files, tracked separately.
+
+## 2026-12-20 · Make the evaluation portable
+
+- Added [validation and test exams](data.md#score-a-new-model) with separate prompts and measured keys. The 4,564 and 7,238 messages in the local preview shared no prompt IDs. Cross-checked one corrected ANI-2x answer on validation and three on test.
+- The [independent replay](../scripts/check_exam.py) checked supervised, self-play and selected actions. The scorer reproduced the held-out placement and science score of 0.480018 after corrections. It also recovered 875 correct local directions after self-play, 844 for the selected supervised adapter, 217 fixed-speed passes and 265 steady-motor passes. The original models had structured program menus. This grades saved choices without making claims about generation from the added text.
+- Installed the reader outside the checkout. Taking the first option on all 4,564 validation prompts produced a placement and science score of 0.371850. The CLI and isolated Python standard library script returned identical score files. Tests covered missing, duplicate, illegal and swapped answers and changes to all five protected files.
+
+## 2026-12-20 · Define a late failure on the two-cycle motor panel
+
+- Specified the [prefix test](library.md#when-does-a-short-motor-test-give-the-wrong-verdict) before reading the aggregated two-cycle results. Each prefix keeps the drive, perturbations, starting state and time step of the longer test. Count cases that fail after a successful first cycle and cases that recover. Include independent short runs for the first request of each gear order.
+- The seven private adapter folders now have verified copies on the Mac and the Spark. The CPU reader on the Spark checked the Mac's manifest digests. The large model server remains available.
+
+## 2026-12-20 · Measure the value of four powered proposals
+
+- Finished [2,240 two-cycle trials and 568 time step checks](library.md#two-cycles-on-each-installation). Including the short screens, the simulator integrated 393,072,000 steps. The Mac independently checked the decision records and recomputed the Spark's aggregate report.
+- Screening lifted self-play by 1.56 points of target work on familiar gear orders, with a paired interval from −1.01 to +4.22. The extra simulations lost three installations that survived every duty, all on cold reverse. On the reversed mesh the screened lookup passed 63 duties to self-play's 39. Both passed all four duties on six installations.
+- Verified the truncation procedure separately on the Mac with 32 independent shorter runs before interpreting the late-failure counts.
+
+## 2026-12-20 · Check for disguised repeat requests in the training editions
+
+- Compared all 11,802 validation and test messages with 2,670,299 messages across the training previews. No exact text matched. The 200 independent gear requests still had no match after stripping the drive instruction and program menu, including against the assembly messages.
+- Extended the [exam audit](../scripts/check_exam.py) to refuse repeated observations across training and evaluation even if the motor instruction or option order changes. All 16 exam tests passed.
+
+## 2026-12-20 · Try AtomPile with four small inputs
+
+- A partial build had links to studies outside its inventory. The [card template](../cards/atompile.md) now includes sections according to the actual tables, splits and files. The full build requires every section. Added the smaller packaging command's missing flags for the heated bearings, MD22 dynamics and commissioning.
+- The [new example](data.md#build-and-verify) uses 62,323,454 source bytes to exercise all three task splits and both physical partitions. Checked 19 files totaling 36,129,954 bytes. The offline Datasets reader opened eight splits. Exported 12 distinct training geometries. The smaller Carbon GAP example puts all questions in training. Verified that all 17,274 force-bearing frames stream back in that split.
+- All 53 focused packaging tests passed. A separate local review opened the seven model cards and scanned 717,212,139 strings in an earlier 59-configuration preview for local paths and common credential formats. Counted the 7,848 archived assembly input rows separately from the Hub tables.
+
+## 2026-12-20 · Trace questions to their source observations
+
+- Added [offline question replay](data.md#resolve-a-question-by-id-or-row) for the full corrected pool and smaller builds. The command verifies the question against the underlying frames and any density, spectrum, population or phonon measurement. The export separates the inference prompt from the full answer and evidence. It keeps the presentation order of energy pairs.
+- Replayed all 23,583 questions from the four-source build and 623 examples from 209 combinations of source and task in the 59-configuration preview. The latter covered all nine question types. Loaded 11 exports in ASE, including both population conventions. The installed wheel without Torch or Datasets also recovered a corrected force, a two-frame copper energy comparison and a PM6 vibrational band.
+- All 63 focused tests passed. Checks include duplicate source rows, missing labels, changed frame bytes, all 24 allowed molecular orientations, an incorrect target atom in ANI-2x and the two charge conventions.
+
+## 2026-12-20 · Reconcile the training work across adapters
+
+- The [seven training records](training.md#how-much-training-ran-on-the-spark) total 118,032,976 supervised tokens and 47,923,633 league tokens, including repetitions. Recorded 4,168 supervised updates and 1,720 reinforcement updates, with 2,346,496 duels across seven policies. Four selections came from league play and three from supervision. The fitting timers total 36,505 seconds. The adapter folders occupy 452,991,739 bytes.
+- Linux and macOS independently exported identical question files, answers and extended XYZ from 11 training examples in the earlier preview. The two-host comparison includes one change to the force direction from +y to −z after aligning atom 9 to the original calculation's atom 18.
+
+## 2026-12-20 · Rebuild the four-source example on two systems
+
+- Rebuilt from the same four raw objects on macOS and Linux. The physical tables and geometry index matched byte for byte. In the question tables, the only differing values were the angle details of 469 train, 12 validation and 10 test examples. The maximum difference was below 1.93 × 10⁻¹¹ degrees. The prompt, legal options, label and split were unchanged in every row.
+- The [reference answers](../reports/question-demo.json) now let an independent builder [compare all 23,583 questions](data.md#compare-two-independent-builds) after checking its own manifest. Verified both builds through that command. The Mac copy with the new card has 19 files totaling 36,130,361 bytes. Its build used the hub and ASE extras without Torch.
+- Passed 64 focused tests, including modified answer and out-of-tolerance comparisons.
+
+## 2026-12-20 · Test the environment from a clean install
+
+- A Python 3.13.11 wheel installation without Torch reproduced the 23,583 answers in the four-source build. The 168-request preview passed the Gymnasium and PettingZoo checks on all four splits. The demo exported the same 15,104-atom XYZ and MOL files as before. The live game exported another design with 15,344 atoms and 22,888 bonds. Both game interfaces gave the same live match record.
+- Added a [4:1 game check](../scripts/check_rl.py) that tests all ordered action pairs and compares the utilities against load work. It agreed across a synthetic standalone export and the same fixture in a snapshot. All 23 focused tests passed. The long physical trials are still running.
+
+## 2026-12-20 · Trace late motor failures to the same motion
+
+- On the Spark CPU, all 2,240 two-cycle simulations reproduced their original result hashes. The 32 independent shorter integrations agreed with the truncated trajectories. Rechecked the [duration report](../reports/motor-prefixes.json) from the archived evidence on the Mac.
+- For screened self-play on the familiar pairs, [267 passes at one cycle became 266 at two](library.md#when-does-a-short-motor-test-give-the-wrong-verdict). Seven duties on six installations lost a pass and six duties recovered. Every late failure missed the second-half speed limit. Starting from rest accounted for 55 of the 58 failures at four pitches that passed by two cycles.
+
+## 2026-12-20 · Check every science question in the preview
+
+- Replayed all 2,955,770 aligned answers from 55 sources on macOS, including 44,041 force questions with ANI-2x author references. Resolving the rows touched 2,398 objects, 2,971,283 frame references and 889,549 auxiliary measurements. Repeated references count each time.
+- The Python 3.11.15 wheel passed with the oldest declared runtime versions of NumPy, SciPy, PyArrow, HTTPX and safetensors. Read the first row of every split in the main preview and three smaller editions, rebuilt all 23,583 questions in the four-source example, exported the three demo designs and checked force, energy and frequency answers. Also passed 155 tests in the full environment with the ASE extra.
+
+## 2026-12-20 · Sample tasks without losing paired motor examples
+
+- Added an [optional sampler](data.md#balance-design-and-science-in-a-training-file) for the conversation edition. Source order, row choice and output shuffle use separate seeded rankings. The three assembly forms share the same request key. Sampling never uses the teacher answer.
+- Tested a 28,672-row science and machine sample and a separate 12,288-row machine sample that includes the two menu configurations. Independent sorting recovered every chosen row in both samples. Checked each field against its parent and read each file through the offline Datasets client. These are overlapping checks.
+- For 2,048 matched installations the motor change altered 1,600 teacher answers. Both tokenizers retained the full answers for all 12,288 machine examples. Passed 69 tests including changes in shard boundaries, missing motor requests, damaged inputs and repeated IDs.
+
+## 2026-12-20 · Reconstruct the aligned science answers on Linux
+
+- The Spark CPU independently rebuilt all 2,955,770 questions from the physical evidence in the later preview. The ordered ID and answer hashes, task counts, sources and largest angle discrepancies agreed with the Mac on all three splits. The Linux process took 1,082 seconds and used less than 1 GB of resident memory.
+- The [sampler](data.md#balance-design-and-science-in-a-training-file), encoders, game and transfer checks passed 56 focused Linux tests. No language model ran for these CPU checks.
+- While the S8–S32 integration continued, verified the [installation comparison](data.md#test-transfer-to-a-larger-output-gear) against synthetic trials. Checked all 1,024 combinations, row links and the separation between the original and refined measurements. Passed 63 related tests on the Mac.
+
+## 2026-12-20 · Test the extra nominal turn on the hidden panel
+
+- Finished 7,791 hidden stress simulations for 2,597 distinct request and mounting pairs. Together with the nominal trials and step checks the [study](../reports/cycle-filter.json) covers 10,711 motions and 820,276,761 integration steps. Verified the exported choices, motions and report on the Mac and Spark.
+- Filtering raised the reviser’s three-challenge delivery by 0.42 points with a 90% paired interval of −0.16 to +1.06. Passes went from 145 to 150 out of 576. All were on H16–S16. Even the best choice in hindsight yielded only one pass on S8–H16 and none on S16–S32.
+- Independently recomputed the pass flags and choice values from the two Parquet tables. When [counting nominal operation too](revision.md#what-if-nominal-operation-must-pass-too), filtering kept 26 all-condition successes and gained ten. This retrospective comparison includes the condition used for selection.
+
+## 2026-12-20 · Replay one motor request on both CPUs
+
+- Tested the [Spark instructions](training.md#run-one-design-on-the-spark) with the saved ranking from the earlier GPU call. Checked its library file against the packaged motor adapter. The new verification ran with CUDA disabled.
+- macOS and Linux exported identical XYZ and MOL files for both designs. The 14,816-atom first choice failed the late speed criterion. Screening four options picked the 15,344-atom pair with 91.07% of target work. Credit differed across hosts by less than 7 × 10⁻¹⁴.
+
+## 2026-12-20 · Measure every 4:1 program
+
+- Integrated and verified the [4:1 design grid](four-to-one.md#where-did-the-output-stop). The 5,120 trials took 1,153,059,435 steps and 6 h 22 min of elapsed time on the Mac. The Spark CPU independently checked the archived results. A second reader recomputed the verdicts and work from the shaft and energy records, all 1,024 action values and the paired comparison.
+- None of the 4,096 primary tests passed. All seated trials missed the late speed window. All 1,024 repeats at the finer step failed too. Every competitor tied at zero in 16,384 ordered action comparisons. The trial cannot establish a policy advantage.
+- The [installation comparison](../examples/large/reducer.html) reports travel and load work through the last measured step. Negative travel means reverse motion relative to the signed request. The original test, credit and failure flags are unchanged. Confirmed the same display from the raw experiment and the packaged data. Exercised all 1,024 combinations and passed 32 related tests.
+
+## 2026-12-20 · Assemble and verify the private v1 snapshots
+
+- Assembled the complete AtomPile dataset on the Spark. The [model and dataset check](../reports/v1.json) verifies 98 configurations with 190 splits, the prompts used in each training stage, the recorded policies and the associated model files. All 13 CPU examples reproduced their decisions and measurements from a clean workspace.
+- Copied the parent snapshot to the Mac and built the [four smaller editions](data.md#assemble-the-complete-edition) independently on each computer. All 322 derived files were identical. The [12 snapshots](../reports/snapshots.json) occupy 47,454,156,308 bytes across 5,469 files. Verified each file on both systems. The wheel includes the verification index. The GPT-OSS weights, seven adapters and full datasets stay outside the wheel.
+- Replayed 432,704 measured matches through the four game environments. Verified that the three established games retained their results and the [4:1 utilities](../reports/rl-reducer.json) agree with the work calculations. The rotor audit also uncovered an invalid request for the large-pair diagnostic split on ordinary assemblies. The audit and reader now take the valid splits from the same table. Checked a default test-only assembly and passed 41 related tests.
+- Both readers reproduced the [balanced sample](../reports/sft-mix.json) with 34,816 rows. The [preference set](../reports/preferences.json) has 118,171 pairs. An independent reader checked the 67 requests and program pairs where the all-pass winner reversed between the two motor conditions.
+
+## 2026-12-20 · Check scoring on both CPUs
+
+- Verified an exact-text separation of all 11,802 validation and test prompts from the 2,670,299 supervised and preference rows. Checked whole-program prompts both with and without menu descriptions. Replayed all three sets of 7,238 answers against the original evaluations. The [test report](../reports/exam.json) includes the distinct checks for local forces and the two motor conditions.
+- The two hosts produced identical prompts. In the initial test keys, 3,628 computed placement utilities and 332 work averages differed by at most 2.23 × 10⁻¹⁶. Used 12 decimal places for the placement key with a check for newly tied actions and accurate summation for four-condition work. Compared all 281,200 utilities and 6,400 work averages in the two splits before and after conversion. The rankings and ties were unchanged. All other key fields and the saved responses were identical.
+- The revised validation and test packs matched byte for byte on Linux and macOS, as did the selected score report using standalone Python. The placement and science score on corrected labels was 0.480018. All 17 focused exam tests and 40 index and installation tests passed.
+
+## 2026-12-20 · Read the finished data from scratch
+
+- Recovered all [2,955,770 science answers](../reports/question-replay.json) on the Mac. The ordered answers, source coverage and splits match the independent rebuilds. The [Spark stream check](../reports/frame-stream.json) verified every coordinate key and composition split. Independently repeated the [carbon selection](../reports/carbon-audit.json) on all 29,805,485 frames with forces.
+- Counted [both tokenizations](data.md#check-the-loss-mask) across all six supervised configurations. A pass costs 611.2 million GPT-OSS tokens or 460.4 million Inkling tokens. Both contain 5,270,144 scored tokens with these masks. Actual training exposure is in the [run ledger](training.md#how-much-training-ran-on-the-spark).
+- Read the [exported structures](../reports/extxyz.json) into ASE from all 60 physical sources. Checked the offline atlas at two widths with 183 examples including Moore CAD. Reconstructed all [741,880 contact samples](../reports/large-contacts.json) on the large gears and tested both the [drive](../examples/large/motor.html) and [shaft](../examples/placement/drift.html) players.
+- Restored the simulation workspaces, with 6,912 labeled assembly examples and no labels on play, validation or test. The full and compact editions produced identical [CPU artifacts](training.md#replay-without-torch-or-the-full-dataset) for all 13 examples. Tested the installed wheel on Python 3.11 and 3.13. A live two-player drive agreed with the Spark CPU on every pass and within 2 × 10⁻¹² on both rewards.
+
+## 2026-12-20 · Fix a follow-up on the 4:1 machinery
+
+- After opening the failed test, examined 75 single-track and 60 double-track mountings over a quarter of the target duration. All failed. In a separate set of 72 half-pitch designs with variable motor torque, five passed for 1.2 ns.
+- Fixed [the full-turn check](four-to-one.md#full-turn-protocol) before extending any case. Test all five at three integration steps and compare two of them to single-track, aligned and original-torque controls on fresh installations. Keep this engineering study separate from the model and all v1 scores.
+
+## 2026-12-20 · Measure sensitivity of the recorded motions
+
+- The [cross-platform audit](data.md#how-reproducible-is-a-fresh-simulation) checked 322,664 mountings including the reduction study and reintegrated 98 selected rows on each host. The original pass decision changed once on the Mac. Two additional cold starts changed termination status while still failing.
+- Repeated all three cases on both CPUs at 10, 5, 2.5 and 1.25 fs. All 18 finer trials failed. The initial phases agreed, while the subsequent trajectories diverged. Retained the numerical differences, including one 5 fs disagreement about collision, without changing the scores.
+
+## 2026-12-20 · Account for storage by column
+
+- Read the Parquet footers of all five checked datasets on the Mac and Spark. The [231 table and split entries](../reports/tables.csv) include row counts, complete field lists and compressed file sizes. [Per-column page sizes](../reports/storage.json) and the CSV matched byte for byte. The checks reconcile all table, provenance, card and manifest files with the trusted snapshot pins.
+- Of the 42.85 GB parent, 51.3% consists of position and force pages in `frames`. The largest simulation table is `mobile_frames` at 3.39 GB. Passed 21 table and storage tests.
+
+## 2026-12-20 · Reject a step-sensitive 4:1 result
+
+- Rebuilt all 135 exploratory mounting trials under the saved script. Every recorded value agreed. Verified the five passing cases and the two frozen selections from the 72-case motor grid.
+- The [full-turn study](four-to-one.md#did-any-of-the-short-successes-last) integrated 85 trials and 23,287,830 steps. The benchmark's input validator blocked the new 5 fs convergence test. Used a separate follow-up class that preserves all mechanical constraints, leaving the v1 code untouched. All 14 observations made before the restart were reproduced exactly.
+- Only one nominal drive passed, and only at 20 fs. At smaller steps it stalled. All 64 tests on fresh installations failed, including four staggered drives that met the late speed gate but overloaded the supports. Checked energy accounting and every failure flag against the archived measurements. Passed all 17 reduction and sensitivity tests.
+
+## 2026-12-20 · Fix the flywheel comparison
+
+- Probed the possibility of carrying the drive through a stall using an extra wheel behind the input. No short design with extra inertia passed at torque multipliers of 1 and 1.1. At higher torque three of 12 exploratory full-duration runs passed at 20 fs.
+- Fixed [a separate matched comparison](four-to-one.md#matched-flywheel-protocol) before extending those three. Keep the material cost, startup energy, changed motor work and ideal shaft assumptions visible.
+
+## 2026-12-20 · Count every element in the physical frames
+
+- Checked every atom position on the Spark and independently reconciled the counts on the Mac. All 102 elements have force measurements somewhere in AtomPile. Of 1,217,739,432 sites, 982,292,038 have force vectors. The carbon subset divides into 178,041 elemental carbon and 1,895,006 hydrocarbon frames.
+- Added an offline [periodic table](../examples/data/elements.html) and [CSV](../reports/elements.csv) with source, split, geometry and label counts. Checked all six views across 118 element choices. Reconciled the counts with the carbon subset and frame stream. Passed all 23 element, storage and snapshot tests.
+- Updated the [question table](data.md#question-pool) to show the aligned split counts by default. Preserved the older totals for reproducing experiments.
+
+## 2026-12-20 · Compare nominal decisions and all-condition solutions
+
+- Regraded 2,286,600 placement options over 60,376,200 conditions, checked the complete portable drive feedback and counted the tested alternatives for the assemblies. The Mac and Spark generated identical [coverage reports](../reports/machine-coverage.json). Of 10,944 moving requests, 10,006 have a nominal solution and only 3,114 have a single option that passes all 36 short tests.
+- Built a [training supplement](robust.md) independently on both hosts. The 95,101,347 bytes match across the two builds. Hugging Face Datasets opened all three configurations offline. Recovered every supervised example and comparison from the stored scores, with no changes in the highest ranked passing option after rounding. Ran both loading examples and checked the [first drive contrast](robust.md#one-choice-on-the-eight-tooth-gears).
+- The new tests initially supplied Python tuples for the menus instead of the lists returned by Parquet. Normalized that representation in the checker, reran the entire audit with the same receipt and passed all eight coverage and element tests.
+- Froze the [comparison](../configs/robust.json) before beginning longer simulations. Check every qualifying drive request at both integration steps. The sizes of this new export and the number of additional checks are separate from the frozen v1 edition.
+
+## 2026-12-20 · Change the placement examples and retrain paired controls
+
+- Locked [five recipes and three seeds](../configs/placement-study.json) before fitting. Recovered the frozen final states for 14,008 teaching requests, 13,008 separate league requests and 1,232 validation requests. Checked the GPT-OSS vocabulary partition on the Spark CPU with no GPU visibility. The full model had produced these states in the original Spark run.
+- Fitted 15 rank-64 output adapters and ran 18,731,520 league matches on those requests. Locked validation before reading the new test states. The [matched supervised difference](robust.md#what-changed-in-the-model) was +0.00998, with one negative seed. It was −0.00554 after validation selection. V1 remains the recommended placement adapter. No paid compute was used.
+- Replayed 111,872 decisions, checked all 45 compact checkpoint files and expanded the selected adapter for PEFT. The first verification attempt lacked the original placement report on the Spark. Restored that report, reran and [verified all choices](../reports/placement-replay.json) and all 2,432 expanded-adapter decisions. Passed seven study tests. The Mac and Spark have identical 52,460,404-byte experimental copies. Manifest SHA-256 is `87b9cb315cd3d75d925081fb724f21968355cd6af5f3c14d405831217c6e6449`.
+- Sealed the full-cycle first proposals for the next 72 requests in the fixed transfer ordering. The all-condition subset won validation, so the four labels denote three distinct policies.
+
+## 2026-12-20 · Connect sources, science tasks, placements and storage
+
+- Built an [offline guide](../examples/data/breakdown.html) from the audited reports. All 61 sources have individual measurement counts, training use and attribution. Solvability can be inspected for each machine part and split. The field view covers 121 tables across five overlapping editions.
+- Checked all four ordering options, 61 source selections, 15 placement views, 231 table and split combinations and 2,806 field entries in the DOM. Both tests passed, including reproducibility from reports, rejecting inconsistent data and escaping source text. The check covered interactions and numerical totals. It did not compare browser screenshots.
+
+## 2026-12-20 · Check the 72 additional requests
+
+- Completed 919 measurements on the Spark. The SSH client lost its connection while the Mac was under high load. The finished records on the Spark passed a fresh read and scoring run. The [all-condition subset](robust.md#first-proposals-over-complete-cycles) passed 72 of 288 primary trials, nominal-all passed 55 and v1 passed 88. All 17 extra passes over nominal-all came from H16–S16. On 47 shared passes, delivery fell from 61.74% to 59.00%.
+- Recovered the full report on the Mac under Python 3.12. Under Python 3.11 the strict check failed on 13 last-place differences in the native float sum. All trial hashes agreed. Both machines recovered identical [CSV measurements](../reports/placement-trials.csv) from the Linux records, including the 71 finer repeats. Checked the proposal lock, measurement hashes and physical grades without private data. All nine tests passed on each host.
+- Replayed the 45 experimental adapters, base and expanded PEFT winner on the Mac. The 111,872 decisions and the 2,432 expanded results matched. One weighted historical score rounded differently by 5.6 × 10⁻¹⁷.
+
+## 2026-12-20 · Compare drives with and without a flywheel
+
+- [The 4:1 trial table](four-to-one.md#did-the-extra-inertia-help) covers 217 physical settings. The two CPU builds supplied 267 distinct trajectories and 178,848,000 integration steps. At the original integration step the wheel improved pass counts from 0 to 4 of 24. Three disturbed installations of B succeeded at all three steps. Repeated the successful subset on the Spark at 10 and 5 fs.
+- Without changing the two gear tracks or their motor torque, the added S32 gave B 0.958 output turns at the nominal load, up from 0.234 at 10 fs on Mac. It also adds 63,886 atoms and 3.026 eV of stored energy. The B cuts are program 15. The model supplied the cuts of program 9 in A and C.
+- With no reset over 14.4 ns, B failed at 10 fs, passed at 5 fs and failed at 2.5 fs on both hosts. Both finest runs reached 8.755 nN at the input and fell below the late speed requirement. Kept every failure. Verified the atoms and bonds, replayed all contacts at 9,608 stored poses, ran the coordinate example on both assemblies and passed nine summary and reduction tests.
+
+## 2026-12-20 · Measure how much the carbon data resembles a compressed contact
+
+- Scanned 41,728,839 hydrogen sites across all 2,073,047 force-bearing carbon and hydrocarbon structures. Used a separate compiled neighbor search on each CPU with different batch sizes. The per-site digests and both summary files agreed byte for byte.
+- At the [fixed 0.05 Å threshold](data.md#what-the-search-found) the train split contains 57 hits for the two compressed reference triangles and 2,389 for the opened ones, allowing a site to match either H15558 or H15703. Across all partitions [2,896 sites](../reports/contact-sites.csv) matched. ASE agreed on every match, closest example and additional sample. Checked all 39,033 H sites in those 3,133 frames, ran the row lookup and passed four coverage tests.
+- Joined the matching sites to all 59,989 distinct geometries behind the v1 science fitting prompts. There were two matches for the opened preparation, both in population questions, and none for the compressed contacts. The method compares triangles. No force extrapolation or energy agreement is implied.
+
+## 2026-12-20 · Make the matched contact forces available for training
+
+- Built the [hydrogen contact supplement](data.md#train-on-the-contact-sites) on the Mac and Spark. Both copies have the same manifest SHA-256 and contain 3,770,062 bytes. Discarded no physical evidence. The training filter retained 2,141 distinct eligible conversations from 2,446 matched sites.
+- Recovered all 2,445 frame rows from Carbon. Used ASE to check the local coordinate frames, neighbor order, prompt rounding and option selected by the force vector. Opened all three tables through Hugging Face Datasets, executed the card example and passed eight contact tests.
+- A constant −y prediction matches 64.36% of the selected answers. A positive projection away from the second carbon occurs on 46 of 57 compressed contacts. The remaining 11 have negative projections. Avoid using these training counts as accuracy estimates on other machines.
+
+## 2026-12-20 · How representative are the eight nearest neighbors?
+
+- Extended the [contact search](data.md#what-changes-when-other-elements-are-allowed) to every force-bearing structure in the main frame stream. Recovered all Carbon observations and examined 243,629,550 additional hydrogen sites with carbon and other elements. Verified 6,584 matches at their original site indices. The Mac and Spark produced identical site digests, locators and [neighborhood summaries](../reports/contact-shells.json) with different batch sizes.
+- An additional 225 training sites match the compressed triangles. Only three have no element beyond H and C within 5 Å. Four additional opened matches occur at geometries used for fitting the science tasks. None of the 282 compressed matches occur there.
+- Checked the eight visible neighbors, including all assignments of like elements. Six of the 277 training matches to H15558 have the right element counts. None pass the test on radii alone. Verified the matching code against all 40,320 permutations in a synthetic case and passed seven tests.
+
+## 2026-12-21 · Carry both bushing contacts through the moving trajectories
+
+- Fixed the [moving-contact protocol](contacts.md#does-the-disagreement-persist-during-motion) before computing new energies. Recovering the two 57-atom fragments from the 14 topology records yielded 5,008 observations. All eight displayed neighbors at every contact were the same as on the full gear, in the same order.
+- Verified the original indices, rim and bushing assignments and cut bonds. The two hosts extracted identical inputs from the seven motion studies. The input SHA-256 is `0792707377db8bd71e191232e97b529d1d340efdd9cf01e1f1f12db1b873079e`. The 4,908 distinct fragments omit repeated starts and identical heating boundaries from the calculation queue. All observations remain in the diagnostic set.
+- Began AIREBO and GFN2-xTB comparisons on every unique fragment and PBE checks at eight predetermined midpoints. Passed four tests covering the schedule, coordinates, site numbering and cached measurement integrity.
+
+## 2026-12-21 · Recompute every AIREBO contact energy and force
+
+- The Mac and Spark each evaluated 14,868 single points on the extracted moving fragments. [All 4,908 decisions matched](../reports/moving-replication.json). The maximum difference was 2.21 × 10⁻¹⁰ eV or less in energy and below 3.08 × 10⁻¹⁰ eV/Å in any component of 839,268 force vectors.
+- Measured the projected forces against centered energy differences for the 72 driven midpoints on each host. The largest difference was below 0.000016 eV/Å. Among 3,360 warm observations during rotation, 1,032 favor no move under AIREBO. The two displaced positions move by 0.01 Å in opposite directions. Passed six motion contact tests.
+
+## 2026-12-21 · Teach with complete engagement cycles
+
+- The longer training comparison at 5 fs gave a 5.81 percentage point advantage in admissible delivery to the stress teacher. Selecting between its answer and the nominal answer improved the training sample from 803 to 947 drives passing all four conditions, and from 61.41% to 65.86% delivery. This uses both outcomes when choosing an answer.
+- Locked the [matched comparison](robust.md#does-teaching-the-full-cycle-change-the-design) before fitting. Changed 479 supervised labels in 8,563 prompts. Trained three seeds per recipe using GPT-OSS-120B states and 7,492,608 league duels on CPU. Repeated all nine original control weights byte for byte. Checked all 46,208 decisions on the Spark and the Mac. Seventeen contrasts differed only in the last few digits of sums. The largest difference was 1.56 × 10⁻¹⁷. Counts must match exactly.
+- On the [short tests](robust.md#what-changed-on-the-short-tests), the new placement score fell by 0.01506 after supervision and rose by 0.00288 after league play and validation selection relative to the respective controls. The original stress teacher led on validation. Kept the new recipe's best validation seed as a [research adapter](../cards/cycle-head.md). Its nine files total 52,308,453 bytes. They reproduced on both computers. The previous adapter still rebuilds without changes.
+- Passed 17 targeted tests on each host. Started the separate complete-cycle comparison on 384 held-out requests across 24 cells. Its 13 sets of proposals require 9,793 distinct integrations. No test request participates in training or model selection.
+
+## 2026-12-21 · Compare checkpoint answers within each scientific source
+
+- [Matched 2,502 test prompts](data.md#what-did-gpt-oss-learn-from-the-science-questions) from 1,734 compositions to the three placement policies. Rechecked the original score and the [force corrections](../reports/force-sensitivity.json). The selected model answered 1,339 correctly. Its overall count is seven below the supervised result. Its gains on element identification and charge comparisons were much larger than those on force or energy.
+- Built a frequent-letter control from the 25,001 continuation training answers and calculated the exact expected count after shuffling predictions inside 135 source and task combinations. The selected model predicted stable on every phonon question. That matched the frequency control exactly at 29 of 42. All 300 charge comparisons came from OMol25.
+- Both hosts independently generated byte-identical [results](../reports/science-scores.json) and [source rows](../reports/science-scores.csv). Checked the expectation against all permutations of a small example and tied the eight task totals back to the placement and alignment reports.
+
+## 2026-12-21 · Select an output support and define a layout game
+
+- [Calibrated 45 settings](four-to-one.md#calibration-result) with 185,704,366 integration steps. Checked the schedules and all 405 reported work balances and decisions independently on the Mac. Every setting earned zero on its worst three installations. The chosen setting had five passes and missed nominal late speed. Locked SHA-256 `7ed56760320880af9333f749b17ffe3d9520d781937ef6219622b882869d85c4`.
+- Started the 128 fresh support trials and 24 three-turn checks. Fixed the [separate layout and torque experiment](four-to-one.md#can-a-different-layout-and-torque-schedule-survive-more-starts) with new validation and test draws. Only the completed calibration measurements can enter its training game.
+
+## 2026-12-21 · Check which physical labels can be used together
+
+- Counted all 36,028,913 physical frames in 1,072 [groups](../reports/label-coverage.csv). Matched the source, split, force-alignment, carbon and periodicity totals independently. The [training table](data.md#which-measurements-occur-together) separates exact combinations from the counts that require specified fields and accept any extras.
+- Checked 111 selections in [Labels](../examples/data/breakdown.html#labels), including every choice of required fields on all four splits and on the combined data. Checks covered all 60 sources with normalized frames. The Moore CAD collection is in the machine data. The 44 sources with both energy and force training labels cover 795,704,874 atom positions.
+- With a separate research index, `atompile verify` can check the post-v1 adapters or the individual supplemental datasets. A research index cannot replace the original set of five datasets and seven models in a v1 check.
+
+## 2026-12-21 · Reproduce label counts and check a missed contact
+
+- The Spark independently read the complete physical streams and regenerated both [label coverage files](../reports/label-coverage.json) byte for byte. The 29,690,286 records with energy and site forces include 24,656,537 training, 2,428,395 validation, 2,594,220 test and 11,134 audit frames.
+- The first [moving PBE comparison](contacts.md#does-the-disagreement-persist-during-motion) missed convergence at geometry 4706 after moving toward the bushing. Kept the failure. Defined the [electronic sensitivity check](contacts.md#sensitivity-check-after-a-convergence-failure) for all eight contacts. Started the stricter integer solver with that same displacement.
+
+## 2026-12-21 · Compare ways to choose a placement
+
+- Fixed the [short simulation protocol](robust.md#can-short-tests-pick-a-better-design) before comparing scores from the full cycles. Confirmed 1,713 distinct placements among the 2,688 proposals from seven checkpoints. Looked up 61,668 existing short cases. All 93 solvable menus on this panel use H16–S16. The v1 first answer passes 70 and at least one of the seven answers passes on 78. A passing solution means all 36 short cases meet the constraints.
+- Wrote separate fitting and scoring commands. Five tests on each host cover the stress averages, failure accounting, ridge normalization, tie rules and a bound that must keep the same design across operating conditions. The stricter midpoint calculation also missed convergence for 4706 toward. That reading stays in the failure count.
+
+## 2026-12-21 · Check what the science scores measure
+
+- Ran [eight simple rules](data.md#how-much-can-simple-rules-explain) on 1,652 validation and 2,502 test questions. The standard library reader and exam scorer agree with the original records. Mac and Spark regenerated all three files byte for byte. The controls were chosen after viewing v1. No scores affected the frozen model.
+- A lookup by the two central elements gets 286 of 300 charge comparisons right, just two behind GPT-OSS. A rule looking only at the four element choices gets 347 of 500 masked atoms. The angle and count answers can all be recovered from the rounded offsets.
+
+## 2026-12-21 · Define a matched set of science questions
+
+- An initial feasibility scan of the aligned questions found groups with the same ordered neighbor elements and different answers. The two smaller splits had no eligible pairs of distance-tied density questions with matching ordered elemental pairs, sources and opposite winners.
+- Fixed the [selection rules](../configs/matched.json) for three tasks. Select on the answers to form balanced diagnostic groups, keep the original splits and hold back previous science and local-force inputs. Keep the earlier v1 questions and scores unchanged.
+
+## 2026-12-21 · Verify Matched Science on both hosts
+
+- Built [129,210 questions](data.md#matched-science) from 38 sources. The grouping audit checked 30,379 blocks and the exclusions. A separate reader resolved all questions against their coordinates, force vectors and charge analyses. Both builds agreed on all 16 files and on both audits. The Hugging Face reader opened seven splits across the three configurations.
+- The simple controls answered 700 masked elements, 59 forces and 62 charge comparisons correctly on test. These are the exact uniform expectations by construction. The previously evaluated model has no scores on the new questions.
+- Started the independent fractional-occupation calculation for all eight moving contacts on one low-priority CPU thread while the original and stricter solvers continue.
+
+## 2026-12-21 · Define a geometry retrieval comparison
+
+- Fixed [one nearest-neighbor rule per task](../configs/matched-neighbors.json) to test whether any useful signal survives matching. Use the positions or distances printed in the questions, and fit only through the supervised training table. Freeze the rules for validation and test. Evaluate these separately from GPT-OSS.
+
+## 2026-12-21 · Check geometric retrieval and tied references
+
+- [Geometry retrieval](data.md#what-can-distances-tell-us-after-matching) got 1,093 / 2,800 elements, 67 / 354 forces and 95 / 124 charge comparisons correct. Four distance vectors in the element test occurred in other training compositions. Retrieval missed all four.
+- The first cross-platform check had identical answers, but a silicon question retrieved different copper examples. Both computed distances agree through 55 significant digits. Recomputed all close comparisons at higher precision to honor the original first-tie rule. Three validation answers changed and one test answer changed between incorrect elements. All test accuracies stayed fixed. The resulting report was identical across hosts.
+
+## 2026-12-21 · Compare related neighborhoods
+
+- The [matched examples](../examples/data/matched.html) contain 48 training groups, covering every contributing source and task. Checked all 234 examples at two display widths, including the original question text, reveal and hide controls, charge measurements and joint rotation of the projected offsets. Regenerate the examples with `python scripts/matched_view.py` and compare an existing copy with `--check`.
+
+## 2026-12-21 · Release candidate for the training cycles and freeze the selector
+
+- Compared two answers across all 1,414 solvable training drives. [Drive Cycles](robust.md#what-survived-a-complete-cycle) contains 6,714 distinct motions. Stress choices gained 5.81 percentage points of credited delivery at 5 fs and 5.47 at 2.5 fs, with a loss on S16–S16. Both hosts independently regraded the frozen package, reproduced the teaching answers and agreed on every pass. Tested all three configurations with the offline Hub reader and executed the streaming example.
+- Fitted a separate score using only the 1,233 training pairs with different positions. Reproduced all [five choice rules](robust.md#fixed-choices-before-evaluating-the-proposals) for the 384 held-out requests across CPUs before comparing their long runs. All inputs and decisions are frozen. No paid jobs.
+
+## 2026-12-21 · Complete the mount comparison and reserve a new search panel
+
+- [The softer support](four-to-one.md#did-the-softer-support-help) gained one pass on 32 fresh starts at 5 fs and lost one pass at 2.5 fs. Only the original setting passed a three-turn trial, and only at the intermediate step. Verified all 557 rows and recovered the selection and primary estimate from the portable table. Both machines reproduced the two reports exactly from the same raw data.
+- Froze [five proposals per request](robust.md#can-gpt-oss-narrow-the-search) for each of 96 further drives using the v1 self-play checkpoint. Both hosts matched on the complete menu, v1, random controls and every screen choice. Short tests found solutions in 16 model lists, 13 uniform lists and 20 full menus. Scheduled 4,366 distinct motion checks, including the finer repeats.
+
+## 2026-12-21 · Compare separations in model inputs with the source geometries
+
+- Inspected all 65,419 science and force prompts without loading the answer labels. The [visible pairs](data.md#which-short-separations-are-visible-in-the-questions) include 785 element combinations at 2 Å or less in the fitting inputs. Nine appear in at least 1,000 questions. Both computers wrote byte-identical summaries.
+- Checked the closest-distance calculation on a deterministic sample across all 2,403 input tables. ASE's independent neighbor list agreed on 17,097 element-pair classifications. The full physical scan runs separately.
+
+## 2026-12-21 · Check all 5,253 element pairs and locate short distances
+
+- [Measured](data.md#how-close-do-two-elements-get) minimum separations throughout v1. Independent scans on the two hosts, with different batch sizes, yielded identical reports. Checked every one of the [lookup](../examples/data/pairs.html)'s 462,264 bin totals against the physical and prompt tables. Exercised the selectors and all element buttons with two simulated viewport widths.
+- [Located 1,365 frames](data.md#inspect-or-exclude-very-close-pairs) with at least one pair at 0.5 Å or closer. Verified the exact site images with ASE. All 1,395 frame and element-pair counts agreed by source and split. An opt-in reader can exclude them from new work. Replayed the exclusions across the full index, Carbon, SFT and Matched Science. The results were identical on both hosts. All earlier model scores use their original inputs.
+
+## 2026-12-21 · Full-cycle feedback for self-play
+
+- [Locked a new comparison](robust.md#can-gpt-oss-learn-from-the-consequences-of-full-turns) on the same 96 five-proposal requests, before reviewing their complete-cycle outcomes. Matched the selected GPT-OSS-120B adapter to the saved conditional policy and recovered all 24,000 training proposals. Both hosts agreed on 27,724 distinct motions, including 2,023 identical settings from the earlier teacher experiment. Began measuring the rest using low-priority CPU workers on the Spark. The GPU service remains available.
+
+## 2026-12-21 · Keep long outcomes private during a match
+
+- Independently extracted all [short training measurements](../reports/league-features.json), the proposals and the confidence values of the 96 test lists on the Mac and Spark. Both sets of records agreed. The 24,000 training placements included 2,903 that passed every short test, spread over 947 requests.
+- Added a [two-player environment](../src/nanollm/cycle_duel.py) for the [complete-cycle rule](../src/nanollm/gears/cycle_game.py). PettingZoo's parallel API and seed checks and Gymnasium's environment checker passed on fixture games on both hosts. Exercised simultaneous moves, ties, repeated resets, malformed grades and separate copies of each player's observation. The full training archive is still being measured.
+
+## 2026-12-21 · Check the original coordinates of all flagged pairs
+
+- [Rehashed the 535 upstream objects](data.md#are-the-closest-pairs-already-present-upstream) on the Spark. Reading 594.86 GB and validating the source geometry, force maxima and 1,790 distances took 26 min 40 s. No flagged distance exceeded 0.5 Å in the source. The largest distance change was 0.000012624 Å.
+- The Mac independently read the first three objects and matched all three receipts. Replayed the complete summary from the Spark's 535 receipts on the Mac, then matched the [full set of site comparisons](../reports/close-distances.csv.gz) byte for byte. Cost stayed at $0 for paid compute.
+
+## 2026-12-21 · Replay a real complete-cycle game
+
+- One self-play request has all 20 full motions in the teacher study. Both hosts reconstructed the identical [S8–S8 example](../examples/drive/README.md#pick-from-five-proposals-over-a-full-cycle). Regraded all outcomes and tested all 25 possible simultaneous action pairs. Proposals 121 and 111 passed 28 short checks each but retained 67.2% and 45.4% credited delivery over the four complete turns. Both exceeded 6 nN in the closer-spacing overload case.
+- Tested the Cycle Play writer on that one request in a temporary folder. Read both Parquet configurations with the offline Hugging Face reader and ran the card example, the PettingZoo checks and the Gymnasium checker. The issued training list stays fixed at 4,800 requests.
+
+## 2026-12-21 · Verify the full-cycle training controls
+
+- Compared the [actual GPT-OSS input states](robust.md#check-the-training-pipeline) used by the two hosts. Every digest agreed. Tests changed the measurements supplied to the prompt control and the confidence values supplied to the screen control. The respective predictions stayed fixed. Repeated training on fixture data produced identical choices and update traces.
+- All 12 tests of the new game, input schedules, policy losses and scoring rules passed on the Spark CPU. The original routing of the GPU and the model checkpoints has not changed.
+
+## 2026-12-21 · Learn displacement forces from AtomPile Carbon
+
+- [Locked](hydrogen.md) the model, controls and split before fitting a scalar energy response for a single movable hydrogen. Validated the native gradients on rotated, reflected, reordered and triclinic test cases. ASE and a separate NumPy calculation recovered all 134 coefficient gradients on the 2,446 gear-like sites to within 6.42 × 10⁻¹⁵. A central difference at ±10⁻⁶ Å differed by at most 1.76 × 10⁻⁹.
+- The Spark and Mac independently fitted all 32,116,391 hydrogen sites in training and compared penalties on 4,110,125 validation sites using batches of 192 and 157 frames. The small sample retained 497,722 sites. Excluding all copies of the compressed matches removed 894 sites. All four arms selected 10⁻⁷. The [maximum absolute coefficient difference](../reports/hydrogen-replication.json) between hosts was 1.20 × 10⁻⁹ or less. Kept the [Spark coefficients](../weights/hydrogen.json) for evaluation. Paid spend remained zero.
+- On [5,110,059 test sites](hydrogen.md#which-part-helped), the 134 coefficients gave a mean vector error of 0.21278 eV/Å versus 0.33561 for pair distances alone. The smaller sample gave 0.21284. Six of the 18 sources favored a zero predictor. On the two MD22 trajectories, angular reduced the error by 27.3% against pair only. The two machines agreed to within 2.5 × 10⁻¹⁴ over 1,464 floating point results.
+- Reused the [512 MD22 hydrogen prompts](hydrogen.md#how-much-can-eight-neighbors-tell-us). The new angular control picked the best axis 437 times versus 214 for the force adapter and 367 for the earlier radial fit. Both hosts emitted identical predictions. Added `nanollm hydrogen` and tested projection signs at four fitted settings. In the [damped example](hydrogen.md#try-a-site) it agrees with PBE on the sign but estimates just 0.43 meV released against 35.95 meV.
+
+## 2026-12-21 · Decide how to test feedback before seeing the scheduled winner
+
+- Fixed a [30-policy controller game](feedback.md) on the layout and gain schedule selected by the ongoing design study. Added new validation and test seeds. Include a replay of the control signal learned on calibration, a maximum torque comparison and an exact work balance at the level of each step. The ideal motor may measure both speeds. It cannot prescribe either shaft's motion.
+- Implemented [sampled torque and replay](../src/nanollm/transmission/governor.py) with a dedicated [time integrator](../src/nanollm/transmission/governor.c). The Mac and Spark passed the same 19 tests of the drive and controller. Verified the constant-torque limit, literal replay of every feedback decision, signed work and independent Cartesian force calculations on small rotors.
+- Checked the [feedback game](../scripts/feedback.py) on both CPUs. Each schedule preserves identical disturbances across controls, and the seeds for fresh installations are disjoint from the layout study. Before selecting any controller, exercised two pitches of the original 198,230-site layout under ordinary and overload commands and a reverse start. Both machines reproduced each constant control and all 840 active readings under literal playback. The largest relative energy imbalance of those active trials was 1.26 × 10⁻⁷.
+
+## 2026-12-21 · Compare small moves during gear motion
+
+- Recovered all 5,008 observations in 2,504 v1 frames. The [moving-contact comparison](contacts.md#what-changed-as-the-gears-turned) contains 4,908 distinct capped fragments. AIREBO and GFN2-xTB agreed on 1,222 of the 3,360 primary moves. Using the AIREBO choice under GFN2-xTB cost an average of 18.00 meV above the best move. Segmenting by contact distance gives 4.04 meV inside 1.65 Å and 23.58 outside.
+- Of 24 planned PBE points, 20 converged. Of six complete comparisons, four agreed with GFN2-xTB and none with AIREBO. Both complete compressed sites disagreed with GFN2-xTB. Retained the failed point at geometry 4706 and all three failures at 4846. The separate [sensitivity study](contacts.md#sensitivity-check-after-a-convergence-failure) is ongoing.
+- The [Carbon response](hydrogen.md#transfer-to-a-moving-gear) chose toward on all warm primary observations. It matched GFN2-xTB 3,298 times, the same as a constant action. On the unheated subset it chose away on 758 of 960, compared with 960 for GFN2-xTB and zero for the pair fit.
+- The first independent package builds differed by 35 bytes. BLAS reduction order changed 10,449 entries in the local axes, projections and distances by at most 3.56 × 10⁻¹⁵. Every question was identical. Kept the originals separately and rebuilt the derived geometry with a fixed summation order. Both hosts emitted identical files and independently regraded 9,822 questions against 29,760 attempted calculations and every parent frame. Read all four tables offline through Hugging Face Datasets. Tested both optional fits and all 128 trajectory segments at two display widths, including the eight PBE checkpoints.
+- Both machines verified the same [research index](data.md#what-came-after-v1) covering five supplementary datasets and two experimental adapters. No changes to v1, no uploads or paid compute.
+- Implemented the [feedback metrics and replay](../scripts/feedback_results.py). The grader independently recovers work, stored energy changes, motion, throughput, support and the failed checks on all 557 previously reported support trials. On both hosts the deliberately changed readings failed verification.
+
+## 2026-12-21 · Search 4:1 layouts under three commanded loads
+
+- Completed 864 development runs for the [layout game](four-to-one.md#what-survived-development). Reused 54 matching support measurements, for 371,520,000 new steps and 396,288,000 total. Only 111 runs passed. Only one fixed combination passed the first reverse start.
+- Each search had a unique policy with the most passes. Keeping the same layout and reducing torque under overload moved the best single design from six to seven passes in nine. Rebuilt both games from the trial table and reproduced the values of 34.09% and 46.32% with a linear program. Started separate validation on 17 cases at 5 fs.
+- Reran the local suite with ASE, LAMMPS and the compiled simulation kernels. All 1,036 tests passed.
+
+## 2026-12-21 · Look at the first tooth on a cold reversal
+
+- On the first development reversal with the best single fixed layout, the output rolled back after 0.23 tooth. Ten short on/off profiles at a 1.5 gain cap and six short speed-based cutoffs failed to advance it past a full pitch. These exploratory tests changed when torque was supplied and were confined to a known failure.
+- Kept the original gain of 1.4 and changed the starting angle instead. Over six requested pitches, the output advanced 0.14 at zero offset, 3.53 at +0.25 tooth and 3.11 at +0.5. Locked a [new study](four-to-one.md#does-the-angle-at-rest-matter) before calibration. The initial contact energy changed from −0.3502 to −0.2127 eV at +0.25. The primary outcome retains the standard work accounting. A second measure charges the positive change again.
+- Confirmed the unshifted two-pitch case against the original constant motor integrator. Both computers passed the independent tests of flywheel inertia, relative rotations, commands and matching. Started the nine-angle calibration.
+
+## 2026-12-21 · Let a CPU read the five proposals
+
+- Built [Cycle Inputs](data.md#start-from-the-prompt-states) on Mac and Spark independently. Both machines emitted the same 12 files, 26,792,662 bytes. The player sees the prompt, gear pair, five GPT-OSS proposals and 50 short measurements for each one, plus the frozen 2,880-component base model state. The five pairs used for training are disjoint from the three in the test set. Full-turn targets remain in a different archive.
+- Compared every prompt and menu to Machines and the saved placement run. Verified the BF16 payload of all 14,100,480 entries through the Arrow reader and through Hugging Face Datasets offline. Both machines verified the same 96 research files after adding the new dataset to the [index](../reports/experiments.json).
+- Added a [NumPy policy reader](../src/nanollm/gears/cycle_picker.py) for the short and joint readouts. The two hosts passed tests using nonzero synthetic readouts checked against PyTorch and PettingZoo, including rejecting a terminal observation. The fits still require the complete Cycle Play simulation ledger.
+
+## 2026-12-21 · Test a change of proposal policy
+
+- Used the [remaining revision histories](revision.md#prospective-comparison) to reserve 192 further requests and leave 120 untouched by the long tests. Compared six sources of five proposals, all collected before the new cycle policy. The full-cycle grading study is prospective. The short tests were already known.
+- Both computers obtained the same ordered 5,760 proposals and independently recovered all short measurements. The self-play reviser had 334 actions in common with the top-five ranking. Under the original short score, 158 of the 192 final placements differed. Both lists had a robust short solution on 34 requests.
+- Reconstructed the same schedule from the rotor files and the gear grids. It contains 8,791 different complete motions. The new loader can regrade identical measurements from the two preceding studies. Both machines passed the tests of history, ordering, placement codes and CPU readouts. The six proposal sources share a frozen screening rule independent of language-model confidence.
+
+## 2026-12-21 · Select the 4:1 finalists
+
+- Completed the 76 distinct validation runs in 69,120,000 steps. Only 22 passed. Reconstructed all 864 earlier work balances from CSV, both development games and the [validation decisions](four-to-one.md#what-changed-on-the-next-17-starts). The scheduled search chose 0.50-tooth stagger with gains of 1.4, 1.2 and 1.2. The fixed search kept the 0.46-tooth layout with 1.4 throughout.
+- All eight scheduled validation passes were at ordinary load. Neither finalist survived an overload or reversal. Locked the choices, launched the 32-installation test and began the speed-feedback comparison on the selected half-tooth layout.
+
+## 2026-12-21 · Count reduced formulas and element sets
+
+- Reconciled every physical group with [the selected science inputs](formulas.md). Both machines independently produced the same logical CSV with 2,491,925 ordinary formulas and four audit rows. A [lookup](../scripts/formula_counts.py) accepts equivalent atomic ratios and can combine all ratios with the same element set. Its carbon and hydrocarbon force counts recover the 2,073,047 rows of AtomPile Carbon.
+- Although 98% of test frames use elements seen together in a training frame, 1,257 of the placement model’s 2,502 science test items cover element sets absent from its own fitting set. The base model scored 379, supervision 602 and self-play 605 on that subset. The three checkpoints and all 24 task and exposure cells matched across hosts.
+- Ran five checks on both machines including a deliberately wrong split, the distinction between a formula and a set of elements and a modified digest. The earlier splits, labels, scores and model decisions remain fixed.
+
+## 2026-12-21 · Freeze the starting angle and try extra tracks
+
+- Measured [nine starting angles on nine reverse starts](four-to-one.md#which-starting-angle-survived-calibration) over 38,880,000 steps. The quarter-tooth angle passed three, the unshifted angle one. Selected the quarter tooth, already the primary treatment. Started the 128 test measurements on 32 new installations.
+- Implemented [coaxial tracks](../src/nanollm/gears/stack.py) with independent offsets on ideal shafts. Both hosts passed five tests and exactly reproduced their two-track, one-pitch benchmark. Recomputed forces, energy and torque at the first and peak contact from the complete atomic assembly and a sum over isolated meshes. Began a [51-run exploratory comparison](../scripts/stack_screen.py) at 10 fs on three familiar development starts.
+
+## 2026-12-21 · Inspect a formula offline
+
+- Added a [lookup by atomic ratio](../examples/data/formulas.html) to the main [data guide](../examples/data/breakdown.html). Its 75,326 rows cover every one- and two-element formula plus all combinations restricted to H, B, C, N, Si and Ge. The full private copy covers 2,491,929 rows, including four audit rows. It only decompresses a single block per query.
+- Built both editions independently on both hosts, yielding identical HTML hashes. Checked reduced formulas, atom order, paging, ranges, reserved examples, empty queries, wrong input, all seven count fields and the element-set totals with a local JavaScript DOM. Verified all 64 blocks in the portable copy and recovered the exact force-labeled carbon total.
+
+## 2026-12-21 · Put a single idler between the small and large gears
+
+- Built the [S8–S16–S32 drive](free-idler.md) and checked torque balance, braking, the sliding support and both contact lists against direct calculations. All 11 mechanical and search tests passed on both hosts.
+- Six starting designs failed. One of 12 further short runs passed. All three full-window runs failed. Began screening 7,200 combinations at three loads with the middle angle held fixed.
+- The [separate occupation check](contacts.md#sensitivity-check-after-a-convergence-failure) completed 40 Fermi calculations. All eight projected forces agreed with the free-energy slopes within 0.000023 eV/Å. The four opened cases favored moving toward the bushing and the four compressed ones favored moving away. The stricter integer calculation is still in progress.
+
+## 2026-12-21 · Repeat the training measurements independently
+
+- Finished the Mac repeat of 6,714 trajectories in 703,471,859 integration steps. Changing the time step switched over 60 of the 1,414 placement choices on each machine. Changing the computer switched one at 5 fs and three at 2.5 fs.
+- Recomputed [all four sets of answers](robust.md#how-often-did-the-two-machines-choose-the-same-answer) and the losses from transferring one choice across settings. Both hosts produced identical CSV files for the 1,414 requests, including 66 sensitive cases. Saved 45,248 full-cycle grades. The training protocol and labels stay fixed.
+
+## 2026-12-21 · Freeze a comparison for the three-gear reducer
+
+- Chose three static criteria and locked [the evaluation](free-idler.md#prospective-test) before ranking the full fields. The 12 screened layouts and one uncut control each have the same five torque settings. The validation installations and final comparison have independent seeds.
+- Verified control selection, paired installations, missing minima, failure ordering, stored trial identity and peak contacts on the Mac and Spark. Field collection is still in progress.
+
+## 2026-12-21 · Select feedback candidates
+
+- Finished 279 [development trials](feedback.md#which-controllers-survived-development) and checked the scheduled controls on all nine starts. The two leading feedback rules each passed six starts, covering opposite overloads. None of the 62 reverse trials passed.
+- Replayed the controller game against 84 possible triples on the Mac. The three choices matched the Spark. Launched 51 validation measurements on the reserved 17 starts.
+
+## 2026-12-21 · Check whether more tracks help
+
+- Completed the [51 multi-track runs](four-to-one.md#does-sharing-the-torque-across-more-tracks-help) on 22,848,000 steps. Three two-track controls matched the preceding game. All 48 trials with more tracks failed. The four cases under the support limit were stalls on reversal.
+- Both computers recovered identical summaries from the original measurements. All 12 tests passed on each, including the energy, angle, support, clearance and pass checks on every row. The full assembly and sum over isolated tracks agreed at the recorded checks within 5 × 10⁻¹⁰.
+
+## 2026-12-21 · Apply the force alignment to the question viewer
+
+- The historical viewer used the original site order. Reprojected 53 ANI-2x test forces and six validation forces from the authors’ matched site indices. Three test answers and one validation answer changed. All questions now agree with the [aligned exam](data.md#try-the-science-questions-in-a-browser). Retained each earlier key for comparison.
+- Both hosts generated identical validation and test documents. Checked navigation, source filters, all 4,154 questions, every answer and all 2,502 historical questions in a JavaScript DOM with a native canvas. Original prompts, atomic positions, model choices and probabilities remained identical.
+
+## 2026-12-21 · Compare 13 placements on each of 384 requests
+
+- Recovered all [9,793 motions](robust.md#did-longer-labels-improve-actual-motion) from the measurements on both machines. Replacing short labels improved supervised delivery from 12.48% to 14.15% across three seeds. The difference after league play was +0.15 points with a paired 5th to 95th percentile range from −0.17 to +0.47.
+- The best [selection rule](robust.md#which-short-test-predicted-delivery-over-a-full-turn) by mean delivery was the short delivery average, 17.27%, versus 16.75% for the learned rule. The league reward found 63 of the [77 requests](robust.md#did-the-model-propose-a-workable-design) with a proposal passing all four long tests. Adding earlier supervised checkpoints raised the attainable count to 88. All 88 used the same gear pair.
+- Verified all choices and measured scores on both computers. The selector now rejects nonfinite inputs before matrix multiplication. No measured choice changed.
+
+## 2026-12-21 · Screen a three-gear drive before releasing the shafts
+
+- Measured 2,672,640 contact poses, then [joined the two contacts](free-idler.md#what-did-the-static-screen-reject) at a shared middle angle. Of 7,200 layouts, 5,566 had a candidate equilibrium at every sampled load and angle. Of those, 1,039 stayed within all four static limits.
+- Recomputed the 12 choices on both computers. The motion comparison includes the uncut control and all four middle cuts, including one that never passed the static phase check.
+
+## 2026-12-21 · Give the five-proposal question set an offline interface
+
+- Both computers reproduced the [96 questions](../examples/drive/README.md#pick-one-of-five-on-96-unseen-requests) with no full-turn results in the export. These are the same 480 proposals used for the full-cycle evaluation. Kept the 164 leading zeros intact. All three reference rules gave identical choices to the frozen shortlist.
+- Replayed the training example and exported the prompts and picks from a fresh wheel without Torch or the repository. All 26 tests of the commands, games and data readers passed on both computers.
+
+## 2026-12-21 · Select shaft feedback and record three commands
+
+- Recovered the [controller selection](feedback.md#how-did-the-validation-starts-change-the-choice) on the Mac after 51 validation trials. Every controller failed all four reversals. Speed feedback with coefficient 25 at 1 ps passed ten starts, including one overload. The other two passed nine each.
+- Stored 13,440 commands at 1 ps. No missing samples required replacement. Both the test and duration studies use their own new starts plus the nominal reference. The first covers 264 trials with four control laws. The second extends three laws over 96 pitches in 36 trials.
+
+## 2026-12-21 · Play one request through every condition
+
+- Added a [practice round](../examples/drive/practice.html) with all 20 measured outcomes from the S8–S8 example. Open one cell to see the actual work, phase, gap and reaction. The initial choice uses only the prompt, the locations and short-test information. Each placement faces the same four conditions.
+- The two builds have SHA-256 `ac5a157364d39c93da66f0759d4436f12e615d0866b2d8832d5ce7662de33ee4`. Matched the stored measurements and all five rewards, exercised all 100 combinations of first choice and inspected trial in a JavaScript DOM and checked the separate scorer with constructed outcomes. No reserved test results entered these checks.
+
+## 2026-12-21 · Cover the entire mounting grid
+
+- Recovered all 10,944 v1 moving placement requests. The [Full Turns schedule](full-turns.md) has 3,283,200 grades on 147,072 distinct physical settings. The 4,800 supervised prompts require only 87 additional motions beyond all 75 placements on the 4,800 self-play prompts.
+- The remaining 336 requests after the four test panels are uneven across loads and speeds. There are 112 per mesh and one to 30 per cell. Checked every earlier ID and every motion address on the Mac and Spark. Both builds produced the same schedule hash.
+- Checked the simulation queue with concurrent workers, resumed it, and verified all 75 codes against the original trial constructors. No paid provider is involved.
+
+## 2026-12-21 · Fix the 75-action GPT-OSS comparison
+
+- Locked [two supervised and four continued policies](full-turns.md#which-part-of-training-benefits-from-longer-runs) with three matched seeds. Each uses all 75 legal choices, the original final GPT-OSS prompt states and a separate output-layer adaptation. The protocol compares short and full feedback, including changing horizon between supervision and self-play.
+- The primary measure is mean credited delivery of the first choice, comparing full-cycle league training with its supervised starting point on 336 reserved requests. Reuse the remaining requests as a separate sensitivity analysis. Select the exported member of the three-seed ensemble by validation alone.
+
+## 2026-12-21 · Check the Full Turns inputs
+
+- Recovered 10,944 GPT-OSS prompt states on two machines. The legal action logits and the remaining vocabulary mass reproduce the full log denominator on every request. The compressed [inputs and short labels](full-turns.md#what-information-does-each-player-get) occupy 97,303,015 bytes on the Spark.
+- The two hosts agree on 29,548,800 short grades, including 12,074,073 passes. All 36 conditions pass on 38,666 placements covering 3,114 requests. The earlier composite score has tiny rounding differences on 161 placements. They never change the winner.
+- Checked the expanded referee on the 25 ordered matches in the five-move example. It returns the same utilities and zero-sum rewards.
+
+## 2026-12-21 · Supervise and play on all 75 placements
+
+- Trained the [short controls](full-turns.md#does-short-self-play-concentrate-on-too-few-moves) on 4,800 supervised and 4,800 self-play prompts using the saved GPT-OSS-120B states. Six fits, 189,120 parameters each, 1,843,200 duels. Verified the weights and recovered the exact 384-request short validation report on both hosts.
+- Mean delivery increased from 31.62% to 34.00%. The all-stress count fell from six to one. The ensemble chose code `102` on 307 requests. Keep the locked full-cycle study and the best-possible counts separate from this observation.
+
+## 2026-12-21 · Test torque scheduling on 32 new starts
+
+- Verified all 1,174 [game readings](four-to-one.md#did-the-new-policies-beat-the-reference). The scheduled choice passed 14/32 versus 10/32 for fixed and 16/32 for B at 5 fs. The mean improvement over fixed was 10.67 points, paired interval +0.09 to +21.22. Both policies used 1.4 on ordinary loads, where the scheduled design gained six passes through the layout change.
+- At 2.5 fs both finalists kept the same pass sets. B lost two and its score fell below the scheduled choice. No overload passed. The Mac and Spark regenerated identical files and replayed both choices from the CSV alone.
+
+## 2026-12-21 · Compare the electronic treatment on moving contacts
+
+- Repeated the eight moving PBE checks with a [stricter integer solver and 300 K Fermi occupations](contacts.md#do-fractional-occupations-change-the-direction). Checked 64 saved points. Six of 24 strict integer points failed. All 40 thermal points converged, with the free energy slope within 0.000024 eV/Å of the force at all eight midpoints. All six shared decisions agreed.
+- The thermal treatment favored toward for the opened contacts and away for the compressed ones. AIREBO agreed once, GFN2-xTB four times. Retained the failures and separate comparison in the diagnostic set. The original dataset is unchanged.
+
+## 2026-12-21 · Check for shortcuts in the new output adapters
+
+- Always choosing `102` beat the original 75-action short league by 0.28 points of mean delivery on validation. Kept that comparison separate from the three constant rules based only on supervision.
+- Measured the [effect of the shared prompt direction](full-turns.md#short-feedback-and-the-shared-direction) at three scales with two objectives. Thirty additional fits used 9,216,000 matches. Reducing this component raised the delivery league's all-pass count from one to seven. The corresponding supervised policy had the same seven successes by count and slightly higher mean delivery. Directly prioritizing complete passes gave no further improvement.
+- Reproduced all 86,016 validation and test actions from the saved weights on the Mac. Four individual actions over the three splits change if the linear projection is folded into the saved weights before float32 inference. Retain the original calculation order for replay.
+## 2026-12-21 · Start the reverse drive from a different angle
+
+- The quarter-tooth start won calibration and passed six of 32 new [reverse installations](four-to-one.md#which-installations-started-and-kept-going) at 5 fs. The original passed two. A higher starting-energy charge changed the shifted result by 0.03 point. Verified all 297 readings and 365,280,000 integration steps on the Mac and recomputed the report on the Spark.
+- All four longer checks used starts where both policies already failed. Locked a separate exploratory comparison of three turns on the same 32 installations. Include every failure and reuse measurements only where the entire request matches.
+## 2026-12-21 · Retrain from a portable set of Full Turns observations
+
+- Tested the [snapshot-only fitter](full-turns.md#refit-from-the-snapshot) on both hosts with the 36-condition league. The Spark reproduced all six checkpoints and all 48 epoch summaries byte for byte. The Mac produced different weights and changed 44 of 384 validation and 61 of 960 test choices.
+- Restoring both sets of weights on the Mac recovered all 2,688 decisions exactly. Recorded hashes and the validation comparison without reading long test results.
+## 2026-12-21 · Open the entire grid to other players
+
+- Checked the [PettingZoo game and Gymnasium wrapper](full-turns.md#play-all-75-moves) on both machines. The game reveals a placement's measured outcomes only after both agents act. Checked all 4,800 short self-play requests with two fixed moves against the independent array calculation.
+- Tested [the 75-row PEFT export](full-turns.md#export-one-model-for-inference) on short league seed 617. No change of choice on any of the 10,944 prompts. The loader tests on both machines rejected a weight deliberately added outside the allowed vocabulary.

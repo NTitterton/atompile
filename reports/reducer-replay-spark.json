@@ -1,0 +1,153 @@
+{
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "rotors": 8,
+  "tables": {
+    "reducer_motion/test": {
+      "rows": 5120,
+      "states": {
+        "completed": 5039,
+        "slipped": 69,
+        "unseated": 12
+      },
+      "contact_checks": 10
+    }
+  },
+  "mounts": 5120,
+  "sampled_poses": 10,
+  "contact_edges": 113546,
+  "max_abs_error": {
+    "energy_ev": 9.769962616701378e-15,
+    "fx_ev_a": 3.907985046680551e-14,
+    "fy_ev_a": 1.7763568394002505e-14,
+    "fz_ev_a": 8.881784197001252e-15,
+    "drive_ev": 1.1368683772161603e-12,
+    "output_ev": 3.865352482534945e-12,
+    "distance_a": 1.1102230246251565e-14,
+    "r_over_sigma": 4.218847493575595e-15
+  },
+  "reruns": [
+    {
+      "table": "reducer_motion",
+      "index": 0,
+      "pair": "S8-S32",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 160000,
+      "differences": {}
+    },
+    {
+      "table": "reducer_motion",
+      "index": 3,
+      "pair": "S8-S32",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 160000,
+      "differences": {}
+    },
+    {
+      "table": "reducer_motion",
+      "index": 179,
+      "pair": "S8-S32",
+      "cold": true,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 6126,
+      "differences": {}
+    },
+    {
+      "table": "reducer_motion",
+      "index": 513,
+      "pair": "S8-S32",
+      "cold": false,
+      "recorded": "unseated",
+      "actual": "unseated",
+      "steps": 0,
+      "differences": {}
+    },
+    {
+      "table": "reducer_motion",
+      "index": 515,
+      "pair": "S8-S32",
+      "cold": true,
+      "recorded": "unseated",
+      "actual": "unseated",
+      "steps": 0,
+      "differences": {}
+    },
+    {
+      "table": "reducer_motion",
+      "index": 1456,
+      "pair": "S8-S32",
+      "cold": false,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 12583,
+      "differences": {}
+    },
+    {
+      "table": "reducer_motion",
+      "index": 4096,
+      "pair": "S8-S32",
+      "cold": false,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 320000,
+      "differences": {}
+    },
+    {
+      "table": "reducer_motion",
+      "index": 4099,
+      "pair": "S8-S32",
+      "cold": true,
+      "recorded": "completed",
+      "actual": "completed",
+      "steps": 320000,
+      "differences": {}
+    },
+    {
+      "table": "reducer_motion",
+      "index": 4223,
+      "pair": "S8-S32",
+      "cold": true,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 91185,
+      "differences": {
+        "delta_contact_ev": {
+          "snapshot": 0.0074011606242935235,
+          "replay": 0.007401125005338072
+        },
+        "delta_driver_ev": {
+          "snapshot": 0.1510830823468604,
+          "replay": 0.15108301993034243
+        },
+        "delta_follower_ev": {
+          "snapshot": 0.19496604640553372,
+          "replay": 0.19496612953902925
+        },
+        "final_travel_angstrom": {
+          "snapshot": -0.00037468833819596437,
+          "replay": -0.0003747354721116008
+        },
+        "final_velocity_angstrom_ps": {
+          "snapshot": 0.009656779688182864,
+          "replay": 0.009656768396318781
+        }
+      }
+    },
+    {
+      "table": "reducer_motion",
+      "index": 4464,
+      "pair": "S8-S32",
+      "cold": false,
+      "recorded": "slipped",
+      "actual": "slipped",
+      "steps": 25166,
+      "differences": {}
+    }
+  ],
+  "different": 1,
+  "steps": 1095060
+}

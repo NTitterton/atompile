@@ -1,0 +1,91 @@
+{
+  "script": "e69576c9f34f12fa1634584a2c7d35457b0ab45f3d5f7c990da47ad4c7855ef6",
+  "stage": "short",
+  "inputs": "1addc12d41dddef3b27a028981c13783a3a20ecbf23010748a1236270ae18e5c",
+  "reference": {
+    "fits": "040b770e70d388bc9a5c3ca80a5a0a043317675a7da877f0699122b44696715f",
+    "choices": "c41b8426008725ef9c5758854c643aa2728838cb7bfe232c201d99bd483467e8"
+  },
+  "versions": {
+    "2.9.1": {
+      "recipe": "e5784ac7e26020dabd8f5d9144705b946b0064d99b8d9047a53262e175c7a784",
+      "torch": "2.9.1",
+      "duels": 1843200,
+      "updates": 2400,
+      "weights": {
+        "short.sft.617": "68527ac35c37ad00207fd1b17ef70b2e30a12e508ddaa02cc78566281e3ec5aa",
+        "short.league.617": "ed80dcb9ceaca624935f0bc493da86eca9e0dca2ddf14d50e91c0aee4be6716d",
+        "short.sft.1279": "2505ca7eea8d117bc905b106a6b83617486b428a116789f47852ee5c4763f681",
+        "short.league.1279": "8b18b9a10eadf605182d92246ac5b5f854179f402c1129ac237cb42cf429880a",
+        "short.sft.8029": "6c19cc32aa109d29067566a3b11f872f54bfa0afe1d1e1eedb7c625c4aae1574",
+        "short.league.8029": "992263e0cc84b92f6a0b7e93f50165e046db6b340f0b224a733cd557849e4d22"
+      },
+      "matched_weights": 0,
+      "matched_epochs": 0,
+      "decisions": {
+        "validation": {
+          "sha256": "81a0b26e09ea62f5e9712cd76c986a24866c08ecbe571d10e94a67b8441798da",
+          "requests": 384,
+          "same_as_original": 340,
+          "replayed": 384
+        },
+        "test": {
+          "sha256": "83aabceab3e23355574060b35f5e879d55f920af5bb8a04e9229b87056671d4f",
+          "requests": 960,
+          "same_as_original": 899,
+          "replayed": 960
+        }
+      },
+      "validation": {
+        "distinct": 6,
+        "popular": "102",
+        "frequency": 311,
+        "mean": 0.34108447060920577,
+        "utility": 0.2561615039797996,
+        "passes": 6350,
+        "perfect": 1,
+        "order": "cb30258e6da69acaeea34f355f90e7382f519a3432de343994e85dd30df8a58c"
+      }
+    },
+    "2.12.1+cu130": {
+      "recipe": "8f68c27e59e44fc71bbf52c71f9133195e66639f985c563afaabbf42fea93231",
+      "torch": "2.12.1+cu130",
+      "duels": 1843200,
+      "updates": 2400,
+      "weights": {
+        "short.sft.617": "594f6fd5a5e25fb8f95da6054030331866d34ac2e52fd980364b766792206c52",
+        "short.league.617": "2c6976c9745e104242a4f059a5901839c472a4e03986d6fc86dffdf539717702",
+        "short.sft.1279": "f8d4a8044912182e0870c33f234685aae0d69889e4d376858ca279d80a7f80d0",
+        "short.league.1279": "a39774e893ea1d1b37ba0434461df093cb2899c75edb73a5c8f648b839e1e213",
+        "short.sft.8029": "65234c15b419b152e533bb51f7f5894cfa6ed11a393b94a2000fa29af3edb9c7",
+        "short.league.8029": "4714a1a1e40b1afba0a324b797c35c38dccda1785a27f65acb6481f714d4ad53"
+      },
+      "matched_weights": 6,
+      "matched_epochs": 48,
+      "decisions": {
+        "validation": {
+          "sha256": "2c325bed02033111c54ab387046f6b1240010897ab4acb85f47f69798732467e",
+          "requests": 384,
+          "same_as_original": 384,
+          "replayed": 384
+        },
+        "test": {
+          "sha256": "aed2f19516eb0a7f5b679665f6368abc165e0ba1641240ec14296283c8171b14",
+          "requests": 960,
+          "same_as_original": 960,
+          "replayed": 960
+        }
+      },
+      "validation": {
+        "distinct": 7,
+        "popular": "102",
+        "frequency": 307,
+        "mean": 0.33998580478953566,
+        "utility": 0.255337504615047,
+        "passes": 6323,
+        "perfect": 1,
+        "order": "afd12272cf42bd16a91cc5ad54393f7e3aeff95c71f4e9b920383d4ae8ae58aa"
+      }
+    }
+  }
+}

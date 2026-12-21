@@ -1,0 +1,1084 @@
+{
+  "version": "formulas-v1",
+  "snapshot": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "table": "formulas.csv.gz",
+  "csv_sha256": "e43dd574fa5515694480a4d244cf24b77e07025278d8c02219679e68ac55bef6",
+  "splits": {
+    "train": {
+      "formulas": {
+        "frames": {
+          "total": 29947057,
+          "groups": 2093279,
+          "singletons": 983409,
+          "largest": "composition/H8,C5,N2",
+          "largest_rows": 310667,
+          "groups_for_half": 1286,
+          "sum_of_squares": 877413212157,
+          "effective_groups": 1022.12528
+        },
+        "distinct": {
+          "total": 29270154,
+          "groups": 2093279,
+          "singletons": 993962,
+          "largest": "composition/H8,C5,N2",
+          "largest_rows": 298486,
+          "groups_for_half": 1333,
+          "sum_of_squares": 822609831784,
+          "effective_groups": 1041.49243
+        },
+        "sites": {
+          "total": 1014365774,
+          "groups": 2093279,
+          "singletons": 0,
+          "largest": "composition/C1",
+          "largest_rows": 28507545,
+          "groups_for_half": 1232,
+          "sum_of_squares": 1351758493638638,
+          "effective_groups": 761.18473
+        },
+        "with_forces": {
+          "total": 24771736,
+          "groups": 2077803,
+          "singletons": 984846,
+          "largest": "composition/H8,C5,N2",
+          "largest_rows": 297138,
+          "groups_for_half": 2631,
+          "sum_of_squares": 688403273350,
+          "effective_groups": 891.39452
+        },
+        "aligned": {
+          "total": 2481800,
+          "groups": 578277,
+          "singletons": 395244,
+          "largest": "composition/C1",
+          "largest_rows": 75470,
+          "groups_for_half": 5059,
+          "sum_of_squares": 8442205904,
+          "effective_groups": 729.5879
+        },
+        "placement": {
+          "total": 37201,
+          "groups": 20113,
+          "singletons": 18303,
+          "largest": "composition/C1",
+          "largest_rows": 4429,
+          "groups_for_half": 1662,
+          "sum_of_squares": 27835453,
+          "effective_groups": 49.71769
+        },
+        "local_force": {
+          "total": 20480,
+          "groups": 11974,
+          "singletons": 11186,
+          "largest": "composition/C1",
+          "largest_rows": 2522,
+          "groups_for_half": 1734,
+          "sum_of_squares": 7522750,
+          "effective_groups": 55.75493
+        }
+      },
+      "systems": {
+        "frames": {
+          "total": 29947057,
+          "groups": 460108,
+          "singletons": 158378,
+          "largest": "H,C,N",
+          "largest_rows": 11636552,
+          "groups_for_half": 6,
+          "sum_of_squares": 139147849810837,
+          "effective_groups": 6.44513
+        },
+        "distinct": {
+          "total": 29270154,
+          "groups": 460108,
+          "singletons": 163823,
+          "largest": "H,C,N",
+          "largest_rows": 11427173,
+          "groups_for_half": 7,
+          "sum_of_squares": 134094503143092,
+          "effective_groups": 6.38909
+        },
+        "sites": {
+          "total": 1014365774,
+          "groups": 460108,
+          "singletons": 0,
+          "largest": "H,C,N",
+          "largest_rows": 404970155,
+          "groups_for_half": 3,
+          "sum_of_squares": 172088858975303910,
+          "effective_groups": 5.97911
+        },
+        "with_forces": {
+          "total": 24771736,
+          "groups": 460025,
+          "singletons": 158376,
+          "largest": "H,C,N",
+          "largest_rows": 7409028,
+          "groups_for_half": 122,
+          "sum_of_squares": 57578576863044,
+          "effective_groups": 10.65742
+        },
+        "aligned": {
+          "total": 2481800,
+          "groups": 206705,
+          "singletons": 105188,
+          "largest": "H,C,N",
+          "largest_rows": 662626,
+          "groups_for_half": 306,
+          "sum_of_squares": 456353809532,
+          "effective_groups": 13.49683
+        },
+        "placement": {
+          "total": 37201,
+          "groups": 15246,
+          "singletons": 12401,
+          "largest": "C",
+          "largest_rows": 4429,
+          "groups_for_half": 282,
+          "sum_of_squares": 46880717,
+          "effective_groups": 29.51991
+        },
+        "local_force": {
+          "total": 20480,
+          "groups": 9006,
+          "singletons": 7836,
+          "largest": "C",
+          "largest_rows": 2522,
+          "groups_for_half": 159,
+          "sum_of_squares": 12161122,
+          "effective_groups": 34.48945
+        }
+      },
+      "elements": 102
+    },
+    "validation": {
+      "formulas": {
+        "frames": {
+          "total": 2963339,
+          "groups": 199516,
+          "singletons": 94102,
+          "largest": "composition/H7,C5,N1",
+          "largest_rows": 228963,
+          "groups_for_half": 121,
+          "sum_of_squares": 94722250753,
+          "effective_groups": 92.7066
+        },
+        "distinct": {
+          "total": 2897388,
+          "groups": 199516,
+          "singletons": 95047,
+          "largest": "composition/H7,C5,N1",
+          "largest_rows": 223299,
+          "groups_for_half": 125,
+          "sum_of_squares": 89935446160,
+          "effective_groups": 93.34314
+        },
+        "sites": {
+          "total": 101726643,
+          "groups": 199516,
+          "singletons": 0,
+          "largest": "composition/H7,C5,N1",
+          "largest_rows": 4209543,
+          "groups_for_half": 102,
+          "sum_of_squares": 67222953922823,
+          "effective_groups": 153.94012
+        },
+        "with_forces": {
+          "total": 2428395,
+          "groups": 198078,
+          "singletons": 94238,
+          "largest": "composition/H7,C5,N1",
+          "largest_rows": 188367,
+          "groups_for_half": 249,
+          "sum_of_squares": 62772790833,
+          "effective_groups": 93.94361
+        },
+        "aligned": {
+          "total": 244047,
+          "groups": 55014,
+          "singletons": 37574,
+          "largest": "composition/H7,C5,N1",
+          "largest_rows": 12694,
+          "groups_for_half": 447,
+          "sum_of_squares": 354281405,
+          "effective_groups": 168.11195
+        },
+        "placement": {
+          "total": 1652,
+          "groups": 1002,
+          "singletons": 934,
+          "largest": "composition/Si1",
+          "largest_rows": 272,
+          "groups_for_half": 176,
+          "sum_of_squares": 86562,
+          "effective_groups": 31.52774
+        },
+        "local_force": {
+          "total": 1536,
+          "groups": 1083,
+          "singletons": 999,
+          "largest": "composition/Si1",
+          "largest_rows": 127,
+          "groups_for_half": 315,
+          "sum_of_squares": 22042,
+          "effective_groups": 107.03639
+        }
+      },
+      "systems": {
+        "frames": {
+          "total": 2963339,
+          "groups": 103847,
+          "singletons": 38933,
+          "largest": "H,C,N",
+          "largest_rows": 1256999,
+          "groups_for_half": 5,
+          "sum_of_squares": 1603097445719,
+          "effective_groups": 5.47776,
+          "in_train_frames": {
+            "groups": 80284,
+            "rows": 2894649
+          },
+          "in_train_same_field": {
+            "groups": 80284,
+            "rows": 2894649
+          }
+        },
+        "distinct": {
+          "total": 2897388,
+          "groups": 103847,
+          "singletons": 39572,
+          "largest": "H,C,N",
+          "largest_rows": 1229767,
+          "groups_for_half": 5,
+          "sum_of_squares": 1534640954782,
+          "effective_groups": 5.47024,
+          "in_train_frames": {
+            "groups": 80284,
+            "rows": 2830989
+          },
+          "in_train_same_field": {
+            "groups": 80284,
+            "rows": 2830989
+          }
+        },
+        "sites": {
+          "total": 101726643,
+          "groups": 103847,
+          "singletons": 0,
+          "largest": "H,C,N",
+          "largest_rows": 43103988,
+          "groups_for_half": 2,
+          "sum_of_squares": 1977144360117731,
+          "effective_groups": 5.23397,
+          "in_train_frames": {
+            "groups": 80284,
+            "rows": 99325312
+          },
+          "in_train_same_field": {
+            "groups": 80284,
+            "rows": 99325312
+          }
+        },
+        "with_forces": {
+          "total": 2428395,
+          "groups": 103809,
+          "singletons": 38929,
+          "largest": "H,C,N",
+          "largest_rows": 808217,
+          "groups_for_half": 43,
+          "sum_of_squares": 668080372569,
+          "effective_groups": 8.82694,
+          "in_train_frames": {
+            "groups": 80252,
+            "rows": 2359733
+          },
+          "in_train_same_field": {
+            "groups": 80249,
+            "rows": 2359726
+          }
+        },
+        "aligned": {
+          "total": 244047,
+          "groups": 39606,
+          "singletons": 23528,
+          "largest": "H,C,N",
+          "largest_rows": 74572,
+          "groups_for_half": 86,
+          "sum_of_squares": 5695945927,
+          "effective_groups": 10.45637,
+          "in_train_frames": {
+            "groups": 33372,
+            "rows": 228915
+          },
+          "in_train_same_field": {
+            "groups": 28017,
+            "rows": 221140
+          }
+        },
+        "placement": {
+          "total": 1652,
+          "groups": 900,
+          "singletons": 844,
+          "largest": "H,C,N",
+          "largest_rows": 290,
+          "groups_for_half": 74,
+          "sum_of_squares": 165026,
+          "effective_groups": 16.53742,
+          "in_train_frames": {
+            "groups": 789,
+            "rows": 1267
+          },
+          "in_train_same_field": {
+            "groups": 261,
+            "rows": 720
+          }
+        },
+        "local_force": {
+          "total": 1536,
+          "groups": 952,
+          "singletons": 869,
+          "largest": "Si",
+          "largest_rows": 127,
+          "groups_for_half": 184,
+          "sum_of_squares": 37024,
+          "effective_groups": 63.72342,
+          "in_train_frames": {
+            "groups": 845,
+            "rows": 1302
+          },
+          "in_train_same_field": {
+            "groups": 235,
+            "rows": 662
+          }
+        }
+      },
+      "elements": 102
+    },
+    "test": {
+      "formulas": {
+        "frames": {
+          "total": 3106572,
+          "groups": 199130,
+          "singletons": 93774,
+          "largest": "composition/H3,C1",
+          "largest_rows": 140369,
+          "groups_for_half": 83,
+          "sum_of_squares": 90312958708,
+          "effective_groups": 106.85941
+        },
+        "distinct": {
+          "total": 3047683,
+          "groups": 199130,
+          "singletons": 94760,
+          "largest": "composition/H3,C1",
+          "largest_rows": 139750,
+          "groups_for_half": 84,
+          "sum_of_squares": 87818569707,
+          "effective_groups": 105.76774
+        },
+        "sites": {
+          "total": 98852883,
+          "groups": 199130,
+          "singletons": 0,
+          "largest": "composition/H9,C5,N1",
+          "largest_rows": 2652525,
+          "groups_for_half": 116,
+          "sum_of_squares": 47973218775397,
+          "effective_groups": 203.69474
+        },
+        "with_forces": {
+          "total": 2594220,
+          "groups": 197697,
+          "singletons": 93917,
+          "largest": "composition/H3,C1",
+          "largest_rows": 140312,
+          "groups_for_half": 137,
+          "sum_of_squares": 71417336162,
+          "effective_groups": 94.23451
+        },
+        "aligned": {
+          "total": 229923,
+          "groups": 54939,
+          "singletons": 37610,
+          "largest": "composition/H10,C7",
+          "largest_rows": 6422,
+          "groups_for_half": 560,
+          "sum_of_squares": 194401837,
+          "effective_groups": 271.9346
+        },
+        "placement": {
+          "total": 2502,
+          "groups": 1734,
+          "singletons": 1555,
+          "largest": "composition/H4,C3,N1",
+          "largest_rows": 67,
+          "groups_for_half": 483,
+          "sum_of_squares": 21640,
+          "effective_groups": 289.2793
+        },
+        "local_force": {
+          "total": 2048,
+          "groups": 1470,
+          "singletons": 1357,
+          "largest": "composition/B1,C3",
+          "largest_rows": 199,
+          "groups_for_half": 446,
+          "sum_of_squares": 47228,
+          "effective_groups": 88.80969
+        }
+      },
+      "systems": {
+        "frames": {
+          "total": 3106572,
+          "groups": 104112,
+          "singletons": 39139,
+          "largest": "H,C,N",
+          "largest_rows": 1203682,
+          "groups_for_half": 2,
+          "sum_of_squares": 1593297518896,
+          "effective_groups": 6.05712,
+          "in_train_frames": {
+            "groups": 80616,
+            "rows": 3043595
+          },
+          "in_train_same_field": {
+            "groups": 80616,
+            "rows": 3043595
+          }
+        },
+        "distinct": {
+          "total": 3047683,
+          "groups": 104112,
+          "singletons": 39777,
+          "largest": "H,C,N",
+          "largest_rows": 1177702,
+          "groups_for_half": 2,
+          "sum_of_squares": 1529354062711,
+          "effective_groups": 6.0734,
+          "in_train_frames": {
+            "groups": 80616,
+            "rows": 2986998
+          },
+          "in_train_same_field": {
+            "groups": 80616,
+            "rows": 2986998
+          }
+        },
+        "sites": {
+          "total": 98852883,
+          "groups": 104112,
+          "singletons": 0,
+          "largest": "H,C,N",
+          "largest_rows": 42142510,
+          "groups_for_half": 2,
+          "sum_of_squares": 1874273484784559,
+          "effective_groups": 5.2137,
+          "in_train_frames": {
+            "groups": 80616,
+            "rows": 97105186
+          },
+          "in_train_same_field": {
+            "groups": 80616,
+            "rows": 97105186
+          }
+        },
+        "with_forces": {
+          "total": 2594220,
+          "groups": 104069,
+          "singletons": 39134,
+          "largest": "H,C,N",
+          "largest_rows": 777147,
+          "groups_for_half": 11,
+          "sum_of_squares": 735349893536,
+          "effective_groups": 9.15208,
+          "in_train_frames": {
+            "groups": 80576,
+            "rows": 2531316
+          },
+          "in_train_same_field": {
+            "groups": 80573,
+            "rows": 2531304
+          }
+        },
+        "aligned": {
+          "total": 229923,
+          "groups": 39576,
+          "singletons": 23569,
+          "largest": "H,C,N",
+          "largest_rows": 67919,
+          "groups_for_half": 123,
+          "sum_of_squares": 4739845683,
+          "effective_groups": 11.15323,
+          "in_train_frames": {
+            "groups": 33267,
+            "rows": 220139
+          },
+          "in_train_same_field": {
+            "groups": 27955,
+            "rows": 212610
+          }
+        },
+        "placement": {
+          "total": 2502,
+          "groups": 1569,
+          "singletons": 1396,
+          "largest": "H,C,N",
+          "largest_rows": 366,
+          "groups_for_half": 318,
+          "sum_of_squares": 150516,
+          "effective_groups": 41.59029,
+          "in_train_frames": {
+            "groups": 1408,
+            "rows": 2273
+          },
+          "in_train_same_field": {
+            "groups": 467,
+            "rows": 1245
+          }
+        },
+        "local_force": {
+          "total": 2048,
+          "groups": 1279,
+          "singletons": 1180,
+          "largest": "B,C",
+          "largest_rows": 205,
+          "groups_for_half": 255,
+          "sum_of_squares": 79640,
+          "effective_groups": 52.6658,
+          "in_train_frames": {
+            "groups": 1127,
+            "rows": 1835
+          },
+          "in_train_same_field": {
+            "groups": 299,
+            "rows": 961
+          }
+        }
+      },
+      "elements": 102
+    },
+    "audit": {
+      "formulas": {
+        "frames": {
+          "total": 11945,
+          "groups": 4,
+          "singletons": 0,
+          "largest": "composition/H7,C30",
+          "largest_rows": 6102,
+          "groups_for_half": 1,
+          "sum_of_squares": 62945189,
+          "effective_groups": 2.26678
+        },
+        "distinct": {
+          "total": 11502,
+          "groups": 4,
+          "singletons": 0,
+          "largest": "composition/H7,C30",
+          "largest_rows": 6102,
+          "groups_for_half": 1,
+          "sum_of_squares": 62637252,
+          "effective_groups": 2.1121
+        },
+        "sites": {
+          "total": 2794132,
+          "groups": 4,
+          "singletons": 0,
+          "largest": "composition/H22,C163",
+          "largest_rows": 1861840,
+          "groups_for_half": 1,
+          "sum_of_squares": 4282535701072,
+          "effective_groups": 1.82303
+        },
+        "with_forces": {
+          "total": 11134,
+          "groups": 2,
+          "singletons": 0,
+          "largest": "composition/H7,C30",
+          "largest_rows": 6102,
+          "groups_for_half": 1,
+          "sum_of_squares": 62555428,
+          "effective_groups": 1.9817
+        },
+        "aligned": {
+          "total": 0,
+          "groups": 0
+        },
+        "placement": {
+          "total": 0,
+          "groups": 0
+        },
+        "local_force": {
+          "total": 0,
+          "groups": 0
+        }
+      },
+      "systems": {
+        "frames": {
+          "total": 11945,
+          "groups": 3,
+          "singletons": 0,
+          "largest": "H,C",
+          "largest_rows": 11134,
+          "groups_for_half": 1,
+          "sum_of_squares": 124355717,
+          "effective_groups": 1.14738,
+          "in_train_frames": {
+            "groups": 3,
+            "rows": 11945
+          },
+          "in_train_same_field": {
+            "groups": 3,
+            "rows": 11945
+          }
+        },
+        "distinct": {
+          "total": 11502,
+          "groups": 3,
+          "singletons": 0,
+          "largest": "H,C",
+          "largest_rows": 11134,
+          "groups_for_half": 1,
+          "sum_of_squares": 124047780,
+          "effective_groups": 1.06649,
+          "in_train_frames": {
+            "groups": 3,
+            "rows": 11502
+          },
+          "in_train_same_field": {
+            "groups": 3,
+            "rows": 11502
+          }
+        },
+        "sites": {
+          "total": 2794132,
+          "groups": 3,
+          "singletons": 0,
+          "largest": "H,C",
+          "largest_rows": 2764936,
+          "groups_for_half": 1,
+          "sum_of_squares": 7645376214352,
+          "effective_groups": 1.02116,
+          "in_train_frames": {
+            "groups": 3,
+            "rows": 2794132
+          },
+          "in_train_same_field": {
+            "groups": 3,
+            "rows": 2794132
+          }
+        },
+        "with_forces": {
+          "total": 11134,
+          "groups": 1,
+          "singletons": 0,
+          "largest": "H,C",
+          "largest_rows": 11134,
+          "groups_for_half": 1,
+          "sum_of_squares": 123965956,
+          "effective_groups": 1.0,
+          "in_train_frames": {
+            "groups": 1,
+            "rows": 11134
+          },
+          "in_train_same_field": {
+            "groups": 1,
+            "rows": 11134
+          }
+        },
+        "aligned": {
+          "total": 0,
+          "groups": 0,
+          "in_train_frames": {
+            "groups": 0,
+            "rows": 0
+          },
+          "in_train_same_field": {
+            "groups": 0,
+            "rows": 0
+          }
+        },
+        "placement": {
+          "total": 0,
+          "groups": 0,
+          "in_train_frames": {
+            "groups": 0,
+            "rows": 0
+          },
+          "in_train_same_field": {
+            "groups": 0,
+            "rows": 0
+          }
+        },
+        "local_force": {
+          "total": 0,
+          "groups": 0,
+          "in_train_frames": {
+            "groups": 0,
+            "rows": 0
+          },
+          "in_train_same_field": {
+            "groups": 0,
+            "rows": 0
+          }
+        }
+      },
+      "ordinary_assignment": {
+        "train": {
+          "composition/B1,C2,N1": {
+            "frames": 231,
+            "distinct": 100,
+            "sites": 8316,
+            "with_forces": 0,
+            "aligned": 0,
+            "placement": 0,
+            "local_force": 0
+          },
+          "composition/C1": {
+            "frames": 580,
+            "distinct": 268,
+            "sites": 20880,
+            "with_forces": 0,
+            "aligned": 0,
+            "placement": 0,
+            "local_force": 0
+          }
+        },
+        "validation": {},
+        "test": {}
+      },
+      "elements": 4
+    }
+  },
+  "selected": {
+    "C": {
+      "group": "composition/C1",
+      "part": "train",
+      "ordinary": {
+        "frames": 182891,
+        "distinct": 178796,
+        "sites": 28507545,
+        "with_forces": 178041,
+        "aligned": 75470,
+        "placement": 4429,
+        "local_force": 2522
+      },
+      "audit": {
+        "frames": 580,
+        "distinct": 268,
+        "sites": 20880,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "H": {
+      "group": "composition/H1",
+      "part": "train",
+      "ordinary": {
+        "frames": 10811,
+        "distinct": 9711,
+        "sites": 84974,
+        "with_forces": 10793,
+        "aligned": 445,
+        "placement": 13,
+        "local_force": 40
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "CH": {
+      "group": "composition/H1,C1",
+      "part": "train",
+      "ordinary": {
+        "frames": 153358,
+        "distinct": 151326,
+        "sites": 7088510,
+        "with_forces": 145708,
+        "aligned": 8320,
+        "placement": 104,
+        "local_force": 74
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "CH2": {
+      "group": "composition/H2,C1",
+      "part": "train",
+      "ordinary": {
+        "frames": 246963,
+        "distinct": 239670,
+        "sites": 4808559,
+        "with_forces": 228511,
+        "aligned": 11873,
+        "placement": 170,
+        "local_force": 69
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "CH3": {
+      "group": "composition/H3,C1",
+      "part": "test",
+      "ordinary": {
+        "frames": 140369,
+        "distinct": 139750,
+        "sites": 2174092,
+        "with_forces": 140312,
+        "aligned": 594,
+        "placement": 20,
+        "local_force": 25
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "CH4": {
+      "group": "composition/H4,C1",
+      "part": "train",
+      "ordinary": {
+        "frames": 11135,
+        "distinct": 10943,
+        "sites": 107925,
+        "with_forces": 11075,
+        "aligned": 395,
+        "placement": 4,
+        "local_force": 14
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "C2H": {
+      "group": "composition/H1,C2",
+      "part": "train",
+      "ordinary": {
+        "frames": 12961,
+        "distinct": 12681,
+        "sites": 657330,
+        "with_forces": 12795,
+        "aligned": 787,
+        "placement": 24,
+        "local_force": 19
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "C3H4": {
+      "group": "composition/H4,C3",
+      "part": "train",
+      "ordinary": {
+        "frames": 100473,
+        "distinct": 98380,
+        "sites": 2634177,
+        "with_forces": 93245,
+        "aligned": 5360,
+        "placement": 70,
+        "local_force": 23
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "Si": {
+      "group": "composition/Si1",
+      "part": "validation",
+      "ordinary": {
+        "frames": 17812,
+        "distinct": 17437,
+        "sites": 808175,
+        "with_forces": 17804,
+        "aligned": 6709,
+        "placement": 272,
+        "local_force": 127
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "SiC": {
+      "group": "composition/C1,Si1",
+      "part": "train",
+      "ordinary": {
+        "frames": 3102,
+        "distinct": 2716,
+        "sites": 78466,
+        "with_forces": 3098,
+        "aligned": 665,
+        "placement": 9,
+        "local_force": 36
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "BN": {
+      "group": "composition/B1,N1",
+      "part": "test",
+      "ordinary": {
+        "frames": 4882,
+        "distinct": 4354,
+        "sites": 63944,
+        "with_forces": 4879,
+        "aligned": 512,
+        "placement": 16,
+        "local_force": 4
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "B": {
+      "group": "composition/B1",
+      "part": "train",
+      "ordinary": {
+        "frames": 2861,
+        "distinct": 2660,
+        "sites": 101761,
+        "with_forces": 2858,
+        "aligned": 560,
+        "placement": 8,
+        "local_force": 9
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "Ge": {
+      "group": "composition/Ge1",
+      "part": "train",
+      "ordinary": {
+        "frames": 2146,
+        "distinct": 1821,
+        "sites": 29408,
+        "with_forces": 2143,
+        "aligned": 293,
+        "placement": 18,
+        "local_force": 5
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "H2O": {
+      "group": "composition/H2,O1",
+      "part": "validation",
+      "ordinary": {
+        "frames": 18370,
+        "distinct": 18169,
+        "sites": 499467,
+        "with_forces": 18365,
+        "aligned": 1083,
+        "placement": 10,
+        "local_force": 13
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    },
+    "N": {
+      "group": "composition/N1",
+      "part": "test",
+      "ordinary": {
+        "frames": 8915,
+        "distinct": 8449,
+        "sites": 100751,
+        "with_forces": 8871,
+        "aligned": 985,
+        "placement": 50,
+        "local_force": 49
+      },
+      "audit": {
+        "frames": 0,
+        "distinct": 0,
+        "sites": 0,
+        "with_forces": 0,
+        "aligned": 0,
+        "placement": 0,
+        "local_force": 0
+      }
+    }
+  }
+}

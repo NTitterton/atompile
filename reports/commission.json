@@ -1,0 +1,1512 @@
+{
+  "plan": {
+    "version": "commission-v1",
+    "scope": "Specialist for the known S16-S32 pair, motivated by the 15 late-speed failures in 64 earlier warm trials. This task starts after the earlier model selections. No other adapter or 4:1 measurement may use its weights or outcomes.",
+    "seed": 9829127,
+    "pair": "S16-S32",
+    "driver_edit": 60,
+    "follower_edits": [
+      0,
+      57
+    ],
+    "span_shift_angstrom": [
+      -0.4,
+      0,
+      0.4
+    ],
+    "axial_shift_angstrom": [
+      -1.5,
+      0,
+      1.5
+    ],
+    "center": [
+      140.7,
+      4.0,
+      3
+    ],
+    "control": "111",
+    "machine": "Three digits index the spacing correction, axial correction and follower cut. The driver has all ten rows cut. The baseline keeps the compact both-cut design unchanged.",
+    "window": {
+      "span_error": 0.3,
+      "axial_error": 1.0,
+      "contact_scale_error": 0.01,
+      "starts": 32
+    },
+    "conditions": {
+      "support_nn": 8,
+      "pitch_ps": 150,
+      "dt_ps": 0.02,
+      "stiffness_n_m": 100.0,
+      "damping_ratio": 0.3
+    },
+    "observation": "Show the actual alignment, signed reference load and eight warm pitch periods of the existing two-cut design. Do not show the contact scale or initial tooth index. The observation uses a separate initial integration on the same physical installation.",
+    "supervision": {
+      "per_load": 32,
+      "loads": [
+        -1170,
+        -630,
+        630,
+        1170
+      ],
+      "pitches": 32
+    },
+    "play": {
+      "per_load": 24,
+      "loads": [
+        -1015,
+        -685,
+        685,
+        1015
+      ],
+      "pitches": 32
+    },
+    "validation": {
+      "per_load": 8,
+      "loads": [
+        -1125,
+        -765,
+        765,
+        1125
+      ],
+      "pitches": 32
+    },
+    "test": {
+      "per_load": 16,
+      "loads": [
+        -1080,
+        -720,
+        720,
+        1080
+      ],
+      "pitches": 96,
+      "repeat": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    "utility": "A successful design receives 85% capped work relative to ideal and 15% delivered fraction capped at one. All failures score zero. Choose the first maximum in code order. Skip uninformative all-tie windows in the supervision loss. The engineering baseline is the single code with highest mean utility across all supervision measurements.",
+    "adaptation": "Start from the selected GPT-OSS-120B placement checkpoint. Train the same four attention blocks and sparse head on the 18 allowed next-token codes. Use exact frozen prefix states.",
+    "sft": {
+      "epochs": 6,
+      "batch": 16,
+      "lr": 7.5e-05,
+      "head_lr": 0.0003,
+      "format": 0.1
+    },
+    "rl": {
+      "epochs": 8,
+      "batch": 16,
+      "lr": 2.5e-05,
+      "head_lr": 0.0001,
+      "format": 0.1,
+      "group": 16,
+      "kl": 0.06,
+      "entropy": 0.008,
+      "temperature": 1
+    },
+    "duels": "At each play window sample independently from the current policy and either the current or a uniformly selected earlier epoch policy in equal proportions. Use the signed margin reward and a leave-one-out baseline. Update only the current policy. Start with the best supervised epoch including initialization.",
+    "selection": "Highest mean greedy validation utility over initialization, supervised and self-play epochs. Earliest wins ties. Seal the selected checkpoint and predictions before full test trajectories.",
+    "evaluation": "Compare under warm conditions at 20 fs over 14.4 ns for all 18 programs at all 64 fresh installations. Repeat every program on 16 specified installations with 10 fs and from rest at 20 fs.",
+    "primary": "Recommended model minus the unchanged compact two-cut design on test useful load work relative to ideal capped at one with failures zero.",
+    "secondary": "Compare supervised, best updated league epoch, placement parent, fixed best training action, exact uniform and per-installation oracle. Report pass counts, efficiency on common successes, sensitivity to step and cold start and the exact expectation of shuffling the selected decisions between windows.",
+    "bootstrap": {
+      "seed": 9829128,
+      "draws": 8192,
+      "interval": [
+        0.025,
+        0.975
+      ],
+      "unit": "warm test installation within signed load"
+    }
+  },
+  "fit": "3b2be84a7c4c6613daa5007e0c7555864da977a400cab18002a0d278adbdb0cf",
+  "designer": "6d00374b75d5a5c1138ea18cbefd723bedba7689ace7b6430a9bacc9f117b0c8",
+  "fixed": "111",
+  "choice": {
+    "parent": "parent",
+    "supervised": "sft-5",
+    "self_play": "rl-1",
+    "recommended": "sft-5"
+  },
+  "trials": 6656,
+  "steps": 2576640000,
+  "stages": {
+    "play": 1824,
+    "test": 1792,
+    "train": 2432,
+    "validation": 608
+  },
+  "fitting": {
+    "updates": 96,
+    "tokens": 583368,
+    "parameters": 2904192,
+    "duels": 12288,
+    "validation": {
+      "parent": 0.6635702422672206,
+      "sft-1": 0.5897760123313952,
+      "sft-2": 0.6464058108280737,
+      "sft-3": 0.6461535670125248,
+      "sft-4": 0.5056072969679115,
+      "sft-5": 0.6724083535000038,
+      "sft-6": 0.588628313017683,
+      "rl-1": 0.5897760123313952,
+      "rl-2": 0.5897760123313952,
+      "rl-3": 0.5897760123313952,
+      "rl-4": 0.5897760123313952,
+      "rl-5": 0.5897760123313952,
+      "rl-6": 0.5897760123313952,
+      "rl-7": 0.5897760123313952,
+      "rl-8": 0.5897760123313952
+    }
+  },
+  "primary": {
+    "difference": -0.14828273187677576,
+    "interval": [
+      -0.24552268657065549,
+      -0.04798882658423318
+    ],
+    "wins": 36,
+    "losses": 21,
+    "ties": 7
+  },
+  "paired": {
+    "control": {
+      "credit": {
+        "difference": -0.14828273187677576,
+        "interval": [
+          -0.24552268657065549,
+          -0.04798882658423318
+        ],
+        "wins": 36,
+        "losses": 21,
+        "ties": 7
+      },
+      "pass_rate": {
+        "difference": -0.171875,
+        "interval": [
+          -0.28125,
+          -0.0625
+        ],
+        "wins": 5,
+        "losses": 16,
+        "ties": 43
+      },
+      "delivery_zero": {
+        "difference": -0.15747383629065265,
+        "interval": [
+          -0.2598956333234136,
+          -0.05146888339098502
+        ],
+        "wins": 25,
+        "losses": 32,
+        "ties": 7
+      },
+      "common": {
+        "count": 36,
+        "delivery_fraction": [
+          0.9205676488003885,
+          0.9153839987164094
+        ],
+        "load_work_ev": [
+          98.78249168311181,
+          97.68673841062567
+        ],
+        "late_throughput": [
+          0.9203122060246718,
+          0.9133355762387251
+        ],
+        "peak_reaction_nn": [
+          3.8961297856670103,
+          4.046084883272012
+        ],
+        "mount_heat_ev": [
+          4.177598610324796,
+          4.492095383185652
+        ]
+      }
+    },
+    "fixed": {
+      "credit": {
+        "difference": -0.14828273187677576,
+        "interval": [
+          -0.24552268657065549,
+          -0.04798882658423318
+        ],
+        "wins": 36,
+        "losses": 21,
+        "ties": 7
+      },
+      "pass_rate": {
+        "difference": -0.171875,
+        "interval": [
+          -0.28125,
+          -0.0625
+        ],
+        "wins": 5,
+        "losses": 16,
+        "ties": 43
+      },
+      "delivery_zero": {
+        "difference": -0.15747383629065265,
+        "interval": [
+          -0.2598956333234136,
+          -0.05146888339098502
+        ],
+        "wins": 25,
+        "losses": 32,
+        "ties": 7
+      },
+      "common": {
+        "count": 36,
+        "delivery_fraction": [
+          0.9205676488003885,
+          0.9153839987164094
+        ],
+        "load_work_ev": [
+          98.78249168311181,
+          97.68673841062567
+        ],
+        "late_throughput": [
+          0.9203122060246718,
+          0.9133355762387251
+        ],
+        "peak_reaction_nn": [
+          3.8961297856670103,
+          4.046084883272012
+        ],
+        "mount_heat_ev": [
+          4.177598610324796,
+          4.492095383185652
+        ]
+      }
+    },
+    "parent": {
+      "credit": {
+        "difference": -0.14828273187677576,
+        "interval": [
+          -0.24552268657065549,
+          -0.04798882658423318
+        ],
+        "wins": 36,
+        "losses": 21,
+        "ties": 7
+      },
+      "pass_rate": {
+        "difference": -0.171875,
+        "interval": [
+          -0.28125,
+          -0.0625
+        ],
+        "wins": 5,
+        "losses": 16,
+        "ties": 43
+      },
+      "delivery_zero": {
+        "difference": -0.15747383629065265,
+        "interval": [
+          -0.2598956333234136,
+          -0.05146888339098502
+        ],
+        "wins": 25,
+        "losses": 32,
+        "ties": 7
+      },
+      "common": {
+        "count": 36,
+        "delivery_fraction": [
+          0.9205676488003885,
+          0.9153839987164094
+        ],
+        "load_work_ev": [
+          98.78249168311181,
+          97.68673841062567
+        ],
+        "late_throughput": [
+          0.9203122060246718,
+          0.9133355762387251
+        ],
+        "peak_reaction_nn": [
+          3.8961297856670103,
+          4.046084883272012
+        ],
+        "mount_heat_ev": [
+          4.177598610324796,
+          4.492095383185652
+        ]
+      }
+    },
+    "supervised": {
+      "credit": {
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 64
+      },
+      "pass_rate": {
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 64
+      },
+      "delivery_zero": {
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 64
+      },
+      "common": {
+        "count": 41,
+        "delivery_fraction": [
+          0.9190880112761746,
+          0.9190880112761746
+        ],
+        "load_work_ev": [
+          95.63331488011332,
+          95.63331488011332
+        ],
+        "late_throughput": [
+          0.9190874902804612,
+          0.9190874902804612
+        ],
+        "peak_reaction_nn": [
+          3.9343138462832052,
+          3.9343138462832052
+        ],
+        "mount_heat_ev": [
+          4.158106517505597,
+          4.158106517505597
+        ]
+      }
+    },
+    "self_play": {
+      "credit": {
+        "difference": 0.012885216504020386,
+        "interval": [
+          -0.028524975591256246,
+          0.05564691103966383
+        ],
+        "wins": 2,
+        "losses": 6,
+        "ties": 56
+      },
+      "pass_rate": {
+        "difference": 0.015625,
+        "interval": [
+          -0.03125,
+          0.0625
+        ],
+        "wins": 2,
+        "losses": 1,
+        "ties": 61
+      },
+      "delivery_zero": {
+        "difference": 0.013834861110050143,
+        "interval": [
+          -0.029527746958085514,
+          0.058432456386042705
+        ],
+        "wins": 2,
+        "losses": 6,
+        "ties": 56
+      },
+      "common": {
+        "count": 39,
+        "delivery_fraction": [
+          0.9187613979123851,
+          0.9203720820588728
+        ],
+        "load_work_ev": [
+          95.72319109252153,
+          95.93592739173405
+        ],
+        "late_throughput": [
+          0.9192137426587598,
+          0.9206153011938176
+        ],
+        "peak_reaction_nn": [
+          3.952953015438251,
+          3.9325139844343515
+        ],
+        "mount_heat_ev": [
+          4.174986281750355,
+          4.122898492623061
+        ]
+      }
+    },
+    "oracle": {
+      "credit": {
+        "difference": -0.306277232500084,
+        "interval": [
+          -0.40163451879642653,
+          -0.2112732215899646
+        ],
+        "wins": 0,
+        "losses": 42,
+        "ties": 22
+      },
+      "pass_rate": {
+        "difference": -0.34375,
+        "interval": [
+          -0.453125,
+          -0.234375
+        ],
+        "wins": 0,
+        "losses": 22,
+        "ties": 42
+      },
+      "delivery_zero": {
+        "difference": -0.32383709558363005,
+        "interval": [
+          -0.4243088273552696,
+          -0.22371641619499288
+        ],
+        "wins": 1,
+        "losses": 41,
+        "ties": 22
+      },
+      "common": {
+        "count": 41,
+        "delivery_fraction": [
+          0.9190880112761746,
+          0.9252443033974653
+        ],
+        "load_work_ev": [
+          95.63331488011332,
+          96.08024825095623
+        ],
+        "late_throughput": [
+          0.9190874902804612,
+          0.9222900683601576
+        ],
+        "peak_reaction_nn": [
+          3.9343138462832052,
+          3.778093779476068
+        ],
+        "mount_heat_ev": [
+          4.158106517505597,
+          4.045614282131678
+        ]
+      }
+    },
+    "league_vs_supervised": {
+      "credit": {
+        "difference": -0.012885216504020386,
+        "interval": [
+          -0.055646911039663835,
+          0.028524975591256246
+        ],
+        "wins": 6,
+        "losses": 2,
+        "ties": 56
+      },
+      "pass_rate": {
+        "difference": -0.015625,
+        "interval": [
+          -0.0625,
+          0.03125
+        ],
+        "wins": 1,
+        "losses": 2,
+        "ties": 61
+      },
+      "delivery_zero": {
+        "difference": -0.013834861110050143,
+        "interval": [
+          -0.05843245638604271,
+          0.029527746958085514
+        ],
+        "wins": 6,
+        "losses": 2,
+        "ties": 56
+      },
+      "common": {
+        "count": 39,
+        "delivery_fraction": [
+          0.9203720820588728,
+          0.9187613979123851
+        ],
+        "load_work_ev": [
+          95.93592739173405,
+          95.72319109252153
+        ],
+        "late_throughput": [
+          0.9206153011938176,
+          0.9192137426587598
+        ],
+        "peak_reaction_nn": [
+          3.9325139844343515,
+          3.952953015438251
+        ],
+        "mount_heat_ev": [
+          4.122898492623061,
+          4.174986281750355
+        ]
+      }
+    }
+  },
+  "by_mode": {
+    "warm": {
+      "policies": {
+        "parent": {
+          "count": 64,
+          "passes": 52,
+          "mean_credit": 0.7119929890280289,
+          "mean_utility": 0.7171337297009923,
+          "delivery_zero": 0.746264593514452,
+          "turns": 2.7349218328671996,
+          "codes": {
+            "111": 64
+          },
+          "failures": {
+            "settled": 12
+          }
+        },
+        "supervised": {
+          "count": 64,
+          "passes": 41,
+          "mean_credit": 0.5637102571512531,
+          "mean_utility": 0.567472332162135,
+          "delivery_zero": 0.5887907572237994,
+          "turns": 2.7590753486170163,
+          "codes": {
+            "021": 56,
+            "011": 7,
+            "121": 1
+          },
+          "failures": {
+            "phase": 18,
+            "settled": 5
+          }
+        },
+        "self_play": {
+          "count": 64,
+          "passes": 40,
+          "mean_credit": 0.5508250406472327,
+          "mean_utility": 0.5544446689672101,
+          "delivery_zero": 0.5749558961137492,
+          "turns": 2.7622986013504685,
+          "codes": {
+            "021": 64
+          },
+          "failures": {
+            "phase": 19,
+            "settled": 5
+          }
+        },
+        "recommended": {
+          "count": 64,
+          "passes": 41,
+          "mean_credit": 0.5637102571512531,
+          "mean_utility": 0.567472332162135,
+          "delivery_zero": 0.5887907572237994,
+          "turns": 2.7590753486170163,
+          "codes": {
+            "021": 56,
+            "011": 7,
+            "121": 1
+          },
+          "failures": {
+            "phase": 18,
+            "settled": 5
+          }
+        },
+        "control": {
+          "count": 64,
+          "passes": 52,
+          "mean_credit": 0.7119929890280289,
+          "mean_utility": 0.7171337297009923,
+          "delivery_zero": 0.746264593514452,
+          "turns": 2.7349218328671996,
+          "codes": {
+            "111": 64
+          },
+          "failures": {
+            "settled": 12
+          }
+        },
+        "fixed": {
+          "count": 64,
+          "passes": 52,
+          "mean_credit": 0.7119929890280289,
+          "mean_utility": 0.7171337297009923,
+          "delivery_zero": 0.746264593514452,
+          "turns": 2.7349218328671996,
+          "codes": {
+            "111": 64
+          },
+          "failures": {
+            "settled": 12
+          }
+        },
+        "oracle": {
+          "count": 64,
+          "passes": 63,
+          "mean_credit": 0.8699874896513371,
+          "mean_utility": 0.876383544124751,
+          "delivery_zero": 0.9126278528074294,
+          "turns": 2.7620701376160075,
+          "codes": {
+            "021": 27,
+            "011": 13,
+            "111": 5,
+            "121": 11,
+            "221": 4,
+            "120": 2,
+            "000": 1,
+            "220": 1
+          },
+          "failures": {
+            "settled": 1
+          }
+        }
+      },
+      "uniform": {
+        "mean_credit": 0.4062952906148296,
+        "expected_passes": 29.777777777777775
+      },
+      "shuffled": {
+        "mean_credit": 0.5581322626071771,
+        "expected_passes": 40.53125
+      }
+    },
+    "half": {
+      "policies": {
+        "parent": {
+          "count": 16,
+          "passes": 14,
+          "mean_credit": 0.7675025376774989,
+          "mean_utility": 0.7732298736115019,
+          "delivery_zero": 0.8056847772375195,
+          "turns": 2.7419467656934073,
+          "codes": {
+            "111": 16
+          },
+          "failures": {
+            "settled": 2
+          }
+        },
+        "supervised": {
+          "count": 16,
+          "passes": 12,
+          "mean_credit": 0.6542044183274438,
+          "mean_utility": 0.6587829736512192,
+          "delivery_zero": 0.6847281204859462,
+          "turns": 2.756055719116028,
+          "codes": {
+            "011": 4,
+            "021": 12
+          },
+          "failures": {
+            "phase": 4
+          }
+        },
+        "self_play": {
+          "count": 16,
+          "passes": 10,
+          "mean_credit": 0.5458170708731274,
+          "mean_utility": 0.5494753853715016,
+          "delivery_zero": 0.5702058341956228,
+          "turns": 2.76103176294492,
+          "codes": {
+            "021": 16
+          },
+          "failures": {
+            "phase": 6
+          }
+        },
+        "recommended": {
+          "count": 16,
+          "passes": 12,
+          "mean_credit": 0.6542044183274438,
+          "mean_utility": 0.6587829736512192,
+          "delivery_zero": 0.6847281204859462,
+          "turns": 2.756055719116028,
+          "codes": {
+            "011": 4,
+            "021": 12
+          },
+          "failures": {
+            "phase": 4
+          }
+        },
+        "control": {
+          "count": 16,
+          "passes": 14,
+          "mean_credit": 0.7675025376774989,
+          "mean_utility": 0.7732298736115019,
+          "delivery_zero": 0.8056847772375195,
+          "turns": 2.7419467656934073,
+          "codes": {
+            "111": 16
+          },
+          "failures": {
+            "settled": 2
+          }
+        },
+        "fixed": {
+          "count": 16,
+          "passes": 14,
+          "mean_credit": 0.7675025376774989,
+          "mean_utility": 0.7732298736115019,
+          "delivery_zero": 0.8056847772375195,
+          "turns": 2.7419467656934073,
+          "codes": {
+            "111": 16
+          },
+          "failures": {
+            "settled": 2
+          }
+        },
+        "oracle": {
+          "count": 16,
+          "passes": 16,
+          "mean_credit": 0.8838323853550349,
+          "mean_utility": 0.8905553083744493,
+          "delivery_zero": 0.9286518721511309,
+          "turns": 2.7647352382682713,
+          "codes": {
+            "021": 5,
+            "111": 3,
+            "011": 2,
+            "121": 3,
+            "120": 1,
+            "220": 1,
+            "221": 1
+          },
+          "failures": {}
+        }
+      },
+      "uniform": {
+        "mean_credit": 0.427914647755407,
+        "expected_passes": 7.833333333333334
+      },
+      "shuffled": {
+        "mean_credit": 0.5745377967563283,
+        "expected_passes": 10.5
+      }
+    },
+    "cold": {
+      "policies": {
+        "parent": {
+          "count": 16,
+          "passes": 10,
+          "mean_credit": 0.5456572882000902,
+          "mean_utility": 0.55009376321566,
+          "delivery_zero": 0.5752337883038888,
+          "turns": 2.2599237717191367,
+          "codes": {
+            "111": 16
+          },
+          "failures": {
+            "settled": 5,
+            "throughput": 3,
+            "ratio": 1,
+            "clearance": 1
+          }
+        },
+        "supervised": {
+          "count": 16,
+          "passes": 9,
+          "mean_credit": 0.4898874988050328,
+          "mean_utility": 0.4934750246528635,
+          "delivery_zero": 0.5138043377905712,
+          "turns": 2.4209144702329826,
+          "codes": {
+            "011": 4,
+            "021": 12
+          },
+          "failures": {
+            "phase": 4,
+            "throughput": 2,
+            "settled": 3,
+            "ratio": 1
+          }
+        },
+        "self_play": {
+          "count": 16,
+          "passes": 7,
+          "mean_credit": 0.3827853803356797,
+          "mean_utility": 0.38552068746546586,
+          "delivery_zero": 0.4010207612009208,
+          "turns": 2.4271350965554084,
+          "codes": {
+            "021": 16
+          },
+          "failures": {
+            "phase": 6,
+            "throughput": 2,
+            "settled": 3,
+            "ratio": 1
+          }
+        },
+        "recommended": {
+          "count": 16,
+          "passes": 9,
+          "mean_credit": 0.4898874988050328,
+          "mean_utility": 0.4934750246528635,
+          "delivery_zero": 0.5138043377905712,
+          "turns": 2.4209144702329826,
+          "codes": {
+            "011": 4,
+            "021": 12
+          },
+          "failures": {
+            "phase": 4,
+            "throughput": 2,
+            "settled": 3,
+            "ratio": 1
+          }
+        },
+        "control": {
+          "count": 16,
+          "passes": 10,
+          "mean_credit": 0.5456572882000902,
+          "mean_utility": 0.55009376321566,
+          "delivery_zero": 0.5752337883038888,
+          "turns": 2.2599237717191367,
+          "codes": {
+            "111": 16
+          },
+          "failures": {
+            "settled": 5,
+            "throughput": 3,
+            "ratio": 1,
+            "clearance": 1
+          }
+        },
+        "fixed": {
+          "count": 16,
+          "passes": 10,
+          "mean_credit": 0.5456572882000902,
+          "mean_utility": 0.55009376321566,
+          "delivery_zero": 0.5752337883038888,
+          "turns": 2.2599237717191367,
+          "codes": {
+            "111": 16
+          },
+          "failures": {
+            "settled": 5,
+            "throughput": 3,
+            "ratio": 1,
+            "clearance": 1
+          }
+        },
+        "oracle": {
+          "count": 16,
+          "passes": 16,
+          "mean_credit": 0.8764592683347348,
+          "mean_utility": 0.8831719658613703,
+          "delivery_zero": 0.9212105851789716,
+          "turns": 2.749375789696389,
+          "codes": {
+            "021": 5,
+            "111": 2,
+            "020": 1,
+            "011": 4,
+            "221": 2,
+            "121": 2
+          },
+          "failures": {}
+        }
+      },
+      "uniform": {
+        "mean_credit": 0.3381606658274221,
+        "expected_passes": 6.222222222222222
+      },
+      "shuffled": {
+        "mean_credit": 0.4378312740884026,
+        "expected_passes": 8.0
+      }
+    }
+  },
+  "agreement": {
+    "parent": {
+      "warm": {
+        "count": 16,
+        "passes": 14,
+        "mean_credit": 0.7678680177298806,
+        "mean_utility": 0.773684514439768,
+        "delivery_zero": 0.8066446624624638,
+        "turns": 2.742512250887718,
+        "codes": {
+          "111": 16
+        },
+        "failures": {
+          "settled": 2
+        }
+      },
+      "half": {
+        "same_verdict": 16,
+        "credit_change": -0.0003654800523817392
+      },
+      "cold": {
+        "same_verdict": 12,
+        "credit_change": -0.22221072952979032
+      }
+    },
+    "supervised": {
+      "warm": {
+        "count": 16,
+        "passes": 11,
+        "mean_credit": 0.6017172034290084,
+        "mean_utility": 0.6060045805651089,
+        "delivery_zero": 0.6302997176696781,
+        "turns": 2.756016323532249,
+        "codes": {
+          "011": 4,
+          "021": 12
+        },
+        "failures": {
+          "phase": 4,
+          "settled": 1
+        }
+      },
+      "half": {
+        "same_verdict": 15,
+        "credit_change": 0.052487214898435434
+      },
+      "cold": {
+        "same_verdict": 14,
+        "credit_change": -0.11182970462397562
+      }
+    },
+    "self_play": {
+      "warm": {
+        "count": 16,
+        "passes": 9,
+        "mean_credit": 0.4933926811221438,
+        "mean_utility": 0.49676428376696413,
+        "delivery_zero": 0.5158700320876128,
+        "turns": 2.7613438263694197,
+        "codes": {
+          "021": 16
+        },
+        "failures": {
+          "phase": 6,
+          "settled": 1
+        }
+      },
+      "half": {
+        "same_verdict": 15,
+        "credit_change": 0.05242438975098356
+      },
+      "cold": {
+        "same_verdict": 14,
+        "credit_change": -0.11060730078646411
+      }
+    },
+    "recommended": {
+      "warm": {
+        "count": 16,
+        "passes": 11,
+        "mean_credit": 0.6017172034290084,
+        "mean_utility": 0.6060045805651089,
+        "delivery_zero": 0.6302997176696781,
+        "turns": 2.756016323532249,
+        "codes": {
+          "011": 4,
+          "021": 12
+        },
+        "failures": {
+          "phase": 4,
+          "settled": 1
+        }
+      },
+      "half": {
+        "same_verdict": 15,
+        "credit_change": 0.052487214898435434
+      },
+      "cold": {
+        "same_verdict": 14,
+        "credit_change": -0.11182970462397562
+      }
+    },
+    "control": {
+      "warm": {
+        "count": 16,
+        "passes": 14,
+        "mean_credit": 0.7678680177298806,
+        "mean_utility": 0.773684514439768,
+        "delivery_zero": 0.8066446624624638,
+        "turns": 2.742512250887718,
+        "codes": {
+          "111": 16
+        },
+        "failures": {
+          "settled": 2
+        }
+      },
+      "half": {
+        "same_verdict": 16,
+        "credit_change": -0.0003654800523817392
+      },
+      "cold": {
+        "same_verdict": 12,
+        "credit_change": -0.22221072952979032
+      }
+    },
+    "fixed": {
+      "warm": {
+        "count": 16,
+        "passes": 14,
+        "mean_credit": 0.7678680177298806,
+        "mean_utility": 0.773684514439768,
+        "delivery_zero": 0.8066446624624638,
+        "turns": 2.742512250887718,
+        "codes": {
+          "111": 16
+        },
+        "failures": {
+          "settled": 2
+        }
+      },
+      "half": {
+        "same_verdict": 16,
+        "credit_change": -0.0003654800523817392
+      },
+      "cold": {
+        "same_verdict": 12,
+        "credit_change": -0.22221072952979032
+      }
+    },
+    "oracle": {
+      "warm": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8839343135470601,
+        "mean_utility": 0.8906345907744039,
+        "delivery_zero": 0.9286028283960192,
+        "turns": 2.764891255769026,
+        "codes": {
+          "021": 5,
+          "111": 3,
+          "011": 2,
+          "121": 3,
+          "120": 1,
+          "220": 1,
+          "221": 1
+        },
+        "failures": {}
+      }
+    }
+  },
+  "credit_over_random": {
+    "uniform": 0.1574149665364235,
+    "shuffled": 0.005577994544076037
+  },
+  "by_load": {
+    "-1080": {
+      "parent": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8929345999854332,
+        "mean_utility": 0.898134224989485,
+        "delivery_zero": 0.927598766679112,
+        "turns": 2.7784297824427764,
+        "codes": {
+          "111": 16
+        },
+        "failures": {}
+      },
+      "supervised": {
+        "count": 16,
+        "passes": 7,
+        "mean_credit": 0.39487194284846344,
+        "mean_utility": 0.3973277221556151,
+        "delivery_zero": 0.4112438048961415,
+        "turns": 2.8026542527798597,
+        "codes": {
+          "021": 13,
+          "011": 3
+        },
+        "failures": {
+          "phase": 9
+        }
+      },
+      "self_play": {
+        "count": 16,
+        "passes": 6,
+        "mean_credit": 0.34018617516400695,
+        "mean_utility": 0.3422043602920636,
+        "delivery_zero": 0.3536407426843844,
+        "turns": 2.80815873083884,
+        "codes": {
+          "021": 16
+        },
+        "failures": {
+          "phase": 10
+        }
+      },
+      "recommended": {
+        "count": 16,
+        "passes": 7,
+        "mean_credit": 0.39487194284846344,
+        "mean_utility": 0.3973277221556151,
+        "delivery_zero": 0.4112438048961415,
+        "turns": 2.8026542527798597,
+        "codes": {
+          "021": 13,
+          "011": 3
+        },
+        "failures": {
+          "phase": 9
+        }
+      },
+      "control": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8929345999854332,
+        "mean_utility": 0.898134224989485,
+        "delivery_zero": 0.927598766679112,
+        "turns": 2.7784297824427764,
+        "codes": {
+          "111": 16
+        },
+        "failures": {}
+      },
+      "fixed": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8929345999854332,
+        "mean_utility": 0.898134224989485,
+        "delivery_zero": 0.927598766679112,
+        "turns": 2.7784297824427764,
+        "codes": {
+          "111": 16
+        },
+        "failures": {}
+      },
+      "oracle": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.9049057877717521,
+        "mean_utility": 0.9108258458787214,
+        "delivery_zero": 0.9443728418182142,
+        "turns": 2.798638135966704,
+        "codes": {
+          "021": 6,
+          "011": 7,
+          "111": 3
+        },
+        "failures": {}
+      }
+    },
+    "-720": {
+      "parent": {
+        "count": 16,
+        "passes": 15,
+        "mean_credit": 0.8122803801641453,
+        "mean_utility": 0.8191345294320919,
+        "delivery_zero": 0.8579747086171224,
+        "turns": 2.732934568328358,
+        "codes": {
+          "111": 16
+        },
+        "failures": {
+          "settled": 1
+        }
+      },
+      "supervised": {
+        "count": 16,
+        "passes": 10,
+        "mean_credit": 0.5500913675021029,
+        "mean_utility": 0.5548985799206873,
+        "delivery_zero": 0.5821394502926653,
+        "turns": 2.761843725621402,
+        "codes": {
+          "021": 13,
+          "011": 3
+        },
+        "failures": {
+          "phase": 6
+        }
+      },
+      "self_play": {
+        "count": 16,
+        "passes": 10,
+        "mean_credit": 0.5532968521373133,
+        "mean_utility": 0.5579734492410422,
+        "delivery_zero": 0.5844741661621734,
+        "turns": 2.7691771627320203,
+        "codes": {
+          "021": 16
+        },
+        "failures": {
+          "phase": 6
+        }
+      },
+      "recommended": {
+        "count": 16,
+        "passes": 10,
+        "mean_credit": 0.5500913675021029,
+        "mean_utility": 0.5548985799206873,
+        "delivery_zero": 0.5821394502926653,
+        "turns": 2.761843725621402,
+        "codes": {
+          "021": 13,
+          "011": 3
+        },
+        "failures": {
+          "phase": 6
+        }
+      },
+      "control": {
+        "count": 16,
+        "passes": 15,
+        "mean_credit": 0.8122803801641453,
+        "mean_utility": 0.8191345294320919,
+        "delivery_zero": 0.8579747086171224,
+        "turns": 2.732934568328358,
+        "codes": {
+          "111": 16
+        },
+        "failures": {
+          "settled": 1
+        }
+      },
+      "fixed": {
+        "count": 16,
+        "passes": 15,
+        "mean_credit": 0.8122803801641453,
+        "mean_utility": 0.8191345294320919,
+        "delivery_zero": 0.8579747086171224,
+        "turns": 2.732934568328358,
+        "codes": {
+          "111": 16
+        },
+        "failures": {
+          "settled": 1
+        }
+      },
+      "oracle": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8851346960198176,
+        "mean_utility": 0.8926489612287862,
+        "delivery_zero": 0.935229797412942,
+        "turns": 2.7692638651784276,
+        "codes": {
+          "011": 6,
+          "121": 2,
+          "021": 8
+        },
+        "failures": {}
+      }
+    },
+    "720": {
+      "parent": {
+        "count": 16,
+        "passes": 5,
+        "mean_credit": 0.267833097103988,
+        "mean_utility": 0.2703651473245176,
+        "delivery_zero": 0.28471343190751874,
+        "turns": 2.688555648656974,
+        "codes": {
+          "111": 16
+        },
+        "failures": {
+          "settled": 11
+        }
+      },
+      "supervised": {
+        "count": 16,
+        "passes": 8,
+        "mean_credit": 0.428412741779424,
+        "mean_utility": 0.43185100524846587,
+        "delivery_zero": 0.45133449823970323,
+        "turns": 2.7135125597593515,
+        "codes": {
+          "121": 1,
+          "021": 14,
+          "011": 1
+        },
+        "failures": {
+          "phase": 3,
+          "settled": 5
+        }
+      },
+      "self_play": {
+        "count": 16,
+        "passes": 8,
+        "mean_credit": 0.42835215881258853,
+        "mean_utility": 0.431788845011963,
+        "delivery_zero": 0.4512634001417517,
+        "turns": 2.7135676555235593,
+        "codes": {
+          "021": 16
+        },
+        "failures": {
+          "settled": 5,
+          "phase": 3
+        }
+      },
+      "recommended": {
+        "count": 16,
+        "passes": 8,
+        "mean_credit": 0.428412741779424,
+        "mean_utility": 0.43185100524846587,
+        "delivery_zero": 0.45133449823970323,
+        "turns": 2.7135125597593515,
+        "codes": {
+          "121": 1,
+          "021": 14,
+          "011": 1
+        },
+        "failures": {
+          "phase": 3,
+          "settled": 5
+        }
+      },
+      "control": {
+        "count": 16,
+        "passes": 5,
+        "mean_credit": 0.267833097103988,
+        "mean_utility": 0.2703651473245176,
+        "delivery_zero": 0.28471343190751874,
+        "turns": 2.688555648656974,
+        "codes": {
+          "111": 16
+        },
+        "failures": {
+          "settled": 11
+        }
+      },
+      "fixed": {
+        "count": 16,
+        "passes": 5,
+        "mean_credit": 0.267833097103988,
+        "mean_utility": 0.2703651473245176,
+        "delivery_zero": 0.28471343190751874,
+        "turns": 2.688555648656974,
+        "codes": {
+          "111": 16
+        },
+        "failures": {
+          "settled": 11
+        }
+      },
+      "oracle": {
+        "count": 16,
+        "passes": 15,
+        "mean_credit": 0.8052388761523036,
+        "mean_utility": 0.8122840999004547,
+        "delivery_zero": 0.8522070344733111,
+        "turns": 2.7152414130505926,
+        "codes": {
+          "021": 6,
+          "121": 3,
+          "111": 2,
+          "221": 2,
+          "120": 2,
+          "000": 1
+        },
+        "failures": {
+          "settled": 1
+        }
+      }
+    },
+    "1080": {
+      "parent": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8749238788585488,
+        "mean_utility": 0.8809010170578747,
+        "delivery_zero": 0.9147714668540547,
+        "turns": 2.7397673320406897,
+        "codes": {
+          "111": 16
+        },
+        "failures": {}
+      },
+      "supervised": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8814649764750221,
+        "mean_utility": 0.8858120213237718,
+        "delivery_zero": 0.9104452754666872,
+        "turns": 2.7582908563074535,
+        "codes": {
+          "021": 16
+        },
+        "failures": {}
+      },
+      "self_play": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8814649764750221,
+        "mean_utility": 0.8858120213237718,
+        "delivery_zero": 0.9104452754666872,
+        "turns": 2.7582908563074535,
+        "codes": {
+          "021": 16
+        },
+        "failures": {}
+      },
+      "recommended": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8814649764750221,
+        "mean_utility": 0.8858120213237718,
+        "delivery_zero": 0.9104452754666872,
+        "turns": 2.7582908563074535,
+        "codes": {
+          "021": 16
+        },
+        "failures": {}
+      },
+      "control": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8749238788585488,
+        "mean_utility": 0.8809010170578747,
+        "delivery_zero": 0.9147714668540547,
+        "turns": 2.7397673320406897,
+        "codes": {
+          "111": 16
+        },
+        "failures": {}
+      },
+      "fixed": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.8749238788585488,
+        "mean_utility": 0.8809010170578747,
+        "delivery_zero": 0.9147714668540547,
+        "turns": 2.7397673320406897,
+        "codes": {
+          "111": 16
+        },
+        "failures": {}
+      },
+      "oracle": {
+        "count": 16,
+        "passes": 16,
+        "mean_credit": 0.884670598661475,
+        "mean_utility": 0.8897752694910412,
+        "delivery_zero": 0.9187017375252502,
+        "turns": 2.7651371362683066,
+        "codes": {
+          "021": 7,
+          "121": 6,
+          "220": 1,
+          "221": 2
+        },
+        "failures": {}
+      }
+    }
+  }
+}

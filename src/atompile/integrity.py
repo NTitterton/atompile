@@ -1,0 +1,199 @@
+"""Verify a dataset, adapter or complete release without model or Hub dependencies."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+
+from .fetch import digest
+
+FORMAT = "nanollm-snapshots-v1"
+EXPERIMENTS = "nanollm-experiments-v1"
+SUPPLEMENTS = (
+    "robust",
+    "robust-cycles",
+    "contact-training",
+    "moving-contacts",
+    "matched",
+    "cycle-inputs",
+)
+HEADS = {"placement-head": "placement-labels-v1", "cycle-head": "drive-teaching-v1"}
+HEAD_FILES = {
+    "README.md",
+    "adapter_config.json",
+    "adapter_model.safetensors",
+    "report.json",
+    "example.json",
+    "replay.json",
+    "selection.json",
+    "settings.json",
+}
+ADAPTERS = ("placement", "force", "assembly", "revision", "library", "motor", "commission")
+RECIPE = "provenance/edition.json"
+EDITIONS = {
+    "machines-v1": "machines",
+    "atompile-carbon-v1": "carbon",
+    "atompile-preferences-v1": "preferences",
+    "atompile-sft-v1": "sft",
+}
+
+
+def _files(root):
+    # Compare to paths discovered on disk before opening anything from a manifest.
+    def walk(base):
+        for path in base.iterdir():
+            if path.is_symlink():
+                raise ValueError(f"Expected unpacked files, found link {path}")
+            if path.is_dir():
+                yield from walk(path)
+            elif path.is_file():
+                yield path.relative_to(root).as_posix()
+            else:
+                raise ValueError(f"Expected a regular file at {path}")
+
+    return set(walk(root))
+
+
+def _index(index):
+    data = json.loads(index.read_bytes())
+    if not isinstance(data, dict) or data.get("format") not in (FORMAT, EXPERIMENTS):
+        raise ValueError("Expected a nanoLLM snapshot index")
+    rows = data.get("snapshots")
+    if not isinstance(rows, dict) or not all(isinstance(r, dict) for r in rows.values()):
+        raise ValueError("Invalid snapshot index")
+    return data
+
+
+def _entry(index, actual):
+    rows = _index(index)["snapshots"]
+    found = [(k, r) for k, r in rows.items() if r.get("sha256") == actual]
+    if len(found) != 1:
+        raise ValueError("Manifest has no unique entry in the snapshot index")
+    return found[0]
+
+
+def verify(root: Path, *, sha256=None, index=None):
+    """Require an independent manifest pin. Counts include the card and manifest."""
+    if (sha256 is None) == (index is None):
+        raise ValueError("Supply one trusted manifest SHA-256 or snapshot index")
+    manifest = root / "manifest.json"
+    if manifest.is_symlink() or not manifest.is_file():
+        raise ValueError("Expected a regular manifest.json")
+    raw = manifest.read_bytes()
+    signature = hashlib.sha256(raw).hexdigest()
+    if index is not None:
+        name, expected = _entry(index, signature)
+    elif signature != sha256:
+        raise ValueError("Different snapshot manifest SHA-256")
+
+    record = json.loads(raw)
+    files = record.get("files") if isinstance(record, dict) else None
+    if not isinstance(files, dict) or not files or "manifest.json" in files:
+        raise ValueError("Invalid snapshot file table")
+    experiment = record.get("experiment")
+    adapter = record.get("format") == "nanollm-lora-v1" or experiment is not None
+    if experiment is not None:
+        if (
+            set(record) != {"experiment", "files"}
+            or experiment not in HEADS.values()
+            or set(files) != HEAD_FILES
+        ):
+            raise ValueError("Unrecognized experimental adapter")
+    elif adapter:
+        if not {"README.md", "adapter_config.json", "adapter_model.safetensors"} <= files.keys():
+            raise ValueError("Incomplete adapter")
+    elif "readme_sha256" in record and "README.md" not in files and record.get("counts"):
+        files["README.md"] = {"sha256": record["readme_sha256"]}
+    else:
+        raise ValueError("Unrecognized snapshot")
+    different = _files(root) ^ (files.keys() | {"manifest.json"})
+    if different:
+        raise ValueError(f"Missing or unexpected snapshot files {sorted(different)[:4]}")
+    total = len(raw)
+    for key, row in files.items():
+        path = root / key
+        size = path.stat().st_size
+        if (
+            not isinstance(row, dict)
+            or ((adapter or key != "README.md") and row.get("bytes") != size)
+            or digest(path) != row.get("sha256")
+        ):
+            raise ValueError(f"Changed snapshot file {key}")
+        total += size
+
+    result = dict(
+        kind="adapter" if adapter else "dataset",
+        sha256=signature,
+        files=len(files) + 1,
+        bytes=total,
+    )
+    if experiment is not None:
+        result["experiment"] = experiment
+    if not adapter and RECIPE in files:
+        recipe = json.loads((root / RECIPE).read_bytes())
+        version = recipe.get("version") if isinstance(recipe, dict) else None
+        if not isinstance(version, str) or version not in EDITIONS:
+            raise ValueError("Unrecognized AtomPile edition")
+        result.update(edition=EDITIONS[version], parent=recipe.get("parent"))
+        if not isinstance(result["parent"], str) or not re.fullmatch(
+            "[0-9a-f]{64}", result["parent"]
+        ):
+            raise ValueError("Missing parent manifest digest")
+    if index is not None:
+        if expected != result:
+            raise ValueError("Snapshot differs from the index")
+        result["name"] = name
+    return result
+
+
+def verify_all(root: Path, *, index: Path):
+    """Check a complete v1 distribution or the separate research index."""
+    data = _index(index)
+    expected = data["snapshots"]
+    adapters = ["nanollm" if role == "placement" else f"nanollm-{role}" for role in ADAPTERS]
+    research = data["format"] == EXPERIMENTS
+    names = [*SUPPLEMENTS, *HEADS] if research else ["atompile", *EDITIONS.values(), *adapters]
+    if set(expected) != set(names):
+        if research:
+            raise ValueError(
+                f"Expected exactly {len(SUPPLEMENTS)} research datasets and "
+                f"{len(HEADS)} experimental adapters"
+            )
+        raise ValueError("Expected exactly five datasets and seven adapters in the index")
+    # Never interpret paths supplied by an index as local filenames.
+    for name in names:
+        folder = root / name
+        if folder.is_symlink() or not folder.is_dir():
+            raise ValueError(f"Missing or linked snapshot directory {name}")
+    pins = [expected[name].get("sha256") for name in names]
+    if any(not isinstance(p, str) or not re.fullmatch("[0-9a-f]{64}", p) for p in pins):
+        raise ValueError("Invalid manifest SHA-256 in index")
+    if len(set(pins)) != len(names):
+        raise ValueError("The index must identify each snapshot uniquely")
+    rows = {}
+    for name, pin in zip(names, pins, strict=True):
+        actual = verify(root / name, sha256=pin)
+        if actual != expected[name]:
+            raise ValueError(f"{name} differs from the index")
+        if research:
+            if (
+                (name in HEADS) != (actual["kind"] == "adapter")
+                or actual.get("experiment") != HEADS.get(name)
+                or "edition" in actual
+            ):
+                raise ValueError(f"Different experiment at {name}")
+        elif name in EDITIONS.values():
+            if actual.get("edition") != name or actual.get("parent") != pins[0]:
+                raise ValueError(f"Different edition or parent for {name}")
+        elif name in adapters:
+            if actual["kind"] != "adapter" or "experiment" in actual:
+                raise ValueError(f"Expected adapter for {name}")
+        elif actual["kind"] != "dataset" or "edition" in actual:
+            raise ValueError("Expected the parent AtomPile dataset")
+        rows[name] = actual
+    totals = {k: sum(r[k] for r in rows.values()) for k in ("files", "bytes")}
+    if any(data.get(k) != v for k, v in totals.items()):
+        raise ValueError("File or byte totals differ from the index")
+    return dict(snapshots=rows, **totals)

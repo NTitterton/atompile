@@ -1,0 +1,27 @@
+{
+  "version": "beam-v1",
+  "brief": {
+    "mesh": "S8-S16", "start": 1, "stride": 2, "axial_start": 2, "axial_stride": 2,
+    "load": 810, "pitch": 54, "support": 8, "goal": "delivery"
+  },
+  "pitches": 16,
+  "dt_ps": 0.01,
+  "cases": {
+    "nominal": {},
+    "half_step": {"dt_ps": 0.005},
+    "cold": {"cold": true},
+    "cold_exact": {"cold": true, "as_placed": true},
+    "fast": {"pitch_ps": 18},
+    "intermediate": {"pitch_ps": 36},
+    "reverse": {"load_pn_nm": -810},
+    "overload": {"load_pn_nm": 1350},
+    "small_sigma": {"scale": 0.99},
+    "large_sigma": {"scale": 1.01},
+    "near_below": {"span_delta": -0.18, "axial_delta": -0.73},
+    "near_above": {"span_delta": -0.18, "axial_delta": 0.73},
+    "far_below": {"span_delta": 0.18, "axial_delta": -0.73},
+    "far_above": {"span_delta": 0.18, "axial_delta": 0.73},
+    "joint_cold": {"cold": true, "span_delta": -0.18, "axial_delta": 0.73, "pitch_ps": 36, "load_pn_nm": 1350},
+    "joint_fast": {"span_delta": 0.18, "axial_delta": -0.73, "pitch_ps": 18, "load_pn_nm": 1350}
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "snapshot": "c686928caf81a33a7dacaa8ac5245b613cd81c33c4a0fd3416e77d02ed940d93",
+  "config": "tasks",
+  "questions": 23583,
+  "input_objects": 3,
+  "sources": {
+    "carbon-gap": {
+      "train": 17234
+    },
+    "graphene-adatoms": {
+      "train": 23,
+      "validation": 4,
+      "test": 2
+    },
+    "jarvis-layers": {
+      "train": 5351,
+      "validation": 509,
+      "test": 460
+    }
+  },
+  "splits": {
+    "train": {
+      "questions": 22608,
+      "tasks": {
+        "angle": 3824,
+        "force": 12232,
+        "shell": 2172,
+        "species": 4380
+      },
+      "frame_references": 22608,
+      "auxiliary_measurements": 0,
+      "max_angle_difference_deg": 3.3856903769446944e-07,
+      "ordered_answers_sha256": "63ff89768cacf59247f0e5f8a2f5fa8447630ff8ef8b11e538a9844061015736"
+    },
+    "validation": {
+      "questions": 513,
+      "tasks": {
+        "angle": 73,
+        "force": 1,
+        "shell": 28,
+        "species": 411
+      },
+      "frame_references": 513,
+      "auxiliary_measurements": 0,
+      "max_angle_difference_deg": 2.5927846536433208e-08,
+      "ordered_answers_sha256": "0e65e3b1a31c22f79d59a45fc9608cbebb138ad17c71206b9cb0c60de618ba0a"
+    },
+    "test": {
+      "questions": 462,
+      "tasks": {
+        "angle": 60,
+        "force": 2,
+        "shell": 31,
+        "species": 369
+      },
+      "frame_references": 462,
+      "auxiliary_measurements": 0,
+      "max_angle_difference_deg": 8.0254071121999e-07,
+      "ordered_answers_sha256": "f0b6512071cfbffd0e507ea74022dfe415dadca3dbefda8d109763df14021b56"
+    }
+  },
+  "ani2x": {}
+}

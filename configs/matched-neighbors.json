@@ -1,0 +1,12 @@
+{
+  "version": "geometry-retrieval-1",
+  "dataset": "1110f1fa4faefb2ba21bb52ef63506af5470d0351f75c89df2da164abf8cdbdf",
+  "train": "supervised",
+  "sites": "Origin followed by the up to eight printed neighbors, padded with zeros at the origin. Euclidean distance between ordered vectors of all 36 pairwise separations.",
+  "species": "Use the nearest training example whose target element is in the offered menu.",
+  "force": "Use the nearest training example. Carry its signed answer to the new orientation by the orthogonal least-squares fit through the origin. Restrict to the resolved subspace at a relative singular-value threshold of 1e-10.",
+  "population": "Use both lists of at most five printed radii, padded with zeros. Nearest in this ten-dimensional space among both orders of each training pair.",
+  "ties": "First minimum in order of training prompt hash. For charge pairs, look at the original before the swap. First maximum in menu order.",
+  "inputs": "Read only the supervised prompt, task, ID and completion for training. Use public exam questions individually. Keep all source identifiers, block membership and held-out keys away from prediction.",
+  "outcomes": "Accuracy by task and source, number of exact matches in the chosen representation, and questions where the offered element is absent from training."
+}

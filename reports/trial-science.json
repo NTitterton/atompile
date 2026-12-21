@@ -1,0 +1,121 @@
+{
+  "seed": "trial-v1",
+  "conflicts": 0,
+  "train": {
+    "rows": 12200,
+    "tasks": {
+      "force": 3600,
+      "species": 2800,
+      "angle": 1800,
+      "density": 1600,
+      "shell": 1500,
+      "energy": 900
+    },
+    "tokens": {
+      "inkling": {
+        "total": 1976124,
+        "maximum": 450
+      },
+      "gpt-oss": {
+        "total": 2703342,
+        "maximum": 512
+      }
+    },
+    "sources": {
+      "carbon-layers": 427,
+      "omat-rattle-relax": 122,
+      "omat-rattle-500": 127,
+      "brass-np": 530,
+      "lemat-rho": 2143,
+      "carbon-wen": 261,
+      "jarvis-layers": 341,
+      "carbon-gardner": 590,
+      "omat-1000-npt": 120,
+      "carbon-gap": 546,
+      "hea25": 531,
+      "omat-3000-nvt": 119,
+      "ani1x": 165,
+      "mad-pbe": 561,
+      "qm9-density": 226,
+      "copper": 1025,
+      "ani2x": 170,
+      "oc20-md": 866,
+      "sialti": 481,
+      "omat-rattle-300": 125,
+      "omat-sample-300": 123,
+      "silica": 294,
+      "mad-r2scan": 492,
+      "iron-np": 51,
+      "carbon-24": 177,
+      "aluminum": 226,
+      "omat-3000-npt": 123,
+      "omat-1000-nvt": 121,
+      "omat-rattle-1000": 119,
+      "omat-sample-1000": 123,
+      "omc25": 162,
+      "oc25": 143,
+      "oc22": 141,
+      "lemat-traj": 133,
+      "carbon-chimes": 105,
+      "omat-sample-500": 122,
+      "graphene-adatoms": 19,
+      "stacking-faults": 50
+    },
+    "groups": 6759,
+    "sha256": "136ecd9cb3ae7921f791e23abb7d3e21e9bae1c062723f1d3d079e2410283e9e"
+  },
+  "validation": {
+    "rows": 1331,
+    "tasks": {
+      "shell": 225,
+      "angle": 225,
+      "density": 225,
+      "species": 300,
+      "force": 300,
+      "energy": 56
+    },
+    "tokens": {
+      "inkling": {
+        "total": 214999,
+        "maximum": 339
+      },
+      "gpt-oss": {
+        "total": 294689,
+        "maximum": 400
+      }
+    },
+    "sources": {
+      "jarvis-layers": 46,
+      "lemat-rho": 289,
+      "omc25": 25,
+      "oc22": 21,
+      "qm9-density": 37,
+      "brass-np": 64,
+      "ani1x": 24,
+      "omat-rattle-1000": 17,
+      "oc20-md": 117,
+      "omat-rattle-300": 19,
+      "sialti": 178,
+      "omat-1000-npt": 16,
+      "mad-pbe": 73,
+      "omat-rattle-500": 17,
+      "mad-r2scan": 68,
+      "silicon": 67,
+      "ani2x": 26,
+      "lemat-traj": 12,
+      "hea25": 66,
+      "omat-rattle-relax": 15,
+      "omat-sample-300": 15,
+      "omat-1000-nvt": 18,
+      "oc25": 22,
+      "omat-sample-500": 18,
+      "silica": 16,
+      "omat-3000-npt": 16,
+      "graphene-adatoms": 3,
+      "omat-sample-1000": 14,
+      "omat-3000-nvt": 12
+    },
+    "groups": 902,
+    "sha256": "7f4e810ca9672a4edb1dd15fe6d634966fc2d1f363ff97296aa4674ca579371d"
+  }
+}

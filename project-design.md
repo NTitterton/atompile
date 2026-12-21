@@ -1,0 +1,105 @@
+# Atomic machine design
+
+## Research question
+
+Given dimensions, load, allowable mounting error and a goal, can a model propose an efficient assembly in fewer simulator calls than an engineer’s rule or a search over the same design space? Does training against other versions of itself improve performance under perturbations?
+
+The intended output is geometry with a measured response. Code generation was the focus of the earlier project, preserved at `archive/lammps-v0.2`. The replacement separates atom-level evidence, a physics environment and the trained designer. Each can be used independently.
+
+## 1. AtomPile
+
+The [catalog](sources/catalog.json) records authorship, upstream location, version, license, format and role. The [object lock](sources/objects.csv) includes URLs, exact byte counts and source checksums. Refresh it in scratch with `python scripts/lock_sources.py`. Review changes before using a new version. Source objects and accepted frames are different units of accounting.
+
+| Layer | Where it lives | What survives |
+| --- | --- | --- |
+| Raw input | `.local/pile/raw` | Original files. Completed files have SHA-256 receipts. Range downloads must return the requested interval. |
+| Physical views | `artifacts/atompile/frames` | Source and row ID, element numbers, positions, periodic cell, boundary flags, method and available labels |
+| Other measurements | `density`, `population`, `phonons`, `orbitals`, `method_pairs` | Electron density probes, site charges, harmonic modes, frontier orbitals and paired calculations keyed back to their observations |
+| Machines | `reference.parquet`, `gears`, `bearings` | CAD assemblies, connectivity, interaction fields, mechanical responses and load cases |
+| Language tasks | `scripts/curriculum.py` | Questions with legal answers, source references, grouped splits and machine-readable supervision |
+
+Use decimal gigabytes for download budgets. A full Git LFS object is verified against SHA-256. Zenodo and OC20 supply MD5. Caltech publishes multipart tags, recomputed with 5 MiB parts. Recompute SHA-256 before materializing a raw object and record hashes of the derived Parquet tables. Partial range samples are separate fixtures. The primary training pipeline ignores them. Stream archive members in bounded buffers without disk extraction or unpickling.
+
+Coordinates use Å, total energy uses eV, forces use eV/Å and densities use electrons/Å³. Native stress sign and units vary by source. Keep the convention field and avoid pooling stress labels without a separate conversion. Energies are only compared within matched systems and methods. The Caltech density view checks the grid integral against valence and converts bohr-based quantities. LeMat charge grids use the physical cell volume. Preserve both charge analyses when estimating molecular site ordering. A partial charge depends on the chosen partition and is distinct from a local density.
+
+Keep every structurally valid frame in the focused carbon, solid, lattice and density collections. Elsewhere retain structures composed solely of H, B, C, N, Si and Ge plus a stable one-in-64 background sample. OC20 uses a one-in-64 sample across trajectories with a stable block and row key. Decode all compressed blocks to count source frames. Validate vectors, sites, cells and label lengths. Report losses from sampling and rejected inputs separately.
+
+Group reduced compositions globally before splitting questions so repeated structures, atom reorderings and supercells stay together. Drop prompts with conflicting labels or group assignments. Reserve the nanotube and host–guest MD22 trajectories and the graphene dispersion comparisons for checks. Readers do not presume statistical independence between simulations in related studies.
+
+## 2. Physics environment
+
+### Bearings
+
+Generate armchair and zigzag shafts with hydrogen-terminated rims. Pair each with feasible sleeve chiralities, lengths and axial registers. A rigid bearing scan uses 73 angular samples and four lateral or axial probes. The 3,700 measured realizations span 38 shaft geometries. A whole shaft, all its sleeves and every probe belong to one split. The design game tests a positive 0.35 Å drift and overload in four combinations. The gap-rule control targets 3.4 Å and favors longer sleeves. The cost combines log torque and sleeve atom count under a support constraint.
+
+### Gear pairs
+
+Extract complete rotors from [Moore’s source data](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). Center each shaft, align the rim plane, and align the angular origin by the phase of the tooth harmonic. A full discrete cycle covers the least common multiple of the two tooth counts. Three clockings sample different tooth contacts. The contact kernel sums cross-component C–C, C–H and H–H interactions with the switched Lennard-Jones parameters in `CH.airebo`. Internal motion and chemistry are frozen. Very close contacts invalidate a proposal.
+
+Map 25 transverse spacings × 13 axial offsets × 3 clockings per mesh. At each spacing and axial offset sample 12 input angles per pitch and 49 follower positions within ±0.36 teeth. Use measured torque to interpolate equilibrium positions, check them by direct bisection, then apply nine loads in each direction. Measure phase ripple, step discontinuity, contact margin, reaction forces and positive work. The quasistatic work follows from changing interaction energy and the opposing load. It omits thermal friction.
+
+Each brief offers a subset of 75 placements and one central trial measurement. All contenders receive the same observation. A perturbation suite crosses three spacing errors, three axial errors and three neighboring torque magnitudes, including nominal values. All 27 conditions enter the score. No invalid program can outperform a feasible placement on the same condition. The complete score is defined in [arena.py](src/nanollm/posttrain/arena.py), including the smooth, precision and support objectives.
+
+Independently integrate a rotor with physical moment of inertia and a viscous output load. Prescribe only the input motion. Test warm starts and acceleration from rest, record energy balance, compare time steps and stop on slip or collision. Report the useful work relative to positive input work plus any drop in stored energy. This is a short-run delivery fraction for a specified load and trajectory. It cannot establish an efficiency rating for a real device.
+
+### Validation ladder
+
+1. Check signs and derivatives against finite differences. Recompute controls inside [LAMMPS AIREBO](https://docs.lammps.org/pair_airebo.html) for independent implementation checks.
+2. Compare coarse and refined solutions, motion at multiple step sizes, and off-grid perturbations. Report infeasible cases and unknowns.
+3. Test the force approximation itself on independent electronic-structure data. Compare to a zero estimator as well as other classical and learned potentials. A correct implementation can still have large physical bias.
+4. Flexible finite-temperature dynamics, repeated cycles, larger holdouts and eventually independent calculations for the designed interfaces are needed before physical claims. No fabrication process is assumed.
+
+## 3. Language-model training
+
+The [comparison](docs/comparison.md) fixes the selection metric and seed schedule. Large models run one at a time on the Spark. Separate supervised training, policy-gradient training and independent evaluation. The model is trained to choose from a constrained program language. A new arrangement can be generated without producing a simulator script. The simulator receives only typed coordinates, component IDs and bounded parameters.
+
+The matched run keeps transformer weights frozen, computes the final prompt state and records the log partition over untouched vocabulary rows. Train a low-rank update to the output matrix over single-token answers. For logits given by the frozen projection plus the adapter, apply the model’s native soft cap when present. Combining the cached background partition and the updated tokens yields a full-vocabulary normalization. This makes repeated experiments inexpensive and permits direct export to a language-model adapter. It also limits what can be learned inside the model.
+
+Self-play compares independent moves from the current designer and current or historical snapshots. A margin-sensitive zero-sum win reward is computed after both proposals. Use a leave-one-match-out baseline, entropy bonus and KL penalty to the supervised policy. Rehearse physics examples to measure and limit loss of earlier abilities. The simulator has access to the physical scores. The policy never reads a table of rewards.
+
+For the [second training stage](docs/training.md), retain all prompt positions at the input to the final four transformer blocks. Learn low-rank updates to query, key, value and output projections along with the language head. This allows the model to learn how to combine local observations, part dimensions and operating constraints. Include moving gear problems and a larger set of scientific questions. Use the validation score to check for regressions, then run the selected policy on the reserved sizes and compositions.
+
+### Joint design and force prediction
+
+Train separate adapters from the [selected placement checkpoint](docs/training.md). [Joint assembly](docs/synthesis.md) trains five distributions over edits and mount choices. Their Cartesian product defines a design policy over as many as 1,951,488 assemblies per request. Opposing policies sample complete programs. Integrate the contacts afresh on every new condition. Compare each proposed mount with its unedited counterpart to isolate the effect of reshaping both rotors.
+
+The local force continuation asks which signed direction along a neighbor-defined axis aligns best with an atom's force. Predict on sites withheld by reduced composition. Compare with an analytic radial model. In a separate diagnostic, move individual atoms in fragments extracted from the follower bushing. [Measure the change in electronic energy](docs/contacts.md) after each move. The reference force and the finite-step measurement use different approximations. A sign prediction does not establish that repeated steps will converge.
+
+### Revising a proposal
+
+For a [five-call episode](docs/revision.md), keep the placement policy’s opening. Supply action history, stress results and remaining legal moves. Train a separate model to maximize the best observed utility by the end of the episode. Compare its four follow-up moves to a fixed ranking and to rollouts with the measurements hidden. The learning target is a single improvement at a fixed state. The rollout is what tests whether this compounds over more than one revision.
+
+The [whole-program experiment](docs/library.md) starts from the selected assembly adapter. It ranks complete programs shortlisted on training conditions. This preserves dependencies between edits and spacing that the five independent choices can lose. Controls include the same unmodified adapter on that shortlist and predictions from nearby training windows. Every entrant gets the same number of simulator calls in each comparison.
+
+### Composing a transmission
+
+The [shared-idler experiment](docs/idler.md) combines two pair predictions into a single 8–16–16 transmission. Both contacts act on one freely accelerating middle rotor. Measure how using the language model as a prior changes outcomes after an equal number of self-play duels. Reassess the best machines over full cycles with the complete three-rotor dynamics.
+
+### What survives a change in physics?
+
+Use the same parts and mounting errors to separate three effects. [Changing the load](docs/motion.md#a-changing-load) tests the ability to survive a transition. [Constant torque](docs/torque.md) releases both angular speeds. [A sliding shaft](docs/radial.md) allows one translational degree of freedom, first with prescribed input speed and then under constant torque. Measure the work dissipated by the guide separately from the work delivered to the load.
+
+Use higher fidelity where disagreements affect decisions. In the [mobile-atom experiments](docs/motion.md#short-flexible-transmission-test), hold selected axle atoms and heat the rest. Inspect alternative starting geometries to distinguish a bad tooth encounter from a trapped bearing. Check selected forces on [small fragments](docs/contacts.md) and compare against changes in electronic energy. None of the short tests measures sustained behavior under real wear.
+
+### Which results can be used for selection?
+
+| Question | What can change | What stays out of training |
+| --- | --- | --- |
+| Which base to continue? | Output adapter for each model and seed | All moving conditions and final test results |
+| Does self-play improve placement? | Attention and output adapters, then league snapshots | Complete held-out pairs and shafts, including the 32-tooth gear |
+| Can [changing the placement labels](docs/robust.md#what-changed-in-the-model) improve the first move? | Fifteen separate output adapters with nominal, all-condition or soft targets | The original 2,432 mechanical test requests and 72 of those held out of the prior full-cycle panel |
+| Does measured feedback improve the next move? | A separate [five-call adapter](docs/revision.md) from the selected placement model | 576 new grids within the same three test meshes, plus a complete-cycle subset |
+| Can the model redesign both rotors? | Five choice distributions from the placement checkpoint | New loads and speeds, reversed S16–S8 order |
+| Can ranking the whole program help? | A [library adapter](docs/library.md) and a 16-program menu per ordered mesh | 128 new operating windows, including the reversal |
+| Does motor physics change design choices? | [A second whole-program policy](docs/library.md) trained under steady torque on a translating guide | Same 128 fresh operating windows, with a new motor test |
+| Can these policies transfer to a 4:1 ratio? | No updates to the three [frozen assembly policies](docs/four-to-one.md) | S8–S32 with 64 new installations and a 16-program menu |
+| Can a known 32-tooth drive be adjusted from a reading? | A separate [commissioning policy](docs/commission.md) from the placement checkpoint | Fresh errors and loads, longer runs, step refinement and cold starts |
+| Does the location of the cut matter? | Separate single-mesh search over both components and their mount | Matched [crossover and speed trials](docs/motion.md#fresh-crossover-study) with fresh perturbations |
+| Can two pair proposals share one idler? | Nine-field policy trained in the coupled environment | Odd initial teeth with new loads and periods |
+| Do local axes help? | Force-specific checkpoint on new frame IDs | Held-out compositions and finite energy steps |
+
+The single-mesh search and small sequential editor have their own learned parameters. Attribute the designs to the method that actually proposed them. The late [complete-cycle check](docs/motion.md#complete-cycles-on-held-out-meshes) and the [reader comparison](docs/training.md#private-adapter-snapshots) assess deployment. They cannot change the chosen language model. Use a fresh held-out split to evaluate a change prompted by those results.
+
+## Operational boundaries
+
+Keep private checkpoints and generated release folders under `runs/` and `artifacts/`. A local Spark run uses no billable cloud API. The first version has an overall ceiling of $200, including the $15 comparison ceiling. Record any paid commitments before starting them. Publish only after checking attribution, model and data rights, and the intended namespace. Preserve hashes, trial configurations and failures alongside successful checkpoints.

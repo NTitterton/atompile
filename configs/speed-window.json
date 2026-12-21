@@ -1,0 +1,11 @@
+{
+  "version": "speed-window-v1",
+  "pitch_order_ps": [39,42,48,54],
+  "load_pn_nm": 810,
+  "dt_ps": 0.005,
+  "masks": {"tips": [12,963], "intact": [0,0]},
+  "plans": [
+    {"name": "warm-a", "dt_fs": 0.1, "seed": 22613, "kelvin": 300, "heat_ps": 1.0},
+    {"name": "warm-b", "dt_fs": 0.1, "seed": 41337, "kelvin": 300, "heat_ps": 1.0}
+  ]
+}

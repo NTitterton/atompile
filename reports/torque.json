@@ -1,0 +1,1769 @@
+{
+  "version": "torque-comparison-v1",
+  "primary": "Change in constant-torque pass fraction for adjusted versus original. Pair both initial velocities within each installation.",
+  "study": "b6e5dc737966f5c244656c7e4ce1750257b2754084e6f2c528dcac3830355d65",
+  "bootstrap": {
+    "seed": 6924773,
+    "draws": 8192,
+    "interval": [
+      0.025,
+      0.975
+    ]
+  },
+  "installations": 96,
+  "regular": 2304,
+  "total": 2880,
+  "steps": 220934534,
+  "contrasts": {
+    "adjusted_vs_original": {
+      "admissible": {
+        "left": 0.171875,
+        "right": 0.0,
+        "difference": 0.171875,
+        "interval": [
+          0.14583333333333334,
+          0.203125
+        ],
+        "wins": 23,
+        "ties": 73,
+        "losses": 0
+      },
+      "credit": {
+        "left": 0.15502232564940888,
+        "right": 0.0,
+        "difference": 0.15502232564940888,
+        "interval": [
+          0.13181774582790817,
+          0.18249464795244116
+        ],
+        "wins": 23,
+        "ties": 73,
+        "losses": 0
+      }
+    },
+    "model_search_vs_uniform_search": {
+      "admissible": {
+        "left": 0.020833333333333332,
+        "right": 0.015625,
+        "difference": 0.005208333333333333,
+        "interval": [
+          -0.015625,
+          0.026041666666666668
+        ],
+        "wins": 3,
+        "ties": 91,
+        "losses": 2
+      },
+      "credit": {
+        "left": 0.018654576825371468,
+        "right": 0.01405238813189106,
+        "difference": 0.004602188693480408,
+        "interval": [
+          -0.014444509633766348,
+          0.023441462579928615
+        ],
+        "wins": 4,
+        "ties": 90,
+        "losses": 2
+      }
+    },
+    "manual_vs_stock": {
+      "admissible": {
+        "left": 0.09375,
+        "right": 0.0,
+        "difference": 0.09375,
+        "interval": [
+          0.078125,
+          0.11458333333333333
+        ],
+        "wins": 11,
+        "ties": 85,
+        "losses": 0
+      },
+      "credit": {
+        "left": 0.08395138454020899,
+        "right": 0.0,
+        "difference": 0.08395138454020899,
+        "interval": [
+          0.06938284814069628,
+          0.10195997811963735
+        ],
+        "wins": 11,
+        "ties": 85,
+        "losses": 0
+      }
+    },
+    "expanded_vs_tip": {
+      "admissible": {
+        "left": 0.3229166666666667,
+        "right": 0.3854166666666667,
+        "difference": -0.0625,
+        "interval": [
+          -0.140625,
+          0.015625
+        ],
+        "wins": 19,
+        "ties": 55,
+        "losses": 22
+      },
+      "credit": {
+        "left": 0.29468237722882423,
+        "right": 0.35417333497198705,
+        "difference": -0.05949095774316284,
+        "interval": [
+          -0.12959530108328698,
+          0.011174027177645963
+        ],
+        "wins": 26,
+        "ties": 38,
+        "losses": 32
+      }
+    }
+  },
+  "designs": {
+    "original": {
+      "torque": {
+        "trials": 192,
+        "states": {
+          "completed": 192
+        },
+        "passed": 0,
+        "pass_rate": 0.0,
+        "mean_credit": 0.0,
+        "completed_throughput": 0.3691928006493547,
+        "passed_throughput": null,
+        "completed_delivery": 0.7647150993706079,
+        "passed_work_ev": null,
+        "mean_peak_nn": 11.472183384355239,
+        "completed_failures": {
+          "ratio": 66,
+          "throughput": 191,
+          "settled": 192,
+          "support": 141,
+          "clearance": 63
+        }
+      },
+      "conditions": {
+        "warm": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.4114256032586175,
+          "passed_throughput": null,
+          "completed_delivery": 0.8096742524600503,
+          "passed_work_ev": null,
+          "mean_peak_nn": 12.415382598010188,
+          "completed_failures": {
+            "ratio": 28,
+            "throughput": 95,
+            "settled": 96,
+            "support": 79,
+            "clearance": 36
+          }
+        },
+        "rest": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.3269599980400919,
+          "passed_throughput": null,
+          "completed_delivery": 0.7197559462811652,
+          "passed_work_ev": null,
+          "mean_peak_nn": 10.528984170700289,
+          "completed_failures": {
+            "throughput": 96,
+            "settled": 96,
+            "support": 62,
+            "clearance": 27,
+            "ratio": 38
+          }
+        },
+        "prescribed": {
+          "trials": 96,
+          "states": {
+            "collision": 46,
+            "completed": 50
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 1.0014839048779007,
+          "passed_throughput": null,
+          "completed_delivery": 0.6242297023589332,
+          "passed_work_ev": null,
+          "mean_peak_nn": 23.097451141356938,
+          "completed_failures": {
+            "support": 50,
+            "clearance": 31
+          }
+        }
+      },
+      "speed": {
+        "29": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.4383452881849663,
+          "passed_throughput": null,
+          "completed_delivery": 0.7330355648667362,
+          "passed_work_ev": null,
+          "mean_peak_nn": 15.98847799439077,
+          "completed_failures": {
+            "ratio": 15,
+            "throughput": 63,
+            "settled": 64,
+            "support": 56,
+            "clearance": 54
+          }
+        },
+        "41": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.409588259408709,
+          "passed_throughput": null,
+          "completed_delivery": 0.7833874106933548,
+          "passed_work_ev": null,
+          "mean_peak_nn": 10.341463404585555,
+          "completed_failures": {
+            "throughput": 64,
+            "settled": 64,
+            "support": 48,
+            "ratio": 20,
+            "clearance": 9
+          }
+        },
+        "53": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.2596448543543889,
+          "passed_throughput": null,
+          "completed_delivery": 0.7777223225517325,
+          "passed_work_ev": null,
+          "mean_peak_nn": 8.086608754089387,
+          "completed_failures": {
+            "ratio": 31,
+            "throughput": 64,
+            "settled": 64,
+            "support": 37
+          }
+        }
+      },
+      "sensitivity": {
+        "count": 72,
+        "pass_changes": 0,
+        "mean_abs_credit_difference": 0.0
+      },
+      "warm_vs_prescribed": {
+        "admissible": {
+          "left": 0.0,
+          "right": 0.0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 96,
+          "losses": 0
+        },
+        "credit": {
+          "left": 0.0,
+          "right": 0.0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 96,
+          "losses": 0
+        }
+      },
+      "rest_vs_warm": {
+        "admissible": {
+          "left": 0.0,
+          "right": 0.0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 96,
+          "losses": 0
+        },
+        "credit": {
+          "left": 0.0,
+          "right": 0.0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 96,
+          "losses": 0
+        }
+      }
+    },
+    "adjusted": {
+      "torque": {
+        "trials": 192,
+        "states": {
+          "completed": 192
+        },
+        "passed": 33,
+        "pass_rate": 0.171875,
+        "mean_credit": 0.15502232564940888,
+        "completed_throughput": 0.82999378107775,
+        "passed_throughput": 0.9075414520327997,
+        "completed_delivery": 0.9539603942881606,
+        "passed_work_ev": 41.97912897706589,
+        "mean_peak_nn": 9.704199249818403,
+        "completed_failures": {
+          "settled": 111,
+          "support": 124,
+          "clearance": 110,
+          "throughput": 47,
+          "ratio": 3
+        }
+      },
+      "conditions": {
+        "warm": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 21,
+          "pass_rate": 0.21875,
+          "mean_credit": 0.20032645861649187,
+          "completed_throughput": 0.8747545381422014,
+          "passed_throughput": 0.9180555989651273,
+          "completed_delivery": 0.9777840868474993,
+          "passed_work_ev": 42.78352154389948,
+          "mean_peak_nn": 9.422354064383832,
+          "completed_failures": {
+            "settled": 59,
+            "support": 57,
+            "clearance": 50,
+            "throughput": 7
+          }
+        },
+        "rest": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 12,
+          "pass_rate": 0.125,
+          "mean_credit": 0.10971819268232585,
+          "completed_throughput": 0.7852330240132984,
+          "passed_throughput": 0.8891416949012262,
+          "completed_delivery": 0.9301367017288218,
+          "passed_work_ev": 40.57144198510711,
+          "mean_peak_nn": 9.986044435252975,
+          "completed_failures": {
+            "throughput": 40,
+            "settled": 52,
+            "support": 67,
+            "clearance": 60,
+            "ratio": 3
+          }
+        },
+        "prescribed": {
+          "trials": 96,
+          "states": {
+            "collision": 3,
+            "completed": 93
+          },
+          "passed": 58,
+          "pass_rate": 0.6041666666666666,
+          "mean_credit": 0.6041666666666666,
+          "completed_throughput": 1.0017808946710103,
+          "passed_throughput": 1.0008883474234758,
+          "completed_delivery": 0.5597140858785568,
+          "passed_work_ev": 46.477290452550285,
+          "mean_peak_nn": 8.648358472734303,
+          "completed_failures": {
+            "support": 29,
+            "clearance": 25
+          }
+        }
+      },
+      "speed": {
+        "29": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.8131615643991248,
+          "passed_throughput": null,
+          "completed_delivery": 0.9399329430050105,
+          "passed_work_ev": null,
+          "mean_peak_nn": 14.256538953818815,
+          "completed_failures": {
+            "settled": 39,
+            "support": 64,
+            "clearance": 60,
+            "throughput": 24
+          }
+        },
+        "41": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 3,
+          "pass_rate": 0.046875,
+          "mean_credit": 0.04178865211475358,
+          "completed_throughput": 0.8422516683046077,
+          "passed_throughput": 0.8982727014457749,
+          "completed_delivery": 0.9631537588786259,
+          "passed_work_ev": 44.75035932126671,
+          "mean_peak_nn": 9.321031940007455,
+          "completed_failures": {
+            "settled": 45,
+            "support": 52,
+            "clearance": 42,
+            "throughput": 17
+          }
+        },
+        "53": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 30,
+          "pass_rate": 0.46875,
+          "mean_credit": 0.42327832483347305,
+          "completed_throughput": 0.8345681105295171,
+          "passed_throughput": 0.9084683270915022,
+          "completed_delivery": 0.9587944809808453,
+          "passed_work_ev": 41.7020059426458,
+          "mean_peak_nn": 5.535026855628937,
+          "completed_failures": {
+            "settled": 27,
+            "ratio": 3,
+            "throughput": 6,
+            "clearance": 8,
+            "support": 8
+          }
+        }
+      },
+      "sensitivity": {
+        "count": 72,
+        "pass_changes": 4,
+        "mean_abs_credit_difference": 0.04935691866601586
+      },
+      "warm_vs_prescribed": {
+        "admissible": {
+          "left": 0.21875,
+          "right": 0.6041666666666666,
+          "difference": -0.3854166666666667,
+          "interval": [
+            -0.4583333333333333,
+            -0.3125
+          ],
+          "wins": 1,
+          "ties": 57,
+          "losses": 38
+        },
+        "credit": {
+          "left": 0.2003264586164919,
+          "right": 0.6041666666666666,
+          "difference": -0.4038402080501748,
+          "interval": [
+            -0.4743431768412107,
+            -0.3319622743276143
+          ],
+          "wins": 1,
+          "ties": 37,
+          "losses": 58
+        }
+      },
+      "rest_vs_warm": {
+        "admissible": {
+          "left": 0.125,
+          "right": 0.21875,
+          "difference": -0.09375,
+          "interval": [
+            -0.14583333333333334,
+            -0.041666666666666664
+          ],
+          "wins": 2,
+          "ties": 83,
+          "losses": 11
+        },
+        "credit": {
+          "left": 0.10971819268232585,
+          "right": 0.2003264586164919,
+          "difference": -0.09060826593416603,
+          "interval": [
+            -0.13704570561076895,
+            -0.044658417604970885
+          ],
+          "wins": 2,
+          "ties": 73,
+          "losses": 21
+        }
+      }
+    },
+    "model_search": {
+      "torque": {
+        "trials": 192,
+        "states": {
+          "completed": 192
+        },
+        "passed": 4,
+        "pass_rate": 0.020833333333333332,
+        "mean_credit": 0.018654576825371468,
+        "completed_throughput": 0.5977252738288781,
+        "passed_throughput": 0.8978457967965796,
+        "completed_delivery": 0.8233476911356776,
+        "passed_work_ev": 44.94755611321442,
+        "mean_peak_nn": 11.437207589189436,
+        "completed_failures": {
+          "throughput": 155,
+          "settled": 187,
+          "support": 164,
+          "clearance": 60,
+          "ratio": 9
+        }
+      },
+      "conditions": {
+        "warm": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 3,
+          "pass_rate": 0.03125,
+          "mean_credit": 0.02804068533072895,
+          "completed_throughput": 0.607087688207843,
+          "passed_throughput": 0.8984991908255852,
+          "completed_delivery": 0.8370117128168797,
+          "passed_work_ev": 45.042039429228396,
+          "mean_peak_nn": 11.619985517757405,
+          "completed_failures": {
+            "throughput": 74,
+            "settled": 93,
+            "support": 81,
+            "clearance": 30,
+            "ratio": 5
+          }
+        },
+        "rest": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 1,
+          "pass_rate": 0.010416666666666666,
+          "mean_credit": 0.009268468320013988,
+          "completed_throughput": 0.5883628594499134,
+          "passed_throughput": 0.8958856147095628,
+          "completed_delivery": 0.8096836694544759,
+          "passed_work_ev": 44.6641061651725,
+          "mean_peak_nn": 11.254429660621469,
+          "completed_failures": {
+            "throughput": 81,
+            "settled": 94,
+            "support": 83,
+            "clearance": 30,
+            "ratio": 4
+          }
+        },
+        "prescribed": {
+          "trials": 96,
+          "states": {
+            "collision": 17,
+            "completed": 79
+          },
+          "passed": 13,
+          "pass_rate": 0.13541666666666666,
+          "mean_credit": 0.13541666666666666,
+          "completed_throughput": 1.0016833901443756,
+          "passed_throughput": 1.0004748718101153,
+          "completed_delivery": 0.6009288181074084,
+          "passed_work_ev": 59.00426145750188,
+          "mean_peak_nn": 17.956691096206768,
+          "completed_failures": {
+            "support": 66,
+            "clearance": 39
+          }
+        }
+      },
+      "speed": {
+        "29": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.4928997074240487,
+          "passed_throughput": null,
+          "completed_delivery": 0.7552125006556928,
+          "passed_work_ev": null,
+          "mean_peak_nn": 15.188263767743038,
+          "completed_failures": {
+            "throughput": 62,
+            "settled": 64,
+            "support": 63,
+            "clearance": 53,
+            "ratio": 1
+          }
+        },
+        "41": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.6049919900531695,
+          "passed_throughput": null,
+          "completed_delivery": 0.8285158010842354,
+          "passed_work_ev": null,
+          "mean_peak_nn": 10.58878089795406,
+          "completed_failures": {
+            "throughput": 56,
+            "settled": 63,
+            "support": 64,
+            "clearance": 7,
+            "ratio": 4
+          }
+        },
+        "53": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 4,
+          "pass_rate": 0.0625,
+          "mean_credit": 0.05596373047611441,
+          "completed_throughput": 0.6952841240094162,
+          "passed_throughput": 0.8978457967965796,
+          "completed_delivery": 0.8863147716671052,
+          "passed_work_ev": 44.94755611321442,
+          "mean_peak_nn": 8.534578101871212,
+          "completed_failures": {
+            "throughput": 37,
+            "settled": 60,
+            "support": 37,
+            "ratio": 4
+          }
+        }
+      },
+      "sensitivity": {
+        "count": 72,
+        "pass_changes": 2,
+        "mean_abs_credit_difference": 0.026465232279161026
+      },
+      "warm_vs_prescribed": {
+        "admissible": {
+          "left": 0.03125,
+          "right": 0.13541666666666666,
+          "difference": -0.10416666666666667,
+          "interval": [
+            -0.15625,
+            -0.052083333333333336
+          ],
+          "wins": 0,
+          "ties": 86,
+          "losses": 10
+        },
+        "credit": {
+          "left": 0.02804068533072895,
+          "right": 0.13541666666666666,
+          "difference": -0.10737598133593772,
+          "interval": [
+            -0.15733590396346517,
+            -0.0607040318782959
+          ],
+          "wins": 0,
+          "ties": 83,
+          "losses": 13
+        }
+      },
+      "rest_vs_warm": {
+        "admissible": {
+          "left": 0.010416666666666666,
+          "right": 0.03125,
+          "difference": -0.020833333333333332,
+          "interval": [
+            -0.0625,
+            0.020833333333333332
+          ],
+          "wins": 1,
+          "ties": 92,
+          "losses": 3
+        },
+        "credit": {
+          "left": 0.009268468320013988,
+          "right": 0.02804068533072895,
+          "difference": -0.01877221701071496,
+          "interval": [
+            -0.055878380982452715,
+            0.018373147417337855
+          ],
+          "wins": 1,
+          "ties": 92,
+          "losses": 3
+        }
+      }
+    },
+    "uniform_search": {
+      "torque": {
+        "trials": 192,
+        "states": {
+          "completed": 192
+        },
+        "passed": 3,
+        "pass_rate": 0.015625,
+        "mean_credit": 0.01405238813189106,
+        "completed_throughput": 0.616888804901265,
+        "passed_throughput": 0.901367969385053,
+        "completed_delivery": 0.8241645553914613,
+        "passed_work_ev": 45.144989350016296,
+        "mean_peak_nn": 11.908886855661363,
+        "completed_failures": {
+          "throughput": 153,
+          "settled": 185,
+          "support": 168,
+          "clearance": 121,
+          "ratio": 7
+        }
+      },
+      "conditions": {
+        "warm": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 2,
+          "pass_rate": 0.020833333333333332,
+          "mean_credit": 0.01895472798330586,
+          "completed_throughput": 0.6248654065993697,
+          "passed_throughput": 0.9080478629099865,
+          "completed_delivery": 0.8355765167908706,
+          "passed_work_ev": 45.670759922123864,
+          "mean_peak_nn": 12.049501599442841,
+          "completed_failures": {
+            "throughput": 74,
+            "settled": 93,
+            "support": 84,
+            "clearance": 63,
+            "ratio": 3
+          }
+        },
+        "rest": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 1,
+          "pass_rate": 0.010416666666666666,
+          "mean_credit": 0.009150048280476261,
+          "completed_throughput": 0.6089122032031604,
+          "passed_throughput": 0.8880081823351859,
+          "completed_delivery": 0.8127525939920518,
+          "passed_work_ev": 44.093448205801174,
+          "mean_peak_nn": 11.768272111879881,
+          "completed_failures": {
+            "ratio": 4,
+            "throughput": 79,
+            "settled": 92,
+            "support": 84,
+            "clearance": 58
+          }
+        },
+        "prescribed": {
+          "trials": 96,
+          "states": {
+            "collision": 24,
+            "completed": 72
+          },
+          "passed": 17,
+          "pass_rate": 0.17708333333333334,
+          "mean_credit": 0.17708333333333334,
+          "completed_throughput": 1.0016092098980733,
+          "passed_throughput": 1.0005455663423706,
+          "completed_delivery": 0.6506892433746795,
+          "passed_work_ev": 57.95689373233354,
+          "mean_peak_nn": 14.410574886454306,
+          "completed_failures": {
+            "support": 55,
+            "clearance": 42
+          }
+        }
+      },
+      "speed": {
+        "29": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.5103066712422698,
+          "passed_throughput": null,
+          "completed_delivery": 0.7579803847003169,
+          "passed_work_ev": null,
+          "mean_peak_nn": 15.76906851157047,
+          "completed_failures": {
+            "throughput": 64,
+            "settled": 64,
+            "support": 62,
+            "clearance": 62,
+            "ratio": 2
+          }
+        },
+        "41": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.6025593479470723,
+          "passed_throughput": null,
+          "completed_delivery": 0.8205194876612532,
+          "passed_work_ev": null,
+          "mean_peak_nn": 10.92739353259947,
+          "completed_failures": {
+            "throughput": 54,
+            "settled": 63,
+            "support": 62,
+            "ratio": 4,
+            "clearance": 40
+          }
+        },
+        "53": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 3,
+          "pass_rate": 0.046875,
+          "mean_credit": 0.04215716439567318,
+          "completed_throughput": 0.737800395514453,
+          "passed_throughput": 0.901367969385053,
+          "completed_delivery": 0.8939937938128136,
+          "passed_work_ev": 45.144989350016296,
+          "mean_peak_nn": 9.030198522814146,
+          "completed_failures": {
+            "throughput": 35,
+            "settled": 58,
+            "support": 44,
+            "clearance": 19,
+            "ratio": 1
+          }
+        }
+      },
+      "sensitivity": {
+        "count": 72,
+        "pass_changes": 2,
+        "mean_abs_credit_difference": 0.024762602753728782
+      },
+      "warm_vs_prescribed": {
+        "admissible": {
+          "left": 0.020833333333333332,
+          "right": 0.17708333333333334,
+          "difference": -0.15625,
+          "interval": [
+            -0.20833333333333334,
+            -0.10416666666666667
+          ],
+          "wins": 0,
+          "ties": 81,
+          "losses": 15
+        },
+        "credit": {
+          "left": 0.01895472798330586,
+          "right": 0.17708333333333334,
+          "difference": -0.15812860535002746,
+          "interval": [
+            -0.20932809621517967,
+            -0.10690415739180065
+          ],
+          "wins": 0,
+          "ties": 79,
+          "losses": 17
+        }
+      },
+      "rest_vs_warm": {
+        "admissible": {
+          "left": 0.010416666666666666,
+          "right": 0.020833333333333332,
+          "difference": -0.010416666666666666,
+          "interval": [
+            -0.041666666666666664,
+            0.020833333333333332
+          ],
+          "wins": 1,
+          "ties": 93,
+          "losses": 2
+        },
+        "credit": {
+          "left": 0.009150048280476261,
+          "right": 0.01895472798330586,
+          "difference": -0.009804679702829599,
+          "interval": [
+            -0.03818131147095579,
+            0.018300096560952522
+          ],
+          "wins": 1,
+          "ties": 93,
+          "losses": 2
+        }
+      }
+    },
+    "manual": {
+      "torque": {
+        "trials": 192,
+        "states": {
+          "completed": 192
+        },
+        "passed": 18,
+        "pass_rate": 0.09375,
+        "mean_credit": 0.08395138454020899,
+        "completed_throughput": 0.6911099953212977,
+        "passed_throughput": 0.9062545172641244,
+        "completed_delivery": 0.8639395558747802,
+        "passed_work_ev": 43.81769863293263,
+        "mean_peak_nn": 14.580978849948735,
+        "completed_failures": {
+          "ratio": 10,
+          "throughput": 128,
+          "settled": 168,
+          "support": 146,
+          "clearance": 91
+        }
+      },
+      "conditions": {
+        "warm": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 9,
+          "pass_rate": 0.09375,
+          "mean_credit": 0.08599916115365513,
+          "completed_throughput": 0.7012782962496993,
+          "passed_throughput": 0.9206469975421755,
+          "completed_delivery": 0.8761475264054726,
+          "passed_work_ev": 46.04711049767109,
+          "mean_peak_nn": 14.872480966461717,
+          "completed_failures": {
+            "ratio": 6,
+            "throughput": 60,
+            "settled": 86,
+            "support": 74,
+            "clearance": 49
+          }
+        },
+        "rest": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 9,
+          "pass_rate": 0.09375,
+          "mean_credit": 0.08190360792676282,
+          "completed_throughput": 0.6809416943928962,
+          "passed_throughput": 0.8918620369860738,
+          "completed_delivery": 0.851731585344088,
+          "passed_work_ev": 41.58828676819419,
+          "mean_peak_nn": 14.289476733435757,
+          "completed_failures": {
+            "throughput": 68,
+            "settled": 82,
+            "support": 72,
+            "ratio": 4,
+            "clearance": 42
+          }
+        },
+        "prescribed": {
+          "trials": 96,
+          "states": {
+            "collision": 9,
+            "completed": 87
+          },
+          "passed": 14,
+          "pass_rate": 0.14583333333333334,
+          "mean_credit": 0.14583333333333334,
+          "completed_throughput": 1.003463765050953,
+          "passed_throughput": 1.0003204037179791,
+          "completed_delivery": 0.4898759506563133,
+          "passed_work_ev": 47.7072420144785,
+          "mean_peak_nn": 20.13017590156273,
+          "completed_failures": {
+            "support": 73,
+            "clearance": 57
+          }
+        }
+      },
+      "speed": {
+        "29": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.5725178886278719,
+          "passed_throughput": null,
+          "completed_delivery": 0.7997808505307676,
+          "passed_work_ev": null,
+          "mean_peak_nn": 19.787801388181553,
+          "completed_failures": {
+            "ratio": 6,
+            "throughput": 59,
+            "settled": 61,
+            "support": 64,
+            "clearance": 50
+          }
+        },
+        "41": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 16,
+          "pass_rate": 0.25,
+          "mean_credit": 0.2238424497378546,
+          "completed_throughput": 0.7469782156746905,
+          "passed_throughput": 0.9072223673140417,
+          "completed_delivery": 0.8914945489608407,
+          "passed_work_ev": 43.67047518290191,
+          "mean_peak_nn": 12.919630935266017,
+          "completed_failures": {
+            "throughput": 37,
+            "settled": 46,
+            "support": 48,
+            "clearance": 26,
+            "ratio": 1
+          }
+        },
+        "53": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 2,
+          "pass_rate": 0.03125,
+          "mean_credit": 0.02801170388277235,
+          "completed_throughput": 0.7538338816613305,
+          "passed_throughput": 0.8985117168647873,
+          "completed_delivery": 0.9005432681327323,
+          "passed_work_ev": 44.99548623317841,
+          "mean_peak_nn": 11.035504226398643,
+          "completed_failures": {
+            "settled": 61,
+            "throughput": 32,
+            "support": 34,
+            "clearance": 15,
+            "ratio": 3
+          }
+        }
+      },
+      "sensitivity": {
+        "count": 72,
+        "pass_changes": 1,
+        "mean_abs_credit_difference": 0.013978475186294352
+      },
+      "warm_vs_prescribed": {
+        "admissible": {
+          "left": 0.09375,
+          "right": 0.14583333333333334,
+          "difference": -0.052083333333333336,
+          "interval": [
+            -0.09375,
+            -0.010416666666666666
+          ],
+          "wins": 7,
+          "ties": 77,
+          "losses": 12
+        },
+        "credit": {
+          "left": 0.08599916115365515,
+          "right": 0.14583333333333334,
+          "difference": -0.05983417217967819,
+          "interval": [
+            -0.09870647360195621,
+            -0.020227825507451426
+          ],
+          "wins": 7,
+          "ties": 75,
+          "losses": 14
+        }
+      },
+      "rest_vs_warm": {
+        "admissible": {
+          "left": 0.09375,
+          "right": 0.09375,
+          "difference": 0.0,
+          "interval": [
+            -0.03125,
+            0.041666666666666664
+          ],
+          "wins": 2,
+          "ties": 92,
+          "losses": 2
+        },
+        "credit": {
+          "left": 0.08190360792676284,
+          "right": 0.08599916115365515,
+          "difference": -0.004095553226892315,
+          "interval": [
+            -0.03328105654110322,
+            0.031454190437613355
+          ],
+          "wins": 2,
+          "ties": 85,
+          "losses": 9
+        }
+      }
+    },
+    "stock": {
+      "torque": {
+        "trials": 192,
+        "states": {
+          "completed": 192
+        },
+        "passed": 0,
+        "pass_rate": 0.0,
+        "mean_credit": 0.0,
+        "completed_throughput": 0.3257525366657622,
+        "passed_throughput": null,
+        "completed_delivery": 0.7341760514592007,
+        "passed_work_ev": null,
+        "mean_peak_nn": 12.747825772725818,
+        "completed_failures": {
+          "ratio": 83,
+          "throughput": 190,
+          "settled": 192,
+          "support": 169,
+          "clearance": 35
+        }
+      },
+      "conditions": {
+        "warm": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.39256539504393445,
+          "passed_throughput": null,
+          "completed_delivery": 0.7790458952402565,
+          "passed_work_ev": null,
+          "mean_peak_nn": 13.985383497641038,
+          "completed_failures": {
+            "ratio": 29,
+            "throughput": 95,
+            "settled": 96,
+            "support": 95,
+            "clearance": 23
+          }
+        },
+        "rest": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.25893967828758996,
+          "passed_throughput": null,
+          "completed_delivery": 0.6893062076781452,
+          "passed_work_ev": null,
+          "mean_peak_nn": 11.510268047810593,
+          "completed_failures": {
+            "throughput": 95,
+            "settled": 96,
+            "support": 74,
+            "ratio": 54,
+            "clearance": 12
+          }
+        },
+        "prescribed": {
+          "trials": 96,
+          "states": {
+            "collision": 37,
+            "completed": 59
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 1.002166370060361,
+          "passed_throughput": null,
+          "completed_delivery": 0.5657693747547337,
+          "passed_work_ev": null,
+          "mean_peak_nn": 28.05411598546029,
+          "completed_failures": {
+            "support": 59,
+            "clearance": 41
+          }
+        }
+      },
+      "speed": {
+        "29": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.3402757642221108,
+          "passed_throughput": null,
+          "completed_delivery": 0.6825495344233874,
+          "passed_work_ev": null,
+          "mean_peak_nn": 16.139678487723053,
+          "completed_failures": {
+            "ratio": 22,
+            "throughput": 63,
+            "settled": 64,
+            "support": 62,
+            "clearance": 34
+          }
+        },
+        "41": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.3472024933949636,
+          "passed_throughput": null,
+          "completed_delivery": 0.7421848823857125,
+          "passed_work_ev": null,
+          "mean_peak_nn": 11.415399559166554,
+          "completed_failures": {
+            "ratio": 26,
+            "throughput": 63,
+            "settled": 64,
+            "support": 53,
+            "clearance": 1
+          }
+        },
+        "53": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.28977935238021213,
+          "passed_throughput": null,
+          "completed_delivery": 0.7777937375685029,
+          "passed_work_ev": null,
+          "mean_peak_nn": 10.688399271287842,
+          "completed_failures": {
+            "throughput": 64,
+            "settled": 64,
+            "support": 54,
+            "ratio": 35
+          }
+        }
+      },
+      "sensitivity": {
+        "count": 72,
+        "pass_changes": 0,
+        "mean_abs_credit_difference": 0.0
+      },
+      "warm_vs_prescribed": {
+        "admissible": {
+          "left": 0.0,
+          "right": 0.0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 96,
+          "losses": 0
+        },
+        "credit": {
+          "left": 0.0,
+          "right": 0.0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 96,
+          "losses": 0
+        }
+      },
+      "rest_vs_warm": {
+        "admissible": {
+          "left": 0.0,
+          "right": 0.0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 96,
+          "losses": 0
+        },
+        "credit": {
+          "left": 0.0,
+          "right": 0.0,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 96,
+          "losses": 0
+        }
+      }
+    },
+    "tip": {
+      "torque": {
+        "trials": 192,
+        "states": {
+          "completed": 192
+        },
+        "passed": 74,
+        "pass_rate": 0.3854166666666667,
+        "mean_credit": 0.35417333497198705,
+        "completed_throughput": 0.8833101194431778,
+        "passed_throughput": 0.9242870290983795,
+        "completed_delivery": 0.9694510596317535,
+        "passed_work_ev": 36.00883791478768,
+        "mean_peak_nn": 8.715206483300134,
+        "completed_failures": {
+          "settled": 55,
+          "support": 108,
+          "clearance": 102,
+          "throughput": 17
+        }
+      },
+      "conditions": {
+        "warm": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 46,
+          "pass_rate": 0.4791666666666667,
+          "mean_credit": 0.44767771594407596,
+          "completed_throughput": 0.9091112850189275,
+          "passed_throughput": 0.935083645734449,
+          "completed_delivery": 0.9841612463559569,
+          "passed_work_ev": 37.34452759473305,
+          "mean_peak_nn": 8.07176880413673,
+          "completed_failures": {
+            "settled": 23,
+            "support": 47,
+            "clearance": 44,
+            "throughput": 3
+          }
+        },
+        "rest": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 28,
+          "pass_rate": 0.2916666666666667,
+          "mean_credit": 0.2606689539998981,
+          "completed_throughput": 0.8575089538674282,
+          "passed_throughput": 0.9065497303391217,
+          "completed_delivery": 0.9547408729075498,
+          "passed_work_ev": 33.81449058344883,
+          "mean_peak_nn": 9.35864416246354,
+          "completed_failures": {
+            "support": 61,
+            "clearance": 58,
+            "throughput": 14,
+            "settled": 32
+          }
+        },
+        "prescribed": {
+          "trials": 96,
+          "states": {
+            "completed": 93,
+            "collision": 3
+          },
+          "passed": 67,
+          "pass_rate": 0.6979166666666666,
+          "mean_credit": 0.6979166666666666,
+          "completed_throughput": 1.0019447080875679,
+          "passed_throughput": 1.0009147498302269,
+          "completed_delivery": 0.707810549898883,
+          "passed_work_ev": 44.30693385407882,
+          "mean_peak_nn": 7.029637019051818,
+          "completed_failures": {
+            "support": 22,
+            "clearance": 26
+          }
+        }
+      },
+      "speed": {
+        "29": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.8424967533062275,
+          "passed_throughput": null,
+          "completed_delivery": 0.9508202824932939,
+          "passed_work_ev": null,
+          "mean_peak_nn": 12.87744470764787,
+          "completed_failures": {
+            "settled": 24,
+            "support": 64,
+            "clearance": 64,
+            "throughput": 15
+          }
+        },
+        "41": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 24,
+          "pass_rate": 0.375,
+          "mean_credit": 0.34111162752488855,
+          "completed_throughput": 0.887250163541379,
+          "passed_throughput": 0.9178465623125934,
+          "completed_delivery": 0.9704173518696195,
+          "passed_work_ev": 39.29910338573067,
+          "mean_peak_nn": 8.094270516100458,
+          "completed_failures": {
+            "settled": 25,
+            "support": 36,
+            "clearance": 31,
+            "throughput": 2
+          }
+        },
+        "53": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 50,
+          "pass_rate": 0.78125,
+          "mean_credit": 0.7214083773910727,
+          "completed_throughput": 0.9201834414819269,
+          "passed_throughput": 0.9273784531555564,
+          "completed_delivery": 0.9871155445323467,
+          "passed_work_ev": 34.42951048873503,
+          "mean_peak_nn": 5.1739042261520725,
+          "completed_failures": {
+            "settled": 6,
+            "clearance": 7,
+            "support": 8
+          }
+        }
+      },
+      "sensitivity": {
+        "count": 72,
+        "pass_changes": 2,
+        "mean_abs_credit_difference": 0.02586249356697821
+      },
+      "warm_vs_prescribed": {
+        "admissible": {
+          "left": 0.4791666666666667,
+          "right": 0.6979166666666666,
+          "difference": -0.21875,
+          "interval": [
+            -0.3020833333333333,
+            -0.13541666666666666
+          ],
+          "wins": 2,
+          "ties": 71,
+          "losses": 23
+        },
+        "credit": {
+          "left": 0.44767771594407596,
+          "right": 0.6979166666666666,
+          "difference": -0.25023895072259067,
+          "interval": [
+            -0.3299652077718106,
+            -0.17048824531353196
+          ],
+          "wins": 2,
+          "ties": 27,
+          "losses": 67
+        }
+      },
+      "rest_vs_warm": {
+        "admissible": {
+          "left": 0.2916666666666667,
+          "right": 0.4791666666666667,
+          "difference": -0.1875,
+          "interval": [
+            -0.25,
+            -0.125
+          ],
+          "wins": 3,
+          "ties": 72,
+          "losses": 21
+        },
+        "credit": {
+          "left": 0.2606689539998981,
+          "right": 0.44767771594407596,
+          "difference": -0.18700876194417795,
+          "interval": [
+            -0.2436023040596779,
+            -0.13018195261296694
+          ],
+          "wins": 3,
+          "ties": 47,
+          "losses": 46
+        }
+      }
+    },
+    "expanded": {
+      "torque": {
+        "trials": 192,
+        "states": {
+          "completed": 192
+        },
+        "passed": 62,
+        "pass_rate": 0.3229166666666667,
+        "mean_credit": 0.29468237722882423,
+        "completed_throughput": 0.8875444226043877,
+        "passed_throughput": 0.9184450391834492,
+        "completed_delivery": 0.9762256478533607,
+        "passed_work_ev": 37.533790115380725,
+        "mean_peak_nn": 8.646730489056297,
+        "completed_failures": {
+          "support": 97,
+          "clearance": 106,
+          "throughput": 14,
+          "settled": 68
+        }
+      },
+      "conditions": {
+        "warm": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 37,
+          "pass_rate": 0.3854166666666667,
+          "mean_credit": 0.3592382479743934,
+          "completed_throughput": 0.908538964221593,
+          "passed_throughput": 0.9326269682900983,
+          "completed_delivery": 0.9891497360669317,
+          "passed_work_ev": 39.93630303287875,
+          "mean_peak_nn": 8.121001877619113,
+          "completed_failures": {
+            "support": 42,
+            "clearance": 48,
+            "settled": 39,
+            "throughput": 2
+          }
+        },
+        "rest": {
+          "trials": 96,
+          "states": {
+            "completed": 96
+          },
+          "passed": 25,
+          "pass_rate": 0.2604166666666667,
+          "mean_credit": 0.23012650648325506,
+          "completed_throughput": 0.8665498809871824,
+          "passed_throughput": 0.897455784105608,
+          "completed_delivery": 0.96330155963979,
+          "passed_work_ev": 33.97807099748366,
+          "mean_peak_nn": 9.172459100493485,
+          "completed_failures": {
+            "throughput": 12,
+            "settled": 29,
+            "support": 55,
+            "clearance": 58
+          }
+        },
+        "prescribed": {
+          "trials": 96,
+          "states": {
+            "completed": 94,
+            "collision": 2
+          },
+          "passed": 77,
+          "pass_rate": 0.8020833333333334,
+          "mean_credit": 0.8020833333333334,
+          "completed_throughput": 1.0015207759313889,
+          "passed_throughput": 1.0009914537617692,
+          "completed_delivery": 0.6399069152407951,
+          "passed_work_ev": 44.12839844974652,
+          "mean_peak_nn": 6.061575564256393,
+          "completed_failures": {
+            "clearance": 15,
+            "support": 9
+          }
+        }
+      },
+      "speed": {
+        "29": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 0,
+          "pass_rate": 0.0,
+          "mean_credit": 0.0,
+          "completed_throughput": 0.8629340734106823,
+          "passed_throughput": null,
+          "completed_delivery": 0.9611869454099593,
+          "passed_work_ev": null,
+          "mean_peak_nn": 12.628037398537815,
+          "completed_failures": {
+            "support": 64,
+            "clearance": 62,
+            "throughput": 12,
+            "settled": 28
+          }
+        },
+        "41": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 24,
+          "pass_rate": 0.375,
+          "mean_credit": 0.33567264350222037,
+          "completed_throughput": 0.8877736407064638,
+          "passed_throughput": 0.9050328091862193,
+          "completed_delivery": 0.9792561639174866,
+          "passed_work_ev": 37.779180428787356,
+          "mean_peak_nn": 7.9315820415345755,
+          "completed_failures": {
+            "settled": 24,
+            "clearance": 35,
+            "support": 24,
+            "throughput": 2
+          }
+        },
+        "53": {
+          "trials": 64,
+          "states": {
+            "completed": 64
+          },
+          "passed": 38,
+          "pass_rate": 0.59375,
+          "mean_credit": 0.5483744881842523,
+          "completed_throughput": 0.9119255536960171,
+          "passed_throughput": 0.9269159212869627,
+          "completed_delivery": 0.9882338342326368,
+          "passed_work_ev": 37.37880675954496,
+          "mean_peak_nn": 5.380572027096505,
+          "completed_failures": {
+            "settled": 16,
+            "clearance": 9,
+            "support": 9
+          }
+        }
+      },
+      "sensitivity": {
+        "count": 72,
+        "pass_changes": 6,
+        "mean_abs_credit_difference": 0.07698882134101775
+      },
+      "warm_vs_prescribed": {
+        "admissible": {
+          "left": 0.3854166666666667,
+          "right": 0.8020833333333334,
+          "difference": -0.4166666666666667,
+          "interval": [
+            -0.4895833333333333,
+            -0.3333333333333333
+          ],
+          "wins": 0,
+          "ties": 56,
+          "losses": 40
+        },
+        "credit": {
+          "left": 0.3592382479743934,
+          "right": 0.8020833333333334,
+          "difference": -0.4428450853589399,
+          "interval": [
+            -0.5149473586992049,
+            -0.36544937032370217
+          ],
+          "wins": 0,
+          "ties": 19,
+          "losses": 77
+        }
+      },
+      "rest_vs_warm": {
+        "admissible": {
+          "left": 0.2604166666666667,
+          "right": 0.3854166666666667,
+          "difference": -0.125,
+          "interval": [
+            -0.21875,
+            -0.041666666666666664
+          ],
+          "wins": 7,
+          "ties": 70,
+          "losses": 19
+        },
+        "credit": {
+          "left": 0.23012650648325506,
+          "right": 0.3592382479743934,
+          "difference": -0.12911174149113833,
+          "interval": [
+            -0.20848198115027866,
+            -0.052837418504406465
+          ],
+          "wins": 7,
+          "ties": 52,
+          "losses": 37
+        }
+      }
+    }
+  }
+}

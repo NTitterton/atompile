@@ -1,0 +1,54 @@
+{
+  "base": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "adapted": true,
+  "split": "test",
+  "scores": {
+    "site": {
+      "correct": 120,
+      "total": 120
+    },
+    "brief": {
+      "correct": 90,
+      "total": 96
+    }
+  },
+  "errors": [
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":4,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\":\"A11x11\",\"load_nn\":4,\"goal\":\"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":2,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\":\"A11x11\",\"load_nn\":2,\"goal\":\"light\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":1.5,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\":\"A11x11\",\"load_nn\":1.5,\"goal\":\"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":4,\"goal\":\"light\"}",
+      "predicted": "{\"shaft\":\"A11x11\",\"load_nn\":4,\"goal\":\"light\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":8,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\":\"A11x11\",\"load_nn\":8,\"goal\":\"smooth\"}"
+    },
+    {
+      "task": "brief",
+      "source": "A11x17",
+      "expected": "{\"shaft\":\"A11x17\",\"load_nn\":6,\"goal\":\"smooth\"}",
+      "predicted": "{\"shaft\":\"A11x11\",\"load_nn\":6,\"goal\":\"smooth\"}"
+    }
+  ]
+}

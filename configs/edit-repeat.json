@@ -1,0 +1,19 @@
+{
+  "version": "edit-repeat-v1",
+  "prompt": "Do the two earlier assembly checkpoints change their relative performance after correcting edit frequencies?",
+  "source": "All 128 in the frozen library test, including 32 with the gears in reverse order.",
+  "arms": ["supervised_original", "supervised_adjusted", "supervised_uniform", "self_play_original", "self_play_adjusted", "self_play_uniform"],
+  "primary": "Mean admissible delivery, zero for failure, adjusted self-play minus adjusted supervised across all 128 requests.",
+  "contrasts": [
+    ["self_play_adjusted", "supervised_adjusted"],
+    ["self_play_original", "supervised_original"],
+    ["self_play_adjusted", "self_play_original"],
+    ["self_play_adjusted", "self_play_uniform"],
+    ["supervised_adjusted", "supervised_original"],
+    ["supervised_adjusted", "supervised_uniform"]
+  ],
+  "secondary": "Report whole-request utility, condition pass rates, full panels, site count, shared successes, individual mesh orders, and changes in the self-play advantage from adjustment.",
+  "selection": "Single proposals at greedy mounts. Preserve both earlier selected epochs and the current separate library study.",
+  "uniform": "Use the same randomly chosen pair of cuts for each policy per window. Key the original code sampler by repeat/<zero-based index>.",
+  "bootstrap": {"seed": 267113, "draws": 8192, "strata": ["pair", "load", "pitch"], "interval": [0.025, 0.975]}
+}

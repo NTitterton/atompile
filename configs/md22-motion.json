@@ -1,0 +1,25 @@
+{
+  "version": "md22-motion-v1",
+  "trajectories": {
+    "md22-cage": {"name": "md22_buckyball-catcher", "frames": 6102, "atoms": 148},
+    "md22-tube": {"name": "md22_double-walled_nanotube", "frames": 5032, "atoms": 370}
+  },
+  "work": {
+    "minimum_absolute_energy_ev_for_sign": 0.05,
+    "orders": ["trajectory", "source_row"],
+    "interval": "two successive frame numbers",
+    "estimate": "negative mean of endpoint forces dotted into site displacements"
+  },
+  "direction": {
+    "seed": 112599,
+    "blocks_per_source": 16,
+    "frames_per_block": 8,
+    "sites_per_element": 2,
+    "atomic_numbers": [6, 1],
+    "metric": "mean signed alignment with normalized force",
+    "policies": ["away", "radial", "placement", "force"],
+    "primary": ["force", "placement"],
+    "bootstrap": {"draws": 4096, "seed": 726110, "unit": "contiguous frame block within source"},
+    "replacement": false
+  }
+}

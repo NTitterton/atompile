@@ -1,0 +1,112 @@
+{
+  "recipe": "c6f85811fc596aeb3742d88d99fecc897f59562be9e6b7c0f9db7b725c86e1fe",
+  "model": "gpt-oss",
+  "phase": "sft",
+  "parameters": 2904192,
+  "best": {
+    "epoch": 1,
+    "validation": {
+      "count": 72,
+      "score": 0.05873088962274542,
+      "conditions": 288,
+      "completed": 262,
+      "states": {
+        "completed": 262,
+        "collision": 26
+      },
+      "pass_count": 183,
+      "all_pass": 29,
+      "accurate": 262,
+      "delivery_on_accurate": 0.7300030255472212,
+      "delivery_with_pass_credit": 0.4835593773052569,
+      "changed_teeth": 72,
+      "assemblies": 47,
+      "components": {
+        "S16-S16": 0.4815189408650305,
+        "S8-S8": -0.22623535775794432,
+        "S8-S16": -0.07909091423885
+      },
+      "pairs": {
+        "S16-S16": {
+          "count": 24,
+          "score": 0.4815189408650305,
+          "conditions": 96,
+          "completed": 95,
+          "states": {
+            "completed": 95,
+            "collision": 1
+          },
+          "pass_count": 87,
+          "all_pass": 17,
+          "accurate": 95,
+          "delivery_on_accurate": 0.7804088124758317,
+          "delivery_with_pass_credit": 0.7246558067993637,
+          "changed_teeth": 24,
+          "assemblies": 17
+        },
+        "S8-S8": {
+          "count": 24,
+          "score": -0.22623535775794432,
+          "conditions": 96,
+          "completed": 81,
+          "states": {
+            "completed": 81,
+            "collision": 15
+          },
+          "pass_count": 45,
+          "all_pass": 4,
+          "accurate": 81,
+          "delivery_on_accurate": 0.7726022372495841,
+          "delivery_with_pass_credit": 0.3793612767774641,
+          "changed_teeth": 24,
+          "assemblies": 15
+        },
+        "S8-S16": {
+          "count": 24,
+          "score": -0.07909091423885,
+          "conditions": 96,
+          "completed": 86,
+          "states": {
+            "completed": 86,
+            "collision": 10
+          },
+          "pass_count": 51,
+          "all_pass": 8,
+          "accurate": 86,
+          "delivery_on_accurate": 0.6341997010575764,
+          "delivery_with_pass_credit": 0.3466610483389429,
+          "changed_teeth": 24,
+          "assemblies": 15
+        }
+      }
+    },
+    "sha256": "cdd87111faeca445704317e42208cd94cfbe862e52144acf916ca7b659d7fe4e",
+    "predictions": "3cd16be16cac73ea0619cb5919a0933e661c6bd73b90f85d79b295e2a5ded1de",
+    "validation_seconds": 1.974,
+    "training": {
+      "updates": 56,
+      "ce": 2.722475081561478,
+      "accuracy": 0.18475115194882233,
+      "loss": 2.7247500167987138,
+      "format_nll": 0.04549846547592164,
+      "rows": 6912,
+      "tokens": 1810902,
+      "duels": 0,
+      "attention_lr": 5.920728646598349e-05,
+      "head_lr": 0.0002808614307478477,
+      "grad_norm": 10.586598225627784,
+      "seconds": 331.2329127143603
+    }
+  },
+  "score": 0.05873088962274542,
+  "initial": -0.36103419608832893,
+  "best_update": 1,
+  "epochs": 4,
+  "updates": 224,
+  "train_seconds": 1323.4864751790883,
+  "tokens": 7243608,
+  "duels": 0,
+  "peak_allocated_gb": 65.318234624,
+  "history_sha256": "443fcb6b8679ad967b98a0013719dbe65e7d9aefe66be2db28ce88ee937adc78",
+  "cloud_usd": 0
+}

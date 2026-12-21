@@ -1,0 +1,21 @@
+{
+  "version": "guided-search-v1",
+  "seeds": [347, 751, 1051],
+  "models": ["assembly", "assembly-s8-s8", "assembly-s16-s16", "assembly-s16-s8"],
+  "sampling": {
+    "rounds": 4,
+    "width": 8,
+    "elite": 4,
+    "keep": 3,
+    "temperature": 1.4,
+    "uniform": 0.2,
+    "previous_weight": 0.5,
+    "prior_weight": 0.1
+  },
+  "suite": {
+    "screen": {"seed": 182304, "pitches": 2, "dt": 0.02, "counts": [1, 1, 0]},
+    "refine": {"seed": 874946, "pitches": 4, "dt": 0.01, "counts": [2, 1, 1]},
+    "test": {"seed": 327614, "pitches": "cycle", "dt": 0.01, "counts": [4, 4, 4]}
+  },
+  "variation": {"span": 0.25, "axial": 0.90, "scale": 0.01, "speed_factor": 0.75, "load_factor": 1.4}
+}

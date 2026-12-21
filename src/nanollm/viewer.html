@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AtomPile · Bearing inspection</title>
+<style>
+:root{--paper:#f5f6f8;--panel:#fff;--ink:#132638;--quiet:#506174;--rule:#d8dfe6;--core:#0b7890;--shell:#bd561d;--atom:#8797ab;--well:#eef3f7;--trace:#0b7890;--dot:#b94613;--shine:#fff;--deep:#162638}
+@media(prefers-color-scheme:dark){:root{--paper:#111820;--panel:#17222f;--ink:#f1f6fb;--quiet:#b3c1cf;--rule:#334456;--core:#43d7ea;--shell:#ffa96d;--atom:#bac9d5;--well:#111d28;--trace:#6ed0e0;--dot:#ffad72;--shine:#fff;--deep:#0e1926}}
+*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,40px);font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+main{max-width:1130px;margin:auto}header,.row,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:8px 0 24px}h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,36px);font-weight:610;letter-spacing:-.04em;line-height:1.18}
+h2{font-size:17px;font-weight:590;letter-spacing:-.018em}code,output,.overline,.labels{font:13px/1.4 ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
+.overline{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--core);font-weight:660;margin-bottom:8px}code{overflow-wrap:anywhere}
+article{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(325px,1fr);border:1px solid var(--rule);border-radius:18px;overflow:hidden;background:var(--panel)}
+section,aside{min-width:0}section{padding:20px;background:var(--well);display:flex;flex-direction:column;justify-content:space-between}
+aside{padding:clamp(18px,2.5vw,29px);border-left:1px solid var(--rule)}small,footer,.labels,.hint{font-size:13px;color:var(--quiet)}footer{margin-top:14px;max-width:86ch}
+.legend{justify-content:start;gap:14px;font-size:13px}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--swatch)}
+button,select{font:inherit;color:var(--ink);border-radius:8px;border:1px solid var(--rule);background:var(--panel);padding:8px 12px;min-height:40px;cursor:pointer}button:hover,select:hover{border-color:var(--core)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+nav{gap:6px;justify-content:start}nav button{font-size:13px}#scene{width:100%;height:clamp(310px,39vw,495px);touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}#curve{display:block;width:100%;height:155px;touch-action:pan-y;cursor:crosshair}
+.labels{display:flex;justify-content:space-between;font-size:12px;margin-bottom:18px}
+select{width:100%;margin:9px 0 26px}hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
+input[type=range]{width:100%;accent-color:var(--core);margin:10px 0 0;height:24px;cursor:pointer}
+output{text-align:right}#energy{font-size:19px;color:var(--core)}.reading{min-height:32px}.hint{margin:6px 0 10px}
+@media(max-width:820px){article{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--rule)}#scene{height:clamp(240px,70vw,425px)}section{padding:16px}header{padding-bottom:16px}#curve{height:115px}}
+@media(pointer:coarse){button,select{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="overline">AtomPile &nbsp;/&nbsp; Rotary bearings</p><h1>Carbon nanotube bearing</h1></div>
+<code id="recipe"></code>
+</header>
+<article>
+<section>
+<div class="legend"><span style="--swatch:var(--core)" id="shaft"></span><span style="--swatch:var(--shell)" id="sleeve"></span><span style="--swatch:var(--atom)">Hydrogen</span></div>
+<canvas id="scene" role="img" aria-label="Shaft and sleeve in three dimensions. Drag to change the viewpoint."></canvas>
+<div class="row">
+<nav aria-label="View">
+<button id="cut" aria-pressed="true">Cutaway</button>
+<button id="both" aria-pressed="false">Assembled</button>
+<button id="end" aria-pressed="false">End view</button>
+</nav>
+<small id="total"></small>
+</div>
+</section>
+<aside>
+<h2><label for="probe">Shaft displacement</label></h2>
+<select id="probe"></select>
+<div class="row"><h2>Energy above minimum</h2><output id="energy"></output></div>
+<p class="hint">One repeat of the shaft’s rotation</p>
+<canvas id="curve" role="img" aria-label="Energy relative to the minimum at this displacement. Use the rotation slider to explore the measured samples."></canvas>
+<div class="labels"><span>0°</span><span id="period"></span></div>
+<div class="row"><button id="play">Play rotation</button><output id="degrees" for="step"></output></div>
+<input id="step" aria-label="Rotation angle" type="range" value="0" min="0" step="1">
+<hr>
+<div class="row reading"><span>Torque around axis</span><output id="torque"></output></div>
+<div class="row reading"><span>Rotation barrier</span><output id="barrier"></output></div>
+</aside>
+</article>
+<footer>Rigid LAMMPS scan with the AIREBO potential. Each point is a sampled pose. Playback speed is illustrative. The cutaway hides the front of the sleeve, while the energy and torque include all atoms.</footer>
+</main>
+<script id="data" type="application/json">__BEARING_DATA__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), d=JSON.parse(el("data").textContent);
+const n=d.counts[0], size=d.z.length, steps=d.energy[0].length, period=360/d.orders;
+const color=name=>getComputedStyle(document.documentElement).getPropertyValue("--"+name).trim();
+let colors, view="cut", yaw=.25, tilt=.59, frame=0, probe=1, playing=false, previous=0;
+const radius=Math.max(...d.pos.map(p=>Math.hypot(...p)))+1.7;
+const fmt=x=>Number(x.toPrecision(4)).toString();
+el("recipe").textContent=d.id;
+el("shaft").textContent="Shaft "+d.shaft;
+el("sleeve").textContent="Sleeve "+d.sleeve;
+el("total").textContent=size.toLocaleString("en-US")+" atoms";
+el("step").max=steps;
+el("period").textContent=fmt(period)+"°";
+d.offsets.forEach(([x,y,z],i)=>{
+  const text=i===0?"Centered":"("+[x,y,z].join(", ")+") Å";
+  el("probe").add(new Option(text,i));
+});
+el("probe").value=probe;
+function surface(id){
+  const c=el(id), w=c.clientWidth, h=c.clientHeight, scale=Math.min(3,window.devicePixelRatio||1);
+  if(c.width!==Math.round(w*scale)||c.height!==Math.round(h*scale)){
+    c.width=Math.round(w*scale);c.height=Math.round(h*scale);
+  }
+  const ctx=c.getContext("2d");ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
+  return {ctx,w,h};
+}
+function rotate(){
+  const {ctx,w,h}=surface("scene");
+  const scale=Math.min(w,h)/2/radius, roll=view==="end"?0:.42;
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const cr=Math.cos(roll),sr=Math.sin(roll);
+  const angle=frame/steps*period*Math.PI/180, co=Math.cos(angle),si=Math.sin(angle);
+  const [dx,dy,dz]=d.offsets[probe];
+  const pos=d.pos.map(([x,y,z],i)=>{
+    if(i<n){[x,y,z]=[co*x-si*y+dx,si*x+co*y+dy,z+dz]}
+    const u=x*ca-y*sa,v=x*sa+y*ca,q=z*ct+u*st,depth=z*st-u*ct;
+    if(view==="cut"&&i>=n&&u<-.8)return null;
+    const ink=d.z[i]===1?colors.atom:i<n?colors.core:colors.shell;
+    return [w*.5+(q*cr-v*sr)*scale,h*.5-(q*sr+v*cr)*scale,depth,ink];
+  });
+  const shapes=[];
+  for(const [i,j] of d.bonds){
+    const a=pos[i],b=pos[j];if(!a||!b)continue;
+    shapes.push([(a[2]+b[2])/2-.3,i,j]);
+  }
+  pos.forEach((p,i)=>{if(p)shapes.push([p[2],i,-1])});
+  shapes.sort((a,b)=>a[0]-b[0]);ctx.lineCap="round";
+  for(const [depth,i,j] of shapes){
+    const [x,y,,ink]=pos[i];ctx.globalAlpha=.78+.2*depth/radius;
+    if(j>=0){
+      const b=pos[j];ctx.strokeStyle=i<n?colors.core:colors.shell;
+      ctx.lineWidth=Math.max(1,scale*(d.z[j]===1?.09:.13));
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    }else{
+      const r=scale*(d.z[i]===1?.195:.33);
+      const shade=ctx.createRadialGradient(x-r*.32,y-r*.36,r*.02,x,y,r);
+      shade.addColorStop(0,colors.shine);shade.addColorStop(.34,ink);shade.addColorStop(.8,ink);shade.addColorStop(1,colors.deep);
+      ctx.fillStyle=shade;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+}
+function draw(){
+  rotate();
+  const {ctx,w,h}=surface("curve"), values=d.energy[probe], peak=Math.max(...values);
+  const xx=i=>6+(w-12)*i/steps,yy=i=>h-7-(h-14)*values[i%steps]/(peak||1);
+  ctx.strokeStyle=colors.rule;ctx.lineWidth=1;
+  for(let j=0;j<=4;j++){
+    const y=7+(h-14)*j/4;
+    ctx.beginPath();ctx.moveTo(6,y);ctx.lineTo(w-6,y);ctx.stroke();
+  }
+  ctx.strokeStyle=colors.trace;ctx.lineWidth=1.8;ctx.lineJoin="round";ctx.beginPath();
+  for(let i=0;i<=steps;i++){ctx.lineTo(xx(i),yy(i))}
+  ctx.stroke();ctx.beginPath();ctx.moveTo(xx(frame),4);ctx.lineTo(xx(frame),h-4);
+  ctx.strokeStyle=colors.dot;ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=colors.dot;
+  ctx.beginPath();ctx.arc(xx(frame),yy(frame),4.5,0,Math.PI*2);ctx.fill();
+  el("energy").textContent=fmt(values[frame%steps])+" meV";
+  el("torque").textContent=fmt(d.torque[probe][frame%steps])+" pN·nm";
+  el("barrier").textContent=fmt(peak)+" meV";
+  el("degrees").textContent=(period*frame/steps).toFixed(2)+"°";
+  el("step").value=frame;
+}
+function toggle(play){
+  playing=play;el("play").textContent=play?"Pause":"Play rotation";
+  if(play){previous=performance.now();requestAnimationFrame(tick)}
+}
+function tick(now){
+  if(!playing)return;
+  if(now-previous>90){frame=(frame+1)%steps;draw();previous=now}
+  requestAnimationFrame(tick);
+}
+el("play").onclick=()=>toggle(!playing);
+el("probe").onchange=e=>{probe=Number(e.target.value);draw()};
+el("step").oninput=e=>{toggle(false);frame=Number(e.target.value);draw()};
+el("curve").onclick=e=>{toggle(false);frame=Math.max(0,Math.min(steps,Math.round(steps*(e.offsetX-6)/(el("curve").clientWidth-12))));draw()};
+const buttons=["cut","both","end"];
+for(const id of buttons)el(id).onclick=()=>{
+  view=id;tilt=id==="end"?Math.PI/2:.59;yaw=.25;
+  buttons.forEach(k=>el(k).setAttribute("aria-pressed",String(k===id)));draw();
+};
+const scene=el("scene");
+let drag=null;
+scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt];scene.style.cursor="grabbing"};
+scene.onpointermove=e=>{
+  if(!drag)return;
+  yaw=drag[2]+(e.clientY-drag[1])*.013;
+  tilt=Math.min(Math.PI/2,Math.max(-Math.PI/2,drag[3]+(e.clientX-drag[0])*.01));rotate();
+};
+scene.onlostpointercapture=()=>{drag=null;scene.style.cursor=""};
+function paint(){
+  colors=Object.fromEntries(["core","shell","atom","trace","dot","shine","deep","rule"].map(k=>[k,color(k)]));
+  draw();
+}
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",paint);
+new ResizeObserver(paint).observe(scene);
+paint();
+</script>
+</body>
+</html>

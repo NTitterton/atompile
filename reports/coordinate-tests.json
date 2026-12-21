@@ -1,0 +1,492 @@
+{
+  "model": "gpt-oss",
+  "selection": "self_play",
+  "lock_sha256": "3a17a319e777e3e5af77ad20e55b5cd61dd5ac87c16b83514f256bdbfaf6379b",
+  "primary_sha256": "be20e577d4b4612367b4240b39e149e1750c689199f7a9bf68ae0dafcfc25681",
+  "questions": {
+    "parents": 1640,
+    "generated": 5471,
+    "removed": 0,
+    "kept": 5471,
+    "tasks": {
+      "shell": 1193,
+      "species": 1500,
+      "force": 1500,
+      "angle": 1278
+    },
+    "operations": {
+      "cycle": 1640,
+      "reorder": 1640,
+      "relabel": 1640,
+      "changed": 551
+    },
+    "source": "8393fbe41525f3108a015f480b983830362c568233145d53fedb012dacb51d36",
+    "sha256": "dfaaf2e8cc4f55992df909b39bb8b223072cc15b4dafb9972c68b2fe55a61f5a"
+  },
+  "cache": "5e3f99b2d8f56cb32f8358e959de4eac01b2c2fe2a6f08318135838f0e3b2086",
+  "replay": {
+    "batches": 161,
+    "max_relative_error": 0.0
+  },
+  "results": {
+    "pretrained": {
+      "scores": {
+        "angle": {
+          "changed": {
+            "pairs": 318,
+            "original": 0.18238993710691823,
+            "variant": 0.2389937106918239,
+            "both_correct": 0.009433962264150943,
+            "correct_given_original": 0.05172413793103448,
+            "moved": 0.1540880503144654,
+            "should_move": true,
+            "consistency": null
+          },
+          "cycle": {
+            "pairs": 320,
+            "original": 0.184375,
+            "variant": 0.20625,
+            "both_correct": 0.16875,
+            "correct_given_original": 0.9152542372881356,
+            "moved": 0.146875,
+            "should_move": false,
+            "consistency": 0.853125
+          },
+          "relabel": {
+            "pairs": 320,
+            "original": 0.184375,
+            "variant": 0.20625,
+            "both_correct": 0.078125,
+            "correct_given_original": 0.423728813559322,
+            "moved": 0.85,
+            "should_move": true,
+            "consistency": 0.340625
+          },
+          "reorder": {
+            "pairs": 320,
+            "original": 0.184375,
+            "variant": 0.2,
+            "both_correct": 0.1625,
+            "correct_given_original": 0.8813559322033898,
+            "moved": 0.171875,
+            "should_move": false,
+            "consistency": 0.828125
+          }
+        },
+        "force": {
+          "cycle": {
+            "pairs": 500,
+            "original": 0.17,
+            "variant": 0.17,
+            "both_correct": 0.0,
+            "correct_given_original": 0.0,
+            "moved": 0.006,
+            "should_move": true,
+            "consistency": 0.0
+          },
+          "relabel": {
+            "pairs": 500,
+            "original": 0.17,
+            "variant": 0.158,
+            "both_correct": 0.0,
+            "correct_given_original": 0.0,
+            "moved": 0.028,
+            "should_move": true,
+            "consistency": 0.006
+          },
+          "reorder": {
+            "pairs": 500,
+            "original": 0.17,
+            "variant": 0.17,
+            "both_correct": 0.17,
+            "correct_given_original": 1.0,
+            "moved": 0.0,
+            "should_move": false,
+            "consistency": 1.0
+          }
+        },
+        "shell": {
+          "changed": {
+            "pairs": 233,
+            "original": 0.0815450643776824,
+            "variant": 0.07725321888412018,
+            "both_correct": 0.008583690987124463,
+            "correct_given_original": 0.10526315789473684,
+            "moved": 0.33047210300429186,
+            "should_move": true,
+            "consistency": null
+          },
+          "cycle": {
+            "pairs": 320,
+            "original": 0.090625,
+            "variant": 0.09375,
+            "both_correct": 0.028125,
+            "correct_given_original": 0.3103448275862069,
+            "moved": 0.375,
+            "should_move": false,
+            "consistency": 0.625
+          },
+          "relabel": {
+            "pairs": 320,
+            "original": 0.090625,
+            "variant": 0.14375,
+            "both_correct": 0.00625,
+            "correct_given_original": 0.06896551724137931,
+            "moved": 0.9125,
+            "should_move": true,
+            "consistency": 0.215625
+          },
+          "reorder": {
+            "pairs": 320,
+            "original": 0.090625,
+            "variant": 0.05,
+            "both_correct": 0.021875,
+            "correct_given_original": 0.2413793103448276,
+            "moved": 0.4,
+            "should_move": false,
+            "consistency": 0.6
+          }
+        },
+        "species": {
+          "cycle": {
+            "pairs": 500,
+            "original": 0.298,
+            "variant": 0.292,
+            "both_correct": 0.204,
+            "correct_given_original": 0.6845637583892618,
+            "moved": 0.336,
+            "should_move": false,
+            "consistency": 0.664
+          },
+          "relabel": {
+            "pairs": 500,
+            "original": 0.298,
+            "variant": 0.284,
+            "both_correct": 0.046,
+            "correct_given_original": 0.15436241610738255,
+            "moved": 0.46,
+            "should_move": true,
+            "consistency": 0.17
+          },
+          "reorder": {
+            "pairs": 500,
+            "original": 0.298,
+            "variant": 0.3,
+            "both_correct": 0.21,
+            "correct_given_original": 0.7046979865771812,
+            "moved": 0.37,
+            "should_move": false,
+            "consistency": 0.63
+          }
+        }
+      },
+      "predictions_sha256": "9c373916df0baa9ae9a8861de8c858ed0a35f083743301042f748d564fd3d59e"
+    },
+    "supervised": {
+      "scores": {
+        "angle": {
+          "changed": {
+            "pairs": 318,
+            "original": 0.33647798742138363,
+            "variant": 0.22327044025157233,
+            "both_correct": 0.03459119496855346,
+            "correct_given_original": 0.102803738317757,
+            "moved": 0.3584905660377358,
+            "should_move": true,
+            "consistency": null
+          },
+          "cycle": {
+            "pairs": 320,
+            "original": 0.3375,
+            "variant": 0.278125,
+            "both_correct": 0.225,
+            "correct_given_original": 0.6666666666666666,
+            "moved": 0.371875,
+            "should_move": false,
+            "consistency": 0.628125
+          },
+          "relabel": {
+            "pairs": 320,
+            "original": 0.3375,
+            "variant": 0.184375,
+            "both_correct": 0.065625,
+            "correct_given_original": 0.19444444444444445,
+            "moved": 0.7,
+            "should_move": true,
+            "consistency": 0.178125
+          },
+          "reorder": {
+            "pairs": 320,
+            "original": 0.3375,
+            "variant": 0.296875,
+            "both_correct": 0.225,
+            "correct_given_original": 0.6666666666666666,
+            "moved": 0.378125,
+            "should_move": false,
+            "consistency": 0.621875
+          }
+        },
+        "force": {
+          "cycle": {
+            "pairs": 500,
+            "original": 0.174,
+            "variant": 0.164,
+            "both_correct": 0.014,
+            "correct_given_original": 0.08045977011494253,
+            "moved": 0.482,
+            "should_move": true,
+            "consistency": 0.08
+          },
+          "relabel": {
+            "pairs": 500,
+            "original": 0.174,
+            "variant": 0.178,
+            "both_correct": 0.014,
+            "correct_given_original": 0.08045977011494253,
+            "moved": 0.514,
+            "should_move": true,
+            "consistency": 0.09
+          },
+          "reorder": {
+            "pairs": 500,
+            "original": 0.174,
+            "variant": 0.182,
+            "both_correct": 0.104,
+            "correct_given_original": 0.5977011494252874,
+            "moved": 0.47,
+            "should_move": false,
+            "consistency": 0.53
+          }
+        },
+        "shell": {
+          "changed": {
+            "pairs": 233,
+            "original": 0.4678111587982833,
+            "variant": 0.4892703862660944,
+            "both_correct": 0.2317596566523605,
+            "correct_given_original": 0.4954128440366973,
+            "moved": 0.7982832618025751,
+            "should_move": true,
+            "consistency": null
+          },
+          "cycle": {
+            "pairs": 320,
+            "original": 0.44375,
+            "variant": 0.403125,
+            "both_correct": 0.365625,
+            "correct_given_original": 0.823943661971831,
+            "moved": 0.2,
+            "should_move": false,
+            "consistency": 0.8
+          },
+          "relabel": {
+            "pairs": 320,
+            "original": 0.44375,
+            "variant": 0.1375,
+            "both_correct": 0.040625,
+            "correct_given_original": 0.09154929577464789,
+            "moved": 0.35625,
+            "should_move": true,
+            "consistency": 0.10625
+          },
+          "reorder": {
+            "pairs": 320,
+            "original": 0.44375,
+            "variant": 0.425,
+            "both_correct": 0.371875,
+            "correct_given_original": 0.8380281690140845,
+            "moved": 0.2125,
+            "should_move": false,
+            "consistency": 0.7875
+          }
+        },
+        "species": {
+          "cycle": {
+            "pairs": 500,
+            "original": 0.756,
+            "variant": 0.776,
+            "both_correct": 0.724,
+            "correct_given_original": 0.9576719576719577,
+            "moved": 0.102,
+            "should_move": false,
+            "consistency": 0.898
+          },
+          "relabel": {
+            "pairs": 500,
+            "original": 0.756,
+            "variant": 0.786,
+            "both_correct": 0.686,
+            "correct_given_original": 0.9074074074074074,
+            "moved": 0.936,
+            "should_move": true,
+            "consistency": 0.806
+          },
+          "reorder": {
+            "pairs": 500,
+            "original": 0.756,
+            "variant": 0.698,
+            "both_correct": 0.642,
+            "correct_given_original": 0.8492063492063492,
+            "moved": 0.192,
+            "should_move": false,
+            "consistency": 0.808
+          }
+        }
+      },
+      "predictions_sha256": "7d61872bf1c401b2f859defb1cb531e6dcf5db0c3c23773f555d8863d54e31ff"
+    },
+    "self_play": {
+      "scores": {
+        "angle": {
+          "changed": {
+            "pairs": 318,
+            "original": 0.330188679245283,
+            "variant": 0.2169811320754717,
+            "both_correct": 0.04716981132075472,
+            "correct_given_original": 0.14285714285714285,
+            "moved": 0.44339622641509435,
+            "should_move": true,
+            "consistency": null
+          },
+          "cycle": {
+            "pairs": 320,
+            "original": 0.328125,
+            "variant": 0.303125,
+            "both_correct": 0.203125,
+            "correct_given_original": 0.6190476190476191,
+            "moved": 0.453125,
+            "should_move": false,
+            "consistency": 0.546875
+          },
+          "relabel": {
+            "pairs": 320,
+            "original": 0.328125,
+            "variant": 0.146875,
+            "both_correct": 0.05,
+            "correct_given_original": 0.1523809523809524,
+            "moved": 0.61875,
+            "should_move": true,
+            "consistency": 0.128125
+          },
+          "reorder": {
+            "pairs": 320,
+            "original": 0.328125,
+            "variant": 0.33125,
+            "both_correct": 0.2125,
+            "correct_given_original": 0.6476190476190476,
+            "moved": 0.459375,
+            "should_move": false,
+            "consistency": 0.540625
+          }
+        },
+        "force": {
+          "cycle": {
+            "pairs": 500,
+            "original": 0.182,
+            "variant": 0.172,
+            "both_correct": 0.028,
+            "correct_given_original": 0.15384615384615385,
+            "moved": 0.678,
+            "should_move": true,
+            "consistency": 0.156
+          },
+          "relabel": {
+            "pairs": 500,
+            "original": 0.182,
+            "variant": 0.162,
+            "both_correct": 0.018,
+            "correct_given_original": 0.0989010989010989,
+            "moved": 0.722,
+            "should_move": true,
+            "consistency": 0.166
+          },
+          "reorder": {
+            "pairs": 500,
+            "original": 0.182,
+            "variant": 0.186,
+            "both_correct": 0.064,
+            "correct_given_original": 0.3516483516483517,
+            "moved": 0.686,
+            "should_move": false,
+            "consistency": 0.314
+          }
+        },
+        "shell": {
+          "changed": {
+            "pairs": 233,
+            "original": 0.41201716738197425,
+            "variant": 0.45064377682403434,
+            "both_correct": 0.15450643776824036,
+            "correct_given_original": 0.375,
+            "moved": 0.7811158798283262,
+            "should_move": true,
+            "consistency": null
+          },
+          "cycle": {
+            "pairs": 320,
+            "original": 0.409375,
+            "variant": 0.390625,
+            "both_correct": 0.321875,
+            "correct_given_original": 0.7862595419847328,
+            "moved": 0.26875,
+            "should_move": false,
+            "consistency": 0.73125
+          },
+          "relabel": {
+            "pairs": 320,
+            "original": 0.409375,
+            "variant": 0.15625,
+            "both_correct": 0.046875,
+            "correct_given_original": 0.11450381679389313,
+            "moved": 0.371875,
+            "should_move": true,
+            "consistency": 0.115625
+          },
+          "reorder": {
+            "pairs": 320,
+            "original": 0.409375,
+            "variant": 0.40625,
+            "both_correct": 0.315625,
+            "correct_given_original": 0.7709923664122137,
+            "moved": 0.321875,
+            "should_move": false,
+            "consistency": 0.678125
+          }
+        },
+        "species": {
+          "cycle": {
+            "pairs": 500,
+            "original": 0.764,
+            "variant": 0.778,
+            "both_correct": 0.736,
+            "correct_given_original": 0.9633507853403142,
+            "moved": 0.086,
+            "should_move": false,
+            "consistency": 0.914
+          },
+          "relabel": {
+            "pairs": 500,
+            "original": 0.764,
+            "variant": 0.778,
+            "both_correct": 0.678,
+            "correct_given_original": 0.887434554973822,
+            "moved": 0.922,
+            "should_move": true,
+            "consistency": 0.79
+          },
+          "reorder": {
+            "pairs": 500,
+            "original": 0.764,
+            "variant": 0.678,
+            "both_correct": 0.632,
+            "correct_given_original": 0.8272251308900523,
+            "moved": 0.204,
+            "should_move": false,
+            "consistency": 0.796
+          }
+        }
+      },
+      "predictions_sha256": "8f021d9db94bf4c100ba69e5a8142d501c8354fc922eff8a792d5345de63e537"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "version": "atompile-full-policy-v1",
+  "model": "gpt-oss",
+  "schedule": "9b7336e4e30d86dbc37a03bb57ac8ac2e358d466822312cef7a74abc57b36d9e",
+  "inputs": {
+    "train": "6289e074329bec6f658ca3eee8ab4f7bd0d8b60420f574d1e40f3439d09703f2",
+    "play": "9003b76290e2dc103216542f6fa4c84f4549712921450af2f4030620ccab5a0b",
+    "validation": "95aca0d22dcd49ca4dacda66621f37c33b6448277c0afa378e0f952f6a5285d5",
+    "test": "9121b0db22efba89eacf37bf730445a7f266842a6ec3ff4884db2c3d48a2e736"
+  },
+  "readout": "f35b1c2d3464842efd9e0f6d089ecb88526b2ca92773bf41831c89a1967cfd07",
+  "physics": "6e6c34b72334e692e9cd5f2d1964d99505d17af50dfc91e7aca11b33951448c9",
+  "selected": "3d8ced55ae7cfb9a54ea3918ba0cc2fb321b73831ac6cadaaba637f3e3bf4047",
+  "seeds": [
+    617,
+    1279,
+    8029
+  ],
+  "precision": "float32",
+  "normalization": "scale training prompt states by one over their training root mean square",
+  "rank": 64,
+  "width": 2880,
+  "logits": 75,
+  "batch": 96,
+  "gradient_clip": 1,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "sft": {
+    "epochs": 8,
+    "lr": 0.0007,
+    "temperature": 0.08,
+    "full_weight": 0.15
+  },
+  "rl": {
+    "epochs": 8,
+    "lr": 0.00015,
+    "temperature": 1,
+    "group": 16,
+    "current": 0.5,
+    "kl": 0.03,
+    "entropy": 0.005,
+    "full_weight": 0.05
+  },
+  "reward": {
+    "mean": 0.75,
+    "worst": 0.25,
+    "margin": 0.01,
+    "preference": 0.5,
+    "continuous": 0.5
+  },
+  "selection": {
+    "primary": [
+      "full.league",
+      "full.sft"
+    ],
+    "controls": [
+      "full.direct",
+      "short.transfer",
+      "short.league",
+      "short.sft",
+      "v1",
+      "base",
+      "center",
+      "uniform",
+      "short_delivery",
+      "short_league",
+      "oracle"
+    ],
+    "seeds": "All three final epochs separately. Average the three action distributions for the comparison and break ties at 10 decimals by code order.",
+    "export": "Maximize validation mean full-cycle credited delivery across the three individual full.league final policies. Break ties by earlier seed in list.",
+    "metric": "First action mean delivery over the four full-cycle trials, failures zero. Primary cohort of 336 requests. Report sensitivity with equal cell weights and a secondary comparison on all 960.",
+    "draws": 8192,
+    "seed": 183672,
+    "percentiles": [
+      5,
+      95
+    ]
+  },
+  "runs": {
+    "short.league": {
+      "sft": "short",
+      "reward": "short",
+      "duel": true
+    },
+    "short.transfer": {
+      "sft": "short",
+      "reward": "full",
+      "duel": true
+    },
+    "full.league": {
+      "sft": "full",
+      "reward": "full",
+      "duel": true
+    },
+    "full.direct": {
+      "sft": "full",
+      "reward": "full",
+      "duel": false
+    }
+  }
+}

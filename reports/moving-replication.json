@@ -1,0 +1,60 @@
+{
+  "left": {
+    "sha256": "3c1ca8e3e17f65a636a2174db89c01cfdad59c734e1a239e1b68a66c40c66a62",
+    "plan": {
+      "inputs": "0792707377db8bd71e191232e97b529d1d340efdd9cf01e1f1f12db1b873079e",
+      "method": "airebo",
+      "solver": {
+        "model": "AIREBO",
+        "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+        "library": "f2baffa73a1a4e58c5c8d82b6313045edbdcda543cc1d818ba29b9912fd38c3f",
+        "implementation": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+        "interface": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346"
+      },
+      "script": "4b8662f86f80d6343526a9bb4603ad875dd171ed322fd2468550b350431227ee",
+      "engine": "206e43bc6f0ff8f45fa117ec3b934e929e91e9ed7db73988109cf7a1da364e35"
+    },
+    "summary": {
+      "points": 14868,
+      "status": {
+        "computed": 14868
+      },
+      "max_force_ev_a": 65.79236185353804,
+      "max_net_ev_a": 7.270209589093861e-14,
+      "differences": 72,
+      "max_difference_ev_a": 1.5907056192506278e-05
+    }
+  },
+  "right": {
+    "sha256": "c7f1601c189ce273afbb5759640797ebfeec33d707dacb749663e4fa3a21614b",
+    "plan": {
+      "inputs": "0792707377db8bd71e191232e97b529d1d340efdd9cf01e1f1f12db1b873079e",
+      "method": "airebo",
+      "solver": {
+        "model": "AIREBO",
+        "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+        "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+        "implementation": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+        "interface": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346"
+      },
+      "script": "4b8662f86f80d6343526a9bb4603ad875dd171ed322fd2468550b350431227ee",
+      "engine": "206e43bc6f0ff8f45fa117ec3b934e929e91e9ed7db73988109cf7a1da364e35"
+    },
+    "summary": {
+      "points": 14868,
+      "status": {
+        "computed": 14868
+      },
+      "max_force_ev_a": 65.79236185353818,
+      "max_net_ev_a": 8.04360232751963e-14,
+      "differences": 72,
+      "max_difference_ev_a": 1.5827475409480388e-05
+    }
+  },
+  "points": 14868,
+  "force_vectors": 839268,
+  "choices": 4908,
+  "different_choices": 0,
+  "max_delta_ev": 2.2009771782904863e-10,
+  "max_abs_component_ev_a": 3.0786209692656996e-10
+}

@@ -1,0 +1,68 @@
+{
+  "winner": "gpt-oss",
+  "margin": 0.0203030622556431,
+  "recipe": "70c77233bd3adea3cc33678bc354854095743eedb5823096f2ae44c4a36d7bc9",
+  "models": {
+    "inkling": {
+      "result_sha256": "f7cc5a73fbdc8090eede0628cf7b4f77d34d8a9afeca9ce582bb3fde3b0f682b",
+      "pretrained": 0.32016912673558584,
+      "mean": 0.4366827234678299,
+      "std": 0.004986893492740114,
+      "components": {
+        "gear": 0.3461820397724556,
+        "bearing": 0.6015684391953514,
+        "science": 0.3517592592592593
+      },
+      "seeds": [
+        {
+          "seed": 617,
+          "epoch": 5,
+          "score": 0.4427323045603665
+        },
+        {
+          "seed": 1279,
+          "epoch": 2,
+          "score": 0.4367972937666251
+        },
+        {
+          "seed": 8029,
+          "epoch": 4,
+          "score": 0.430518572076498
+        }
+      ],
+      "prompt_tokens": 4126329,
+      "forward_seconds": 4447.795
+    },
+    "gpt-oss": {
+      "result_sha256": "2b184108ebe2db74df4b34e81d5b755edb6ccca9b0041ac7419c4ef81cadc991",
+      "pretrained": 0.46277059619021377,
+      "mean": 0.456985785723473,
+      "std": 0.01826099399735622,
+      "components": {
+        "gear": 0.40326694813519387,
+        "bearing": 0.60073257086679,
+        "science": 0.3262962962962963
+      },
+      "seeds": [
+        {
+          "seed": 617,
+          "epoch": 5,
+          "score": 0.4755371000508272
+        },
+        {
+          "seed": 1279,
+          "epoch": 6,
+          "score": 0.46326912612400284
+        },
+        {
+          "seed": 8029,
+          "epoch": 1,
+          "score": 0.432151130995589
+        }
+      ],
+      "prompt_tokens": 5484284,
+      "forward_seconds": 3109.115
+    }
+  },
+  "cloud_usd": 0
+}

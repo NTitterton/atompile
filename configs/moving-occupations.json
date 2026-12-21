@@ -1,0 +1,40 @@
+{
+  "version": "moving-occupations-1",
+  "parent": "0792707377db8bd71e191232e97b529d1d340efdd9cf01e1f1f12db1b873079e",
+  "selection": "all eight preselected moving PBE midpoints",
+  "order": [
+    4706,
+    4707,
+    4846,
+    4847,
+    2534,
+    2535,
+    2674,
+    2675
+  ],
+  "split": "diagnostic",
+  "primary": "preserve integer PBE measurements including failures in the original tables",
+  "integer": {
+    "version": "shifted-scf-1",
+    "level_shift_hartree": 0.12,
+    "diis_space": 16,
+    "convergence": 1e-11,
+    "gradient_tolerance": 0.000001,
+    "residual_limit": 0.0001
+  },
+  "fermi": {
+    "electronic_kelvin": 300,
+    "gradient_tolerance": 3e-7,
+    "free_tolerance": 1e-10,
+    "max_steps": 80
+  },
+  "move_angstrom": 0.01,
+  "probe_angstrom": 0.002,
+  "slope_tolerance_ev_a": 0.005,
+  "charge": 0,
+  "spin": 0,
+  "method": "RKS PBE-D3(BJ)",
+  "grid": 1,
+  "basis": "def2-svp",
+  "compare": "best of stay, away and toward by total energy with integer occupations or free energy with Fermi occupations, ties in listed order"
+}

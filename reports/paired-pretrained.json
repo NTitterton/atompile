@@ -1,0 +1,131 @@
+{
+  "split": "test",
+  "order": [
+    "self_play",
+    "pretrained"
+  ],
+  "estimator": "first minus second, paired by seed and question",
+  "perturbation": "independent exponential weights per composition or machine, resampled paired seeds",
+  "draws": 4096,
+  "seed": 1361,
+  "unique_groups": 1745,
+  "n_seeds": 1,
+  "difference": 0.053196564584876156,
+  "paired_seeds": [
+    0.053196564584876156
+  ],
+  "percentiles": {
+    "5": 0.02597856907531891,
+    "50": 0.05307010702621867,
+    "95": 0.08022758315075434
+  },
+  "fraction_positive": 1.0,
+  "tasks": {
+    "angle": {
+      "rows": 320,
+      "groups": 273,
+      "difference": 0.14375
+    },
+    "bearing": {
+      "rows": 512,
+      "groups": 8,
+      "difference": 0.00852494640393104
+    },
+    "density": {
+      "rows": 320,
+      "groups": 255,
+      "difference": 0.1625
+    },
+    "drive": {
+      "rows": 960,
+      "groups": 3,
+      "difference": 0.05297921422358587
+    },
+    "energy": {
+      "rows": 200,
+      "groups": 172,
+      "difference": 0.02
+    },
+    "force": {
+      "rows": 500,
+      "groups": 414,
+      "difference": 0.012
+    },
+    "gear": {
+      "rows": 960,
+      "groups": 3,
+      "difference": -0.03543717728308424
+    },
+    "phonon": {
+      "rows": 42,
+      "groups": 37,
+      "difference": 0.023809523809523808
+    },
+    "population": {
+      "rows": 300,
+      "groups": 94,
+      "difference": 0.7033333333333334
+    },
+    "shell": {
+      "rows": 320,
+      "groups": 262,
+      "difference": 0.31875
+    },
+    "species": {
+      "rows": 500,
+      "groups": 440,
+      "difference": 0.466
+    }
+  },
+  "machine_group_differences": {
+    "shaft/A11x17": {
+      "bearing": -0.019563003917737916
+    },
+    "shaft/A15x17": {
+      "bearing": 0.024919559215475444
+    },
+    "shaft/A8x17": {
+      "bearing": 0.03317982578462436
+    },
+    "shaft/Z14x11": {
+      "bearing": 0.009516434247783846
+    },
+    "shaft/Z19x11": {
+      "bearing": 0.020371780699960342
+    },
+    "shaft/Z25x11": {
+      "bearing": -0.0006141715906007594
+    },
+    "shaft/Z30x11": {
+      "bearing": 0.00042300459732315734
+    },
+    "shaft/Z9x11": {
+      "bearing": -3.385780538015925e-05
+    },
+    "mesh/H16-S16": {
+      "drive": 0.2035828598605737,
+      "gear": -0.02847050539662735
+    },
+    "mesh/S16-S32": {
+      "drive": -0.04701339672956291,
+      "gear": -0.0921133517121943
+    },
+    "mesh/S8-H16": {
+      "drive": 0.002368179539746819,
+      "gear": 0.014272325259568935
+    }
+  },
+  "without_group": {
+    "shaft/A11x17": 0.054400333884376255,
+    "shaft/A15x17": 0.052493938321524256,
+    "shaft/A8x17": 0.052139926897132156,
+    "shaft/Z14x11": 0.053154072248711035,
+    "shaft/Z19x11": 0.052688843115046326,
+    "shaft/Z25x11": 0.05358824107035609,
+    "shaft/Z30x11": 0.05354379066230221,
+    "shaft/Z9x11": 0.053563370479560925,
+    "mesh/H16-S16": 0.03350027489444556,
+    "mesh/S16-S32": 0.07278016275765851,
+    "mesh/S8-H16": 0.05330925610252439
+  }
+}

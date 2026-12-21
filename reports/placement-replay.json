@@ -1,0 +1,34 @@
+{
+  "source": "a7404e61737b04baa467659506d08a17fff2f690891f5ced11422c5c706eb70c",
+  "v1": {
+    "pretrained": 0.4505199719780537,
+    "projection_sft": 0.42778046082053117,
+    "projection_rl": 0.4356776442935455,
+    "supervised": 0.43873501881529015,
+    "self_play": 0.45919871342343455
+  },
+  "exports": {
+    "arm": "robust_subset",
+    "seed": 617,
+    "files": {
+      "adapter_config.json": "fa0bcc5517e96f162fcf2ea539a41b0f2107d1f109ec103c3bf53fda9aac4aa5",
+      "adapter_model.safetensors": "90560496d5c6c9b67fa4343087657057236a8709021d0cc91b2e7f0b9edf097d"
+    }
+  },
+  "checked": 46,
+  "totals": {
+    "choices": 0,
+    "top5": 0,
+    "legal": 0,
+    "decisions": 111872
+  },
+  "max_mass_error": 0.0,
+  "peft": {
+    "choices": 0,
+    "top5": 0,
+    "legal": 0,
+    "decisions": 2432,
+    "max_mass_error": 0.0
+  },
+  "disagreements": {}
+}

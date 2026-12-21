@@ -1,0 +1,10 @@
+{
+  "version": "inertia-v1",
+  "per_mesh": {
+    "train": 960,
+    "play": 960,
+    "validation": 192,
+    "test": 320
+  },
+  "selection": {"gear": 0.25, "drive": 0.25, "bearing": 0.3, "science": 0.2}
+}

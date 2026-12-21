@@ -1,0 +1,18 @@
+{
+  "version": "retrofit-v1",
+  "purpose": "Choose tooth rows at fixed mounts on 72 unseen placement requests",
+  "selection": "No changes to either adapter. Use the validation winners.",
+  "anchors": ["self_play", "screen_75"],
+  "budget": 8,
+  "seed": 873341,
+  "policies": ["intact", "uniform", "model", "shuffled", "uniform_8", "model_8", "shuffled_8"],
+  "primary": ["self_play", "model_8", "uniform_8", "delivery"],
+  "contrasts": [
+    ["model_8", "uniform_8"], ["model_8", "shuffled_8"], ["model_8", "intact"],
+    ["model", "uniform"], ["model", "intact"], ["model", "shuffled"],
+    ["uniform_8", "intact"], ["model_8", "model"]
+  ],
+  "short": {"pitches": 2, "dt": 0.02, "cases": 36},
+  "qualification": "Use the entire original transfer plan, cases and half steps",
+  "bootstrap": {"draws": 4096, "within": ["mesh", "load", "pitch"]}
+}

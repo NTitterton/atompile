@@ -1,0 +1,3388 @@
+{
+  "version": "commission-timing-v1",
+  "source": "cfeb91244763079dec7421dcbcdc322f2003cac0ffd13e44d18d0042af52d45f",
+  "dt_ps": 0.02,
+  "pitch_ps": 150,
+  "matched_hashes": 128,
+  "runs": 128,
+  "summary": {
+    "control": {
+      "8": {
+        "passes": 33,
+        "failures": {
+          "settled": 31
+        },
+        "passed_then_failed": 3,
+        "failed_then_passed": 22
+      },
+      "32": {
+        "passes": 47,
+        "failures": {
+          "settled": 17
+        },
+        "passed_then_failed": 2,
+        "failed_then_passed": 7
+      },
+      "96": {
+        "passes": 52,
+        "failures": {
+          "settled": 12
+        },
+        "passed_then_failed": 0,
+        "failed_then_passed": 0
+      }
+    },
+    "recommended": {
+      "8": {
+        "passes": 45,
+        "failures": {
+          "settled": 19
+        },
+        "passed_then_failed": 20,
+        "failed_then_passed": 16
+      },
+      "32": {
+        "passes": 41,
+        "failures": {
+          "phase": 18,
+          "settled": 5
+        },
+        "passed_then_failed": 1,
+        "failed_then_passed": 1
+      },
+      "96": {
+        "passes": 41,
+        "failures": {
+          "phase": 18,
+          "settled": 5
+        },
+        "passed_then_failed": 0,
+        "failed_then_passed": 0
+      }
+    }
+  },
+  "records": [
+    {
+      "setup": 0,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.18249219910761294,
+          "late": 0.9055785088745247
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2651605458051307,
+          "late": 0.9081314169930838
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.26528899566986297,
+          "late": 0.9153208957701775
+        }
+      }
+    },
+    {
+      "setup": 0,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1613541424099223,
+          "late": 0.9345659228011479
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2855056534767719,
+          "late": 0.9305313032787167
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2855056534767719,
+          "late": 0.9323666301889
+        }
+      }
+    },
+    {
+      "setup": 1,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.26799958951872416,
+          "late": 0.8530045110147886
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.26799958951872416,
+          "late": 0.926415539633319
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2684046853962556,
+          "late": 0.9205539302109857
+        }
+      }
+    },
+    {
+      "setup": 1,
+      "policy": "recommended",
+      "code": "011",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2465698667355687,
+          "late": 0.8790515200692227
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2465698667355687,
+          "late": 0.9283408162197236
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2465698667355687,
+          "late": 0.9233986852358803
+        }
+      }
+    },
+    {
+      "setup": 2,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.14968773493443166,
+          "late": 0.9020285035453542
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.27379407122029775,
+          "late": 0.9275199923062211
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.27387310751532823,
+          "late": 0.923587899457813
+        }
+      }
+    },
+    {
+      "setup": 2,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 154718,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.14480939825898265,
+          "late": 0.9356496427047615
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3235362914254729,
+          "late": 0.9258032129651819
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.32364014132514285,
+          "late": 0.930459659250141
+        }
+      }
+    },
+    {
+      "setup": 3,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.20585451744969596,
+          "late": 0.9183152934621703
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.27429104458708053,
+          "late": 0.9144925604697088
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2765735029319103,
+          "late": 0.9090561917447032
+        }
+      }
+    },
+    {
+      "setup": 3,
+      "policy": "recommended",
+      "code": "011",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.19615399162627956,
+          "late": 0.9056761794473559
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.25419103171691937,
+          "late": 0.9291211846364822
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.25469650318449766,
+          "late": 0.924058023912058
+        }
+      }
+    },
+    {
+      "setup": 4,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.15080254593386888,
+          "late": 0.9079692045749749
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.252363843301044,
+          "late": 0.9263344285880981
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.252363843301044,
+          "late": 0.926727557088653
+        }
+      }
+    },
+    {
+      "setup": 4,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 186785,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1260643864657971,
+          "late": 0.9318758613269873
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.30989548663137256,
+          "late": 0.9239501652575357
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.30989548663137256,
+          "late": 0.9354689010683154
+        }
+      }
+    },
+    {
+      "setup": 5,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.17794984685137255,
+          "late": 0.9401709115979328
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.250517288407206,
+          "late": 0.9255740501608154
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.250517288407206,
+          "late": 0.932886857427688
+        }
+      }
+    },
+    {
+      "setup": 5,
+      "policy": "recommended",
+      "code": "011",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1650127783970799,
+          "late": 0.934846915625302
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2293265039857424,
+          "late": 0.9241515239494136
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.22936652214895759,
+          "late": 0.9285369588223151
+        }
+      }
+    },
+    {
+      "setup": 6,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.15700305372115936,
+          "late": 0.8990673036048359
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2641630441260858,
+          "late": 0.9162686798352664
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2641630441260858,
+          "late": 0.9229028032905776
+        }
+      }
+    },
+    {
+      "setup": 6,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 170990,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.135611848163409,
+          "late": 0.9333477460233701
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3128486350964437,
+          "late": 0.9270538380789897
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3128911127878311,
+          "late": 0.9314378509732323
+        }
+      }
+    },
+    {
+      "setup": 7,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.1680356320030718,
+          "late": 0.891484631919362
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2557971788799911,
+          "late": 0.9231653875223809
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2574977879344047,
+          "late": 0.9236568285454423
+        }
+      }
+    },
+    {
+      "setup": 7,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 147990,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.14958342655549117,
+          "late": 0.9437478828785375
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.30158284449779416,
+          "late": 0.9235833300384322
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.30158298019724583,
+          "late": 0.9300535657621628
+        }
+      }
+    },
+    {
+      "setup": 8,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.15200193798011608,
+          "late": 0.9268527959122402
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2602651406201133,
+          "late": 0.9215498079957398
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2602651406201133,
+          "late": 0.9275124337985884
+        }
+      }
+    },
+    {
+      "setup": 8,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 202869,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.14302487119930413,
+          "late": 0.9464285076406401
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3096149937293582,
+          "late": 0.9189308560308184
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3096149937293582,
+          "late": 0.9333070431253154
+        }
+      }
+    },
+    {
+      "setup": 9,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1462250410064998,
+          "late": 0.9531420905664667
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24846860498374213,
+          "late": 0.9226727618296604
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24896718123271455,
+          "late": 0.9322494807717747
+        }
+      }
+    },
+    {
+      "setup": 9,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 219675,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.13827714761824517,
+          "late": 0.9412693033416544
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3041168882473251,
+          "late": 0.932100991915579
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3041263762998341,
+          "late": 0.9382478029951417
+        }
+      }
+    },
+    {
+      "setup": 10,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.15156908628269017,
+          "late": 0.9329535627293059
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2621409017705325,
+          "late": 0.9228055898962919
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2624523322410184,
+          "late": 0.9253340636010948
+        }
+      }
+    },
+    {
+      "setup": 10,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 194583,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.136670253474096,
+          "late": 0.9494085569053596
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3175461189287532,
+          "late": 0.9221832931206217
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3175461189287532,
+          "late": 0.9321862169391922
+        }
+      }
+    },
+    {
+      "setup": 11,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.14660386963915695,
+          "late": 0.9199418824789498
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2661105476974974,
+          "late": 0.896553561365802
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.26787763685066324,
+          "late": 0.917548467578465
+        }
+      }
+    },
+    {
+      "setup": 11,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.13959647952077336,
+          "late": 0.9355081658154747
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24030835620854063,
+          "late": 0.9331704022000964
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24054116737689668,
+          "late": 0.9306859923605362
+        }
+      }
+    },
+    {
+      "setup": 12,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.14734235090938108,
+          "late": 0.8863991723665009
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2506910970006473,
+          "late": 0.93482299217315
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2513555403487544,
+          "late": 0.929517550440214
+        }
+      }
+    },
+    {
+      "setup": 12,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 162851,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.11812612497882302,
+          "late": 0.9255365936616068
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3082354504877678,
+          "late": 0.9312661256029663
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.30823589436821663,
+          "late": 0.9345477103881505
+        }
+      }
+    },
+    {
+      "setup": 13,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.14497908500743517,
+          "late": 0.8860923302044452
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24848927246094732,
+          "late": 0.9354109622139934
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24848927246094732,
+          "late": 0.9324758976574304
+        }
+      }
+    },
+    {
+      "setup": 13,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 162695,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.11368916226414916,
+          "late": 0.9149321397169379
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3069867618791413,
+          "late": 0.9310226744587146
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3069867618791413,
+          "late": 0.9349880534220513
+        }
+      }
+    },
+    {
+      "setup": 14,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1982607870054336,
+          "late": 0.9032123097513132
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.25547914430914176,
+          "late": 0.9256755959838827
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.25547914430914176,
+          "late": 0.9213883677916331
+        }
+      }
+    },
+    {
+      "setup": 14,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.20431338818416123,
+          "late": 0.9441692934287432
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2603450976421904,
+          "late": 0.9409148737323706
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2607989919399216,
+          "late": 0.9360904158428063
+        }
+      }
+    },
+    {
+      "setup": 15,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.18072821182607435,
+          "late": 0.9354040767948933
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24076306871281616,
+          "late": 0.9203704227793335
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24076306871281616,
+          "late": 0.927113344248132
+        }
+      }
+    },
+    {
+      "setup": 15,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.17365776749375583,
+          "late": 0.9364932521796656
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.27839379520729324,
+          "late": 0.9341611308347225
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2783944125077653,
+          "late": 0.9375805841117724
+        }
+      }
+    },
+    {
+      "setup": 16,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2539629657672817,
+          "late": 0.9234095422780271
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2625805814065565,
+          "late": 0.915645182117692
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2625805814065565,
+          "late": 0.9124845625754608
+        }
+      }
+    },
+    {
+      "setup": 16,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 69468,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2325067480262053,
+          "late": 0.9336519894427557
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.31380208621935424,
+          "late": 0.9427219862242439
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.31380208621935424,
+          "late": 0.92662180475205
+        }
+      }
+    },
+    {
+      "setup": 17,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.21129118639994893,
+          "late": 0.9315295287052643
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.25573977396039993,
+          "late": 0.9403471919521098
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.25573977396039993,
+          "late": 0.9210730696197247
+        }
+      }
+    },
+    {
+      "setup": 17,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 107890,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.16905362856002792,
+          "late": 0.9285568561618398
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.30874085967274745,
+          "late": 0.9300066766418568
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.30874085967274745,
+          "late": 0.9230831928603949
+        }
+      }
+    },
+    {
+      "setup": 18,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.22897736859700935,
+          "late": 0.8778235031502248
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24718083661712864,
+          "late": 0.9273804440136665
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24823317772978726,
+          "late": 0.9125530789492449
+        }
+      }
+    },
+    {
+      "setup": 18,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.21511437052544702,
+          "late": 0.8843902408918078
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.23607240136306995,
+          "late": 0.9187044979883635
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2377847788902656,
+          "late": 0.9218287189467216
+        }
+      }
+    },
+    {
+      "setup": 19,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.1849973350945877,
+          "late": 0.8992804902778543
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.25615262673920824,
+          "late": 0.8984929412142516
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.25648657413585596,
+          "late": 0.8906958989318756
+        }
+      }
+    },
+    {
+      "setup": 19,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.15934980279054134,
+          "late": 0.9192888862121456
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.22666833537716968,
+          "late": 0.9271024041669933
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2267847952896318,
+          "late": 0.9188594506467403
+        }
+      }
+    },
+    {
+      "setup": 20,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2088144555467778,
+          "late": 0.932640763676027
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.25880855639918465,
+          "late": 0.9031041963611959
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.27356240202810156,
+          "late": 0.9120525014179945
+        }
+      }
+    },
+    {
+      "setup": 20,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 239422,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.25566224905711865,
+          "late": 0.9542943266672201
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.32582566586735595,
+          "late": 0.9166547585348301
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.32582566586735595,
+          "late": 0.9205739015394351
+        }
+      }
+    },
+    {
+      "setup": 21,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.26404850517131573,
+          "late": 0.8548600225882972
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.26404850517131573,
+          "late": 0.9197668820832606
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2672288678307311,
+          "late": 0.9063067545410772
+        }
+      }
+    },
+    {
+      "setup": 21,
+      "policy": "recommended",
+      "code": "011",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.24526076048957934,
+          "late": 0.9037354230148179
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24526076048957934,
+          "late": 0.918449739665599
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24644836528624126,
+          "late": 0.9123334775591271
+        }
+      }
+    },
+    {
+      "setup": 22,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.21020681177844214,
+          "late": 0.9160781712179034
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.25099353533294,
+          "late": 0.9317490544251154
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.25099353533294,
+          "late": 0.9159152549334187
+        }
+      }
+    },
+    {
+      "setup": 22,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 101382,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1952365964937659,
+          "late": 0.906847891062896
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.301097369478466,
+          "late": 0.9278480439407093
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3046488719829483,
+          "late": 0.9263764588034039
+        }
+      }
+    },
+    {
+      "setup": 23,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1361984426155456,
+          "late": 0.9094157066222963
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23687182869883472,
+          "late": 0.8978528938549313
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.236875088225716,
+          "late": 0.9151024544958267
+        }
+      }
+    },
+    {
+      "setup": 23,
+      "policy": "recommended",
+      "code": "011",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.13012931789966053,
+          "late": 0.9078624849659565
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2182633595863699,
+          "late": 0.900084188949478
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.21863650696539594,
+          "late": 0.9093428615099688
+        }
+      }
+    },
+    {
+      "setup": 24,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.19165100133070379,
+          "late": 0.9101389861740463
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.267509922133474,
+          "late": 0.8973633306270151
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.267509922133474,
+          "late": 0.9040527773451211
+        }
+      }
+    },
+    {
+      "setup": 24,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 125542,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1915734280905399,
+          "late": 0.904560159487243
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.32196542434406616,
+          "late": 0.9038115248248807
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.32196542434406616,
+          "late": 0.910069782506795
+        }
+      }
+    },
+    {
+      "setup": 25,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.24064139351263858,
+          "late": 0.9014372356878338
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2555255493484907,
+          "late": 0.92924014236357
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.25695765216516975,
+          "late": 0.9256949861555216
+        }
+      }
+    },
+    {
+      "setup": 25,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 92409,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.21967810551682287,
+          "late": 0.9373029405196378
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.31239318489474677,
+          "late": 0.9365339855046905
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.31239318489474677,
+          "late": 0.9264597735987121
+        }
+      }
+    },
+    {
+      "setup": 26,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2684392329393006,
+          "late": 0.8411286092993363
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2684392329393006,
+          "late": 0.9236347545224342
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2704244156306146,
+          "late": 0.9056828737590249
+        }
+      }
+    },
+    {
+      "setup": 26,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2585482975301989,
+          "late": 0.8534890946428094
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2585482975301989,
+          "late": 0.9222060659248289
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2585482975301989,
+          "late": 0.9233203643131429
+        }
+      }
+    },
+    {
+      "setup": 27,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2322865986644711,
+          "late": 0.9075176027226017
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24803285758656735,
+          "late": 0.9277995901931364
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24803285758656735,
+          "late": 0.9106678720883438
+        }
+      }
+    },
+    {
+      "setup": 27,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2147939063976354,
+          "late": 0.9207183583234605
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.23250282445467363,
+          "late": 0.9196403794015757
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.23261339554999694,
+          "late": 0.9265266460155036
+        }
+      }
+    },
+    {
+      "setup": 28,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2456166570859677,
+          "late": 0.9492954713123861
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2456166570859677,
+          "late": 0.9137258744373253
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2456166570859677,
+          "late": 0.9166128585436528
+        }
+      }
+    },
+    {
+      "setup": 28,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.29516726479510336,
+          "late": 0.9118357324455527
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.29516726479510336,
+          "late": 0.9315460118345963
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.29516726479510336,
+          "late": 0.9317206512579799
+        }
+      }
+    },
+    {
+      "setup": 29,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.14174964521020872,
+          "late": 0.9042485782222237
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2503827302638264,
+          "late": 0.885643830490909
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2503827302638264,
+          "late": 0.9031114316364176
+        }
+      }
+    },
+    {
+      "setup": 29,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.13041055497205245,
+          "late": 0.94453560094751
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.22860134687324063,
+          "late": 0.9074845832105413
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.22860134687324063,
+          "late": 0.9175208871253018
+        }
+      }
+    },
+    {
+      "setup": 30,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.19928942493149085,
+          "late": 0.9201770291400259
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.22799353459907934,
+          "late": 0.9109089345731092
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2392358426980472,
+          "late": 0.9151925725703342
+        }
+      }
+    },
+    {
+      "setup": 30,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.23289120522878262,
+          "late": 0.9047130603130544
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.23289120522878262,
+          "late": 0.9267315324241278
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.288062416997505,
+          "late": 0.9273879190884499
+        }
+      }
+    },
+    {
+      "setup": 31,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2569464187867432,
+          "late": 0.9033212874848132
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2569464187867432,
+          "late": 0.913409402986306
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2574914451490713,
+          "late": 0.9117079709378241
+        }
+      }
+    },
+    {
+      "setup": 31,
+      "policy": "recommended",
+      "code": "011",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.23662665074961775,
+          "late": 0.9332327966212629
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.23662665074961775,
+          "late": 0.9122212386863304
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.23662665074961775,
+          "late": 0.9118380445779855
+        }
+      }
+    },
+    {
+      "setup": 32,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.25196717493263154,
+          "late": 0.8982427684914538
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.25196717493263154,
+          "late": 0.9246167103190897
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2521804864672603,
+          "late": 0.8992650475122992
+        }
+      }
+    },
+    {
+      "setup": 32,
+      "policy": "recommended",
+      "code": "121",
+      "exact": true,
+      "first_step": 119515,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23710492263592453,
+          "late": 0.8953712899465944
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3035024666277497,
+          "late": 0.9172924296889381
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3035202467604705,
+          "late": 0.9028568738694749
+        }
+      }
+    },
+    {
+      "setup": 33,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23690846133462928,
+          "late": 0.8840207446809576
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.23690846133462928,
+          "late": 0.9083770987463021
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23690846133462928,
+          "late": 0.8992715348726543
+        }
+      }
+    },
+    {
+      "setup": 33,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.21154146042329636,
+          "late": 0.9105364311661174
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.25896723523207577,
+          "late": 0.9088504368914384
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2590011306869826,
+          "late": 0.893596835047469
+        }
+      }
+    },
+    {
+      "setup": 34,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.1604548525688161,
+          "late": 0.8642974558031354
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.24179974739177368,
+          "late": 0.8896271284735365
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2419207356078914,
+          "late": 0.8862993771861399
+        }
+      }
+    },
+    {
+      "setup": 34,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.14923715529633075,
+          "late": 0.8760100303400851
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.23528978529516564,
+          "late": 0.9131432893090206
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.23528978529516564,
+          "late": 0.9157930705588349
+        }
+      }
+    },
+    {
+      "setup": 35,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.1606782996475271,
+          "late": 0.8852130122237455
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23559945877740773,
+          "late": 0.8976642171463204
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23664347637724603,
+          "late": 0.8887057962821692
+        }
+      }
+    },
+    {
+      "setup": 35,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.14814372074296855,
+          "late": 0.8776815876382618
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.23724052501005488,
+          "late": 0.9158552786805733
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2381019450318007,
+          "late": 0.9072804394506186
+        }
+      }
+    },
+    {
+      "setup": 36,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.19367475330101097,
+          "late": 0.8908214166821361
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23193313011577033,
+          "late": 0.8856533210940566
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23839639399822232,
+          "late": 0.881344233440825
+        }
+      }
+    },
+    {
+      "setup": 36,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.18587670716797128,
+          "late": 0.9258219475762305
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.22349205646359493,
+          "late": 0.8885285081325833
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23057090482513232,
+          "late": 0.8932036033206758
+        }
+      }
+    },
+    {
+      "setup": 37,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.17018684617064406,
+          "late": 0.9158045280348168
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2540338758649838,
+          "late": 0.8914565296662008
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2540338758649838,
+          "late": 0.8925399941124514
+        }
+      }
+    },
+    {
+      "setup": 37,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.1647748895747172,
+          "late": 0.8901507778490707
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24908671793450665,
+          "late": 0.9047960286120461
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24909531060869483,
+          "late": 0.9021445423029472
+        }
+      }
+    },
+    {
+      "setup": 38,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23220552304016184,
+          "late": 0.8989821850202925
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23845183145842164,
+          "late": 0.8965583656259135
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23845183145842164,
+          "late": 0.8844704955705235
+        }
+      }
+    },
+    {
+      "setup": 38,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2015549842796256,
+          "late": 0.8812991310465553
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.22565388941266562,
+          "late": 0.9171500349477136
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.22565388941266562,
+          "late": 0.9072701816515824
+        }
+      }
+    },
+    {
+      "setup": 39,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2399850138038424,
+          "late": 0.890838528190377
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24423785565212164,
+          "late": 0.9116235659228933
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24427163418233988,
+          "late": 0.9110498620009044
+        }
+      }
+    },
+    {
+      "setup": 39,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2121829534362485,
+          "late": 0.9173250548191901
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.297919988970591,
+          "late": 0.9168655268466537
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.297919988970591,
+          "late": 0.9025328228517235
+        }
+      }
+    },
+    {
+      "setup": 40,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.24533722088316035,
+          "late": 0.8647752193107008
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.24533722088316035,
+          "late": 0.8764542318391212
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.24533722088316035,
+          "late": 0.8907967114935674
+        }
+      }
+    },
+    {
+      "setup": 40,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.21988481605097876,
+          "late": 0.8969120885732926
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.21988481605097876,
+          "late": 0.8817988544119668
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.22284386035725845,
+          "late": 0.8971320755350586
+        }
+      }
+    },
+    {
+      "setup": 41,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.26204133901428595,
+          "late": 0.9207601618696011
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.26204133901428595,
+          "late": 0.9022099426200717
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.26204133901428595,
+          "late": 0.9097977908782311
+        }
+      }
+    },
+    {
+      "setup": 41,
+      "policy": "recommended",
+      "code": "011",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2378898800417799,
+          "late": 0.9322882922690612
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2378898800417799,
+          "late": 0.8854160179966615
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2378898800417799,
+          "late": 0.9047141789849633
+        }
+      }
+    },
+    {
+      "setup": 42,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.16061512040364745,
+          "late": 0.8960161827059462
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.24575645611581365,
+          "late": 0.8897373326335926
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.24575645611581365,
+          "late": 0.881744089547829
+        }
+      }
+    },
+    {
+      "setup": 42,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.14404583172529195,
+          "late": 0.8786120850755537
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.21929131430436044,
+          "late": 0.8940654254730228
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.21974386001836876,
+          "late": 0.8903073211105469
+        }
+      }
+    },
+    {
+      "setup": 43,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.18810321077623687,
+          "late": 0.9265252096995773
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.26323157261236574,
+          "late": 0.9031641399803925
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2632666044210339,
+          "late": 0.900368734232073
+        }
+      }
+    },
+    {
+      "setup": 43,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 198672,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.16017252390260378,
+          "late": 0.9257739203693984
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3139641276032563,
+          "late": 0.9017143612411366
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3139641276032563,
+          "late": 0.9082425511164044
+        }
+      }
+    },
+    {
+      "setup": 44,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.16615892883312,
+          "late": 0.9306011736598946
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2523295084902024,
+          "late": 0.8970087062835442
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2523295084902024,
+          "late": 0.8976117186094871
+        }
+      }
+    },
+    {
+      "setup": 44,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": 191603,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1613981997933598,
+          "late": 0.9134058245737772
+        },
+        "32": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3017719459868289,
+          "late": 0.9081032914066478
+        },
+        "96": {
+          "failures": [
+            "phase"
+          ],
+          "phase": 0.3017719459868289,
+          "late": 0.9143659837298252
+        }
+      }
+    },
+    {
+      "setup": 45,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.16994020027176138,
+          "late": 0.8837673499065134
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24884241759710513,
+          "late": 0.9055939968959927
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24892987654278897,
+          "late": 0.902607486478945
+        }
+      }
+    },
+    {
+      "setup": 45,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.1591906118787243,
+          "late": 0.8862304303986707
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.29346649719810003,
+          "late": 0.9038967952521378
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2934838494370382,
+          "late": 0.9100360496246933
+        }
+      }
+    },
+    {
+      "setup": 46,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.17593798159188634,
+          "late": 0.90187168079165
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23679572086621903,
+          "late": 0.8714283137643167
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.24635047852734715,
+          "late": 0.8805065757826059
+        }
+      }
+    },
+    {
+      "setup": 46,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1457354608396867,
+          "late": 0.913220592549135
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2175640179799494,
+          "late": 0.8736156717723976
+        },
+        "96": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.21794247694724334,
+          "late": 0.8886130946145343
+        }
+      }
+    },
+    {
+      "setup": 47,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.1820877386565405,
+          "late": 0.898747460004629
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.25064302857761334,
+          "late": 0.8810170031583908
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2507355502380655,
+          "late": 0.9015882472198956
+        }
+      }
+    },
+    {
+      "setup": 47,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.22008337422617963,
+          "late": 0.9456928130481461
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.22971240870147724,
+          "late": 0.9049804072404939
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2979355232177525,
+          "late": 0.9116989895361848
+        }
+      }
+    },
+    {
+      "setup": 48,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.17173016142509878,
+          "late": 0.8591662649010644
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.25052699827491587,
+          "late": 0.9147825941054439
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.25052699827491587,
+          "late": 0.9148702691237571
+        }
+      }
+    },
+    {
+      "setup": 48,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.15766367564100792,
+          "late": 0.8826913222974959
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2872179385279914,
+          "late": 0.9213402556854445
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2872179385279914,
+          "late": 0.9199077543281491
+        }
+      }
+    },
+    {
+      "setup": 49,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2453115771463783,
+          "late": 0.8842228097983967
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2557925584004419,
+          "late": 0.9125279845627047
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.25580957240647706,
+          "late": 0.9148273050409461
+        }
+      }
+    },
+    {
+      "setup": 49,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23456277095304712,
+          "late": 0.8994280206812734
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2353747039157632,
+          "late": 0.9093798937601043
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.23548008235792395,
+          "late": 0.9217153103896026
+        }
+      }
+    },
+    {
+      "setup": 50,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.23940364704067285,
+          "late": 0.918722921962102
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.23940364704067285,
+          "late": 0.9045845485711274
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.23954744836449748,
+          "late": 0.9107709788553007
+        }
+      }
+    },
+    {
+      "setup": 50,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.24298074049868923,
+          "late": 0.9621953640379284
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24298074049868923,
+          "late": 0.9098762677803445
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24508343974422075,
+          "late": 0.9200037837711947
+        }
+      }
+    },
+    {
+      "setup": 51,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.21006451921741753,
+          "late": 0.8961459096486135
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2377594072927618,
+          "late": 0.9146795580231983
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.23776618158162677,
+          "late": 0.9065207162648051
+        }
+      }
+    },
+    {
+      "setup": 51,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.1964651775728603,
+          "late": 0.8665948500571575
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2284054795635413,
+          "late": 0.9274721079081228
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2287995336346711,
+          "late": 0.916844632144738
+        }
+      }
+    },
+    {
+      "setup": 52,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2282197593905424,
+          "late": 0.9025768000380301
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.2282197593905424,
+          "late": 0.8982410931758883
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.23445924705276866,
+          "late": 0.9163072043034711
+        }
+      }
+    },
+    {
+      "setup": 52,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2753116012345158,
+          "late": 0.9263542172133724
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2753116012345158,
+          "late": 0.9121424502251227
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2753668910499343,
+          "late": 0.920137996333516
+        }
+      }
+    },
+    {
+      "setup": 53,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.16680737454948513,
+          "late": 0.9301577979914673
+        },
+        "32": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.23607724232045868,
+          "late": 0.8979434357736829
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.23607724232045868,
+          "late": 0.9135204186407583
+        }
+      }
+    },
+    {
+      "setup": 53,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.21412663785117236,
+          "late": 0.9417485995439439
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.21412663785117236,
+          "late": 0.9192318567379489
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.28729778006911033,
+          "late": 0.9172414145091364
+        }
+      }
+    },
+    {
+      "setup": 54,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.15654556741380166,
+          "late": 0.8840194714506976
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2457889087261016,
+          "late": 0.9070685461398004
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24585128053205096,
+          "late": 0.9048575224874609
+        }
+      }
+    },
+    {
+      "setup": 54,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.15218467697869364,
+          "late": 0.9115894685168613
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2168331322110113,
+          "late": 0.9167980035721135
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.21805021879234232,
+          "late": 0.9131775051042121
+        }
+      }
+    },
+    {
+      "setup": 55,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.17763619181353718,
+          "late": 0.9064467642920178
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.25183494520197414,
+          "late": 0.9158847734942112
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.25183494520197414,
+          "late": 0.9199931030257213
+        }
+      }
+    },
+    {
+      "setup": 55,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.15869636704330414,
+          "late": 0.9010882278281424
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.28608098330078136,
+          "late": 0.9221545346076903
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.28608098330078136,
+          "late": 0.9261509652582836
+        }
+      }
+    },
+    {
+      "setup": 56,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.1598181015841329,
+          "late": 0.8954699205064124
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24764574158896835,
+          "late": 0.9012416641053508
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24764574158896835,
+          "late": 0.9049001362414429
+        }
+      }
+    },
+    {
+      "setup": 56,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.15246272728076682,
+          "late": 0.896755680174799
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.22751549677850136,
+          "late": 0.9096315889074986
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.22751549677850136,
+          "late": 0.9081045049518004
+        }
+      }
+    },
+    {
+      "setup": 57,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.18304392097465705,
+          "late": 0.8657142883196267
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24473538008211015,
+          "late": 0.9158671544268295
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24498597125969468,
+          "late": 0.9163747384564281
+        }
+      }
+    },
+    {
+      "setup": 57,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.15835024636264605,
+          "late": 0.8775087434876628
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.29878959805072824,
+          "late": 0.9162101673478502
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.29884601916640463,
+          "late": 0.9201807363588236
+        }
+      }
+    },
+    {
+      "setup": 58,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2528039951368388,
+          "late": 0.932183295242014
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2528039951368388,
+          "late": 0.9300656267901909
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2544181606490241,
+          "late": 0.9193857913207871
+        }
+      }
+    },
+    {
+      "setup": 58,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.2239023730268732,
+          "late": 0.939850793778003
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2859821880345468,
+          "late": 0.9297101211076603
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2859821880345468,
+          "late": 0.9275899501562066
+        }
+      }
+    },
+    {
+      "setup": 59,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.22385665247580544,
+          "late": 0.8932940508303306
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2418512312051,
+          "late": 0.9283628522350182
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2418512312051,
+          "late": 0.918208438884965
+        }
+      }
+    },
+    {
+      "setup": 59,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.1934121254939587,
+          "late": 0.9167557991670235
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.28916825879212027,
+          "late": 0.9226180205933361
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.28916825879212027,
+          "late": 0.9220599067026973
+        }
+      }
+    },
+    {
+      "setup": 60,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.16076146804155744,
+          "late": 0.8848117329031501
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2443143638317018,
+          "late": 0.9253866577912646
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2443143638317018,
+          "late": 0.9191485043851333
+        }
+      }
+    },
+    {
+      "setup": 60,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.15897379355422903,
+          "late": 0.8944344403259885
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.29791834504245074,
+          "late": 0.9161771996283348
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.29791834504245074,
+          "late": 0.9237589858024503
+        }
+      }
+    },
+    {
+      "setup": 61,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.22634624179434315,
+          "late": 0.8747718031796139
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.23322214371820138,
+          "late": 0.9078698732248445
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2334538083886315,
+          "late": 0.9049779505662199
+        }
+      }
+    },
+    {
+      "setup": 61,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [],
+          "phase": 0.21057734298260478,
+          "late": 0.9140641660146778
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2158954036333416,
+          "late": 0.912507462662784
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.21593647155927442,
+          "late": 0.9074663747926048
+        }
+      }
+    },
+    {
+      "setup": 62,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.19748894786489135,
+          "late": 0.8984931612307134
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.23996019585602824,
+          "late": 0.9195588255560745
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.23996019585602824,
+          "late": 0.9082373736806217
+        }
+      }
+    },
+    {
+      "setup": 62,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.17889428368999738,
+          "late": 0.8839451187686899
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2421189954839882,
+          "late": 0.9319774353358912
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24213644321892502,
+          "late": 0.9216346490133311
+        }
+      }
+    },
+    {
+      "setup": 63,
+      "policy": "control",
+      "code": "111",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.15887300378801417,
+          "late": 0.8679379082432824
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.24354471135935185,
+          "late": 0.9230332116526566
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.24394955528866547,
+          "late": 0.921330984444778
+        }
+      }
+    },
+    {
+      "setup": 63,
+      "policy": "recommended",
+      "code": "021",
+      "exact": true,
+      "first_step": null,
+      "prefixes": {
+        "8": {
+          "failures": [
+            "settled"
+          ],
+          "phase": 0.15976316753129005,
+          "late": 0.8796086643035009
+        },
+        "32": {
+          "failures": [],
+          "phase": 0.2972098605581337,
+          "late": 0.9176518675130656
+        },
+        "96": {
+          "failures": [],
+          "phase": 0.2972098605581337,
+          "late": 0.9217460454054247
+        }
+      }
+    }
+  ]
+}

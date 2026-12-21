@@ -1,0 +1,438 @@
+{
+  "plan": {
+    "parent": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+    "carbon": "2b3e232a00d0a70162e62b83dfec9f526114ce37bd38eeb279809249c3f77dbf",
+    "source": "1cb105aa995462c5eca5b9f7c5d98d31ca1edf8f8d42c52a02b1c4dc30e24622",
+    "references": {
+      "h15558-2-damped": {
+        "sha256": "35627bc66e0fe3a274142fe8d7494a265487a6571ed5fd1178c2dfedc75c1101",
+        "center": 28,
+        "carbons": [
+          20,
+          7
+        ],
+        "edges": [
+          1158087,
+          1300075,
+          2331894
+        ]
+      },
+      "h15558-2-opened": {
+        "sha256": "3fd3b97817a925c6257565c46e3b612d3b7cabd66af503c0e2eedfa8d94b88a5",
+        "center": 28,
+        "carbons": [
+          20,
+          19
+        ],
+        "edges": [
+          1100669,
+          1779182,
+          1571220
+        ]
+      },
+      "h15703-2-damped": {
+        "sha256": "f2ae0f17e5ee0f701fe7130368ca36dc313741ef9c7b179efe115ae7f9aef269",
+        "center": 31,
+        "carbons": [
+          21,
+          5
+        ],
+        "edges": [
+          1158432,
+          1300071,
+          2330329
+        ]
+      },
+      "h15703-2-opened": {
+        "sha256": "3a04d9c92f996a340fb959744368a607f9a3cdd783b2b681dcc18503301048cb",
+        "center": 31,
+        "carbons": [
+          21,
+          19
+        ],
+        "edges": [
+          1100648,
+          1779229,
+          1571691
+        ]
+      }
+    },
+    "threshold": 0.05
+  },
+  "splits": {
+    "train": {
+      "counts": {
+        "frames": 24771736,
+        "sites": 818744674,
+        "hydrogen": 241318433,
+        "without_carbon": 6301391,
+        "carbon_frames": 1612398,
+        "carbon_h": 32116391,
+        "mixed_frames": 11278024,
+        "mixed_h": 202900651,
+        "with_pair": 155695747,
+        "short_pair": 175726,
+        "h15558-2-opened_020": 275,
+        "h15703-2-opened_020": 269,
+        "h15558-2-opened_050": 5255,
+        "h15703-2-opened_050": 5208,
+        "h15558-2-damped_100": 4961,
+        "h15558-2-opened_100": 56748,
+        "h15703-2-damped_100": 4980,
+        "h15703-2-opened_100": 56491,
+        "hits": 5492,
+        "hit_frames": 5478,
+        "h15558-2-damped_050": 222,
+        "h15703-2-damped_050": 221,
+        "h15558-2-damped_020": 12,
+        "h15703-2-damped_020": 10
+      },
+      "observations": "ef621938fff1394363cd7fd3d21ad83d4a973dc7b604091be510cdaf32fec2bb",
+      "matched_sites": "836df2567147e5a34dd78b4433766d39ab2ab5581cc10d602869f1145c633549",
+      "damped": {
+        "sites": 225,
+        "frames": 224,
+        "ordered_geometries": 217,
+        "valid_axes": 225,
+        "carbons_shown": 225,
+        "visible_ch_only": 102,
+        "nothing_else_within_5": 3,
+        "positive": 156,
+        "negative": 69,
+        "nearest_other": {
+          "O": 26,
+          "Al": 1,
+          "F": 1,
+          "B": 2,
+          "none": 3,
+          "Ge": 2,
+          "N": 175,
+          "Fe": 1,
+          "Si": 7,
+          "Ir": 1,
+          "S": 4,
+          "Br": 1,
+          "Sn": 1
+        },
+        "sources": {
+          "collisions": 1,
+          "oc20-train": 1,
+          "oc25": 17,
+          "omat-1000-nvt": 1,
+          "omat-3000-npt": 2,
+          "omat-3000-nvt": 1,
+          "omol25": 202
+        }
+      },
+      "opened": {
+        "sites": 5267,
+        "frames": 5254,
+        "ordered_geometries": 5148,
+        "valid_axes": 5267,
+        "carbons_shown": 5265,
+        "visible_ch_only": 1409,
+        "nothing_else_within_5": 89,
+        "positive": 5085,
+        "negative": 182,
+        "nearest_other": {
+          "N": 4641,
+          "O": 454,
+          "S": 16,
+          "F": 8,
+          "none": 89,
+          "Cl": 5,
+          "Sr": 1,
+          "P": 4,
+          "As": 1,
+          "Se": 1,
+          "Ca": 1,
+          "Bi": 1,
+          "Nd": 1,
+          "Al": 1,
+          "Tl": 1,
+          "Mg": 2,
+          "Si": 23,
+          "B": 8,
+          "Sc": 1,
+          "Br": 1,
+          "Cu": 1,
+          "Mn": 1,
+          "Sn": 1,
+          "Fe": 1,
+          "Au": 1,
+          "Rh": 1,
+          "Ho": 1
+        },
+        "sources": {
+          "ani1x": 83,
+          "ani2x": 1473,
+          "collisions": 2,
+          "oc20-md": 8,
+          "oc20-rattled": 5,
+          "oc20-train": 44,
+          "oc25": 85,
+          "omat-1000-npt": 1,
+          "omol25": 3566
+        }
+      }
+    },
+    "validation": {
+      "counts": {
+        "frames": 2428395,
+        "sites": 81423056,
+        "hydrogen": 25063373,
+        "without_carbon": 911291,
+        "carbon_frames": 94194,
+        "carbon_h": 4110125,
+        "mixed_frames": 1175605,
+        "mixed_h": 20041957,
+        "with_pair": 15634796,
+        "short_pair": 27282,
+        "h15558-2-opened_050": 719,
+        "h15703-2-opened_050": 715,
+        "h15558-2-opened_100": 6257,
+        "h15703-2-opened_100": 6218,
+        "hits": 742,
+        "hit_frames": 741,
+        "h15558-2-opened_020": 90,
+        "h15703-2-opened_020": 90,
+        "h15558-2-damped_050": 21,
+        "h15703-2-damped_050": 21,
+        "h15558-2-damped_100": 748,
+        "h15703-2-damped_100": 751
+      },
+      "observations": "cac0aaa9bce9b81fea1c3b6f5c0151f81f97f8457723b1804d792c71dafe475d",
+      "matched_sites": "872c4efeaa554235a5533cbee26739cde9ca35eb59f672a22865b30ce2649215",
+      "damped": {
+        "sites": 22,
+        "frames": 22,
+        "ordered_geometries": 20,
+        "valid_axes": 22,
+        "carbons_shown": 22,
+        "visible_ch_only": 13,
+        "nothing_else_within_5": 0,
+        "positive": 15,
+        "negative": 7,
+        "nearest_other": {
+          "N": 18,
+          "Si": 1,
+          "Co": 1,
+          "B": 2
+        },
+        "sources": {
+          "oc20-md": 1,
+          "oc20-train": 3,
+          "omat-1000-nvt": 1,
+          "omol25": 17
+        }
+      },
+      "opened": {
+        "sites": 720,
+        "frames": 719,
+        "ordered_geometries": 707,
+        "valid_axes": 720,
+        "carbons_shown": 720,
+        "visible_ch_only": 311,
+        "nothing_else_within_5": 17,
+        "positive": 719,
+        "negative": 1,
+        "nearest_other": {
+          "N": 657,
+          "F": 4,
+          "O": 33,
+          "Cl": 1,
+          "Mo": 1,
+          "Re": 1,
+          "Ag": 1,
+          "Te": 1,
+          "none": 17,
+          "Fe": 1,
+          "B": 1,
+          "Si": 1,
+          "S": 1
+        },
+        "sources": {
+          "ani1x": 6,
+          "ani2x": 39,
+          "oc20-train": 7,
+          "oc25": 9,
+          "omol25": 659
+        }
+      }
+    },
+    "test": {
+      "counts": {
+        "frames": 2594220,
+        "sites": 79359372,
+        "hydrogen": 26447661,
+        "without_carbon": 650660,
+        "carbon_frames": 355321,
+        "carbon_h": 5110059,
+        "mixed_frames": 1159127,
+        "mixed_h": 20686942,
+        "with_pair": 15431607,
+        "short_pair": 14451,
+        "h15558-2-opened_050": 323,
+        "h15703-2-opened_050": 322,
+        "h15558-2-opened_100": 4602,
+        "h15703-2-opened_100": 4580,
+        "hits": 350,
+        "hit_frames": 347,
+        "h15558-2-opened_020": 34,
+        "h15703-2-opened_020": 34,
+        "h15558-2-damped_100": 426,
+        "h15703-2-damped_100": 427,
+        "h15558-2-damped_050": 27,
+        "h15703-2-damped_050": 27,
+        "h15558-2-damped_020": 4,
+        "h15703-2-damped_020": 4
+      },
+      "observations": "caf0a712fbf157eaa380e9c107b0d27a8f837238aa3af0847dfd9b838f12f18d",
+      "matched_sites": "978f8c4ec13682bd5edffb850b6c8cdc61276d73a46eedf3ae24aa0624e1703d",
+      "damped": {
+        "sites": 27,
+        "frames": 27,
+        "ordered_geometries": 25,
+        "valid_axes": 27,
+        "carbons_shown": 27,
+        "visible_ch_only": 15,
+        "nothing_else_within_5": 0,
+        "positive": 11,
+        "negative": 16,
+        "nearest_other": {
+          "O": 2,
+          "N": 25
+        },
+        "sources": {
+          "oc25": 1,
+          "omol25": 26
+        }
+      },
+      "opened": {
+        "sites": 323,
+        "frames": 320,
+        "ordered_geometries": 311,
+        "valid_axes": 323,
+        "carbons_shown": 323,
+        "visible_ch_only": 113,
+        "nothing_else_within_5": 6,
+        "positive": 321,
+        "negative": 2,
+        "nearest_other": {
+          "N": 249,
+          "O": 62,
+          "Sc": 1,
+          "Br": 1,
+          "Si": 2,
+          "B": 1,
+          "none": 6,
+          "S": 1
+        },
+        "sources": {
+          "ani1x": 3,
+          "ani2x": 82,
+          "collisions": 1,
+          "oc20-train": 4,
+          "oc25": 5,
+          "omol25": 228
+        }
+      }
+    },
+    "audit": {
+      "counts": {
+        "frames": 11134,
+        "sites": 2764936,
+        "hydrogen": 392264,
+        "carbon_frames": 11134,
+        "carbon_h": 392264
+      },
+      "observations": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matched_sites": "2213962798d4c182e39171c3c7d9b8e00057e7531fe92700facb9c91723d5746",
+      "damped": {
+        "sites": 0,
+        "frames": 0,
+        "ordered_geometries": 0,
+        "valid_axes": 0,
+        "carbons_shown": 0,
+        "visible_ch_only": 0,
+        "nothing_else_within_5": 0,
+        "positive": 0,
+        "negative": 0,
+        "nearest_other": {},
+        "sources": {}
+      },
+      "opened": {
+        "sites": 0,
+        "frames": 0,
+        "ordered_geometries": 0,
+        "valid_axes": 0,
+        "carbons_shown": 0,
+        "visible_ch_only": 0,
+        "nothing_else_within_5": 0,
+        "positive": 0,
+        "negative": 0,
+        "nearest_other": {},
+        "sources": {}
+      }
+    }
+  },
+  "fitting": {
+    "questions": 57681,
+    "geometries": 59989,
+    "hits": [
+      {
+        "row": 1671,
+        "hydrogen": 68,
+        "preparation": "opened",
+        "source": "oc25",
+        "question": "0b8eaa1437b16db1677bcdbb5d13d4b915020d57ba38786cd834ee31e5a29038",
+        "stage": "continuation",
+        "role": "train",
+        "task": "shell",
+        "question_source": "oc25",
+        "center": false,
+        "neighbor": false
+      },
+      {
+        "row": 1772,
+        "hydrogen": 13,
+        "preparation": "opened",
+        "source": "omol25",
+        "question": "a31d466276e28d59205135d118592a11e94020caa14fa000dd7bafb5bafee750",
+        "stage": "continuation",
+        "role": "train",
+        "task": "population",
+        "question_source": "omol25",
+        "center": false,
+        "neighbor": false
+      },
+      {
+        "row": 2844,
+        "hydrogen": 13,
+        "preparation": "opened",
+        "source": "omol25",
+        "question": "e053055d307de702d4d2f8493ad39f40d20bdc38098161e81dbc5cb1a7a5b4ba",
+        "stage": "continuation",
+        "role": "train",
+        "task": "population",
+        "question_source": "omol25",
+        "center": false,
+        "neighbor": false
+      },
+      {
+        "row": 4137,
+        "hydrogen": 11,
+        "preparation": "opened",
+        "source": "omol25",
+        "question": "2aae508a1e39cafde77dd7bba3fa0eb756906e288e512bcf00e7ab1741286cbe",
+        "stage": "force",
+        "role": "train",
+        "task": "force_local",
+        "question_source": "omol25",
+        "center": false,
+        "neighbor": true
+      }
+    ]
+  },
+  "table": "1b16d5dc61dab0ceb186fcb8aab26089b134cf25094b5306429ec2d92c3a2e14"
+}

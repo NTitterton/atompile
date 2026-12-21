@@ -1,0 +1,21 @@
+{
+  "version": "motor-budget-v1",
+  "scope": "After seeing the one-choice motor test and the fixed-speed budget comparison, evaluate the existing compose rule on new hidden motor conditions. Reuse the 128 sealed requests and rankings without changing any policy.",
+  "predictions_sha256": "0344dff239c15c7244629cc4fbc92248ad9541075b42d45d26bb1525f9162ac8",
+  "lookup_sha256": "f4fd67626aad29e5ece8fe6fd8bd04fdbca55dafc337a0bc8d14b8bca5d6d900",
+  "seed": 7186084,
+  "ranking": "Motor self-play and motor supervision rank all 16 programs by joint log probability. The eight-neighbor control uses its published training utilities. Use one independently seeded uniform permutation without replacement per request. The fixed control uses the per-mesh best index from motor supervision.",
+  "screen": {"pitches": 4, "dt": 0.02, "budget": 4},
+  "selection": "Score the first four at nominal warm motor settings by the CLI utility. Seal both the first program and the best of four for each ranked policy. Favor earlier choices on exact ties. Reuse simulations of identical programs. The fixed control has one action.",
+  "stiffness_n_m": 100,
+  "damping_ratio": 0.3,
+  "window": {"span_error": 0.25, "axial_error": 0.9, "contact_error": 0.01},
+  "operation": "Draw one fresh installation per request with independent uniform spacing, axial and contact errors and a random initial driver tooth. Share it across programs and all four duties. Start afresh for each duty and repeat two nominal common cycles without resetting between cycles.",
+  "test": {"per_cell": 4, "cycles": 2, "dt": 0.01, "overload": 1.25, "faster_pitch": 0.875},
+  "conditions": ["warm", "overload_and_faster", "cold", "cold_reverse"],
+  "refine": {"stride": 4, "slot": 2, "dt": 0.005},
+  "primary": "Mean work credit of the self-play policy after four screens minus its first-ranked program, on 96 familiar orders. Credit is useful load work relative to ideal capped at one for passes and zero otherwise. Equal weight per duty, then per request.",
+  "secondary": "Repeat on 32 reversed requests. Measure passes, all four passes, delivery with failures at zero, shared successes, late failures, per-pair differences, support forces and repeat sensitivity. One realized uniform ranking per request. Control comparisons are exploratory.",
+  "contrasts": [["league4", "league1"], ["league4", "supervised4"], ["league4", "lookup4"], ["league4", "random4"], ["league4", "fixed"], ["league1", "supervised1"], ["league1", "lookup1"], ["lookup4", "lookup1"], ["supervised4", "supervised1"], ["random4", "random1"]],
+  "bootstrap": {"seed": 7186085, "draws": 8192, "interval": [0.025, 0.975], "strata": ["order", "signed_load", "pitch"]}
+}
