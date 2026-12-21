@@ -12,6 +12,7 @@ import pyarrow.parquet as pq
 
 from atompile import grade, resources
 
+from . import fast_command
 from . import turn_arrays as ta
 from . import turn_metrics as tm
 from . import turn_models as models
@@ -142,6 +143,7 @@ def compare(measured, left, right, *, interval=INTERVAL):
 
 def configure(parser):
     sub = parser.add_subparsers(dest="operation", required=True)
+    fast_command.configure(sub)
     command = sub.add_parser("export", help="Write blind prompts and 75 legal choices per line")
     command.add_argument("out", type=Path, help="New JSON Lines file")
     command.add_argument(
@@ -162,8 +164,8 @@ def configure(parser):
     )
     strategy.add_argument(
         "--policy",
-        choices=models.PLAYERS,
-        help="Run a trained geometry or contact policy on each printed brief",
+        choices=(*models.PLAYERS, "interpolated"),
+        help="Use a trained player or rank by the interpolated motion estimates",
     )
     single = sub.add_parser(
         "design", help="Rank physical mounting positions from one printed request"
@@ -195,12 +197,16 @@ def configure(parser):
 
 
 def run(a):
+    if a.operation == "estimate":
+        return fast_command.run(a)
     if a.operation in {"export", "choose"} and a.disjoint:
         from . import disjoint
 
         if a.operation == "export":
             disjoint.write(a.out, prompts=True)
         else:
+            if a.policy == "interpolated":
+                raise ValueError("The fast screen uses a separate full-menu budget")
             if a.code is not None:
                 raise ValueError(
                     "Each disjoint menu differs. Omit --code to choose the first option."
@@ -212,12 +218,13 @@ def run(a):
         export(a.out)
     elif a.operation == "choose":
         rows = questions()
-        save(
-            a.out,
-            models.decisions(rows, a.policy)
-            if a.policy
-            else fixed(rows, "220" if a.code is None else a.code),
-        )
+        if a.policy == "interpolated":
+            choices = fast_command.decisions(rows)
+        elif a.policy:
+            choices = models.decisions(rows, a.policy)
+        else:
+            choices = fixed(rows, "220" if a.code is None else a.code)
+        save(a.out, choices)
     elif a.operation == "simulate":
         from . import turn_live
 

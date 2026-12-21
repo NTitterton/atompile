@@ -254,6 +254,17 @@ All 96 requests belong to the [same comparison](../../docs/robust.md#prospective
 
 To reproduce the questions from the two frozen inputs in the checkout, run `python scripts/cycle_questions.py --verify`. The decompressed SHA-256 is `eeb2b2c406566522c964044768b7ef806d04990024152a1f5226a597d65cd5ab`.
 
+## Estimate which placement to test
+
+The [fast estimator](../../docs/fast-turns.md#try-an-estimate) ranks 75 placements from a precomputed approximation. It uses the original stationary scan as a surface for a free follower to move over. It runs offline with the core package and accepts the same placement brief as the direct simulation below.
+
+```sh
+nanollm turns estimate --request examples/briefs/cycle-placement.json
+nanollm turns estimate --request examples/briefs/cycle-placement.json --code 212 --json
+```
+
+Use `--left interpolated` in a match to test the winner directly. The estimated peak forces can be too high, especially on eight-tooth gears. [Counting the misses](../../docs/fast-turns.md#why-were-the-estimates-too-pessimistic) shows why it is risky to reject a design from this estimate alone.
+
 ## Test a new mounting under load
 
 Run a fresh match with unedited gears. The package includes six original [CAD parts](../../third_party/Diamond_Machine_Parts.LICENSE), the operating conditions, small trained policies and a grid of static contacts. A C11 compiler builds the simulator in a temporary directory. No GPU, model server, data download or existing native build is needed. With the core package installed, use new output directories.

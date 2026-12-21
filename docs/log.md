@@ -1720,3 +1720,7 @@ The [portable runner](contact-fields.md#use-a-trained-contact-policy-on-cpu) now
 ## 2026-12-21 · Register a fast simulation comparison
 
 The short contact policies saw an interaction summary at stationary poses. The [Fast Turns plan](fast-turns.md) replaces those 60 inputs with 60 estimates from approximate motion on the same field. Cost the 300 approximate trials per prompt separately. Retain the complete, direct simulations for training and grading. Check the errors in the physics as well as the policies' decisions.
+
+## 2026-12-21 · Reproduce Fast Turns and check the force peaks
+
+The Mac and Spark independently reduced the 2.48 GB static fields to the same [5.43 MB table](../examples/drive/fast-turns.parquet) of 151,800 approximate runs. Both recovered all 3,283,200 direct schedule addresses. Recording the positions at peak force preserved every estimated value and decision. On the training games alone, [false rejections](fast-turns.md#why-were-the-estimates-too-pessimistic) outnumbered false passes 17,069 to 2,379. Doubling the number of time steps reduced false rejections by 242. At 12,594 of 15,040 incorrectly rejected support peaks, evaluating the atomic forces directly at that pose gave a reaction within the requested limit. The command `nanollm turns estimate` labels these results as approximate.

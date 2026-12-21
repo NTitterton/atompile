@@ -27,3 +27,60 @@ Keep the same physical coordinates, optimizer, three seeds, supervised examples 
 The primary estimate compares **Fast with GPT-OSS after self-play** to **GPT-OSS with static contacts after self-play**. Report the paired difference in mean delivery counting failures as zero. Use the 336 reserved prompts, paired resampling within the original 24 cells and the same 8,192 draws as [Full Turns](full-turns.md#what-remains-reserved). Report all 960 prompts separately. Keep the more restrictive seven-option study separate.
 
 Also measure the approximation on **every** available position. A false pass can cause the model to choose a design that fails. A false rejection can throw away the only viable design. Give both counts for each pair and each stress and separate the delivery error among common passes. The 288,000 test grades include repeated physical trajectories under different prompts and limits.
+
+## Try an estimate
+
+From a checkout with the core package installed, run the following. The first three commands need no compiler, GPU or further download. The last one builds a direct simulator with a C11 compiler. Use a new directory for the match.
+
+```sh
+nanollm turns estimate --request examples/briefs/cycle-placement.json
+nanollm turns estimate --request examples/briefs/cycle-placement.json --code 212 --json
+nanollm turns choose runs/estimates.json --policy interpolated
+nanollm turns simulate runs/verify-quick --request examples/briefs/cycle-placement.json \
+  --left interpolated --right short-contact-league --refine
+```
+
+The estimate ranks the 75 mountings on a grid. With `--json` it reports the four estimates per returned mounting, including their predicted failures and reaction peaks. Set `--top 75` for the whole menu. A zero for every placement means the approximation could find no solution. The command still returns the first code to preserve the tie rule.
+
+The [5.43 MB table](../examples/drive/fast-turns.parquet) is an **approximation** for the six named CAD parts. It has one row per nominal mounting, signed load and operating condition. Spacing and axial offset are in Å **before** mounting errors. The five settings are `nominal_18`, `nominal_54`, `near`, `far` and `reverse`. Use [the stress specification](../configs/robust.json) to recover the corresponding offsets, effective load, pitch and interaction diameter. No support limit is applied until the request is known. Unseated trials have no physical readings. Interrupted trials have no delivery fraction. Values are rounded to six decimals. The table uses CC BY 4.0 for the derived measurements with [attribution to the CAD source](../third_party/Diamond_Machine_Parts.LICENSE).
+
+The [builder](../reports/fast-turns.json) generated 151,800 estimated trajectories covering 531,696,554 integration steps. It clipped the spacing for 264 P6–P6 settings. The first build from local static fields took 65 seconds on a single Spark CPU and 87 seconds on the Mac. Both computers produced identical files. This excludes generating the static scans. Matching the printed requests recovered all 3,283,200 [addresses on the direct schedule](../reports/fast-inputs.json) in order. The schedule uses 147,072 of the 151,800 estimated settings.
+
+## Did the estimates match the earlier training games?
+
+**The largest error was rejecting workable positions.** We looked up the same five proposals per training request as in [Cycle Play](robust.md#did-complete-cycle-self-play-help). This is a diagnostic on known training data. The 96,000 trials reuse 27,724 unique physical motions. Each request still applies its own support limit.
+
+| Pair | Direct passes | Estimated passes | False passes | False rejections | Mean absolute delivery error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B8–B8 | 12,659 | 4,908 | 473 | 8,224 | 31.74 points |
+| P6–P6 | 7,865 | 7,875 | 454 | 444 | 4.67 points |
+| S16–S16 | 13,291 | 12,809 | 907 | 1,389 | 8.31 points |
+| S8–S16 | 286 | 1 | 0 | 285 | 0.87 points |
+| S8–S8 | 10,815 | 4,633 | 545 | 6,727 | 25.74 points |
+| **All** | **44,916** | **30,226** | **2,379** | **17,069** | **14.27 points** |
+
+Each pair contributes 19,200 trials. The low error on S8–S16 illustrates how easy it is to look accurate on a problem with very few successes. The screen missed 285 of 286 real passes there. Across all 27,847 shared successes the mean absolute delivery error was only 3.06 points. The [error report](../reports/fast-cycle-play.json) separates disagreements about passing from errors in work measured on shared successes.
+
+Ranking the five proposals by estimated delivery improved actual mean delivery from **33.95%** for the first proposal to **36.18%**. The number of requests passing all four cases rose from 1,136 to 1,229 of 4,800. Choosing retrospectively by the direct results could have reached 41.02% mean delivery. These figures use the original rank to break ties inside the five proposals. The full menu uses code order.
+
+### Why were the estimates too pessimistic?
+
+Two [diagnostic checks](../reports/fast-reactions.json) separate step size from the force estimate. These checks use only training cases and leave the registered screen unchanged.
+
+1. Halving the time step changed 3,870 of the 96,000 decisions. False rejections fell only from 17,069 to 16,827. False passes rose from 2,379 to 2,429.
+2. For every seated estimate, save the two shaft angles at the largest predicted reaction. Restore both CAD rotors and compute their forces directly at that pose, using the requested offsets and contact diameters. This required 27,704 contact evaluations. On 15,040 direct passes the estimate finished but exceeded the support limit. In 9,968 of these the support limit was the only predicted failure. At those 15,040 reported peaks, the median estimated reaction was **23.28 nN**. The median direct reading at those same angles was **4.98 nN**. In **12,594** cases the direct reading was within the limit.
+
+On B8–B8, support alone accounted for 4,539 false rejections. The median predicted force on the 7,061 incorrectly rejected support cases was 25.77 nN, compared with 4.74 nN from the atom positions. On S8–S8, those medians were 24.49 and 4.64 nN. The discrepancy is present even for nominal trials with no diameter or mounting change. These readings identify substantial error in the approximation at the selected pose. The true peak can occur at a different time, and the approximate and direct trajectories can follow different paths. Checking a single point cannot certify a pass.
+
+## Reproduce the estimates
+
+Use the [static table download](contact-fields.md#rebuild-from-the-raw-fields-or-cad) and a C11 compiler. From the repository root, the first command below compiles the interpolation code in a temporary directory. All checks with `--verify` compare against the published tables. The last command needs the original contact kernel built with `sh scripts/build-contacts.sh`.
+
+```sh
+python scripts/fast_tables.py --snapshot artifacts/tables/atompile --verify
+python scripts/download_experiments.py cycle-play
+python scripts/fast_errors.py --verify
+python scripts/fast_reactions.py --snapshot artifacts/tables/atompile --verify
+```
+
+With the cached full set of questions, `python scripts/fast_inputs.py` checks the schedule and reconstructs the analytical choices without opening outcome files. The [kernel tests](../tests/test_fast_turn.py) also check both energy derivatives, the periodic seam, the direction of work, and convergence on a harmonic potential whose transmitted work is known.

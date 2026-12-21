@@ -1,0 +1,460 @@
+{
+  "spec": "df463301376ee90cb920a8f5bb4667da3ffdd7dcd041ac9816f9eeca8c6c0f06",
+  "source": "20b84e9d89e715a40861e1a9ba3f82c594bc3515b16da71b01a2a65a1e2d6122",
+  "fields": "d2d6cbff3d6f49cd56e8272268eea3e80d21b47f61e789522b35f414e6a03fcd",
+  "cad": {
+    "B8": "moore-45fb74e1b6dcd96d08f6daa170d8afa01d12724f2e76505ae5bd93be7aea53ba",
+    "H16": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c",
+    "P6": "moore-d3768affab2446a95e770be71d2c0f59b8b46757b6331042073d25af08cae266",
+    "S16": "moore-73cacdc7cc85966575f46b2c9c94df401bf0b037178217829c8043fd6d57a825",
+    "S32": "moore-4cae418ca37a753ba7dd0e7e330f5b928ef6e66e379be70c8817148238f2677c",
+    "S8": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+  },
+  "params": {
+    "B8-B8": {
+      "a": 0.7853981633974483,
+      "b": 0.7853981633974483,
+      "pitches": 8,
+      "inertia": 1238.076358878
+    },
+    "B8-S16": {
+      "a": 0.7853981633974483,
+      "b": 0.39269908169872414,
+      "pitches": 16,
+      "inertia": 10145.42317154
+    },
+    "B8-S8": {
+      "a": 0.7853981633974483,
+      "b": 0.7853981633974483,
+      "pitches": 8,
+      "inertia": 1335.283521714
+    },
+    "H16-S16": {
+      "a": 0.39269908169872414,
+      "b": 0.39269908169872414,
+      "pitches": 16,
+      "inertia": 10145.42317154
+    },
+    "P6-P6": {
+      "a": 1.0471975511965976,
+      "b": 1.0471975511965976,
+      "pitches": 6,
+      "inertia": 114.3894864898
+    },
+    "S16-S16": {
+      "a": 0.39269908169872414,
+      "b": 0.39269908169872414,
+      "pitches": 16,
+      "inertia": 10145.42317154
+    },
+    "S16-S32": {
+      "a": 0.39269908169872414,
+      "b": 0.19634954084936207,
+      "pitches": 32,
+      "inertia": 220750.0790836
+    },
+    "S8-H16": {
+      "a": 0.7853981633974483,
+      "b": 0.39269908169872414,
+      "pitches": 16,
+      "inertia": 10113.54437445
+    },
+    "S8-S16": {
+      "a": 0.7853981633974483,
+      "b": 0.39269908169872414,
+      "pitches": 16,
+      "inertia": 10145.42317154
+    },
+    "S8-S8": {
+      "a": 0.7853981633974483,
+      "b": 0.7853981633974483,
+      "pitches": 8,
+      "inertia": 1335.283521714
+    }
+  },
+  "ticks": 531696554,
+  "clipped": 264,
+  "code": {
+    "fast_tables.py": "8cadde982a7c08ecb77f8db56408f940bdcf63b8a63480fa1f183a9bc311d0a4",
+    "fast_turn.py": "3cb45ca7921dfe97a930e0c762100beb704f7e2bcf0f0ecaeded9942fd6bb74e",
+    "fast_turn.c": "7f6c0a681c6ef0c17ea85315eee358b0b5cdb012aad9b0a6a9c2e11fb2d2edc3",
+    "fast_estimates.py": "0df4464651c35e96e0d56aaeb0632e28f50e2a2491cf349d1a997749e676e1a8",
+    "field_summary.py": "693bd39ac2728b1605d18145db0e2bdecaa23b846b7367b4bca6b4c6bf4465d6"
+  },
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-shared",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "scans": {
+    "B8-B8-k0": {
+      "ticks": 14507461,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "afb91f8c8132e04064fd5b41e38f50f83ef02beaa4cb52fffdde2f1e66156a5f",
+      "states": {
+        "unseated": 9,
+        "collision": 2135,
+        "slipped": 246,
+        "completed": 2670
+      }
+    },
+    "B8-B8-k1": {
+      "ticks": 13891074,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "ac58781dddeb52d118e9f4ab30ee991427f1389de3a538b3d2d5df37597f41ef",
+      "states": {
+        "unseated": 5,
+        "collision": 2310,
+        "slipped": 205,
+        "completed": 2540
+      }
+    },
+    "B8-B8-k3": {
+      "ticks": 14320055,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "15e86b5526893c2c6025a01b161b46e02fa5e670f80cd2e1a77acad74c0d5356",
+      "states": {
+        "unseated": 9,
+        "collision": 2150,
+        "slipped": 251,
+        "completed": 2650
+      }
+    },
+    "P6-P6-k0": {
+      "ticks": 7139626,
+      "clipped": 88,
+      "rows": 5060,
+      "hash": "a69f3e2f536b3699b65f2e310d6eb119e8f9d59d904a16a83c48eb7e4d7404a4",
+      "states": {
+        "unseated": 0,
+        "collision": 1656,
+        "slipped": 1974,
+        "completed": 1430
+      }
+    },
+    "P6-P6-k1": {
+      "ticks": 7279051,
+      "clipped": 88,
+      "rows": 5060,
+      "hash": "d37bd4a822bbb8c8f239b72f18b1de63df9f247a1f1d07d1e43a93f0e949ea65",
+      "states": {
+        "unseated": 0,
+        "collision": 1589,
+        "slipped": 1934,
+        "completed": 1537
+      }
+    },
+    "P6-P6-k3": {
+      "ticks": 7145915,
+      "clipped": 88,
+      "rows": 5060,
+      "hash": "5df69059c646e9748013323eb1c5cebd161c49e7a675efa1f5995c116ed137ac",
+      "states": {
+        "unseated": 0,
+        "collision": 1734,
+        "slipped": 1907,
+        "completed": 1419
+      }
+    },
+    "S16-S16-k0": {
+      "ticks": 38468647,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "35bcd862571dfe08417a4f3a261c87440c17a4eef00a45422b5a9fdb0642780c",
+      "states": {
+        "unseated": 0,
+        "collision": 683,
+        "slipped": 0,
+        "completed": 4377
+      }
+    },
+    "S16-S16-k1": {
+      "ticks": 37059845,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "744ffb10ad987810b15b5e59f720d76087f2a8312666222d56aad59b191e2923",
+      "states": {
+        "unseated": 0,
+        "collision": 975,
+        "slipped": 0,
+        "completed": 4085
+      }
+    },
+    "S16-S16-k3": {
+      "ticks": 37790599,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "77260096dc0446bb1b4724dbc0faac46292b4a3818fb9608e341025711953e07",
+      "states": {
+        "unseated": 0,
+        "collision": 866,
+        "slipped": 0,
+        "completed": 4194
+      }
+    },
+    "S8-S16-k0": {
+      "ticks": 14134655,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "c06426d286c175c7993c7995850d48aa244ada128919537e0319918119618772",
+      "states": {
+        "unseated": 0,
+        "collision": 4327,
+        "slipped": 178,
+        "completed": 555
+      }
+    },
+    "S8-S16-k1": {
+      "ticks": 14092423,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "ecc32027c182b4a060fa54c8569f726ab7d88cfecfad74bc64cd8b60ce7aae80",
+      "states": {
+        "unseated": 0,
+        "collision": 4373,
+        "slipped": 150,
+        "completed": 537
+      }
+    },
+    "S8-S16-k3": {
+      "ticks": 14440255,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "5776ff24739b4dcbc647074b62c08111a0d261924b80c3813158027504efc53d",
+      "states": {
+        "unseated": 0,
+        "collision": 4333,
+        "slipped": 169,
+        "completed": 558
+      }
+    },
+    "S8-S8-k0": {
+      "ticks": 13434977,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "5dcb151ecd5b8e910d3a1603d794ae6f901f5ec7f467350de080db9ed52e3e99",
+      "states": {
+        "unseated": 8,
+        "collision": 2351,
+        "slipped": 321,
+        "completed": 2380
+      }
+    },
+    "S8-S8-k1": {
+      "ticks": 14140737,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "5f344ab6e26fb3aafc9192453e318b6757b8c6287f284fdadcca6b2d04ee175f",
+      "states": {
+        "unseated": 9,
+        "collision": 2172,
+        "slipped": 299,
+        "completed": 2580
+      }
+    },
+    "S8-S8-k3": {
+      "ticks": 13808935,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "58c65a7408048608f980c022049876657f1381c8d3699848d8cba63c636804ae",
+      "states": {
+        "unseated": 11,
+        "collision": 2492,
+        "slipped": 324,
+        "completed": 2233
+      }
+    },
+    "B8-S16-k0": {
+      "ticks": 11504177,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "d01d160531cefc7c5cacce50cc09cdacf90824bbb75ac873ccfbd5aee0279b14",
+      "states": {
+        "unseated": 0,
+        "collision": 4559,
+        "slipped": 112,
+        "completed": 389
+      }
+    },
+    "B8-S16-k1": {
+      "ticks": 11675551,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "1eb3d4ce22a389da074255bcbf4275ec843b055a06063db154623a5c5bbcf001",
+      "states": {
+        "unseated": 0,
+        "collision": 4554,
+        "slipped": 112,
+        "completed": 394
+      }
+    },
+    "B8-S16-k3": {
+      "ticks": 11899187,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "e91d22929cf8075df8caafa3417256626190126eb37bfa4c458b82ef4b5dc6e8",
+      "states": {
+        "unseated": 0,
+        "collision": 4526,
+        "slipped": 118,
+        "completed": 416
+      }
+    },
+    "B8-S8-k0": {
+      "ticks": 13498160,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "93fb980170916c34fad4eaf588b3ef1eebb2881a0fcda6b226a0a6b723b90d56",
+      "states": {
+        "unseated": 7,
+        "collision": 2334,
+        "slipped": 342,
+        "completed": 2377
+      }
+    },
+    "B8-S8-k1": {
+      "ticks": 13559611,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "e214e27baa82694bdab5c3c417436c6035e0cb0120b1997e8c52242578a37d80",
+      "states": {
+        "unseated": 12,
+        "collision": 2398,
+        "slipped": 303,
+        "completed": 2347
+      }
+    },
+    "B8-S8-k3": {
+      "ticks": 14310352,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "5c0dd1292b5927f54af74f951b76a3cde42a9c86917492887ccdb46499908ff1",
+      "states": {
+        "unseated": 9,
+        "collision": 2297,
+        "slipped": 286,
+        "completed": 2468
+      }
+    },
+    "H16-S16-k0": {
+      "ticks": 37396923,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "648e5c6762ef284e799398a7d0d85ed53dca17458e394d5ae966305bcf1086f6",
+      "states": {
+        "unseated": 0,
+        "collision": 980,
+        "slipped": 1,
+        "completed": 4079
+      }
+    },
+    "H16-S16-k1": {
+      "ticks": 37349022,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "7af74546dcb6946482000a0951c86dd2415ff0ff47f0eb0ea194f85cd6cabde5",
+      "states": {
+        "unseated": 0,
+        "collision": 1005,
+        "slipped": 0,
+        "completed": 4055
+      }
+    },
+    "H16-S16-k3": {
+      "ticks": 37988096,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "7d0e0a72d941eac6c93e0f4358820a55de9cf2826597fffc2f541665734ee646",
+      "states": {
+        "unseated": 0,
+        "collision": 816,
+        "slipped": 0,
+        "completed": 4244
+      }
+    },
+    "S16-S32-k0": {
+      "ticks": 14660694,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "3d123fc3df80a424158042a5b8f4f80402eb0f69082a3031cf73420dd7190f22",
+      "states": {
+        "unseated": 0,
+        "collision": 4819,
+        "slipped": 194,
+        "completed": 47
+      }
+    },
+    "S16-S32-k1": {
+      "ticks": 13968378,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "957cd3ea36a828dd99b7190173a23fcdcccfaeb7792f4f8dd339ba1e1e5251d5",
+      "states": {
+        "unseated": 0,
+        "collision": 4801,
+        "slipped": 227,
+        "completed": 32
+      }
+    },
+    "S16-S32-k3": {
+      "ticks": 13514732,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "d55b883fafe0d597e1e29154a1065577ca2397d7dbd21e98841d17209053aa60",
+      "states": {
+        "unseated": 88,
+        "collision": 4757,
+        "slipped": 180,
+        "completed": 35
+      }
+    },
+    "S8-H16-k0": {
+      "ticks": 12852383,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "f9d226cc50c7098eb523a6a3bef526ff409cd611b8592285f8ca2b2c6c6f159d",
+      "states": {
+        "unseated": 0,
+        "collision": 4451,
+        "slipped": 154,
+        "completed": 455
+      }
+    },
+    "S8-H16-k1": {
+      "ticks": 13065431,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "b488cc77b7d8ea37f781980a61cdb9b849dec57c33ad62c53e467a1fe29078fe",
+      "states": {
+        "unseated": 0,
+        "collision": 4463,
+        "slipped": 132,
+        "completed": 465
+      }
+    },
+    "S8-H16-k3": {
+      "ticks": 12799602,
+      "clipped": 0,
+      "rows": 5060,
+      "hash": "2850ac35a2b5b40a7368a600d67a62cf83b08384505711fb4dc790e8b9b9ac5a",
+      "states": {
+        "unseated": 0,
+        "collision": 4475,
+        "slipped": 144,
+        "completed": 441
+      }
+    }
+  },
+  "bytes": 5429597,
+  "sha256": "92311f52a9cbe701d62351b1c5653521a37cb94b0d6bcfd6b0d2373c22e66d77",
+  "scans_sha256": "c8febea5ad4c56dda0840af5488c2cbe480a473d94e888d234b964b8ddc56b04",
+  "cases": 151800
+}

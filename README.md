@@ -8,7 +8,7 @@ nanoLLM trains a language model to design **hydrocarbon gears and nanotube beari
 
 *An [assembly of 15,104 atoms](docs/synthesis.md#six-designs-for-one-request) proposed by GPT-OSS-120B after adjusting for how often each tooth cut appeared in training. It passed 9 of 15 simulated stresses on this request.*
 
-[**Inspect six designs for one motor**](examples/assembly/learned.html) · [**Turn 73,560 atoms**](examples/large/assembly.html) · [**Place the gears yourself**](examples/drive/lab.html) · [**Run a match**](#run-a-match-in-under-a-minute)
+[**Inspect six designs for one motor**](examples/assembly/learned.html) · [**Turn 73,560 atoms**](examples/large/assembly.html) · [**Place the gears yourself**](examples/drive/lab.html) · [**Estimate a turn**](docs/fast-turns.md#try-an-estimate) · [**Run a match**](#run-a-match-in-under-a-minute)
 
 [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
 

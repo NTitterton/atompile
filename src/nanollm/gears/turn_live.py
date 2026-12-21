@@ -97,7 +97,7 @@ def center(brief):
 
 def player(spec):
     """Accept a manual action or a policy, optionally with a five-proposal decision rule."""
-    if spec in ta.CODES:
+    if spec in ta.CODES or spec == "interpolated":
         return spec, None
     name, sep, rule = spec.partition("+")
     if name not in models.PLAYERS or (sep and rule not in ("league", "mean", "screen")):
@@ -121,6 +121,17 @@ def commit(brief, text, spec, bench):
     if name in ta.CODES:
         code = name
         info = dict(source="manual")
+    elif name == "interpolated":
+        from . import fast_command
+
+        row = fast_command.rank(fast_command.Mounting.read(brief), top=1)["ranked"][0]
+        code = row["code"]
+        info = dict(
+            source=name,
+            estimates=fast_command.PIN,
+            estimated_delivery=row["estimated_delivery"],
+            estimated_passes=row["estimated_passes"],
+        )
     else:
         encoded = model_view(text)
         decision = models.design(encoded, name, limit=5 if rule else 1)
@@ -317,6 +328,14 @@ def simulate(out, *, path=EXAMPLE, left="short-league", right="220", workers=2, 
                 raise ValueError("Different five-way selector")
             (work / "weights").mkdir(exist_ok=True)
             shutil.copyfile(source, work / "weights" / source.name)
+        if "interpolated" in names:
+            from . import fast_command
+
+            if digest(fast_command.TABLE) != fast_command.PIN:
+                raise ValueError("Different motion estimates")
+            dest = work / "examples" / "drive"
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(fast_command.TABLE, dest / fast_command.TABLE.name)
         if names & models.FIELD_POLICIES.keys():
             source = models.FIELD_PATH
             if digest(source) != models.FIELD_SHA:
