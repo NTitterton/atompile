@@ -1,0 +1,117 @@
+{
+  "version": "bevel-control-v1",
+  "motor": "5bf7773f8b514b37680e7c4cc307ae1a3599169d901ce069de100cd47d993075",
+  "selection": "21320dcb4182c1e24741a9908076aae4061b1ee604b9fdaa504b695a787aaeb9",
+  "question": "Can joint design of the motor and mounting improve both-direction service from rest and at speed under a cap of twice the nominal load?",
+  "background": "Start with build 1858 from the prescribed-speed game. Its test outcomes and the motor example at build 1280 are known. Register before measuring any motor test installations.",
+  "design": {
+    "center": 1858,
+    "delta_angstrom": [
+      -0.125,
+      0,
+      0.125
+    ],
+    "fixed": [
+      "lateral",
+      "input_tube",
+      "output_tube"
+    ],
+    "order": [
+      "drive",
+      "output",
+      "bias",
+      "gain"
+    ]
+  },
+  "motor_options": {
+    "bias": [
+      1,
+      1.25,
+      1.5
+    ],
+    "gain": [
+      2.5,
+      5,
+      10
+    ],
+    "limit": 2,
+    "inertia": 1,
+    "interval_ps": 0.5
+  },
+  "comparison": {
+    "baseline": 40,
+    "extra_control": 81,
+    "extra_motor": "feedback",
+    "roles": [
+      "game",
+      "mean",
+      "baseline",
+      "mount",
+      "controller",
+      "extra"
+    ]
+  },
+  "distribution": "Use the bevel-v1 integer installation distribution. Require no repeated seven-dimensional installation here or among earlier bearing and bounded motor installations. A single fixed assembly and controller must serve both signs from rest and at speed.",
+  "metric": "Each launch receives delivery after all gates with zero on failure. Installation utility is 75 percent of the minimum plus 25 percent of the mean across four launches. All four must pass to count a complete installation.",
+  "train": {
+    "seed": 6882701,
+    "cases": 16,
+    "dt_ps": 0.01,
+    "pitches": 8,
+    "play": {
+      "rounds": 8192,
+      "rate": 0.125,
+      "weight": 0.75,
+      "pair_size": 2,
+      "keep": 4
+    },
+    "rule": "A tester spreads one quarter uniformly over the sixteen installations and three quarters evenly over a chosen pair. Simultaneous exponential weights from uniform using all payoffs. Compare four most frequent proposals in average play with four highest mean proposals. Break ties after rounding to 12 decimal places by lower index."
+  },
+  "validation": {
+    "seed": 6882702,
+    "cases": 16,
+    "dt_ps": 0.005,
+    "pitches": 8,
+    "tail": 4,
+    "rule": "Use the same selector on each shortlist. Maximize half the average utility and half the mean of the lowest four utilities. Round scores to 12 decimal places then prefer the lower index."
+  },
+  "test": {
+    "seed": 6882703,
+    "cases": 64,
+    "dt_ps": 0.005,
+    "pitches": 8,
+    "primary": "Mean installation utility of the game choice minus the untuned baseline at the same torque cap. Paired bootstrap by installation with the 5th and 95th percentiles.",
+    "secondary": "Compare the same choice with the mean learner, with only the geometry or only the motor changed and with build 1858 at three times the load. Report all-four passes, individual checks, load work, saturation, forces, common passes, failure sets and speeds. Report collapsed roles if selections coincide.",
+    "bootstrap": {
+      "seed": 6882704,
+      "repeats": 8192,
+      "interval": [
+        5,
+        95
+      ]
+    }
+  },
+  "repeat": {
+    "cases": 8,
+    "dt_ps": 0.0025,
+    "pitches": 8,
+    "roles": [
+      "game",
+      "mean",
+      "baseline",
+      "mount",
+      "controller",
+      "extra"
+    ]
+  },
+  "duration": {
+    "cases": 8,
+    "dt_ps": 0.005,
+    "pitches": 24,
+    "roles": [
+      "game",
+      "baseline"
+    ]
+  },
+  "extensions": "Use the first eight test installations. Require a matching trajectory hash through the one-turn endpoint including the startup ramp for long runs. Count each distinct program once, including when several roles coincide."
+}

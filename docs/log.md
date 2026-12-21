@@ -1864,3 +1864,7 @@ The two builds of the [whole-tooth comparison](tooth-index.md#which-teeth-go-int
 ## 2026-12-21 · Replay the bearing game in PettingZoo
 
 [One hidden installation](bevel.md#play-the-bearing-game) now supplies rewards for both players. The alternate mode averages the six possible results. Checked all 31,104 training scores against the archived launches on both hosts. A fresh wheel recovered the average strategies' 0.01616 gap and reproduced the example draw. Both hosts passed the parallel API and seeding tests.
+
+## 2026-12-21 · Register joint motor and shaft design
+
+Registered the [2× motor study](bevel-control.md) before measuring the randomized finite-torque cases. The two learners see the same 5,184 training launches, get four validation slots each and use separate installations for testing. Build 1858 with gain 5 and bias 1.25 is the baseline. The initial tests checked the 96 distinct installations, the game on artificial rewards, duplicate programs and continuation hashes.

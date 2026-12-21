@@ -114,3 +114,7 @@ python scripts/bevel_transfer_results.py --verify
 ```
 
 The last two commands require the verified original motor measurements too. The [paired analysis](../scripts/bevel_transfer_results.py) records service, common successes, peak forces, control saturation, travel and dropped runs. Each bootstrap samples whole installations 8,192 times. Use the controller interaction to ask whether changing the design requires feedback to work. With an ideal viscous load and no explicit shaft friction, even a clear drop in failures would leave the question of real motor efficiency open.
+
+## Can the program and mounting improve together?
+
+The [two-times torque game](bevel-control.md) gives each entrant four chances to qualify a combination of feedback gain, bias and two mounting offsets. Every installation requires forward and reverse launches from both rest and nominal speed.
