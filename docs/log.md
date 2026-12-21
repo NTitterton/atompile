@@ -1786,3 +1786,7 @@ Started the [development panel](bevel.md#reproduce-the-design-game). One physica
 ## 2026-12-21 · Trace load through the corner
 
 Reintegrated eight 5 fs launches. Checked their outcomes, loads, peak torque and work against the diagnostic archive. The [offline comparison](../examples/bevel/drive.html) keeps 12,121 views including five extrema per launch. A cold reversed run reconstructed all 10,092 sites within 0.00087 Å at its launch, endpoint and minimum gap using the display precision. The [guide](bevel.md#inspect-eight-launches-offline) describes both cuts through the nanotube bearings and the limits of prescribed velocity. The CLI now creates a replay for each new design, including an overlap at the starting pose.
+
+## 2026-12-21 · Specify the paired bearing report
+
+Locked the [paired analysis](bevel.md#compare-the-selected-installation-with-the-controls) while collecting development launches. The tests use controlled scores and the original 16 pilot launches. Both hosts reproduced the primary bootstrap on synthetic differences, handled coincident controls and detected a change in the output when resetting only the input bearing.

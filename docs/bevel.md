@@ -127,3 +127,16 @@ done
 On a different machine use a new checkout for regenerated measurements and keep the original results separately. Move existing `bevel-*.json` reports and matching compressed archives to the comparison folder before building. Keep `reports/bevel-checks.json` in place. The build record includes the operating system, CPU architecture, compiler banner and runtime versions. A check with `scripts/bevel_play.py STAGE --verify` uses the published version of that stage without running the dynamics.
 
 The [public condition generator](../src/nanollm/bevel/study.py) maps an integer design index to the five parameters in the [configuration](../configs/bevel.json). The [training code](../scripts/bevel_play.py) updates the two distributions from each other's previous probabilities. It records the best replies to the average strategies and the resulting gap. This measures how closely the mixed strategies approach equilibrium on the six development cases. Only a single build can go on to deployment.
+
+## Compare the selected installation with the controls
+
+After the archives are complete, run the [paired analysis](../scripts/bevel_results.py). The first command reads only the measurements and decisions. The second regenerates the report and compares the row table byte for byte in memory.
+
+```sh
+python scripts/bevel_results.py
+python scripts/bevel_results.py --verify
+```
+
+Use the 5 fs test launches to estimate how much paired service changed relative to the pilot. Each draw samples 32 installations with replacement. Keep both directions and both designs together at every draw. Report the mean paired difference and the 5th and 95th percentiles across 8,192 resamples. This interval describes the tested mounting errors, loads and speeds for the given assembly. The run at 10 fs and the eight finer checks measure numerical sensitivity.
+
+A **common launch** passes in both designs in one direction. A **common installation** passes in both designs in both directions. Report raw work fractions on each intersection, alongside the scores that count all failures. Give peak reactions over all launches and again over passes only. The torque multiple uses each launch’s nominal load. In the drive-tube control, explicitly require identical output work, travel ratio, error, clearance, mesh force and output forces. Keep one row per physical build and direction when several controls use the same settings.
