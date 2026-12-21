@@ -1,0 +1,43 @@
+{
+  "version": "bevel-transfer-v1",
+  "selection": "21320dcb4182c1e24741a9908076aae4061b1ee604b9fdaa504b695a787aaeb9",
+  "motor": "5bf7773f8b514b37680e7c4cc307ae1a3599169d901ce069de100cd47d993075",
+  "selection_rule": "Fix all four designs before any bounded test measurements. Do not use the prescribed-speed test outcomes or adjust the controller for individual designs.",
+  "roles": {
+    "reference": 1280,
+    "selected": 1858,
+    "mean": 1789,
+    "zero_input": 1856
+  },
+  "panels": {
+    "test": {
+      "cases": 32,
+      "controllers": ["feedback", "fixed"],
+      "roles": ["reference", "selected", "mean", "zero_input"]
+    },
+    "repeat": {
+      "cases": 8,
+      "controllers": ["feedback", "fixed"],
+      "roles": ["reference", "selected", "mean", "zero_input"]
+    },
+    "cold": {
+      "cases": 8,
+      "controllers": ["feedback"],
+      "roles": ["reference", "selected"]
+    },
+    "duration": {
+      "cases": 8,
+      "controllers": ["feedback"],
+      "roles": ["reference", "selected"]
+    }
+  },
+  "use": "Use the same operating conditions, installation errors, torque caps, sampling intervals and verdicts as bevel-motor-v1. Reuse the 192 launches of the reference from that study, retaining both signed loads per installation. Add 512 launches for other designs.",
+  "primary": "Fraction of installations passing both directions, selected minus reference, with speed feedback at 5 fs over all 32 installations.",
+  "secondary": "Compare the change under fixed torque, then feedback minus fixed differences in changes. Also compare against the development mean winner and the unrotated input tube. Measure work on matched successes, travel, control saturation, peak reactions and paired credited service. Use 2.5 fs, cold and three turns for sensitivity only.",
+  "bootstrap": {
+    "seed": 253197,
+    "repeats": 8192,
+    "interval": [5, 95],
+    "unit": "installation"
+  }
+}

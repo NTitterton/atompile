@@ -96,3 +96,21 @@ Use the [paired analysis](../scripts/bounded_results.py) after verification. Eve
 python scripts/bounded_results.py
 python scripts/bounded_results.py --verify
 ```
+
+## Does the chosen mounting still help with a smaller motor?
+
+[Build 1858](bevel.md#which-installation-goes-forward) came from the bearing game with a prescribed input speed. In that game a stationary input tube affects motor effort and support forces but leaves the rotor trajectories unchanged. With torque control, even that tube can change the output path.
+
+The [transfer plan](../configs/bevel-transfer.json) crosses four frozen designs with two existing controllers. The primary comparison is the gain in installations passing in both directions with feedback, **1858 minus 1280**, over 32 test installations at 5 fs. Use the same controller readings every 0.5 ps. Multiply nominal load by 1.25 plus five times speed error, clamped between zero and three. No extra input inertia. For a second comparison hold the command at 1.25 times nominal load. Subtract the fixed-torque gain from the feedback gain, keeping both designs and controllers on the same installation during each resample. Compare the training mean leader (1789) and the unrotated input tube (1856) as controls.
+
+The [measurement script](../scripts/bevel_transfer.py) schedules 512 additional launches, reusing 192 from the original motor experiment. We fixed the choices before measuring the motor test cases. The prescribed-speed evaluation was already running. No results from it entered this choice. The first eight installations include step refinement on all designs. Repeat cold starts and three-turn runs for the selected and reference designs with feedback. Use the same solver build throughout. The first-turn trajectory hashes of the long tests must match the shorter runs.
+
+```sh
+python scripts/bevel_transfer.py
+python scripts/bevel_transfer.py --measure --workers 2
+python scripts/bevel_transfer.py --verify
+python scripts/bevel_transfer_results.py
+python scripts/bevel_transfer_results.py --verify
+```
+
+The last two commands require the verified original motor measurements too. The [paired analysis](../scripts/bevel_transfer_results.py) records service, common successes, peak forces, control saturation, travel and dropped runs. Each bootstrap samples whole installations 8,192 times. Use the controller interaction to ask whether changing the design requires feedback to work. With an ideal viscous load and no explicit shaft friction, even a clear drop in failures would leave the question of real motor efficiency open.

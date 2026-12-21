@@ -1830,3 +1830,7 @@ Starting with the six rotor drawings, the [exhaustive check](contact-fields.md#r
 ## 2026-12-21 · Freeze the right-angle build
 
 [Build 1858](bevel.md#which-installation-goes-forward) led the other six candidates after 168 validation launches. The original pilot met the limits in both directions on ten installations. Each alternative did so on eleven. Both hosts reproduced the selected build. The test compares 1858 with 1280, 1789 and 1856 on the same 32 installations at both step sizes.
+
+## 2026-12-21 · Carry the chosen build into torque control
+
+With the ideal motor on the nominal launch at 36 ps per tooth and 810 pN nm, build 1858 passed both directions at both 10 and 5 fs. At 5 fs the predicted work fractions were 91.23% and 91.60%. Registered [a separate test](bevel-motor.md#does-the-chosen-mounting-still-help-with-a-smaller-motor) across four designs under bounded torque. The 512 additional launches have a fixed schedule of at most 38,530,000 steps. The test for the paired gain and controller interaction uses synthetic results.
