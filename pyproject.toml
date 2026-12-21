@@ -34,6 +34,15 @@ atompile = "atompile.cli:main"
 packages = ["src/atompile", "src/nanollm"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"weights/probe-geometry-supervised.safetensors" = "atompile/_assets/weights/probe-geometry-supervised.safetensors"
+"weights/probe-geometry-direct.safetensors" = "atompile/_assets/weights/probe-geometry-direct.safetensors"
+"weights/probe-geometry-league.safetensors" = "atompile/_assets/weights/probe-geometry-league.safetensors"
+"weights/turn-full-fast-sft.safetensors" = "atompile/_assets/weights/turn-full-fast-sft.safetensors"
+"weights/turn-full-fast-direct.safetensors" = "atompile/_assets/weights/turn-full-fast-direct.safetensors"
+"weights/turn-full-fast-league.safetensors" = "atompile/_assets/weights/turn-full-fast-league.safetensors"
+"weights/probe-joint-direct.safetensors" = "atompile/_assets/weights/probe-joint-direct.safetensors"
+"weights/probe-joint-supervised.safetensors" = "atompile/_assets/weights/probe-joint-supervised.safetensors"
+"weights/probe-joint-league.safetensors" = "atompile/_assets/weights/probe-joint-league.safetensors"
 "examples/bevel/credits.parquet" = "atompile/_assets/examples/bevel/credits.parquet"
 "examples/bevel/shafts.parquet" = "atompile/_assets/examples/bevel/shafts.parquet"
 "examples/bevel/right-angle.mmp.gz" = "atompile/_assets/examples/bevel/right-angle.mmp.gz"

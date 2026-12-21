@@ -36,14 +36,48 @@ FIELD_POLICIES = {
     "short-contact-league": "53f123df1d74a87f842d4b0ce04154f5d67382794e22205ffde9c15b9a18283f",
     "short-contact-direct": "9a4a76c8ba750160ded5bd19db52b021c94a046244d621ea118782173dcb9812",
 }
-PLAYERS = {**POLICIES, **FIELD_POLICIES}
+FAST_POLICIES = {
+    "full-fast-sft": "1105bb0c49323a0aace6ed93cd2d4a18028b02464355233832d1d2efe25f318a",
+    "full-fast-direct": "3b30e634a0ca24d4c15ddadb1e03d9491cb6d6a07fd670b54501a2b710f38add",
+    "full-fast-league": "cbda14734b08d36a05b4ea2f0f83eddf819f55d706e72ce3ac85b965c9aefe30",
+}
+PLAYERS = {**POLICIES, **FIELD_POLICIES, **FAST_POLICIES}
+
+PROBES = {
+    "probe-supervised": "4291d06b0028bfce8ec7760f068b842fc110f21309da323b273e72e08009b832",
+    "probe-direct": "dd064559dd9860f9d5ff190ecea4b3d7ed9a90195f12c3e929337a17aab4d6f2",
+    "probe-league": "2aa1b239e5de5378c257fb8468e72603814685398aecca29d6da4f696ec4054d",
+}
+
+
+def probe_spec(name):
+    key = name.removesuffix("-fixed")
+    if key not in PROBES:
+        raise ValueError("Expected a five-proposal player")
+    file = resources.GEAR_LOOKUP.with_name(
+        f"probe-geometry-{key.removeprefix('probe-')}.safetensors"
+    )
+    return file, PROBES[key]
+
+
+def probe(name):
+    from .probe_picker import Searcher
+
+    path, pin = probe_spec(name)
+    return Searcher.open(path, mode="geometry", sha256=pin)
+
+
+def is_probe(name):
+    return name.removesuffix("-fixed") in PROBES
+
+
 FIELD_PATH = resources.DRIVE_PREVIEW.with_name("contact-fields.parquet")
 FIELD_SHA = "79618ddd3a11b8aa98c13213be7364816af92f5650b1bb945bc65d0e8ad3a314"
 
 
 def path(name):
     if name not in PLAYERS:
-        raise ValueError("Choose a registered geometry or contact policy")
+        raise ValueError("Choose a registered geometry, contact or motion policy")
     stage, method = name.split("-", 1)
     if name in POLICIES:
         method = "geometry-" + method
@@ -52,6 +86,13 @@ def path(name):
 
 def load(name):
     source = path(name)
+    if name in FAST_POLICIES:
+        from . import fast_command
+        from .fast_picker import FastPicker
+
+        return FastPicker.open(
+            source, variant="fast", sha256=PLAYERS[name], estimates=fast_command.grid()
+        )
     if name in FIELD_POLICIES:
         from .contact_fields import Fields
         from .field_picker import FieldPicker

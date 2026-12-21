@@ -97,7 +97,7 @@ def center(brief):
 
 def player(spec):
     """Accept a manual action or a policy, optionally with a five-proposal decision rule."""
-    if spec in ta.CODES or spec in fast_command.SCREENS:
+    if spec in ta.CODES or spec in fast_command.SCREENS or models.is_probe(spec):
         return spec, None
     name, sep, rule = spec.partition("+")
     if name not in models.PLAYERS or (sep and rule not in ("league", "mean", "screen")):
@@ -130,11 +130,26 @@ def commit(brief, text, spec, bench):
             estimated_delivery=row["estimated_delivery"],
             estimated_passes=row["estimated_passes"],
         )
+    elif models.is_probe(name):
+        encoded = model_view(text)
+        fixed = name.endswith("-fixed")
+        code, inputs = turn_trials.probe(bench, encoded, models.probe(name), fixed=fixed)
+        _, pin = models.probe_spec(name)
+        info = dict(
+            source=name,
+            sha256=pin,
+            center_masked=encoded != text,
+            order=list(inputs),
+            probes=inputs,
+            fixed=fixed,
+        )
     else:
         encoded = model_view(text)
         decision = models.design(encoded, name, limit=5 if rule else 1)
         info = dict(source=name, sha256=decision["sha256"], center_masked=encoded != text)
         ranked = {p["code"]: p["probability"] for p in decision["ranked"]}
+        if name in models.FAST_POLICIES:
+            info["estimates"] = fast_command.PIN
         if name in models.FIELD_POLICIES:
             info["contact_sha256"] = models.FIELD_SHA
         if rule:
@@ -326,7 +341,10 @@ def simulate(out, *, path=EXAMPLE, left="short-league", right="220", workers=2, 
                 raise ValueError("Different five-way selector")
             (work / "weights").mkdir(exist_ok=True)
             shutil.copyfile(source, work / "weights" / source.name)
-        for method in names & fast_command.SCREENS.keys():
+        screens = names & fast_command.SCREENS.keys()
+        if names & models.FAST_POLICIES.keys():
+            screens.add("interpolated")
+        for method in screens:
             table, pin = fast_command.SCREENS[method]
             if digest(table) != pin:
                 raise ValueError("Different motion estimates")
@@ -340,6 +358,13 @@ def simulate(out, *, path=EXAMPLE, left="short-league", right="220", workers=2, 
             dest = work / "examples" / "drive"
             dest.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, dest / source.name)
+        for name in names:
+            if models.is_probe(name):
+                source, pin = models.probe_spec(name)
+                if digest(source) != pin:
+                    raise ValueError("Different five-proposal player")
+                (work / "weights").mkdir(exist_ok=True)
+                shutil.copyfile(source, work / "weights" / source.name)
         for name in names & models.PLAYERS.keys():
             source = models.path(name)
             if digest(source) != models.PLAYERS[name]:

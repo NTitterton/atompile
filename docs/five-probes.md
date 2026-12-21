@@ -66,3 +66,16 @@ The simulation workspace can substitute for a snapshot with `--cache runs/full-i
 The last command needs NumPy, SciPy and safetensors for inference. It stores the five adaptive and five fixed attempts for each player, plus the chosen position and two short-score controls for each list. The raw CSV digest supports comparison across computers with different compression libraries. The `trials` count in this file is a budget of lookup calls, including repeated lookups of the same trajectory by different policies. It is separate from the number of unique simulator runs.
 
 When every search has finished, score all decisions with `python scripts/probe_results.py --choices runs/my-search/reports --dest runs/my-search/results.json`. The evaluator checks every question, the two openings, the attempts, which positions are eligible and how both short controls would have chosen. It then opens the long trajectories. In the resulting report, `players.joint.league.adaptive_minus_fixed` gives the primary comparison within the reserved panel. An increasing `best_curve` tracks the best long-run mean available as each attempt is added. This is a hindsight bound. The difference between the final bound and the chosen mean measures how much the designer left on the table when committing.
+
+## Try a new mounting
+
+Build a fresh [placement request](../examples/drive/README.md#test-a-new-mounting-under-load) and run the released geometry league policy against the direct policy that sees [interpolated motion estimates](fast-turns.md). Both sides receive the same nominal two-pitch reading. Only the left player gets to ask five more questions. This comparison demonstrates the mechanics of the two methods. Their information budgets differ.
+
+```sh
+nanollm turns simulate runs/try-search --request examples/briefs/cycle-placement.json \
+    --left probe-league --right full-fast-direct --workers 2
+```
+
+Check `left.order` in `result.json` for the five distinct moves in order, `left.probes` for the 36 short measurements on each, and `left.code` for the submitted move. The final trajectory records give the four longer disturbances. Compare `probe-league` to `probe-league-fixed` to give the two players equal budgets. Both can choose among their five tests. The fixed player has to name all five up front. If both policies ask for the same observation the simulator reuses it. The `short_trials` count includes the shared center and counts each group of 36 once per distinct tested move.
+
+Also try `probe-supervised` or `probe-direct` with the same optional `-fixed` suffix. The interpolation players are `full-fast-sft`, `full-fast-direct` and `full-fast-league`. These commands use CPU inference. The six [search bundles](../reports/probe-fits.json) each contain three seeds. The joint variants additionally require the matching GPT-OSS prompt states. The [search records](../reports/probe-choices.json) give the digest of the uncompressed decision file so independent readers can check its contents.
