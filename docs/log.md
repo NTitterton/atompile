@@ -2010,3 +2010,7 @@ All 31 over-limit phase peaks stayed in the same sector. Halving the time step c
 ## 2026-12-22 · Test the mobile launch data format
 
 A short synthetic heating and motion pair passed through [the Bevel Launch reader](bevel-launch.md#follow-one-shaft-through-the-frames). The reader recovered Cartesian states, per-step traces and the order of the restart blocks, and rejected altered checksums. A separate test checked the 435 sites at each end, 112 fixed anchors and 9,110 free atoms. The data format tests passed on both machines. The package will require the full force replay.
+
+## 2026-12-22 · Compare information budgets
+
+The [research design](../project-design.md#what-can-the-designer-see-before-committing) now separates a single central trial, a field at every candidate and five direct probes. On the same 336 requests the contact and approximate motion inputs produced larger observed changes than switching from supervision to league play on the motion features. The comparison uses the previously published choices. Also linked the distinct-trajectory check and the [mechanical controls](../project-design.md#which-mechanical-gains-survive-a-change-of-conditions).

@@ -85,6 +85,34 @@ Use higher fidelity where disagreements affect decisions. In the [mobile-atom ex
 
 Use the [right-angle drive](docs/bevel.md) to test two independent nanotube reactions and a free follower on a different axis. Moving an entire shaft and rotating a stationary bearing affect different terms in the work balance. Require the same installation to transmit power in both senses. Hold out complete combinations of installation error and operating conditions.
 
+### What can the designer see before committing?
+
+[Full Turns](docs/full-turns.md) scores all 75 positions under four conditions. Each of three pairs contributes 320 requests, of which 112 are reserved. Some physical launches serve more than one request, for example when only the allowed support force changes. Use the [seven-position comparison](docs/disjoint-turns.md) when it is important that the 9,408 scored trajectories have distinct, previously unused simulator settings.
+
+Run three kinds of experiments on the same 336 reserved requests. Keep the input budget visible. A policy can use information that the language model alone cannot obtain from its original prompt.
+
+| What is available? | Decision and control |
+| --- | --- |
+| Prompt and the central trial | The [language adapter](docs/full-turns.md#replay-gpt-oss-on-a-cpu) scores XYZ codes. Compare the same training labels with [physical coordinates](docs/full-turns.md#what-if-each-code-is-converted-to-a-physical-position) for each candidate. |
+| Stationary contact fields or approximate motion at every position | Supply [local interactions](docs/contact-fields.md) or [interpolated motions](docs/fast-turns.md). Check the same policy with pair averages, with the GPT-OSS state removed and against selecting the best estimated mean directly. |
+| Five short physical tests | Let the designer [choose each test from previous observations](docs/five-probes.md). Compare a fixed list with the same opening and the same final selection rule. |
+
+A new [joint designer](docs/joint-design.md) can also change one of the two gears. Earlier model proposals define seven edits. A second menu matches the affected gear with seven different edits. A mounting selector scores each program first. A separate designer and tester then play over eight complete assemblies, including the intact option. Measure actual launches on fresh errors and exchange mounts between the chosen and intact gears. The sensor input still comes from the unedited pair.
+
+### Which mechanical gains survive a change of conditions?
+
+These experiments optimize physical programs without another language-model update. Separate the benefit of having more design choices from the contribution of the opponent. In particular, compare the game with a static rule, average score or the same controller on the original geometry.
+
+| Test | Fixed | Changed |
+| --- | --- | --- |
+| [Two directions from rest](docs/bidirectional.md) | Both starts use the same seat and controller on a 4:1 drive | Face orientation, stagger, shaft spacing and axial setting |
+| [Tooth index](docs/tooth-index.md) | Original hardware, spacing and half-tooth stagger | Which upper output tooth engages |
+| [Smaller motor](docs/bevel-control.md) | A feedback command every 0.5 ps with a 2× torque limit | Mounting, gain and bias on a right-angle drive |
+| [Flexible contacts](docs/bevel-flex.md) | The two measured angles at the largest rigid mesh load | Installation, bearing restraints and zero-temperature relaxation |
+| [Flexible launches](docs/bevel-launch.md) | Both end groups respond to motor and load torque | Mounting, controller, integration step, preparation and rotation direction |
+
+Check matched trajectory prefixes when extending a run. A speed criterion calculated over the final half can recover with time. A force peak above the limit cannot. Report each failure reason and keep the original thresholds when comparing a longer run with its opening.
+
 ### Which results can be used for selection?
 
 | Question | What can change | What stays out of training |
