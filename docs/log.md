@@ -1964,3 +1964,7 @@ Launched a [wider check](fast-turns.md#check-the-numerical-sensitivity) on all 1
 Implemented the [forecast and launch checks](joint-design.md#rebuild-the-candidate-lists). Synthetic banks used copies of the intact measurements to exercise the 227,700-row schema, original coordinate lookup, missing values and model inputs. The tests cover the two edit sets, new installation offsets, decision locks, control swaps and regrading. Ten forecast and trial tests passed on each host.
 
 Replayed the known [S8–H16 fixture](synthesis.md#replay-two-installed-machines) through the new wrapper at 5 fs with its original nominal settings. On both processors the intact pair failed clearance and support at 10.79 nN. The most frequently suggested edit passed at 4.54 nN with 62.23% work delivered. That example came from the earlier study. It is excluded from the joint test cohort.
+
+## 2026-12-22 · Check the designer and tester before measuring returns
+
+Added the [two-player policy-gradient trainer](joint-design.md#reproduce-the-chooser-training) and portable NumPy inference. Five tests on both hosts checked action order, opponent history, rewards, held-out selection and weight restoration with synthetic feedback. A longer synthetic exercise ran one seed across all configured update steps. It used the recorded prompt states, replicated the intact motion table and substituted random rewards. No result from that exercise measures mechanical improvement. Real training awaits direct outcomes on the new assemblies.

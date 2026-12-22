@@ -117,3 +117,42 @@ done
 ```
 
 The [launcher](../scripts/joint_launch.py) records a hash of the source and solver build, the exact perturbations and all results, including failures. Verification packs the measurements into one compressed JSON file per stage. Use `--read` on another computer to recheck geometry, the initial conditions, energy balance, limits and work credit. The `test` and `refine` stages additionally require the frozen predictions, including all control programs.
+
+## Reproduce the chooser training
+
+Use the [train environment](training.md) and the verified training and validation archives above. These commands train small networks on observations from GPT-OSS-120B. The backbone, its recorded 2,880-dimensional states, the previous assembly adapter and all first-stage selectors stay fixed. The new weights are downstream policy networks. They cannot generate unrestricted structures.
+
+```sh
+python scripts/joint_fit.py fit
+python scripts/joint_fit.py fit --verify
+python scripts/joint_fit.py fit --repeat
+python scripts/joint_fit.py seal
+python scripts/joint_fit.py seal --verify
+```
+
+The [fitter](../scripts/joint_fit.py) can only load the two development stages. Verification checks the training statistics and runs the selected weights again. Repeating retrains from scratch and checks every parameter on the same host. Sealing commits to each player's program number on the 112 test requests. Each number selects the pair of edits **and** the fixed first-stage position for that pair. Test measurements include all 15 first-stage choices, the three physical searches and the two swaps. When several choices specify the same machine, measure it once for that request.
+
+### Observations
+
+The [input code](../src/nanollm/gears/joint_picker.py) reads 33 request features and centers the GPT-OSS prompt state using only training observations. Divide all channels by their common root mean square after centering. For each candidate give both players 102 additional numbers.
+
+| Input | Width | Contents |
+| --- | ---: | --- |
+| Tooth changes | 30 | For each rotor, an edit flag, ten row indicators, site loss in thousands, caps divided by 500, fractional change in moment of inertia and radius change in Å |
+| Mounting | 8 | Spacing relative to original radii, axial shift, nonlinear terms and tooth index flags |
+| Approximate motion | 60 | The [same 15 readings](fast-turns.md#what-is-being-compared) for each of four conditions |
+| Estimated result | 4 | Mean, minimum, score and pass fraction |
+
+The [designer](../src/nanollm/posttrain/joint_policy.py) shares one scoring function across all eight candidates. Moving an option within the list moves its score with it. A 32-channel request representation conditions 64 channels per candidate. A second 32-channel layer produces one logit per option. The tester pools means and maxima before predicting four condition logits. Reordering the candidates preserves its output. The extra chooser without a prompt state still gets all physical features, and its first-stage proposals were made with GPT-OSS.
+
+### Budget and opponents
+
+Run seeds 711, 1699 and 4021 separately on each edit set. Draw minibatches of 48 training requests with replacement. Every 60 updates evaluate the pure first choice on 48 validation requests and retain the earliest maximum of the mean score. Use AdamW with weight decay 0.01 and clip gradient norms at one.
+
+- Use 240 supervised steps at learning rate 0.001. Equal best choices split the target probability, including cases where no option works.
+- Start both continuations at the best supervised checkpoint. Sample eight choices per request for 360 updates at learning rate 0.0003. For direct reward, supply half the mean and half the minimum from the four recorded returns. For self-play, use the stress chosen by the tester instead of the minimum.
+- Share four rounds per request between the two current policies. In four more rounds each current player faces a draw from the past population of the opponent. Average the saved distributions equally, starting with the supervised designer and uniform tester, and adding the current opponents every 60 updates. Update the tester at learning rate 0.001.
+- Apply REINFORCE with the other seven samples for the same request as the baseline. Use entropy weight 0.01 and penalize KL divergence from the supervised designer at 0.02. The tester receives only the entropy bonus and its negative game reward.
+- Repeat supervision and self-play without the second-stage prompt state. Across the two edit sets and all seeds the protocol specifies 138,240 supervised presentations, 829,440 direct reward decisions and 2,488,320 sampled games including historical opponents. These reuse the measured payoffs.
+
+Compare the models on the same first-stage choices. The predicted-work control chooses the highest estimated score, resolving ties at seven decimals in favor of the earlier option. The fixed control chooses one program for every request by its measured mean training score. It still uses the request's proposed position for that program. Test decisions average probabilities over the three fitted seeds, round to ten decimals and use the first maximum.
