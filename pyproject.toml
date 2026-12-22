@@ -34,6 +34,8 @@ atompile = "atompile.cli:main"
 packages = ["src/atompile", "src/nanollm"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"reports/joint-menu.json" = "atompile/_assets/reports/joint-menu.json"
+"configs/joint-design.json" = "atompile/_assets/configs/joint-design.json"
 "weights/turn-full-fast_gpt-sft.safetensors" = "atompile/_assets/weights/turn-full-fast_gpt-sft.safetensors"
 "weights/turn-full-fast_gpt-league.safetensors" = "atompile/_assets/weights/turn-full-fast_gpt-league.safetensors"
 "weights/turn-full-fast_gpt-direct.safetensors" = "atompile/_assets/weights/turn-full-fast_gpt-direct.safetensors"
