@@ -2000,3 +2000,9 @@ Use the [selected programs and controls](bevel-launch.md) for 40 short launches 
 ## 2026-12-22 · Check both end motions independently
 
 Added a [trajectory audit](bevel-launch.md#check-the-energy-and-speed-records) for the flexible motor comparison. It checks position and velocity constraints, every angular impulse, the timing of feedback, all three work quantities and the transitions from heating to motion. The two hosts passed the same 13 integrator and audit tests. A synthetic five-program panel checked sign pairing and the exclusion of the terminal command. No flexible-drive scores have entered model or controller selection.
+
+## 2026-12-22 · Test a whole-tooth change in the 4:1 reducer
+
+Finished the [register comparison](tooth-index.md#what-changed-on-32-fresh-installations) over 1,126 launches and 1,203,840,000 steps. Both computers recovered the grades and the contact audit. Register 3 raised simultaneous forward and reverse passes from 1 to 7 out of 32. Register 4 from the static rule reached 6. Reversing benefited more than forward motion, which lost nine passes. The lower of the two credited deliveries rose by 15.01 percentage points over the original, but on the single common success it fell by 0.50.
+
+All 31 over-limit phase peaks stayed in the same sector. Halving the time step changed no pass decision. In the longer comparison a previously successful installation failed a support check while another recovered in speed. None passed both directions across both durations.

@@ -63,6 +63,39 @@ On nine development installations the original layout passed seven forward launc
 
 The validation rule gives a little credit for passing only one direction. The primary test pays zero whenever either direction fails. Register 3 passed at least once in 14 installations but met that stricter requirement on just three. The 32 test installations and longer repeats remain separate from this selection.
 
+## What changed on 32 fresh installations?
+
+**Six installations gained a two-way pass and none lost one.** Moving the upper output gear forward by three teeth improved the mean lower credit by **15.01 percentage points** over register 0. The paired 90% interval was +9.96 to +20.09 points. The change helped in reverse, where 18 launches passed instead of three. Forward passes fell from 25 to 16. Both directions must work at the same installation.
+
+| Register | Forward | Reverse | Both directions | Mean lower credit | Mean across directions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 · Original | 25/32 | 3/32 | 1/32 | 2.49% | 35.11% |
+| 3 · Game and qualification | 16/32 | 18/32 | 7/32 | 17.50% | 43.34% |
+| 4 · Static torque | 18/32 | 14/32 | 6/32 | 15.05% | 40.74% |
+
+Credit counts delivery only after all checks pass. The lower value in the two directions is zero in **25 of 32** installations even after the adjustment. At the only installation where both register 0 and register 3 passed in both directions, the lower delivery fell from 79.70% to 79.20%. This study provides little evidence about changes in efficiency among successful drives.
+
+The static rule also gained 12.56 points over the original, despite the unphysical contacts in its screening calculation. Registers 3 and 4 shared just two of their two-way successes. The game led by 2.45 points, with an interval from −5.18 to +10.07. The test supports changing the register. It leaves the choice between these two selection methods open.
+
+### Where did the failures go?
+
+The [angular record](../reports/tooth-index.json) shows that **all 31 phase failures** still reached their worst error in the same pitch interval, 11 to 12, as measured on the lower output. Register 0 had 12 such failures, all in reverse. Register 3 had nine in reverse and four forward. Register 4 had six, all in reverse. Changing the index of the other track left this sector exposed.
+
+The speed and support checks matter too. Each of the 16 failed forward launches at register 3 missed the second-half speed range. Of 14 reverse failures, ten exceeded the 8 nN support limit. Tests can fail more than one condition.
+
+### Did either machine keep working?
+
+Extend the same first eight installations from 32 to 96 requested pitches. Register 0 passed in both directions on **0 of 8**. Register 3 passed on **1 of 8** at each duration, but the successful installation changed. No installation passed both signs at both durations for either design.
+
+| Register 3, zero-based installation | One requested turn | Three requested turns |
+| --- | --- | --- |
+| 2, forward | Late speed 89.66% of target, below the 90% minimum | 90.15%, passed |
+| 4, reverse | Support peak 6.939 nN, passed | Reverse peak 8.012 nN, failed |
+
+The speed check averages over the second half of the chosen duration. A longer run can recover. The peak reaction includes the entire trajectory, so a later spike can spoil a previous pass. All 64 continuations reproduced their original prefixes, covering 92,160,000 integration steps. Halving the time step changed no individual pass decision in the short or long tests. This checks numerical sensitivity within the same model.
+
+The [row table](../reports/tooth-index.csv) and [complete run archive](../reports/tooth-index-runs.json.gz) include the development, qualification and both test panels. Use `stage`, `index`, `register` and `dt_ps` to group each signed pair. One requested turn means the 4.8 ns command interval. See `actual_output_turns` for measured travel.
+
 ## Reproduce
 
 Use the [rotor tables](../RELEASE.md#download-selected-tables) and [compiled kernels](../AGENTS.md#checks). The first command checks all 65,536 stationary poses. Each simulation stage saves individual launches, can be restarted and needs a separate verification step to close it. Finish each stage on one numerical build.
