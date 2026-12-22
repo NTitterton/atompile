@@ -104,6 +104,25 @@ python scripts/joint_forecast.py select --verify
 
 Each proposal is a program number and the corresponding three-digit position. Index zero is the intact pair, 1–7 are the earlier suggestions, 8–14 the controls. The forecast table includes the original driver and follower cut numbers as separate columns. The `codes` in the placement record follow program order. The three `best` pairs give the highest estimated mean work on the intact, suggested and control menus respectively.
 
+## Check the screen before trusting it
+
+An approximate simulation can fail in two different ways. It can rule out an assembly that would have worked, or it can recommend a design that fails on contact. A correct estimate that some mounting works is less useful if it points to the wrong one.
+
+Before simulating the new installations, count how many positions the approximation expects to work in all four conditions. Count again after reducing the 75 positions to one proposal per program. The learned choice uses the estimated motion, but its objective includes partial delivery. It may prefer a different position from the one expected to pass all four.
+
+After the test, compare forecasts with direct outcomes on **all 15 proposals per reserved request**. Include designs that no final policy preferred. Count the intact program once, giving 1,680 proposed assemblies and 6,720 launches. Study one launch, all four at the same assembly and the existence of some four-pass design in a menu. In the last comparison, check whether the two methods identified at least one *common* design. Report failures in both directions and the signed forecast bias in credited delivery. Use equal weight per request, program and stress.
+
+The screen sees nominal placements. The measured drives include hidden installation deviations. The disagreement includes that extra uncertainty and any approximation error. Neither these diagnostics nor the measurements on unselected programs enter the first-stage fit.
+
+Use the [screen checker](../scripts/joint_screen.py) after the forecast and mounting commands above. The first command uses no launch outcomes. Reserve `--test` for the final measurement archive.
+
+```sh
+python scripts/joint_screen.py
+python scripts/joint_screen.py --verify
+python scripts/joint_screen.py --test
+python scripts/joint_screen.py --test --verify
+```
+
 ## Read the edited atom positions
 
 Use the [Edited Fields reader](../src/nanollm/gears/edited_fields.py) on a copy of the dataset. The three reference tables contain all 16 drawings, including both intact rotors. This example reconstructs one installation with the first suggested cut and recomputes its contact energy using a neighbor search. The reader holds the drawings in memory and streams the measurements one row group at a time.

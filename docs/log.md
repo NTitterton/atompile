@@ -2014,3 +2014,7 @@ A short synthetic heating and motion pair passed through [the Bevel Launch reade
 ## 2026-12-22 · Compare information budgets
 
 The [research design](../project-design.md#what-can-the-designer-see-before-committing) now separates a single central trial, a field at every candidate and five direct probes. On the same 336 requests the contact and approximate motion inputs produced larger observed changes than switching from supervision to league play on the motion features. The comparison uses the previously published choices. Also linked the distinct-trajectory check and the [mechanical controls](../project-design.md#which-mechanical-gains-survive-a-change-of-conditions).
+
+## 2026-12-22 · Register a check on all 15 proposals
+
+Added a [screening diagnostic](joint-design.md#check-the-screen-before-trusting-it) for the upcoming S8–H16 tests. Compare the entire estimated grid with the first-stage proposals before opening any measured outcomes. On the final panel include the designs that the learner declines. Check whether a predicted four-condition success belongs to the same assembly as the observed one. Both hosts passed the synthetic sign and membership checks and the lookup test on intact grids.
