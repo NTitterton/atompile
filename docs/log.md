@@ -1974,3 +1974,7 @@ Added the [two-player policy-gradient trainer](joint-design.md#reproduce-the-cho
 Checked all 73,382,400 float32 readings on the intact pair against AtomPile v1. The [same 42 differences](joint-design.md#did-the-original-contacts-repeat) and their downstream effects were recovered on both hosts. The policy changed one validation placement, with no changes in estimated passes or credited work. Keep the registered v1 intact inputs and expose every new raw measurement separately.
 
 The edited-field package prototype reconstructed the first 25 arrays byte for byte. A second implementation using atomic neighbor lists agreed on the 75 sampled poses. The [paired comparison code](joint-design.md#compare-the-frozen-decisions) was exercised on synthetic data. Both sets of tests passed on both hosts. The other 14 measurements are still running.
+
+## 2026-12-22 · Qualify five mounting and feedback programs
+
+The Spark completed the [5,184 signed training launches](bevel-control.md#which-designs-qualified) under the twice-load torque cap. Both computers reconstructed the same two shortlists from the archive. All five programs used gain 10, twice the baseline, and qualified at every training installation. The game advanced 59 as its fourth choice and the mean advanced 41. The three other choices were identical. Fixed this selection before comparing them on validation.

@@ -33,6 +33,21 @@ Freeze the motor at its baseline setting while retaining the chosen geometry, th
 
 For the first eight test installations repeat all programs at 2.5 fs. Compare three uninterrupted turns at 5 fs for the game choice and baseline, matching the complete one-turn trajectory hash including the cold ramp. This comparison can include early stops.
 
+## Which designs qualified?
+
+The [training table](../reports/bevel-control-train.json.gz) contains 3,369 passes in 5,184 launches. Of 1,296 program and installation combinations, 783 passed all four starts. The [game and arithmetic mean](../reports/bevel-control-train.json) agreed on their first three programs and differed on the fourth. All five finalists used the same feedback law, with bias 1.25 and gain 10, and passed all 64 training launches. The baseline passed 63.
+
+| Program | Qualifies by | Input and output shifts in Å | Game probability | Mean score | Worst allowed test distribution |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 50 | Both | 1.625, 1.250 | 21.74% | 98.47% | 98.21% |
+| 23 | Both | 1.500, 1.250 | 16.24% | 98.42% | 98.12% |
+| 14 | Both | 1.500, 1.125 | 11.74% | 98.38% | 98.10% |
+| 59 | Game | 1.750, 1.000 | 8.14% | 98.36% | 97.91% |
+| 41 | Mean | 1.625, 1.125 | 7.47% | 98.37% | 97.77% |
+| 40 | Baseline only | 1.625, 1.125 | 0.05% | 92.70% | 66.67% |
+
+The last column evaluates a **fixed** program against the tester that gives it the lowest expected score. After 8,192 rounds the average strategies bound the value of the training game between 97.79% and 98.40%. These are training scores under the stated tester constraints. The five programs advance to the separate validation installations at twice the temporal resolution.
+
 ## Play a training round
 
 Use the RL extra and a pinned Bevel Control snapshot. The [reader](../src/nanollm/bevel/control_data.py) requests the `train` splits of `programs`, `installations` and `launches`. Those three tables and the manifest suffice. It verifies the action grid, assigned errors, signed requests and grade rules before opening the game.
