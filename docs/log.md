@@ -1996,3 +1996,7 @@ All 320 [validation launches](bevel-control.md#which-programs-go-to-the-test) pa
 ## 2026-12-22 · Register flexible motor launches
 
 Use the [selected programs and controls](bevel-launch.md) for 40 short launches at the CAD starting angle. Both end groups respond to finite torque while the teeth and part of each bearing can move. Freeze the speed comparison before reading the test measurements for the limited-torque study. Nine tests passed on both hosts, including an analytic work check, a synthetic restart and two actual AIREBO steps. A 100-call force benchmark on the 10,092-site assembly took 0.15 s per call on the Spark and 0.18 s on the Mac. The planned 9 ps duration is only a quarter of a tooth pitch.
+
+## 2026-12-22 · Check both end motions independently
+
+Added a [trajectory audit](bevel-launch.md#check-the-energy-and-speed-records) for the flexible motor comparison. It checks position and velocity constraints, every angular impulse, the timing of feedback, all three work quantities and the transitions from heating to motion. The two hosts passed the same 13 integrator and audit tests. A synthetic five-program panel checked sign pairing and the exclusion of the terminal command. No flexible-drive scores have entered model or controller selection.

@@ -53,3 +53,18 @@ python scripts/bevel_launch.py run
 The [measurement script](../scripts/bevel_launch.py) creates three relaxed assemblies, six heated preparations and 40 driven trajectories. The [plan](../configs/bevel-launch.json) calls for **2,280,000** force steps, about 95 CPU hours at 0.15 seconds per step. Every 0.25 ps a checkpoint keeps coordinates, velocities and forces in CAD order. Each block includes the measurements at every step, a checksum and the hash of its predecessor. At the next block the code opens a fresh neighbor list, checks the initial energy and forces and continues using the saved forces. A restart follows the same sequence of arithmetic as an uninterrupted run.
 
 For a limited check, use a separate root with `--root runs/launch-check` on each command. Pass `--name center` to `relax`, then `--name p40-coarse-forward --blocks 1` to `run`. This skips heating and stops at 0.25 ps. Repeating the second command advances one more block.
+
+## Check the energy and speed records
+
+The [audit](../scripts/launch_audit.py) traverses the checkpoint chain, rebuilds the positions and velocities of both ends with a second rotation implementation and checks the kinetic energy against the Cartesian velocities. It reconstructs the torque held through each integration step, angular impulses, viscous damping, both works and residuals. It also recomputes forces between components from neighbor pairs at each checkpoint and records every threshold crossing.
+
+```sh
+python scripts/launch_audit.py
+python scripts/launch_audit.py --verify --recompute reports/bevel-launch-replay.json
+python scripts/launch_results.py
+python scripts/launch_results.py --verify
+```
+
+The optional `--recompute` opens a new serial LAMMPS instance for each of the six starting and minimized structures and 1,510 time checkpoints. It checks every force component and total potential energy. To audit on another numerical build, use a new replay report. A successful replay checks the saved states. It does not imply that roundoff would allow trajectories to remain identical under continued integration.
+
+The [summary script](../scripts/launch_results.py) keeps one row per direction, preparation and program. It adds a rigid comparison with the same mounting, load, end torque rule and launch duration at a 2.5 fs step. In the rigid model the end and rim rates coincide by construction. The reported command gap is the average absolute difference in multiples of the nominal load. The force columns include the maximum instantaneous magnitude and the largest trapezoidal mean magnitude over 0.1 ps. The terminal sample does not enter the list of controller readings.
