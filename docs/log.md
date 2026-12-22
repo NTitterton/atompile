@@ -1988,3 +1988,7 @@ Replayed the known edited [S8–H16 example](synthesis.md#replay-two-installed-m
 ## 2026-12-22 · Check the training game outside the checkout
 
 Added the joint edit menu and protocol to the wheel assets. Built the wheel from a clean copy of the public tree with the two new bundle entries. In a new environment with the RL extra, loaded all 16 rotor drawings from the synthetic data fixture, recovered both 160 × 8 × 4 payoff tensors and played both menus through PettingZoo and Gymnasium. The process ran from an empty directory without loading Torch.
+
+## 2026-12-22 · Freeze two different limited-torque programs
+
+All 320 [validation launches](bevel-control.md#which-programs-go-to-the-test) passed. The game selected program 59 and the mean designer selected 14, separated by under 0.006 percentage points in the qualification score. Verified the selections independently from the 5 fs archive before the 64-installation test. The four controls are 40, 58, 41 and 81.

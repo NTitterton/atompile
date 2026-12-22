@@ -48,6 +48,22 @@ The [training table](../reports/bevel-control-train.json.gz) contains 3,369 pass
 
 The last column evaluates a **fixed** program against the tester that gives it the lowest expected score. After 8,192 rounds the average strategies bound the value of the training game between 97.79% and 98.40%. These are training scores under the stated tester constraints. The five programs advance to the separate validation installations at twice the temporal resolution.
 
+## Which programs go to the test?
+
+All five finalists passed all four starts on all 16 [validation installations](../reports/bevel-control-validation.json.gz). The common qualification rule splits the weight equally between the mean and the average score on the four hardest installations for that candidate.
+
+| Program | Mean | Lowest four | Qualification score |
+| ---: | ---: | ---: | ---: |
+| 59 | 98.5010% | 98.2056% | **98.3533%** |
+| 14 | 98.4882% | 98.2075% | **98.3478%** |
+| 41 | 98.5177% | 98.1635% | 98.3406% |
+| 23 | 98.5055% | 98.0924% | 98.2990% |
+| 50 | 98.5052% | 97.9803% | 98.2427% |
+
+The [frozen choices](../reports/bevel-control-validation.json) differ. The game advanced **59**, the last member of its shortlist. The mean designer advanced **14**. Both use bias 1.25 and gain 10. Their scores differed by just 0.0055 percentage points, too little to infer a benefit from the game on these data.
+
+Test program 59 with input and output shifts of 1.750 and 1.000 Å. Compare it with program 14 at 1.500 and 1.125 Å. The mounting-only control is 58 and the controller-only control is 41. Include the baseline 40 and higher cap 81. This gives six distinct programs and 1,536 launches on 64 new installations, plus 192 finer and 64 longer trials.
+
 ## Play a training round
 
 Use the RL extra and a pinned Bevel Control snapshot. The [reader](../src/nanollm/bevel/control_data.py) requests the `train` splits of `programs`, `installations` and `launches`. Those three tables and the manifest suffice. It verifies the action grid, assigned errors, signed requests and grade rules before opening the game.

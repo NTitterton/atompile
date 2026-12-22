@@ -1,0 +1,61 @@
+{
+  "protocol": "edfac92683fdc802635cbbd176b5d5f15b90b0e2a87a87a08d2f951ae8a21c77",
+  "stage": "validation",
+  "sources": {
+    "bevel_measure.py": "e3846d1cbd16444ae65b9045d261214bda7af274f5ad56989cefae42f2688bc6",
+    "right_angle.c": "b9180ebac96a37bffd5ae7554f17f77f332d58c5add1b7dc38aeb0b1dd7a6359",
+    "geometry.py": "9e1c3663eea4dbb8104f21c561544560509a206da6fe1b6611a807d2ce1b50aa",
+    "contact.py": "fe988d91590b3cd8c6188698030c155b0b1654c2876c3079b309c42a64b83b57",
+    "dynamics.py": "63cf67cfa306b1ef75f8f60ce3817df2be75ad0ed81a063c95d851ad43488e8a",
+    "shafts.py": "f651ed6022a56a10c395d5c985930ac2289d27b17c25abbc14db138a813db95f",
+    "service.py": "501e262748dd8530034722dca24737c5fb333ea9faf484a0a1eea4a3f82106d7",
+    "study.py": "ce2f8514d00bee8c3b0f3aa912ffc7f7899e432637912e6a63bdffb966132087",
+    "motor.c": "24f7e0f301e7041d1efb753ff06028207e79c78c19f38d2b098bf59f5034e5a4",
+    "motor.py": "7ebe7ac629b5eebaa44d28e28dc5d7c413daf496e06df14062451c125fc1f11f",
+    "bounded_bevel.py": "037e42880d45c0321dd5ee5cb66015d53b26869a7eac35f2ca8d7ddeb87a184f",
+    "bevel_control.py": "070aeee3869e00895751b5876f65a734ee7b1ed5db1e3647b8db5e6da95bf55e",
+    "bevel_play.py": "ef96af64628985063404016b6f49aef126bbd493c008a5a6e6ee51c5d49c1851"
+  },
+  "archive": "5f1e96a5af7178c9e1f5a7d27f43c79211365ae55d08aef1f4c8bac914a42405",
+  "previous": "2f768a17cc45f0397290dfda8d36c8567727049a9cf541c6920a35a0cdd6495e",
+  "indices": [
+    14,
+    23,
+    41,
+    50,
+    59
+  ],
+  "mean": [
+    0.98488194926294,
+    0.985055291535774,
+    0.9851773000649242,
+    0.9850515628741615,
+    0.985009830502821
+  ],
+  "tail": [
+    0.9820746192205903,
+    0.9809237999809156,
+    0.9816344701819153,
+    0.9798029313118856,
+    0.9820559465290662
+  ],
+  "score": [
+    0.9834782842417651,
+    0.9829895457583449,
+    0.9834058851234198,
+    0.9824272470930235,
+    0.9835328885159436
+  ],
+  "winners": {
+    "game": 59,
+    "mean": 14
+  },
+  "roles": {
+    "game": 59,
+    "mean": 14,
+    "baseline": 40,
+    "mount": 58,
+    "controller": 41,
+    "extra": 81
+  }
+}
