@@ -15,6 +15,7 @@ from safetensors.numpy import load, save_file
 from atompile import grade, resources
 from atompile.fetch import atomic_json
 
+from . import fast_command, motion_language
 from . import turn_arrays as ta
 from .coordinate_inputs import parse
 
@@ -249,12 +250,12 @@ def configure(sub):
         help="Read matching weights from this directory instead of the installed copy",
     )
     p = sub.add_parser(
-        "replay", help="Apply a GPT-OSS output adapter to the saved states of 960 requests"
+        "replay", help="Play 960 saved GPT-OSS requests with output adapters or motion estimates"
     )
     source = p.add_mutually_exclusive_group()
     source.add_argument(
         "--policy",
-        choices=("base", *choices),
+        choices=("base", *choices, *motion_language.POLICIES),
         help="Use the base or the mean of three trained policies",
     )
     source.add_argument(
@@ -264,20 +265,39 @@ def configure(sub):
     p.add_argument(
         "--strength", type=float, default=1.0, help="Fraction of the update, from 0 to 1"
     )
-    p.add_argument("--index", type=int, default=1, help="Request number from 1 to 960")
+    question = p.add_mutually_exclusive_group()
+    question.add_argument("--index", type=int, default=1, help="Request number from 1 to 960")
+    question.add_argument(
+        "--state",
+        type=Path,
+        help="Reuse one prompt from record_turn_state.py instead of the 960-request exam",
+    )
     p.add_argument("--top", type=int, default=3, help="Number of suggestions from 1 to 75")
     p.add_argument("--out", type=Path, help="Also save all 960 top choices for scoring")
     p.add_argument("--json", action="store_true")
 
 
-def replay(rows, policy, adapter, seed, strength, index, limit):
+def replay(rows, policy, adapter, seed, strength, index, limit, *, observation=None):
     if not 1 <= index <= len(rows) or not 1 <= limit <= ta.N:
         raise ValueError("Invalid request number or number of suggestions")
-    models, sha = select(policy, seed, adapter)
-    if not models and strength != 1.0:
-        raise ValueError("Choose an adapter before adjusting the strength")
-    states = states_for(rows)
-    probs, mass = probabilities(states, models, strength)
+    if observation is None:
+        states = states_for(rows)
+    else:
+        if len(rows) != 1 or rows[0] != observation.row:
+            raise ValueError("The state belongs to a different request")
+        states = observation.values
+    joint = policy in motion_language.POLICIES
+    if joint:
+        if adapter is not None or strength != 1.0:
+            raise ValueError("Motion policies have no adjustable vocabulary adapter")
+        player = motion_language.load(policy, seed)
+        probs = player.predict([r["prompt"] for r in rows], hidden=states["hidden"])
+        models, sha, mass = [], motion_language.POLICIES[policy], None
+    else:
+        models, sha = select(policy, seed, adapter)
+        if not models and strength != 1.0:
+            raise ValueError("Choose an adapter before adjusting the strength")
+        probs, mass = probabilities(states, models, strength)
     top = probs.round(10).argmax(-1)
     answers = {r["id"]: ta.CODES[k] for r, k in zip(rows, top, strict=True)}
     i = index - 1
@@ -296,19 +316,20 @@ def replay(rows, policy, adapter, seed, strength, index, limit):
             )
         )
     return dict(
-        index=index,
+        index=index if observation is None else None,
         id=q["id"],
         prompt=q["prompt"],
         mesh=q["mesh"],
         model="openai/gpt-oss-120b",
         revision=REVISION,
-        states=PIN,
+        states=PIN if observation is None else observation.sha256,
         policy="peft" if adapter is not None else policy or "base",
         seed=seed,
         adapters=len(models),
         sha256=sha,
         strength=strength if models else 0.0,
-        mean_legal_mass=float(mass[i]),
+        mean_legal_mass=None if joint else float(mass[i]),
+        **({"estimates": fast_command.PIN} if joint else {}),
         ranked=ranked,
     ), answers
 
@@ -322,14 +343,20 @@ def run(args):
         )
         return
 
+    from . import turn_state
+
+    if args.state and args.out:
+        raise ValueError("Save all 960 choices with --out, or inspect one observation with --state")
+    observation = turn_state.read(args.state) if args.state else None
     result, answers = replay(
-        turn_exam.questions(),
+        turn_exam.questions() if observation is None else [observation.row],
         args.policy,
         args.adapter,
         args.seed,
         args.strength,
         args.index,
         args.top,
+        observation=observation,
     )
     if args.out:
         turn_exam.save(args.out, answers)
@@ -342,10 +369,13 @@ def run(args):
     if result["adapters"]:
         print("Adapters", result["adapters"], "  Strength", result["strength"])
     mass = result["mean_legal_mass"]
-    print(
-        "Mean probability assigned to legal tokens",
-        f"{mass:.3%}" if mass >= 1e-5 else f"{mass:.4g}",
-    )
+    if mass is None:
+        print("Motion selector on estimated trajectories and the saved prompt state")
+    else:
+        print(
+            "Mean probability assigned to legal tokens",
+            f"{mass:.3%}" if mass >= 1e-5 else f"{mass:.4g}",
+        )
     print("Code   Conditional probability   Spacing (Å)    Axial (Å)   Tooth offset")
     for r in result["ranked"]:
         print(

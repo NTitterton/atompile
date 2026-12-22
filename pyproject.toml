@@ -34,6 +34,9 @@ atompile = "atompile.cli:main"
 packages = ["src/atompile", "src/nanollm"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"weights/turn-full-fast_gpt-sft.safetensors" = "atompile/_assets/weights/turn-full-fast_gpt-sft.safetensors"
+"weights/turn-full-fast_gpt-league.safetensors" = "atompile/_assets/weights/turn-full-fast_gpt-league.safetensors"
+"weights/turn-full-fast_gpt-direct.safetensors" = "atompile/_assets/weights/turn-full-fast_gpt-direct.safetensors"
 "weights/probe-geometry-supervised.safetensors" = "atompile/_assets/weights/probe-geometry-supervised.safetensors"
 "weights/probe-geometry-direct.safetensors" = "atompile/_assets/weights/probe-geometry-direct.safetensors"
 "weights/probe-geometry-league.safetensors" = "atompile/_assets/weights/probe-geometry-league.safetensors"

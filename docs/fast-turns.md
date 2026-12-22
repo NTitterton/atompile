@@ -104,6 +104,59 @@ With GPT-OSS and physical positions held fixed, supplying **estimated motion in 
 
 The estimated-motion league with GPT-OSS gained 40 individual passes and lost 15 against the static contact version. On 381 common passes delivery rose from 66.08% to 68.17%. Against the motion league without GPT-OSS it gained 0.60 points of mean delivery, interval +0.20 to +1.03. Against its own supervision and direct reward it scored −0.13 and −0.01 points, respectively. Both intervals include zero. The three individual league runs with GPT-OSS scored 20.86%, 20.66% and 20.55%. The different objectives make the ranking matter. Direct reward with GPT-OSS passed 79 requests in the smaller panel, while simply maximizing the estimated mean passed the most in the larger panel. The 336 are part of the 960.
 
+### Try the language and motion model
+
+The three `motion.*` players are trained selectors on the frozen GPT-OSS-120B representation, physical positions and interpolated measurements. Each selector compares the 75 positions using shared weights. The model's output is a preference over the 75 available moves. There is no language vocabulary probability for these selectors. Use `full.league` to compare with the language output adapter.
+
+```sh
+nanollm turns replay --policy motion.sft --index 10
+nanollm turns replay --policy motion.league --index 10 --seed 617
+nanollm turns replay --policy motion.direct --index 10 --out motion.json
+nanollm turns replay --policy full.league --index 10 --out league.json
+nanollm turns score motion.json --against league.json --trials outcomes.csv
+```
+
+The first four commands read saved states and never open the complete-cycle grades. With no seed they average probabilities across the three fits. Each `--out` file gives all 960 moves, including the request shown in the terminal. The last command opens the grades. To access the selector in Python, pass the exact prompt and its final hidden vector as returned by the Full Turns snapshot.
+
+```python
+from nanollm.gears import motion_language, turn_exam, turn_head
+
+rows = turn_exam.questions()
+states = turn_head.states_for(rows)
+policy = motion_language.load("motion.direct")
+probs = policy.predict([r["prompt"] for r in rows], hidden=states["hidden"])
+print(probs.shape)
+```
+
+To run the physics again from the atomic coordinates, install a C11 compiler. Use a new directory for every simulation. `--refine` also halves the time step. Add `@8029` to the player name to select just that seed. Both policies receive the same original center reading, which the simulator reconstructs before accepting a saved state.
+
+```sh
+nanollm turns simulate runs/ten --index 10 --left motion.direct --right full.league --refine
+nanollm turns simulate runs/fourteen --index 14 --left motion.direct --right full.league --refine
+```
+
+The two H16–S16 examples were selected after evaluation to show opposite changes in coverage. See the code, model digests, settings, motion logs, measured work and pass reasons in each `result.json`. The initial pose files include atom positions and bonds when a mounting seated. Fresh runs can take minutes on CPU and the smaller time step can change numerical outcomes.
+
+### Use one prompt on another computer
+
+The [recorder](../scripts/record_turn_state.py) can extract a single placement question with its exact cached GPT-OSS state. The portable file contains the original brief, printed observation, hidden vector, 75 frozen logits and two values for the rest of the vocabulary. Only a model with the specified GPT-OSS revision and token mapping is compatible. An internal checksum detects accidental changes. Use a separately trusted digest to establish which file you received.
+
+```sh
+python scripts/record_turn_state.py ten.safetensors --index 10
+nanollm turns replay --state ten.safetensors --policy motion.direct
+nanollm turns replay --state ten.safetensors --policy full.league
+nanollm turns simulate runs/recorded --state ten.safetensors --left motion.direct --right full.league
+```
+
+To capture an entirely new prompt, use a checkout with the [native Spark dependencies](training.md), pinned GPT-OSS-120B weights and an available CUDA device large enough to run the full backbone. This is the only command here that loads the transformer. It runs the center test, formats the native direct-completion prompt and records one forward pass. It neither starts nor stops an inference service. The input must match a supported gear pair, mounting grid, operating condition and printed trial format.
+
+```sh
+python scripts/record_turn_state.py custom.safetensors --request examples/briefs/cycle-placement.json
+nanollm turns replay --state custom.safetensors --policy motion.league
+```
+
+The archive path and the new center measurement were checked on CPU against recorded inputs and the original model projection. The new single-prompt CUDA entry point has not been run against a live checkpoint. For a new request on a CPU alone, the mechanical policies below can operate directly on the printed features.
+
 ### Score the mechanical policies offline
 
 ```sh

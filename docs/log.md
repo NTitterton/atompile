@@ -1928,3 +1928,9 @@ Compared [26 players](../examples/drive/turns.html) side by side. Generated the 
 Published [Full Turns](https://huggingface.co/datasets/nicktitterton/atompile/tree/full-turns) and [the selected GPT-OSS adapter](https://huggingface.co/nicktitterton/nanollm/tree/full-head) as separate WIP branches. Both cards describe the test results. The adapter branch also includes the 30 compact weight sets. The v1 placement model stays on the main branch.
 
 Recovered the two exact archives with authentication disabled. All 13 follow-up archives now verify at 184 files and 699,727,155 bytes. Tested streaming the first three Full Turns training requests with the datasets library. PEFT loaded all three follow-up configurations and the anonymous weight downloads matched. The 31 release, integrity, tournament package and restore tests passed on both hosts.
+
+## 2026-12-22 · Play the language and motion policies on CPU
+
+Packaged the three [GPT-OSS and motion selectors](fast-turns.md#try-the-language-and-motion-model) and a recorder for one printed observation. All 11,520 choices matched the sealed predictions across seeds and ensembles on both hosts. The installed wheel scored the motion model trained on mean delivery at 19.81%, with 197 complete passes across all 960 test requests. The full-cycle language league scored 14.94% with 124 complete passes. This comparison gives only the first player the approximate motion of every candidate.
+
+Recomputed the 72,000 native placement logits from the frozen states and checked the exact prompts for requests 10 and 14 by running the center trial from the atomic coordinates. On the Spark CPU, applying the checkpoint’s full 201,088-row output matrix to those two saved states also reproduced the other tokens’ maximum and log partition. Export and replay work from a clean wheel. A new CUDA forward pass through the recorder remains untested. The original GPU service is running. Paid compute remains $0.

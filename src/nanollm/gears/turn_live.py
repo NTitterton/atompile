@@ -95,9 +95,74 @@ def center(brief):
     return brief.prompt(trial)
 
 
+def replay_key(spec):
+    """Use the same policy names as replay. An optional @seed selects one member."""
+    from . import motion_language, turn_head
+
+    if not isinstance(spec, str):
+        raise ValueError("Use a policy name or a three-digit code")
+    key, marker, value = spec.partition("@")
+    names = {k for group in turn_head.GROUPS.values() for k in group}
+    if key not in names | {"base"} | motion_language.POLICIES.keys():
+        return None
+    if marker and (key == "base" or value not in {str(s) for s in turn_head.SEEDS}):
+        raise ValueError("Choose a trained seed for replay")
+    return key, int(value) if marker else None
+
+
+def indexed(index, players, *, observation=None):
+    from . import turn_exam, turn_head
+
+    if type(index) is not int or not 1 <= index <= ta.SIZES["test"]:
+        raise ValueError("Use a request number from 1 to 960")
+    if observation is not None and index != 1:
+        raise ValueError("Expected a single recorded example")
+    rows = turn_exam.questions() if observation is None else [observation.row]
+    q = rows[index - 1]
+    choices = {}
+    for spec in sorted(players):
+        key = replay_key(spec)
+        if key is None:
+            continue
+        policy, seed = key
+        chosen, answers = turn_head.replay(
+            rows, policy, None, seed, 1.0, index, 1, observation=observation
+        )
+        choice = chosen.pop("ranked")[0]
+        if (
+            chosen.pop("prompt") != q["prompt"]
+            or chosen["id"] != q["id"]
+            or choice["code"] != answers[q["id"]]
+        ):
+            raise ValueError("Different request or move on replay")
+        choices[spec] = dict(
+            source=spec,
+            code=choice["code"],
+            proposal_probability=choice["probability"],
+            replay=chosen,
+        )
+    return q["details"], dict(
+        index=index if observation is None else None,
+        id=q["id"],
+        prompt=q["prompt"],
+        players=choices,
+    )
+
+
+def check_prompt(record, text):
+    """No cached language state may be used for a changed central observation."""
+    if record is not None and (text != record["prompt"] or ta.fingerprint(text) != record["id"]):
+        raise ValueError("Recomputed request differs from the recorded prompt")
+
+
 def player(spec):
     """Accept a manual action or a policy, optionally with a five-proposal decision rule."""
-    if spec in ta.CODES or spec in fast_command.SCREENS or models.is_probe(spec):
+    if (
+        replay_key(spec) is not None
+        or spec in ta.CODES
+        or spec in fast_command.SCREENS
+        or models.is_probe(spec)
+    ):
         return spec, None
     name, sep, rule = spec.partition("+")
     if name not in models.PLAYERS or (sep and rule not in ("league", "mean", "screen")):
@@ -272,13 +337,27 @@ def grade_pair(pair, results, dt):
     return dict(dt_ps=dt, placements=cases, left_reward=float(ta.duel(*values)))
 
 
-def launch(raw, left, right, workers, refined):
+def launch(raw, left, right, workers, refined, record=None):
     """Private worker entered only in a temporary build with its own CAD and binaries."""
     brief = request(raw)
     mesh = grid_for(brief.mesh).mesh
     text = center(brief)
+    check_prompt(record, text)
     bench = turn_trials.Bench(brief, workers=workers)
-    pair = tuple(commit(brief, text, p, bench) for p in (left, right))
+
+    def choose(spec):
+        if replay_key(spec) is None:
+            return commit(brief, text, spec, bench)
+        row = record["players"][spec]
+        if (
+            row["source"] != spec
+            or row["code"] not in ta.CODES
+            or row["replay"]["id"] != record["id"]
+        ):
+            raise ValueError("Mismatched replay entry")
+        return dict(row, mount=brief.physical(row["code"]))
+
+    pair = tuple(choose(p) for p in (left, right))
     codes = list(dict.fromkeys(p["code"] for p in pair))
     tests = list(scenarios(brief, json.loads(RECIPES.read_bytes()), refined=refined))
     queue = {(code, dt, name): case for code in codes for dt, name, case in tests}
@@ -302,6 +381,7 @@ def launch(raw, left, right, workers, refined):
         dict(
             prompt=text,
             id=ta.fingerprint(text),
+            **({"index": record["index"]} if record is not None else {}),
             brief=asdict(brief),
             source=reference.REVISION,
             cad={k: CAD[k] for k in brief.mesh.split("-")},
@@ -316,7 +396,17 @@ def launch(raw, left, right, workers, refined):
     )
 
 
-def simulate(out, *, path=EXAMPLE, left="short-league", right="220", workers=2, refined=False):
+def simulate(
+    out,
+    *,
+    path=None,
+    index=None,
+    state=None,
+    left="short-league",
+    right="220",
+    workers=2,
+    refined=False,
+):
     """Run the same physics on a new installation, even from a read-only wheel."""
     out = Path(out)
     if out.exists() or out.is_symlink():
@@ -324,10 +414,22 @@ def simulate(out, *, path=EXAMPLE, left="short-league", right="220", workers=2, 
     if type(workers) is not int or not 1 <= workers <= 4 or type(refined) is not bool:
         raise ValueError("Use one to four workers and a boolean refinement flag")
     names = {player(v)[0] for v in (left, right)}
-    path = Path(path)
-    if path.stat().st_size > 8192:
-        raise ValueError("Expected a brief under 8 KiB")
-    raw = path.read_text(encoding="utf8")
+    record = None
+    if sum(v is not None for v in (path, index, state)) > 1:
+        raise ValueError("Use one recorded request or a new brief")
+    if state is not None:
+        from . import turn_state
+
+        raw, record = indexed(1, names, observation=turn_state.read(state))
+    elif index is not None:
+        raw, record = indexed(index, names)
+    else:
+        if any(replay_key(p) is not None for p in names):
+            raise ValueError("A saved GPT-OSS state requires --index or --state")
+        path = EXAMPLE if path is None else Path(path)
+        if path.stat().st_size > 8192:
+            raise ValueError("Expected a brief under 8 KiB")
+        raw = path.read_text(encoding="utf8")
     brief = request(raw)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -380,7 +482,7 @@ def simulate(out, *, path=EXAMPLE, left="short-league", right="220", workers=2, 
                 "import sys,json\nsys.path.insert(0,'.')\nfrom nanollm.gears.turn_live import launch\nlaunch(*json.load(sys.stdin))",
             ],
             cwd=work,
-            input=json.dumps([raw, left, right, workers, refined]),
+            input=json.dumps([raw, left, right, workers, refined, record]),
             text=True,
             check=True,
             env={

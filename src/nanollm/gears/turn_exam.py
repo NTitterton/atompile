@@ -186,13 +186,20 @@ def configure(parser):
     simulate.add_argument(
         "out", type=Path, help="New directory for measurements and loaded structures"
     )
-    simulate.add_argument(
-        "--request", type=Path, help="Placement brief JSON, default S8-S16 example"
+    source = simulate.add_mutually_exclusive_group()
+    source.add_argument("--request", type=Path, help="Placement brief JSON, default S8-S16 example")
+    source.add_argument(
+        "--state", type=Path, help="A placement observation from record_turn_state.py"
+    )
+    source.add_argument(
+        "--index",
+        type=int,
+        help="Rebuild request 1 to 960. This also enables GPT-OSS replay policies on either side.",
     )
     simulate.add_argument(
         "--left",
         default="short-league",
-        help="A legal XYZ code or trained policy, optionally followed by +screen, +league or +mean",
+        help="A code, mechanical policy with optional +screen, +league or +mean, or a replay policy with --index or --state",
     )
     simulate.add_argument("--right", default="220", help="A legal XYZ code or trained policy")
     simulate.add_argument("--workers", type=int, choices=range(1, 5), default=2)
@@ -242,7 +249,9 @@ def run(a):
 
         result = turn_live.simulate(
             a.out,
-            path=a.request or turn_live.EXAMPLE,
+            path=a.request,
+            index=a.index,
+            state=a.state,
             left=a.left,
             right=a.right,
             workers=a.workers,

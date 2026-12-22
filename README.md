@@ -132,7 +132,10 @@ To [replay GPT-OSS on a CPU](docs/full-turns.md#replay-gpt-oss-on-a-cpu), apply 
 ```sh
 uv run --isolated --frozen --no-dev nanollm turns replay --index 3
 uv run --isolated --frozen --no-dev nanollm turns replay --index 3 --policy log.league
+uv run --isolated --frozen --no-dev nanollm turns replay --index 10 --policy motion.direct
 ```
+
+The last command [combines GPT-OSS with motion estimates](docs/fast-turns.md#try-the-language-and-motion-model). You can [export a single prompt and its model state](docs/fast-turns.md#use-one-prompt-on-another-computer), then simulate the chosen designs on another machine.
 
 To [rank 75 mounts for one request](docs/full-turns.md#ask-a-trained-policy-for-a-physical-placement), try a geometry policy trained against an opponent that looks for failures. This uses only the printed brief. The [other six policies](docs/full-turns.md#ask-a-trained-policy-for-a-physical-placement) include the supervised and self-play controls.
 
