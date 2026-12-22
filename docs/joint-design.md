@@ -123,6 +123,20 @@ python scripts/joint_screen.py --test
 python scripts/joint_screen.py --test --verify
 ```
 
+### What did the approximation predict?
+
+The Spark evaluated [227,700 approximate motions](../reports/joint-forecasts.json) in 649,660,158 integration steps. Both computers reproduced the [4,800 mounting decisions](../reports/joint-mounts.json), including the decisions with very small probability margins. The minimum gap between the highest two probabilities was 3.50 × 10⁻⁷ on the Mac and 3.82 × 10⁻⁷ on the Spark. The decision check requires agreement on the winning position.
+
+**Only 26 of 360,000 request, edit and position combinations** were predicted to pass all four stresses. Every one used the first GPT-OSS suggestion, cut 59 on the follower. It removes 928 atoms from six recurring rows and adds 320 hydrogen caps. The pair then has 15,792 sites, down from 16,400. One motion estimate can contribute to many grades on overlapping grids.
+
+| Requests | Combinations | Predicted four-pass combinations | Requests with at least one | Still available among the 15 proposals |
+| --- | ---: | ---: | ---: | ---: |
+| Train, 160 | 180,000 | 13 | 8 | 6 |
+| Validation, 48 | 54,000 | 2 | 2 | 2 |
+| Test, 112 | 126,000 | 11 | 7 | 6 |
+
+The [screen report](../reports/joint-screen.json) uses no direct launch outcomes. The identical intact option appears in both menus and counts once here. Across the 320 requests, the highest estimated mean credit in the suggested menu chose program 1 on 213 requests. This concentration makes the fixed first edit a particularly important control. It also means an apparently large difference between the two menus could depend on a single drawing.
+
 ## Read the edited atom positions
 
 Use the [Edited Fields reader](../src/nanollm/gears/edited_fields.py) on a copy of the dataset. The three reference tables contain all 16 drawings, including both intact rotors. This example reconstructs one installation with the first suggested cut and recomputes its contact energy using a neighbor search. The reader holds the drawings in memory and streams the measurements one row group at a time.

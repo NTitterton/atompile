@@ -1,0 +1,1051 @@
+{
+  "mounts": "c0d04d5cd703b18394df79b09590d3242fc12bbc23ea3e22a4d72878b8d349db",
+  "forecasts": "343903b29d86dd0082fe6eecf44358842ca0a3402156e17ddb6f103157f94b5f",
+  "protocol": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+  "conditions": [
+    "nominal",
+    "near",
+    "far",
+    "reverse"
+  ],
+  "panels": {
+    "train": {
+      "intact": {
+        "rows": 160,
+        "options": 12000,
+        "all_pass": 0,
+        "by_condition": [
+          4,
+          3,
+          1,
+          9
+        ],
+        "any_in_grid": 0,
+        "any_proposed": 0,
+        "all_pass_proposed": 0,
+        "no_predicted_pass_among_proposals": 156,
+        "all_failed_estimates": 151,
+        "score_best_estimate": 0.0039079352,
+        "score_best_proposal": 0.0016653719
+      },
+      "suggested": {
+        "rows": 160,
+        "options": 96000,
+        "all_pass": 13,
+        "by_condition": [
+          952,
+          1275,
+          1541,
+          711
+        ],
+        "any_in_grid": 8,
+        "any_proposed": 6,
+        "all_pass_proposed": 6,
+        "no_predicted_pass_among_proposals": 49,
+        "all_failed_estimates": 38,
+        "score_best_estimate": 0.1238219969,
+        "score_best_proposal": 0.105640925
+      },
+      "matched": {
+        "rows": 160,
+        "options": 96000,
+        "all_pass": 0,
+        "by_condition": [
+          67,
+          36,
+          55,
+          34
+        ],
+        "any_in_grid": 0,
+        "any_proposed": 0,
+        "all_pass_proposed": 0,
+        "no_predicted_pass_among_proposals": 137,
+        "all_failed_estimates": 127,
+        "score_best_estimate": 0.0202463297,
+        "score_best_proposal": 0.0141166234
+      },
+      "all": {
+        "rows": 160,
+        "options": 180000,
+        "all_pass": 13,
+        "by_condition": [
+          1015,
+          1308,
+          1595,
+          736
+        ],
+        "any_in_grid": 8,
+        "any_proposed": 6,
+        "all_pass_proposed": 6,
+        "no_predicted_pass_among_proposals": 49,
+        "all_failed_estimates": 38,
+        "score_best_estimate": 0.1238943008,
+        "score_best_proposal": 0.1056709258
+      },
+      "programs": [
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            4,
+            3,
+            1,
+            9
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 156,
+          "all_failed_estimates": 151,
+          "score_best_estimate": 0.0039079352,
+          "score_best_proposal": 0.0016653719
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 13,
+          "by_condition": [
+            467,
+            897,
+            1073,
+            386
+          ],
+          "any_in_grid": 8,
+          "any_proposed": 6,
+          "all_pass_proposed": 6,
+          "no_predicted_pass_among_proposals": 51,
+          "all_failed_estimates": 39,
+          "score_best_estimate": 0.1213563937,
+          "score_best_proposal": 0.1017400406
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            32,
+            7,
+            17,
+            4
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 148,
+          "all_failed_estimates": 132,
+          "score_best_estimate": 0.0154711383,
+          "score_best_proposal": 0.0064611227
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            100,
+            211,
+            273,
+            98
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 116,
+          "all_failed_estimates": 95,
+          "score_best_estimate": 0.0395417781,
+          "score_best_proposal": 0.0250625297
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            11,
+            7,
+            5,
+            15
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 150,
+          "all_failed_estimates": 139,
+          "score_best_estimate": 0.0101300633,
+          "score_best_proposal": 0.0044868211
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            13,
+            5,
+            11,
+            1
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 148,
+          "all_failed_estimates": 145,
+          "score_best_estimate": 0.0078096227,
+          "score_best_proposal": 0.0060594758
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            319,
+            142,
+            155,
+            198
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 104,
+          "all_failed_estimates": 80,
+          "score_best_estimate": 0.0563156547,
+          "score_best_proposal": 0.038891932
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            6,
+            3,
+            6,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 156,
+          "all_failed_estimates": 148,
+          "score_best_estimate": 0.0057406406,
+          "score_best_proposal": 0.0023317242
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            11,
+            4,
+            11,
+            3
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 156,
+          "all_failed_estimates": 145,
+          "score_best_estimate": 0.0076343914,
+          "score_best_proposal": 0.0021408062
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            14,
+            7,
+            23,
+            7
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 145,
+          "all_failed_estimates": 134,
+          "score_best_estimate": 0.0139024484,
+          "score_best_proposal": 0.0070396336
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            18,
+            9,
+            4,
+            3
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 155,
+          "all_failed_estimates": 144,
+          "score_best_estimate": 0.0102249898,
+          "score_best_proposal": 0.0037816148
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            4,
+            7,
+            3,
+            6
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 154,
+          "all_failed_estimates": 149,
+          "score_best_estimate": 0.0056271203,
+          "score_best_proposal": 0.0029430508
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 160,
+          "all_failed_estimates": 160,
+          "score_best_estimate": 0.0,
+          "score_best_proposal": 0.0
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            9,
+            4,
+            13,
+            6
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 153,
+          "all_failed_estimates": 147,
+          "score_best_estimate": 0.0077907453,
+          "score_best_proposal": 0.0052875062
+        },
+        {
+          "rows": 160,
+          "options": 12000,
+          "all_pass": 0,
+          "by_condition": [
+            7,
+            2,
+            0,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 159,
+          "all_failed_estimates": 154,
+          "score_best_estimate": 0.0026765734,
+          "score_best_proposal": 0.0005283555
+        }
+      ]
+    },
+    "validation": {
+      "intact": {
+        "rows": 48,
+        "options": 3600,
+        "all_pass": 0,
+        "by_condition": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "any_in_grid": 0,
+        "any_proposed": 0,
+        "all_pass_proposed": 0,
+        "no_predicted_pass_among_proposals": 47,
+        "all_failed_estimates": 46,
+        "score_best_estimate": 0.003178401,
+        "score_best_proposal": 0.0016837109
+      },
+      "suggested": {
+        "rows": 48,
+        "options": 28800,
+        "all_pass": 2,
+        "by_condition": [
+          340,
+          433,
+          564,
+          282
+        ],
+        "any_in_grid": 2,
+        "any_proposed": 2,
+        "all_pass_proposed": 2,
+        "no_predicted_pass_among_proposals": 11,
+        "all_failed_estimates": 10,
+        "score_best_estimate": 0.138583224,
+        "score_best_proposal": 0.1265215495
+      },
+      "matched": {
+        "rows": 48,
+        "options": 28800,
+        "all_pass": 0,
+        "by_condition": [
+          17,
+          8,
+          19,
+          5
+        ],
+        "any_in_grid": 0,
+        "any_proposed": 0,
+        "all_pass_proposed": 0,
+        "no_predicted_pass_among_proposals": 36,
+        "all_failed_estimates": 33,
+        "score_best_estimate": 0.0264376042,
+        "score_best_proposal": 0.0190222214
+      },
+      "all": {
+        "rows": 48,
+        "options": 54000,
+        "all_pass": 2,
+        "by_condition": [
+          356,
+          440,
+          582,
+          287
+        ],
+        "any_in_grid": 2,
+        "any_proposed": 2,
+        "all_pass_proposed": 2,
+        "no_predicted_pass_among_proposals": 11,
+        "all_failed_estimates": 10,
+        "score_best_estimate": 0.138583224,
+        "score_best_proposal": 0.1265215495
+      },
+      "programs": [
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 47,
+          "all_failed_estimates": 46,
+          "score_best_estimate": 0.003178401,
+          "score_best_proposal": 0.0016837109
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 2,
+          "by_condition": [
+            180,
+            320,
+            421,
+            142
+          ],
+          "any_in_grid": 2,
+          "any_proposed": 2,
+          "all_pass_proposed": 2,
+          "no_predicted_pass_among_proposals": 12,
+          "all_failed_estimates": 10,
+          "score_best_estimate": 0.132127651,
+          "score_best_proposal": 0.115333849
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            8,
+            2,
+            8,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 43,
+          "all_failed_estimates": 36,
+          "score_best_estimate": 0.0213775937,
+          "score_best_proposal": 0.0085185417
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            26,
+            41,
+            60,
+            51
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 28,
+          "all_failed_estimates": 22,
+          "score_best_estimate": 0.0431645703,
+          "score_best_proposal": 0.0267519427
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            3,
+            1,
+            1,
+            2
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 46,
+          "all_failed_estimates": 42,
+          "score_best_estimate": 0.0082034896,
+          "score_best_proposal": 0.0025323802
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            6,
+            1,
+            2,
+            1
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 44,
+          "all_failed_estimates": 39,
+          "score_best_estimate": 0.0138881953,
+          "score_best_proposal": 0.0064872161
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            114,
+            66,
+            64,
+            84
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 27,
+          "all_failed_estimates": 24,
+          "score_best_estimate": 0.0705431302,
+          "score_best_proposal": 0.0523745885
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            2,
+            1,
+            7,
+            2
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 41,
+          "all_failed_estimates": 39,
+          "score_best_estimate": 0.0136516927,
+          "score_best_proposal": 0.0104765312
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 45,
+          "all_failed_estimates": 44,
+          "score_best_estimate": 0.0069972995,
+          "score_best_proposal": 0.0052295104
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            5,
+            2,
+            4,
+            3
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 44,
+          "all_failed_estimates": 39,
+          "score_best_estimate": 0.0159966302,
+          "score_best_proposal": 0.0060377318
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            4,
+            2,
+            2,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 47,
+          "all_failed_estimates": 42,
+          "score_best_estimate": 0.010328901,
+          "score_best_proposal": 0.0018587656
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 45,
+          "all_failed_estimates": 43,
+          "score_best_estimate": 0.0082482396,
+          "score_best_proposal": 0.0049356849
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 48,
+          "all_failed_estimates": 48,
+          "score_best_estimate": 0.0,
+          "score_best_proposal": 0.0
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            3,
+            2,
+            3,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 45,
+          "all_failed_estimates": 41,
+          "score_best_estimate": 0.0110549635,
+          "score_best_proposal": 0.0049926406
+        },
+        {
+          "rows": 48,
+          "options": 3600,
+          "all_pass": 0,
+          "by_condition": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 46,
+          "all_failed_estimates": 44,
+          "score_best_estimate": 0.0055106953,
+          "score_best_proposal": 0.0023469479
+        }
+      ]
+    },
+    "test": {
+      "intact": {
+        "rows": 112,
+        "options": 8400,
+        "all_pass": 0,
+        "by_condition": [
+          5,
+          2,
+          2,
+          2
+        ],
+        "any_in_grid": 0,
+        "any_proposed": 0,
+        "all_pass_proposed": 0,
+        "no_predicted_pass_among_proposals": 109,
+        "all_failed_estimates": 103,
+        "score_best_estimate": 0.0047272433,
+        "score_best_proposal": 0.0011394118
+      },
+      "suggested": {
+        "rows": 112,
+        "options": 67200,
+        "all_pass": 11,
+        "by_condition": [
+          884,
+          1002,
+          1214,
+          557
+        ],
+        "any_in_grid": 7,
+        "any_proposed": 6,
+        "all_pass_proposed": 6,
+        "no_predicted_pass_among_proposals": 33,
+        "all_failed_estimates": 24,
+        "score_best_estimate": 0.1359441384,
+        "score_best_proposal": 0.1169595435
+      },
+      "matched": {
+        "rows": 112,
+        "options": 67200,
+        "all_pass": 0,
+        "by_condition": [
+          88,
+          13,
+          46,
+          13
+        ],
+        "any_in_grid": 0,
+        "any_proposed": 0,
+        "all_pass_proposed": 0,
+        "no_predicted_pass_among_proposals": 85,
+        "all_failed_estimates": 75,
+        "score_best_estimate": 0.0259021897,
+        "score_best_proposal": 0.0185902165
+      },
+      "all": {
+        "rows": 112,
+        "options": 126000,
+        "all_pass": 11,
+        "by_condition": [
+          967,
+          1013,
+          1258,
+          568
+        ],
+        "any_in_grid": 7,
+        "any_proposed": 6,
+        "all_pass_proposed": 6,
+        "no_predicted_pass_among_proposals": 33,
+        "all_failed_estimates": 24,
+        "score_best_estimate": 0.1359441384,
+        "score_best_proposal": 0.1170171797
+      },
+      "programs": [
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            5,
+            2,
+            2,
+            2
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 109,
+          "all_failed_estimates": 103,
+          "score_best_estimate": 0.0047272433,
+          "score_best_proposal": 0.0011394118
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 11,
+          "by_condition": [
+            439,
+            728,
+            829,
+            284
+          ],
+          "any_in_grid": 7,
+          "any_proposed": 6,
+          "all_pass_proposed": 6,
+          "no_predicted_pass_among_proposals": 39,
+          "all_failed_estimates": 24,
+          "score_best_estimate": 0.1317429062,
+          "score_best_proposal": 0.1062031897
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            40,
+            1,
+            18,
+            1
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 103,
+          "all_failed_estimates": 83,
+          "score_best_estimate": 0.0199716317,
+          "score_best_proposal": 0.0058310056
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            78,
+            120,
+            178,
+            93
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 82,
+          "all_failed_estimates": 62,
+          "score_best_estimate": 0.0396351451,
+          "score_best_proposal": 0.0252249286
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            10,
+            7,
+            8,
+            9
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 105,
+          "all_failed_estimates": 88,
+          "score_best_estimate": 0.01645999,
+          "score_best_proposal": 0.0045690592
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            5,
+            2,
+            9,
+            2
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 105,
+          "all_failed_estimates": 100,
+          "score_best_estimate": 0.0081978493,
+          "score_best_proposal": 0.004594923
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            301,
+            137,
+            161,
+            165
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 62,
+          "all_failed_estimates": 51,
+          "score_best_estimate": 0.0693998348,
+          "score_best_proposal": 0.0518955
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            6,
+            5,
+            9,
+            1
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 104,
+          "all_failed_estimates": 98,
+          "score_best_estimate": 0.0091557645,
+          "score_best_proposal": 0.0044737879
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            9,
+            1,
+            9,
+            1
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 104,
+          "all_failed_estimates": 97,
+          "score_best_estimate": 0.0103801194,
+          "score_best_proposal": 0.0052314074
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            12,
+            1,
+            19,
+            8
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 100,
+          "all_failed_estimates": 89,
+          "score_best_estimate": 0.0160955893,
+          "score_best_proposal": 0.0092356808
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            18,
+            5,
+            2,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 110,
+          "all_failed_estimates": 94,
+          "score_best_estimate": 0.0133836261,
+          "score_best_proposal": 0.0015932277
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            10,
+            2,
+            5,
+            2
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 106,
+          "all_failed_estimates": 103,
+          "score_best_estimate": 0.0063151295,
+          "score_best_proposal": 0.0041397879
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 112,
+          "all_failed_estimates": 112,
+          "score_best_estimate": 0.0,
+          "score_best_proposal": 0.0
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            18,
+            2,
+            9,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 103,
+          "all_failed_estimates": 94,
+          "score_best_estimate": 0.0117557846,
+          "score_best_proposal": 0.0061882679
+        },
+        {
+          "rows": 112,
+          "options": 8400,
+          "all_pass": 0,
+          "by_condition": [
+            16,
+            0,
+            0,
+            0
+          ],
+          "any_in_grid": 0,
+          "any_proposed": 0,
+          "all_pass_proposed": 0,
+          "no_predicted_pass_among_proposals": 112,
+          "all_failed_estimates": 103,
+          "score_best_estimate": 0.0052869821,
+          "score_best_proposal": 0.0
+        }
+      ]
+    }
+  }
+}

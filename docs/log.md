@@ -2018,3 +2018,7 @@ The [research design](../project-design.md#what-can-the-designer-see-before-comm
 ## 2026-12-22 · Register a check on all 15 proposals
 
 Added a [screening diagnostic](joint-design.md#check-the-screen-before-trusting-it) for the upcoming S8–H16 tests. Compare the entire estimated grid with the first-stage proposals before opening any measured outcomes. On the final panel include the designs that the learner declines. Check whether a predicted four-condition success belongs to the same assembly as the observed one. Both hosts passed the synthetic sign and membership checks and the lookup test on intact grids.
+
+## 2026-12-22 · Commit the 4,800 proposals
+
+Finished 1,125 [contact arrays](../reports/joint-scans.json) and the [motion estimates](joint-design.md#what-did-the-approximation-predict) for the S8–H16 edits. Both machines reconstructed every first-stage choice and the complete screening table before measuring new installations. Cut 59 on the follower was the only edit with a predicted four-pass solution. Among the 112 reserved requests the screen found seven opportunities, six retained by the mounting selector. These predictions will be compared with direct launches under fresh errors. The menu and comparison rules stay fixed.
