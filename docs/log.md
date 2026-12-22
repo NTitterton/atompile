@@ -1946,3 +1946,9 @@ Both hosts recovered the same [archive](../reports/bevel-dataset.json) and [audi
 ## 2026-12-22 · Share the right-angle study
 
 Published [Bevel](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel) with its work-in-progress notice and attribution. Restored the original archive with no authentication, opened the bearing game again from those public tables and checked the three kinds of launch geometry. Streaming the first three training records worked. The 14 follow-up archives now contain 224 verified files, totaling 704,178,730 bytes. All 31 restore and release checks passed on each host.
+
+## 2026-12-22 · Register joint mounting and tooth selection
+
+Pooled 48 lists of edit suggestions from the earlier assembly adapter. The two archived v1 files reproduce the [menu](../reports/joint-menu.json). The [new protocol](joint-design.md) uses S8–H16 because only one of its 320 earlier requests had a common passing position for the intact pair. Keep the first-stage placement selector fixed. Compare seven edits plus the intact pair to an equal set of side-matched controls, train on new installation errors and freeze decisions before measuring test returns.
+
+Started stationary contact scans on the Spark CPU. The menu, coordinate, force, file integrity and worker tests passed on both hosts. This is a planned comparison. There are no results on the new operating errors yet.

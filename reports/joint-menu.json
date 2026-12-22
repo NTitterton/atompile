@@ -1,0 +1,2662 @@
+{
+  "protocol": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+  "programs": [
+    {
+      "index": 0,
+      "cuts": [
+        0,
+        0
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 0,
+          "rows": [],
+          "sites": 11882,
+          "bonds": 18241,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "cuts": [
+        0,
+        59
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 59,
+          "rows": [
+            "flank-",
+            "flank+",
+            "upper-",
+            "upper+",
+            "lower-",
+            "lower+"
+          ],
+          "sites": 11274,
+          "bonds": 17313,
+          "deleted": 928,
+          "hydrogens_added": 320,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "cuts": [
+        0,
+        57
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 57,
+          "rows": [
+            "upper-",
+            "upper+",
+            "lower-",
+            "lower+"
+          ],
+          "sites": 11466,
+          "bonds": 17601,
+          "deleted": 672,
+          "hydrogens_added": 256,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cuts": [
+        0,
+        17
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 17,
+          "rows": [
+            "flank-",
+            "upper+"
+          ],
+          "sites": 11610,
+          "bonds": 17793,
+          "deleted": 480,
+          "hydrogens_added": 208,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "cuts": [
+        0,
+        52
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 52,
+          "rows": [
+            "upper-",
+            "lower+"
+          ],
+          "sites": 11658,
+          "bonds": 17889,
+          "deleted": 384,
+          "hydrogens_added": 160,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "cuts": [
+        45,
+        0
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 45,
+          "rows": [
+            "diagonal-",
+            "lower+"
+          ],
+          "sites": 4398,
+          "bonds": 6375,
+          "deleted": 200,
+          "hydrogens_added": 80,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 0,
+          "rows": [],
+          "sites": 11882,
+          "bonds": 18241,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "cuts": [
+        0,
+        60
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 60,
+          "rows": [
+            "flank-",
+            "flank+",
+            "tip-",
+            "tip+",
+            "diagonal-",
+            "diagonal+",
+            "upper-",
+            "upper+",
+            "lower-",
+            "lower+"
+          ],
+          "sites": 11082,
+          "bonds": 17073,
+          "deleted": 1120,
+          "hydrogens_added": 320,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "cuts": [
+        54,
+        0
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 54,
+          "rows": [
+            "upper+",
+            "lower+"
+          ],
+          "sites": 4406,
+          "bonds": 6391,
+          "deleted": 192,
+          "hydrogens_added": 80,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 0,
+          "rows": [],
+          "sites": 11882,
+          "bonds": 18241,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "cuts": [
+        0,
+        38
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 38,
+          "rows": [
+            "tip+",
+            "upper+"
+          ],
+          "sites": 11642,
+          "bonds": 17857,
+          "deleted": 400,
+          "hydrogens_added": 160,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "cuts": [
+        0,
+        6
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 6,
+          "rows": [
+            "diagonal+"
+          ],
+          "sites": 11722,
+          "bonds": 17969,
+          "deleted": 288,
+          "hydrogens_added": 128,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "cuts": [
+        0,
+        35
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 35,
+          "rows": [
+            "tip+",
+            "diagonal-"
+          ],
+          "sites": 11658,
+          "bonds": 17889,
+          "deleted": 352,
+          "hydrogens_added": 128,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "cuts": [
+        0,
+        3
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 3,
+          "rows": [
+            "tip-"
+          ],
+          "sites": 11722,
+          "bonds": 17969,
+          "deleted": 288,
+          "hydrogens_added": 128,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "cuts": [
+        59,
+        0
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 59,
+          "rows": [
+            "flank-",
+            "flank+",
+            "upper-",
+            "upper+",
+            "lower-",
+            "lower+"
+          ],
+          "sites": 4214,
+          "bonds": 6103,
+          "deleted": 464,
+          "hydrogens_added": 160,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 0,
+          "rows": [],
+          "sites": 11882,
+          "bonds": 18241,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "cuts": [
+        0,
+        51
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 0,
+          "rows": [],
+          "sites": 4518,
+          "bonds": 6567,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 51,
+          "rows": [
+            "upper-",
+            "lower-"
+          ],
+          "sites": 11658,
+          "bonds": 17889,
+          "deleted": 384,
+          "hydrogens_added": 160,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "cuts": [
+        13,
+        0
+      ],
+      "parts": [
+        {
+          "key": "S8",
+          "edit": 13,
+          "rows": [
+            "flank-",
+            "tip+"
+          ],
+          "sites": 4358,
+          "bonds": 6295,
+          "deleted": 288,
+          "hydrogens_added": 128,
+          "cad": "moore-a5c77e7b1c7f1ba839a17b78ad0872e53d12fc618a3ec0b317398a447203cae7"
+        },
+        {
+          "key": "H16",
+          "edit": 0,
+          "rows": [],
+          "sites": 11882,
+          "bonds": 18241,
+          "deleted": 0,
+          "hydrogens_added": 0,
+          "cad": "moore-a9c6d71362bd0d82dc9c88328755a438e4443f0c9b176e9b692c96424bd6bc9c"
+        }
+      ]
+    }
+  ],
+  "tally": [
+    {
+      "cuts": [
+        0,
+        0
+      ],
+      "votes": 48,
+      "points": 384
+    },
+    {
+      "cuts": [
+        0,
+        59
+      ],
+      "votes": 44,
+      "points": 253
+    },
+    {
+      "cuts": [
+        0,
+        57
+      ],
+      "votes": 36,
+      "points": 155
+    },
+    {
+      "cuts": [
+        0,
+        17
+      ],
+      "votes": 22,
+      "points": 114
+    },
+    {
+      "cuts": [
+        0,
+        52
+      ],
+      "votes": 22,
+      "points": 92
+    },
+    {
+      "cuts": [
+        45,
+        0
+      ],
+      "votes": 22,
+      "points": 87
+    },
+    {
+      "cuts": [
+        0,
+        60
+      ],
+      "votes": 21,
+      "points": 80
+    },
+    {
+      "cuts": [
+        54,
+        0
+      ],
+      "votes": 16,
+      "points": 77
+    },
+    {
+      "cuts": [
+        0,
+        6
+      ],
+      "votes": 17,
+      "points": 63
+    },
+    {
+      "cuts": [
+        55,
+        0
+      ],
+      "votes": 17,
+      "points": 62
+    },
+    {
+      "cuts": [
+        0,
+        31
+      ],
+      "votes": 13,
+      "points": 49
+    },
+    {
+      "cuts": [
+        52,
+        0
+      ],
+      "votes": 12,
+      "points": 44
+    },
+    {
+      "cuts": [
+        53,
+        0
+      ],
+      "votes": 10,
+      "points": 43
+    },
+    {
+      "cuts": [
+        0,
+        4
+      ],
+      "votes": 10,
+      "points": 36
+    },
+    {
+      "cuts": [
+        0,
+        5
+      ],
+      "votes": 12,
+      "points": 31
+    },
+    {
+      "cuts": [
+        0,
+        42
+      ],
+      "votes": 5,
+      "points": 24
+    },
+    {
+      "cuts": [
+        0,
+        13
+      ],
+      "votes": 6,
+      "points": 20
+    },
+    {
+      "cuts": [
+        0,
+        48
+      ],
+      "votes": 3,
+      "points": 17
+    },
+    {
+      "cuts": [
+        0,
+        47
+      ],
+      "votes": 5,
+      "points": 14
+    },
+    {
+      "cuts": [
+        0,
+        51
+      ],
+      "votes": 6,
+      "points": 12
+    },
+    {
+      "cuts": [
+        0,
+        54
+      ],
+      "votes": 8,
+      "points": 12
+    },
+    {
+      "cuts": [
+        0,
+        36
+      ],
+      "votes": 3,
+      "points": 8
+    },
+    {
+      "cuts": [
+        0,
+        26
+      ],
+      "votes": 2,
+      "points": 7
+    },
+    {
+      "cuts": [
+        0,
+        29
+      ],
+      "votes": 2,
+      "points": 6
+    },
+    {
+      "cuts": [
+        0,
+        8
+      ],
+      "votes": 2,
+      "points": 5
+    },
+    {
+      "cuts": [
+        0,
+        19
+      ],
+      "votes": 2,
+      "points": 5
+    },
+    {
+      "cuts": [
+        0,
+        3
+      ],
+      "votes": 2,
+      "points": 4
+    },
+    {
+      "cuts": [
+        0,
+        16
+      ],
+      "votes": 2,
+      "points": 4
+    },
+    {
+      "cuts": [
+        0,
+        33
+      ],
+      "votes": 3,
+      "points": 4
+    },
+    {
+      "cuts": [
+        38,
+        0
+      ],
+      "votes": 2,
+      "points": 4
+    },
+    {
+      "cuts": [
+        51,
+        0
+      ],
+      "votes": 2,
+      "points": 4
+    },
+    {
+      "cuts": [
+        0,
+        7
+      ],
+      "votes": 2,
+      "points": 2
+    },
+    {
+      "cuts": [
+        0,
+        20
+      ],
+      "votes": 2,
+      "points": 2
+    },
+    {
+      "cuts": [
+        0,
+        24
+      ],
+      "votes": 1,
+      "points": 2
+    },
+    {
+      "cuts": [
+        0,
+        18
+      ],
+      "votes": 1,
+      "points": 1
+    },
+    {
+      "cuts": [
+        36,
+        0
+      ],
+      "votes": 1,
+      "points": 1
+    }
+  ],
+  "votes": [
+    {
+      "id": "ee9fbfd2f8b189c9c8f875990d506b7004e07614b0fc699b2d1e4a066cd5d17d",
+      "anchor": "screen_75",
+      "mount": "201",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "d4b52f7f0041037cfead707b28f145786eca6d06fe440e9a02c19d5628a2ac73",
+      "anchor": "screen_75",
+      "mount": "421",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          45,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "6a49680e947adec66f886614486fcd7df4d622cc7609b1816461a8e62c5d61f8",
+      "anchor": "screen_75",
+      "mount": "302",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          54,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "b3bf63a2a84d64b068a2bc67c12ee3f48ede062e1cbbf4b07d83cc7d729a6201",
+      "anchor": "screen_75",
+      "mount": "021",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          38,
+          0
+        ],
+        [
+          51,
+          0
+        ],
+        [
+          36,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "6753c2af798340c1f00aa7d230fcc788c749f184fc605f0be844c614f0b42185",
+      "anchor": "screen_75",
+      "mount": "040",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          0,
+          57
+        ]
+      ]
+    },
+    {
+      "id": "a52b92fa98c88b083757bfe766c652ef915054be2a16f465bdc25e896a5387ec",
+      "anchor": "screen_75",
+      "mount": "340",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          55,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "7d519a00514180bd6d2502e2cf1054faa61482048d45fa3d437884207c1291a8",
+      "anchor": "screen_75",
+      "mount": "202",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "67ef6c6d650283ed7c41b0056650f5b64352555e046ca832d4a85c22c424e2ea",
+      "anchor": "screen_75",
+      "mount": "302",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "5d384fbd7ac45d82c319b53ad94736e9db1653f0177e46d9de8b771b6ba67ef4",
+      "anchor": "screen_75",
+      "mount": "321",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          45,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "e89611361c53571737636c3ad373f7c8a3723aebaad34d88e332c4dab0275f52",
+      "anchor": "screen_75",
+      "mount": "342",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "6686116bc4922ead816d943baf538411b222aa54a42ece88717e2974cce0287b",
+      "anchor": "screen_75",
+      "mount": "402",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          52,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "4a65338a3553a9e5c577233323c0c9c797655a66ddd0f58e07fe9022b8446b24",
+      "anchor": "screen_75",
+      "mount": "431",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "04932ff3b1194ddada39268b3d7ad7bed5199921444b141483ea4a994ec527aa",
+      "anchor": "screen_75",
+      "mount": "401",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          52
+        ]
+      ]
+    },
+    {
+      "id": "a812d58d7197fdd0b6335c97fdbc07b1f2d6f3bc062dd47a62e2e310e67acdfe",
+      "anchor": "screen_75",
+      "mount": "201",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "0bb415c5ea56ef6bebd93ff512987ddcca30116ec37eec795af40f7f3ca2c23f",
+      "anchor": "screen_75",
+      "mount": "231",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          54,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "1dabd0e4a83ceadf5b6ca7af61379450dfe2a9ecfcab016e683fc1f3c9eb9f73",
+      "anchor": "screen_75",
+      "mount": "001",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          57
+        ]
+      ]
+    },
+    {
+      "id": "34b40bf7d68cea855151be3bfd0897febf78161552c6c5f760ff1bae0019b00c",
+      "anchor": "screen_75",
+      "mount": "432",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          57
+        ]
+      ]
+    },
+    {
+      "id": "6aa346a0f28b789a2e0a70f19c0061fd94019f28ea9a76160dc146de03974ea0",
+      "anchor": "screen_75",
+      "mount": "132",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          26
+        ],
+        [
+          0,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "d9ce87e1b738c24cd58500d79522cae5583e373afcbbde8889254a5611e6866c",
+      "anchor": "screen_75",
+      "mount": "301",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          47
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "9ae9e824e2614ba7f4adb25f9f40bbfe3f90f5f61095b7727e66d398abe00016",
+      "anchor": "screen_75",
+      "mount": "222",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          48
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          45,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "4b70f5ff266d74183db59ddf125a639b462129c45e8285346f23362546d9e8e8",
+      "anchor": "screen_75",
+      "mount": "401",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          0,
+          59
+        ]
+      ]
+    },
+    {
+      "id": "52dadedc817f1efac95ab13c5343bda8af5458f1ee209be64e0a0b83477e597a",
+      "anchor": "screen_75",
+      "mount": "241",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    {
+      "id": "daddb31445d7cddb8a0ba4c8e78d7ce04064025af4b7e49bab87ec337fcc5273",
+      "anchor": "screen_75",
+      "mount": "302",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "79d7cbd55d3ea3a30d73b3d1de746d797dc75117ebb45e6852445af3066c6a2b",
+      "anchor": "screen_75",
+      "mount": "202",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    {
+      "id": "ee9fbfd2f8b189c9c8f875990d506b7004e07614b0fc699b2d1e4a066cd5d17d",
+      "anchor": "self_play",
+      "mount": "402",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          33
+        ]
+      ]
+    },
+    {
+      "id": "d4b52f7f0041037cfead707b28f145786eca6d06fe440e9a02c19d5628a2ac73",
+      "anchor": "self_play",
+      "mount": "402",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "6a49680e947adec66f886614486fcd7df4d622cc7609b1816461a8e62c5d61f8",
+      "anchor": "self_play",
+      "mount": "402",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "b3bf63a2a84d64b068a2bc67c12ee3f48ede062e1cbbf4b07d83cc7d729a6201",
+      "anchor": "self_play",
+      "mount": "202",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          51
+        ],
+        [
+          52,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "6753c2af798340c1f00aa7d230fcc788c749f184fc605f0be844c614f0b42185",
+      "anchor": "self_play",
+      "mount": "220",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          36
+        ],
+        [
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "a52b92fa98c88b083757bfe766c652ef915054be2a16f465bdc25e896a5387ec",
+      "anchor": "self_play",
+      "mount": "202",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          51
+        ],
+        [
+          0,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "7d519a00514180bd6d2502e2cf1054faa61482048d45fa3d437884207c1291a8",
+      "anchor": "self_play",
+      "mount": "341",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "67ef6c6d650283ed7c41b0056650f5b64352555e046ca832d4a85c22c424e2ea",
+      "anchor": "self_play",
+      "mount": "322",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          51,
+          0
+        ],
+        [
+          38,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "5d384fbd7ac45d82c319b53ad94736e9db1653f0177e46d9de8b771b6ba67ef4",
+      "anchor": "self_play",
+      "mount": "301",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          55,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "e89611361c53571737636c3ad373f7c8a3723aebaad34d88e332c4dab0275f52",
+      "anchor": "self_play",
+      "mount": "301",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "6686116bc4922ead816d943baf538411b222aa54a42ece88717e2974cce0287b",
+      "anchor": "self_play",
+      "mount": "202",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          36
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          51
+        ]
+      ]
+    },
+    {
+      "id": "4a65338a3553a9e5c577233323c0c9c797655a66ddd0f58e07fe9022b8446b24",
+      "anchor": "self_play",
+      "mount": "202",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          48
+        ],
+        [
+          0,
+          47
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "04932ff3b1194ddada39268b3d7ad7bed5199921444b141483ea4a994ec527aa",
+      "anchor": "self_play",
+      "mount": "141",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          29
+        ],
+        [
+          0,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "a812d58d7197fdd0b6335c97fdbc07b1f2d6f3bc062dd47a62e2e310e67acdfe",
+      "anchor": "self_play",
+      "mount": "301",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "0bb415c5ea56ef6bebd93ff512987ddcca30116ec37eec795af40f7f3ca2c23f",
+      "anchor": "self_play",
+      "mount": "202",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          36
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          45,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "1dabd0e4a83ceadf5b6ca7af61379450dfe2a9ecfcab016e683fc1f3c9eb9f73",
+      "anchor": "self_play",
+      "mount": "302",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          0,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "34b40bf7d68cea855151be3bfd0897febf78161552c6c5f760ff1bae0019b00c",
+      "anchor": "self_play",
+      "mount": "301",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          48
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          51
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          59
+        ]
+      ]
+    },
+    {
+      "id": "6aa346a0f28b789a2e0a70f19c0061fd94019f28ea9a76160dc146de03974ea0",
+      "anchor": "self_play",
+      "mount": "202",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          45,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "d9ce87e1b738c24cd58500d79522cae5583e373afcbbde8889254a5611e6866c",
+      "anchor": "self_play",
+      "mount": "341",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          57
+        ]
+      ]
+    },
+    {
+      "id": "9ae9e824e2614ba7f4adb25f9f40bbfe3f90f5f61095b7727e66d398abe00016",
+      "anchor": "self_play",
+      "mount": "301",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          42
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "4b70f5ff266d74183db59ddf125a639b462129c45e8285346f23362546d9e8e8",
+      "anchor": "self_play",
+      "mount": "322",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "52dadedc817f1efac95ab13c5343bda8af5458f1ee209be64e0a0b83477e597a",
+      "anchor": "self_play",
+      "mount": "102",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          47
+        ],
+        [
+          0,
+          31
+        ]
+      ]
+    },
+    {
+      "id": "daddb31445d7cddb8a0ba4c8e78d7ce04064025af4b7e49bab87ec337fcc5273",
+      "anchor": "self_play",
+      "mount": "102",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          26
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          51
+        ]
+      ]
+    },
+    {
+      "id": "79d7cbd55d3ea3a30d73b3d1de746d797dc75117ebb45e6852445af3066c6a2b",
+      "anchor": "self_play",
+      "mount": "301",
+      "picks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          29
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          51
+        ],
+        [
+          0,
+          33
+        ]
+      ]
+    }
+  ]
+}

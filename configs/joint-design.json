@@ -1,0 +1,147 @@
+{
+  "format": "joint-design-v1",
+  "pair": "S8-H16",
+  "menu": {
+    "source": "AtomPile v1/provenance/retrofit",
+    "study": "cd7a526e93268be1522cf7594184d9dd846f2a4db15b032855e11845a6565274",
+    "policy": "b037dd7bca393117781c93fb0410aaf66f55c9fe87bb1432982fa6dc72f5ae7e",
+    "ranks": 8,
+    "weights": [
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "lists": 48,
+    "matched_seed": "atompile-s8-h16-one-side-v1",
+    "selector": "motion.direct"
+  },
+  "scan": {
+    "spacing_angstrom": [
+      77.6,
+      0.25,
+      25
+    ],
+    "axial_angstrom": [
+      -6,
+      1,
+      13
+    ],
+    "clock": [
+      0,
+      1,
+      3
+    ],
+    "pitches": 16,
+    "samples": 12,
+    "phase": [
+      -0.36,
+      0.015,
+      49
+    ],
+    "channels": 8
+  },
+  "split": {
+    "train": [
+      1,
+      20
+    ],
+    "validation": [
+      21,
+      26
+    ],
+    "test": [
+      27,
+      50
+    ],
+    "refine": [
+      27,
+      28
+    ]
+  },
+  "installation": {
+    "seed": "joint-placement-installation-1",
+    "span_microangstrom": 40000,
+    "axial_microangstrom": 180000,
+    "load_deviation_ppm": 20000,
+    "diameter_deviation_ppm": 1000,
+    "commands": "configs/robust.json",
+    "dt_ps": 0.005,
+    "refine_dt_ps": 0.0025
+  },
+  "controls": [
+    "intact",
+    "first_edit",
+    "estimated",
+    "fixed",
+    "supervised",
+    "direct",
+    "league",
+    "no_state"
+  ],
+  "physical_controls": [
+    "best_intact",
+    "best_suggested",
+    "best_matched"
+  ],
+  "primary": {
+    "library": "suggested",
+    "contrast": [
+      "league",
+      "intact"
+    ],
+    "metric": "half_mean_half_minimum_credited_work",
+    "unit": "installation",
+    "strata": [
+      "load",
+      "pitch"
+    ],
+    "bootstrap": 8192,
+    "seed": 49187031,
+    "interval": [
+      5,
+      95
+    ]
+  },
+  "secondary": [
+    "supervised",
+    "direct",
+    "estimated",
+    "matched_league",
+    "no_state"
+  ],
+  "training": {
+    "seeds": [
+      711,
+      1699,
+      4021
+    ],
+    "width": 64,
+    "readout": 32,
+    "context": 32,
+    "updates": {
+      "supervised": 240,
+      "reinforcement": 360
+    },
+    "save_every": 60,
+    "minibatch": 48,
+    "samples": 8,
+    "adamw_lr": {
+      "supervised": 0.001,
+      "reinforcement": 0.0003,
+      "tester": 0.001
+    },
+    "weight_decay": 0.01,
+    "clip": 1,
+    "entropy": 0.01,
+    "anchor_kl": 0.02,
+    "history_fraction": 0.5,
+    "tester_prior": "uniform",
+    "selection": "best_validation_utility_earliest",
+    "evaluate": "mean_probabilities_lowest_index"
+  }
+}
