@@ -1942,3 +1942,7 @@ Verified the [506 reference launches](bevel-motor.md#how-often-did-the-reference
 Halving the step changed no verdict on either panel. Both main designs held up over three warm turns in all eight installations tried. Each failed on two cold installations, with no overlap in those failures. Prescribed speed and bounded torque have separate installation sets. These are simulations with ideal supports and a viscous load.
 
 Both hosts recovered the same [archive](../reports/bevel-dataset.json) and [audit](../reports/bevel-audit.json). Opening the training game from that archive reproduced the complete 2,592 × 15 payoff matrix. Recovered initial 10,092-site structures from each of the bearings, motors and transfer tables. The datasets library opened every split. Paid compute remains $0.
+
+## 2026-12-22 · Share the right-angle study
+
+Published [Bevel](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel) with its work-in-progress notice and attribution. Restored the original archive with no authentication, opened the bearing game again from those public tables and checked the three kinds of launch geometry. Streaming the first three training records worked. The 14 follow-up archives now contain 224 verified files, totaling 704,178,730 bytes. All 31 restore and release checks passed on each host.

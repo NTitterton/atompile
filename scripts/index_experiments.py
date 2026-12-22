@@ -130,6 +130,66 @@ def adapter(folder, name, reports, machines, robust):
     return integrity.verify(folder, sha256=digest(folder / "manifest.json"))
 
 
+def bevel_dataset(folder, reports, record, receipt):
+    origin = folder / "provenance"
+    audit = read(reports / "bevel-audit.json")
+    counts = read(folder / "manifest.json")["counts"]
+    source = digest(origin / "sources.json")
+    inputs = read(origin / "sources.json")
+    if record != dict(
+        **receipt,
+        counts=counts,
+        sources=source,
+        cad=read(origin / "bevel.json")["source"],
+        reader=digest(Path("src/nanollm/bevel/data.py")),
+        command=digest(Path("scripts/bevel_package.py")),
+    ):
+        raise ValueError("Changed right-angle package")
+    if (
+        audit
+        != dict(
+            **receipt,
+            bearing_paths=audit["bearing_paths"],
+            registrations=sum(counts["bearings"].values()),
+            winner=read(reports / "bevel-selection.json")["winner"],
+            motors=506,
+            transfer=512,
+            sources=source,
+            script=digest(Path("scripts/check_bevel.py")),
+        )
+        or not 900 <= audit["bearing_paths"] <= audit["registrations"]
+        or counts["bearings"]["train"] != 31104
+        or sum(counts["motors"].values()) != 506
+        or sum(counts["transfer"].values()) != 512
+        or inputs["transfer"]["archive"] != digest(reports / "bevel-transfer-runs.json.gz")
+        or counts["sites"] != {"train": 10092}
+        or counts["bonds"] != {"train": 14810}
+        or counts["supports"] != {"train": 8192}
+        or counts["designs"] != {"train": 2592}
+        or any(
+            digest(origin / k) != digest(Path("configs") / k)
+            for k in ("bevel.json", "bevel-motor.json", "bevel-transfer.json")
+        )
+        or any(
+            digest(origin / f"bevel-{k}.json") != digest(reports / f"bevel-{k}.json")
+            for k in ("shortlist", "selection", "checks", "motor-check")
+        )
+        or inputs["motors"]["archive"] != digest(reports / "bounded-bevel-runs.json.gz")
+        or set(inputs["bearings"])
+        != {"training", "validation", "testing", "diagnostic", "cold", "duration", "refinement"}
+        or any(
+            p
+            != {
+                "source": digest(reports / f"bevel-{s}.json"),
+                "archive": digest(reports / f"bevel-{s}.json.gz"),
+            }
+            or p["source"] != digest(origin / f"bevel-{s}.json")
+            for s, p in inputs["bearings"].items()
+        )
+    ):
+        raise ValueError("Different bearing game or motor comparison")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -145,6 +205,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "bevel": read(reports / "bevel-dataset.json"),
         "full-turns": read(reports / "full-turns.json"),
     }
     out = {}
@@ -153,6 +214,7 @@ def index(root, reports):
         if out[k]["bytes"] != record["bytes"]:
             raise ValueError("Wrong experiment size")
     full_dataset(root / "full-turns", reports, machines, records["full-turns"], out["full-turns"])
+    bevel_dataset(root / "bevel", reports, records["bevel"], out["bevel"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

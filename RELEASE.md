@@ -135,6 +135,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [cycle-inputs](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-inputs) | Use saved GPT-OSS states and short tests of five proposals on a CPU |
 | [cycle-play](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-play) | Train a five-way selector on 4,800 games with full-cycle outcomes |
 | [full-turns](https://huggingface.co/datasets/nicktitterton/atompile/tree/full-turns) | Train on [all 75 positions](docs/full-turns.md) with short measurements and four complete-cycle conditions for each |
+| [bevel](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel) | Play the [bearing game](docs/bevel.md#play-the-bearing-game) on 2,592 designs and [check the motor](docs/bevel-motor.md#which-builds-worked-under-finite-torque) under finite torque |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |
 | [contact-training](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-training) | Train on 2,141 local force questions near selected hydrocarbon contacts |

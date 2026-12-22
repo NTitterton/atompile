@@ -395,7 +395,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 10 additional datasets and 3 experimental adapters. Both hosts verified all 184 files, 699,727,155 bytes. These folders live under `artifacts/experiments`. The datasets occupy 520,015,962 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 11 additional datasets and 3 experimental adapters. Both hosts verified all 224 files, 704,178,730 bytes. These folders live under `artifacts/experiments`. The datasets occupy 524,467,537 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -404,6 +404,7 @@ The [research index](../reports/experiments.json) covers 10 additional datasets 
 | [cycle-inputs](#start-from-the-prompt-states) | 4,896 frozen GPT-OSS states, 24,480 proposed placements with short measurements | Run selection policies on a CPU without generating the proposals again |
 | [cycle-play](#learn-from-the-five-proposals) | 4,800 complete games, 24,000 placements, 27,724 distinct full-cycle motions | Learn from all four outcomes per action or compare proposals in self-play |
 | [full-turns](full-turns.md) | 10,944 prompts and GPT-OSS states, 820,800 placements, 147,072 distinct motions and 3,283,200 grades | Fit policies with all 75 actions and evaluate a single proposal under four conditions |
+| [bevel](bevel.md#read-the-bearing-game-as-data) | 10,092 atoms, 2,592 right-angle builds, 31,896 prescribed-speed records and 1,018 torque launches | Recover initial structures, play the bearing game or compare speed feedback with a fixed motor |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |
 | [contact-training](#train-on-the-contact-sites) | 2,445 frames, 2,446 sites, 2,141 force questions | Study C/H contacts resembling a rim hydrogen and a bushing |

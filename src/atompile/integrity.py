@@ -21,6 +21,7 @@ SUPPLEMENTS = (
     "cycle-play",
     "screens",
     "governor",
+    "bevel",
     "full-turns",
 )
 FULL_HEAD = "full-turns-output-v1"
