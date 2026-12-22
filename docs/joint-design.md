@@ -226,3 +226,77 @@ After measuring and verifying `test` and `refine`, run `python scripts/joint_res
 - `hindsight` chooses the highest score among the eight proposed assemblies after inspecting their measured outcomes. `available` counts common solutions among those eight. Neither search exhausts the 600 combinations of edit and position.
 - `restore_teeth` returns to the intact pair at the chosen mounting. `restore_mount` moves the chosen teeth to the intact proposal's mounting. Each swap uses the same four hidden errors. The three `best` controls choose from all available positions by **approximate** mean work before seeing a direct outcome.
 - The CSV gives the code, program number, four pass flags, four credited fractions and score per decision. The request index starts at one within S8–H16. Several rows may refer to a single experiment. For the refinement check count each distinct installation, program, code and condition once.
+
+## Play the joint design game
+
+This [dataset](../cards/joint-design.md) uses two small tables for the game. The `requests` table has the printed task, language-model state, menu of mountings and features of the candidates. The matching `payoffs` table holds four measured grades per candidate. `Requests.open` works with no payoff files on disk. `Game.open` reads the two tables only for the requested split. Keep all test data closed until after committing your choices.
+
+For an installation, the tester can put half the weight on its chosen stress, with the remaining half shared equally among all four. A designer choosing a single assembly earns the four-condition evaluation score when the tester picks the costliest failure. The tester gets the negative of that payoff. This simultaneous one-step game can also be used to learn randomized strategies.
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+from nanollm.gears.joint_game import Game
+
+root = Path("artifacts/experiments/joint-design")
+pin = json.loads(Path("reports/joint-dataset.json").read_bytes())["sha256"]
+game = Game.open(root, sha256=pin)
+payoffs = game.matrices("suggested")
+assert payoffs.shape == (160, 8, 4)
+intact = np.zeros(len(game), dtype=int)
+print("Intact on training installations", game.score(intact))
+print("First cut against reverse", game.play(0, 1, 3))
+```
+
+`play` uses local zero-based actions. Action 0 always selects the intact pair. For actions 1–7, the suggested menu uses the same program number. The matched menu adds seven. The mount code belongs to this request and can change when the same program is used in a different installation. `score` accepts a vector of **global** program numbers, one per request. It always evaluates a fixed design against its worst pure condition.
+
+### Train a policy against a tester
+
+Install the RL extra. The [PettingZoo environment](../src/nanollm/joint_duel.py) gives both players a copy of the same inputs, including an eight-row candidate matrix. The `programs` and `codes` arrays identify the corresponding cuts and mountings. The tester chooses 0 for nominal, 1 for near, 2 for far or 3 for reverse. Rewards and the four measured credits appear only after both moves.
+
+```python
+from nanollm.joint_duel import DesignerEnv, JointDuel
+
+duel = JointDuel(game, menu="matched")
+view, info = duel.reset(seed=63, options={"index": 0})
+print(info["designer"]["prompt"])
+print(view["designer"]["programs"], view["designer"]["codes"])
+_, rewards, done, _, detail = duel.step({"designer": 1, "tester": 3})
+print(rewards, detail["designer"])
+
+env = DesignerEnv(duel)
+obs, _ = env.reset(seed=63)
+next_obs, reward, ended, truncated, info = env.step(0)
+print(reward, info["case"])
+```
+
+The Gymnasium wrapper draws the tester's move before observing the action. It uses a uniform distribution by default. For a fixed opponent, pass `tester=probabilities` to `DesignerEnv` with one four-way probability vector per request. Use the two-player interface to update both opponents during training. For high throughput, `game.matrices()` gives all designer and tester payoffs in one call. Repeated plays reuse the same physical labels.
+
+### Reconstruct a launch
+
+Choose the installed coordinates from `launches`. Those positions already include the errors and stress offsets. The first three tables with drawings are shared across all splits. A failed seating attempt has no initial pose.
+
+```python
+from atompile.snapshot import Snapshot
+from nanollm.gears.edited_fields import Drawings
+from nanollm.gears.joint_archive import pose
+
+db = Snapshot(root, sha256=pin)
+drawings = Drawings(db)
+starts = db.batches("launches", "train")
+row = next(r for batch in starts for r in batch.to_pylist() if r["status"] != "unseated")
+driver, follower = pose(drawings, row)
+print(row["program"], row["code"], row["case"], len(driver), len(follower))
+```
+
+### Build and check the game tables
+
+After training and the final direct simulations, use the [package builder](../scripts/joint_package.py). It requires the completed Edited Fields receipt. The [audit](../scripts/check_joint.py) reconstructs all launch summaries and validates the measurement hashes. It then recomputes the utility against every tester action, reloads the learned policies from the checkout and checks the decisions committed before evaluation.
+
+```sh
+python scripts/joint_package.py
+GAME_DIR=artifacts/experiments/joint-design
+GAME_SHA=$(python -c 'import json; print(json.load(open("reports/joint-dataset.json"))["sha256"])')
+python scripts/check_joint.py "$GAME_DIR" --sha256 "$GAME_SHA"
+```

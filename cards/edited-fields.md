@@ -20,7 +20,7 @@ print("Axial moment residual in eV", residual_ev)
 
 ### Splits for predicting contact on a different cut
 
-Keep all poses of one pair together. Randomly splitting neighboring points would give a model near duplicates at test time. Program 0 is intact, 1–7 are [suggestions from an assembly model](https://github.com/NTitterton/atompile/blob/main/docs/joint-design.md) and 8–14 are seeded controls. Each control changes the same gear as its paired suggestion. Two controls, programs 8 and 12, form the validation set. The other five controls form the test set. `programs`, `sites` and `bonds` are shared reference tables containing all drawings under `train`.
+Keep all poses of one pair together. Randomly splitting neighboring points would give a model near duplicates at test time. Program 0 is intact, 1–7 are [suggestions from an assembly model](https://github.com/NTitterton/atompile/blob/main/docs/joint-design.md) and 8–14 are seeded controls. Each control changes the same gear as its paired suggestion. Two controls, programs 8 and 12, form the validation set. The other five controls form the test set. `programs`, `sites` and `bonds` are shared reference tables containing all drawings under `train`. The `field_split` column in `programs` says where to find the corresponding measurements.
 
 These splits measure transfer to other cuts of the **same two original rotors**. All pairs have one component in common with the intact pair. Separate machine design experiments allow all 15 stationary fields as input and hold out entire installation requests. If your goal is contact prediction, keep the corresponding `estimates` and downstream simulations out of training too.
 

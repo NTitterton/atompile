@@ -35,12 +35,15 @@ def test_drawing_and_held_out_cuts(commands, tmp_path):
         {k: commands.package.turn_live.CAD[k] for k in joint.KEYS},
     )
     db = Snapshot(pkg.path, sha256=digest(pkg.path / "manifest.json"))
+    import check_release
+
+    check_release.verify_files(pkg.path, db.sha256)
     bank = commands.drawings(db)
     assert len(bank.rotors) == len(ef.cutting()) == 16
     assert {s: ef.SPLIT.count(s) for s in ef.SPLIT} == dict(train=8, validation=2, test=5)
     for m, card in enumerate(tables["programs"].to_pylist()):
         assert card["program"] == m
-        assert card["split"] == ef.SPLIT[m]
+        assert card["field_split"] == ef.SPLIT[m]
         assert card["driver_cut"] == 0 or card["follower_cut"] == 0
         assert (card["driver_cut"], card["follower_cut"]) == joint.catalog()[m]
         mesh = joint.pair(joint.catalog()[m])

@@ -1978,3 +1978,9 @@ The edited-field package prototype reconstructed the first 25 arrays byte for by
 ## 2026-12-22 · Qualify five mounting and feedback programs
 
 The Spark completed the [5,184 signed training launches](bevel-control.md#which-designs-qualified) under the twice-load torque cap. Both computers reconstructed the same two shortlists from the archive. All five programs used gain 10, twice the baseline, and qualified at every training installation. The game advanced 59 as its fourth choice and the mean advanced 41. The three other choices were identical. Fixed this selection before comparing them on validation.
+
+## 2026-12-22 · Exercise the joint game interfaces
+
+The [simultaneous game and Gymnasium wrapper](joint-design.md#play-the-joint-design-game) passed on both computers with synthetic feedback. All 34 joint experiment and edited-field tests passed on each. A local fixture with the 160 training prompts, duplicated intact forecasts, dummy labels and all 16 real drawings opened with the Datasets streaming reader. Renamed the reference program's split indicator to `field_split` to distinguish the grouping of stationary measurements from the location of the shared drawing.
+
+Replayed the known edited [S8–H16 example](synthesis.md#replay-two-installed-machines) on the Mac under the four standard stresses without the new installation errors. The first archive conversion caught a mismatch between the original gear name and the longer name that encodes the cut. Preserving the complete name recovered all four launch records after writing and reading Parquet, including the failure lists, elapsed time in ps and energy budget. The records span 522,000 integration steps. This is a format check, separate from the new training and evaluation launches.
