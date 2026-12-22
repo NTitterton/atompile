@@ -79,6 +79,24 @@ The 2× cap illustrates the importance of counting the whole run. The reverse la
 
 Run `python scripts/bevel_motor_view.py --measure --out motion.html` from the checkout to rebuild the comparison. The script checks the new trajectories against the nominal record.
 
+## How often did the reference drive meet the target?
+
+With feedback at three times the load, **30 of 32** installations passed both directions. With the fixed command none did. The [paired change](../reports/bounded-bevel.json) was +93.75 percentage points, with a 90% bootstrap interval of +87.5 to +100. These two controllers differ in both how and how much torque they apply. The comparison does not isolate the value of sensing alone.
+
+| Motor on reference build 1280 | Both directions out of 32 | Launches out of 64 | Output travel | Late speed | Commands at cap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed at 1.25× load | 0 | 0 | 19.48% | 17.32% | 0.00% |
+| Feedback up to 3× | 30 | 62 | 100.87% | 102.55% | 2.08% |
+| Feedback up to 2× | 5 | 32 | 93.53% | 98.39% | 30.90% |
+| Feedback every 2 ps | 0 | 0 | 99.13% | 107.33% | 27.13% |
+| Feedback with 8× inertia | 25 | 57 | 101.34% | 102.91% | 0.00% |
+
+Travel and late speed are means as fractions of the target. Late speed refers to the output in the second half. The last column averages the fraction of sampled commands that reached the cap in each launch. The [launch table](../reports/bounded-bevel.csv) preserves individual verdicts.
+
+Two effects stand out. With the tighter cap, the output often got up to speed too late. It missed the travel target in **27 of 32** reverse starts. With slower updates, mean travel came close to target, but 63 of 64 launches exceeded a guide force limit. Averaging the motion hides this failure.
+
+Halving the step on the first eight installations left all 80 verdicts unchanged. The list of failed checks changed for seven slow-update launches. With the standard feedback, all eight passed both ways over three turns. Six passed both ways from rest. In the primary one-turn run the two failures were forward starts with excessive guide reaction. One also breached the clearance limit.
+
 ## Reproduce the measurements
 
 Use the same checkout, compiler and host for the [measurement sequence](../scripts/bounded_bevel.py). Completed rows are reusable. The archive check can run on another host.
@@ -114,6 +132,23 @@ python scripts/bevel_transfer_results.py --verify
 ```
 
 The last two commands require the verified original motor measurements too. The [paired analysis](../scripts/bevel_transfer_results.py) records service, common successes, peak forces, control saturation, travel and dropped runs. Each bootstrap samples whole installations 8,192 times. Use the controller interaction to ask whether changing the design requires feedback to work. With an ideal viscous load and no explicit shaft friction, even a clear drop in failures would leave the question of real motor efficiency open.
+
+## Which builds worked under finite torque?
+
+The [matched comparison](../reports/bevel-transfer.json) gave **32 of 32** paired passes with feedback on build 1858. The reference reached 30. The difference of +6.25 percentage points has a 90% paired interval from 0 to +12.5. These are fresh installations for this comparison. They differ from those used in the [prescribed-speed test](bevel.md#did-the-selected-machine-improve-on-fresh-installations).
+
+| Build | Paired passes with feedback | Largest guide force | Mean commands at cap | Output travel with fixed torque |
+| --- | ---: | ---: | ---: | ---: |
+| 1280, reference | 30/32 | 17.56 nN | 2.08% | 19.48% |
+| 1858, selected | 32/32 | 14.99 nN | 0.65% | 115.31% |
+| 1789, training mean leader | 32/32 | 15.26 nN | 0.67% | 118.42% |
+| 1856, input tube unrotated | 32/32 | 15.29 nN | 2.32% | 33.60% |
+
+The force and command columns use feedback. **None** of the 256 fixed-torque launches passed. With the same fixed bias, the reference usually fell short and the selected build overshot. Both controls in the bottom rows also passed every warm launch with feedback, so these data do not single out 1858 as the best design. With zero fixed-torque passes, the change in treatment effect equals the change between builds with feedback.
+
+The two saved installations account for the gain in paired service, from 94.25% to 99.25%. The reference earned slightly higher service on all 30 installations where both worked. On 62 common launches, the fraction of work delivered to the ideal load slipped from 99.82% to 99.56%. The simulator omits losses that would matter for real motor efficiency.
+
+The finer time step changed no verdicts or failed checks on 128 launches. Over three warm turns the selected build and reference both passed **8/8** in both directions. From rest each passed **6/8**, with just four passing on both builds. Build 1858 missed input travel on two forward launches. The reference missed late speed on three launches. The [per-launch data](../reports/bevel-transfer.csv) include the two controllers and all four designs.
 
 ## Can the program and mounting improve together?
 

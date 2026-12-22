@@ -99,7 +99,7 @@ At 36 ps, dropping the step from 10 fs to 5 fs changed the two passing work frac
 
 The default installation is design `1280`. A fresh CPU wheel reproduced both 10 fs summaries exactly, including all quantities used for scoring. To read the compact archive against the [receipt](../reports/bevel-diagnostic.json), run `python scripts/bevel_play.py diagnostic --verify`.
 
-The [finite torque comparison](bevel-motor.md) releases both gears and bounds the actuator. It tests the original reference position chosen in the pilot, separately from the design game below.
+The [finite torque comparison](bevel-motor.md) releases both gears and bounds the actuator. It compares five controllers on the reference, then [crosses two controllers with four designs](bevel-motor.md#which-builds-worked-under-finite-torque).
 
 ## Can the bearings and gears improve together?
 
@@ -254,7 +254,7 @@ There are two sources of repetition in training. Every prescribed input trajecto
 
 Among 972 integrations, **900 path settings** are distinct. We scheduled 828 once and 72 twice. They give 28,800 distinct installed launches across 31,104 scored choices. All choices matter for the training game. Only the same design and installation enter the paired comparison. When fitting a model of the mechanics, group by `path_id` to keep repeats and alternative input tube positions together. For uncertainty over installation errors, keep all directions and designs on that installation together. Varying the angle of the input tube under finite torque can change the motion itself.
 
-The [dataset card](../cards/bevel.md) describes the table fields. The [builder](../scripts/bevel_package.py) requires the completed archives for both studies. The second command checks the result even if the original run directories have been removed.
+The [verified package](../reports/bevel-dataset.json) contains 31,896 prescribed-speed records and 1,018 finite-torque launches, along with the structures and interaction tables. The [dataset card](../cards/bevel.md) describes the table fields. The [builder](../scripts/bevel_package.py) requires the completed archives for both studies. The second command checks the result even if the original run directories have been removed.
 
 ```sh
 python scripts/bevel_package.py

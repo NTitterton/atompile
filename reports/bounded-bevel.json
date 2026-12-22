@@ -1,0 +1,2873 @@
+{
+  "protocol": "5bf7773f8b514b37680e7c4cc307ae1a3599169d901ce069de100cd47d993075",
+  "primary": {
+    "installations": 32,
+    "metric": "fraction_passing_both",
+    "feedback": 30,
+    "fixed": 0,
+    "gained": 30,
+    "lost": 0,
+    "both": 0,
+    "neither": 2,
+    "change": 0.9375,
+    "per_case": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "bootstrap": {
+      "unit": "installation",
+      "seed": 4190551,
+      "repeats": 8192,
+      "interval": [
+        5,
+        95
+      ],
+      "bounds": [
+        0.875,
+        1.0
+      ]
+    }
+  },
+  "panels": {
+    "examples": {
+      "controllers": {
+        "feedback": {
+          "cases": 1,
+          "both": 1,
+          "passes": 2,
+          "paired_service": 0.9967637233878592,
+          "lowest_service": 0.9967637233878592,
+          "credited_delivery": 0.9981507806219918,
+          "mean_on_passes": 0.9981507806219918,
+          "work_ratio_on_passes": 0.9981461150569723,
+          "direction": {
+            "forward": {
+              "passes": 1,
+              "mean_credit": 0.9963013709764816,
+              "failures": {}
+            },
+            "reverse": {
+              "passes": 1,
+              "mean_credit": 1.000000190267502,
+              "failures": {}
+            }
+          },
+          "all_peaks": {
+            "launches": 2,
+            "worst_mesh_nn": 4.482061845667798,
+            "worst_shaft_nn": 14.997763114386752,
+            "worst_guide_nn": 15.274063859788233,
+            "minimum_clearance": 0.7123603600314982,
+            "worst_phase_teeth": 0.13795236696262123,
+            "worst_motor_pn_nm": 2430.0,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0
+          },
+          "passing_peaks": {
+            "launches": 2,
+            "worst_mesh_nn": 4.482061845667798,
+            "worst_shaft_nn": 14.997763114386752,
+            "worst_guide_nn": 15.274063859788233,
+            "minimum_clearance": 0.7123603600314982,
+            "worst_phase_teeth": 0.13795236696262123,
+            "worst_motor_pn_nm": 2430.0,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0
+          },
+          "max_energy_error": 1.9026746580154226e-07,
+          "all": {
+            "input_fraction": 1.020364754814918,
+            "output_fraction": 1.0106644203809076,
+            "late_input": 1.029452513632179,
+            "late_output": 1.0270874697709236,
+            "peak_input_pn_nm": 2430.0,
+            "fraction_zero": 0.10590277777777778,
+            "fraction_at_limit": 0.020833333333333332,
+            "initial_ke_ev": 0.6148768083803817,
+            "final_ke_ev": 0.49137069209355316,
+            "change_ev": 0.03282748021058651,
+            "motor_positive_ev": 33.770008624365865,
+            "net_ev": 33.770008624365865,
+            "load_ev": 33.737187323666845,
+            "delivery": 0.9981507806219918,
+            "count": 2,
+            "completed": 2,
+            "mean_depletion_ev": 0.029839729240350332
+          },
+          "passing": {
+            "input_fraction": 1.020364754814918,
+            "output_fraction": 1.0106644203809076,
+            "late_input": 1.029452513632179,
+            "late_output": 1.0270874697709236,
+            "peak_input_pn_nm": 2430.0,
+            "fraction_zero": 0.10590277777777778,
+            "fraction_at_limit": 0.020833333333333332,
+            "initial_ke_ev": 0.6148768083803817,
+            "final_ke_ev": 0.49137069209355316,
+            "change_ev": 0.03282748021058651,
+            "motor_positive_ev": 33.770008624365865,
+            "net_ev": 33.770008624365865,
+            "load_ev": 33.737187323666845,
+            "delivery": 0.9981507806219918,
+            "count": 2,
+            "completed": 2,
+            "mean_depletion_ev": 0.029839729240350332
+          }
+        },
+        "fixed": {
+          "cases": 1,
+          "both": 0,
+          "passes": 0,
+          "paired_service": 0.0,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.0,
+          "mean_on_passes": null,
+          "work_ratio_on_passes": null,
+          "direction": {
+            "forward": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "clearance": 1,
+                "guide": 1,
+                "input_fraction": 1,
+                "output_fraction": 1
+              }
+            },
+            "reverse": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "input_fraction": 1,
+                "late_input": 1,
+                "late_output": 1,
+                "output_fraction": 1,
+                "ratio": 1
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 2,
+            "worst_mesh_nn": 7.400273243868739,
+            "worst_shaft_nn": 14.997719546023026,
+            "worst_guide_nn": 16.97430379048919,
+            "minimum_clearance": 0.6797575431329019,
+            "worst_phase_teeth": 0.13994073132274282,
+            "worst_motor_pn_nm": 1012.5,
+            "median_peak_over_load": 1.25,
+            "worst_peak_over_load": 1.25
+          },
+          "passing_peaks": {
+            "launches": 0,
+            "worst_mesh_nn": null,
+            "worst_shaft_nn": null,
+            "worst_guide_nn": null,
+            "minimum_clearance": null,
+            "worst_phase_teeth": null,
+            "worst_motor_pn_nm": null,
+            "median_peak_over_load": null,
+            "worst_peak_over_load": null
+          },
+          "max_energy_error": 1.9305185838425913e-06,
+          "all": {
+            "input_fraction": 0.4624113963438499,
+            "output_fraction": 0.4515163843757737,
+            "late_input": 0.512300780597741,
+            "late_output": 0.5076521427985748,
+            "peak_input_pn_nm": 1012.5,
+            "fraction_zero": 0.0,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 0.6148768083803817,
+            "final_ke_ev": 0.15690403410714673,
+            "change_ev": 0.6591504734828716,
+            "motor_positive_ev": 18.965985805599114,
+            "net_ev": 18.36086068848714,
+            "load_ev": 17.701716617829508,
+            "delivery": 0.7324975854941562,
+            "count": 2,
+            "completed": 2,
+            "mean_depletion_ev": 0.3207141019574178
+          },
+          "passing": {
+            "input_fraction": null,
+            "output_fraction": null,
+            "late_input": null,
+            "late_output": null,
+            "peak_input_pn_nm": null,
+            "fraction_zero": null,
+            "fraction_at_limit": null,
+            "initial_ke_ev": null,
+            "final_ke_ev": null,
+            "change_ev": null,
+            "motor_positive_ev": null,
+            "net_ev": null,
+            "load_ev": null,
+            "delivery": null,
+            "count": 0,
+            "completed": 0,
+            "mean_depletion_ev": null
+          }
+        },
+        "limited": {
+          "cases": 1,
+          "both": 0,
+          "passes": 1,
+          "paired_service": 0.12257705411807311,
+          "lowest_service": 0.12257705411807311,
+          "credited_delivery": 0.49030821647229245,
+          "mean_on_passes": 0.9806164329445849,
+          "work_ratio_on_passes": 0.9806164329445849,
+          "direction": {
+            "forward": {
+              "passes": 1,
+              "mean_credit": 0.9806164329445849,
+              "failures": {}
+            },
+            "reverse": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "input_fraction": 1,
+                "output_fraction": 1
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 2,
+            "worst_mesh_nn": 4.482061845667798,
+            "worst_shaft_nn": 14.997757740896521,
+            "worst_guide_nn": 15.347130747046617,
+            "minimum_clearance": 0.7123603600314982,
+            "worst_phase_teeth": 0.13795436317140342,
+            "worst_motor_pn_nm": 1620.0,
+            "median_peak_over_load": 2.0,
+            "worst_peak_over_load": 2.0
+          },
+          "passing_peaks": {
+            "launches": 1,
+            "worst_mesh_nn": 4.282998022050905,
+            "worst_shaft_nn": 14.997737617972875,
+            "worst_guide_nn": 14.703372056703149,
+            "minimum_clearance": 0.7123603600314982,
+            "worst_phase_teeth": 0.13795436317140342,
+            "worst_motor_pn_nm": 1620.0,
+            "median_peak_over_load": 2.0,
+            "worst_peak_over_load": 2.0
+          },
+          "max_energy_error": 1.8108484797237136e-07,
+          "all": {
+            "input_fraction": 0.9638646689621742,
+            "output_fraction": 0.9544249485167113,
+            "late_input": 1.0137791676369723,
+            "late_output": 1.0067711020036096,
+            "peak_input_pn_nm": 1620.0,
+            "fraction_zero": 0.09114583333333334,
+            "fraction_at_limit": 0.2960069444444444,
+            "initial_ke_ev": 0.6148768083803817,
+            "final_ke_ev": 0.8905630401373728,
+            "change_ev": 1.4323341458808536,
+            "motor_positive_ev": 32.39523416553867,
+            "net_ev": 32.39155751503907,
+            "load_ev": 30.95922905220346,
+            "delivery": 0.9553966858664215,
+            "count": 2,
+            "completed": 2,
+            "mean_depletion_ev": 0.0
+          },
+          "passing": {
+            "input_fraction": 0.9908330453517504,
+            "output_fraction": 0.9795029655853842,
+            "late_input": 1.018264044498222,
+            "late_output": 1.0075942394640378,
+            "peak_input_pn_nm": 1620.0,
+            "fraction_zero": 0.08854166666666667,
+            "fraction_at_limit": 0.2361111111111111,
+            "initial_ke_ev": 0.6148768083803817,
+            "final_ke_ev": 0.9941802785588671,
+            "change_ev": 0.6348040023243733,
+            "motor_positive_ev": 32.749309587210135,
+            "net_ev": 32.749309587210135,
+            "load_ev": 32.1145111488079,
+            "delivery": 0.9806164329445849,
+            "count": 1,
+            "completed": 1,
+            "mean_depletion_ev": 0.0
+          }
+        },
+        "nominal": {
+          "cases": 1,
+          "both": 0,
+          "passes": 0,
+          "paired_service": 0.0,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.0,
+          "mean_on_passes": null,
+          "work_ratio_on_passes": null,
+          "direction": {
+            "forward": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "input_fraction": 1,
+                "late_input": 1,
+                "late_output": 1,
+                "output_fraction": 1,
+                "ratio": 1
+              }
+            },
+            "reverse": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "input_fraction": 1,
+                "late_input": 1,
+                "late_output": 1,
+                "output_fraction": 1,
+                "ratio": 1
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 2,
+            "worst_mesh_nn": 5.9610193291064,
+            "worst_shaft_nn": 8.08826416525393,
+            "worst_guide_nn": 9.565595834243625,
+            "minimum_clearance": 0.6983067180521174,
+            "worst_phase_teeth": 0.10876056136513873,
+            "worst_motor_pn_nm": 810.0,
+            "median_peak_over_load": 1.0,
+            "worst_peak_over_load": 1.0
+          },
+          "passing_peaks": {
+            "launches": 0,
+            "worst_mesh_nn": null,
+            "worst_shaft_nn": null,
+            "worst_guide_nn": null,
+            "minimum_clearance": null,
+            "worst_phase_teeth": null,
+            "worst_motor_pn_nm": null,
+            "median_peak_over_load": null,
+            "worst_peak_over_load": null
+          },
+          "max_energy_error": 2.283018197645365e-06,
+          "all": {
+            "input_fraction": 0.029858434237276923,
+            "output_fraction": 0.019820494194665132,
+            "late_input": 4.6993142397142325e-05,
+            "late_output": 3.501007970179916e-05,
+            "peak_input_pn_nm": 810.0,
+            "fraction_zero": 0.0,
+            "fraction_at_limit": 1.0,
+            "initial_ke_ev": 0.6148768083803817,
+            "final_ke_ev": 2.7808835994684208e-12,
+            "change_ev": -0.1578751809173624,
+            "motor_positive_ev": 1.585204504164659,
+            "net_ev": 0.9484654673161805,
+            "load_ev": 1.1063436947224674,
+            "delivery": 0.5665530881169094,
+            "count": 2,
+            "completed": 2,
+            "mean_depletion_ev": 0.36856943007426607
+          },
+          "passing": {
+            "input_fraction": null,
+            "output_fraction": null,
+            "late_input": null,
+            "late_output": null,
+            "peak_input_pn_nm": null,
+            "fraction_zero": null,
+            "fraction_at_limit": null,
+            "initial_ke_ev": null,
+            "final_ke_ev": null,
+            "change_ev": null,
+            "motor_positive_ev": null,
+            "net_ev": null,
+            "load_ev": null,
+            "delivery": null,
+            "count": 0,
+            "completed": 0,
+            "mean_depletion_ev": null
+          }
+        },
+        "pilot_inertia": {
+          "cases": 1,
+          "both": 1,
+          "passes": 2,
+          "paired_service": 0.9543860449689433,
+          "lowest_service": 0.9543860449689433,
+          "credited_delivery": 0.9552688993960036,
+          "mean_on_passes": 0.9552688993960036,
+          "work_ratio_on_passes": 0.9552668417717506,
+          "direction": {
+            "forward": {
+              "passes": 1,
+              "mean_credit": 0.956446038632084,
+              "failures": {}
+            },
+            "reverse": {
+              "passes": 1,
+              "mean_credit": 0.9540917601599231,
+              "failures": {}
+            }
+          },
+          "all_peaks": {
+            "launches": 2,
+            "worst_mesh_nn": 5.9309156585746905,
+            "worst_shaft_nn": 14.997752367803812,
+            "worst_guide_nn": 15.25205420214939,
+            "minimum_clearance": 0.7001228490061623,
+            "worst_phase_teeth": 0.13726301103075286,
+            "worst_motor_pn_nm": 1620.0,
+            "median_peak_over_load": 2.0,
+            "worst_peak_over_load": 2.0
+          },
+          "passing_peaks": {
+            "launches": 2,
+            "worst_mesh_nn": 5.9309156585746905,
+            "worst_shaft_nn": 14.997752367803812,
+            "worst_guide_nn": 15.25205420214939,
+            "minimum_clearance": 0.7001228490061623,
+            "worst_phase_teeth": 0.13726301103075286,
+            "worst_motor_pn_nm": 1620.0,
+            "median_peak_over_load": 2.0,
+            "worst_peak_over_load": 2.0
+          },
+          "max_energy_error": 1.3599032045669807e-07,
+          "all": {
+            "input_fraction": 0.9778728566440336,
+            "output_fraction": 0.9674919423103387,
+            "late_input": 0.991415622942333,
+            "late_output": 0.9844219515265848,
+            "peak_input_pn_nm": 1620.0,
+            "fraction_zero": 0.010416666666666668,
+            "fraction_at_limit": 0.017361111111111112,
+            "initial_ke_ev": 2.7667367494662116,
+            "final_ke_ev": 3.528229682746607,
+            "change_ev": 1.4584174471451106,
+            "motor_positive_ev": 32.60251268754069,
+            "net_ev": 32.60251268754069,
+            "load_ev": 31.144099328850423,
+            "delivery": 0.9552688993960036,
+            "count": 2,
+            "completed": 2,
+            "mean_depletion_ev": 0.0
+          },
+          "passing": {
+            "input_fraction": 0.9778728566440336,
+            "output_fraction": 0.9674919423103387,
+            "late_input": 0.991415622942333,
+            "late_output": 0.9844219515265848,
+            "peak_input_pn_nm": 1620.0,
+            "fraction_zero": 0.010416666666666668,
+            "fraction_at_limit": 0.017361111111111112,
+            "initial_ke_ev": 2.7667367494662116,
+            "final_ke_ev": 3.528229682746607,
+            "change_ev": 1.4584174471451106,
+            "motor_positive_ev": 32.60251268754069,
+            "net_ev": 32.60251268754069,
+            "load_ev": 31.144099328850423,
+            "delivery": 0.9552688993960036,
+            "count": 2,
+            "completed": 2,
+            "mean_depletion_ev": 0.0
+          }
+        }
+      },
+      "feedback_minus": {
+        "fixed": {
+          "cases": 1,
+          "change": 0.9967637233878592,
+          "more": 1,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 2,
+          "sign_losses": 0,
+          "pair_gains": 1,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "common_installations": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "per_case": [
+            0.9967637233878592
+          ]
+        },
+        "limited": {
+          "cases": 1,
+          "change": 0.8741866692697862,
+          "more": 1,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 1,
+          "sign_losses": 0,
+          "pair_gains": 1,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 1,
+            "selected": 0.9963013709764816,
+            "control": 0.9806164329445849,
+            "change": 0.015684938031896745
+          },
+          "common_installations": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "per_case": [
+            0.8741866692697862
+          ]
+        },
+        "nominal": {
+          "cases": 1,
+          "change": 0.9967637233878592,
+          "more": 1,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 2,
+          "sign_losses": 0,
+          "pair_gains": 1,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "common_installations": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "per_case": [
+            0.9967637233878592
+          ]
+        },
+        "pilot_inertia": {
+          "cases": 1,
+          "change": 0.04237767841891593,
+          "more": 1,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 0,
+          "sign_losses": 0,
+          "pair_gains": 0,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 2,
+            "selected": 0.9981507806219918,
+            "control": 0.9552688993960036,
+            "change": 0.04288188122598824
+          },
+          "common_installations": {
+            "count": 1,
+            "selected": 0.9981507806219918,
+            "control": 0.9552688993960036,
+            "change": 0.04288188122598824
+          },
+          "per_case": [
+            0.04237767841891593
+          ]
+        }
+      }
+    },
+    "test": {
+      "controllers": {
+        "feedback": {
+          "cases": 32,
+          "both": 30,
+          "passes": 62,
+          "paired_service": 0.9425353490407036,
+          "lowest_service": 0.1250000205509159,
+          "credited_delivery": 0.9670209792993019,
+          "mean_on_passes": 0.9982152044379893,
+          "work_ratio_on_passes": 0.9981642760551391,
+          "direction": {
+            "forward": {
+              "passes": 30,
+              "mean_credit": 0.9345368824319609,
+              "failures": {
+                "clearance": 1,
+                "guide": 2
+              }
+            },
+            "reverse": {
+              "passes": 32,
+              "mean_credit": 0.999505076166643,
+              "failures": {}
+            }
+          },
+          "all_peaks": {
+            "launches": 64,
+            "worst_mesh_nn": 7.921987277720612,
+            "worst_shaft_nn": 14.99776346238101,
+            "worst_guide_nn": 17.555023764123227,
+            "minimum_clearance": 0.673233056072322,
+            "worst_phase_teeth": 0.14248916637608924,
+            "worst_motor_pn_nm": 2697.0,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "passing_peaks": {
+            "launches": 62,
+            "worst_mesh_nn": 5.10808989778338,
+            "worst_shaft_nn": 14.99776346238101,
+            "worst_guide_nn": 15.328658572255065,
+            "minimum_clearance": 0.7056044121671267,
+            "worst_phase_teeth": 0.14248916637608924,
+            "worst_motor_pn_nm": 2697.0,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "max_energy_error": 3.6683910660004307e-07,
+          "all": {
+            "input_fraction": 1.0184735685451602,
+            "output_fraction": 1.0087246630582913,
+            "late_input": 1.0299089532290446,
+            "late_output": 1.0254666649400765,
+            "peak_input_pn_nm": 2432.34375,
+            "fraction_zero": 0.11104152091328247,
+            "fraction_at_limit": 0.020841641696330036,
+            "initial_ke_ev": 0.5691047755950055,
+            "final_ke_ev": 0.48551714404378427,
+            "change_ev": 0.011307909444706768,
+            "motor_positive_ev": 33.773269411635546,
+            "net_ev": 33.76744919890238,
+            "load_ev": 33.75614731632314,
+            "delivery": 0.99810982108204,
+            "count": 64,
+            "completed": 64,
+            "mean_depletion_ev": 0.04826256193975442
+          },
+          "passing": {
+            "input_fraction": 1.0189301540088855,
+            "output_fraction": 1.009262579160133,
+            "late_input": 1.0303679125498797,
+            "late_output": 1.0266384842599487,
+            "peak_input_pn_nm": 2434.935483870968,
+            "fraction_zero": 0.11163253750429294,
+            "fraction_at_limit": 0.020583636092173542,
+            "initial_ke_ev": 0.5704284662329729,
+            "final_ke_ev": 0.47818017101482196,
+            "change_ev": 0.010275074519907,
+            "motor_positive_ev": 33.80890453992162,
+            "net_ev": 33.806219923590824,
+            "load_ev": 33.79595070428156,
+            "delivery": 0.9982152044379893,
+            "count": 62,
+            "completed": 62,
+            "mean_depletion_ev": 0.049200298138776646
+          }
+        },
+        "fixed": {
+          "cases": 32,
+          "both": 0,
+          "passes": 0,
+          "paired_service": 0.0,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.0,
+          "mean_on_passes": null,
+          "work_ratio_on_passes": null,
+          "direction": {
+            "forward": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "clearance": 9,
+                "guide": 9,
+                "input_fraction": 26,
+                "late_input": 30,
+                "late_output": 30,
+                "mesh": 7,
+                "output_fraction": 27,
+                "ratio": 12
+              }
+            },
+            "reverse": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "input_fraction": 32,
+                "late_input": 32,
+                "late_output": 32,
+                "output_fraction": 32,
+                "ratio": 32
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 64,
+            "worst_mesh_nn": 9.559023067635227,
+            "worst_shaft_nn": 14.997763542123932,
+            "worst_guide_nn": 19.091474912315352,
+            "minimum_clearance": 0.6651805741471482,
+            "worst_phase_teeth": 0.14536144832664452,
+            "worst_motor_pn_nm": 1123.75,
+            "median_peak_over_load": 1.25,
+            "worst_peak_over_load": 1.2500000000000002
+          },
+          "passing_peaks": {
+            "launches": 0,
+            "worst_mesh_nn": null,
+            "worst_shaft_nn": null,
+            "worst_guide_nn": null,
+            "minimum_clearance": null,
+            "worst_phase_teeth": null,
+            "worst_motor_pn_nm": null,
+            "median_peak_over_load": null,
+            "worst_peak_over_load": null
+          },
+          "max_energy_error": 2.552505180843043e-06,
+          "all": {
+            "input_fraction": 0.20385053892678223,
+            "output_fraction": 0.194759737582934,
+            "late_input": 0.1739504366753683,
+            "late_output": 0.17315956368182067,
+            "peak_input_pn_nm": 1013.4765625,
+            "fraction_zero": 0.0,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 0.5691047755950055,
+            "final_ke_ev": 0.20555279572674331,
+            "change_ev": 0.23016531643802773,
+            "motor_positive_ev": 9.066585865900796,
+            "net_ev": 8.313983797254973,
+            "load_ev": 8.083823055744267,
+            "delivery": 0.6450426991167881,
+            "count": 64,
+            "completed": 64,
+            "mean_depletion_ev": 0.30788302101686443
+          },
+          "passing": {
+            "input_fraction": null,
+            "output_fraction": null,
+            "late_input": null,
+            "late_output": null,
+            "peak_input_pn_nm": null,
+            "fraction_zero": null,
+            "fraction_at_limit": null,
+            "initial_ke_ev": null,
+            "final_ke_ev": null,
+            "change_ev": null,
+            "motor_positive_ev": null,
+            "net_ev": null,
+            "load_ev": null,
+            "delivery": null,
+            "count": 0,
+            "completed": 0,
+            "mean_depletion_ev": null
+          }
+        },
+        "inertia": {
+          "cases": 32,
+          "both": 25,
+          "passes": 57,
+          "paired_service": 0.7957085175502252,
+          "lowest_service": 0.12232885616491314,
+          "credited_delivery": 0.8772553330882851,
+          "mean_on_passes": 0.9849884441693025,
+          "work_ratio_on_passes": 0.9850866302665995,
+          "direction": {
+            "forward": {
+              "passes": 25,
+              "mean_credit": 0.7685262457042052,
+              "failures": {
+                "clearance": 5,
+                "guide": 7,
+                "mesh": 5
+              }
+            },
+            "reverse": {
+              "passes": 32,
+              "mean_credit": 0.9859844204723649,
+              "failures": {}
+            }
+          },
+          "all_peaks": {
+            "launches": 64,
+            "worst_mesh_nn": 11.494347134631324,
+            "worst_shaft_nn": 14.99776399918736,
+            "worst_guide_nn": 21.14117674945568,
+            "minimum_clearance": 0.6560963936621014,
+            "worst_phase_teeth": 0.1422724857121802,
+            "worst_motor_pn_nm": 2655.10368682395,
+            "median_peak_over_load": 2.434059963101827,
+            "worst_peak_over_load": 2.953396759537208
+          },
+          "passing_peaks": {
+            "launches": 57,
+            "worst_mesh_nn": 7.138751921091547,
+            "worst_shaft_nn": 14.99776399918736,
+            "worst_guide_nn": 15.804960463473504,
+            "minimum_clearance": 0.6890353508522397,
+            "worst_phase_teeth": 0.1422724857121802,
+            "worst_motor_pn_nm": 2280.850248996462,
+            "median_peak_over_load": 2.411266996034463,
+            "worst_peak_over_load": 2.7184483385710663
+          },
+          "max_energy_error": 2.6329136433082555e-07,
+          "all": {
+            "input_fraction": 1.0231847094715154,
+            "output_fraction": 1.013392945908229,
+            "late_input": 1.0350490641224601,
+            "late_output": 1.0290501061474755,
+            "peak_input_pn_nm": 1926.916652824067,
+            "fraction_zero": 0.008823096450286286,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 2.560778151777926,
+            "final_ke_ev": 2.780564863839907,
+            "change_ev": 0.5193814506914943,
+            "motor_positive_ev": 34.879701856938965,
+            "net_ev": 34.879701856938965,
+            "load_ev": 34.360325395546155,
+            "delivery": 0.9850022967009897,
+            "count": 64,
+            "completed": 64,
+            "mean_depletion_ev": 0.0
+          },
+          "passing": {
+            "input_fraction": 1.0236597829977494,
+            "output_fraction": 1.0140540609916742,
+            "late_input": 1.0357707773164933,
+            "late_output": 1.0324819117137432,
+            "peak_input_pn_nm": 1903.063878615675,
+            "fraction_zero": 0.00920942398470745,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 2.5748697211152027,
+            "final_ke_ev": 2.7788804961518574,
+            "change_ev": 0.5177940959195684,
+            "motor_positive_ev": 34.71982255127901,
+            "net_ev": 34.71982255127901,
+            "load_ev": 34.20203300049373,
+            "delivery": 0.9849884441693025,
+            "count": 57,
+            "completed": 57,
+            "mean_depletion_ev": 0.0
+          }
+        },
+        "limited": {
+          "cases": 32,
+          "both": 5,
+          "passes": 32,
+          "paired_service": 0.2347828301683117,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.48798722794842464,
+          "mean_on_passes": 0.9759744558968493,
+          "work_ratio_on_passes": 0.9766969585591099,
+          "direction": {
+            "forward": {
+              "passes": 27,
+              "mean_credit": 0.8255930916552419,
+              "failures": {
+                "clearance": 1,
+                "guide": 2,
+                "input_fraction": 1,
+                "late_output": 2,
+                "output_fraction": 5
+              }
+            },
+            "reverse": {
+              "passes": 5,
+              "mean_credit": 0.15038136424160736,
+              "failures": {
+                "input_fraction": 23,
+                "late_input": 3,
+                "late_output": 4,
+                "output_fraction": 27
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 64,
+            "worst_mesh_nn": 7.865512679566938,
+            "worst_shaft_nn": 14.997763862599108,
+            "worst_guide_nn": 17.50332445231283,
+            "minimum_clearance": 0.6735635767612171,
+            "worst_phase_teeth": 0.14248953838741207,
+            "worst_motor_pn_nm": 1798.0,
+            "median_peak_over_load": 2.0,
+            "worst_peak_over_load": 2.0000000000000004
+          },
+          "passing_peaks": {
+            "launches": 32,
+            "worst_mesh_nn": 5.10808989778338,
+            "worst_shaft_nn": 14.997763560274505,
+            "worst_guide_nn": 15.375069489386515,
+            "minimum_clearance": 0.7056044121671267,
+            "worst_phase_teeth": 0.14248953838741207,
+            "worst_motor_pn_nm": 1798.0,
+            "median_peak_over_load": 2.0,
+            "worst_peak_over_load": 2.0000000000000004
+          },
+          "max_energy_error": 3.8937925356255646e-07,
+          "all": {
+            "input_fraction": 0.9454786150389611,
+            "output_fraction": 0.9352746251526616,
+            "late_input": 0.9922655131345792,
+            "late_output": 0.983889605214799,
+            "peak_input_pn_nm": 1621.5625,
+            "fraction_zero": 0.09378324117469548,
+            "fraction_at_limit": 0.3089862481154513,
+            "initial_ke_ev": 0.5691047755950055,
+            "final_ke_ev": 0.7588471816669249,
+            "change_ev": 1.2554422686196813,
+            "motor_positive_ev": 31.723800730148987,
+            "net_ev": 31.68017619374591,
+            "load_ev": 30.42473967881044,
+            "delivery": 0.957682858038726,
+            "count": 64,
+            "completed": 64,
+            "mean_depletion_ev": 0.002528658324314821
+          },
+          "passing": {
+            "input_fraction": 0.9856913169397445,
+            "output_fraction": 0.9745122687199407,
+            "late_input": 1.0163810097877832,
+            "late_output": 1.0066927962670407,
+            "peak_input_pn_nm": 1656.4375,
+            "fraction_zero": 0.08781211996106186,
+            "fraction_at_limit": 0.24257542604494695,
+            "initial_ke_ev": 0.5960752546540802,
+            "final_ke_ev": 0.9134670300145684,
+            "change_ev": 0.77204694518532,
+            "motor_positive_ev": 33.39338112851945,
+            "net_ev": 33.39219463689564,
+            "load_ev": 32.620153250019314,
+            "delivery": 0.9759744558968493,
+            "count": 32,
+            "completed": 32,
+            "mean_depletion_ev": 0.005057316648629642
+          }
+        },
+        "slow": {
+          "cases": 32,
+          "both": 0,
+          "passes": 0,
+          "paired_service": 0.0,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.0,
+          "mean_on_passes": null,
+          "work_ratio_on_passes": null,
+          "direction": {
+            "forward": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "clearance": 19,
+                "guide": 32,
+                "input_fraction": 5,
+                "late_input": 23,
+                "late_output": 21,
+                "mesh": 9,
+                "output_fraction": 6
+              }
+            },
+            "reverse": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "clearance": 18,
+                "guide": 31,
+                "input_fraction": 5,
+                "late_input": 29,
+                "late_output": 28,
+                "mesh": 6,
+                "output_fraction": 6
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 64,
+            "worst_mesh_nn": 9.882701313833543,
+            "worst_shaft_nn": 14.99776346523504,
+            "worst_guide_nn": 21.493826161137516,
+            "minimum_clearance": 0.666911256227451,
+            "worst_phase_teeth": 0.15638599276727735,
+            "worst_motor_pn_nm": 2697.0,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "passing_peaks": {
+            "launches": 0,
+            "worst_mesh_nn": null,
+            "worst_shaft_nn": null,
+            "worst_guide_nn": null,
+            "minimum_clearance": null,
+            "worst_phase_teeth": null,
+            "worst_motor_pn_nm": null,
+            "median_peak_over_load": null,
+            "worst_peak_over_load": null
+          },
+          "max_energy_error": 7.065251332754855e-07,
+          "all": {
+            "input_fraction": 1.000746748248757,
+            "output_fraction": 0.9913070737643221,
+            "late_input": 1.0783156168388732,
+            "late_output": 1.0732677402676447,
+            "peak_input_pn_nm": 2432.34375,
+            "fraction_zero": 0.37131936150759626,
+            "fraction_at_limit": 0.2712842169480818,
+            "initial_ke_ev": 0.5691047755950055,
+            "final_ke_ev": 0.7872577830555239,
+            "change_ev": 0.9652176812245656,
+            "motor_positive_ev": 40.042295457566766,
+            "net_ev": 39.87199422416949,
+            "load_ev": 38.90679246352393,
+            "delivery": 0.9710746320625724,
+            "count": 64,
+            "completed": 64,
+            "mean_depletion_ev": 0.008393472970863585
+          },
+          "passing": {
+            "input_fraction": null,
+            "output_fraction": null,
+            "late_input": null,
+            "late_output": null,
+            "peak_input_pn_nm": null,
+            "fraction_zero": null,
+            "fraction_at_limit": null,
+            "initial_ke_ev": null,
+            "final_ke_ev": null,
+            "change_ev": null,
+            "motor_positive_ev": null,
+            "net_ev": null,
+            "load_ev": null,
+            "delivery": null,
+            "count": 0,
+            "completed": 0,
+            "mean_depletion_ev": null
+          }
+        }
+      },
+      "feedback_minus": {
+        "fixed": {
+          "cases": 32,
+          "change": 0.9425353490407036,
+          "more": 32,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 62,
+          "sign_losses": 0,
+          "pair_gains": 30,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "common_installations": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "per_case": [
+            0.998017472287727,
+            0.9961020723424564,
+            0.9978474956079944,
+            0.9963040985818044,
+            0.9952984817521211,
+            0.9985105156379519,
+            0.9980483774801323,
+            0.9972621286650087,
+            0.9985483247964471,
+            0.9968073265711639,
+            0.9957182451732347,
+            0.9963745785907411,
+            0.999568214560298,
+            0.9988865871676489,
+            0.9968250885023953,
+            0.9964821619847158,
+            0.9961743288696849,
+            0.9944012642503578,
+            0.9988184718687765,
+            0.1250000205509159,
+            0.9948550695216983,
+            0.9992118681841524,
+            0.12500002268025412,
+            0.9971729512488685,
+            0.9974886598043158,
+            0.9965488694779443,
+            0.9992902168580223,
+            0.9972141116775353,
+            0.9976465421086469,
+            0.9967428567735163,
+            0.9939684873990114,
+            0.9949962583269721
+          ]
+        },
+        "inertia": {
+          "cases": 32,
+          "change": 0.14682683149047837,
+          "more": 32,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 5,
+          "sign_losses": 0,
+          "pair_gains": 5,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 57,
+            "selected": 0.9982566291162972,
+            "control": 0.9849884441693025,
+            "change": 0.013268184946994716
+          },
+          "common_installations": {
+            "count": 25,
+            "selected": 0.9981562351642345,
+            "control": 0.9847778756793866,
+            "change": 0.0133783594848477
+          },
+          "per_case": [
+            0.8743823520045039,
+            0.010551353997183877,
+            0.013353123562721558,
+            0.015614898717046355,
+            0.0079215256336016,
+            0.8761816594730387,
+            0.012809123757665075,
+            0.020168366513751868,
+            0.015958822152814967,
+            0.01752563624772807,
+            0.01450299763530638,
+            0.008312106444932188,
+            0.016331438200128723,
+            0.01627147742269841,
+            0.01677551179933967,
+            0.01355132861320607,
+            0.009134185405550888,
+            0.004917376494671166,
+            0.02104049390559426,
+            0.0016393338568114063,
+            0.8714737484945186,
+            0.009303490278425697,
+            0.002002921659108134,
+            0.013452997448967552,
+            0.018882921447126666,
+            0.011826899425152693,
+            0.8758289832727727,
+            0.01359837177988954,
+            0.01326183139867032,
+            0.8727262338392194,
+            0.003927907906498107,
+            0.005229188906662796
+          ]
+        },
+        "limited": {
+          "cases": 32,
+          "change": 0.7077525188723919,
+          "more": 32,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 30,
+          "sign_losses": 0,
+          "pair_gains": 25,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 32,
+            "selected": 0.9970729278254382,
+            "control": 0.9759744558968493,
+            "change": 0.021098471928588918
+          },
+          "common_installations": {
+            "count": 5,
+            "selected": 0.9973572783985418,
+            "control": 0.9764849287342218,
+            "change": 0.020872349664319622
+          },
+          "per_case": [
+            0.8742513984646482,
+            0.9961020723424564,
+            0.8752491958721816,
+            0.8727471523588863,
+            0.8723503765562877,
+            0.8794364755614368,
+            0.8765388049218422,
+            0.8761166384934899,
+            0.8796026490914899,
+            0.8757688945689355,
+            0.038359558268107996,
+            0.8714695403852553,
+            0.878315904185124,
+            0.8789571528540557,
+            0.03433146191730718,
+            0.020310269450174556,
+            0.8718684648878133,
+            0.8705074122411004,
+            0.8800161964576125,
+            0.1250000205509159,
+            0.02470921367253165,
+            0.8782970513748004,
+            0.12500002268025412,
+            0.03358411040643716,
+            0.8762539776149764,
+            0.8761158865975421,
+            0.9992902168580223,
+            0.9972141116775353,
+            0.8774690388502222,
+            0.8738680501854396,
+            0.8689830413584293,
+            0.8699962432112285
+          ]
+        },
+        "slow": {
+          "cases": 32,
+          "change": 0.9425353490407036,
+          "more": 32,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 62,
+          "sign_losses": 0,
+          "pair_gains": 30,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "common_installations": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "per_case": [
+            0.998017472287727,
+            0.9961020723424564,
+            0.9978474956079944,
+            0.9963040985818044,
+            0.9952984817521211,
+            0.9985105156379519,
+            0.9980483774801323,
+            0.9972621286650087,
+            0.9985483247964471,
+            0.9968073265711639,
+            0.9957182451732347,
+            0.9963745785907411,
+            0.999568214560298,
+            0.9988865871676489,
+            0.9968250885023953,
+            0.9964821619847158,
+            0.9961743288696849,
+            0.9944012642503578,
+            0.9988184718687765,
+            0.1250000205509159,
+            0.9948550695216983,
+            0.9992118681841524,
+            0.12500002268025412,
+            0.9971729512488685,
+            0.9974886598043158,
+            0.9965488694779443,
+            0.9992902168580223,
+            0.9972141116775353,
+            0.9976465421086469,
+            0.9967428567735163,
+            0.9939684873990114,
+            0.9949962583269721
+          ]
+        }
+      }
+    },
+    "repeat": {
+      "controllers": {
+        "feedback": {
+          "cases": 8,
+          "both": 8,
+          "passes": 16,
+          "paired_service": 0.9971737034399775,
+          "lowest_service": 0.9952983639779998,
+          "credited_delivery": 0.9983511469768347,
+          "mean_on_passes": 0.9983511469768347,
+          "work_ratio_on_passes": 0.9983420514023185,
+          "direction": {
+            "forward": {
+              "passes": 8,
+              "mean_credit": 0.9967812222610252,
+              "failures": {}
+            },
+            "reverse": {
+              "passes": 8,
+              "mean_credit": 0.9999210716926444,
+              "failures": {}
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 4.846175640671661,
+            "worst_shaft_nn": 14.997761278881168,
+            "worst_guide_nn": 15.328658506750239,
+            "minimum_clearance": 0.7065481596980625,
+            "worst_phase_teeth": 0.14248926683575386,
+            "worst_motor_pn_nm": 2652.0000000000005,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "passing_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 4.846175640671661,
+            "worst_shaft_nn": 14.997761278881168,
+            "worst_guide_nn": 15.328658506750239,
+            "minimum_clearance": 0.7065481596980625,
+            "worst_phase_teeth": 0.14248926683575386,
+            "worst_motor_pn_nm": 2652.0000000000005,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "max_energy_error": 6.131349598308572e-08,
+          "all": {
+            "input_fraction": 1.0187706462315995,
+            "output_fraction": 1.009074837429532,
+            "late_input": 1.0305345127845742,
+            "late_output": 1.0261033493528686,
+            "peak_input_pn_nm": 2404.875,
+            "fraction_zero": 0.11262573352054292,
+            "fraction_at_limit": 0.019902891226420638,
+            "initial_ke_ev": 0.5859834329051749,
+            "final_ke_ev": 0.4957700370778471,
+            "change_ev": 0.0030968446550453423,
+            "motor_positive_ev": 33.384627489240245,
+            "net_ev": 33.38313565428666,
+            "load_ev": 33.38004029056734,
+            "delivery": 0.9983511469768347,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.05084709953437773
+          },
+          "passing": {
+            "input_fraction": 1.0187706462315995,
+            "output_fraction": 1.009074837429532,
+            "late_input": 1.0305345127845742,
+            "late_output": 1.0261033493528686,
+            "peak_input_pn_nm": 2404.875,
+            "fraction_zero": 0.11262573352054292,
+            "fraction_at_limit": 0.019902891226420638,
+            "initial_ke_ev": 0.5859834329051749,
+            "final_ke_ev": 0.4957700370778471,
+            "change_ev": 0.0030968446550453423,
+            "motor_positive_ev": 33.384627489240245,
+            "net_ev": 33.38313565428666,
+            "load_ev": 33.38004029056734,
+            "delivery": 0.9983511469768347,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.05084709953437773
+          }
+        },
+        "fixed": {
+          "cases": 8,
+          "both": 0,
+          "passes": 0,
+          "paired_service": 0.0,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.0,
+          "mean_on_passes": null,
+          "work_ratio_on_passes": null,
+          "direction": {
+            "forward": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "clearance": 2,
+                "guide": 2,
+                "input_fraction": 7,
+                "late_input": 8,
+                "late_output": 8,
+                "mesh": 2,
+                "output_fraction": 7,
+                "ratio": 3
+              }
+            },
+            "reverse": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "input_fraction": 8,
+                "late_input": 8,
+                "late_output": 8,
+                "output_fraction": 8,
+                "ratio": 8
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 8.374778042908769,
+            "worst_shaft_nn": 14.997747940221062,
+            "worst_guide_nn": 17.896424812766167,
+            "minimum_clearance": 0.6726219674768229,
+            "worst_phase_teeth": 0.14278790138743575,
+            "worst_motor_pn_nm": 1105.0,
+            "median_peak_over_load": 1.25,
+            "worst_peak_over_load": 1.25
+          },
+          "passing_peaks": {
+            "launches": 0,
+            "worst_mesh_nn": null,
+            "worst_shaft_nn": null,
+            "worst_guide_nn": null,
+            "minimum_clearance": null,
+            "worst_phase_teeth": null,
+            "worst_motor_pn_nm": null,
+            "median_peak_over_load": null,
+            "worst_peak_over_load": null
+          },
+          "max_energy_error": 5.618396802684423e-07,
+          "all": {
+            "input_fraction": 0.17812742551211563,
+            "output_fraction": 0.16857458446974605,
+            "late_input": 0.13500600161721135,
+            "late_output": 0.13420300028317733,
+            "peak_input_pn_nm": 1002.03125,
+            "fraction_zero": 0.0,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 0.5859834329051749,
+            "final_ke_ev": 0.19279468290666116,
+            "change_ev": 0.22432166711121282,
+            "motor_positive_ev": 7.866093317660781,
+            "net_ev": 7.058757666388971,
+            "load_ev": 6.834437105334402,
+            "delivery": 0.6371325450551784,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.30969097965813625
+          },
+          "passing": {
+            "input_fraction": null,
+            "output_fraction": null,
+            "late_input": null,
+            "late_output": null,
+            "peak_input_pn_nm": null,
+            "fraction_zero": null,
+            "fraction_at_limit": null,
+            "initial_ke_ev": null,
+            "final_ke_ev": null,
+            "change_ev": null,
+            "motor_positive_ev": null,
+            "net_ev": null,
+            "load_ev": null,
+            "delivery": null,
+            "count": 0,
+            "completed": 0,
+            "mean_depletion_ev": null
+          }
+        },
+        "inertia": {
+          "cases": 8,
+          "both": 6,
+          "passes": 14,
+          "paired_service": 0.7683009582934659,
+          "lowest_service": 0.12232884281350087,
+          "credited_delivery": 0.8612169571529249,
+          "mean_on_passes": 0.9842479510319143,
+          "work_ratio_on_passes": 0.984315933109114,
+          "direction": {
+            "forward": {
+              "passes": 6,
+              "mean_credit": 0.7373289586736462,
+              "failures": {
+                "clearance": 2,
+                "guide": 2,
+                "mesh": 2
+              }
+            },
+            "reverse": {
+              "passes": 8,
+              "mean_credit": 0.9851049556322036,
+              "failures": {}
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 11.494076536733216,
+            "worst_shaft_nn": 14.997763846686608,
+            "worst_guide_nn": 21.14092014801874,
+            "minimum_clearance": 0.6560960434825188,
+            "worst_phase_teeth": 0.14107170326349244,
+            "worst_motor_pn_nm": 2437.277125980335,
+            "median_peak_over_load": 2.428502926778866,
+            "worst_peak_over_load": 2.7571008212447228
+          },
+          "passing_peaks": {
+            "launches": 14,
+            "worst_mesh_nn": 6.210111555432174,
+            "worst_shaft_nn": 14.997763610447183,
+            "worst_guide_nn": 15.805003910608477,
+            "minimum_clearance": 0.6890352643358718,
+            "worst_phase_teeth": 0.14107170326349244,
+            "worst_motor_pn_nm": 2130.0561645696434,
+            "median_peak_over_load": 2.410413664431185,
+            "worst_peak_over_load": 2.629125768463601
+          },
+          "max_energy_error": 6.578010699835267e-08,
+          "all": {
+            "input_fraction": 1.0229925393816433,
+            "output_fraction": 1.013122978048014,
+            "late_input": 1.0349175835126003,
+            "late_output": 1.0282038935588056,
+            "peak_input_pn_nm": 1905.852565685516,
+            "fraction_zero": 0.009621974810696269,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 2.636726375593195,
+            "final_ke_ev": 2.8978054675815743,
+            "change_ev": 0.5478545041234608,
+            "motor_positive_ev": 34.55622528813383,
+            "net_ev": 34.55622528813383,
+            "load_ev": 34.00837210017244,
+            "delivery": 0.9840580086906888,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.0
+          },
+          "passing": {
+            "input_fraction": 1.0235194605480575,
+            "output_fraction": 1.013717981034454,
+            "late_input": 1.035894548734216,
+            "late_output": 1.0323067966268238,
+            "peak_input_pn_nm": 1871.4317132001831,
+            "fraction_zero": 0.010381493989756376,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 2.614474853034025,
+            "final_ke_ev": 2.8514253268305154,
+            "change_ev": 0.5381986437225309,
+            "motor_positive_ev": 34.31491838224764,
+            "net_ev": 34.31491838224764,
+            "load_ev": 33.77672090698518,
+            "delivery": 0.9842479510319143,
+            "count": 14,
+            "completed": 14,
+            "mean_depletion_ev": 0.0
+          }
+        },
+        "limited": {
+          "cases": 8,
+          "both": 0,
+          "passes": 7,
+          "paired_service": 0.10682478149427077,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.42729912597708314,
+          "mean_on_passes": 0.9766837165190472,
+          "work_ratio_on_passes": 0.9772815406096588,
+          "direction": {
+            "forward": {
+              "passes": 7,
+              "mean_credit": 0.8545982519541662,
+              "failures": {
+                "output_fraction": 1
+              }
+            },
+            "reverse": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "input_fraction": 7,
+                "late_input": 1,
+                "late_output": 1,
+                "output_fraction": 8
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 4.846175640671661,
+            "worst_shaft_nn": 14.997763400852415,
+            "worst_guide_nn": 15.403166066903761,
+            "minimum_clearance": 0.7065481596980625,
+            "worst_phase_teeth": 0.1424895005453161,
+            "worst_motor_pn_nm": 1768.0000000000002,
+            "median_peak_over_load": 2.0,
+            "worst_peak_over_load": 2.0000000000000004
+          },
+          "passing_peaks": {
+            "launches": 7,
+            "worst_mesh_nn": 4.636830783461193,
+            "worst_shaft_nn": 14.997763400852415,
+            "worst_guide_nn": 14.719520107275535,
+            "minimum_clearance": 0.7065481596980625,
+            "worst_phase_teeth": 0.1424895005453161,
+            "worst_motor_pn_nm": 1768.0000000000002,
+            "median_peak_over_load": 2.0,
+            "worst_peak_over_load": 2.0000000000000004
+          },
+          "max_energy_error": 6.338730843901877e-08,
+          "all": {
+            "input_fraction": 0.9492554261630226,
+            "output_fraction": 0.9393468564246292,
+            "late_input": 1.002517546813798,
+            "late_output": 0.9936058480885712,
+            "peak_input_pn_nm": 1603.25,
+            "fraction_zero": 0.09484615838077043,
+            "fraction_at_limit": 0.3098772268068296,
+            "initial_ke_ev": 0.5859834329051749,
+            "final_ke_ev": 0.83025716941596,
+            "change_ev": 1.4082425683550923,
+            "motor_positive_ev": 31.547428580821613,
+            "net_ev": 31.5273890241828,
+            "load_ev": 30.119147887941907,
+            "delivery": 0.9538050407756558,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.0
+          },
+          "passing": {
+            "input_fraction": 0.9867790131503877,
+            "output_fraction": 0.9753514731782191,
+            "late_input": 1.014645708661148,
+            "late_output": 1.00169678426557,
+            "peak_input_pn_nm": 1621.4285714285713,
+            "fraction_zero": 0.08785365982057158,
+            "fraction_at_limit": 0.2424261915844733,
+            "initial_ke_ev": 0.6051601766680316,
+            "final_ke_ev": 0.9660459868177165,
+            "change_ev": 0.7431549778038458,
+            "motor_positive_ev": 32.74757581740654,
+            "net_ev": 32.74675486933359,
+            "load_ev": 32.00360134606667,
+            "delivery": 0.9766837165190472,
+            "count": 7,
+            "completed": 7,
+            "mean_depletion_ev": 0.0
+          }
+        },
+        "slow": {
+          "cases": 8,
+          "both": 0,
+          "passes": 0,
+          "paired_service": 0.0,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.0,
+          "mean_on_passes": null,
+          "work_ratio_on_passes": null,
+          "direction": {
+            "forward": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "clearance": 7,
+                "guide": 8,
+                "input_fraction": 1,
+                "late_input": 4,
+                "late_output": 2,
+                "mesh": 1,
+                "output_fraction": 3
+              }
+            },
+            "reverse": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "clearance": 6,
+                "guide": 8,
+                "late_input": 8,
+                "late_output": 8,
+                "mesh": 4
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 10.063833115659655,
+            "worst_shaft_nn": 14.997763514162061,
+            "worst_guide_nn": 20.963388546718228,
+            "minimum_clearance": 0.6616554225149801,
+            "worst_phase_teeth": 0.15333709936683948,
+            "worst_motor_pn_nm": 2652.0000000000005,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "passing_peaks": {
+            "launches": 0,
+            "worst_mesh_nn": null,
+            "worst_shaft_nn": null,
+            "worst_guide_nn": null,
+            "minimum_clearance": null,
+            "worst_phase_teeth": null,
+            "worst_motor_pn_nm": null,
+            "median_peak_over_load": null,
+            "worst_peak_over_load": null
+          },
+          "max_energy_error": 1.9631256149931768e-07,
+          "all": {
+            "input_fraction": 0.993577801189253,
+            "output_fraction": 0.983813797311762,
+            "late_input": 1.061827668858233,
+            "late_output": 1.056917141939555,
+            "peak_input_pn_nm": 2404.875,
+            "fraction_zero": 0.36039634506038337,
+            "fraction_at_limit": 0.28343709107907056,
+            "initial_ke_ev": 0.5859834329051749,
+            "final_ke_ev": 1.0823240108611978,
+            "change_ev": 1.3534910887035128,
+            "motor_positive_ev": 39.60152084496617,
+            "net_ev": 39.424389115112916,
+            "load_ev": 38.07090226010932,
+            "delivery": 0.9608773689156058,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.0
+          },
+          "passing": {
+            "input_fraction": null,
+            "output_fraction": null,
+            "late_input": null,
+            "late_output": null,
+            "peak_input_pn_nm": null,
+            "fraction_zero": null,
+            "fraction_at_limit": null,
+            "initial_ke_ev": null,
+            "final_ke_ev": null,
+            "change_ev": null,
+            "motor_positive_ev": null,
+            "net_ev": null,
+            "load_ev": null,
+            "delivery": null,
+            "count": 0,
+            "completed": 0,
+            "mean_depletion_ev": null
+          }
+        }
+      },
+      "feedback_minus": {
+        "fixed": {
+          "cases": 8,
+          "change": 0.9971737034399775,
+          "more": 8,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 16,
+          "sign_losses": 0,
+          "pair_gains": 8,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "common_installations": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "per_case": [
+            0.9980173540808586,
+            0.9961019935054938,
+            0.997847381109725,
+            0.9963039586379997,
+            0.9952983639779998,
+            0.9985103367488193,
+            0.9980482551132261,
+            0.997261984345698
+          ]
+        },
+        "inertia": {
+          "cases": 8,
+          "change": 0.2288727451465116,
+          "more": 8,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 2,
+          "sign_losses": 0,
+          "pair_gains": 2,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 14,
+            "selected": 0.9983977220496919,
+            "control": 0.9842479510319143,
+            "change": 0.014149771017777741
+          },
+          "common_installations": {
+            "count": 6,
+            "selected": 0.9981415235494958,
+            "control": 0.9843133083041667,
+            "change": 0.013828215245329095
+          },
+          "per_case": [
+            0.8743822450447596,
+            0.010551364938559016,
+            0.013353086024799898,
+            0.015614851569477617,
+            0.007921547441904764,
+            0.8761814939353184,
+            0.01280907688432531,
+            0.020168295332948172
+          ]
+        },
+        "limited": {
+          "cases": 8,
+          "change": 0.8903489219457067,
+          "more": 8,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 9,
+          "sign_losses": 0,
+          "pair_gains": 8,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 7,
+            "selected": 0.9969552991069233,
+            "control": 0.9766837165190472,
+            "change": 0.02027158258787614
+          },
+          "common_installations": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "per_case": [
+            0.8742514511221048,
+            0.9961019935054938,
+            0.875249114029701,
+            0.8727470263254291,
+            0.8723502697218636,
+            0.8794363077017755,
+            0.8765387132662927,
+            0.8761164998929936
+          ]
+        },
+        "slow": {
+          "cases": 8,
+          "change": 0.9971737034399775,
+          "more": 8,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 16,
+          "sign_losses": 0,
+          "pair_gains": 8,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "common_installations": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "per_case": [
+            0.9980173540808586,
+            0.9961019935054938,
+            0.997847381109725,
+            0.9963039586379997,
+            0.9952983639779998,
+            0.9985103367488193,
+            0.9980482551132261,
+            0.997261984345698
+          ]
+        }
+      }
+    },
+    "cold": {
+      "controllers": {
+        "feedback": {
+          "cases": 8,
+          "both": 6,
+          "passes": 13,
+          "paired_service": 0.7496173974766922,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.7962724870120235,
+          "mean_on_passes": 0.9800276763224904,
+          "work_ratio_on_passes": 0.9800988268408274,
+          "direction": {
+            "forward": {
+              "passes": 7,
+              "mean_credit": 0.8567848179912831,
+              "failures": {
+                "late_input": 1
+              }
+            },
+            "reverse": {
+              "passes": 6,
+              "mean_credit": 0.7357601560327638,
+              "failures": {
+                "late_output": 2
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 6.328874550567375,
+            "worst_shaft_nn": 14.997763652445398,
+            "worst_guide_nn": 15.328804546431801,
+            "minimum_clearance": 0.7026890293997358,
+            "worst_phase_teeth": 0.14248863354946564,
+            "worst_motor_pn_nm": 2652.0000000000005,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "passing_peaks": {
+            "launches": 13,
+            "worst_mesh_nn": 6.328874550567375,
+            "worst_shaft_nn": 14.997763652445398,
+            "worst_guide_nn": 15.328804546431801,
+            "minimum_clearance": 0.7026890293997358,
+            "worst_phase_teeth": 0.14248863354946564,
+            "worst_motor_pn_nm": 2652.0000000000005,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "max_energy_error": 2.5504865846484787e-07,
+          "all": {
+            "input_fraction": 1.0179622038370169,
+            "output_fraction": 1.008280209967982,
+            "late_input": 1.0450970858671749,
+            "late_output": 1.042776709258297,
+            "peak_input_pn_nm": 2404.875,
+            "fraction_zero": 0.10809455362445483,
+            "fraction_at_limit": 0.011277944665818003,
+            "initial_ke_ev": 0.0,
+            "final_ke_ev": 0.5036436012996606,
+            "change_ev": 0.5892447472721647,
+            "motor_positive_ev": 33.605621465578956,
+            "net_ev": 33.54340916137939,
+            "load_ev": 32.95416962236331,
+            "delivery": 0.9806105530220381,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.0
+          },
+          "passing": {
+            "input_fraction": 1.018896168817672,
+            "output_fraction": 1.0092333177467494,
+            "late_input": 1.0440961791284005,
+            "late_output": 1.0411705464054175,
+            "peak_input_pn_nm": 2443.153846153846,
+            "fraction_zero": 0.10166886042059403,
+            "fraction_at_limit": 0.010148984725914809,
+            "initial_ke_ev": 0.0,
+            "final_ke_ev": 0.49885631800015606,
+            "change_ev": 0.6178020811901367,
+            "motor_positive_ev": 34.165566379175296,
+            "net_ev": 34.10342827892482,
+            "load_ev": 33.485631526582125,
+            "delivery": 0.9800276763224904,
+            "count": 13,
+            "completed": 13,
+            "mean_depletion_ev": 0.0
+          }
+        },
+        "fixed": {
+          "cases": 8,
+          "both": 0,
+          "passes": 0,
+          "paired_service": 0.0,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.0,
+          "mean_on_passes": null,
+          "work_ratio_on_passes": null,
+          "direction": {
+            "forward": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "clearance": 2,
+                "guide": 1,
+                "input_fraction": 8,
+                "late_input": 8,
+                "late_output": 8,
+                "mesh": 1,
+                "output_fraction": 8,
+                "ratio": 6
+              }
+            },
+            "reverse": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "input_fraction": 8,
+                "late_input": 8,
+                "late_output": 8,
+                "output_fraction": 8,
+                "ratio": 8
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 8.390157816258222,
+            "worst_shaft_nn": 14.997724742832204,
+            "worst_guide_nn": 17.911481633519898,
+            "minimum_clearance": 0.673448771844026,
+            "worst_phase_teeth": 0.13813572926041734,
+            "worst_motor_pn_nm": 1105.0,
+            "median_peak_over_load": 1.25,
+            "worst_peak_over_load": 1.25
+          },
+          "passing_peaks": {
+            "launches": 0,
+            "worst_mesh_nn": null,
+            "worst_shaft_nn": null,
+            "worst_guide_nn": null,
+            "minimum_clearance": null,
+            "worst_phase_teeth": null,
+            "worst_motor_pn_nm": null,
+            "median_peak_over_load": null,
+            "worst_peak_over_load": null
+          },
+          "max_energy_error": 2.451697624646028e-06,
+          "all": {
+            "input_fraction": 0.09365605665161703,
+            "output_fraction": 0.08374330857598584,
+            "late_input": 0.06876322273917607,
+            "late_output": 0.06811767100374948,
+            "peak_input_pn_nm": 1002.03125,
+            "fraction_zero": 0.0,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 0.0,
+            "final_ke_ev": 0.1271758046528163,
+            "change_ev": 0.6783699811764192,
+            "motor_positive_ev": 4.3221394573270215,
+            "net_ev": 3.8069011399863033,
+            "load_ev": 3.1285345828245665,
+            "delivery": 0.47486522739346565,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.018945693278727447
+          },
+          "passing": {
+            "input_fraction": null,
+            "output_fraction": null,
+            "late_input": null,
+            "late_output": null,
+            "peak_input_pn_nm": null,
+            "fraction_zero": null,
+            "fraction_at_limit": null,
+            "initial_ke_ev": null,
+            "final_ke_ev": null,
+            "change_ev": null,
+            "motor_positive_ev": null,
+            "net_ev": null,
+            "load_ev": null,
+            "delivery": null,
+            "count": 0,
+            "completed": 0,
+            "mean_depletion_ev": null
+          }
+        },
+        "inertia": {
+          "cases": 8,
+          "both": 6,
+          "passes": 14,
+          "paired_service": 0.6964269428324308,
+          "lowest_service": 0.10779027440314551,
+          "credited_delivery": 0.7804583911793956,
+          "mean_on_passes": 0.8919524470621665,
+          "work_ratio_on_passes": 0.8922073093635841,
+          "direction": {
+            "forward": {
+              "passes": 6,
+              "mean_credit": 0.668416460050109,
+              "failures": {
+                "clearance": 2,
+                "guide": 2,
+                "mesh": 2
+              }
+            },
+            "reverse": {
+              "passes": 8,
+              "mean_credit": 0.8925003223086823,
+              "failures": {}
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 11.490745562927248,
+            "worst_shaft_nn": 14.997759268215434,
+            "worst_guide_nn": 21.137361894503176,
+            "minimum_clearance": 0.6561081864455692,
+            "worst_phase_teeth": 0.14107170130615365,
+            "worst_motor_pn_nm": 2652.0000000000005,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "passing_peaks": {
+            "launches": 14,
+            "worst_mesh_nn": 7.7242518486589535,
+            "worst_shaft_nn": 14.997759268215434,
+            "worst_guide_nn": 15.808416038595947,
+            "minimum_clearance": 0.6890086576518094,
+            "worst_phase_teeth": 0.14107170130615365,
+            "worst_motor_pn_nm": 2652.0000000000005,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "max_energy_error": 2.7492584211214906e-07,
+          "all": {
+            "input_fraction": 0.9897076770617463,
+            "output_fraction": 0.979773744800676,
+            "late_input": 1.0388192484670622,
+            "late_output": 1.0349377536668705,
+            "peak_input_pn_nm": 2396.0223358305157,
+            "fraction_zero": 0.009032835486919442,
+            "fraction_at_limit": 0.028087789043500663,
+            "initial_ke_ev": 0.0,
+            "final_ke_ev": 3.740730754033808,
+            "change_ev": 3.910156387449811,
+            "motor_positive_ev": 35.971508164212175,
+            "net_ev": 35.971508164212175,
+            "load_ev": 32.061356556442625,
+            "delivery": 0.8909172041000102,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.0
+          },
+          "passing": {
+            "input_fraction": 0.9909330928793543,
+            "output_fraction": 0.981279392848365,
+            "late_input": 1.0407382141644423,
+            "late_output": 1.0368276936474468,
+            "peak_input_pn_nm": 2392.964097171898,
+            "fraction_zero": 0.009620792394552052,
+            "fraction_at_limit": 0.028516543879670554,
+            "initial_ke_ev": 0.0,
+            "final_ke_ev": 3.7392773184836807,
+            "change_ev": 3.8512306033679065,
+            "motor_positive_ev": 35.72808680978731,
+            "net_ev": 35.72808680978731,
+            "load_ev": 31.87686020126889,
+            "delivery": 0.8919524470621665,
+            "count": 14,
+            "completed": 14,
+            "mean_depletion_ev": 0.0
+          }
+        }
+      },
+      "feedback_minus": {
+        "fixed": {
+          "cases": 8,
+          "change": 0.7496173974766922,
+          "more": 7,
+          "less": 0,
+          "ties": 1,
+          "sign_gains": 13,
+          "sign_losses": 0,
+          "pair_gains": 6,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "common_installations": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "per_case": [
+            0.981103646045507,
+            0.0,
+            0.9810651711389275,
+            0.9763846098178317,
+            0.9828048441054731,
+            0.9754091754688521,
+            0.9785292721993353,
+            0.12164246103761076
+          ]
+        },
+        "inertia": {
+          "cases": 8,
+          "change": 0.05319045464426146,
+          "more": 6,
+          "less": 2,
+          "ties": 0,
+          "sign_gains": 2,
+          "sign_losses": 3,
+          "pair_gains": 2,
+          "pair_losses": 2,
+          "common_launches": {
+            "count": 11,
+            "selected": 0.9801301385711919,
+            "control": 0.8934316151578859,
+            "change": 0.08669852341330579
+          },
+          "common_installations": {
+            "count": 4,
+            "selected": 0.9809733053763097,
+            "control": 0.8995653430661698,
+            "change": 0.08140796231013982
+          },
+          "per_case": [
+            0.8665505804939662,
+            -0.9017226657600532,
+            0.08055392900504188,
+            0.0961208792381314,
+            0.06798186065721801,
+            0.8676189010657066,
+            0.07956843975391603,
+            -0.7311482872998352
+          ]
+        }
+      }
+    },
+    "duration": {
+      "controllers": {
+        "feedback": {
+          "cases": 8,
+          "both": 8,
+          "passes": 16,
+          "paired_service": 0.985805341356816,
+          "lowest_service": 0.984833192643665,
+          "credited_delivery": 0.9863385006020898,
+          "mean_on_passes": 0.9863385006020898,
+          "work_ratio_on_passes": 0.986307721410682,
+          "direction": {
+            "forward": {
+              "passes": 8,
+              "mean_credit": 0.9859591785908313,
+              "failures": {}
+            },
+            "reverse": {
+              "passes": 8,
+              "mean_credit": 0.9867178226133483,
+              "failures": {}
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 4.8462403270303325,
+            "worst_shaft_nn": 14.997763084558073,
+            "worst_guide_nn": 15.328736000244097,
+            "minimum_clearance": 0.7065471317844817,
+            "worst_phase_teeth": 0.14248916637608924,
+            "worst_motor_pn_nm": 2652.0000000000005,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "passing_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 4.8462403270303325,
+            "worst_shaft_nn": 14.997763084558073,
+            "worst_guide_nn": 15.328736000244097,
+            "minimum_clearance": 0.7065471317844817,
+            "worst_phase_teeth": 0.14248916637608924,
+            "worst_motor_pn_nm": 2652.0000000000005,
+            "median_peak_over_load": 3.0,
+            "worst_peak_over_load": 3.0000000000000004
+          },
+          "max_energy_error": 1.700095300252431e-07,
+          "all": {
+            "input_fraction": 1.0182436591742283,
+            "output_fraction": 1.0151086408247623,
+            "late_input": 1.0195254044987747,
+            "late_output": 1.0194502116043536,
+            "peak_input_pn_nm": 2404.875,
+            "fraction_zero": 0.1081533578516212,
+            "fraction_at_limit": 0.009525849228708168,
+            "initial_ke_ev": 0.5859834329051749,
+            "final_ke_ev": 0.4119198462351008,
+            "change_ev": 1.3964418768770406,
+            "motor_positive_ev": 102.09570558928579,
+            "net_ev": 102.09421367320795,
+            "load_ev": 100.69778274558428,
+            "delivery": 0.9863385006020898,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.0
+          },
+          "passing": {
+            "input_fraction": 1.0182436591742283,
+            "output_fraction": 1.0151086408247623,
+            "late_input": 1.0195254044987747,
+            "late_output": 1.0194502116043536,
+            "peak_input_pn_nm": 2404.875,
+            "fraction_zero": 0.1081533578516212,
+            "fraction_at_limit": 0.009525849228708168,
+            "initial_ke_ev": 0.5859834329051749,
+            "final_ke_ev": 0.4119198462351008,
+            "change_ev": 1.3964418768770406,
+            "motor_positive_ev": 102.09570558928579,
+            "net_ev": 102.09421367320795,
+            "load_ev": 100.69778274558428,
+            "delivery": 0.9863385006020898,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.0
+          }
+        },
+        "fixed": {
+          "cases": 8,
+          "both": 0,
+          "passes": 0,
+          "paired_service": 0.0,
+          "lowest_service": 0.0,
+          "credited_delivery": 0.0,
+          "mean_on_passes": null,
+          "work_ratio_on_passes": null,
+          "direction": {
+            "forward": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "clearance": 2,
+                "guide": 2,
+                "input_fraction": 6,
+                "late_input": 8,
+                "late_output": 8,
+                "mesh": 2,
+                "output_fraction": 6,
+                "ratio": 3
+              }
+            },
+            "reverse": {
+              "passes": 0,
+              "mean_credit": 0.0,
+              "failures": {
+                "input_fraction": 8,
+                "late_input": 8,
+                "late_output": 8,
+                "output_fraction": 8,
+                "ratio": 8
+              }
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 8.377645097737114,
+            "worst_shaft_nn": 14.997756768203194,
+            "worst_guide_nn": 17.89933510204442,
+            "minimum_clearance": 0.6725190566697409,
+            "worst_phase_teeth": 0.14278820326264477,
+            "worst_motor_pn_nm": 1105.0,
+            "median_peak_over_load": 1.25,
+            "worst_peak_over_load": 1.25
+          },
+          "passing_peaks": {
+            "launches": 0,
+            "worst_mesh_nn": null,
+            "worst_shaft_nn": null,
+            "worst_guide_nn": null,
+            "minimum_clearance": null,
+            "worst_phase_teeth": null,
+            "worst_motor_pn_nm": null,
+            "median_peak_over_load": null,
+            "worst_peak_over_load": null
+          },
+          "max_energy_error": 2.243777852828459e-06,
+          "all": {
+            "input_fraction": 0.1476432032856465,
+            "output_fraction": 0.14455867997705268,
+            "late_input": 0.13272074726651226,
+            "late_output": 0.1324779491721288,
+            "peak_input_pn_nm": 1002.03125,
+            "fraction_zero": 0.0,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 0.5859834329051749,
+            "final_ke_ev": 0.034389559216174696,
+            "change_ev": 0.17451995055293434,
+            "motor_positive_ev": 18.240400878473583,
+            "net_ev": 17.43302246469266,
+            "load_ev": 17.258509069057542,
+            "delivery": 0.6424406714482834,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.3096890898071561
+          },
+          "passing": {
+            "input_fraction": null,
+            "output_fraction": null,
+            "late_input": null,
+            "late_output": null,
+            "peak_input_pn_nm": null,
+            "fraction_zero": null,
+            "fraction_at_limit": null,
+            "initial_ke_ev": null,
+            "final_ke_ev": null,
+            "change_ev": null,
+            "motor_positive_ev": null,
+            "net_ev": null,
+            "load_ev": null,
+            "delivery": null,
+            "count": 0,
+            "completed": 0,
+            "mean_depletion_ev": null
+          }
+        },
+        "inertia": {
+          "cases": 8,
+          "both": 6,
+          "passes": 14,
+          "paired_service": 0.7694793241486949,
+          "lowest_service": 0.12297578886047401,
+          "credited_delivery": 0.8620875349573449,
+          "mean_on_passes": 0.9852428970941086,
+          "work_ratio_on_passes": 0.9852452991302065,
+          "direction": {
+            "forward": {
+              "passes": 6,
+              "mean_credit": 0.7394091777413578,
+              "failures": {
+                "clearance": 2,
+                "guide": 2,
+                "mesh": 2
+              }
+            },
+            "reverse": {
+              "passes": 8,
+              "mean_credit": 0.9847658921733321,
+              "failures": {}
+            }
+          },
+          "all_peaks": {
+            "launches": 16,
+            "worst_mesh_nn": 11.494622700479075,
+            "worst_shaft_nn": 14.997763819863202,
+            "worst_guide_nn": 21.141348293249603,
+            "minimum_clearance": 0.6560950526461966,
+            "worst_phase_teeth": 0.14107171573118313,
+            "worst_motor_pn_nm": 2447.3254662711124,
+            "median_peak_over_load": 2.435689256088149,
+            "worst_peak_over_load": 2.7684677220261453
+          },
+          "passing_peaks": {
+            "launches": 14,
+            "worst_mesh_nn": 6.210061838774177,
+            "worst_shaft_nn": 14.997762067095893,
+            "worst_guide_nn": 15.806459759224428,
+            "minimum_clearance": 0.6890212402921246,
+            "worst_phase_teeth": 0.14107171573118313,
+            "worst_motor_pn_nm": 2130.0541556695584,
+            "median_peak_over_load": 2.410415260273769,
+            "worst_peak_over_load": 2.6291271523232695
+          },
+          "max_energy_error": 2.1996548620843428e-07,
+          "all": {
+            "input_fraction": 1.0233184553188153,
+            "output_fraction": 1.0200596120887746,
+            "late_input": 1.0251791427062016,
+            "late_output": 1.0232763149118766,
+            "peak_input_pn_nm": 1908.415675182786,
+            "fraction_zero": 0.009684215779114675,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 2.636726375593195,
+            "final_ke_ev": 2.098698189738378,
+            "change_ev": 1.4753445466054158,
+            "motor_positive_ev": 103.66897031533327,
+            "net_ev": 103.66897031533327,
+            "load_ev": 102.19363671331956,
+            "delivery": 0.985741815969779,
+            "count": 16,
+            "completed": 16,
+            "mean_depletion_ev": 0.0
+          },
+          "passing": {
+            "input_fraction": 1.0237271364208491,
+            "output_fraction": 1.020555018574456,
+            "late_input": 1.0255123892524158,
+            "late_output": 1.0244248324814018,
+            "peak_input_pn_nm": 1872.8643354215578,
+            "fraction_zero": 0.010452626525091694,
+            "fraction_at_limit": 0.0,
+            "initial_ke_ev": 2.614474853034025,
+            "final_ke_ev": 2.0752218527428297,
+            "change_ev": 1.519653353634173,
+            "motor_positive_ev": 102.99390131712853,
+            "net_ev": 102.99390131712853,
+            "load_ev": 101.47425711178127,
+            "delivery": 0.9852428970941086,
+            "count": 14,
+            "completed": 14,
+            "mean_depletion_ev": 0.0
+          }
+        }
+      },
+      "feedback_minus": {
+        "fixed": {
+          "cases": 8,
+          "change": 0.985805341356816,
+          "more": 8,
+          "less": 0,
+          "ties": 0,
+          "sign_gains": 16,
+          "sign_losses": 0,
+          "pair_gains": 8,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "common_installations": {
+            "count": 0,
+            "selected": null,
+            "control": null,
+            "change": null
+          },
+          "per_case": [
+            0.9856910380443913,
+            0.9852466634497064,
+            0.9850994884531428,
+            0.9852515602817828,
+            0.984833192643665,
+            0.9885421791786324,
+            0.9856824199144761,
+            0.9860961888887315
+          ]
+        },
+        "inertia": {
+          "cases": 8,
+          "change": 0.21632601720812117,
+          "more": 6,
+          "less": 2,
+          "ties": 0,
+          "sign_gains": 2,
+          "sign_losses": 0,
+          "pair_gains": 2,
+          "pair_losses": 0,
+          "common_launches": {
+            "count": 14,
+            "selected": 0.9860615638238095,
+            "control": 0.9852428970941086,
+            "change": 0.000818666729701077
+          },
+          "common_installations": {
+            "count": 6,
+            "selected": 0.9859133527743958,
+            "control": 0.985422720693553,
+            "change": 0.0004906320808429806
+          },
+          "per_case": [
+            0.8626258380305047,
+            -0.000417859461207426,
+            0.0009124388481531742,
+            0.00013884197658509123,
+            -0.0010586699333897664,
+            0.8655663903181584,
+            0.001143604517693686,
+            0.0016975533684713273
+          ]
+        }
+      }
+    }
+  },
+  "resolution": {
+    "feedback": {
+      "launches": 16,
+      "changed_pass": 0,
+      "different_failures": 0,
+      "completed_both": 16,
+      "service_change": -1.268544219806822e-07,
+      "max_abs_service_change": 1.788891326182096e-07,
+      "metrics": {
+        "credit": {
+          "all_max": 1.8372234067420834e-07,
+          "both_complete_max": 1.8372234067420834e-07
+        },
+        "delivery": {
+          "all_max": 1.8372234067420834e-07,
+          "both_complete_max": 1.8372234067420834e-07
+        },
+        "load_ev": {
+          "all_max": 3.483458371533743e-06,
+          "both_complete_max": 3.483458371533743e-06
+        },
+        "ratio": {
+          "all_max": 6.413859221510165e-09,
+          "both_complete_max": 6.413859221510165e-09
+        },
+        "phase_teeth": {
+          "all_max": 1.6644879449745353e-07,
+          "both_complete_max": 1.6644879449745353e-07
+        },
+        "r_over_sigma": {
+          "all_max": 1.7432357203306381e-06,
+          "both_complete_max": 1.7432357203306381e-06
+        },
+        "peak_input_pn_nm": {
+          "all_max": 0.0,
+          "both_complete_max": 0.0
+        },
+        "relative_error": {
+          "all_max": 1.83884033550206e-07,
+          "both_complete_max": 1.83884033550206e-07
+        },
+        "input_fraction": {
+          "both_complete_max": 1.1710017711052956e-07
+        },
+        "output_fraction": {
+          "both_complete_max": 1.148840664821904e-07
+        },
+        "late_input": {
+          "both_complete_max": 1.4542182058541187e-07
+        },
+        "late_output": {
+          "both_complete_max": 2.154823603994771e-07
+        }
+      }
+    },
+    "fixed": {
+      "launches": 16,
+      "changed_pass": 0,
+      "different_failures": 0,
+      "completed_both": 16,
+      "service_change": 0.0,
+      "max_abs_service_change": 0.0,
+      "metrics": {
+        "credit": {
+          "all_max": 0.0,
+          "both_complete_max": 0.0
+        },
+        "delivery": {
+          "all_max": 1.1103341572837877e-06,
+          "both_complete_max": 1.1103341572837877e-06
+        },
+        "load_ev": {
+          "all_max": 6.130228147327443e-05,
+          "both_complete_max": 6.130228147327443e-05
+        },
+        "ratio": {
+          "all_max": 9.723375771208964e-09,
+          "both_complete_max": 9.723375771208964e-09
+        },
+        "phase_teeth": {
+          "all_max": 4.470325172811762e-07,
+          "both_complete_max": 4.470325172811762e-07
+        },
+        "r_over_sigma": {
+          "all_max": 3.661455451942075e-06,
+          "both_complete_max": 3.661455451942075e-06
+        },
+        "peak_input_pn_nm": {
+          "all_max": 0.0,
+          "both_complete_max": 0.0
+        },
+        "relative_error": {
+          "all_max": 1.6819394680989546e-06,
+          "both_complete_max": 1.6819394680989546e-06
+        },
+        "input_fraction": {
+          "both_complete_max": 9.950449781914728e-07
+        },
+        "output_fraction": {
+          "both_complete_max": 9.81065776728407e-07
+        },
+        "late_input": {
+          "both_complete_max": 1.697752296303534e-06
+        },
+        "late_output": {
+          "both_complete_max": 1.7290772076350436e-06
+        }
+      }
+    },
+    "inertia": {
+      "launches": 16,
+      "changed_pass": 0,
+      "different_failures": 0,
+      "completed_both": 16,
+      "service_change": -7.154349444815633e-08,
+      "max_abs_service_change": 1.395824245076227e-07,
+      "metrics": {
+        "credit": {
+          "all_max": 1.453456155431354e-07,
+          "both_complete_max": 1.453456155431354e-07
+        },
+        "delivery": {
+          "all_max": 2.0228474251204887e-07,
+          "both_complete_max": 2.0228474251204887e-07
+        },
+        "load_ev": {
+          "all_max": 1.383645253127952e-05,
+          "both_complete_max": 1.383645253127952e-05
+        },
+        "ratio": {
+          "all_max": 5.63286882693248e-08,
+          "both_complete_max": 5.63286882693248e-08
+        },
+        "phase_teeth": {
+          "all_max": 8.49184787071744e-08,
+          "both_complete_max": 8.49184787071744e-08
+        },
+        "r_over_sigma": {
+          "all_max": 2.4429466982667236e-06,
+          "both_complete_max": 2.4429466982667236e-06
+        },
+        "peak_input_pn_nm": {
+          "all_max": 0.009040218546488177,
+          "both_complete_max": 0.009040218546488177
+        },
+        "relative_error": {
+          "all_max": 1.9751125733247288e-07,
+          "both_complete_max": 1.9751125733247288e-07
+        },
+        "input_fraction": {
+          "both_complete_max": 8.358144820697078e-08
+        },
+        "output_fraction": {
+          "both_complete_max": 4.543636555887076e-08
+        },
+        "late_input": {
+          "both_complete_max": 1.7133664598212306e-07
+        },
+        "late_output": {
+          "both_complete_max": 3.507609469544093e-08
+        }
+      }
+    },
+    "limited": {
+      "launches": 16,
+      "changed_pass": 0,
+      "different_failures": 0,
+      "completed_both": 16,
+      "service_change": -3.447872510761729e-08,
+      "max_abs_service_change": 1.7086432498036874e-07,
+      "metrics": {
+        "credit": {
+          "all_max": 1.36691459984295e-06,
+          "both_complete_max": 1.36691459984295e-06
+        },
+        "delivery": {
+          "all_max": 2.074394311213368e-06,
+          "both_complete_max": 2.074394311213368e-06
+        },
+        "load_ev": {
+          "all_max": 6.158134030442852e-05,
+          "both_complete_max": 6.158134030442852e-05
+        },
+        "ratio": {
+          "all_max": 4.832971033374989e-07,
+          "both_complete_max": 4.832971033374989e-07
+        },
+        "phase_teeth": {
+          "all_max": 1.6644879449745353e-07,
+          "both_complete_max": 1.6644879449745353e-07
+        },
+        "r_over_sigma": {
+          "all_max": 1.7432357203306381e-06,
+          "both_complete_max": 1.7432357203306381e-06
+        },
+        "peak_input_pn_nm": {
+          "all_max": 0.0,
+          "both_complete_max": 0.0
+        },
+        "relative_error": {
+          "all_max": 1.9016534551557452e-07,
+          "both_complete_max": 1.9016534551557452e-07
+        },
+        "input_fraction": {
+          "both_complete_max": 1.8558698233750448e-06
+        },
+        "output_fraction": {
+          "both_complete_max": 1.4422933661828452e-06
+        },
+        "late_input": {
+          "both_complete_max": 1.2341458173192876e-06
+        },
+        "late_output": {
+          "both_complete_max": 1.0288567526828274e-06
+        }
+      }
+    },
+    "slow": {
+      "launches": 16,
+      "changed_pass": 0,
+      "different_failures": 7,
+      "completed_both": 16,
+      "service_change": 0.0,
+      "max_abs_service_change": 0.0,
+      "metrics": {
+        "credit": {
+          "all_max": 0.0,
+          "both_complete_max": 0.0
+        },
+        "delivery": {
+          "all_max": 0.06218256604068306,
+          "both_complete_max": 0.06218256604068306
+        },
+        "load_ev": {
+          "all_max": 2.289640136616846,
+          "both_complete_max": 2.289640136616846
+        },
+        "ratio": {
+          "all_max": 0.006881064007840498,
+          "both_complete_max": 0.006881064007840498
+        },
+        "phase_teeth": {
+          "all_max": 0.006148032426997407,
+          "both_complete_max": 0.006148032426997407
+        },
+        "r_over_sigma": {
+          "all_max": 0.018755832601995204,
+          "both_complete_max": 0.018755832601995204
+        },
+        "peak_input_pn_nm": {
+          "all_max": 0.0,
+          "both_complete_max": 0.0
+        },
+        "relative_error": {
+          "all_max": 4.2250566185996754e-07,
+          "both_complete_max": 4.2250566185996754e-07
+        },
+        "input_fraction": {
+          "both_complete_max": 0.04887958813807425
+        },
+        "output_fraction": {
+          "both_complete_max": 0.053320369442998006
+        },
+        "late_input": {
+          "both_complete_max": 0.09786079573916673
+        },
+        "late_output": {
+          "both_complete_max": 0.10689551371002215
+        }
+      }
+    }
+  },
+  "continuation": {
+    "rows": 48,
+    "steps": 2860800
+  },
+  "archive": "24773762637f90a67c713c6557bfe9fff6f41ef1b944f23f1d27f23fca0979c7",
+  "records": "9825c6ff86e670c620068374b8c0dce4fe05fe3e6ad1995b70f70d0f0959ceb2",
+  "examples": "dfdfdf4ac8018df9448dc3c63b1d1a40db8fdaa7978f530d42d9977d89570ebb",
+  "code": {
+    "bounded_results.py": "49f618411f7f68b733ae94ace6c6975e24ee19fe272c7b34c4ece635c6f803aa",
+    "bevel_results.py": "ee538a78f178c60060c0f7251888e8a7963990c0d7a893e1b9a960fba4c6e429"
+  },
+  "table": "75d9469981a844664bdc02d3a56bb70a076639328d7fb02e80f0c3ef2ea6b084"
+}

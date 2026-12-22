@@ -1,0 +1,46 @@
+{
+  "kind": "dataset",
+  "sha256": "61fe2e40687220462feb98bd057b526076149f708b02b0667cd800e7af27ef70",
+  "files": 40,
+  "bytes": 4451575,
+  "counts": {
+    "sites": {
+      "train": 10092
+    },
+    "bonds": {
+      "train": 14810
+    },
+    "designs": {
+      "train": 2592
+    },
+    "supports": {
+      "train": 8192
+    },
+    "bearings": {
+      "diagnostic": 16,
+      "train": 31104,
+      "validation": 168,
+      "test": 512,
+      "cold": 32,
+      "duration": 32,
+      "refinement": 32
+    },
+    "motors": {
+      "diagnostic": 10,
+      "test": 320,
+      "repeat": 80,
+      "cold": 48,
+      "duration": 48
+    },
+    "transfer": {
+      "test": 384,
+      "repeat": 96,
+      "cold": 16,
+      "duration": 16
+    }
+  },
+  "sources": "d94f942c34827709dc3f24a0b908fd0cf36fc6985a02760ed1694f6ad4d81e3c",
+  "cad": "f0552ef71ab8a6cd96785b841b91042ba515eadefe4d6875b84516f2b2199c2f",
+  "reader": "9c1b33e06e170f28c28ee229ce9d1fa57cbf2cc353780751cf01a30f37d9912e",
+  "command": "9e15a073096bf058374dd12c5c1570a3fb97f76dc7de2a3d6001cee6f20e2885"
+}

@@ -159,7 +159,7 @@ uv run --isolated --frozen --no-dev nanollm bevel artifacts/corner --index 1858 
 uv run --isolated --frozen --no-dev nanollm bevel artifacts/controlled --motor feedback --dt-fs 5
 ```
 
-The second run lets both gears move freely and caps torque at three times the nominal load. On this one mounting, the output reached 101.16% of its target travel forward and 100.98% in reverse. [Compare five controllers](examples/bevel/motor.html) or [adjust the torque and cadence](docs/bevel-motor.md#try-the-motor-on-a-cpu).
+The second run lets both gears move freely and caps torque at three times the nominal load. With this feedback, [30 of 32 reference installations passed in both directions](docs/bevel-motor.md#how-often-did-the-reference-drive-meet-the-target). Build 1858 passed all 32 on the same motor and errors. The paired difference is uncertain. Both builds passed just six of eight installations from rest. [Compare five controllers](examples/bevel/motor.html) or [adjust the torque and cadence](docs/bevel-motor.md#try-the-motor-on-a-cpu).
 
 ## Design for a new load on a CPU
 
