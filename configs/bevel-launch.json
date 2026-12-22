@@ -1,0 +1,105 @@
+{
+  "format": "bevel-launch-v1",
+  "question": "When rigid-body feedback drives a flexible shaft end, how closely does its speed track the speed at the teeth?",
+  "control": "edfac92683fdc802635cbbd176b5d5f15b90b0e2a87a87a08d2f951ae8a21c77",
+  "decision": "11589b757c4eee03098c71b6288ac7fae7332b457f9705181ff387469663383d",
+  "relaxation": "8c69a8e90b3d7cb38a7fd2af037c4b921661654a48562716768b044ac69ad988",
+  "assemblies": {
+    "center": {
+      "drive": 1.625,
+      "output": 1.125
+    },
+    "shifted": {
+      "drive": 1.75,
+      "output": 1
+    },
+    "alternative": {
+      "drive": 1.5,
+      "output": 1.125
+    }
+  },
+  "programs": [
+    {
+      "id": 40,
+      "assembly": "center",
+      "role": "baseline",
+      "gain": 5
+    },
+    {
+      "id": 41,
+      "assembly": "center",
+      "role": "controller",
+      "gain": 10
+    },
+    {
+      "id": 58,
+      "assembly": "shifted",
+      "role": "mount",
+      "gain": 5
+    },
+    {
+      "id": 59,
+      "assembly": "shifted",
+      "role": "game",
+      "gain": 10
+    },
+    {
+      "id": 14,
+      "assembly": "alternative",
+      "role": "mean",
+      "gain": 10
+    }
+  ],
+  "shared": {
+    "bias": 1.25,
+    "limit": 2,
+    "inertia": 1,
+    "interval_ps": 0.5,
+    "drive_tube_turns": 0.0625,
+    "output_tube_turns": 0,
+    "lateral_angstrom": 0,
+    "phase_teeth": 0,
+    "start_teeth": 0,
+    "support": "anchors"
+  },
+  "duty": {
+    "pitch_ps": 36,
+    "load_pn_nm": [
+      810,
+      -810
+    ],
+    "duration_ps": 9,
+    "checkpoint_ps": 0.25,
+    "rigid_step_fs": 2.5
+  },
+  "setups": [
+    {
+      "name": "refined",
+      "step_fs": 0.1
+    },
+    {
+      "name": "coarse",
+      "step_fs": 0.2
+    },
+    {
+      "name": "warm-a",
+      "step_fs": 0.2,
+      "seed": 27223013
+    },
+    {
+      "name": "warm-b",
+      "step_fs": 0.2,
+      "seed": 71735543
+    }
+  ],
+  "heating": {
+    "duration_ps": 1,
+    "temperature_k": 300,
+    "friction_per_ps": 10,
+    "rule": "Heat only free sites. Fix both end groups and the nanotube anchors during heating. Common normal variates per CAD site, restart the random generator with seed and block number."
+  },
+  "launch": "After relaxation or heating, add rigid rotation at target speed about each shaft to the instantaneous positions of all sites on its gear. No bath during the launch. The motor and load act on 435 sites at each end, with those sites constrained to turn as a group. All other gear sites move freely.",
+  "primary": "Mean absolute difference between actual drive-end rate and the drive rim rate, divided by nominal speed, at the 18 controller readings of the refined trajectory. Report both directions and their mean for each program. Rim speed is the mass-weighted projection onto rotation about the installed axis for the outer 10 percent of sites by original radius.",
+  "secondary": "Recompute the command from the measured rim speed on those same states. Report the command difference, output progress, shaft twist, mesh reaction, energy balance and load work. Include matched rigid motion, time step refinement and heated starts. Compare signs and programs descriptively, no population estimates.",
+  "limits": "Record heating and driving separately. No efficiency, sustained service or thermal equilibrium inference from a quarter pitch. Audit energies, constraints, forces, bond cutoff changes and intercomponent contacts at every saved frame. Preserve failures."
+}

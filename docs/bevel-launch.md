@@ -1,0 +1,55 @@
+# Does the motor sense the teeth?
+
+A motor on a rigid rotor reads the same angular speed at the shaft and the rim. The [controller game](bevel-control.md) relies on this. At the selected gain of 10, even a 10% speed error changes the requested torque by a full nominal load before clipping. A flexible shaft can carry waves and the teeth can move relative to the motor. What feedback would the motor actually receive?
+
+Use the [locked programs](../reports/bevel-control-validation.json) in a short, fully atomistic launch. For each program use the same mounting and both signs of the same 810 pN nm nominal load. Test the first **9 ps** at a target of 36 ps per tooth. That is one quarter of a pitch, or 1/32 of a turn. Both shafts start at speed. There is no external command on their positions. We chose the comparison after qualifying the five finalists and before inspecting the held-out control results.
+
+| Program | Input shift, Å | Output shift, Å | Gain | What changes |
+| ---: | ---: | ---: | ---: | --- |
+| 40 | 1.625 | 1.125 | 5 | Baseline |
+| 41 | 1.625 | 1.125 | 10 | Feedback only |
+| 58 | 1.750 | 1.000 | 5 | Mount only |
+| 59 | 1.750 | 1.000 | 10 | Both, selected by the game |
+| 14 | 1.500 | 1.125 | 10 | Choice from the mean ranking |
+
+## How does torque reach the atoms?
+
+The two ends each have a single angular coordinate. At each end, 435 atoms turn together about the corresponding installed axis. Every 0.5 ps the input reads **its own end rate** and applies a torque until the next reading. The torque in multiples of the signed nominal load is `clip(1.25 + gain × (1 − speed / target), 0, 2)`. The output end turns against a viscous load that reaches the nominal torque at target speed. Keep 56 original anchors on each nanotube fixed. All **9,110 remaining sites** move in three dimensions, including the other atoms in the bearings. LAMMPS evaluates every interaction using AIREBO.
+
+The [integrator](../src/nanollm/bevel/launch.py) uses one half impulse of the current forces, one drift and one half impulse at the new positions. The moments on the two ends come from the forces on their constrained sites. Only those sites contribute to the corresponding end inertia. The other atoms carry their own kinetic energy. Integrate viscous decay analytically between two half drifts on the output. Evaluate both input impulses with the same command. Charge the motor for the torque times the actual angle traversed.
+
+Account for the change in potential energy and the kinetic energy of **all** atoms, including the end groups. Store the work received by the load, net input work, positive input work, any heat from preparation and the energy residual separately. The launch can use a reserve of kinetic or elastic energy. Load work during a short segment is a diagnostic. It does not establish an efficiency rating.
+
+## What do the speed measurements mean?
+
+For each gear use the outer 10% of sites by initial CAD radius. Fit angular velocity about its installed axis by least squares with atomic masses as weights. Project each velocity onto the direction of motion under unit rotation. Divide the sum of axial angular momenta by the instantaneous moment of inertia of those same sites. This readout can include transverse motion of the rim.
+
+- **Primary measurement** · At the 18 command readings from 0 through 8.5 ps, take the absolute difference between the input end and rim speeds. Average and divide by the target speed magnitude. Use the 0.1 fs trajectory. Report both directions separately and their mean. The reading at 9 ps would affect the following interval and stays out of the mean.
+- **Controller sensitivity** · Recompute the command from the rim speed on each of those same states. This measures disagreement at a fixed state. Driving on rim feedback would create a different trajectory.
+- **Motion** · Compare actual output angle with the requested signed angle. Record rim orientation relative to its own relaxed start, shaft motion, mesh force and work. Use the matching opening of a rigid simulation as a reference.
+- **Numerical checks** · Repeat without heat at 0.2 fs. Check energy errors, constraints, initial velocities and terminal forces. Inspect changes to the set of near neighbors at every checkpoint. An intact frame cannot rule out an event between checkpoints.
+
+There is one installation per mounting. Repeating it with two signs, two steps and two heat preparations does not measure a population success rate. The study leaves long-term torque transfer, wear and a full driven pitch unresolved.
+
+## How are the starts prepared?
+
+For each mounting, use the [same minimizer and marked anchors](bevel-flex.md#what-moves) at the CAD launch angle. The stopped end groups and tube anchors keep their positions. The first two runs in each direction start from this minimum. Two further starts use 1 ps of Langevin dynamics on the free sites with a target of 300 K and friction of 10/ps. Share the same random draws by original site across mountings. This preparation does not establish equilibrium or reproduce quantum statistics.
+
+Keep the instantaneous velocities from heating and add the requested rotational velocity to each gear atom at its current location. Leave the tube velocities unchanged. Remove the heat bath for the entire drive. Both directions and all controllers at a given mounting share the same starting coordinates and underlying thermal velocities.
+
+## Recreate the trajectories
+
+Use the [LAMMPS build instructions](bevel-flex.md#reproduce-the-comparison) in a checkout with the registered control decisions. Run each line in order. To use several cores, launch concurrent copies of the same stage and wait for all of them before continuing. Each process loads one serial shared library. Keep the same numerical build and source files for a study.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+pytest -q tests/test_bevel_launch.py
+python scripts/bevel_launch.py plan
+python scripts/bevel_launch.py relax
+python scripts/bevel_launch.py heat
+python scripts/bevel_launch.py run
+```
+
+The [measurement script](../scripts/bevel_launch.py) creates three relaxed assemblies, six heated preparations and 40 driven trajectories. The [plan](../configs/bevel-launch.json) calls for **2,280,000** force steps, about 95 CPU hours at 0.15 seconds per step. Every 0.25 ps a checkpoint keeps coordinates, velocities and forces in CAD order. Each block includes the measurements at every step, a checksum and the hash of its predecessor. At the next block the code opens a fresh neighbor list, checks the initial energy and forces and continues using the saved forces. A restart follows the same sequence of arithmetic as an uninterrupted run.
+
+For a limited check, use a separate root with `--root runs/launch-check` on each command. Pass `--name center` to `relax`, then `--name p40-coarse-forward --blocks 1` to `run`. This skips heating and stops at 0.25 ps. Repeating the second command advances one more block.

@@ -1992,3 +1992,7 @@ Added the joint edit menu and protocol to the wheel assets. Built the wheel from
 ## 2026-12-22 · Freeze two different limited-torque programs
 
 All 320 [validation launches](bevel-control.md#which-programs-go-to-the-test) passed. The game selected program 59 and the mean designer selected 14, separated by under 0.006 percentage points in the qualification score. Verified the selections independently from the 5 fs archive before the 64-installation test. The four controls are 40, 58, 41 and 81.
+
+## 2026-12-22 · Register flexible motor launches
+
+Use the [selected programs and controls](bevel-launch.md) for 40 short launches at the CAD starting angle. Both end groups respond to finite torque while the teeth and part of each bearing can move. Freeze the speed comparison before reading the test measurements for the limited-torque study. Nine tests passed on both hosts, including an analytic work check, a synthetic restart and two actual AIREBO steps. A 100-call force benchmark on the 10,092-site assembly took 0.15 s per call on the Spark and 0.18 s on the Mac. The planned 9 ps duration is only a quarter of a tooth pitch.
