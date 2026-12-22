@@ -1,0 +1,58 @@
+{
+  "kind": "dataset",
+  "sha256": "e36cb4c8fd7e2742190d04ffa37f4001f0c8a87d780f96162cee181b66c5a0a2",
+  "files": 62,
+  "bytes": 3855436226,
+  "samples": 137592000,
+  "slabs": 1125,
+  "raw_bytes": 4403088000,
+  "files_digest": "a18938d43ec1b97c74183bda11b754f7054c4ba6a65c16fb7308089ea90e7c89",
+  "peak_scaled_moment_residual": 5.84861e-08,
+  "limit": 2e-06,
+  "recalculated": 3375,
+  "atol": 1e-05,
+  "rtol": 1e-05,
+  "sub_sigma_by_program": [
+    7746757,
+    6742482,
+    7608053,
+    7264034,
+    7679157,
+    7511924,
+    6039655,
+    7665222,
+    7644415,
+    7717964,
+    7672869,
+    7685131,
+    7110727,
+    7678045,
+    7139669
+  ],
+  "below_clamp": 35176298,
+  "empty": 0,
+  "audit": "1bab2bbb913871ff42283e6ffe47509022cde606b3ada5ad491756c1622a18e0",
+  "drawings": 16,
+  "estimates": "d951c43a93e138bd88e465c8be3b43cb359abf504e7b899ba205bcebf46aa370",
+  "counts": {
+    "bonds": {
+      "train": 227214
+    },
+    "estimates": {
+      "test": 75900,
+      "train": 121440,
+      "validation": 30360
+    },
+    "fields": {
+      "test": 45864000,
+      "train": 73382400,
+      "validation": 18345600
+    },
+    "programs": {
+      "train": 15
+    },
+    "sites": {
+      "train": 149268
+    }
+  }
+}

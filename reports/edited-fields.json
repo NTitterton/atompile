@@ -1,0 +1,41 @@
+{
+  "kind": "dataset",
+  "sha256": "e36cb4c8fd7e2742190d04ffa37f4001f0c8a87d780f96162cee181b66c5a0a2",
+  "files": 62,
+  "bytes": 3855436226,
+  "counts": {
+    "programs": {
+      "train": 15
+    },
+    "sites": {
+      "train": 149268
+    },
+    "bonds": {
+      "train": 227214
+    },
+    "estimates": {
+      "train": 121440,
+      "validation": 30360,
+      "test": 75900
+    },
+    "fields": {
+      "train": 73382400,
+      "validation": 18345600,
+      "test": 45864000
+    }
+  },
+  "reader": "c471a7c744d1a2eb8fcbc99b946addfb2d1cb5356147132a988dd1943eb0dbf2",
+  "command": "b346737388f5b6c81342100200bae06bfee281ef53a5cb0a98b394eff8e8e2b2",
+  "card": "ca121392cb541aba63110972e5f00627cce04cbff5790262748951a849dcf8e6",
+  "sources": {
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "joint-design.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "joint-menu.json": "eb6b3279f7e9135aae76bad49b7ad53dd210aeb3e14983b5dc80c2406ee5f587",
+    "robust.json": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+    "joint-scans.json": "4364565c81805333bfc5a8f43bdb0d3ed43f33a7156ce66550229605d6bab543",
+    "joint-stock.json": "2a7f477c447a81748c50b3ad085ff8d213190885be591c34f03ad50e72f24d90",
+    "joint-forecasts.json": "343903b29d86dd0082fe6eecf44358842ca0a3402156e17ddb6f103157f94b5f"
+  }
+}

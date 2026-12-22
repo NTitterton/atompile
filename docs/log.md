@@ -2022,3 +2022,9 @@ Added a [screening diagnostic](joint-design.md#check-the-screen-before-trusting-
 ## 2026-12-22 · Commit the 4,800 proposals
 
 Finished 1,125 [contact arrays](../reports/joint-scans.json) and the [motion estimates](joint-design.md#what-did-the-approximation-predict) for the S8–H16 edits. Both machines reconstructed every first-stage choice and the complete screening table before measuring new installations. Cut 59 on the follower was the only edit with a predicted four-pass solution. Among the 112 reserved requests the screen found seven opportunities, six retained by the mounting selector. These predictions will be compared with direct launches under fresh errors. The menu and comparison rules stay fixed.
+
+## 2026-12-22 · Release Edited Fields
+
+Released [Edited Fields](joint-design.md#read-the-edited-atom-positions) on [Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/edited-fields). Both hosts checked all 137,592,000 stationary poses. The Mac recovered the 1,125 original arrays, repeated contact sums at 3,375 poses and reproduced the forecasts from those arrays. Of the entire grid, 25.57% lies below the 0.5 Å distance floor used in the interaction. Retain the clearance columns for filtering.
+
+Restored all 15 post-v1 experiments with authentication off and checked the 286 files against the local archives. The first three publicly streamed field rows matched exactly. The 88.5 MB example reproduced one energy by a neighbor search over the published atomic positions and the first suggested edit. The training and validation launches using these edits are under way.

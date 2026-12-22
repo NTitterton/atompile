@@ -190,6 +190,60 @@ def bevel_dataset(folder, reports, record, receipt):
         raise ValueError("Different bearing game or motor comparison")
 
 
+def edited_dataset(folder, reports, record, receipt):
+    audit = read(reports / "edited-fields-audit.json")
+    scans = read(reports / "joint-scans.json")
+    forecasts = read(reports / "joint-forecasts.json")
+    counts = read(folder / "manifest.json")["counts"]
+    inputs = [
+        Path("sources/catalog.json"),
+        Path("sources/objects.csv"),
+        Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        Path("configs/joint-design.json"),
+        reports / "joint-menu.json",
+        Path("configs/robust.json"),
+        reports / "joint-scans.json",
+        reports / "joint-stock.json",
+        reports / "joint-forecasts.json",
+    ]
+    if record != dict(
+        **receipt,
+        counts=counts,
+        sources={p.name: digest(p) for p in inputs},
+        reader=digest(Path("src/nanollm/gears/edited_fields.py")),
+        command=digest(Path("scripts/edited_fields_package.py")),
+        card=digest(Path("cards/edited-fields.md")),
+    ) or any(digest(folder / "provenance" / p.name) != digest(p) for p in inputs):
+        raise ValueError("Changed drawings, stationary fields or forecasts")
+    sizes = {"train": 8, "validation": 2, "test": 5}
+    if (
+        counts
+        != dict(
+            programs={"train": 15},
+            sites={"train": 149268},
+            bonds={"train": 227214},
+            fields={k: n * 9172800 for k, n in sizes.items()},
+            estimates={k: n * 15180 for k, n in sizes.items()},
+        )
+        or {k: audit[k] for k in receipt} != receipt
+        or audit["counts"] != counts
+        or audit["audit"] != digest(Path("scripts/check_edited_fields.py"))
+        or audit["drawings"] != 16
+        or audit["files_digest"] != scans["content"]
+        or audit["samples"] != scans["poses"]
+        or audit["samples"] != 137592000
+        or audit["slabs"] != 1125
+        or audit["recalculated"] != 3375
+        or not 0 <= audit["peak_scaled_moment_residual"] <= audit["limit"] == 2e-6
+        or not (audit["atol"] == audit["rtol"] == 1e-5)
+        or audit["estimates"] != forecasts["observations"]
+        or forecasts["sha256"] != digest(Path("examples/drive/joint-estimates.parquet"))
+        or forecasts["scans"] != digest(reports / "joint-scans.json")
+        or forecasts["repeated_stock"] != digest(reports / "joint-stock.json")
+    ):
+        raise ValueError("Unexpected edited field contents or checks")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -205,6 +259,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "edited-fields": read(reports / "edited-fields.json"),
         "bevel": read(reports / "bevel-dataset.json"),
         "full-turns": read(reports / "full-turns.json"),
     }
@@ -215,6 +270,7 @@ def index(root, reports):
             raise ValueError("Wrong experiment size")
     full_dataset(root / "full-turns", reports, machines, records["full-turns"], out["full-turns"])
     bevel_dataset(root / "bevel", reports, records["bevel"], out["bevel"])
+    edited_dataset(root / "edited-fields", reports, records["edited-fields"], out["edited-fields"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

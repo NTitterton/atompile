@@ -139,6 +139,17 @@ The [screen report](../reports/joint-screen.json) uses no direct launch outcomes
 
 ## Read the edited atom positions
 
+[Download Edited Fields](https://huggingface.co/datasets/nicktitterton/atompile/tree/edited-fields) as a separate AtomPile edition. It contains **137,592,000 stationary poses**, 227,700 motion estimates, the exact atom positions and the bonds for the 15 pairs. Each estimate combines several stationary measurements. A completed estimate can still miss a design limit.
+
+**Use the distance columns before fitting forces.** The [audit](../reports/edited-fields-audit.json) counted 35,176,298 poses (25.57%) with minimum separation below 0.5 Å. In these collisions the interaction routine uses a floor on distance to keep the arithmetic finite. The reported distances themselves remain uncapped. For collision detection keep these examples. To study ordinary contacts, exclude rows with `distance_a < 0.5` first and set a separate limit on `r_over_sigma` appropriate to the task. Even a pair above the distance floor can be deep in the repulsive regime.
+
+Fetch only the drawings and one field shard to try this example, about 88.5 MB including the notices and manifests. Row 9,172,800 is the first pose of program 1. `--take 1` selects the shard that contains it, which has 3,057,600 rows.
+
+```sh
+python scripts/download_tables.py edited-fields --table programs train --table sites train --table bonds train
+python scripts/download_tables.py edited-fields --table fields train --offset 9172800 --take 1
+```
+
 Use the [Edited Fields reader](../src/nanollm/gears/edited_fields.py) on a copy of the dataset. The three reference tables contain all 16 drawings, including both intact rotors. This example reconstructs one installation with the first suggested cut and recomputes its contact energy using a neighbor search. The reader holds the drawings in memory and streams the measurements one row group at a time.
 
 ```python
@@ -151,7 +162,7 @@ from atompile.snapshot import Snapshot
 from nanollm.gears.edited_fields import Drawings
 
 pin = json.loads(Path("reports/edited-fields.json").read_bytes())["sha256"]
-db = Snapshot("artifacts/experiments/edited-fields", sha256=pin)
+db = Snapshot("artifacts/tables/edited-fields", sha256=pin)
 parts = Drawings(db)
 rows = db.batches("fields", "train", offset=9_172_800, take=1)
 pose = next(rows).to_pylist()[0]
@@ -162,15 +173,18 @@ print(len(a), len(b), len(pairs["contact_index"]))
 np.testing.assert_allclose(pairs["energy_ev"].sum(), pose["energy_ev"], rtol=1e-5, atol=1e-5)
 ```
 
-See the [card](../cards/edited-fields.md) for the two coordinate systems, the distinction between clearance and contact diameters, and the split by edit. Use `fields.slabs` to recover arrays with shape `(13, 192, 49, 8)` in axial offset, drive angle, tracking error and observable order. Each program has three starting indices and 25 shaft spacings.
+This example produced 4,518 driver atoms, 11,274 follower atoms and 14,929 interacting pairs from the public download. See the [card](../cards/edited-fields.md) for the two coordinate systems, the distinction between clearance and contact diameters, and the split by edit. Use `fields.slabs` to recover arrays with shape `(13, 192, 49, 8)` in axial offset, drive angle, tracking error and observable order. Each program has three starting indices and 25 shaft spacings.
 
 ### Recreate the measurements from the dataset
 
 The [checker](../scripts/check_edited_fields.py) compares the drawings against the cut recipes and every forecast against the registered table. It reconstructs each original scan file in memory, checks the SHA-256, and evaluates the moment balance at every point. On three poses per file it sums forces and torques over atom pairs from a SciPy neighbor search. These sums use a second implementation of the same interaction, so agreement addresses numerical consistency, without testing the physical model itself.
 
-Use the following after fetching the data. Pass a **new** output directory to `--recover` for a 4.4 GB copy of the original arrays. Omit the option to verify without writing the arrays. The last command also needs the C compiler and the forecast table.
+The full [audit](../reports/edited-fields-audit.json) recovered all 1,125 arrays bit for bit on the Mac after measurement on the Spark. It repeated the independent sums on 3,375 poses. The maximum scaled moment residual over the entire grid was 5.85 × 10⁻⁸, below the 2 × 10⁻⁶ limit.
+
+For this check fetch the whole edition. Pass a **new** output directory to `--recover` for a 4.4 GB copy of the original arrays. Omit the option to verify without writing the arrays. The last command also needs the C compiler and the forecast table.
 
 ```sh
+python scripts/download_experiments.py edited-fields
 FIELD_DIR=artifacts/experiments/edited-fields
 FIELD_SHA=$(python -c 'import json; print(json.load(open("reports/edited-fields.json"))["sha256"])')
 python scripts/check_edited_fields.py "$FIELD_DIR" --sha256 "$FIELD_SHA" --recover runs/rebuilt-scans

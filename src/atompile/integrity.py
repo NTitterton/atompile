@@ -21,6 +21,7 @@ SUPPLEMENTS = (
     "cycle-play",
     "screens",
     "governor",
+    "edited-fields",
     "bevel",
     "full-turns",
 )
