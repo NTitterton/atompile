@@ -1958,3 +1958,9 @@ Started stationary contact scans on the Spark CPU. The menu, coordinate, force, 
 An independent installed wheel repeated 32 full-turn trajectories on [requests 10 and 14](fast-turns.md#did-the-two-examples-reproduce). The verdicts matched at 5 and 2.5 fs. The initial cross-platform tolerance of 0.00001 for the mean credited fraction failed on one placement with a difference of 0.000233. A failed trial in the second example changed its peak reaction by 17.16 nN with step refinement.
 
 Launched a [wider check](fast-turns.md#check-the-numerical-sensitivity) on all 112 reserved H16–S16 requests with eight committed policies. It includes request 14. Do not treat this sensitivity check as a fresh generalization study. The published Full Turns grades stay fixed.
+
+## 2026-12-22 · Verify the joint design measurements
+
+Implemented the [forecast and launch checks](joint-design.md#rebuild-the-candidate-lists). Synthetic banks used copies of the intact measurements to exercise the 227,700-row schema, original coordinate lookup, missing values and model inputs. The tests cover the two edit sets, new installation offsets, decision locks, control swaps and regrading. Ten forecast and trial tests passed on each host.
+
+Replayed the known [S8–H16 fixture](synthesis.md#replay-two-installed-machines) through the new wrapper at 5 fs with its original nominal settings. On both processors the intact pair failed clearance and support at 10.79 nN. The most frequently suggested edit passed at 4.54 nN with 62.23% work delivered. That example came from the earlier study. It is excluded from the joint test cohort.

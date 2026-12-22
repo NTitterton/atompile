@@ -71,3 +71,49 @@ python scripts/joint_scans.py --verify
 ```
 
 The [sampler](../scripts/joint_scans.py) writes 1,125 arrays under `runs/joint/scans`, about 4.4 GB in total. Several invocations can share the same directory on one host. Each worker checks a digest before reusing existing work. Verify once all workers have stopped.
+
+## Rebuild the candidate lists
+
+The [forecast script](../scripts/joint_forecast.py) integrates five operating conditions at each grid position and signed load. Two are alternatives for the nominal speed. Only the applicable one joins the remaining three tests in a given request. This makes 15,180 approximate motions per program. The first 15,180 must reproduce the original estimates for intact S8–H16. Use the completed scan directory for the first two commands.
+
+```sh
+python scripts/joint_forecast.py forecast
+python scripts/joint_forecast.py forecast --verify
+python scripts/joint_forecast.py select
+python scripts/joint_forecast.py select --verify
+```
+
+Each proposal is a program number and the corresponding three-digit position. Index zero is the intact pair, 1–7 are the earlier suggestions, 8–14 the controls. The forecast table includes the original driver and follower cut numbers as separate columns. The `codes` in the placement record follow program order. The three `best` pairs give the highest estimated mean work on the intact, suggested and control menus respectively.
+
+### Predict without reading outcomes
+
+Use the completed forecast table and receipt. The [reader](../src/nanollm/gears/joint_motion.py) checks every grid address and the original mask for absent readings. Fetching and replaying the recorded states requires no GPU.
+
+```python
+import json
+from pathlib import Path
+from nanollm.gears import joint_motion
+
+pin = json.loads(Path("reports/joint-forecasts.json").read_bytes())["sha256"]
+forecasts = joint_motion.Bank.open(joint_motion.TABLE, sha256=pin)
+rows, states = joint_motion.questions()
+prompts = [row["prompt"] for row in rows[:8]]
+moves, search, margin = joint_motion.propose(forecasts, prompts, states[:8])
+print([joint_motion.ta.CODES[i] for i in moves[0]])
+print("Estimated best program and placement index", search[0].tolist())
+```
+
+### Grade the physical launches
+
+From the checkout, use a single simulator build per stage. A plain stage command prints its size and schedule. Each job keeps all four trials for one assembly on one request. A second invocation on the same computer can share the queue. A finished measurement worker may have skipped jobs still held by others. Wait for all workers before verification.
+
+```sh
+for stage in train validation
+do
+    python scripts/joint_launch.py "$stage" --workers 4
+    python scripts/joint_launch.py "$stage" --verify
+    python scripts/joint_launch.py "$stage" --read
+done
+```
+
+The [launcher](../scripts/joint_launch.py) records a hash of the source and solver build, the exact perturbations and all results, including failures. Verification packs the measurements into one compressed JSON file per stage. Use `--read` on another computer to recheck geometry, the initial conditions, energy balance, limits and work credit. The `test` and `refine` stages additionally require the frozen predictions, including all control programs.
