@@ -2006,3 +2006,7 @@ Added a [trajectory audit](bevel-launch.md#check-the-energy-and-speed-records) f
 Finished the [register comparison](tooth-index.md#what-changed-on-32-fresh-installations) over 1,126 launches and 1,203,840,000 steps. Both computers recovered the grades and the contact audit. Register 3 raised simultaneous forward and reverse passes from 1 to 7 out of 32. Register 4 from the static rule reached 6. Reversing benefited more than forward motion, which lost nine passes. The lower of the two credited deliveries rose by 15.01 percentage points over the original, but on the single common success it fell by 0.50.
 
 All 31 over-limit phase peaks stayed in the same sector. Halving the time step changed no pass decision. In the longer comparison a previously successful installation failed a support check while another recovered in speed. None passed both directions across both durations.
+
+## 2026-12-22 · Test the mobile launch data format
+
+A short synthetic heating and motion pair passed through [the Bevel Launch reader](bevel-launch.md#follow-one-shaft-through-the-frames). The reader recovered Cartesian states, per-step traces and the order of the restart blocks, and rejected altered checksums. A separate test checked the 435 sites at each end, 112 fixed anchors and 9,110 free atoms. The data format tests passed on both machines. The package will require the full force replay.

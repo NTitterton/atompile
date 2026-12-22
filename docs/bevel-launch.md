@@ -68,3 +68,35 @@ python scripts/launch_results.py --verify
 The optional `--recompute` opens a new serial LAMMPS instance for each of the six starting and minimized structures and 1,510 time checkpoints. It checks every force component and total potential energy. To audit on another numerical build, use a new replay report. A successful replay checks the saved states. It does not imply that roundoff would allow trajectories to remain identical under continued integration.
 
 The [summary script](../scripts/launch_results.py) keeps one row per direction, preparation and program. It adds a rigid comparison with the same mounting, load, end torque rule and launch duration at a 2.5 fs step. In the rigid model the end and rim rates coincide by construction. The reported command gap is the average absolute difference in multiples of the nominal load. The force columns include the maximum instantaneous magnitude and the largest trapezoidal mean magnitude over 0.1 ps. The terminal sample does not enter the list of controller readings.
+
+## Follow one shaft through the frames
+
+The [reader](../src/nanollm/bevel/launch_data.py) keeps each force vector next to its atom, including atoms held by the bearings. For a prepared copy of [Bevel Launch](../cards/bevel-launch.md), inspect program 59 and its timing this way. All tables belong to a single training split because the starts and geometry are shared. Keep whole runs and their related preparations together when selecting examples.
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+from atompile.snapshot import Snapshot
+from nanollm.bevel import launch_data
+
+pin = json.loads(Path("reports/bevel-launch-dataset.json").read_bytes())["sha256"]
+db = Snapshot("artifacts/experiments/bevel-launch", sha256=pin)
+name = "p59-refined-forward"
+metadata = launch_data.find(db, name)
+print(metadata["samples"], metadata["frames"])
+trace = launch_data.read_trace(db, name)
+for frame in launch_data.read_frames(db, name):
+    np.testing.assert_equal(frame.energy_ev, trace["potential_ev"][frame.step])
+    print(frame.time_ps, trace["drive_rad_ps"][frame.step],
+          trace["drive_rim_rad_ps"][frame.step], frame.forces.sum(axis=0))
+```
+
+The [builder](../scripts/launch_package.py) needs the local checkpoints and the numerical replay above. The [data audit](../scripts/check_launch.py) needs only the published package, code and reports. It checks all sites, bonds, frames and step records, reconstructs the paired comparisons and reruns the rigid reference. Use a fresh target directory for the build.
+
+```sh
+python scripts/launch_package.py
+DRIVE_DIR=artifacts/experiments/bevel-launch
+DRIVE_SHA=$(python -c 'import json; print(json.load(open("reports/bevel-launch-dataset.json"))["sha256"])')
+python scripts/check_launch.py "$DRIVE_DIR" --sha256 "$DRIVE_SHA" --out reports/bevel-launch-audit.json
+```
