@@ -1952,3 +1952,9 @@ Published [Bevel](https://huggingface.co/datasets/nicktitterton/atompile/tree/be
 Pooled 48 lists of edit suggestions from the earlier assembly adapter. The two archived v1 files reproduce the [menu](../reports/joint-menu.json). The [new protocol](joint-design.md) uses S8–H16 because only one of its 320 earlier requests had a common passing position for the intact pair. Keep the first-stage placement selector fixed. Compare seven edits plus the intact pair to an equal set of side-matched controls, train on new installation errors and freeze decisions before measuring test returns.
 
 Started stationary contact scans on the Spark CPU. The menu, coordinate, force, file integrity and worker tests passed on both hosts. This is a planned comparison. There are no results on the new operating errors yet.
+
+## 2026-12-22 · Repeat two opposing choices and start the numerical check
+
+An independent installed wheel repeated 32 full-turn trajectories on [requests 10 and 14](fast-turns.md#did-the-two-examples-reproduce). The verdicts matched at 5 and 2.5 fs. The initial cross-platform tolerance of 0.00001 for the mean credited fraction failed on one placement with a difference of 0.000233. A failed trial in the second example changed its peak reaction by 17.16 nN with step refinement.
+
+Launched a [wider check](fast-turns.md#check-the-numerical-sensitivity) on all 112 reserved H16–S16 requests with eight committed policies. It includes request 14. Do not treat this sensitivity check as a fresh generalization study. The published Full Turns grades stay fixed.

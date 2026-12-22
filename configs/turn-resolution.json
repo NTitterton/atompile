@@ -1,0 +1,54 @@
+{
+  "format": "full-turn-resolution-v1",
+  "mesh": "H16-S16",
+  "entries": "49637671bc4415d68c4b25f66a2d0a282a7a7175d8c90b28539e9b8ea454164f",
+  "measurements": "59d846d9dce9a9c03b4e83e57898091bc6c551d043b65142851b1229b4c4f691",
+  "snapshot": "bf0468f972f1904f70d16c3661a0ca7a56b2fc2f4a0bfee7290822ae2c8417fb",
+  "programs": [
+    "main/full.league",
+    "fast/fast_gpt.direct",
+    "main/v1",
+    "fast/fast.direct",
+    "fast/fast_gpt.sft",
+    "fast/fast_gpt.league",
+    "main/full.sft",
+    "fast/interpolated"
+  ],
+  "cohort": "reserved",
+  "steps_fs": [
+    5,
+    2.5
+  ],
+  "quarter": {
+    "positions": [
+      27,
+      28
+    ],
+    "dt_fs": 1.25
+  },
+  "examples": {
+    "indices": [
+      10,
+      14
+    ],
+    "programs": [
+      "main/full.league",
+      "fast/fast_gpt.direct"
+    ],
+    "steps_fs": [
+      5,
+      2.5,
+      1.25,
+      0.625
+    ],
+    "selection": "After scoring to illustrate differences in opposite directions. The Mac 5 fs and 2.5 fs results motivated the wider check."
+  },
+  "quantities": [
+    "mean credited work",
+    "all four tests",
+    "grade changes",
+    "reaction force",
+    "work balance"
+  ],
+  "unit": "One physical launch per unique setting, graded against every relevant support limit."
+}

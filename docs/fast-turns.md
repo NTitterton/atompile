@@ -137,6 +137,31 @@ nanollm turns simulate runs/fourteen --index 14 --left motion.direct --right ful
 
 The two H16–S16 examples were selected after evaluation to show opposite changes in coverage. See the code, model digests, settings, motion logs, measured work and pass reasons in each `result.json`. The initial pose files include atom positions and bonds when a mounting seated. Fresh runs can take minutes on CPU and the smaller time step can change numerical outcomes.
 
+### Did the two examples reproduce?
+
+The [first independent run](../reports/turn-live-10.json) shows how a motion estimate can help. The [second](../reports/turn-live-14.json) shows how it can hurt. The same 16 individual verdicts held in the published data, a new macOS run with the same step and a second run with half the step. The table shows mean work delivered, giving a failed trial zero.
+
+| Request | Player | XYZ | Passes | Published 5 fs | Mac 5 fs | Mac 2.5 fs |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 10 | Motion and language | 231 | 4/4 | 87.09% | 87.09% | 87.09% |
+| 10 | Language league | 100 | 3/4 | 62.17% | 62.17% | 62.18% |
+| 14 | Motion and language | 121 | 2/4 | 21.24% | 21.26% | 20.82% |
+| 14 | Language league | 101 | 3/4 | 34.20% | 34.20% | 34.00% |
+
+On request 10 the language league's closer mounting breached the clearance and support limits. On request 14 both choices failed the nominal launch. The motion-assisted choice also exceeded the support limit in reverse. An initial check expecting agreement to 0.00001 in absolute mean fraction failed on `121`. The two 5 fs runs differ by 0.000233. In a rejected nominal trial at `101` the reaction peak rose from 16.38 to 33.54 nN on halving the time step. Matching the binary decision does not establish convergence of the trajectory.
+
+### Check the numerical sensitivity
+
+The [larger check](../configs/turn-resolution.json) includes all 112 reserved H16–S16 requests and eight policies committed before Full Turns scoring. Request 14 belongs to this set and was already inspected. Request 10 is an earlier example. Repeat the 5 fs and 2.5 fs measurements on one independent build. Use 1.25 fs on the first two reserved requests per signed load and pitch period. Also repeat the two illustrative duels at 1.25 and 0.625 fs. These comparisons use the same positions at every step.
+
+The [driver](../scripts/turn_resolution.py) gives a repeated setting one integration, even when two policies picked it for different prompts. Reapply each request's own support limit. Expect 1,409 runs at 5 fs, 1,409 at 2.5 fs, 272 at 1.25 fs and 16 at 0.625 fs. Use an installed checkout with compiled contact kernels and the [Full Turns download](full-turns.md#build-or-check-a-local-snapshot). The first command checks the two saved examples offline. The next two measure and check a new set of runs on the same computer.
+
+```sh
+python scripts/turn_sensitivity.py --examples
+python scripts/turn_resolution.py --workers 4
+python scripts/turn_resolution.py --verify
+```
+
 ### Use one prompt on another computer
 
 The [recorder](../scripts/record_turn_state.py) can extract a single placement question with its exact cached GPT-OSS state. The portable file contains the original brief, printed observation, hidden vector, 75 frozen logits and two values for the rest of the vocabulary. Only a model with the specified GPT-OSS revision and token mapping is compatible. An internal checksum detects accidental changes. Use a separately trusted digest to establish which file you received.
