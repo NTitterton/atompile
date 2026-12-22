@@ -10,6 +10,7 @@ from pathlib import Path
 import fast_tables
 import joint_records as rec
 import joint_scans as scans
+import joint_stock
 import numpy as np
 import pyarrow.parquet as pq
 
@@ -30,6 +31,7 @@ def identity():
         menu=joint.MENU_PIN,
         scans=digest(scans.REPORT),
         stock=fast_command.PIN,
+        repeated_stock=digest(joint_stock.OUT),
         physics=digest(turn_live.RECIPES),
         code={f.name: digest(f) for f in files},
     )
@@ -37,6 +39,9 @@ def identity():
 
 def forecast(root):
     info = scans.verified(root)
+    audit = joint_stock.verify_report()
+    if info["plan"] != audit["run"]:
+        raise ValueError("Another build produced the stock audit")
     data = np.empty(jm.SHAPE, np.float64)
     cfg = rec.load(turn_live.RECIPES)["cases"]
     total = 0
@@ -45,6 +50,18 @@ def forecast(root):
         params = fast_tables.ft.Pair.read(joint.pair(cuts))
         for col, k in enumerate(joint.surface.CLOCKS):
             z = scans.field(root, info, m, k)
+            if m == 0:
+                # Keep the intact baseline exactly as published. Check the independent
+                # same-build repeat too, without mixing contact values across the two.
+                repeated, count, clamped = fast_tables.estimate(z, joint.PAIR, params, cfg)
+                observed = audit["grids"][col]
+                if (
+                    clamped
+                    or count != observed["repeat_steps"]
+                    or jm.ta.array_key(repeated) != observed["repeat"]
+                ):
+                    raise ValueError("Different repeat forecast")
+                z = joint_stock.original(z, k, audit)
             values, ticks, clipped = fast_tables.estimate(z, joint.PAIR, params, cfg)
             del z
             if clipped:

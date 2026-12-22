@@ -72,6 +72,25 @@ python scripts/joint_scans.py --verify
 
 The [sampler](../scripts/joint_scans.py) writes 1,125 arrays under `runs/joint/scans`, about 4.4 GB in total. Several invocations can share the same directory on one host. Each worker checks a digest before reusing existing work. Verify once all workers have stopped.
 
+### Did the original contacts repeat?
+
+The Mac and Spark gave identical [audit reports](../reports/joint-stock.json) comparing the frozen AtomPile v1 scan to the new Spark scan of the same intact gears. Across **73,382,400** stored numbers, 42 differed by one or two float32 increments. The changes affected four energies, 28 force components and ten torques. Neither minimum distance changed. The audit records the location, both readings and both array hashes at each of the three tooth indices.
+
+| Comparison | Changed | Total |
+| --- | ---: | ---: |
+| Stationary readings | 42 | 73,382,400 |
+| Predicted motions with any changed reading | 18 | 15,180 |
+| Estimated passes on requested mountings | 0 | 96,000 |
+| Estimated credited work on those mountings | 0 | 96,000 |
+| Positions chosen by highest mean estimate | 0 | 320 |
+| Positions chosen by the motion and GPT-OSS policy | 1 | 320 |
+
+Each of the 320 requests uses 75 positions under four conditions. These grades reuse the approximate motions above. The learned selector also consumes features from failed motions. One changed choice came at **request 247** in the S8–H16 order, position 26 in the group with −810 pN nm load and 18 ps per pitch. The original selector picked `410` and the repeat picked `311`. This request is in validation. None of the training or test first choices changed. Equal predicted grades alone would have missed this difference.
+
+Keep the intact forecast fixed at the v1 readings as specified before the second scan. The [forecast calculation](../scripts/joint_forecast.py) checks the independent repeat first, then reconstructs the original grid using the sparse record, verifies its digest and reproduces every original forecast. For programs 1–14 use the new scans directly. This preserves an established baseline and leaves a small difference in how the two sets of inputs were generated. The audit concerns numerical reproducibility of one pair. It gives no general bound on the sensitivity of a different edit.
+
+Run `python scripts/joint_stock.py --verify` with a local copy of the original v1 `gear_fields/test` shards and the new scan folder. With the [new fields alone](#read-the-edited-atom-positions), the forecast verifier can also reconstruct and check the original S8–H16 grid.
+
 ## Rebuild the candidate lists
 
 The [forecast script](../scripts/joint_forecast.py) integrates five operating conditions at each grid position and signed load. Two are alternatives for the nominal speed. Only the applicable one joins the remaining three tests in a given request. This makes 15,180 approximate motions per program. The first 15,180 must reproduce the original estimates for intact S8–H16. Use the completed scan directory for the first two commands.
@@ -84,6 +103,48 @@ python scripts/joint_forecast.py select --verify
 ```
 
 Each proposal is a program number and the corresponding three-digit position. Index zero is the intact pair, 1–7 are the earlier suggestions, 8–14 the controls. The forecast table includes the original driver and follower cut numbers as separate columns. The `codes` in the placement record follow program order. The three `best` pairs give the highest estimated mean work on the intact, suggested and control menus respectively.
+
+## Read the edited atom positions
+
+Use the [Edited Fields reader](../src/nanollm/gears/edited_fields.py) on a copy of the dataset. The three reference tables contain all 16 drawings, including both intact rotors. This example reconstructs one installation with the first suggested cut and recomputes its contact energy using a neighbor search. The reader holds the drawings in memory and streams the measurements one row group at a time.
+
+```python
+import json
+from pathlib import Path
+
+import numpy as np
+from atompile import rotors
+from atompile.snapshot import Snapshot
+from nanollm.gears.edited_fields import Drawings
+
+pin = json.loads(Path("reports/edited-fields.json").read_bytes())["sha256"]
+db = Snapshot("artifacts/experiments/edited-fields", sha256=pin)
+parts = Drawings(db)
+rows = db.batches("fields", "train", offset=9_172_800, take=1)
+pose = next(rows).to_pylist()[0]
+assert pose["program"] == 1
+a, b = parts.place(pose)
+pairs = rotors.contacts(a, b)
+print(len(a), len(b), len(pairs["contact_index"]))
+np.testing.assert_allclose(pairs["energy_ev"].sum(), pose["energy_ev"], rtol=1e-5, atol=1e-5)
+```
+
+See the [card](../cards/edited-fields.md) for the two coordinate systems, the distinction between clearance and contact diameters, and the split by edit. Use `fields.slabs` to recover arrays with shape `(13, 192, 49, 8)` in axial offset, drive angle, tracking error and observable order. Each program has three starting indices and 25 shaft spacings.
+
+### Recreate the measurements from the dataset
+
+The [checker](../scripts/check_edited_fields.py) compares the drawings against the cut recipes and every forecast against the registered table. It reconstructs each original scan file in memory, checks the SHA-256, and evaluates the moment balance at every point. On three poses per file it sums forces and torques over atom pairs from a SciPy neighbor search. These sums use a second implementation of the same interaction, so agreement addresses numerical consistency, without testing the physical model itself.
+
+Use the following after fetching the data. Pass a **new** output directory to `--recover` for a 4.4 GB copy of the original arrays. Omit the option to verify without writing the arrays. The last command also needs the C compiler and the forecast table.
+
+```sh
+FIELD_DIR=artifacts/experiments/edited-fields
+FIELD_SHA=$(python -c 'import json; print(json.load(open("reports/edited-fields.json"))["sha256"])')
+python scripts/check_edited_fields.py "$FIELD_DIR" --sha256 "$FIELD_SHA" --recover runs/rebuilt-scans
+python scripts/joint_forecast.py forecast --root runs/rebuilt-scans --verify
+```
+
+To assemble a fresh copy after making and verifying the scans and forecasts, use `python scripts/edited_fields_package.py` with unused output paths. [Packaging](../scripts/edited_fields_package.py) checks for unchanged float32 bits after Parquet compression. It stores the **fresh** intact field. See the repeat calculation above before comparing intact motion estimates.
 
 ### Predict without reading outcomes
 
@@ -156,3 +217,12 @@ Run seeds 711, 1699 and 4021 separately on each edit set. Draw minibatches of 48
 - Repeat supervision and self-play without the second-stage prompt state. Across the two edit sets and all seeds the protocol specifies 138,240 supervised presentations, 829,440 direct reward decisions and 2,488,320 sampled games including historical opponents. These reuse the measured payoffs.
 
 Compare the models on the same first-stage choices. The predicted-work control chooses the highest estimated score, resolving ties at seven decimals in favor of the earlier option. The fixed control chooses one program for every request by its measured mean training score. It still uses the request's proposed position for that program. Test decisions average probabilities over the three fitted seeds, round to ten decimals and use the first maximum.
+
+## Compare the frozen decisions
+
+After measuring and verifying `test` and `refine`, run `python scripts/joint_results.py` and repeat with `--verify`. The [analysis](../scripts/joint_results.py) keeps all the options for one installation in the same bootstrap draw. In each comparison the reported difference is the value for the game choice minus the value for the named alternative. The first set of comparisons uses the suggestions. The `matched` section uses the game choice from the other seven edits and its own controls.
+
+- `complete` counts requests where all four motions pass, and `passed` counts individual successes. For differences, compare fractions. The work credited on a failed launch is zero. Common-pass delivery has a changing denominator and is descriptive only.
+- `hindsight` chooses the highest score among the eight proposed assemblies after inspecting their measured outcomes. `available` counts common solutions among those eight. Neither search exhausts the 600 combinations of edit and position.
+- `restore_teeth` returns to the intact pair at the chosen mounting. `restore_mount` moves the chosen teeth to the intact proposal's mounting. Each swap uses the same four hidden errors. The three `best` controls choose from all available positions by **approximate** mean work before seeing a direct outcome.
+- The CSV gives the code, program number, four pass flags, four credited fractions and score per decision. The request index starts at one within S8–H16. Several rows may refer to a single experiment. For the refinement check count each distinct installation, program, code and condition once.

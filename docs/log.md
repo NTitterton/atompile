@@ -1968,3 +1968,9 @@ Replayed the known [S8–H16 fixture](synthesis.md#replay-two-installed-machines
 ## 2026-12-22 · Check the designer and tester before measuring returns
 
 Added the [two-player policy-gradient trainer](joint-design.md#reproduce-the-chooser-training) and portable NumPy inference. Five tests on both hosts checked action order, opponent history, rewards, held-out selection and weight restoration with synthetic feedback. A longer synthetic exercise ran one seed across all configured update steps. It used the recorded prompt states, replicated the intact motion table and substituted random rewards. No result from that exercise measures mechanical improvement. Real training awaits direct outcomes on the new assemblies.
+
+## 2026-12-22 · Compare two measurements of the intact gears
+
+Checked all 73,382,400 float32 readings on the intact pair against AtomPile v1. The [same 42 differences](joint-design.md#did-the-original-contacts-repeat) and their downstream effects were recovered on both hosts. The policy changed one validation placement, with no changes in estimated passes or credited work. Keep the registered v1 intact inputs and expose every new raw measurement separately.
+
+The edited-field package prototype reconstructed the first 25 arrays byte for byte. A second implementation using atomic neighbor lists agreed on the 75 sampled poses. The [paired comparison code](joint-design.md#compare-the-frozen-decisions) was exercised on synthetic data. Both sets of tests passed on both hosts. The other 14 measurements are still running.
