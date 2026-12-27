@@ -221,6 +221,23 @@ Neither policy gets to read the output or the teeth. Use the original 9 ps of un
 
 For each interval, measure the output angle change divided by the requested signed angular travel. The primary error is its absolute difference from one, averaged over all 72 intervals. Compare the errors for averaging minus instantaneous control. Report each sign and their mean at 0.1 fs. A negative change favors averaging. The 0.2 fs comparison checks numerical sensitivity. Also report the first 18 intervals and the remaining 54, clipping, motion of the rim, mesh forces and work. An output that overshoots can dissipate extra energy in the viscous load while doing worse at following the requested speed.
 
+### What happened after 36 ps?
+
+[Step through the forward run](../examples/bevel/pitch.html) with averaging. Switch to the output to watch how much less it oscillates. The drive end and the rim turn in opposite directions at **42 of 72** command times. The controller only sees the previous interval’s travel.
+
+| Step | Direction | Instant error | Average error | Change | Output travel in teeth, instant → average |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0.1 fs | Forward | 0.23016 | 0.19409 | −0.03607 | 0.905 → 0.932 |
+| 0.1 fs | Reverse | 0.27379 | 0.35339 | +0.07961 | 0.809 → 0.707 |
+| 0.2 fs | Forward | 0.23040 | 0.19400 | −0.03639 | 0.904 → 0.933 |
+| 0.2 fs | Reverse | 0.33525 | 0.35470 | +0.01946 | 0.749 → 0.705 |
+
+The primary average [change in tracking error](../reports/bevel-pitch.json) was **+0.02177** at 0.1 fs. Forward, the gain from averaging came entirely after 9 ps. In reverse, tracking got worse during both parts. The forward result repeated at 0.2 fs, but in reverse the instantaneous controller lost much of its lead. The combined change at 0.2 fs was **−0.00847**. Comparing the controllers using only that timestep would reverse the ranking.
+
+Averaging also came at a cost. For the two 0.1 fs histories combined, the positive work supplied rose from **9.29 to 48.74 eV**. Work delivered to the brake fell from 6.55 to 6.06 eV. The [command histories](../reports/bevel-pitch-controls.json) show that both controllers often saturated. Instantaneous feedback requested zero or maximum torque on 137 of 144 intervals, averaging on 141. Switching the reading on the same recorded state would sometimes send the torque all the way to the opposite limit. That calculation only describes the next command. A different torque changes future readings.
+
+No saved snapshot triggered the contact warning. A [second LAMMPS build](../reports/bevel-pitch-replay.json) evaluated all 1,160 saved frames. The largest absolute difference was 2.84 × 10⁻¹⁰ eV in potential energy and 2.04 × 10⁻¹⁰ eV/Å in a force component. Agreement on saved positions still leaves sensitivity to timestep over long histories. The [next test](bevel-open-loop.md) keeps the torque constant or exchanges two recorded sequences to isolate the effect of the commands.
+
 ### Continue a measured launch
 
 The [runner](../scripts/bevel_pitch.py) needs the original unheated 59 trajectories and the shifted relaxation on their original host. It keeps the same integrator and impulse timing. The [analysis](../scripts/pitch_results.py) reconstructs the estimated speed and impulse for every step. It repeats the energy and constraint checks, including all atomic coordinates every 0.25 ps. Optional replay evaluates each saved state again with a separate LAMMPS build.
@@ -272,9 +289,10 @@ np.testing.assert_allclose(actual, planned, rtol=0, atol=1e-8)
 
 ### Read decisions without atomic frames
 
-For a controller example the two small `runs` and `intervals` tables suffice. The [reader](../src/atompile/pitch.py) separates the observations at each update, the chosen torque and the results of the following half picosecond. It independently checks that the mean speed available at decision $i$ equals input travel relative to target in interval $i-1$. The initial mean is one. Neither the measured torque nor any output data are part of the observation.
+The [`runs` and `intervals` tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-pitch) with their source credits, license and manifests take 760,523 bytes. These suffice to reproduce the [tracking error and controller decisions](../reports/bevel-pitch-controls.json) without the 3D movie or a simulator. The [reader](../src/atompile/pitch.py) separates the observations at each update, the chosen torque and the results of the following half picosecond. It independently checks that the mean speed available at decision $i$ equals input travel relative to target in interval $i-1$. The initial mean is one. Neither the measured torque nor any output data are part of the observation.
 
 ```sh
+PITCH_SHA=$(python -c 'import json; print(json.load(open("reports/bevel-pitch-dataset.json"))["sha256"])')
 python scripts/download_tables.py bevel-pitch --table runs train --table intervals train --out artifacts/tables --limit-mb 2
 python scripts/pitch_controls.py --folder artifacts/tables/bevel-pitch --sha256 "$PITCH_SHA" --verify
 ```

@@ -1077,6 +1077,50 @@ def fixed_dataset(folder, reports, record, receipt):
             raise ValueError("Different nominal machine")
 
 
+def pitch_dataset(folder, reports, record, receipt):
+    origin = folder / "provenance"
+    audit = read(reports / "bevel-pitch-audit.json")
+    replay = read(reports / "bevel-pitch-replay.json")
+    comparison = read(reports / "bevel-pitch.json")
+    source = digest(reports / "bevel-pitch-runs.json.gz")
+    counts = read(folder / "manifest.json")["counts"]
+    stats = replay["summary"]
+    facts = dict(
+        frames=1160,
+        force_vectors=1160 * 10092,
+        samples=2160008,
+        trajectories=8,
+        intervals=576,
+        archive=source,
+    )
+    required = dict(
+        sites=10092, bonds=14810, relaxations=1, runs=8, steps=2160008, frames=1160, intervals=576
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            **facts,
+            counts=counts,
+            script=digest(Path("scripts/pitch_package.py")),
+            reader=digest(Path("src/nanollm/bevel/launch_data.py")),
+        )
+        or audit != record
+        or stats["states"] != 1160
+        or not all(0 <= stats[k] <= 2e-6 for k in ("energy_ev", "force_ev_a"))
+        or digest(origin / "bevel-pitch-runs.json.gz") != source
+        or digest(origin / "bevel-launch-runs.json.gz")
+        != digest(reports / "bevel-launch-runs.json.gz")
+        or replay != read(origin / "bevel-pitch-replay.json")
+        or replay["observations"] != comparison["trajectories"]
+        or comparison["extra_steps"] != 1890000
+        or comparison != read(origin / "outcomes.json")
+        or digest(Path("configs/bevel-pitch.json")) != digest(origin / "plan.json")
+        or counts != {k: dict(train=v) for k, v in required.items()}
+    ):
+        raise ValueError("Different motor decisions, paired histories or force replay")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -1092,6 +1136,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "bevel-pitch": read(reports / "bevel-pitch-dataset.json"),
         "fixed-gears": read(reports / "fixed-gears-dataset.json"),
         "static-load": read(reports / "static-load-dataset.json"),
         "bevel-restart": read(reports / "bevel-restart-dataset.json"),
@@ -1125,6 +1170,7 @@ def index(root, reports):
     restart_dataset(root / "bevel-restart", reports, records["bevel-restart"], out["bevel-restart"])
     static_dataset(root / "static-load", reports, records["static-load"], out["static-load"])
     fixed_dataset(root / "fixed-gears", reports, records["fixed-gears"], out["fixed-gears"])
+    pitch_dataset(root / "bevel-pitch", reports, records["bevel-pitch"], out["bevel-pitch"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

@@ -24,3 +24,21 @@ Hold the state and integration step of each run fixed at the exchange. Use the t
 For each of the four cells, compute the output error over the last 23 intervals. Within each row subtract the left cell from the right. Average these differences to measure the contribution of the command schedule. Similarly average the bottom minus top differences in the two columns. Their sum must recover the original difference between the two timesteps. The row difference includes the entire history up to the switch as well as the ongoing integration step.
 
 Recompute the quarter picosecond immediately before the exchange. Check positions, velocities, forces and every scalar sample against the original before using any new command. The two interventions need 176,250 new force steps. The four constant drives need 1,080,000. This one design, starting at speed without heating, cannot establish numerical convergence or performance over a full turn.
+
+## Reproduce the switch
+
+The [runner](../scripts/bevel_open.py) reads the original Bevel Launch and Bevel Pitch folders on their simulation host. It checks their plans against the recorded trajectories, reads all 72 torque ratios and makes a separate restart chain. As with the previous simulations, use the [pinned LAMMPS build](bevel-flex.md#reproduce-the-comparison). The first two commands below advance a single reverse experiment from 24.25 to 24.50 ps and verify the overlap. Resume with the next command. Give simultaneous processes distinct `--name` values.
+
+```sh
+python scripts/bevel_open.py --name p59-refined-reverse-crossed --limit 1
+python scripts/bevel_open.py --name p59-refined-reverse-crossed --verify --stop 98
+python scripts/bevel_open.py
+python scripts/bevel_open.py --verify
+python scripts/open_results.py
+python scripts/open_results.py --verify --recompute reports/bevel-open-loop-replay.json
+python scripts/open_results.py --read
+```
+
+The [reader](../scripts/open_results.py) replaces the command at the switch with its original value on a copy of the final sample. The checksum of the positions, velocities, forces and full scalar sequence for that block must then equal the archived parent checksum. This allows an independent audit without redistributing all eight prior trajectories again. The motor supplies zero additional measurements to the controller after the switch. The remaining impulse and work calculations still use the changing motion.
+
+In a [2 × 2 comparison](../src/nanollm/bevel/drive_response.py), a large effect of the commands can come from either or both integrations. Check the two differences within rows as well as their average. Opposite effects can cancel when we average the rows.

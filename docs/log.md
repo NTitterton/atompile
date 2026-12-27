@@ -2555,3 +2555,13 @@ Added a [two-table reader](bevel-launch.md#read-decisions-without-atomic-frames)
 The [eight trajectories](../reports/bevel-pitch.json) finished all 36 ps. At 0.1 fs the difference in output tracking error for averaging minus instantaneous control was −0.03607 forward and +0.07961 in reverse. At 0.2 fs it was −0.03640 and +0.01946. The direction of the average effect changed. The [saved records](../reports/bevel-pitch-runs.json.gz) show large differences in reverse torque starting at 24.5 ps. The independent force replay is in progress.
 
 Specified the [fixed torque and sequence exchange](bevel-open-loop.md) before running either. Use both original timesteps and exchange the reverse commands at the observed divergence. Keep the prescribed histories separate from deployable controllers.
+
+## 2026-12-27 · Validate the recorded drive at the torque switch
+
+Verified both [reverse switches](bevel-open-loop.md#reproduce-the-switch) against all 99 frames up to 24.5 ps and both finer constant drives against the first three frames. All four matched the published measurements through the branch after restoring only the next command. The analysis reproduced all 576 motor intervals from the previous eight histories. The new continuations are in progress. Twenty-one tests passed on both machines. The CPU simulations share the Spark with vLLM.
+
+## 2026-12-27 · Publish the 36 ps drive records
+
+Both hosts verified [Bevel Pitch](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-pitch) at `339a53be4188ab32a9e9e44818e5c634ba7574624fcbe7ae61d412487e185f67`. Used the same integer type for the absent thermostat seeds as in Bevel Launch. Verified a signed-out download of all 1,077,014,616 bytes in the snapshot. A separate 760,523-byte selection reproduced the [576 controller decisions](../reports/bevel-pitch-controls.json). The independent force check covered 11,706,720 vectors with a maximum difference of 2.04 × 10⁻¹⁰ eV/Å per component.
+
+The [36 ps replay](../examples/bevel/pitch.html) shows all 145 frames of the forward averaged controller with 0.1 fs steps. Checked both shaft selections at narrow and wide sizes and decoded all 1,463,340 positions to within 0.005 Å per component. The Linux and macOS builds produced identical decoded data. The three compressed streams differ only in their gzip platform tags.

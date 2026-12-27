@@ -150,6 +150,15 @@ def origin(cfg, parent, first, book, raw):
     return starts
 
 
+def run_table(rows):
+    """Use the same nullable integer seed as Bevel Launch, including all-unheated panels."""
+    runs = pa.Table.from_pylist(rows)
+    column = runs.schema.get_field_index("seed")
+    if column < 0 or runs.column(column).null_count != len(rows):
+        raise ValueError("Expected unheated runs with no thermostat seed")
+    return runs.set_column(column, "seed", pa.nulls(len(rows), type=pa.int64()))
+
+
 def tables(pkg, raw, book):
     cfg, parent, _, jobs = exp.conditions()
     for name, t in zip(("sites", "bonds"), data.reference(), strict=True):
@@ -173,7 +182,7 @@ def tables(pkg, raw, book):
         f += r["frames"]
         t += r["samples"]
         print(b.name, f, t, flush=True)
-    launch_pkg.store(pkg, "runs", pa.Table.from_pylist(rows))
+    launch_pkg.store(pkg, "runs", run_table(rows))
     launch_pkg.store(pkg, "intervals", pa.Table.from_pylist(commands))
 
 
@@ -219,7 +228,10 @@ def replay(db, raw, book):
     overlap = {}
     commands = []
     f = t = 0
-    runs = [v for batch in db.batches("runs", "train") for v in batch.to_pylist()]
+    runs_table = pa.Table.from_batches(list(db.batches("runs", "train")))
+    runs = runs_table.to_pylist()
+    if not run_table(runs).equals(runs_table):
+        raise ValueError("Unexpected schema for unheated drive runs")
     for b, row in zip(jobs, runs, strict=True):
         item = raw["records"][b.name]
         if row != metadata(cfg, b, item, raw["origin"], f, t):

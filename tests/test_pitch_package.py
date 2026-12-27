@@ -20,6 +20,14 @@ def pitch_io(monkeypatch):
     return p
 
 
+def test_unheated_runs_share_launch_seed_type(pitch_io):
+    table = pitch_io.run_table([dict(run="a", seed=None), dict(run="b", seed=None)])
+    assert table.schema.field("seed").type == pa.int64()
+    assert table.column("seed").to_pylist() == [None, None]
+    with pytest.raises(ValueError, match="thermostat seed"):
+        pitch_io.run_table([dict(seed=33)])
+
+
 def test_offsets_and_conditions(pitch_io):
     p = pitch_io
     cfg, _, _, jobs = p.exp.conditions()

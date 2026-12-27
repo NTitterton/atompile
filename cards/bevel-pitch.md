@@ -4,6 +4,12 @@ Does averaging the speed over the previous motor interval improve transmission t
 
 {{COUNTS}}
 
+## What happened over 36 ps?
+
+At 0.1 fs the mean absolute output error fell from 0.230 to 0.194 forward and rose from 0.274 to 0.353 in reverse with the averaged input. Across directions this increased error by 0.0218. At 0.2 fs the combined difference changed sign (−0.0085). The choice of timestep mattered most for instantaneous feedback in reverse. One simulation does not establish a general advantage for either controller.
+
+Over the two 0.1 fs histories, averaging increased the sum of positive motor work from 9.29 to 48.74 eV. Work reaching the brake fell from 6.55 to 6.06 eV. Both controllers spent over 95% of the intervals at a torque limit. The independent force check covered all 1,160 snapshots, with a maximum component discrepancy of 2.04 × 10⁻¹⁰ eV/Å.
+
 ## Compare the signed speeds
 
 ```python
