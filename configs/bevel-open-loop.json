@@ -1,0 +1,21 @@
+{
+  "version": "bevel-open-loop-v1",
+  "prior": "d3d27a2c2056db265a8a38135c7209df1a9ce90a396a395c3b6e0de4f5867e65",
+  "receipts": "33833eed5c35a4dd4fbca735e33643676cd83b228360dae4fb828a2567be6cf6",
+  "outcomes": "839a30bfd53a7eafc6db07e7a5d50179aa07895761a6c179d58e40f11ef6f81f",
+  "timing": "Exploratory follow-up after all eight 36 ps runs, before any fixed commands. We saw mean error change sign on step refinement, reverse drive separate near 24.5 ps, and the torque repeatedly reach the two limits. The independent force replay was in progress.",
+  "assembly": 59,
+  "direction": [810, -810],
+  "preparation": ["refined", "coarse"],
+  "constant_ratio": 1.25,
+  "switch_ps": 24.5,
+  "duration_ps": 36.0,
+  "interval_ps": 0.5,
+  "checkpoint_ps": 0.25,
+  "additional_steps": 1256250,
+  "constant": "Use the initial bias torque throughout both directions, at both timesteps. Same mounting, initial positions and velocities, bath off. Recompute from zero. Check the first half ps against the observed instantaneous start before changing the first subsequent command.",
+  "primary": "Over all 72 intervals compare constant minus instantaneous control on mean absolute signed output speed error relative to 1. Report both directions and the mean at 0.1 fs, plus the 0.2 fs sensitivity. Negative favors the constant. Also compare with averaging. Report positive and signed input, load work, peak reaction, contact warnings, energy closure, drift and signed travel.",
+  "crossed": "In reverse only, retain the state of each instantaneous run through 24.5 ps. Substitute the other timestep's recorded instantaneous torque sequence beginning with the command at 24.5 ps. No feedback after that point. Resume from the recorded state at 24.25 ps and verify the whole next quarter ps except the new command. Use the final interval ending at 36 ps, discarding the unused final command.",
+  "diagnosis": "On the final 23 intervals form a 2 by 2 table with rows given by history and timestep and columns by torque sequence. For output error decompose the refined minus coarse difference along the diagonal into the average column change within rows and the average row change within columns. Include all four values. This is an intervention on the recorded torque schedule. It cannot establish timestep convergence or a new closed-loop controller.",
+  "limits": "Single geometry at speed, no heating or cold starts, one nominal tooth interval. Do not claim energetic efficiency at steady state, experimental stability, or an independent policy test."
+}

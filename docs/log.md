@@ -2549,3 +2549,9 @@ Published [Fixed Gears](https://huggingface.co/datasets/nicktitterton/atompile/t
 ## 2026-12-27 · Keep controller inputs separate from future motion
 
 Added a [two-table reader](bevel-launch.md#read-decisions-without-atomic-frames) for the 36 ps bevel study before evaluating the finished runs. Both hosts passed 12 tests on signed control examples, including changing the next output while leaving the command alone. The [check](../scripts/pitch_controls.py) compares sensor choices at the same input history and counts how often they would command opposite torque limits. Only actual trajectories can measure a change in the gear response.
+
+## 2026-12-27 · Measure the speed controller over a full pitch period
+
+The [eight trajectories](../reports/bevel-pitch.json) finished all 36 ps. At 0.1 fs the difference in output tracking error for averaging minus instantaneous control was −0.03607 forward and +0.07961 in reverse. At 0.2 fs it was −0.03640 and +0.01946. The direction of the average effect changed. The [saved records](../reports/bevel-pitch-runs.json.gz) show large differences in reverse torque starting at 24.5 ps. The independent force replay is in progress.
+
+Specified the [fixed torque and sequence exchange](bevel-open-loop.md) before running either. Use both original timesteps and exchange the reverse commands at the observed divergence. Keep the prescribed histories separate from deployable controllers.
