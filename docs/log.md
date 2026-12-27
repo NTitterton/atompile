@@ -2080,3 +2080,7 @@ The first two [repair rounds](rivals.md) on the Mac used 240 launches. The Spark
 ## 2026-12-27 · Count the same work and the same starts
 
 Fixed [the analysis for continuous disturbances](rivals.md#check-a-comparison) during training. Report results by seed, a paired comparison over installations and the ratio of total work on common passes. Sample complete installations after averaging the three matched differences. The reduced example tests that three different per-seed scores can have no uncertainty under this installation resampling when their mean difference is constant. Nineteen checks passed on each host.
+
+## 2026-12-27 · Verify each side of a force comparison
+
+Added [standalone force tables](bevel-forces.md#read-the-paired-force-fields) and a reader that checks the original state and all four predictions. A round trip using synthetic arrays crossed a file boundary and recovered every float. The 28 force and fragment tests passed on each host. The actual whole-machine collection and electronic calculations are still running.

@@ -131,3 +131,29 @@ extra=scripts/bevel_patch_checks.py
 ```
 
 [Fragment analysis](../scripts/bevel_patch_results.py) verifies the terminations against the public state, then recalculates each derivative from stored force and energy arrays. [Full assembly analysis](../scripts/bevel_force_results.py) also compares all AIREBO paired differences to their values in the original relaxation report. Neither verifier requires the optional electronic or neural calculator.
+
+## Read the paired force fields
+
+The [standalone package](../cards/bevel-forces.md) carries the original coordinates, site order, bonds and AIREBO forces alongside member predictions. The full test assembly appears once per state. The additional control and all its fragments use a diagnostic split. The [array reader](../src/nanollm/bevel/crosscheck.py) checks the state identifier, hash of the original arrays and hash of the model outputs before yielding an item. It reads the requested range even when it crosses a shard boundary.
+
+Build the package after both force studies finish. Replace `PIN` with the SHA-256 printed by the first command when checking a fresh build.
+
+```sh
+python scripts/bevel_force_package.py
+python scripts/bevel_force_package.py --sha256 "$PIN"
+```
+
+```python
+from pathlib import Path
+from atompile.snapshot import Snapshot
+from nanollm.bevel.crosscheck import predictions
+from nanollm.bevel.forcecheck import resultant
+
+db = Snapshot(Path("artifacts/experiments/bevel-forces"))
+for p in predictions(db, offset=31, take=2):
+    print(p.frame.info["state_id"], p.frame.positions.shape)
+    print(resultant(p.frame.forces))
+    print(resultant(p.forces))
+```
+
+Each printed vector is in nN in the original world coordinates. The single AIREBO vector is followed by four individual neural estimates. Use `resultant(p.forces).mean(axis=0)` before taking an ensemble norm.
