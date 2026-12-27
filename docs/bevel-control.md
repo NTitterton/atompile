@@ -64,6 +64,31 @@ The [frozen choices](../reports/bevel-control-validation.json) differ. The game 
 
 Test program 59 with input and output shifts of 1.750 and 1.000 Å. Compare it with program 14 at 1.500 and 1.125 Å. The mounting-only control is 58 and the controller-only control is 41. Include the baseline 40 and higher cap 81. This gives six distinct programs and 1,536 launches on 64 new installations, plus 192 finer and 64 longer trials.
 
+## What did the smaller motor deliver?
+
+**Increasing the feedback gain was enough to recover every start on these 64 installations.** The designer's program 59 and the simpler mean selection 14 each passed 256 of 256 launches. Using their gain with the original mounting (41) also passed all 256. Changing the mounting alone (58) recovered two of the four installations missed by the baseline.
+
+| Program | Starts at speed | Starts from rest | All four starts | Mean utility |
+| --- | ---: | ---: | ---: | ---: |
+| 40 · Baseline | 128 | 124 | 60/64 | 92.7015% |
+| 58 · Mount only | 128 | 126 | 62/64 | 95.1309% |
+| 41 · Controller only | 128 | 128 | 64/64 | 98.2038% |
+| 59 · Game | 128 | 128 | 64/64 | 98.3264% |
+| 14 · Mean | 128 | 128 | 64/64 | 98.3257% |
+| 81 · Baseline with a 3× cap | 128 | 115 | 51/64 | 81.3592% |
+
+The [paired gain](../reports/bevel-control.json) from the baseline to program 59 was **5.625 percentage points** (90% interval +1.898 to +9.398). On the 252 individual launches that both passed, the difference in mean credited delivery was just +0.123 points. Reliability accounted for most of the gain. Relative to changing the controller alone, adjusting the mounting added 0.123 points of utility (+0.042 to +0.213).
+
+The difference between self-play and mean selection was **+0.00066 percentage points** (−0.060 to +0.062). This comparison gives no evidence that the adversarial shortlist was useful here. These work fractions describe [mechanical energy accounting](bevel-motor.md) in the idealized model. The electrical cost of the motor and controller is unknown.
+
+### Where did the failures occur?
+
+Every failure in the [test table](../reports/bevel-control.csv) came from a forward start at rest that went too far. The allowed travel ends at 105% of the request. The four baseline misses reached 105.064% to 105.237%. Program 81 allowed more torque and overshot on 13 installations. The outcome depends on the tolerance.
+
+At 2.5 fs all 192 repeated launches kept the same grades. The eight installations selected for repeats did not include the overshoots. The uninterrupted three-turn check also used those eight. Programs 59 and 40 each passed all 32 extended launches, with 98.86% and 99.01% utility respectively. All 64 openings reproduced the original one-turn traces.
+
+The [flexible launch study](bevel-launch.md) asks a different question. It measures whether the speed at a motor end can represent the speed of an elastic gear rim.
+
 ## Play a training round
 
 Use the RL extra and a pinned Bevel Control snapshot. The [reader](../src/nanollm/bevel/control_data.py) requests the `train` splits of `programs`, `installations` and `launches`. Those three tables and the manifest suffice. It verifies the action grid, assigned errors, signed requests and grade rules before opening the game.

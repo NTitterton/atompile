@@ -1,0 +1,27 @@
+{
+  "kind": "dataset",
+  "sha256": "eb7f6d5fc7d7d88d1391f330241962e35afcd08a76097762cbb0e13b917529f4",
+  "files": 26,
+  "bytes": 4840469,
+  "counts": {
+    "pairs": {
+      "train": 1746,
+      "validation": 153,
+      "test": 256,
+      "repeat": 256,
+      "duration": 40,
+      "duration_repeat": 40
+    },
+    "starts": {
+      "train": 3492,
+      "validation": 306,
+      "test": 512,
+      "repeat": 512,
+      "duration": 80,
+      "duration_repeat": 80
+    }
+  },
+  "sources": "8f927b8b24651e6fac56e57edbf3dd61f8dc9d73596733acd694da9c7530cd46",
+  "command": "454924cc821691eee107cdd6a9595e037aa1c3705a0cdb91b9acb085eff318a9",
+  "reader": "8e93a3e68467ffd1b2ed49dcb1728cee6b458ba2d9ebf09c06dfad9146d1bc62"
+}

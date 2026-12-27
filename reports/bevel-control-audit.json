@@ -1,0 +1,20 @@
+{
+  "kind": "dataset",
+  "sha256": "a4f4cf0979f945371189d325a4d5895e869bec3f4fdf6495fb7bc376e7b3cafe",
+  "files": 28,
+  "bytes": 4274759,
+  "paths": 7296,
+  "training": 5184,
+  "roles": {
+    "game": 59,
+    "mean": 14,
+    "baseline": 40,
+    "mount": 58,
+    "controller": 41,
+    "extra": 81
+  },
+  "table": "e6943740a3b70073dfb30439cdb5525f5688896ca2661f8727211f1aeb81a135",
+  "protocol": "edfac92683fdc802635cbbd176b5d5f15b90b0e2a87a87a08d2f951ae8a21c77",
+  "sources": "a34e0309f1eb50b292a8734e16debd4d425762bf1ff24fa81223d46f53a15ec8",
+  "command": "e3d5906a8884c80e0b28c6643f2df9644b8496d43ed5d394890cce7d8acca7cc"
+}

@@ -46,6 +46,29 @@ For the main comparison use the marked anchors. Subtract the pilot force from th
 
 A diagnostic at the pilot mounting used 36 ps per tooth and 810 pN nm. The largest forward mesh reaction appeared at 7.745 ps. With the original anchors, the reaction fell from 6.092 to 0.431 nN as the atoms settled. The drive rim shifted by −0.48° and the output rim by +0.41°. The largest site displacement was 1.47 Å. The norm of the free forces reached 0.00460 eV/Å after 274 iterations. The number of extra C–H pairs inside 1.8 Å rose from zero to 67, all within individual gears and at distances above 1.78 Å. This example set the convergence and compute budget.
 
+## Did the selected mounting reduce the force after relaxation?
+
+**The primary comparison could not distinguish the two mountings.** At the same pairs of angles, with marked anchors fixed, the selected build averaged 0.442 nN after relaxation and the pilot 0.446 nN. The difference was −0.0041 nN with a 90% interval of −0.0119 to +0.0047. Fixing both entire tubes changed the sign. Those measurements also fit a zero difference.
+
+The [record of all 774 jobs](../reports/bevel-flex.csv) contains **766 completed minimizations**. At the pilot's forward peak on installations 9 and 20, placing either 1858 or 1856 at those angles put sites on different components inside a reactive cutoff. Both support choices were excluded for each, accounting for the eight missing results. All other jobs reached the force tolerance and passed the checks. Excluding these difficult poses limits the primary comparison to the 30 installations with all four matched readings.
+
+| Angles compared | Support | Installations | Before, selected minus pilot (nN) | After (nN) | 90% interval after (nN) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Same angles | Anchors | 30 | +2.508 | −0.0041 | −0.0119 to +0.0047 |
+| Same angles | Tubes | 30 | +2.508 | +0.0038 | −0.0014 to +0.0094 |
+| Each at its own peak | Anchors | 32 | −0.398 | +0.0107 | −0.0045 to +0.0273 |
+| Each at its own peak | Tubes | 32 | −0.398 | +0.0234 | +0.0075 to +0.0413 |
+
+**Why does the initial comparison change sign?** Replaying a mounting at its own peak uses an angle it actually reached. Matching the angles also forces each mounting through the other design's peak poses. That can create much closer contacts. The peak from rigid motion and the result of holding both angles fixed while the other atoms settle answer different questions.
+
+Releasing the free sites changed the contact substantially. With marked anchors, the median largest displacement anywhere in a warm assembly was 1.40 Å. The median absolute shifts of drive and output rim angle were 0.142° and 0.168°. Changing just the drive tube rotation from build 1856 to 1858 left the rigid mesh forces equal. After relaxation the selected build averaged 0.0034 nN less with marked anchors (−0.0118 to +0.0036) and 0.0090 nN less with tubes held fixed (−0.0171 to −0.0023). See the [full comparisons](../reports/bevel-flex.json) for the sensitivity to supports.
+
+At the separate cold failure of 1858 the mesh force fell from 8.046 to 0.558 nN with marked anchors. The drive rim retreated 0.671° and the output rim moved 0.639°. This static endpoint cannot tell us how much of the original impulse reaches a moving gear. The [driven experiment](bevel-launch.md) records both ends and both rims during a short launch.
+
+### Did the exported forces reproduce?
+
+The [Mac audit](../reports/bevel-flex-audit.json) recovered 387 starting structures and 766 relaxed ones. Four starting structures have coordinates only. The [Linux recheck](../reports/bevel-flex-replay.json) evaluated the other 1,149 structures in a separate LAMMPS build. Across 34,787,124 force components the largest absolute difference was 2.21 × 10⁻¹⁰ eV/Å or less. The largest energy difference was below 2.77 × 10⁻¹⁰ eV. Both builds used the same force field, so this measures numerical agreement.
+
 ## Reproduce the comparison
 
 Start from the saved [bearing game](bevel.md#reproduce-the-design-game) reports in a checkout with the original LAMMPS source tree `lammps-stable_22Jul2025_update3` at its root. Keep previous reports separately when measuring on a different build. Each process needs one CPU. Concurrent copies of the measurement command use the same file locks and skip complete poses.

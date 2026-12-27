@@ -1,0 +1,108 @@
+{
+  "kind": "dataset",
+  "sha256": "eb7f6d5fc7d7d88d1391f330241962e35afcd08a76097762cbb0e13b917529f4",
+  "files": 26,
+  "bytes": 4840469,
+  "studies": {
+    "bidirectional": {
+      "trials": 3856,
+      "steps": 2931406884,
+      "selection": "ba38553e590f5b42a9aad28066ac2f4a9629d0a981632779fb71889b8edefaa5",
+      "roles": {
+        "reference": [
+          "parallel",
+          121.55,
+          3.5,
+          0.5,
+          0
+        ],
+        "overall": [
+          "parallel",
+          121.25,
+          6,
+          0.5,
+          0.25
+        ],
+        "parallel": [
+          "parallel",
+          121.25,
+          6,
+          0.5,
+          0.25
+        ],
+        "flipped_parallel": [
+          "opposed",
+          121.25,
+          6,
+          0.5,
+          0.25
+        ],
+        "opposed": [
+          "opposed",
+          121.25,
+          3.5,
+          0.46,
+          -0.23
+        ],
+        "flipped_opposed": [
+          "parallel",
+          121.25,
+          3.5,
+          0.46,
+          -0.23
+        ]
+      },
+      "readings": "287d8e7b1a550f8b824e258c9b2fe80aefac4082dc0595172cf1e0cde057037d"
+    },
+    "tooth-index": {
+      "trials": 1126,
+      "steps": 1203840000,
+      "selection": "fd4ed270a6a579e87be57b1325342c5ce1af94714f239af2a65602c33fd10f3d",
+      "roles": {
+        "reference": [
+          0
+        ],
+        "overall": [
+          3
+        ],
+        "static": [
+          4
+        ]
+      },
+      "readings": "6a82b6fd262a71b3c45c16b3e6bb860e81b9c4f9d25e76568bbc802fc17dbf7f"
+    }
+  },
+  "games": {
+    "parallel": {
+      "designs": 81,
+      "triples": 84,
+      "steps": 16384,
+      "value": 0.2602748314358821
+    },
+    "opposed": {
+      "designs": 81,
+      "triples": 84,
+      "steps": 16384,
+      "value": 0.2692324292817845
+    },
+    "index": {
+      "designs": 31,
+      "triples": 84,
+      "steps": 16384,
+      "value": 0.2097894466834715
+    }
+  },
+  "unique_training_pairs": 1737,
+  "shared_nominal": [
+    "071ac07788c939e6775a60fc28fd1386ef357d7d77b4bbf858a4baf8eef61ec6"
+  ],
+  "installations": {
+    "duration": 16,
+    "duration_repeat": 16,
+    "repeat": 64,
+    "test": 64,
+    "train": 9,
+    "validation": 33
+  },
+  "reader": "9f63c501ea2112feb6c1b24681c9268cd2b8c825f4ea33948f604618b375a9af"
+}

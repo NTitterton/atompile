@@ -395,7 +395,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 12 additional datasets and 3 experimental adapters. Both hosts verified all 286 files, 4,559,614,956 bytes. These folders live under `artifacts/experiments`. The datasets occupy 4,379,903,763 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 15 additional datasets and 3 experimental adapters. Both hosts verified all 368 files, 5,087,437,852 bytes. These folders live under `artifacts/experiments`. The datasets occupy 4,907,726,659 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -405,8 +405,11 @@ The [research index](../reports/experiments.json) covers 12 additional datasets 
 | [cycle-play](#learn-from-the-five-proposals) | 4,800 complete games, 24,000 placements, 27,724 distinct full-cycle motions | Learn from all four outcomes per action or compare proposals in self-play |
 | [full-turns](full-turns.md) | 10,944 prompts and GPT-OSS states, 820,800 placements, 147,072 distinct motions and 3,283,200 grades | Fit policies with all 75 actions and evaluate a single proposal under four conditions |
 | [bevel](bevel.md#read-the-bearing-game-as-data) | 10,092 atoms, 2,592 right-angle builds, 31,896 prescribed-speed records and 1,018 torque launches | Recover initial structures, play the bearing game or compare speed feedback with a fixed motor |
+| [bevel-control](bevel-control.md#play-a-training-round) | 82 programs, 96 installations and 7,296 launches including repeats | Choose a mount and motor settings to start in both directions |
+| [bevel-flex](bevel-flex.md#read-the-contact-pairs) | 387 initial structures, 766 minimized structures and 11,595,708 force vectors | Study the effect of relaxing both gears and bearings at a frozen shaft angle |
 | [edited-fields](joint-design.md#read-the-edited-atom-positions) | 15 gear pairs, 137,592,000 stationary poses and 227,700 motion estimates | Reconstruct each cut and learn how changes to the teeth affect force and torque |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
+| [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |
 | [contact-training](#train-on-the-contact-sites) | 2,445 frames, 2,446 sites, 2,141 force questions | Study C/H contacts resembling a rim hydrogen and a bushing |
 | [matched](#matched-science) | 129,210 questions and answer keys, 121,670 supervised rows | Separate structural evidence from element and answer frequencies |

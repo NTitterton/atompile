@@ -34,6 +34,28 @@ The [frozen decision](../reports/bidirectional-choice.json) follows 2,916 develo
 
 The parallel winner earned positive credit in both directions on **8 of 17** validation installations and forward only on the other nine. The opposed winner did so in both directions on seven, forward only on three and reverse only on seven. Keep both winners and both orientation controls for the 32-installation test. Changing the orientation alone distinguishes a benefit from turning the upper track over from the effects of choosing different positions.
 
+## Could the same drive start in either direction?
+
+The selected parallel layout passed **both signs on 13 of 32 new installations**, up from four with the reference. The [paired comparison](../reports/bidirectional.json) estimates a **24.43 percentage point gain** in work credited to the weaker direction, with a 90% interval of +13.82 to +35.27 points. Eleven installations gained a two-way pass, two lost one and two passed with either layout. The main change was that more gears could run in reverse. Four fewer could run forward.
+
+| Layout at 5 fs | Forward | Reverse | Both | Weaker direction | Mean of both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reference | 28 | 4 | 4 | 9.92% | 40.19% |
+| Parallel, chosen on validation | 24 | 16 | 13 | 34.35% | 53.23% |
+| Turn over its upper pair | 15 | 22 | 12 | 31.98% | 49.38% |
+| Opposed finalist | 23 | 20 | 15 | 38.89% | 55.87% |
+| Turn that upper pair upright | 25 | 9 | 6 | 15.33% | 43.44% |
+
+Each row uses the same 32 installations. The last two columns average credited work after giving failures zero. On the only **two** installations where both reference and selected designs passed both ways, the weaker direction averaged 79.74% and 83.76%, respectively. That comparison alone gives little information about efficiency on successful machines.
+
+**Orientation depended on the rest of the mounting.** Changing only the upper orientation at the parallel optimum cost 2.37 points (90% interval −18.28 to +13.52). At the opposed optimum, turning the upper pair over gained 23.56 points (+10.52 to +36.62). The opposed finalist led the selected layout by 4.54 points (−8.73 to +17.73). It had no reverse phase failures, though nine reverse launches exceeded the support limit. Thirteen reverse launches of the parallel winner missed the phase bound. The validation choice stands.
+
+### What lasted for three turns?
+
+For the first eight installations, the reference passed in both directions on installation 1, the parallel winner on 0 and the opposed finalist on 0 and 3. The parallel winner sustained all eight forward runs and just one reverse run. These are test installations 0 through 7 in the [table](../reports/bidirectional.csv), a small subset of the one-turn experiment. A reliable reversible reduction remains an open problem.
+
+Repeating at 2.5 fs preserved every two-way pass and fail decision at both durations. One individual grade changed at one turn. The upright control for the opposed finalist passed the forward test at installation 18 after failing the late speed check at 5 fs. The primary estimated gain changed by less than 0.0001 percentage point. Both hosts recovered all 3,856 launches from the [archive](../reports/bidirectional-runs.json.gz), including 18 unchanged controls from the starting study.
+
 ## Reproduce
 
 Build the native contact and dynamics libraries. Use a [v1 snapshot](../RELEASE.md) at `artifacts/snapshots/v1/atompile` or use the [41.59 MB rotor download](../RELEASE.md#download-selected-tables) and append `--snapshot artifacts/tables/atompile` to each measurement and contact check. Run each measurement step with `--workers N`. Jobs claim individual motions using file locks. Restarting after interruption rechecks saved records. Run the matching `--verify` after all workers exit. It requires every signed command and stores the complete ordered table used in the next decision.

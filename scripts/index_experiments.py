@@ -244,6 +244,158 @@ def edited_dataset(folder, reports, record, receipt):
         raise ValueError("Unexpected edited field contents or checks")
 
 
+def flex_dataset(folder, reports, record, receipt):
+    origin = folder / "provenance"
+    audit = read(reports / "bevel-flex-audit.json")
+    impl = read(reports / "bevel-flex-replay.json")
+    source = digest(reports / "bevel-flex-runs.json.gz")
+    counts = read(folder / "manifest.json")["counts"]
+    table = read(reports / "bevel-flex.json")
+    n = table["all_poses"]["measured"]
+    if n % 2:
+        raise ValueError("Both supports must have a common starting state")
+    facts = dict(starts=387, settled=n, archive=source, force_vectors=(n + n // 2) * 10092)
+    if (
+        record
+        != dict(
+            **receipt,
+            **facts,
+            counts=counts,
+            command=digest(Path("scripts/bevel_flex_package.py")),
+            reader=digest(Path("src/nanollm/bevel/relaxed.py")),
+        )
+        or audit != dict(**receipt, **facts, script=digest(Path("scripts/check_bevel_flex.py")))
+        or impl["dataset"] != record["sha256"]
+        or impl["states"] != 387 + n
+        or impl["components"] != 3 * facts["force_vectors"]
+        or impl["check"] != digest(Path("scripts/recompute_flex.py"))
+        or impl["potential"] != read(origin / "bevel-flex-plan.json")["potential"]
+        or max(impl["max_force_ev_a"], impl["max_energy_ev"]) > 2e-6
+        or table["archive"] != source
+        or digest(origin / "bevel-flex-runs.json.gz") != source
+        or table != read(origin / "bevel-flex.json")
+        or counts
+        != {
+            "contacts": {"test": 774},
+            "states": {"test": 387 + n},
+            "sites": {"test": 10092},
+            "bonds": {"test": 14810},
+        }
+    ):
+        raise ValueError("Different relaxation conditions or force audit")
+
+
+def control_dataset(folder, reports, record, receipt):
+    source = folder / "provenance"
+    counts = read(folder / "manifest.json")["counts"]
+    checks = read(reports / "bevel-control-audit.json")
+    score = read(reports / "bevel-control.json")
+    files = read(source / "sources.json")
+    plan = digest(source / "bevel-control.json")
+    facts = dict(**receipt, protocol=plan, sources=digest(source / "sources.json"))
+    phases = ("train", "validation", "test", "repeat", "duration")
+    counts_by_stage = counts["launches"]
+    labels = read(source / "bevel-control-validation.json")["roles"]
+    if (
+        plan != digest(Path("configs/bevel-control.json"))
+        or score["protocol"] != plan
+        or labels != score["roles"]
+        or record
+        != dict(
+            **facts,
+            counts=counts,
+            command=digest(Path("scripts/bevel_control_package.py")),
+            reader=digest(Path("src/nanollm/bevel/control_data.py")),
+        )
+        or checks
+        != dict(
+            **facts,
+            paths=sum(counts_by_stage.values()),
+            training=5184,
+            roles=labels,
+            table=score["table"],
+            command=digest(Path("scripts/check_bevel_control.py")),
+        )
+        or counts_by_stage["train"] != 5184
+        or set(counts_by_stage) != set(phases)
+        or counts["programs"] != {"train": 81, "control": 1}
+        or counts["installations"] != {"train": 16, "validation": 16, "test": 64}
+        or digest(source / "outcomes.json") != digest(reports / "bevel-control.json")
+        or score["table"] != digest(reports / "bevel-control.csv")
+        or set(score["records"]) != set(phases)
+        or set(files) != set(phases)
+    ):
+        raise ValueError("Changed capped motor report or tables")
+    for stage in phases:
+        p = "bevel-control-" + stage
+        entry = files[stage]
+        actual = digest(reports / (p + ".json.gz"))
+        expected = dict(table=actual, measurements=entry["results"])
+        if stage in phases[:2]:
+            expected["decision"] = digest(reports / (p + ".json"))
+            if expected["decision"] != digest(source / (p + ".json")):
+                raise ValueError("Changed capped-motor strategy")
+        if (
+            score["records"][stage] != expected
+            or entry["archive"] != actual
+            or entry["plan"]["count"] != counts_by_stage[stage]
+            or entry["plan"]["protocol"] != plan
+        ):
+            raise ValueError("Mismatched torque panel")
+
+
+def cold_dataset(folder, reports, record, receipt):
+    p = folder / "provenance"
+    counts = read(folder / "manifest.json")["counts"]
+    audit = read(reports / "cold-starts-audit.json")
+    sources = read(p / "sources.json")
+    measured = counts["starts"]
+    if (
+        record
+        != dict(
+            **receipt,
+            counts=counts,
+            sources=digest(p / "sources.json"),
+            command=digest(Path("scripts/cold_package.py")),
+            reader=digest(Path("src/nanollm/transmission/cold.py")),
+        )
+        or audit["reader"] != digest(Path("scripts/check_cold.py"))
+        or any(audit[k] != v for k, v in receipt.items())
+        or set(counts) != {"starts", "pairs"}
+        or measured
+        != dict(train=3492, validation=306, test=512, repeat=512, duration=80, duration_repeat=80)
+        or measured != {k: 2 * v for k, v in counts["pairs"].items()}
+        or audit["unique_training_pairs"] != 1737
+        or set(audit["games"]) != {"parallel", "opposed", "index"}
+        or audit["installations"]
+        != dict(train=9, validation=33, test=64, repeat=64, duration=16, duration_repeat=16)
+        or set(sources) != {"bidirectional", "tooth-index"}
+        or digest(p / "tooth-static.json") != digest(reports / "tooth-static.json")
+    ):
+        raise ValueError("Changed paired launch tables or game")
+    for name, n in (("bidirectional", 3856), ("tooth-index", 1126)):
+        result = read(reports / f"{name}.json")
+        check = audit["studies"][name]
+        locked = read(reports / f"{name}-choice.json")
+        if (
+            digest(p / f"{name}-choice.json") != digest(reports / f"{name}-choice.json")
+            or result != read(p / f"{name}-outcomes.json")
+            or result["protocol"] != digest(p / f"{name}.json")
+            or result["protocol"] != digest(Path("configs") / f"{name}.json")
+            or result["protocol"] != locked["protocol"]
+            or result["trials"] != n
+            or check["trials"] != n
+            or check["steps"] != result["steps"]
+            or check["roles"] != result["roles"]
+            or check["roles"] != locked["comparison"]
+            or check["readings"] != result["readings"]
+            or result["readings"] != digest(reports / f"{name}.csv")
+            or result["archive"] != digest(reports / f"{name}-runs.json.gz")
+            or any(sources[name][k] != result[k] for k in ("shortlist", "selection"))
+        ):
+            raise ValueError("Changed bidirectional design or launch archive")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -259,6 +411,9 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "cold-starts": read(reports / "cold-starts-dataset.json"),
+        "bevel-control": read(reports / "bevel-control-dataset.json"),
+        "bevel-flex": read(reports / "bevel-flex-dataset.json"),
         "edited-fields": read(reports / "edited-fields.json"),
         "bevel": read(reports / "bevel-dataset.json"),
         "full-turns": read(reports / "full-turns.json"),
@@ -271,6 +426,9 @@ def index(root, reports):
     full_dataset(root / "full-turns", reports, machines, records["full-turns"], out["full-turns"])
     bevel_dataset(root / "bevel", reports, records["bevel"], out["bevel"])
     edited_dataset(root / "edited-fields", reports, records["edited-fields"], out["edited-fields"])
+    flex_dataset(root / "bevel-flex", reports, records["bevel-flex"], out["bevel-flex"])
+    control_dataset(root / "bevel-control", reports, records["bevel-control"], out["bevel-control"])
+    cold_dataset(root / "cold-starts", reports, records["cold-starts"], out["cold-starts"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

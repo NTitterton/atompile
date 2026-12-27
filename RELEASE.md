@@ -136,8 +136,11 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [cycle-play](https://huggingface.co/datasets/nicktitterton/atompile/tree/cycle-play) | Train a five-way selector on 4,800 games with full-cycle outcomes |
 | [full-turns](https://huggingface.co/datasets/nicktitterton/atompile/tree/full-turns) | Train on [all 75 positions](docs/full-turns.md) with short measurements and four complete-cycle conditions for each |
 | [bevel](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel) | Play the [bearing game](docs/bevel.md#play-the-bearing-game) on 2,592 designs and [check the motor](docs/bevel-motor.md#which-builds-worked-under-finite-torque) under finite torque |
+| [bevel-control](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-control) | Tune a [motor with a hard torque limit](docs/bevel-control.md#what-did-the-smaller-motor-deliver) using 7,296 launches, 4.27 MB |
+| [bevel-flex](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-flex) | Recover [AIREBO forces](docs/bevel-flex.md#did-the-selected-mounting-reduce-the-force-after-relaxation) before and after relaxation, 519 MB |
 | [edited-fields](https://huggingface.co/datasets/nicktitterton/atompile/tree/edited-fields) | Compare 14 [edits to two rotors](docs/joint-design.md#read-the-edited-atom-positions) against the intact pair at 9,172,800 poses each, 3.86 GB |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
+| [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |
 | [contact-training](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-training) | Train on 2,141 local force questions near selected hydrocarbon contacts |
 | [moving-contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/moving-contacts) | Inspect force estimates for the same fragments during motion |

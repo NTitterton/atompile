@@ -50,13 +50,13 @@ These are pass counts. The [weighted score](docs/training.md#held-out-placement-
 
 **A longer motor test caught a failure.** With a torque source and a movable shaft on that larger pair, [keeping the mount unchanged](docs/commission.md#what-happened-over-three-turns) passed 52 of 64 fresh installations. The model selected after a one-turn validation passed 41 and the best self-play checkpoint passed 40. The adjustments helped some slow drives but introduced 18 tracking failures.
 
-**The [right-angle gears](docs/bevel.md#did-the-selected-machine-improve-on-fresh-installations) worked in both directions on 32 of 32 installations**, up from 21 for the pilot. In a separate game a designer picked shaft positions and tube angles against a tester choosing mounting errors. On the 53 launches both designs passed, the work fraction rose from 85.00% to 91.31%. The selected assembly passed 16 of 16 longer launches and 15 of 16 cold starts. At prescribed speed, its peak torque still reached 24 times the load. [Inspect two installations](examples/bevel/selected.html) and compare the same instant on three builds.
+**The [right-angle gears](docs/bevel.md#did-the-selected-machine-improve-on-fresh-installations) worked in both directions on 32 of 32 installations**, up from 21 for the pilot. In a separate game a designer picked shaft positions and tube angles against a tester choosing mounting errors. On the 53 launches both designs passed, the work fraction rose from 85.00% to 91.31%. The selected assembly passed 16 of 16 longer launches and 15 of 16 cold starts. At prescribed speed, its peak torque still reached 24 times the load. [Inspect two installations](examples/bevel/selected.html) and compare the same instant on three builds. With a [smaller motor](docs/bevel-control.md#what-did-the-smaller-motor-deliver), both self-play and mean selection passed all four starts at 64 of 64 installations. [Relaxing the atoms](docs/bevel-flex.md#did-the-selected-mounting-reduce-the-force-after-relaxation) largely erased the difference in static mesh forces at matched angles.
 
 **The [4:1 reduction test](docs/four-to-one.md#where-did-the-output-stop) exposed a limit of the available designs.** The frozen motor policy chose the same two cuts at all 64 installations. None of the 16 choices passed any of the 4,096 trials. Even the best full-duration run achieved only 70% of the requested rotation. This test cannot separate policies by work credit. A separate [engineering study with a flywheel](docs/four-to-one.md#did-the-extra-inertia-help) reached nearly one turn at the nominal load. Its three-turn test exceeded the support limit on both computers at the finest integration step. A [softer support](docs/four-to-one.md#did-the-softer-support-help) brought that nominal peak under 8 nN but missed the required speed. Both supports failed every new overload.
 
 **A [speed controller](docs/feedback.md#did-live-feedback-improve-the-drive) improved a separate 4:1 design.** With two gear tracks and a flywheel, the controller passed 20 of 32 fresh starts, compared with 15 for scheduled torque and 11 for replay of an earlier run. Assigning zero to failures, delivery rose from 39.8% to 53.0% over scheduled torque. On 13 common successes it fell from 84.8% to 84.3%. All eight reverse starts failed. Inspect the [contact between the two gears](examples/large/governor.html) in 144 recorded launches or change torque every picosecond in the [live control environment](docs/starting-speed.md#try-a-new-controller).
 
-**[Rotating just one of the 4:1 gears](docs/tooth-index.md#what-changed-on-32-fresh-installations) by three teeth improved two-way cold starts.** Seven of 32 installations passed both directions, up from one. The static rule chose four teeth and reached six. In the longer test none of eight installations passed both directions at both durations.
+**[Rotating just one of the 4:1 gears](docs/tooth-index.md#what-changed-on-32-fresh-installations) by three teeth improved two-way cold starts.** Seven of 32 installations passed both directions, up from one. The static rule chose four teeth and reached six. In the longer test none of eight installations passed both directions at both durations. On a separate panel, [varying shaft position and orientation](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) improved the selected design from 4 to 13 of 32 two-way passes. Only one of eight worked for three turns.
 
 **AtomPile is larger than the training run.** We [verified 2.268 TB](docs/data.md) of inputs from 61 sources and kept 36,028,913 structures with 1,217,739,432 atom positions. The [model curricula](docs/training.md#data-boundaries) use subsets of the questions and simulated briefs. For new training, start with the 2,955,770 questions in `tasks_aligned`. The [ANI-2x audit](docs/data.md#independent-alignment-with-the-authors-archive) found 498,857 retained rows with different site ordering. The release keeps the original labels to reproduce earlier runs. A [search for compressed contacts](docs/data.md#what-the-search-found) found just 57 matching hydrogen sites in the Carbon training split. All 57 are in a separate [force training supplement](docs/data.md#train-on-the-contact-sites). Including structures with other elements raises the count to 282. None match the [eight neighbor distances](docs/data.md#how-close-is-the-rest-of-the-neighborhood) within 0.05 Å.
 
@@ -152,6 +152,15 @@ To test an installation of unedited gears, give two players the same brief and r
 ```sh
 uv run --isolated --frozen --no-dev nanollm turns simulate artifacts/placement \
   --request examples/briefs/cycle-placement.json --left short-league --right 121
+```
+
+### Choose the teeth and mounting together
+
+Use a [saved GPT-OSS observation](docs/joint-design.md#ask-for-an-edited-assembly) and the new policy to select a gear edit, write out the atoms and compare it with the intact pair on one installation. A checkout contains the required inputs. If you installed a wheel, run `nanollm joint fetch` once to retrieve the additional 19.14 MB.
+
+```sh
+uv run --isolated --frozen --no-dev nanollm joint choose --index 1
+uv run --isolated --frozen --no-dev nanollm joint simulate artifacts/joint --index 1 --draw 480
 ```
 
 ## Turn a corner

@@ -1,0 +1,26 @@
+{
+  "kind": "dataset",
+  "sha256": "120dc44073f008d05812c68a49b377c1e513e46afbabb22c81fcf1c587dd29bc",
+  "files": 28,
+  "bytes": 518707668,
+  "counts": {
+    "sites": {
+      "test": 10092
+    },
+    "bonds": {
+      "test": 14810
+    },
+    "states": {
+      "test": 1153
+    },
+    "contacts": {
+      "test": 774
+    }
+  },
+  "starts": 387,
+  "force_vectors": 11595708,
+  "settled": 766,
+  "archive": "02477471cd748e8a9d8fbf702b18674acd10306793f0286e24a4f69616369ade",
+  "command": "8e0ebcc1b1f41afa4abcc738b217425383923afe5c904948b61b22eabf35c958",
+  "reader": "a8764c0fc214391f79de63741f6dd9008ac108e8e819e2c4bf54580be48fba81"
+}

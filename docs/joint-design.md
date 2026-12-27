@@ -295,6 +295,43 @@ After measuring and verifying `test` and `refine`, run `python scripts/joint_res
 - `restore_teeth` returns to the intact pair at the chosen mounting. `restore_mount` moves the chosen teeth to the intact proposal's mounting. Each swap uses the same four hidden errors. The three `best` controls choose from all available positions by **approximate** mean work before seeing a direct outcome.
 - The CSV gives the code, program number, four pass flags, four credited fractions and score per decision. The request index starts at one within S8–H16. Several rows may refer to a single experiment. For the refinement check count each distinct installation, program, code and condition once.
 
+## Ask for an edited assembly
+
+Use `nanollm joint` after installing the core package. No Torch or GPU is needed for the 320 saved S8–H16 observations. The selector replays the first-stage placement network against the estimated motions of all 15 programs. It then evaluates the joint designer and tester for the eight programs in one menu. The test outcomes are never inputs to this command.
+
+In a source checkout, all three files are already present. With a wheel, run `nanollm joint fetch` once. It downloads up to 19,135,573 bytes from [a pinned GitHub revision](https://github.com/NTitterton/atompile/tree/965ac521d6537108a71360159c1e84a4d9c283ad) to `$XDG_CACHE_HOME/nanollm/joint` (default `~/.cache/nanollm/joint`). Each file is checked for byte length and SHA-256 before use. To supply the two policies yourself, use `fetch --table-only` and pass `--weights` to the commands below. The selection and simulation commands always work offline once the inputs are present.
+
+```sh
+nanollm joint fetch
+nanollm joint fetch --verify
+nanollm joint choose --index 1
+nanollm joint choose --index 1 --library matched --policy direct
+nanollm joint choose --index 1 --policy league --out suggested.json
+nanollm joint simulate runs/edited-demo --index 1 --draw 480 --against intact --workers 2
+```
+
+Use an **S8–H16 index** from 1 to 320 in the original order for this pair. The whole Full Turns set uses a different 1–960 index. For a new S8–H16 request, supply `--state observation.safetensors` in place of `--index`, using the [recording guide](fast-turns.md#use-one-prompt-on-another-computer). The first-stage policy requires a GPT-OSS observation even when the final selector is `no_state`. Replaying an observation does not re-encode the text.
+
+| Option | Decision |
+| --- | --- |
+| `league` | Self-play designer on this menu, the default |
+| `direct`, `supervised`, `no_state` | Three fitted comparisons using the same first-stage proposals |
+| `intact`, `first_edit`, `fixed` | Uncut teeth, first edit, or best training program by measured average |
+| `estimated` | Best estimated score among the eight proposals |
+| `search`, `search_intact` | Best approximate mean delivery over all 600 or 75 positions |
+
+Use `--seed` for a single chooser fit. Without it, the chooser averages the three action distributions. The first-stage selector always uses the original ensemble. The `probabilities` in each proposal are probabilities of selecting that design. They are not predicted probabilities of passing. `stress` gives the learned tester distributions. An estimated score of zero may mean that no candidate survived a screening criterion.
+
+### Check a proposal under load
+
+The [direct simulator](../src/nanollm/gears/joint_live.py) builds a private copy of its kernels with a C11 compiler. It recomputes the initial two-pitch observation from the original uncut machine before testing either design. A mismatch with the language observation stops the run.
+
+- `--draw` takes an unsigned 32-bit integer to make a new reproducible installation, shared by both players. Omitting it uses the study's deviations for that prompt. `--refine` adds the 2.5 fs integrations. Repeated choices share measurements.
+- `--against` takes the same names as `--policy`. To propose your own comparison, replace `--against intact` with `--manual 1 220` for program 1 at the central trial position. Manual choices can use any of the 15 programs.
+- The new folder contains `decision.json` and `measurements.json`. Each seated nominal launch gives a `pose.xyz` and a `pose.npz` with atomic numbers, positions in Å, zero-based bonds, driver count and starting pose. Folder names contain the program number followed by the XYZ code. The nominal pose includes installation error. A machine can seat and still fail in operation.
+
+On a clean wheel install on the Mac, the first example selected program 1 with XYZ code 201, installing 15,792 atoms at 81.10 Å spacing and −4.00 Å axial shift. Draw 480 produced one successful launch out of four at 5 fs (5.26% utility) and zero successes for the intact pair at 401. Eight trajectories were needed. The measured result is for one installation. Repeated runs on that installation do not replace the paired test or validate a material.
+
 ## Play the joint design game
 
 This [dataset](../cards/joint-design.md) uses two small tables for the game. The `requests` table has the printed task, language-model state, menu of mountings and features of the candidates. The matching `payoffs` table holds four measured grades per candidate. `Requests.open` works with no payoff files on disk. `Game.open` reads the two tables only for the requested split. Keep all test data closed until after committing your choices.

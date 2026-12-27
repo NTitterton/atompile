@@ -1,0 +1,33 @@
+{
+  "script": "a98615d65d457409e2aa38b54f6e601c979523e858878af5bde0afd43a794e67",
+  "reader": "89ba77ca0beaa2437989019855240dc1286c57b1dfc84e677e7b4151abb836f4",
+  "forecasts": "343903b29d86dd0082fe6eecf44358842ca0a3402156e17ddb6f103157f94b5f",
+  "lock": "2edcb575f763735d13248aea2915ef6addda891b3f1f4c8b3e030219ca55ca10",
+  "protocol": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+  "menu": "eb6b3279f7e9135aae76bad49b7ad53dd210aeb3e14983b5dc80c2406ee5f587",
+  "models": {
+    "suggested": {
+      "requests": 320,
+      "proposals": 2560,
+      "programs": 2560,
+      "locked": 896,
+      "searches": 640,
+      "weights": "f376984dd514117be63d128fa4626896f19ceadb40117b6d71ec6b462b10081f",
+      "choices": "ad69edcc737b5051ec2ddc8c6770656683d7d47e45506da17793dc941eff9b74"
+    },
+    "matched": {
+      "requests": 320,
+      "proposals": 2560,
+      "programs": 2560,
+      "locked": 896,
+      "searches": 640,
+      "weights": "f7177ab8ff6b02387a476ecce2bea1259ed4f1aaa17d1a3ab07fe1eb4db8f6b7",
+      "choices": "872b716daa319ef6d09d4f7316512c484b98b66838f5b39f96503e70df2dc01d"
+    }
+  },
+  "check_stages": [
+    "train",
+    "validation",
+    "test"
+  ]
+}

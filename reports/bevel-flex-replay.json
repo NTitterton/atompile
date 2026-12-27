@@ -1,0 +1,21 @@
+{
+  "dataset": "120dc44073f008d05812c68a49b377c1e513e46afbabb22c81fcf1c587dd29bc",
+  "check": "af80e2444cfb0dabffdac1a175508c5e4181a182a58be6966d0d61e2cf099b1f",
+  "machine": "aarch64",
+  "system": "Linux",
+  "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+  "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+  "lammps": 20250722,
+  "states": 1153,
+  "counts": {
+    "rigid": 383,
+    "anchors": 383,
+    "tubes": 383,
+    "no_force": 4
+  },
+  "components": 34787124,
+  "max_energy_ev": 2.764863893389702e-10,
+  "energy_state": "062-1858-anchors",
+  "max_force_ev_a": 2.204590907259194e-10,
+  "force_state": "064-1280-tubes"
+}

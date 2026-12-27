@@ -1,0 +1,37 @@
+{
+  "kind": "dataset",
+  "sha256": "a4f4cf0979f945371189d325a4d5895e869bec3f4fdf6495fb7bc376e7b3cafe",
+  "files": 28,
+  "bytes": 4274759,
+  "counts": {
+    "sites": {
+      "train": 10092
+    },
+    "bonds": {
+      "train": 14810
+    },
+    "programs": {
+      "train": 81,
+      "control": 1
+    },
+    "installations": {
+      "train": 16,
+      "validation": 16,
+      "test": 64
+    },
+    "supports": {
+      "train": 8192
+    },
+    "launches": {
+      "train": 5184,
+      "validation": 320,
+      "test": 1536,
+      "repeat": 192,
+      "duration": 64
+    }
+  },
+  "sources": "a34e0309f1eb50b292a8734e16debd4d425762bf1ff24fa81223d46f53a15ec8",
+  "reader": "704ddeb8d9c09b602b7eca49fd51394a387d99bdf39883a99eff4375231d5264",
+  "command": "e436fb44af8967cf90b60b1e7910268fe70df7bf0f77b42003bf583c599581f0",
+  "protocol": "edfac92683fdc802635cbbd176b5d5f15b90b0e2a87a87a08d2f951ae8a21c77"
+}

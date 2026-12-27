@@ -21,8 +21,11 @@ SUPPLEMENTS = (
     "cycle-play",
     "screens",
     "governor",
+    "cold-starts",
     "edited-fields",
     "bevel",
+    "bevel-flex",
+    "bevel-control",
     "full-turns",
 )
 FULL_HEAD = "full-turns-output-v1"
