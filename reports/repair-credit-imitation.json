@@ -1,0 +1,516 @@
+{
+  "observations": "fa93e2bd1eb0ecf2bef7fbb3e023f8ce94e847f84194955876f1faa36e2cf2e3",
+  "checkpoints": {
+    "protocol": "d25cf8107ca4c3bac6a9776133d2560712caa6586a04b4dd42c5cbd71ff0a3ce",
+    "reference": {
+      "supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+      "updates": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+      "base": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "sft": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+      "league": "2ca36e014570b567a15491f8bb902528963ed4e980e2bbf75cfe25e2e7417fba"
+    },
+    "slots": {
+      "base": "random",
+      "sft": "gain",
+      "league": "preference"
+    },
+    "weights": {
+      "random": "301226c6749a9a2d2118a239f50e6e1f58c82306a9481b7f280b7bc24fc4b45f",
+      "gain": "b7e309e9620d53bbe80e8cb5d1ca96fce02b61760b94ea84dbc7d21090cdb3b3",
+      "preference": "d8d413b72c05664d12108078271c338eef18c7d22bffdf2bc34ef6de35777d52"
+    },
+    "training": {
+      "random": "d5270d98fde81c73cc3a4baf28ef3dd593782bd0fa20d5133568729c717e040a",
+      "gain": "c86e3f5118c6a536c9b6bfed984918498ea21ec0922058fe97ee8c5800906ac0",
+      "preference": "aa6b5a54faea2b6a23973cf4bf43444b6237346dc5cfa5c0da02e2fb7aa54021"
+    }
+  },
+  "results": {
+    "random": {
+      "all": {
+        "n": 1152,
+        "complete": 233,
+        "correct_after_diagnosis": 341,
+        "nll": 1.187644715873628,
+        "fields": {
+          "fault": {
+            "correct": 690,
+            "nll": 1.0048090455820784
+          },
+          "driver": {
+            "correct": 857,
+            "nll": 1.1798545128824318
+          },
+          "follower": {
+            "correct": 1023,
+            "nll": 0.538839283559355
+          },
+          "span": {
+            "correct": 690,
+            "nll": 1.5299434271615207
+          },
+          "axial": {
+            "correct": 627,
+            "nll": 1.701456250816894
+          },
+          "clock": {
+            "correct": 847,
+            "nll": 1.1709657752394884
+          }
+        }
+      },
+      "unchanged": {
+        "n": 442,
+        "complete": 230,
+        "correct_after_diagnosis": 337,
+        "nll": 0.5193634900923075,
+        "fields": {
+          "fault": {
+            "correct": 298,
+            "nll": 0.84991251080554
+          },
+          "driver": {
+            "correct": 355,
+            "nll": 0.792979264977426
+          },
+          "follower": {
+            "correct": 404,
+            "nll": 0.3904314593035871
+          },
+          "span": {
+            "correct": 440,
+            "nll": 0.4965325911525148
+          },
+          "axial": {
+            "correct": 433,
+            "nll": 0.42518212039411335
+          },
+          "clock": {
+            "correct": 442,
+            "nll": 0.1611429939206639
+          }
+        }
+      },
+      "improved": {
+        "n": 549,
+        "complete": 3,
+        "correct_after_diagnosis": 4,
+        "nll": 1.6042535353195952,
+        "fields": {
+          "fault": {
+            "correct": 296,
+            "nll": 1.1054307268236938
+          },
+          "driver": {
+            "correct": 391,
+            "nll": 1.4189171981650026
+          },
+          "follower": {
+            "correct": 481,
+            "nll": 0.6303604770869946
+          },
+          "span": {
+            "correct": 196,
+            "nll": 2.18285353704337
+          },
+          "axial": {
+            "correct": 145,
+            "nll": 2.5603772820616464
+          },
+          "clock": {
+            "correct": 322,
+            "nll": 1.7275819907368641
+          }
+        }
+      },
+      "tied": {
+        "n": 41,
+        "complete": 0,
+        "correct_after_diagnosis": 0,
+        "nll": 1.9173919530490762,
+        "fields": {
+          "fault": {
+            "correct": 25,
+            "nll": 1.1110924867595113
+          },
+          "driver": {
+            "correct": 17,
+            "nll": 2.1472379485281503
+          },
+          "follower": {
+            "correct": 30,
+            "nll": 1.2107115052526862
+          },
+          "span": {
+            "correct": 7,
+            "nll": 2.343868457689518
+          },
+          "axial": {
+            "correct": 9,
+            "nll": 2.3794183324022993
+          },
+          "clock": {
+            "correct": 16,
+            "nll": 2.312022987662292
+          }
+        }
+      },
+      "worse": {
+        "n": 120,
+        "complete": 0,
+        "correct_after_diagnosis": 0,
+        "nll": 1.4938315758345804,
+        "fields": {
+          "fault": {
+            "correct": 71,
+            "nll": 1.0786869145929814
+          },
+          "driver": {
+            "correct": 94,
+            "nll": 1.180610550319155
+          },
+          "follower": {
+            "correct": 108,
+            "nll": 0.4372089667672602
+          },
+          "span": {
+            "correct": 47,
+            "nll": 2.0711852016548318
+          },
+          "axial": {
+            "correct": 40,
+            "nll": 2.241198535387715
+          },
+          "clock": {
+            "correct": 67,
+            "nll": 1.9540992862855395
+          }
+        }
+      }
+    },
+    "gain": {
+      "all": {
+        "n": 1152,
+        "complete": 117,
+        "correct_after_diagnosis": 167,
+        "nll": 1.335899912739815,
+        "fields": {
+          "fault": {
+            "correct": 666,
+            "nll": 1.0226294609407585
+          },
+          "driver": {
+            "correct": 838,
+            "nll": 1.2085389805870363
+          },
+          "follower": {
+            "correct": 1019,
+            "nll": 0.5512831669523924
+          },
+          "span": {
+            "correct": 691,
+            "nll": 1.6823191777285602
+          },
+          "axial": {
+            "correct": 611,
+            "nll": 2.005358781044682
+          },
+          "clock": {
+            "correct": 674,
+            "nll": 1.545269909185461
+          }
+        }
+      },
+      "unchanged": {
+        "n": 442,
+        "complete": 115,
+        "correct_after_diagnosis": 165,
+        "nll": 1.0163661468211143,
+        "fields": {
+          "fault": {
+            "correct": 288,
+            "nll": 0.8884179630565427
+          },
+          "driver": {
+            "correct": 346,
+            "nll": 0.8694232556362093
+          },
+          "follower": {
+            "correct": 402,
+            "nll": 0.419496860541614
+          },
+          "span": {
+            "correct": 440,
+            "nll": 1.085520472192117
+          },
+          "axial": {
+            "correct": 409,
+            "nll": 1.5398972149078662
+          },
+          "clock": {
+            "correct": 269,
+            "nll": 1.2954411145923364
+          }
+        }
+      },
+      "improved": {
+        "n": 549,
+        "complete": 2,
+        "correct_after_diagnosis": 2,
+        "nll": 1.5326243895024025,
+        "fields": {
+          "fault": {
+            "correct": 286,
+            "nll": 1.1095712526357022
+          },
+          "driver": {
+            "correct": 388,
+            "nll": 1.4062240782290534
+          },
+          "follower": {
+            "correct": 479,
+            "nll": 0.6236044470702581
+          },
+          "span": {
+            "correct": 196,
+            "nll": 2.059818690483253
+          },
+          "axial": {
+            "correct": 150,
+            "nll": 2.35304111823141
+          },
+          "clock": {
+            "correct": 320,
+            "nll": 1.643486750364738
+          }
+        }
+      },
+      "tied": {
+        "n": 41,
+        "complete": 0,
+        "correct_after_diagnosis": 0,
+        "nll": 1.8737136625525792,
+        "fields": {
+          "fault": {
+            "correct": 23,
+            "nll": 1.0904240528257882
+          },
+          "driver": {
+            "correct": 17,
+            "nll": 2.220489441621594
+          },
+          "follower": {
+            "correct": 30,
+            "nll": 1.2909278474838994
+          },
+          "span": {
+            "correct": 8,
+            "nll": 2.2135932256535784
+          },
+          "axial": {
+            "correct": 10,
+            "nll": 2.338082019875689
+          },
+          "clock": {
+            "correct": 18,
+            "nll": 2.088765387854925
+          }
+        }
+      },
+      "worse": {
+        "n": 120,
+        "complete": 0,
+        "correct_after_diagnosis": 0,
+        "nll": 1.4290817714988306,
+        "fields": {
+          "fault": {
+            "correct": 69,
+            "nll": 1.0960532955825328
+          },
+          "driver": {
+            "correct": 87,
+            "nll": 1.207456171590214
+          },
+          "follower": {
+            "correct": 108,
+            "nll": 0.4531142731779255
+          },
+          "span": {
+            "correct": 47,
+            "nll": 1.9719488392273585
+          },
+          "axial": {
+            "correct": 42,
+            "nll": 2.0154817504187426
+          },
+          "clock": {
+            "correct": 67,
+            "nll": 1.8304362989962102
+          }
+        }
+      }
+    },
+    "preference": {
+      "all": {
+        "n": 1152,
+        "complete": 222,
+        "correct_after_diagnosis": 281,
+        "nll": 3.4432470784716935,
+        "fields": {
+          "fault": {
+            "correct": 511,
+            "nll": 4.602353520930927
+          },
+          "driver": {
+            "correct": 798,
+            "nll": 2.414280440373558
+          },
+          "follower": {
+            "correct": 698,
+            "nll": 1.6319470418578323
+          },
+          "span": {
+            "correct": 692,
+            "nll": 4.26994245530007
+          },
+          "axial": {
+            "correct": 638,
+            "nll": 4.860629569187087
+          },
+          "clock": {
+            "correct": 851,
+            "nll": 2.8803294431806865
+          }
+        }
+      },
+      "unchanged": {
+        "n": 442,
+        "complete": 222,
+        "correct_after_diagnosis": 278,
+        "nll": 1.062790142514089,
+        "fields": {
+          "fault": {
+            "correct": 278,
+            "nll": 3.01589631143685
+          },
+          "driver": {
+            "correct": 332,
+            "nll": 1.8700512064040355
+          },
+          "follower": {
+            "correct": 317,
+            "nll": 1.2233249179900907
+          },
+          "span": {
+            "correct": 440,
+            "nll": 0.0509933039647794
+          },
+          "axial": {
+            "correct": 433,
+            "nll": 0.2154073863076515
+          },
+          "clock": {
+            "correct": 442,
+            "nll": 0.0010677289811277192
+          }
+        }
+      },
+      "improved": {
+        "n": 549,
+        "complete": 0,
+        "correct_after_diagnosis": 3,
+        "nll": 4.912680816876451,
+        "fields": {
+          "fault": {
+            "correct": 180,
+            "nll": 5.6216191716088835
+          },
+          "driver": {
+            "correct": 371,
+            "nll": 2.6190718819657834
+          },
+          "follower": {
+            "correct": 291,
+            "nll": 1.8782749605010551
+          },
+          "span": {
+            "correct": 197,
+            "nll": 6.920542841522308
+          },
+          "axial": {
+            "correct": 152,
+            "nll": 7.969528475428215
+          },
+          "clock": {
+            "correct": 324,
+            "nll": 4.46704757023246
+          }
+        }
+      },
+      "tied": {
+        "n": 41,
+        "complete": 0,
+        "correct_after_diagnosis": 0,
+        "nll": 6.3449903617242,
+        "fields": {
+          "fault": {
+            "correct": 0,
+            "nll": 7.8283031742747236
+          },
+          "driver": {
+            "correct": 14,
+            "nll": 5.30276343140683
+          },
+          "follower": {
+            "correct": 13,
+            "nll": 3.201844796538353
+          },
+          "span": {
+            "correct": 8,
+            "nll": 7.940783598968687
+          },
+          "axial": {
+            "correct": 11,
+            "nll": 7.772651671526546
+          },
+          "clock": {
+            "correct": 18,
+            "nll": 6.023595497630063
+          }
+        }
+      },
+      "worse": {
+        "n": 120,
+        "complete": 0,
+        "correct_after_diagnosis": 0,
+        "nll": 4.49717515093583,
+        "fields": {
+          "fault": {
+            "correct": 53,
+            "nll": 4.680464425823327
+          },
+          "driver": {
+            "correct": 81,
+            "nll": 2.495038918273834
+          },
+          "follower": {
+            "correct": 77,
+            "nll": 1.4737065707954267
+          },
+          "span": {
+            "correct": 47,
+            "nll": 6.4290376716648705
+          },
+          "axial": {
+            "correct": 42,
+            "nll": 6.752377895107202
+          },
+          "clock": {
+            "correct": 67,
+            "nll": 5.152425423950323
+          }
+        }
+      }
+    }
+  }
+}

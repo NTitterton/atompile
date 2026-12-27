@@ -84,6 +84,23 @@ python scripts/workshop/imitation.py verify --credit
 
 Only the first command runs on the GPU. To check the grouping and results with the public files alone, use `verify --credit --dataset-sha256 "$RIVALS" --model-sha256 "$MODEL"` with the Rivals dataset and the Repair Credit model. The public check reads saved conditional predictions.
 
+### How many useful edits did the models reproduce?
+
+**None of Preference's 222 exact matches changed the machine.** On the 549 commands that actually raised the score, Preference got all five geometry fields right three times with the correct diagnosis supplied. In each case it missed the diagnosis when asked to predict it. [Conditional predictions](../reports/repair-credit-imitation.json.gz) and [grouped counts](../reports/repair-credit-imitation.json) cover all 1,152 validation rows.
+
+| Validation check | Random | Gain | Preference |
+| --- | ---: | ---: | ---: |
+| Correct diagnosis, out of 1,152 | 690 | 666 | 511 |
+| All six fields on unchanged builds, out of 442 | 230 | 115 | 222 |
+| All six fields on improving edits, out of 549 | 3 | 2 | 0 |
+| All five edit fields on improving edits, out of 549 | 4 | 2 | 3 |
+| Mean loss on improving edits, nats per field | 1.6043 | 1.5326 | 4.9127 |
+| Mean loss on all commands, nats per field | 1.1876 | 1.3359 | 3.4432 |
+
+No policy exactly matched any of the 41 ties or 120 changed designs that scored worse. Filtering reduced the mean loss on useful edits slightly compared with Random, but did little for exact commands. After preference training even the loss for the diagnosis alone rose from 1.023 to 4.602 nats. The pair objective omits that field. The attention and output updates are shared across positions.
+
+These counts measure agreement with a single recorded action given its preceding labels. A designer could find a different solution. See the [transfer results](#did-filtering-help-after-remounting) for what the machines actually did.
+
 ## What decides the comparison?
 
 **Primary contrast** is Gain minus Random on transfer to new installation errors. Use the [same two attempts](repair-training.md#compare-successive-edits), 96 sessions, controller, unshaped score and resampling procedure. Keep all three policies in each batch. Always try the second change on the first proposal. Commit the best measured build at 20 fs from each session before launching any checks at 5 fs. Check the original installation separately.

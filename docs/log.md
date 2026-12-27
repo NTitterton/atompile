@@ -2465,3 +2465,7 @@ Published [five more public WIP branches](../RELEASE.md#download-the-follow-up-e
 ## 2026-12-27 · Replay a live request with the published 120B adapter
 
 Both greedy turns [diagnosed clearance and retained the failed opening](repair-training.md#what-did-the-released-adapter-do-on-a-fresh-request). The two prompts and conditional distributions matched exactly. We reintegrated the recorded launches on the Spark, checked the responses on the Mac and reproduced the failed verdicts with the CPU wheel. The fixed cut outside selection achieved 4/4 at both timesteps. The [offline comparison](../examples/assembly/live-gear.html) includes each measurement.
+
+## 2026-12-27 · Check which labels the three adapters recovered
+
+Scored every field on 1,152 validation prompts. Random, Gain and Preference [recovered 3, 2 and 0 improving commands](repair-credit.md#how-many-useful-edits-did-the-models-reproduce) out of 549. All 222 exact matches for Preference kept the parent machine. Both hosts checked the grouping. A second replay from the public Rivals and Repair Credit releases reproduced the report.
