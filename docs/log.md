@@ -2485,3 +2485,7 @@ The [second-attempt study](repair-training.md#can-a-second-attempt-use-the-mount
 ## 2026-12-27 · Make the second attempt available in the simulator
 
 Added [an optional mounting target](repairs.md#try-a-different-mounting-on-a-repeat) to manual play, action replay and both 120B inference paths. The record keeps the original proposal. The model receives no credit for a redirected action. From a wheel without Torch, replaying the two recorded holds with a target improved the 5 fs result from 0/4 to 4/4 on the example request. Starting again after the first move gave a byte-identical session. With the released model's example actions the same option raised the count from 1/4 to 4/4. Reintegrated the [six launch groups](../examples/assembly/retry.html), including the one-cut comparison, and checked the controls at two widths.
+
+## 2026-12-27 · Freeze the first 96 second attempts
+
+The [trained mounting target](repair-training.md#which-second-attempts-won-the-first-96-trials) changed 64 deployments. Both hosts agreed on all 96 choices for each method before finer tests. For the optional repair command the documentation and tests now use the original, identical `examples/assembly/trained.json`. Both hosts passed the 48 related checks.

@@ -10,7 +10,7 @@ from nanollm.cli import parser
 from nanollm.rival import command, game, program
 from nanollm.workshop import fixed_gears, permanent, second_attempt
 
-REQUEST = Path("examples/briefs/trained-target.json")
+REQUEST = Path("examples/assembly/trained.json")
 HOLD = "005000000000000000"
 
 

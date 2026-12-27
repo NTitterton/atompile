@@ -701,3 +701,21 @@ python scripts/workshop/second_attempt.py replay --sha256 "$PICKS" --repairs-sha
 ```
 
 Replay uses the new launch records and the published Repairs data. For the second group also add `--episodes-sha256 "$EPISODES"` to replay. No GPU or reintegration is needed. Replay checks the action, selection, measurements and statistics.
+
+### Which second attempts won the first 96 trials?
+
+The [committed selections](../reports/second-attempt-first-selection.json) include every command, legal candidate and score before the 5 fs comparisons. The existing measurements covered some options. We needed **1,032 additional launches**, with 35,156,424 integration steps. A second attempt is distinct if neither previous attempt on that installation used the resulting machine.
+
+| Method | Distinct second builds / 96 | Second attempt selected | Deployment differs from league | Selection score at 20 fs |
+| --- | ---: | ---: | ---: | ---: |
+| League | 5 | 4 | 0 | 0.48812 |
+| Trained target | 96 | 68 | 64 | 0.60670 |
+| Original target | 80 | 28 | 24 | 0.54146 |
+| Alternative token | 96 | 38 | 34 | 0.52465 |
+| Rule | 96 | 67 | 68 | 0.62490 |
+
+Aiming at the trained target and the rule picked the same machine in 91 sessions. A distinct second build does not guarantee a better one. These scores use the measurements that chose the machine. The [CPU example](repairs.md#try-a-different-mounting-on-a-repeat) lets you inspect one such intervention.
+
+```sh
+PICKS=c274bdc7a8cc2dd377ca22422f933c23616d9be73d64676308650f3b5d42e99f
+```

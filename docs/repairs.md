@@ -82,7 +82,7 @@ Unseated launches have no initial pose. If all four fail to seat, the two separa
 [See the second edit change the outcome](../examples/assembly/retry.html). The 120B model [held the opening twice](repair-training.md#what-did-the-released-adapter-do-on-a-fresh-request). Replay those two numbers and supply a target design. This example uses the [mounting selected from self-play](permanent.md#which-machine-won-validation).
 
 ```sh
-TARGET=examples/briefs/trained-target.json
+TARGET=examples/assembly/trained.json
 nanollm repair runs/target --edits 005000000000000000 005000000000000000 \
     --on-repeat "$TARGET" --refine
 python scripts/workshop/replay.py runs/target --out runs/target.html --one-cut
@@ -98,7 +98,7 @@ The same option works with a downloaded repair example. This replays two saved c
 
 ```sh
 nanollm repair runs/retry-example --example artifacts/experiments/repair/example.json \
-    --policy league --on-repeat examples/briefs/trained-target.json --refine
+    --policy league --on-repeat examples/assembly/trained.json --refine
 ```
 
 ## Train another policy
