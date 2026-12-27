@@ -114,8 +114,10 @@ def _bevel(table, x, **info):
     return atoms
 
 
-def iter_bevel_motion(db, run):
-    """Read one Bevel Launch or Bevel Pitch run in ASE units, including the initial state.
+def iter_bevel_motion(db, run, *, member=None):
+    """Read one Launch, Pitch or Restart run in ASE units, including its initial state.
+
+    A selected AIMNet2 member labels the mean trajectory at the saved positions.
 
     The ordinary single-point forces include interactions at constrained sites.
     The end groups and tube anchors are masks, so get_forces() does not zero them.
@@ -132,7 +134,23 @@ def iter_bevel_motion(db, run):
     mask = np.asarray(sites["rim"].to_pylist(), dtype=bool)
     fields = ("stage", "assembly", "start", "program", "step_fs", "load_pn_nm", "seed", "method")
     more = {k: meta[k] for k in fields if meta.get(k) is not None}
-    for frame in launch_data.read_frames(db, run):
+    model = meta.get("force_model", "AIREBO")
+    if member is not None:
+        from nanollm.bevel import restart_data
+
+        if (
+            type(member) is not int
+            or member not in range(4)
+            or model != restart_data.LABELS["ensemble"]
+        ):
+            raise ValueError("Choose member 0 through 3 on a neural restart")
+        history = restart_data.paired(db, run)
+        more["member"] = member
+        more["trajectory_model"] = model
+        model = "AIMNet2-wB97M-D3"
+    else:
+        history = ((frame, None) for frame in launch_data.read_frames(db, run))
+    for frame, field in history:
         if not np.isclose(frame.time_ps, frame.step * meta["step_fs"] / 1000, rtol=0, atol=1e-12):
             raise ValueError("Frame and integration clock do not match")
         atoms = _bevel(
@@ -142,7 +160,7 @@ def iter_bevel_motion(db, run):
             run=run,
             step=frame.step,
             time_ps=frame.time_ps,
-            force_model="AIREBO",
+            force_model=model,
             split="train",
             **more,
         )
@@ -150,7 +168,15 @@ def iter_bevel_motion(db, run):
         for key in ("motor", "load", "fixed"):
             atoms.new_array(key, modes == key)
         atoms.set_velocities(frame.velocities / (1000 * units.fs))
-        atoms.calc = SinglePointCalculator(atoms, energy=frame.energy_ev, forces=frame.forces)
+        if field is None:
+            atoms.calc = SinglePointCalculator(atoms, energy=frame.energy_ev, forces=frame.forces)
+        else:
+            atoms.calc = SinglePointCalculator(
+                atoms,
+                energy=field.energy[member],
+                forces=field.force[member],
+                charges=field.charge[member],
+            )
         yield atoms
 
 

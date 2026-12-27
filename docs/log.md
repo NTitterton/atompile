@@ -2192,3 +2192,7 @@ Added the paired [target reader and replay](rivals.md#was-the-saved-teacher-acti
 ## 2026-12-27 · Continue a measured reversal under a second potential
 
 Specified the paired [force switch](bevel-launch.md#what-if-a-second-model-takes-over-during-the-reversal) after seeing the 1 ps reversal but before testing the neural continuation. On a forward AIREBO rehearsal, a new calculator on the second host restarted from the saved frame and ran the next 100 steps. It resumed after saving three states. Across all 101 samples the largest difference from the original input rate was 3.82 × 10⁻¹⁷ rad/ps. Maximum potential difference was 5.17 × 10⁻¹⁰ eV. Both hosts passed the 19 integration, reader and force tests.
+
+## 2026-12-27 · Check the switched-force trajectory reader
+
+The [restart reader](bevel-launch.md#how-to-read-the-alternative-forces) recovers both the mean force used to move the gears and the four predictions on those same coordinates. A full-size **synthetic** test exercised all eight branches with mock fields, 1,208 frames and 2,416 individual neural records. It reproduced the signed shaft contrasts from the packaged tables. ASE recovered every force and charge, with a maximum velocity difference of 4.45 × 10⁻¹⁶ Å/ps after conversion. This test checks storage and integration only. The mock files are excluded from the release. All 31 focused tests passed on each computer.

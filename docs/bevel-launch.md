@@ -226,3 +226,39 @@ python scripts/restart_gear.py verify
 ```
 
 The last two commands recover the source states and check the entire integration from the stored predictions. This includes both force impulses, the drift, the work ledger, the shaft constraints and reconstructed velocities at every step. The replay makes no calls to either force calculator.
+
+### How to read the alternative forces
+
+The [motion table](../cards/bevel-restart.md) distinguishes the force used to move the machine from the individual predictions on those positions. The `ensemble` runs use all four predictions at each step. The name ending `50as` means a 50 attosecond step, or 0.05 fs.
+
+```python
+from pathlib import Path
+import numpy as np
+import os
+from atompile.ase import iter_bevel_motion
+from atompile.snapshot import Snapshot
+
+db = Snapshot(Path("artifacts/experiments/bevel-restart"),
+              sha256=os.environ["RESTART_SHA"])
+name = "p59-refined-forward-ensemble-50as"
+step = next(iter_bevel_motion(db, name))
+members = [next(iter_bevel_motion(db, name, member=i)) for i in range(4)]
+mean = np.mean([x.get_forces() for x in members], axis=0)
+np.testing.assert_array_equal(step.get_forces(), mean)
+print(step.info["force_model"], step.arrays["motor"].sum(),
+      max(abs(x.get_charges().sum()) for x in members))
+```
+
+Each member gets the same positions and velocities. Its energy, partial charges and forces refer to that member alone. Read the [ASE guide](data.md#read-the-right-angle-gears-with-ase) for velocity units and conventions at the fixed sites.
+
+After verifying the continuations, build the comparison and archive from the same checkout. Set `RESTART_SHA` to the digest printed by the build. On a second host, the last command only needs the tables and the matching checkout with the published analysis.
+
+```sh
+python scripts/restart_results.py
+python scripts/restart_results.py --verify
+python scripts/restart_package.py build
+python scripts/restart_package.py audit --sha256 "$RESTART_SHA"
+python scripts/restart_package.py audit --sha256 "$RESTART_SHA" --verify
+```
+
+The [replay](../scripts/restart_package.py) reconstructs all eight trajectories, verifies the averaged forces against the individual predictions and checks the paired differences at the two timesteps. No model call is needed.
