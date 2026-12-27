@@ -2375,3 +2375,7 @@ Both computers verified the [first 96 requests](repair-training.md#did-self-play
 ## 2026-12-27 · Share the first two repair policies
 
 Published [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) with the 1,152 training replies, 88 rotor drawings, 1,248 two-step sessions across policies and 3,598 replay receipts. The [repair model release](https://huggingface.co/nicktitterton/nanollm/tree/repair) includes separate supervised and self-play adapters. Both hosts reconstructed the comparisons, loaded the exported tensors through PEFT and checked all six example prompts. A signed-out client verified both sets of weights and streamed the first three training examples. The [CPU replay](repair-training.md#export-and-load-the-adapter) recovered one passing start out of four.
+
+## 2026-12-27 · Reproduce one decision from the public shards
+
+Fetched three first shards of [Repairs](data.md#follow-the-first-repair-from-prompt-to-launch) without authentication, verified them offline and replayed the first winner using the CPU wheel. Its four starts passed again at 5 fs. All four proposals had predicted clearance trouble on a machine that overloaded its supports.

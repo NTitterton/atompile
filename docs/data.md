@@ -451,6 +451,62 @@ python scripts/repair_coverage.py --verify
 
 `shared_distinct` counts distinct values held in common. `rows_seen` counts every matching row, including repeats. A build includes both cuts, span, axial offset and register. An installation includes all five continuous settings and the starting tooth. Duty keeps only load and pitch time. A case combines a build with an installation. Prompt comparisons use the exact strings before tokenization. Policies without a text observation contribute to the physical counts only. Even if exact overlaps are absent, two nearby installations can behave alike. The six initial machines are deliberately familiar.
 
+### Follow the first repair from prompt to launch
+
+In the first round of [GPT-OSS self-play](repair-training.md), a gear pair overloads its supports on all four starts. All four replies blame clearance. **One still repairs the machine.** You can inspect this decision, including its rejected alternatives, with a C compiler for the optional simulation and no model weights.
+
+With the [Hub dependencies](../RELEASE.md#download-selected-tables) installed, ask for the first row of each training table. This fetches one whole shard per table. The three shards hold 12 decisions, 48 replies and 240 launches. They occupy 919,469 bytes including the shared metadata and credits, counted once.
+
+```sh
+for table in decisions replies launches
+do
+  python scripts/download_tables.py repairs --table "$table" train --take 1 --limit-mb 1
+done
+```
+
+Join by `id` and `candidate`. Candidate zero is the parent. Read `parent["prompt"]` to see the measurements before any edits. The choice, the diagnosis label and all resulting launches are targets or outcomes. Keep them out of the prompt.
+
+```python
+from atompile.snapshot import Snapshot
+
+db = Snapshot("artifacts/tables/repairs",
+              sha256="355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f")
+
+def first(table, n):
+    return [row for batch in db.batches(table, "train", take=n)
+            for row in batch.to_pylist()]
+
+parent, = first("decisions", 1)
+replies = first("replies", 4)
+starts = first("launches", 20)
+print(parent["id"], parent["choice"], parent["diagnosis"])
+for reply in replies:
+    assert reply["id"] == parent["id"]
+    tests = [r for r in starts if r["id"] == parent["id"]
+             and r["candidate"] == reply["candidate"]]
+    assert len(tests) == 4
+    assert sum(r["admissible"] for r in tests) == reply["passed"]
+    print(reply["code"], reply["passed"], reply["grade"], reply["advantage"])
+```
+
+| Sampled reply to `league.000.00` | Passed | Score | Advantage |
+| --- | ---: | ---: | ---: |
+| `005000059000002000` | 1/4 | 0.07269 | −0.16196 |
+| `005007020009000000` | 2/4 | 0.11326 | −0.10602 |
+| `005000019000003000` | 0/4 | 0.00000 | −0.27511 |
+| `005000059005003015` | 4/4 | 0.57683 | +0.54310 |
+
+The [score](repairs.md#six-numbers-for-a-repair) counts failed starts as zero. Advantage subtracts the mean shaped reward of the **other three replies** from this reply's shaped reward. A partial improvement can have negative advantage. The stored probabilities for each successive token apply to that reply's prefix. The four replies are independent attempts on the same parent.
+
+Replay the last command with the [original installation](../examples/briefs/first-repair.json). This executes one edit, so candidate 4 in the dataset becomes edit 1 in the replay.
+
+```sh
+nanollm repair runs/first --request examples/briefs/first-repair.json \
+    --edits 005000059005003015 --refine --workers 2
+```
+
+Our [independent CPU replay](../reports/first-repair.json) reproduced all four passes at 20 fs and 5 fs. With cuts 000/059, separation 81.85 Å, axial offset −0.75 Å and register 15, the score went from 57.683% to 57.651% at the shorter step. This was a sampled training reply on one installation. Use the [reserved sessions](repair-training.md#did-self-play-improve-repairs) to compare trained policies.
+
 ### Start from the prompt states
 
 [Cycle Inputs](../cards/cycle-inputs.md) fits in 26.8 MB compressed. The design question and each of its five proposed placements stay together. The features are sufficient to rerun the input side of the [complete-cycle game](robust.md#can-gpt-oss-learn-from-the-consequences-of-full-turns) on a CPU. The base model would still be needed to compute states for **new** prompts.
