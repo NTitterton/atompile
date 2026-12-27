@@ -2076,3 +2076,7 @@ Recovered all per-installation AIREBO differences directly from the 508 recorded
 ## 2026-12-27 · Test the validation lock
 
 The first two [repair rounds](rivals.md) on the Mac used 240 launches. The Spark CPU reproduced the offered tests, sampled repairs, training updates and promotions from the receipts. It replayed the saved measurements at training time. It did not repeat the integration. All 16 checks passed on both systems. The [validation lock](rivals.md#commit-and-test-one-build-per-run) refuses evaluation under a different selection digest and gives every competing machine the same installation.
+
+## 2026-12-27 · Count the same work and the same starts
+
+Fixed [the analysis for continuous disturbances](rivals.md#check-a-comparison) during training. Report results by seed, a paired comparison over installations and the ratio of total work on common passes. Sample complete installations after averaging the three matched differences. The reduced example tests that three different per-seed scores can have no uncertainty under this installation resampling when their mean difference is constant. Nineteen checks passed on each host.

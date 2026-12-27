@@ -88,3 +88,14 @@ done
 ```
 
 Use the same host for repeated measurements of an installation wherever possible. The trajectory records include source and library hashes. Differences between architectures can affect sensitive turns even with the same source and timestep.
+
+## Check a comparison
+
+Once every part of the panel is present on one host, use the seal from selection. The [analysis](../src/nanollm/rival/results.py) reconstructs the training returns, challenger probabilities, promoted edits and evaluation contrasts. The raw trajectory step count covers direct computations even when one installed machine represents several named policies. Policy averages give all three seeds equal weight regardless of shared designs.
+
+```sh
+python scripts/rival/measure.py --sha256 "$SEAL"
+python scripts/rival/measure.py --sha256 "$SEAL" --verify
+```
+
+Read `primary` for the test score. The `common` field in each comparison keeps launches where both machines passed. There, `average` weights each such launch equally and `fraction` divides total delivered work by total supplied work. `left_only` and `right_only` count passes lost by the other machine. A higher credited fraction can come entirely from covering additional cases. Check all three measures before describing a gain in energy transfer.
