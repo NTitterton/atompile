@@ -1,0 +1,18 @@
+{
+  "version": "repair-sensors-v1",
+  "question": "Does adding the closest cold contact to the four measured launch rows increase the probability a trained GPT-OSS-120B assigns to the correct first fault?",
+  "design": "After seeing the deployment choices and complete-prompt accuracy, compare four subsets of the first prompt of the 96 held-out sessions. Use all sessions once per policy. No second attempts or new selections. The 42 passes, 38 clearance, nine support, five phase and two collision labels are already known.",
+  "conditions": {
+    "full": "Original prompt before any attempt",
+    "table": "Remove the nearest pair and separation line",
+    "contact": "Remove the header and all four motion lines",
+    "blind": "Use the original no-measurements condition"
+  },
+  "policies": ["base", "sft", "league"],
+  "primary": "Mean change in log probability of the true diagnosis from table to full for the final self-play policy, in nats. Apply the existing mask over the nine allowed fault tokens at temperature one. Positive favors including the closest pair. No target tokens in the input.",
+  "secondary": "First-choice accuracy, full minus contact, full minus blind, contact minus blind, table minus blind. Check an exact interpreter of just the displayed motion rows. Report agreement of the complete prompt with the saved repair run. Repeat the first-token comparison with the original and supervised policies.",
+  "inference": "Paired 90 percent intervals from the exact installation bootstrap of the original 120B comparison. These are descriptive probes on a known test set. Deleting input also changes length, position and resemblance to training. There is no further fitting.",
+  "training": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+  "model": "5a0ca54979d49e69ba11b1057ddce2801294c81d260f10f70d6419c17a6dc5f0",
+  "dataset": "355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f"
+}

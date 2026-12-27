@@ -2379,3 +2379,7 @@ Published [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/
 ## 2026-12-27 · Reproduce one decision from the public shards
 
 Fetched three first shards of [Repairs](data.md#follow-the-first-repair-from-prompt-to-launch) without authentication, verified them offline and replayed the first winner using the CPU wheel. Its four starts passed again at 5 fs. All four proposals had predicted clearance trouble on a machine that overloaded its supports.
+
+## 2026-12-27 · Separate atomic contact and motion in the diagnosis
+
+All 96 first prompts in Repairs have a nearest pair. A reader implementing the threshold and tie rules matched all 96 labels using only the displayed motion table. The [four prompt conditions](repair-training.md#does-the-closest-pair-of-atoms-help-diagnose-a-fault) were defined after seeing the original results and before scoring the two partial prompts. The new comparison uses only the first reply position.

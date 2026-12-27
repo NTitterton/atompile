@@ -402,6 +402,25 @@ For self-play the readings changed the deployment on 13 requests. The selector h
 BLIND=a856a5c712e934e329ee06fd0667f8e049e540a9549a27833d4c5e5c2ab051b2
 ```
 
+### Does the closest pair of atoms help diagnose a fault?
+
+The first prompt on each of the 96 installations is common to all three policies. A small [interpreter](../src/nanollm/workshop/sensors.py) using just the printed status, work check, clearance, support, speed ratio and phase recovers the first diagnosis **96 times**. It needs the ordering of the checks and the tie rule. In the [released first replies](#download-the-measured-game), GPT-OSS got 28 right before fitting, 60 after supervision and 50 after self-play. The classes include 42 passes, 38 clearance failures, nine support failures, five phase errors and two collisions.
+
+To separate the information in the motion table from the closest atom pair, [show the same first prompt four ways](../configs/repair-sensors.json). Keep both, remove the contact line alone, remove just the table, or replace both with the original blind request. No label or previous answer enters the model. Run the frozen prefix once per question and share its result across the three policies.
+
+Compare log probabilities of the correct fault among nine legal tokens. Positive differences mean that the first condition assigned more probability to the answer on a geometric mean basis. The primary comparison is **full minus table alone after self-play**. Use the same 8,192 paired, stratified bootstrap samples as the original study. Removing words changes sequence length, token positions and familiarity as well as information content. This is an exploratory diagnostic on known openings. It does not estimate repair quality on new machines.
+
+The [script](../scripts/workshop/sensors.py) uses the published Repairs `edits` test split. The fast first command checks the printed rows. The second needs the [GPU environment](#prepare-and-supervise), the complete `repair` adapter and the original model. It scores the first answer position only. The final two commands summarize and verify the saved probabilities on a CPU.
+
+```sh
+python scripts/workshop/sensors.py inputs
+python scripts/workshop/sensors.py predict --guard-service
+python scripts/workshop/sensors.py measure
+python scripts/workshop/sensors.py verify
+```
+
+The [published model and data digests](../configs/repair-sensors.json) are fixed in this comparison. Use `--dataset artifacts/tables/repairs` to point at a copy with just the relevant table, downloaded with `python scripts/download_tables.py repairs --table edits test`.
+
 ## Does returning to the starting machines help?
 
 In the last eight rounds of [live training](#how-much-did-the-four-replies-differ), 63 of 96 groups of four replies all built the same machine. A lineage can reach a good design early and then give the model little reason to change it. In the repair task the model has just two tries and must often help an unmodified machine.
