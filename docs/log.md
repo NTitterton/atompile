@@ -2180,3 +2180,7 @@ The full local suite before the new thermal checks passed 1,667 tests with five 
 ## 2026-12-27 · Read the flexible machines as ASE observations
 
 The [ASE reader](data.md#read-the-right-angle-gears-with-ase) preserves interacting forces at constrained sites and the distinction between labels and geometry alone. All 1,149 measured states in Bevel Flex retained their potential energy and force array exactly. The four unlabeled starts remained unlabeled. Both machines passed 24 reader and packaging checks, including motion through extended XYZ, velocities in ASE units, four separate force predictions and rejection of reordered sites.
+
+## 2026-12-27 · Separate instructions from the extra random shift
+
+Registered the [command replay](repair-training.md#can-the-model-reproduce-the-winning-move) before fitting the six-token adapter. The original winning edit may have benefited from a small additional shift that its six tokens cannot express. The control reuses the parent and the actual winner where possible. Only the original training host can add a launch. No diagnostic outcome enters the training run. Eight replay and selection checks passed on each computer.

@@ -1,0 +1,10 @@
+{
+  "format": "rivals-targets-v1",
+  "source": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+  "question": "Do the six-token targets improve the parent without the extra continuous mutations used to select winners?",
+  "schedule": "All four strategies and all three trajectory seeds. Use only their training observations. Keep each parent, installation and four signed starts fixed. Apply the winning discrete command with zero extra shift to the measured parent. Do not propagate it to later rounds.",
+  "controls": "Reuse each parent or installed winner if the command gives that exact build. Otherwise integrate four new launches on the host of the original round. Require the original 20 fs step, sixteen pitches, software and libraries.",
+  "primary": "Mean change in unshaped score from parent to commanded build across all 1152 validation decisions. Also compare with the actual selected build. Gather only descriptive statistics for these dependent and selected comparisons.",
+  "secondary": "Show both splits and individual strategies. Count exact holds, distinct actual promotions and commands, sign changes and shared passes. Report the fraction of positive observed score changes retained. Check duplicate prompts, parent builds and installation overlap across splits.",
+  "limits": "This is a label audit planned after seeing aggregate training counts. Do not alter the supervised training labels, choose an epoch, rerank fitted machines or evaluate any additional deployment installations with these measurements."
+}

@@ -16,6 +16,22 @@ The [continuous stress experiment](rivals.md) preserves the parent, the opponent
 
 Keep all four strategies and all six lineages within each source seed in the same split. Several strategies share stresses and sometimes the same parent. These examples have dependencies, including common initial designs. A trajectory split tests new repairs in the same family. The 95B comparison provides controls only. No model answers from that comparison enter training.
 
+### Can the model reproduce the winning move?
+
+In Rivals the simulator tries each sampled command **plus** a small random displacement in the shaft mounting. The winner also depends on that displacement. The supervised answer contains the six discrete tokens alone. An excellent imitation of those tokens could still produce a different machine.
+
+The [label audit](../configs/rivals-targets.json) tests the commanded build. Return to each measured parent and apply the selected command with no additional displacement. Keep the original installation, including its errors. Reuse the four parent or winner launches when the command produces that exact machine. For any new geometry, run all four starts on the original host. Each check stops there, so its outcome cannot change any later observation.
+
+Measure the change in unshaped score over the parent across all 1,152 validation examples and compare with the measured reward of the original winner under the same unshaped rule. The winner was chosen from five candidates by shaped reward. These paired scores describe the teaching signal. They do not estimate performance on new installations. We planned the check after seeing aggregate promotion and pass counts, before fitting this adapter. The check cannot change the labels, epoch selection or test decisions.
+
+```sh
+python scripts/rival/targets.py --seeds 121376 584492 --workers 2
+python scripts/rival/targets.py --seeds 725903 --workers 2
+python scripts/rival/targets.py --verify
+```
+
+Use the first two commands on their respective training hosts. After collecting both `runs/rivals/targets` and `runs/rivals/training` on one computer, verify the combined records with the third command. For each command, the [replay](../src/nanollm/rival/targets.py) checks the diagnosis, parent, installation and signed simulation grades against the training archive.
+
 ## What the model can change
 
 Run the pinned [GPT-OSS-120B checkpoint](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a) with its native MXFP4 experts. Train rank-32 LoRA on the query, key, value and output projections in the final block and rank-64 LoRA on the rows for 000 through 060 in the output matrix. Together this gives **851,776 trainable parameters**. The input embedding and all 36 original layers retain their weights. Every legal number is a single vocabulary token. Each field is conditioned on all previous fields.
