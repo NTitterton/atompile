@@ -2383,3 +2383,7 @@ Fetched three first shards of [Repairs](data.md#follow-the-first-repair-from-pro
 ## 2026-12-27 · Separate atomic contact and motion in the diagnosis
 
 All 96 first prompts in Repairs have a nearest pair. A reader implementing the threshold and tie rules matched all 96 labels using only the displayed motion table. The [four prompt conditions](repair-training.md#does-the-closest-pair-of-atoms-help-diagnose-a-fault) were defined after seeing the original results and before scoring the two partial prompts. The new comparison uses only the first reply position.
+
+## 2026-12-27 · Commit the matched training comparison
+
+Selected three [sets of 96 machines](repair-credit.md#did-the-selected-builds-change) after two attempted commands. Only the model taught on productive commands kept changes to the starting register, on 26 machines. All retained edits still used cuts 000/059. Both computers verified the choice file before the finer simulations.

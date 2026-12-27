@@ -112,6 +112,24 @@ python scripts/workshop/credit_test.py measure --sha256 "$FILTERED" \
     --reference-sha256 "$REFERENCE" --control-sha256 "$CONTROLS" --verify
 ```
 
+### Did the selected builds change?
+
+Only **Gain** changed the starting tooth register. Before the fine tests, the three [sets of committed designs](../reports/repair-credit-selection.json) showed a large difference in how the policies used their two attempts.
+
+| Kept design after the 20 fs tests | Random | Gain | Preference |
+| --- | ---: | ---: | ---: |
+| Opening | 59 | 47 | 63 |
+| Change the cuts alone | 37 | 23 | 33 |
+| Change the register and cuts | 0 | 15 | 0 |
+| Change the register while keeping the cuts | 0 | 11 | 0 |
+| Distinct builds among 96 installations | 10 | 19 | 10 |
+
+Every retained edit used cuts 000 and 059. Of the 26 changes to the starting register, 21 went back one tooth and five went back two teeth, modulo 16. One machine also moved along the axis by 0.25 Å. None changed the distance between shafts. Random and Preference agreed on 88 of 96 deployments. Gain agreed with Random on 68 and Preference on 62. The register faces a fresh starting tooth error in transfer.
+
+```sh
+FILTERED=6af90cde3c2339e7df61324fb63c1c493c13a8b772e63f05af5972e445f1ca99
+```
+
 ## Export one adapter per policy
 
 The [exporter](../src/nanollm/workshop/credit_publication.py) keeps three independent sets of factors. Gain is the primary treatment, so it goes in the root. Use the matching policy name to read either subdirectory. The preference adapter already includes its supervised updates.
