@@ -1,0 +1,37 @@
+{
+  "stage": "validation",
+  "protocol": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+  "menu": "eb6b3279f7e9135aae76bad49b7ad53dd210aeb3e14983b5dc80c2406ee5f587",
+  "placements": "c0d04d5cd703b18394df79b09590d3242fc12bbc23ea3e22a4d72878b8d349db",
+  "sealed": null,
+  "order": "2eeba019f82f11bdbf0ff0dcb1584e5021909c6b46cdce5b28227436277b5b83",
+  "positions": 720,
+  "requests": 48,
+  "settings": "aaeec6ba260c04a0488cd43cc4fde79ba35dcb5bacc71841db927914486a73fe",
+  "launches": 2880,
+  "code": {
+    "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+    "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+    "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+    "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+    "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+    "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+    "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+    "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+    "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+    "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+    "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+    "joint_records.py": "b322f18218a750d706a9f43d8362902b35db8f990c5e6295e517b12e32b3e084",
+    "joint_launch.py": "da1e900fc19f26a4059a1b36ae8256c5e4f0c16242feb13e92db11c65fbeba1e"
+  },
+  "solver": {
+    "os": "Linux",
+    "arch": "aarch64",
+    "contact": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+    "trajectory": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+  },
+  "steps": 224042372,
+  "readings": "abdd9ca9b09f5f059637a17427774ce27f8a3d775c3c510e8686ecb9257fa6fd",
+  "sha256": "32008c49a5b20971faf9fbcffdbdf74b24a59f9d136143f4026f7663627d921b"
+}

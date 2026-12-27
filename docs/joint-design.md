@@ -265,6 +265,27 @@ Run seeds 711, 1699 and 4021 separately on each edit set. Draw minibatches of 48
 
 Compare the models on the same first-stage choices. The predicted-work control chooses the highest estimated score, resolving ties at seven decimals in favor of the earlier option. The fixed control chooses one program for every request by its measured mean training score. It still uses the request's proposed position for that program. Test decisions average probabilities over the three fitted seeds, round to ten decimals and use the first maximum.
 
+### Which decisions changed before the test?
+
+The [training run](../reports/joint-fit.json) used 9,600 training launches and 2,880 validation launches. The Mac reproduced all six fits from their seeds. The Spark then loaded those weights and independently reproduced the [1,792 decisions](../reports/joint-lock.json) for the 112 reserved requests. The table gives average **validation** utility for one choice per request. Failures receive zero credit.
+
+| Chooser | GPT-OSS suggestions | Matched edits |
+| --- | ---: | ---: |
+| Intact | 0.86% | 0.86% |
+| First edit | 16.59% | 1.25% |
+| Fixed edit chosen on training | 16.59% | 1.49% |
+| Best predicted score | 14.83% | 0.45% |
+| Supervised | 16.03% | 1.50% |
+| Direct reward | 16.30% | 1.72% |
+| Self-play | 16.08% | 1.55% |
+| Self-play without the second prompt state | 16.08% | 1.80% |
+
+On the suggestion menu the tester-trained designer, the direct-reward designer and the designer without the second prompt state made **the same 112 decisions**. Each chose program 1 on 97 requests and program 6 on 15. The supervised designer differed once. With matched edits, direct reward differed from self-play six times and removing the second prompt state changed 48 decisions.
+
+These counts already limit what we can learn from the direct measurements. Any improvement over the intact pair in the suggestion menu is shared by three methods. The 15 disagreements with the fixed first edit isolate the contribution of changing the edit with the request. The first-stage selector is shared throughout.
+
+For a single fixed design, direct reward uses the minimum against all four stresses exactly. Sampling a tester changes how much weight each stress receives during learning. The opponent can change generalization through this weighting. It cannot expose another stress outside the four measured here.
+
 ## Compare the frozen decisions
 
 After measuring and verifying `test` and `refine`, run `python scripts/joint_results.py` and repeat with `--verify`. The [analysis](../scripts/joint_results.py) keeps all the options for one installation in the same bootstrap draw. In each comparison the reported difference is the value for the game choice minus the value for the named alternative. The first set of comparisons uses the suggestions. The `matched` section uses the game choice from the other seven edits and its own controls.
