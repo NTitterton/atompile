@@ -2264,3 +2264,7 @@ Tested [pair construction](repair-credit.md#reproduce-preference-training), its 
 ## 2026-12-27 · Preserve the deployment comparison
 
 Implemented the [paired test](repair-credit.md#repeat-the-deployment-test) on the same 96 session indices as the first 120B deployment. Both hosts passed tests for policy naming, starting hardware, locked choices and repeated measurements across model families. The three new policies must choose all machines before the 5 fs evaluation begins.
+
+## 2026-12-27 · Check the boundary around a gear tooth
+
+Both hosts verified the [fragment measurements](bevel-forces.md#does-a-larger-fragment-settle-the-force-direction) against the released cold assembly. Across 12 geometries, 464 calculated energies and 25,113 site force vectors, two of 130 main projections failed their numerical derivative check. Using a common orbital basis for each tooth pair, the force favoring opening changed from +0.0733 to −0.0515 eV/Å as the fragment grew from 25 to 108 atoms. The 62-atom case was close to zero. Kept every boundary and both failures.

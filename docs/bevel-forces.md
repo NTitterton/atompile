@@ -155,6 +155,55 @@ extra=scripts/bevel_patch_checks.py
 
 [Fragment analysis](../scripts/bevel_patch_results.py) verifies the terminations against the public state, then recalculates each derivative from stored force and energy arrays. [Full assembly analysis](../scripts/bevel_force_results.py) also compares all AIREBO paired differences to their values in the original relaxation report. Neither verifier requires the optional electronic or neural calculator.
 
+## Does a larger fragment settle the force direction?
+
+No. The sign of the force on the contact depends on how much surrounding material we include. The signed PBE force points toward opening at 25 atoms and toward closing at 108 atoms. Correcting for shared basis functions preserves both signs. The only intermediate size tested with PBE sits close enough to zero that the correction matters.
+
+### The largest pieces common to every method
+
+Each entry gives the signed component then the norm of the complete vector, both in eV/Å. For the tooth contact, sum all forces on the output fragment before taking either measurement. For the interior, measure just carbon 9511. For the two neural rows, average the four vectors before taking the norm. [Download the measurements](../reports/bevel-patches.json).
+
+| Force model | Opening, 108 atoms | Norm | Extension, 117 atoms | Norm |
+| --- | ---: | ---: | ---: | ---: |
+| AIREBO | +0.38794 | 0.39241 | −0.00101 | 0.00179 |
+| GFN2-xTB | +0.04416 | 0.04889 | −0.05814 | 0.06072 |
+| AIMNet2, all pairs | −0.12764 | 0.14645 | +0.07644 | 0.08977 |
+| AIMNet2, 15 Å | −0.13181 | 0.15153 | +0.09490 | 0.10492 |
+| PBE-D3(BJ), def2-SVP | −0.07315 | 0.08839 | −0.04512 | 0.11754 |
+
+All ten PBE calculations with analytic forces passed the energy check. The largest difference was 0.000220 eV/Å after rounding up. The smallest reported orbital gap across the 30 PBE evaluations was 5.028 eV. These checks tell us how well the derivatives agree with the chosen energy function. They cannot establish whether replacing the rest of a gear with hydrogen caps is adequate.
+
+### Can the two pieces borrow each other's basis functions?
+
+These are forces from differences of **energies** for a rigid relative translation. Each row uses the same geometry for its raw and corrected values. All columns of forces use eV/Å.
+
+| Atoms | Basis | Grid | Raw | Adjustment | Corrected |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 25 | def2-SVP | 1 | +0.05579 | +0.01747 | +0.07327 |
+| 62 | def2-SVP | 1 | −0.01329 | +0.01758 | +0.00429 |
+| 62 | def2-SVP | 2 | −0.01729 | +0.02153 | +0.00424 |
+| 62 | def2-TZVP | 1 | +0.00222 | −0.00064 | +0.00157 |
+| 108 | def2-SVP | 1 | −0.07316 | +0.02163 | −0.05153 |
+
+For the separate interior test the signed PBE force changes from +0.44924 at 17 atoms to +0.11740 at 64 and −0.04512 at 117. At 64 atoms, refining the grid gives +0.11770. Enlarging the basis gives +0.07231. The interior is one covalently connected fragment, outside the two-piece correction above.
+
+### What happened farther from the cut?
+
+These are projections in eV/Å on the same two axes. The most sensitive case was the 474-atom interior where the neural ensemble changed sign under a different treatment of long-range interactions. This diagnostic gives no basis for choosing which of those two answers is right.
+
+| Motion | Shells | AIREBO | GFN2-xTB | AIMNet2, all pairs | AIMNet2, 15 Å |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Open | 4 | +0.2757 | −0.0096 | +0.1006 | +0.1095 |
+| Open | 5 | +0.2418 | −0.0151 | +0.8131 | +0.8002 |
+| Open | 6 | +0.1608 | Check failed | +1.2491 | +1.2510 |
+| Extend | 4 | −0.0057 | −0.0494 | +3.1237 | +2.2971 |
+| Extend | 5 | +0.0002 | −0.0582 | Check failed | −1.6731 |
+| Extend | 6 | −0.0009 | −0.0522 | +1.1100 | −5.4893 |
+
+We checked 130 analytic projections. At the six-shell tooth GFN2-xTB missed the 0.005 eV/Å derivative threshold with 0.005248. Tightening its accuracy setting from 0.1 to 0.01 left the discrepancy unchanged to six decimal places. At the five-shell interior the all-pairs neural member 2 missed the 0.05 tolerance with 0.054124. Both discrepancies fell below those limits at ±0.001, ±0.004 and ±0.008 Å. We retain the original exclusions at ±0.002 Å, including the complete neural group on that case. The [raw archive](../reports/bevel-patch-data.json.gz) includes every step.
+
+Two sites in one assembly, deliberately chosen for inspection, leave substantial uncertainty about the rest of the machine. Keep these structures together when using them as a diagnostic. A force comparison on a capped piece cannot decide how efficiently a moving gear transmits work.
+
 ## Read the paired force fields
 
 The [standalone package](../cards/bevel-forces.md) carries the original coordinates, site order, bonds and AIREBO forces alongside member predictions. The full test assembly appears once per state. The additional control and all its fragments use a diagnostic split. The [array reader](../src/nanollm/bevel/crosscheck.py) checks the state identifier, hash of the original arrays and hash of the model outputs before yielding an item. It reads the requested range even when it crosses a shard boundary.
