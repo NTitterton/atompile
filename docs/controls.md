@@ -23,6 +23,20 @@ All four searches use the same uniforms for the six fields and the same offers. 
 
 The mutation arms copy the true first fault into their diagnosis field. It is a label and plays no role in retaining a machine. Exclude these fields when scoring diagnosis accuracy. We record the corresponding prompts and token lengths even for these controls, so that the same observations can be reused to train a language policy.
 
+## How far did the searches move?
+
+Each of the 288 decisions compares the current machine with four replies. Changing a diagnosis alone does not move the machine. An accepted change replaces the incumbent for the next decision in its lane. The last column counts distinct driver and follower cut pairs across the twelve lanes at the end.
+
+| Search | Changed machines out of 1,152 proposals | Accepted changes out of 288 decisions | Final cut pairs |
+| --- | ---: | ---: | ---: |
+| [Updating GPT-OSS](../reports/repair-league.json) | 273 | 64 | 1 |
+| [Local changes to teeth and mounting](../reports/designer-local.json) | 1,097 | 201 | 12 |
+| [Local changes with known cuts](../reports/designer-known.json) | 1,082 | 215 | 1 |
+
+GPT-OSS ended every lane with cuts 000/059. None of the twelve designs from the unrestricted local search ended with that pair. When given those cuts at every decision, the second local search accepted more than three times as many changes as GPT-OSS did. Each search finished with twelve distinct machines. The number of edits alone says little about the quality of the resulting designs, since both the incumbents and the testers change. Compare the machines under a common load before judging either designer.
+
+To check the counts, sum `outcomes.changed` and `outcomes.promoted` over `rounds` in the linked reports. Each entry of `final` gives the two cuts, span and axial offset in Å, then the register.
+
 ## Choose once and remount
 
 1. Evaluate the twelve final builds of each search on 24 new validation installations. Also choose the best of the six starting designs. Include starting design 5 on its own as the fixed rule. Shared machines get a single measurement. Keep every lane, including duplicates, in the mean across the final population.

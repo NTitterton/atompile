@@ -2583,3 +2583,7 @@ The first twelve scheduled [constant torque launches](fixed-torque.md#run-or-aud
 Training finished at 23:34 UTC. The [two-round episodes](repair-training.md#how-did-the-resets-change-training) produced four identical machines in 46 of 288 decisions, down from 133. Of 157 retained changes, 147 improved the unshaped score on their training installation. Reproduced the attention and output updates from the saved activations and replayed the public decision calculations on a second host. The final adapter digest starts with `b21ca5d3e3c715ab`. Started the comparison of three policies on requests 96 through 191 after the gradient replay. The Spark inference service stayed up. No provider charges.
 
 Checked the [torque panels and sample table offsets](fixed-torque.md#pair-the-records) on the first committed installation. Twenty-two tests passed on each computer, including no shared passes and a draw with no common successes. The test, step-size and duration checks are in progress.
+
+## 2026-12-27 · Finish both mutation controls
+
+Reconstructed all [11,520 launches from the two local searches](controls.md#how-far-did-the-searches-move) from the stored measurements on both machines. The unrestricted search ended with twelve different tooth pairs and missed 000/059 in all twelve final designs. With that pair supplied, the mounting search accepted 215 changes. The original self-play run accepted 64. The fair test uses new shared installations after validation and includes GPT-OSS with its supervised weights fixed.
