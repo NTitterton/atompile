@@ -522,6 +522,24 @@ Both policies get 5,760 training launches. Sharing the first 480 leaves **5,280 
 
 Compare the supervised adapter, uninterrupted league and reset policy on the **other 96 requests**, numbered 96 through 191. The [control experiment](repairs.md#did-the-readings-help-on-a-new-installation) already reported aggregate results including these requests. No GPT-OSS comparison had used them when we wrote the plan. The primary result is the paired difference in transfer score between the reset and uninterrupted leagues. Reuse the [two-step protocol](#compare-successive-edits), reference machines, resampling scheme and checks of common measurements. The first comparison on requests 0 through 95 stays fixed.
 
+### How did the resets change training?
+
+**The model kept trying different machines much later in training.** In the last eight rounds, all four replies produced the same build on 28 of 96 decisions, down from 63 in uninterrupted training. A difference large enough to change the unshaped score by at least 0.01 appeared in 60 groups, up from 27. The two runs started from the same first two rounds.
+
+| Training | Four replies, one build | Four different builds | Multiple cuts | Spread ≥ 0.01 | Promoted | Improved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Reset, rounds 1–8 | 9 | 40 | 55 | 78 | 56 | 52 |
+| Reset, rounds 9–16 | 9 | 30 | 46 | 74 | 54 | 50 |
+| Reset, rounds 17–24 | 28 | 13 | 35 | 60 | 47 | 45 |
+| Reset, all 288 decisions | 46 | 83 | 136 | 212 | 157 | 147 |
+| Uninterrupted, all 288 | 133 | 31 | 60 | 127 | 64 | 60 |
+
+The [reset training record](../reports/repair-reset-league.json) has 1,152 proposals. Of these, 662 changed the parent machine. The group rewards differed on [242 of 288 decisions](../reports/repair-reset-contrast.json), up from [155](../reports/repair-contrast.json). The other groups give no simulator advantage to any proposal. Nine retained edits tied their parent on the unshaped score and one reduced it. Eleven of twelve final machines had cuts 000/059 and one had 008/059.
+
+Most of the retained changes came on the first move of an episode. Of 144 first moves, 101 led to promotions. On those rounds the average parent scored 0.244 and the retained build 0.463. On the second move the respective averages were 0.379 and 0.477, with 56 promotions. **Do not subtract the second round's opening from the first round's result to measure learning.** The opponent chooses another installation between those observations. Restoring weak starting designs also creates more opportunities to gain. Only the [deployment test](#test-the-other-96-installations) compares the policies on identical requests.
+
+The reset run covered 186,328,862 integration steps, including 170,144,543 new steps. The 22 new rounds took about 154 minutes on the shared Spark. We streamed the frozen layers while the inference service stayed available. The training process reported 2.94 GB of peak Torch allocation. Recomputing all 24 designer updates from the recorded states recovered the adapter and optimizer tensors. The largest difference in a legal token probability between sampling and the gradient calculation was 1.20 × 10⁻⁷ or less. A second computer replayed the trajectories, tester updates and proposal comparisons.
+
 ### Fork the original checkpoint
 
 Use the same training checkout with the supervised and uninterrupted runs in place. The [runner](../scripts/workshop/episodes.py) copies the first two training rounds into `runs/repair-reset/league`. It verifies each copy against the [committed checksums](../reports/repair-league.json). At the first reset the previous checksum and the new study identity together become the start of the new chain. No optimizer file is shared for writing. The [training code](../src/nanollm/workshop/episodes.py) calls the original optimizer and simulator.

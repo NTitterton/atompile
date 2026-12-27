@@ -47,3 +47,19 @@ done
 For every step the [measurement code](../src/nanollm/workshop/constant_motor.py) checks the two angle updates, both angular impulses and the energy dissipated in the viscous brake. It then saves a smaller sequence. This includes the initial, middle and final samples, positions at or just before each nominal quarter pitch and the steps of largest shaft speed magnitude on the driver, maximum phase error, maximum contact reaction and closest approach. A failure to seat has no samples.
 
 The last command reconstructs the pass decision from the speed, energy, geometry and elapsed time. With `--contacts` it also evaluates the interaction directly at each retained pair of angles, comparing potential energy, force, both torques and closest reduced distance with the neighbor list implementation that moved the gears. A second host can do this from the records alone with the same source drawings. It does not need the model or the discarded intermediate samples.
+
+## Pair the records
+
+Read the [Fixed Gears measurements](permanent.md#use-the-machine-in-another-study) for the reference motors. Only the test split of its `evaluations` table is needed for this comparison. Set `FIXED` to its manifest digest. Run these commands after the three panels finish. They [recover the reference choices](../scripts/workshop/torque_results.py) and check each installation, physical build and deployment before comparing the pass decisions.
+
+```sh
+python scripts/workshop/torque_results.py --fixed-sha256 "$FIXED"
+python scripts/workshop/torque_results.py --fixed-sha256 "$FIXED" --verify
+python scripts/workshop/pack_torque.py build --fixed-sha256 "$FIXED"
+python scripts/workshop/pack_torque.py audit --fixed-sha256 "$FIXED" --sha256 "$TORQUE"
+python scripts/workshop/pack_torque.py audit --fixed-sha256 "$FIXED" --sha256 "$TORQUE" --verify
+```
+
+For the last two commands use the digest printed by the build as `TORQUE`. The [archive](../cards/fixed-torque.md) contains four tables. The public replay uses the recorded measurements in `evaluations` to reconstruct the other three tables, including all retained samples. A machine with no recorded motion still has a trial row. Treat the first 24 finer-step and 32 longer installations as repeated measurements. For a paired comparison of the 192 main installations, use only IDs beginning with `test.`.
+
+Within a run we measure the output travel relative to target, the work at the load relative to ideal, and the fraction of available energy reaching the load. Only the second quantity enters work credit. Invalid runs get zero credit and values above one are capped. The [comparison](../src/nanollm/workshop/constant_results.py) sums input and output energy on shared successful starts before dividing. It reports the number of starts retained and the number of bootstrap draws with any shared passes. A result based on very few common successes describes only that subset.

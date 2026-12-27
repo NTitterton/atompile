@@ -2577,3 +2577,9 @@ The unadjusted original and trained winners and opening 5 will face the same ins
 ## 2026-12-27 · Check the free motion of both shafts
 
 The first twelve scheduled [constant torque launches](fixed-torque.md#run-or-audit-a-panel) retained 823 sampled poses. Repeating the contact calculation on the second computer agreed within 2 × 10⁻¹³ eV/Å per force component and 1 × 10⁻¹¹ eV per radian for either torque. Eighteen tests passed on both machines. Continued on the same two local CPU workers with all three panels. No training data or motor settings changed.
+
+## 2026-12-27 · Replay all 24 rounds of GPT-OSS training with resets
+
+Training finished at 23:34 UTC. The [two-round episodes](repair-training.md#how-did-the-resets-change-training) produced four identical machines in 46 of 288 decisions, down from 133. Of 157 retained changes, 147 improved the unshaped score on their training installation. Reproduced the attention and output updates from the saved activations and replayed the public decision calculations on a second host. The final adapter digest starts with `b21ca5d3e3c715ab`. Started the comparison of three policies on requests 96 through 191 after the gradient replay. The Spark inference service stayed up. No provider charges.
+
+Checked the [torque panels and sample table offsets](fixed-torque.md#pair-the-records) on the first committed installation. Twenty-two tests passed on each computer, including no shared passes and a draw with no common successes. The test, step-size and duration checks are in progress.

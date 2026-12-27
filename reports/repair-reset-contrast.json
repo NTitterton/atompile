@@ -1,0 +1,93 @@
+{
+  "protocol": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+  "total": {
+    "parents": 288,
+    "distinct_builds": {
+      "1": 46,
+      "2": 75,
+      "3": 84,
+      "4": 83
+    },
+    "multiple_cuts": 136,
+    "intact_059": 886,
+    "changed": 662,
+    "nonzero_advantage": 242,
+    "absolute_advantage": 161.49696969467985,
+    "different_scores": 230,
+    "spread_at_least_001": 212,
+    "promotions": 157,
+    "improvements": 147,
+    "losses": 1,
+    "below_best": 6,
+    "mean_gain": 0.15905239160922024,
+    "best_possible_gain_in_group": 0.15909162832780294
+  },
+  "by_eight_rounds": [
+    {
+      "parents": 96,
+      "distinct_builds": {
+        "1": 9,
+        "2": 23,
+        "3": 24,
+        "4": 40
+      },
+      "multiple_cuts": 55,
+      "intact_059": 267,
+      "changed": 234,
+      "nonzero_advantage": 87,
+      "absolute_advantage": 67.80278560872557,
+      "different_scores": 82,
+      "spread_at_least_001": 78,
+      "promotions": 56,
+      "improvements": 52,
+      "losses": 0,
+      "below_best": 1,
+      "mean_gain": 0.17302793099135858,
+      "best_possible_gain_in_group": 0.17303429696909298
+    },
+    {
+      "parents": 96,
+      "distinct_builds": {
+        "1": 9,
+        "2": 25,
+        "3": 32,
+        "4": 30
+      },
+      "multiple_cuts": 46,
+      "intact_059": 290,
+      "changed": 233,
+      "nonzero_advantage": 87,
+      "absolute_advantage": 54.778081576766176,
+      "different_scores": 83,
+      "spread_at_least_001": 74,
+      "promotions": 54,
+      "improvements": 50,
+      "losses": 1,
+      "below_best": 3,
+      "mean_gain": 0.14787425468798635,
+      "best_possible_gain_in_group": 0.14791538016249609
+    },
+    {
+      "parents": 96,
+      "distinct_builds": {
+        "1": 28,
+        "2": 27,
+        "3": 28,
+        "4": 13
+      },
+      "multiple_cuts": 35,
+      "intact_059": 329,
+      "changed": 195,
+      "nonzero_advantage": 68,
+      "absolute_advantage": 38.91610250918811,
+      "different_scores": 65,
+      "spread_at_least_001": 60,
+      "promotions": 47,
+      "improvements": 45,
+      "losses": 0,
+      "below_best": 2,
+      "mean_gain": 0.15625498914831581,
+      "best_possible_gain_in_group": 0.15632520785181978
+    }
+  ]
+}
