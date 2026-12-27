@@ -65,3 +65,24 @@ For each design, mean credited work averages the delivered fraction across **all
 3. When only the second passes, subtract its delivery.
 
 These three terms sum to the change in **mean credited work**. The primary score also depends on the worst result in each group of four. A single failure can affect both terms of that score. We report common passes and their delivered energy separately, since a gain on this subset alone could coincide with fewer successful starts.
+
+## Use the machine in another study
+
+The [Fixed Gears archive](../cards/fixed-gears.md) includes an input file for each of the nine roles. With the downloaded folder under `artifacts/experiments`, use these requests to compare the raw and adjusted winners at the same nominal load on a CPU. Use a new output folder for each run.
+
+```sh
+REQUESTS=artifacts/experiments/fixed-gears/requests
+nanollm repair runs/fixed-original --request "$REQUESTS/original.json" --refine
+nanollm repair runs/fixed-trained --request "$REQUESTS/trained.json" --refine
+nanollm repair runs/fixed-trimmed --request "$REQUESTS/trained_adjusted.json" --refine
+```
+
+Each request specifies 925 pN nm at 42 ps per tooth with zero installation errors. The command writes [poses and indexed bonds](repairs.md#make-two-edits-on-a-cpu). Use the original test rows to estimate performance under installation errors. You can edit the request to add your own errors and start a new simulation.
+
+From the repository root, the [builder](../scripts/workshop/pack_permanent.py) needs the measured selections and test runs. For a downloaded archive, use just the two audit commands with the official manifest digest as `FIXED`. The audit repeats the selections and paired tests in temporary storage and checks all drawing and launch rows against the reconstruction.
+
+```sh
+python scripts/workshop/pack_permanent.py build --selection-sha256 "$PERMANENT"
+python scripts/workshop/pack_permanent.py audit --sha256 "$FIXED"
+python scripts/workshop/pack_permanent.py audit --sha256 "$FIXED" --verify
+```

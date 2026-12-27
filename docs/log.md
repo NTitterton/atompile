@@ -2324,3 +2324,7 @@ Planned a [new installation panel](permanent.md) for the twelve physical machine
 ## 2026-12-27 · Trace the energy error through a single step
 
 Evaluated four networks at 60 interior positions on the forward neural restart. [Replaying the saved fields](bevel-launch.md#why-the-final-error-reached-1660-ev) on both hosts separated −22.63 eV in the kinetic update from +6.03 eV in potential change and endpoint force work. Sixteen subdivisions still leave an estimated −1.12 eV in that second term for step 100. One member alone reached a site charge above 22 e. The measured motion uses the mean of all four members.
+
+## 2026-12-27 · Give each fixed design a reusable installation request
+
+Added the [data archive and simulator requests](permanent.md#use-the-machine-in-another-study). Seven checks passed on both computers using all 88 drawings and a synthetic shortened competition. The replay recovered every selection and load comparison with new simulation disabled. The physical selection runs are still in progress.
