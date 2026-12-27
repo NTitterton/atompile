@@ -135,6 +135,21 @@ The [generator](../src/nanollm/workshop/generate.py) stores each conditional dis
 
 Each [checkpoint](../src/nanollm/workshop/contest.py) commits the parent and child measurements, the draws, both models, the designer optimizer and a hash of the preceding round. The tester optimizer is recovered by replay. The ordinary CPU check verifies the selections, probabilities used for the draws, work and failure grades, promotions, file digests and tester updates. To check the designer gradients as well, use the third command with CUDA on the original platform. It reruns the last layer and compares the updated adapter and AdamW state to the saved tensors. Neither check repeats the first 35 blocks or integrates new trajectories.
 
+### Can the whole model stay on the GPU?
+
+On a free Spark, the [resident loader](../src/nanollm/workshop/resident.py) keeps the native MXFP4 tensors in GPU memory across all 36 layers and six answer positions. A new attention module receives each adapter so an update to one policy cannot change the other policies. Neither path expands the full mixture of experts to 16 bits. Use the [exclusive runner](../scripts/workshop/resident.py) only on an available GPU. It defaults to a 76 GiB allocator cap and checks for 8 GB of host memory in reserve.
+
+After two streaming rounds we repeated the first 48 replies from the same 12 inputs and seed with the complete model resident. **Every sampled field, conditional probability and saved activation agreed exactly.** We resumed from the second round. To reproduce this check, use the first command after at least one streaming round. Omit `--compare-first` to start fresh.
+
+```sh
+python scripts/workshop/resident.py play --compare-first --workers 4
+python scripts/workshop/resident.py replay
+python scripts/workshop/resident.py compare --workers 4
+python scripts/workshop/resident.py blind
+```
+
+The two last commands perform just the parts that need the language model. Continue with `fit --verify` and `select` below, then the [withheld readings comparison](#do-the-readings-change-the-repair). The checks, archive and deployment protocol are the same for both memory layouts.
+
 ## Compare successive edits
 
 Each of 96 new installations gets four initial launches. Share the readings between all three models. An edit that leaves the geometry unchanged still uses an attempt. After both attempts, keep the highest unshaped score of the three builds and break ties toward the earlier build. Run in fixed groups of eight installations, each containing three policies. Use `--offset` and `--stop` at batch boundaries, counted from zero. The first two commands decode, then replay from saved probabilities on CPU. Adding `--regenerate` to `fit --verify` repeats the actual GPU model calls and checks the distributions.

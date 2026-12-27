@@ -2248,3 +2248,7 @@ Replayed the discrete choices from all 3,456 Rivals decisions. Ran 5,836 additio
 ## 2026-12-27 · Fix the training comparison for measured repairs
 
 Specified [matched supervision and preference replay](repair-credit.md) after checking the error in the winning labels and observing the first round of the original live run. Keep 1,147 mechanical targets in each supervision arm. Match their counts by seed, strategy and diagnosis. Evaluate the difference on the original transfer panel, leaving the original self-play test intact. No transfer scores were used to design this comparison.
+
+## 2026-12-27 · Keep all 36 model layers in memory
+
+Verified two streaming rounds and retained their checkpoint chain. On a free Spark, loaded the full MXFP4 tensors in memory, then [regenerated the first 48 samples](repair-training.md#can-the-whole-model-stay-on-the-gpu) with the original seed. All conditional distributions and saved prompt and token states were bitwise identical. Continued live play from the same second-round checkpoint. Nine related tests passed on the GPU host. The Mac ran seven and skipped the Triton-specific module.
