@@ -50,3 +50,39 @@ python scripts/workshop/supervise.py --verify
 On a shared Spark with vLLM on loopback port 8000 add `--guard-service` to each GPU command. The process checks for other requests every half second during computation and waits while the server is busy. It never configures or stops the service. The Torch allocator cap is 3,840 MiB. The host needs at least 6 GB in reserve in addition to process memory. Use `--reserve-gb` for the disk reserve. The CUDA environment requires the Python header files matching the installed interpreter. Point `CPATH` at them if they are outside the system include directory.
 
 [Each cache file](../src/nanollm/workshop/cache.py) covers up to 144 decisions. Two prompts at a time go to the GPU. Keep the activation buffer in host memory and reuse it at each layer. Write the final buffer, lengths, input IDs and target values as SafeTensors. The verification step checks hashes, regenerated examples and exact token sequences. It does not recompute the frozen states. Treat the cached states as local intermediates. The [supervised optimizer](../src/nanollm/workshop/supervised.py) saves the weights and AdamW buffers every 12 steps as well as at every epoch boundary. Run the command again to resume. The separate verification command checks the chosen epoch and saved factors.
+
+## Run live self-play
+
+Run from the same checkout as the supervised fit. The league command opens the chosen checkpoint and refuses a short rehearsal. It only generates a new round after replaying any saved rounds. Pass `--rounds 1` to stop after the first update and run without that option to continue.
+
+```sh
+python scripts/workshop/play.py --workers 4
+python scripts/workshop/play.py --verify
+python scripts/workshop/play.py --verify --check-gradients
+```
+
+The [generator](../src/nanollm/workshop/generate.py) stores each conditional distribution before the update. Four replies share the same prompt, with independent draws for every field. [Training](../src/nanollm/workshop/onpolicy.py) reuses the prefix and five incremental hidden states exactly as sampled. Each repair receives its own simulator reward minus the mean of the other three. The loss sums the six actions, then averages over 48 replies. It includes KL divergence to the supervised model at the visited prefixes, an entropy bonus and the known first failure label. The tester learns from the negative mean over each group of four replies.
+
+Each [checkpoint](../src/nanollm/workshop/contest.py) commits the parent and child measurements, the draws, both models, the designer optimizer and a hash of the preceding round. The tester optimizer is recovered by replay. The ordinary CPU check verifies the selections, probabilities used for the draws, work and failure grades, promotions, file digests and tester updates. To check the designer gradients as well, use the third command with CUDA on the original platform. It reruns the last layer and compares the updated adapter and AdamW state to the saved tensors. Neither check repeats the first 35 blocks or integrates new trajectories.
+
+## Compare successive edits
+
+Each of 96 new installations gets four initial launches. Share the readings between all three models. An edit that leaves the geometry unchanged still uses an attempt. After both attempts, keep the highest unshaped score of the three builds and break ties toward the earlier build. Run in fixed groups of eight installations, each containing three policies. Use `--offset` and `--stop` at batch boundaries, counted from zero. The first two commands decode, then replay from saved probabilities on CPU. Adding `--regenerate` to `fit --verify` repeats the actual GPU model calls and checks the distributions.
+
+```sh
+python scripts/workshop/compare.py fit --workers 4
+python scripts/workshop/compare.py fit --verify
+python scripts/workshop/compare.py select
+python scripts/workshop/compare.py select --verify
+```
+
+Publish the deployment file and set `SEAL` to the printed hash before starting either 5 fs panel. Set `CONTROLS` to the independent selection hash from the [95B and control arms](repairs.md). Each experiment runs the unmodified opening on both panels. The joint analysis expects the two runs to agree exactly wherever they tested an identical build. Run both studies on the same simulator build.
+
+```sh
+python scripts/workshop/compare.py test --sha256 "$SEAL" --workers 4
+python scripts/workshop/compare.py test --sha256 "$SEAL" --verify
+python scripts/workshop/compare.py measure --sha256 "$SEAL" --control-sha256 "$CONTROLS"
+python scripts/workshop/compare.py measure --sha256 "$SEAL" --control-sha256 "$CONTROLS" --verify
+```
+
+[The analysis](../src/nanollm/workshop/compare.py) draws 8,192 matched bootstrap samples, preserving all six starting designs with 16 installations each. Read `primary` for the transfer score difference and the 5th and 95th percentiles. Look at `shared` for energy transfer on the launches both competitors passed. The sensitivity section reports how often halving twice from 20 to 5 fs changed a verdict, with the chosen installation fixed. The comparison with the 95B run is descriptive. The two language models have different training, prompts, tokenizers and decoding rules.

@@ -2104,3 +2104,17 @@ Both hosts verified the [game tables](https://huggingface.co/datasets/nicktitter
 ## 2026-12-27 · Rehearse the autoregressive fit and restart
 
 Ran 12 real decisions through GPT-OSS, a total of 9,929 teacher-forced input positions. The first two rounds produced identical example hashes on the two machines. In an isolated rehearsal the first six examples trained the adapter and the next six exercised validation. The run resumed and the release check rejected its rehearsal flag. No evaluation claim follows from the miniature split. All 15 checks passed on each host, including a deliberately interrupted update on a reduced transformer that recovered identical final factors. The [fitting instructions](repair-training.md#prepare-and-supervise) cover full seeds.
+
+## 2026-12-27 · Close the loop from six numbers to a physical update
+
+Generated 48 six-field programs on training prompts with the isolated rehearsal adapter. Of those, 44 were distinct. Reapplying the final layer to the saved states and computing probabilities on CUDA reproduced every probability exactly. This is the incremental path, separate from the teacher-forced comparison.
+
+Ran one complete [practice round](repair-training.md#run-live-self-play) using that same miniature fit, the registered training seed and the first training installations. This exercised 48 parent launches and 192 launches on the proposed edits. The 48 proposed repairs passed only 17 of their 192 starts, and only one replaced its parent. Peak Torch allocation was 2,930,087,424 bytes, with vLLM still online. The training check, which takes the exponential on the CPU, saw a maximum probability difference of 5.96 × 10⁻⁸. After restart it recovered the six-token draws, challenger state, promotions, designer factors and optimizer moments. The practice weights, updates and receipts are excluded from the full fit. No test sessions were used.
+
+Added [the comparison](repair-training.md#compare-successive-edits) with both deployments locked separately. The two studies repeat the initial machine on each shared installation and must agree on all common measurements. All 38 decoder, comparison and training tests passed on both hosts.
+
+## 2026-12-27 · Check the timestep on the reserved 16-tooth pair
+
+[Completed 3,106 new integrations](fast-turns.md#how-often-does-the-verdict-change) and 629,277,966 steps. The position filter gave 15 requests for the 1.25 fs subset. Corrected the report's initial assumption of 16 and checked the original positions and inputs. Both hosts verified the records. Of 3,584 policy verdicts, 24 changed on a separate build at the same step, and 96 changed when halving that step. Deduplicating repeated decisions left 12 and 71 changes in 2,024 request and motion pairs. The best two motion policies exchanged places on all-four coverage. Most of the separation from the Full Turns league persisted.
+
+The nominal result for request 14 at `101` switched from failure at 2.5 fs to passing at 1.25 and 0.625 fs. Started a separate [exploratory refinement](../scripts/turn_nominal.py) for both nominal designs through 0.0390625 fs. Keep these results separate from the published study and the original sensitivity check.

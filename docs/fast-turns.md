@@ -152,7 +152,7 @@ On request 10 the language league's closer mounting breached the clearance and s
 
 ### Check the numerical sensitivity
 
-The [larger check](../configs/turn-resolution.json) includes all 112 reserved H16–S16 requests and eight policies committed before Full Turns scoring. Request 14 belongs to this set and was already inspected. Request 10 is an earlier example. Repeat the 5 fs and 2.5 fs measurements on one independent build. Use 1.25 fs on the first two reserved requests per signed load and pitch period. Also repeat the two illustrative duels at 1.25 and 0.625 fs. These comparisons use the same positions at every step.
+The [larger check](../configs/turn-resolution.json) includes all 112 reserved H16–S16 requests and eight policies committed before Full Turns scoring. Request 14 belongs to this set and was already inspected. Request 10 is an earlier example. Repeat the 5 fs and 2.5 fs measurements on one independent build. Use 1.25 fs on reserved positions 27 and 28 wherever present for each signed load and pitch period. Also repeat the two illustrative duels at 1.25 and 0.625 fs. These comparisons use the same positions at every step.
 
 The [driver](../scripts/turn_resolution.py) gives a repeated setting one integration, even when two policies picked it for different prompts. Reapply each request's own support limit. Expect 1,409 runs at 5 fs, 1,409 at 2.5 fs, 272 at 1.25 fs and 16 at 0.625 fs. Use an installed checkout with compiled contact kernels and the [Full Turns download](full-turns.md#build-or-check-a-local-snapshot). The first command checks the two saved examples offline. The next two measure and check a new set of runs on the same computer.
 
@@ -161,6 +161,40 @@ python scripts/turn_sensitivity.py --examples
 python scripts/turn_resolution.py --workers 4
 python scripts/turn_resolution.py --verify
 ```
+
+### How often does the verdict change?
+
+[3,106 separate integrations](../reports/turn-resolution-runs.json.gz) took 629,277,966 steps. The estimates below are means over 112 requests times four launches per policy **on H16–S16 alone**. Delivery is credited work, with zero for failure. A complete request passed all four checks of the installation. The last column counts individual pass flags that changed between the two Mac runs, including changes that canceled in the aggregate.
+
+| Choice rule | Published 5 fs | Repeat 5 fs | Repeat 2.5 fs | Complete at 5 → 2.5 fs | Changed / 448 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Estimates and coordinates, direct | 60.94% | 60.85% | 60.93% | 77 → 79 | 7 |
+| GPT-OSS and estimates, direct | 60.90% | 60.85% | 60.69% | 80 → 77 | 7 |
+| GPT-OSS and estimates, supervised | 60.21% | 60.20% | 60.26% | 77 → 78 | 7 |
+| Largest estimated mean | 60.01% | 60.11% | 59.86% | 76 → 75 | 6 |
+| GPT-OSS and estimates, league | 59.79% | 59.77% | 59.77% | 74 → 72 | 6 |
+| v1 placement | 53.09% | 53.09% | 53.02% | 58 → 59 | 15 |
+| Full Turns league | 46.45% | 46.32% | 46.06% | 47 → 45 | 23 |
+| Full Turns supervised | 44.21% | 43.79% | 44.24% | 48 → 46 | 25 |
+
+Motion estimates helped on this pair at both step sizes. The difference between the leading two policies is small, and their order by complete requests reverses. The published Full Turns results remain unchanged.
+
+Moving from the published measurements to the new build at 5 fs changed 24 of 3,584 verdicts. Halving the step on that build changed 96. The same motion can be judged several times. Counting each distinct combination of request and motion just once gives **12 and 71 changes out of 2,024**, respectively. Support and clearance accounted for all but one of the 96 changes. Some successful launches also changed appreciably. For the motion-assisted league the largest absolute difference in credited fraction among common passes was 0.133.
+
+At 1.25 fs, 26 of 480 verdicts changed from 2.5 fs on the matched subset, or 10 of 268 distinct request and motion pairs. The 15 requests here follow the planned positions 27 and 28. Only position 27 existed at 54 ps per pitch and +360 pN nm. The initial report script assumed a 16th request and stopped. The corrected check counts the actual positions. No trajectory was added or removed.
+
+On request 14, the nominal launch of `101` **passed** at both 1.25 fs and 0.625 fs. Its peak reaction fell to 7.82 and then 6.70 nN, below the 8 nN limit. The result at 2.5 fs would have suggested a clear failure. Request 10 retained all eight flags across all four steps. These two selected examples illustrate the range of sensitivities. They do not estimate the frequency of changes on other machines.
+
+[Download the per-launch CSV](../reports/turn-resolution.csv.gz) or [inspect the grouped differences](../reports/turn-resolution.json). Regrade the measurements from the checkout with the Full Turns supplement present.
+
+```sh
+python scripts/turn_resolution.py --read
+python scripts/turn_sensitivity.py --verify
+```
+
+The CSV contains overlapping panels. Filter `panel` to `full` for the table, `subset` for the 15 cases or `10` or `14` for the two illustrations. Pair by request index, policy and case across steps. The `motion` column identifies the shared integration. In the JSON each step is compared to the preceding column.
+
+A [follow-up](../scripts/turn_nominal.py) keeps both nominal mountings on request 14 and halves the step four more times. This is an exploratory check prompted by the reversal at `101`.
 
 ### Use one prompt on another computer
 

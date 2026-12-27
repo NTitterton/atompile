@@ -1,0 +1,2737 @@
+{
+  "protocol": "ed10e8235f8fc38efec7c4fd17d948b7e7916c4d583ea3d28e5e43c8695ed849",
+  "study": "ac081f038a251a4bd21aad76b4b9b287a66f620284405d79c8fa584cba58514f",
+  "script": "0d4b068213168408d3cee5e2d3b6dc08a0bda89d465c15e1cbc5f73d71428315",
+  "solver": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "contact": "ab3ad3c07da6b3c69cb317e7a9280c9eac48e7b279c0b89f448bb1d5a46b5ab9",
+    "trajectory": "6419db395d71031c7eb230a726afa677fec43b6a9b7b6ac335bc694d3d1f5f7c"
+  },
+  "steps": 629277966,
+  "wheel_differences": {
+    "5": 0,
+    "2.5": 0
+  },
+  "wheel": {
+    "10": "9b1316f9dc91ae66d962eb7d7640fa3dee85b1f569b5c5cf6b31279e88c92c42",
+    "14": "5feb8c0ee2ee4c5be86534b5527685602b856da9dd1aa871a628663fc09283e0"
+  },
+  "unique": {
+    "5": 1409,
+    "2.5": 1409,
+    "1.25": 272,
+    "0.625": 16
+  },
+  "results": {
+    "full": {
+      "main/full.league": {
+        "published": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 333,
+          "complete": 47,
+          "delivery": 0.4645358219896071,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 2.1797724174101923e-06,
+          "shared_work": {
+            "n": 333,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 331,
+          "complete": 47,
+          "delivery": 0.4632124053800945,
+          "change": -0.0013234166095125195,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 2,
+          "changed_failures": 5,
+          "worst_energy_error": 2.179773303457614e-06,
+          "shared_work": {
+            "n": 331,
+            "mean": 0.001805037027279203,
+            "largest": 0.04736564511667685
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0029163180648376598,
+            "largest": 0.4327741142219246
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.17739272237832118,
+            "largest": 17.477526975094623
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 1,
+            "reverse": 1
+          }
+        },
+        "2.5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 328,
+          "complete": 45,
+          "delivery": 0.46058987384603267,
+          "change": -0.002622531534061873,
+          "gained": 3,
+          "lost": 5,
+          "gained_grades": 10,
+          "lost_grades": 13,
+          "changed_failures": 39,
+          "worst_energy_error": 3.082228791022785e-07,
+          "shared_work": {
+            "n": 318,
+            "mean": 0.008596632641247104,
+            "largest": 0.10978287711224588
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.023555586947776996,
+            "largest": 0.5908232385715155
+          },
+          "force": {
+            "n": 448,
+            "mean": 1.2795913065376685,
+            "largest": 35.41279816936503
+          },
+          "cases": {
+            "nominal": 6,
+            "near": 3,
+            "far": 4,
+            "reverse": 10
+          }
+        }
+      },
+      "fast/fast_gpt.direct": {
+        "published": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 406,
+          "complete": 79,
+          "delivery": 0.6089892671107572,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 2.8085633494485967e-06,
+          "shared_work": {
+            "n": 406,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 405,
+          "complete": 80,
+          "delivery": 0.6084799524723687,
+          "change": -0.0005093146383883661,
+          "gained": 1,
+          "lost": 0,
+          "gained_grades": 1,
+          "lost_grades": 2,
+          "changed_failures": 3,
+          "worst_energy_error": 2.8085631420932062e-06,
+          "shared_work": {
+            "n": 404,
+            "mean": 0.0009576026229861563,
+            "largest": 0.05446048270442205
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0032601043654885654,
+            "largest": 0.3722632939837189
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.05048236253554913,
+            "largest": 5.294302519943386
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 1,
+            "reverse": 2
+          }
+        },
+        "2.5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 402,
+          "complete": 77,
+          "delivery": 0.606932424510424,
+          "change": -0.0015475279619448755,
+          "gained": 1,
+          "lost": 4,
+          "gained_grades": 2,
+          "lost_grades": 5,
+          "changed_failures": 12,
+          "worst_energy_error": 2.6236258104102966e-07,
+          "shared_work": {
+            "n": 400,
+            "mean": 0.008113727092775382,
+            "largest": 0.12638764171031985
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.012481672522264611,
+            "largest": 0.5711740035830889
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.7057046237680146,
+            "largest": 45.65154429629338
+          },
+          "cases": {
+            "nominal": 6,
+            "near": 0,
+            "far": 0,
+            "reverse": 1
+          }
+        }
+      },
+      "main/v1": {
+        "published": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 367,
+          "complete": 58,
+          "delivery": 0.5308823695040238,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 8.531813875830904e-06,
+          "shared_work": {
+            "n": 367,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 367,
+          "complete": 58,
+          "delivery": 0.5309442815765216,
+          "change": 6.191207249773725e-05,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 1,
+          "lost_grades": 1,
+          "changed_failures": 2,
+          "worst_energy_error": 8.531813913721609e-06,
+          "shared_work": {
+            "n": 366,
+            "mean": 0.0009999727885376464,
+            "largest": 0.03427864587910617
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0020931121352104746,
+            "largest": 0.29291909309827446
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.03293599044597287,
+            "largest": 1.7306003309223987
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 2
+          }
+        },
+        "2.5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 370,
+          "complete": 59,
+          "delivery": 0.5301912949676106,
+          "change": -0.0007529866089108988,
+          "gained": 6,
+          "lost": 5,
+          "gained_grades": 9,
+          "lost_grades": 6,
+          "changed_failures": 20,
+          "worst_energy_error": 2.0855385436781214e-06,
+          "shared_work": {
+            "n": 361,
+            "mean": 0.012748896839519363,
+            "largest": 0.11498432489783389
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.022357977755684617,
+            "largest": 0.6501641726613392
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.8367307680517636,
+            "largest": 28.483394235741713
+          },
+          "cases": {
+            "nominal": 10,
+            "near": 0,
+            "far": 0,
+            "reverse": 5
+          }
+        }
+      },
+      "fast/fast.direct": {
+        "published": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 403,
+          "complete": 76,
+          "delivery": 0.6093549428448408,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 2.8085633494485967e-06,
+          "shared_work": {
+            "n": 403,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 402,
+          "complete": 77,
+          "delivery": 0.608484313986961,
+          "change": -0.0008706288578797164,
+          "gained": 1,
+          "lost": 0,
+          "gained_grades": 1,
+          "lost_grades": 2,
+          "changed_failures": 3,
+          "worst_energy_error": 2.8085631420932062e-06,
+          "shared_work": {
+            "n": 401,
+            "mean": 0.0008474965051045474,
+            "largest": 0.05446048270442205
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0031551370415165035,
+            "largest": 0.3722632939837189
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.04864136112160765,
+            "largest": 5.294302519943386
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 1,
+            "reverse": 2
+          }
+        },
+        "2.5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 403,
+          "complete": 79,
+          "delivery": 0.6093107878669318,
+          "change": 0.0008264738799708563,
+          "gained": 4,
+          "lost": 2,
+          "gained_grades": 4,
+          "lost_grades": 3,
+          "changed_failures": 11,
+          "worst_energy_error": 2.6236258104102966e-07,
+          "shared_work": {
+            "n": 399,
+            "mean": 0.011132655182120945,
+            "largest": 0.12638764171031985
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.015420749449758074,
+            "largest": 0.507312424781613
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.5366000170142212,
+            "largest": 19.888514054204236
+          },
+          "cases": {
+            "nominal": 7,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      },
+      "fast/fast_gpt.sft": {
+        "published": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 397,
+          "complete": 75,
+          "delivery": 0.6020977154853636,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 2.8085633494485967e-06,
+          "shared_work": {
+            "n": 397,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 397,
+          "complete": 77,
+          "delivery": 0.6020261676376695,
+          "change": -7.154784769414118e-05,
+          "gained": 2,
+          "lost": 0,
+          "gained_grades": 2,
+          "lost_grades": 2,
+          "changed_failures": 4,
+          "worst_energy_error": 2.8085631420932062e-06,
+          "shared_work": {
+            "n": 395,
+            "mean": 0.0008316648490385805,
+            "largest": 0.05446048270442205
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.003819015277415259,
+            "largest": 0.3722632939837189
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.06864354682749477,
+            "largest": 8.616110675826683
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 1,
+            "reverse": 3
+          }
+        },
+        "2.5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 398,
+          "complete": 78,
+          "delivery": 0.602634307329044,
+          "change": 0.0006081396913745449,
+          "gained": 3,
+          "lost": 2,
+          "gained_grades": 4,
+          "lost_grades": 3,
+          "changed_failures": 10,
+          "worst_energy_error": 3.298983394343487e-07,
+          "shared_work": {
+            "n": 394,
+            "mean": 0.007728377240383254,
+            "largest": 0.12638764171031985
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.01233412576171765,
+            "largest": 0.5007094495867915
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.503991551723454,
+            "largest": 21.308786526525488
+          },
+          "cases": {
+            "nominal": 5,
+            "near": 2,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      },
+      "fast/fast_gpt.league": {
+        "published": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 398,
+          "complete": 72,
+          "delivery": 0.5978517168015861,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 2.8085633494485967e-06,
+          "shared_work": {
+            "n": 398,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 398,
+          "complete": 74,
+          "delivery": 0.5977048335674101,
+          "change": -0.00014688323417596185,
+          "gained": 2,
+          "lost": 0,
+          "gained_grades": 2,
+          "lost_grades": 2,
+          "changed_failures": 4,
+          "worst_energy_error": 2.8085631420932062e-06,
+          "shared_work": {
+            "n": 396,
+            "mean": 0.0005914206366581164,
+            "largest": 0.04362986006834635
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.003608512948724131,
+            "largest": 0.3722632939837189
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.038656620798397316,
+            "largest": 5.294302519943386
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 1,
+            "reverse": 3
+          }
+        },
+        "2.5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 396,
+          "complete": 72,
+          "delivery": 0.5976501170617302,
+          "change": -5.471650567985604e-05,
+          "gained": 2,
+          "lost": 4,
+          "gained_grades": 2,
+          "lost_grades": 4,
+          "changed_failures": 10,
+          "worst_energy_error": 2.6236258104102966e-07,
+          "shared_work": {
+            "n": 394,
+            "mean": 0.009480973115157547,
+            "largest": 0.13299738924007587
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.012987638208096024,
+            "largest": 0.5701346615320138
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.6125890868756567,
+            "largest": 21.308786526525488
+          },
+          "cases": {
+            "nominal": 4,
+            "near": 1,
+            "far": 1,
+            "reverse": 0
+          }
+        }
+      },
+      "main/full.sft": {
+        "published": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 326,
+          "complete": 49,
+          "delivery": 0.4420603061934254,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 9.85552219287103e-07,
+          "shared_work": {
+            "n": 326,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 321,
+          "complete": 48,
+          "delivery": 0.4378698577609739,
+          "change": -0.004190448432451464,
+          "gained": 0,
+          "lost": 1,
+          "gained_grades": 0,
+          "lost_grades": 5,
+          "changed_failures": 7,
+          "worst_energy_error": 9.85545472361013e-07,
+          "shared_work": {
+            "n": 321,
+            "mean": 0.0016078292752531506,
+            "largest": 0.025045697051480686
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.005132443418310844,
+            "largest": 0.4327741142219246
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.23404512478647127,
+            "largest": 24.845232311335288
+          },
+          "cases": {
+            "nominal": 1,
+            "near": 1,
+            "far": 2,
+            "reverse": 1
+          }
+        },
+        "2.5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 324,
+          "complete": 46,
+          "delivery": 0.4424232561025198,
+          "change": 0.004553398341545841,
+          "gained": 4,
+          "lost": 6,
+          "gained_grades": 14,
+          "lost_grades": 11,
+          "changed_failures": 33,
+          "worst_energy_error": 2.3855613142897166e-07,
+          "shared_work": {
+            "n": 310,
+            "mean": 0.009097225840047801,
+            "largest": 0.09858439239916572
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.02718385547388056,
+            "largest": 0.7389882389854975
+          },
+          "force": {
+            "n": 448,
+            "mean": 1.159202263224265,
+            "largest": 30.369493165703112
+          },
+          "cases": {
+            "nominal": 7,
+            "near": 2,
+            "far": 6,
+            "reverse": 10
+          }
+        }
+      },
+      "fast/interpolated": {
+        "published": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 397,
+          "complete": 75,
+          "delivery": 0.6001430387388512,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 2.8085633494485967e-06,
+          "shared_work": {
+            "n": 397,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 398,
+          "complete": 76,
+          "delivery": 0.6010762691533255,
+          "change": 0.0009332304144743568,
+          "gained": 1,
+          "lost": 0,
+          "gained_grades": 1,
+          "lost_grades": 0,
+          "changed_failures": 1,
+          "worst_energy_error": 2.8085631420932062e-06,
+          "shared_work": {
+            "n": 397,
+            "mean": 0.0011370195458591215,
+            "largest": 0.04362986006834635
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.0018385269055575671,
+            "largest": 0.3722632939837189
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.0222535513380911,
+            "largest": 3.2867596608069345
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 1,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 112,
+          "launches": 448,
+          "passed": 396,
+          "complete": 75,
+          "delivery": 0.598631451392761,
+          "change": -0.002444817760564446,
+          "gained": 2,
+          "lost": 3,
+          "gained_grades": 2,
+          "lost_grades": 4,
+          "changed_failures": 11,
+          "worst_energy_error": 2.6236258104102966e-07,
+          "shared_work": {
+            "n": 394,
+            "mean": 0.00867757635734726,
+            "largest": 0.12638764171031985
+          },
+          "credit": {
+            "n": 448,
+            "mean": 0.012466054763328124,
+            "largest": 0.5099896980111098
+          },
+          "force": {
+            "n": 448,
+            "mean": 0.6441622677668739,
+            "largest": 45.65154429629338
+          },
+          "cases": {
+            "nominal": 6,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      }
+    },
+    "subset": {
+      "main/full.league": {
+        "published": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 38,
+          "complete": 4,
+          "delivery": 0.4208342532984324,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 5.567322712199089e-07,
+          "shared_work": {
+            "n": 38,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 38,
+          "complete": 4,
+          "delivery": 0.4210356629983996,
+          "change": 0.0002014096999671709,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 5.567322268918562e-07,
+          "shared_work": {
+            "n": 38,
+            "mean": 0.0010412200465555422,
+            "largest": 0.02371335823383447
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0006594393628185101,
+            "largest": 0.02371335823383447
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.42503141649655535,
+            "largest": 17.477526975094623
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 40,
+          "complete": 4,
+          "delivery": 0.43240744205759307,
+          "change": 0.01137177905919354,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 2,
+          "lost_grades": 0,
+          "changed_failures": 5,
+          "worst_energy_error": 1.5641706227017575e-07,
+          "shared_work": {
+            "n": 38,
+            "mean": 0.006351823562258864,
+            "largest": 0.0691851143260642
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.015187921902860205,
+            "largest": 0.3385538244690615
+          },
+          "force": {
+            "n": 60,
+            "mean": 1.4213320834682663,
+            "largest": 17.157885149462984
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 1,
+            "far": 0,
+            "reverse": 1
+          }
+        },
+        "1.25": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 43,
+          "complete": 5,
+          "delivery": 0.45006275469391593,
+          "change": 0.017655312636322786,
+          "gained": 1,
+          "lost": 0,
+          "gained_grades": 3,
+          "lost_grades": 0,
+          "changed_failures": 5,
+          "worst_energy_error": 3.376258674706202e-08,
+          "shared_work": {
+            "n": 40,
+            "mean": 0.007430664157177472,
+            "largest": 0.05246614560115204
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.021166857692686884,
+            "largest": 0.405468467624905
+          },
+          "force": {
+            "n": 60,
+            "mean": 1.3420724964975945,
+            "largest": 25.725609462112068
+          },
+          "cases": {
+            "nominal": 1,
+            "near": 1,
+            "far": 0,
+            "reverse": 1
+          }
+        }
+      },
+      "fast/fast_gpt.direct": {
+        "published": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 7,
+          "delivery": 0.5308547945434685,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.2935356058616187e-06,
+          "shared_work": {
+            "n": 47,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 7,
+          "delivery": 0.5306814549897995,
+          "change": -0.00017333955366909498,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.293537065764892e-06,
+          "shared_work": {
+            "n": 47,
+            "mean": 0.0005344926962123796,
+            "largest": 0.01767059100513485
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.00041868594536636404,
+            "largest": 0.01767059100513485
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0016849349003856115,
+            "largest": 0.050965202918612285
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 7,
+          "delivery": 0.53220700712954,
+          "change": 0.001525552139740625,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 1,
+          "lost_grades": 1,
+          "changed_failures": 3,
+          "worst_energy_error": 2.6236258104102966e-07,
+          "shared_work": {
+            "n": 46,
+            "mean": 0.006617863099650389,
+            "largest": 0.12638764171031985
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.01917550134578756,
+            "largest": 0.5711740035830889
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.29716151726110507,
+            "largest": 4.075991320557527
+          },
+          "cases": {
+            "nominal": 1,
+            "near": 0,
+            "far": 0,
+            "reverse": 1
+          }
+        },
+        "1.25": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 6,
+          "delivery": 0.5314531547567068,
+          "change": -0.0007538523728332617,
+          "gained": 1,
+          "lost": 2,
+          "gained_grades": 2,
+          "lost_grades": 2,
+          "changed_failures": 6,
+          "worst_energy_error": 4.780325466432619e-09,
+          "shared_work": {
+            "n": 45,
+            "mean": 0.005347314415624445,
+            "largest": 0.04300100956044656
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.028240419471143776,
+            "largest": 0.4549206986012015
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.5553879565516965,
+            "largest": 13.210392646130725
+          },
+          "cases": {
+            "nominal": 3,
+            "near": 1,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      },
+      "main/v1": {
+        "published": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 46,
+          "complete": 7,
+          "delivery": 0.49177639465440603,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 4.411185704025871e-07,
+          "shared_work": {
+            "n": 46,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 7,
+          "delivery": 0.49612201893664654,
+          "change": 0.004345624282240469,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 1,
+          "lost_grades": 0,
+          "changed_failures": 1,
+          "worst_energy_error": 4.4475818287860874e-07,
+          "shared_work": {
+            "n": 46,
+            "mean": 0.0010382520959291383,
+            "largest": 0.01953837391891533
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.005442744988066333,
+            "largest": 0.2788051028712396
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.03452834715442177,
+            "largest": 1.569114515676354
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 1
+          }
+        },
+        "2.5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 7,
+          "delivery": 0.49199153732108236,
+          "change": -0.004130481615564115,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 1,
+          "worst_energy_error": 1.377949271783784e-07,
+          "shared_work": {
+            "n": 47,
+            "mean": 0.015576244184970592,
+            "largest": 0.11498432489783389
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.012201391278226965,
+            "largest": 0.11498432489783389
+          },
+          "force": {
+            "n": 60,
+            "mean": 1.19758230287011,
+            "largest": 19.888514054204236
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "1.25": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 7,
+          "delivery": 0.4946213786376339,
+          "change": 0.002629841316551502,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 2,
+          "worst_energy_error": 6.151986278740645e-08,
+          "shared_work": {
+            "n": 47,
+            "mean": 0.007115936647239901,
+            "largest": 0.054353101339820076
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.005574150373671256,
+            "largest": 0.054353101339820076
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.552105823156413,
+            "largest": 9.513904735986245
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      },
+      "fast/fast.direct": {
+        "published": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 48,
+          "complete": 8,
+          "delivery": 0.5346187267911818,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.2935356058616187e-06,
+          "shared_work": {
+            "n": 48,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 48,
+          "complete": 8,
+          "delivery": 0.5342083931633529,
+          "change": -0.00041033362782881555,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.293537065764892e-06,
+          "shared_work": {
+            "n": 48,
+            "mean": 0.0005253731196369545,
+            "largest": 0.01767059100513485
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.00042029849570956367,
+            "largest": 0.01767059100513485
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0008647238418661663,
+            "largest": 0.050965202918612285
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 8,
+          "delivery": 0.5267579376564663,
+          "change": -0.007450455506886753,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 1,
+          "changed_failures": 2,
+          "worst_energy_error": 2.6236258104102966e-07,
+          "shared_work": {
+            "n": 47,
+            "mean": 0.010146230924541854,
+            "largest": 0.12638764171031985
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.012530120467228565,
+            "largest": 0.2749343745802468
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.6433275949292159,
+            "largest": 19.888514054204236
+          },
+          "cases": {
+            "nominal": 1,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "1.25": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 46,
+          "complete": 6,
+          "delivery": 0.5232535394100382,
+          "change": -0.0035043982464281033,
+          "gained": 1,
+          "lost": 3,
+          "gained_grades": 2,
+          "lost_grades": 3,
+          "changed_failures": 7,
+          "worst_energy_error": 4.774227102417752e-09,
+          "shared_work": {
+            "n": 44,
+            "mean": 0.006535827903034256,
+            "largest": 0.06810584841361939
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.03368492978431865,
+            "largest": 0.4549206986012015
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.8539328673403672,
+            "largest": 29.410552437498634
+          },
+          "cases": {
+            "nominal": 4,
+            "near": 1,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      },
+      "fast/fast_gpt.sft": {
+        "published": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 46,
+          "complete": 8,
+          "delivery": 0.5152466964671565,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 7.730612076678058e-08,
+          "shared_work": {
+            "n": 46,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 46,
+          "complete": 8,
+          "delivery": 0.5150023690335204,
+          "change": -0.00024432743363607954,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 7.730601873445992e-08,
+          "shared_work": {
+            "n": 46,
+            "mean": 0.0005417710987120374,
+            "largest": 0.01767059100513485
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.00041535784234589533,
+            "largest": 0.01767059100513485
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.002126892325246262,
+            "largest": 0.11923641042177913
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 45,
+          "complete": 8,
+          "delivery": 0.5074778758018981,
+          "change": -0.007524493231622321,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 1,
+          "changed_failures": 2,
+          "worst_energy_error": 1.9311147550377724e-08,
+          "shared_work": {
+            "n": 45,
+            "mean": 0.0075883017909294465,
+            "largest": 0.12638764171031985
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.01027346591953453,
+            "largest": 0.2749343745802468
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.32152272785665126,
+            "largest": 3.0312734076946457
+          },
+          "cases": {
+            "nominal": 1,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "1.25": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 44,
+          "complete": 6,
+          "delivery": 0.504462003474703,
+          "change": -0.003015872327194956,
+          "gained": 1,
+          "lost": 3,
+          "gained_grades": 2,
+          "lost_grades": 3,
+          "changed_failures": 6,
+          "worst_energy_error": 6.272639730430837e-09,
+          "shared_work": {
+            "n": 42,
+            "mean": 0.005811092195538391,
+            "largest": 0.06810584841361939
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.032959753858970396,
+            "largest": 0.4549206986012015
+          },
+          "force": {
+            "n": 60,
+            "mean": 1.1131837963739666,
+            "largest": 29.410552437498634
+          },
+          "cases": {
+            "nominal": 4,
+            "near": 1,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      },
+      "fast/fast_gpt.league": {
+        "published": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 7,
+          "delivery": 0.5259803647367315,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.2935356058616187e-06,
+          "shared_work": {
+            "n": 47,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 7,
+          "delivery": 0.5257274000235059,
+          "change": -0.0002529647132255721,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.293537065764892e-06,
+          "shared_work": {
+            "n": 47,
+            "mean": 0.0005160577749076593,
+            "largest": 0.01767059100513485
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0004042452570109998,
+            "largest": 0.01767059100513485
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0029968771821702414,
+            "largest": 0.11923641042177913
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 7,
+          "delivery": 0.5231258476990699,
+          "change": -0.0026015523244360276,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 1,
+          "worst_energy_error": 2.6236258104102966e-07,
+          "shared_work": {
+            "n": 47,
+            "mean": 0.0083398106439348,
+            "largest": 0.12638764171031985
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.006532851671082259,
+            "largest": 0.12638764171031985
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.5866608692798724,
+            "largest": 17.157885149462984
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "1.25": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 47,
+          "complete": 7,
+          "delivery": 0.5271978203576216,
+          "change": 0.004071972658551763,
+          "gained": 2,
+          "lost": 2,
+          "gained_grades": 2,
+          "lost_grades": 2,
+          "changed_failures": 6,
+          "worst_energy_error": 6.272639730430837e-09,
+          "shared_work": {
+            "n": 45,
+            "mean": 0.007633344650579644,
+            "largest": 0.06810584841361939
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.029623754293490963,
+            "largest": 0.4549206986012015
+          },
+          "force": {
+            "n": 60,
+            "mean": 1.160000682464094,
+            "largest": 29.410552437498634
+          },
+          "cases": {
+            "nominal": 3,
+            "near": 1,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      },
+      "main/full.sft": {
+        "published": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 34,
+          "complete": 4,
+          "delivery": 0.40114826324426645,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 9.402319046181466e-07,
+          "shared_work": {
+            "n": 34,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 32,
+          "complete": 4,
+          "delivery": 0.3887181617281311,
+          "change": -0.01243010151613536,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 2,
+          "changed_failures": 3,
+          "worst_energy_error": 9.451046390632011e-07,
+          "shared_work": {
+            "n": 32,
+            "mean": 0.0013903350338763413,
+            "largest": 0.025045697051480686
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.012609067617846241,
+            "largest": 0.3897324699243518
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.4481926660109508,
+            "largest": 11.61708554354474
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 1,
+            "far": 0,
+            "reverse": 1
+          }
+        },
+        "2.5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 37,
+          "complete": 4,
+          "delivery": 0.41772415811030267,
+          "change": 0.02900599638217162,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 5,
+          "lost_grades": 0,
+          "changed_failures": 8,
+          "worst_energy_error": 1.350577999887633e-07,
+          "shared_work": {
+            "n": 32,
+            "mean": 0.004146675880234943,
+            "largest": 0.0474383425519711
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.029758168402863248,
+            "largest": 0.3909582949733357
+          },
+          "force": {
+            "n": 60,
+            "mean": 1.816030285159296,
+            "largest": 25.982756635955518
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 1,
+            "far": 2,
+            "reverse": 2
+          }
+        },
+        "1.25": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 35,
+          "complete": 4,
+          "delivery": 0.40642474410541946,
+          "change": -0.011299414004883247,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 2,
+          "changed_failures": 3,
+          "worst_energy_error": 3.376258674706202e-08,
+          "shared_work": {
+            "n": 35,
+            "mean": 0.006838635380685929,
+            "largest": 0.06916222421109619
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.015016728374836641,
+            "largest": 0.3909582949733357
+          },
+          "force": {
+            "n": 60,
+            "mean": 1.5087845741351056,
+            "largest": 26.80427707493561
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 1,
+            "reverse": 1
+          }
+        }
+      },
+      "fast/interpolated": {
+        "published": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 46,
+          "complete": 6,
+          "delivery": 0.5226350730736842,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.2935356058616187e-06,
+          "shared_work": {
+            "n": 46,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 46,
+          "complete": 6,
+          "delivery": 0.5221180438296141,
+          "change": -0.0005170292440700284,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.293537065764892e-06,
+          "shared_work": {
+            "n": 46,
+            "mean": 0.0008694808859326374,
+            "largest": 0.01767059100513485
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.0006666020125483553,
+            "largest": 0.01767059100513485
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.001033202707053397,
+            "largest": 0.050965202918612285
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 45,
+          "complete": 6,
+          "delivery": 0.5149177525415765,
+          "change": -0.007200291288037684,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 1,
+          "changed_failures": 2,
+          "worst_energy_error": 2.6236258104102966e-07,
+          "shared_work": {
+            "n": 45,
+            "mean": 0.00877661828689713,
+            "largest": 0.12638764171031985
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.011164703291510293,
+            "largest": 0.2749343745802468
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.6034605110205156,
+            "largest": 19.888514054204236
+          },
+          "cases": {
+            "nominal": 1,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "1.25": {
+          "requests": 15,
+          "launches": 60,
+          "passed": 46,
+          "complete": 6,
+          "delivery": 0.5205339080325841,
+          "change": 0.005616155491007729,
+          "gained": 1,
+          "lost": 1,
+          "gained_grades": 2,
+          "lost_grades": 1,
+          "changed_failures": 5,
+          "worst_energy_error": 1.612415522182227e-08,
+          "shared_work": {
+            "n": 44,
+            "mean": 0.004043208929333392,
+            "largest": 0.03863379415384366
+          },
+          "credit": {
+            "n": 60,
+            "mean": 0.02115314839487325,
+            "largest": 0.4549206986012015
+          },
+          "force": {
+            "n": 60,
+            "mean": 0.17414512445810099,
+            "largest": 3.9471139058224907
+          },
+          "cases": {
+            "nominal": 2,
+            "near": 1,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      }
+    },
+    "10": {
+      "main/full.league": {
+        "published": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 3,
+          "complete": 0,
+          "delivery": 0.6216638082226478,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 6.235332360139928e-08,
+          "shared_work": {
+            "n": 3,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 4,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 3,
+          "complete": 0,
+          "delivery": 0.6216638079624787,
+          "change": -2.601691362347225e-10,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 6.235333770549992e-08,
+          "shared_work": {
+            "n": 3,
+            "mean": 3.4689218164629665e-10,
+            "largest": 1.040551977915527e-09
+          },
+          "credit": {
+            "n": 4,
+            "mean": 2.601691362347225e-10,
+            "largest": 1.040551977915527e-09
+          },
+          "force": {
+            "n": 4,
+            "mean": 3.2884306389036055e-11,
+            "largest": 1.1235457009206584e-10
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 3,
+          "complete": 0,
+          "delivery": 0.6217598116239882,
+          "change": 9.600366150944173e-05,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.5590299771747543e-08,
+          "shared_work": {
+            "n": 3,
+            "mean": 0.00012834546410985434,
+            "largest": 0.0003844522702672881
+          },
+          "credit": {
+            "n": 4,
+            "mean": 9.625909808239075e-05,
+            "largest": 0.0003844522702672881
+          },
+          "force": {
+            "n": 4,
+            "mean": 2.6072728917858612e-05,
+            "largest": 6.508877168798222e-05
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "1.25": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 3,
+          "complete": 0,
+          "delivery": 0.6217852117679032,
+          "change": 2.540014391508305e-05,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 3.895408491757759e-09,
+          "shared_work": {
+            "n": 3,
+            "mean": 3.395983721221629e-05,
+            "largest": 0.00010172059918633902
+          },
+          "credit": {
+            "n": 4,
+            "mean": 2.546987790916222e-05,
+            "largest": 0.00010172059918633902
+          },
+          "force": {
+            "n": 4,
+            "mean": 8.804668461481757e-06,
+            "largest": 1.6293195837846497e-05
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "0.625": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 3,
+          "complete": 0,
+          "delivery": 0.621791641306976,
+          "change": 6.429539072677626e-06,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 9.75273825058771e-10,
+          "shared_work": {
+            "n": 3,
+            "mean": 8.595093265006959e-06,
+            "largest": 2.574675522659664e-05
+          },
+          "credit": {
+            "n": 4,
+            "mean": 6.446319948755219e-06,
+            "largest": 2.574675522659664e-05
+          },
+          "force": {
+            "n": 4,
+            "mean": 1.6434312865021283e-06,
+            "largest": 4.0770495246533756e-06
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      },
+      "fast/fast_gpt.direct": {
+        "published": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 4,
+          "complete": 1,
+          "delivery": 0.8709085364316782,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.6628713355243336e-08,
+          "shared_work": {
+            "n": 4,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 4,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 4,
+          "complete": 1,
+          "delivery": 0.8709085364316635,
+          "change": -1.459943277382081e-14,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.6628717682900847e-08,
+          "shared_work": {
+            "n": 4,
+            "mean": 9.10937991704941e-14,
+            "largest": 1.582067810090848e-13
+          },
+          "credit": {
+            "n": 4,
+            "mean": 9.10937991704941e-14,
+            "largest": 1.582067810090848e-13
+          },
+          "force": {
+            "n": 4,
+            "mean": 6.799560914316771e-12,
+            "largest": 2.582467573120084e-11
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 4,
+          "complete": 1,
+          "delivery": 0.8709077700742512,
+          "change": -7.663574123073502e-07,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 4.152848422612674e-09,
+          "shared_work": {
+            "n": 4,
+            "mean": 7.663574123073502e-07,
+            "largest": 2.6943991437988757e-06
+          },
+          "credit": {
+            "n": 4,
+            "mean": 7.663574123073502e-07,
+            "largest": 2.6943991437988757e-06
+          },
+          "force": {
+            "n": 4,
+            "mean": 3.0512780655522764e-05,
+            "largest": 6.500514683782654e-05
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "1.25": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 4,
+          "complete": 1,
+          "delivery": 0.8709075806432994,
+          "change": -1.8943095181356284e-07,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.0391230676098298e-09,
+          "shared_work": {
+            "n": 4,
+            "mean": 1.8943095181356284e-07,
+            "largest": 6.702249105705604e-07
+          },
+          "credit": {
+            "n": 4,
+            "mean": 1.8943095181356284e-07,
+            "largest": 6.702249105705604e-07
+          },
+          "force": {
+            "n": 4,
+            "mean": 6.271813750846622e-06,
+            "largest": 1.3930739291012628e-05
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "0.625": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 4,
+          "complete": 1,
+          "delivery": 0.8709075327195875,
+          "change": -4.792371188777622e-08,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 2.592113831239913e-10,
+          "shared_work": {
+            "n": 4,
+            "mean": 4.792371188777622e-08,
+            "largest": 1.6966876581481216e-07
+          },
+          "credit": {
+            "n": 4,
+            "mean": 4.792371188777622e-08,
+            "largest": 1.6966876581481216e-07
+          },
+          "force": {
+            "n": 4,
+            "mean": 1.9475641091504237e-06,
+            "largest": 3.795117871963072e-06
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      }
+    },
+    "14": {
+      "main/full.league": {
+        "published": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 3,
+          "complete": 0,
+          "delivery": 0.3420443018352495,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 3.516110129969907e-08,
+          "shared_work": {
+            "n": 3,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 4,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 3,
+          "complete": 0,
+          "delivery": 0.3420406524159556,
+          "change": -3.649419293885736e-06,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 3.440998845411753e-08,
+          "shared_work": {
+            "n": 3,
+            "mean": 4.865892391847648e-06,
+            "largest": 1.4570345403974727e-05
+          },
+          "credit": {
+            "n": 4,
+            "mean": 3.649419293885736e-06,
+            "largest": 1.4570345403974727e-05
+          },
+          "force": {
+            "n": 4,
+            "mean": 0.0001581746746532886,
+            "largest": 0.0006325346944962007
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 3,
+          "complete": 0,
+          "delivery": 0.3400381231637506,
+          "change": -0.0020025292522050098,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.6509977999148897e-08,
+          "shared_work": {
+            "n": 3,
+            "mean": 0.0048986080132774985,
+            "largest": 0.00966491265528302
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.0036739560099581237,
+            "largest": 0.00966491265528302
+          },
+          "force": {
+            "n": 4,
+            "mean": 4.3389169497275875,
+            "largest": 17.157885149462984
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "1.25": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 4,
+          "complete": 1,
+          "delivery": 0.4163520224530806,
+          "change": 0.07631389928933005,
+          "gained": 1,
+          "lost": 0,
+          "gained_grades": 1,
+          "lost_grades": 0,
+          "changed_failures": 1,
+          "worst_energy_error": 1.8143578760240093e-09,
+          "shared_work": {
+            "n": 3,
+            "mean": 0.007928257186523882,
+            "largest": 0.014776493124594281
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.07631389928933005,
+            "largest": 0.28147082559774855
+          },
+          "force": {
+            "n": 4,
+            "mean": 6.443187502815271,
+            "largest": 25.725609462112068
+          },
+          "cases": {
+            "nominal": 1,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "0.625": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 4,
+          "complete": 1,
+          "delivery": 0.4206462192663628,
+          "change": 0.004294196813282164,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 4.3550888257991947e-10,
+          "shared_work": {
+            "n": 4,
+            "mean": 0.006578088261449122,
+            "largest": 0.020762323099876967
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.006578088261449122,
+            "largest": 0.020762323099876967
+          },
+          "force": {
+            "n": 4,
+            "mean": 0.2789335250027083,
+            "largest": 1.1136350233679178
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      },
+      "fast/fast_gpt.direct": {
+        "published": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 2,
+          "complete": 0,
+          "delivery": 0.212393111592578,
+          "change": 0.0,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 5.576354518004632e-08,
+          "shared_work": {
+            "n": 2,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "force": {
+            "n": 4,
+            "mean": 0.0,
+            "largest": 0.0
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "5": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 2,
+          "complete": 0,
+          "delivery": 0.21262620469168356,
+          "change": 0.00023309309910556075,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 5.576377293616935e-08,
+          "shared_work": {
+            "n": 2,
+            "mean": 0.0004661861982111215,
+            "largest": 0.0009321618951306787
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.00023309309910556075,
+            "largest": 0.0009321618951306787
+          },
+          "force": {
+            "n": 4,
+            "mean": 1.1572643106028124e-06,
+            "largest": 4.391620162635945e-06
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "2.5": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 2,
+          "complete": 0,
+          "delivery": 0.20817336279373663,
+          "change": -0.004452841897946924,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 1.3474162699733331e-08,
+          "shared_work": {
+            "n": 2,
+            "mean": 0.008905683795893848,
+            "largest": 0.010991679601799309
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.004452841897946924,
+            "largest": 0.010991679601799309
+          },
+          "force": {
+            "n": 4,
+            "mean": 0.369393623831376,
+            "largest": 0.7539341276962936
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "1.25": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 2,
+          "complete": 0,
+          "delivery": 0.2204037854687324,
+          "change": 0.012230422674995758,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 4.780325466432619e-09,
+          "shared_work": {
+            "n": 2,
+            "mean": 0.024460845349991517,
+            "largest": 0.04300100956044656
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.012230422674995758,
+            "largest": 0.04300100956044656
+          },
+          "force": {
+            "n": 4,
+            "mean": 3.402479977245706,
+            "largest": 13.210392646130725
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        },
+        "0.625": {
+          "requests": 1,
+          "launches": 4,
+          "passed": 2,
+          "complete": 0,
+          "delivery": 0.20783651508378342,
+          "change": -0.012567270384948953,
+          "gained": 0,
+          "lost": 0,
+          "gained_grades": 0,
+          "lost_grades": 0,
+          "changed_failures": 0,
+          "worst_energy_error": 7.970893123973513e-10,
+          "shared_work": {
+            "n": 2,
+            "mean": 0.041297700401322635,
+            "largest": 0.06643224117122054
+          },
+          "credit": {
+            "n": 4,
+            "mean": 0.020648850200661317,
+            "largest": 0.06643224117122054
+          },
+          "force": {
+            "n": 4,
+            "mean": 3.6820781745346776,
+            "largest": 13.021604797083373
+          },
+          "cases": {
+            "nominal": 0,
+            "near": 0,
+            "far": 0,
+            "reverse": 0
+          }
+        }
+      }
+    }
+  },
+  "csv": "3cf963bb1d3397d84758d72f596b7b118518d48c3f7f42f0ffb8e124d54ea4dd"
+}

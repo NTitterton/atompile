@@ -154,13 +154,26 @@ def group(p, new, rows, name, indices, times):
     return out
 
 
+def panels_for(p):
+    """Apply the pinned positional rule even when one operating group ends early."""
+    eligible = [
+        i
+        for i, row in enumerate(p.rows)
+        if row["mesh"] == p.config["mesh"] and row["cohort"] == p.config["cohort"]
+    ]
+    small = [i for i in eligible if p.rows[i]["position"] in p.config["quarter"]["positions"]]
+    if (
+        len(eligible) != 112
+        or Counter(p.rows[i]["position"] for i in small) != {27: 8, 28: 7}
+        or any((i, k) not in p.links for i in eligible for k in p.config["programs"])
+    ):
+        raise ValueError("Wrong repeated requests")
+    return eligible, small
+
+
 def build(p):
     solver, new = experiment.read(p)
-    # Row-level release scores and selected placements must agree on every reusable trial.
-    eligible = sorted({i for i, k in p.links if p.rows[i]["cohort"] == "reserved"})
-    small = [i for i in eligible if p.rows[i]["position"] in p.config["quarter"]["positions"]]
-    if (len(eligible), len(small)) != (112, 16):
-        raise ValueError("Wrong number of repeated requests")
+    eligible, small = panels_for(p)
     live_runs = live(p)
     drift = Counter()
     for n, _, m, _, coarse, fine in live_runs:

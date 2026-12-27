@@ -80,6 +80,15 @@ def test_archive_and_wheel_decisions(review):
         pytest.skip("Requires the Full Turns supplement")
     plan = exp.Plan.load()
     assert len(plan.jobs) == 3106
+    eligible, small = review.panels_for(plan)
+    assert len(eligible) == 112 and len(small) == 15
+    assert sorted(plan.rows[i]["position"] for i in small) == 8 * [27] + 7 * [28]
+    assert all(
+        (m, 1.25) in plan.jobs
+        for i in small
+        for k in plan.config["programs"]
+        for m in plan.links[i, k]
+    )
     outcomes = review.live(plan)
     assert len(outcomes) == 16
     assert all(a["passed"] == b["passed"] == c["passed"] for _, _, _, a, b, c in outcomes)
@@ -89,3 +98,19 @@ def test_archive_and_wheel_decisions(review):
         for m in links:
             r = review.grade(plan, i, m, 5, plan.original[m])
             assert bool(r["failure"]) != r["passed"]
+
+
+def test_refine_only_the_two_nominal_motions(review):
+    import turn_nominal
+
+    exp = review.experiment
+    if not (exp.DATA / "manifest.json").is_file():
+        pytest.skip("Requires the Full Turns supplement")
+    p = exp.Plan.load()
+    tasks = turn_nominal.plan_for(p)
+    assert len(tasks) == 8
+    for (code, h), (key, brief) in tasks.items():
+        assert key.dt == h / 1000 and brief.support == 8
+        motion = turn_nominal.motions(p)[code]
+        original = p.jobs[motion, 0.625][0]
+        assert exp.replace(key, dt=original.dt) == original
