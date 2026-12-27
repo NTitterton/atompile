@@ -2411,3 +2411,9 @@ Reconstructed [288 decisions](data.md#follow-all-24-rounds-of-self-play), 1,152 
 ## 2026-12-27 · Match the verifier to the three-turn integrator
 
 An exact check rejected the second endurance installation. The older verifier distributed the 0.5-pitch start adjustment differently from the integrator. Their steps differed by one unit in the last place at [seven of 64 endurance installations](rivals.md#verify-three-turns-at-the-exact-step). The new reader verifies the raw step against the actual integration formula and requires equal step counts before reusing the older physical checks. Both hosts passed 41 tests including the affected installation, altered grid values and recovery from the release tables.
+
+## 2026-12-27 · Pick installation errors at fixed load and speed
+
+The [trained testers](rivals.md#stress-a-transmission-at-a-fixed-duty) can now choose from 32 new installations of a requested machine while keeping its load and speed fixed. Both JSON requests work with Gymnasium, manual play and the live language model. On trial 761593 the selected installation passed all four starts after hand edits. The first draw from the same menu passed three. The original machines both passed none.
+
+Replaying the Mac records on Linux revealed a last-bit difference in the displayed mean from adding four credits. The public reader now checks the exact ordinary or compensated sum throughout a session. Both hosts passed 44 focused tests, including rejection of altered grades, winners, step counts and inconsistent sums. Both recovered the two measured episodes. The released study code and raw trajectories retain their original hashes.

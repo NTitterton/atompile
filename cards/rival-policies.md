@@ -27,6 +27,18 @@ python scripts/rival/demo.py --sha256 "$PIN" --opening 0 --trial 761593 --prompt
 
 The demonstration selects the tester's most probable challenge, runs four launches, proposes the most likely edit on each axis and tests it. The diagnosis in the displayed code comes from the observed measurements. Use `--uniform` to take the first random installation and `--arm direct` or `--arm frozen` to compare learners. Greedy proposals in this example differ from the random sampling and continuous offsets in training. The study's test panels assess fixed, previously selected builds without further online edits.
 
+## Keep the load and speed fixed
+
+To choose a mounting challenge for a machine of your own, use a [repair request](https://github.com/NTitterton/atompile/blob/main/examples/briefs/repair.json) and all three learned testers. They see the same machine. The [script](https://github.com/NTitterton/atompile/blob/main/docs/rivals.md#stress-a-transmission-at-a-fixed-duty) replaces only the installation errors, interaction diameter multiplier and starting tooth. Run a simulation to check whether their choice is actually harder.
+
+```sh
+python scripts/rival/challenge.py runs/menu --sha256 "$PIN" --request examples/briefs/repair.json
+nanollm repair runs/selected --request runs/menu/selected.json --refine
+nanollm repair runs/uniform --request runs/menu/uniform.json --refine
+```
+
+Use `runs/menu/menu.json` to inspect the scores and choices. The uniform control is the first draw from the same 32 offers.
+
 ## What is in the file?
 
 [policies.safetensors](policies.safetensors) contains CPU float64 parameters for three seeds. The actor has 13,368 parameters. It uses geometric descriptors of the 44 available cuts per rotor, a 42-value encoding of the parent and four 22-value measurement vectors. A shared network produces probabilities over cuts and three mounting increments. The tester has 1,256 parameters. It combines the parent with seven features per offered installation. [architecture.json](architecture.json) lists parameter groups and valid digit codes.

@@ -115,3 +115,68 @@ def test_fixed_cut_preserves_first_mount_and_installation(view):
     assert results[0]["summary"]["passed"] == 4
     assert results[1]["build"] == [0, 59, 80.5, 5.4, 7]
     assert source.first == opening
+
+
+def measured(role):
+    return json.loads(Path("reports/fixed-duty.json").read_bytes())[role]
+
+
+def test_replay_across_sum_versions(view):
+    from nanollm.rival import portable
+
+    for name in ("uniform", "selected"):
+        case = measured(name)
+        data, result = case["session"], case["result"]
+        untouched = json.dumps(case)
+        h, _ = view.check(data, result, None)
+        assert json.dumps(case) == untouched
+        for row in [*data["candidates"], result["refinement"]]:
+            row["summary"] = portable._report(row["measurements"], portable._compensated)
+        result["summary"] = data["candidates"][data["choice"]]["summary"]
+        assert json.dumps(case) != untouched
+        assert view.check(data, result, None)[0].record() == h.record()
+        # Resuming a Python 3.12 record on the Python 3.11 reader must not rerun prior motion.
+        b, s = h.first, h.installation
+        assert bench.experiment(None, b, s, [], previous=data).record() == h.record()
+
+
+def test_mixed_sums_rejected(view):
+    from nanollm.rival import portable
+
+    case = measured("uniform")
+    data, result = case["session"], case["result"]
+    row = data["candidates"][0]
+    alternate = portable._report(row["measurements"], portable._compensated)
+    assert row["summary"] != alternate
+    row["summary"] = alternate
+    with pytest.raises(ValueError, match="summation"):
+        view.check(data, result, None)
+
+
+@pytest.mark.parametrize(
+    "override", ["grade", "mean", "training", "selected", "candidate", "steps", "changed"]
+)
+def test_portable_still_checks_all_values(view, override):
+    sample = measured("selected")
+    data, info = sample["session"], sample["result"]
+    fine = info["refinement"]
+    if override == "grade":
+        stats = data["candidates"][2]["summary"]
+        stats["grade"] = np.nextafter(stats["grade"], np.inf)
+    elif override == "mean":
+        stats = fine["summary"]
+        # Move from the uncorrected value in the direction opposite to compensation.
+        stats["mean_credit"] = np.nextafter(stats["mean_credit"], -np.inf)
+    elif override == "training":
+        stats = info["summary"]
+        stats["training"] = np.nextafter(stats["training"], -np.inf)
+    elif override == "selected":
+        info["selected"] = 0
+    elif override == "candidate":
+        fine["candidate"] = 0
+    elif override == "steps":
+        fine["measurements"][0]["steps"] += 1
+    else:
+        data["candidates"][1]["changed"] = False
+    with pytest.raises(ValueError):
+        view.check(data, info, None)

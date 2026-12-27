@@ -73,6 +73,8 @@ To try a new machine, edit the request and pass `--request file.json`. The [allo
 
 Unseated launches have no initial pose. If all four fail to seat, the two separate parts are still available as `driver.npz` and `follower.npz`. The [CAD notice](../third_party/Diamond_Machine_Parts.LICENSE) travels with the output. Verify a session's provenance before reusing its measurements. Resume checks the geometry, scores, sequence and trial settings. It does not independently integrate earlier motions.
 
+**Moving a saved session between Python versions.** The [public reader](../src/nanollm/rival/portable.py) checks two exact ways to sum the four credits and four utilities. One adds in order and one compensates for rounding. A single rule must reproduce the entire session and any refinement supplied with it. This handles a difference of 1.11 × 10⁻¹⁶ in the displayed average on a [recorded repair](rivals.md#what-happened-at-925-pn-nm) between the Python 3.11 and 3.12 hosts. The choice rule, physical checks and stored measurements are unchanged. Generating a motion replay still requires the simulation to reproduce each trajectory.
+
 ## Train another policy
 
 Install the `rl` extra. [RepairEnv](../src/nanollm/rival/env.py) is a Gymnasium environment. Its six integer indices select a diagnosis, two cuts, two increments and a register change. Use `encode` and `decode` to translate between array indices and the code string. The diagnosis has an accuracy flag and no reward. The reward is the increase in the best measured score so far. The episode ends after two proposals.
@@ -109,6 +111,20 @@ finally:
 ```
 
 A single episode can take seconds to minutes on CPU. Each environment keeps its private simulator until closed. Use [saved matches](../examples/drive/README.md) for fast experiments on previously measured machines.
+
+Use the [trained testers at fixed duty](rivals.md#stress-a-transmission-at-a-fixed-duty) to make a challenging reset and a matched random control. Both JSON files feed directly into `RepairEnv`. Each fresh episode starts on the specified installation.
+
+```python
+import json
+from pathlib import Path
+from nanollm.rival.env import RepairEnv
+
+with RepairEnv(workers=2) as env:
+    for name in ("selected", "uniform"):
+        request = json.loads(Path(f"runs/menu/{name}.json").read_bytes())
+        state, info = env.reset(options={"request": request})
+        print(name, info["machine"], info["summary"])
+```
 
 ## Decisions made before testing
 

@@ -241,3 +241,45 @@ The [example](../scripts/rival/demo.py) tests the most likely installation from 
 python scripts/rival/demo.py --sha256 "$MODEL" --opening 0 --trial 761593 --prompt
 python scripts/rival/demo.py --sha256 "$MODEL" --opening 0 --trial 761593 --uniform
 ```
+
+## Stress a transmission at a fixed duty
+
+Suppose a motor has to deliver 925 pN nm at 42 ps per tooth. Can the learned opponents pick a difficult installation **at those settings**? The [fixed-duty command](../scripts/rival/challenge.py) takes any valid [repair request](repairs.md#make-two-edits-on-a-cpu). It keeps your machine, load and speed. It draws 32 new sets of mounting errors, starting teeth and interaction diameter multipliers. The corresponding values in the old installation are discarded.
+
+```sh
+python scripts/rival/challenge.py runs/menu --sha256 "$MODEL" --trial 761593 \
+    --request examples/briefs/repair.json
+python scripts/rival/challenge.py runs/menu --sha256 "$MODEL" --trial 761593 \
+    --request examples/briefs/repair.json --verify
+```
+
+The three trained testers all see **your** machine. Each assigns a probability to every option without running it. We center the log probabilities within each tester and average across testers. The largest score wins, with ties going to the earliest option. The first draw stays in the comparison even if it wins. Selection is a hypothesis about difficulty. The only way to check it is to measure the designs.
+
+| File in `runs/menu` | What you get |
+| --- | --- |
+| `menu.json` | Physical settings for all 32 offers, three probability vectors, ranking scores, zero-based winner and model digest |
+| `selected.json` | Repair request for the testers’ choice |
+| `uniform.json` | Repair request for the first draw, independent of the ranking |
+
+For a paired comparison, use the same commands on both requests. These are the [hand edits](repairs.md#make-two-edits-on-a-cpu), including the original diagnoses. Mechanical proposals remain valid when the diagnosis is wrong.
+
+```sh
+for choice in selected uniform
+do
+  nanollm repair "runs/hand-$choice" --request "runs/menu/$choice.json" \
+      --edits 005000059005007000 000000059003003000 --refine
+done
+```
+
+You can also pass either request to the [GPT-OSS designer](repair-training.md#export-and-load-the-adapter) or reset the [Gymnasium environment](repairs.md#train-another-policy) on that installation. Generate the menu once and use the resulting files for every method. For repeated trials, vary the seed and use a new output directory. Reusing one selected installation while iterating on a design makes it part of training.
+
+### What happened at 925 pN nm?
+
+The [three fitted testers](../reports/rivals-candidates.json) chose slot 6. With the original teeth and mounting, both that installation and slot 0 failed all four starts. After the two hand edits, **the first random installation was harder**. It lost one launch to the support limit.
+
+| Installation | Span error | Axial error | Attempt 1 | Attempt 2 | Winner at 5 fs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Testers’ choice | +0.170 Å | −0.873 Å | 4/4 | 4/4 | Edit 2, score 0.66529 |
+| Uniform draw | +0.017 Å | +0.868 Å | 3/4 | 3/4 | Edit 1, score 0.22294 |
+
+The cold reverse start of the uniform winner reached 9.06 nN at 5 fs against an 8 nN limit. With a failed start the worst term in the grade falls to zero. [Read all 32 measured launches](../reports/fixed-duty.json), comprising four starts for each opening and proposal at 20 fs plus the same four starts for the winners at 5 fs. The testers saw only the opening machine when choosing the installation. This one menu illustrates how the comparison works. Use the separate challenge panel to evaluate the trained policies.

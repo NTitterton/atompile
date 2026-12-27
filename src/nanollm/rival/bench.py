@@ -18,7 +18,7 @@ from atompile.fetch import atomic_json
 from nanollm import demo
 from nanollm.gears import joint, turn_live
 
-from . import game, program, session
+from . import game, portable, program, session
 
 
 def request(value):
@@ -145,7 +145,7 @@ def experiment(run, build, stress, edits, *, previous=None):
     if previous is None:
         history = session.Session(stress, build, run(build, stress, session.MODE))
     else:
-        history = session.Session.replay(previous)
+        history = portable.replay(previous)
         if history.first != build or history.installation != stress:
             raise ValueError("Cannot change the installation in an ongoing repair")
     for edit in edits:

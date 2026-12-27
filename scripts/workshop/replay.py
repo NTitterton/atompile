@@ -13,7 +13,7 @@ import numpy as np
 from atompile import resources
 from atompile.fetch import digest
 from nanollm.gears import tandem
-from nanollm.rival import bench, command, game, program, session
+from nanollm.rival import command, game, portable, program, session
 
 TEMPLATE = Path(__file__).with_name("replay.html")
 CHANNELS = (0, 1, 2, 4, 8, 9)
@@ -154,23 +154,7 @@ def attribution(info, history, pin):
 
 
 def check(data, info, pin):
-    history = session.Session.replay(data)
-    first = bench.brief(history.best[0], history.installation)
-    if (
-        info["protocol"] != game.PIN
-        or info["selected"] != history.choice
-        or info["summary"] != game.report(history.best[1])
-        or any(info[k] != v for k, v in first.items())
-    ):
-        raise ValueError("Different retained machine")
-    fine = info["refinement"]
-    if fine is not None:
-
-        def recheck(build, stress, mode):
-            return game.check(build, stress, mode, fine["measurements"])
-
-        if bench.check_winner(history, recheck) != fine:
-            raise ValueError("Different fine runs")
+    history = portable.replay(data, info)
     return history, attribution(info, history, pin)
 
 

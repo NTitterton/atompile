@@ -51,7 +51,7 @@ def start(args):
     from atompile import resources
     from atompile.fetch import digest
 
-    from . import bench, program, session
+    from . import bench, portable, program, session
 
     session.configure()
     edits = [str(program.Edit.parse(k)) for k in (args.edits or [])]
@@ -65,7 +65,7 @@ def start(args):
         )
         if args.example and (not isinstance(data, dict) or key not in data):
             raise ValueError("Missing policy in the recorded example")
-        prior = session.Session.replay(data[key]["session"] if args.example else data)
+        prior = portable.replay(data[key]["session"] if args.example else data)
         if args.example:
             if data[key]["agent"] != key or not prior.finished:
                 raise ValueError("Expected a complete session from the named policy")
