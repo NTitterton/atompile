@@ -45,3 +45,14 @@ python scripts/workshop/mounting_scores.py --fixed-sha256 "$FIXED" --verify
 ```
 
 In the output, `attribution.score.settings.axial.changes` contains the four changes in mean score due to moving the follower along its shaft. Each edge is labeled with the before and after settings. The separate `range` spans those four estimates. The `interval` on the average contribution comes from resampling complete installations. The common energy calculation skips draws containing no common passes and reports the number of draws retained.
+
+### Check an archive
+
+The [Mounting Changes tables](../cards/mounting-changes.md) follow the Fixed Gears schema. They contain only the six additional machines. The same ID on both sides denotes the same installation, while candidate indices refer to different machines. Use `labels` to identify a mounting.
+
+When building from raw records, run the first command. An external reader needs just the second command, with `MOUNTINGS` set to the new manifest digest and `FIXED` set to the parent digest.
+
+```sh
+python scripts/workshop/pack_mountings.py build --fixed-sha256 "$FIXED"
+python scripts/workshop/pack_mountings.py audit --fixed-sha256 "$FIXED" --sha256 "$MOUNTINGS" --verify
+```
