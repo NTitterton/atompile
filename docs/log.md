@@ -2517,3 +2517,7 @@ Both hosts reproduced the [128-position schedule](permanent.md#can-the-fixed-des
 ## 2026-12-27 · Schedule the second relaxation
 
 Both hosts recovered the same [38 starting points](../reports/static-relax-plan.json) from the public trial tables. Signed harmonic tests checked the position of the minimum after translating coordinates and the energy baseline. The original solver, potential, angle limits and acceptance checks remain in the first study. The [second run](static-load.md#continue-a-recorded-equilibrium-search) retains that history and adds at most 200 steps per selected case.
+
+## 2026-12-27 · Measure how much numerical convergence mattered
+
+The [extra force evaluations](static-load.md#how-many-failures-depended-on-stopping-early) resolved 20 of 30 earlier misses in the Rivals comparison and three of eight on the repair panel. Three line searches ended abnormally. The original comparisons remain intact. Recomputed the forces and angular probes on the Spark. Both hosts recovered the same 23 passes. The Mac also reproduced them after converting all 38 records to Parquet and linking them back to the public originals by identifier and array digest.

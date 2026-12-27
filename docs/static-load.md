@@ -227,7 +227,7 @@ These are 18 sessions per policy. The same hardware can appear on several rows. 
 
 Every stationary trial that failed **only** the residual force check stopped at a relative energy tolerance. There are 30 of these in `test` and eight in `repair`. At the scale of the total energy the remaining differences can be very small. The five builds that passed every start but missed the stationary criteria are among these cases.
 
-We will give **all 38** a second local minimization from their archived endpoint. Subtract the starting field energy as a constant in the objective. Keep the original load, angle limits and all original acceptance thresholds. Allow at most 200 additional iterations. Retain the endpoint of lowest loaded potential, including the original endpoint. Repeat the angular probes, contact and force checks. Report all new outcomes separately as a numerical sensitivity check, without changing the primary counts or overwriting any deposited record. Apply the same procedure to any trials that miss only the force check in the [fixed gear test](permanent.md#can-the-fixed-design-hold-torque-with-flexible-teeth).
+We gave **all 38** a second local minimization from their archived endpoint. Subtract the starting field energy as a constant in the objective. Keep the original load, angle limits and all original acceptance thresholds. Allow at most 200 additional iterations. Retain the endpoint of lowest loaded potential, including the original endpoint. Repeat the angular probes, contact and force checks. Report all new outcomes separately as a numerical sensitivity check, without changing the primary counts or overwriting any deposited record. Apply the same procedure to any trials that miss only the force check in the [fixed gear test](permanent.md#can-the-fixed-design-hold-torque-with-flexible-teeth).
 
 ### Continue a recorded equilibrium search
 
@@ -244,3 +244,25 @@ python scripts/rival/relax.py static run
 python scripts/rival/relax.py static replay
 python scripts/rival/relax.py static verify
 ```
+
+### How many failures depended on stopping early?
+
+**Twenty-three of the 38 positions passed after a second search.** The largest site motion between the two reported minima was just 0.000149 Å. The first pass counted some nearly balanced assemblies as failures. The relative ranking of the two sets of Rivals designs at 10 Å core radius stayed the same.
+
+| Measurement | Original check | With the extra search |
+| --- | ---: | ---: |
+| Rivals, both core sizes, all signed positions / 280 | 221 | 241 |
+| Direct training, 10 Å cores, held both signs / 24 | 15 | 18 |
+| Self-play, 10 Å cores, held both signs / 24 | 10 | 13 |
+| Same self-play mountings with intact teeth, held both signs / 24 | 17 | 20 |
+| Language-model repair panel, signed positions / 82 | 72 | 75 |
+| Distinct builds at their installations, held both signs / 41 | 31 | 34 |
+| Held both signs and passed all four moving starts / 41 | 12 | 14 |
+
+The two new joint passes came from session 13, where all six policies chose the same machine, and session 14, where only the rule chose the newly passing machine. For the 120B self-play and supervised repairs the joint count rose from six to seven out of 18. For the rule it rose from seven to nine. We changed no motion records.
+
+The [second pass](../reports/static-relax.json) used 826 additional field evaluations in minimization. Twelve searches stopped at the relative energy limit again. The other three unresolved positions were repair trials 4, 37 and 51. Their line searches ended abnormally before accepting a step. All 15 retain the free-force failure. We excluded every position that missed the torque tolerance or reached the angular limit. Of the extra passes, 20 came from the first panel and three from the repair panel.
+
+The median norm among these 38 positions fell from 0.001370 to 0.000789 eV/Å. The median drop in loaded potential was 1.58 × 10⁻⁸ eV. The [independent check](../reports/static-relax-replay.json) of energies, slopes and forces found a maximum force component discrepancy of 1.71 × 10⁻¹⁰ eV/Å. Reproduce the [analysis](../scripts/rival/relax_results.py) using `python scripts/rival/relax_results.py --verify` after the steps above.
+
+The seven-installation difference between the self-play designs and their intact controls remains after this change. Further relaxation might resolve other numerical misses. The cases that reached an angle limit with unbalanced torque would require a different mechanical investigation.

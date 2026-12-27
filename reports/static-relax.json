@@ -1,0 +1,2231 @@
+{
+  "protocol": "97aaa21aae2335ab1dcc1751c04e430286409dd73bcfa533364129bdaabef73c",
+  "plan": "d327b66b5e79761553c7c403b66c71026eaaa22cb8947bbcf1fd7c7dc1ff46e2",
+  "replay": "215bdedaca0bddece043a90700522b3ea192a9c229bfae010005fff5196f42ef",
+  "code": "d6b59958778367ce1a17620e24b67f05429b321f643bb37095d806a80d4086cd",
+  "records": [
+    {
+      "split": "test",
+      "trial": 12,
+      "restart": 0,
+      "original": 0.001357263677405644,
+      "current": 0.0007696823969342199,
+      "additional_iterations": 3,
+      "evaluations": 5,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.893223145130185e-07,
+      "max_shift_a": 1.4176202985177237e-05,
+      "drop_ev": 3.5986886359751225e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 22,
+      "restart": 1,
+      "original": 0.002186835273624926,
+      "current": 0.0007965583466622175,
+      "additional_iterations": 5,
+      "evaluations": 7,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.537536882881274e-07,
+      "max_shift_a": 1.692488605435638e-05,
+      "drop_ev": 5.926995072513819e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 28,
+      "restart": 2,
+      "original": 0.001393207967502667,
+      "current": 0.0005799355728520988,
+      "additional_iterations": 6,
+      "evaluations": 8,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -2.5674620533593095e-07,
+      "max_shift_a": 3.0248611767756664e-05,
+      "drop_ev": 5.208130460232496e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 39,
+      "restart": 3,
+      "original": 0.0016954005475453351,
+      "current": 0.0007562418150105454,
+      "additional_iterations": 4,
+      "evaluations": 14,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.8695417718051985e-08,
+      "max_shift_a": 8.750187280541758e-06,
+      "drop_ev": 1.2048985809087753e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 55,
+      "restart": 4,
+      "original": 0.0011931210433661719,
+      "current": 0.0006771946369687275,
+      "additional_iterations": 3,
+      "evaluations": 5,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -2.783104089548738e-08,
+      "max_shift_a": 7.350056695948385e-06,
+      "drop_ev": 3.405148163437843e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 59,
+      "restart": 5,
+      "original": 0.002244060169422603,
+      "current": 0.0005901247968179724,
+      "additional_iterations": 6,
+      "evaluations": 8,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -1.864240776593834e-07,
+      "max_shift_a": 2.2764826946981538e-05,
+      "drop_ev": 6.667687557637691e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 86,
+      "restart": 6,
+      "original": 0.0010170091994538431,
+      "current": 0.0010170010617178715,
+      "additional_iterations": 2,
+      "evaluations": 25,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": -1.468460769649127e-13,
+      "max_shift_a": 3.0448883949810756e-11,
+      "drop_ev": 3.7834979593753815e-10,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "test",
+      "trial": 88,
+      "restart": 7,
+      "original": 0.00133021465553622,
+      "current": 0.0007921164686954342,
+      "additional_iterations": 7,
+      "evaluations": 10,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.911502017087896e-08,
+      "max_shift_a": 3.3030782742895044e-05,
+      "drop_ev": 5.52245182916522e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 91,
+      "restart": 8,
+      "original": 0.0013592107146832583,
+      "current": 0.0006399234836417984,
+      "additional_iterations": 6,
+      "evaluations": 30,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 3.689491155992042e-08,
+      "max_shift_a": 2.9815120467233792e-05,
+      "drop_ev": 5.8673322200775146e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 92,
+      "restart": 9,
+      "original": 0.0015533851530393037,
+      "current": 0.0007917466069301606,
+      "additional_iterations": 2,
+      "evaluations": 4,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.3981310591909546e-08,
+      "max_shift_a": 4.651681782871288e-06,
+      "drop_ev": 4.43833414465189e-09,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 96,
+      "restart": 10,
+      "original": 0.0010128321297143126,
+      "current": 0.0007481714829011073,
+      "additional_iterations": 4,
+      "evaluations": 11,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -2.7508985291080368e-08,
+      "max_shift_a": 5.597291654546194e-06,
+      "drop_ev": 1.3111275620758533e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 100,
+      "restart": 11,
+      "original": 0.0017778301773405975,
+      "current": 0.0007280811704742114,
+      "additional_iterations": 10,
+      "evaluations": 25,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -2.32044122857461e-07,
+      "max_shift_a": 5.5348749684583874e-05,
+      "drop_ev": 6.283516995608807e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 104,
+      "restart": 12,
+      "original": 0.0015649014876834937,
+      "current": 0.0014261086903541017,
+      "additional_iterations": 6,
+      "evaluations": 38,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": -1.1723336807920037e-07,
+      "max_shift_a": 1.9496348892071552e-05,
+      "drop_ev": 3.706372808665037e-08,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "test",
+      "trial": 109,
+      "restart": 13,
+      "original": 0.0010722048313139508,
+      "current": 0.0010721966285278366,
+      "additional_iterations": 2,
+      "evaluations": 26,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": -7.995774181646098e-15,
+      "max_shift_a": 3.6625206439505635e-11,
+      "drop_ev": 2.9103830456733704e-10,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "test",
+      "trial": 111,
+      "restart": 14,
+      "original": 0.0014385939824878584,
+      "current": 0.0011782581097306444,
+      "additional_iterations": 2,
+      "evaluations": 22,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": 4.08997904988162e-11,
+      "max_shift_a": 9.242256955249248e-07,
+      "drop_ev": 5.820766091346741e-09,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "test",
+      "trial": 112,
+      "restart": 15,
+      "original": 0.0011244015977226994,
+      "current": 0.0006961628995963377,
+      "additional_iterations": 3,
+      "evaluations": 12,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.778447252312465e-09,
+      "max_shift_a": 1.0967784688533027e-05,
+      "drop_ev": 7.930793799459934e-09,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 115,
+      "restart": 16,
+      "original": 0.0012221253344346628,
+      "current": 0.0006468895589314023,
+      "additional_iterations": 6,
+      "evaluations": 8,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.2795491177025609e-09,
+      "max_shift_a": 2.2630047247307434e-05,
+      "drop_ev": 4.086177796125412e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 117,
+      "restart": 17,
+      "original": 0.0014383906711258787,
+      "current": 0.0006576571610289056,
+      "additional_iterations": 5,
+      "evaluations": 8,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.7913333446792357e-08,
+      "max_shift_a": 1.3382748143082665e-05,
+      "drop_ev": 1.692387741059065e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 132,
+      "restart": 18,
+      "original": 0.0012530386782818044,
+      "current": 0.0006282784891624247,
+      "additional_iterations": 5,
+      "evaluations": 11,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -1.2950275702847125e-07,
+      "max_shift_a": 1.3341339641943872e-05,
+      "drop_ev": 2.644082996994257e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 137,
+      "restart": 19,
+      "original": 0.0014168901573812969,
+      "current": 0.0007872967568429332,
+      "additional_iterations": 12,
+      "evaluations": 14,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -2.198758687899094e-06,
+      "max_shift_a": 0.00014850633359621672,
+      "drop_ev": 1.2110103853046894e-07,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 148,
+      "restart": 20,
+      "original": 0.001380298556171312,
+      "current": 0.001380298556171312,
+      "additional_iterations": 1,
+      "evaluations": 23,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": 0.0,
+      "max_shift_a": 0.0,
+      "drop_ev": 0.0,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "test",
+      "trial": 175,
+      "restart": 21,
+      "original": 0.0014632096847592235,
+      "current": 0.001463209561855901,
+      "additional_iterations": 2,
+      "evaluations": 35,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": -6.938893903907228e-18,
+      "max_shift_a": 5.889607472490526e-13,
+      "drop_ev": 1.4551915228366852e-11,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "test",
+      "trial": 183,
+      "restart": 22,
+      "original": 0.00100136177742027,
+      "current": 0.000669879223947916,
+      "additional_iterations": 3,
+      "evaluations": 13,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 9.22556538454633e-09,
+      "max_shift_a": 6.167404602346859e-06,
+      "drop_ev": 1.4682882465422153e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 188,
+      "restart": 23,
+      "original": 0.0011358738347623297,
+      "current": 0.0006872886014135266,
+      "additional_iterations": 9,
+      "evaluations": 41,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -7.413891278847118e-08,
+      "max_shift_a": 3.5620176073653014e-05,
+      "drop_ev": 3.767490852624178e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 196,
+      "restart": 24,
+      "original": 0.001645220303876667,
+      "current": 0.0016452203036650566,
+      "additional_iterations": 1,
+      "evaluations": 26,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": 0.0,
+      "max_shift_a": 0.0,
+      "drop_ev": 5.820766091346741e-11,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "test",
+      "trial": 210,
+      "restart": 25,
+      "original": 0.0010788826564723606,
+      "current": 0.0010788826564723606,
+      "additional_iterations": 1,
+      "evaluations": 24,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": 0.0,
+      "max_shift_a": 0.0,
+      "drop_ev": 0.0,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "test",
+      "trial": 217,
+      "restart": 26,
+      "original": 0.001695309465486542,
+      "current": 0.0005975612266555341,
+      "additional_iterations": 6,
+      "evaluations": 8,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -1.365968686339175e-07,
+      "max_shift_a": 1.9169941725686038e-05,
+      "drop_ev": 6.234040483832359e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 249,
+      "restart": 27,
+      "original": 0.0014391127345768787,
+      "current": 0.001439105446422555,
+      "additional_iterations": 2,
+      "evaluations": 35,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": -1.7062740109707875e-14,
+      "max_shift_a": 2.1731453284069973e-11,
+      "drop_ev": 3.637978807091713e-10,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "test",
+      "trial": 254,
+      "restart": 28,
+      "original": 0.001357181663716182,
+      "current": 0.0007900655129655617,
+      "additional_iterations": 5,
+      "evaluations": 14,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.7216650509757625e-07,
+      "max_shift_a": 2.168110837734076e-05,
+      "drop_ev": 3.313471097499132e-08,
+      "failed": []
+    },
+    {
+      "split": "test",
+      "trial": 263,
+      "restart": 29,
+      "original": 0.0016352131734703626,
+      "current": 0.0016352131752876157,
+      "additional_iterations": 1,
+      "evaluations": 23,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": 0.0,
+      "max_shift_a": 0.0,
+      "drop_ev": 2.9103830456733704e-11,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "repair",
+      "trial": 2,
+      "restart": 30,
+      "original": 0.0010238644821907443,
+      "current": 0.0006582100116914623,
+      "additional_iterations": 6,
+      "evaluations": 16,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 8.81651968849019e-08,
+      "max_shift_a": 1.9733911794441415e-05,
+      "drop_ev": 2.930755726993084e-08,
+      "failed": []
+    },
+    {
+      "split": "repair",
+      "trial": 4,
+      "restart": 31,
+      "original": 0.0015060485010528948,
+      "current": 0.0015060485010528948,
+      "additional_iterations": 0,
+      "evaluations": 39,
+      "stop": "ABNORMAL: ",
+      "delta_rad": 0.0,
+      "max_shift_a": 0.0,
+      "drop_ev": 0.0,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "repair",
+      "trial": 37,
+      "restart": 32,
+      "original": 0.0010936123911460501,
+      "current": 0.0010936123911460501,
+      "additional_iterations": 0,
+      "evaluations": 39,
+      "stop": "ABNORMAL: ",
+      "delta_rad": 0.0,
+      "max_shift_a": 0.0,
+      "drop_ev": 0.0,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "repair",
+      "trial": 51,
+      "restart": 33,
+      "original": 0.0014693117835061166,
+      "current": 0.0014693117835061166,
+      "additional_iterations": 0,
+      "evaluations": 39,
+      "stop": "ABNORMAL: ",
+      "delta_rad": 0.0,
+      "max_shift_a": 0.0,
+      "drop_ev": 0.0,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "repair",
+      "trial": 59,
+      "restart": 34,
+      "original": 0.0013428223428227724,
+      "current": 0.000746458123469254,
+      "additional_iterations": 10,
+      "evaluations": 13,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -5.279762351623196e-08,
+      "max_shift_a": 6.92462474671913e-05,
+      "drop_ev": 6.936897989362478e-08,
+      "failed": []
+    },
+    {
+      "split": "repair",
+      "trial": 62,
+      "restart": 35,
+      "original": 0.0012466878465623532,
+      "current": 0.0011645003612144474,
+      "additional_iterations": 6,
+      "evaluations": 27,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": -1.7840303316238315e-07,
+      "max_shift_a": 2.060313707552801e-05,
+      "drop_ev": 3.271270543336868e-08,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "repair",
+      "trial": 67,
+      "restart": 36,
+      "original": 0.0014132471889988245,
+      "current": 0.0006924052474236237,
+      "additional_iterations": 2,
+      "evaluations": 9,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.018541542774365e-09,
+      "max_shift_a": 3.2585999079056373e-06,
+      "drop_ev": 1.6007106751203537e-09,
+      "failed": []
+    },
+    {
+      "split": "repair",
+      "trial": 69,
+      "restart": 37,
+      "original": 0.0013103790778097404,
+      "current": 0.0013103483399795426,
+      "additional_iterations": 4,
+      "evaluations": 111,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": 9.460487948587115e-14,
+      "max_shift_a": 1.0586190013357618e-10,
+      "drop_ev": 1.1059455573558807e-09,
+      "failed": [
+        "free_force"
+      ]
+    }
+  ],
+  "status": {
+    "`callback` raised `StopIteration`.": 23,
+    "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 12,
+    "ABNORMAL: ": 3
+  },
+  "evaluations": 826,
+  "passed": 23,
+  "errors": {
+    "energy_ev": 1.3096723705530167e-10,
+    "force_ev_a": 1.7097515070396696e-10,
+    "moment_pn_nm": 5.098854671814479e-10
+  },
+  "spread": {
+    "original": {
+      "low": 0.00100136177742027,
+      "median": 0.0013697546354272852,
+      "high": 0.002244060169422603
+    },
+    "current": {
+      "low": 0.0005799355728520988,
+      "median": 0.0007886811349042474,
+      "high": 0.0016452203036650566
+    },
+    "delta_rad": {
+      "low": -2.198758687899094e-06,
+      "median": 0.0,
+      "high": 1.893223145130185e-07
+    },
+    "max_shift_a": {
+      "low": 0.0,
+      "median": 9.858985984537393e-06,
+      "high": 0.00014850633359621672
+    },
+    "drop_ev": {
+      "low": 0.0,
+      "median": 1.58033799380064e-08,
+      "high": 1.2110103853046894e-07
+    }
+  },
+  "motion": "3b2160ac1c40ce1fe6f2ba32d31fdb5cc552911320eaa8896aea1391502a3d3e",
+  "before": {
+    "passed": {
+      "test": 221,
+      "repair": 72
+    },
+    "rivals": {
+      "10": {
+        "original": {
+          "chosen": 5,
+          "intact": 7
+        },
+        "direct": {
+          "chosen": 15,
+          "intact": 16
+        },
+        "league": {
+          "chosen": 10,
+          "intact": 17
+        }
+      },
+      "15": {
+        "original": {
+          "chosen": 1,
+          "intact": 2
+        },
+        "direct": {
+          "chosen": 3,
+          "intact": 5
+        },
+        "league": {
+          "chosen": 5,
+          "intact": 4
+        }
+      }
+    },
+    "repaired": {
+      "opening": 15,
+      "base": 15,
+      "sft": 11,
+      "league": 11,
+      "readings": 15,
+      "rule": 14
+    },
+    "joint": {
+      "distinct": {
+        "total": 41,
+        "both": 12,
+        "hold_only": 19,
+        "turn_only": 5,
+        "neither": 5,
+        "turn_only_force_tolerance": 5
+      },
+      "policies": {
+        "opening": {
+          "total": 18,
+          "both": 4,
+          "hold_only": 11,
+          "turn_only": 2,
+          "neither": 1,
+          "turn_only_force_tolerance": 2
+        },
+        "base": {
+          "total": 18,
+          "both": 3,
+          "hold_only": 12,
+          "turn_only": 2,
+          "neither": 1,
+          "turn_only_force_tolerance": 2
+        },
+        "sft": {
+          "total": 18,
+          "both": 6,
+          "hold_only": 5,
+          "turn_only": 4,
+          "neither": 3,
+          "turn_only_force_tolerance": 4
+        },
+        "league": {
+          "total": 18,
+          "both": 6,
+          "hold_only": 5,
+          "turn_only": 4,
+          "neither": 3,
+          "turn_only_force_tolerance": 4
+        },
+        "readings": {
+          "total": 18,
+          "both": 4,
+          "hold_only": 11,
+          "turn_only": 2,
+          "neither": 1,
+          "turn_only_force_tolerance": 2
+        },
+        "rule": {
+          "total": 18,
+          "both": 7,
+          "hold_only": 7,
+          "turn_only": 3,
+          "neither": 1,
+          "turn_only_force_tolerance": 3
+        }
+      },
+      "records": [
+        {
+          "session": 0,
+          "static_ids": [
+            0,
+            3
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 0,
+          "static_ids": [
+            1,
+            4
+          ],
+          "failures": [
+            {
+              "direction": -1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [
+            "warm_forward",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 0,
+          "static_ids": [
+            2,
+            5
+          ],
+          "failures": [
+            {
+              "direction": 1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 1,
+          "static_ids": [
+            6,
+            8
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings"
+          ]
+        },
+        {
+          "session": 1,
+          "static_ids": [
+            7,
+            9
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 2,
+          "static_ids": [
+            10,
+            11
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        },
+        {
+          "session": 3,
+          "static_ids": [
+            12,
+            14
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings"
+          ]
+        },
+        {
+          "session": 3,
+          "static_ids": [
+            13,
+            15
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 4,
+          "static_ids": [
+            16,
+            19
+          ],
+          "failures": [
+            {
+              "direction": -1,
+              "checks": [
+                "free_force",
+                "torque",
+                "angle_stop"
+              ]
+            }
+          ],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 4,
+          "static_ids": [
+            17,
+            20
+          ],
+          "failures": [
+            {
+              "direction": -1,
+              "checks": [
+                "torque",
+                "angle_stop"
+              ]
+            }
+          ],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 4,
+          "static_ids": [
+            18,
+            21
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 5,
+          "static_ids": [
+            22,
+            23
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        },
+        {
+          "session": 6,
+          "static_ids": [
+            24,
+            27
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 6,
+          "static_ids": [
+            25,
+            28
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 6,
+          "static_ids": [
+            26,
+            29
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 7,
+          "static_ids": [
+            30,
+            31
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        },
+        {
+          "session": 8,
+          "static_ids": [
+            32,
+            34
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings"
+          ]
+        },
+        {
+          "session": 8,
+          "static_ids": [
+            33,
+            35
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 9,
+          "static_ids": [
+            36,
+            40
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base"
+          ]
+        },
+        {
+          "session": 9,
+          "static_ids": [
+            37,
+            41
+          ],
+          "failures": [
+            {
+              "direction": 1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 9,
+          "static_ids": [
+            38,
+            42
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "readings"
+          ]
+        },
+        {
+          "session": 9,
+          "static_ids": [
+            39,
+            43
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_reverse",
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 10,
+          "static_ids": [
+            44,
+            47
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 10,
+          "static_ids": [
+            45,
+            48
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 10,
+          "static_ids": [
+            46,
+            49
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 11,
+          "static_ids": [
+            50,
+            51
+          ],
+          "failures": [
+            {
+              "direction": -1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        },
+        {
+          "session": 12,
+          "static_ids": [
+            52,
+            55
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 12,
+          "static_ids": [
+            53,
+            56
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_reverse"
+          ],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 12,
+          "static_ids": [
+            54,
+            57
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 13,
+          "static_ids": [
+            58,
+            59
+          ],
+          "failures": [
+            {
+              "direction": -1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        },
+        {
+          "session": 14,
+          "static_ids": [
+            60,
+            64
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "readings"
+          ]
+        },
+        {
+          "session": 14,
+          "static_ids": [
+            61,
+            65
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "base"
+          ]
+        },
+        {
+          "session": 14,
+          "static_ids": [
+            62,
+            66
+          ],
+          "failures": [
+            {
+              "direction": 1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 14,
+          "static_ids": [
+            63,
+            67
+          ],
+          "failures": [
+            {
+              "direction": -1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 15,
+          "static_ids": [
+            68,
+            71
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 15,
+          "static_ids": [
+            69,
+            72
+          ],
+          "failures": [
+            {
+              "direction": 1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 15,
+          "static_ids": [
+            70,
+            73
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 16,
+          "static_ids": [
+            74,
+            77
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "cold_forward"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 16,
+          "static_ids": [
+            75,
+            78
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 16,
+          "static_ids": [
+            76,
+            79
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 17,
+          "static_ids": [
+            80,
+            81
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        }
+      ]
+    }
+  },
+  "after": {
+    "passed": {
+      "test": 241,
+      "repair": 75
+    },
+    "rivals": {
+      "10": {
+        "original": {
+          "chosen": 7,
+          "intact": 8
+        },
+        "direct": {
+          "chosen": 18,
+          "intact": 21
+        },
+        "league": {
+          "chosen": 13,
+          "intact": 20
+        }
+      },
+      "15": {
+        "original": {
+          "chosen": 1,
+          "intact": 2
+        },
+        "direct": {
+          "chosen": 3,
+          "intact": 5
+        },
+        "league": {
+          "chosen": 5,
+          "intact": 4
+        }
+      }
+    },
+    "repaired": {
+      "opening": 16,
+      "base": 16,
+      "sft": 12,
+      "league": 12,
+      "readings": 16,
+      "rule": 17
+    },
+    "joint": {
+      "distinct": {
+        "total": 41,
+        "both": 14,
+        "hold_only": 20,
+        "turn_only": 3,
+        "neither": 4,
+        "turn_only_force_tolerance": 3
+      },
+      "policies": {
+        "opening": {
+          "total": 18,
+          "both": 5,
+          "hold_only": 11,
+          "turn_only": 1,
+          "neither": 1,
+          "turn_only_force_tolerance": 1
+        },
+        "base": {
+          "total": 18,
+          "both": 4,
+          "hold_only": 12,
+          "turn_only": 1,
+          "neither": 1,
+          "turn_only_force_tolerance": 1
+        },
+        "sft": {
+          "total": 18,
+          "both": 7,
+          "hold_only": 5,
+          "turn_only": 3,
+          "neither": 3,
+          "turn_only_force_tolerance": 3
+        },
+        "league": {
+          "total": 18,
+          "both": 7,
+          "hold_only": 5,
+          "turn_only": 3,
+          "neither": 3,
+          "turn_only_force_tolerance": 3
+        },
+        "readings": {
+          "total": 18,
+          "both": 5,
+          "hold_only": 11,
+          "turn_only": 1,
+          "neither": 1,
+          "turn_only_force_tolerance": 1
+        },
+        "rule": {
+          "total": 18,
+          "both": 9,
+          "hold_only": 8,
+          "turn_only": 1,
+          "neither": 0,
+          "turn_only_force_tolerance": 1
+        }
+      },
+      "records": [
+        {
+          "session": 0,
+          "static_ids": [
+            0,
+            3
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 0,
+          "static_ids": [
+            1,
+            4
+          ],
+          "failures": [
+            {
+              "direction": -1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [
+            "warm_forward",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 0,
+          "static_ids": [
+            2,
+            5
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 1,
+          "static_ids": [
+            6,
+            8
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings"
+          ]
+        },
+        {
+          "session": 1,
+          "static_ids": [
+            7,
+            9
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 2,
+          "static_ids": [
+            10,
+            11
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        },
+        {
+          "session": 3,
+          "static_ids": [
+            12,
+            14
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings"
+          ]
+        },
+        {
+          "session": 3,
+          "static_ids": [
+            13,
+            15
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 4,
+          "static_ids": [
+            16,
+            19
+          ],
+          "failures": [
+            {
+              "direction": -1,
+              "checks": [
+                "free_force",
+                "torque",
+                "angle_stop"
+              ]
+            }
+          ],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 4,
+          "static_ids": [
+            17,
+            20
+          ],
+          "failures": [
+            {
+              "direction": -1,
+              "checks": [
+                "torque",
+                "angle_stop"
+              ]
+            }
+          ],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 4,
+          "static_ids": [
+            18,
+            21
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 5,
+          "static_ids": [
+            22,
+            23
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        },
+        {
+          "session": 6,
+          "static_ids": [
+            24,
+            27
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 6,
+          "static_ids": [
+            25,
+            28
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 6,
+          "static_ids": [
+            26,
+            29
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 7,
+          "static_ids": [
+            30,
+            31
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        },
+        {
+          "session": 8,
+          "static_ids": [
+            32,
+            34
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings"
+          ]
+        },
+        {
+          "session": 8,
+          "static_ids": [
+            33,
+            35
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 9,
+          "static_ids": [
+            36,
+            40
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base"
+          ]
+        },
+        {
+          "session": 9,
+          "static_ids": [
+            37,
+            41
+          ],
+          "failures": [
+            {
+              "direction": 1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 9,
+          "static_ids": [
+            38,
+            42
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "readings"
+          ]
+        },
+        {
+          "session": 9,
+          "static_ids": [
+            39,
+            43
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_reverse",
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 10,
+          "static_ids": [
+            44,
+            47
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 10,
+          "static_ids": [
+            45,
+            48
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 10,
+          "static_ids": [
+            46,
+            49
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 11,
+          "static_ids": [
+            50,
+            51
+          ],
+          "failures": [
+            {
+              "direction": -1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        },
+        {
+          "session": 12,
+          "static_ids": [
+            52,
+            55
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 12,
+          "static_ids": [
+            53,
+            56
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_reverse"
+          ],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 12,
+          "static_ids": [
+            54,
+            57
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 13,
+          "static_ids": [
+            58,
+            59
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        },
+        {
+          "session": 14,
+          "static_ids": [
+            60,
+            64
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "opening",
+            "readings"
+          ]
+        },
+        {
+          "session": 14,
+          "static_ids": [
+            61,
+            65
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "warm_reverse",
+            "cold_forward",
+            "cold_reverse"
+          ],
+          "players": [
+            "base"
+          ]
+        },
+        {
+          "session": 14,
+          "static_ids": [
+            62,
+            66
+          ],
+          "failures": [
+            {
+              "direction": 1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 14,
+          "static_ids": [
+            63,
+            67
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 15,
+          "static_ids": [
+            68,
+            71
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 15,
+          "static_ids": [
+            69,
+            72
+          ],
+          "failures": [
+            {
+              "direction": 1,
+              "checks": [
+                "free_force"
+              ]
+            }
+          ],
+          "failed_starts": [],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 15,
+          "static_ids": [
+            70,
+            73
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_reverse"
+          ],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 16,
+          "static_ids": [
+            74,
+            77
+          ],
+          "failures": [],
+          "failed_starts": [
+            "warm_forward",
+            "cold_forward"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "readings"
+          ]
+        },
+        {
+          "session": 16,
+          "static_ids": [
+            75,
+            78
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "sft",
+            "league"
+          ]
+        },
+        {
+          "session": 16,
+          "static_ids": [
+            76,
+            79
+          ],
+          "failures": [],
+          "failed_starts": [],
+          "players": [
+            "rule"
+          ]
+        },
+        {
+          "session": 17,
+          "static_ids": [
+            80,
+            81
+          ],
+          "failures": [],
+          "failed_starts": [
+            "cold_forward"
+          ],
+          "players": [
+            "opening",
+            "base",
+            "sft",
+            "league",
+            "readings",
+            "rule"
+          ]
+        }
+      ]
+    }
+  }
+}
