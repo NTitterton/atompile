@@ -377,3 +377,27 @@ python scripts/workshop/export.py audit --reset --model-sha256 "$MODEL"
 python scripts/workshop/hf_probe.py --reset --model-sha256 "$MODEL"
 nanollm repair runs/recorded-reset --example artifacts/experiments/repair-reset/example.json --policy reset
 ```
+
+## Reconstruct the two-round games
+
+Use [Repair Episodes](../cards/repair-episodes.md) with [Repairs](../cards/repairs.md). The new decisions have IDs starting with `reset.`. Each decision, offer, reply and training launch has an episode number and a position within that episode. The `shared_id` column points back to the original training decision for rounds 0 and 1. Keep only rows where that column is null when **adding** the reset data to the original league. This avoids double counting 24 decisions and 480 launches. Use the full 24 rounds to study the policy on its own.
+
+Before looking at deployment, check the training decisions. These commands read the completed round records and compare them with the recorded training history.
+
+```sh
+python scripts/workshop/pack_reset.py contrast
+python scripts/workshop/pack_reset.py contrast --verify
+```
+
+After evaluation, the build needs the reset training and deployment logs, the published selections, and the original Repairs dataset. Set `REPAIRS` to the SHA-256 of its manifest and `RESET` to the new selection digest.
+
+```sh
+python scripts/workshop/pack_reset.py build --repairs-sha256 "$REPAIRS" --selection-sha256 "$RESET"
+```
+
+To audit a download, put both datasets under `artifacts/experiments`. Set `EPISODES` to the independently recorded SHA-256 of the Repair Episodes manifest. The [audit](../src/nanollm/workshop/episode_archive.py) restores the training and installation records in a temporary folder, checks shared training trajectories and reconstructs the comparison from the measurements in the two archives. It needs neither a GPU nor the original run directories.
+
+```sh
+python scripts/workshop/pack_reset.py audit --sha256 "$EPISODES"
+python scripts/workshop/pack_reset.py audit --sha256 "$EPISODES" --verify
+```

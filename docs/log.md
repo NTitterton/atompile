@@ -2312,3 +2312,7 @@ Prepared [a second 120B league](repair-training.md#fork-the-original-checkpoint)
 ## 2026-12-27 · Keep the second 120B comparison separate
 
 Tested [selection on sessions 96–191](repair-training.md#test-the-other-96-installations), including rejection of a first-half request and rejection of a wrong policy. Both machines passed 33 tests on the policy readers and export paths. The tests use generated factors and the GPT-OSS module layout. Checking the learned reset adapter still requires the completed comparison.
+
+## 2026-12-27 · Separate new training games from reused trajectories
+
+Added an [archive reader for the two-round condition](repair-training.md#reconstruct-the-two-round-games). Synthetic end-to-end checks on both hosts reconstructed a small deployment panel and 24 rounds of training from the two datasets with model calls, optimization and simulation disabled during reconstruction. The shared prefix has explicit links to its original decisions.

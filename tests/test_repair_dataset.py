@@ -86,12 +86,12 @@ def synthetic_fit(root, pool, monkeypatch):
     )
 
 
-def measured_files(tmp_path, monkeypatch):
+def measured_files(tmp_path, monkeypatch, *, control_cycles=1):
     config = copy.deepcopy(study.settings())
     config["evaluation"].update(sessions=6, resamples=16)
     monkeypatch.setattr(study, "settings", lambda: config)
     controls = copy.deepcopy(repair.plan())
-    controls["sessions"]["per_opening"] = 1
+    controls["sessions"]["per_opening"] = control_cycles
     controls["analysis"]["resamples"] = 16
     monkeypatch.setattr(repair, "plan", lambda: controls)
     monkeypatch.setattr(game, "launch", abort)
@@ -107,14 +107,16 @@ def measured_files(tmp_path, monkeypatch):
         source = synthetic_fit(root, pool, monkeypatch)
         monkeypatch.setattr(assess, "preparation", lambda root, load: (source, None))
         assess.repairs(tests, indices, source, pool, generations)
-        for index in indices:
+        for index in range(repair.size()):
             repair.session(other, index, pool, model)
         book, _ = assess.select(tests, source)
         league.ensure(assess.SEAL, book, verify=False)
         sha = digest(assess.SEAL)
         baseline = repair_results.seal(other, dataset.SEAL, verify=False)
         assess.run_panel(tests, assess.SEAL, sha, indices, pool, 1)
-    repair_results.test(other, dataset.SEAL, baseline, indices, 1, verify=False, reserve=1)
+    repair_results.test(
+        other, dataset.SEAL, baseline, range(repair.size()), 1, verify=False, reserve=1
+    )
     repair_results.measure(other, dataset.SEAL, baseline, dataset.REPORT, verify=False)
     compare.measure(
         tests, source, assess.SEAL, sha, other, dataset.SEAL, baseline, compare.REPORT, verify=False
