@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "bevel-forces",
     "bevel-launch",
     "full-turns",
 )

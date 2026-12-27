@@ -1,0 +1,35 @@
+{
+  "kind": "dataset",
+  "sha256": "1f4a0780a6274cd1df002fe62bf9d4007a0424dbd8c00e4e26124f1330ffb4eb",
+  "files": 52,
+  "bytes": 535857512,
+  "counts": {
+    "sites": {
+      "test": 10092
+    },
+    "bonds": {
+      "test": 14810
+    },
+    "states": {
+      "test": 508,
+      "diagnostic": 1
+    },
+    "predictions": {
+      "test": 508
+    },
+    "diagnostics": {
+      "test": 508
+    },
+    "fragments": {
+      "diagnostic": 12
+    },
+    "derivatives": {
+      "diagnostic": 130
+    }
+  },
+  "predictions": "f3cf168f1a97e8814ea67e31cfb1a566cb081ed6970f9de595c923fb7b359e4a",
+  "source": "120dc44073f008d05812c68a49b377c1e513e46afbabb22c81fcf1c587dd29bc",
+  "fragments": "aa08286f4f894e2a1ffb3e493dd3ab0f9d2cee253dee6d6f0ffc2908182a4436",
+  "command": "8d8e2705b1056455dec94c95525f76ca0e264d5c95eeda07632affd61d0a2e52",
+  "reader": "6c134f32dbad361223f8609531f29c046133c52bd6db11002fc2fc9c34de90c6"
+}

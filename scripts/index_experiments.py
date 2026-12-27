@@ -568,6 +568,76 @@ def launch_dataset(folder, reports, record, receipt):
         raise ValueError("Different mobile launches, motion or force replay")
 
 
+def force_dataset(folder, reports, record, receipt):
+    origin = folder / "provenance"
+    audit = read(reports / "bevel-forces-audit.json")
+    scores = read(reports / "bevel-forces.json")
+    pieces = read(reports / "bevel-patches.json")
+    import gzip
+    import hashlib
+
+    archive = reports / "bevel-patch-data.json.gz"
+    source = hashlib.sha256(
+        json.dumps(
+            json.loads(gzip.decompress(archive.read_bytes())), sort_keys=True, allow_nan=False
+        ).encode()
+    ).hexdigest()
+    counts = read(folder / "manifest.json")["counts"]
+    command = digest(Path("scripts/bevel_force_package.py"))
+    reader = digest(Path("src/nanollm/bevel/crosscheck.py"))
+    models = scores["predictions"]["outputs"]
+    required = dict(
+        sites=dict(test=10092),
+        bonds=dict(test=14810),
+        states=dict(test=508, diagnostic=1),
+        predictions=dict(test=508),
+        diagnostics=dict(test=508),
+        fragments=dict(diagnostic=12),
+        derivatives=dict(diagnostic=audit["derivatives"]),
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            counts=counts,
+            command=command,
+            reader=reader,
+            fragments=source,
+            predictions=models,
+            source=read(reports / "bevel-flex-dataset.json")["sha256"],
+        )
+        or audit
+        != dict(
+            dataset=receipt["sha256"],
+            command=command,
+            reader=reader,
+            states=508,
+            vectors=508 * 4 * 10092,
+            fragments=12,
+            derivatives=audit["derivatives"],
+            flagged=audit["flagged"],
+            models=models,
+            contrasts=digest(reports / "bevel-forces.json"),
+            fragment_archive=source,
+        )
+        or not 0 <= audit["flagged"] <= audit["derivatives"]
+        or audit["derivatives"] < 60
+        or scores["comparison"] != digest(Path("configs/bevel-forces.json"))
+        or scores["predictions"]["states"] != 508
+        or scores["vectors"] != audit["vectors"]
+        or scores != read(origin / "bevel-forces.json")
+        or pieces != read(origin / "bevel-patches.json")
+        or pieces["archive"] != source
+        or digest(origin / "bevel-patch-data.json.gz") != digest(archive)
+        or any(
+            digest(origin / (name + "-plan.json")) != digest(Path("configs") / (name + ".json"))
+            for name in ("bevel-forces", "bevel-patches")
+        )
+        or counts != required
+    ):
+        raise ValueError("Different force members, boundary checks or structural records")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -583,6 +653,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "bevel-forces": read(reports / "bevel-forces-dataset.json"),
         "bevel-launch": read(reports / "bevel-launch-dataset.json"),
         "joint-design": read(reports / "joint-dataset.json"),
         "cold-starts": read(reports / "cold-starts-dataset.json"),
@@ -605,6 +676,7 @@ def index(root, reports):
     cold_dataset(root / "cold-starts", reports, records["cold-starts"], out["cold-starts"])
     joint_dataset(root / "joint-design", reports, records["joint-design"], out["joint-design"])
     launch_dataset(root / "bevel-launch", reports, records["bevel-launch"], out["bevel-launch"])
+    force_dataset(root / "bevel-forces", reports, records["bevel-forces"], out["bevel-forces"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
