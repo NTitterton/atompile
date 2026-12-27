@@ -41,6 +41,21 @@ For a third policy, start with **Gain** and learn from the [original live matche
 
 Reuse the exact frozen activations for the sampled prefixes. Take one gradient step per nonempty round in chronological order, repeat three times and keep the final policy. Regularization, learning rates and norm clipping for AdamW match the online run. This tests whether the **Preference** policy learns from replaying a previous model's encounters. It adds no physical launches during training.
 
+### Reproduce preference training
+
+The [implementation](../src/nanollm/workshop/preferences.py) compares proposals only within one prompt and one fault code. A different sampled diagnosis can change the entire continuation. A wrong diagnosis can still occur on both sides of a pair. The logged reply IDs give the round and lineage. Candidate numbers run from one through four. The likelihood uses the actual frozen prompt and extension states recorded at the time of sampling.
+
+After the 24 rounds of live training and both filtered fits, use the original training environment. Repeating the fit checks the saved point and resumes after the last completed update.
+
+```sh
+python scripts/workshop/preferences.py pairs
+python scripts/workshop/preferences.py pairs --verify
+python scripts/workshop/preferences.py fit
+python scripts/workshop/preferences.py fit --verify
+```
+
+The two verifiers check the measured pair list, parent policy, training receipts and the identities of saved checkpoints. To repeat the pairing from the published `repairs` data alone, use `python scripts/workshop/preferences.py pairs --verify --dataset-sha256 "$DATASET"`. This opens only the four columns `id`, `candidate`, `code` and `grade` of the `replies` training split. To inspect an individual comparison, match both `id` and `candidate` to the four measurements in `launches`.
+
 ## What will decide the comparison?
 
 **Primary contrast** is Gain minus Random on transfer to new installation errors. Use the [same two attempts](repair-training.md#compare-successive-edits), 96 sessions, controller, unshaped score and resampling procedure. Keep all three policies in each batch. Always try the second change on the first proposal. Commit the best measured build at 20 fs from each session before launching any checks at 5 fs. Check the original installation separately.

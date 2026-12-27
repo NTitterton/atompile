@@ -2256,3 +2256,7 @@ Verified two streaming rounds and retained their checkpoint chain. On a free Spa
 ## 2026-12-27 · Match the training decisions
 
 Both hosts recovered [the two lists](repair-credit.md#repeat-the-choice-of-examples) from training measurements. Each retains 1,147 commands. Exactly 621 occur in both. Checked the optimizer weights, validation exclusion and interruption recovery on both machines. The matching does not change the source prompts or labels.
+
+## 2026-12-27 · Check preference learning before fitting
+
+Tested [pair construction](repair-credit.md#reproduce-preference-training), its invariance to table order, the sign and scale of the gradient, frozen reference probabilities and interruption recovery on a small decoder. Both hosts passed the nine tests. The real comparison uses the 120B matches and the measurements from the four starts of each proposal.
