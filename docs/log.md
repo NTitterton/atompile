@@ -2162,3 +2162,7 @@ Registered a [96-session test](repair-training.md#do-the-readings-change-the-rep
 ## 2026-12-27 · Check the starting angle independently of the timestep
 
 In [48 launches](fast-turns.md#does-the-last-digit-of-the-starting-angle-matter) the same nominal `101` mounting passed at six of the 24 combinations. All four tighter equilibria failed. At 2.5 fs the peak changed from 33.54 to 5.39 nN within the original seating interval. The other mounting failed all 24. Both hosts regraded the saved trials, recomputed the twelve torque imbalances and passed all twelve related tests. Treat this as a diagnostic on the two selected cases.
+
+## 2026-12-27 · Keep each motor decision causal in the exported data
+
+The [pitch reader](bevel-launch.md#reconstruct-a-motor-command-from-the-public-tables) distinguishes speed measured before the decision from speed delivered over the next 0.5 ps. The unheated coarse pilot went from two overlapping runs to Arrow and back. All six frame records and 5,002 scalar samples agreed exactly, including the first command boundary. Both controllers initially chose zero torque at 0.5 ps in this direction. The moving-atom, pitch and export tests passed 26 of 26 on both machines with the serial LAMMPS library enabled.

@@ -130,3 +130,37 @@ python scripts/pitch_results.py --read
 ```
 
 Run one process per trajectory or start several copies without `--name`. Each one claims the next available trajectory. The two launch folders stay separate. Supply both when rechecking atomic positions and forces. The final command only reviews the summary and the compressed records.
+
+### Reconstruct a motor command from the public tables
+
+The [pitch export](../scripts/pitch_package.py) joins a continuation to its original 9 ps without duplicating the boundary. Each row of `intervals` pairs a reading and chosen torque with the outcome of the **following** 0.5 ps. In particular, `average` looks back and `drive` looks ahead. Predict a command from the former. Using the latter would leak future information.
+
+```sh
+python scripts/pitch_package.py build
+python scripts/pitch_package.py audit --sha256 "$PITCH_SHA"
+python scripts/pitch_package.py audit --sha256 "$PITCH_SHA" --verify
+```
+
+Use the printed digest for `PITCH_SHA`. Building needs the two trajectory folders and the independent LAMMPS force report. The audit uses the dataset and the small records in this repository. It reconstructs every restart, checks the common initial motion through the first feedback decision and replays the torque, work and speed calculations. It also checks that the four instantaneous continuations preserved every earlier step.
+
+The same [frame reader](../src/nanollm/bevel/launch_data.py) works for both exports. The calculation below takes angular differences on the input shaft and checks the normalized commands directly from scalar samples. It excludes the final command, which never drives a step.
+
+```python
+import os
+from pathlib import Path
+import numpy as np
+from atompile.snapshot import Snapshot
+from nanollm.bevel import dynamics, launch_data
+
+db = Snapshot(Path("artifacts/experiments/bevel-pitch"), sha256=os.environ["PITCH_SHA"])
+key = "p59-refined-reverse-average"
+run = launch_data.find(db, key)
+trace = launch_data.read_trace(db, key)
+step = 2 * run["steps_per_block"]
+speed = -dynamics.PITCH / run["pitch_ps"]
+angle = trace["drive_rad"][::step]
+observed = np.r_[1., np.diff(angle[:-1]) / (run["interval_ps"] * speed)]
+planned = np.clip(run["bias"] + run["gain"] * (1 - observed), 0, run["limit"])
+actual = trace["command_ev"][:-1:step] * dynamics.TORQUE / run["load_pn_nm"]
+np.testing.assert_allclose(actual, planned, rtol=0, atol=1e-8)
+```
