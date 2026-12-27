@@ -126,6 +126,47 @@ Every frozen, direct and league run selected the **same two cuts**, driver 0 and
 
 There are 13 different selections including the reference. Restoring both sets of teeth gives 13 more machines. We committed these selections and all 48 challenge installations with SHA-256 `b1e9bad34e16afdfde6aca26d92e57a7361d15efcbcc11eb8af0f205b10e67c4` before testing.
 
+## Did learning the tester help?
+
+**Yes for completing a turn.** All three league winners passed more installations in all four starts than their paired direct winners. With the same training budget, league passed all starts in **455/576** seed and installation pairs (79.0%), compared with **386/576** (67.0%) for direct. This is a test of the small geometry networks, separate from the [GPT-OSS repair study](repair-training.md#did-self-play-improve-repairs).
+
+Each designer had to pick one permanent installation geometry before seeing these 192 tests. All six league and direct winners used cuts 000/059. The two groups placed the same teeth differently. The [registered comparison](../reports/rivals.json) gives league a **+0.06079** advantage in score, with a 90% paired interval of **[+0.04391, +0.07766]**. Averaging over the three seeds at each installation, league won 114 and lost 78. The score differences by seed were +0.05673, +0.10084 and +0.02479. The interval resamples installations. It cannot describe the full variation across new training runs or other gear families.
+
+| Validation winner | Launches passed | Passed all four | Mean score | Mean score with original teeth restored |
+| --- | ---: | ---: | ---: | ---: |
+| Best opening | 590/768 | 110/192 | 0.46671 | 0.01538 |
+| Local mutation | 1,706/2,304 | 298/576 | 0.41887 | 0.00549 |
+| Frozen designer | 1,902/2,304 | 356/576 | 0.49234 | 0.00324 |
+| Direct, uniform tests | 1,974/2,304 | 386/576 | 0.52337 | 0.00700 |
+| League, learned tests | 2,126/2,304 | 455/576 | 0.58416 | 0.00095 |
+
+### Where did the extra score come from?
+
+The league machines passed **279** launches that direct missed. Direct passed **127** that league missed. The largest common problem was clearance, with 159 flagged launches for league and 275 for direct. The two groups exceeded the support limit 59 and 127 times, and missed the phase requirement 2 and 43 times. A launch can have several flags.
+
+On the **1,847 shared passes**, the two groups did almost the same work. The league builds needed slightly more energy. These totals compare the same starting modes, loads and directions within each seed. Conditioning on joint success excludes all 406 launches with different verdicts.
+
+| On shared passes | Useful work, eV | Energy supplied, eV | Work / supply | Mean of individual fractions |
+| --- | ---: | ---: | ---: | ---: |
+| Direct | 79,191.29 | 114,239.11 | 69.32% | 68.97% |
+| League | 79,182.56 | 114,879.41 | 68.93% | 68.59% |
+
+Restoring the intact teeth without moving the shafts left the league machines with only 6/2,304 moving passes. At rest the [flexible calculation](static-load.md#did-the-cut-help-the-teeth-hold-torque) favored intact teeth on these same mountings under its own errors and loads. Surviving motion in the rigid simulator and holding a stationary torque after deformation are different requirements.
+
+### Did that advantage last?
+
+| Panel | Direct passes | League passes | League minus direct score | Paired 90% interval |
+| --- | ---: | ---: | ---: | ---: |
+| First 24 installations, 2.5 fs | 245/288 | 264/288 | +0.05631 | [+0.00158, +0.11469] |
+| First 32, three turns | 291/384 | 317/384 | +0.03447 | [−0.02092, +0.09047] |
+| 48 chosen challenges | 279/576 | 383/576 | +0.10024 | [+0.06502, +0.13455] |
+
+Halving the step changed 5 of 288 league verdicts and 8 of 288 direct verdicts. Extending to three turns cost 33 and 45 passes respectively. Two of the three league seeds scored lower than direct in the longer test. The average advantage there remains uncertain.
+
+The learned testers favored short pitch times and light loads. On their chosen panel, the mean pitch time was 33.78 ps and the mean load was 733 pN nm. Direct passed all four starts in 19/144 assignments and league in 39/144. This test deliberately uses the learned opponents. It measures a different distribution from the primary comparison.
+
+The four panels required 30,784 launches and 4,489,694,743 integration steps. These counts exclude training and validation.
+
 ## Check a comparison
 
 Once every part of the panel is present on one host, use the seal from selection. The [analysis](../src/nanollm/rival/results.py) reconstructs the training returns, challenger probabilities, promoted edits and evaluation contrasts. The raw trajectory step count covers direct computations even when one installed machine represents several named policies. Policy averages give all three seeds equal weight regardless of shared designs.

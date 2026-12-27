@@ -13,6 +13,10 @@ tags:
 
 Two small neural networks use physical measurements to edit a rigid hydrocarbon transmission and choose difficult installations. The designer sees the current machine and four launches. The tester sees the machine and 32 offered installations. Use this branch on CPU with the [Rivals environment](https://github.com/NTitterton/atompile/blob/main/docs/rivals.md).
 
+## How well did the selected machines run?
+
+In the [held-out comparison](https://github.com/NTitterton/atompile/blob/main/docs/rivals.md#did-learning-the-tester-help), three designers trained against learned testers selected fixed machines that passed 2,126 of 2,304 launches. Training the same way against uniform random tests gave 1,974 passes. All six selected the same tooth cuts and differed in mounting. The learned testers improved reliability in this simulation. On shared passes the machines delivered 68.93% versus 69.32% of total supply. The study evaluates each run's validation winner after 48 rounds of repairs. It does not test a single greedy action on a new machine.
+
 ## Try a repair
 
 Use a checkout of [nanoLLM](https://github.com/NTitterton/atompile) with the training and Hub extras. Run from the checkout root with Python imports enabled and the contact kernels built. The downloader checks the exact archived weights against a trusted manifest. The public branch has the same learned arrays with updated licensing and usage information.

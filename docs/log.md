@@ -2449,3 +2449,7 @@ Of 280 positions in the [flexible static comparison](static-load.md#did-the-cut-
 ## 2026-12-27 · Join the stationary and moving tests by installation
 
 The [two-table comparison](static-load.md#can-the-same-repair-hold-torque-and-complete-a-turn) keeps repeated choices together. The scheduled geometries and signed loads matched all 432 motion records for the first 18 transfers, with 41 distinct installed builds across the 108 choices. The matching check used the plan and existing motion data while static calculations continued. Both hosts passed 19 checks.
+
+## 2026-12-27 · Evaluate the Rivals winners on motion
+
+Verified [four reserved panels](rivals.md#did-learning-the-tester-help) with 30,784 physical launches and 4,489,694,743 integration steps after selection. The learned tester improved mean score over uniform tests by 0.06079, paired 90% interval [0.04391, 0.07766]. The designers used the same cuts. Their different mountings passed 455 versus 386 groups of four starts across 576 comparisons. Fraction of total energy delivered on 1,847 shared successes fell from 69.32% to 68.93%. Two of the three seeds lost their score advantage over three full turns.

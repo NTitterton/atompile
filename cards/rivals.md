@@ -6,6 +6,10 @@ The [training study](https://github.com/NTitterton/atompile/blob/main/docs/rival
 
 {{COUNTS}}
 
+## What did the tester change?
+
+The [three-seed comparison](https://github.com/NTitterton/atompile/blob/main/docs/rivals.md#did-learning-the-tester-help) used 192 new installations. For each seed we chose a fixed machine from validation before running the test. The learned tester's group passed all four starts in 455 of the 576 seed and installation pairs. The uniform tester's group passed all four in 386. The three paired score differences were positive. These pairs share installations, so use whole installations for resampling. The [static load comparison](https://github.com/NTitterton/atompile/blob/main/docs/static-load.md#did-the-cut-help-the-teeth-hold-torque) demonstrates why a moving rigid-body pass is insufficient to establish that the teeth will hold torque after deformation.
+
 ## Start with one repair
 
 ```python
