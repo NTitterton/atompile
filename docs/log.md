@@ -2140,3 +2140,7 @@ The two Mac Rivals leagues have now finished 11,520 launches. They chose driver 
 On a [15,792-site S8–H16 pilot](static-load.md#what-happened-on-the-first-assembly), let all atoms outside two 10 Å cores move. The follower core could turn against a 925 pN nm load. The final reactions were −924.985 pN nm on the core and −924.976 on the entire follower. A separate energy difference gave −924.980. A fresh LAMMPS build reproduced the forces and energies on the Spark. All seven focused tests passed on each machine. The maximum site displacement was 2.67 Å, and counts of extra close neighbors increased.
 
 The [static comparison](../configs/static-load.json) will use the original, direct and league validation winners of Rivals and their intact counterparts. Each gets the same eight installations, both load directions and a separate wider-core check. The pilot set the tolerances. It is outside the scored panel.
+
+## 2026-12-27 · Recover static load trials from tables
+
+The [table reader and replay](static-load.md#inspect-the-forces-without-running-lammps) recovered the 15,792 sites, 31,584 force vectors, topology, optimization history and torque observations of the loaded pilot from a two-split test fixture. All 11 checks passed on the Mac and Spark. The scheduled multi-design panel still depends on the Rivals selection.

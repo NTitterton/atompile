@@ -62,3 +62,34 @@ python scripts/rival/seat.py run --sha256 "$SEAL"
 python scripts/rival/seat.py replay --sha256 "$SEAL" --report runs/static-load/check.json
 python scripts/rival/seat.py verify --sha256 "$SEAL" --report runs/static-load/check.json
 ```
+
+## Inspect the forces without running LAMMPS
+
+The [data card](../cards/static-load.md) describes `trials` and `atoms`. The [reader](../src/nanollm/rival/seat_tables.py) joins them by attempt, reconstructs arrays and checks their hashes. It keeps the true order of sites and the original edge list for each assembly, including caps. Run this after building or downloading the static load tables.
+
+```python
+from atompile.snapshot import Snapshot
+from nanollm.rival.seat_tables import measurements
+
+db = Snapshot("artifacts/experiments/static-load")
+example, = measurements(db, "diagnostic")
+output = slice(example.split, None)
+print(example.numbers[output].shape, example.core[output].sum())
+print(example.arrays["final_force"][output].sum(axis=0))  # eV/Å
+print(example.trial["torque_pn_nm"], example.trial["core_error_pn_nm"])
+```
+
+To build a new release, use the completed pilot and comparison folders. The results script expects the independent replay at its default path, `reports/static-load-replay.json`. It counts failures to find a starting angle, numerical failures and physical checks separately. A single failure can have several causes. Net force comparisons between two arms use positions accepted in both. Repeated designs contribute to the score of each player that selected them.
+
+```sh
+python scripts/rival/seat_results.py --sha256 "$SEAL"
+python scripts/rival/seat_results.py --sha256 "$SEAL" --verify
+python scripts/rival/seat_package.py build --selection-sha256 "$SEAL"
+```
+
+The last command prints the dataset manifest hash. Set `DATA` to this hash. The [audit](../scripts/rival/seat_package.py) uses the two public tables and the provenance records to reconstruct all jobs, gradients at the endpoints and comparisons. It requires the compiled contact kernels and does not need the optimizer's original run folders.
+
+```sh
+python scripts/rival/seat_package.py audit --selection-sha256 "$SEAL" --sha256 "$DATA"
+python scripts/rival/seat_package.py audit --selection-sha256 "$SEAL" --sha256 "$DATA" --verify
+```

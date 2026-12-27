@@ -189,3 +189,37 @@ def test_published_choices(tmp_path):
     atomic_json(chosen, seal)
     with pytest.raises(ValueError, match="validation"):
         ex.finalists(digest(chosen), pool, chosen)
+
+
+def test_pairing_and_signs_as_control():
+    import json
+    from pathlib import Path
+
+    from nanollm.rival import loading as ex
+    from nanollm.rival import seat_results as stats
+
+    success = json.loads(Path("reports/static-load-pilot.json").read_bytes())["receipt"]["result"]
+    failed = dict(status="unseated", failed=["unseated"], accepted=False)
+    others = {"original": g.openings()[0].program}
+    for seed in g.settings()["training"]["seeds"]:
+        for arm in ("direct", "league"):
+            others[f"{arm}-{seed}"] = g.openings()[1 if arm == "league" else 0].program
+    table = ex.schedule(others)
+    records = [
+        success if table["designs"][v["candidate"]][1] == 59 and v["sign"] > 0 else failed
+        for v in table["jobs"]
+    ]
+    report = stats.analysis(table, records)
+    assert report["unique"]["accepted"] == 10
+    standard = report["supports"]["10"]
+    assert standard["designs"]["league"]["chosen"]["both"] == 0
+    assert standard["league_vs_direct"]["first_only"] == 24
+    assert standard["league_vs_direct"]["second_only"] == 0
+    assert report["wide_vs_original_radius"]["league"]["both"] == 6
+    assert standard["designs"]["league"]["chosen_vs_intact"]["first_only"] == 24
+    with pytest.raises(ValueError):
+        stats.analysis(table, records[:-1])
+    with pytest.raises(ValueError, match="Incomplete sign"):
+        stats.subset([failed])
+    with pytest.raises(ValueError, match="pass flag"):
+        stats.subset([failed, dict(failed, accepted=True)])
