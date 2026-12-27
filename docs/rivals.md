@@ -159,6 +159,25 @@ print(len(gains), fmean(gains))
 
 After recovery, `python scripts/rival/label_report.py --root runs/recovered-rivals --verify` checks the paired scores and controls against the published summary. It does not launch new simulations.
 
+## Train on changes that worked as written
+
+The [repair-set command](../src/atompile/repair_set.py) prepares two conversational JSON Lines files on a CPU. It needs the Rivals manifest, the two training tables `decisions` and `targets` and four files from `provenance/`. The latter are `layout.json`, `rivals.json`, `catalog.json` and `Diamond_Machine_Parts.LICENSE`. Use the exact Rivals manifest SHA-256 printed at packaging as `DATASET`.
+
+```sh
+atompile repair-set artifacts/experiments/rivals runs/repair-lessons --sha256 "$DATASET"
+```
+
+Each group starts with a measured original and one or more commands tested without the random shifts from search. The reader matches IDs across shards and groups repeated prompt text only when the precise installation, original design, diagnosis and original score agree. It checks every command against the recorded build. To leave a machine unchanged, repeat its cut codes with zero increments. That answer shares the same fault diagnosis as each proposed change.
+
+| Output | Use |
+| --- | --- |
+| `supervised.jsonl` | One `prompt` and `completion` for the best strictly improving repair per group |
+| `preferences.jsonl` | A `prompt` and its `chosen` and `rejected` answers. The best and worst measured outcomes must differ. If every change hurts, the preferred answer keeps the original |
+| `measurements.jsonl` | Join on `id` to see the source decisions, score for each option, hold code and inclusion flags. Keep out of model inputs |
+| `selection.json` | Source revision, counts, selection rule and checksums |
+
+The two training files overlap. A single command can appear in both. Ties at either end prefer holding, then the numerically lowest edit. Set `--min-gain 0.01` to require a difference greater than one percentage point in the corresponding comparison. These scores come from four rigid launches at 20 fs. They are sensitive to the time step. No validation or test shards are read. The [registered GPT-OSS experiment](repair-training.md#where-the-labels-come-from) uses the original targets, including the commands that lose their advantage without the extra shifts.
+
 ## Ask a trained tester for an installation
 
 The [example](../scripts/rival/demo.py) tests the most likely installation from a new random menu, tries one greedy edit, and compares the measured launch groups. The output contains the six-field code, with the observed diagnosis supplied by the simulator. Use `--uniform` to take the first installation from the same menu. Neither command modifies the weights.

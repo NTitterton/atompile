@@ -2216,3 +2216,7 @@ Finished [the 95B comparison](repairs.md#what-was-selected) in 192 sessions. Aft
 ## 2026-12-27 · Load the repair factors through Transformers
 
 The [PEFT interface](repair-training.md#use-an-existing-transformers-model) accepts an existing GPT-OSS-120B model and its tokenizer. The two prompts from the manual example agreed token for token with the training reader at 809 and 821 tokens. With the 36-layer Transformers architecture on the meta device, both export paths recovered all ten factor matrices of a rehearsal checkpoint exactly. The separate test of cached decoding against a full context used a small untrained fixture. Both hosts passed 14 tests covering the two interfaces, export and session replay.
+
+## 2026-12-27 · Compare commands with keeping the machine
+
+Added a [train-only export](rivals.md#train-on-changes-that-worked-as-written) of measured improvements and preferences, separate from the registered teacher labels. A rehearsal on 864 real training decisions from three strategies at seed 121376 gave 828 distinct prompts, 428 improvements and 501 preferences. Keeping the original won 73 of these comparisons. Both machines passed eight tests, including shuffled targets, absent validation shards and refusal to pool distinct installations.

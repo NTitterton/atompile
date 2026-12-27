@@ -115,6 +115,20 @@ def parser():
     mix.add_argument("--seed", type=int, default=0)
     mix.add_argument("--sha256", help="Expected SHA-256 of the SFT manifest")
 
+    sets = sub.add_parser(
+        "repair-set",
+        help="Build supervised examples and measured preferences from Rivals training data",
+    )
+    sets.add_argument("snapshot", type=Path)
+    sets.add_argument("dest", type=Path)
+    sets.add_argument("--sha256", required=True, help="SHA-256 of the Rivals manifest")
+    sets.add_argument(
+        "--min-gain",
+        type=float,
+        default=0.0,
+        help="Only export score differences strictly above this margin",
+    )
+
     from .preferences import SETS as LEAGUES
 
     pref = sub.add_parser(
@@ -368,6 +382,12 @@ def run(args):
             args.snapshot, args.dest, sections=args.sections, split=args.split, sha256=args.sha256
         )
         print(json.dumps(report, indent=2))
+        return
+    if args.command == "repair-set":
+        from .repair_set import build
+
+        info = build(args.snapshot, args.dest, sha256=args.sha256, minimum=args.min_gain)
+        print(json.dumps(info, indent=2))
         return
     if args.command == "inspect":
         return inspect_table(args)
