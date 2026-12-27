@@ -77,6 +77,30 @@ Unseated launches have no initial pose. If all four fail to seat, the two separa
 
 **Moving a saved session between Python versions.** The [public reader](../src/nanollm/rival/portable.py) checks two exact ways to sum the four credits and four utilities. One adds in order and one compensates for rounding. A single rule must reproduce the entire session and any refinement supplied with it. This handles a difference of 1.11 × 10⁻¹⁶ in the displayed average on a [recorded repair](rivals.md#what-happened-at-925-pn-nm) between the Python 3.11 and 3.12 hosts. The choice rule, physical checks and stored measurements are unchanged. Generating a motion replay still requires the simulation to reproduce each trajectory.
 
+## Try a different mounting on a repeat
+
+[See the second edit change the outcome](../examples/assembly/retry.html). The 120B model [held the opening twice](repair-training.md#what-did-the-released-adapter-do-on-a-fresh-request). Replay those two numbers and supply a target design. This example uses the [mounting selected from self-play](permanent.md#which-machine-won-validation).
+
+```sh
+TARGET=examples/briefs/trained-target.json
+nanollm repair runs/target --edits 005000000000000000 005000000000000000 \
+    --on-repeat "$TARGET" --refine
+python scripts/workshop/replay.py runs/target --out runs/target.html --one-cut
+```
+
+The second proposal would rebuild a machine already tested. The [optional rule](repair-training.md#can-a-second-attempt-use-the-mounting-learned-in-self-play) changes the second command to `005000059007009005` and retains the diagnosis. The closest allowed move sets the span to 81.35 Å, the offset to −6 Å and the register to 5. The [new machine](../reports/target-example/result.json) passed all four 5 fs launches with a score of **0.66730**. Keeping the original mounting and changing just the follower passed four too, scoring 0.59048. The unchanged pair failed all four.
+
+Use any valid request as a target, including one produced by `nanollm repair`. Only its machine matters. The original load, speed, starting tooth and installation errors stay in force. The simulator leaves an already distinct second build alone. If the nearest permitted step also repeats an earlier machine, keep the proposed command. As usual, only measured improvements can replace the opening.
+
+For a direct run or a resumed session that reaches the second attempt, compare `model.on_repeat.proposed` with `model.on_repeat.used` in `result.json`. With a [live model](repair-training.md#export-and-load-the-adapter), pass `--on-repeat "$TARGET"` to `scripts/workshop/design.py` or supply `on_repeat=target_path` to the [Transformers client's](repair-training.md#use-an-existing-transformers-model) `design` method. Those runs keep the unmodified model probabilities and both codes in `model.predictions[1]`. The replay checks the proposed and executed commands separately.
+
+The same option works with a downloaded repair example. This replays two saved commands from a **different installation**. On a clean CPU install the final check improved from one pass to four and the score went from 0.07758 to 0.71954. The original second diagnosis still called a pass on a support failure. The two examples demonstrate the intervention on these requests only.
+
+```sh
+nanollm repair runs/retry-example --example artifacts/experiments/repair/example.json \
+    --policy league --on-repeat examples/briefs/trained-target.json --refine
+```
+
 ## Train another policy
 
 Install the `rl` extra. [RepairEnv](../src/nanollm/rival/env.py) is a Gymnasium environment. Its six integer indices select a diagnosis, two cuts, two increments and a register change. Use `encode` and `decode` to translate between array indices and the code string. The diagnosis has an accuracy flag and no reward. The reward is the increase in the best measured score so far. The episode ends after two proposals.

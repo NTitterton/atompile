@@ -116,6 +116,25 @@ def physical(mesh, mount, case, original, mode):
     return sample(motion.trace)
 
 
+def intervention(history, record):
+    """Recompute the optional second edit without attributing its geometry to the model."""
+    if "on_repeat" not in record:
+        return {}
+    note = record["on_repeat"]
+    if not history.finished or not isinstance(note, dict):
+        raise ValueError("Expected both repair attempts and the target decision")
+    entries = list(history.entries())
+    expected = command.decision(
+        history.first,
+        game.Build(*entries[1]["build"]),
+        note["proposed"],
+        game.Build(*note["target"]),
+    )
+    if note != expected or entries[2]["edit"] != expected["used"]:
+        raise ValueError("Unverified second edit or target")
+    return {"on_repeat": expected}
+
+
 def attribution(info, history, pin):
     source = info["model"]
     if source["kind"] == "live":
@@ -131,26 +150,35 @@ def attribution(info, history, pin):
             or not history.finished
         ):
             raise ValueError("Supply the matching adapter manifest digest for a live session")
+        if "on_repeat" in source:
+            raise ValueError("A live target belongs to the second prediction")
         steps = list(history.entries())
+        extra = {}
         for k, record in enumerate(source["predictions"]):
             if k >= session.LIMIT:
                 raise ValueError("Too many replies")
             q = program.describe(
                 game.Build(*steps[k]["build"]), history.installation, steps[k]["measurements"]
             )
-            if record["prompt"] != q or record["reply"]["codes"] != [steps[k + 1]["edit"]]:
+            expected = steps[k + 1]["edit"]
+            if "on_repeat" in record:
+                if k != session.LIMIT - 1:
+                    raise ValueError("Only the last reply can be redirected")
+                extra = intervention(history, record)
+                expected = extra["on_repeat"]["proposed"]
+            if record["prompt"] != q or record["reply"]["codes"] != [expected]:
                 raise ValueError("Prediction does not match the session")
             assess.verify_greedy(record["reply"], [q], [name])
         if len(source["predictions"]) != session.LIMIT:
             raise ValueError("Missing predictions")
-        return dict(kind="live", model=pin, policy=name)
+        return dict(kind="live", model=pin, policy=name, **extra)
     if pin:
         raise ValueError("Expected a live model run")
     if source["kind"] == "manual":
-        return dict(kind="manual")
+        return dict(kind="manual", **intervention(history, source))
     if source["kind"] != "replayed_actions" or source["policy"] not in command.POLICIES:
         raise ValueError("Different command source")
-    return dict(kind="replayed_actions", policy=source["policy"])
+    return dict(kind="replayed_actions", policy=source["policy"], **intervention(history, source))
 
 
 def check(data, info, pin):

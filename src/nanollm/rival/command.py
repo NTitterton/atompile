@@ -35,10 +35,56 @@ def configure(parser):
         metavar="DIGITS",
         help="One or two 18-digit edits, e.g. 005000059005007000",
     )
+    target_option(parser)
     parser.add_argument("--workers", type=int, choices=range(1, 5), default=2)
     parser.add_argument(
         "--refine", action="store_true", help="Recheck the selected machine at 5 fs"
     )
+
+
+def target_option(parser):
+    parser.add_argument(
+        "--on-repeat",
+        type=Path,
+        metavar="REQUEST",
+        help="If the second build repeats either prior one, aim one edit at this machine. Keep the current installation",
+    )
+
+
+def target(path):
+    """Read only an ordinary, checked physical request. Discard its installation."""
+    from . import bench
+
+    return None if path is None else bench.request(read(Path(path)))[0]
+
+
+def decision(opening, current, code, aim):
+    """Describe exactly which command came from the user or model and what we ran."""
+    from . import program, retry
+
+    move = program.Edit.parse(code)
+    chosen = retry.redirect(opening, current, move, aim)
+    return dict(
+        target=aim.program,
+        proposed=code,
+        used=str(chosen),
+        repeated=move.apply(current) in (opening, current),
+        changed=chosen != move,
+    )
+
+
+def submit(history, code, simulate, aim, record):
+    """All entry points use the same optional rule for the second attempt only."""
+    from . import session
+
+    if aim is not None and history.attempts == session.LIMIT - 1:
+        note = decision(history.first, history.current[0], code, aim)
+        record["on_repeat"] = note
+        if note["changed"]:
+            print("Repeated build. Proposed", code, "using", note["used"], "toward", aim.program)
+        code = note["used"]
+    history.append(code, simulate=simulate)
+    return code
 
 
 def read(path):
@@ -90,15 +136,21 @@ def start(args):
 
 
 def run(args):
-    from . import bench
+    from . import bench, session
 
     if args.dest.exists() or args.dest.is_symlink():
         raise FileExistsError("Use a new directory for the simulation")
     build, stress, edits, previous, source = start(args)
+    aim = target(args.on_repeat)
+    prior = len(previous["candidates"]) - 1 if previous else 0
+    if aim is not None and prior + len(edits) != session.LIMIT:
+        raise ValueError("--on-repeat needs a second edit, including any resumed attempt")
     if source["kind"] == "replayed_actions":
-        print("Reapplying saved commands. New measurements can change the selected build.")
+        print("Starting from saved commands. New measurements can change the selected build.")
     with bench.simulator(args.workers) as simulator:
-        history = bench.experiment(simulator, build, stress, edits, previous=previous)
+        history = bench.experiment(simulator, build, stress, [], previous=previous)
+        for code in edits:
+            submit(history, code, simulator, aim, source)
         check = bench.check_winner(history, simulator) if args.refine else None
     report = bench.write(args.dest, history, check=check, source=source)
     bench.summary(history, report)

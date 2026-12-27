@@ -78,6 +78,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
 </header>
 <p id="balance" hidden>Energy delivered to the load across all four starts. Each percentage compares total load work with total energy supplied.</p>
 <div id="plans" role="group" aria-label="Compare builds"></div>
+<p id="targetNote" class="note" hidden></p>
 <p id="comparison" class="note" hidden>The fixed cut keeps the original shaft positions and tooth register. These extra tests are outside the repair decision.</p>
 <p id="selection" class="note" aria-live="polite"></p>
 <div class="layout">
@@ -293,6 +294,18 @@ if(mounts){
  const change=n=>(n>0?"+":"")+fmt(n,1);
  text("comparison","Self-play compared with the original · "+change(candidates[1].load_ev-candidates[0].load_ev)+" eV delivered · "+change(candidates[1].cost_ev-candidates[0].cost_ev)+" eV supplied. One installation, no mounting errors.");
  $("comparison").hidden=false;
+}
+const retry=db.source.on_repeat;
+if(retry?.changed){
+ const [driver,follower,x,y,c]=retry.target;
+ const readable=code=>code.match(/.{3}/g).join(" ");
+ const cuts=[driver,follower].map(n=>String(n).padStart(3,"0")).join("/");
+ steps[2]="Edit toward target";
+ titles[2]="Targeted edit";
+ text("headline","A second chance after a repeated build");
+ document.title=$("headline").textContent+" · nanoLLM";
+ text("targetNote","The second proposal "+readable(retry.proposed)+" repeated a machine. The simulator used "+readable(retry.used)+" to move one step toward cuts "+cuts+", span "+fmt(x,2)+" Å, axial offset "+fmt(y,2)+" Å and register "+c+".");
+ $("targetNote").hidden=false;
 }
 const plans=$("plans"),starts=$("starts");
 plans.classList.toggle("mounts",mounts);

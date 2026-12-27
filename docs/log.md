@@ -2481,3 +2481,7 @@ Recorded [all nine fault probabilities](repair-training.md#does-the-closest-pair
 ## 2026-12-27 · Plan a second attempt on repeated proposals
 
 The [second-attempt study](repair-training.md#can-a-second-attempt-use-the-mounting-learned-in-self-play) fixes two mounting targets using the earlier validation search. The dry run found 96 distinct second attempts relative to the two preceding builds when aiming for the trained target, up from five. These counts measure novelty only. The primary comparison uses the second 96 requests. No new launch results entered the plan.
+
+## 2026-12-27 · Make the second attempt available in the simulator
+
+Added [an optional mounting target](repairs.md#try-a-different-mounting-on-a-repeat) to manual play, action replay and both 120B inference paths. The record keeps the original proposal. The model receives no credit for a redirected action. From a wheel without Torch, replaying the two recorded holds with a target improved the 5 fs result from 0/4 to 4/4 on the example request. Starting again after the first move gave a byte-identical session. With the released model's example actions the same option raised the count from 1/4 to 4/4. Reintegrated the [six launch groups](../examples/assembly/retry.html), including the one-cut comparison, and checked the controls at two widths.

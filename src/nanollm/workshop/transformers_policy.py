@@ -127,7 +127,7 @@ class RepairPolicy:
         assess.verify_greedy(result, [prompt], [self.policy])
         return result
 
-    def design(self, request, dest, *, workers=2, refine=True):
+    def design(self, request, dest, *, workers=2, refine=True, on_repeat=None):
         """Measure, edit twice and export the winner in the CPU replay format."""
         dest = Path(dest)
         if dest.exists() or dest.is_symlink():
@@ -135,14 +135,15 @@ class RepairPolicy:
         if type(workers) is not int or workers not in range(1, 5):
             raise ValueError("Use one to four simulator threads")
         build, stress = bench.request(command.read(Path(request)))
+        aim = command.target(on_repeat)
         run_log = []
         with bench.simulator(workers) as measure:
             history = bench.experiment(measure, build, stress, [])
             for _ in range(session.LIMIT):
                 prompt = history.observation()
                 result = self.reply(prompt)
-                history.append(result["codes"][0], simulate=measure)
                 run_log.append(dict(prompt=prompt, reply=result))
+                command.submit(history, result["codes"][0], measure, aim, run_log[-1])
             check = bench.check_winner(history, measure) if refine else None
         source = dict(
             kind="live",

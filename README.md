@@ -44,7 +44,7 @@ On [S8–H16](docs/joint-design.md#what-changed-on-the-112-reserved-requests), a
 
 [**Compare three mountings of the same gears**](examples/assembly/permanent.html) · [Energy and load work](docs/permanent.md#how-much-energy-did-one-installation-deliver) · [Try the self-play design on CPU](docs/permanent.md#use-the-machine-in-another-study)
 
-[Get the repair adapters](https://huggingface.co/nicktitterton/nanollm/tree/repair) · [Train on the measured game](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) · [Explore 288 self-play decisions](examples/data/self-play.html) · [Reproduce the first one](docs/data.md#follow-the-first-repair-from-prompt-to-launch) · [Try an edit on your CPU](docs/repairs.md#make-two-edits-on-a-cpu) · [See how to measure a flexible launch](docs/bevel-launch.md) · [Compare two force models on the same coordinates](docs/bevel-forces.md) · [Browse the studies](docs/INDEX.md)
+[Get the repair adapters](https://huggingface.co/nicktitterton/nanollm/tree/repair) · [Train on the measured game](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) · [Explore 288 self-play decisions](examples/data/self-play.html) · [Reproduce the first one](docs/data.md#follow-the-first-repair-from-prompt-to-launch) · [Try an edit on your CPU](docs/repairs.md#make-two-edits-on-a-cpu) · [Recover a repeated attempt](docs/repairs.md#try-a-different-mounting-on-a-repeat) · [See how to measure a flexible launch](docs/bevel-launch.md) · [Compare two force models on the same coordinates](docs/bevel-forces.md) · [Browse the studies](docs/INDEX.md)
 
 <details>
 <summary>How full turns, contact measurements and motion estimates changed the ranking</summary>
