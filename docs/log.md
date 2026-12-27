@@ -2284,3 +2284,7 @@ Added [separate PEFT exports](repair-credit.md#export-one-adapter-per-policy) fo
 ## 2026-12-27 · Measure the 95B strategies after the installation changes
 
 On [transfer](repairs.md#did-the-readings-help-on-a-new-installation), the difference from adding observations was +0.00267 [−0.00700, +0.01337] in mean score over 192 sessions. The fixed rule passed 600 of 768 launches, compared with 432 for the model with observations. On the 412 launches they both passed, the model delivered a higher mean fraction by 0.00691. Verified the 3,720 evaluation launches and paired analysis on both hosts. The 120B evaluation will match controls to its own 96 sessions.
+
+## 2026-12-27 · Rebuild the labels from the training tables
+
+Repacked only the two training seeds in a temporary dataset, including the original source catalogue and drawing credit. The [standalone export](rivals.md#how-many-examples-survive) recovered 1,108 demonstrations and 1,323 preferences from 2,217 distinct prompts. The [command selection replay](repair-credit.md#replay-the-released-comparisons) reconstructed both 1,147-example masks exactly. The five evaluation strategies passed a six-session test using generated responses, including full archive recovery without the solver. All 15 related tests passed on both hosts.

@@ -60,12 +60,12 @@ SCHEMAS = dict(
 )
 
 
-def sheet(rows):
+def sheet(rows, *, validator=traces.audit):
     sessions, edits, launches = [], [], []
     for data in rows:
         i, player = data["index"], data["agent"]
         name = f"repair.{i:03}.{player}"
-        session = traces.audit(data)
+        session = validator(data)
         records = list(session.entries())
         best, chosen = session.best
         sessions.append(

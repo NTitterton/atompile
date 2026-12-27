@@ -207,6 +207,12 @@ Each group starts with a measured original and one or more commands tested witho
 
 The two training files overlap. A single command can appear in both. Ties at either end prefer holding, then the numerically lowest edit. Set `--min-gain 0.01` to require a difference greater than one percentage point in the corresponding comparison. These scores come from four rigid launches at 20 fs. They are sensitive to the time step. No validation or test shards are read. The [registered GPT-OSS experiment](repair-training.md#where-the-labels-come-from) uses the original targets, including the commands that lose their advantage without the extra shifts.
 
+### How many examples survive?
+
+On the complete training split the 2,304 decisions describe 2,217 distinct prompts. At the default threshold, 1,108 prompts have at least one command that strictly improves on holding. There are 1,323 within-prompt preference pairs. Holding wins 215 pairs and loses 1,106. The remaining two pairs compare two edits. Each pair compares a best and worst observed command, including the option to hold.
+
+The [matched supervision study](repair-credit.md#which-decisions-contribute-to-the-gradient) instead counts individual decisions before grouping by prompt. It keeps 1,147 commands with a strict gain. Its later preference run uses new replies drawn during self-play. Those comparisons have different parent machines and a different eligibility test.
+
 ## Ask a trained tester for an installation
 
 The [example](../scripts/rival/demo.py) tests the most likely installation from a new random menu, tries one greedy edit, and compares the measured launch groups. The output contains the six-field code, with the observed diagnosis supplied by the simulator. Use `--uniform` to take the first installation from the same menu. Neither command modifies the weights.

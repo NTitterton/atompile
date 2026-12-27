@@ -101,3 +101,20 @@ python scripts/workshop/design.py runs/credit-example --policy gain --model-sha2
 ```
 
 For the [Transformers interface](repair-training.md#use-an-existing-transformers-model) supply the complete `repair-credit` directory, its manifest hash and one of `gain`, `random` or `preference`. The [model card](../cards/repair-credit.md) also shows how to replay the recorded actions on a CPU.
+
+## Replay the released comparisons
+
+The [Edit Credit dataset](../cards/edit-credit.md) keeps the 2,304 training prompts, exact commands and both labels. It also keeps every group of four replies from 288 live decisions. Leave the last five fields out of the supervised loss on masked rows. For preference learning, filter to `eligible`. Check the [optimizer](../src/nanollm/workshop/preferences.py) before using a generic preference trainer. Its probability calculation masks illegal numbers independently at each position.
+
+The comparison uses the same 96 sessions for five policies. Three policies see the measurements. The two [ablations](repair-training.md#do-the-readings-change-the-repair) use the original GPT-OSS adapters and receive no measurements. The controller can always see the scores. Keep records with the same session index together, including their references in Repairs. These are held-out tests.
+
+The [builder](../scripts/workshop/pack_credit.py) needs the original runs, selection hashes and the two data snapshots. Supply the digest of the [Rivals dataset](rivals.md#read-and-replay-the-release) as `RIVALS` and [Repairs](repair-training.md#replay-the-data-without-a-gpu) as `REPAIRS`. Use the committed blind selection as `BLIND`. Use the printed dataset digest as `CREDIT`.
+
+```sh
+python scripts/workshop/pack_credit.py build --rivals-sha256 "$RIVALS" \
+    --repairs-sha256 "$REPAIRS" --selection-sha256 "$FILTERED" --blind-sha256 "$BLIND"
+python scripts/workshop/pack_credit.py audit --sha256 "$CREDIT"
+python scripts/workshop/pack_credit.py audit --sha256 "$CREDIT" --verify
+```
+
+For the last two commands use just the three datasets and the matching checkout in a CPU training environment. The [replay](../src/nanollm/workshop/credit_archive.py) checks the two parent manifests, reconstructs the edit masks and preferences, then verifies the prompts, six conditional predictions, selected geometries, repeated measurements and paired analysis from the original receipts. No base weights, training states or new simulator runs are needed. The training tables themselves can be used independently.

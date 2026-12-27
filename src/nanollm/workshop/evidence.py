@@ -87,9 +87,13 @@ def locations(root, other):
 
 
 def gather(root, other):
-    folders = locations(root, other)
+    return collect(locations(root, other), addresses())
+
+
+def collect(folders, records):
+    """Collect only the explicitly enumerated JSON observations."""
     rows = []
-    for name, key, optional in addresses():
+    for name, key, optional in records:
         path = folders[name] / key
         if optional and not path.exists() and not path.is_symlink():
             continue
@@ -101,12 +105,16 @@ def gather(root, other):
 
 
 def recover(table, root, other):
-    folders = locations(root, other)
-    if root.exists() or other.exists() or root.is_symlink() or other.is_symlink():
+    restore(table, locations(root, other), addresses())
+
+
+def restore(table, folders, records):
+    """Never construct an output path from an untrusted table value."""
+    if any(p.exists() or p.is_symlink() for p in folders.values()):
         raise FileExistsError("Restore evidence into fresh directories")
     if table.schema != SCHEMA:
         raise ValueError("Unknown evidence format")
-    wanted = {(name, key): optional for name, key, optional in addresses()}
+    wanted = {(name, key): optional for name, key, optional in records}
     path_map = {k: folders[k[0]] / k[1] for k in wanted}
     for batch in table.to_batches(max_chunksize=16):
         for row in batch.to_pylist():
