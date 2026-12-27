@@ -21,3 +21,16 @@ Start at 000 and change one setting at a time until reaching 111. In the order s
 Repeat for passing all four starts, the fraction of starts that pass, and the mean credited work fraction including failures. Use the original 8,192 bootstrap samples of whole installations for 90% intervals. These intervals cover sampling variation in the operating conditions. They do not cover new model training runs, different teeth or the effects of testing several changes.
 
 For the separate energy comparison, keep a given start only if **every mounting** passed it. Compare the total supplied energy, useful work at the load and their ratio with an identical set of starts throughout. A low pass count can make that subset small and unrepresentative.
+
+## Reproduce the six mixed builds
+
+Start in the [training checkout](../AGENTS.md#checks) on the computer used for the [original 5 fs measurements](permanent.md#reproduce-the-choice). Keep the original simulator libraries. `plan` needs only the committed selections and the training dependencies. `run` needs the saved original panel. It will resume a partially recorded study.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python scripts/workshop/mounting_changes.py plan
+python scripts/workshop/mounting_changes.py run --workers 3
+python scripts/workshop/mounting_changes.py run --verify
+```
+
+The [runner](../scripts/workshop/mounting_changes.py) checks the recorded platform, library digests and simulator source of the two endpoints against the new simulations. The CPU verification command can read these measurements on a second machine.

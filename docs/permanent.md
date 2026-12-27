@@ -47,6 +47,8 @@ Publish the selections first. Compare all machines on **192 fresh installations*
 
 Check the first 24 installations at 2.5 fs and the first 32 over three output turns. The separate set of 48 harder installations comes from the already [committed Rivals testers](../reports/rivals-selection.json). These common challenges test transfer to an existing opponent. All tests use the [same operating ranges](rivals.md#one-round-in-the-workshop). These are simulations of rigid rotors at prescribed input speed.
 
+The [mounting comparison](mounting-changes.md) reuses the 192 primary installations. It separates the three differences between the unadjusted winners by simulating all six additional combinations.
+
 ## Reproduce the choice
 
 Follow [the build instructions](../AGENTS.md#checks) with the training dependencies. Limit CPU Torch and BLAS to one thread per operation. The [runner](../scripts/workshop/permanent.py) reads the public training summary and the previous Rivals selection to recover the designs and the challenge list. No model weights are needed.
