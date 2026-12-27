@@ -1,0 +1,304 @@
+{
+  "recipe": "2075181e586a10519fb7371f3820a3932f633c9fd2a4457e8ce60be9897fb9f5",
+  "selected": {
+    "epoch": 5,
+    "train": {
+      "updates": 72,
+      "examples": 2304,
+      "tokens": 1901815,
+      "mean_loss": 1.1697869844113786,
+      "max_gradient": 3.798720598220825
+    },
+    "validation": {
+      "examples": 1152,
+      "tokens": 951695,
+      "nll": 1.168792242893519,
+      "fields": {
+        "fault": {
+          "correct": 686,
+          "nll": 1.012239629156991
+        },
+        "driver": {
+          "correct": 874,
+          "nll": 1.1120306848250847
+        },
+        "follower": {
+          "correct": 1025,
+          "nll": 0.5152570248269007
+        },
+        "span": {
+          "correct": 691,
+          "nll": 1.5204252003071208
+        },
+        "axial": {
+          "correct": 633,
+          "nll": 1.6978944862494245
+        },
+        "clock": {
+          "correct": 846,
+          "nll": 1.1549064319955908
+        }
+      },
+      "complete": 230
+    },
+    "sha256": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441"
+  },
+  "epochs": [
+    {
+      "epoch": 0,
+      "train": null,
+      "validation": {
+        "examples": 1152,
+        "tokens": 951695,
+        "nll": 3.8264480687215903,
+        "fields": {
+          "fault": {
+            "correct": 267,
+            "nll": 5.975437621508415
+          },
+          "driver": {
+            "correct": 74,
+            "nll": 4.069815129095029
+          },
+          "follower": {
+            "correct": 389,
+            "nll": 4.6190934213815735
+          },
+          "span": {
+            "correct": 405,
+            "nll": 2.3872187358469494
+          },
+          "axial": {
+            "correct": 375,
+            "nll": 2.912936157605145
+          },
+          "clock": {
+            "correct": 91,
+            "nll": 2.9941873468924314
+          }
+        },
+        "complete": 0
+      },
+      "sha256": "9b14ebb5d17defdcf3bf918a5e3bbf871f341b47103809d11b5cced0805f6039"
+    },
+    {
+      "epoch": 1,
+      "train": {
+        "updates": 72,
+        "examples": 2304,
+        "tokens": 1901815,
+        "mean_loss": 2.01020032643444,
+        "max_gradient": 13.082366943359375
+      },
+      "validation": {
+        "examples": 1152,
+        "tokens": 951695,
+        "nll": 1.3031430307010279,
+        "fields": {
+          "fault": {
+            "correct": 557,
+            "nll": 1.1281721680166408
+          },
+          "driver": {
+            "correct": 805,
+            "nll": 1.3861691103730764
+          },
+          "follower": {
+            "correct": 1009,
+            "nll": 0.6220044656701147
+          },
+          "span": {
+            "correct": 692,
+            "nll": 1.6060711787366826
+          },
+          "axial": {
+            "correct": 637,
+            "nll": 1.8750033859590378
+          },
+          "clock": {
+            "correct": 843,
+            "nll": 1.2014378754506145
+          }
+        },
+        "complete": 229
+      },
+      "sha256": "a307c6a0bb7b1f16c755e4620c18691604c7c6d3d78c249b862d734fc1697983"
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "updates": 72,
+        "examples": 2304,
+        "tokens": 1901815,
+        "mean_loss": 1.28462632973161,
+        "max_gradient": 5.033584117889404
+      },
+      "validation": {
+        "examples": 1152,
+        "tokens": 951695,
+        "nll": 1.2078508322918895,
+        "fields": {
+          "fault": {
+            "correct": 659,
+            "nll": 1.0501814358350303
+          },
+          "driver": {
+            "correct": 838,
+            "nll": 1.21793340992978
+          },
+          "follower": {
+            "correct": 1018,
+            "nll": 0.5630675520159356
+          },
+          "span": {
+            "correct": 692,
+            "nll": 1.5323658751763611
+          },
+          "axial": {
+            "correct": 636,
+            "nll": 1.7131441828872387
+          },
+          "clock": {
+            "correct": 847,
+            "nll": 1.1704125379069916
+          }
+        },
+        "complete": 229
+      },
+      "sha256": "bf61eae92b0e9b07cf0e1ba28e2d8c8a0f36992b7881f2fec59831bf99f4e711"
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "updates": 72,
+        "examples": 2304,
+        "tokens": 1901815,
+        "mean_loss": 1.2221829841534297,
+        "max_gradient": 5.208521842956543
+      },
+      "validation": {
+        "examples": 1152,
+        "tokens": 951695,
+        "nll": 1.190401154022732,
+        "fields": {
+          "fault": {
+            "correct": 675,
+            "nll": 1.0415411507710814
+          },
+          "driver": {
+            "correct": 864,
+            "nll": 1.1457961284476268
+          },
+          "follower": {
+            "correct": 1019,
+            "nll": 0.53567693820777
+          },
+          "span": {
+            "correct": 691,
+            "nll": 1.5357343981223595
+          },
+          "axial": {
+            "correct": 630,
+            "nll": 1.7128693851797532
+          },
+          "clock": {
+            "correct": 846,
+            "nll": 1.1707889234078013
+          }
+        },
+        "complete": 222
+      },
+      "sha256": "7bea8fa02be1bf6f9a4dcf759957e744f040a3b7a2360b5c89d2038dc1670979"
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "updates": 72,
+        "examples": 2304,
+        "tokens": 1901815,
+        "mean_loss": 1.1887667996601925,
+        "max_gradient": 4.404290199279785
+      },
+      "validation": {
+        "examples": 1152,
+        "tokens": 951695,
+        "nll": 1.177499203260595,
+        "fields": {
+          "fault": {
+            "correct": 674,
+            "nll": 1.0232098140081183
+          },
+          "driver": {
+            "correct": 870,
+            "nll": 1.1276177189057408
+          },
+          "follower": {
+            "correct": 1024,
+            "nll": 0.5216451238565141
+          },
+          "span": {
+            "correct": 691,
+            "nll": 1.522203227931944
+          },
+          "axial": {
+            "correct": 635,
+            "nll": 1.7098660194703068
+          },
+          "clock": {
+            "correct": 846,
+            "nll": 1.1604533153909466
+          }
+        },
+        "complete": 226
+      },
+      "sha256": "8cb67cc85f20827cd586b275510926dade970da536924e5c0686a4389a9a8576"
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "updates": 72,
+        "examples": 2304,
+        "tokens": 1901815,
+        "mean_loss": 1.1697869844113786,
+        "max_gradient": 3.798720598220825
+      },
+      "validation": {
+        "examples": 1152,
+        "tokens": 951695,
+        "nll": 1.168792242893519,
+        "fields": {
+          "fault": {
+            "correct": 686,
+            "nll": 1.012239629156991
+          },
+          "driver": {
+            "correct": 874,
+            "nll": 1.1120306848250847
+          },
+          "follower": {
+            "correct": 1025,
+            "nll": 0.5152570248269007
+          },
+          "span": {
+            "correct": 691,
+            "nll": 1.5204252003071208
+          },
+          "axial": {
+            "correct": 633,
+            "nll": 1.6978944862494245
+          },
+          "clock": {
+            "correct": 846,
+            "nll": 1.1549064319955908
+          }
+        },
+        "complete": 230
+      },
+      "sha256": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441"
+    }
+  ],
+  "parameters": 851776,
+  "updates": 360,
+  "protocol": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+  "rehearsal": false
+}

@@ -76,6 +76,35 @@ On a shared Spark with vLLM on loopback port 8000 add `--guard-service` to each 
 
 [Each cache file](../src/nanollm/workshop/cache.py) covers up to 144 decisions. Two prompts at a time go to the GPU. Keep the activation buffer in host memory and reuse it at each layer. Write the final buffer, lengths, input IDs and target values as SafeTensors. The verification step checks hashes, regenerated examples and exact token sequences. It does not recompute the frozen states. Treat the cached states as local intermediates. The [supervised optimizer](../src/nanollm/workshop/supervised.py) saves the weights and AdamW buffers every 12 steps as well as at every epoch boundary. Run the command again to resume. The separate verification command checks the chosen epoch and saved factors.
 
+### What did the supervised model learn?
+
+We selected **epoch 5** by the lowest mean loss per token on the validation seed. The [training record](../reports/repair-supervised.json) includes all 360 updates in its epoch totals and a hash for each checkpoint. The frozen prefix processed 2,853,510 input tokens once. The trainable block then saw the same 1,901,815 training tokens in each epoch.
+
+| Epoch | Validation loss in nats | Correct first diagnosis | All six correct |
+| --- | ---: | ---: | ---: |
+| 0 | 3.8264 | 267 | 0 |
+| 1 | 1.3031 | 557 | 229 |
+| 2 | 1.2079 | 659 | 229 |
+| 3 | 1.1904 | 675 | 222 |
+| 4 | 1.1775 | 674 | 226 |
+| 5 | 1.1688 | 686 | 230 |
+
+Every count is out of 1,152. The fault uses only the prompt. Each later prediction receives the correct preceding tokens. The final column counts cases where all six top choices matched the target. Exact matches leveled off after one epoch even while probability estimates improved. An unchanged parent can be a correct answer.
+
+### How many exact matches actually change the machine?
+
+After seeing the supervised totals, we added a [diagnostic](../src/nanollm/workshop/imitation.py) for all three checkpoints. It groups the validation targets by the effect of the command alone on the parent's unshaped score. Separate commands that leave the physical build unchanged from edits that change geometry but tie in score. Use the correct prefix to score each token, including the five repair fields given the correct diagnosis. Never execute the list of six conditional guesses after a mistake. Later guesses then use a different history than a live decoder would.
+
+After self-play, run these commands in the original training environment with the supervised cache. The first requires CUDA. The other two replay the checked labels and require the [command trials](#can-the-model-reproduce-the-winning-move). The analysis also checks that all individual field counts, exact match counts and losses agree with the original validation passes for the base and supervised policies.
+
+```sh
+python scripts/workshop/imitation.py predict --guard-service
+python scripts/workshop/imitation.py measure
+python scripts/workshop/imitation.py verify
+```
+
+With the public `rivals` and `repair` snapshots, add `--dataset-sha256 "$RIVALS" --model-sha256 "$MODEL"` to the last command to repeat the join and scoring without the training directories. This check uses the saved predictions. Compare the [two-edit sessions](#compare-successive-edits) to judge the model with its own prefixes and its own simulator feedback.
+
 ## Run live self-play
 
 Run from the same checkout as the supervised fit. The league command opens the chosen checkpoint and refuses a short rehearsal. It only generates a new round after replaying any saved rounds. Pass `--rounds 1` to stop after the first update and run without that option to continue.

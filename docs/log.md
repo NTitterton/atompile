@@ -2236,3 +2236,7 @@ Evaluated four neural force fields and charge assignments on each of 508 complet
 ## 2026-12-27 · Replay both shaft speeds from the public tables
 
 A second LAMMPS build checked the forces and potential energies at all 1,516 saved states. The [dataset audit](../reports/bevel-launch-audit.json) recovered the six preparations and 40 driven launches on both machines. The [public tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-launch) include 15,238,920 vectors on moving trajectories, including reaction forces at the fixed sites. The [replay](../examples/bevel/shaft.html) shows the unheated forward launch at a 0.1 fs step. It opens at the first reversal in the motor readings.
+
+## 2026-12-27 · Select the six-token repair adapter
+
+Checked 24 cached blocks for 3,456 decisions. The [supervised fit](../reports/repair-supervised.json) completed five epochs and 360 updates on GPT-OSS-120B while the existing inference service stayed up. The lowest validation loss was 1.1688 nats per field in epoch five. All six predictions agreed with the target in 230 of 1,152 cases. The performance plateau motivated a [breakdown by measured command effect](repair-training.md#how-many-exact-matches-actually-change-the-machine). These validation counts do not measure repair performance in deployment. Live designer–tester training started from the selected checkpoint.
