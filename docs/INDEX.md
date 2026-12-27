@@ -23,6 +23,7 @@
 | Study | What the new experiment checks |
 | --- | --- |
 | [Training a six-token repair policy](repair-training.md) | Does live self-play improve the 120B designer beyond imitation? |
+| [Filtering the supervision](repair-credit.md) | Do commands that improved the actual machine teach a better repair policy? Can we reuse self-play to learn preferences? |
 | [Two-step repairs](repairs.md) | Can a 95B language model use four real simulation results to select better edits under fresh installation errors? |
 | [Loaded teeth](static-load.md) | Do the teeth and shaft balance the same torque after local deformation? |
 | [Continuous disturbances](rivals.md) | Does a learning tester lead to a more robust permanent build than random stress tests on the same budget? |

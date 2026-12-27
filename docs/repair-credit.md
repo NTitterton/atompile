@@ -1,0 +1,30 @@
+# Which repairs should a language model imitate?
+
+**Question.** If we know what happened when someone executed a six-token command exactly, is that a better way to choose training examples than keeping the same number at random?
+
+[The original fit](repair-training.md#what-did-the-supervised-model-learn) missed a simple hold rule on validation exact matches. In the [label audit](repair-training.md#what-survived-without-the-random-shift), 1,147 of 2,304 training commands raised the physical score when executed without the exploration noise. Those observations motivated this [follow-up protocol](../configs/repair-credit.json). We defined it after the first live training round and before consulting any transfer score. It shares the original deployment panel, so the results will be paired observations on the same machines.
+
+## Which decisions contribute to the gradient?
+
+Both new models start with the same frozen GPT-OSS-120B and the same initial LoRA factors as the [original supervised model](../reports/repair-supervised.json). The diagnosis sees all 2,304 training examples. The five mechanical fields get credit on 1,147 of them.
+
+- **Gain** uses every command whose measured unshaped score exceeded its parent's on the original installation. Hold the four launches and installation errors fixed for the comparison.
+- **Random** matches the number of such examples separately within each combination of trajectory seed, strategy and first fault. Rank all decisions in the group by a fixed hash of their IDs and take the required count. Some useful edits naturally occur in both groups.
+
+For each retained command multiply the loss on each of the five edit fields by 2,304 / 1,147. For every other command multiply those five losses by zero. Keep the diagnosis loss untouched. Sum and divide by six times the full batch size. This preserves the total weight assigned to the mechanical fields over one epoch. Use the same permutation, optimizer, prompt cache and 360 updates in both fits. Take the final checkpoint of each. Neither the labels nor the results for validation seed 725903 enter those decisions.
+
+## Can self-play improve a filtered model?
+
+For a third policy, start with **Gain** and learn from the [original live matches](repair-training.md#run-live-self-play). For each of the 288 parent decisions, form at most one pair of sampled proposals.
+
+1. Require identical diagnosis tokens. All proposals in a group saw the same physical measurements.
+2. Compare the four-start score, without shaping. Pick the largest gap of at least 0.01, breaking ties by the earliest winner then earliest loser. Skip a group with no such pair.
+3. Use [direct preference optimization](https://arxiv.org/abs/2305.18290) on the five edit fields. The reference is a frozen copy of Gain. For each proposal, subtract its reference log probability from its current log probability, summing over its five conditional choices. Subtract the loser's sum from the winner's sum to obtain `d`. Minimize `softplus(−0.1 d)`, averaged over pairs in that round.
+
+Reuse the exact frozen activations for the sampled prefixes. Take one gradient step per nonempty round in chronological order, repeat three times and keep the final policy. Regularization, learning rates and norm clipping for AdamW match the online run. This tests whether the **Preference** policy learns from replaying a previous model's encounters. It adds no physical launches during training.
+
+## What will decide the comparison?
+
+**Primary contrast** is Gain minus Random on transfer to new installation errors. Use the [same two attempts](repair-training.md#compare-successive-edits), 96 sessions, controller, unshaped score and resampling procedure. Keep all three policies in each batch. Always try the second change on the first proposal. Commit the best measured build at 20 fs from each session before launching any checks at 5 fs. Check the original installation separately.
+
+Compare Preference with Gain, Gain with the original supervised checkpoint, and Preference with both the original self-play policy and the fixed engineering rule. Report the common successful launches separately to distinguish energy delivery from coverage. The [untouched comparison](../configs/repair-training.json) remains the primary study of live self-play. No choice of epoch, example weight or deployment rule in either study uses the transfer measurements.

@@ -2244,3 +2244,7 @@ Checked 24 cached blocks for 3,456 decisions. The [supervised fit](../reports/re
 ## 2026-12-27 · Measure the commands without exploration noise
 
 Replayed the discrete choices from all 3,456 Rivals decisions. Ran 5,836 additional launches on training trajectories and 2,836 on the validation seed. Both hosts reproduced the [paired analysis](../reports/rivals-targets.json). The commanded gear retained 537 of 757 improvements from validation winners. A pass diagnosis with no mechanical change matched 273 full answers. The supervised model matched 230, despite diagnosing more cases correctly. This motivates measuring the effect of [changes that worked as written](rivals.md#train-on-changes-that-worked-as-written).
+
+## 2026-12-27 · Fix the training comparison for measured repairs
+
+Specified [matched supervision and preference replay](repair-credit.md) after checking the error in the winning labels and observing the first round of the original live run. Keep 1,147 mechanical targets in each supervision arm. Match their counts by seed, strategy and diagnosis. Evaluate the difference on the original transfer panel, leaving the original self-play test intact. No transfer scores were used to design this comparison.

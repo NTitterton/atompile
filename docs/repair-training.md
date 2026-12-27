@@ -55,6 +55,8 @@ Both hosts checked all [3,456 paired labels](../reports/rivals-targets.json). We
 
 The validation trajectories shared no exact prompts or installation vectors with training, although six parent builds recur. The supervised checkpoint [matched 230 targets](#what-did-the-supervised-model-learn), more than repeating the most common answer (221) or independently picking the most common value of each field (72). **Predicting pass and holding the parent scored 273.** The trained model diagnosed 686 cases correctly, compared with 511 for that rule. An exact match does not tell us how much energy reaches the load.
 
+A [follow-up comparison](repair-credit.md) asks whether filtering for measured improvement beats keeping the same number of training commands at random. It leaves the original models and evaluation rules unchanged.
+
 ## What the model can change
 
 Run the pinned [GPT-OSS-120B checkpoint](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a) with its native MXFP4 experts. Train rank-32 LoRA on the query, key, value and output projections in the final block and rank-64 LoRA on the rows for 000 through 060 in the output matrix. Together this gives **851,776 trainable parameters**. The input embedding and all 36 original layers retain their weights. Every legal number is a single vocabulary token. Each field is conditioned on all previous fields.

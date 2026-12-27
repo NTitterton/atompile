@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "study": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+  "targets": "3e22b83879a494e23339cbf2591b9301f603f0aec8b9b19d6f5f4c37ab6259ca",
+  "inputs": {
+    "repair-supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+    "rivals-targets": "35571b5401c87b4068716b589cc4a61a360c3c57c32f357d597e01cc76877526"
+  },
+  "context": "Follow-up after seeing the supervised validation scores and the command audit. The 95B selection file and one live training round were available. No transfer scores were consulted. The original 120B policies and tests remain fixed.",
+  "train": {
+    "seed": 2731411,
+    "rows": 2304,
+    "keep": 1147,
+    "match": [
+      "seed",
+      "arm",
+      "fault"
+    ],
+    "rule": "In each stratum rank decisions by SHA-256 of the ASCII string <seed of this control>.<decision ID>, then by ID. Keep as many as the number of strict unshaped improvements in that stratum. The gain arm keeps the improvements themselves.",
+    "loss": "Every fault term receives weight one. Retained examples receive weight 2304/1147 on each of the five edit terms. Other edit terms receive zero weight. Divide the sum by six times the full batch size. Use all five epochs in their original order with the original initialization and optimizer. Deploy epoch five for both arms."
+  },
+  "preference": {
+    "reference": "gain",
+    "source": "Original 24 rounds of live self-play. One pair per parent at most. Compare children assigned the same fault using their unshaped scores. Choose the largest difference meeting the margin and break ties by the earliest winning index and then the earliest losing index. Skip groups with no eligible pair. All four proposals share the prompt.",
+    "margin": 0.01,
+    "beta": 0.1,
+    "epochs": 3,
+    "batch": "One optimizer update per nonempty round per epoch, chronological. Average over its chosen pairs. Train on the five conditional edit terms after the common fault. Use the fixed final gain adapter as the reference and the initial point. Use the same AdamW rates, decay and norm clip as online play, without scheduling. Take the last update."
+  },
+  "evaluation": {
+    "sessions": 96,
+    "policies": [
+      "random",
+      "gain",
+      "preference"
+    ],
+    "order": "Use the original two-step repair protocol and the original 96 sessions. Reuse batch positions base, sft, league in that order. Greedy decoding. Select using 20 fs. Commit all choices before measuring either new 5 fs panel.",
+    "primary": "gain minus random on transfer",
+    "secondary": [
+      "preference minus gain",
+      "gain minus sft",
+      "preference minus league",
+      "preference minus rule"
+    ],
+    "measure": "Use the same unshaped paired scores, stratified bootstrap draws and common-pass comparisons as the original trial. Include the same-installation panel separately. No policy or model selection on these measurements.",
+    "scope": "One family, one training run and one fixed split. These comparisons share the deployment panel with the original trial."
+  }
+}
