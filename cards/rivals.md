@@ -28,7 +28,7 @@ The first three digits give the most common first failure among the failed launc
 
 ## Was the extra movement necessary?
 
-To train on commands that work without the extra displacements, [export supervised and preference examples](https://github.com/NTitterton/atompile/blob/main/docs/rivals.md#train-on-changes-that-worked-as-written). This reads the training decisions and the direct checks of each command. It writes prompt and response messages separately from their scores.
+To train on commands that work without the extra displacements, [export supervised and preference examples](https://github.com/NTitterton/atompile/blob/main/docs/rivals.md#train-on-changes-that-worked-as-written). This reads the training decisions and the direct checks of each command. It writes prompt and response messages separately from their scores. The [partial downloader](https://github.com/NTitterton/atompile/blob/main/scripts/download_tables.py) can fetch just those two training tables with the command definitions and credits.
 
 The [command audit](provenance/label-audit.json) evaluates the exact six-token answer in `decisions.output`. Join `targets` by `id`. Its `parent_score` is the original machine's score, `winner_score` includes the extra random displacement used during search and `score` is for the command alone. `candidate` identifies the winning source proposal. `reuse` says whether the commanded build matched the parent or winner exactly, or needed a new measurement. The installation errors are unchanged. `target_launches` gives all four resulting starts. `target_records` stores additional trajectories for replay. Even when the command loses, later decisions still refer to the original training history. Keep these outcomes out of model inputs.
 

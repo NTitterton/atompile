@@ -102,6 +102,12 @@ def choose(snapshot, tables, offset, take, rotors):
     if (offset or take is not None) and (rotors or len(tables) != 1):
         raise ValueError("A row range needs exactly one table")
     selected = {key for key in CREDITS if key in snapshot.files}
+    # A discrete repair is ambiguous without the numbered cuts and mount increments.
+    # Include definitions when present. Leave results and deployment choices out.
+    if "provenance/rivals.json" in snapshot.files:
+        selected.add("provenance/rivals.json")
+        if "provenance/layout.json" in snapshot.files:
+            selected.add("provenance/layout.json")
     if rotors:
         tables.extend(ROTORS)
         selected.update(PROOF)

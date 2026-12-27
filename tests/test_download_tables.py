@@ -34,7 +34,7 @@ def test_only_dataset_editions(module):
 
 
 @pytest.fixture
-def fake(module, monkeypatch):
+def fake(module, monkeypatch, request):
     paths = {}
     data = {}
     for i in range(3):
@@ -44,6 +44,10 @@ def fake(module, monkeypatch):
         data[key] = out.getvalue().to_pybytes()
         paths[key] = dict(rows=2, split="test", config="info")
     data["provenance/catalog.json"] = b"[]"
+    if getattr(request, "param", None) == "repairs":
+        data["provenance/rivals.json"] = b'{"design": {}}'
+        data["provenance/layout.json"] = b'{"axes": []}'
+        data["provenance/selection.json"] = b'{"held_out": true}'
     for key, b in data.items():
         paths.setdefault(key, {}).update(bytes=len(b), sha256=hashlib.sha256(b).hexdigest())
     meta = dict(files=paths, counts={"info": {"test": 6}})
@@ -135,3 +139,22 @@ def test_no_escape_or_overwriting_full_snapshot(module, tmp_path):
             module.path_for(tmp_path.resolve(), name)
     with pytest.raises(ValueError):
         module.choose(None, [("x", "a"), ("y", "b")], 0, 1, False)
+
+
+@pytest.mark.parametrize("fake", ["repairs"], indirect=True)
+def test_repair_tables_include_action_definitions_and_skip_test_choices(module, tmp_path, fake):
+    data, calls = fake
+    opts = dict(out=tmp_path, tables=[("info", "test")], take=1)
+    plan = module.obtain("atompile", **opts, plan=True)
+    assert len(calls) == 2
+    assert {"provenance/layout.json", "provenance/rivals.json"} <= set(plan["paths"])
+    assert "provenance/selection.json" not in plan["paths"]
+    assert module.obtain("atompile", **opts) == module.obtain("atompile", **opts, verify=True)
+    root = tmp_path / "atompile"
+    for name in ("rivals", "layout"):
+        key = f"provenance/{name}.json"
+        assert (root / key).read_bytes() == data[key]
+    assert not (root / "provenance/selection.json").exists()
+    (root / "provenance/rivals.json").write_bytes(b"{}")
+    with pytest.raises(ValueError, match="Wrong file"):
+        module.obtain("atompile", **opts, verify=True)

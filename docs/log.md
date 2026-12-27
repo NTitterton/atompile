@@ -2348,3 +2348,7 @@ Both computers reproduced [the one-cut choice](repair-training.md#how-many-choic
 ## 2026-12-27 · Distinguish missed repairs from rejected ones
 
 [Traced both attempts](repair-training.md#which-edits-did-the-policies-miss) on the original 96 requests. Of 41 coarse improvements available with just one cut, 33 appeared in a supervised proposal and 37 appeared after self-play. For the other four the model left the opening unchanged twice. Added a replay check for the contribution of every differing choice to the final score gap.
+
+## 2026-12-27 · Keep action definitions with partial downloads
+
+The [repair lesson export](rivals.md#train-on-changes-that-worked-as-written) needs to distinguish a new tooth cut from an increment in the shaft position. The partial downloader now keeps the Rivals settings and the command layout alongside selected tables. It checks them against both manifests and leaves test decisions out of a training request.

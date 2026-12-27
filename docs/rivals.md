@@ -196,6 +196,16 @@ The [repair-set command](../src/atompile/repair_set.py) prepares two conversatio
 atompile repair-set artifacts/experiments/rivals runs/repair-lessons --sha256 "$DATASET"
 ```
 
+For the public release you can skip downloading the full motion traces. From a checkout with the Hub extra installed, request only the two training tables. The [partial downloader](../scripts/download_tables.py) also includes the definitions of the legal commands, the catalog and the notices. Both manifests must agree on every selected file. After download the verification and export work offline. Choose a new output folder if you previously ran the command above.
+
+```sh
+python scripts/download_tables.py rivals --table decisions train --table targets train --plan
+python scripts/download_tables.py rivals --table decisions train --table targets train
+python scripts/download_tables.py rivals --table decisions train --table targets train --verify
+DATASET=$(python -c 'import json; print(json.load(open("reports/experiments.json"))["snapshots"]["rivals"]["sha256"])')
+atompile repair-set artifacts/tables/rivals runs/lessons --sha256 "$DATASET"
+```
+
 Each group starts with a measured original and one or more commands tested without the random shifts from search. The reader matches IDs across shards and groups repeated prompt text only when the precise installation, original design, diagnosis and original score agree. It checks every command against the recorded build. To leave a machine unchanged, repeat its cut codes with zero increments. That answer shares the same fault diagnosis as each proposed change.
 
 | Output | Use |
