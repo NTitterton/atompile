@@ -2,6 +2,10 @@
 
 Can a physical gear pair kept after GPT-OSS-120B self-play work under new loads without further edits? These tables contain the drawings and measurements for [the fixed-machine comparison](https://github.com/NTitterton/atompile/blob/main/docs/permanent.md). The design is frozen before the test installations are drawn into the simulator. All results come from a rigid, prescribed-speed simulation. They cannot establish stability or manufacturing feasibility.
 
+**The self-play machine passed all four starts in 149 of 192 installations.** The best starting machine did so in 124. Both used the same teeth. The [preselected comparison](provenance/results.json) gave the self-play machine a score advantage of 0.1130, with a paired 90% interval of 0.0872 to 0.1378. Over the 626 launches both passed it delivered 68.90% of supplied energy to the load, up from 62.08%. Supplied energy fell by 11.8% and work at the load fell by 2.1%. This study compares two complete searches. [Separate controls](https://github.com/NTitterton/atompile/blob/main/docs/controls.md) test whether updating the designer helped the search.
+
+A nine-setting mounting search around the self-play design raised complete passes to 162. Among starts shared with the unadjusted design, the adjusted one needed more energy per unit of load work. Use the two unadjusted winners for the primary comparison.
+
 ## What the labels mean
 
 - `trained` is the validation winner among the twelve final machines from [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs). `first` limits that choice to the first six lanes, one from each starting design.

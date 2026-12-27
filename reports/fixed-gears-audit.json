@@ -1,0 +1,29 @@
+{
+  "dataset": "3bff1d69ab5944846ec898f96f02fbcd9d6b7f488caf629fc7291c4c931e796c",
+  "selection": "d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae",
+  "counts": {
+    "rotors": {
+      "train": 88
+    },
+    "sites": {
+      "train": 705616
+    },
+    "bonds": {
+      "train": 1066064
+    },
+    "panels": {
+      "validation": 1080,
+      "test": 2368
+    },
+    "measurements": {
+      "validation": 4320,
+      "test": 9472
+    },
+    "evaluations": {
+      "validation": 48,
+      "test": 296
+    }
+  },
+  "programs": 9,
+  "package": "8a006b383e1502e848d52c288b02aae7b45719c0316a08f71c252591a7391f7f"
+}

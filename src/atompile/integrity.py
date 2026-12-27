@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "fixed-gears",
     "static-load",
     "bevel-restart",
     "edit-credit",

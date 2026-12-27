@@ -426,7 +426,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 23 additional datasets and 7 experimental model releases. Both hosts verified all 1,264 files, 9,076,631,013 bytes. These folders live under `artifacts/experiments`. The datasets occupy 8,592,361,752 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 24 additional datasets and 7 experimental model releases. Both hosts verified all 1,296 files, 9,103,447,497 bytes. These folders live under `artifacts/experiments`. The datasets occupy 8,619,178,236 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -447,6 +447,7 @@ The [research index](../reports/experiments.json) covers 23 additional datasets 
 | [repairs](repair-training.md#replay-the-data-without-a-gpu) | 288 self-play decisions, 1,152 replies, 5,760 training launches, 1,248 two-edit sessions across policies | Study the influence of simulator feedback, or recover the exact commands and compare transfer on 192 requests |
 | [joint-design](joint-design.md#play-the-joint-design-game) | 320 gear briefs, 21,932 direct launches, two eight-way choices with four measured stresses | Train a designer and a tester, or reconstruct each seated assembly |
 | [static-load](static-load.md#what-passed-both-tests) | 280 fixed and 82 repair trials with 11,601,088 force vectors, plus one pilot | Compare rigid motion with signed torque under flexible teeth |
+| [fixed-gears](permanent.md#which-machine-worked-on-new-installations) | Nine deployments, 4,320 validation launches and 9,472 test launches | Use a machine from GPT-OSS self-play unchanged or separate the effects of reliability and delivered energy |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

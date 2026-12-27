@@ -49,6 +49,39 @@ Check the first 24 installations at 2.5 fs and the first 32 over three output tu
 
 The [mounting comparison](mounting-changes.md) reuses the 192 primary installations. It separates the three differences between the unadjusted winners by simulating all six additional combinations.
 
+## Which machine worked on new installations?
+
+**The fixed machine from GPT-OSS self-play passed all four starts in 149 of 192 installations. The best starting machine passed 124.** In the [paired comparison](../reports/permanent.json), the self-play design completed 36 installations that the starting machine missed, and missed 11 that the starting machine completed. The gain was 13.02 percentage points, with a 90% interval from 7.29 to 18.75 points.
+
+Both machines used the same tooth cuts. The search changed their mounting. The difference in the primary score was **+0.11301** [0.08723, 0.13775]. The self-play choice scored higher in 169 installations and lower in 23. Selecting from only the first six candidates gave the same build. The [separate controls](controls.md) test whether keeping successful proposals alone could explain the result.
+
+| Machine | Score | Mean credit | Passes out of 768 | All four out of 192 |
+| --- | ---: | ---: | ---: | ---: |
+| Self-play | 0.57774 | 0.63140 | 708 | 149 |
+| Original | 0.46473 | 0.53278 | 657 | 124 |
+| Rule | 0.46545 | 0.52887 | 632 | 122 |
+| Self-play after adjustment | 0.59823 | 0.63443 | 722 | 162 |
+| Original after adjustment | 0.44749 | 0.51028 | 645 | 123 |
+| Rule after adjustment | 0.54462 | 0.60381 | 686 | 139 |
+| Self-play mounting, intact teeth | 0.00044 | 0.00088 | 1 | 0 |
+| Adjusted self-play mounting, intact teeth | 0.00047 | 0.00093 | 1 | 0 |
+
+**Why did more starts pass?** The trained mounting exceeded the support force limit on 20 launches, down from 109. Clearance failures increased from 26 to 44, and 21 launches exceeded the phase limit, up from zero. One launch can miss several limits. The trained design gained 11 passes forward at speed and lost one in reverse at speed. It gained 22 and 19 from rest. Replacing the edited follower with the intact one at the same mounting caused 286 collisions.
+
+**Did the extra grid search help?** Moving the trained shafts another 0.23 Å closer led to 13 more complete installations. It was a tradeoff. Scores rose in 39 installations and fell in 153. The mean change of +0.02049 [−0.00176, 0.04355] includes the benefit of avoiding failures. On 683 common passes the load received 67.66% of supply, down from 68.83%. Adjusting the rule helped it catch up. The adjusted self-play build still led the adjusted rule by 0.05362 [0.02704, 0.08077].
+
+### Did the advantage survive longer runs?
+
+The first 24 and first 32 installations also occur in the main panel. Count each installation only once when estimating the effect of changing the machine. The last panel comes from the earlier Rivals testers. These challenging installations are a separate check with a different distribution.
+
+| Test | Self-play complete | Original complete | Adjusted self-play complete | Score difference without adjustment, 90% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Half the timestep | 22/24 | 17/24 | 21/24 | +0.13758 [0.08226, 0.19741] |
+| Three turns | 26/32 | 22/32 | 27/32 | +0.09974 [0.03571, 0.16174] |
+| Opponent choices | 15/48 | 1/48 | 18/48 | +0.22577 [0.17436, 0.27850] |
+
+Halving the step changed the pass decision on three of the trained machine’s 96 starts and five of the original machine’s. Extending to three turns cost the trained design six passes and gained one. The original lost four. Even the best adjusted design missed at least one start on 30 of the 48 challenger installations. All of these results use the rigid simulator. The [stationary load test](#can-the-fixed-design-hold-torque-with-flexible-teeth) asks a different question about tooth deformation.
+
 ## Reproduce the choice
 
 Follow [the build instructions](../AGENTS.md#checks) with the training dependencies. Limit CPU Torch and BLAS to one thread per operation. The [runner](../scripts/workshop/permanent.py) reads the public training summary and the previous Rivals selection to recover the designs and the challenge list. No model weights are needed.
@@ -164,7 +197,30 @@ python scripts/download_tables.py fixed-gears --out artifacts/tables --table pan
 python scripts/workshop/speed_panels.py --root artifacts/tables --verify
 ```
 
+**The smoother motion carried over.** The [measurements](../reports/fixed-speed.json) include 626 common passes across 187 installations. Each average below uses exactly those starts. The self-play machine required 11.8% less supply and delivered 2.1% less brake work. Of the 0.912 eV difference in output per launch, 0.853 eV came from the change in speed variation.
+
+| Per common pass | Self-play | Original | Difference, paired 90% interval |
+| --- | ---: | ---: | ---: |
+| Supply | 61.265 eV | 69.461 eV | −8.196 [−8.880, −7.488] |
+| Work at the brake | 42.210 eV | 43.122 eV | −0.912 [−1.103, −0.710] |
+| Work at mean speed | 34.825 eV | 34.884 eV | −0.059 [−0.077, −0.041] |
+| Extra work from speed variation | 7.385 eV | 8.237 eV | −0.853 [−1.042, −0.657] |
+| Work returned to input | 18.696 eV | 25.883 eV | −7.187 [−7.688, −6.673] |
+
+Summed brake work divided by summed supply rose from 62.08% to 68.90%, a gain of 6.82 percentage points [6.45, 7.16]. The difference was 6.96 points across 332 starts at speed and 6.66 across 294 from rest. Dividing just the work at mean speed by supply gave 50.22% and 56.84% for the original and self-play machines. This distinction matters because the simulated load absorbs energy when the output speed fluctuates.
+
+**The baseline matters.** When both machines received the same adjustment search, the gain over the original was 7.18 points [6.79, 7.55] on 617 common starts. Against the adjusted rule it was only 0.016 points [−0.194, 0.226] on 656 common starts. All 8,192 bootstrap samples contributed to each comparison.
+
+For the unadjusted pair, the difference in mean credited work over **all** 768 starts was +0.09862. Common passes contributed +0.05239. The 82 starts passing only with the trained mounting contributed +0.07205 and the 31 passing only with the original contributed −0.02583. This decomposition counts each start equally. The primary score also rewards avoiding the worst failure.
+
 ### Reuse all nine requests
+
+Use the [public Fixed Gears dataset](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-gears) from the [research releases](../RELEASE.md#download-the-follow-up-experiments). The two tables used in the [work calculation](#does-this-account-for-the-other-installations) need only 2,194,855 bytes including the receipts. For the drawings, nominal requests and full audit, get the complete edition.
+
+```sh
+python scripts/download_experiments.py fixed-gears
+FIXED=3bff1d69ab5944846ec898f96f02fbcd9d6b7f488caf629fc7291c4c931e796c
+```
 
 The [Fixed Gears archive](../cards/fixed-gears.md) includes an input file for each of the nine roles. With the downloaded folder under `artifacts/experiments`, use these requests to compare the raw and adjusted winners at the same nominal load on a CPU. Use a new output folder for each run.
 

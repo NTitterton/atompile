@@ -2533,3 +2533,11 @@ Added the [archive reader](controls.md#replay-the-matched-searches) for the matc
 ## 2026-12-27 · Disentangle three mounting changes
 
 Both unadjusted validation winners used the same teeth. Specified the [six mixed builds](mounting-changes.md) before running them or reading the aggregate result of the fixed-machine test. Their 4,608 new launches share the original 192 installations. This explains one contrast and cannot establish the performance of a newly selected design.
+
+## 2026-12-27 · Keep a machine from GPT-OSS self-play
+
+Both hosts recovered the [fixed comparison](permanent.md#which-machine-worked-on-new-installations) from 4,320 validation launches and 9,472 test launches. With neither machine adjusted, the trained choice passed all starts in 149 of 192 installations against 124 for the best original. Its paired score gain was 0.11301 [0.08723, 0.13775]. The same ordering held on finer, longer and challenger panels. Both had the same tooth cuts.
+
+Among 626 shared successes the [trained mounting](permanent.md#does-this-account-for-the-other-installations) delivered 68.90% of supply to the brake against 62.08%. On average the motor supplied 8.196 eV less per shared start. Brake work dropped by 0.912 eV, including 0.853 eV less due to speed variation. An adjustment grid around the fixed rule closed most of the efficiency gap when both machines received that search.
+
+Published [Fixed Gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-gears) at `dda6af3c2b73822dfab8406f11c3396f3957c52e`. Independently downloaded the edition without credentials. All public file checks passed. Repeated the work comparison with only the two test tables, a 2,194,855-byte transfer. These are rigid simulations with a prescribed drive. Both the designer control searches and the flexible torque checks continue.

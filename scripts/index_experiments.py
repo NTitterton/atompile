@@ -1000,6 +1000,83 @@ def static_dataset(folder, reports, record, receipt):
         raise ValueError("Different deployment, force or balance comparison")
 
 
+def fixed_dataset(folder, reports, record, receipt):
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("permanent", "repair-training", "rivals", "joint-design", "robust")
+        },
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        "repair-league.json": reports / "repair-league.json",
+        "rivals-selection.json": reports / "rivals-selection.json",
+        "selection.json": reports / "permanent-selection.json",
+        "results.json": reports / "permanent.json",
+    }
+    inputs = {k: digest(p) for k, p in paths.items()}
+    stats = read(paths["results.json"])
+    plans = read(paths["selection.json"])["deployments"]
+    module = "nanollm."
+    files = ["workshop.permanent", "workshop.permanent_results"] + [
+        "rival." + s
+        for s in ("evaluation", "results", "archive", "bench", "drawings", "package", "endurance")
+    ]
+    scripts = {
+        module + name: digest(Path("src/nanollm") / (name.replace(".", "/") + ".py"))
+        for name in files
+    }
+    version = digest(Path("src/nanollm/workshop/fixed_gears.py"))
+    counts = read(folder / "manifest.json")["counts"]
+    audit = read(reports / "fixed-gears-audit.json")
+    if (
+        record
+        != dict(
+            **receipt,
+            counts=counts,
+            selection=inputs["selection.json"],
+            scripts=scripts,
+            package=version,
+            card=digest(Path("cards/fixed-gears.md")),
+            sources=inputs,
+            deployments=plans,
+        )
+        or any(digest(folder / "provenance" / k) != v for k, v in inputs.items())
+        or audit
+        != dict(
+            dataset=receipt["sha256"],
+            selection=inputs["selection.json"],
+            counts=counts,
+            programs=9,
+            package=version,
+        )
+        or counts["evaluations"] != dict(validation=48, test=296)
+        or counts["measurements"]
+        != dict(validation=stats["selection_launches"], test=stats["test_launches"])
+        or any(4 * v != counts["measurements"][k] for k, v in counts["panels"].items())
+        or stats["primary"]["installations"] != 192
+        or stats["selection"] != inputs["selection.json"]
+        or stats["deployments"] != plans
+    ):
+        raise ValueError("Changed fixed designs, panels or work")
+    for name, program in plans.items():
+        item = dict(
+            machine=dict(
+                zip(("driver", "follower", "span", "axial", "clock"), program, strict=True)
+            ),
+            installation=dict(
+                start=0,
+                span_error_angstrom=0.0,
+                axial_error_angstrom=0.0,
+                load_pn_nm=925.0,
+                pitch_ps=42.0,
+                sigma_multiplier=1.0,
+            ),
+        )
+        if read(folder / "requests" / (name + ".json")) != item:
+            raise ValueError("Different nominal machine")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -1015,6 +1092,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "fixed-gears": read(reports / "fixed-gears-dataset.json"),
         "static-load": read(reports / "static-load-dataset.json"),
         "bevel-restart": read(reports / "bevel-restart-dataset.json"),
         "edit-credit": read(reports / "edit-credit-dataset.json")["dataset"],
@@ -1046,6 +1124,7 @@ def index(root, reports):
     force_dataset(root / "bevel-forces", reports, records["bevel-forces"], out["bevel-forces"])
     restart_dataset(root / "bevel-restart", reports, records["bevel-restart"], out["bevel-restart"])
     static_dataset(root / "static-load", reports, records["static-load"], out["static-load"])
+    fixed_dataset(root / "fixed-gears", reports, records["fixed-gears"], out["fixed-gears"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
