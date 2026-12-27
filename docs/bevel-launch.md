@@ -97,6 +97,31 @@ python scripts/bath_refine.py run
 python scripts/bath_refine.py verify
 ```
 
+### What changed when the step was halved twice?
+
+**The energy residual fell on all six preparations at each refinement.** The [recorded histories](../reports/bevel-bath.json) combine two thermal seeds at each mounting. An exact repeat of the first 1,250 steps checked the original implementation. The finer steps then added 210,000 integration steps across the six heating runs and the two short launches at each new resolution. Both computers verified the saved records.
+
+| Step | Median peak residual over 1 ps | Range across six starts | Final temperature range |
+| --- | ---: | ---: | ---: |
+| 0.20 fs | 0.31919 eV | 0.30456–0.32360 eV | 299.00–304.69 K |
+| 0.10 fs | 0.07655 eV | 0.07471–0.08109 eV | 299.14–305.29 K |
+| 0.05 fs | 0.02047 eV | 0.01861–0.02148 eV | 298.89–305.92 K |
+
+After 1 ps, the free atoms in the 0.10 fs runs differed from those in the 0.05 fs runs by 0.0285–0.0446 Å root mean square. This distance exceeded the corresponding 0.20 fs difference on three of the six starts. Better energy balance alone gives little assurance that a particular warm trajectory is repeatable.
+
+Now apply program 59 to the shifted mounting at 810 pN nm. The table shows the next control decision after half a picosecond of motion. End and rim speeds are multiples of the requested input speed. The command is a multiple of the load torque.
+
+| Preparation | Step | End speed | Rim speed | Next command |
+| --- | ---: | ---: | ---: | ---: |
+| A | 0.20 fs | 1.840 | 1.399 | 0 |
+| A | 0.10 fs | 2.477 | 1.020 | 0 |
+| A | 0.05 fs | 2.492 | 1.198 | 0 |
+| B | 0.20 fs | 1.029 | 0.890 | 0.960 |
+| B | 0.10 fs | 0.430 | 0.754 | 2 |
+| B | 0.05 fs | 0.542 | 0.538 | 2 |
+
+For B the coarse step called for nearly the nominal torque. Both finer steps chose the maximum. For A every step chose zero, even as the measured speeds changed. Heating and motion were refined together, so this test cannot attribute the change to one of those stages alone. Each preparation has just one measured decision after release.
+
 ## Recreate the trajectories
 
 Use the [LAMMPS build instructions](bevel-flex.md#reproduce-the-comparison) in a checkout with the registered control decisions. Run each line in order. To use several cores, launch concurrent copies of the same stage and wait for all of them before continuing. Each process loads one serial shared library. Keep the same numerical build and source files for a study.

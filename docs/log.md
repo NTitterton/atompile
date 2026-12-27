@@ -2399,3 +2399,7 @@ The [one-cut diagnostic](repair-training.md#was-it-better-to-install-the-cut-eve
 ## 2026-12-27 · Compare a fixed cut with hand edits
 
 The [manual repair example](repairs.md#make-two-edits-on-a-cpu) now measures cuts 000/059 at the opening mount as a separate option with no influence on selection. All eight additional launch records across 20 and 5 fs agreed exactly with an independent run of the CPU wheel. The fixed control scored 59.05% at 5 fs versus 59.21% after two manual edits.
+
+## 2026-12-27 · Refine heating and the first motor decision
+
+Completed [coupled-noise comparisons](bevel-launch.md#what-changed-when-the-step-was-halved-twice) across three flexible gear mountings and two seeds. Moving from 0.20 to 0.10 to 0.05 fs reduced the median peak energy residual from 0.31919 to 0.07655 to 0.02047 eV. For the second shifted preparation both finer steps called for twice the load torque after 0.5 ps. The coarse step called for 0.960 times the load. Both hosts reproduced the audit.
