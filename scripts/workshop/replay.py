@@ -125,8 +125,9 @@ def attribution(info, history, pin):
         if (
             not pin
             or len(pin) != 64
+            or any(c not in "0123456789abcdef" for c in pin)
             or source["model"] != pin
-            or name not in assess.names()
+            or name not in command.POLICIES
             or not history.finished
         ):
             raise ValueError("Supply the matching adapter manifest digest for a live session")
@@ -147,7 +148,7 @@ def attribution(info, history, pin):
         raise ValueError("Expected a live model run")
     if source["kind"] == "manual":
         return dict(kind="manual")
-    if source["kind"] != "replayed_actions" or source["policy"] not in ("base", "sft", "league"):
+    if source["kind"] != "replayed_actions" or source["policy"] not in command.POLICIES:
         raise ValueError("Different command source")
     return dict(kind="replayed_actions", policy=source["policy"])
 

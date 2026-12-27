@@ -81,3 +81,14 @@ def test_attribution_and_html_safety(view, tmp_path):
     assert "fetch(" not in text
     with pytest.raises(FileExistsError):
         view.write(original, file)
+
+
+def test_accepts_only_supported_recorded_actions(view):
+    for name in command.POLICIES:
+        source = dict(kind="replayed_actions", policy=name)
+        assert view.attribution({"model": source}, None, None) == source
+    with pytest.raises(ValueError, match="command source"):
+        view.attribution({"model": dict(kind="replayed_actions", policy="unknown")}, None, None)
+    with pytest.raises(ValueError, match="manifest"):
+        pin = "z" * 64
+        view.attribution({"model": dict(kind="live", policy="gain", model=pin)}, None, pin)

@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+POLICIES = ("base", "sft", "league", "random", "gain", "preference")
+
 
 def configure(parser):
     parser.add_argument(
@@ -24,7 +26,7 @@ def configure(parser):
     )
     parser.add_argument(
         "--policy",
-        choices=("base", "sft", "league", "random", "gain", "preference"),
+        choices=POLICIES,
         help="Action source in --example (default league or gain)",
     )
     parser.add_argument(

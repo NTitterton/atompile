@@ -135,7 +135,8 @@ def test_peft_roundtrip_in_native_120b_architecture(monkeypatch, tmp_path):
         hf.RepairPolicy(model, tok, root, sha256=pin)
 
 
-def test_repair_log_can_be_replayed(monkeypatch, tmp_path):
+@pytest.mark.parametrize("name", ("league", "gain", "random", "preference"))
+def test_repair_log_can_be_replayed(monkeypatch, tmp_path, name):
     import json
     from contextlib import nullcontext
     from pathlib import Path
@@ -147,7 +148,7 @@ def test_repair_log_can_be_replayed(monkeypatch, tmp_path):
 
     policy = object.__new__(hf.RepairPolicy)
     policy.model = fixture()
-    policy.policy = "league"
+    policy.policy = name
     policy.sha256 = "1" * 64
     policy.tokenizer = SimpleNamespace(encode=lambda *args, **kwargs: [1, 3, 4, 7, 2, 3, 9, 11])
     policy.grammar = dict(template="problem {prompt}", token_ids=list(range(61)))

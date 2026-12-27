@@ -102,6 +102,13 @@ python scripts/workshop/design.py runs/credit-example --policy gain --model-sha2
 
 For the [Transformers interface](repair-training.md#use-an-existing-transformers-model) supply the complete `repair-credit` directory, its manifest hash and one of `gain`, `random` or `preference`. The [model card](../cards/repair-credit.md) also shows how to replay the recorded actions on a CPU.
 
+To inspect the motion of this example, export the same session on the computer that ran it. Compare the attempted edits as well as the machine the controller kept. Use `--model-sha256` only for live predictions. For a replay from `example.json`, supply the session folder and omit the model hash.
+
+```sh
+python scripts/workshop/replay.py runs/credit-example --model-sha256 "$MODEL" \
+    --out runs/credit-example.html
+```
+
 ## Replay the released comparisons
 
 The [Edit Credit dataset](../cards/edit-credit.md) keeps the 2,304 training prompts, exact commands and both labels. It also keeps every group of four replies from 288 live decisions. Leave the last five fields out of the supervised loss on masked rows. For preference learning, filter to `eligible`. Check the [optimizer](../src/nanollm/workshop/preferences.py) before using a generic preference trainer. Its probability calculation masks illegal numbers independently at each position.
