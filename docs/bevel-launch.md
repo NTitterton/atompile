@@ -37,6 +37,27 @@ For each mounting, use the [same minimizer and marked anchors](bevel-flex.md#wha
 
 Keep the instantaneous velocities from heating and add the requested rotational velocity to each gear atom at its current location. Leave the tube velocities unchanged. Remove the heat bath for the entire drive. Both directions and all controllers at a given mounting share the same starting coordinates and underlying thermal velocities.
 
+### Does a finer bath step reduce the heating error?
+
+The [heating check](../configs/bevel-bath.json) follows a nonzero energy residual in the first 0.25 ps. During preparation only the heat bath supplies energy. Sum its net contributions to kinetic energy, then subtract the change in **total** energy of the particles. Compare the maximum absolute residual during 1 ps across 0.2, 0.1 and 0.05 fs steps. Keep the same two seeds in all three assemblies. With the shifted mounting also start program 59 in the forward direction and inspect the next motor decision at 0.5 ps.
+
+Changing the number of random draws with the step size would change the heating history. Instead, take each original standard normal `z` and one independent normal `u`. For two half steps with velocity decay factor `c` per half step, use
+
+```text
+a = (c z + u) / sqrt(1 + c²)
+b = (z − c u) / sqrt(1 + c²)
+```
+
+The two rows have unit length and zero dot product. For Gaussian inputs this gives two independent standard normals. When damping is the only process, the first kick decays by `c` before the second. Their combined standardized kick `(c a + b) / sqrt(1 + c²)` recovers `z`. Repeat the split for the finer pair. Interatomic forces act between kicks, so the positions and temperatures are still free to diverge.
+
+The [driver](../scripts/bath_refine.py) replays the first quarter ps of the centered warm-a preparation at the original step, rejecting any difference in the samples or arrays. New measurements require the original LAMMPS build and launch checkpoints. The final audit verifies those records and the new checkpoints without another integration.
+
+```sh
+python scripts/bath_refine.py control
+python scripts/bath_refine.py run
+python scripts/bath_refine.py verify
+```
+
 ## Recreate the trajectories
 
 Use the [LAMMPS build instructions](bevel-flex.md#reproduce-the-comparison) in a checkout with the registered control decisions. Run each line in order. To use several cores, launch concurrent copies of the same stage and wait for all of them before continuing. Each process loads one serial shared library. Keep the same numerical build and source files for a study.

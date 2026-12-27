@@ -2170,3 +2170,9 @@ The [pitch reader](bevel-launch.md#reconstruct-a-motor-command-from-the-public-t
 ## 2026-12-27 · Locate the speed reversal on the moving gear
 
 In two [unheated launches](bevel-launch.md#when-does-the-shaft-end-turn-backward) the end and outer tooth sites moved in opposite directions at 5 of 18 command instants per run. The application at 1 ps was the maximum torque in both directions. The display recovered all 1,120,212 forward coordinate components after rounding to 0.01 Å. Native canvas tests covered both trajectories, narrow and wide layouts, the two shafts, seeking, playback and the terminal sample. All eight reader and export checks passed on each host.
+
+## 2026-12-27 · Match the random heat input across timesteps
+
+Registered a [thermal check](bevel-launch.md#does-a-finer-bath-step-reduce-the-heating-error) for the six preparations. Repeating the first 1,250 steps of the centered warm-a control matched every original sample and all endpoint arrays on the integration host. The study splits each Gaussian kick in two and then in four, retaining the coarser forcing. It includes 210,000 additional integration steps and two short starting tests at each resolution.
+
+The full local suite before the new thermal checks passed 1,667 tests with five PettingZoo advisories about differing observations and actions. Both hosts passed the 18 focused tests, including five new checks on the random increments, energy balance and schedule.

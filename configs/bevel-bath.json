@@ -1,0 +1,16 @@
+{
+  "format": "bevel-bath-v1",
+  "origin": "45a65db4d47df2e0042ffe77ab56fad28840763ef844fb9474f724a3b9f42c93",
+  "purpose": "After observing a nonzero energy residual in heating, repeat the six preparations using two finer steps. Couple the Gaussian bath increments before comparing integration errors.",
+  "halvings": [0, 1, 2],
+  "bridge_seed": 347051,
+  "friction_per_ps": 10,
+  "step_fs": 0.2,
+  "program": 59,
+  "load_pn_nm": 810,
+  "diagnostic_ps": 0.5,
+  "primary": "For each assembly and seed, record the largest absolute discrepancy in eV between cumulative bath energy and the energy change during 1 ps. Compare 0.2, 0.1 and 0.05 fs. Report every trajectory and the median across the six at each step.",
+  "secondary": "Keep all start and end energies, kinetic temperatures, heat, matched free-site RMS Cartesian separation at 1 ps and graph warnings. For the two shifted preparations also compare the input and rim readings at the next command time after starting program 59 in the forward direction at each integration step.",
+  "control": "Replay the first 0.25 ps of center warm-a with zero halvings. Require every sample and endpoint to equal the original arrays. Preserve every coarser random draw exactly before splitting with independent Gaussian bridges. Use the same extra streams across the three geometries.",
+  "limits": "Check numerical sensitivity. Neither a short trajectory with a classical thermostat nor a decrease in energy residual demonstrates equilibrium or later agreement of the controller."
+}
