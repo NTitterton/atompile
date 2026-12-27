@@ -100,3 +100,33 @@ DRIVE_DIR=artifacts/experiments/bevel-launch
 DRIVE_SHA=$(python -c 'import json; print(json.load(open("reports/bevel-launch-dataset.json"))["sha256"])')
 python scripts/check_launch.py "$DRIVE_DIR" --sha256 "$DRIVE_SHA" --out reports/bevel-launch-audit.json
 ```
+
+## Can an average speed reading help?
+
+In the first 9 ps, program 59 applied either zero torque or the maximum torque at **17 of 18** forward updates and **16 of 18** reverse updates. At those instants, the average absolute difference between drive end and rim speed was 1.63 and 1.60 times the target speed respectively. These readings come from the finer unheated launches. The coarser calculation gave the same saturation counts. We examined these openings before deciding on a longer comparison.
+
+The [follow-up](../configs/bevel-pitch.json) keeps the same motor, gain, mounting, input limit and 810 pN nm nominal load. The controller still receives one number every 0.5 ps. Change what it measures.
+
+| Policy | Information at time $t$ | First command |
+| --- | --- | --- |
+| Instant | Current angular speed of the input end | Target speed assumed at start |
+| Average | Change in the input end angle since $t - 0.5$ ps, divided by 0.5 ps | Same |
+
+Neither policy gets to read the output or the teeth. Use the original 9 ps of unheated motion for the instantaneous controller, then [continue it](../scripts/bevel_pitch.py) without a reset to 36 ps. Restart the averaging controller from the identical initial positions, velocities and forces. The saved simulation must match every reading and atomic state in the first 0.5 ps except for the new command at its endpoint. That command affects the next interval. Repeating in both directions at both 0.1 and 0.2 fs requires 1,890,000 additional full-assembly force steps. The duration is the **target time** for one tooth to pass, irrespective of how far the output actually travels.
+
+For each interval, measure the output angle change divided by the requested signed angular travel. The primary error is its absolute difference from one, averaged over all 72 intervals. Compare the errors for averaging minus instantaneous control. Report each sign and their mean at 0.1 fs. A negative change favors averaging. The 0.2 fs comparison checks numerical sensitivity. Also report the first 18 intervals and the remaining 54, clipping, motion of the rim, mesh forces and work. An output that overshoots can dissipate extra energy in the viscous load while doing worse at following the requested speed.
+
+### Continue a measured launch
+
+The [runner](../scripts/bevel_pitch.py) needs the original unheated 59 trajectories and the shifted relaxation on their original host. It keeps the same integrator and impulse timing. The [analysis](../scripts/pitch_results.py) reconstructs the estimated speed and impulse for every step. It repeats the energy and constraint checks, including all atomic coordinates every 0.25 ps. Optional replay evaluates each saved state again with a separate LAMMPS build.
+
+```sh
+python scripts/bevel_pitch.py --list
+python scripts/bevel_pitch.py --name p59-coarse-forward-average --limit 2
+python scripts/bevel_pitch.py
+python scripts/pitch_results.py
+python scripts/pitch_results.py --verify --recompute reports/bevel-pitch-replay.json
+python scripts/pitch_results.py --read
+```
+
+Run one process per trajectory or start several copies without `--name`. Each one claims the next available trajectory. The two launch folders stay separate. Supply both when rechecking atomic positions and forces. The final command only reviews the summary and the compressed records.

@@ -2144,3 +2144,7 @@ The [static comparison](../configs/static-load.json) will use the original, dire
 ## 2026-12-27 · Recover static load trials from tables
 
 The [table reader and replay](static-load.md#inspect-the-forces-without-running-lammps) recovered the 15,792 sites, 31,584 force vectors, topology, optimization history and torque observations of the loaded pilot from a two-split test fixture. All 11 checks passed on the Mac and Spark. The scheduled multi-design panel still depends on the Rivals selection.
+
+## 2026-12-27 · Change the speed measurement, keep the motor
+
+The first 9 ps of unheated flexible motion saturated program 59's command on 33 of 36 readings across both directions. The [longer comparison](bevel-launch.md#can-an-average-speed-reading-help) will test feedback from the angular displacement over each preceding interval. Keep the arm selected by the earlier rigid game, both load signs, the same update times and a full 36 ps per trajectory. Score tracking at the output, which neither controller observes. Both machines passed 24 launch and feedback tests.

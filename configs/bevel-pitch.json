@@ -1,0 +1,26 @@
+{
+  "version": "bevel-pitch-v1",
+  "source": "45a65db4d47df2e0042ffe77ab56fad28840763ef844fb9474f724a3b9f42c93",
+  "program": 59,
+  "method": [
+    "instant",
+    "average"
+  ],
+  "load_pn_nm": [
+    810,
+    -810
+  ],
+  "preparations": [
+    "refined",
+    "coarse"
+  ],
+  "duration_ps": 36,
+  "checkpoint_ps": 0.25,
+  "command_ps": 0.5,
+  "origin": "Follow-up after examining end and rim speed, output progress and clipping in the first 9 ps. Use the existing shifted design, feedback gain 10, limit 2, bias 1.25. Keep the output load and its speed target unchanged. Both start at speed with no heat preparation.",
+  "policy": "Instant reads the input end speed at each update. Average divides its angular travel during the previous 0.5 ps by 0.5 ps. Both use the exact target speed at time zero. Neither observes the output or any rim.",
+  "history": "Instant continues the measured quarter pitch without a reset. Average restarts from the same full atomic state at t=0. Require agreement up to its first controller decision on the original host.",
+  "primary": "Mean absolute error of signed output end speed relative to target, using angular travel over each of the 72 complete half-ps intervals. Compare average minus instant, mean of both signs at 0.1 fs. Report both signs separately and repeat at 0.2 fs. A negative difference favors averaging.",
+  "secondary": "Fraction of commands at bounds. Same interval errors at the input end and each rim, maximum reaction and phase drift, positive and net supplied work, load work and energy residual, contact graph checks, angle at end. Quantify changes on common prefixes and last three quarters separately.",
+  "scope": "One flexible assembly over one nominal pitch interval with a prescribed start and previously selected gain. Output travel may fall short. Describe within-run contrasts only. These simulations do not establish energetic efficiency over a cycle or stability in long service."
+}
