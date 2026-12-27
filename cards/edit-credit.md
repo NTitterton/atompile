@@ -36,6 +36,10 @@ for policy in ("gain", "random"):
 
 Each command is evaluated exactly as written, without the continuous displacement used when exploring possible repairs. `gain` is true when the score strictly improves on `parent_score`. `random` selects as many commands within each seed, strategy and fault. The same command can receive both labels. Both fits learn the first number from **every** row. The mask applies only to the subsequent five numbers. See [the training weights](https://github.com/NTitterton/atompile/blob/main/docs/repair-credit.md#which-decisions-contribute-to-the-gradient). Join `id` to the [Rivals](https://huggingface.co/datasets/nicktitterton/atompile/tree/rivals) training decisions and exact command measurements.
 
+## How much did the readings help?
+
+For the original self-play policy, compare `blind_league` here with `league` in Repairs on the same session indices. On the transfer panel the [model with readings](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#did-seeing-the-readings-help-on-transfer) passed 294 of 384 launches and the blind policy passed 258. They both averaged 65.52% delivered work on their 257 common successes. Both used an external selector with access to the simulation results.
+
 ## Evaluate on two attempts
 
 - `sessions` has the opening, installation, three scores and selected machine. `choice` is 0 for the unchanged machine, 1 for attempt one or 2 for attempt two. Earlier choices win ties. The second proposal always edits the first.

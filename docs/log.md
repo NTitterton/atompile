@@ -2387,3 +2387,7 @@ All 96 first prompts in Repairs have a nearest pair. A reader implementing the t
 ## 2026-12-27 · Commit the matched training comparison
 
 Selected three [sets of 96 machines](repair-credit.md#did-the-selected-builds-change) after two attempted commands. Only the model taught on productive commands kept changes to the starting register, on 26 machines. All retained edits still used cuts 000/059. Both computers verified the choice file before the finer simulations.
+
+## 2026-12-27 · Measure the benefit of motion feedback
+
+Both hosts reproduced the [withheld readings comparison](repair-training.md#did-seeing-the-readings-help-on-transfer). After remounting, the self-play adapter passed 294 of 384 launches with feedback and 258 without. The transfer score difference was +0.04948 [0.02776, 0.07381]. The supervised adapter benefited too. The difference between the two improvements is uncertain.

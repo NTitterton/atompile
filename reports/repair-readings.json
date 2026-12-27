@@ -1,0 +1,895 @@
+{
+  "plan": "997fe70095a7d753f9f712e8ba073962a78981a0f152a6f92ecc8cd9bd5a2457",
+  "models": {
+    "supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+    "updates": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "base": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "sft": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+    "league": "2ca36e014570b567a15491f8bb902528963ed4e980e2bbf75cfe25e2e7417fba"
+  },
+  "commitments": {
+    "readings": "8775532cffaf66f5593b60027d751a8a37e8d814ef0715a997eacccf4800f187",
+    "blind": "a856a5c712e934e329ee06fd0667f8e049e540a9549a27833d4c5e5c2ab051b2"
+  },
+  "sessions": 96,
+  "opening": {
+    "sft": {
+      "first_answer": 39,
+      "first_physical_fields": 66,
+      "first_build": 66,
+      "blind_correct": 43,
+      "readings_correct": 60,
+      "same_deployment": 77,
+      "blind_tokens": 121120,
+      "readings_tokens": 157713
+    },
+    "league": {
+      "first_answer": 63,
+      "first_physical_fields": 82,
+      "first_build": 82,
+      "blind_correct": 43,
+      "readings_correct": 50,
+      "same_deployment": 83,
+      "blind_tokens": 120906,
+      "readings_tokens": 157624
+    }
+  },
+  "panels": {
+    "same": {
+      "replay": "61c67ec33faaf6a0c23bb530a138c90170a9cc0e46355893fee7bf66ab3df03a",
+      "summaries": {
+        "opening": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 225,
+          "complete": 43,
+          "means": {
+            "score": 0.3459555459441641,
+            "complete": 0.4479166666666667,
+            "mean_credit": 0.3942492229012932,
+            "pass_rate": 0.5859375
+          },
+          "by_seed": {
+            "score": [
+              0.3459555459441641
+            ],
+            "complete": [
+              0.4479166666666667
+            ],
+            "mean_credit": [
+              0.3942492229012932
+            ],
+            "pass_rate": [
+              0.5859375
+            ]
+          },
+          "status": {
+            "completed": 380,
+            "collision": 4
+          },
+          "failures": {
+            "clearance": 99,
+            "support": 116,
+            "phase": 28,
+            "collision": 4
+          },
+          "passes_by_case": [
+            53,
+            62,
+            53,
+            57
+          ],
+          "delivered_by_case": [
+            0.3759728544606431,
+            0.4323657930206333,
+            0.37245913080156456,
+            0.3961991133223317
+          ]
+        },
+        "sft": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 304,
+          "complete": 61,
+          "means": {
+            "score": 0.47022136776471085,
+            "complete": 0.6354166666666666,
+            "mean_credit": 0.5234480989831681,
+            "pass_rate": 0.7916666666666666
+          },
+          "by_seed": {
+            "score": [
+              0.47022136776471085
+            ],
+            "complete": [
+              0.6354166666666666
+            ],
+            "mean_credit": [
+              0.5234480989831681
+            ],
+            "pass_rate": [
+              0.7916666666666666
+            ]
+          },
+          "status": {
+            "completed": 383,
+            "collision": 1
+          },
+          "failures": {
+            "support": 60,
+            "clearance": 57,
+            "phase": 4,
+            "collision": 1
+          },
+          "passes_by_case": [
+            73,
+            80,
+            79,
+            72
+          ],
+          "delivered_by_case": [
+            0.5059194567565792,
+            0.5499496338400179,
+            0.5430164752738483,
+            0.49490683006222663
+          ]
+        },
+        "league": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 317,
+          "complete": 64,
+          "means": {
+            "score": 0.49280809496817457,
+            "complete": 0.6666666666666666,
+            "mean_credit": 0.5472130607186086,
+            "pass_rate": 0.8255208333333334
+          },
+          "by_seed": {
+            "score": [
+              0.49280809496817457
+            ],
+            "complete": [
+              0.6666666666666666
+            ],
+            "mean_credit": [
+              0.5472130607186086
+            ],
+            "pass_rate": [
+              0.8255208333333334
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "support": 50,
+            "clearance": 47,
+            "phase": 2
+          },
+          "passes_by_case": [
+            77,
+            84,
+            82,
+            74
+          ],
+          "delivered_by_case": [
+            0.5342474281786033,
+            0.579060047445473,
+            0.564858076694784,
+            0.5106866905555737
+          ]
+        },
+        "blind_sft": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 272,
+          "complete": 52,
+          "means": {
+            "score": 0.41393267951843143,
+            "complete": 0.5416666666666666,
+            "mean_credit": 0.4698596437387937,
+            "pass_rate": 0.7083333333333334
+          },
+          "by_seed": {
+            "score": [
+              0.41393267951843143
+            ],
+            "complete": [
+              0.5416666666666666
+            ],
+            "mean_credit": [
+              0.4698596437387937
+            ],
+            "pass_rate": [
+              0.7083333333333334
+            ]
+          },
+          "status": {
+            "completed": 383,
+            "collision": 1
+          },
+          "failures": {
+            "support": 89,
+            "clearance": 71,
+            "phase": 15,
+            "collision": 1
+          },
+          "passes_by_case": [
+            66,
+            73,
+            69,
+            64
+          ],
+          "delivered_by_case": [
+            0.4598347088322377,
+            0.5026964698712278,
+            0.4769153180470919,
+            0.4399920782046172
+          ]
+        },
+        "blind_league": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 283,
+          "complete": 57,
+          "means": {
+            "score": 0.4391147908211071,
+            "complete": 0.59375,
+            "mean_credit": 0.48796827242044855,
+            "pass_rate": 0.7369791666666666
+          },
+          "by_seed": {
+            "score": [
+              0.4391147908211071
+            ],
+            "complete": [
+              0.59375
+            ],
+            "mean_credit": [
+              0.48796827242044855
+            ],
+            "pass_rate": [
+              0.7369791666666666
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "clearance": 62,
+            "support": 85,
+            "phase": 5
+          },
+          "passes_by_case": [
+            69,
+            76,
+            72,
+            66
+          ],
+          "delivered_by_case": [
+            0.47908359553399205,
+            0.522241898738253,
+            0.4961250292154977,
+            0.4544225661940513
+          ]
+        }
+      },
+      "observations_minus_blind": {
+        "sft": {
+          "grade": {
+            "left": 0.47022136776471085,
+            "right": 0.41393267951843143,
+            "delta": 0.056288688246279396,
+            "interval": [
+              0.024266443948100933,
+              0.08889538026759439
+            ],
+            "installations": 96,
+            "higher": 15,
+            "lower": 4,
+            "by_opening": [
+              0.17835902233642442,
+              0.0,
+              0.11388430379109417,
+              0.045488803350157855,
+              0.0,
+              0.0
+            ]
+          },
+          "passes": {
+            "left": 0.7916666666666666,
+            "right": 0.7083333333333334,
+            "delta": 0.08333333333333333,
+            "interval": [
+              0.028645833333333332,
+              0.13802083333333334
+            ],
+            "installations": 96,
+            "higher": 15,
+            "lower": 4,
+            "by_opening": [
+              0.234375,
+              0.0,
+              0.21875,
+              0.046875,
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "left": 0.6354166666666666,
+            "right": 0.5416666666666666,
+            "delta": 0.09375,
+            "interval": [
+              0.041666666666666664,
+              0.14583333333333334
+            ],
+            "installations": 96,
+            "higher": 10,
+            "lower": 1,
+            "by_opening": [
+              0.3125,
+              0.0,
+              0.125,
+              0.125,
+              0.0,
+              0.0
+            ]
+          },
+          "shared": {
+            "observations": 260,
+            "left": {
+              "average": 0.6635473356096001,
+              "work_ev": 11062.143136895622,
+              "supply_ev": 16667.77881072826,
+              "fraction": 0.6636843014604588
+            },
+            "right": {
+              "average": 0.6652924681587438,
+              "work_ev": 11069.607477364492,
+              "supply_ev": 16635.31272607985,
+              "fraction": 0.665428276560754
+            },
+            "left_only": 44,
+            "right_only": 12
+          }
+        },
+        "league": {
+          "grade": {
+            "left": 0.49280809496817457,
+            "right": 0.4391147908211071,
+            "delta": 0.0536933041470675,
+            "interval": [
+              0.02993223071613409,
+              0.0800113147114825
+            ],
+            "installations": 96,
+            "higher": 12,
+            "lower": 1,
+            "by_opening": [
+              0.26343334412184527,
+              0.0,
+              0.058726480760559835,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "passes": {
+            "left": 0.8255208333333334,
+            "right": 0.7369791666666666,
+            "delta": 0.08854166666666667,
+            "interval": [
+              0.046875,
+              0.13020833333333334
+            ],
+            "installations": 96,
+            "higher": 12,
+            "lower": 1,
+            "by_opening": [
+              0.421875,
+              0.0,
+              0.109375,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "left": 0.6666666666666666,
+            "right": 0.59375,
+            "delta": 0.07291666666666667,
+            "interval": [
+              0.041666666666666664,
+              0.11458333333333333
+            ],
+            "installations": 96,
+            "higher": 7,
+            "lower": 0,
+            "by_opening": [
+              0.375,
+              0.0,
+              0.0625,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "shared": {
+            "observations": 280,
+            "left": {
+              "average": 0.663213217107517,
+              "work_ev": 11856.904345769035,
+              "supply_ev": 17859.19949868451,
+              "fraction": 0.6639101795487755
+            },
+            "right": {
+              "average": 0.663213217107517,
+              "work_ev": 11856.904345769035,
+              "supply_ev": 17859.19949868451,
+              "fraction": 0.6639101795487755
+            },
+            "left_only": 37,
+            "right_only": 3
+          }
+        }
+      },
+      "league_minus_supervised_gap": {
+        "left": 0.0536933041470675,
+        "right": 0.056288688246279396,
+        "delta": -0.002595384099211897,
+        "interval": [
+          -0.028306441920758832,
+          0.023240457337898656
+        ],
+        "installations": 96,
+        "higher": 7,
+        "lower": 8,
+        "by_opening": [
+          0.08507432178542079,
+          0.0,
+          -0.055157823030534334,
+          -0.045488803350157855,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "transfer": {
+      "replay": "26f3fffcec0a69c0f78b494256ec938409b5c78259df2cebbc76c1395115efe6",
+      "summaries": {
+        "opening": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 225,
+          "complete": 41,
+          "means": {
+            "score": 0.3389211637536442,
+            "complete": 0.4270833333333333,
+            "mean_credit": 0.3937244131520284,
+            "pass_rate": 0.5859375
+          },
+          "by_seed": {
+            "score": [
+              0.3389211637536442
+            ],
+            "complete": [
+              0.4270833333333333
+            ],
+            "mean_credit": [
+              0.3937244131520284
+            ],
+            "pass_rate": [
+              0.5859375
+            ]
+          },
+          "status": {
+            "completed": 380,
+            "collision": 4
+          },
+          "failures": {
+            "clearance": 101,
+            "support": 126,
+            "phase": 18,
+            "collision": 4
+          },
+          "passes_by_case": [
+            58,
+            62,
+            45,
+            60
+          ],
+          "delivered_by_case": [
+            0.411919004162511,
+            0.4289608391877034,
+            0.3196278743949876,
+            0.41438993486291137
+          ]
+        },
+        "sft": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 281,
+          "complete": 54,
+          "means": {
+            "score": 0.42272553650235306,
+            "complete": 0.5625,
+            "mean_credit": 0.47876478875446055,
+            "pass_rate": 0.7317708333333334
+          },
+          "by_seed": {
+            "score": [
+              0.42272553650235306
+            ],
+            "complete": [
+              0.5625
+            ],
+            "mean_credit": [
+              0.47876478875446055
+            ],
+            "pass_rate": [
+              0.7317708333333334
+            ]
+          },
+          "status": {
+            "completed": 381,
+            "collision": 3
+          },
+          "failures": {
+            "support": 79,
+            "clearance": 65,
+            "phase": 9,
+            "collision": 3
+          },
+          "passes_by_case": [
+            75,
+            75,
+            64,
+            67
+          ],
+          "delivered_by_case": [
+            0.5099659745722008,
+            0.5105299020465738,
+            0.4380074537900413,
+            0.45655582460902616
+          ]
+        },
+        "league": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 294,
+          "complete": 55,
+          "means": {
+            "score": 0.4389253795812307,
+            "complete": 0.5729166666666666,
+            "mean_credit": 0.5026251653018422,
+            "pass_rate": 0.765625
+          },
+          "by_seed": {
+            "score": [
+              0.4389253795812307
+            ],
+            "complete": [
+              0.5729166666666666
+            ],
+            "mean_credit": [
+              0.5026251653018422
+            ],
+            "pass_rate": [
+              0.765625
+            ]
+          },
+          "status": {
+            "completed": 381,
+            "collision": 3
+          },
+          "failures": {
+            "support": 65,
+            "clearance": 58,
+            "phase": 7,
+            "collision": 3
+          },
+          "passes_by_case": [
+            77,
+            80,
+            67,
+            70
+          ],
+          "delivered_by_case": [
+            0.5251648572513995,
+            0.5460572391286357,
+            0.46017669246451437,
+            0.4791018723628191
+          ]
+        },
+        "blind_sft": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 260,
+          "complete": 49,
+          "means": {
+            "score": 0.38898641041989807,
+            "complete": 0.5104166666666666,
+            "mean_credit": 0.44458399113160674,
+            "pass_rate": 0.6770833333333334
+          },
+          "by_seed": {
+            "score": [
+              0.38898641041989807
+            ],
+            "complete": [
+              0.5104166666666666
+            ],
+            "mean_credit": [
+              0.44458399113160674
+            ],
+            "pass_rate": [
+              0.6770833333333334
+            ]
+          },
+          "status": {
+            "completed": 383,
+            "collision": 1
+          },
+          "failures": {
+            "support": 99,
+            "clearance": 81,
+            "phase": 12,
+            "collision": 1
+          },
+          "passes_by_case": [
+            71,
+            69,
+            56,
+            64
+          ],
+          "delivered_by_case": [
+            0.4852754025685042,
+            0.4711529823777692,
+            0.38524602400894953,
+            0.43666155557120395
+          ]
+        },
+        "blind_league": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 258,
+          "complete": 50,
+          "means": {
+            "score": 0.38944959971225135,
+            "complete": 0.5208333333333334,
+            "mean_credit": 0.44006342625815803,
+            "pass_rate": 0.671875
+          },
+          "by_seed": {
+            "score": [
+              0.38944959971225135
+            ],
+            "complete": [
+              0.5208333333333334
+            ],
+            "mean_credit": [
+              0.44006342625815803
+            ],
+            "pass_rate": [
+              0.671875
+            ]
+          },
+          "status": {
+            "completed": 382,
+            "collision": 2
+          },
+          "failures": {
+            "clearance": 73,
+            "support": 101,
+            "phase": 8,
+            "collision": 2
+          },
+          "passes_by_case": [
+            69,
+            68,
+            58,
+            63
+          ],
+          "delivered_by_case": [
+            0.4699415423058617,
+            0.4635776311349125,
+            0.39791406080894937,
+            0.42882047078290847
+          ]
+        }
+      },
+      "observations_minus_blind": {
+        "sft": {
+          "grade": {
+            "left": 0.42272553650235306,
+            "right": 0.38898641041989807,
+            "delta": 0.03373912608245503,
+            "interval": [
+              0.005161137723626803,
+              0.0635864018544361
+            ],
+            "installations": 96,
+            "higher": 12,
+            "lower": 7,
+            "by_opening": [
+              0.13507232765860183,
+              0.0,
+              0.0376018219697489,
+              0.029760606866379477,
+              0.0,
+              0.0
+            ]
+          },
+          "passes": {
+            "left": 0.7317708333333334,
+            "right": 0.6770833333333334,
+            "delta": 0.0546875,
+            "interval": [
+              0.0026041666666666665,
+              0.10677083333333333
+            ],
+            "installations": 96,
+            "higher": 12,
+            "lower": 5,
+            "by_opening": [
+              0.203125,
+              0.0,
+              0.078125,
+              0.046875,
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "left": 0.5625,
+            "right": 0.5104166666666666,
+            "delta": 0.052083333333333336,
+            "interval": [
+              0.010416666666666666,
+              0.09375
+            ],
+            "installations": 96,
+            "higher": 6,
+            "lower": 1,
+            "by_opening": [
+              0.1875,
+              0.0,
+              0.0625,
+              0.0625,
+              0.0,
+              0.0
+            ]
+          },
+          "shared": {
+            "observations": 246,
+            "left": {
+              "average": 0.6551428598663134,
+              "work_ev": 10595.566733331838,
+              "supply_ev": 16173.009600735677,
+              "fraction": 0.6551388390228784
+            },
+            "right": {
+              "average": 0.6576808539101117,
+              "work_ev": 10603.5166703012,
+              "supply_ev": 16126.298668858333,
+              "fraction": 0.6575294733178769
+            },
+            "left_only": 35,
+            "right_only": 14
+          }
+        },
+        "league": {
+          "grade": {
+            "left": 0.4389253795812307,
+            "right": 0.38944959971225135,
+            "delta": 0.049475779868979296,
+            "interval": [
+              0.027756764438122937,
+              0.07381027570919556
+            ],
+            "installations": 96,
+            "higher": 12,
+            "lower": 1,
+            "by_opening": [
+              0.23931418955910555,
+              0.0,
+              0.05754048965477017,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "passes": {
+            "left": 0.765625,
+            "right": 0.671875,
+            "delta": 0.09375,
+            "interval": [
+              0.059895833333333336,
+              0.13020833333333334
+            ],
+            "installations": 96,
+            "higher": 12,
+            "lower": 1,
+            "by_opening": [
+              0.453125,
+              0.0,
+              0.109375,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "left": 0.5729166666666666,
+            "right": 0.5208333333333334,
+            "delta": 0.052083333333333336,
+            "interval": [
+              0.020833333333333332,
+              0.08333333333333333
+            ],
+            "installations": 96,
+            "higher": 5,
+            "lower": 0,
+            "by_opening": [
+              0.25,
+              0.0,
+              0.0625,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "shared": {
+            "observations": 257,
+            "left": {
+              "average": 0.6551707376902953,
+              "work_ev": 10959.16979709728,
+              "supply_ev": 16711.859703796435,
+              "fraction": 0.6557720081031846
+            },
+            "right": {
+              "average": 0.6551707376902953,
+              "work_ev": 10959.16979709728,
+              "supply_ev": 16711.859703796435,
+              "fraction": 0.6557720081031846
+            },
+            "left_only": 37,
+            "right_only": 1
+          }
+        }
+      },
+      "league_minus_supervised_gap": {
+        "left": 0.049475779868979296,
+        "right": 0.03373912608245503,
+        "delta": 0.015736653786524262,
+        "interval": [
+          -0.005791894111561709,
+          0.03861244024392534
+        ],
+        "installations": 96,
+        "higher": 10,
+        "lower": 5,
+        "by_opening": [
+          0.1042418619005038,
+          0.0,
+          0.01993866768502127,
+          -0.029760606866379477,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

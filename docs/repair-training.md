@@ -402,6 +402,23 @@ For self-play the readings changed the deployment on 13 requests. The selector h
 BLIND=a856a5c712e934e329ee06fd0667f8e049e540a9549a27833d4c5e5c2ab051b2
 ```
 
+### Did seeing the readings help on transfer?
+
+**The self-play policy passed 36 more launches when it saw the readings.** Hiding the measured contact and launch rows still leaves the geometry, load, speed and installation errors in each prompt. The selector still physically evaluates each candidate. Both conditions deploy just one machine per request.
+
+| Policy | Readings in prompt | Score before remounting | Score after remounting | Passes after remounting / 384 | All four pass / 96 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Supervised | No | 0.41393 | 0.38899 | 260 | 49 |
+| Supervised | Yes | 0.47022 | 0.42273 | 281 | 54 |
+| Self-play | No | 0.43912 | 0.38945 | 258 | 50 |
+| Self-play | Yes | 0.49281 | 0.43893 | 294 | 55 |
+
+The [paired transfer estimate](../reports/repair-readings.json) for self-play was **+0.04948** with a 90% interval of [0.02776, 0.07381]. The score rose on 12 requests, fell on one and tied on 83. All the gain came from two openings, the intact pair and the one with follower 060. The policies passed 257 launches in common and both averaged 65.52% delivery on those passes. Another 37 succeeded only with readings, one only without them. Seeing the measurements helped choose when to switch cuts. We found no extra delivery on shared successes.
+
+Supervision alone also benefited, by +0.03374 [0.00516, 0.06359]. The difference between those two effects was +0.01574 [−0.00579, 0.03861]. These observations leave open how much self-play itself taught the designer to use feedback. Both policies trained with the readings present. Removing them also shortened the prompts and changed the batching.
+
+In both blind runs the first diagnosis was right 43 times. With readings that rose to 60 for supervision and 50 after self-play. Showing the measurements changed the first proposed machine on 30 and 14 requests respectively. Diagnosis, proposal and selection are different steps. The [Edit Credit archive](repair-credit.md#replay-the-released-comparisons) pairs the two blind conditions with the original [Repairs](#download-the-measured-game) sessions.
+
 ### Does the closest pair of atoms help diagnose a fault?
 
 The first prompt on each of the 96 installations is common to all three policies. A small [interpreter](../src/nanollm/workshop/sensors.py) using just the printed status, work check, clearance, support, speed ratio and phase recovers the first diagnosis **96 times**. It needs the ordering of the checks and the tie rule. In the [released first replies](#download-the-measured-game), GPT-OSS got 28 right before fitting, 60 after supervision and 50 after self-play. The classes include 42 passes, 38 clearance failures, nine support failures, five phase errors and two collisions.
