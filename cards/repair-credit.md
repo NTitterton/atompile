@@ -23,6 +23,10 @@ Can the way we select a repair example change what a large model learns? Each of
 
 The two supervised policies see 2,304 labeled diagnoses and 1,147 labeled commands. They share 621 commands. The [training study](https://github.com/NTitterton/atompile/blob/main/docs/repair-credit.md) describes the controls, comparison with the original model, and the reference policy for preference training. The root policy is the one named in the primary comparison. Use **one** policy per fresh base. Every folder contains a complete independent adapter, including the preference model.
 
+## What happened after remounting?
+
+On the same 96 [held-out installations](https://github.com/NTitterton/atompile/blob/main/docs/repair-credit.md#did-filtering-help-after-remounting), Random passed 292 of 384 launches, Gain passed 290 and Preference passed 287. The paired difference in the score for Gain minus Random was −0.00942 with a 90% interval of [−0.02156, +0.00160]. Gain raised the score in 18 cases and lowered it in 10. The two models selected identical builds in the other 68. These results give no clear advantage to filtering the demonstrations. The interval measures installation variation at fixed weights.
+
 ## Run a repair
 
 Use the [project checkout](https://github.com/NTitterton/atompile), native kernels, [GPU environment](https://github.com/NTitterton/atompile/blob/main/docs/training.md#execution) and pinned base checkpoint. The model only works with the [six field masks and observation format](https://github.com/NTitterton/atompile/blob/main/docs/repairs.md#six-numbers-for-a-repair). Keep the space between numbers empty. The two-step controller measures each choice before it asks for another one.

@@ -40,6 +40,10 @@ Each command is evaluated exactly as written, without the continuous displacemen
 
 For the original self-play policy, compare `blind_league` here with `league` in Repairs on the same session indices. On the transfer panel the [model with readings](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#did-seeing-the-readings-help-on-transfer) passed 294 of 384 launches and the blind policy passed 258. They both averaged 65.52% delivered work on their 257 common successes. Both used an external selector with access to the simulation results.
 
+## Where did a different register matter?
+
+[Gain and Random](https://github.com/NTitterton/atompile/blob/main/docs/repair-credit.md#did-filtering-help-after-remounting) differed only in the follower register on 22 chosen machines. Across those cases Gain passed 86 of 88 original starts and Random passed 83. After remounting those counts fell to 75 and 78. For a failure on a cold forward start, compare `transfer.027.gain` and `transfer.027.random` in `deployed` and `trials`. The support reaction reached 8.38 nN with Gain and 7.57 nN with Random. The limit was 8 nN. Across **all** 96 installations the primary paired score difference on transfer was −0.00942 with a 90% interval of [−0.02156, +0.00160].
+
 ## Evaluate on two attempts
 
 - `sessions` has the opening, installation, three scores and selected machine. `choice` is 0 for the unchanged machine, 1 for attempt one or 2 for attempt two. Earlier choices win ties. The second proposal always edits the first.

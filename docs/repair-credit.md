@@ -2,7 +2,7 @@
 
 **Question.** If we know what happened when someone executed a six-token command exactly, is that a better way to choose training examples than keeping the same number at random?
 
-[The original fit](repair-training.md#what-did-the-supervised-model-learn) missed a simple hold rule on validation exact matches. In the [label audit](repair-training.md#what-survived-without-the-random-shift), 1,147 of 2,304 training commands raised the physical score when executed without the exploration noise. Those observations motivated this [follow-up protocol](../configs/repair-credit.json). We defined it after the first live training round and before consulting any transfer score. It shares the original deployment panel, so the results will be paired observations on the same machines.
+[The original fit](repair-training.md#what-did-the-supervised-model-learn) missed a simple hold rule on validation exact matches. In the [label audit](repair-training.md#what-survived-without-the-random-shift), 1,147 of 2,304 training commands raised the physical score when executed without the exploration noise. Those observations motivated this [follow-up protocol](../configs/repair-credit.json). We defined it after the first live training round and before consulting any transfer score. It shares the original deployment panel. The [paired results](#did-filtering-help-after-remounting) compare the same machines.
 
 ## Which decisions contribute to the gradient?
 
@@ -84,7 +84,7 @@ python scripts/workshop/imitation.py verify --credit
 
 Only the first command runs on the GPU. To check the grouping and results with the public files alone, use `verify --credit --dataset-sha256 "$RIVALS" --model-sha256 "$MODEL"` with the Rivals dataset and the Repair Credit model. The public check reads saved conditional predictions.
 
-## What will decide the comparison?
+## What decides the comparison?
 
 **Primary contrast** is Gain minus Random on transfer to new installation errors. Use the [same two attempts](repair-training.md#compare-successive-edits), 96 sessions, controller, unshaped score and resampling procedure. Keep all three policies in each batch. Always try the second change on the first proposal. Commit the best measured build at 20 fs from each session before launching any checks at 5 fs. Check the original installation separately.
 
@@ -128,6 +128,52 @@ Every retained edit used cuts 000 and 059. Of the 26 changes to the starting reg
 
 ```sh
 FILTERED=6af90cde3c2339e7df61324fb63c1c493c13a8b772e63f05af5972e445f1ca99
+```
+
+### Did filtering help after remounting?
+
+**No clear improvement.** In the [paired comparison](../reports/repair-credit.json), Gain averaged 0.00942 less than Random on transfer. The 90% interval from resampling whole installations within each opening was [−0.02156, +0.00160]. On the original installation it averaged 0.00346 more [−0.00474, +0.01218]. These intervals describe variation in the 96 installations, conditional on the fitted models.
+
+| How the model was trained | Original score | Passes / 384 | Transfer score | Passes / 384 | All four after transfer / 96 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Random | 0.48434 | 316 | 0.43621 | 292 | 55 |
+| Gain | 0.48780 | 319 | 0.42679 | 290 | 52 |
+| Preference | 0.47557 | 304 | 0.43308 | 287 | 55 |
+| Original supervision | 0.47022 | 304 | 0.42273 | 281 | 54 |
+| Original supervision and self-play | 0.49281 | 317 | 0.43893 | 294 | 55 |
+| Fixed engineering rule | 0.54552 | 344 | 0.46206 | 308 | 58 |
+
+An installation passing three launches can score much worse than one passing all four. The worst-start term falls to zero. **Gain beat Random on 18 installations and lost on 10**, yet a few large losses outweighed its wins. The other 68 used identical builds. Both passed 283 common launches. The mean delivered fraction on these was 65.83% for Gain and 65.59% for Random. Seven passed only with Gain and nine only with Random.
+
+The three largest losses for Gain all involved a cold start. Sessions use the zero-based indices in the [choice file](../reports/repair-credit-selection.json). In sessions 27 and 79, only the starting register differed between the two policies. Both used 000/059. In session 15, Gain kept driver cut 028 while Random chose the intact driver.
+
+| Session | Failed start with Gain | Gain score | Random score | What failed |
+| --- | --- | ---: | ---: | --- |
+| 27 | Cold forward | 0.26056 | 0.66511 | Bearing reaction 8.38 vs 7.57 nN at register 15 vs 0 |
+| 15 | Cold forward | 0.23275 | 0.58359 | Clearance with driver 028 |
+| 79 | Cold reverse | 0.21665 | 0.54801 | Bearing reaction 8.40 vs 7.28 nN at register 14 vs 0 |
+
+These three cases explain the largest losses within this sample. They were inspected after scoring. In all 22 cases where just the register differed, Gain passed 86 of 88 launches versus 83 for Random before remounting. Afterwards those counts were 75 and 78. For instance, in session 27 a one-tooth change moved the reaction above the 8 nN limit.
+
+**Preference training** changed the selected design in 34 of 96 sessions relative to Gain. Its transfer score rose by 0.00629 [−0.01381, +0.02730] despite three fewer successful launches. Relative to the original self-play policy, the estimate was −0.00585 [−0.02820, +0.01793]. The [99 preference pairs](#can-self-play-improve-a-filtered-model) supported a lower training loss. The measured difference in performance after remounting remains uncertain.
+
+Use the [evaluation tables](#replay-the-released-comparisons) to locate the three largest losses without any model weights. The same `id` links each deployment to four trials.
+
+```python
+from datasets import load_dataset
+
+def stream(config):
+    return load_dataset("nicktitterton/atompile", config, revision="edit-credit",
+                        split="test", streaming=True)
+
+scores = {(r["index"], r["policy"]): r["grade"] for r in stream("deployed")
+          if r["panel"] == "transfer"}
+worst = sorted(range(96), key=lambda i: scores[i, "gain"] - scores[i, "random"])[:3]
+assert worst == [27, 15, 79]
+ids = {f"transfer.{i:03}.gain" for i in worst}
+for trial in stream("trials"):
+    if trial["id"] in ids and not trial["admissible"]:
+        print(trial["id"], trial["case"], trial["failed"])
 ```
 
 ## Export one adapter per policy
