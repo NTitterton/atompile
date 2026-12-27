@@ -150,6 +150,32 @@ python scripts/workshop/resident.py blind
 
 The two last commands perform just the parts that need the language model. Continue with `fit --verify` and `select` below, then the [withheld readings comparison](#do-the-readings-change-the-repair). The checks, archive and deployment protocol are the same for both memory layouts.
 
+### How much did the four replies differ?
+
+**The model explored fewer alternatives as training progressed.** In the last eight rounds it proposed four distinct builds on none of 96 decisions. It used an intact driver and cut 059 on the follower on 375 of 384 replies. All 12 [final machines](../reports/repair-league.json) had that pair of cuts, at 12 different mountings.
+
+Each row covers 96 parents and 384 replies. Count distinct machines after applying the edit, including clipping and wrapping. Four different diagnoses can still produce just one machine. The score spread compares the four replies, excluding the parent. Improvements compare the machine retained after the round with its parent on that same installation, using scores **without** the utility bonus.
+
+| Rounds | All four built the same machine | All four built different machines | At least two cuts tried | Score spread ≥ 0.01 | Improvements |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1–8 | 23 | 28 | 39 | 61 | 31 |
+| 9–16 | 47 | 3 | 14 | 39 | 19 |
+| 17–24 | 63 | 0 | 7 | 27 | 10 |
+| All | 133 | 31 | 60 | 127 | 60 |
+
+In 133 decisions each reply earned the same shaped reward as the other three. That cancels the simulator term in the designer's policy gradient. The diagnosis, entropy and KL terms still apply. In another nine decisions shaping distinguished proposals that tied on the unshaped score. [Inspect the counts](../reports/repair-contrast.json) or see the [99 within-diagnosis preferences](repair-credit.md#reproduce-preference-training).
+
+The simulator took 187,100,367 integration steps across 5,760 launches. Of 1,152 proposals, 273 changed the geometry. The game retained 64 changes. Sixty raised the unshaped score, three tied and one lost. On average the parent scored 0.40031, a sampled proposal 0.37277 and the retained machine 0.43557. Always taking the best unshaped score from the same five builds would have yielded 0.43560. These gains include selecting on the current installation. The parents and opposing tester both change, so a declining gain during training alone cannot tell us whether the final policy works on new installations.
+
+We reproduced all 24 updates from saved activations on the Spark, including the adapter weights and optimizer buffers, and replayed the decisions on a second CPU architecture. The largest absolute difference between sampling and the update's recomputed probability was 1.20 × 10⁻⁷ or less. The resident training process reported a peak of 64.12 GB in the Torch allocator.
+
+For the [same analysis](../scripts/workshop/contrast.py) on CPU, run either command. The first uses local training records and the second requires only the two training tables from the [Repairs snapshot](#replay-the-data-without-a-gpu) and the checkout. Neither command opens the deployment tables.
+
+```sh
+python scripts/workshop/contrast.py --verify
+python scripts/workshop/contrast.py --verify --dataset-sha256 "$DATASET"
+```
+
 ## Compare successive edits
 
 Each of 96 new installations gets four initial launches. Share the readings between all three models. An edit that leaves the geometry unchanged still uses an attempt. After both attempts, keep the highest unshaped score of the three builds and break ties toward the earlier build. Run in fixed groups of eight installations, each containing three policies. Use `--offset` and `--stop` at batch boundaries, counted from zero. The first two commands decode, then replay from saved probabilities on CPU. Adding `--regenerate` to `fit --verify` repeats the actual GPU model calls and checks the distributions.

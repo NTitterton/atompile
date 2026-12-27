@@ -56,6 +56,8 @@ python scripts/workshop/preferences.py fit --verify
 
 The two verifiers check the measured pair list, parent policy, training receipts and the identities of saved checkpoints. To repeat the pairing from the published `repairs` data alone, use `python scripts/workshop/preferences.py pairs --verify --dataset-sha256 "$DATASET"`. This opens only the four columns `id`, `candidate`, `code` and `grade` of the `replies` training split. To inspect an individual comparison, match both `id` and `candidate` to the four measurements in `launches`.
 
+The [99 qualifying pairs](../reports/repair-pairs.json.gz) span all 24 rounds. The median winning margin was 0.1723 on the unshaped score. The first eight rounds contributed 49 pairs, the middle eight 28 and the last eight 22. These are selected differences between replies on training installations. They do not estimate the benefit of training on the replies.
+
 ## What will decide the comparison?
 
 **Primary contrast** is Gain minus Random on transfer to new installation errors. Use the [same two attempts](repair-training.md#compare-successive-edits), 96 sessions, controller, unshaped score and resampling procedure. Keep all three policies in each batch. Always try the second change on the first proposal. Commit the best measured build at 20 fs from each session before launching any checks at 5 fs. Check the original installation separately.

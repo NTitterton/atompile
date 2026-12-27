@@ -2292,3 +2292,7 @@ Repacked only the two training seeds in a temporary dataset, including the origi
 ## 2026-12-27 · Trace the work error in a flexible gear
 
 The first completed 0.1 fs neural continuation produced a peak work discrepancy of 17.83 eV. At the last step member 2 alone had an endpoint force integral differing from its energy drop by about 53 eV. Registered [a separate check of four displacements](bevel-launch.md#how-much-of-the-energy-error-comes-from-the-forces), including the step that ended at the largest error and the final step. This uses intermediate positions along each line and preserves all four force fields. The original restart measurement remains unchanged.
+
+## 2026-12-27 · Complete the 120B repair league
+
+Ran all 5,760 launches from 288 [training decisions](repair-training.md#how-much-did-the-four-replies-differ). Recomputed all 24 updates from the sampled states on the Spark and checked the decisions and outcomes on both computers. All 12 lineages finished with cuts 000 and 059. At 133 decisions the model proposed the same build four times. This left 155 decisions with unequal shaped rewards and 99 with a pair meeting the stricter [preference rule](repair-credit.md#reproduce-preference-training). Fixed the final adapter before evaluating any 120B transfer outcomes. No external compute spend.
