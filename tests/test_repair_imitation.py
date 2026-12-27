@@ -99,3 +99,38 @@ def test_extract_all_logits_including_short_last_batch():
     assert m.counts(list(rows.values()))["complete"] == 5
     with pytest.raises(ValueError, match="Repeated"):
         m.conditional(editor, items + items, 5, lambda: None, reader=reader)
+
+
+def test_measured_supervision_preserves_slot_names_and_fit_digests(monkeypatch, tmp_path):
+    import importlib
+    from pathlib import Path
+
+    from atompile.fetch import atomic_json, digest
+
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    cli = importlib.import_module("workshop.imitation")
+    labels, ids, table = data()
+    monkeypatch.setattr(m, "ids", lambda: ids)
+    known = m.measure(labels, ids, table)
+    fits = {}
+    for slot, name in (("base", "random"), ("sft", "gain")):
+        summary = known[slot]["all"]
+        fits[name] = tmp_path / f"{name}.json"
+        atomic_json(
+            fits[name], dict(epochs=[dict(validation=dict(summary, examples=summary["n"]))])
+        )
+    origin = dict(training={k: digest(p) for k, p in fits.items()})
+    table["league"]["0"]["argmax"][0] = 1
+    packet = dict(
+        origin=origin,
+        policies=table,
+        script=digest(Path(cli.__file__)),
+        probe=digest(Path(m.__file__)),
+    )
+    metrics = cli.credit_results(packet, labels, fits, origin)["results"]
+    assert set(metrics) == {"random", "gain", "preference"}
+    assert metrics["preference"]["all"]["complete"] == 1
+    assert metrics["gain"]["all"]["complete"] == 2
+    fits["random"].write_text("{}")
+    with pytest.raises(ValueError, match="history"):
+        cli.credit_results(packet, labels, fits, origin)

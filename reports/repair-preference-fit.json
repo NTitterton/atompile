@@ -1,0 +1,559 @@
+{
+  "protocol": {
+    "source": {
+      "protocol": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+      "modules": {
+        "nanollm.workshop.filtered": "bdc1a660b158be1da577595520a6bf3bdcfddeb9a06e18382226568f25febfa8",
+        "nanollm.workshop.credit": "574a78be9580c34784c4d239c98a36f183b07d8222811be992cf50690d0c4ff5",
+        "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+        "nanollm.workshop.supervised": "8bb4a62a2f6ee354ae1aeb5fb826e1f4f55dd5657029daf6d440b16bb7c28055",
+        "nanollm.workshop.onpolicy": "082ef7836939e382b979a2d6f46a366ab8dbf52c1d6fdf584568692fc4e45edc",
+        "nanollm.posttrain.optimize": "abc4fc81cd17fe1574808ae5a8ed35776b4846f78ac9abfcd1c2607ccfa62609",
+        "nanollm.posttrain.progress": "5adc73d7edddbdb1ae52432cd7057ac6890d0d01ba9d80ba3a76d99e9aeb35dc"
+      }
+    },
+    "script": "7d66e41f6164ff8a6219e9d0251ecba4f86f08dcb9572918e0a9396f4a80a6ad",
+    "protocol": "d25cf8107ca4c3bac6a9776133d2560712caa6586a04b4dd42c5cbd71ff0a3ce",
+    "original": {
+      "supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+      "updates": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+      "base": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "sft": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+      "league": "2ca36e014570b567a15491f8bb902528963ed4e980e2bbf75cfe25e2e7417fba"
+    },
+    "anchor": "b7e309e9620d53bbe80e8cb5d1ca96fce02b61760b94ea84dbc7d21090cdb3b3",
+    "pairs": "180ad3ebca1d3b9e732255a57e5695ee827ce8492972e90773a8c999fbdb5188"
+  },
+  "recipe": "cd44d3783fb43a1a34b5df6f299fab295d02cb2b5fc0b96bcf9b7b0a2e2ec4e7",
+  "epochs": [
+    {
+      "epoch": 0,
+      "updates": [],
+      "sha256": "b7e309e9620d53bbe80e8cb5d1ca96fce02b61760b94ea84dbc7d21090cdb3b3"
+    },
+    {
+      "epoch": 1,
+      "updates": [
+        {
+          "round": 0,
+          "pairs": 8,
+          "mean_loss": 0.6931471824645996,
+          "mean_log_ratio_change": 0.0,
+          "norm": 1.2853174209594727
+        },
+        {
+          "round": 1,
+          "pairs": 8,
+          "mean_loss": 0.715305894613266,
+          "mean_log_ratio_change": -0.4316113591194153,
+          "norm": 2.2898359298706055
+        },
+        {
+          "round": 2,
+          "pairs": 7,
+          "mean_loss": 0.7087819278240204,
+          "mean_log_ratio_change": -0.3039916924067906,
+          "norm": 1.7499204874038696
+        },
+        {
+          "round": 3,
+          "pairs": 5,
+          "mean_loss": 0.6923395097255707,
+          "mean_log_ratio_change": 0.018496990203857422,
+          "norm": 2.5930397510528564
+        },
+        {
+          "round": 4,
+          "pairs": 5,
+          "mean_loss": 0.6988906860351562,
+          "mean_log_ratio_change": -0.10695605278015136,
+          "norm": 1.2638287544250488
+        },
+        {
+          "round": 5,
+          "pairs": 4,
+          "mean_loss": 0.6551849246025085,
+          "mean_log_ratio_change": 0.7796421051025391,
+          "norm": 2.909217119216919
+        },
+        {
+          "round": 6,
+          "pairs": 7,
+          "mean_loss": 0.6720438301563263,
+          "mean_log_ratio_change": 0.45797783987862717,
+          "norm": 0.953476071357727
+        },
+        {
+          "round": 7,
+          "pairs": 5,
+          "mean_loss": 0.6185552179813385,
+          "mean_log_ratio_change": 1.569694709777832,
+          "norm": 2.1508100032806396
+        },
+        {
+          "round": 8,
+          "pairs": 3,
+          "mean_loss": 0.7291406393051147,
+          "mean_log_ratio_change": -0.5646184285481771,
+          "norm": 1.2388607263565063
+        },
+        {
+          "round": 9,
+          "pairs": 4,
+          "mean_loss": 0.6979075074195862,
+          "mean_log_ratio_change": -0.00984036922454834,
+          "norm": 1.005904197692871
+        },
+        {
+          "round": 10,
+          "pairs": 7,
+          "mean_loss": 0.6593634188175201,
+          "mean_log_ratio_change": 0.8726247719355992,
+          "norm": 1.280624508857727
+        },
+        {
+          "round": 11,
+          "pairs": 3,
+          "mean_loss": 0.5666310787200928,
+          "mean_log_ratio_change": 2.874889055887858,
+          "norm": 2.0789356231689453
+        },
+        {
+          "round": 12,
+          "pairs": 3,
+          "mean_loss": 0.5975139141082764,
+          "mean_log_ratio_change": 2.027850786844889,
+          "norm": 1.4311386346817017
+        },
+        {
+          "round": 13,
+          "pairs": 4,
+          "mean_loss": 0.6947426199913025,
+          "mean_log_ratio_change": 0.23234999179840088,
+          "norm": 1.6084282398223877
+        },
+        {
+          "round": 14,
+          "pairs": 3,
+          "mean_loss": 0.7580150961875916,
+          "mean_log_ratio_change": -1.0586052735646565,
+          "norm": 1.0206116437911987
+        },
+        {
+          "round": 15,
+          "pairs": 1,
+          "mean_loss": 0.6760141849517822,
+          "mean_log_ratio_change": 0.34564709663391113,
+          "norm": 2.1629393100738525
+        },
+        {
+          "round": 16,
+          "pairs": 3,
+          "mean_loss": 0.6791293621063232,
+          "mean_log_ratio_change": 0.6731052398681641,
+          "norm": 1.3039857149124146
+        },
+        {
+          "round": 17,
+          "pairs": 5,
+          "mean_loss": 0.5378956496715546,
+          "mean_log_ratio_change": 3.5269820213317873,
+          "norm": 1.3953722715377808
+        },
+        {
+          "round": 18,
+          "pairs": 3,
+          "mean_loss": 0.5346046090126038,
+          "mean_log_ratio_change": 3.4792935053507485,
+          "norm": 1.5389195680618286
+        },
+        {
+          "round": 19,
+          "pairs": 1,
+          "mean_loss": 0.5244800448417664,
+          "mean_log_ratio_change": 3.7167234420776367,
+          "norm": 1.8113620281219482
+        },
+        {
+          "round": 20,
+          "pairs": 4,
+          "mean_loss": 0.7478224039077759,
+          "mean_log_ratio_change": -0.7804913520812988,
+          "norm": 1.0642671585083008
+        },
+        {
+          "round": 21,
+          "pairs": 1,
+          "mean_loss": 0.5550948977470398,
+          "mean_log_ratio_change": 2.982628345489502,
+          "norm": 1.5852282047271729
+        },
+        {
+          "round": 22,
+          "pairs": 1,
+          "mean_loss": 0.533484697341919,
+          "mean_log_ratio_change": 3.497519016265869,
+          "norm": 1.6171730756759644
+        },
+        {
+          "round": 23,
+          "pairs": 4,
+          "mean_loss": 0.5835301876068115,
+          "mean_log_ratio_change": 2.71744441986084,
+          "norm": 0.9266960620880127
+        }
+      ],
+      "sha256": "f9d20a4dd80d82933135a34f36cf8df7b4a199f1bd4c11a0e2b8986faf86e910"
+    },
+    {
+      "epoch": 2,
+      "updates": [
+        {
+          "round": 0,
+          "pairs": 8,
+          "mean_loss": 0.8072745203971863,
+          "mean_log_ratio_change": -1.7419918179512024,
+          "norm": 2.088782787322998
+        },
+        {
+          "round": 1,
+          "pairs": 8,
+          "mean_loss": 0.5193679928779602,
+          "mean_log_ratio_change": 4.826977014541626,
+          "norm": 1.135762095451355
+        },
+        {
+          "round": 2,
+          "pairs": 7,
+          "mean_loss": 0.5676319301128387,
+          "mean_log_ratio_change": 3.8576442173549106,
+          "norm": 0.9498215913772583
+        },
+        {
+          "round": 3,
+          "pairs": 5,
+          "mean_loss": 0.4624515399336815,
+          "mean_log_ratio_change": 6.383306884765625,
+          "norm": 0.9885287284851074
+        },
+        {
+          "round": 4,
+          "pairs": 5,
+          "mean_loss": 0.621004693210125,
+          "mean_log_ratio_change": 2.32267541885376,
+          "norm": 0.97598797082901
+        },
+        {
+          "round": 5,
+          "pairs": 4,
+          "mean_loss": 0.45901966094970703,
+          "mean_log_ratio_change": 5.845973968505859,
+          "norm": 1.4899946451187134
+        },
+        {
+          "round": 6,
+          "pairs": 7,
+          "mean_loss": 0.6035933792591095,
+          "mean_log_ratio_change": 2.901038101741246,
+          "norm": 0.7482210397720337
+        },
+        {
+          "round": 7,
+          "pairs": 5,
+          "mean_loss": 0.42041122913360596,
+          "mean_log_ratio_change": 6.786759757995606,
+          "norm": 1.4396371841430664
+        },
+        {
+          "round": 8,
+          "pairs": 3,
+          "mean_loss": 0.8194136619567871,
+          "mean_log_ratio_change": -0.6355317433675131,
+          "norm": 1.5157480239868164
+        },
+        {
+          "round": 9,
+          "pairs": 4,
+          "mean_loss": 0.7254686951637268,
+          "mean_log_ratio_change": -0.006068825721740723,
+          "norm": 1.3895982503890991
+        },
+        {
+          "round": 10,
+          "pairs": 7,
+          "mean_loss": 0.6230194866657257,
+          "mean_log_ratio_change": 2.931423732212612,
+          "norm": 1.2546470165252686
+        },
+        {
+          "round": 11,
+          "pairs": 3,
+          "mean_loss": 0.38549190759658813,
+          "mean_log_ratio_change": 9.202251434326172,
+          "norm": 1.4838460683822632
+        },
+        {
+          "round": 12,
+          "pairs": 3,
+          "mean_loss": 0.46489566564559937,
+          "mean_log_ratio_change": 5.286762873331706,
+          "norm": 1.513371467590332
+        },
+        {
+          "round": 13,
+          "pairs": 4,
+          "mean_loss": 0.6980137825012207,
+          "mean_log_ratio_change": 1.2820687294006348,
+          "norm": 1.8659521341323853
+        },
+        {
+          "round": 14,
+          "pairs": 3,
+          "mean_loss": 0.8730626106262207,
+          "mean_log_ratio_change": -2.4325931866963706,
+          "norm": 1.6546175479888916
+        },
+        {
+          "round": 15,
+          "pairs": 1,
+          "mean_loss": 0.6640614867210388,
+          "mean_log_ratio_change": 0.590428352355957,
+          "norm": 2.637646198272705
+        },
+        {
+          "round": 16,
+          "pairs": 3,
+          "mean_loss": 0.7209744453430176,
+          "mean_log_ratio_change": 1.1099840799967449,
+          "norm": 2.118786334991455
+        },
+        {
+          "round": 17,
+          "pairs": 5,
+          "mean_loss": 0.3844429478049278,
+          "mean_log_ratio_change": 8.335521221160889,
+          "norm": 1.4821327924728394
+        },
+        {
+          "round": 18,
+          "pairs": 3,
+          "mean_loss": 0.3945855498313904,
+          "mean_log_ratio_change": 7.29002571105957,
+          "norm": 1.6124614477157593
+        },
+        {
+          "round": 19,
+          "pairs": 1,
+          "mean_loss": 0.3881088197231293,
+          "mean_log_ratio_change": 7.461467742919922,
+          "norm": 1.7857292890548706
+        },
+        {
+          "round": 20,
+          "pairs": 4,
+          "mean_loss": 0.8096253871917725,
+          "mean_log_ratio_change": -1.3136080503463745,
+          "norm": 1.6243975162506104
+        },
+        {
+          "round": 21,
+          "pairs": 1,
+          "mean_loss": 0.3871304988861084,
+          "mean_log_ratio_change": 7.491913795471191,
+          "norm": 1.990964412689209
+        },
+        {
+          "round": 22,
+          "pairs": 1,
+          "mean_loss": 0.38967734575271606,
+          "mean_log_ratio_change": 7.412785053253174,
+          "norm": 1.910823106765747
+        },
+        {
+          "round": 23,
+          "pairs": 4,
+          "mean_loss": 0.5301388502120972,
+          "mean_log_ratio_change": 4.934056282043457,
+          "norm": 0.9789119362831116
+        }
+      ],
+      "sha256": "a8d86e1413653e83d7d77c653412ddfad011a9b07d643ec5aafdd461f264d972"
+    },
+    {
+      "epoch": 3,
+      "updates": [
+        {
+          "round": 0,
+          "pairs": 8,
+          "mean_loss": 1.0191150605678558,
+          "mean_log_ratio_change": -4.452095031738281,
+          "norm": 3.8174057006835938
+        },
+        {
+          "round": 1,
+          "pairs": 8,
+          "mean_loss": 0.4538385421037674,
+          "mean_log_ratio_change": 9.141593933105469,
+          "norm": 0.8681199550628662
+        },
+        {
+          "round": 2,
+          "pairs": 7,
+          "mean_loss": 0.5256185829639435,
+          "mean_log_ratio_change": 7.646344866071429,
+          "norm": 1.0482715368270874
+        },
+        {
+          "round": 3,
+          "pairs": 5,
+          "mean_loss": 0.3786262683570385,
+          "mean_log_ratio_change": 11.404444313049318,
+          "norm": 0.7427492737770081
+        },
+        {
+          "round": 4,
+          "pairs": 5,
+          "mean_loss": 0.6097967848181725,
+          "mean_log_ratio_change": 4.011025619506836,
+          "norm": 1.1170225143432617
+        },
+        {
+          "round": 5,
+          "pairs": 4,
+          "mean_loss": 0.37177884578704834,
+          "mean_log_ratio_change": 9.259822845458984,
+          "norm": 1.3700916767120361
+        },
+        {
+          "round": 6,
+          "pairs": 7,
+          "mean_loss": 0.59383724629879,
+          "mean_log_ratio_change": 4.766288757324219,
+          "norm": 0.8164748549461365
+        },
+        {
+          "round": 7,
+          "pairs": 5,
+          "mean_loss": 0.3208705708384514,
+          "mean_log_ratio_change": 10.45441017150879,
+          "norm": 1.4628252983093262
+        },
+        {
+          "round": 8,
+          "pairs": 3,
+          "mean_loss": 0.909868597984314,
+          "mean_log_ratio_change": -0.09875933329264323,
+          "norm": 2.3349239826202393
+        },
+        {
+          "round": 9,
+          "pairs": 4,
+          "mean_loss": 0.7563369870185852,
+          "mean_log_ratio_change": -0.0773007869720459,
+          "norm": 1.8730372190475464
+        },
+        {
+          "round": 10,
+          "pairs": 7,
+          "mean_loss": 0.6205556839704514,
+          "mean_log_ratio_change": 4.487755911690848,
+          "norm": 1.5295675992965698
+        },
+        {
+          "round": 11,
+          "pairs": 3,
+          "mean_loss": 0.31034544110298157,
+          "mean_log_ratio_change": 14.2051150004069,
+          "norm": 1.287360668182373
+        },
+        {
+          "round": 12,
+          "pairs": 3,
+          "mean_loss": 0.374154657125473,
+          "mean_log_ratio_change": 7.947646458943685,
+          "norm": 1.690812110900879
+        },
+        {
+          "round": 13,
+          "pairs": 4,
+          "mean_loss": 0.6916444897651672,
+          "mean_log_ratio_change": 2.6838736534118652,
+          "norm": 2.0871150493621826
+        },
+        {
+          "round": 14,
+          "pairs": 3,
+          "mean_loss": 0.9643896818161011,
+          "mean_log_ratio_change": -3.358107566833496,
+          "norm": 2.2402970790863037
+        },
+        {
+          "round": 15,
+          "pairs": 1,
+          "mean_loss": 0.6453755497932434,
+          "mean_log_ratio_change": 0.9794039726257324,
+          "norm": 3.2286882400512695
+        },
+        {
+          "round": 16,
+          "pairs": 3,
+          "mean_loss": 0.7824071645736694,
+          "mean_log_ratio_change": 1.0182196299235027,
+          "norm": 2.827669382095337
+        },
+        {
+          "round": 17,
+          "pairs": 5,
+          "mean_loss": 0.3106318339705467,
+          "mean_log_ratio_change": 11.7655424118042,
+          "norm": 1.3754677772521973
+        },
+        {
+          "round": 18,
+          "pairs": 3,
+          "mean_loss": 0.3261148929595947,
+          "mean_log_ratio_change": 9.597792307535807,
+          "norm": 1.7015327215194702
+        },
+        {
+          "round": 19,
+          "pairs": 1,
+          "mean_loss": 0.31934860348701477,
+          "mean_log_ratio_change": 9.775518417358398,
+          "norm": 1.8770265579223633
+        },
+        {
+          "round": 20,
+          "pairs": 4,
+          "mean_loss": 0.8488380908966064,
+          "mean_log_ratio_change": -1.4919157028198242,
+          "norm": 2.1247401237487793
+        },
+        {
+          "round": 21,
+          "pairs": 1,
+          "mean_loss": 0.29133710265159607,
+          "mean_log_ratio_change": 10.840716361999512,
+          "norm": 1.8808255195617676
+        },
+        {
+          "round": 22,
+          "pairs": 1,
+          "mean_loss": 0.3046302795410156,
+          "mean_log_ratio_change": 10.324775695800781,
+          "norm": 1.9926403760910034
+        },
+        {
+          "round": 23,
+          "pairs": 4,
+          "mean_loss": 0.5048422813415527,
+          "mean_log_ratio_change": 6.426861763000488,
+          "norm": 1.1258786916732788
+        }
+      ],
+      "sha256": "d8d413b72c05664d12108078271c338eef18c7d22bffdf2bc34ef6de35777d52"
+    }
+  ],
+  "updates": 72,
+  "adapter": "d8d413b72c05664d12108078271c338eef18c7d22bffdf2bc34ef6de35777d52"
+}

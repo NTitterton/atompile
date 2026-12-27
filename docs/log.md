@@ -2363,3 +2363,7 @@ Added a [cross-release check](data.md#which-repair-examples-can-be-combined) of 
 ## 2026-12-27 · Commit the blind deployments
 
 The [two trained models with readings withheld](repair-training.md#which-deployments-changed-with-feedback) produced 384 proposals before the controller simulated the candidates. Comparing the two committed sets, 13 self-play deployments and 19 supervised deployments differed when the proposal generator could see the measurements.
+
+## 2026-12-27 · Finish the matched 120B fits
+
+Both computers verified the two 360-update [masked fits](repair-credit.md#how-did-the-fits-differ) and 72 preference updates. Random reproduced 233 commands on the validation seed and Gain reproduced 117. We kept the final epoch in each run. Added a conditional prediction check to separate actions that leave a machine unchanged from those that help it.

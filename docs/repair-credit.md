@@ -58,6 +58,32 @@ The two verifiers check the measured pair list, parent policy, training receipts
 
 The [99 qualifying pairs](../reports/repair-pairs.json.gz) span all 24 rounds. The median winning margin was 0.1723 on the unshaped score. The first eight rounds contributed 49 pairs, the middle eight 28 and the last eight 22. These are selected differences between replies on training installations. They do not estimate the benefit of training on the replies.
 
+## How did the fits differ?
+
+Both masked runs finished 360 updates. Each used 1,901,815 training tokens in each of five passes. Every pass kept 1,147 of the 2,304 commands for the five edit losses. Both started at 3.8264 nats per field on the same validation seed. The last epoch was fixed in advance.
+
+| Final validation results out of 1,152 | All labels | Random | Gain |
+| --- | ---: | ---: | ---: |
+| Mean loss in nats per field | 1.1688 | 1.1876 | 1.3359 |
+| Correct diagnosis | 686 | 690 | 666 |
+| All six fields correct | 230 | 233 | 117 |
+
+See [the original fit](../reports/repair-supervised.json), [Random](../reports/repair-random-fit.json) and [Gain](../reports/repair-gain-fit.json). Each field saw the preceding **target** numbers. The largest difference in individual field accuracy between the two masked fits was the tooth register, 847 correct for Random and 674 for Gain. Repeating the register is common among the training winners. The original model made [227 of its 230 exact matches](repair-training.md#how-many-exact-matches-actually-change-the-machine) on commands that did nothing.
+
+The [preference run](../reports/repair-preference-fit.json) completed 72 further updates, one per training round in each of three passes. Averaging the logged losses by pair gives 0.6635, 0.5890 and 0.5790. Each pass contains the same 99 pairs. These are training losses recorded before the corresponding update. To compare the quality of the designs, measure the assemblies on separate installations.
+
+### Check productive commands separately
+
+We added this diagnostic after observing the validation counts above. Use the original validation inputs with the three new adapters. Each saved prediction covers all six positions with the preceding labels supplied. The [analysis](../scripts/workshop/imitation.py) checks both masked runs against their original epoch records. It separates commands by whether they changed the parent and, when changed, by the outcome of the actual command without jitter.
+
+```sh
+python scripts/workshop/imitation.py predict --credit --guard-service
+python scripts/workshop/imitation.py measure --credit
+python scripts/workshop/imitation.py verify --credit
+```
+
+Only the first command runs on the GPU. To check the grouping and results with the public files alone, use `verify --credit --dataset-sha256 "$RIVALS" --model-sha256 "$MODEL"` with the Rivals dataset and the Repair Credit model. The public check reads saved conditional predictions.
+
 ## What will decide the comparison?
 
 **Primary contrast** is Gain minus Random on transfer to new installation errors. Use the [same two attempts](repair-training.md#compare-successive-edits), 96 sessions, controller, unshaped score and resampling procedure. Keep all three policies in each batch. Always try the second change on the first proposal. Commit the best measured build at 20 fs from each session before launching any checks at 5 fs. Check the original installation separately.
