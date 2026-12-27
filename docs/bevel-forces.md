@@ -19,6 +19,29 @@ For each installation subtract the pilot magnitude from the selected magnitude a
 
 Track the direction and magnitude of disagreements, including forces on the 9,110 unconstrained sites. An AIREBO minimum can have a substantial slope in a second energy model. Static comparisons do not measure energy delivery, damage or stability over time.
 
+## Does the force difference survive a change of model?
+
+**The models disagree on both direction and magnitude.** For 246 of the 254 AIREBO minima the output-side force vectors from AIREBO and the four-member mean make an obtuse angle. The median cosine is −0.447. Before relaxation, none of the 254 mean predictions pointed more than 90° away from AIREBO. All 508 states passed the numerical balance check. Balanced forces can still disagree about which way the gears push one another.
+
+The [primary comparison](../reports/bevel-forces.json) uses the 30 complete installations after relaxation, averaging four angle pairs per installation. Smaller magnitudes on the selected build give a negative difference. Entries are in nN. The intervals resample the installations and condition on the particular force predictor.
+
+| Predictor | Pilot | Selected | Selected − pilot | 5th to 95th percentile | Installations with a decrease |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AIREBO | 0.446 | 0.442 | −0.004 | −0.012 to +0.005 | 21 |
+| Mean neural vector | 3.836 | 3.477 | −0.359 | −0.421 to −0.296 | 29 |
+| Member 0 | 3.325 | 5.364 | +2.040 | +1.922 to +2.173 | 0 |
+| Member 1 | 1.420 | 1.093 | −0.327 | −0.390 to −0.263 | 27 |
+| Member 2 | 16.568 | 16.910 | +0.342 | +0.078 to +0.605 | 10 |
+| Member 3 | 1.431 | 1.594 | +0.163 | +0.136 to +0.189 | 0 |
+
+Three members predict an increase on average. Taking the length of the mean vector gives a decrease because different directions can cancel. In every relaxed structure at least one pair of neural predictions points more than 90° apart. Omitting member 0 gives **+0.107 nN**. Omitting 2 gives **+0.381 nN**. Omitting 1 or 3 gives −0.420 or −0.538 nN. The installation interval does not capture this model uncertainty.
+
+Member 2 assigns an absolute charge above one elementary charge to a median of 158 sites per relaxed assembly. The median largest absolute charge is 3.085 e, versus 0.161–0.459 e for the other three. The free-site root mean square force at the minima has a median of 0.0000494 eV/Å with AIREBO and 3.87 eV/Å with the mean neural vector field. The original optimizer minimized AIREBO. These are two slopes at one set of coordinates, without reoptimization.
+
+On the **unrelaxed** matched angles, the AIREBO difference was +2.508 nN and the mean neural difference was −0.349 nN. Using each design at its own peak instead changes the comparison. For the 32 own-peak installations after relaxation, AIREBO gives +0.011 nN and the neural ensemble gives −0.549 nN. Cases 9 and 20 lacked the selected build at the pilot's forward peak in the matched panel. They remain in the own-peak panel.
+
+Use the separate member fields to test model sensitivity. The apparent reduction in the mean neural reaction is too sensitive to the choice of members to establish a more reliable machine.
+
 ## How does the complete assembly fit in memory?
 
 A dense array of neighbor features is large even when the physical radius is short. The [CPU implementation](../src/nanollm/neural_contract.py) accumulates directly into each atom's environment, then propagates the derivatives back to both the shared features and geometric basis. The rest of the model, charge constraint, dispersion and force calculation run in the original library. Only first derivatives of a single finite system are supported.

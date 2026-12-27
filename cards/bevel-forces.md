@@ -4,6 +4,8 @@ What happens when two methods predict forces at exactly the same atomic position
 
 **Keep the four predictions separate.** The neural model operates far beyond its [reported size range](https://github.com/isayevlab/aimnetcentral/blob/main/docs/models/aimnet2.md#limitations). Individual members can give widely different directions, forces and charges. Treat the data as an extrapolation study. None of these observations establishes experimental accuracy or convergence of the full machine in a second potential.
 
+In 246 of 254 relaxed poses the AIREBO and ensemble output-side vectors pointed more than 90° apart. On 30 complete paired installations the selected design reduced the mean neural reaction by 0.359 nN. Excluding member 0 or member 2 reverses that result. [Compare the members and charge diagnostics](https://github.com/NTitterton/atompile/blob/main/docs/bevel-forces.md#does-the-force-difference-survive-a-change-of-model).
+
 {{COUNTS}}
 
 ## Read a complete assembly

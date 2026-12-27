@@ -2228,3 +2228,7 @@ Ran 69,120 launches in 576 rounds across three seeds and four strategies. Replay
 ## 2026-12-27 · Check all forty flexible launches
 
 Completed 2,280,000 integration steps with mobile teeth and bearings and rechecked the [signed summaries](../reports/bevel-launch.csv) and motion archive on the original build. Changing the gain changed only one of 72 unheated commands in the [paired 0.1 fs runs](bevel-launch.md#why-the-gain-hardly-mattered-at-launch). The driven end and rim of program 59 moved in opposite directions at five readings per direction. Heated runs have a larger energy residual. The independent LAMMPS force replay and finer heat-bath comparison are separate checks.
+
+## 2026-12-27 · Complete the second force evaluation
+
+Evaluated four neural force fields and charge assignments on each of 508 complete right-angle assemblies. All 20,506,944 neural force vectors passed the archive checks on both machines. The [matched comparison](bevel-forces.md#does-the-force-difference-survive-a-change-of-model) changes sign when omitting member 0 or 2. The output-side vectors of the ensemble and AIREBO make an obtuse angle in 246 of 254 relaxed cases. A net balance check alone would have missed this disagreement.
