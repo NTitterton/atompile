@@ -2473,3 +2473,7 @@ Scored every field on 1,152 validation prompts. Random, Gain and Preference [rec
 ## 2026-12-27 · Check greedy decoding across repeated prompts
 
 The [comparison of identical prompts](repair-training.md#does-a-repeated-prompt-always-get-the-same-answer) found 19 changed greedy codes in 91 repeats. Eight changed the selected machine. Holding answers fixed on repeated prompts reduced transfer passes by 14 for supervised and 13 for self-play. The paired interval on the difference in scores still included zero. Both computers reproduced the result from the public tables and passed 14 checks.
+
+## 2026-12-27 · Separate the closest contact from the motion readings
+
+Recorded [all nine fault probabilities](repair-training.md#does-the-closest-pair-of-atoms-help-diagnose-a-fault) on 384 first prompts with the three 120B policies. After self-play the full prompt got 49 correct versus 41 for the motion table alone. The paired interval for the change in log probability included zero. All 16 support, phase and collision faults went undetected. Both hosts replayed the statistics. The original deployment measurements remain unchanged.

@@ -495,6 +495,18 @@ python scripts/workshop/sensors.py verify
 
 The [published model and data digests](../configs/repair-sensors.json) are fixed in this comparison. Use `--dataset artifacts/tables/repairs` to point at a copy with just the relevant table, downloaded with `python scripts/download_tables.py repairs --table edits test`.
 
+**The closest pair changed decisions, with no clear gain in the probability of the correct diagnosis after self-play.** The [primary estimate](../reports/repair-sensors.json) was −0.00272 nats [−0.04239, 0.03706]. Adding that contact line made 10 first choices correct and two incorrect, compared with the table alone. It raised the probability of the true answer on 42 installations and lowered it on 54. A top choice can change when two probabilities are close.
+
+| Policy | Both readings correct / 96 | Motion alone | Contact alone | Neither | Change in log probability from adding contact to motion, 90% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 26 | 23 | 33 | 20 | −0.37580 [−0.49788, −0.25129] |
+| Supervised | 60 | 52 | 46 | 44 | +0.04474 [0.00559, 0.08409] |
+| Self-play | 49 | 41 | 44 | 42 | −0.00272 [−0.04239, 0.03706] |
+
+With both readings the self-play policy called 83 cases clearance and 13 pass. It recognized 37 of 38 clearance faults and just 12 of 42 good installations. **It missed every support, phase and collision fault.** Supervision caught 25 passes and 35 clearance faults, also missing all 16 others. A user who needs a fault label can apply the [parser](../src/nanollm/workshop/sensors.py) to the motion rows directly. Choose an edit separately and check it in simulation.
+
+The [saved probabilities](../reports/repair-sensors.json.gz) use a batch of 96 prompts per condition with a shared prefix computation across policies. Compared with the original smaller mixed batches, the complete prompts reproduced 83, 92 and 87 first decisions respectively. The largest absolute difference in a legal token probability was 0.243. Retain the [original diagnosis counts](#did-seeing-the-readings-help-on-transfer) for the deployed policies. All contrasts here use the same new batching scheme. See also the [repeat check](#does-a-repeated-prompt-always-get-the-same-answer).
+
 ## Does returning to the starting machines help?
 
 In the last eight rounds of [live training](#how-much-did-the-four-replies-differ), 63 of 96 groups of four replies all built the same machine. A lineage can reach a good design early and then give the model little reason to change it. In the repair task the model has just two tries and must often help an unmodified machine.
