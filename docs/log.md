@@ -2158,3 +2158,7 @@ The original run stopped at its five-million-step guard after six measurements. 
 ## 2026-12-27 · Withhold the launch readings from both adapters
 
 Registered a [96-session test](repair-training.md#do-the-readings-change-the-repair) of access to the simulator's observations while proposing edits. Both trained 120B policies will make the two decisions using only the machine, duty and rules. The ordinary runs retain the feedback. Both have the same external best-of-three selector and the same paired transfer installations. The six-session fixture checked both blind edits before any simulation, rejection of changed commitments, paired test replay and regrading. All five comparison tests passed on each host.
+
+## 2026-12-27 · Check the starting angle independently of the timestep
+
+In [48 launches](fast-turns.md#does-the-last-digit-of-the-starting-angle-matter) the same nominal `101` mounting passed at six of the 24 combinations. All four tighter equilibria failed. At 2.5 fs the peak changed from 33.54 to 5.39 nN within the original seating interval. The other mounting failed all 24. Both hosts regraded the saved trials, recomputed the twelve torque imbalances and passed all twelve related tests. Treat this as a diagnostic on the two selected cases.

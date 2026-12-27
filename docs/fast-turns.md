@@ -220,6 +220,29 @@ python scripts/turn_refine.py assemble
 python scripts/turn_refine.py verify
 ```
 
+### Does the last digit of the starting angle matter?
+
+Yes, even at a fixed step. In the [48 new launches](../reports/turn-phase.json) I changed only where the follower starts within the final interval of the seating solver. Its midpoint is the original angle. The half-width is 0.001 / 2¹⁴ teeth, about 6.10 × 10⁻⁸ teeth. The last column uses 24 further bisections of that same interval to reduce the initial torque imbalance below 0.000001 pN nm. These are checks on the numerical solution for request 14, in the nominal mounting. They do not sample a distribution of fabrication errors.
+
+Peak reactions for `101` in nN are in order of increasing starting angle, followed by the tighter equilibrium. Bold entries passed every check.
+
+| Step, fs | Low | Halfway to low | Original | Halfway to high | High | Tighter equilibrium |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 33.06 | 10.80 | 16.38 | 13.24 | 37.87 | 12.28 |
+| 2.5 | **5.39** | 26.19 | 33.54 | 32.14 | 32.92 | 12.54 |
+| 1.25 | 22.55 | **7.42** | **7.82** | 20.88 | **5.34** | 8.16 |
+| 0.625 | 11.74 | **6.54** | **6.70** | 9.68 | 8.47 | 11.29 |
+
+At 0.625 fs, tightening the starting torque balance moved the peak from 6.70 to 11.29 nN. All four steps rejected the tighter equilibrium. Every trial with `121` exceeded the limit by at least 20 nN. These two cases explain why checking the initial conditions can be as important as refining the step when a candidate is close to a decision.
+
+The [driver](../scripts/turn_phase.py) records the residual torque, peak step and ending angle for each pitch, and checks the original controls against the earlier measurements. The final command also recomputes all twelve starting torques. It works on the second machine without rerunning the dynamics.
+
+```sh
+python scripts/turn_phase.py run --workers 4
+python scripts/turn_phase.py assemble --check-contact
+python scripts/turn_phase.py verify --check-contact
+```
+
 ### Use one prompt on another computer
 
 The [recorder](../scripts/record_turn_state.py) can extract a single placement question with its exact cached GPT-OSS state. The portable file contains the original brief, printed observation, hidden vector, 75 frozen logits and two values for the rest of the vocabulary. Only a model with the specified GPT-OSS revision and token mapping is compatible. An internal checksum detects accidental changes. Use a separately trusted digest to establish which file you received.
