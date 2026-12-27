@@ -122,3 +122,97 @@ def test_scope_and_domains():
     with pytest.raises(ValueError):
         examples.split(cfg["league"]["seed"])
     assert not head.field_mask("cpu")[1, 12]
+
+
+def test_supervised_progress_and_admission(tmp_path):
+    from nanollm.workshop import supervised
+    from nanollm.workshop.study import settings
+
+    h = tiny_fit_reader()
+    collect = {"train": list(range(12)), "validation": list(range(12, 16))}
+    cfg = dict(settings()["supervise"], batch=2, microbatch=1, warmup=3, epochs=2)
+
+    def work(folder, check):
+        model = setup()[-1]
+        result = supervised.train(
+            tmp_path / folder, model, cfg, collect, {}, check, reader=h, rehearsal=True
+        )
+        return result, model.weights()
+
+    complete, first = work("ok", lambda: None)
+    counter = 0
+
+    def stop():
+        nonlocal counter
+        counter += 1
+        if counter == 24:
+            raise RuntimeError("Interrupted")
+
+    with pytest.raises(RuntimeError, match="Interrupted"):
+        work("failed", stop)
+    resumed, second = work("failed", lambda: None)
+    assert complete["updates"] == resumed["updates"] == 12
+    for a, b in zip(complete["epochs"], resumed["epochs"], strict=True):
+        assert a["train"] == b["train"] and a["validation"] == b["validation"]
+    assert all(torch.equal(v, second[k]) for k, v in first.items())
+    with pytest.raises(ValueError):
+        supervised.chosen(tmp_path / "ok")
+    with pytest.raises(ValueError):
+        supervised.best(complete["epochs"][:1])
+
+
+def tiny_fit_reader():
+    _, _, lengths, hidden, _ = setup()
+
+    def get(rows, device):
+        which = torch.tensor([k % 3 for k in rows])
+        return (
+            hidden[which].to(device),
+            lengths[which].to(device),
+            torch.tensor([[6, 0, 59, i % 10, 4, 0] for i in rows], device=device),
+        )
+
+    return get
+
+
+def test_loss_rejects_masked_label():
+    from nanollm.workshop.supervised import losses
+
+    *_, editor = setup()
+    scores = torch.zeros(2, 6, 61).masked_fill(~editor.legal, -torch.inf)
+    ids = torch.zeros(2, 6, dtype=torch.long)
+    assert losses(scores, ids).shape == ids.shape
+    ids[1, 3] = 11
+    with pytest.raises(ValueError):
+        losses(scores, ids)
+
+
+def test_token_targets_do_not_include_final_word():
+    from nanollm.workshop import cache
+
+    class Numeric:
+        pad = 1000
+
+        def single(self, s):
+            return 100 + int(s)
+
+        def encode(self, text):
+            if text.startswith("Problem"):
+                return [73, 74] + self.encode(text[7:])
+            return [self.single(text[i : i + 3]) for i in range(0, len(text), 3)]
+
+        def prompt(self, t):
+            return [73, 74]
+
+        def render(self, t):
+            return "Problem"
+
+    example = dict(input="info", output="006000059001000015")
+    data = cache.tokenize([example], Numeric())
+    assert data["lengths"].tolist() == [7]
+    assert data["labels"].tolist() == [[6, 0, 59, 1, 0, 15]]
+    assert data["input_ids"][0, :8].tolist() == [73, 74, 106, 100, 159, 101, 100, 1000]
+    with pytest.raises(ValueError):
+        cache.file_for(None, 123, "foo", 0)
+    with pytest.raises(ValueError):
+        cache.microbatches(0, 2)

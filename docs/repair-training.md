@@ -31,3 +31,22 @@ The [memory-bounded loader](../src/nanollm/workshop/blocks.py) stages the frozen
 3. Fix the last trained adapter. Compare untouched GPT-OSS, imitation and live self-play with two greedy edits each. Commit to one machine after each session. Use the same selection and transfer rules as [the local inference comparison](repairs.md#decisions-made-before-testing). The primary estimate is the paired improvement over imitation under fresh mounting, diameter and starting tooth errors. Check the simple controls even if that difference is positive.
 
 The question concerns one rigid gear pair. A valid six-token reply demonstrates adherence to a grammar. Whether it repairs a machine requires independent motion tests. Better scores could reflect more successful launches even if efficiency on the launches both machines complete is unchanged.
+
+## Prepare and supervise
+
+Use the [GPU environment](training.md#execution), the pinned local checkpoint, the [contact kernels](../AGENTS.md#checks) and the completed [Rivals training records](rivals.md#train-and-replay). The cache reconstructs every sampled move and every promotion before tokenization. Group each whole seed and strategy together. You can cache a finished group while the others are still running.
+
+```sh
+export PYTHONPATH="$PWD/src" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0 TOKENIZERS_PARALLELISM=false
+export PYTORCH_ALLOC_CONF=expandable_segments:True
+python scripts/workshop/cache.py --seeds 121376 --arms league
+python scripts/workshop/cache.py
+python scripts/workshop/cache.py --verify
+python scripts/workshop/supervise.py
+python scripts/workshop/supervise.py --verify
+```
+
+On a shared Spark with vLLM on loopback port 8000 add `--guard-service` to each GPU command. The process checks for other requests every half second during computation and waits while the server is busy. It never configures or stops the service. The Torch allocator cap is 3,840 MiB. The host needs at least 6 GB in reserve in addition to process memory. Use `--reserve-gb` for the disk reserve. The CUDA environment requires the Python header files matching the installed interpreter. Point `CPATH` at them if they are outside the system include directory.
+
+[Each cache file](../src/nanollm/workshop/cache.py) covers up to 144 decisions. Two prompts at a time go to the GPU. Keep the activation buffer in host memory and reuse it at each layer. Write the final buffer, lengths, input IDs and target values as SafeTensors. The verification step checks hashes, regenerated examples and exact token sequences. It does not recompute the frozen states. Treat the cached states as local intermediates. The [supervised optimizer](../src/nanollm/workshop/supervised.py) saves the weights and AdamW buffers every 12 steps as well as at every epoch boundary. Run the command again to resume. The separate verification command checks the chosen epoch and saved factors.
