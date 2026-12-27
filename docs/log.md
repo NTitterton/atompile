@@ -2320,3 +2320,7 @@ Added an [archive reader for the two-round condition](repair-training.md#reconst
 ## 2026-12-27 · Choose a permanent build before learning its duty
 
 Planned a [new installation panel](permanent.md) for the twelve physical machines left by 120B self-play. All twelve use the same cuts. Select one build, compare it with the best of the six originals and the existing 059 rule, then test a separate local adjustment around each. The old Rivals validation results were known. The new selection and primary test use independent seeds. The challenge panel reuses the published Rivals choices.
+
+## 2026-12-27 · Trace the energy error through a single step
+
+Evaluated four networks at 60 interior positions on the forward neural restart. [Replaying the saved fields](bevel-launch.md#why-the-final-error-reached-1660-ev) on both hosts separated −22.63 eV in the kinetic update from +6.03 eV in potential change and endpoint force work. Sixteen subdivisions still leave an estimated −1.12 eV in that second term for step 100. One member alone reached a site charge above 22 e. The measured motion uses the mean of all four members.

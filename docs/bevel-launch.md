@@ -281,6 +281,23 @@ python scripts/bevel_work.py replay --sha256 "$RESTART_SHA"
 
 The first command requires the original completed 0.1 fs forward neural branch. The second checks the saved intermediate fields against the coordinates and recomputes both terms. The last uses the public restart data and [the analysis code](../scripts/bevel_work.py). It checks the endpoint fields and every displacement and integrates the recorded interior projections. It does not require the intermediate 10,092-site arrays.
 
+### Why the final error reached 16.60 eV
+
+Across the 100 steps the kinetic term sums to **−22.6268 eV**. The discrepancy between potential energy and the two endpoint forces contributes **+6.0265 eV**. These partly cancel. The free atoms alone account for −22.6268 eV through the kick formula above, with less than 0.00000011 eV from the constrained atoms. The largest discrepancy in that per-atom identity was $2.54 \times 10^{-12}$ eV after rounding up. [Both terms and all force samples](../reports/bevel-work.json) are available for replay.
+
+The table gives the potential term averaged over four models, in eV. More force samples can improve that integral along a recorded displacement. They leave the update to kinetic energy unchanged.
+
+| Step ending at | One trapezoid | Four | Eight | Sixteen | Simpson, sixteen intervals |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | +0.000940 | +0.000939 | +0.000939 | +0.000939 | +0.000939 |
+| 50 | −0.09563 | −0.00584 | −0.00310 | −0.00242 | −0.00220 |
+| 94 | +10.83625 | +0.00987 | +0.12533 | +0.04220 | +0.01449 |
+| 100 | −13.30786 | +0.33149 | −1.78006 | −1.12498 | −0.90662 |
+
+On step 100 alone, member 2 produced an endpoint discrepancy of **−52.97 eV**. None of the other three exceeded 0.181 eV in magnitude on any step. Across the 17 positions on that last line, member 2 reached an absolute site charge of 22.13 e and a force magnitude of 5,196 eV/Å. The corresponding maxima across the other three were 0.93 e and 72 eV/Å. These are individual predictions on the same coordinates. They are reasons to distrust this restart as a test of the machine.
+
+The apparent agreement at four intervals on step 94 also disappeared at eight. The last two rows give no evidence of a stable estimate near the scale of the work at the load. We cannot attribute the remaining discrepancy to a particular force defect from these samples, or infer how the other three models would behave if they advanced the gears separately.
+
 ### Repeat the switch
 
 Use Bevel Launch in the standard download folder and its manifest digest as `LAUNCH_SHA`. The [runner](../scripts/restart_gear.py) prepares two small input files. Run the neural branch in the [separate CPU environment](bevel-forces.md#reproduce-the-force-measurements) after completing the arithmetic checks on the cold reference. Pass the resulting file as `CHECK`. Keep one thread per process. The two environments can share the same run directory.
