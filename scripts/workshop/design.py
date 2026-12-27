@@ -8,7 +8,7 @@ from pathlib import Path
 
 from nanollm.posttrain import backbone, text
 from nanollm.rival import bench, command, session
-from nanollm.workshop import assess, cache, head, publication
+from nanollm.workshop import assess, cache, credit_publication, head, publication
 
 
 def design(run, respond, policy, build, stress):
@@ -28,9 +28,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
     p.add_argument("--request", type=Path, default=Path("examples/briefs/repair.json"))
-    p.add_argument("--folder", type=Path, default=publication.STAGE)
+    p.add_argument("--folder", type=Path)
     p.add_argument("--model-sha256", required=True)
-    p.add_argument("--policy", choices=assess.names(), default="league")
+    p.add_argument(
+        "--policy", choices=(*assess.names(), *credit_publication.PATHS), default="league"
+    )
     p.add_argument("--guard-service", action="store_true")
     p.add_argument("--reserve-gb", type=float, default=10)
     p.add_argument("--workers", type=int, choices=range(1, 5), default=2)
@@ -39,7 +41,8 @@ def main():
     if a.out.is_symlink() or a.out.exists():
         p.error("Supply a new output directory")
     build, stress = bench.request(command.read(a.request))
-    receipt, info, trained = publication.check_bundle(a.folder, a.model_sha256)
+    package = publication if a.policy in assess.names() else credit_publication
+    receipt, info, trained = package.check_bundle(a.folder or package.STAGE, a.model_sha256)
     codec = text.Encoding("gpt-oss")
     if head.vocabulary(codec) != info["grammar"]["token_ids"]:
         raise ValueError("Different tokenizer or base model")

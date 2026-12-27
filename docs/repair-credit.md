@@ -83,3 +83,21 @@ python scripts/workshop/credit_test.py measure --sha256 "$FILTERED" \
 python scripts/workshop/credit_test.py measure --sha256 "$FILTERED" \
     --reference-sha256 "$REFERENCE" --control-sha256 "$CONTROLS" --verify
 ```
+
+## Export one adapter per policy
+
+The [exporter](../src/nanollm/workshop/credit_publication.py) keeps three independent sets of factors. Gain is the primary treatment, so it goes in the root. Use the matching policy name to read either subdirectory. The preference adapter already includes its supervised updates.
+
+```sh
+python scripts/workshop/export.py build --credit --selection-sha256 "$FILTERED"
+python scripts/workshop/export.py audit --credit --model-sha256 "$MODEL"
+python scripts/workshop/hf_probe.py --credit --model-sha256 "$MODEL"
+```
+
+Use the digest printed by the first command for `MODEL`. The two checks run without loading the base weights. Repeat them with `--verify` to check an existing audit. For an actual request use the [same setup](repair-training.md#export-and-load-the-adapter) and provide a policy explicitly.
+
+```sh
+python scripts/workshop/design.py runs/credit-example --policy gain --model-sha256 "$MODEL" --refine
+```
+
+For the [Transformers interface](repair-training.md#use-an-existing-transformers-model) supply the complete `repair-credit` directory, its manifest hash and one of `gain`, `random` or `preference`. The [model card](../cards/repair-credit.md) also shows how to replay the recorded actions on a CPU.

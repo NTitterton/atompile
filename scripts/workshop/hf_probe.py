@@ -1,4 +1,4 @@
-"""Load both PEFT files into the native GPT-OSS module tree without loading base weights."""
+"""Load repair PEFT files into the native GPT-OSS module tree without loading base weights."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from atompile.fetch import digest
 from nanollm.gears.tournament import fingerprint
 from nanollm.posttrain import backbone, text
 from nanollm.rival import league
-from nanollm.workshop import adapter, publication
+from nanollm.workshop import adapter, credit_publication, publication
 from nanollm.workshop import transformers_policy as hf
 
 
@@ -48,7 +48,7 @@ def compare(model, folder):
     return {name: list(v.shape) for name, v in sorted(loaded.items())}
 
 
-def probe(root, sha, checkpoints):
+def probe(root, sha, checkpoints, *, package=publication):
     base = backbone.checkpoint("gpt-oss", checkpoints, weights=False)
     config = transformers.AutoConfig.from_pretrained(
         base, local_files_only=True, trust_remote_code=False
@@ -57,7 +57,7 @@ def probe(root, sha, checkpoints):
         base, local_files_only=True, trust_remote_code=False
     )
     codec = text.Encoding("gpt-oss", checkpoints)
-    receipt, info, _ = publication.check_bundle(root, sha)
+    receipt, info, _ = package.check_bundle(root, sha)
     example = publication.load(root / "example.json")
     tokenized = {}
     for name, row in example.items():
@@ -70,7 +70,7 @@ def probe(root, sha, checkpoints):
             group.append(dict(tokens=len(ids), sha256=fingerprint(ids)))
         tokenized[name] = group
     checks = {}
-    for name, sub in adapter.PATHS.items():
+    for name, sub in info["paths"].items():
         model = skeleton(config)
         agent = hf.RepairPolicy(model, tok, root, sha256=sha, policy=name)
         checks[name] = compare(agent.model, root / sub)
@@ -91,13 +91,16 @@ def probe(root, sha, checkpoints):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--folder", type=Path, default=publication.STAGE)
+    p.add_argument("--credit", action="store_true")
+    p.add_argument("--folder", type=Path)
     p.add_argument("--model-sha256", required=True)
     p.add_argument("--checkpoints", type=Path, default=backbone.CHECKPOINTS)
-    p.add_argument("--report", type=Path, default=Path("reports/repair-transformers.json"))
+    p.add_argument("--report", type=Path)
     p.add_argument("--verify", action="store_true")
     opt = p.parse_args()
-    result = probe(opt.folder, opt.model_sha256, opt.checkpoints)
+    package = credit_publication if opt.credit else publication
+    opt.report = opt.report or Path("reports") / (package.NAME + "-transformers.json")
+    result = probe(opt.folder or package.STAGE, opt.model_sha256, opt.checkpoints, package=package)
     league.ensure(opt.report, result, verify=opt.verify)
     print(digest(opt.report), result["prompts"])
 

@@ -1,0 +1,1925 @@
+{
+  "schema": {
+    "settings": "9320099b54d53a581d90a3f94569e8a0cb13f64a59347d78c897bec69651c495",
+    "source": {
+      "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+      "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+      "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+      "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+      "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+      "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+      "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+      "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+      "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+      "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+      "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+      "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+      "loading.py": "739ac7ea073b227c39b89ab215780b3ee9975f141c9e8dd664e6b1411552fa87",
+      "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+      "seating.py": "fff5d92199a677c37daf345ef1b386e417f06d696fa5188bc99cb9f47179a5bc",
+      "seat_checks.py": "688ea8e04ac913f9608d7ab6fb83e9daef7c648e895c3e535ac5ac36b4da167b",
+      "stationary.py": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+      "lammps.py": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346",
+      "mechanics.py": "b1f545ad4940f39dad5a312ea46db8950f4884b28796919ab7a28fbb275505e5",
+      "elastic.py": "668da6fb9739beab224fb2e59dd887709a41118c2905a95bfc6d62c2ea0ab18e",
+      "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4"
+    }
+  },
+  "selection": "b1e9bad34e16afdfde6aca26d92e57a7361d15efcbcc11eb8af0f205b10e67c4",
+  "study": {
+    "arms": {
+      "original": [
+        "original"
+      ],
+      "direct": [
+        "direct-121376",
+        "direct-584492",
+        "direct-725903"
+      ],
+      "league": [
+        "league-121376",
+        "league-584492",
+        "league-725903"
+      ]
+    },
+    "indices": {
+      "original": {
+        "chosen": 0,
+        "intact": 1
+      },
+      "direct-121376": {
+        "chosen": 2,
+        "intact": 3
+      },
+      "direct-584492": {
+        "chosen": 4,
+        "intact": 5
+      },
+      "direct-725903": {
+        "chosen": 6,
+        "intact": 7
+      },
+      "league-121376": {
+        "chosen": 8,
+        "intact": 9
+      },
+      "league-584492": {
+        "chosen": 10,
+        "intact": 11
+      },
+      "league-725903": {
+        "chosen": 12,
+        "intact": 13
+      }
+    },
+    "designs": [
+      [
+        28,
+        59,
+        79.75,
+        6.0,
+        0
+      ],
+      [
+        0,
+        0,
+        79.75,
+        6.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.044662,
+        6.081525,
+        6
+      ],
+      [
+        0,
+        0,
+        81.044662,
+        6.081525,
+        6
+      ],
+      [
+        0,
+        59,
+        81.890608,
+        -5.495045,
+        13
+      ],
+      [
+        0,
+        0,
+        81.890608,
+        -5.495045,
+        13
+      ],
+      [
+        0,
+        59,
+        81.507244,
+        5.536261,
+        1
+      ],
+      [
+        0,
+        0,
+        81.507244,
+        5.536261,
+        1
+      ],
+      [
+        0,
+        59,
+        81.544941,
+        -5.442748,
+        9
+      ],
+      [
+        0,
+        0,
+        81.544941,
+        -5.442748,
+        9
+      ],
+      [
+        0,
+        59,
+        81.342429,
+        -5.808166,
+        14
+      ],
+      [
+        0,
+        0,
+        81.342429,
+        -5.808166,
+        14
+      ],
+      [
+        0,
+        59,
+        81.561923,
+        -5.497485,
+        0
+      ],
+      [
+        0,
+        0,
+        81.561923,
+        -5.497485,
+        0
+      ]
+    ],
+    "challenges": [
+      {
+        "start": 0,
+        "span": 0.2811349173753346,
+        "axial": 0.060404234550452296,
+        "load": -0.5097104205813316,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 1,
+        "span": -0.12381278598114953,
+        "axial": 0.9654925105851155,
+        "load": -0.5151873380388596,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 2,
+        "span": -0.8908530857258432,
+        "axial": 0.9417112623678001,
+        "load": 0.5569653870213829,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 3,
+        "span": 0.46062115346508237,
+        "axial": 0.5345196934741834,
+        "load": 0.836051432975742,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 4,
+        "span": -0.4342126924644081,
+        "axial": 0.16452080836533423,
+        "load": -0.2348145199420124,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 5,
+        "span": -0.15848975602174487,
+        "axial": -0.8733128539646107,
+        "load": -0.20466177226309035,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 6,
+        "span": 0.9487682617100037,
+        "axial": -0.7320895989474483,
+        "load": 0.9060976152977627,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 7,
+        "span": -0.6248473212291323,
+        "axial": 0.5386211820764326,
+        "load": 0.009589967649493714,
+        "pitch": 0.0,
+        "diameter": 0.0
+      }
+    ],
+    "jobs": [
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 13
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 0
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 1
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 2
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 3
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 4
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 5
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 6
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 7
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 8
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 9
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 10
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 11
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 12
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 13
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 0
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 1
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 2
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 3
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 4
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 5
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 6
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 7
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 8
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 9
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 10
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 11
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 12
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 13
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 0
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 1
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 2
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 3
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 4
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 5
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 6
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 7
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 8
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 9
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 10
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 11
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 12
+      },
+      {
+        "core": 15,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 13
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 0
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 1
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 2
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 3
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 4
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 5
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 6
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 7
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 8
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 9
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 10
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 11
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 12
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 13
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 0
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 1
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 2
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 3
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 4
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 5
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 6
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 7
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 8
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 9
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 10
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 11
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 12
+      },
+      {
+        "core": 15,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 13
+      }
+    ]
+  }
+}

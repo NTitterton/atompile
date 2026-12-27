@@ -35,8 +35,25 @@ FULL_HEAD = "full-turns-output-v1"
 JOINT_HEAD = "joint-design-head-v1"
 RIVAL_POLICIES = "rivals-policies-v1"
 REPAIR = "gpt-oss-repair-v1"
+CREDIT = "gpt-oss-repair-credit-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
+    CREDIT: {
+        "README.md",
+        "settings.json",
+        "credit.json",
+        "selection.json",
+        "results.json",
+        "architecture.json",
+        "example.json",
+        *(f"training/{k}.json" for k in ("gain", "random", "preference")),
+        *(f"compact/{k}.safetensors" for k in ("gain", "random", "preference")),
+        *(
+            prefix + path
+            for prefix in ("", "random/", "preference/")
+            for path in ("adapter_config.json", "adapter_model.safetensors")
+        ),
+    },
     REPAIR: {
         "README.md",
         "settings.json",

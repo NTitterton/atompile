@@ -2276,3 +2276,7 @@ Published [Bevel Forces](https://huggingface.co/datasets/nicktitterton/atompile/
 ## 2026-12-27 · Fix the machines before testing
 
 Verified all 7,488 [validation launches](rivals.md#what-survived-validation). All nine runs with a learned designer selected the same pair of cuts. The selected spacings, offsets and registers varied. Locked the original reference, 12 trained or searched builds and 48 stress tests. The next comparison measures these machines without further edits.
+
+## 2026-12-27 · Keep the three alternative training paths separate
+
+Added [separate PEFT exports](repair-credit.md#export-one-adapter-per-policy) for matched supervision and preference replay. Both computers passed 33 tests with generated factors, including loading all three variants into the native GPT-OSS module layout, rejecting a swapped policy and rejecting an incorrect reference for preference learning. Verified that the [280 static equilibria](../reports/static-load-plan.json) for the committed Rivals choices have the same assignments on both hosts.

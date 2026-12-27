@@ -24,8 +24,8 @@ def configure(parser):
     )
     parser.add_argument(
         "--policy",
-        choices=("base", "sft", "league"),
-        help="Action source in --example (default league)",
+        choices=("base", "sft", "league", "random", "gain", "preference"),
+        help="Action source in --example (default league or gain)",
     )
     parser.add_argument(
         "--edits",
@@ -58,7 +58,9 @@ def start(args):
     if args.example or args.resume:
         path = args.example or args.resume
         data = read(path)
-        key = args.policy or "league"
+        key = args.policy or ("league" if "league" in data else "gain")
+        if args.example and (not isinstance(data, dict) or key not in data):
+            raise ValueError("Missing policy in the recorded example")
         prior = session.Session.replay(data[key]["session"] if args.example else data)
         if args.example:
             if data[key]["agent"] != key or not prior.finished:

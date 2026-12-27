@@ -137,12 +137,12 @@ def build(root, dest, sha):
     )
 
 
-def interoperability(root, sha, path, *, verify):
+def interoperability(root, sha, path, *, verify, checker=check_bundle):
     import peft
 
-    receipt, info, factors = check_bundle(root, sha)
+    receipt, info, factors = checker(root, sha)
     results = {
-        key: peft_check.compare(root / adapter.PATHS[key], v, info) for key, v in factors.items()
+        key: peft_check.compare(root / info["paths"][key], v, info) for key, v in factors.items()
     }
     note = dict(
         model=receipt,
