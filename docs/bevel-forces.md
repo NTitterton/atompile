@@ -9,7 +9,7 @@ The [relaxation study](bevel-flex.md) placed the pilot and the selected build at
 - Use the [public force and position tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-flex) with their [pinned manifest](../reports/bevel-flex-dataset.json). Preserve the test split. This second comparison was specified after the AIREBO analysis.
 - Use the pilot 1280 and selection 1858 on the same 32 installations. For each rotation direction take the two angles at the pilot's maximum mesh reaction, then the two at the selection's maximum reaction. Reuse both builds at every angle pair. The two cases with reactive overlap on the selected build have no eligible comparison there.
 - For each eligible pose evaluate the initial geometry and the AIREBO minimum with the original tube anchors held. This gives **508 structures**, 254 in each condition. Use all four [AIMNet2 ωB97M-D3 members](https://huggingface.co/isayevlab/aimnet2-wb97m-d3/tree/9f251a1400101048e2a71f4d28e3c5116bde18eb). Give each one finite, neutral assembly in the original drawing order and world coordinates. Keep all sites, including the supports, when computing forces.
-- Use float32 inputs and the calculator's [damped shifted force method](https://isayevlab.github.io/aimnetcentral/long_range/#dsf-damped-shifted-force) at 15 Å with damping 0.2. The D3 cutoff is also 15 Å. Record all four energies and Cartesian force fields. Each method has its own energy reference. Only forces and within-model energy differences enter the checks.
+- Use float32 inputs and the calculator's [damped shifted force method](https://isayevlab.github.io/aimnetcentral/long_range/#dsf-damped-shifted-force) at 15 Å with damping 0.2. The D3 cutoff is also 15 Å. Record all four energies, partial charges and Cartesian force fields. Each method has its own energy reference. Only forces and within-model energy differences enter the checks.
 
 ## What do we measure?
 
@@ -27,7 +27,7 @@ The [checks](../src/nanollm/bevel/force_cpu.py) use one cold example excluded fr
 
 ## Reproduce the force measurements
 
-Use a checkout and follow the [download guide](../RELEASE.md#download-the-follow-up-experiments) for `bevel-flex`. Use a separate CPU environment for the optional calculator. The training environment has its own Torch version. Run the measurement in a directory with room for about 250 MB of predictions plus temporary files. The first call verifies the public checkpoint against [five file hashes](../src/nanollm/neural.py).
+Use a checkout and follow the [download guide](../RELEASE.md#download-the-follow-up-experiments) for `bevel-flex`. Use a separate CPU environment for the optional calculator. The training environment has its own Torch version. Run the measurement in a directory with room for about 330 MB of predictions plus temporary files. The first call verifies the public checkpoint against [five file hashes](../src/nanollm/neural.py).
 
 ```sh
 export PYTHONPATH="$PWD/src"
@@ -50,3 +50,59 @@ A restart reads and verifies completed states. The final command checks identiti
 The [first calibration](../reports/bevel-force-checks.json) failed two of seven checks on the cold assembly. Per-atom forces agreed with the stock calculation to 0.000170 eV/Å on the three small inputs. Rotating, translating and reversing the order of all 10,092 atoms changed the output force by at most 0.000354 nN, but shifted the total energy by up to 0.02316 eV against a limit of 0.020 eV. The largest disagreement with a central energy slope was 0.15981 eV/Å against a limit of 0.080. Member 2 gave a y force of −7.533 eV/Å compared with −7.373 eV/Å from the energy change. The measurement script refuses this calibration. No warm measurements were run with it.
 
 On that one diagnosis, changing the damping from 0.20 to 0.15 changed a member's predicted output force by 16.70 nN. Different members even predicted opposite directions. Check numerical precision and the physical sensitivity separately before interpreting a force.
+
+## What changed on the repeat?
+
+Two charge corrections in the calculator sum contributions over the full system. The [revised runner](../src/nanollm/neural_contract.py) passes double-precision values through those updates, including their derivatives. It returns the charges and features to float32 before the next learned layer. The learned weights, atom order, force method and [seven acceptance limits](../configs/bevel-forces.json) stayed fixed.
+
+| Largest error | First evaluation | Higher precision | Limit |
+| --- | ---: | ---: | ---: |
+| Energy vs stock, eV | 0.000443 | 0.000121 | 0.002 |
+| Force vs stock, eV/Å | 0.000170 | 0.000223 | 0.002 |
+| Energy under transformation, eV | 0.02316 | 0.00458 | 0.020 |
+| Site force under transformation, eV/Å | 0.00302 | 0.00244 | 0.010 |
+| Output force under transformation, nN | 0.000353 | 0.000359 | 0.010 |
+| System imbalance, nN | 0.000537 | 0.000503 | 0.003 |
+| Slope vs force, eV/Å | 0.15981 | 0.01412 | 0.080 |
+
+The [second check](../reports/bevel-force-precision.json) passed on the same diagnostic structure. This answers the numerical question for that control. The members still disagree strongly. In particular, the precision change did little to their four widely separated predictions for the net force on the output side.
+
+## Which pieces can be checked with electrons?
+
+Use the same **cold** assembly as in the arithmetic checks. We selected two places after inspecting a force model's response there. Neither site is an independent sample of gears. The [plan](../configs/bevel-patches.json) fixes their directions and boundaries.
+
+- **At the teeth**, the closest two gear sites are hydrogens 2184 and 6143, 2.1731 Å apart. Start at their parent carbons 2172 and 6131. Translate the output piece as a rigid unit along the line from 2184 to 6143, including its added hydrogens. Positive force favors opening. Successive pieces include additional contacts.
+- **Inside the output gear**, model member 0 predicted a particularly large force at unconstrained carbon 9511. It has four carbon neighbors. Move that site alone away from its nearest neighbor 9663. Positive force favors extending this bond. Also measure the size of the entire force vector on the site.
+
+Grow a prescribed number of carbon bond shells around the seeds. Include any remaining carbon adjacent to more than one retained carbon and repeat until none qualify. Keep attached hydrogens. Replace each severed bond with one H atom 1.095 Å from the retained carbon along the original bond. Check the valences, charge parity and cap distances. Use the coordinates directly. No method gets to relax them.
+
+| Bond shells | Atoms at the teeth | Atoms in the interior | Calculations |
+| ---: | ---: | ---: | --- |
+| 1 | 25 | 17 | Four methods |
+| 2 | 62 | 64 | Four methods plus a larger orbital basis and a finer grid |
+| 3 | 108 | 117 | Largest common boundary |
+| 4 | 193 | 225 | AIREBO, GFN2-xTB, AIMNet2 |
+| 5 | 264 | 319 | AIREBO, GFN2-xTB, AIMNet2 |
+| 6 | 376 | 474 | AIREBO, GFN2-xTB, AIMNet2 |
+
+Use the [same PBE-D3(BJ) and GFN2-xTB implementations](../scripts/cluster_energy.py) as for the [bushing comparison](contacts.md#measuring-forces). For PBE use neutral closed-shell fragments, def2-SVP, a density fit with def2-universal-jfit and PySCF grid level 1. At two shells repeat once with def2-TZVP and separately with grid level 2. Require a positive orbital gap at all three evaluations. For AIMNet2 compare the calculator's all-pairs electrostatics to the 15 Å damped treatment. The small systems allow both. The choice of neighbor list can also affect D3 coordination numbers.
+
+At each boundary compute the force along the indicated displacement. Check it against minus the central energy slope at ±0.002 Å. A fragment with a different number of atoms has a different energy reference. Even a well resolved sign is specific to the given termination and displacement.
+
+### Reproduce the boundary check
+
+Start with the original force data and [shared LAMMPS build](bevel-flex.md#reproduce-the-comparison). Use the [electronic environment](contacts.md#reproduce) and the separate CPU environment above. The following commands can run on separate machines after copying `runs/bevel-patches/inputs`. Use identical source files and keep all outputs for inspection.
+
+```sh
+export PYTHONPATH="$PWD/src" CUDA_VISIBLE_DEVICES=""
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
+script=scripts/bevel_patches.py
+.venv/bin/python "$script" prepare
+.venv/bin/python "$script" airebo
+.local/electrons/bin/python "$script" xtb
+.local/electrons/bin/python "$script" pbe
+.local/electrons/bin/python "$script" pbe --grid 2
+.local/electrons/bin/python "$script" pbe --basis def2-tzvp
+.validator/bin/python "$script" aimnet
+.validator/bin/python "$script" aimnet-dsf
+```

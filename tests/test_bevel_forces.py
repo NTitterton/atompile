@@ -37,8 +37,9 @@ def test_receipt_and_damaged_prediction(tmp_path, monkeypatch):
     e = np.arange(4, dtype="f8")
     f = np.zeros((4, relaxed.N, 3), dtype="f4")
     f[0, 0, 0] = 2.5
+    q = np.zeros(f.shape[:-1], dtype="f4")
     path = tmp_path / "state.npz"
-    runner.save(path, info, "run", e, f)
+    runner.save(path, info, "run", e, f, q)
     assert fc.load(path, info, "run")[1][0, 0, 0] == 2.5
     for meta, run in [
         (dict(info, state_id="other"), "run"),
@@ -54,10 +55,12 @@ def test_receipt_and_damaged_prediction(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Mismatched"):
         fc.load(path, info, "run")
     with pytest.raises(ValueError):
-        runner.save(path, info, "run", e, f[:2])
+        runner.save(path, info, "run", e, f[:2], q)
+    with pytest.raises(ValueError):
+        runner.save(path, info, "run", e, f, q.astype("f8"))
     f[0, 1, 0] = np.nan
     with pytest.raises(ValueError):
-        runner.save(path, info, "run", e, f)
+        runner.save(path, info, "run", e, f, q)
 
 
 def test_check_excludes_control_and_rejects_large_displacement(tmp_path, monkeypatch):

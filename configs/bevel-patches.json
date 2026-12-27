@@ -1,0 +1,56 @@
+{
+  "version": "bevel-patches-v1",
+  "source": "120dc44073f008d05812c68a49b377c1e513e46afbabb22c81fcf1c587dd29bc",
+  "state": "128-1858-anchors",
+  "sha256": "8fc238d0015a1c497c48cef2727bbe22b99b394983591ef330a92316ddabb318",
+  "selection": "Two diagnostics on one cold control. Chosen after seeing disagreement on that structure. No claim of typical behavior.",
+  "tooth": {
+    "seeds": [
+      2172,
+      6131
+    ],
+    "axis": [
+      2184,
+      6143
+    ],
+    "move": "Translate the entire output patch and its caps away from the nearest input hydrogen, along the line joining the two hydrogen sites."
+  },
+  "core": {
+    "seeds": [
+      9511
+    ],
+    "axis": [
+      9663,
+      9511
+    ],
+    "move": "Move just the unconstrained carbon 9511 away from its nearest bonded carbon 9663. Chosen for its large member-0 force."
+  },
+  "shells": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "cap_length_angstrom": 1.095,
+  "spacing_angstrom": 0.002,
+  "methods": {
+    "airebo": "All shells. Same interaction settings as the full assembly. Reevaluate all positions.",
+    "xtb": "All shells. GFN2-xTB with neutral spin-restricted fragments and accuracy 0.1.",
+    "aimnet": "All shells. Neural model on isolated capped structure. Compare default all-pairs electrostatics to the same 15 angstrom DSF prescription as the parent system.",
+    "pbe": "Shells 1 through 3. Density fitted RKS PBE with D3(BJ) two-body, def2-SVP, grid 1 and def2-universal-jfit. Independent energy differences.",
+    "basis": "Shell 2. Repeat PBE-D3(BJ) with def2-TZVP on grid 1 and def2-SVP on grid 2."
+  },
+  "primary": "Compare the signed projection of the analytic gradient (as force) for the largest common shell. Positive favors opening the gap or extending the chosen bond. Also report full norm of the resultant, sensitivity to each boundary and central energy differences for every method. Never compare absolute energies across boundaries.",
+  "checks": {
+    "gapped": "Require positive HOMO-LUMO gap at all PBE points and a converged SCF.",
+    "max_error_ev_a": {
+      "pbe": 0.005,
+      "xtb": 0.005,
+      "airebo": 0.005,
+      "aimnet": 0.05
+    },
+    "flag": "Show any mismatch and exclude the affected derivative from directional conclusions."
+  }
+}

@@ -33,8 +33,8 @@ def check_report(path):
     return check["source"]
 
 
-def save(path, info, run_id, energy, force):
-    fc.validate(energy, force)
+def save(path, info, run_id, energy, force, charge):
+    fc.validate(energy, force, charge)
     temp = path.with_suffix(f".{os.getpid()}.partial")
     with temp.open("xb") as stream:
         np.savez(
@@ -44,7 +44,8 @@ def save(path, info, run_id, energy, force):
             source=info["array_sha256"],
             energy=energy,
             force=force,
-            sha256=fc.array_hash(energy, force),
+            charge=charge,
+            sha256=fc.array_hash(energy, force, charge),
         )
     temp.replace(path)
 
@@ -87,11 +88,11 @@ def run(db, check, root, *, limit=None, verify=False, reserve=0):
                         raise ValueError("Need 1 GB for predictions above the disk reserve")
                     if model is None:
                         model = force_cpu.Predictor()
-                    e, f = model(frame.positions.copy(), geometry.assembly().numbers)
-                    save(path, frame.info, run_id, e, f)
+                    e, f, q = model(frame.positions.copy(), geometry.assembly().numbers)
+                    save(path, frame.info, run_id, e, f, q)
                     written += 1
-        e, f = fc.load(path, frame.info, run_id)
-        rows[key] = fc.array_hash(e, f)
+        e, f, q = fc.load(path, frame.info, run_id)
+        rows[key] = fc.array_hash(e, f, q)
         if fc.imbalance(f) > cfg["checks"]["max_imbalance_nn"]:
             flagged.append(key)
         if len(rows) % 5 == 0:

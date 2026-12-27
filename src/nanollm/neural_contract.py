@@ -103,14 +103,33 @@ def _sparse(module, data, features):
 
 @contextmanager
 def bounded(calculator):
-    """Adapt just the feature contraction for this calculator. Keep its force and energy code."""
+    """Use the sparse sum and accumulate the two system-wide charge updates in float64."""
     if importlib.metadata.version("aimnet") != "0.2.6":
         raise RuntimeError("Check the sparse interface against aimnet 0.2.6")
-    module = calculator.model.conv_a
-    if "forward" in vars(module) or torch.device(calculator.device).type != "cpu":
+    model = calculator.model
+    module = model.conv_a
+    if (
+        "forward" in vars(module)
+        or "_update_q" in vars(model)
+        or torch.device(calculator.device).type != "cpu"
+    ):
         raise ValueError("Use an unmodified CPU calculator")
+    update = model._update_q
+
+    def precise_update(self, data, x, delta_q=True):
+        # Preserve AIMNet's charge constraint and its derivative. Summing 10,092 terms
+        # directly into float32 bins makes the result depend on the order of atoms.
+        if x.dtype != torch.float32:
+            raise ValueError("Expected float32 features for the charge iterations")
+        data = update(data, x.double(), delta_q=delta_q)
+        data["charges"] = data["charges"].float()
+        data["a"] = data["a"].float()
+        return data
+
     module.forward = MethodType(_sparse, module)
+    model._update_q = MethodType(precise_update, model)
     try:
         yield
     finally:
+        del model._update_q
         del module.forward

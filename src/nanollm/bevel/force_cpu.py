@@ -23,7 +23,8 @@ def provenance():
     if len(owners) != 1:
         raise ValueError("Unclear long-range implementation")
     return dict(
-        version="assembly-cpu-forces-v1",
+        version="assembly-cpu-forces-v2",
+        charge_update_dtype="float64",
         protocol=fc.PIN,
         inputs={
             p.name: digest(p)
@@ -84,14 +85,21 @@ class Predictor:
             with nullcontext() if stock else neural_contract.bounded(m):
                 values = m(data, forces=True)
             predictions.append(
-                (values["energy"].item(), values["forces"].detach().numpy()[0].copy())
+                (
+                    values["energy"].item(),
+                    values["forces"].detach().numpy()[0].copy(),
+                    values["charges"].detach().numpy()[0].copy(),
+                )
             )
             del values, data
         e = np.array([p[0] for p in predictions])
         f = np.stack([p[1] for p in predictions])
+        q = np.stack([p[2] for p in predictions])
+        if q.shape != (4, len(z)) or not np.isfinite(q).all():
+            raise ValueError("Incomplete charges")
         if f.shape != (4, len(z), 3) or not np.isfinite(e).all() or not np.isfinite(f).all():
             raise ValueError("Incomplete prediction")
-        return e, f
+        return e, f, q
 
 
 def peak(x):
@@ -107,24 +115,26 @@ def calibration(model, db):
     x, z = r.positions.copy(), geometry.assembly().numbers.copy()
     small = []
     for n in cfg["native_prefixes"]:
-        e1, f1 = model(x[:n], z[:n], stock=True)
-        e2, f2 = model(x[:n], z[:n])
-        small.append(dict(count=n, energy_ev=peak(e1 - e2), force_ev_a=peak(f1 - f2)))
+        e1, f1, q1 = model(x[:n], z[:n], stock=True)
+        e2, f2, q2 = model(x[:n], z[:n])
+        small.append(
+            dict(count=n, energy_ev=peak(e1 - e2), force_ev_a=peak(f1 - f2), charge_e=peak(q1 - q2))
+        )
         print(small[-1], flush=True)
-    e, f = model(x, z)
-    fc.validate(e, f)
+    e, f, q = model(x, z)
+    fc.validate(e, f, q)
     side = fc.resultant(f)
     print("Resultants", side, flush=True)
     rot = np.eye(3)[[1, 2, 0]]
     transformed = x[::-1] @ rot + [0.125, -0.25, 0.5]
-    et, ft = model(transformed, z[::-1].copy())
+    et, ft, qt = model(transformed, z[::-1].copy())
     ft = ft[:, ::-1] @ rot.T
     dy = cfg["translation_step_angstrom"]
     upper, lower = x.copy(), x.copy()
     upper[fc.output(), 1] += dy
     lower[fc.output(), 1] -= dy
-    plus, _ = model(upper, z)
-    minus, _ = model(lower, z)
+    plus, _, _ = model(upper, z)
+    minus, _, _ = model(lower, z)
     slope = (minus - plus) / (2 * dy)
     analytic = side[:, 1] / fc.NN
     tests = dict(
@@ -140,7 +150,7 @@ def calibration(model, db):
     sensitivity = []
     for alpha in cfg["dsf_sensitivity"]:
         model.damping(alpha)
-        _, fa = model(x, z)
+        _, fa, _ = model(x, z)
         sensitivity.append(
             dict(
                 alpha=alpha,
@@ -156,9 +166,12 @@ def calibration(model, db):
         measurements=tests,
         failed=[k for k, v in tests.items() if v > cfg[k]],
         energy_ev=e.tolist(),
+        net_charge_e=q.sum(axis=1, dtype=np.float64).tolist(),
+        peak_charge_e=np.abs(q).max(axis=1).tolist(),
+        transform_charge_e=peak(q - qt[:, ::-1]),
         side_nn=side.tolist(),
         sensitivity=sensitivity,
         analytic_ev_a=analytic.tolist(),
         slope_ev_a=slope.tolist(),
-        sha256=fc.array_hash(e, f),
+        sha256=fc.array_hash(e, f, q),
     )

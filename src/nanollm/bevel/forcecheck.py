@@ -18,7 +18,7 @@ PROTOCOL = Path("configs/bevel-forces.json")
 PIN = "85fa7530ebd41de48553730aa6d7d9c877274457c1ce86d15785184ab59e14db"
 DATA = Path("artifacts/experiments/bevel-flex")
 RUNS = Path("runs/bevel-forces")
-CALIBRATION = Path("reports/bevel-force-checks.json")
+CALIBRATION = Path("reports/bevel-force-precision.json")
 
 
 def settings():
@@ -67,19 +67,22 @@ def frames(db):
         raise ValueError("Unexpected coverage")
 
 
-def array_hash(energy, force):
+def array_hash(energy, force, charge):
     h = hashlib.sha256()
-    for array, layout in ((energy, "<f8"), (force, "<f4")):
+    for array, layout in ((energy, "<f8"), (force, "<f4"), (charge, "<f4")):
         h.update(np.asarray(array, dtype=layout, order="C").tobytes())
     return h.hexdigest()
 
 
-def validate(energy, force):
+def validate(energy, force, charge):
     if (
         energy.shape != (4,)
         or energy.dtype != np.float64
         or force.shape != (4, relaxed.N, 3)
         or force.dtype != np.float32
+        or charge.shape != (4, relaxed.N)
+        or charge.dtype != np.float32
+        or not np.isfinite(charge).all()
         or not np.isfinite(energy).all()
         or not np.isfinite(force).all()
     ):
@@ -88,15 +91,15 @@ def validate(energy, force):
 
 def load(path, info, run_id):
     with np.load(path, allow_pickle=False) as raw:
-        if set(raw.files) != {"energy", "force", "state", "source", "sha256", "run"}:
+        if set(raw.files) != {"energy", "force", "charge", "state", "source", "sha256", "run"}:
             raise ValueError("Unexpected prediction file")
-        e, f = raw["energy"], raw["force"]
-        validate(e, f)
+        e, f, q = raw["energy"], raw["force"], raw["charge"]
+        validate(e, f, q)
         if (
             raw["state"].item() != info["state_id"]
             or raw["source"].item() != info["array_sha256"]
             or raw["run"].item() != run_id
-            or raw["sha256"].item() != array_hash(e, f)
+            or raw["sha256"].item() != array_hash(e, f, q)
         ):
             raise ValueError("Mismatched state, receipt or prediction")
-    return e, f
+    return e, f, q

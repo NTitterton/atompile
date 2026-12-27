@@ -49,3 +49,33 @@ def test_bad_shapes():
     ):
         with pytest.raises(ValueError, match="geometry"):
             Environment.apply(*args)
+
+
+def test_charge_update_precision_is_scoped_to_the_calculator(monkeypatch):
+    from types import SimpleNamespace
+
+    from nanollm import neural_contract as contract
+
+    monkeypatch.setattr(contract.importlib.metadata, "version", lambda _: "0.2.6")
+
+    class Sum:
+        def _update_q(self, data, x, delta_q):
+            data["charges"] = x.sum().reshape(1)
+            data["a"] = x
+            return data
+
+    m = Sum()
+    m.conv_a = SimpleNamespace()
+    calc = SimpleNamespace(model=m, device="cpu")
+    x = torch.tensor([1e8, 1.0, -1e8], requires_grad=True)
+    assert m._update_q({}, x, True)["charges"].item() == 0.0
+    with pytest.raises(RuntimeError, match="test"), contract.bounded(calc):
+        q = m._update_q({}, x, True)["charges"]
+        assert q.dtype == torch.float32 and q.item() == 1.0
+        assert torch.autograd.grad(q, x)[0].tolist() == [1.0, 1.0, 1.0]
+        with pytest.raises(ValueError, match="unmodified"), contract.bounded(calc):
+            pytest.fail("Nested context")
+        raise RuntimeError("test")
+    assert "_update_q" not in vars(m)
+    assert "forward" not in vars(m.conv_a)
+    assert m._update_q({}, x, True)["charges"].item() == 0.0

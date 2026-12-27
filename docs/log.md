@@ -2052,3 +2052,9 @@ New builds validate site types, coordinates, sizes and poses at the contact entr
 ## 2026-12-27 · Compare a second force model on a whole bevel assembly
 
 Registered [508 fixed coordinates](bevel-forces.md) and four AIMNet2 members. The ordinary sparse evaluation exceeded the CPU memory budget at 10,092 atoms. Added a [direct neighbor sum](../src/nanollm/neural_contract.c) with both input derivatives and checked it against Torch on two systems. Ten tests passed on each. The cold control missed the limits for total energy under a rigid transformation and the slope under a relative displacement. Retained the [failed check](../reports/bevel-force-checks.json). No warm prediction entered the comparison.
+
+## 2026-12-27 · Stabilize the two charge corrections
+
+On member 2 the charge sum moved when the same atoms were presented in a different order. Applied the original charge updates in double precision and returned the values to float32 for the next layer. The same [seven checks](bevel-forces.md#what-changed-on-the-repeat) now pass, including the energy derivative. The largest slope discrepancy across members fell from 0.160 to 0.014 eV/Å. Eleven regression checks passed on both computers. The sensitivity to damping remains a physical concern.
+
+Started [a separate fragment study](bevel-forces.md#which-pieces-can-be-checked-with-electrons) on the cold control. Retained six sizes around one contact and six around a carbon inside the output gear. The final design comparison excludes the cold control.
