@@ -2395,3 +2395,7 @@ Both hosts reproduced the [withheld readings comparison](repair-training.md#did-
 ## 2026-12-27 · Test the simple cut against live repairs
 
 The [one-cut diagnostic](repair-training.md#was-it-better-to-install-the-cut-every-time) reproduced from both the local records and the public Repairs dataset with the new trials. Always fitting 000/059 passed 327 of 384 transfer launches. Checking first and switching only after an improvement gave 306. The conditional switch beat self-play on four sessions and tied the other 92. Its gain over the unconditional rule on the original installation reversed on transfer.
+
+## 2026-12-27 · Compare a fixed cut with hand edits
+
+The [manual repair example](repairs.md#make-two-edits-on-a-cpu) now measures cuts 000/059 at the opening mount as a separate option with no influence on selection. All eight additional launch records across 20 and 5 fs agreed exactly with an independent run of the CPU wheel. The fixed control scored 59.05% at 5 fs versus 59.21% after two manual edits.

@@ -43,12 +43,20 @@ The [example request](../examples/briefs/repair.json) calls for 925 pN nm at 42 
 
 These [recorded measurements](../reports/repair-example.json) are from the macOS arm64 wheel. This illustration uses manual commands. Use the separate [language model comparison](repair-training.md) to evaluate learning. Small numerical differences can cause [large changes in a trajectory](fast-turns.md#how-often-does-the-verdict-change).
 
-[Watch all four builds under load](../examples/assembly/repairs.html). Open the downloaded file in a browser, choose **Opening** and select **Show peak** for the forward launch at speed. At 325.52 ps the support takes 21.40 nN, more than twice its limit. The second edit peaks at 5.54 nN and the finer check at 5.55 nN. Compare the first repair too. It has more room between teeth on this launch, although the second earns the better score across all four starts.
+[Compare the repairs with a fixed cut under load](../examples/assembly/repairs.html). Open the downloaded file in a browser, choose **Opening** and select **Show peak** for the forward launch at speed. At 325.52 ps the support takes 21.40 nN, more than twice its limit. The second edit peaks at 5.54 nN and the finer check at 5.55 nN. Compare the first repair too. It has more room between teeth on this launch, although the second earns the better score across all four starts.
 
 To replay your own session, run this at the root of the same checkout on the machine that made the measurements.
 
 ```sh
-python scripts/workshop/replay.py runs/move2 --out runs/repair.html
+python scripts/workshop/replay.py runs/move2 --out runs/repair.html --one-cut
+```
+
+The optional `--one-cut` runs the [simple control](repair-training.md#was-it-better-to-install-the-cut-every-time) at both steps. It always uses cuts 000/059 with the **opening** span, axial setting and register. It cannot change the selected design. On this example the control passed all starts and scored 58.87% at 20 fs and 59.05% at 5 fs, close to the result of two hand edits. Even at 5 fs the worst support force across the four starts reached 7.04 nN, below the 8 nN limit.
+
+For this request the same trial can be run independently using the correct first diagnosis and zero mounting increments. This command compares the proposal against the opening and refines only the winner.
+
+```sh
+nanollm repair runs/one-cut --edits 005000059000000000 --refine
 ```
 
 The [replay script](../scripts/workshop/replay.py) integrates each seated launch again and checks the measurements before exporting. For an unseated launch it checks why no starting position was available. For a live GPT-OSS run supply `--model-sha256` with the adapter manifest digest as well. The display stores a subset of real poses and keeps each time bin’s force peak, closest approach and largest phase deviation. Local atom positions have 0.01 Å resolution. Use the full session records for precise scores.

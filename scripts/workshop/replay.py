@@ -174,7 +174,15 @@ def check(data, info, pin):
     return history, attribution(info, history, pin)
 
 
-def load(folder, workers=2, pin=None):
+def fixed_cut(history, measure):
+    """A fixed physical control outside the editor's requests and winner selection."""
+    b = history.first
+    fixed = game.Build(0, 59, b.span, b.axial, b.clock)
+    s = history.installation
+    return [game.pack(fixed, s, measure(fixed, s, mode)) for mode in (session.MODE, session.TEST)]
+
+
+def load(folder, workers=2, pin=None, *, one_cut=False):
     session.configure()
     data = command.read(folder / "session.json")
     info = command.read(folder / "result.json")
@@ -187,6 +195,11 @@ def load(folder, workers=2, pin=None):
         entries = list(history.entries())
         if info["refinement"] is not None:
             entries.append(info["refinement"])
+        extra = []
+        if one_cut:
+            extra = fixed_cut(history, session.simulate(pool))
+            entries.append(dict(control=True, **extra[0]))
+            entries.append(dict(control=True, mode=dict(session.TEST), **extra[1]))
         for j, record in enumerate(entries):
             build = game.Build(*record["build"])
             mesh, mount = game.placement(build, stress)
@@ -216,12 +229,15 @@ def load(folder, workers=2, pin=None):
                     for r, job in zip(measurements, starts, strict=True)
                 ],
             )
+            if record.get("control"):
+                case["control"] = True
             cases.append(case)
             print(j, case["passed"], round(case["score"], 7), flush=True)
     return dict(
         session=digest(folder / "session.json"),
         verdict=digest(folder / "result.json"),
         choices=cases,
+        fixed_trials=extra,
         source=provenance,
         load=samples[0]["load_pn_nm"],
         pitch=samples[0]["pitch_ps"],
@@ -253,10 +269,15 @@ def main():
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--model-sha256")
     p.add_argument("--workers", type=int, choices=range(1, 5), default=2)
+    p.add_argument(
+        "--one-cut",
+        action="store_true",
+        help="Also measure cuts 000/059 on the original mounting at both steps, outside selection",
+    )
     a = p.parse_args()
     if a.out.exists() or a.out.is_symlink():
         p.error("Choose a new file")
-    write(load(a.folder, a.workers, a.model_sha256), a.out)
+    write(load(a.folder, a.workers, a.model_sha256, one_cut=a.one_cut), a.out)
 
 
 if __name__ == "__main__":

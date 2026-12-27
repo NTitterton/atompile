@@ -92,3 +92,26 @@ def test_accepts_only_supported_recorded_actions(view):
     with pytest.raises(ValueError, match="manifest"):
         pin = "z" * 64
         view.attribution({"model": dict(kind="live", policy="gain", model=pin)}, None, pin)
+
+
+def test_fixed_cut_preserves_first_mount_and_installation(view):
+    from types import SimpleNamespace
+
+    request = command.read(Path("examples/briefs/repair.json"))
+    _, stress = bench.request(request)
+    opening = game.Build(28, 60, 80.5, 5.4, 7)
+    source = SimpleNamespace(first=opening, installation=stress)
+    trials = []
+
+    def measure(b, s, mode):
+        assert b == game.Build(0, 59, opening.span, opening.axial, opening.clock)
+        assert s is stress
+        trials.append(mode)
+        return [dict(credit=0.125, utility=0.25, admissible=True)] * 4
+
+    results = view.fixed_cut(source, measure)
+    assert trials == [session.MODE, session.TEST]
+    assert len(results) == 2
+    assert results[0]["summary"]["passed"] == 4
+    assert results[1]["build"] == [0, 59, 80.5, 5.4, 7]
+    assert source.first == opening
