@@ -1,0 +1,36 @@
+{
+  "version": "static-load-v1",
+  "rivals": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+  "question": "Does an edited transmission still balance load if the shaft cores alone have prescribed geometry and the other sites move in three dimensions?",
+  "arms": [
+    "original",
+    "direct",
+    "league"
+  ],
+  "control": "On each selected mounting restore both intact teeth. Keep the opening chosen in validation. Use the three direct and three self-play finalists chosen in Rivals validation without further tuning.",
+  "installations": {
+    "seed": 294219,
+    "count": 8,
+    "directions": [
+      1,
+      -1
+    ],
+    "core_a": 10,
+    "alternate_a": 15,
+    "repeat": 2,
+    "law": "Draw independent spacing, axial and load errors using the Rivals ranges. Use starting tooth i in installation i. Omit speed and diameter variation for the static atomistic test. Both signs share all other conditions."
+  },
+  "solver": {
+    "budget": 0.15,
+    "limit": 1800,
+    "target": 0.001,
+    "torque": 2
+  },
+  "support_nn": 8,
+  "probe_rad": 0.00001,
+  "slope_pn_nm": 0.1,
+  "version_lammps": 20250722,
+  "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+  "interpretation": "Compute signed load balance and descriptive success counts for each finalist and group. Include failures to find a rigid starting seat and later numerical failures in the denominator. Pair self-play against direct training and compare with the intact teeth on each trained mounting. Report all endpoint contacts and local motion. A stationary point need not be stable under other perturbations or transmit work in motion.",
+  "pilot": "Rivals opening 1, tooth 0, unperturbed, positive load, 10 Å cores. Excluded from comparisons."
+}

@@ -1,0 +1,161 @@
+{
+  "key": "4d4c191cec70ff4393c9f6bf03cc24b04b36c8e018ba573d57eaeddd34febf4b",
+  "build": {
+    "contacts": {
+      "os": "Darwin",
+      "arch": "arm64",
+      "contact": "ab3ad3c07da6b3c69cb317e7a9280c9eac48e7b279c0b89f448bb1d5a46b5ab9",
+      "trajectory": "6419db395d71031c7eb230a726afa677fec43b6a9b7b6ac335bc694d3d1f5f7c"
+    },
+    "library": "f2baffa73a1a4e58c5c8d82b6313045edbdcda543cc1d818ba29b9912fd38c3f",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "version": 20250722
+  },
+  "task": {
+    "build": [
+      0,
+      59,
+      82.1,
+      -2.0,
+      0
+    ],
+    "installation": {
+      "start": 0,
+      "span": 0.0,
+      "axial": 0.0,
+      "load": 0.0,
+      "pitch": 0.0,
+      "diameter": 0.0
+    },
+    "sign": 1,
+    "core_a": 10
+  },
+  "receipt": {
+    "initial": {
+      "phase": 0.13132342529296875,
+      "supports": 2969,
+      "sites": 15792,
+      "load_pn_nm": 925.0,
+      "rigid": [
+        -0.24352988811892295,
+        -0.10786600964181768,
+        0.11187643453106437,
+        0.05318272405082953,
+        -3.4117467894252522,
+        -5.7733084855751144,
+        2.263087776384736,
+        0.8539953873149948
+      ]
+    },
+    "solver": {
+      "criterion": "`callback` raised `StopIteration`.",
+      "iterations": 719,
+      "index": 789
+    },
+    "result": {
+      "status": "measured",
+      "rigid": {
+        "resultant_nn": 0.2631660582884062,
+        "core_nn": 96.69513055185979,
+        "input_pn_nm": -546.6220987141382,
+        "mesh_pn_nm": -924.9859956459915,
+        "core_pn_nm": -43794.76840264158,
+        "mesh_error_pn_nm": 0.014004354008534392,
+        "core_error_pn_nm": 42869.76840264158,
+        "free_ev_a": 141.4059516230289,
+        "gap": {
+          "missing": 0,
+          "extra": [
+            0,
+            0,
+            30
+          ],
+          "inner": 0,
+          "cross": 0,
+          "nearest": 2.2630877763847352
+        },
+        "bare": {
+          "min_over_sigma": 0.8539953873149945,
+          "nn": [
+            -0.1728204002509388,
+            0.17924580930090436,
+            0.08520811780670902
+          ],
+          "output_pn_nm": -924.9859956462542,
+          "driver_pn_nm": -546.6220987141744,
+          "energy_ev": -0.243529888118923
+        },
+        "imbalance_nn": 3.430241227166045e-13,
+        "imbalance_pn_nm": 7.096666075157479e-10,
+        "bare_error_nn": 3.9792358754475246e-13,
+        "bare_error_pn_nm": 2.6273028197465464e-10
+      },
+      "settled": {
+        "resultant_nn": 0.20654414747558641,
+        "core_nn": 0.2065706263527664,
+        "input_pn_nm": -425.1504117570416,
+        "mesh_pn_nm": -924.9755558631143,
+        "core_pn_nm": -924.9848187613883,
+        "mesh_error_pn_nm": 0.024444136885676926,
+        "core_error_pn_nm": 0.015181238611717163,
+        "free_ev_a": 0.0008924730180120023,
+        "gap": {
+          "missing": 0,
+          "extra": [
+            6,
+            78,
+            115
+          ],
+          "inner": 0,
+          "cross": 0,
+          "nearest": 2.283040951985797
+        },
+        "bare": {
+          "min_over_sigma": 0.8615248875418102,
+          "nn": [
+            0.08614694706357819,
+            0.1644489607332303,
+            -0.09053025837719271
+          ],
+          "output_pn_nm": -924.9755558628455,
+          "driver_pn_nm": -425.1504117569776,
+          "energy_ev": -0.17337081456379438
+        },
+        "imbalance_nn": 3.9748949631356526e-13,
+        "imbalance_pn_nm": 6.204519300399007e-10,
+        "bare_error_nn": 3.556874906129988e-13,
+        "bare_error_pn_nm": 2.688693712116219e-10
+      },
+      "delta_teeth": 0.0021345807385463175,
+      "movement": {
+        "maximum_a": 2.6710114200830954,
+        "rims": [
+          {
+            "relative_rad": 0.011240910709985652,
+            "xy_shift_a": [
+              0.05008622747935712,
+              -0.0007373672281324462
+            ]
+          },
+          {
+            "relative_rad": 0.00020670826541168246,
+            "xy_shift_a": [
+              -0.19526709421110433,
+              -0.13751203562248704
+            ]
+          }
+        ]
+      },
+      "energy_drop_ev": 294.99090202081425,
+      "slope_pn_nm": -924.980077982692,
+      "curvature_pn_nm_rad": 610579.9823782718,
+      "slope_error_pn_nm": 0.004522119577700323,
+      "failed": [],
+      "accepted": true,
+      "evaluations": 790
+    }
+  },
+  "raw": "c05141bff3862a75bfd0f5df8bcdda111d509d6ccc348124b864983a6e9857cc",
+  "content": "a27eb4cbe7be4e7da59f3650a98a6c229e50ec638a715e1423044a9f316abfca"
+}

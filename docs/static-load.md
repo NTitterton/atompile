@@ -1,0 +1,64 @@
+# Can the edited teeth hold the load?
+
+A rigid gear can put the right torque on the other gear even when its own atoms are far from equilibrium. What reaches the shaft after the atoms move?
+
+We [registered a test](../configs/static-load.json) on the S8–H16 transmissions from [Rivals](rivals.md). Keep the original selection rule. At each of eight installations, apply a steady torque in each direction and let the teeth settle. The experiment concerns engagement at rest. It measures neither efficiency nor the distance a transmission can travel.
+
+## What happened on the first assembly?
+
+The [pilot](../reports/static-load-pilot.json) uses opening 1. Keep S8 intact and use cut 059 on H16. Separate the shafts by 82.10 Å and offset H16 by −2 Å along its axis. Start on tooth zero with a load of +925 pN nm. The two gears contain 15,792 sites. We used this opening to set the numerical checks and exclude it from the comparison.
+
+| Observation | Initial pose | Under load after relaxation |
+| --- | ---: | ---: |
+| Moment on the entire follower, pN nm | −924.986 | −924.976 |
+| Moment on just the follower core, pN nm | −43,794.768 | −924.985 |
+| Net force on the follower, nN | 0.2632 | 0.2065 |
+| Norm of forces on all mobile sites, eV/Å | 141.406 | 0.00089 |
+| Nearest pair across gears, Å | 2.263 | 2.283 |
+
+The first column is an all-atom force evaluation at the angle chosen by the rigid model. Internal forces cancel when summed over the entire follower. They can put a large moment on its core alone. Releasing the surrounding atoms allowed the core and the mesh to balance the same external load. The core rotated only 0.00213 of a tooth further. The largest local site displacement after removing the imposed shaft motion was **2.67 Å**. No original edge left its distance cutoff. The number of extra short pairs within the two parts rose from 30 to 199, including six carbon pairs. These are geometric counts. They do not determine bond order, and the initially drawn machine may have substantial internal strain.
+
+The Mac solver used 719 iterations and 790 potential evaluations. An independent angular energy difference at ±0.00005 rad gave −925.046 pN nm, 0.071 from the force sum. At ±0.00001 rad it gave −924.980 pN nm, 0.005 from the sum. We chose this finer check for the full comparison. Re-evaluating the four states with the Spark build changed the energies by at most 8.74 × 10⁻¹¹ eV and the endpoint force components by at most 2.98 × 10⁻¹¹ eV/Å. This checks implementation agreement within AIREBO. The [force comparison](bevel-forces.md) explains why an independent physical model still matters.
+
+## What holds the gear?
+
+Use the [same pinned AIREBO field](bevel-flex.md#which-angles-are-compared) in LAMMPS. Hold all sites within 10 Å of the input axis in place. The output core has the same radius and can rotate as a unit about the installed output axis. The remaining sites on both gears move in three dimensions. In the pilot there are 2,969 core sites across both gears. The other 12,823 sites have independent displacements.
+
+Start from the usual rigid loaded angle. If the solver finds no seat, keep the failure. The [loaded potential](../src/nanollm/rival/seating.py) is
+
+$$V(u,\phi)=E_{\mathrm{AIREBO}}(x(u,\phi))-T\phi.$$
+
+Here $T$ is the signed external torque in eV per radian. The follower angle $\phi$ is relative to the starting seat. Apply displacements $u$ in the local gear frames, then rotate the entire output assembly. The derivative of the field energy with respect to this coordinate is minus the total axial moment on the follower. At equilibrium this balances the external torque. Verify the same balance using only the forces on the rigid core. The [checks](../src/nanollm/rival/seat_checks.py) also find cross-gear pairs with an independent distance search and compare their switched Lennard-Jones force with the sum over the full follower.
+
+Use a bond graph to scale optimization steps. L-BFGS-B may turn the output by up to 0.15 of one tooth on either side of its starting seat, staying within 0.35 of a tooth of the nominal engagement. Keep the lowest loaded potential seen in up to 1,800 iterations. Reaching either angular stop fails the test. A large change in the unloaded potential from relaxing the drawing cannot be counted as work transmitted by the gears.
+
+### When is a position counted?
+
+- The free force norm must be at most 0.001 eV/Å. The core and whole follower each have to balance torque within 2 pN nm. Each net force must be at most 8 nN.
+- No original edge can leave the outer distance cutoff and no new cross-gear pair can enter it. The cutoffs for C–C, C–H and H–H are 2, 1.8 and 1.7 Å. Reject any extra pair inside 1.7, 1.3 or 1.1 Å respectively. Keep outer counts even for accepted states. Inspect both endpoints.
+- Rotate the whole relaxed follower by ±0.00001 rad without additional relaxation. The symmetric energy difference must agree with the summed moment within 0.1 pN nm. Require positive local energy curvature for that rigid rotation. This last check leaves all other stability directions open.
+
+## Which designs and starts are paired?
+
+Use the Rivals validation winner among the original six builds, all three direct winners and all three league winners. For every one, restore the original teeth at the same shaft locations and register and solve again from its own seat. Identical assemblies need only one calculation per condition. The eight installations cover every initial driver tooth once, with independent, uniformly distributed errors in shaft separation, axial offset and load from the Rivals ranges. Each sign uses the same errors. Use unmodified interaction diameters. Speed has no role at rest.
+
+Repeat the first two installations with 15 Å cores. Report the counts for these wider supports separately. A change in core radius changes the constraints. These small panels use one gear family. The pilot, the comparisons here and the held-out motion tests have distinct roles.
+
+## Reproduce the calculation
+
+Install the [native kernels and LAMMPS library](../AGENTS.md#which-native-code-do-i-need). Use one CPU thread per worker. The first command below creates a new measured pilot and the second replays its arrays. Use a new output path for a new build. Omitting `--report` selects the archived report.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python scripts/rival/seat.py pilot --root runs/my-static --report runs/my-static/check.json
+python scripts/rival/seat.py pilot --root runs/my-static --report runs/my-static/check.json --recheck
+```
+
+After [Rivals selection](rivals.md#commit-and-test-one-build-per-run), use the published selection digest as `SEAL`. The full calculation requires the candidate and selection files. Concurrent processes can share a run directory. Each holds a per-trial lock until the array file and receipt are both installed. Replaying on a second host only needs the finished folders, selections, source, kernels and a second local LAMMPS build.
+
+```sh
+python scripts/rival/seat.py plan --sha256 "$SEAL"
+python scripts/rival/seat.py run --sha256 "$SEAL"
+python scripts/rival/seat.py replay --sha256 "$SEAL" --report runs/static-load/check.json
+python scripts/rival/seat.py verify --sha256 "$SEAL" --report runs/static-load/check.json
+```

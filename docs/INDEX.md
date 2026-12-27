@@ -24,6 +24,7 @@
 | --- | --- |
 | [Training a six-token repair policy](repair-training.md) | Does live self-play improve the 120B designer beyond imitation? |
 | [Two-step repairs](repairs.md) | Can a 95B language model use four real simulation results to select better edits under fresh installation errors? |
+| [Loaded teeth](static-load.md) | Do the teeth and shaft balance the same torque after local deformation? |
 | [Continuous disturbances](rivals.md) | Does a learning tester lead to a more robust permanent build than random stress tests on the same budget? |
 | [Flexible shafts](bevel-launch.md) | Do the motor and teeth report the same speed during a 9 ps launch? |
 | [Forces on the same atoms](bevel-forces.md) | Does a second force model agree at [fixed and relaxed poses](bevel-flex.md)? What do electronic calculations on smaller pieces say? |

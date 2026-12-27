@@ -2134,3 +2134,9 @@ Both hosts passed 42 repair, loader and integrity tests. PettingZoo reports five
 Added a [portable record of both steps and the opposing tester](repair-training.md#replay-the-data-without-a-gpu). The exporter recovered 12 decisions, 48 samples, 384 installation offers and 240 launches from the first practice update. A synthetic 24-round round trip on each host reconstructed the league, controls and both paired analyses from the archive. The final data release still requires the measured runs.
 
 The two Mac Rivals leagues have now finished 11,520 launches. They chose driver 000 and follower 059 in 235 and 232 of 288 decisions respectively. These are correlated training choices. Both started from the same six machines. In a separate [PettingZoo test](repairs.md#train-another-policy) on seed 422, opening 0 and offer 17, the two manual edits still passed all four starts. The first edit won with 61.62%, so the game paid the designer +0.6162 and the tester −0.6162.
+
+## 2026-12-27 · Check the torque at the shaft
+
+On a [15,792-site S8–H16 pilot](static-load.md#what-happened-on-the-first-assembly), let all atoms outside two 10 Å cores move. The follower core could turn against a 925 pN nm load. The final reactions were −924.985 pN nm on the core and −924.976 on the entire follower. A separate energy difference gave −924.980. A fresh LAMMPS build reproduced the forces and energies on the Spark. All seven focused tests passed on each machine. The maximum site displacement was 2.67 Å, and counts of extra close neighbors increased.
+
+The [static comparison](../configs/static-load.json) will use the original, direct and league validation winners of Rivals and their intact counterparts. Each gets the same eight installations, both load directions and a separate wider-core check. The pilot set the tolerances. It is outside the scored panel.
