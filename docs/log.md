@@ -14,6 +14,9 @@ Follow an experiment through the log using the links below. Each entry describes
 | [Whole programs](library.md) | [Candidate library](#2026-12-20--ranking-complete-assemblies) → [Steady torque](#2026-12-20--training-reward-under-a-steady-torque) → [Powered test](#2026-12-20--finish-the-steady-torque-comparison) → [Transfer to 4:1](#2026-12-20--freeze-the-41-extrapolation-test) |
 | [Large gears](commission.md) | [Three turns](#2026-12-20--three-turns-on-the-32-tooth-output) → [Motor and guide](#2026-12-20--complete-the-powered-large-pair-and-the-longer-bearing-crossover) → [Calibration data](#2026-12-20--measure-commissioning-choices-before-training) |
 | [Distribution](data.md#install-just-the-reader) | [Offline reader](#2026-12-20--check-the-atom-records-and-portable-reader) → [Game](#2026-12-20--run-a-measured-contest-outside-the-checkout) → [Individual snapshots](#2026-12-20--verify-one-copied-folder) |
+| [Flexible motion](bevel-launch.md) | [Launch plan](#2026-12-22--register-flexible-motor-launches) → [Forty trajectories](#2026-12-27--check-all-forty-flexible-launches) → [Forces](#2026-12-27--share-the-forces-with-the-original-coordinates) → [Work error](#2026-12-27--trace-the-work-error-in-a-flexible-gear) |
+| [Repairs](repair-training.md) | [Environment](#2026-12-27--repair-a-gear-pair-through-a-live-simulator) → [Supervised fit](#2026-12-27--select-the-six-token-repair-adapter) → [Self-play](#2026-12-27--complete-the-120b-repair-league) → [First deployments](#2026-12-27--freeze-the-first-120b-deployment) |
+| [Learning from alternative commands](repair-credit.md) | [Measure the edits](#2026-12-27--measure-the-commands-without-exploration-noise) → [Sample the same number](#2026-12-27--match-the-training-decisions) → [Pair similar diagnoses](#2026-12-27--check-preference-learning-before-fitting) |
 
 ## 2026-12-19 · Reset and pilot
 
@@ -2352,3 +2355,7 @@ Both computers reproduced [the one-cut choice](repair-training.md#how-many-choic
 ## 2026-12-27 · Keep action definitions with partial downloads
 
 The [repair lesson export](rivals.md#train-on-changes-that-worked-as-written) needs to distinguish a new tooth cut from an increment in the shaft position. The partial downloader now keeps the Rivals settings and the command layout alongside selected tables. It checks them against both manifests and leaves test decisions out of a training request.
+
+## 2026-12-27 · Count training overlap and paired requests
+
+Added a [cross-release check](data.md#which-repair-examples-can-be-combined) of shared decisions, exact prompt overlap, distinct installations and repeated second attempts. It uses the public table layouts. The complete measurement requires all four repair datasets.

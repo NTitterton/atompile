@@ -425,6 +425,31 @@ atompile verify artifacts/experiments --all --index reports/experiments.json
 atompile verify artifacts/experiments/moving-contacts --index reports/experiments.json
 ```
 
+### Which repair examples can be combined?
+
+**Count a physical request once.** Several branches replay the same machine with different policies. A launch, a decision and a new request represent different amounts of evidence.
+
+| Dataset | Unit to keep together | Reuse across datasets |
+| --- | --- | --- |
+| [Rivals](rivals.md) | All lineages and strategies for a trajectory seed | The 120B designer uses two seeds to fit and a third to select an epoch |
+| [Repairs](repair-training.md) | A parent and all four proposals in training. All arms of each session index in testing | The first 96 requests include the 120B comparison. The control policies cover all 192 |
+| [Edit Credit](repair-credit.md) | Original decision ID when training. Session index when testing | Training changes the labels on Rivals decisions and pairs existing Repairs replies. Tests revisit the first 96 requests |
+| [Repair Episodes](repair-training.md#reconstruct-the-two-round-games) | Whole episodes for analysis. Keep both training runs out of evaluation | The first 24 decisions share the original league's history. Exclude rows with a nonempty `shared_id` when appending. Testing uses the other 96 requests |
+
+The [coverage check](../scripts/repair_coverage.py) reads only Parquet tables, with no model weights. It checks that relabeled inputs match their parents and that all policies sharing a request start with the same machine and installation. It also checks that the second proposal starts from the first proposal. Run it with the four complete releases under `artifacts/experiments`, or point `--root` at a directory of [partial downloads](../RELEASE.md#download-selected-tables).
+
+| Folder | Tables needed |
+| --- | --- |
+| `rivals` | `decisions` train and validation |
+| `repairs` and `repair-episodes` | `decisions` train, `sessions` and `edits` test |
+| `edit-credit` | `supervision` and `preferences` train, `sessions` and `edits` test |
+
+```sh
+python scripts/repair_coverage.py --verify
+```
+
+`shared_distinct` counts distinct values held in common. `rows_seen` counts every matching row, including repeats. A build includes both cuts, span, axial offset and register. An installation includes all five continuous settings and the starting tooth. Duty keeps only load and pitch time. A case combines a build with an installation. Prompt comparisons use the exact strings before tokenization. Policies without a text observation contribute to the physical counts only. Even if exact overlaps are absent, two nearby installations can behave alike. The six initial machines are deliberately familiar.
+
 ### Start from the prompt states
 
 [Cycle Inputs](../cards/cycle-inputs.md) fits in 26.8 MB compressed. The design question and each of its five proposed placements stay together. The features are sufficient to rerun the input side of the [complete-cycle game](robust.md#can-gpt-oss-learn-from-the-consequences-of-full-turns) on a CPU. The base model would still be needed to compute states for **new** prompts.
