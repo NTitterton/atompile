@@ -2300,3 +2300,7 @@ Ran all 5,760 launches from 288 [training decisions](repair-training.md#how-much
 ## 2026-12-27 · Identify what was learned by imitation
 
 Replayed [3,456 sets of conditional predictions](repair-training.md#how-many-exact-matches-actually-change-the-machine) on the validation trajectory. The supervised policy matched all fields on 227 unchanged builds and three improving edits. The final designer matched 153 and five respectively. Even supplying the measured first failure only raised matches on improvements to four and six. The measured validation commands and the online training decisions are separate from deployment.
+
+## 2026-12-27 · Register a second 120B training condition
+
+After observing the training and imitation results, [fix the comparison on the other 96 requests](repair-training.md#does-returning-to-the-starting-machines-help). Keep the learning process and budget the same and return to the original starting builds every two rounds. The initial two updates are identical by construction. The policies can encounter different challenges after that. The original 120B proposals were still being generated and no 120B transfer panel had been measured.

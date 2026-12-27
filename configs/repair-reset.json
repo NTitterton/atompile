@@ -1,0 +1,41 @@
+{
+  "version": "repair-reset-v1",
+  "question": "Does returning to the six starting designs after every two rounds teach the same GPT-OSS model to make a better repair on a fresh installation?",
+  "timing": "Follow-up after the 24-round training and conditional imitation audits. The 95B control results were already available, including the second half of the 192 sessions. We have not measured transfer for any 120B policy. Keep the original comparison and its first half unchanged.",
+  "study": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+  "inputs": {
+    "repair-supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+    "repair-league": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "repair-contrast": "1df2240a65d0a3f8fc6b915c1523623b52fe117842e4b73dbcd9d46f4fd8a73a",
+    "repairs-selection": "eb9b700832f3136ca84000c5cad213abc3d40fad773fe47ee5f097a68a0bd326"
+  },
+  "training": {
+    "return_after": 2,
+    "rounds": 24,
+    "shared": 2,
+    "lanes": 12,
+    "budget": 5760,
+    "new_launches": 5280,
+    "rule": "Share the first two rounds including weights, optimizers, tester, physical outcomes and random draws. Before zero-based rounds 2, 4, ..., 22 replace all 12 parent machines with the original six repeated in their original order. On the other rounds continue from the retained parent of that lane. Carry all learned parameters and optimizer states across resets. Use the same offer and action seeds keyed by absolute round, batch size, rewards, step, optimizer and regularizers throughout. Take update 24.",
+    "diagnostics": "Report how many reply groups contain different builds or have unequal rewards, how many promotions improve the unshaped score, and what happens in rounds 17 to 24. The two games can see different installations and different parents."
+  },
+  "evaluation": {
+    "first": 96,
+    "stop": 192,
+    "slots": {
+      "base": "reset",
+      "sft": "sft",
+      "league": "league"
+    },
+    "protocol": "Use the same 120B comparison on sessions 96 to 191 inclusive. Keep the original SFT and uninterrupted league in their original batch positions. The reset policy takes the former base slot. Use two greedy edits, four launches per machine and selection at 20 fs with ties to the earlier build. Commit all three selections before 5 fs tests. Measure all controls on the same session indices and host. Compare identical trials before joining.",
+    "primary": "Transfer score of reset minus uninterrupted league. Half mean plus half minimum credited work fraction across four starts. Reuse the paired bootstrap of the original 120B study with 8192 draws stratified by opening and the 5th and 95th percentiles.",
+    "secondary": [
+      "Against supervised and the engineering rule",
+      "Uninterrupted league against supervised on this second half",
+      "Number of passes, all four passes and credited delivery on common passes",
+      "First failure diagnosis and number of changed proposals",
+      "Same-installation results and timestep sensitivity"
+    ],
+    "limits": "One shared starting checkpoint, one seed, one family, some control results known. The test panel differs from the original 120B comparison. The learner sees a fresh installation each round in both games. Deployment uses the same installation for both edits and always tries the second edit from the first proposal."
+  }
+}

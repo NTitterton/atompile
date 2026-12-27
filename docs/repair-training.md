@@ -315,3 +315,18 @@ python scripts/workshop/without_readings.py measure --sha256 "$BLIND" --referenc
 ```
 
 Use `--verify` with each command to check the saved tables and decisions. Generation verification checks the exact prompt hashes, legal conditional probabilities and greedy decisions. It does not perform another GPU inference.
+
+## Does returning to the starting machines help?
+
+In the last eight rounds of [live training](#how-much-did-the-four-replies-differ), 63 of 96 groups of four replies all built the same machine. A lineage can reach a good design early and then give the model little reason to change it. In the repair task the model has just two tries and must often help an unmodified machine.
+
+The [reset experiment](../configs/repair-reset.json) changes only how the training environment hands a machine to the next round. Keep the first two rounds of the original run. Continue the same gradient updates and tester, with the same sequence of offers and random draws. Every two rounds, put the original six machines back in both sets of lanes. Use the last checkpoint in both cases.
+
+| Training condition | Rounds 1–2 | Round 3 | Round 4 | Later rounds |
+| --- | --- | --- | --- | --- |
+| Uninterrupted league | Shared | Retained designs from round 2 | Retained designs from round 3 | Keep advancing |
+| Reset | Shared | Original designs | Retained designs from round 3 | Repeat this two-round pattern |
+
+Both policies get 5,760 training launches. Sharing the first 480 leaves **5,280 new launches**. Training still gives the tester a fresh installation each round. In deployment the two attempts face the same installation. The second attempt starts from the first proposal even if that proposal failed.
+
+Compare the supervised adapter, uninterrupted league and reset policy on the **other 96 requests**, numbered 96 through 191. The [control experiment](repairs.md#did-the-readings-help-on-a-new-installation) already reported aggregate results including these requests. No GPT-OSS comparison had used them when we wrote the plan. The primary result is the paired difference in transfer score between the reset and uninterrupted leagues. Reuse the [two-step protocol](#compare-successive-edits), reference machines, resampling scheme and checks of common measurements. The first comparison on requests 0 through 95 stays fixed.
