@@ -1,0 +1,54 @@
+{
+  "version": "fixed-torque-v1",
+  "question": "Does the unadjusted machine found by GPT-OSS self-play still pass more installations with a constant torque source?",
+  "timing": "After the prescribed-speed Fixed Gears results, before integrating any of these machines in this comparison. Same installations and known designs. This tests a change of motor, not a new search or a fresh validation set. We have studied other designs under torque.",
+  "selection": "d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae",
+  "data": "3bff1d69ab5944846ec898f96f02fbcd9d6b7f488caf629fc7291c4c931e796c",
+  "choices": {
+    "trained": [
+      0,
+      59,
+      81.5,
+      -5.75,
+      5
+    ],
+    "original": [
+      0,
+      59,
+      82.1,
+      -2,
+      0
+    ],
+    "rule": [
+      0,
+      59,
+      81.6,
+      -4,
+      0
+    ]
+  },
+  "panels": {
+    "test": [
+      192,
+      16,
+      0.005
+    ],
+    "refine": [
+      24,
+      16,
+      0.0025
+    ],
+    "endurance": [
+      32,
+      48,
+      0.005
+    ]
+  },
+  "launches": 2976,
+  "motor": "Hold the nominal input torque at half the signed nominal load. Use the existing constant-torque-v1 implementation with gain 1.0. Start at the ideal speed in loaded equilibrium or at rest in zero-load equilibrium, in both directions. Keep the same mounting errors, driver tooth, pitch time, load magnitude and contact diameter draws as the Fixed Gears test. Keep the fixed axes and rotor inertias. Use the 8 nN support limit and standard torque.run acceptance criteria.",
+  "analysis": {
+    "primary": "Trained minus original probability of passing all four starts at 5 fs in the target time for one output turn. Count failures to seat. Use 8192 paired bootstrap draws of whole installations from the Fixed Gears test with seed 2731454 and percentiles 5 and 95.",
+    "secondary": "Compare with the fixed rule. Count passes by direction and starting speed. Report reasons including overlaps, completed runs with signed travel below one tenth of target (including reversal), load work divided by the ideal work over target time with failures zero and credit capped at one, actual travel relative to target and the delivered energy fraction on shared passes. Show transitions from the prescribed-speed pass label for each machine. Compare the first 24 installations at half step and the first 32 over three times the duration. Use the same contrasts for each condition.",
+    "limits": "The original prescribed-speed solver had different cold-start timing and acceptance criteria. Treat transitions as a change of test. No fitting, retuning, force or support changes, or selection based on these outcomes. A conservative rotor pair does not establish a motor efficiency in hardware. One family and one trained run."
+  }
+}

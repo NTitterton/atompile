@@ -2569,3 +2569,7 @@ The [36 ps replay](../examples/bevel/pitch.html) shows all 145 frames of the for
 ## 2026-12-27 · Check the prescribed torque archive format
 
 Exercised the [new archive reader](bevel-open-loop.md#reconstruct-an-interval) on a three-frame restart and a control that changes the command labels while keeping all original responses. The latter must attribute zero of the timestep difference to the exchanged schedule. Reproduced the interval calculations for all eight Bevel Pitch histories before scoring any new runs. Thirty-six reader and motor tests passed on both hosts. The new trajectories are still running.
+
+## 2026-12-27 · Freeze a test of the selected designs at constant torque
+
+The unadjusted original and trained winners and opening 5 will face the same installation errors as in Fixed Gears. Under [constant torque](fixed-torque.md), the shafts must reach the requested speed on their own. The primary outcome is passing all four starts, with failure to seat counted. Set the comparison after the prescribed-speed results and before these new measurements. No additional design search or paid compute.

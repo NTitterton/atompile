@@ -1,0 +1,29 @@
+# Can the selected gears run on a steady torque?
+
+The [self-play mounting](permanent.md#which-machine-worked-on-new-installations) had a higher pass rate and delivered a larger fraction of the energy it received than the best original machine. Its input shaft followed a prescribed trajectory. That constraint can supply large torque spikes when teeth engage. If the motor has a fixed torque, both shafts can slow down or stall.
+
+The [plan](../configs/fixed-torque.json) tests these three designs selected before any Fixed Gears test. We set up this comparison after reading the prescribed-speed results. Each design has an intact S8 driver and an H16 follower with cut 059.
+
+| Mounting | Shaft separation, Å | Axial offset, Å | Register |
+| --- | ---: | ---: | ---: |
+| Self-play winner | 81.5 | −5.75 | 5 |
+| Original winner | 82.1 | −2 | 0 |
+| Fixed rule | 81.6 | −4 | 0 |
+
+## Hold the torque and let the shafts move
+
+Use the [steady motor](torque.md) with the same fixed axes, masses, inertia, interactions, contact diameter errors and assembly errors as before. If the signed nominal output load is $L$, apply $L/2$ to the input throughout. The speed target determines the brake coefficient. It also sets the initial shaft velocities in moving starts. In stationary starts, seat the gears without load and switch on the torque. Repeat both starts in both directions.
+
+Each run lasts the **nominal time** for one output revolution. The output may advance more or less. The motor can do negative work when a tooth pushes the driver backward. We record net work and positive work separately. Count a launch as successful only if it meets all of the existing [torque checks](../src/nanollm/transmission/torque.py).
+
+- Complete the run with the angle ratio within 5% of ideal. Average output speed must be within 20% of the signed target overall and within 10% in the second half.
+- Limit the peak reaction to 8 nN and phase error to 0.30 tooth. Each site's distance from the other rotor must be at least 0.68 times the pair contact diameter.
+- Close the energy balance within 0.5% using both shafts and the contact potential. Check that the work reaching the brake is consistent with positive input and depleted stored energy.
+
+The main comparison is the **change in the probability of passing all four starts** for the trained versus original mounting on the same 192 installations at a maximum step of 5 fs. Count a failure to seat as a failure to turn. Resample whole installations in pairs for the middle 90% of 8,192 draws. Also compare each mounting with the fixed rule, inspect launch outcomes and report delivered work on common passes. Repeat the first 24 installations at 2.5 fs and the first 32 with three times the duration. That gives 2,976 new simulations without further search.
+
+## What comparison is fair?
+
+The earlier prescribed-speed test ramps the input during cold starts and adds half a pitch period. A constant motor begins at full torque from rest. The fixed torque test also requires throughput. Compare the two machines **within each test** before counting transitions between tests. Reusing the original installations helps isolate where a design fails. The new conditions do not create another independent sample of mounting errors.
+
+A viscous brake can consume energy while a shaft oscillates in place. Report the output travel and work relative to ideal alongside pass rates. An energy fraction near one is plausible for a forward turning, rigid, nearly conservative system that has finished accelerating. This fraction leaves out electrical losses, material damping and bearing drag.
