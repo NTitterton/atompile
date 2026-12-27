@@ -61,3 +61,25 @@ The two verifiers check the measured pair list, parent policy, training receipts
 **Primary contrast** is Gain minus Random on transfer to new installation errors. Use the [same two attempts](repair-training.md#compare-successive-edits), 96 sessions, controller, unshaped score and resampling procedure. Keep all three policies in each batch. Always try the second change on the first proposal. Commit the best measured build at 20 fs from each session before launching any checks at 5 fs. Check the original installation separately.
 
 Compare Preference with Gain, Gain with the original supervised checkpoint, and Preference with both the original self-play policy and the fixed engineering rule. Report the common successful launches separately to distinguish energy delivery from coverage. The [untouched comparison](../configs/repair-training.json) remains the primary study of live self-play. No choice of epoch, example weight or deployment rule in either study uses the transfer measurements.
+
+## Repeat the deployment test
+
+The [runner](../scripts/workshop/credit_test.py) reuses the existing controller, trial batching, prompts, continuous installation errors and measurement checks. Its three internal slots are `base → random`, `sft → gain` and `league → preference`. Those names on the left preserve the original dispatch order. The deployment report uses the policy names on the right, and includes the exact factor hashes.
+
+```sh
+python scripts/workshop/credit_test.py fit --resident --workers 4
+python scripts/workshop/credit_test.py fit --verify
+python scripts/workshop/credit_test.py select
+python scripts/workshop/credit_test.py select --verify
+```
+
+Use `--resident` only on a free GPU. The default streams one layer at a time. Commit the selection before using its printed digest as `FILTERED`. Use the original [120B](repair-training.md#compare-successive-edits) and [control](repairs.md#local-inference-and-replay) digests for `REFERENCE` and `CONTROLS`. The same host and numerical build must perform the tests. The final [analysis](../src/nanollm/workshop/credit_test.py) requires identical measurements whenever two studies deploy the same machine under the same conditions.
+
+```sh
+python scripts/workshop/credit_test.py test --sha256 "$FILTERED" --workers 4
+python scripts/workshop/credit_test.py test --sha256 "$FILTERED" --verify
+python scripts/workshop/credit_test.py measure --sha256 "$FILTERED" \
+    --reference-sha256 "$REFERENCE" --control-sha256 "$CONTROLS"
+python scripts/workshop/credit_test.py measure --sha256 "$FILTERED" \
+    --reference-sha256 "$REFERENCE" --control-sha256 "$CONTROLS" --verify
+```

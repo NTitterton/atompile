@@ -2260,3 +2260,7 @@ Both hosts recovered [the two lists](repair-credit.md#repeat-the-choice-of-examp
 ## 2026-12-27 · Check preference learning before fitting
 
 Tested [pair construction](repair-credit.md#reproduce-preference-training), its invariance to table order, the sign and scale of the gradient, frozen reference probabilities and interruption recovery on a small decoder. Both hosts passed the nine tests. The real comparison uses the 120B matches and the measurements from the four starts of each proposal.
+
+## 2026-12-27 · Preserve the deployment comparison
+
+Implemented the [paired test](repair-credit.md#repeat-the-deployment-test) on the same 96 session indices as the first 120B deployment. Both hosts passed tests for policy naming, starting hardware, locked choices and repeated measurements across model families. The three new policies must choose all machines before the 5 fs evaluation begins.
