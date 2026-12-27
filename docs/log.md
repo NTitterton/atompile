@@ -2525,3 +2525,7 @@ The [extra force evaluations](static-load.md#how-many-failures-depended-on-stopp
 ## 2026-12-27 · Separate designer learning from retaining a good machine
 
 Registered a [matched search comparison](controls.md) before the new searches and panels. Keep the supervised 120B model fixed in one run and allow its challenger to learn. Two further runs test local mutations with and without knowledge of cut 059. Each search gets 5,760 launches. Both hosts reproduced the shared 240-launch first round and its five promotions before any new model calls. The comparison uses a fresh validation set and 192 new installations.
+
+## 2026-12-27 · Keep the losing edits in the control experiment
+
+Added the [archive reader](controls.md#replay-the-matched-searches) for the matched searches. Ten tests passed on each host. Shared-round replay recovered 12 parents, 384 installation offers, 48 candidate edits and 240 launches from the original commitments. The new tables leave diagnosis accuracy empty on both mutation controls because those policies receive the answer.

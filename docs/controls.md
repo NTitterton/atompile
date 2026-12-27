@@ -62,3 +62,16 @@ done
 python scripts/workshop/control_panels.py measure --sha256 "$CHOICES"
 python scripts/workshop/control_panels.py measure --sha256 "$CHOICES" --verify
 ```
+
+## Replay the matched searches
+
+The [archive](../cards/designer-control.md) keeps every proposed edit in the three new searches. The training tables contain only new measurements. For example, when analyzing `frozen` add round zero of [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) once. `receipts` includes that shared round so the following CPU replay needs only this archive, the checkout and the training dependencies.
+
+Build with the original records available. For replay, set `DATA` to the SHA-256 of the dataset manifest and run just the second command.
+
+```sh
+python scripts/workshop/pack_controls.py build --selection-sha256 "$CHOICES"
+python scripts/workshop/pack_controls.py audit --sha256 "$DATA" --verify
+```
+
+The [reader](../src/nanollm/workshop/control_archive.py) accepts only 294 named files of JSON evidence. It reconstructs the searches, including the learned tester, from a new directory. It also rebuilds the validation choices and test comparisons from the original installation records. It compares every column of all training and evaluation tables. This checks how reported probabilities and measured trajectories led to a winning machine. Independent checks of the language model or the simulator still require recomputing predictions or trajectories.
