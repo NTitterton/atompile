@@ -2288,3 +2288,7 @@ On [transfer](repairs.md#did-the-readings-help-on-a-new-installation), the diffe
 ## 2026-12-27 · Rebuild the labels from the training tables
 
 Repacked only the two training seeds in a temporary dataset, including the original source catalogue and drawing credit. The [standalone export](rivals.md#how-many-examples-survive) recovered 1,108 demonstrations and 1,323 preferences from 2,217 distinct prompts. The [command selection replay](repair-credit.md#replay-the-released-comparisons) reconstructed both 1,147-example masks exactly. The five evaluation strategies passed a six-session test using generated responses, including full archive recovery without the solver. All 15 related tests passed on both hosts.
+
+## 2026-12-27 · Trace the work error in a flexible gear
+
+The first completed 0.1 fs neural continuation produced a peak work discrepancy of 17.83 eV. At the last step member 2 alone had an endpoint force integral differing from its energy drop by about 53 eV. Registered [a separate check of four displacements](bevel-launch.md#how-much-of-the-energy-error-comes-from-the-forces), including the step that ended at the largest error and the final step. This uses intermediate positions along each line and preserves all four force fields. The original restart measurement remains unchanged.

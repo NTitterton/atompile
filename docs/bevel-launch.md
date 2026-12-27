@@ -257,6 +257,30 @@ The [restart plan](../configs/bevel-restart.json) uses the two unheated 0.1 fs t
 
 This deliberately probes an abrupt change of model at an unusual moment. Both initial conditions came from AIREBO. The assembly exceeds the [size range validated by the AIMNet2 authors](https://github.com/isayevlab/aimnetcentral/blob/main/docs/models/aimnet2.md#limitations) by a large factor. Only 2% of a feedback interval elapses. A short continuation can show sensitivity to the initial forces. It cannot establish whether either model predicts the next motor command correctly.
 
+### How much of the energy error comes from the forces?
+
+The forward neural restart at 0.1 fs developed a **17.83 eV** peak discrepancy in the work balance. The final discrepancy was −16.60 eV, while the load received only 0.00109 eV. AIREBO's peak discrepancy from the same start at the same resolution was 0.0000000061 eV after rounding up. We designed this [diagnostic](../configs/bevel-work.json) after observing the end of this particular neural continuation. Keep all four members and the original comparison.
+
+Let $\Delta x$ be the change in all Cartesian positions in one step. Estimate the work done by the force field using both ends, $W_F=(F_0+F_1)\cdot\Delta x/2$. With $W$ the external input less the load, the change in the recorded residual is
+
+$$
+W-\Delta K-\Delta U =
+\underbrace{-\Delta U-W_F}_{\text{potential and force work}}+
+\underbrace{W+W_F-\Delta K}_{\text{kinetic energy and work}}.
+$$
+
+The [calculation](../src/nanollm/bevel/work.py) evaluates the first term for each member at the **same positions**. For the second term, only the mean forces advanced the machine. On a free atom of mass $m$ the two half kicks and intervening drift give a contribution $h^2(\lVert F_0\rVert^2-\lVert F_1\rVert^2)/(8m)$, where $h$ is the time step. We check this per atom. The constrained shaft ends are treated separately.
+
+At steps 1, 50, 94 and 100, evaluate the four networks at 15 additional positions evenly spaced along the straight line between endpoints. These include the step that ended at the largest cumulative error and the last step. Compare one, two, four, eight and sixteen trapezoids on each displacement and report the corresponding Simpson estimates when possible. This tests how well a few force samples capture the energy change along the line. It cannot correct the trajectory or establish that this energy function describes a moving gear.
+
+```sh
+.validator/bin/python scripts/bevel_work.py run
+python scripts/bevel_work.py audit
+python scripts/bevel_work.py replay --sha256 "$RESTART_SHA"
+```
+
+The first command requires the original completed 0.1 fs forward neural branch. The second checks the saved intermediate fields against the coordinates and recomputes both terms. The last uses the public restart data and [the analysis code](../scripts/bevel_work.py). It checks the endpoint fields and every displacement and integrates the recorded interior projections. It does not require the intermediate 10,092-site arrays.
+
 ### Repeat the switch
 
 Use Bevel Launch in the standard download folder and its manifest digest as `LAUNCH_SHA`. The [runner](../scripts/restart_gear.py) prepares two small input files. Run the neural branch in the [separate CPU environment](bevel-forces.md#reproduce-the-force-measurements) after completing the arithmetic checks on the cold reference. Pass the resulting file as `CHECK`. Keep one thread per process. The two environments can share the same run directory.

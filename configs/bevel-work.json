@@ -1,0 +1,23 @@
+{
+  "version": "bevel-work-v1",
+  "restart": "f3a92dd2f5bc67ce2d9ac6a8c6cf065c4d67d35c63a32091b613f8fdc97e3b81",
+  "reason": "Diagnostic after observing the 0.1 fs forward neural restart. A maximum work residual of 17.83 eV, a negative final residual and large charges in member 2 motivated this check. Keep the original restart comparison unchanged.",
+  "job": "p59-refined-forward-ensemble-100as",
+  "chain": "ff4e57cfc4b22f03894ee23bacbafb81a9e7cad9b7ae0b17442e961773c18937",
+  "steps": [
+    1,
+    50,
+    94,
+    100
+  ],
+  "selection": "First and middle steps as controls, the step ending at the largest cumulative discrepancy and the last step. The interpolations are diagnostic positions on straight lines between actual configurations. Do not advance the shafts or relax atoms.",
+  "divisions": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "work": "For each member integrate its force dotted into the original increment with a composite trapezoid and compare to minus its energy change. For the original trajectory separate the energy error into this endpoint discrepancy and the kinetic discrepancy. For free sites check the exact velocity Verlet kick term.",
+  "scope": "Report every member, interval and quadrature size. A numerical agreement along a single chord cannot show that the predicted forces or resulting motion are physically correct."
+}
