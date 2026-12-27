@@ -2252,3 +2252,7 @@ Specified [matched supervision and preference replay](repair-credit.md) after ch
 ## 2026-12-27 · Keep all 36 model layers in memory
 
 Verified two streaming rounds and retained their checkpoint chain. On a free Spark, loaded the full MXFP4 tensors in memory, then [regenerated the first 48 samples](repair-training.md#can-the-whole-model-stay-on-the-gpu) with the original seed. All conditional distributions and saved prompt and token states were bitwise identical. Continued live play from the same second-round checkpoint. Nine related tests passed on the GPU host. The Mac ran seven and skipped the Triton-specific module.
+
+## 2026-12-27 · Match the training decisions
+
+Both hosts recovered [the two lists](repair-credit.md#repeat-the-choice-of-examples) from training measurements. Each retains 1,147 commands. Exactly 621 occur in both. Checked the optimizer weights, validation exclusion and interruption recovery on both machines. The matching does not change the source prompts or labels.

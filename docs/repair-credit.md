@@ -13,6 +13,24 @@ Both new models start with the same frozen GPT-OSS-120B and the same initial LoR
 
 For each retained command multiply the loss on each of the five edit fields by 2,304 / 1,147. For every other command multiply those five losses by zero. Keep the diagnosis loss untouched. Sum and divide by six times the full batch size. This preserves the total weight assigned to the mechanical fields over one epoch. Use the same permutation, optimizer, prompt cache and 360 updates in both fits. Take the final checkpoint of each. Neither the labels nor the results for validation seed 725903 enter those decisions.
 
+### Repeat the choice of examples
+
+The two [training lists](../reports/repair-credit-masks.json.gz) share 621 examples. Their identifiers join to the `id` column in the Rivals `decisions` and `targets` training tables. The data-only check reads the latter, including every decision that did not receive credit. Pass the pinned Rivals manifest digest.
+
+```sh
+python scripts/workshop/masks.py --verify --dataset-sha256 "$RIVALS"
+```
+
+To reproduce the [optimizer run](../src/nanollm/workshop/filtered.py), keep the [original two sets of cached states](repair-training.md#prepare-and-supervise) and the [command trials](repair-training.md#can-the-model-reproduce-the-winning-move). The first command below checks every decision directly against the measured trajectories. The second checks cached labels against the exact commands and uses the two lists to weight the loss. Add `--guard-service` when sharing the Spark with a running local inference server. Repeat the fit command to resume.
+
+```sh
+python scripts/workshop/masks.py --verify
+python scripts/workshop/filter.py
+python scripts/workshop/filter.py --verify
+```
+
+The final command verifies the selected factors and checks the counts, optimizer steps and original checkpoint for each run. It does not recompute gradients.
+
 ## Can self-play improve a filtered model?
 
 For a third policy, start with **Gain** and learn from the [original live matches](repair-training.md#run-live-self-play). For each of the 288 parent decisions, form at most one pair of sampled proposals.
