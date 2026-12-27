@@ -13,7 +13,13 @@ import torch
 from nanollm.gears.tournament import fingerprint
 from nanollm.rival import bench, command, session
 
-from . import adapter, assess, credit_publication, head, publication, study
+from . import adapter, assess, credit_publication, head, publication, reset_publication, study
+
+BUNDLES = {
+    **dict.fromkeys(adapter.PATHS, publication),
+    **dict.fromkeys(credit_publication.PATHS, credit_publication),
+    **dict.fromkeys(reset_publication.PATHS, reset_publication),
+}
 
 
 def prefix(tokenizer, grammar, prompt):
@@ -70,7 +76,7 @@ class RepairPolicy:
         from peft import PeftModel
 
         if (
-            policy not in (*adapter.PATHS, *credit_publication.PATHS)
+            policy not in BUNDLES
             or isinstance(model, PeftModel)
             or getattr(model, "peft_config", None)
         ):
@@ -78,7 +84,7 @@ class RepairPolicy:
         if not isinstance(sha256, str) or len(sha256) != 64:
             raise ValueError("Supply the model manifest digest")
         folder = Path(folder)
-        package = publication if policy in adapter.PATHS else credit_publication
+        package = BUNDLES[policy]
         receipt, info, _ = package.check_bundle(folder, sha256)
         config = model.config
         if (

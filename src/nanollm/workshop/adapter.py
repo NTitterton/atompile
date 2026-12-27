@@ -81,8 +81,8 @@ def check_weights(factors):
     return factors
 
 
-def compact(root, name):
-    if name not in PATHS:
+def compact(root, name, *, layout=PATHS):
+    if name not in layout or re.fullmatch(r"[a-z]+", name) is None:
         raise ValueError("Expected a supervised or league checkpoint")
     return root / "compact" / (name + ".safetensors")
 
@@ -106,15 +106,23 @@ class Stored:
         return dict(self.factors)
 
 
-def write(root, paths, tokens):
-    info = architecture(tokens)
-    if set(paths) != set(PATHS):
-        raise ValueError("Expected the two trained checkpoints")
-    for name, subdir in PATHS.items():
+def write(root, paths, tokens, *, layout=PATHS):
+    info = dict(architecture(tokens), paths=layout)
+    if (
+        set(paths) != set(layout)
+        or list(layout.values()).count(".") != 1
+        or any(
+            not re.fullmatch(r"[a-z]+", k) or (d != "." and not re.fullmatch(r"[a-z]+", d))
+            for k, d in layout.items()
+        )
+        or len(set(layout.values())) != len(layout)
+    ):
+        raise ValueError("Expected one named checkpoint per export directory")
+    for name, subdir in layout.items():
         bytefile = paths[name]
         stored = Stored(load_file(bytefile), tokens)
         decoder.Decoder.export(stored, root / subdir)
-        copy = compact(root, name)
+        copy = compact(root, name, layout=layout)
         copy.parent.mkdir(exist_ok=True)
         copy.write_bytes(bytefile.read_bytes())
     return info
@@ -161,12 +169,12 @@ def validate_peft(folder, weights, info):
         raise ValueError("Extra weights in PEFT model")
 
 
-def read(root, info, models):
-    if info != architecture(info["grammar"]["token_ids"]):
+def read(root, info, models, *, layout=PATHS):
+    if info != dict(architecture(info["grammar"]["token_ids"]), paths=layout):
         raise ValueError("Changed model architecture or constrained edit language")
     factors = {}
-    for name, subdir in PATHS.items():
-        path = compact(root, name)
+    for name, subdir in layout.items():
+        path = compact(root, name, layout=layout)
         if digest(path) != models[name]:
             raise ValueError("Different compact weights from the frozen deployment")
         factors[name] = check_weights(load_file(path))

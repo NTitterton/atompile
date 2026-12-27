@@ -36,8 +36,22 @@ JOINT_HEAD = "joint-design-head-v1"
 RIVAL_POLICIES = "rivals-policies-v1"
 REPAIR = "gpt-oss-repair-v1"
 CREDIT = "gpt-oss-repair-credit-v1"
+RESET = "gpt-oss-repair-reset-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
+    RESET: {
+        "README.md",
+        "settings.json",
+        "reset.json",
+        "architecture.json",
+        "example.json",
+        "selection.json",
+        "results.json",
+        "league.json",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "compact/reset.safetensors",
+    },
     CREDIT: {
         "README.md",
         "settings.json",

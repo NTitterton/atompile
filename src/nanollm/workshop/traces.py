@@ -20,16 +20,18 @@ def condition(policy, index, step, history):
     return None
 
 
-def audit(data):
+def audit(data, *, eligible=None):
     """Validate the supplied design history, six-field grammar and decision rule."""
     index, agent = data["index"], data["agent"]
+    if eligible is None:
+        eligible = range(assess.cfg()["sessions"])
     start, stress, _ = repair.assignment(index)
     trace = Session.replay(data["session"])
     if (
         (start, stress) != (trace.first, trace.installation)
         or not trace.finished
         or agent in assess.names()
-        and index >= assess.cfg()["sessions"]
+        and index not in eligible
     ):
         raise ValueError("Unexpected starting assembly or incomplete repair")
     replay = Session(stress, start, trace.initial)
@@ -58,9 +60,9 @@ def audit(data):
     return trace
 
 
-def finish(index, policy, history, replies, expected):
+def finish(index, policy, history, replies, expected, *, eligible=None):
     data = dict(index=index, agent=policy, session=history.record(), replies=replies)
-    chosen = audit(data)
+    chosen = audit(data, eligible=eligible)
     if (
         chosen.best[0].program != expected["build"]
         or chosen.choice != expected["choice"]
@@ -78,7 +80,7 @@ def measurements(path):
     }
 
 
-def gpt(root, batch, origin):
+def gpt(root, batch, origin, *, eligible=None):
     """Recover every proposal, including those which lost to a previous build."""
     proof = assess.repairs(root, batch, origin)
     folder = root / "choices" / f"batch-{batch[0]:03}"
@@ -115,7 +117,7 @@ def gpt(root, batch, origin):
             )
     for i, k in keys:
         expected = previous[i]["arms"][k]
-        yield finish(i, k, tasks[i, k], answers[i, k], expected)
+        yield finish(i, k, tasks[i, k], answers[i, k], expected, eligible=eligible)
 
 
 def controls(root, index):

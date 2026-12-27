@@ -135,7 +135,7 @@ def test_peft_roundtrip_in_native_120b_architecture(monkeypatch, tmp_path):
         hf.RepairPolicy(model, tok, root, sha256=pin)
 
 
-@pytest.mark.parametrize("name", ("league", "gain", "random", "preference"))
+@pytest.mark.parametrize("name", ("league", "gain", "random", "preference", "reset"))
 def test_repair_log_can_be_replayed(monkeypatch, tmp_path, name):
     import json
     from contextlib import nullcontext

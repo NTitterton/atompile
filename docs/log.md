@@ -2308,3 +2308,7 @@ After observing the training and imitation results, [fix the comparison on the o
 ## 2026-12-27 · Verify the shared starting point
 
 Prepared [a second 120B league](repair-training.md#fork-the-original-checkpoint) through the first two updates. Both computers replayed the original round records with 40 then 35 changes and five then six promotions. Checked that modifying a copied optimizer in a test folder leaves the starting policy untouched.
+
+## 2026-12-27 · Keep the second 120B comparison separate
+
+Tested [selection on sessions 96–191](repair-training.md#test-the-other-96-installations), including rejection of a first-half request and rejection of a wrong policy. Both machines passed 33 tests on the policy readers and export paths. The tests use generated factors and the GPT-OSS module layout. Checking the learned reset adapter still requires the completed comparison.

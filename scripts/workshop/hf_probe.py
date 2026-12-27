@@ -14,7 +14,7 @@ from atompile.fetch import digest
 from nanollm.gears.tournament import fingerprint
 from nanollm.posttrain import backbone, text
 from nanollm.rival import league
-from nanollm.workshop import adapter, credit_publication, publication
+from nanollm.workshop import adapter, credit_publication, publication, reset_publication
 from nanollm.workshop import transformers_policy as hf
 
 
@@ -91,7 +91,9 @@ def probe(root, sha, checkpoints, *, package=publication):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--credit", action="store_true")
+    bundle = p.add_mutually_exclusive_group()
+    bundle.add_argument("--credit", action="store_true")
+    bundle.add_argument("--reset", action="store_true")
     p.add_argument("--folder", type=Path)
     p.add_argument("--model-sha256", required=True)
     p.add_argument("--checkpoints", type=Path, default=backbone.CHECKPOINTS)
@@ -99,6 +101,8 @@ def main():
     p.add_argument("--verify", action="store_true")
     opt = p.parse_args()
     package = credit_publication if opt.credit else publication
+    if opt.reset:
+        package = reset_publication
     opt.report = opt.report or Path("reports") / (package.NAME + "-transformers.json")
     result = probe(opt.folder or package.STAGE, opt.model_sha256, opt.checkpoints, package=package)
     league.ensure(opt.report, result, verify=opt.verify)

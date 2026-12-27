@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from safetensors.torch import load_file
-
 from atompile import integrity
 from atompile.fetch import atomic_json, digest
 from nanollm.gears.tournament import fingerprint
@@ -39,13 +37,7 @@ def architecture(ids):
 def export(dest, paths, ids):
     if set(paths) != set(PATHS):
         raise ValueError("Need the three command policies")
-    info = architecture(ids)
-    for name, sub in PATHS.items():
-        path = paths[name]
-        stored = adapter.Stored(load_file(path), ids)
-        decoder.Decoder.export(stored, dest / sub)
-        (dest / "compact").mkdir(exist_ok=True)
-        (dest / "compact" / (name + ".safetensors")).write_bytes(path.read_bytes())
+    info = adapter.write(dest, paths, ids, layout=PATHS)
     atomic_json(dest / "architecture.json", info)
     return info
 
@@ -54,14 +46,9 @@ def restore(folder, hashes):
     info = publication.load(folder / "architecture.json")
     if info != architecture(info["grammar"]["token_ids"]) or set(hashes) != set(PATHS):
         raise ValueError("Different command supervision variants")
-    factors = {}
-    for name, sub in PATHS.items():
-        path = folder / "compact" / (name + ".safetensors")
-        if digest(path) != hashes[name]:
-            raise ValueError("Wrong mechanical policy for deployment")
-        factors[name] = adapter.check_weights(load_file(path))
-        adapter.validate_peft(folder / sub, factors[name], info)
-    return info, factors
+    if any(digest(adapter.compact(folder, name, layout=PATHS)) != hashes[name] for name in PATHS):
+        raise ValueError("Wrong mechanical policy for deployment")
+    return info, adapter.read(folder, info, hashes, layout=PATHS)
 
 
 def verify_training(folder, origin):

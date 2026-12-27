@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-POLICIES = ("base", "sft", "league", "random", "gain", "preference")
+POLICIES = ("base", "sft", "league", "random", "gain", "preference", "reset")
 
 
 def configure(parser):
@@ -27,7 +27,7 @@ def configure(parser):
     parser.add_argument(
         "--policy",
         choices=POLICIES,
-        help="Action source in --example (default league or gain)",
+        help="Action source in --example (defaults to the principal policy)",
     )
     parser.add_argument(
         "--edits",
@@ -60,7 +60,9 @@ def start(args):
     if args.example or args.resume:
         path = args.example or args.resume
         data = read(path)
-        key = args.policy or ("league" if "league" in data else "gain")
+        key = args.policy or next(
+            (k for k in ("league", "gain", "reset") if isinstance(data, dict) and k in data), None
+        )
         if args.example and (not isinstance(data, dict) or key not in data):
             raise ValueError("Missing policy in the recorded example")
         prior = session.Session.replay(data[key]["session"] if args.example else data)

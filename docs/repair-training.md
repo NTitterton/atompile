@@ -364,3 +364,16 @@ python scripts/workshop/reset.py test --sha256 "$RESET" --verify
 python scripts/workshop/reset.py measure --sha256 "$RESET" --control-sha256 "$CONTROLS"
 python scripts/workshop/reset.py measure --sha256 "$RESET" --control-sha256 "$CONTROLS" --verify
 ```
+
+### Use the model trained with resets
+
+The [reset package](../cards/repair-reset.md) stores only the reset adapter, along with its training report, selection and one session. It requires no other adapter for inference. For the CPU replay use the recorded actions from the first session in this comparison, indexed 96. Use the same [live decoder](#export-and-load-the-adapter) or [Transformers interface](#use-an-existing-transformers-model) with `policy="reset"`.
+
+To produce this package from the finished experiment, use the selection digest `RESET` above and the new model digest `MODEL` printed by the build. Repeat both checks with `--verify` to compare with saved measurements. A fresh checkout and the published model are sufficient for the audit. The Transformers check also needs the reference configuration and tokenizer.
+
+```sh
+python scripts/workshop/export.py build --reset --selection-sha256 "$RESET"
+python scripts/workshop/export.py audit --reset --model-sha256 "$MODEL"
+python scripts/workshop/hf_probe.py --reset --model-sha256 "$MODEL"
+nanollm repair runs/recorded-reset --example artifacts/experiments/repair-reset/example.json --policy reset
+```

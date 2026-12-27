@@ -8,7 +8,8 @@ from pathlib import Path
 
 from nanollm.posttrain import backbone, text
 from nanollm.rival import bench, command, session
-from nanollm.workshop import assess, cache, credit_publication, head, publication
+from nanollm.workshop import assess, cache, head, publication
+from nanollm.workshop.transformers_policy import BUNDLES
 
 
 def design(run, respond, policy, build, stress):
@@ -30,9 +31,7 @@ def main():
     p.add_argument("--request", type=Path, default=Path("examples/briefs/repair.json"))
     p.add_argument("--folder", type=Path)
     p.add_argument("--model-sha256", required=True)
-    p.add_argument(
-        "--policy", choices=(*assess.names(), *credit_publication.PATHS), default="league"
-    )
+    p.add_argument("--policy", choices=command.POLICIES, default="league")
     p.add_argument("--guard-service", action="store_true")
     p.add_argument("--reserve-gb", type=float, default=10)
     p.add_argument("--workers", type=int, choices=range(1, 5), default=2)
@@ -41,7 +40,7 @@ def main():
     if a.out.is_symlink() or a.out.exists():
         p.error("Supply a new output directory")
     build, stress = bench.request(command.read(a.request))
-    package = publication if a.policy in assess.names() else credit_publication
+    package = publication if a.policy == "base" else BUNDLES[a.policy]
     receipt, info, trained = package.check_bundle(a.folder or package.STAGE, a.model_sha256)
     codec = text.Encoding("gpt-oss")
     if head.vocabulary(codec) != info["grammar"]["token_ids"]:
