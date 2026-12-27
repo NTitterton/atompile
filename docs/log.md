@@ -2545,3 +2545,7 @@ Published [Fixed Gears](https://huggingface.co/datasets/nicktitterton/atompile/t
 ## 2026-12-27 · Run an individual Fixed Gears test
 
 [Inspect any paired result](permanent.md#inspect-one-installation) and save a request for either machine. Recovered all 9,472 launches from two public tables. The Python 3.12 reader initially rejected a Python 3.11 mean due to the order of floating-point additions. Restoring left-to-right addition for the original mean gave byte-identical output on both computers. Both sizes of the comparison showed all 2,664 installation and machine pairs at their recorded scores. The wheel repeated the eight launches of the two primary machines at test 0000 exactly.
+
+## 2026-12-27 · Keep controller inputs separate from future motion
+
+Added a [two-table reader](bevel-launch.md#read-decisions-without-atomic-frames) for the 36 ps bevel study before evaluating the finished runs. Both hosts passed 12 tests on signed control examples, including changing the next output while leaving the command alone. The [check](../scripts/pitch_controls.py) compares sensor choices at the same input history and counts how often they would command opposite torque limits. Only actual trajectories can measure a change in the gear response.

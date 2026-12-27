@@ -270,6 +270,30 @@ actual = trace["command_ev"][:-1:step] * dynamics.TORQUE / run["load_pn_nm"]
 np.testing.assert_allclose(actual, planned, rtol=0, atol=1e-8)
 ```
 
+### Read decisions without atomic frames
+
+For a controller example the two small `runs` and `intervals` tables suffice. The [reader](../src/atompile/pitch.py) separates the observations at each update, the chosen torque and the results of the following half picosecond. It independently checks that the mean speed available at decision $i$ equals input travel relative to target in interval $i-1$. The initial mean is one. Neither the measured torque nor any output data are part of the observation.
+
+```sh
+python scripts/download_tables.py bevel-pitch --table runs train --table intervals train --out artifacts/tables --limit-mb 2
+python scripts/pitch_controls.py --folder artifacts/tables/bevel-pitch --sha256 "$PITCH_SHA" --verify
+```
+
+```python
+from atompile.pitch import trajectories
+from atompile.snapshot import Snapshot
+
+db = Snapshot("artifacts/tables/bevel-pitch")
+for run in trajectories(db):
+    step = run.decisions[1]
+    print(run.name, step.reading.time_ps, step.command)
+    print(run.command(step.reading, sensor="instant"),
+          run.command(step.reading, sensor="average"))
+    print(step.outcome.output)
+```
+
+The middle line asks which torque each sensor would command with **the same recorded history**. Only the recorded command led to the observed outcome. Compare the two independently integrated trajectories to see what happened after changing the controller. A controller trained to predict torque should get just the chosen sensor, with the control settings held fixed. Group entire runs when splitting examples and account for the shared starts.
+
 ## What if a second model takes over during the reversal?
 
 At 1 ps the end of the input shaft is moving backward relative to its target while the rim is moving forward. The motor has just chosen its maximum torque. How much of its next motion depends on the force law?
