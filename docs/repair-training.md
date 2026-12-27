@@ -571,3 +571,21 @@ CUT=1b08cd81ab3ba48f59ef2552b548f0a739bd99ccd97928fd10ae2ef43a1d52c5
 In 64 of the first 96 sessions the proposed cut would change the machine. The simulation favored switching in 41. The supervised policy offered this exact machine in 54 of the 64, including 33 of the 41 improvements. Self-play raised those counts to 59 and 37. On the four remaining improvements, sessions 8, 36, 42 and 60, the league left the machine unchanged **on both attempts**. None of these four was a case of the selector rejecting an improved proposal.
 
 For a case-by-case check, add `--differences reports/one-cut-differences.json --verify` to the first archive replay command. For the second group, add `--differences reports/one-cut-second-differences.json` to the command that already includes `--verify`. Omit `--verify` to write a new diagnostic file. In either group, `eligible` excludes starting machines already fitted with that exact cut. `offered` counts sessions where at least one attempt produced the exact build. `helpful` uses the original four 20 fs launches. Each disagreement preserves both command strings, the faults the simulator reported, the final choice and the two fine tests. The replay checks that the per-session differences sum to the measured policy gap after dividing by all 96 sessions.
+
+### Was it better to install the cut every time?
+
+**It depended on whether the installation changed.** Both one-cut strategies keep the exact shaft mounting. One switches only if the 20 fs attempt beats the opening. The other always installs cuts 000/059, without looking at a test. The [first 96 paired measurements](../reports/one-cut.json) use the finer 5 fs setting for all five methods.
+
+| Strategy | Original score | Original passes / 384 | Score on transfer | Passes on transfer / 384 | All four on transfer / 96 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original machine | 0.34596 | 225 | 0.33892 | 225 | 41 |
+| Supervised | 0.47022 | 304 | 0.42273 | 281 | 54 |
+| Self-play | 0.49281 | 317 | 0.43893 | 294 | 55 |
+| Switch only after an improvement | **0.50658** | **330** | 0.45525 | 306 | 57 |
+| Always install 000/059 | 0.48454 | 322 | **0.48124** | **327** | **62** |
+
+On transfer, self-play trailed the conditional switch by 0.01632 with a paired 90% interval for model minus control of [−0.03316, −0.00237]. **Four holds explain the whole deficit.** In [sessions 8, 36, 42 and 60](../reports/one-cut-differences.json) the retained model designs scored zero on transfer. The simple switch scored 0.66070, 0.07568, 0.21966 and 0.61083. The model diagnosed the first fault correctly on the first three. It repeated the same physical proposal on its second attempt each time.
+
+On the original installation, the conditional switch gained 0.02205 [0.01211, 0.03423] over installing 000/059 every time. After remounting, that difference reversed to −0.02599 [−0.04879, −0.00393]. Of 384 new starts, 304 succeeded in both conditions, two only with the conditional switch and 23 only with the unconditional installation. **On the shared passes** the conditional switch delivered 65.48% versus 64.57%. Selection on one installation improved performance there but missed builds that worked under new errors.
+
+The unconditional design also passed 19 more launches than the [earlier rule](#did-self-play-improve-repairs) that changed the mounting. This particular control was prompted by the chosen designs and evaluated on the same gear family. The [additional trials](../reports/one-cut-trials.json.gz) and the public Repairs dataset reproduce the comparison. Keep the second group of 96 installations separate.

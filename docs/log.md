@@ -2391,3 +2391,7 @@ Selected three [sets of 96 machines](repair-credit.md#did-the-selected-builds-ch
 ## 2026-12-27 · Measure the benefit of motion feedback
 
 Both hosts reproduced the [withheld readings comparison](repair-training.md#did-seeing-the-readings-help-on-transfer). After remounting, the self-play adapter passed 294 of 384 launches with feedback and 258 without. The transfer score difference was +0.04948 [0.02776, 0.07381]. The supervised adapter benefited too. The difference between the two improvements is uncertain.
+
+## 2026-12-27 · Test the simple cut against live repairs
+
+The [one-cut diagnostic](repair-training.md#was-it-better-to-install-the-cut-every-time) reproduced from both the local records and the public Repairs dataset with the new trials. Always fitting 000/059 passed 327 of 384 transfer launches. Checking first and switching only after an improvement gave 306. The conditional switch beat self-play on four sessions and tied the other 92. Its gain over the unconditional rule on the original installation reversed on transfer.
