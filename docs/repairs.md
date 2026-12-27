@@ -120,6 +120,12 @@ Lock all five choices per session before evaluation. Test the chosen machines an
 
 The two prompts differ in length and content. Any measured effect applies to the combination of contact data and simulator readings. Test results concern one family of rigid hydrocarbon gears. They do not measure experimental performance, wear, manufacturing feasibility or accuracy on new gear families.
 
+## What was selected
+
+The [locked choices](../reports/repairs-selection.json) cover 192 sessions and 960 selections. Before testing at 5 fs, the 95B model with readings retained a change from the original 16 times. Without readings it retained 11. The supervised geometry policy retained 79 changes, random local moves 57 and the fixed rule 111. Each change had to improve the original at 20 fs, with ties going to the original. These counts describe what survived the search. They cannot tell us which method works best under new mounting errors.
+
+The SHA-256 of this file is `eb9b700832f3136ca84000c5cad213abc3d40fad773fe47ee5f097a68a0bd326`. Reusing identical machines within a session leaves 465 distinct session and design pairs. Measuring them on two installations with four starts each requires 3,720 launches.
+
 ## Local inference and replay
 
 On a separate training example, unconstrained chat at both 1,024 and 4,096 generated tokens reached its limit without an answer. A constrained completion obtained six legal fields in 2.33 s on that example. We fixed **causal completion** for the study. Each request for one token specifies the legal IDs for that field. The next request receives the previous token as part of the prefix. The code checks both the output token and its decoded text and retokenizes the full result. This gives format validity by construction. Useful diagnosis and effective repairs still require measurement.
