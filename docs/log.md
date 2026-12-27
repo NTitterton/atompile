@@ -2072,3 +2072,7 @@ All 13 checks passed on both hosts. On a reduced trial with a separate seed, sho
 ## 2026-12-27 · Check force directions and orbital basis sharing
 
 Recovered all per-installation AIREBO differences directly from the 508 recorded force fields. The [new analysis](bevel-forces.md#checks-added-after-the-first-fragment-results) records member disagreement and paired force changes separately. Added electronic counterpoise and step-size diagnostics after two initial tooth fragments predicted opposite signs and two slopes elsewhere missed their thresholds. At the original ±0.002 Å, tightening the xTB accuracy setting tenfold changed the force versus slope discrepancy by less than 0.000001 eV/Å. Keep both exclusions. All 23 focused checks passed on the Mac and Spark.
+
+## 2026-12-27 · Test the validation lock
+
+The first two [repair rounds](rivals.md) on the Mac used 240 launches. The Spark CPU reproduced the offered tests, sampled repairs, training updates and promotions from the receipts. It replayed the saved measurements at training time. It did not repeat the integration. All 16 checks passed on both systems. The [validation lock](rivals.md#commit-and-test-one-build-per-run) refuses evaluation under a different selection digest and gives every competing machine the same installation.

@@ -66,3 +66,25 @@ python scripts/rival/train.py --verify
 ```
 
 Training verifies completed rounds as it restarts. The [replay](../src/nanollm/rival/league.py) checks the inputs, sampled offers, conditional repairs, all work balances and verdicts, policy gradients, promotions and final arrays. It reads saved measurements without rerunning the integrator. Use `--verify --portable` on another host to start from the recorded supervised weights and allow small differences in intermediate probabilities. Sampled actions must agree exactly. The full round records and model arrays live under `runs/rivals/training`.
+
+## Commit and test one build per run
+
+The [evaluation script](../scripts/rival/evaluate.py) replays all 12 fits from their saved starting weights. It checks the training budgets and requires matched runtime and simulation sources within each seed. Assemble all three seed directories on the host that will choose the final machines. Run validation, commit the selections and record the hash printed by `select`. The deployment choice includes the two tooth edits and all three mounting parameters.
+
+```sh
+python scripts/rival/evaluate.py catalog
+python scripts/rival/evaluate.py validation --workers 4
+python scripts/rival/evaluate.py select
+```
+
+Use the recorded SHA-256 for `SEAL` in the remaining stages. If two players arrive at the same design, run it once per installation. Restore both rotors to their original teeth on the exact same axes for each selected machine. Each record stores an entire installation. Split work by installation with `--offset` and `--stop`, using nonoverlapping half-open ranges on different hosts. Workers share no writable records between hosts.
+
+```sh
+for stage in test refine endurance challenge
+do
+  python scripts/rival/evaluate.py "$stage" --sha256 "$SEAL" --workers 4
+  python scripts/rival/evaluate.py "$stage" --sha256 "$SEAL" --verify
+done
+```
+
+Use the same host for repeated measurements of an installation wherever possible. The trajectory records include source and library hashes. Differences between architectures can affect sensitive turns even with the same source and timestep.
