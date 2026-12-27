@@ -2359,3 +2359,7 @@ The [repair lesson export](rivals.md#train-on-changes-that-worked-as-written) ne
 ## 2026-12-27 · Count training overlap and paired requests
 
 Added a [cross-release check](data.md#which-repair-examples-can-be-combined) of shared decisions, exact prompt overlap, distinct installations and repeated second attempts. It uses the public table layouts. The complete measurement requires all four repair datasets.
+
+## 2026-12-27 · Commit the blind deployments
+
+The [two trained models with readings withheld](repair-training.md#which-deployments-changed-with-feedback) produced 384 proposals before the controller simulated the candidates. Comparing the two committed sets, 13 self-play deployments and 19 supervised deployments differed when the proposal generator could see the measurements.

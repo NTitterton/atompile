@@ -327,6 +327,21 @@ python scripts/workshop/without_readings.py measure --sha256 "$BLIND" --referenc
 
 Use `--verify` with each command to check the saved tables and decisions. Generation verification checks the exact prompt hashes, legal conditional probabilities and greedy decisions. It does not perform another GPU inference.
 
+### Which deployments changed with feedback?
+
+Before testing these choices at 5 fs, compare the [blind deployments](../reports/repair-blind-selection.json) with the [original decisions](../reports/repair-training-selection.json). Each row accounts for the same 96 installations. In all four conditions the only retained edit was to use cuts 000 and 059 at the original mounting.
+
+| Trained policy | Both kept the opening | Both changed it | Changed only with readings | Changed only without readings |
+| --- | ---: | ---: | ---: | ---: |
+| Supervised | 59 | 18 | 15 | 4 |
+| Self-play | 58 | 25 | 12 | 1 |
+
+For self-play the readings changed the deployment on 13 requests. The selector had access to four real simulation outcomes per candidate in both conditions. The extra changes show that the feedback influenced which repairs reached deployment. Their merit on new installations is a separate measurement.
+
+```sh
+BLIND=a856a5c712e934e329ee06fd0667f8e049e540a9549a27833d4c5e5c2ab051b2
+```
+
 ## Does returning to the starting machines help?
 
 In the last eight rounds of [live training](#how-much-did-the-four-replies-differ), 63 of 96 groups of four replies all built the same machine. A lineage can reach a good design early and then give the model little reason to change it. In the repair task the model has just two tries and must often help an unmodified machine.
