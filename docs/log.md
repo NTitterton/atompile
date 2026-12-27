@@ -2296,3 +2296,7 @@ The first completed 0.1 fs neural continuation produced a peak work discrepancy 
 ## 2026-12-27 · Complete the 120B repair league
 
 Ran all 5,760 launches from 288 [training decisions](repair-training.md#how-much-did-the-four-replies-differ). Recomputed all 24 updates from the sampled states on the Spark and checked the decisions and outcomes on both computers. All 12 lineages finished with cuts 000 and 059. At 133 decisions the model proposed the same build four times. This left 155 decisions with unequal shaped rewards and 99 with a pair meeting the stricter [preference rule](repair-credit.md#reproduce-preference-training). Fixed the final adapter before evaluating any 120B transfer outcomes. No external compute spend.
+
+## 2026-12-27 · Identify what was learned by imitation
+
+Replayed [3,456 sets of conditional predictions](repair-training.md#how-many-exact-matches-actually-change-the-machine) on the validation trajectory. The supervised policy matched all fields on 227 unchanged builds and three improving edits. The final designer matched 153 and five respectively. Even supplying the measured first failure only raised matches on improvements to four and six. The measured validation commands and the online training decisions are separate from deployment.

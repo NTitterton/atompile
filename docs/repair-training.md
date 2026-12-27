@@ -121,6 +121,19 @@ python scripts/workshop/imitation.py verify
 
 With the public `rivals` and `repair` snapshots, add `--dataset-sha256 "$RIVALS" --model-sha256 "$MODEL"` to the last command to repeat the join and scoring without the training directories. This check uses the saved predictions. Compare the [two-edit sessions](#compare-successive-edits) to judge the model with its own prefixes and its own simulator feedback.
 
+**Almost every exact match left the machine unchanged.** Of 230 supervised matches, 227 reproduced a command that returned the parent geometry. Self-play reproduced fewer of those labels, while matching two more beneficial repairs. [The per-field results](../reports/repair-imitation.json) and [conditional predictions](../reports/repair-imitation.json.gz) are available for all 1,152 decisions.
+
+| Correct prediction | Original | Supervised | After self-play |
+| --- | ---: | ---: | ---: |
+| Diagnosis on all 1,152 prompts | 267 | 686 | 633 |
+| All six, 442 unchanged machines | 0 | 227 | 153 |
+| All six, 549 improvements | 0 | 3 | 5 |
+| All six, 41 ties after a change | 0 | 0 | 0 |
+| All six, 120 score losses | 0 | 0 | 0 |
+| Five edits given the correct diagnosis, 549 improvements | 0 | 4 | 6 |
+
+Even given all preceding target tokens, the supervised model reproduced the axial movement on 150 of 549 improvements and the span on 196. It got the follower right on 482. For self-play these counts were 152, 197 and 471. The mounting commands remain difficult. More than one repair could work, so exact agreement with an earlier search is a limited measure of the ability to solve the task.
+
 ## Run live self-play
 
 Run from the same checkout as the supervised fit. The league command opens the chosen checkpoint and refuses a short rehearsal. It only generates a new round after replaying any saved rounds. Pass `--rounds 1` to stop after the first update and run without that option to continue.
