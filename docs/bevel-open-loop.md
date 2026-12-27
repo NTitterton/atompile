@@ -42,3 +42,39 @@ python scripts/open_results.py --read
 The [reader](../scripts/open_results.py) replaces the command at the switch with its original value on a copy of the final sample. The checksum of the positions, velocities, forces and full scalar sequence for that block must then equal the archived parent checksum. This allows an independent audit without redistributing all eight prior trajectories again. The motor supplies zero additional measurements to the controller after the switch. The remaining impulse and work calculations still use the changing motion.
 
 In a [2 × 2 comparison](../src/nanollm/bevel/drive_response.py), a large effect of the commands can come from either or both integrations. Check the two differences within rows as well as their average. Opposite effects can cancel when we average the rows.
+
+## Reconstruct an interval
+
+The [prescribed drive table](../cards/bevel-open-loop.md) distinguishes the sequence the controller sees from the mechanical response. For example, take the first command after the exchange in the refined reverse history. The drive and output columns next to that command describe the following half picosecond. Compare the input reading with the original refined history. The applied command comes from the coarse history.
+
+Once the six histories and [independent checks](#reproduce-the-switch) are complete, use the [exporter](../scripts/open_package.py). Set `OPEN` to the digest printed by `build`. The audit uses only the snapshot and this checkout. Supply the same digest on a second computer to replay the measurements there.
+
+```sh
+python scripts/open_package.py build
+python scripts/open_package.py audit --sha256 "$OPEN"
+python scripts/open_package.py audit --sha256 "$OPEN" --verify
+```
+
+With both datasets in `artifacts/experiments`, set `PITCH` to the [feedback release digest](../reports/bevel-pitch-dataset.json). The short version [reads only the two small tables in each dataset](../scripts/open_intervals.py). It verifies the crossover time, earlier outcomes, sensor history and every torque ratio. It then computes the four mean absolute errors and the two contributions to the difference without using the raw force calculations.
+
+```sh
+python scripts/open_intervals.py --pitch-sha256 "$PITCH" --sha256 "$OPEN"
+```
+
+```python
+from atompile.snapshot import Snapshot
+
+def command(edition, run, time):
+    db = Snapshot("artifacts/experiments/" + edition)
+    rows = (r for b in db.batches("intervals", "train") for r in b.to_pylist())
+    return next(r for r in rows if r["run"] == run and r["time_ps"] == time)
+
+before = command("bevel-pitch", "p59-refined-reverse-instant", 24.5)
+donor = command("bevel-pitch", "p59-coarse-reverse-instant", 24.5)
+after = command("bevel-open-loop", "p59-refined-reverse-crossed", 24.5)
+assert after["instant"] == before["instant"]
+assert after["command"] == donor["command"] == 0.0
+print(before["command"], before["output"], after["output"])
+```
+
+The 432 interval rows include **98 earlier intervals** on the two reverse histories. Use `scheduled` to select the 288 constant-drive intervals and 46 post-exchange intervals. Keep the earlier rows when integrating cumulative work. The three studies of this drive overlap, so a random split across those rows would leak both commands and atomic positions.

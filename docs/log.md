@@ -2565,3 +2565,7 @@ Verified both [reverse switches](bevel-open-loop.md#reproduce-the-switch) agains
 Both hosts verified [Bevel Pitch](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-pitch) at `339a53be4188ab32a9e9e44818e5c634ba7574624fcbe7ae61d412487e185f67`. Used the same integer type for the absent thermostat seeds as in Bevel Launch. Verified a signed-out download of all 1,077,014,616 bytes in the snapshot. A separate 760,523-byte selection reproduced the [576 controller decisions](../reports/bevel-pitch-controls.json). The independent force check covered 11,706,720 vectors with a maximum difference of 2.04 × 10⁻¹⁰ eV/Å per component.
 
 The [36 ps replay](../examples/bevel/pitch.html) shows all 145 frames of the forward averaged controller with 0.1 fs steps. Checked both shaft selections at narrow and wide sizes and decoded all 1,463,340 positions to within 0.005 Å per component. The Linux and macOS builds produced identical decoded data. The three compressed streams differ only in their gzip platform tags.
+
+## 2026-12-27 · Check the prescribed torque archive format
+
+Exercised the [new archive reader](bevel-open-loop.md#reconstruct-an-interval) on a three-frame restart and a control that changes the command labels while keeping all original responses. The latter must attribute zero of the timestep difference to the exchanged schedule. Reproduced the interval calculations for all eight Bevel Pitch histories before scoring any new runs. Thirty-six reader and motor tests passed on both hosts. The new trajectories are still running.
