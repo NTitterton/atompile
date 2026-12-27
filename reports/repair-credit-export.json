@@ -1,0 +1,53 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "ac2393291987914a39937d16e9c03ebc6c07c2e2ad2d8682ae513b7214607e54",
+    "files": 20,
+    "bytes": 175140068,
+    "experiment": "gpt-oss-repair-credit-v1"
+  },
+  "settings": "d25cf8107ca4c3bac6a9776133d2560712caa6586a04b4dd42c5cbd71ff0a3ce",
+  "selection": "6af90cde3c2339e7df61324fb63c1c493c13a8b772e63f05af5972e445f1ca99",
+  "results": "b9264d7fb65f2cf5a1213cc41fae929d57e3590b801b65719fed9744e62572c5",
+  "card": "56b831ce0e6b409b0c400e1b6476cb833cd715cc74859f912aeabed37b18df31",
+  "models": {
+    "protocol": "d25cf8107ca4c3bac6a9776133d2560712caa6586a04b4dd42c5cbd71ff0a3ce",
+    "reference": {
+      "supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+      "updates": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+      "base": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "sft": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+      "league": "2ca36e014570b567a15491f8bb902528963ed4e980e2bbf75cfe25e2e7417fba"
+    },
+    "slots": {
+      "base": "random",
+      "sft": "gain",
+      "league": "preference"
+    },
+    "weights": {
+      "random": "301226c6749a9a2d2118a239f50e6e1f58c82306a9481b7f280b7bc24fc4b45f",
+      "gain": "b7e309e9620d53bbe80e8cb5d1ca96fce02b61760b94ea84dbc7d21090cdb3b3",
+      "preference": "d8d413b72c05664d12108078271c338eef18c7d22bffdf2bc34ef6de35777d52"
+    },
+    "training": {
+      "random": "d5270d98fde81c73cc3a4baf28ef3dd593782bd0fa20d5133568729c717e040a",
+      "gain": "c86e3f5118c6a536c9b6bfed984918498ea21ec0922058fe97ee8c5800906ac0",
+      "preference": "aa6b5a54faea2b6a23973cf4bf43444b6237346dc5cfa5c0da02e2fb7aa54021"
+    }
+  },
+  "pairs": "180ad3ebca1d3b9e732255a57e5695ee827ce8492972e90773a8c999fbdb5188",
+  "masks": "5a6fde7ba82cd11133ead792305e46958a22990848805c620e4208f8650f2991",
+  "sources": {
+    "protocol": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "modules": {
+      "nanollm.workshop.adapter": "621325a4360a360d7b294b52fd037211be3527c3f6149004a93fc2aaad428636",
+      "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+      "nanollm.workshop.traces": "6412a315fb3a26837047e2fb9e370a6c9d4bc88577f35a8144ddc764b7faadc2",
+      "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+      "nanollm.workshop.filtered": "bdc1a660b158be1da577595520a6bf3bdcfddeb9a06e18382226568f25febfa8",
+      "nanollm.workshop.preferences": "7d66e41f6164ff8a6219e9d0251ecba4f86f08dcb9572918e0a9396f4a80a6ad",
+      "nanollm.workshop.credit_test": "25902941a7e683e6f41539fba1543ee37f5260c756d493b6383a530b6e5e9eba"
+    }
+  },
+  "export": "b7da29bd418346bcdbd34c85a5571190b373e1ceee98bb3052ca7f9c0cf6b0de"
+}

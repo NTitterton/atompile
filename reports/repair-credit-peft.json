@@ -1,0 +1,112 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "ac2393291987914a39937d16e9c03ebc6c07c2e2ad2d8682ae513b7214607e54",
+    "files": 20,
+    "bytes": 175140068,
+    "experiment": "gpt-oss-repair-credit-v1"
+  },
+  "peft": "0.22.0",
+  "script": "957df36c788f4384fad87a91def8b963b66c21286b07b76131725001456ee3ed",
+  "parameters": 851776,
+  "zero_rows": 201027,
+  "max_error": 5.960464477539063e-08,
+  "probes": {
+    "gain": {
+      "model.layers.35.self_attn.q_proj": {
+        "inputs": 2880,
+        "outputs": 4096,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "inputs": 2880,
+        "outputs": 512,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "inputs": 2880,
+        "outputs": 512,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "inputs": 4096,
+        "outputs": 2880,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "lm_head": {
+        "inputs": 2880,
+        "outputs": 201088,
+        "rows": 6,
+        "max_error": 5.960464477539063e-08
+      }
+    },
+    "random": {
+      "model.layers.35.self_attn.q_proj": {
+        "inputs": 2880,
+        "outputs": 4096,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "inputs": 2880,
+        "outputs": 512,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "inputs": 2880,
+        "outputs": 512,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "inputs": 4096,
+        "outputs": 2880,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "lm_head": {
+        "inputs": 2880,
+        "outputs": 201088,
+        "rows": 6,
+        "max_error": 5.960464477539063e-08
+      }
+    },
+    "preference": {
+      "model.layers.35.self_attn.q_proj": {
+        "inputs": 2880,
+        "outputs": 4096,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "inputs": 2880,
+        "outputs": 512,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "inputs": 2880,
+        "outputs": 512,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "inputs": 4096,
+        "outputs": 2880,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "lm_head": {
+        "inputs": 2880,
+        "outputs": 201088,
+        "rows": 6,
+        "max_error": 4.470348358154297e-08
+      }
+    }
+  }
+}

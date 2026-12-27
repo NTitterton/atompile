@@ -201,6 +201,18 @@ python scripts/workshop/replay.py runs/credit-example --model-sha256 "$MODEL" \
     --out runs/credit-example.html
 ```
 
+### Check the three exports
+
+Use the following digest for the [exported model](../reports/repair-credit-export.json). It covers all three policies, 20 files and 175,140,068 bytes. Each adapter has 851,776 trained values. Both hosts recovered the exact trained factors. The largest absolute difference on the [PEFT projection checks](../reports/repair-credit-peft.json) was 5.96 × 10⁻⁸. Both also recovered the same [token sequences](../reports/repair-credit-transformers.json) for the example prompts.
+
+```sh
+MODEL=ac2393291987914a39937d16e9c03ebc6c07c2e2ad2d8682ae513b7214607e54
+nanollm repair runs/preference-example --example artifacts/experiments/repair-credit/example.json \
+    --policy preference --refine
+```
+
+On the example, Preference diagnosed a pass instead of a clearance failure. It changed the follower to cut 059 anyway. The second command left that build unchanged. On a CPU, the wheel recovered one of four launches with the fixed commands, earning 0.07723 on the original step and 0.07758 on the finer one. Gain and Random diagnosed clearance correctly and proposed the same mechanical changes. This is the first session of the comparison, so keep it out of any training data.
+
 ## Replay the released comparisons
 
 The [Edit Credit dataset](../cards/edit-credit.md) keeps the 2,304 training prompts, exact commands and both labels. It also keeps every group of four replies from 288 live decisions. Leave the last five fields out of the supervised loss on masked rows. For preference learning, filter to `eligible`. Check the [optimizer](../src/nanollm/workshop/preferences.py) before using a generic preference trainer. Its probability calculation masks illegal numbers independently at each position.

@@ -2421,3 +2421,7 @@ Replaying the Mac records on Linux revealed a last-bit difference in the display
 ## 2026-12-27 · Test three repair adapters on the same 96 requests
 
 Locked the [deployment choices](../reports/repair-credit-selection.json) before both 5 fs panels. The Spark evaluated 1,288 distinct launches across the original and transferred installations. The second host reproduced the [paired analysis](repair-credit.md#did-filtering-help-after-remounting). On transfer Gain scored 0.42679 against Random's 0.43621 and Preference's 0.43308. Neither comparison ruled out zero difference. Two of Gain's three largest losses to Random came from changing the starting register and exceeding the support limit in a cold start.
+
+## 2026-12-27 · Recover the three masked and preference policies
+
+Exported the [three alternatives](repair-credit.md#check-the-three-exports) and verified both the compact factors and PEFT layouts on the Mac and Spark. The CPU wheel replayed the Preference example, including the mistaken pass diagnosis. Separately, a clean wheel without Torch resumed a hand edit from a record with compensated sums and reproduced the recorded 5 fs measurements exactly.
