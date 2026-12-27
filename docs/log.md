@@ -2316,3 +2316,7 @@ Tested [selection on sessions 96–191](repair-training.md#test-the-other-96-ins
 ## 2026-12-27 · Separate new training games from reused trajectories
 
 Added an [archive reader for the two-round condition](repair-training.md#reconstruct-the-two-round-games). Synthetic end-to-end checks on both hosts reconstructed a small deployment panel and 24 rounds of training from the two datasets with model calls, optimization and simulation disabled during reconstruction. The shared prefix has explicit links to its original decisions.
+
+## 2026-12-27 · Choose a permanent build before learning its duty
+
+Planned a [new installation panel](permanent.md) for the twelve physical machines left by 120B self-play. All twelve use the same cuts. Select one build, compare it with the best of the six originals and the existing 059 rule, then test a separate local adjustment around each. The old Rivals validation results were known. The new selection and primary test use independent seeds. The challenge panel reuses the published Rivals choices.

@@ -22,6 +22,7 @@
 
 | Study | What the new experiment checks |
 | --- | --- |
+| [A permanent machine](permanent.md) | Can we take a single transmission from the last round of GPT-OSS self-play and use it unchanged on new installations? |
 | [Training a six-token repair policy](repair-training.md) | Does live self-play improve the 120B designer beyond imitation? |
 | [Filtering the supervision](repair-credit.md) | Do commands that improved the actual machine teach a better repair policy? Can we reuse self-play to learn preferences? |
 | [Two-step repairs](repairs.md) | Can a 95B language model use four real simulation results to select better edits under fresh installation errors? |

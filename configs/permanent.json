@@ -1,0 +1,37 @@
+{
+  "version": "permanent-v1",
+  "question": "Can we keep a single machine from GPT-OSS-120B self-play and still outperform the best of its six starting builds when the operating point changes?",
+  "context": "We have seen the final twelve training builds, earlier control results and the Rivals validation scores. The original Rivals test is running. This comparison uses new draws for both selection stages and the main test. The additional challenge reuses the installations chosen by the Rivals testers, whose choices were already committed.",
+  "inputs": {
+    "repair-league": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "rivals-selection": "b1e9bad34e16afdfde6aca26d92e57a7361d15efcbcc11eb8af0f205b10e67c4"
+  },
+  "training": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+  "rivals": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+  "selection": {
+    "nominate": 2731451,
+    "adjust": 2731452,
+    "rule": 5,
+    "groups": "Select the best of all twelve final builds, of the first six final builds, and of all six original builds on 24 shared validation installations. Also take opening 5 unchanged as an engineering control. The first six cover one copy of each starting design. No generalization to another training seed is assumed.",
+    "adjustment": "On 24 more installations compare a grid around each of the twelve-lane winner, the original winner and opening 5. For each of span and axial use offsets of zero, minus and plus the nominal assembly tolerance, nesting the axial settings inside each span. Clip to design limits, round to six decimals, drop duplicates in order. Hold the cuts and tooth register fixed. This second search is separate from the model.",
+    "metric": "Use the original Rivals validation settings and the unshaped score, half mean plus half minimum over four starts with zero for a failure. Maximize the mean over installations. Ties go to the earliest entry. Common machines on one installation get one set of four launches."
+  },
+  "analysis": {
+    "seed": 2731454,
+    "test": 2731453,
+    "primary": "Mean score of the unadjusted twelve-lane winner minus the unadjusted original winner on 192 common fresh installations. No repair at deployment. Average within installation first. Paired bootstrap over installations with replacement.",
+    "resamples": 8192,
+    "percentiles": [
+      5,
+      95
+    ],
+    "secondary": [
+      "Compare with the fixed engineering control and with six candidates on each side",
+      "Compare each adjustment to its own starting point and compare the three adjusted designs",
+      "Restore intact teeth at both mountings of the twelve-lane winner",
+      "Report complete installations, passes and work fraction on common passes"
+    ],
+    "sensitivity": "Use the original Rivals settings. Rerun the first 24 installations at 2.5 fs and the first 32 for three turns. Separately test the 48 committed adversarial installations chosen by the three Rivals testers. Keep all deployments fixed.",
+    "limits": "One family and training run, existing knowledge of a strong cut. This measures the output of search including self-play and selection. The original comparisons evaluate the policies. A prescribed input rate and rigid rotors cannot establish physical stability or manufacturability."
+  }
+}

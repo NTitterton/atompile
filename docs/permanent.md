@@ -1,0 +1,50 @@
+# Keep one machine from GPT-OSS self-play
+
+For a builder who must make one transmission before knowing its load, a useful result of training would be a single robust design. Can we take one of the **twelve machines that finished self-play**, leave it unchanged and outperform the best starting machine on new installations?
+
+The [repair study](repair-training.md#compare-successive-edits) gives a trained model two attempts to revise a failing installation. Here the language model has finished its work before validation. We compare the transmitted work of fixed, fully specified machines. This is a test of the whole search process, including candidate selection. It cannot separate memorization, exploration and learning from rewards.
+
+## Where the machines came from
+
+The twelve lanes of [GPT-OSS-120B self-play](../reports/repair-league.json) started with two copies each of the [six Rivals designs](../configs/rivals.json). A learned opponent chose a different installation from 32 offers per lane and round. The model saw the four launch measurements and sampled four commands. Each lane kept the best machine including its parent. After 5,760 training launches, **all twelve had the intact eight-tooth driver and cut 059 on the sixteen-tooth follower**. That pair already appeared in the starting machines. The [earlier menu experiment](joint-design.md#what-changed-on-the-112-reserved-requests) also saw it do well.
+
+The open question is where to mount those parts. Final shaft spans ranged from 79.875 to 82.35 Å, axial offsets from −6.9 to 6.9 Å. Some builds start the follower at a different tooth. The [protocol](../configs/permanent.json) fixes the following comparisons after seeing the training results and earlier Rivals validation results. Both selection stages and the primary test use fresh draws.
+
+## Select the machines
+
+On 24 common independent installations at 10 fs, start each pair forward and in reverse, once at speed and once from rest in each direction. A failed launch earns zero. Each installation scores half the mean and half the minimum of the four credited work fractions. Select the highest mean over installations, breaking ties by original order.
+
+| Group | Eligible machines | Question |
+| --- | ---: | --- |
+| Trained | All twelve final designs | Which build would we take from the whole run? |
+| First six | One lineage from every starting design | How much depends on using a larger shortlist? |
+| Original | Six starting designs | How well could we do by selecting before training? |
+| Rule | Opening 5 alone | How well does the existing 059 design at 81.6 Å span, −4 Å axial and register 0 do? |
+
+As a separate experiment, adjust the trained winner, original winner and rule with the same search budget. Keep the tooth cuts and register. Try all combinations of the three span settings (unchanged or ±0.23 Å) and three axial settings (unchanged or ±0.92 Å). Clip at the limits, deduplicate and compare on **another 24 installations**. The original center remains an option. Credit any gains here to the grid search.
+
+## Evaluate without further edits
+
+Publish the selections first. Compare all machines on **192 fresh installations** at 5 fs. The primary result is trained minus original with **neither machine adjusted**. Report the mean paired difference in score with a 90% interval from 8,192 bootstrap draws over installations. Separately check how many launches and complete installations passed, and how much energy reached the load where both passed. Compare with the fixed rule, the six-candidate run and the adjusted machines. Also restore intact teeth on both mountings of the trained winner.
+
+Check the first 24 installations at 2.5 fs and the first 32 over three output turns. The separate set of 48 harder installations comes from the already [committed Rivals testers](../reports/rivals-selection.json). These common challenges test transfer to an existing opponent. All tests use the [same operating ranges](rivals.md#one-round-in-the-workshop). These are simulations of rigid rotors at prescribed input speed.
+
+## Reproduce the choice
+
+Follow [the build instructions](../AGENTS.md#checks) with the training dependencies. Limit CPU Torch and BLAS to one thread per operation. The [runner](../scripts/workshop/permanent.py) reads the public training summary and the previous Rivals selection to recover the designs and the challenge list. No model weights are needed.
+
+```sh
+python scripts/workshop/permanent.py nominate --workers 4
+python scripts/workshop/permanent.py adjust --workers 4
+python scripts/workshop/permanent.py select
+python scripts/workshop/permanent.py select --verify
+```
+
+Use the published selection digest as `PERMANENT` below. Add `--verify` to any of the simulation steps to check the recorded launch groups without integrating again.
+
+```sh
+python scripts/workshop/permanent.py test --sha256 "$PERMANENT" --workers 4
+python scripts/workshop/permanent.py refine --sha256 "$PERMANENT" --workers 4
+python scripts/workshop/permanent.py endurance --sha256 "$PERMANENT" --workers 4
+python scripts/workshop/permanent.py challenge --sha256 "$PERMANENT" --workers 4
+```
