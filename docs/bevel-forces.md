@@ -106,3 +106,28 @@ script=scripts/bevel_patches.py
 .validator/bin/python "$script" aimnet
 .validator/bin/python "$script" aimnet-dsf
 ```
+
+### Checks added after the first fragment results
+
+The 25-atom and 62-atom teeth gave opposite force signs with PBE-D3(BJ). Two numerical derivatives at other boundaries missed their limits. These observations motivated [separate checks](../scripts/bevel_patch_checks.py). They do not alter the original calculations, membership of the panel or the derivative criteria.
+
+**Orbital basis sharing.** A nearby molecule can lower a calculated electronic energy simply by supplying more basis functions. Use the [Boys–Bernardi counterpoise correction](https://orca-manual.mpi-muelheim.mpg.de/contents/essentialelements/counterpoise.html). For each ±0.002 Å tooth displacement calculate each fragment alone, with the missing nuclei replaced by [ghost centers](https://pyscf.org/user/gto.html) carrying the original orbitals. Keep the complete fitting basis and [the same numerical grid as the dimer](https://www.diracprogram.org/doc/release-19/tutorials/dft/bsse.html). Check identical counts, neutrality and positive gaps. Subtract the two electronic energy slopes, expressed as forces, from the total dimer force obtained from its energies. The isolated fragments move rigidly so their separate dispersion terms are constant. The full dimer retains D3(BJ). This estimates the effect of basis sharing for this method and geometry.
+
+**Derivative failures.** Repeat the GFN2-xTB calculation for the six-shell tooth contact at accuracy 0.1 and 0.01. Repeat the all-pairs neural calculation on the five-shell interior. Compare analytic forces with slopes at ±0.001, ±0.002, ±0.004 and ±0.008 Å. Keep the original failures visible. If one member fails at the prescribed step, withhold a directional conclusion from the four-member average at that boundary.
+
+**Assembly sensitivity.** Keep all four members for the primary result. Report each single member and four additional ensemble estimates leaving one out in turn. Summarize net charge and the largest absolute site charge, the largest and RMS free-site forces, opposing resultant directions and total force imbalance. These are sensitivity checks prompted by the calibration control. A large spread makes the ensemble an unreliable judge of that response.
+
+Run the supplemental calculations once the inputs exist. The two analyses below require the original data, the completed measurements and the source checkout.
+
+```sh
+extra=scripts/bevel_patch_checks.py
+.local/electrons/bin/python "$extra" tooth-1 xtb
+.local/electrons/bin/python "$extra" tooth-2 grid tooth-3 basis
+.validator/bin/python "$extra" aimnet
+.venv/bin/python scripts/bevel_patch_results.py
+.venv/bin/python scripts/bevel_patch_results.py --verify
+.venv/bin/python scripts/bevel_force_results.py
+.venv/bin/python scripts/bevel_force_results.py --verify
+```
+
+[Fragment analysis](../scripts/bevel_patch_results.py) verifies the terminations against the public state, then recalculates each derivative from stored force and energy arrays. [Full assembly analysis](../scripts/bevel_force_results.py) also compares all AIREBO paired differences to their values in the original relaxation report. Neither verifier requires the optional electronic or neural calculator.

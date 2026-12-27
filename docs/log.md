@@ -2068,3 +2068,7 @@ Added a [reading order](INDEX.md) for AtomPile, the adapters, the games and the 
 Fixed the [live repair study](rivals.md) before the main fits. The designer sees forces, tracking, energy delivery and failures on its current machine. The tester picks from newly sampled disturbances. Keep the rollout budget identical for a local search rule, the supervised proposal, policy gradients with random tests and opposing policy gradients.
 
 All 13 checks passed on both hosts. On a reduced trial with a separate seed, short launches and two lineages, interrupted and resumed all four methods. Recovered the decisions, updates and model weights from 320 direct launches. A change to the training code during an earlier rehearsal invalidated that rehearsal's receipt. Repeated it in a fresh directory.
+
+## 2026-12-27 · Check force directions and orbital basis sharing
+
+Recovered all per-installation AIREBO differences directly from the 508 recorded force fields. The [new analysis](bevel-forces.md#checks-added-after-the-first-fragment-results) records member disagreement and paired force changes separately. Added electronic counterpoise and step-size diagnostics after two initial tooth fragments predicted opposite signs and two slopes elsewhere missed their thresholds. At the original ±0.002 Å, tightening the xTB accuracy setting tenfold changed the force versus slope discrepancy by less than 0.000001 eV/Å. Keep both exclusions. All 23 focused checks passed on the Mac and Spark.
