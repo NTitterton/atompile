@@ -2441,3 +2441,7 @@ Locked the [two-stage selection](permanent.md#which-machine-won-validation) afte
 ## 2026-12-27 · Run the locked winners outside the training checkout
 
 The CPU wheel ran three [nominal requests](permanent.md#how-much-energy-did-one-installation-deliver) with all four starts at both integration steps. The trained machine delivered 67.88% of the total supply at 5 fs, compared with 59.86% for the original. It used 49.35 eV less and delivered 9.11 eV less. The [offline comparison](../examples/assembly/permanent.html) reproduced all twelve fine trajectories. Both computers passed 31 checks. These requests do not include the reserved installation errors.
+
+## 2026-12-27 · Check the Rivals gears at rest
+
+Of 280 positions in the [flexible static comparison](static-load.md#did-the-cut-help-the-teeth-hold-torque), 221 passed. With 10 Å cores the league builds held both directions on 10/24 installations against 17/24 with intact teeth at the same mounting. Changing support radius reversed the league versus direct ordering on the two repeated installations. Thirty failures across the full panel missed only the force tolerance. An independent LAMMPS build checked all 9,008,000 endpoint force vectors.

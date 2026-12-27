@@ -1,0 +1,2176 @@
+{
+  "schedule": "8739ed59227b4d4d407c22058b8b389a8659d287ad35a30a147589e8ec395522",
+  "replay": "7ee21976613c1e4a0738bc1332a379f20fcb5abbe4b6dcb7e9afb0b28b5e695f",
+  "code": {
+    "seat_results.py": "50a122f413114b756b2708cde1707beea08cd32f7550a1394d54feea103eb6d2"
+  },
+  "max_replay_error": {
+    "energy_ev": 2.6193447411060333e-10,
+    "force_ev_a": 2.1374597937147497e-10,
+    "moment_pn_nm": 5.593392415903509e-10
+  },
+  "vectors": 9008000,
+  "unique": {
+    "jobs": 280,
+    "states": 560,
+    "status": {
+      "measured": 280
+    },
+    "evaluations": 202303,
+    "accepted": 221,
+    "failures": {
+      "free_force": 42,
+      "torque": 29,
+      "angle_stop": 29
+    },
+    "worst_slope_error_pn_nm": 0.01046060330736509,
+    "maximum_bare_error_nn": 1.125772099844252e-12,
+    "maximum_bare_error_pn_nm": 5.509264155989513e-10
+  },
+  "supports": {
+    "10": {
+      "designs": {
+        "original": {
+          "chosen": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 12,
+            "both": 5,
+            "failed": {
+              "free_force": 4
+            },
+            "measured": {
+              "evaluations": 13340,
+              "max_slope_error_pn_nm": 0.01046060330736509,
+              "max_free_ev_a": 0.001645220303876667,
+              "peak_site_displacement_a": {
+                "low": 2.656142286453029,
+                "median": 2.6764991204185877,
+                "high": 2.774748504675766
+              },
+              "max_core_error_pn_nm": 1.3983258898119857
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.19241746577207736,
+                "median": 0.27115700682462457,
+                "high": 0.6626994660291073
+              },
+              "loaded_nn": {
+                "low": 0.17184716492183205,
+                "median": 0.2703799110317848,
+                "high": 0.42043221039764317
+              },
+              "delta_nn": {
+                "low": -0.39431328489100165,
+                "median": -0.033493398460738066,
+                "high": 0.18067565818113232
+              },
+              "abs_rotation_teeth": {
+                "low": 0.00279211198569045,
+                "median": 0.02513931396596164,
+                "high": 0.05936673316823397
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 456641.28396443283,
+                "median": 588479.4319527941,
+                "high": 1066501.3643238465
+              }
+            }
+          },
+          "intact": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 15,
+            "both": 7,
+            "failed": {
+              "free_force": 1
+            },
+            "measured": {
+              "evaluations": 11171,
+              "max_slope_error_pn_nm": 0.009326286441705633,
+              "max_free_ev_a": 0.00100136177742027,
+              "peak_site_displacement_a": {
+                "low": 2.6630458821128475,
+                "median": 2.6708329711739385,
+                "high": 2.7322295059035944
+              },
+              "max_core_error_pn_nm": 1.3278163785126935
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.23371518620548223,
+                "median": 0.3075412620307249,
+                "high": 0.4065385177270651
+              },
+              "loaded_nn": {
+                "low": 0.16624943577089935,
+                "median": 0.25528746057279184,
+                "high": 0.4512938512250565
+              },
+              "delta_nn": {
+                "low": -0.2079933221423556,
+                "median": -0.014330577362415498,
+                "high": 0.15767748868200765
+              },
+              "abs_rotation_teeth": {
+                "low": 0.0009073751403679216,
+                "median": 0.03242225353896996,
+                "high": 0.06628806183682057
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 407071.4610706204,
+                "median": 591278.949495097,
+                "high": 1173898.280695971
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 11,
+            "first_only": 1,
+            "second_only": 4,
+            "neither": 0,
+            "force_delta_on_common_nn": {
+              "low": -0.1299956126713419,
+              "median": -0.02276769547582097,
+              "high": 0.08796367309796019
+            }
+          }
+        },
+        "direct": {
+          "chosen": {
+            "positions": 48,
+            "status": {
+              "measured": 48
+            },
+            "accepted": 36,
+            "both": 15,
+            "failed": {
+              "free_force": 10,
+              "torque": 6,
+              "angle_stop": 6
+            },
+            "measured": {
+              "evaluations": 40067,
+              "max_slope_error_pn_nm": 0.008418522744705115,
+              "max_free_ev_a": 0.003624034342767866,
+              "peak_site_displacement_a": {
+                "low": 2.6505226729390574,
+                "median": 2.6752149743693963,
+                "high": 2.9700927004184847
+              },
+              "max_core_error_pn_nm": 1368.5781278709342
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.1620667204428754,
+                "median": 0.24882599439102476,
+                "high": 0.4040127226234213
+              },
+              "loaded_nn": {
+                "low": 0.18439478911261092,
+                "median": 0.2614862196737008,
+                "high": 0.44596106543750447
+              },
+              "delta_nn": {
+                "low": -0.18050630485612673,
+                "median": -0.0015383311515967807,
+                "high": 0.21946347098288743
+              },
+              "abs_rotation_teeth": {
+                "low": 0.00023905181667558325,
+                "median": 0.0512298862186447,
+                "high": 0.13991019371808924
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 352999.2824087969,
+                "median": 513158.2566435639,
+                "high": 925823.074506411
+              }
+            }
+          },
+          "intact": {
+            "positions": 48,
+            "status": {
+              "measured": 48
+            },
+            "accepted": 40,
+            "both": 16,
+            "failed": {
+              "free_force": 6,
+              "torque": 2,
+              "angle_stop": 2
+            },
+            "measured": {
+              "evaluations": 32175,
+              "max_slope_error_pn_nm": 0.008982130569847868,
+              "max_free_ev_a": 0.002244060169422603,
+              "peak_site_displacement_a": {
+                "low": 2.6099421617013263,
+                "median": 2.67162515486518,
+                "high": 2.977571119052767
+              },
+              "max_core_error_pn_nm": 833.6967852136877
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.15971437129769456,
+                "median": 0.280750649828165,
+                "high": 0.6020584471201144
+              },
+              "loaded_nn": {
+                "low": 0.172274569621498,
+                "median": 0.2658171927706903,
+                "high": 0.6728933532468867
+              },
+              "delta_nn": {
+                "low": -0.3245588978658659,
+                "median": -0.02286013127968968,
+                "high": 0.3309828887896281
+              },
+              "abs_rotation_teeth": {
+                "low": 0.0013915653695632847,
+                "median": 0.047373190023060854,
+                "high": 0.14105031976990806
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 487816.2572157521,
+                "median": 697521.8288571852,
+                "high": 1052420.503412577
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 30,
+            "first_only": 6,
+            "second_only": 10,
+            "neither": 2,
+            "force_delta_on_common_nn": {
+              "low": -0.1161356987081835,
+              "median": -0.005091795732250964,
+              "high": 0.17001242245483583
+            }
+          }
+        },
+        "league": {
+          "chosen": {
+            "positions": 48,
+            "status": {
+              "measured": 48
+            },
+            "accepted": 31,
+            "both": 10,
+            "failed": {
+              "free_force": 12,
+              "torque": 12,
+              "angle_stop": 12
+            },
+            "measured": {
+              "evaluations": 39556,
+              "max_slope_error_pn_nm": 0.008127318408924111,
+              "max_free_ev_a": 0.00250087674481339,
+              "peak_site_displacement_a": {
+                "low": 2.6051815918697594,
+                "median": 2.7084900965161447,
+                "high": 3.375863612217668
+              },
+              "max_core_error_pn_nm": 1393.6945058465542
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.2039047483062327,
+                "median": 0.29364520301650615,
+                "high": 0.4640529693229236
+              },
+              "loaded_nn": {
+                "low": 0.17490551514844946,
+                "median": 0.2605132553996506,
+                "high": 0.5460636652523764
+              },
+              "delta_nn": {
+                "low": -0.20757775257639835,
+                "median": -0.03276141583656128,
+                "high": 0.2722148737649497
+              },
+              "abs_rotation_teeth": {
+                "low": 0.004671795563209067,
+                "median": 0.07652160219258985,
+                "high": 0.14124283120764014
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 199366.3539339593,
+                "median": 467876.8384836132,
+                "high": 839897.2801606078
+              }
+            }
+          },
+          "intact": {
+            "positions": 48,
+            "status": {
+              "measured": 48
+            },
+            "accepted": 40,
+            "both": 17,
+            "failed": {
+              "free_force": 6,
+              "torque": 3,
+              "angle_stop": 3
+            },
+            "measured": {
+              "evaluations": 31581,
+              "max_slope_error_pn_nm": 0.007609895441078152,
+              "max_free_ev_a": 0.0016954005475453351,
+              "peak_site_displacement_a": {
+                "low": 2.620424634830885,
+                "median": 2.674394721900325,
+                "high": 2.9542381708576846
+              },
+              "max_core_error_pn_nm": 599.1952511272457
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.16245237223494977,
+                "median": 0.32164009888238404,
+                "high": 0.5534659016454664
+              },
+              "loaded_nn": {
+                "low": 0.16997292942623396,
+                "median": 0.24921498365974804,
+                "high": 0.4606245537814111
+              },
+              "delta_nn": {
+                "low": -0.30263790830920834,
+                "median": -0.07036326625440406,
+                "high": 0.24483852716396748
+              },
+              "abs_rotation_teeth": {
+                "low": 0.0025927345701152672,
+                "median": 0.045815700161857376,
+                "high": 0.11577832251498568
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 366707.2788236964,
+                "median": 679718.4673710376,
+                "high": 844017.4891978472
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 27,
+            "first_only": 4,
+            "second_only": 13,
+            "neither": 4,
+            "force_delta_on_common_nn": {
+              "low": -0.2563079040245604,
+              "median": 0.03780947392147649,
+              "high": 0.2062556567353302
+            }
+          }
+        },
+        "direct-121376": {
+          "chosen": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 13,
+            "both": 6,
+            "failed": {
+              "free_force": 3,
+              "torque": 1,
+              "angle_stop": 1
+            },
+            "measured": {
+              "evaluations": 12746,
+              "max_slope_error_pn_nm": 0.006895092891795684,
+              "max_free_ev_a": 0.0017778301773405975,
+              "peak_site_displacement_a": {
+                "low": 2.6519696434753515,
+                "median": 2.6724257281680766,
+                "high": 2.969756289068339
+              },
+              "max_core_error_pn_nm": 1069.4393038724547
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.17814990543792114,
+                "median": 0.2215551122367013,
+                "high": 0.3493370085208958
+              },
+              "loaded_nn": {
+                "low": 0.1940473175832015,
+                "median": 0.2631203331144818,
+                "high": 0.42744305356687395
+              },
+              "delta_nn": {
+                "low": -0.06403859716122617,
+                "median": 0.0255746295468037,
+                "high": 0.19247520069977203
+              },
+              "abs_rotation_teeth": {
+                "low": 0.0060400223154346,
+                "median": 0.041854493086835344,
+                "high": 0.13991019371808924
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 352999.2824087969,
+                "median": 516688.09857484914,
+                "high": 925823.074506411
+              }
+            }
+          },
+          "intact": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 14,
+            "both": 6,
+            "failed": {
+              "free_force": 2
+            },
+            "measured": {
+              "evaluations": 10704,
+              "max_slope_error_pn_nm": 0.007302939208329917,
+              "max_free_ev_a": 0.002244060169422603,
+              "peak_site_displacement_a": {
+                "low": 2.65766959457058,
+                "median": 2.67312606426543,
+                "high": 2.6981858804254184
+              },
+              "max_core_error_pn_nm": 1.2485261252707005
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.1687401457114872,
+                "median": 0.2244421298465981,
+                "high": 0.5371392167238083
+              },
+              "loaded_nn": {
+                "low": 0.172274569621498,
+                "median": 0.2658171927706903,
+                "high": 0.46733754275307493
+              },
+              "delta_nn": {
+                "low": -0.19222986099120648,
+                "median": 0.045542853828006616,
+                "high": 0.1892046630465684
+              },
+              "abs_rotation_teeth": {
+                "low": 0.001916872451808011,
+                "median": 0.05571916431300732,
+                "high": 0.14105031976990806
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 505990.22319895535,
+                "median": 709094.8577817045,
+                "high": 915345.3507461449
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 11,
+            "first_only": 2,
+            "second_only": 3,
+            "neither": 0,
+            "force_delta_on_common_nn": {
+              "low": -0.1161356987081835,
+              "median": 0.002906508478331793,
+              "high": 0.12996251488233504
+            }
+          }
+        },
+        "direct-584492": {
+          "chosen": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 10,
+            "both": 4,
+            "failed": {
+              "torque": 5,
+              "angle_stop": 5,
+              "free_force": 4
+            },
+            "measured": {
+              "evaluations": 13506,
+              "max_slope_error_pn_nm": 0.008418522744705115,
+              "max_free_ev_a": 0.003624034342767866,
+              "peak_site_displacement_a": {
+                "low": 2.6505226729390574,
+                "median": 2.7097941494317945,
+                "high": 2.9700927004184847
+              },
+              "max_core_error_pn_nm": 1368.5781278709342
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.20133868001420593,
+                "median": 0.3004881994520546,
+                "high": 0.4040127226234213
+              },
+              "loaded_nn": {
+                "low": 0.1856810928661827,
+                "median": 0.24439952613215302,
+                "high": 0.3628855388738067
+              },
+              "delta_nn": {
+                "low": -0.18050630485612673,
+                "median": -0.018509784472377944,
+                "high": 0.03929516352309631
+              },
+              "abs_rotation_teeth": {
+                "low": 0.03137845951001288,
+                "median": 0.07988491449237406,
+                "high": 0.12493836658844015
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 360637.3788687392,
+                "median": 434620.85021905915,
+                "high": 815311.9456319814
+              }
+            }
+          },
+          "intact": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 13,
+            "both": 5,
+            "failed": {
+              "free_force": 1,
+              "torque": 2,
+              "angle_stop": 2
+            },
+            "measured": {
+              "evaluations": 10137,
+              "max_slope_error_pn_nm": 0.006077556319269206,
+              "max_free_ev_a": 0.0014383906711258787,
+              "peak_site_displacement_a": {
+                "low": 2.6099421617013263,
+                "median": 2.6737322375411674,
+                "high": 2.977571119052767
+              },
+              "max_core_error_pn_nm": 833.6967852136877
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.15971437129769456,
+                "median": 0.3588510371104454,
+                "high": 0.6020584471201144
+              },
+              "loaded_nn": {
+                "low": 0.1898368611974522,
+                "median": 0.25360276352845873,
+                "high": 0.5171558456927147
+              },
+              "delta_nn": {
+                "low": -0.3245588978658659,
+                "median": -0.15774462602381167,
+                "high": 0.2801146342813704
+              },
+              "abs_rotation_teeth": {
+                "low": 0.002281293392672085,
+                "median": 0.03933279191597808,
+                "high": 0.1259792894899855
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 487816.2572157521,
+                "median": 636098.0663947884,
+                "high": 762429.0849515431
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 9,
+            "first_only": 1,
+            "second_only": 4,
+            "neither": 2,
+            "force_delta_on_common_nn": {
+              "low": -0.053993131486953894,
+              "median": 0.018988809342067925,
+              "high": 0.13914640649417426
+            }
+          }
+        },
+        "direct-725903": {
+          "chosen": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 13,
+            "both": 5,
+            "failed": {
+              "free_force": 3
+            },
+            "measured": {
+              "evaluations": 13815,
+              "max_slope_error_pn_nm": 0.007299721083882105,
+              "max_free_ev_a": 0.0015649014876834937,
+              "peak_site_displacement_a": {
+                "low": 2.666551389719792,
+                "median": 2.6735336772031784,
+                "high": 2.8172791634493204
+              },
+              "max_core_error_pn_nm": 1.3807254595125187
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.1620667204428754,
+                "median": 0.25407994111396187,
+                "high": 0.2904958285742188
+              },
+              "loaded_nn": {
+                "low": 0.18439478911261092,
+                "median": 0.2616760090161085,
+                "high": 0.44596106543750447
+              },
+              "delta_nn": {
+                "low": -0.0892080161204466,
+                "median": 0.0002958370809095501,
+                "high": 0.21946347098288743
+              },
+              "abs_rotation_teeth": {
+                "low": 0.00023905181667558325,
+                "median": 0.03129273116883202,
+                "high": 0.11566149033759457
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 394157.7570647155,
+                "median": 670182.3483420184,
+                "high": 779489.6930724917
+              }
+            }
+          },
+          "intact": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 13,
+            "both": 5,
+            "failed": {
+              "free_force": 3
+            },
+            "measured": {
+              "evaluations": 11334,
+              "max_slope_error_pn_nm": 0.008982130569847868,
+              "max_free_ev_a": 0.001695309465486542,
+              "peak_site_displacement_a": {
+                "low": 2.6171680569801374,
+                "median": 2.667861181422178,
+                "high": 2.704492205416834
+              },
+              "max_core_error_pn_nm": 1.7242538613718352
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.19890947534395567,
+                "median": 0.33609970087007596,
+                "high": 0.4430137698586664
+              },
+              "loaded_nn": {
+                "low": 0.17233426464890425,
+                "median": 0.27594864298266863,
+                "high": 0.6728933532468867
+              },
+              "delta_nn": {
+                "low": -0.2353865562952365,
+                "median": -0.02657521069505142,
+                "high": 0.3309828887896281
+              },
+              "abs_rotation_teeth": {
+                "low": 0.0013915653695632847,
+                "median": 0.03324298488559151,
+                "high": 0.10571683336967155
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 564093.0973800323,
+                "median": 779179.1718423383,
+                "high": 1052420.503412577
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 10,
+            "first_only": 3,
+            "second_only": 3,
+            "neither": 0,
+            "force_delta_on_common_nn": {
+              "low": -0.07378007248489646,
+              "median": -0.015208487818927613,
+              "high": 0.17001242245483583
+            }
+          }
+        },
+        "league-121376": {
+          "chosen": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 13,
+            "both": 5,
+            "failed": {
+              "free_force": 3
+            },
+            "measured": {
+              "evaluations": 11849,
+              "max_slope_error_pn_nm": 0.006738355588595368,
+              "max_free_ev_a": 0.002186835273624926,
+              "peak_site_displacement_a": {
+                "low": 2.6051815918697594,
+                "median": 2.680958200987651,
+                "high": 3.375863612217668
+              },
+              "max_core_error_pn_nm": 1.3843592847712216
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.2039047483062327,
+                "median": 0.2738487914874267,
+                "high": 0.330633781796631
+              },
+              "loaded_nn": {
+                "low": 0.17490551514844946,
+                "median": 0.2595574899520086,
+                "high": 0.5460636652523764
+              },
+              "delta_nn": {
+                "low": -0.10775218769422024,
+                "median": 0.0015113588093455532,
+                "high": 0.2722148737649497
+              },
+              "abs_rotation_teeth": {
+                "low": 0.004671795563209067,
+                "median": 0.07652160219258985,
+                "high": 0.12053161076445922
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 388739.97873981233,
+                "median": 527493.8291297758,
+                "high": 686072.4945462095
+              }
+            }
+          },
+          "intact": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 16,
+            "both": 8,
+            "failed": {},
+            "measured": {
+              "evaluations": 10419,
+              "max_slope_error_pn_nm": 0.007187062979255643,
+              "max_free_ev_a": 0.000995430141267263,
+              "peak_site_displacement_a": {
+                "low": 2.639647548072218,
+                "median": 2.6756579902999174,
+                "high": 2.7143295348994183
+              },
+              "max_core_error_pn_nm": 1.7819615872451777
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.17076711484297197,
+                "median": 0.259116406417395,
+                "high": 0.4078390621980578
+              },
+              "loaded_nn": {
+                "low": 0.16997292942623396,
+                "median": 0.23036016262404146,
+                "high": 0.38125515094337714
+              },
+              "delta_nn": {
+                "low": -0.20862416483938084,
+                "median": -0.014604965191521393,
+                "high": 0.15864807790970265
+              },
+              "abs_rotation_teeth": {
+                "low": 0.004064687544921893,
+                "median": 0.045204181101806705,
+                "high": 0.11182499025588571
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 515114.4382470249,
+                "median": 688973.8781518048,
+                "high": 844017.4891978472
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 13,
+            "first_only": 0,
+            "second_only": 3,
+            "neither": 0,
+            "force_delta_on_common_nn": {
+              "low": -0.17400970761163106,
+              "median": 0.04297541914579561,
+              "high": 0.2062556567353302
+            }
+          }
+        },
+        "league-584492": {
+          "chosen": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 9,
+            "both": 2,
+            "failed": {
+              "torque": 7,
+              "angle_stop": 7,
+              "free_force": 5
+            },
+            "measured": {
+              "evaluations": 13698,
+              "max_slope_error_pn_nm": 0.007355749157795799,
+              "max_free_ev_a": 0.00250087674481339,
+              "peak_site_displacement_a": {
+                "low": 2.6500271768346377,
+                "median": 2.765621189861065,
+                "high": 3.0537450275225364
+              },
+              "max_core_error_pn_nm": 1099.8029711135066
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.2055411219759947,
+                "median": 0.2917895884822361,
+                "high": 0.42723653732174516
+              },
+              "loaded_nn": {
+                "low": 0.20150710249845002,
+                "median": 0.2605132553996506,
+                "high": 0.37750441341161595
+              },
+              "delta_nn": {
+                "low": -0.1242220605308656,
+                "median": -0.031276333082585484,
+                "high": 0.08423291556164941
+              },
+              "abs_rotation_teeth": {
+                "low": 0.03844015681835841,
+                "median": 0.07349146382584364,
+                "high": 0.13841294104092303
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 372858.1095035508,
+                "median": 467876.8384836132,
+                "high": 839897.2801606078
+              }
+            }
+          },
+          "intact": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 10,
+            "both": 3,
+            "failed": {
+              "free_force": 4,
+              "torque": 3,
+              "angle_stop": 3
+            },
+            "measured": {
+              "evaluations": 10618,
+              "max_slope_error_pn_nm": 0.007356007667794984,
+              "max_free_ev_a": 0.0016954005475453351,
+              "peak_site_displacement_a": {
+                "low": 2.620424634830885,
+                "median": 2.675427108651103,
+                "high": 2.9542381708576846
+              },
+              "max_core_error_pn_nm": 599.1952511272457
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.16245237223494977,
+                "median": 0.36108651472428754,
+                "high": 0.5494502124358619
+              },
+              "loaded_nn": {
+                "low": 0.20240604372384408,
+                "median": 0.24075495945459696,
+                "high": 0.34868089794136736
+              },
+              "delta_nn": {
+                "low": -0.30263790830920834,
+                "median": -0.09158585850325081,
+                "high": 0.14081090530219068
+              },
+              "abs_rotation_teeth": {
+                "low": 0.0025927345701152672,
+                "median": 0.06641880528896625,
+                "high": 0.10739573794431947
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 533999.4319304707,
+                "median": 684670.6015682571,
+                "high": 758356.5209744846
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 6,
+            "first_only": 3,
+            "second_only": 4,
+            "neither": 3,
+            "force_delta_on_common_nn": {
+              "low": -0.07828762089052302,
+              "median": 0.0012832096675502308,
+              "high": 0.1647389266649669
+            }
+          }
+        },
+        "league-725903": {
+          "chosen": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 9,
+            "both": 3,
+            "failed": {
+              "free_force": 4,
+              "torque": 5,
+              "angle_stop": 5
+            },
+            "measured": {
+              "evaluations": 14009,
+              "max_slope_error_pn_nm": 0.008127318408924111,
+              "max_free_ev_a": 0.001357263677405644,
+              "peak_site_displacement_a": {
+                "low": 2.671639986275582,
+                "median": 2.7062593112843842,
+                "high": 3.2243573202680493
+              },
+              "max_core_error_pn_nm": 1393.6945058465542
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.21236670557422013,
+                "median": 0.3217846126497049,
+                "high": 0.4640529693229236
+              },
+              "loaded_nn": {
+                "low": 0.2043166497568507,
+                "median": 0.2725097895068646,
+                "high": 0.36498664430255223
+              },
+              "delta_nn": {
+                "low": -0.20757775257639835,
+                "median": -0.055678650185347595,
+                "high": 0.051676178155341757
+              },
+              "abs_rotation_teeth": {
+                "low": 0.027596871996869495,
+                "median": 0.1102404434097125,
+                "high": 0.14124283120764014
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 199366.3539339593,
+                "median": 430754.64951277804,
+                "high": 655396.234315674
+              }
+            }
+          },
+          "intact": {
+            "positions": 16,
+            "status": {
+              "measured": 16
+            },
+            "accepted": 14,
+            "both": 6,
+            "failed": {
+              "free_force": 2
+            },
+            "measured": {
+              "evaluations": 10544,
+              "max_slope_error_pn_nm": 0.007609895441078152,
+              "max_free_ev_a": 0.0014385939824878584,
+              "peak_site_displacement_a": {
+                "low": 2.6423818476633607,
+                "median": 2.6734422212607782,
+                "high": 2.7055438659193456
+              },
+              "max_core_error_pn_nm": 1.1373810551585848
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.21578602661744362,
+                "median": 0.3736542974802408,
+                "high": 0.5534659016454664
+              },
+              "loaded_nn": {
+                "low": 0.17074636241192198,
+                "median": 0.26816920373495634,
+                "high": 0.4606245537814111
+              },
+              "delta_nn": {
+                "low": -0.29686295998218626,
+                "median": -0.14498538584161197,
+                "high": 0.24483852716396748
+              },
+              "abs_rotation_teeth": {
+                "low": 0.006312334768244529,
+                "median": 0.04559113384250161,
+                "high": 0.11577832251498568
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 366707.2788236964,
+                "median": 609006.0092918321,
+                "high": 800547.9451344626
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 8,
+            "first_only": 1,
+            "second_only": 6,
+            "neither": 1,
+            "force_delta_on_common_nn": {
+              "low": -0.2563079040245604,
+              "median": 0.032610561072242916,
+              "high": 0.1182821643288392
+            }
+          }
+        }
+      },
+      "league_vs_direct": {
+        "both": 28,
+        "first_only": 3,
+        "second_only": 8,
+        "neither": 9,
+        "force_delta_on_common_nn": {
+          "low": -0.19655441588947778,
+          "median": -0.0015456557315953051,
+          "high": 0.26076525389270677
+        }
+      }
+    },
+    "15": {
+      "designs": {
+        "original": {
+          "chosen": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 3,
+            "both": 1,
+            "failed": {
+              "torque": 1,
+              "angle_stop": 1
+            },
+            "measured": {
+              "evaluations": 2308,
+              "max_slope_error_pn_nm": 0.006052531248087689,
+              "max_free_ev_a": 0.0009866861658523285,
+              "peak_site_displacement_a": {
+                "low": 2.6786092669493717,
+                "median": 2.680097382796724,
+                "high": 2.6818060393246577
+              },
+              "max_core_error_pn_nm": 155.97335775848296
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.20320914956740616,
+                "median": 0.25952433039889644,
+                "high": 0.2955337455819535
+              },
+              "loaded_nn": {
+                "low": 0.15985003481196358,
+                "median": 0.16096931141707735,
+                "high": 0.17577013107212086
+              },
+              "delta_nn": {
+                "low": -0.13568371076998992,
+                "median": -0.09855501898181909,
+                "high": -0.027439018495285294
+              },
+              "abs_rotation_teeth": {
+                "low": 0.023929687005839372,
+                "median": 0.03018083014326501,
+                "high": 0.033167513200659374
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 422223.1514285681,
+                "median": 436350.41863744275,
+                "high": 494186.8456076576
+              }
+            }
+          },
+          "intact": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 4,
+            "both": 2,
+            "failed": {},
+            "measured": {
+              "evaluations": 2512,
+              "max_slope_error_pn_nm": 0.005120989980810009,
+              "max_free_ev_a": 0.0009859757435348266,
+              "peak_site_displacement_a": {
+                "low": 2.6433217018043282,
+                "median": 2.6557248269000793,
+                "high": 2.702822544830524
+              },
+              "max_core_error_pn_nm": 0.9680890488895102
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.23371518620548223,
+                "median": 0.2872741632684115,
+                "high": 0.33027709393227334
+              },
+              "loaded_nn": {
+                "low": 0.22147408045371067,
+                "median": 0.34971982518164835,
+                "high": 0.4359387243787389
+              },
+              "delta_nn": {
+                "low": -0.1071545258928466,
+                "median": 0.06162141812037883,
+                "high": 0.20222353817325664
+              },
+              "abs_rotation_teeth": {
+                "low": 0.006130252742795723,
+                "median": 0.06858043893658108,
+                "high": 0.11481548790259377
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 387093.7141684294,
+                "median": 427461.0819467142,
+                "high": 451320.88146273757
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 3,
+            "first_only": 0,
+            "second_only": 1,
+            "neither": 0,
+            "force_delta_on_common_nn": {
+              "low": -0.27496941296166155,
+              "median": -0.2193280357972241,
+              "high": -0.06162404564174709
+            }
+          }
+        },
+        "direct": {
+          "chosen": {
+            "positions": 12,
+            "status": {
+              "measured": 12
+            },
+            "accepted": 8,
+            "both": 3,
+            "failed": {
+              "free_force": 1,
+              "torque": 3,
+              "angle_stop": 3
+            },
+            "measured": {
+              "evaluations": 7508,
+              "max_slope_error_pn_nm": 0.004728390011450756,
+              "max_free_ev_a": 0.001357181663716182,
+              "peak_site_displacement_a": {
+                "low": 2.669295944343561,
+                "median": 2.695393941857722,
+                "high": 2.8281074078559407
+              },
+              "max_core_error_pn_nm": 795.5062144702315
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.19750116054867198,
+                "median": 0.2311908809751802,
+                "high": 0.2904958285742188
+              },
+              "loaded_nn": {
+                "low": 0.17048424919896768,
+                "median": 0.26672877357102,
+                "high": 0.3388559992102965
+              },
+              "delta_nn": {
+                "low": -0.1004797480449088,
+                "median": 0.009874206229979268,
+                "high": 0.12600904083478506
+              },
+              "abs_rotation_teeth": {
+                "low": 0.022972773254497307,
+                "median": 0.06846817221438808,
+                "high": 0.13499958350529412
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 237502.19664180462,
+                "median": 385688.3272086378,
+                "high": 655940.6405214985
+              }
+            }
+          },
+          "intact": {
+            "positions": 12,
+            "status": {
+              "measured": 12
+            },
+            "accepted": 11,
+            "both": 5,
+            "failed": {
+              "torque": 1,
+              "angle_stop": 1
+            },
+            "measured": {
+              "evaluations": 7274,
+              "max_slope_error_pn_nm": 0.005629222249240229,
+              "max_free_ev_a": 0.0009877995413582123,
+              "peak_site_displacement_a": {
+                "low": 2.6440303523990636,
+                "median": 2.6677009339919184,
+                "high": 2.754235140398269
+              },
+              "max_core_error_pn_nm": 676.0363726783457
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.15971437129769456,
+                "median": 0.2238279040621822,
+                "high": 0.4430137698586664
+              },
+              "loaded_nn": {
+                "low": 0.18319330092410024,
+                "median": 0.244948686386484,
+                "high": 0.4481285992594964
+              },
+              "delta_nn": {
+                "low": -0.18108517634667676,
+                "median": -0.020273132848083908,
+                "high": 0.21216851235591425
+              },
+              "abs_rotation_teeth": {
+                "low": 0.011819802822335832,
+                "median": 0.04720873814497815,
+                "high": 0.116994060457571
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 354973.4750084724,
+                "median": 594281.650209092,
+                "high": 715150.5431082398
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 8,
+            "first_only": 0,
+            "second_only": 3,
+            "neither": 1,
+            "force_delta_on_common_nn": {
+              "low": -0.12461839787603934,
+              "median": 0.026720368033849987,
+              "high": 0.11540455865311317
+            }
+          }
+        },
+        "league": {
+          "chosen": {
+            "positions": 12,
+            "status": {
+              "measured": 12
+            },
+            "accepted": 11,
+            "both": 5,
+            "failed": {
+              "torque": 1,
+              "angle_stop": 1
+            },
+            "measured": {
+              "evaluations": 7564,
+              "max_slope_error_pn_nm": 0.004090330458211611,
+              "max_free_ev_a": 0.0009929971313657228,
+              "peak_site_displacement_a": {
+                "low": 2.6785548710299656,
+                "median": 2.6819991104221463,
+                "high": 3.250405487876641
+              },
+              "max_core_error_pn_nm": 46.204258555261845
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.2039047483062327,
+                "median": 0.29364520301650615,
+                "high": 0.39046363252665167
+              },
+              "loaded_nn": {
+                "low": 0.17022679598622914,
+                "median": 0.2060497508926515,
+                "high": 0.2937094262845106
+              },
+              "delta_nn": {
+                "low": -0.18865211953590094,
+                "median": -0.09799131003123979,
+                "high": 0.06333153826466112
+              },
+              "abs_rotation_teeth": {
+                "low": 0.004136517761963355,
+                "median": 0.032854284515047696,
+                "high": 0.13218511529644517
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 362842.0340547734,
+                "median": 486180.32207713777,
+                "high": 681199.0973098318
+              }
+            }
+          },
+          "intact": {
+            "positions": 12,
+            "status": {
+              "measured": 12
+            },
+            "accepted": 10,
+            "both": 4,
+            "failed": {
+              "free_force": 2
+            },
+            "measured": {
+              "evaluations": 7247,
+              "max_slope_error_pn_nm": 0.009957361011061039,
+              "max_free_ev_a": 0.0016352131734703626,
+              "peak_site_displacement_a": {
+                "low": 2.6118251490872613,
+                "median": 2.6445504797510235,
+                "high": 2.688396850726267
+              },
+              "max_core_error_pn_nm": 1.2840607681833944
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.17076711484297197,
+                "median": 0.36045425765556,
+                "high": 0.5698012170789901
+              },
+              "loaded_nn": {
+                "low": 0.18128053877866807,
+                "median": 0.21661154599802002,
+                "high": 0.3050084381739769
+              },
+              "delta_nn": {
+                "low": -0.3203379523398584,
+                "median": -0.12783933016534318,
+                "high": 0.0853060773996433
+              },
+              "abs_rotation_teeth": {
+                "low": 0.002400633340272571,
+                "median": 0.042222572135445016,
+                "high": 0.09497236361479852
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 539001.8131723877,
+                "median": 696034.9863726264,
+                "high": 876553.652245235
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 10,
+            "first_only": 1,
+            "second_only": 0,
+            "neither": 1,
+            "force_delta_on_common_nn": {
+              "low": -0.13478164218774774,
+              "median": -0.004695307711445426,
+              "high": 0.08452757847662126
+            }
+          }
+        },
+        "direct-121376": {
+          "chosen": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 2,
+            "both": 1,
+            "failed": {
+              "free_force": 1,
+              "torque": 1,
+              "angle_stop": 1
+            },
+            "measured": {
+              "evaluations": 2402,
+              "max_slope_error_pn_nm": 0.0026138377328379647,
+              "max_free_ev_a": 0.001357181663716182,
+              "peak_site_displacement_a": {
+                "low": 2.7039079696974038,
+                "median": 2.7463156530016812,
+                "high": 2.8281074078559407
+              },
+              "max_core_error_pn_nm": 795.5062144702315
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.21497815686567057,
+                "median": 0.21717457404117363,
+                "high": 0.2193709912166767
+              },
+              "loaded_nn": {
+                "low": 0.20925047000052963,
+                "median": 0.21714518847576975,
+                "high": 0.2250399069510099
+              },
+              "delta_nn": {
+                "low": -0.005727686865140941,
+                "median": -2.9385565403869385e-05,
+                "high": 0.005668915734333202
+              },
+              "abs_rotation_teeth": {
+                "low": 0.04576871961454588,
+                "median": 0.08478484054411604,
+                "high": 0.1238009614736862
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 387118.311321052,
+                "median": 450984.2591281426,
+                "high": 514850.2069352332
+              }
+            }
+          },
+          "intact": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 3,
+            "both": 1,
+            "failed": {
+              "torque": 1,
+              "angle_stop": 1
+            },
+            "measured": {
+              "evaluations": 2387,
+              "max_slope_error_pn_nm": 0.00284881732818576,
+              "max_free_ev_a": 0.0009877995413582123,
+              "peak_site_displacement_a": {
+                "low": 2.657713982993912,
+                "median": 2.6985334925072983,
+                "high": 2.754235140398269
+              },
+              "max_core_error_pn_nm": 676.0363726783457
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.16995217736123985,
+                "median": 0.20404208499101759,
+                "high": 0.2238279040621822
+              },
+              "loaded_nn": {
+                "low": 0.20301776417955686,
+                "median": 0.2035547712140983,
+                "high": 0.2839617775463298
+              },
+              "delta_nn": {
+                "low": -0.020273132848083908,
+                "median": -0.0010243208114607272,
+                "high": 0.11400960018508993
+              },
+              "abs_rotation_teeth": {
+                "low": 0.043629046346604555,
+                "median": 0.06378273985181244,
+                "high": 0.116994060457571
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 413533.0777813067,
+                "median": 594281.650209092,
+                "high": 678875.7802298845
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 2,
+            "first_only": 0,
+            "second_only": 1,
+            "neither": 1,
+            "force_delta_on_common_nn": {
+              "low": 0.005695698786431336,
+              "median": 0.013858920778942185,
+              "high": 0.022022142771453035
+            }
+          }
+        },
+        "direct-584492": {
+          "chosen": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 3,
+            "both": 1,
+            "failed": {
+              "torque": 1,
+              "angle_stop": 1
+            },
+            "measured": {
+              "evaluations": 2770,
+              "max_slope_error_pn_nm": 0.000982558423061164,
+              "max_free_ev_a": 0.0009851300042251867,
+              "peak_site_displacement_a": {
+                "low": 2.669295944343561,
+                "median": 2.683638403134748,
+                "high": 2.7029917990452703
+              },
+              "max_core_error_pn_nm": 652.7819445296335
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.20520840168323704,
+                "median": 0.24301077073368368,
+                "high": 0.2904889754551542
+              },
+              "loaded_nn": {
+                "low": 0.257090267459309,
+                "median": 0.27636727968273095,
+                "high": 0.31077999120973177
+              },
+              "delta_nn": {
+                "low": -0.014121695772423226,
+                "median": 0.014079496725625334,
+                "high": 0.10557158952649473
+              },
+              "abs_rotation_teeth": {
+                "low": 0.03615873579887999,
+                "median": 0.054809375889137264,
+                "high": 0.08212696853963891
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 379045.4303233048,
+                "median": 384730.92960776965,
+                "high": 386645.7248095059
+              }
+            }
+          },
+          "intact": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 4,
+            "both": 2,
+            "failed": {},
+            "measured": {
+              "evaluations": 2425,
+              "max_slope_error_pn_nm": 0.005629222249240229,
+              "max_free_ev_a": 0.0009423578443683523,
+              "peak_site_displacement_a": {
+                "low": 2.646477532451277,
+                "median": 2.6665230913142253,
+                "high": 2.672346375346089
+              },
+              "max_core_error_pn_nm": 0.3209230506707854
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.15971437129769456,
+                "median": 0.2847008550219951,
+                "high": 0.37766143119383805
+              },
+              "loaded_nn": {
+                "low": 0.18319330092410024,
+                "median": 0.19597584370188995,
+                "high": 0.244948686386484
+              },
+              "delta_nn": {
+                "low": -0.18108517634667676,
+                "median": -0.07062986136670298,
+                "high": 0.03566106125892404
+              },
+              "abs_rotation_teeth": {
+                "low": 0.017588043353473554,
+                "median": 0.028316596721622546,
+                "high": 0.07189002346981968
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 565587.7998688595,
+                "median": 659186.7868026383,
+                "high": 715150.5431082398
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 3,
+            "first_only": 0,
+            "second_only": 1,
+            "neither": 0,
+            "force_delta_on_common_nn": {
+              "low": 0.03141859329624694,
+              "median": 0.06051401261214773,
+              "high": 0.11540455865311317
+            }
+          }
+        },
+        "direct-725903": {
+          "chosen": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 3,
+            "both": 1,
+            "failed": {
+              "torque": 1,
+              "angle_stop": 1
+            },
+            "measured": {
+              "evaluations": 2336,
+              "max_slope_error_pn_nm": 0.004728390011450756,
+              "max_free_ev_a": 0.0009835354051555133,
+              "peak_site_displacement_a": {
+                "low": 2.676132691795511,
+                "median": 2.6791258138157543,
+                "high": 2.7976328878674797
+              },
+              "max_core_error_pn_nm": 449.50024981267285
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.19750116054867198,
+                "median": 0.2709639972438765,
+                "high": 0.2904958285742188
+              },
+              "loaded_nn": {
+                "low": 0.17048424919896768,
+                "median": 0.32351020138345704,
+                "high": 0.3388559992102965
+              },
+              "delta_nn": {
+                "low": -0.1004797480449088,
+                "median": 0.048360170636077726,
+                "high": 0.12600904083478506
+              },
+              "abs_rotation_teeth": {
+                "low": 0.022972773254497307,
+                "median": 0.12501637502176446,
+                "high": 0.13499958350529412
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 237502.19664180462,
+                "median": 378295.4380511,
+                "high": 655940.6405214985
+              }
+            }
+          },
+          "intact": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 4,
+            "both": 2,
+            "failed": {},
+            "measured": {
+              "evaluations": 2462,
+              "max_slope_error_pn_nm": 0.004508778783588241,
+              "max_free_ev_a": 0.0009792926066045675,
+              "peak_site_displacement_a": {
+                "low": 2.6440303523990636,
+                "median": 2.6636793577586024,
+                "high": 2.6687690476203345
+              },
+              "max_core_error_pn_nm": 0.719755508580306
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.19890947534395567,
+                "median": 0.266889891078892,
+                "high": 0.4430137698586664
+              },
+              "loaded_nn": {
+                "low": 0.2453613932384704,
+                "median": 0.27279987394155036,
+                "high": 0.4481285992594964
+              },
+              "delta_nn": {
+                "low": -0.17281841704305628,
+                "median": 0.012018308853901774,
+                "high": 0.21216851235591425
+              },
+              "abs_rotation_teeth": {
+                "low": 0.011819802822335832,
+                "median": 0.0508446614700064,
+                "high": 0.11145377737565368
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 354973.4750084724,
+                "median": 565768.6656995991,
+                "high": 673030.111416989
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 3,
+            "first_only": 0,
+            "second_only": 1,
+            "neither": 0,
+            "force_delta_on_common_nn": {
+              "low": -0.12461839787603934,
+              "median": -0.10492014586852297,
+              "high": 0.06866064639468639
+            }
+          }
+        },
+        "league-121376": {
+          "chosen": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 4,
+            "both": 2,
+            "failed": {},
+            "measured": {
+              "evaluations": 2642,
+              "max_slope_error_pn_nm": 0.0028115465040627896,
+              "max_free_ev_a": 0.0009341806437484036,
+              "peak_site_displacement_a": {
+                "low": 2.6898409817276985,
+                "median": 2.927583785835857,
+                "high": 3.250405487876641
+              },
+              "max_core_error_pn_nm": 0.6616273939870325
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.2039047483062327,
+                "median": 0.2514277210529706,
+                "high": 0.32458184878504787
+              },
+              "loaded_nn": {
+                "low": 0.1832708800872607,
+                "median": 0.23664301873177268,
+                "high": 0.26809088367966893
+              },
+              "delta_nn": {
+                "low": -0.07759222905862281,
+                "median": -0.04621677358639255,
+                "high": 0.06333153826466112
+              },
+              "abs_rotation_teeth": {
+                "low": 0.031637496850038596,
+                "median": 0.04719643610579197,
+                "high": 0.06879903138292785
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 384583.24979582697,
+                "median": 427486.28285576723,
+                "high": 681199.0973098318
+              }
+            }
+          },
+          "intact": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 4,
+            "both": 2,
+            "failed": {},
+            "measured": {
+              "evaluations": 2365,
+              "max_slope_error_pn_nm": 0.009957361011061039,
+              "max_free_ev_a": 0.0009368909938219684,
+              "peak_site_displacement_a": {
+                "low": 2.6118251490872613,
+                "median": 2.64766442175025,
+                "high": 2.688396850726267
+              },
+              "max_core_error_pn_nm": 1.072378594710358
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.17076711484297197,
+                "median": 0.200014964451285,
+                "high": 0.2575875042993022
+              },
+              "loaded_nn": {
+                "low": 0.18270870809427256,
+                "median": 0.2313104313712217,
+                "high": 0.2755732222500212
+              },
+              "delta_nn": {
+                "low": -0.00862138212948918,
+                "median": 0.007916774885869435,
+                "high": 0.0853060773996433
+              },
+              "abs_rotation_teeth": {
+                "low": 0.019600099099588177,
+                "median": 0.042222572135445016,
+                "high": 0.05556894755645394
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 539001.8131723877,
+                "median": 654271.983001533,
+                "high": 730817.7806522622
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 4,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "force_delta_on_common_nn": {
+              "low": -0.09230234216276048,
+              "median": 0.005759885914938506,
+              "high": 0.08452757847662126
+            }
+          }
+        },
+        "league-584492": {
+          "chosen": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 3,
+            "both": 1,
+            "failed": {
+              "torque": 1,
+              "angle_stop": 1
+            },
+            "measured": {
+              "evaluations": 2599,
+              "max_slope_error_pn_nm": 0.004090330458211611,
+              "max_free_ev_a": 0.0009687950758887887,
+              "peak_site_displacement_a": {
+                "low": 2.6791959997922903,
+                "median": 2.680521189059668,
+                "high": 2.9001307793917714
+              },
+              "max_core_error_pn_nm": 46.204258555261845
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.2917895884822361,
+                "median": 0.34768163083596687,
+                "high": 0.39046363252665167
+              },
+              "loaded_nn": {
+                "low": 0.1937982784509963,
+                "median": 0.2226859755898716,
+                "high": 0.23790065343301775
+              },
+              "delta_nn": {
+                "low": -0.15256297909363392,
+                "median": -0.12499565524609527,
+                "high": -0.09799131003123979
+              },
+              "abs_rotation_teeth": {
+                "low": 0.004136517761963355,
+                "median": 0.04086857807454961,
+                "high": 0.13218511529644517
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 462902.8442905678,
+                "median": 486180.32207713777,
+                "high": 505507.5136253492
+              }
+            }
+          },
+          "intact": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 2,
+            "both": 0,
+            "failed": {
+              "free_force": 2
+            },
+            "measured": {
+              "evaluations": 2431,
+              "max_slope_error_pn_nm": 0.006145392804455696,
+              "max_free_ev_a": 0.0016352131734703626,
+              "peak_site_displacement_a": {
+                "low": 2.643169442430978,
+                "median": 2.645715566242452,
+                "high": 2.6664424994297033
+              },
+              "max_core_error_pn_nm": 0.6008421337751315
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.3976733231453036,
+                "median": 0.44294595886550847,
+                "high": 0.4882185945857133
+              },
+              "loaded_nn": {
+                "low": 0.20894931298939642,
+                "median": 0.21293743473187937,
+                "high": 0.21692555647436232
+              },
+              "delta_nn": {
+                "low": -0.27129303811135097,
+                "median": -0.2300085241336291,
+                "high": -0.1887240101559072
+              },
+              "abs_rotation_teeth": {
+                "low": 0.022028211001499518,
+                "median": 0.05850028730814902,
+                "high": 0.09497236361479852
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 657547.9415086192,
+                "median": 675043.202114,
+                "high": 692538.4627193806
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 2,
+            "first_only": 1,
+            "second_only": 0,
+            "neither": 1,
+            "force_delta_on_common_nn": {
+              "low": -0.015151034538400138,
+              "median": -0.004695307711445426,
+              "high": 0.005760419115509285
+            }
+          }
+        },
+        "league-725903": {
+          "chosen": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 4,
+            "both": 2,
+            "failed": {},
+            "measured": {
+              "evaluations": 2323,
+              "max_slope_error_pn_nm": 0.00370703421322105,
+              "max_free_ev_a": 0.0009929971313657228,
+              "peak_site_displacement_a": {
+                "low": 2.6785548710299656,
+                "median": 2.6803077785005227,
+                "high": 2.682214704492098
+              },
+              "max_core_error_pn_nm": 1.382198393528597
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.2805100206399541,
+                "median": 0.32846071343312533,
+                "high": 0.389071017714703
+              },
+              "loaded_nn": {
+                "low": 0.17022679598622914,
+                "median": 0.19154093264587424,
+                "high": 0.2937094262845106
+              },
+              "delta_nn": {
+                "low": -0.18865211953590094,
+                "median": -0.14544824069526155,
+                "high": 6.422326800442635e-05
+              },
+              "abs_rotation_teeth": {
+                "low": 0.023391885302341663,
+                "median": 0.028216504095639132,
+                "high": 0.060110060295664604
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 362842.0340547734,
+                "median": 561472.2105076993,
+                "high": 610955.866286639
+              }
+            }
+          },
+          "intact": {
+            "positions": 4,
+            "status": {
+              "measured": 4
+            },
+            "accepted": 4,
+            "both": 2,
+            "failed": {},
+            "measured": {
+              "evaluations": 2451,
+              "max_slope_error_pn_nm": 0.006333087595635334,
+              "max_free_ev_a": 0.0009833807024756604,
+              "peak_site_displacement_a": {
+                "low": 2.642738248455837,
+                "median": 2.6433477934063228,
+                "high": 2.667600709793977
+              },
+              "max_core_error_pn_nm": 1.2840607681833944
+            },
+            "successful_only": {
+              "rigid_nn": {
+                "low": 0.34785387556920233,
+                "median": 0.3884923170131705,
+                "high": 0.5698012170789901
+              },
+              "loaded_nn": {
+                "low": 0.18128053877866807,
+                "median": 0.23288040013040473,
+                "high": 0.3050084381739769
+              },
+              "delta_nn": {
+                "low": -0.3203379523398584,
+                "median": -0.1616652205053871,
+                "high": -0.09892155611044645
+              },
+              "abs_rotation_teeth": {
+                "low": 0.002400633340272571,
+                "median": 0.0379402657769173,
+                "high": 0.05018637018568181
+              },
+              "angle_slope_pn_nm_rad": {
+                "low": 699531.5100258722,
+                "median": 796400.3051384792,
+                "high": 876553.652245235
+              }
+            }
+          },
+          "chosen_vs_intact": {
+            "both": 4,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "force_delta_on_common_nn": {
+              "low": -0.13478164218774774,
+              "median": -0.023830969113025666,
+              "high": 0.07741189076283284
+            }
+          }
+        }
+      },
+      "league_vs_direct": {
+        "both": 8,
+        "first_only": 3,
+        "second_only": 0,
+        "neither": 1,
+        "force_delta_on_common_nn": {
+          "low": -0.123091303204655,
+          "median": -0.0401178265567312,
+          "high": -0.00025745321273853983
+        }
+      }
+    }
+  },
+  "wide_vs_original_radius": {
+    "original": {
+      "both": 3,
+      "first_only": 0,
+      "second_only": 0,
+      "neither": 1,
+      "force_delta_on_common_nn": {
+        "low": -0.06163596932818083,
+        "median": -0.04217919339851289,
+        "high": -0.016239031657908604
+      }
+    },
+    "direct": {
+      "both": 8,
+      "first_only": 0,
+      "second_only": 2,
+      "neither": 2,
+      "force_delta_on_common_nn": {
+        "low": -0.06007031942212554,
+        "median": 0.04685604768771057,
+        "high": 0.1257132037538755
+      }
+    },
+    "league": {
+      "both": 8,
+      "first_only": 3,
+      "second_only": 0,
+      "neither": 1,
+      "force_delta_on_common_nn": {
+        "low": -0.08984682239391817,
+        "median": -0.03448440724866075,
+        "high": 0.05574287345335202
+      }
+    },
+    "direct-121376": {
+      "both": 2,
+      "first_only": 0,
+      "second_only": 1,
+      "neither": 1,
+      "force_delta_on_common_nn": {
+        "low": -0.008771941960059398,
+        "median": 0.003215605228634358,
+        "high": 0.015203152417328114
+      }
+    },
+    "direct-584492": {
+      "both": 3,
+      "first_only": 0,
+      "second_only": 0,
+      "neither": 1,
+      "force_delta_on_common_nn": {
+        "low": 0.04544749845563223,
+        "median": 0.048264596919788905,
+        "high": 0.0958916690141621
+      }
+    },
+    "direct-725903": {
+      "both": 3,
+      "first_only": 0,
+      "second_only": 1,
+      "neither": 0,
+      "force_delta_on_common_nn": {
+        "low": -0.06007031942212554,
+        "median": 0.11305174504179807,
+        "high": 0.1257132037538755
+      }
+    },
+    "league-121376": {
+      "both": 3,
+      "first_only": 1,
+      "second_only": 0,
+      "neither": 0,
+      "force_delta_on_common_nn": {
+        "low": -0.0022538375486672035,
+        "median": 0.008365364938811237,
+        "high": 0.04455369194173564
+      }
+    },
+    "league-584492": {
+      "both": 2,
+      "first_only": 1,
+      "second_only": 0,
+      "neither": 1,
+      "force_delta_on_common_nn": {
+        "low": -0.08621213237489633,
+        "median": -0.07646355466177532,
+        "high": -0.0667149769486543
+      }
+    },
+    "league-725903": {
+      "both": 3,
+      "first_only": 1,
+      "second_only": 0,
+      "neither": 0,
+      "force_delta_on_common_nn": {
+        "low": -0.08984682239391817,
+        "median": -0.08860962856195914,
+        "high": 0.05574287345335202
+      }
+    }
+  }
+}

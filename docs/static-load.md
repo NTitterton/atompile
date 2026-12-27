@@ -44,6 +44,26 @@ Use the Rivals validation winner among the original six builds, all three direct
 
 Repeat the first two installations with 15 Å cores. Report the counts for these wider supports separately. A change in core radius changes the constraints. These small panels use one gear family. The pilot, the comparisons here and the held-out motion tests have distinct roles.
 
+## Did the cut help the teeth hold torque?
+
+With 10 Å cores, **the league designs held both directions on 10 of 24 installations**. Restoring the original teeth at the same mountings raised that to 17. The direct and league winners all used cuts 000/059. Differences between those two rows come from where the designer placed the gears. The validation winner among the six openings used 028/059.
+
+| Machine | Signed trials passed | Both directions passed | Signed trials with original teeth | Both directions with original teeth |
+| --- | ---: | ---: | ---: | ---: |
+| Best opening | 12/16 | 5/8 | 15/16 | 7/8 |
+| Direct designer, uniform tests | 36/48 | 15/24 | 40/48 | 16/24 |
+| League designer, learned tester | 31/48 | 10/24 | 40/48 | 17/24 |
+
+The [paired counts](../reports/static-load.json) preserve the exceptions. On the league mountings the cut passed 4 signed trials where intact teeth failed, and failed 13 where intact teeth passed. Comparing the two trained groups at their own mountings, 28 trials passed for both, 3 only for league and 8 only for direct. The median difference in follower force among the 28 shared passes was −0.00155 nN (league minus direct). Each group has three designs tested on the same eight installations, so the 48 trials share most of their inputs.
+
+Changing the shaft support changed the ordering. On the first two installations per design, widening the cores from 10 to 15 Å raised league passes from 8/12 to 11/12 and reduced direct passes from 10/12 to 8/12. A design chosen for [rigid motion](rivals.md) needs a separate check under the intended support constraints.
+
+### Why were 59 trials rejected?
+
+The Spark made 202,303 potential evaluations for 280 positions including both core sizes and both versions of the teeth. All had a starting angle. Of the 59 that failed, 29 reached an angular stop with torque still out of balance. Twelve of those also exceeded the free force limit. The other 30 failed **only** the numerical force tolerance. Their residual norms ranged from 0.001001 to 0.002244 eV/Å. They remain failures in the table. They do not establish that a stable position is impossible.
+
+The largest displacement of any site in an accepted trial was 3.38 Å. The [second LAMMPS build](../reports/static-load-replay.json) evaluated the saved geometries again, covering 560 endpoints and 9,008,000 force vectors. The largest difference in a force component was 2.14 × 10⁻¹⁰ eV/Å. The largest difference in moment was 5.59 × 10⁻¹⁰ pN nm. This checks the force evaluation at the recorded endpoints. It leaves open whether a different optimizer would find another equilibrium.
+
 ## Reproduce the calculation
 
 Install the [native kernels and LAMMPS library](../AGENTS.md#which-native-code-do-i-need). Use one CPU thread per worker. The first command below creates a new measured pilot and the second replays its arrays. Use a new output path for a new build. Omitting `--report` selects the archived report.
