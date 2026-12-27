@@ -34,3 +34,14 @@ python scripts/workshop/mounting_changes.py run --verify
 ```
 
 The [runner](../scripts/workshop/mounting_changes.py) checks the recorded platform, library digests and simulator source of the two endpoints against the new simulations. The CPU verification command can read these measurements on a second machine.
+
+### Recover the effects
+
+Supply the manifest SHA-256 of Fixed Gears as `FIXED`. The [analysis](../src/nanollm/workshop/mounting_effects.py) reads only its `evaluations` test table. The new mixtures have their own candidate numbers. Match them to the endpoints by installation and the saved build definitions.
+
+```sh
+python scripts/workshop/mounting_scores.py --fixed-sha256 "$FIXED"
+python scripts/workshop/mounting_scores.py --fixed-sha256 "$FIXED" --verify
+```
+
+In the output, `attribution.score.settings.axial.changes` contains the four changes in mean score due to moving the follower along its shaft. Each edge is labeled with the before and after settings. The separate `range` spans those four estimates. The `interval` on the average contribution comes from resampling complete installations. The common energy calculation skips draws containing no common passes and reports the number of draws retained.
