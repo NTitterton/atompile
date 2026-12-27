@@ -1,5 +1,5 @@
 {
-  "registry": "6321e265c62257b8c6cfc647edd80ffc25d5c8880734f19e3098f7e9f8c29dd0",
+  "registry": "00a2d5780fa6971e0612ef2e3cad74ad9cf064f4f5f2a10a9296e1078f98d5c1",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -90,6 +90,36 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "bevel-restart": {
+      "archive": "359fe6116e041d216b18b24888309fbf8a5cbb96",
+      "public": "a8f24dde6b96d7f95df033fb415c67eea9c4e781",
+      "files": 147,
+      "bytes": 1150498900,
+      "git": 15,
+      "lfs": 132,
+      "manifest": "c298c168c3ba6f2bcee0d28f68d65f71a99e094808ef8043cf52bca978ba5ddc",
+      "license_file": "LICENSE.md"
+    },
+    "edit-credit": {
+      "archive": "948c8ef92af2a5d7a26ec5bd1149715055df2558",
+      "public": "c79077a805009b3ea6dd57c7a4036b9f70984915",
+      "files": 25,
+      "bytes": 5290820,
+      "git": 17,
+      "lfs": 8,
+      "manifest": "35f3e1110d27db8815fd42c9ff85330159a104828ff1bdb3cc00950c4797aaa2",
+      "license_file": "LICENSE.md"
+    },
+    "rivals": {
+      "archive": "5144a19d14a0b86896b4f40c7b703ee51f315906",
+      "public": "3a124e4d923a6bfab97e0b096a27dd7cd066219a",
+      "files": 129,
+      "bytes": 73327220,
+      "git": 15,
+      "lfs": 114,
+      "manifest": "023a7e4693a9d847e8fda21900a5ddf77dfbca247ea4986f48546b45152e2a3b",
       "license_file": "LICENSE.md"
     },
     "repairs": {
@@ -200,6 +230,26 @@
       "git": 7,
       "lfs": 2,
       "manifest": "c85e7b3637967a4c4c278021bbd9b7484cc38ea588d69dc3286dedc8af1c2a45",
+      "license_file": "LICENSE"
+    },
+    "repair-credit": {
+      "archive": "b92aa8295682d1235e2639b586e8366e418a523b",
+      "public": "393fc4576a173eafa739faa40cf52727bd8029e7",
+      "files": 20,
+      "bytes": 175140068,
+      "git": 14,
+      "lfs": 6,
+      "manifest": "ac2393291987914a39937d16e9c03ebc6c07c2e2ad2d8682ae513b7214607e54",
+      "license_file": "LICENSE"
+    },
+    "rival-policies": {
+      "archive": "8170cea24f1aa35524294ade114be3137da5ebdf",
+      "public": "137516f2392cfb2854b2e8ec3ccc94aef042fb17",
+      "files": 7,
+      "bytes": 1647829,
+      "git": 6,
+      "lfs": 1,
+      "manifest": "1710dc1320cda2361b14b9edc8a1c1cd6893e19ae165cce20f2fb44e24a052a5",
       "license_file": "LICENSE"
     },
     "repair": {

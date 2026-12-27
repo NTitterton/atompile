@@ -8,6 +8,8 @@ What could change in the next **10 femtoseconds** if another force model took ov
 
 The [work and site report](provenance/bevel-restart-work.json) labels each run with `use` set to `extrapolation_diagnostic` or `reference_continuation`. The listed force and charge maxima are individual predictions on the trajectory of the mean. Indices of ensemble members and atoms start at zero.
 
+Across both directions and both timesteps, member 2 predicted a peak charge of +21.14 to +22.08 e on carbon 8811. Absolute site charges from all other members stayed below 0.93 e. The mean field produced final energy residuals of −23.022 and +1.755 eV at the finer step, compared with less than 3 × 10⁻⁹ eV in magnitude in the AIREBO continuations. See the [comparison of all eight trajectories](https://github.com/NTitterton/atompile/blob/main/docs/bevel-launch.md#what-happened-after-the-switch).
+
 {{COUNTS}}
 
 ## Read the rates at the two ends of the interval

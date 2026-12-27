@@ -282,6 +282,28 @@ The [restart plan](../configs/bevel-restart.json) uses the two unheated 0.1 fs t
 
 This deliberately probes an abrupt change of model at an unusual moment. Both initial conditions came from AIREBO. The assembly exceeds the [size range validated by the AIMNet2 authors](https://github.com/isayevlab/aimnetcentral/blob/main/docs/models/aimnet2.md#limitations) by a large factor. Only 2% of a feedback interval elapses. A short continuation can show sensitivity to the initial forces. It cannot establish whether either model predicts the next motor command correctly.
 
+### What happened after the switch?
+
+**The shaft end and rim continued turning in opposite directions at all 1,208 samples.** Changing the force law changed the predicted speed. The neural trajectories developed large energy errors and extreme individual forces, so keep them as diagnostics. The [comparison](../reports/bevel-restart.json) includes both timesteps for each model and sign. The [work audit](../reports/bevel-restart-work.json) accounts for every step.
+
+| Direction | End rate, AIREBO | End rate, neural mean | Difference | Output rate, AIREBO | Output rate, neural mean |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Forward | −0.95768 | −0.88980 | +0.06788 | 1.00286 | 0.93266 |
+| Reverse | −1.02608 | −0.96899 | +0.05709 | 0.61505 | 0.55246 |
+
+Rates are measured 10 fs after the switch with a 0.05 fs step and divided by the corresponding signed targets. The end is the driven end of the input shaft. The coarser 0.1 fs step gave differences of +0.06674 and +0.05684. Despite the close ratios, the largest site separation between the two models at the finer step reached 1.04 Å forward and 1.09 Å in reverse at the end of the interval.
+
+| Neural restart | Step, fs | Final energy residual, eV | Largest absolute residual, eV | Largest site charge by magnitude, e | Largest site force, eV/Å |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Forward | 0.10 | −16.600 | 17.830 | +22.075 | 5,409 |
+| Forward | 0.05 | −23.022 | 23.946 | +21.217 | 5,483 |
+| Reverse | 0.10 | −7.627 | 31.042 | +21.141 | 5,396 |
+| Reverse | 0.05 | +1.755 | 3.731 | +21.477 | 5,587 |
+
+The first two energy columns refer to motion under the four-model mean. Every peak in the last two columns came from member 2. Its largest charge always occurred on carbon 8811, despite every member's total charge remaining within 0.000004 e of zero. The other three members' absolute site charges stayed below 0.93 e. Distances on 19 to 21 original edges exceeded their cutoffs at the worst frames on the neural trajectories. The distance checks alone do not establish that bonds broke.
+
+Even the smallest absolute final residual in the table was over 4,400 times the work at the load in that run (0.000395 eV). The four AIREBO controls stayed within 1.05 × 10⁻⁸ eV throughout and retained every original edge by the same distance criterion. These observations apply to an abrupt switch from two unusual states. They give no estimate of physical accuracy for either model.
+
 ### How much of the energy error comes from the forces?
 
 The forward neural restart at 0.1 fs developed a **17.83 eV** peak discrepancy in the work balance. The final discrepancy was −16.60 eV, while the load received only 0.00109 eV. AIREBO's peak discrepancy from the same start at the same resolution was 0.0000000061 eV after rounding up. We designed this [diagnostic](../configs/bevel-work.json) after observing the end of this particular neural continuation. Keep all four members and the original comparison.

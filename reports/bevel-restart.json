@@ -1,0 +1,1099 @@
+{
+  "protocol": "f3a92dd2f5bc67ce2d9ac6a8c6cf065c4d67d35c63a32091b613f8fdc97e3b81",
+  "source": "311744c4ba6017572732e219d9eca2539e873c20147318c484a655f5a9a43a8c",
+  "engines": {
+    "airebo": {
+      "host": {
+        "machine": "aarch64",
+        "system": "Linux",
+        "version": "3.12.3",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95"
+      },
+      "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd"
+    },
+    "ensemble": {
+      "engine": {
+        "version": "assembly-cpu-forces-v2",
+        "charge_update_dtype": "float64",
+        "protocol": "85fa7530ebd41de48553730aa6d7d9c877274457c1ce86d15785184ab59e14db",
+        "inputs": {
+          "force_cpu.py": "72cac85257b4e0138970961b7477b329dc4002743121495476cc028748e5b444",
+          "forcecheck.py": "04479505af11c9ad058ee4f762ffa0db6edc4df5b3af67608ad8bdfe4ef321b4",
+          "neural.py": "eca84d249c88522c5430750a05a3f4c781b020350065e2ba7c202a1b69b732ae",
+          "neural_contract.py": "96e15d51c08b1d0f13b4c8b131c0f0c85895e51ebf855bc341c0f9604fb313b6",
+          "neural_contract.c": "5f397904976bac448e91398c085ef3187ad8c0f161bce1b69c2d60135a17a217",
+          "geometry.py": "9e1c3663eea4dbb8104f21c561544560509a206da6fe1b6611a807d2ce1b50aa",
+          "relaxed.py": "a8764c0fc214391f79de63741f6dd9008ac108e8e819e2c4bf54580be48fba81"
+        },
+        "weights": {
+          "config.json": "ef90b876381bf73f336570abd70f39ac781a06231a65ce804ffc3796df9009bd",
+          "ensemble_0.safetensors": "930f3f32a14202ddb3d7c90d5ab0e4f22da880e33e5dcd144b13503aa27de4f5",
+          "ensemble_1.safetensors": "d4d45344c96fefee4067597ccc33103c60398cfbbcf4052008ace8eb6d0bcd3f",
+          "ensemble_2.safetensors": "ff9b2b8f5b7c3be9ca02d1a8a96127a94e2988a2cc18d02afd854f5061915157",
+          "ensemble_3.safetensors": "3475a7c49186a41e244af899aa69b9d4e4253c8b0ae3189c9ec11f5fd7ec0263"
+        },
+        "packages": {
+          "aimnet": "0.2.6",
+          "torch": "2.12.1+cu130",
+          "numpy": "2.4.6",
+          "warp-lang": "1.20.1",
+          "nvalchemi-toolkit-ops": "0.6.0"
+        },
+        "arch": "aarch64",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "flags": [
+          "-O3",
+          "-std=c11",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-fPIC",
+          "-shared"
+        ]
+      },
+      "calibration": "30da91317cb4c6a8ef22421c981976f0092d8e71cec603778328473f4603c848",
+      "provider": "6395a66799e080d19dd5290205c425531fdffbd661fcc64781985f912b93615d"
+    }
+  },
+  "runner": {
+    "plan": "f3a92dd2f5bc67ce2d9ac6a8c6cf065c4d67d35c63a32091b613f8fdc97e3b81",
+    "launch": "45a65db4d47df2e0042ffe77ab56fad28840763ef844fb9474f724a3b9f42c93",
+    "restart": "5cb3fd93a947b02daa954b4be9b5b5df0871709ee378e3965186b44b0d5ac0ec",
+    "runner": "7373d273e2b5a01d31ef1c657ef50ef3fff2dea039742f5cd66a86498c0927a3",
+    "scripts": {
+      "bevel_launch.py": "7b173684c04cb36309eb47502c2abd15adaf9d8c01e8a31f239048972740ca18",
+      "launch.py": "8c673952ee478bfceb2110b8b6d841ea47420e0c47bcdcab89310d1568bf5a02",
+      "elastic.py": "668da6fb9739beab224fb2e59dd887709a41118c2905a95bfc6d62c2ea0ab18e",
+      "motor.py": "7ebe7ac629b5eebaa44d28e28dc5d7c413daf496e06df14062451c125fc1f11f",
+      "dynamics.py": "63cf67cfa306b1ef75f8f60ce3817df2be75ad0ed81a063c95d851ad43488e8a",
+      "geometry.py": "9e1c3663eea4dbb8104f21c561544560509a206da6fe1b6611a807d2ce1b50aa",
+      "lammps.py": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346",
+      "flexible.py": "148b55a492a376efc63ae5e2fdc522a0432fc33667812a8e4f88e2e3e7aecbb5",
+      "stationary.py": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+      "bevel_control.py": "070aeee3869e00895751b5876f65a734ee7b1ed5db1e3647b8db5e6da95bf55e",
+      "study.py": "ce2f8514d00bee8c3b0f3aa912ffc7f7899e432637912e6a63bdffb966132087"
+    }
+  },
+  "analysis": "1f8c7459508a7ac07032b33273840192c3a11b8bd5515f5c57b8cf0c8f147ab2",
+  "runs": {
+    "p59-refined-forward-airebo-100as": {
+      "check": {
+        "last": "d8861eb0aab411e8df0e79ad55d62136927b114fbc92dff07806b0547d6f3862",
+        "trace": "472eeeec520c722cd1f96526004da71669a2c2b930f2ff97fc74372db59bea1c",
+        "count": 101
+      },
+      "outcome": {
+        "start": {
+          "rates": {
+            "drive": -1.083729176463854,
+            "output": 1.0025167815814475,
+            "drive_rim": 1.1617982150816484,
+            "output_rim": 1.0045310411798376
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0467507532760183,
+            "max_bond": 1.700917061125661
+          },
+          "member_moments_pn_nm": [
+            [
+              -330.0249543624577,
+              815.0376406925021
+            ]
+          ],
+          "member_imbalance_nn": 2.347061273197916e-13,
+          "member_output_force_nn": [
+            0.633151216774018
+          ],
+          "charge_error": null
+        },
+        "restart_sha256": "7bcb697a69cbc728d726f5d510a17f3b4aea03a2d6a2602ca035aacefe09a070",
+        "data_sha256": "17b601e674c125a75ae71a4a336dac8450e715b290bafdf25ca526efb7dea4df",
+        "end": {
+          "rates": {
+            "drive": -0.9576779541569437,
+            "output": 1.0028611317962737,
+            "drive_rim": 1.162418669447741,
+            "output_rim": 1.004506415315769
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0467617042383977,
+            "max_bond": 1.7009168753078499
+          },
+          "member_moments_pn_nm": [
+            [
+              -604.3121740452343,
+              815.7161856244007
+            ]
+          ],
+          "member_imbalance_nn": 2.873765666644562e-14,
+          "member_output_force_nn": [
+            0.6327091341870388
+          ],
+          "charge_error": null
+        },
+        "evaluations": 101,
+        "command_pn_nm": 1620.0,
+        "max_abs_residual_ev": 6.020210670254489e-09,
+        "max_abs_potential_change_ev": 0.002025219342613127,
+        "input_ev": -0.0022460938705844884,
+        "load_ev": 0.0011088970667656101,
+        "max_imbalance_nn": 2.5127936436377287e-13,
+        "max_member_imbalance_nn": 2.5127936436377287e-13,
+        "max_mesh_nn": 0.633151216774018,
+        "max_edge_counts": {
+          "lost": 0,
+          "inter_piece": 0,
+          "inner_extra": 0,
+          "extra_hh": 47,
+          "extra_other": 67
+        },
+        "max_end_moment_pn_nm": 815.7161856244007,
+        "min_bond_angstrom": 1.0467507532760183,
+        "max_bond_angstrom": 1.700917061125661,
+        "opposite_readings": 101,
+        "max_reference_error": {
+          "time_ps": 1.5742615544489524e-16,
+          "drive_rad": 0.0,
+          "output_rad": 0.0,
+          "drive_rad_ps": 0.0,
+          "output_rad_ps": 0.0,
+          "potential_ev": 0.0,
+          "kinetic_ev": 2.220446049250313e-16,
+          "input_ev": 5.984795992119984e-17,
+          "positive_ev": 0.0,
+          "bath_ev": 0.0,
+          "load_ev": 4.2717565595928875e-17,
+          "residual_ev": 9.367506770274758e-17,
+          "command_ev": 0.0,
+          "drive_torque_ev": 2.6645352591003757e-15,
+          "output_torque_ev": 2.7533531010703882e-14,
+          "mesh_nn": 1.8762769116165146e-14,
+          "imbalance_nn": 1.447721033645944e-14,
+          "drive_rim_rad": 0.0,
+          "output_rim_rad": 0.0,
+          "drive_rim_rad_ps": 6.938893903907228e-18,
+          "output_rim_rad_ps": 3.469446951953614e-18
+        }
+      }
+    },
+    "p59-refined-reverse-airebo-100as": {
+      "check": {
+        "last": "341300d9b843f8929ffae89992c55a25d492811dadbca739dd8f3b2da17e725e",
+        "trace": "56f14150cd7e787c22205f6d6bd6e8c1f8b703231b0b3a488af9cec5be8bcd5c",
+        "count": 101
+      },
+      "outcome": {
+        "start": {
+          "rates": {
+            "drive": -1.106148939602576,
+            "output": 0.5972699256315276,
+            "drive_rim": 1.3329274392201484,
+            "output_rim": 0.8086111749005822
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0465165604781992,
+            "max_bond": 1.7008938572398113
+          },
+          "member_moments_pn_nm": [
+            [
+              755.2644701164915,
+              -652.4032123044009
+            ]
+          ],
+          "member_imbalance_nn": 5.670507108783835e-14,
+          "member_output_force_nn": [
+            0.6493448771961513
+          ],
+          "charge_error": null
+        },
+        "restart_sha256": "8457b0191dd4b51582efb9f95253526879b5c352a6f984ab0923c606d8b57624",
+        "data_sha256": "1f351c052aefa43e9632e91f84cb6c53b1ee827139ac99742607fc17bca6e901",
+        "end": {
+          "rates": {
+            "drive": -1.0260795227019026,
+            "output": 0.6150514643927016,
+            "drive_rim": 1.336426125543691,
+            "output_rim": 0.8072678472149217
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0465260036380721,
+            "max_bond": 1.7008947529141993
+          },
+          "member_moments_pn_nm": [
+            [
+              1022.6166609565265,
+              -649.9565794663515
+            ]
+          ],
+          "member_imbalance_nn": 1.898872187694711e-13,
+          "member_output_force_nn": [
+            0.6498932852385347
+          ],
+          "charge_error": null
+        },
+        "evaluations": 101,
+        "command_pn_nm": -1620.0,
+        "max_abs_residual_ev": 1.0169271947961522e-08,
+        "max_abs_potential_change_ev": 0.003434439502598252,
+        "input_ev": -0.0023464057782285655,
+        "load_ev": 0.0004054974538579571,
+        "max_imbalance_nn": 2.4792272274964315e-13,
+        "max_member_imbalance_nn": 2.4792272274964315e-13,
+        "max_mesh_nn": 0.6498932852385347,
+        "max_edge_counts": {
+          "lost": 0,
+          "inter_piece": 0,
+          "inner_extra": 0,
+          "extra_hh": 47,
+          "extra_other": 67
+        },
+        "max_end_moment_pn_nm": 1022.6166609565265,
+        "min_bond_angstrom": 1.0465165604781992,
+        "max_bond_angstrom": 1.7008947529141993,
+        "opposite_readings": 101,
+        "max_reference_error": {
+          "time_ps": 1.5742615544489524e-16,
+          "drive_rad": 0.0,
+          "output_rad": 0.0,
+          "drive_rad_ps": 0.0,
+          "output_rad_ps": 0.0,
+          "potential_ev": 0.0,
+          "kinetic_ev": 2.220446049250313e-16,
+          "input_ev": 5.984795992119984e-17,
+          "positive_ev": 0.0,
+          "bath_ev": 0.0,
+          "load_ev": 3.543985851311993e-18,
+          "residual_ev": 8.239936510889834e-17,
+          "command_ev": 0.0,
+          "drive_torque_ev": 0.0,
+          "output_torque_ev": 0.0,
+          "mesh_nn": 3.774758283725532e-15,
+          "imbalance_nn": 1.086669409161552e-14,
+          "drive_rim_rad": 0.0,
+          "output_rim_rad": 0.0,
+          "drive_rim_rad_ps": 6.938893903907228e-18,
+          "output_rim_rad_ps": 3.469446951953614e-18
+        }
+      }
+    },
+    "p59-refined-forward-airebo-50as": {
+      "check": {
+        "last": "47cb49d4402f884a5daec285cdb8dcb9588560666812e83f6b9fdcbc4e2af5f5",
+        "trace": "b3d1631e8bf7116b683a1c35158a629c82d0dc8c267ea9c9988290efe1d7aa70",
+        "count": 201
+      },
+      "outcome": {
+        "start": {
+          "rates": {
+            "drive": -1.083729176463854,
+            "output": 1.0025167815814475,
+            "drive_rim": 1.1617982150816484,
+            "output_rim": 1.0045310411798376
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0467507532760183,
+            "max_bond": 1.700917061125661
+          },
+          "member_moments_pn_nm": [
+            [
+              -330.0249543624577,
+              815.0376406925021
+            ]
+          ],
+          "member_imbalance_nn": 2.347061273197916e-13,
+          "member_output_force_nn": [
+            0.633151216774018
+          ],
+          "charge_error": null
+        },
+        "restart_sha256": "7bcb697a69cbc728d726f5d510a17f3b4aea03a2d6a2602ca035aacefe09a070",
+        "data_sha256": "6e35d6ab736b94e513a6c7527447278f05a137dd1ada86a5c74a4bc19b559f4a",
+        "end": {
+          "rates": {
+            "drive": -0.9576777382299311,
+            "output": 1.0028611278210193,
+            "drive_rim": 1.162418669316981,
+            "output_rim": 1.004506415218165
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0467617042569766,
+            "max_bond": 1.7009168753057038
+          },
+          "member_moments_pn_nm": [
+            [
+              -604.3106392102198,
+              815.7161705665953
+            ]
+          ],
+          "member_imbalance_nn": 1.0118450351485361e-13,
+          "member_output_force_nn": [
+            0.6327091341022192
+          ],
+          "charge_error": null
+        },
+        "evaluations": 201,
+        "command_pn_nm": 1620.0,
+        "max_abs_residual_ev": 6.963613301443072e-09,
+        "max_abs_potential_change_ev": 0.0020252194080967456,
+        "input_ev": -0.002246094452757837,
+        "load_ev": 0.0011088971179150418,
+        "max_imbalance_nn": 2.7277196682533806e-13,
+        "max_member_imbalance_nn": 2.7277196682533806e-13,
+        "max_mesh_nn": 0.633151216774018,
+        "max_edge_counts": {
+          "lost": 0,
+          "inter_piece": 0,
+          "inner_extra": 0,
+          "extra_hh": 47,
+          "extra_other": 67
+        },
+        "max_end_moment_pn_nm": 815.7161705665953,
+        "min_bond_angstrom": 1.0467507532760183,
+        "max_bond_angstrom": 1.700917061125661,
+        "opposite_readings": 201
+      }
+    },
+    "p59-refined-reverse-airebo-50as": {
+      "check": {
+        "last": "ef2ab378f55c7e581a425517e7de909430fe3d248c5803f2df6c1fac5b069183",
+        "trace": "61b3311f07881d9f1ea4b54aebeac1da938344c1f25b9cc1bb3a0b439826580b",
+        "count": 201
+      },
+      "outcome": {
+        "start": {
+          "rates": {
+            "drive": -1.106148939602576,
+            "output": 0.5972699256315276,
+            "drive_rim": 1.3329274392201484,
+            "output_rim": 0.8086111749005822
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0465165604781992,
+            "max_bond": 1.7008938572398113
+          },
+          "member_moments_pn_nm": [
+            [
+              755.2644701164915,
+              -652.4032123044009
+            ]
+          ],
+          "member_imbalance_nn": 5.670507108783835e-14,
+          "member_output_force_nn": [
+            0.6493448771961513
+          ],
+          "charge_error": null
+        },
+        "restart_sha256": "8457b0191dd4b51582efb9f95253526879b5c352a6f984ab0923c606d8b57624",
+        "data_sha256": "d2eab36b635876223f544cfe37b41b07a59dc36abdc5109048fc606826888e7d",
+        "end": {
+          "rates": {
+            "drive": -1.0260793432567008,
+            "output": 0.6150514931495168,
+            "drive_rim": 1.3364261256232572,
+            "output_rim": 0.8072678473006912
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0465260037153743,
+            "max_bond": 1.7008947529077105
+          },
+          "member_moments_pn_nm": [
+            [
+              1022.6150822196953,
+              -649.9565259081256
+            ]
+          ],
+          "member_imbalance_nn": 8.983641502911578e-14,
+          "member_output_force_nn": [
+            0.6498932852943281
+          ],
+          "charge_error": null
+        },
+        "evaluations": 201,
+        "command_pn_nm": -1620.0,
+        "max_abs_residual_ev": 1.0481699511816212e-08,
+        "max_abs_potential_change_ev": 0.0034344416126259603,
+        "input_ev": -0.0023464063816455863,
+        "load_ev": 0.00040549750361488346,
+        "max_imbalance_nn": 2.4564204032618895e-13,
+        "max_member_imbalance_nn": 2.4564204032618895e-13,
+        "max_mesh_nn": 0.6498932852943282,
+        "max_edge_counts": {
+          "lost": 0,
+          "inter_piece": 0,
+          "inner_extra": 0,
+          "extra_hh": 47,
+          "extra_other": 67
+        },
+        "max_end_moment_pn_nm": 1022.6150822196953,
+        "min_bond_angstrom": 1.0465165604781992,
+        "max_bond_angstrom": 1.7008947529077105,
+        "opposite_readings": 201
+      }
+    },
+    "p59-refined-forward-ensemble-100as": {
+      "check": {
+        "last": "ff4e57cfc4b22f03894ee23bacbafb81a9e7cad9b7ae0b17442e961773c18937",
+        "trace": "12e7e9bf975f3d996958be70e8b6756d2ff240115e15c8efc2ffc5eae6744eb5",
+        "count": 101
+      },
+      "outcome": {
+        "start": {
+          "rates": {
+            "drive": -1.083729176463854,
+            "output": 1.0025167815814475,
+            "drive_rim": 1.1617982150816484,
+            "output_rim": 1.0045310411798376
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0467507532760183,
+            "max_bond": 1.700917061125661
+          },
+          "member_moments_pn_nm": [
+            [
+              -1947.6451035916527,
+              1085.6449102577233
+            ],
+            [
+              3135.510027784698,
+              -1235.238727365063
+            ],
+            [
+              -6626.2873364017405,
+              3663.031586304325
+            ],
+            [
+              1713.3431220079133,
+              64.23445167655771
+            ]
+          ],
+          "member_imbalance_nn": 0.00022927545152092254,
+          "member_output_force_nn": [
+            6.76334643642021,
+            0.8378281564963769,
+            9.233233690492016,
+            0.8521796456067033
+          ],
+          "charge_error": 7.92011633166112e-07
+        },
+        "restart_sha256": "7bcb697a69cbc728d726f5d510a17f3b4aea03a2d6a2602ca035aacefe09a070",
+        "data_sha256": "1bc6bc7a98aaf3db480fb06a575eb1633b9c69ea65371a2f523bb88b249a4af0",
+        "end": {
+          "rates": {
+            "drive": -0.8909382496218751,
+            "output": 0.9336555333670242,
+            "drive_rim": 1.223037134728429,
+            "output_rim": 0.9860547154894183
+          },
+          "graph": {
+            "lost": 20,
+            "inter_piece": 0,
+            "extra_hh": 352,
+            "extra_other": 11,
+            "inner_extra": 17,
+            "min_bond": 0.9260656824972583,
+            "max_bond": 2.4650707695132854
+          },
+          "member_moments_pn_nm": [
+            [
+              -135.379929300459,
+              911.9238586147083
+            ],
+            [
+              2433.077084885763,
+              -1823.7503748239412
+            ],
+            [
+              15393.911867859766,
+              -15722.946522106131
+            ],
+            [
+              2670.748463643318,
+              -1018.5356385388477
+            ]
+          ],
+          "member_imbalance_nn": 0.008282601986468576,
+          "member_output_force_nn": [
+            5.054227654018369,
+            0.7492374173044458,
+            29.82594612629249,
+            0.9598079212668148
+          ],
+          "charge_error": 8.213138187329605e-07
+        },
+        "evaluations": 101,
+        "command_pn_nm": 1620.0,
+        "max_abs_residual_ev": 17.830282211454158,
+        "max_abs_potential_change_ev": 3637.896583479829,
+        "input_ev": -0.0022575092285058475,
+        "load_ev": 0.0010922341361502977,
+        "max_imbalance_nn": 0.0030903398130279537,
+        "max_member_imbalance_nn": 0.01243968904203094,
+        "max_mesh_nn": 9.077711383056641,
+        "max_edge_counts": {
+          "lost": 20,
+          "inter_piece": 0,
+          "inner_extra": 17,
+          "extra_hh": 352,
+          "extra_other": 67
+        },
+        "max_end_moment_pn_nm": 5090.589371772124,
+        "min_bond_angstrom": 0.8736028081270576,
+        "max_bond_angstrom": 2.4650707695132854,
+        "opposite_readings": 101,
+        "max_abs_charge_e": 2.322964974155184e-06,
+        "imbalance_flags": 11
+      }
+    },
+    "p59-refined-reverse-ensemble-100as": {
+      "check": {
+        "last": "7c5acecd10fa78b5285fb2dceb6de40f2cb11f6a2c62fe04707f1fccc9897321",
+        "trace": "9d8e34465c539043a7b41d8807f30e241a23c9c6e62411ba3588c88a2a41a923",
+        "count": 101
+      },
+      "outcome": {
+        "start": {
+          "rates": {
+            "drive": -1.106148939602576,
+            "output": 0.5972699256315276,
+            "drive_rim": 1.3329274392201484,
+            "output_rim": 0.8086111749005822
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0465165604781992,
+            "max_bond": 1.7008938572398113
+          },
+          "member_moments_pn_nm": [
+            [
+              -463.4723934243195,
+              -834.0804746190755
+            ],
+            [
+              1522.5722659773612,
+              767.6768124502454
+            ],
+            [
+              -1859.0954068739786,
+              -2790.0153692676026
+            ],
+            [
+              1731.1349540956085,
+              -7.769841032199912
+            ]
+          ],
+          "member_imbalance_nn": 0.0005771455371507282,
+          "member_output_force_nn": [
+            4.03911482718957,
+            0.5534554517561577,
+            11.558324873599627,
+            1.3132186555294052
+          ],
+          "charge_error": 2.921572104241932e-07
+        },
+        "restart_sha256": "8457b0191dd4b51582efb9f95253526879b5c352a6f984ab0923c606d8b57624",
+        "data_sha256": "0581f62a43005f9db42828d881124d1c8db70f3d3f1fac3a3b0df50a8fb603ce",
+        "end": {
+          "rates": {
+            "drive": -0.9692372480884954,
+            "output": 0.5528031535859466,
+            "drive_rim": 1.2805921972210483,
+            "output_rim": 0.8316292279198769
+          },
+          "graph": {
+            "lost": 21,
+            "inter_piece": 0,
+            "extra_hh": 344,
+            "extra_other": 14,
+            "inner_extra": 15,
+            "min_bond": 0.8184471673706448,
+            "max_bond": 2.492216469518684
+          },
+          "member_moments_pn_nm": [
+            [
+              1123.5837410057127,
+              -660.0176605694057
+            ],
+            [
+              85.39580578933716,
+              1121.7695578599307
+            ],
+            [
+              -14657.497867268197,
+              16259.528779438384
+            ],
+            [
+              1532.5351932104613,
+              701.7456038973544
+            ]
+          ],
+          "member_imbalance_nn": 0.004830844056740085,
+          "member_output_force_nn": [
+            2.830387679300324,
+            1.0146867469463714,
+            30.439779865988275,
+            1.3418481252640437
+          ],
+          "charge_error": 5.181354936212301e-07
+        },
+        "evaluations": 101,
+        "command_pn_nm": -1620.0,
+        "max_abs_residual_ev": 31.04174232912443,
+        "max_abs_potential_change_ev": 3494.0338060967624,
+        "input_ev": -0.0023042468855099113,
+        "load_ev": 0.0003949571080172549,
+        "max_imbalance_nn": 0.002361919572879896,
+        "max_member_imbalance_nn": 0.00948739069099574,
+        "max_mesh_nn": 8.768599080023947,
+        "max_edge_counts": {
+          "lost": 21,
+          "inter_piece": 0,
+          "inner_extra": 15,
+          "extra_hh": 344,
+          "extra_other": 67
+        },
+        "max_end_moment_pn_nm": 4355.7565701565245,
+        "min_bond_angstrom": 0.8184471673706448,
+        "max_bond_angstrom": 2.492216469518684,
+        "opposite_readings": 101,
+        "max_abs_charge_e": 2.352495357627049e-06,
+        "imbalance_flags": 10
+      }
+    },
+    "p59-refined-forward-ensemble-50as": {
+      "check": {
+        "last": "edbeabf239d7a821f481fb471abd44d11fc948fc594e896e4612e7bd82410553",
+        "trace": "d0ff028f4d7315fb20dba382a567e82db483e9c1ec628676f73ac156f123f4cf",
+        "count": 201
+      },
+      "outcome": {
+        "start": {
+          "rates": {
+            "drive": -1.083729176463854,
+            "output": 1.0025167815814475,
+            "drive_rim": 1.1617982150816484,
+            "output_rim": 1.0045310411798376
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0467507532760183,
+            "max_bond": 1.700917061125661
+          },
+          "member_moments_pn_nm": [
+            [
+              -1947.6451035916527,
+              1085.6449102577233
+            ],
+            [
+              3135.510027784698,
+              -1235.238727365063
+            ],
+            [
+              -6626.2873364017405,
+              3663.031586304325
+            ],
+            [
+              1713.3431220079133,
+              64.23445167655771
+            ]
+          ],
+          "member_imbalance_nn": 0.00022927545152092254,
+          "member_output_force_nn": [
+            6.76334643642021,
+            0.8378281564963769,
+            9.233233690492016,
+            0.8521796456067033
+          ],
+          "charge_error": 7.92011633166112e-07
+        },
+        "restart_sha256": "7bcb697a69cbc728d726f5d510a17f3b4aea03a2d6a2602ca035aacefe09a070",
+        "data_sha256": "8d9336cc355e130c25d7073a1000612108b3493294ba1e662e8149d77706c769",
+        "end": {
+          "rates": {
+            "drive": -0.8897983267075855,
+            "output": 0.9326630603141763,
+            "drive_rim": 1.223302520112273,
+            "output_rim": 0.9863194660639382
+          },
+          "graph": {
+            "lost": 19,
+            "inter_piece": 0,
+            "extra_hh": 354,
+            "extra_other": 12,
+            "inner_extra": 17,
+            "min_bond": 0.7782054268357737,
+            "max_bond": 2.4281521196732037
+          },
+          "member_moments_pn_nm": [
+            [
+              -129.3919872317819,
+              909.8232740548467
+            ],
+            [
+              2433.1716734562797,
+              -1820.6757120479053
+            ],
+            [
+              15527.119172757906,
+              -15950.192835056709
+            ],
+            [
+              2675.7182992178136,
+              -1021.0917296057951
+            ]
+          ],
+          "member_imbalance_nn": 0.011983488822724448,
+          "member_output_force_nn": [
+            5.050710801623043,
+            0.7520133353190024,
+            30.19375426870132,
+            0.9614530539367021
+          ],
+          "charge_error": 1.3961107470095158e-06
+        },
+        "evaluations": 201,
+        "command_pn_nm": 1620.0,
+        "max_abs_residual_ev": 23.9459875932861,
+        "max_abs_potential_change_ev": 3660.411295006983,
+        "input_ev": -0.00225733062941039,
+        "load_ev": 0.0010921009483591813,
+        "max_imbalance_nn": 0.004824174688730375,
+        "max_member_imbalance_nn": 0.019268460934138438,
+        "max_mesh_nn": 9.170383700788797,
+        "max_edge_counts": {
+          "lost": 19,
+          "inter_piece": 0,
+          "inner_extra": 17,
+          "extra_hh": 354,
+          "extra_other": 67
+        },
+        "max_end_moment_pn_nm": 5126.65428955005,
+        "min_bond_angstrom": 0.7782054268357737,
+        "max_bond_angstrom": 2.4281521196732037,
+        "opposite_readings": 201,
+        "max_abs_charge_e": 2.340315404580906e-06,
+        "imbalance_flags": 22
+      }
+    },
+    "p59-refined-reverse-ensemble-50as": {
+      "check": {
+        "last": "34e71fb368f5f9ef90a55930c1a682c18fd8674d40fc70a63e080bca51fef860",
+        "trace": "3416fd99bc170ccb0a073cfd16d563d358c07dea2be73b7222a026bee09f94cf",
+        "count": 201
+      },
+      "outcome": {
+        "start": {
+          "rates": {
+            "drive": -1.106148939602576,
+            "output": 0.5972699256315276,
+            "drive_rim": 1.3329274392201484,
+            "output_rim": 0.8086111749005822
+          },
+          "graph": {
+            "lost": 0,
+            "inter_piece": 0,
+            "extra_hh": 47,
+            "extra_other": 67,
+            "inner_extra": 0,
+            "min_bond": 1.0465165604781992,
+            "max_bond": 1.7008938572398113
+          },
+          "member_moments_pn_nm": [
+            [
+              -463.4723934243195,
+              -834.0804746190755
+            ],
+            [
+              1522.5722659773612,
+              767.6768124502454
+            ],
+            [
+              -1859.0954068739786,
+              -2790.0153692676026
+            ],
+            [
+              1731.1349540956085,
+              -7.769841032199912
+            ]
+          ],
+          "member_imbalance_nn": 0.0005771455371507282,
+          "member_output_force_nn": [
+            4.03911482718957,
+            0.5534554517561577,
+            11.558324873599627,
+            1.3132186555294052
+          ],
+          "charge_error": 2.921572104241932e-07
+        },
+        "restart_sha256": "8457b0191dd4b51582efb9f95253526879b5c352a6f984ab0923c606d8b57624",
+        "data_sha256": "cf532869db12e95efbbb6707ee1f0da59353411b1f0e82b48ab7430400a6ce4b",
+        "end": {
+          "rates": {
+            "drive": -0.9689872886541754,
+            "output": 0.5524578829916704,
+            "drive_rim": 1.2805319887360027,
+            "output_rim": 0.8315507206608124
+          },
+          "graph": {
+            "lost": 21,
+            "inter_piece": 0,
+            "extra_hh": 344,
+            "extra_other": 14,
+            "inner_extra": 15,
+            "min_bond": 0.8222718621901487,
+            "max_bond": 2.504689076413114
+          },
+          "member_moments_pn_nm": [
+            [
+              1126.276390154643,
+              -661.0047359694354
+            ],
+            [
+              82.97870050433683,
+              1124.9229612927206
+            ],
+            [
+              -15086.574169802238,
+              16776.290927814014
+            ],
+            [
+              1535.2096375075885,
+              701.3439044620216
+            ]
+          ],
+          "member_imbalance_nn": 0.008890510944616912,
+          "member_output_force_nn": [
+            2.8378652543662817,
+            1.0191602441679144,
+            31.397967277461888,
+            1.3393247700348805
+          ],
+          "charge_error": 5.974725354462862e-07
+        },
+        "evaluations": 201,
+        "command_pn_nm": -1620.0,
+        "max_abs_residual_ev": 3.7310056153868625,
+        "max_abs_potential_change_ev": 3556.6390195386484,
+        "input_ev": -0.00230425338002048,
+        "load_ev": 0.0003949519394671074,
+        "max_imbalance_nn": 0.002247134188490466,
+        "max_member_imbalance_nn": 0.008908212330640968,
+        "max_mesh_nn": 9.01051982663812,
+        "max_edge_counts": {
+          "lost": 21,
+          "inter_piece": 0,
+          "inner_extra": 15,
+          "extra_hh": 344,
+          "extra_other": 67
+        },
+        "max_end_moment_pn_nm": 4485.388264399791,
+        "min_bond_angstrom": 0.8222718621901487,
+        "max_bond_angstrom": 2.504689076413114,
+        "opposite_readings": 201,
+        "max_abs_charge_e": 3.7977442843839526e-06,
+        "imbalance_flags": 23
+      }
+    }
+  },
+  "paired": {
+    "p59-refined-forward": {
+      "primary": {
+        "rate_delta": {
+          "drive": 0.06787941152234554,
+          "output": -0.07019806750684304,
+          "drive_rim": 0.06088385079529217,
+          "output_rim": -0.018186949154226934
+        },
+        "max_abs_drive_delta": 0.06787941152234554,
+        "position_rms_angstrom": 0.08840765382545715,
+        "velocity_rms_angstrom_ps": 30.780056579776687,
+        "max_position_angstrom": 1.0370278887985294,
+        "initial_force_rms_ev_a": 4.600890004596258,
+        "initial_end_moment_delta_pn_nm": [
+          -601.2448681877374,
+          79.38041452588529
+        ]
+      },
+      "coarse": {
+        "rate_delta": {
+          "drive": 0.06673970453506861,
+          "output": -0.06920559842924935,
+          "drive_rim": 0.06061846528068815,
+          "output_rim": -0.018451699826350757
+        },
+        "max_abs_drive_delta": 0.06673970453506861,
+        "position_rms_angstrom": 0.0883967281474734,
+        "velocity_rms_angstrom_ps": 30.6589180442413,
+        "max_position_angstrom": 1.0191375292709393,
+        "initial_force_rms_ev_a": 4.600890004596258,
+        "initial_end_moment_delta_pn_nm": [
+          -601.2448681877374,
+          79.38041452588529
+        ]
+      },
+      "step": {
+        "ensemble": {
+          "rate_delta": {
+            "drive": 0.0011399229142895091,
+            "output": -0.0009924730528479662,
+            "drive_rim": 0.0002653853838439423,
+            "output_rim": 0.0002647505745199148
+          },
+          "max_abs_drive_delta": 0.0011399229142895091,
+          "position_rms_angstrom": 0.0017658365092437288,
+          "velocity_rms_angstrom_ps": 2.7387888470169557,
+          "max_position_angstrom": 0.3154929553292741,
+          "initial_force_rms_ev_a": 0.0,
+          "initial_end_moment_delta_pn_nm": [
+            0.0,
+            0.0
+          ]
+        },
+        "airebo": {
+          "rate_delta": {
+            "drive": 2.1592701256923477e-07,
+            "output": -3.97525427625562e-09,
+            "drive_rim": -1.3076007725846663e-10,
+            "output_rim": -9.760390789834797e-11
+          },
+          "max_abs_drive_delta": 2.1592701256923477e-07,
+          "position_rms_angstrom": 2.618801776091001e-10,
+          "velocity_rms_angstrom_ps": 1.0875103941419774e-07,
+          "max_position_angstrom": 1.0284921072754938e-08,
+          "initial_force_rms_ev_a": 0.0,
+          "initial_end_moment_delta_pn_nm": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "p59-refined-reverse": {
+      "primary": {
+        "rate_delta": {
+          "drive": 0.0570920546025254,
+          "output": -0.06259361015784638,
+          "drive_rim": -0.05589413688725453,
+          "output_rim": 0.0242828733601211
+        },
+        "max_abs_drive_delta": 0.0570920546025254,
+        "position_rms_angstrom": 0.08865273708761298,
+        "velocity_rms_angstrom_ps": 30.238191688006417,
+        "max_position_angstrom": 1.093540570077688,
+        "initial_force_rms_ev_a": 4.6051545449289595,
+        "initial_end_moment_delta_pn_nm": [
+          -522.4796151728264,
+          -63.6440058127338
+        ]
+      },
+      "coarse": {
+        "rate_delta": {
+          "drive": 0.056842274613407254,
+          "output": -0.06224831080675502,
+          "drive_rim": -0.055833928322642605,
+          "output_rim": 0.02436138070495516
+        },
+        "max_abs_drive_delta": 0.056842274613407254,
+        "position_rms_angstrom": 0.08871550750660605,
+        "velocity_rms_angstrom_ps": 30.010975203722634,
+        "max_position_angstrom": 0.9824490167245602,
+        "initial_force_rms_ev_a": 4.6051545449289595,
+        "initial_end_moment_delta_pn_nm": [
+          -522.4796151728264,
+          -63.6440058127338
+        ]
+      },
+      "step": {
+        "ensemble": {
+          "rate_delta": {
+            "drive": 0.0002499594343199516,
+            "output": -0.00034527059427613975,
+            "drive_rim": -6.0208485045579036e-05,
+            "output_rim": -7.850725906451939e-05
+          },
+          "max_abs_drive_delta": 0.0002499594343199516,
+          "position_rms_angstrom": 0.0025544590639613026,
+          "velocity_rms_angstrom_ps": 5.198289297672967,
+          "max_position_angstrom": 0.29329352872151343,
+          "initial_force_rms_ev_a": 0.0,
+          "initial_end_moment_delta_pn_nm": [
+            0.0,
+            0.0
+          ]
+        },
+        "airebo": {
+          "rate_delta": {
+            "drive": 1.7944520180085921e-07,
+            "output": 2.8756815231318532e-08,
+            "drive_rim": 7.956634618883207e-11,
+            "output_rim": 8.576954101182444e-11
+          },
+          "max_abs_drive_delta": 1.7944520180085921e-07,
+          "position_rms_angstrom": 3.220651754385764e-10,
+          "velocity_rms_angstrom_ps": 1.048991718906675e-07,
+          "max_position_angstrom": 1.0617502100113102e-08,
+          "initial_force_rms_ev_a": 0.0,
+          "initial_end_moment_delta_pn_nm": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

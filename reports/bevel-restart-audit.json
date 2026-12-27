@@ -1,0 +1,37 @@
+{
+  "kind": "dataset",
+  "sha256": "c298c168c3ba6f2bcee0d28f68d65f71a99e094808ef8043cf52bca978ba5ddc",
+  "files": 147,
+  "bytes": 1150498900,
+  "counts": {
+    "bonds": {
+      "train": 14810
+    },
+    "frames": {
+      "train": 1208
+    },
+    "members": {
+      "train": 2416
+    },
+    "runs": {
+      "train": 8
+    },
+    "sites": {
+      "train": 10092
+    },
+    "starts": {
+      "train": 2
+    },
+    "steps": {
+      "train": 1208
+    }
+  },
+  "trajectories": 8,
+  "frames": 1208,
+  "force_vectors": 12191136,
+  "member_vectors": 24382272,
+  "report": "7fdd68cc332599d8f2157da50b1eb168d6fe5a8845e929c2a2a5f10e101d8e80",
+  "work": "8dd80ed5ea9013d87a47b47badc08ca4e8a3862fccbd3cab4676d7df11d1f3b6",
+  "builder": "047b41653386901a3232756f1cc889934ed20b452aed40290a48937e9449fd1b",
+  "reader": "7deeb7eec601c22e54f23b2897cfa01a092d9e9ecdd3598e8923f6416ddda9d4"
+}

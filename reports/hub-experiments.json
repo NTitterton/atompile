@@ -1,5 +1,5 @@
 {
-  "index": "738cdad1a46a76ed17360a23289cbd720cd201cbb8dd6d77f9368aa7d7e9c4f6",
+  "index": "526dd3b341c8c527d33e8911d5c6726ecebd2fd626bb71e2af53b28d4e0acec0",
   "snapshots": {
     "robust": {
       "repo_id": "nicktitterton/atompile",
@@ -90,6 +90,36 @@
       "manifest": "2ae445c4cbaeb31b5637c15887ca3c275d841ff637ad687c96538f5e46366de1",
       "files": 16,
       "bytes": 117638922
+    },
+    "bevel-restart": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "bevel-restart",
+      "archive": "359fe6116e041d216b18b24888309fbf8a5cbb96",
+      "revision": "a8f24dde6b96d7f95df033fb415c67eea9c4e781",
+      "manifest": "2ddd5465bc1ce357daa01053391dca522010679f6f476aef6cf86af5e43bde26",
+      "files": 148,
+      "bytes": 1150501972
+    },
+    "edit-credit": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "edit-credit",
+      "archive": "948c8ef92af2a5d7a26ec5bd1149715055df2558",
+      "revision": "c79077a805009b3ea6dd57c7a4036b9f70984915",
+      "manifest": "22891dafcfd41ddc839f821303e6b050796edca6721fd5a14e75113f884b2ebb",
+      "files": 26,
+      "bytes": 5293914
+    },
+    "rivals": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "rivals",
+      "archive": "5144a19d14a0b86896b4f40c7b703ee51f315906",
+      "revision": "3a124e4d923a6bfab97e0b096a27dd7cd066219a",
+      "manifest": "cb7edc0064de6030076f8a4a7cdc34fc85705c2e3737aedf4c194e8e505405c3",
+      "files": 130,
+      "bytes": 73330347
     },
     "repairs": {
       "repo_id": "nicktitterton/atompile",
@@ -200,6 +230,26 @@
       "manifest": "bd8d4d9466903c058e40c8a41cbf6854409ed9b64b4cf2f82b049b1da25b1de9",
       "files": 10,
       "bytes": 10781825
+    },
+    "repair-credit": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "repair-credit",
+      "archive": "b92aa8295682d1235e2639b586e8366e418a523b",
+      "revision": "393fc4576a173eafa739faa40cf52727bd8029e7",
+      "manifest": "d0475a70461173c0c137e6c861b6ae6549c761ccd20e1c50e3802e95d634ba14",
+      "files": 21,
+      "bytes": 175152848
+    },
+    "rival-policies": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "rival-policies",
+      "archive": "8170cea24f1aa35524294ade114be3137da5ebdf",
+      "revision": "137516f2392cfb2854b2e8ec3ccc94aef042fb17",
+      "manifest": "3a53075443f156f21d82740205e2f866736ecfe6ddef3c0916cca372033bfd2f",
+      "files": 8,
+      "bytes": 1660489
     },
     "repair": {
       "repo_id": "nicktitterton/nanollm",

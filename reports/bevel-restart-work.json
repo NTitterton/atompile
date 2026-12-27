@@ -1,0 +1,527 @@
+{
+  "results": "7fdd68cc332599d8f2157da50b1eb168d6fe5a8845e929c2a2a5f10e101d8e80",
+  "runner": "0eee3e31b5812db17b9fc28b701c6f0fa372f1596c24010cc0778e2de3fcbe17",
+  "work": "986bed2be5f631e644bdb38e9e1629d82b2fa24a250f7da71395c7e8ec602155",
+  "runs": {
+    "p59-refined-forward-airebo-100as": {
+      "data_sha256": "17b601e674c125a75ae71a4a336dac8450e715b290bafdf25ca526efb7dea4df",
+      "balance": {
+        "steps": 100,
+        "residual_ev": 9.797990652322952e-10,
+        "potential_ev": 1.646009571691805e-10,
+        "kinetic_ev": 8.148999021519241e-10,
+        "free_kick_ev": -3.4525615400636737e-10,
+        "constrained_ev": 1.160155934800185e-09,
+        "peak_identity_error_ev": 8.077876997725076e-18,
+        "peak_change_ev": 8.957765019546385e-09,
+        "peak_potential_ev": 8.969322212279727e-09,
+        "peak_kinetic_ev": 9.256593599537167e-12,
+        "member_sum_ev": [
+          1.646009571691805e-10
+        ],
+        "member_peak_ev": [
+          8.969322212279727e-09
+        ]
+      },
+      "members": [
+        {
+          "force_ev_a": {
+            "step": 0,
+            "atom": 308,
+            "value": 2.186440006295713
+          },
+          "charge_e": null,
+          "endpoint_defect_ev": {
+            "step": 41,
+            "value": -8.969322212279727e-09
+          }
+        }
+      ],
+      "use": "reference_continuation"
+    },
+    "p59-refined-reverse-airebo-100as": {
+      "data_sha256": "1f351c052aefa43e9632e91f84cb6c53b1ee827139ac99742607fc17bca6e901",
+      "balance": {
+        "steps": 100,
+        "residual_ev": -2.8396184353560172e-09,
+        "potential_ev": -3.343421003053869e-09,
+        "kinetic_ev": 5.027158815097688e-10,
+        "free_kick_ev": -2.1545169308043867e-10,
+        "constrained_ev": 7.18168125381518e-10,
+        "peak_identity_error_ev": 4.7527555787969346e-17,
+        "peak_change_ev": 1.0654704135464044e-08,
+        "peak_potential_ev": 1.0648625378987999e-08,
+        "peak_kinetic_ev": 5.8733437696147604e-12,
+        "member_sum_ev": [
+          -3.343421003053869e-09
+        ],
+        "member_peak_ev": [
+          1.0648625378987999e-08
+        ]
+      },
+      "members": [
+        {
+          "force_ev_a": {
+            "step": 30,
+            "atom": 252,
+            "value": 2.2366261251686907
+          },
+          "charge_e": null,
+          "endpoint_defect_ev": {
+            "step": 92,
+            "value": 1.0648625378987999e-08
+          }
+        }
+      ],
+      "use": "reference_continuation"
+    },
+    "p59-refined-forward-airebo-50as": {
+      "data_sha256": "6e35d6ab736b94e513a6c7527447278f05a137dd1ada86a5c74a4bc19b559f4a",
+      "balance": {
+        "steps": 200,
+        "residual_ev": -1.8466862067301193e-10,
+        "potential_ev": -3.883472479953697e-10,
+        "kinetic_ev": 2.0377377321872774e-10,
+        "free_kick_ev": -8.630635940143587e-11,
+        "constrained_ev": 2.9008037538318853e-10,
+        "peak_identity_error_ev": 9.766267727772188e-18,
+        "peak_change_ev": 9.074756924642297e-09,
+        "peak_potential_ev": 9.07516355881416e-09,
+        "peak_kinetic_ev": 1.3759840706076276e-12,
+        "member_sum_ev": [
+          -3.883472479953697e-10
+        ],
+        "member_peak_ev": [
+          9.07516355881416e-09
+        ]
+      },
+      "members": [
+        {
+          "force_ev_a": {
+            "step": 0,
+            "atom": 308,
+            "value": 2.186440006295713
+          },
+          "charge_e": null,
+          "endpoint_defect_ev": {
+            "step": 84,
+            "value": 9.07516355881416e-09
+          }
+        }
+      ],
+      "use": "reference_continuation"
+    },
+    "p59-refined-reverse-airebo-50as": {
+      "data_sha256": "d2eab36b635876223f544cfe37b41b07a59dc36abdc5109048fc606826888e7d",
+      "balance": {
+        "steps": 200,
+        "residual_ev": -2.168568096795609e-09,
+        "potential_ev": -2.3011686093901934e-09,
+        "kinetic_ev": 1.256401915489323e-10,
+        "free_kick_ev": -5.3857128053922474e-11,
+        "constrained_ev": 1.7949815543217887e-10,
+        "peak_identity_error_ev": 5.065525204374374e-17,
+        "peak_change_ev": 1.1940199696591075e-08,
+        "peak_potential_ev": 1.193663116606615e-08,
+        "peak_kinetic_ev": 9.243718326044405e-13,
+        "member_sum_ev": [
+          -2.3011686093901934e-09
+        ],
+        "member_peak_ev": [
+          1.193663116606615e-08
+        ]
+      },
+      "members": [
+        {
+          "force_ev_a": {
+            "step": 59,
+            "atom": 252,
+            "value": 2.236626126373515
+          },
+          "charge_e": null,
+          "endpoint_defect_ev": {
+            "step": 175,
+            "value": 1.193663116606615e-08
+          }
+        }
+      ],
+      "use": "reference_continuation"
+    },
+    "p59-refined-forward-ensemble-100as": {
+      "data_sha256": "1bc6bc7a98aaf3db480fb06a575eb1633b9c69ea65371a2f523bb88b249a4af0",
+      "balance": {
+        "steps": 100,
+        "residual_ev": -16.600255253305935,
+        "potential_ev": 6.026513951851619,
+        "kinetic_ev": -22.62676920562362,
+        "free_kick_ev": -22.626769103181648,
+        "constrained_ev": -1.0241387447980626e-07,
+        "peak_identity_error_ev": 2.532363208018751e-12,
+        "peak_change_ev": 18.440424948836515,
+        "peak_potential_ev": 13.307857896695259,
+        "peak_kinetic_ev": 5.1325670526587714,
+        "member_sum_ev": [
+          -0.3926660233307141,
+          0.10355891514754037,
+          24.3205599073583,
+          0.07460300823136246
+        ],
+        "member_peak_ev": [
+          0.18051631923687594,
+          0.09721344988872627,
+          52.9727005246001,
+          0.11419577748853449
+        ]
+      },
+      "members": [
+        {
+          "force_ev_a": {
+            "step": 100,
+            "atom": 4131,
+            "value": 71.94007902557559
+          },
+          "charge_e": {
+            "step": 73,
+            "atom": 8103,
+            "value": 0.5135875940322876
+          },
+          "endpoint_defect_ev": {
+            "step": 100,
+            "value": -0.18051631923687594
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 70,
+            "atom": 5554,
+            "value": 48.19645976091212
+          },
+          "charge_e": {
+            "step": 99,
+            "atom": 3741,
+            "value": -0.928372323513031
+          },
+          "endpoint_defect_ev": {
+            "step": 98,
+            "value": 0.09721344988872627
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 96,
+            "atom": 8306,
+            "value": 5409.470783109259
+          },
+          "charge_e": {
+            "step": 99,
+            "atom": 8811,
+            "value": 22.074968338012695
+          },
+          "endpoint_defect_ev": {
+            "step": 100,
+            "value": -52.9727005246001
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 100,
+            "atom": 8924,
+            "value": 42.03562451637763
+          },
+          "charge_e": {
+            "step": 97,
+            "atom": 8077,
+            "value": 0.2424190193414688
+          },
+          "endpoint_defect_ev": {
+            "step": 95,
+            "value": -0.11419577748853449
+          }
+        }
+      ],
+      "use": "extrapolation_diagnostic"
+    },
+    "p59-refined-reverse-ensemble-100as": {
+      "data_sha256": "0581f62a43005f9db42828d881124d1c8db70f3d3f1fac3a3b0df50a8fb603ce",
+      "balance": {
+        "steps": 100,
+        "residual_ev": -7.627187134902324,
+        "potential_ev": 14.131021744776668,
+        "kinetic_ev": -21.75820887934612,
+        "free_kick_ev": -21.75820882163647,
+        "constrained_ev": -5.772741081070667e-08,
+        "peak_identity_error_ev": 2.499056517279996e-12,
+        "peak_change_ev": 24.930617665946773,
+        "peak_potential_ev": 20.285445655646612,
+        "peak_kinetic_ev": 4.6451720092601505,
+        "member_sum_ev": [
+          -0.3004212522230104,
+          0.16676295918997325,
+          56.599931245505545,
+          0.05781402663416896
+        ],
+        "member_peak_ev": [
+          0.10016215611316426,
+          0.1525036374360269,
+          81.16544715644136,
+          0.16252287111919195
+        ]
+      },
+      "members": [
+        {
+          "force_ev_a": {
+            "step": 100,
+            "atom": 4131,
+            "value": 73.92794309560571
+          },
+          "charge_e": {
+            "step": 73,
+            "atom": 8103,
+            "value": 0.5157744884490967
+          },
+          "endpoint_defect_ev": {
+            "step": 100,
+            "value": -0.10016215611316426
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 71,
+            "atom": 5554,
+            "value": 48.54178852785878
+          },
+          "charge_e": {
+            "step": 99,
+            "atom": 8535,
+            "value": -0.9262130260467529
+          },
+          "endpoint_defect_ev": {
+            "step": 99,
+            "value": 0.1525036374360269
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 98,
+            "atom": 8070,
+            "value": 5395.723101834641
+          },
+          "charge_e": {
+            "step": 100,
+            "atom": 8811,
+            "value": 21.141149520874023
+          },
+          "endpoint_defect_ev": {
+            "step": 96,
+            "value": -81.16544715644136
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 100,
+            "atom": 4032,
+            "value": 42.03060182940235
+          },
+          "charge_e": {
+            "step": 97,
+            "atom": 8077,
+            "value": 0.256362646818161
+          },
+          "endpoint_defect_ev": {
+            "step": 99,
+            "value": -0.16252287111919195
+          }
+        }
+      ],
+      "use": "extrapolation_diagnostic"
+    },
+    "p59-refined-forward-ensemble-50as": {
+      "data_sha256": "8d9336cc355e130c25d7073a1000612108b3493294ba1e662e8149d77706c769",
+      "balance": {
+        "steps": 200,
+        "residual_ev": -23.022239425006955,
+        "potential_ev": -17.851688991499906,
+        "kinetic_ev": -5.170550434463147,
+        "free_kick_ev": -5.170550408494345,
+        "constrained_ev": -2.5977351396100503e-08,
+        "peak_identity_error_ev": 3.3606121357943053e-12,
+        "peak_change_ev": 9.15157458694213,
+        "peak_potential_ev": 8.087829753214018,
+        "peak_kinetic_ev": 1.0637448326453622,
+        "member_sum_ev": [
+          -0.0735938505635847,
+          0.043205214171544604,
+          -71.39755045777551,
+          0.021183128167932455
+        ],
+        "member_peak_ev": [
+          0.03085915000250683,
+          0.0305080727183773,
+          32.31407690931165,
+          0.018320984074847058
+        ]
+      },
+      "members": [
+        {
+          "force_ev_a": {
+            "step": 200,
+            "atom": 4131,
+            "value": 75.02344431433364
+          },
+          "charge_e": {
+            "step": 146,
+            "atom": 8103,
+            "value": 0.5136000514030457
+          },
+          "endpoint_defect_ev": {
+            "step": 199,
+            "value": -0.03085915000250683
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 140,
+            "atom": 5554,
+            "value": 48.187318907774106
+          },
+          "charge_e": {
+            "step": 198,
+            "atom": 3741,
+            "value": -0.9222031831741333
+          },
+          "endpoint_defect_ev": {
+            "step": 196,
+            "value": 0.0305080727183773
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 191,
+            "atom": 8306,
+            "value": 5483.360496990518
+          },
+          "charge_e": {
+            "step": 197,
+            "atom": 8811,
+            "value": 21.217086791992188
+          },
+          "endpoint_defect_ev": {
+            "step": 199,
+            "value": -32.31407690931165
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 200,
+            "atom": 8925,
+            "value": 42.186913032735816
+          },
+          "charge_e": {
+            "step": 193,
+            "atom": 8077,
+            "value": 0.24528130888938904
+          },
+          "endpoint_defect_ev": {
+            "step": 188,
+            "value": -0.018320984074847058
+          }
+        }
+      ],
+      "use": "extrapolation_diagnostic"
+    },
+    "p59-refined-reverse-ensemble-50as": {
+      "data_sha256": "cf532869db12e95efbbb6707ee1f0da59353411b1f0e82b48ab7430400a6ce4b",
+      "balance": {
+        "steps": 200,
+        "residual_ev": 1.754889653396702,
+        "potential_ev": 6.970246453163409,
+        "kinetic_ev": -5.215356800910846,
+        "free_kick_ev": -5.215356785556512,
+        "constrained_ev": -1.53578981252434e-08,
+        "peak_identity_error_ev": 2.76667577736589e-12,
+        "peak_change_ev": 4.097746854056539,
+        "peak_potential_ev": 3.789234727742037,
+        "peak_kinetic_ev": 1.003031251058104,
+        "member_sum_ev": [
+          -0.09794810826794807,
+          0.04107089529970148,
+          27.92931327110223,
+          0.008549754519653903
+        ],
+        "member_peak_ev": [
+          0.026197761384199936,
+          0.02194295408650504,
+          15.166874505533428,
+          0.021673344645980475
+        ]
+      },
+      "members": [
+        {
+          "force_ev_a": {
+            "step": 200,
+            "atom": 4131,
+            "value": 74.79501815712791
+          },
+          "charge_e": {
+            "step": 147,
+            "atom": 8103,
+            "value": 0.5158382654190063
+          },
+          "endpoint_defect_ev": {
+            "step": 200,
+            "value": -0.026197761384199936
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 143,
+            "atom": 5554,
+            "value": 48.53738667561685
+          },
+          "charge_e": {
+            "step": 198,
+            "atom": 8535,
+            "value": -0.9280372262001038
+          },
+          "endpoint_defect_ev": {
+            "step": 199,
+            "value": 0.02194295408650504
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 198,
+            "atom": 4135,
+            "value": 5587.049257387205
+          },
+          "charge_e": {
+            "step": 199,
+            "atom": 8811,
+            "value": 21.477209091186523
+          },
+          "endpoint_defect_ev": {
+            "step": 191,
+            "value": -15.166874505533428
+          }
+        },
+        {
+          "force_ev_a": {
+            "step": 200,
+            "atom": 4131,
+            "value": 44.053579052434216
+          },
+          "charge_e": {
+            "step": 194,
+            "atom": 8077,
+            "value": 0.2526629865169525
+          },
+          "endpoint_defect_ev": {
+            "step": 198,
+            "value": -0.021673344645980475
+          }
+        }
+      ],
+      "use": "extrapolation_diagnostic"
+    }
+  }
+}

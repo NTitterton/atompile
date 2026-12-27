@@ -273,7 +273,149 @@ def repair_adapter(folder, reports):
     return receipt
 
 
+def rivals_adapter(folder, reports):
+    data = read(reports / "rivals-dataset.json")
+    files = {
+        "rivals-targets.json": Path("configs/rivals-targets.json"),
+        "label-audit.json": reports / "rivals-targets.json",
+        "selection.json": reports / "rivals-selection.json",
+        "candidates.json": reports / "rivals-candidates.json",
+        "results.json": reports / "rivals.json",
+    }
+    name = "rival-policies"
+    receipt, record, audit, inputs, counts = repair_pair(
+        folder.parent,
+        reports,
+        "rivals",
+        files,
+        name,
+        data["cards"][name],
+        data["policies"]["sha256"],
+    )
+    root = Path("src/nanollm/rival")
+    modules = {
+        f"{k}.py": digest(root / f"{k}.py")
+        for k in ("package", "archive", "checkpoint", "drawings", "endurance", "program")
+    }
+    modules["examples.py"] = digest(root.parent / "workshop/examples.py")
+    if (
+        receipt != record["policies"]
+        or receipt["sha256"] != audit["model"]
+        or record["cards"]["rivals"] != digest(Path("cards/rivals.md"))
+        or record["scripts"] != modules
+        or record["dataset"]["layout"] != digest(folder.parent / "rivals/provenance/layout.json")
+        or audit["analysis"] != inputs["results.json"]
+        or audit["primary"] != read(files["results.json"])["primary"]
+        or audit["weights"] != digest(folder / "policies.safetensors")
+        or read(folder / "architecture.json")["weights"] != audit["weights"]
+        or counts["decisions"] != {"train": 2304, "validation": 1152}
+        or counts["targets"] != counts["decisions"]
+    ):
+        raise ValueError("Changed rivals archive, model choices or primary result")
+    return receipt
+
+
+def credit_adapter(folder, reports):
+    data = read(reports / "repair-credit-export.json")
+    tests = read(reports / "repair-credit-peft.json")
+    loaded = read(reports / "repair-credit-transformers.json")
+    files = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("repairs", "repair-training", "repair-credit", "repair-readings")
+        },
+        "selection.json": reports / "repair-credit-selection.json",
+        "blind-selection.json": reports / "repair-blind-selection.json",
+        "results.json": reports / "repair-credit.json",
+        "blind-results.json": reports / "repair-readings.json",
+    }
+    receipt, record, audit, inputs, counts = repair_pair(
+        folder.parent,
+        reports,
+        "edit-credit",
+        files,
+        "repair-credit",
+        data["card"],
+        data["model"]["sha256"],
+    )
+    code = Path("src/nanollm/workshop")
+    scripts = [
+        "workshop." + s
+        for s in (
+            "credit_examples",
+            "credit_sessions",
+            "credit_test",
+            "evaluations",
+            "evidence",
+            "withhold",
+        )
+    ]
+    sources = [
+        "workshop.adapter",
+        "posttrain.decoder",
+        "workshop.traces",
+        "workshop.head",
+        "workshop.filtered",
+        "workshop.preferences",
+        "workshop.credit_test",
+    ]
+    details = record["layout"]
+    other = folder.parent / "edit-credit" / "provenance/layout.json"
+    names = {"random", "gain", "preference"}
+    if (
+        receipt != data["model"]
+        or receipt != tests["model"]
+        or receipt != loaded["model"]
+        or data["settings"] != inputs["repair-credit.json"]
+        or digest(folder / "credit.json") != data["settings"]
+        or data["selection"] != audit["selection"]
+        or data["results"] != inputs["results.json"]
+        or data["models"] != read(files["selection.json"])["models"]
+        or data["models"] != details["models"]
+        or any(
+            data["models"]["training"][k] != digest(folder / "training" / (k + ".json"))
+            for k in names
+        )
+        or data["sources"] != repair_sources(sources)
+        or data["export"] != digest(code / "credit_publication.py")
+        or data["pairs"] != details["pairs"]
+        or data["masks"] != digest(reports / "repair-credit-masks.json.gz")
+        or record["scripts"] != repair_sources(scripts)
+        or record["card"] != digest(Path("cards/edit-credit.md"))
+        or record["package"] != digest(code / "credit_archive.py")
+        or record["package"] != audit["package"]
+        or details != read(other)
+        or digest(other) != audit["layout"]
+        or audit["blind"] != inputs["blind-selection.json"]
+        or audit["blind"] != details["blind"]
+        or audit["parents"] != details["parents"]
+        or details["parents"]
+        != {k: digest(folder.parent / k / "manifest.json") for k in ("rivals", "repairs")}
+        or tests["script"] != digest(code / "peft_check.py")
+        or tests["parameters"] != 851776
+        or tests["zero_rows"] != 201027
+        or loaded["reader"] != digest(code / "transformers_policy.py")
+        or loaded["script"] != digest(Path("scripts/workshop/hf_probe.py"))
+        or set(loaded["factors"]) != names
+        or any(len(v) != 10 for v in loaded["factors"].values())
+        or set(loaded["prompts"]) != names
+        or any(len(v) != 2 for v in loaded["prompts"].values())
+        or counts["supervision"] != {"train": 2304}
+        or counts["preferences"] != {"train": 288}
+        or counts["sessions"] != {"test": 480}
+        or counts["trials"] != {"test": 3840}
+        or audit["eligible"] != details["eligible"]
+        or audit["shared"] != 621
+    ):
+        raise ValueError("Mismatched supervision and deployment data")
+    return receipt
+
+
 def adapter(folder, name, reports, machines, robust):
+    if name == "repair-credit":
+        return credit_adapter(folder, reports)
+    if name == "rival-policies":
+        return rivals_adapter(folder, reports)
     if name == "repair":
         return repair_adapter(folder, reports)
     if name == "joint-head":
@@ -749,6 +891,63 @@ def force_dataset(folder, reports, record, receipt):
         raise ValueError("Different force members, boundary checks or structural records")
 
 
+def restart_dataset(folder, reports, record, receipt):
+    origin = folder / "provenance"
+    audit = read(reports / "bevel-restart-audit.json")
+    report = read(reports / "bevel-restart.json")
+    start = read(reports / "bevel-launch-dataset.json")
+    pin = digest(reports / "bevel-restart.json")
+    diagnostics = read(reports / "bevel-restart-work.json")
+    work = digest(reports / "bevel-restart-work.json")
+    counts = read(folder / "manifest.json")["counts"]
+    facts = dict(
+        trajectories=8,
+        frames=1208,
+        force_vectors=1208 * 10092,
+        member_vectors=2416 * 10092,
+        report=pin,
+        work=work,
+    )
+    required = dict(
+        sites=10092, bonds=14810, starts=2, runs=8, steps=1208, frames=1208, members=2416
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            **facts,
+            counts=counts,
+            builder=digest(Path("scripts/restart_package.py")),
+            reader=digest(Path("src/nanollm/bevel/restart_data.py")),
+        )
+        or audit != record
+        or report["source"] != start["sha256"]
+        or start != read(origin / "bevel-launch-dataset.json")
+        or digest(origin / "bevel-restart.json") != pin
+        or digest(origin / "bevel-restart-work.json") != work
+        or diagnostics["results"] != pin
+        or diagnostics["runner"] != digest(Path("scripts/restart_work.py"))
+        or diagnostics["work"] != digest(Path("src/nanollm/bevel/work.py"))
+        or set(diagnostics["runs"]) != set(report["runs"])
+        or any(
+            v["data_sha256"] != report["runs"][k]["outcome"]["data_sha256"]
+            or v["use"]
+            != ("extrapolation_diagnostic" if "-ensemble-" in k else "reference_continuation")
+            for k, v in diagnostics["runs"].items()
+        )
+        or len(report["runs"]) != 8
+        or len(report["paired"]) != 2
+        or digest(reports / "bevel-force-precision.json")
+        != digest(origin / "bevel-force-precision.json")
+        or report["engines"]["ensemble"]["calibration"]
+        != digest(origin / "bevel-force-precision.json")
+        or digest(Path("configs/bevel-restart.json")) != report["protocol"]
+        or digest(origin / "bevel-restart-plan.json") != report["protocol"]
+        or counts != {k: dict(train=v) for k, v in required.items()}
+    ):
+        raise ValueError("Different gear force continuation or coupled motion data")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -764,6 +963,9 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "bevel-restart": read(reports / "bevel-restart-dataset.json"),
+        "edit-credit": read(reports / "edit-credit-dataset.json")["dataset"],
+        "rivals": read(reports / "rivals-dataset.json")["dataset"],
         "repairs": read(reports / "repairs-dataset.json")["dataset"],
         "bevel-forces": read(reports / "bevel-forces-dataset.json"),
         "bevel-launch": read(reports / "bevel-launch-dataset.json"),
@@ -789,6 +991,7 @@ def index(root, reports):
     joint_dataset(root / "joint-design", reports, records["joint-design"], out["joint-design"])
     launch_dataset(root / "bevel-launch", reports, records["bevel-launch"], out["bevel-launch"])
     force_dataset(root / "bevel-forces", reports, records["bevel-forces"], out["bevel-forces"])
+    restart_dataset(root / "bevel-restart", reports, records["bevel-restart"], out["bevel-restart"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

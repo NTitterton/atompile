@@ -2453,3 +2453,11 @@ The [two-table comparison](static-load.md#can-the-same-repair-hold-torque-and-co
 ## 2026-12-27 · Evaluate the Rivals winners on motion
 
 Verified [four reserved panels](rivals.md#did-learning-the-tester-help) with 30,784 physical launches and 4,489,694,743 integration steps after selection. The learned tester improved mean score over uniform tests by 0.06079, paired 90% interval [0.04391, 0.07766]. The designers used the same cuts. Their different mountings passed 455 versus 386 groups of four starts across 576 comparisons. Fraction of total energy delivered on 1,847 shared successes fell from 69.32% to 68.93%. Two of the three seeds lost their score advantage over three full turns.
+
+## 2026-12-27 · Compare eight force continuations of the same two states
+
+The [10 fs restarts](bevel-launch.md#what-happened-after-the-switch) kept the rim and end turning in opposite directions in all 1,208 frames. At the finer step, the neural mean changed the signed input end rate by +0.06788 forward and +0.05709 in reverse, in units of target speed. Each neural trajectory included a predicted site charge above +21 e and a final absolute energy residual larger than 4,400 times the work delivered. All four remain diagnostics. Both hosts reproduced the recorded continuations and work identities from the export. [ASE](data.md#read-the-right-angle-gears-with-ase) recovered all member predictions.
+
+## 2026-12-27 · Publish the Rivals game, three 120B alternatives and force restarts
+
+Published [five more public WIP branches](../RELEASE.md#download-the-follow-up-experiments). Anonymous readers loaded twelve sets of Rivals weights and checked ten projections for each of Gain, Random and Preference. The two-table download for Rivals used 1,663,781 bytes and reproduced the [1,108 supervised examples and 1,323 preferences](rivals.md#train-on-changes-that-worked-as-written) exactly. The public Edit Credit tables reproduced the three largest losses to the matched control. Anonymous retrieval recovered all 1,193 original follow-up files across 29 branches, 8,542,992,513 bytes. The 31 registry and release checks passed on each computer.

@@ -1,0 +1,41 @@
+{
+  "dataset": "023a7e4693a9d847e8fda21900a5ddf77dfbca247ea4986f48546b45152e2a3b",
+  "model": "1710dc1320cda2361b14b9edc8a1c1cd6893e19ae165cce20f2fb44e24a052a5",
+  "weights": "ee34c5b1300d54b38d4c7918a4c6ff51bfc768b39390a2c4714149cc0d5931fa",
+  "tables": "212da8374b2ad09e0a39be0768e76f5d9cd9c00e71a65b9c27d928eac0daacf5",
+  "counts": {
+    "rotors": 88,
+    "sites": 705616,
+    "bonds": 1066064,
+    "decisions": 3456,
+    "replies": 17280,
+    "offers": 110592,
+    "launches": 69120,
+    "transcripts": 576,
+    "targets": 3456,
+    "target_launches": 13824,
+    "target_records": 576,
+    "panels": 9568,
+    "measurements": 38272,
+    "evaluations": 320
+  },
+  "selection": "b1e9bad34e16afdfde6aca26d92e57a7361d15efcbcc11eb8af0f205b10e67c4",
+  "analysis": "08e5e2322b62444ff08f7763b968f89d0e7029f2559fa66e63f40b4ee3b87d25",
+  "primary": {
+    "left": 0.5841608250377163,
+    "right": 0.5233740434689804,
+    "delta": 0.06078678156873583,
+    "interval": [
+      0.043907168907907336,
+      0.07765676697697708
+    ],
+    "by_seed": [
+      0.05672686083498978,
+      0.10084308580399264,
+      0.024790398067225106
+    ],
+    "installations": 192,
+    "higher": 114,
+    "lower": 78
+  }
+}

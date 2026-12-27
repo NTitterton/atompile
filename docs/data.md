@@ -395,7 +395,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 19 additional datasets and 5 experimental model releases. Both hosts verified all 865 files, 7,137,087,676 bytes. These folders live under `artifacts/experiments`. The datasets occupy 6,829,606,312 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 22 additional datasets and 7 experimental model releases. Both hosts verified all 1,193 files, 8,542,992,513 bytes. These folders live under `artifacts/experiments`. The datasets occupy 8,058,723,252 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -407,9 +407,12 @@ The [research index](../reports/experiments.json) covers 19 additional datasets 
 | [bevel](bevel.md#read-the-bearing-game-as-data) | 10,092 atoms, 2,592 right-angle builds, 31,896 prescribed-speed records and 1,018 torque launches | Recover initial structures, play the bearing game or compare speed feedback with a fixed motor |
 | [bevel-control](bevel-control.md#play-a-training-round) | 82 programs, 96 installations and 7,296 launches including repeats | Choose a mount and motor settings to start in both directions |
 | [bevel-forces](bevel-forces.md#read-the-paired-force-fields) | 508 complete assemblies, 20,506,944 neural force vectors, 12 fragments | Compare four force predictions and AIREBO at fixed positions, then inspect electronic calculations on two local regions |
+| [bevel-restart](bevel-launch.md#what-happened-after-the-switch) | 8 restarts, 1,208 frames, 2,416 member predictions across all 10,092 sites | Recompute energy balance after a force switch. Use the four neural trajectories only to diagnose model failures |
 | [bevel-launch](bevel-launch.md#follow-one-shaft-through-the-frames) | 46 trajectories, 2,280,046 samples, 1,510 atomic frames with forces and velocities | Check how a flexible shaft twists when the motor reads its speed at the end |
 | [bevel-flex](bevel-flex.md#read-the-contact-pairs) | 387 initial structures, 766 minimized structures and 11,595,708 force vectors | Study the effect of relaxing both gears and bearings at a frozen shaft angle |
 | [edited-fields](joint-design.md#read-the-edited-atom-positions) | 15 gear pairs, 137,592,000 stationary poses and 227,700 motion estimates | Reconstruct each cut and learn how changes to the teeth affect force and torque |
+| [rivals](rivals.md#read-and-replay-the-release) | 3,456 design decisions, 110,592 offered installations and 69,120 training launches split by seed | Compare local, frozen, direct and self-play strategies or build supervised repair examples |
+| [edit-credit](repair-credit.md#replay-the-released-comparisons) | 2,304 prompts with two masks, 288 groups of competing replies, 99 preference pairs and 480 evaluation sessions | Compare which examples teach a successful edit and measure the value of readings on transfer |
 | [repairs](repair-training.md#replay-the-data-without-a-gpu) | 288 self-play decisions, 1,152 replies, 5,760 training launches, 1,248 two-edit sessions across policies | Study the influence of simulator feedback, or recover the exact commands and compare transfer on 192 requests |
 | [joint-design](joint-design.md#play-the-joint-design-game) | 320 gear briefs, 21,932 direct launches, two eight-way choices with four measured stresses | Train a designer and a tester, or reconstruct each seated assembly |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
@@ -1026,6 +1029,23 @@ for atoms in iter_bevel_motion(db, "p59-refined-forward"):
     end = atoms.arrays["motor"]
     print(atoms.info["time_ps"], v_angstrom_ps[end][0], atoms.get_forces()[end].sum(axis=0))
 ```
+
+[Bevel Restart](bevel-launch.md#what-happened-after-the-switch) has eight runs. Reading a run without `member` gives the forces used by the integrator. On a neural run, select an individual member to inspect predictions at the positions followed by the ensemble mean. The predictions include extrapolation failures. The ASE reader reproduced all 1,208 stored force fields and 2,416 individual model predictions.
+
+```python
+import numpy as np
+from atompile.ase import iter_bevel_motion
+
+db = open_study("bevel-restart")
+run = "p59-refined-reverse-ensemble-50as"
+peak = max(iter_bevel_motion(db, run, member=2),
+           key=lambda atoms: abs(atoms.get_charges()).max())
+q = peak.get_charges()
+i = int(np.argmax(abs(q)))
+print(peak.info["step"], i, peak[i].symbol, q[i], q.sum())
+```
+
+Step 199 gives **+21.477 e on carbon 8811** while the sum over 10,092 sites is about +0.00000152 e. Check individual site values before using a nearly neutral total as evidence of a reasonable prediction.
 
 ### Recover the order of a reserved trajectory
 

@@ -1,0 +1,106 @@
+{
+  "dataset": {
+    "kind": "dataset",
+    "sha256": "023a7e4693a9d847e8fda21900a5ddf77dfbca247ea4986f48546b45152e2a3b",
+    "files": 129,
+    "bytes": 73327220,
+    "counts": {
+      "rotors": {
+        "train": 88
+      },
+      "sites": {
+        "train": 705616
+      },
+      "bonds": {
+        "train": 1066064
+      },
+      "decisions": {
+        "train": 2304,
+        "validation": 1152
+      },
+      "replies": {
+        "train": 11520,
+        "validation": 5760
+      },
+      "offers": {
+        "train": 73728,
+        "validation": 36864
+      },
+      "launches": {
+        "train": 46080,
+        "validation": 23040
+      },
+      "transcripts": {
+        "train": 384,
+        "validation": 192
+      },
+      "targets": {
+        "train": 2304,
+        "validation": 1152
+      },
+      "target_launches": {
+        "train": 9216,
+        "validation": 4608
+      },
+      "target_records": {
+        "train": 384,
+        "validation": 192
+      },
+      "panels": {
+        "validation": 1872,
+        "test": 4992,
+        "refine": 624,
+        "endurance": 832,
+        "challenge": 1248
+      },
+      "measurements": {
+        "validation": 7488,
+        "test": 19968,
+        "refine": 2496,
+        "endurance": 3328,
+        "challenge": 4992
+      },
+      "evaluations": {
+        "validation": 24,
+        "test": 192,
+        "refine": 24,
+        "endurance": 32,
+        "challenge": 48
+      }
+    },
+    "layout": "270d8a0ac4cda328128f60260ad4dcd8a2d88f90d4193a7af8d4ca968eec50ac"
+  },
+  "policies": {
+    "kind": "adapter",
+    "sha256": "1710dc1320cda2361b14b9edc8a1c1cd6893e19ae165cce20f2fb44e24a052a5",
+    "files": 7,
+    "bytes": 1647829,
+    "experiment": "rivals-policies-v1"
+  },
+  "sources": {
+    "rivals.json": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "rivals-targets.json": "3e22b83879a494e23339cbf2591b9301f603f0aec8b9b19d6f5f4c37ab6259ca",
+    "label-audit.json": "35571b5401c87b4068716b589cc4a61a360c3c57c32f357d597e01cc76877526",
+    "selection.json": "b1e9bad34e16afdfde6aca26d92e57a7361d15efcbcc11eb8af0f205b10e67c4",
+    "candidates.json": "e62dc9c8920b6a7904ddf67679ee262efaedaa92d63300a6b8c46f42bb6ae11f",
+    "results.json": "08e5e2322b62444ff08f7763b968f89d0e7029f2559fa66e63f40b4ee3b87d25",
+    "robust.json": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+    "joint-design.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "cards": {
+    "rivals": "94b0a7fe050fcb7bef47de855427b86c4415f03f0ecb369c6766540d5dbcf0c4",
+    "rival-policies": "fd2a7cdde8db37213e87325c46e58fe6b3c7c8358f6c2ffd798b49ad31ca155b"
+  },
+  "scripts": {
+    "package.py": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "archive.py": "94d6fe09e86866554e6d28ff550af556ed9717b1e982f4f732f2bf32e8169271",
+    "checkpoint.py": "edb89c8390f64dedcac405ec7efa60bc10147faa19e3ec6a5bea7800a667a4d4",
+    "drawings.py": "c3c95db79e74de0ed59f6c46306732aff073782087974ee2250c563b4735c48c",
+    "endurance.py": "e0cfb018e710bd58c15ec41d6c52f44239b1f17b1a9663d80febc6809d3959dc",
+    "examples.py": "73166679ac2ec73292d93b6c32b02b1c8d1dae73bc663be60f3dde3877329155",
+    "program.py": "0a6e5bd0120bae6c4271bcf2e1ee96414de87cc5241fb5a6ee89348a85a36737"
+  }
+}

@@ -138,9 +138,12 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [bevel](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel) | Play the [bearing game](docs/bevel.md#play-the-bearing-game) on 2,592 designs and [check the motor](docs/bevel-motor.md#which-builds-worked-under-finite-torque) under finite torque |
 | [bevel-control](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-control) | Tune a [motor with a hard torque limit](docs/bevel-control.md#what-did-the-smaller-motor-deliver) using 7,296 launches, 4.27 MB |
 | [bevel-forces](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-forces) | Compare [four neural force fields and fragment derivatives](docs/bevel-forces.md#read-the-paired-force-fields) on the same atoms, 536 MB |
+| [bevel-restart](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-restart) | [Replay both force laws for 10 fs](docs/bevel-launch.md#how-to-read-the-alternative-forces) and inspect differences in charge and work. Neural continuations are diagnostics |
 | [bevel-launch](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-launch) | Follow [end and tooth speeds](docs/bevel-launch.md#when-does-the-shaft-end-turn-backward) during a quarter pitch of flexible motion, 1.34 GB |
 | [bevel-flex](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-flex) | Recover [AIREBO forces](docs/bevel-flex.md#did-the-selected-mounting-reduce-the-force-after-relaxation) before and after relaxation, 519 MB |
 | [edited-fields](https://huggingface.co/datasets/nicktitterton/atompile/tree/edited-fields) | Compare 14 [edits to two rotors](docs/joint-design.md#read-the-edited-atom-positions) against the intact pair at 9,172,800 poses each, 3.86 GB |
+| [rivals](https://huggingface.co/datasets/nicktitterton/atompile/tree/rivals) | [Read each proposed repair](docs/rivals.md#read-and-replay-the-release) or replay all twelve training histories |
+| [edit-credit](https://huggingface.co/datasets/nicktitterton/atompile/tree/edit-credit) | [Study edit labels and preferences](docs/repair-credit.md#replay-the-released-comparisons) and compare five policies with and without simulator feedback |
 | [repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) | [Analyze each edit](docs/repair-training.md#replay-the-data-without-a-gpu) from GPT-OSS self-play and replay the two-step comparison on unfamiliar installations |
 | [joint-design](https://huggingface.co/datasets/nicktitterton/atompile/tree/joint-design) | Use [measured payoffs](docs/joint-design.md#play-the-joint-design-game) for edited gears and 2,576 test decisions, 10.69 MB |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
@@ -149,6 +152,10 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [contact-training](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-training) | Train on 2,141 local force questions near selected hydrocarbon contacts |
 | [moving-contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/moving-contacts) | Inspect force estimates for the same fragments during motion |
 | [matched](https://huggingface.co/datasets/nicktitterton/atompile/tree/matched) | Compare questions with the same element patterns and different correct answers |
+
+The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/rival-policies) contains the CPU designers and testers. Use a [fixed load and speed](docs/rivals.md#stress-a-transmission-at-a-fixed-duty) to challenge your own installation. To train a language model on the game, [export just the worked repairs and preferences](docs/rivals.md#train-on-changes-that-worked-as-written) from Rivals.
+
+The [repair-credit branch](https://huggingface.co/nicktitterton/nanollm/tree/repair-credit) contains three alternative GPT-OSS-120B adapters. [Load Gain, Random or Preference](docs/repair-credit.md#export-one-adapter-per-policy) to reproduce the training comparison. Edit Credit and Repairs reuse evaluation sessions. Keep all variants of a request in the same split.
 
 The [repair branch](https://huggingface.co/nicktitterton/nanollm/tree/repair) includes two GPT-OSS-120B adapters. The root contains the self-play policy. Use `imitation/` for supervision alone. [Run a fresh repair](docs/repair-training.md#export-and-load-the-adapter) or use the saved two attempts with the CPU simulator. [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) includes losing attempts, conditional probabilities, drawings and a separate test on new installations.
 

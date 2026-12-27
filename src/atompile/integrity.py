@@ -27,6 +27,9 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "bevel-restart",
+    "edit-credit",
+    "rivals",
     "repairs",
     "bevel-forces",
     "bevel-launch",
@@ -96,6 +99,8 @@ MODEL_LAYOUTS = {
 }
 HEADS = {
     "joint-head": JOINT_HEAD,
+    "repair-credit": CREDIT,
+    "rival-policies": RIVAL_POLICIES,
     "repair": REPAIR,
     "placement-head": "placement-labels-v1",
     "cycle-head": "drive-teaching-v1",

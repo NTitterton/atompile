@@ -56,6 +56,24 @@
       "files": 15,
       "bytes": 117635911
     },
+    "bevel-restart": {
+      "kind": "dataset",
+      "sha256": "c298c168c3ba6f2bcee0d28f68d65f71a99e094808ef8043cf52bca978ba5ddc",
+      "files": 147,
+      "bytes": 1150498900
+    },
+    "edit-credit": {
+      "kind": "dataset",
+      "sha256": "35f3e1110d27db8815fd42c9ff85330159a104828ff1bdb3cc00950c4797aaa2",
+      "files": 25,
+      "bytes": 5290820
+    },
+    "rivals": {
+      "kind": "dataset",
+      "sha256": "023a7e4693a9d847e8fda21900a5ddf77dfbca247ea4986f48546b45152e2a3b",
+      "files": 129,
+      "bytes": 73327220
+    },
     "repairs": {
       "kind": "dataset",
       "sha256": "355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f",
@@ -123,6 +141,20 @@
       "bytes": 10769109,
       "experiment": "joint-design-head-v1"
     },
+    "repair-credit": {
+      "kind": "adapter",
+      "sha256": "ac2393291987914a39937d16e9c03ebc6c07c2e2ad2d8682ae513b7214607e54",
+      "files": 20,
+      "bytes": 175140068,
+      "experiment": "gpt-oss-repair-credit-v1"
+    },
+    "rival-policies": {
+      "kind": "adapter",
+      "sha256": "1710dc1320cda2361b14b9edc8a1c1cd6893e19ae165cce20f2fb44e24a052a5",
+      "files": 7,
+      "bytes": 1647829,
+      "experiment": "rivals-policies-v1"
+    },
     "repair": {
       "kind": "adapter",
       "sha256": "5a0ca54979d49e69ba11b1057ddce2801294c81d260f10f70d6419c17a6dc5f0",
@@ -152,6 +184,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 865,
-  "bytes": 7137087676
+  "files": 1193,
+  "bytes": 8542992513
 }
