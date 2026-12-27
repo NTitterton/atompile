@@ -2240,3 +2240,7 @@ A second LAMMPS build checked the forces and potential energies at all 1,516 sav
 ## 2026-12-27 · Select the six-token repair adapter
 
 Checked 24 cached blocks for 3,456 decisions. The [supervised fit](../reports/repair-supervised.json) completed five epochs and 360 updates on GPT-OSS-120B while the existing inference service stayed up. The lowest validation loss was 1.1688 nats per field in epoch five. All six predictions agreed with the target in 230 of 1,152 cases. The performance plateau motivated a [breakdown by measured command effect](repair-training.md#how-many-exact-matches-actually-change-the-machine). These validation counts do not measure repair performance in deployment. Live designer–tester training started from the selected checkpoint.
+
+## 2026-12-27 · Measure the commands without exploration noise
+
+Replayed the discrete choices from all 3,456 Rivals decisions. Ran 5,836 additional launches on training trajectories and 2,836 on the validation seed. Both hosts reproduced the [paired analysis](../reports/rivals-targets.json). The commanded gear retained 537 of 757 improvements from validation winners. A pass diagnosis with no mechanical change matched 273 full answers. The supervised model matched 230, despite diagnosing more cases correctly. This motivates measuring the effect of [changes that worked as written](rivals.md#train-on-changes-that-worked-as-written).

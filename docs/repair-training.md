@@ -41,6 +41,20 @@ python scripts/rival/label_report.py --verify
 
 In the report, `retained_fraction` uses only decisions where the installed winner scored strictly above its parent. It counts how often the command alone also scored above the same parent. `credit_change_on_shared` compares delivery only on starts both the parent and command passed. The training and validation breakdown includes exact prompt, parent and installation overlap. Two simple controls repeat the most common whole reply or the most common token for each field in training. A third assumes all four starts pass and holds the current design. All three predict without seeing the winning target. Imitation accuracy and improved engineering performance answer different questions.
 
+### What survived without the random shift?
+
+Both hosts checked all [3,456 paired labels](../reports/rivals-targets.json). We ran another 8,672 launches for the commands that gave previously unmeasured geometries. The four starts use the original 20 fs step and training conditions.
+
+| Validation action | Score | Better than parent | Worse than parent | Passed starts out of 4,608 |
+| --- | ---: | ---: | ---: | ---: |
+| Keep the parent | 0.3629 | 0 | 0 | 2,984 |
+| Install the winner including its shift | 0.4851 | 757 | 17 | 3,768 |
+| Execute only its six-token command | 0.4448 | 549 | 120 | 3,532 |
+
+**Only 537 of the 757 improvements survived.** Another 12 appeared only after removing the shift. The command changed the parent geometry on 710 of 1,152 decisions. For the other 442, the label may still contain useful diagnostic information. Across 2,820 launches where both parent and command passed, mean credited delivery rose by 0.83 percentage points. The training split retained 1,132 of 1,512 improvements. This is a test of the available labels on the original installations.
+
+The validation trajectories shared no exact prompts or installation vectors with training, although six parent builds recur. The supervised checkpoint [matched 230 targets](#what-did-the-supervised-model-learn), more than repeating the most common answer (221) or independently picking the most common value of each field (72). **Predicting pass and holding the parent scored 273.** The trained model diagnosed 686 cases correctly, compared with 511 for that rule. An exact match does not tell us how much energy reaches the load.
+
 ## What the model can change
 
 Run the pinned [GPT-OSS-120B checkpoint](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a) with its native MXFP4 experts. Train rank-32 LoRA on the query, key, value and output projections in the final block and rank-64 LoRA on the rows for 000 through 060 in the output matrix. Together this gives **851,776 trainable parameters**. The input embedding and all 36 original layers retain their weights. Every legal number is a single vocabulary token. Each field is conditioned on all previous fields.

@@ -172,6 +172,8 @@ print(len(gains), fmean(gains))
 
 After recovery, `python scripts/rival/label_report.py --root runs/recovered-rivals --verify` checks the paired scores and controls against the published summary. It does not launch new simulations.
 
+The [full command check](repair-training.md#what-survived-without-the-random-shift) covers all 3,456 decisions. On the training split, **1,147** commands improved the unshaped score, **935** tied and **222** reduced it. The generated repair set below groups repeated prompts before deciding which commands to keep.
+
 ## Train on changes that worked as written
 
 The [repair-set command](../src/atompile/repair_set.py) prepares two conversational JSON Lines files on a CPU. It needs the Rivals manifest, the two training tables `decisions` and `targets` and four files from `provenance/`. The latter are `layout.json`, `rivals.json`, `catalog.json` and `Diamond_Machine_Parts.LICENSE`. Use the exact Rivals manifest SHA-256 printed at packaging as `DATASET`.

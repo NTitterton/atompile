@@ -1,0 +1,539 @@
+{
+  "plan": "3e22b83879a494e23339cbf2591b9301f603f0aec8b9b19d6f5f4c37ab6259ca",
+  "script": "bdce5777788268aacecba4f21b3f84f81bcfda9c6fc78880288b4b605f55e84a",
+  "measurements": "b543d35e4018949b402598fa42d2e1eb2472bb055bb4393f7eba499b156734da",
+  "split": {
+    "train": {
+      "count": 2304,
+      "selected_parent": 690,
+      "promotions": 1614,
+      "changes": 1468,
+      "distinct_promotions": 1578,
+      "distinct_commands": 1196,
+      "distinct_edits": 996,
+      "new_launches": 5836,
+      "reuse": {
+        "new": 1459,
+        "parent": 836,
+        "winner": 9
+      },
+      "parent": {
+        "mean": 0.33808214504745054,
+        "gain": 0.0,
+        "better": 0,
+        "tied": 2304,
+        "worse": 0,
+        "passes": 5769,
+        "shaped_improvements": 0
+      },
+      "winner": {
+        "mean": 0.46117377659824516,
+        "gain": 0.12309163155079467,
+        "better": 1512,
+        "tied": 762,
+        "worse": 30,
+        "passes": 7300,
+        "shaped_improvements": 1614
+      },
+      "commanded": {
+        "mean": 0.42479254328867877,
+        "gain": 0.08671039824122821,
+        "better": 1147,
+        "tied": 935,
+        "worse": 222,
+        "passes": 6839,
+        "shaped_improvements": 1227
+      },
+      "retained": 1132,
+      "retained_fraction": 0.7486772486772487,
+      "shared_with_parent": 5475,
+      "credit_change_on_shared": 0.009994749787861334
+    },
+    "validation": {
+      "count": 1152,
+      "selected_parent": 347,
+      "promotions": 805,
+      "changes": 710,
+      "distinct_promotions": 786,
+      "distinct_commands": 608,
+      "distinct_edits": 507,
+      "new_launches": 2836,
+      "reuse": {
+        "new": 709,
+        "parent": 442,
+        "winner": 1
+      },
+      "parent": {
+        "mean": 0.3628966287275408,
+        "gain": 0.0,
+        "better": 0,
+        "tied": 1152,
+        "worse": 0,
+        "passes": 2984,
+        "shaped_improvements": 0
+      },
+      "winner": {
+        "mean": 0.4850569396228518,
+        "gain": 0.12216031089531103,
+        "better": 757,
+        "tied": 378,
+        "worse": 17,
+        "passes": 3768,
+        "shaped_improvements": 805
+      },
+      "commanded": {
+        "mean": 0.44481045988392043,
+        "gain": 0.08191383115637965,
+        "better": 549,
+        "tied": 483,
+        "worse": 120,
+        "passes": 3532,
+        "shaped_improvements": 578
+      },
+      "retained": 537,
+      "retained_fraction": 0.7093791281373845,
+      "shared_with_parent": 2820,
+      "credit_change_on_shared": 0.008272336869327912
+    }
+  },
+  "strategies": {
+    "train": {
+      "local": {
+        "count": 576,
+        "selected_parent": 163,
+        "promotions": 413,
+        "changes": 383,
+        "distinct_promotions": 413,
+        "distinct_commands": 465,
+        "distinct_edits": 431,
+        "new_launches": 1512,
+        "reuse": {
+          "new": 378,
+          "parent": 193,
+          "winner": 5
+        },
+        "parent": {
+          "mean": 0.22670661887077984,
+          "gain": 0.0,
+          "better": 0,
+          "tied": 576,
+          "worse": 0,
+          "passes": 1076,
+          "shaped_improvements": 0
+        },
+        "winner": {
+          "mean": 0.3229358273018235,
+          "gain": 0.09622920843104371,
+          "better": 351,
+          "tied": 208,
+          "worse": 17,
+          "passes": 1411,
+          "shaped_improvements": 413
+        },
+        "commanded": {
+          "mean": 0.28852810488018005,
+          "gain": 0.0618214860094002,
+          "better": 261,
+          "tied": 249,
+          "worse": 66,
+          "passes": 1290,
+          "shaped_improvements": 307
+        },
+        "retained": 252,
+        "retained_fraction": 0.717948717948718,
+        "shared_with_parent": 993,
+        "credit_change_on_shared": 0.007278957456283733
+      },
+      "frozen": {
+        "count": 576,
+        "selected_parent": 185,
+        "promotions": 391,
+        "changes": 353,
+        "distinct_promotions": 391,
+        "distinct_commands": 337,
+        "distinct_edits": 282,
+        "new_launches": 1412,
+        "reuse": {
+          "new": 353,
+          "parent": 223
+        },
+        "parent": {
+          "mean": 0.3755896238421404,
+          "gain": 0.0,
+          "better": 0,
+          "tied": 576,
+          "worse": 0,
+          "passes": 1550,
+          "shaped_improvements": 0
+        },
+        "winner": {
+          "mean": 0.5077036466688187,
+          "gain": 0.1321140228266783,
+          "better": 373,
+          "tied": 200,
+          "worse": 3,
+          "passes": 1938,
+          "shaped_improvements": 391
+        },
+        "commanded": {
+          "mean": 0.4758751358521062,
+          "gain": 0.10028551200996587,
+          "better": 291,
+          "tied": 240,
+          "worse": 45,
+          "passes": 1838,
+          "shaped_improvements": 308
+        },
+        "retained": 289,
+        "retained_fraction": 0.774798927613941,
+        "shared_with_parent": 1490,
+        "credit_change_on_shared": 0.012172530519737603
+      },
+      "direct": {
+        "count": 576,
+        "selected_parent": 151,
+        "promotions": 425,
+        "changes": 385,
+        "distinct_promotions": 425,
+        "distinct_commands": 343,
+        "distinct_edits": 281,
+        "new_launches": 1528,
+        "reuse": {
+          "new": 382,
+          "parent": 191,
+          "winner": 3
+        },
+        "parent": {
+          "mean": 0.40798828244137564,
+          "gain": 0.0,
+          "better": 0,
+          "tied": 576,
+          "worse": 0,
+          "passes": 1642,
+          "shaped_improvements": 0
+        },
+        "winner": {
+          "mean": 0.5455642270866575,
+          "gain": 0.1375759446452819,
+          "better": 418,
+          "tied": 156,
+          "worse": 2,
+          "passes": 2047,
+          "shaped_improvements": 425
+        },
+        "commanded": {
+          "mean": 0.5087298282264686,
+          "gain": 0.10074154578509294,
+          "better": 321,
+          "tied": 202,
+          "worse": 53,
+          "passes": 1939,
+          "shaped_improvements": 329
+        },
+        "retained": 320,
+        "retained_fraction": 0.7655502392344498,
+        "shared_with_parent": 1571,
+        "credit_change_on_shared": 0.01230667662225351
+      },
+      "league": {
+        "count": 576,
+        "selected_parent": 191,
+        "promotions": 385,
+        "changes": 347,
+        "distinct_promotions": 385,
+        "distinct_commands": 285,
+        "distinct_edits": 230,
+        "new_launches": 1384,
+        "reuse": {
+          "new": 346,
+          "parent": 229,
+          "winner": 1
+        },
+        "parent": {
+          "mean": 0.3420440550355064,
+          "gain": 0.0,
+          "better": 0,
+          "tied": 576,
+          "worse": 0,
+          "passes": 1501,
+          "shaped_improvements": 0
+        },
+        "winner": {
+          "mean": 0.46849140533568107,
+          "gain": 0.12644735030017473,
+          "better": 370,
+          "tied": 198,
+          "worse": 8,
+          "passes": 1904,
+          "shaped_improvements": 385
+        },
+        "commanded": {
+          "mean": 0.4260371041959602,
+          "gain": 0.08399304916045383,
+          "better": 274,
+          "tied": 244,
+          "worse": 58,
+          "passes": 1772,
+          "shaped_improvements": 283
+        },
+        "retained": 271,
+        "retained_fraction": 0.7324324324324324,
+        "shared_with_parent": 1421,
+        "credit_change_on_shared": 0.007053054811035722
+      }
+    },
+    "validation": {
+      "local": {
+        "count": 288,
+        "selected_parent": 82,
+        "promotions": 206,
+        "changes": 193,
+        "distinct_promotions": 206,
+        "distinct_commands": 223,
+        "distinct_edits": 201,
+        "new_launches": 772,
+        "reuse": {
+          "new": 193,
+          "parent": 95
+        },
+        "parent": {
+          "mean": 0.2932568280265495,
+          "gain": 0.0,
+          "better": 0,
+          "tied": 288,
+          "worse": 0,
+          "passes": 636,
+          "shaped_improvements": 0
+        },
+        "winner": {
+          "mean": 0.40026197680274866,
+          "gain": 0.10700514877619918,
+          "better": 185,
+          "tied": 94,
+          "worse": 9,
+          "passes": 821,
+          "shaped_improvements": 206
+        },
+        "commanded": {
+          "mean": 0.3649252870326668,
+          "gain": 0.0716684590061173,
+          "better": 136,
+          "tied": 117,
+          "worse": 35,
+          "passes": 751,
+          "shaped_improvements": 153
+        },
+        "retained": 133,
+        "retained_fraction": 0.7189189189189189,
+        "shared_with_parent": 589,
+        "credit_change_on_shared": 0.006896372397545426
+      },
+      "frozen": {
+        "count": 288,
+        "selected_parent": 95,
+        "promotions": 193,
+        "changes": 168,
+        "distinct_promotions": 193,
+        "distinct_commands": 168,
+        "distinct_edits": 142,
+        "new_launches": 672,
+        "reuse": {
+          "new": 168,
+          "parent": 120
+        },
+        "parent": {
+          "mean": 0.40354964320069797,
+          "gain": 0.0,
+          "better": 0,
+          "tied": 288,
+          "worse": 0,
+          "passes": 816,
+          "shaped_improvements": 0
+        },
+        "winner": {
+          "mean": 0.5221177361129001,
+          "gain": 0.11856809291220222,
+          "better": 186,
+          "tied": 99,
+          "worse": 3,
+          "passes": 994,
+          "shaped_improvements": 193
+        },
+        "commanded": {
+          "mean": 0.4785718703238921,
+          "gain": 0.07502222712319412,
+          "better": 135,
+          "tied": 126,
+          "worse": 27,
+          "passes": 945,
+          "shaped_improvements": 137
+        },
+        "retained": 133,
+        "retained_fraction": 0.7150537634408602,
+        "shared_with_parent": 779,
+        "credit_change_on_shared": 0.009827629468036992
+      },
+      "direct": {
+        "count": 288,
+        "selected_parent": 88,
+        "promotions": 200,
+        "changes": 179,
+        "distinct_promotions": 200,
+        "distinct_commands": 171,
+        "distinct_edits": 145,
+        "new_launches": 712,
+        "reuse": {
+          "new": 178,
+          "parent": 109,
+          "winner": 1
+        },
+        "parent": {
+          "mean": 0.41922785019622705,
+          "gain": 0.0,
+          "better": 0,
+          "tied": 288,
+          "worse": 0,
+          "passes": 825,
+          "shaped_improvements": 0
+        },
+        "winner": {
+          "mean": 0.5359642417843848,
+          "gain": 0.11673639158815788,
+          "better": 193,
+          "tied": 94,
+          "worse": 1,
+          "passes": 1014,
+          "shaped_improvements": 200
+        },
+        "commanded": {
+          "mean": 0.5104280010431346,
+          "gain": 0.09120015084690757,
+          "better": 147,
+          "tied": 114,
+          "worse": 27,
+          "passes": 977,
+          "shaped_improvements": 150
+        },
+        "retained": 145,
+        "retained_fraction": 0.7512953367875648,
+        "shared_with_parent": 788,
+        "credit_change_on_shared": 0.009607454767997585
+      },
+      "league": {
+        "count": 288,
+        "selected_parent": 82,
+        "promotions": 206,
+        "changes": 170,
+        "distinct_promotions": 206,
+        "distinct_commands": 151,
+        "distinct_edits": 128,
+        "new_launches": 680,
+        "reuse": {
+          "new": 170,
+          "parent": 118
+        },
+        "parent": {
+          "mean": 0.3355521934866887,
+          "gain": 0.0,
+          "better": 0,
+          "tied": 288,
+          "worse": 0,
+          "passes": 707,
+          "shaped_improvements": 0
+        },
+        "winner": {
+          "mean": 0.4818838037913735,
+          "gain": 0.14633161030468483,
+          "better": 193,
+          "tied": 91,
+          "worse": 4,
+          "passes": 939,
+          "shaped_improvements": 206
+        },
+        "commanded": {
+          "mean": 0.4253166811359883,
+          "gain": 0.08976448764929962,
+          "better": 131,
+          "tied": 126,
+          "worse": 31,
+          "passes": 859,
+          "shaped_improvements": 138
+        },
+        "retained": 126,
+        "retained_fraction": 0.6528497409326425,
+        "shared_with_parent": 664,
+        "credit_change_on_shared": 0.006083778488806538
+      }
+    }
+  },
+  "overlap": {
+    "prompt": {
+      "train": 2217,
+      "validation": 1114,
+      "common": 0,
+      "seen": 0
+    },
+    "parent": {
+      "train": 1551,
+      "validation": 772,
+      "common": 6,
+      "seen": 35
+    },
+    "stress": {
+      "train": 987,
+      "validation": 500,
+      "common": 0,
+      "seen": 0
+    },
+    "command": {
+      "train": 1196,
+      "validation": 608,
+      "common": 152,
+      "seen": 614
+    },
+    "edit": {
+      "train": 996,
+      "validation": 507,
+      "common": 148,
+      "seen": 695
+    }
+  },
+  "validation_baselines": {
+    "n": 1152,
+    "mode": "000000059000000000",
+    "repeat": {
+      "complete": 221,
+      "fields": {
+        "fault": 511,
+        "driver": 780,
+        "follower": 1014,
+        "span": 692,
+        "axial": 638,
+        "clock": 851
+      }
+    },
+    "by_field": "005000059000000000",
+    "independent": {
+      "complete": 72,
+      "fields": {
+        "fault": 490,
+        "driver": 780,
+        "follower": 1014,
+        "span": 692,
+        "axial": 638,
+        "clock": 851
+      }
+    },
+    "hold": {
+      "complete": 273,
+      "fields": {
+        "fault": 511,
+        "driver": 1019,
+        "follower": 1099,
+        "span": 692,
+        "axial": 638,
+        "clock": 851
+      }
+    }
+  }
+}
