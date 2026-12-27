@@ -257,6 +257,12 @@ These intervals resample complete requests with equal representation of the star
 
 ## Export and load the adapter
 
+To use the [released adapter](https://huggingface.co/nicktitterton/nanollm/tree/repair) from a checkout with the Hub extra, run the download below. Skip the build. Set `MODEL` to the manifest digest listed under [the CPU check](#check-the-peft-layout-on-cpu).
+
+```sh
+python scripts/download_experiments.py repair
+```
+
 The [export command](../scripts/workshop/export.py) requires the completed fit, league, comparison and published selection hash. It rejects practice runs. It checks every supervised checkpoint hash, replays promotions and compares the model digests to the frozen decision file. The CPU loader needs the GPT-OSS tokenizer during export. Keep the training run and both sets of measurements until these checks are complete.
 
 ```sh
@@ -284,7 +290,7 @@ nanollm repair runs/example --example artifacts/experiments/repair/example.json 
 
 ### Use an existing Transformers model
 
-If GPT-OSS-120B already fits on your inference machine, [RepairPolicy](../src/nanollm/workshop/transformers_policy.py) can attach the PEFT weights to a loaded causal language model. Start in the project checkout with the `train` extra. Provide a fresh GPT-OSS-120B `base` and its matching Transformers `tokenizer` from [the pinned revision](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a). Load the exact local package with `scripts/download_experiments.py repair` once available. Set `MODEL` to its manifest digest.
+If GPT-OSS-120B already fits on your inference machine, [RepairPolicy](../src/nanollm/workshop/transformers_policy.py) can attach the PEFT weights to a loaded causal language model. Start in the project checkout with the `train` extra. Provide a fresh GPT-OSS-120B `base` and its matching Transformers `tokenizer` from [the pinned revision](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a). Load the exact local package with `python scripts/download_experiments.py repair`. Set `MODEL` to its manifest digest.
 
 ```python
 from nanollm.workshop.transformers_policy import RepairPolicy
@@ -341,6 +347,20 @@ python scripts/workshop/pack.py recover --sha256 "$DATASET" --out runs/repair-re
 ```
 
 The [receipt reader](../src/nanollm/workshop/evidence.py) permits only a fixed list of JSON and compressed JSON files and bounds the decompressed sizes. The [league audit](../src/nanollm/workshop/experience.py) replays the tester updates, sampled token choices, all rewards and promotions. The [evaluation audit](../src/nanollm/workshop/dataset.py) reproduces the paired estimates from the two sets of saved trials and checks the derived tables. This procedure does not recompute GPT-OSS probabilities, its gradients or any atomic integration.
+
+### Download the measured game
+
+The [Repairs dataset](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) contains 88 rotor drawings, 288 training decisions, 1,152 replies and 5,760 training launches. Across all policy comparisons, 1,248 two-edit sessions refer to 192 original installations. The 11,520 fine trial rows count assignments to policies. Several policies use exactly the same measurement. Group by the original session index before comparing strategies.
+
+```sh
+python scripts/download_experiments.py repairs
+DATASET=355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f
+python scripts/workshop/pack.py audit --sha256 "$DATASET" --verify
+python scripts/workshop/contrast.py --dataset-sha256 "$DATASET" --verify
+python scripts/workshop/preferences.py pairs --dataset-sha256 "$DATASET" --verify
+```
+
+The [archive replay](../reports/repairs-audit.json) reconstructed 3,598 training and test receipts on each computer. The last two commands use just the training tables to reproduce the diversity counts and preference pairing.
 
 ## Do the readings change the repair?
 

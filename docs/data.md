@@ -395,7 +395,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 18 additional datasets and 4 experimental model releases. Both hosts verified all 578 files, 6,982,461,972 bytes. These folders live under `artifacts/experiments`. The datasets occupy 6,791,981,670 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 19 additional datasets and 5 experimental model releases. Both hosts verified all 865 files, 7,137,087,676 bytes. These folders live under `artifacts/experiments`. The datasets occupy 6,829,606,312 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -410,6 +410,7 @@ The [research index](../reports/experiments.json) covers 18 additional datasets 
 | [bevel-launch](bevel-launch.md#follow-one-shaft-through-the-frames) | 46 trajectories, 2,280,046 samples, 1,510 atomic frames with forces and velocities | Check how a flexible shaft twists when the motor reads its speed at the end |
 | [bevel-flex](bevel-flex.md#read-the-contact-pairs) | 387 initial structures, 766 minimized structures and 11,595,708 force vectors | Study the effect of relaxing both gears and bearings at a frozen shaft angle |
 | [edited-fields](joint-design.md#read-the-edited-atom-positions) | 15 gear pairs, 137,592,000 stationary poses and 227,700 motion estimates | Reconstruct each cut and learn how changes to the teeth affect force and torque |
+| [repairs](repair-training.md#replay-the-data-without-a-gpu) | 288 self-play decisions, 1,152 replies, 5,760 training launches, 1,248 two-edit sessions across policies | Study the influence of simulator feedback, or recover the exact commands and compare transfer on 192 requests |
 | [joint-design](joint-design.md#play-the-joint-design-game) | 320 gear briefs, 21,932 direct launches, two eight-way choices with four measured stresses | Train a designer and a tester, or reconstruct each seated assembly |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |

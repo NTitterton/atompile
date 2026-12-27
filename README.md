@@ -40,7 +40,7 @@ On [S8–H16](docs/joint-design.md#what-changed-on-the-112-reserved-requests), a
 
 **Can the model repair a failed machine?** Given two edits, [GPT-OSS-120B](docs/repair-training.md#did-self-play-improve-repairs) passed 215 of 384 launches after the installation changed. Supervised training raised that to 281, then live self-play reached 294. On the 276 launches both trained policies passed, they delivered the same energy fraction. A fixed rule passed 308. The extra benefit of self-play remains uncertain.
 
-[Try an edit on your CPU](docs/repairs.md#make-two-edits-on-a-cpu) · [See how to measure a flexible launch](docs/bevel-launch.md) · [Compare two force models on the same coordinates](docs/bevel-forces.md) · [Browse the studies](docs/INDEX.md)
+[Get the repair adapters](https://huggingface.co/nicktitterton/nanollm/tree/repair) · [Train on the measured game](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) · [Try an edit on your CPU](docs/repairs.md#make-two-edits-on-a-cpu) · [See how to measure a flexible launch](docs/bevel-launch.md) · [Compare two force models on the same coordinates](docs/bevel-forces.md) · [Browse the studies](docs/INDEX.md)
 
 <details>
 <summary>How full turns, contact measurements and motion estimates changed the ranking</summary>

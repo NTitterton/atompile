@@ -1,0 +1,28 @@
+{
+  "dataset": "355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f",
+  "tables": "4cc5e84f66ba84363c144edcebad3da8dd9438d1f4da5d44c9338a1768142670",
+  "selection": "8775532cffaf66f5593b60027d751a8a37e8d814ef0715a997eacccf4800f187",
+  "controls": "eb9b700832f3136ca84000c5cad213abc3d40fad773fe47ee5f097a68a0bd326",
+  "models": {
+    "supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+    "updates": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "base": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "sft": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+    "league": "2ca36e014570b567a15491f8bb902528963ed4e980e2bbf75cfe25e2e7417fba"
+  },
+  "counts": {
+    "rotors": 88,
+    "sites": 705616,
+    "bonds": 1066064,
+    "decisions": 288,
+    "replies": 1152,
+    "offers": 9216,
+    "launches": 5760,
+    "sessions": 1248,
+    "edits": 2496,
+    "attempts": 14976,
+    "deployed": 2880,
+    "trials": 11520,
+    "receipts": 3598
+  }
+}

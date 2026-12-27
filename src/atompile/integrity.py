@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "repairs",
     "bevel-forces",
     "bevel-launch",
     "full-turns",
@@ -95,6 +96,7 @@ MODEL_LAYOUTS = {
 }
 HEADS = {
     "joint-head": JOINT_HEAD,
+    "repair": REPAIR,
     "placement-head": "placement-labels-v1",
     "cycle-head": "drive-teaching-v1",
     "full-head": FULL_HEAD,

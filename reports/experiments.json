@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "repairs": {
+      "kind": "dataset",
+      "sha256": "355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f",
+      "files": 272,
+      "bytes": 37624642
+    },
     "bevel-forces": {
       "kind": "dataset",
       "sha256": "1f4a0780a6274cd1df002fe62bf9d4007a0424dbd8c00e4e26124f1330ffb4eb",
@@ -117,6 +123,13 @@
       "bytes": 10769109,
       "experiment": "joint-design-head-v1"
     },
+    "repair": {
+      "kind": "adapter",
+      "sha256": "5a0ca54979d49e69ba11b1057ddce2801294c81d260f10f70d6419c17a6dc5f0",
+      "files": 15,
+      "bytes": 117001062,
+      "experiment": "gpt-oss-repair-v1"
+    },
     "placement-head": {
       "kind": "adapter",
       "sha256": "87b9cb315cd3d75d925081fb724f21968355cd6af5f3c14d405831217c6e6449",
@@ -139,6 +152,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 578,
-  "bytes": 6982461972
+  "files": 865,
+  "bytes": 7137087676
 }

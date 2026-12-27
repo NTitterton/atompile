@@ -164,7 +164,118 @@ def joint_adapter(folder, reports):
     return receipt
 
 
+def repair_pair(root, reports, name, source_map, model, model_card, model_sha):
+    """Bind the language or geometry policy to its data, analysis and audit."""
+    record = read(reports / f"{name}-dataset.json")
+    audit = read(reports / f"{name}-audit.json")
+    folder = root / name
+    origin = folder / "provenance"
+    paths = {
+        **{f"{k}.json": Path(f"configs/{k}.json") for k in ("rivals", "robust", "joint-design")},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        **source_map,
+    }
+    inputs = {k: digest(src) for k, src in paths.items()}
+    counts = record["dataset"].get("counts", record.get("counts"))
+    check = integrity.verify(root / model, sha256=model_sha)
+    settings = "rivals.json" if name == "rivals" else "repair-training.json"
+    expected = {k: inputs[k] for k in ("selection.json", "results.json")}
+    expected.update({"settings.json": inputs[settings], "README.md": model_card})
+    if (
+        record["sources"] != inputs
+        or any(digest(origin / k) != sha for k, sha in inputs.items())
+        or record["dataset"]["sha256"] != audit["dataset"]
+        or audit["selection"] != inputs["selection.json"]
+        or {k: sum(v.values()) for k, v in counts.items()} != audit["counts"]
+        or check["experiment"] != integrity.HEADS[model]
+        or any(digest(root / model / file) != value for file, value in expected.items())
+        or model_card != digest(Path(f"cards/{model}.md"))
+    ):
+        raise ValueError("Changed machine data, selections or weights")
+    return check, record, audit, inputs, counts
+
+
+def repair_sources(names):
+    paths = {f"nanollm.{s}": Path("src/nanollm") / (s.replace(".", "/") + ".py") for s in names}
+    return dict(
+        protocol=digest(Path("configs/repair-training.json")),
+        modules={k: digest(v) for k, v in paths.items()},
+    )
+
+
+def repair_adapter(folder, reports):
+    data = read(reports / "repair-export.json")
+    tests = read(reports / "repair-peft.json")
+    layout = read(reports / "repair-transformers.json")
+    files = {
+        "repair-training.json": Path("configs/repair-training.json"),
+        "repairs.json": Path("configs/repairs.json"),
+        "selection.json": reports / "repair-training-selection.json",
+        "results.json": reports / "repair-training.json",
+        "controls-selection.json": reports / "repairs-selection.json",
+        "controls-results.json": reports / "repairs.json",
+    }
+    receipt, record, audit, inputs, counts = repair_pair(
+        folder.parent, reports, "repairs", files, "repair", data["card"], data["model"]["sha256"]
+    )
+    code = Path("src/nanollm/workshop")
+    scripts = [
+        "rival.program",
+        "rival.session",
+        "workshop.traces",
+        "workshop.assess",
+        "workshop.experience",
+        "workshop.evaluations",
+        "workshop.evidence",
+    ]
+    sources = [
+        "workshop.adapter",
+        "posttrain.decoder",
+        "workshop.traces",
+        "workshop.head",
+        "workshop.supervised",
+        "workshop.assess",
+        "workshop.compare",
+    ]
+    if (
+        receipt != data["model"]
+        or receipt != tests["model"]
+        or receipt != layout["model"]
+        or layout["reader"] != digest(code / "transformers_policy.py")
+        or layout["script"] != digest(Path("scripts/workshop/hf_probe.py"))
+        or set(layout["factors"]) != {"league", "sft"}
+        or any(len(items) != 10 for items in layout["factors"].values())
+        or set(layout["prompts"]) != {"base", "sft", "league"}
+        or any(len(rows) != 2 for rows in layout["prompts"].values())
+        or data["settings"] != inputs["repair-training.json"]
+        or data["selection"] != audit["selection"]
+        or data["results"] != inputs["results.json"]
+        or data["models"] != read(files["selection.json"])["models"]
+        or data["models"] != record["models"]
+        or data["models"] != audit["models"]
+        or data["sources"] != repair_sources(sources)
+        or data["export"] != digest(code / "publication.py")
+        or record["scripts"] != repair_sources(scripts)
+        or record["package"] != digest(code / "dataset.py")
+        or record["card"] != digest(Path("cards/repairs.md"))
+        or tests["script"] != digest(code / "peft_check.py")
+        or tests["parameters"] != 851776
+        or tests["zero_rows"] != 201027
+        or audit["controls"] != inputs["controls-selection.json"]
+        or counts["decisions"] != {"train": 288}
+        or counts["launches"] != {"train": 5760}
+        or counts["sessions"] != {"test": 1248}
+        or counts["trials"] != {"test": 11520}
+    ):
+        raise ValueError("Changed repairs archive, GPT-OSS factors or policy choice")
+    return receipt
+
+
 def adapter(folder, name, reports, machines, robust):
+    if name == "repair":
+        return repair_adapter(folder, reports)
     if name == "joint-head":
         return joint_adapter(folder, reports)
     if name == "full-head":
@@ -653,6 +764,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "repairs": read(reports / "repairs-dataset.json")["dataset"],
         "bevel-forces": read(reports / "bevel-forces-dataset.json"),
         "bevel-launch": read(reports / "bevel-launch-dataset.json"),
         "joint-design": read(reports / "joint-dataset.json"),

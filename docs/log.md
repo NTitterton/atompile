@@ -2371,3 +2371,7 @@ Both computers verified the two 360-update [masked fits](repair-credit.md#how-di
 ## 2026-12-27 · Measure transfer after two edits
 
 Both computers verified the [first 96 requests](repair-training.md#did-self-play-improve-repairs) on the fresh 5 fs installations. GPT-OSS passed 215 out of 384 launches, supervision 281, self-play 294 and the fixed rule 308. The primary score difference for self-play over supervision was +0.0162 [−0.0039, 0.0377]. On 276 common passes their energy delivery was identical.
+
+## 2026-12-27 · Share the first two repair policies
+
+Published [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) with the 1,152 training replies, 88 rotor drawings, 1,248 two-step sessions across policies and 3,598 replay receipts. The [repair model release](https://huggingface.co/nicktitterton/nanollm/tree/repair) includes separate supervised and self-play adapters. Both hosts reconstructed the comparisons, loaded the exported tensors through PEFT and checked all six example prompts. A signed-out client verified both sets of weights and streamed the first three training examples. The [CPU replay](repair-training.md#export-and-load-the-adapter) recovered one passing start out of four.

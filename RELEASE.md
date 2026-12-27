@@ -126,7 +126,7 @@ python scripts/check_hub_v1.py preferences nanollm
 
 ## Download the follow-up experiments
 
-The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches and an [independent registry](reports/hub-experiments.json). Their inputs overlap v1. Each adapter is a separate experiment on the same GPT-OSS base.
+The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches and an [independent registry](reports/hub-experiments.json). Their inputs overlap v1. The language adapters share a GPT-OSS base. The geometry and control policies have separate readers.
 
 | Dataset branch | What to use it for |
 | --- | --- |
@@ -141,6 +141,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [bevel-launch](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-launch) | Follow [end and tooth speeds](docs/bevel-launch.md#when-does-the-shaft-end-turn-backward) during a quarter pitch of flexible motion, 1.34 GB |
 | [bevel-flex](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-flex) | Recover [AIREBO forces](docs/bevel-flex.md#did-the-selected-mounting-reduce-the-force-after-relaxation) before and after relaxation, 519 MB |
 | [edited-fields](https://huggingface.co/datasets/nicktitterton/atompile/tree/edited-fields) | Compare 14 [edits to two rotors](docs/joint-design.md#read-the-edited-atom-positions) against the intact pair at 9,172,800 poses each, 3.86 GB |
+| [repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) | [Analyze each edit](docs/repair-training.md#replay-the-data-without-a-gpu) from GPT-OSS self-play and replay the two-step comparison on unfamiliar installations |
 | [joint-design](https://huggingface.co/datasets/nicktitterton/atompile/tree/joint-design) | Use [measured payoffs](docs/joint-design.md#play-the-joint-design-game) for edited gears and 2,576 test decisions, 10.69 MB |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
@@ -148,6 +149,8 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [contact-training](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-training) | Train on 2,141 local force questions near selected hydrocarbon contacts |
 | [moving-contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/moving-contacts) | Inspect force estimates for the same fragments during motion |
 | [matched](https://huggingface.co/datasets/nicktitterton/atompile/tree/matched) | Compare questions with the same element patterns and different correct answers |
+
+The [repair branch](https://huggingface.co/nicktitterton/nanollm/tree/repair) includes two GPT-OSS-120B adapters. The root contains the self-play policy. Use `imitation/` for supervision alone. [Run a fresh repair](docs/repair-training.md#export-and-load-the-adapter) or use the saved two attempts with the CPU simulator. [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) includes losing attempts, conditional probabilities, drawings and a separate test on new installations.
 
 The [placement-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/placement-head) learned from placements that passed all short conditions. The [cycle-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/cycle-head) used a second comparison over complete cycles. Neither displaced the original [general placement model](https://huggingface.co/nicktitterton/nanollm) on the original tasks. Both fit the output layer on fixed GPT-OSS states.
 
@@ -164,6 +167,7 @@ python scripts/download_experiments.py
 python scripts/download_experiments.py robust placement-head
 python scripts/download_experiments.py full-turns full-head
 python scripts/download_experiments.py joint-design joint-head
+python scripts/download_experiments.py repairs repair
 atompile verify artifacts/experiments/robust --index reports/experiments.json
 python scripts/download_experiments.py --all --check-hub artifacts/checked-supplements.json
 ```
