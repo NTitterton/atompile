@@ -1,0 +1,83 @@
+{
+  "version": "bevel-forces-v1",
+  "question": "Does a second force model agree about the change in load between mountings, at identical coordinates before and after AIREBO relaxation?",
+  "design": "Retrospective force comparison on public Bevel Flex. No new design selection. Only cold state 128-1858-anchors was inspected with the second model before specifying the warm comparison.",
+  "source": {
+    "dataset": "bevel-flex",
+    "manifest": "120dc44073f008d05812c68a49b377c1e513e46afbabb22c81fcf1c587dd29bc",
+    "stage": "testing",
+    "reference": 1280,
+    "selected": 1858,
+    "states": [
+      "rigid",
+      "anchors"
+    ],
+    "eligible": "Require AIREBO forces. Record exclusions. Expect two rejected starts, each without a relaxed endpoint.",
+    "placements": 32,
+    "directions": [
+      1,
+      -1
+    ],
+    "sources": [
+      1280,
+      1858
+    ],
+    "states_with_forces": 508
+  },
+  "potential": {
+    "model": "isayevlab/aimnet2-wb97m-d3",
+    "revision": "9f251a1400101048e2a71f4d28e3c5116bde18eb",
+    "calculator": "0.2.6",
+    "device": "cpu",
+    "members": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "boundary": "One neutral nonperiodic system in original CAD order and world coordinates, float32 positions. Single points only.",
+    "dsf_alpha": 0.2,
+    "dsf_cutoff_angstrom": 15,
+    "d3_cutoff_angstrom": 15
+  },
+  "checks": {
+    "cold_id": "128-1858-anchors",
+    "native_prefixes": [
+      252,
+      504,
+      1300
+    ],
+    "max_stock_ev": 0.002,
+    "max_stock_ev_a": 0.002,
+    "rotation": "Reverse site order, cyclically permute coordinates then translate by [0.125, -0.25, 0.5] angstrom",
+    "max_transform_ev": 0.02,
+    "max_transform_ev_a": 0.01,
+    "max_transform_side_nn": 0.01,
+    "max_imbalance_nn": 0.003,
+    "translation": "Shift output rotor and support along positive world y and compare the resultant with the negative central energy difference.",
+    "translation_step_angstrom": 0.03125,
+    "max_slope_ev_a": 0.08,
+    "dsf_sensitivity": [
+      0.15,
+      0.25
+    ]
+  },
+  "analysis": {
+    "quantity": "Norm in nN of the force on output gear and its tube combined, using the vector mean across checkpoints before taking norms.",
+    "primary": "Selected minus reference after AIREBO relaxation, same peak angles, both signs and both peak sources equally weighted. Average within each complete installation then across installations. Compare with the AIREBO contrast on those installations. Also report each member.",
+    "secondary": [
+      "Starting poses",
+      "Each design at its own recorded angles",
+      "Per-state direction, vector mismatch and ensemble spread",
+      "RMS norm over all free atoms and site of the peak residual force"
+    ],
+    "pairing": "Exclude incomplete installations from corresponding contrasts. Preserve all force rows for diagnostics. No resampling of atoms, members, poses or directions as independent outcomes.",
+    "resamples": 8192,
+    "seed": 12270753,
+    "percentiles": [
+      5,
+      95
+    ],
+    "scope": "Other model predictions far outside the tested size range. Neither force field supplies experimental validation. AIREBO relaxations are not AIMNet2 minima."
+  }
+}

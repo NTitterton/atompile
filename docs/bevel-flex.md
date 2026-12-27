@@ -42,6 +42,8 @@ Reject a pose for the paired comparison if any intended interface drops below 0.
 
 For the main comparison use the marked anchors. Subtract the pilot force from the selected force at each common pose. First average the four differences within each complete installation, then average across installations. For the interval resample whole installations 8,192 times with replacement and take the 5th and 95th percentiles. Report the other support, the two builds at their own peak poses and the tube control separately. Track how far the rims turn during relaxation. Exclude the cold example from all comparisons.
 
+The [independent force comparison](bevel-forces.md) applies a second model to the same initial and final coordinates, using the original anchors.
+
 ## Pilot check
 
 A diagnostic at the pilot mounting used 36 ps per tooth and 810 pN nm. The largest forward mesh reaction appeared at 7.745 ps. With the original anchors, the reaction fell from 6.092 to 0.431 nN as the atoms settled. The drive rim shifted by −0.48° and the output rim by +0.41°. The largest site displacement was 1.47 Å. The norm of the free forces reached 0.00460 eV/Å after 274 iterations. The number of extra C–H pairs inside 1.8 Å rose from zero to 67, all within individual gears and at distances above 1.78 Å. This example set the convergence and compute budget.

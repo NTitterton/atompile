@@ -2048,3 +2048,7 @@ The [joint command](joint-design.md#ask-for-an-edited-assembly) retrieves up to 
 Fixed the disk reserve check on downloads resumed partway through a block. A test simulates a full disk after 256 more blocks and checks that the next request starts at the saved byte. Synchronized the transfer counter used by parallel workers.
 
 New builds validate site types, coordinates, sizes and poses at the contact entry point. The [numerical kernel](../src/nanollm/gears/contact.c) behind published receipts is unchanged. The [private build test](../tests/test_kernel_bounds.py) reproduced every output for 64 valid poses and rejected invalid inputs. Coincident bearing sites and nonfinite centers now fail explicitly. All 35 focused checks passed on both machines, including a separate Linux run with the LAMMPS path set. The Linux joint policy replay also matched all 5,120 decisions.
+
+## 2026-12-27 · Compare a second force model on a whole bevel assembly
+
+Registered [508 fixed coordinates](bevel-forces.md) and four AIMNet2 members. The ordinary sparse evaluation exceeded the CPU memory budget at 10,092 atoms. Added a [direct neighbor sum](../src/nanollm/neural_contract.c) with both input derivatives and checked it against Torch on two systems. Ten tests passed on each. The cold control missed the limits for total energy under a rigid transformation and the slope under a relative displacement. Retained the [failed check](../reports/bevel-force-checks.json). No warm prediction entered the comparison.

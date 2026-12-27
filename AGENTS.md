@@ -39,6 +39,7 @@ Keep the two training environments separate. The checkout's uv lock uses CPU Tor
 | Optional rigid trajectory approximation | `sh scripts/build-surrogate.sh` | `gears/surrogate.c` |
 | Fast turns, bevel gears and interactive motor control | Temporary build on first use | `fast_turn`, `right_angle`, `motor` and `interactive` |
 | Portable demos and matches | Temporary build in `demo.kernels` | Contact and trajectory kernels plus `coupled` for motor runs |
+| Sparse neural force check | Temporary build in `neural_contract.library` | CPU feature sums and first derivatives in `neural_contract.c` |
 | Flexible gear and nanotube studies | [LAMMPS build and potential](docs/bevel-flex.md#reproduce-the-comparison) | External engine. Set `NANOLLM_LMP` and `NANOLLM_CH` for a nondefault installation |
 
 Use a C11 compiler. Build in a fresh checkout when another experiment is using the installed libraries. Use the Python interfaces for array and unit validation. The original numerical source `gears/contact.c` is pinned in earlier measurements. Compile the checked entry point for new work. `pytest -q tests/test_kernel_bounds.py` builds both in isolation and compares their valid outputs.

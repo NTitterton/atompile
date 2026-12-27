@@ -1,0 +1,52 @@
+# Do two force models agree on the right-angle gears?
+
+The [relaxation study](bevel-flex.md) placed the pilot and the selected build at the same angles. At fixed supports, a large difference in tooth forces nearly vanished as the atoms moved. AIREBO both chose the final coordinates and supplied those forces. Here a second model evaluates the **same coordinates**. All 10,092 atoms remain present.
+
+**This is an extrapolation test.** The [AIMNet2 authors](https://github.com/isayevlab/aimnetcentral/blob/main/docs/models/aimnet2.md#limitations) describe validation up to about 100 heavy atoms in molecules. This machine contains 6,640 carbon atoms and 3,452 hydrogens. Large disagreement is reason to question a prediction. A small spread would still leave possible errors shared by all four models. No electronic calculation of the whole assembly is available here.
+
+## What is fixed?
+
+- Use the [public force and position tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-flex) with their [pinned manifest](../reports/bevel-flex-dataset.json). Preserve the test split. This second comparison was specified after the AIREBO analysis.
+- Use the pilot 1280 and selection 1858 on the same 32 installations. For each rotation direction take the two angles at the pilot's maximum mesh reaction, then the two at the selection's maximum reaction. Reuse both builds at every angle pair. The two cases with reactive overlap on the selected build have no eligible comparison there.
+- For each eligible pose evaluate the initial geometry and the AIREBO minimum with the original tube anchors held. This gives **508 structures**, 254 in each condition. Use all four [AIMNet2 ωB97M-D3 members](https://huggingface.co/isayevlab/aimnet2-wb97m-d3/tree/9f251a1400101048e2a71f4d28e3c5116bde18eb). Give each one finite, neutral assembly in the original drawing order and world coordinates. Keep all sites, including the supports, when computing forces.
+- Use float32 inputs and the calculator's [damped shifted force method](https://isayevlab.github.io/aimnetcentral/long_range/#dsf-damped-shifted-force) at 15 Å with damping 0.2. The D3 cutoff is also 15 Å. Record all four energies and Cartesian force fields. Each method has its own energy reference. Only forces and within-model energy differences enter the checks.
+
+## What do we measure?
+
+Sum every force on the **output gear and its tube**. Forces internal to that side cancel. The sum includes any interaction with the opposite gear or tube. For the neural model take the vector average of the four predictions before measuring the length in nN. Averaging four lengths would conceal opposed forces.
+
+For each installation subtract the pilot magnitude from the selected magnitude after AIREBO relaxation. Average the four paired differences, two signs times two peak sources. Average across the 30 complete installations. Report each member separately and compare to the AIREBO result on those exact poses. Draw whole installations with replacement 8,192 times for the 5th and 95th percentiles. Repeat before relaxation. Also compare each mounting at its own peak, retaining the two installations where one cross-comparison failed. [Read the comparison plan](../configs/bevel-forces.json).
+
+Track the direction and magnitude of disagreements, including forces on the 9,110 unconstrained sites. An AIREBO minimum can have a substantial slope in a second energy model. Static comparisons do not measure energy delivery, damage or stability over time.
+
+## How does the complete assembly fit in memory?
+
+A dense array of neighbor features is large even when the physical radius is short. The [CPU implementation](../src/nanollm/neural_contract.py) accumulates directly into each atom's environment, then propagates the derivatives back to both the shared features and geometric basis. The rest of the model, charge constraint, dispersion and force calculation run in the original library. Only first derivatives of a single finite system are supported.
+
+The [checks](../src/nanollm/bevel/force_cpu.py) use one cold example excluded from the warm comparison. Compare to the unmodified calculator on its first 252, 504 and 1,300 sites. The last crop has severed bonds and serves only to check arithmetic. On the full structure reverse the atom order, cycle all axes and translate the system. Undo those operations to compare forces. Check total force balance and translate the whole output side by ±1/32 Å along the world y axis. Compare the derivative of the energy with the predicted force and vary the electrostatic damping on the original state.
+
+## Reproduce the force measurements
+
+Use a checkout and follow the [download guide](../RELEASE.md#download-the-follow-up-experiments) for `bevel-flex`. Use a separate CPU environment for the optional calculator. The training environment has its own Torch version. Run the measurement in a directory with room for about 250 MB of predictions plus temporary files. The first call verifies the public checkpoint against [five file hashes](../src/nanollm/neural.py).
+
+```sh
+export PYTHONPATH="$PWD/src"
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+uv venv --python 3.12 .validator
+uv pip install --python .validator/bin/python 'aimnet==0.2.6' 'torch==2.12.1' 'nvalchemi-toolkit-ops==0.6.0' 'warp-lang==1.20.1' 'numpy==2.4.6' 'scipy' 'pyarrow' 'httpx'
+py=.validator/bin/python
+mkdir -p runs/bevel-forces
+check=runs/bevel-forces/check.json
+"$py" scripts/bevel_forces.py calibrate --check "$check"
+"$py" scripts/bevel_forces.py measure --check "$check" --limit 1
+"$py" scripts/bevel_forces.py measure --check "$check"
+"$py" scripts/bevel_forces.py verify --check "$check"
+```
+
+A restart reads and verifies completed states. The final command checks identities, coverage and the hashes of array values without calling the model again. Keep a new calibration and its measurements together when repeating the calculation.
+
+## Which checks failed on the first attempt?
+
+The [first calibration](../reports/bevel-force-checks.json) failed two of seven checks on the cold assembly. Per-atom forces agreed with the stock calculation to 0.000170 eV/Å on the three small inputs. Rotating, translating and reversing the order of all 10,092 atoms changed the output force by at most 0.000354 nN, but shifted the total energy by up to 0.02316 eV against a limit of 0.020 eV. The largest disagreement with a central energy slope was 0.15981 eV/Å against a limit of 0.080. Member 2 gave a y force of −7.533 eV/Å compared with −7.373 eV/Å from the energy change. The measurement script refuses this calibration. No warm measurements were run with it.
+
+On that one diagnosis, changing the damping from 0.20 to 0.15 changed a member's predicted output force by 16.70 nN. Different members even predicted opposite directions. Check numerical precision and the physical sensitivity separately before interpreting a force.
