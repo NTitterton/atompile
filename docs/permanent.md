@@ -2,7 +2,7 @@
 
 For a builder who must make one transmission before knowing its load, a useful result of training would be a single robust design. Can we take one of the **twelve machines that finished self-play**, leave it unchanged and outperform the best starting machine on new installations?
 
-The [repair study](repair-training.md#compare-successive-edits) gives a trained model two attempts to revise a failing installation. Here the language model has finished its work before validation. We compare the transmitted work of fixed, fully specified machines. This is a test of the whole search process, including candidate selection. It cannot separate memorization, exploration and learning from rewards.
+The [repair study](repair-training.md#compare-successive-edits) gives a trained model two attempts to revise a failing installation. Here the language model has finished its work before validation. We compare the transmitted work of fixed, fully specified machines. This is a test of the whole search process, including candidate selection. It cannot separate memorization, exploration and learning from rewards. The [matched search](controls.md) tests the effect of updating the designer.
 
 ## Where the machines came from
 

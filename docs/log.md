@@ -2521,3 +2521,7 @@ Both hosts recovered the same [38 starting points](../reports/static-relax-plan.
 ## 2026-12-27 · Measure how much numerical convergence mattered
 
 The [extra force evaluations](static-load.md#how-many-failures-depended-on-stopping-early) resolved 20 of 30 earlier misses in the Rivals comparison and three of eight on the repair panel. Three line searches ended abnormally. The original comparisons remain intact. Recomputed the forces and angular probes on the Spark. Both hosts recovered the same 23 passes. The Mac also reproduced them after converting all 38 records to Parquet and linking them back to the public originals by identifier and array digest.
+
+## 2026-12-27 · Separate designer learning from retaining a good machine
+
+Registered a [matched search comparison](controls.md) before the new searches and panels. Keep the supervised 120B model fixed in one run and allow its challenger to learn. Two further runs test local mutations with and without knowledge of cut 059. Each search gets 5,760 launches. Both hosts reproduced the shared 240-launch first round and its five promotions before any new model calls. The comparison uses a fresh validation set and 192 new installations.

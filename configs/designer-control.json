@@ -1,0 +1,56 @@
+{
+  "version": "designer-control-v1",
+  "question": "Does updating the 120B designer find a better permanent machine than the same candidate search with its weights held fixed?",
+  "timing": "After the original league and its validation choices, the two-edit transfer comparison and the first group of second attempts. The permanent endurance tests and the reset run are in progress. The online designer is a completed run. Reserve two independent panels for this comparison, with no adjustment grid.",
+  "inputs": {
+    "repair-league": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "repair-supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e"
+  },
+  "study": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+  "anchor": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+  "shared": "f356daba64970cc8c9c585cba88486bbf4ee26f40694b7655d636050024561f1",
+  "parents": "355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f",
+  "search": {
+    "arms": [
+      "online",
+      "frozen",
+      "local",
+      "known"
+    ],
+    "seed": 2731402,
+    "rounds": 24,
+    "lanes": 12,
+    "candidates": 4,
+    "offers": 32,
+    "launches": 5760,
+    "new_launches": 17040,
+    "common": "Two copies of each starting design. Use the original league seed and algorithm for tester initialization, 32 offers, categorical draws, promotions and shaped rewards. Each search trains its own tester every round. Parents can differ and a tester can choose different offers. Share only the first round of online and frozen since no designer update has happened yet.",
+    "online": "Replay the actual 120B self-play run from the locked league report.",
+    "frozen": "Use only the original supervised 120B adapter at every decision. No designer updates. Do not freeze the challenger or the surviving physical designs.",
+    "local": "Apply the Rivals local mutation probabilities for the two tooth cuts and the three mounting changes, using the same uniforms for each field as online. Use the discrete grammar only, with no continuous jitter.",
+    "known": "Use the same mounting mutations as local, always setting cuts 000/059. This search has the benefit of an earlier result. It does not use any learned model to propose an edit.",
+    "scripted_diagnosis": "For the two mutation arms, copy the measured diagnosis as an annotation. Do not score this as a prediction. The diagnosis has no effect on the motion score or selection."
+  },
+  "selection": {
+    "seed": 2731461,
+    "count": 24,
+    "rule": 5,
+    "criterion": "Evaluate all twelve final lanes per search on the same validation panel. Include the six openings as a fifth group, plus the fixed rule alone. Choose by mean unshaped score. Keep the first of any ties. Evaluate an identical candidate only once per condition. Freeze all decisions before fine evaluation."
+  },
+  "analysis": {
+    "test": 2731462,
+    "seed": 2731463,
+    "resamples": 8192,
+    "percentiles": [
+      5,
+      95
+    ],
+    "stages": [
+      "test",
+      "refine",
+      "endurance"
+    ],
+    "primary": "Difference in mean unshaped score on 192 fresh 5 fs installations, online winner minus frozen winner. Average all roles over the same four starts, counting failures as zero, with half weight on the worst start and half on the mean. Resample whole installations. This is one training seed and does not establish a population effect over training runs.",
+    "secondary": "Compare against local, known-cut, selected opening and fixed rule. Report common work, pass counts and mean over all twelve final lanes on validation. Repeat the selected machines on the first 24 test installations at 2.5 fs and the first 32 over three turns. Never feed these observations back into training."
+  }
+}
