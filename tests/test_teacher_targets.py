@@ -58,3 +58,55 @@ def test_round_origin_resume_and_replay(small, tmp_path, monkeypatch):  # noqa: 
     league.store(path, dict(stored, source="changed"))
     with pytest.raises(ValueError, match="Different source"):
         run(verify=True)
+
+
+def test_gain_and_overlap_are_measured_on_the_right_rows():
+    from nanollm.rival import label_report as report
+
+    item = dict(
+        parent_score=0.25,
+        winner_score=0.375,
+        score=0.5,
+        parent_reward=0.25,
+        winner_reward=0.375,
+        reward=0.5,
+        parent_passed=2,
+        winner_passed=3,
+        passed=4,
+        common=2,
+        common_credit_change=0.125,
+        promoted=True,
+        candidate=2,
+        changed=True,
+        winner="new",
+        command="005000059000000000",
+        hold="000000059000000000",
+        reuse="new",
+        prompt="a",
+        parent="p",
+        stress="s",
+        edit="e",
+    )
+    second = dict(
+        item,
+        score=0,
+        reward=0,
+        passed=0,
+        common=0,
+        common_credit_change=None,
+        prompt="b",
+        stress="z",
+    )
+    third = dict(item, winner_score=0.125, score=0.25, prompt="c", parent="q")
+    result = report.aggregate([item, second, third])
+    assert result["commanded"]["gain"] == 0.0
+    assert result["commanded"]["better"] == 1 and result["winner"]["better"] == 2
+    assert result["retained_fraction"] == 0.5 and result["retained"] == 1
+    assert result["shared_with_parent"] == 4 and result["credit_change_on_shared"] == 0.0625
+    overlap = report.overlap([item], [second, third])
+    assert overlap["prompt"]["seen"] == 0 and overlap["stress"]["seen"] == 1
+    assert overlap["parent"]["common"] == 1 and overlap["edit"]["seen"] == 2
+    check = report.baselines([item], [second, third])
+    assert check["repeat"]["complete"] == check["independent"]["complete"] == 2
+    assert check["hold"]["complete"] == check["hold"]["fields"]["fault"] == 0
+    assert check["hold"]["fields"]["driver"] == 2

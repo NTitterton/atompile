@@ -2184,3 +2184,7 @@ The [ASE reader](data.md#read-the-right-angle-gears-with-ase) preserves interact
 ## 2026-12-27 · Separate instructions from the extra random shift
 
 Registered the [command replay](repair-training.md#can-the-model-reproduce-the-winning-move) before fitting the six-token adapter. The original winning edit may have benefited from a small additional shift that its six tokens cannot express. The control reuses the parent and the actual winner where possible. Only the original training host can add a launch. No diagnostic outcome enters the training run. Eight replay and selection checks passed on each computer.
+
+## 2026-12-27 · Pair simulator evidence with each training target
+
+Added the paired [target reader and replay](rivals.md#was-the-saved-teacher-action-enough). On the first five direct rounds for seed 121376, all 30 decision records and 120 launch records survived conversion to Arrow. Twenty decisions needed new measurements. Twenty-two winners improved the unshaped score over the parent, and 18 instructions did so when issued exactly as written. This is an export check on a training subset. The registered validation comparison uses 1,152 other decisions. Both machines passed all 12 replay, selection and archive checks.

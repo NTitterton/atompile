@@ -18,7 +18,18 @@ from nanollm.gears.mount_report import compare_lock
 from nanollm.gears.tournament import fingerprint
 from nanollm.workshop import examples
 
-from . import archive, checkpoint, drawings, evaluation, game, league, program, results
+from . import (
+    archive,
+    checkpoint,
+    drawings,
+    evaluation,
+    game,
+    label_report,
+    league,
+    program,
+    results,
+    targets,
+)
 
 DATA = "rivals"
 MODEL = "rival-policies"
@@ -88,6 +99,7 @@ def stored_tables(root, book, selections):
         yield name, "train", "parts", table
     for i, (seed, arm) in enumerate(examples.units()):
         note, tables = archive.training(root / "training", seed, arm)
+        tables.update(label_report.tables(root, seed, arm))
         for name, table in tables.items():
             yield name, note["split"], f"{i:02}-{seed}-{arm}", table
     for stage in evaluation.STAGES:
@@ -125,6 +137,8 @@ def store(pkg, name, split, part, table):
 def inputs():
     return {
         "rivals.json": game.CONFIG,
+        "rivals-targets.json": targets.PLAN,
+        "label-audit.json": targets.REPORT,
         "selection.json": evaluation.SELECTION,
         "candidates.json": evaluation.CANDIDATES,
         "results.json": results.REPORT,
@@ -140,6 +154,7 @@ def data_stage(dest, root):
     book = read(evaluation.CANDIDATES)
     selections = read(evaluation.SELECTION)
     proofs(root, book, selections, read(results.REPORT))
+    compare_lock(read(targets.REPORT), label_report.result(root))
     pkg = Package(dest, link_large=False)
     for name, path in inputs().items():
         pkg.add(path, "provenance/" + name)
@@ -216,6 +231,8 @@ def equivalent(name, expected, stored):
         "panels",
         "measurements",
         "launches",
+        "targets",
+        "target_launches",
         "decisions",
     ):
         return False
@@ -265,6 +282,10 @@ def recover(folder, dest, *, data_sha, model_sha):
     dest.mkdir(parents=True)
     spec = checkpoint.recover(model, dest / "training")
     recovered_training(db, dest / "training")
+    label_report.recover(db, dest)
+    if digest(origin / "rivals-targets.json") != targets.PIN:
+        raise ValueError("Unexpected teacher label plan")
+    compare_lock(read(origin / "label-audit.json"), label_report.result(dest))
     recovered_evaluation(db, dest)
     book = read(origin / "candidates.json")
     selections = read(origin / "selection.json")

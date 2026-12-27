@@ -66,7 +66,13 @@ def test_missing_motion_columns_are_refused():
 
 
 def test_round_trip_from_only_released_files(small, tmp_path, monkeypatch):
+    from nanollm.rival import label_report, targets
+    from nanollm.workshop import examples
+
     book, seal = small
+    targets.run(tmp_path, list(examples.units()), 1, verify=False, reserve=0)
+    controls = label_report.result(tmp_path)
+    assert controls["split"]["validation"]["new_launches"] == 0
     for stage in ev.STAGES[1:]:
         ev.assess(tmp_path, stage, ev.admitted(stage, book, seal), 1)
     report = results.result(tmp_path, book, seal)
@@ -74,8 +80,9 @@ def test_round_trip_from_only_released_files(small, tmp_path, monkeypatch):
         (ev, "CANDIDATES", book),
         (ev, "SELECTION", seal),
         (results, "REPORT", report),
+        (targets, "REPORT", controls),
     ):
-        p = tmp_path / f"{name}.json"
+        p = tmp_path / f"{obj.__name__}.{name}.json"
         monkeypatch.setattr(obj, name, p)
         atomic_json(p, data)
     assert checkpoint.FORMAT == integrity.RIVAL_POLICIES
@@ -87,6 +94,8 @@ def test_round_trip_from_only_released_files(small, tmp_path, monkeypatch):
     args = dict(data_sha=metadata["dataset"]["sha256"], model_sha=metadata["policies"]["sha256"])
     audit = pkg.recover(output, dest, **args)
     assert audit["counts"]["decisions"] == 16
+    assert audit["counts"]["targets"] == 16 and audit["counts"]["target_launches"] == 64
+    assert label_report.result(dest) == controls
     assert audit["counts"]["launches"] == 320
     assert audit["counts"]["offers"] == 512
     assert audit["counts"]["measurements"] >= 96

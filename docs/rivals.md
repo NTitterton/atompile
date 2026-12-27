@@ -138,7 +138,28 @@ print(row["failed"], row["credit"])
 
 Use `id` and `candidate` to join against `replies`. Candidate zero is the unmodified parent for that decision, including any earlier repairs. The discrete command and the perturbed machine are both recorded. The normalized errors in `installation` perturb the final machine again during the four launches. These are three different points in a repair and should be kept distinct when learning from the traces.
 
-### Ask a trained tester for an installation
+#### Was the saved teacher action enough?
+
+`decisions.output` gives the discrete instruction. In `replies` the corresponding command and the actual promoted assembly can differ by the continuous displacement. The [separate label replay](repair-training.md#can-the-model-reproduce-the-winning-move) tests the instruction itself on the original machine and installation. `targets` gives one row per decision, `target_launches` the four graded starts, and `target_records` the extra simulator evidence. A matching control keeps its original measurements. This means summing the lengths of the two launch tables would double-count some simulations.
+
+```python
+from datasets import load_dataset
+from statistics import fmean
+
+def read_table(name):
+    return load_dataset("nicktitterton/atompile", name, revision="rivals",
+                        split="validation", streaming=True)
+
+gains = []
+for decision, check in zip(read_table("decisions"), read_table("targets"), strict=True):
+    assert check["id"] == decision["id"] and check["command"] == decision["output"]
+    gains.append(check["score"] - check["parent_score"])
+print(len(gains), fmean(gains))
+```
+
+After recovery, `python scripts/rival/label_report.py --root runs/recovered-rivals --verify` checks the paired scores and controls against the published summary. It does not launch new simulations.
+
+## Ask a trained tester for an installation
 
 The [example](../scripts/rival/demo.py) tests the most likely installation from a new random menu, tries one greedy edit, and compares the measured launch groups. The output contains the six-field code, with the observed diagnosis supplied by the simulator. Use `--uniform` to take the first installation from the same menu. Neither command modifies the weights.
 

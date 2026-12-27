@@ -32,6 +32,15 @@ python scripts/rival/targets.py --verify
 
 Use the first two commands on their respective training hosts. After collecting both `runs/rivals/targets` and `runs/rivals/training` on one computer, verify the combined records with the third command. For each command, the [replay](../src/nanollm/rival/targets.py) checks the diagnosis, parent, installation and signed simulation grades against the training archive.
 
+Once the controls finish, run the [summary](../src/nanollm/rival/label_report.py) on the complete set.
+
+```sh
+python scripts/rival/label_report.py
+python scripts/rival/label_report.py --verify
+```
+
+In the report, `retained_fraction` uses only decisions where the installed winner scored strictly above its parent. It counts how often the command alone also scored above the same parent. `credit_change_on_shared` compares delivery only on starts both the parent and command passed. The training and validation breakdown includes exact prompt, parent and installation overlap. Two simple controls repeat the most common whole reply or the most common token for each field in training. A third assumes all four starts pass and holds the current design. All three predict without seeing the winning target. Imitation accuracy and improved engineering performance answer different questions.
+
 ## What the model can change
 
 Run the pinned [GPT-OSS-120B checkpoint](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a) with its native MXFP4 experts. Train rank-32 LoRA on the query, key, value and output projections in the final block and rank-64 LoRA on the rows for 000 through 060 in the output matrix. Together this gives **851,776 trainable parameters**. The input embedding and all 36 original layers retain their weights. Every legal number is a single vocabulary token. Each field is conditioned on all previous fields.

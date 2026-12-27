@@ -26,6 +26,10 @@ for i in range(5):
 
 The first three digits give the most common first failure among the failed launches. The target is zero if all four passed. The next two groups of three name the new driver and follower cuts. The last three are zero-based indices into the allowed changes of span, offset and register. Keep the leading zeros. Look up the valid digits in [layout.json](provenance/layout.json) and the physical increments in [rivals.json](provenance/rivals.json). The diagnosis is observed from the parent and supplied as a label for each candidate.
 
+## Was the extra movement necessary?
+
+The [command audit](provenance/label-audit.json) evaluates the exact six-token answer in `decisions.output`. Join `targets` by `id`. Its `parent_score` is the original machine's score, `winner_score` includes the extra random displacement used during search and `score` is for the command alone. `candidate` identifies the winning source proposal. `reuse` says whether the commanded build matched the parent or winner exactly, or needed a new measurement. The installation errors are unchanged. `target_launches` gives all four resulting starts. `target_records` stores additional trajectories for replay. Even when the command loses, later decisions still refer to the original training history. Keep these outcomes out of model inputs.
+
 ## Split by whole histories
 
 - `decisions` gives the 2,304 training and 1,152 validation examples for language-model imitation. Use only the `input` as the model's observation. The selected output, winner, reward and diagnosis are answers. An ID contains the trajectory seed, strategy, round and lineage. Keep every row of a trajectory seed together. Controls share offers and sometimes measurements. Seed 725903 is for validation.
