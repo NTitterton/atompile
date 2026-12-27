@@ -1,0 +1,11 @@
+{
+  "version": "static-relax-v1",
+  "selection": "Repeat every originally measured failure whose only failed check is free_force. Include all core radii. Exclude no jobs by installation, design, residual size or direction. Keep every original result.",
+  "published": "bd042106d73bf500d7ba3f207c5d9c9ed99ed2d343cd6bff9c1b91c2d3670b19",
+  "fixed": "9aa7cc5a8fdd240e590962f65586588afd27634c574df78377f65d2c7fe2360f",
+  "settings": "9320099b54d53a581d90a3f94569e8a0cb13f64a59347d78c897bec69651c495",
+  "limit": 200,
+  "stop_ev_a": 0.0008,
+  "algorithm": "Translate coordinates to the saved minimum. Release the same degrees of freedom. Use the same graph preconditioner built at that point, reset the optimizer history and shift its energy by the starting loaded potential. Keep both angular bounds in original coordinates. Stop after the iteration budget, a line search termination, or reaching the tighter free force goal and original torque goal.",
+  "acceptance": "Check the minimum over old and new evaluations. Earlier rows win ties. Apply the original static load criteria including the original 0.001 eV/Å norm and two new angular probes. Changes count only as a sensitivity analysis."
+}

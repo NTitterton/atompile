@@ -228,3 +228,19 @@ These are 18 sessions per policy. The same hardware can appear on several rows. 
 Every stationary trial that failed **only** the residual force check stopped at a relative energy tolerance. There are 30 of these in `test` and eight in `repair`. At the scale of the total energy the remaining differences can be very small. The five builds that passed every start but missed the stationary criteria are among these cases.
 
 We will give **all 38** a second local minimization from their archived endpoint. Subtract the starting field energy as a constant in the objective. Keep the original load, angle limits and all original acceptance thresholds. Allow at most 200 additional iterations. Retain the endpoint of lowest loaded potential, including the original endpoint. Repeat the angular probes, contact and force checks. Report all new outcomes separately as a numerical sensitivity check, without changing the primary counts or overwriting any deposited record. Apply the same procedure to any trials that miss only the force check in the [fixed gear test](permanent.md#can-the-fixed-design-hold-torque-with-flexible-teeth).
+
+### Continue a recorded equilibrium search
+
+The [restart plan](../reports/static-relax-plan.json) lists the source split and trial number of every included measurement alongside its original structure and force digest. The [solver](../src/nanollm/rival/relaxation.py) uses the archived coordinates at the lowest loaded potential as the origin of a new local frame. It shifts the angular bounds by exactly the accumulated rotation and retains the same bond graph. The new optimizer sees the change in field energy minus torque times the additional angle. The record keeps absolute energies, cumulative angles, the complete original history and the new history.
+
+The [settings](../configs/static-relax.json) specify a tighter internal stopping goal of 0.0008 eV/Å, leaving the acceptance test at 0.001 eV/Å. The solver can still stop early on a line search or convergence test. The verifier checks that the new trace begins at the old minimum. A second host recomputes the fields and slopes independently.
+
+With [Static Load](https://huggingface.co/datasets/nicktitterton/atompile/tree/static-load) at `artifacts/experiments/static-load`, check the schedule and run this comparison. Run the third command on the second host after copying the completed `runs/static-relax/trial-*` folders. Bring back `reports/static-relax-replay.json` for the fourth command.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python scripts/rival/relax.py static check
+python scripts/rival/relax.py static run
+python scripts/rival/relax.py static replay
+python scripts/rival/relax.py static verify
+```

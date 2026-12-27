@@ -1,0 +1,1120 @@
+{
+  "protocol": "97aaa21aae2335ab1dcc1751c04e430286409dd73bcfa533364129bdaabef73c",
+  "schema": {
+    "settings": "9320099b54d53a581d90a3f94569e8a0cb13f64a59347d78c897bec69651c495",
+    "source": {
+      "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+      "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+      "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+      "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+      "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+      "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+      "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+      "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+      "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+      "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+      "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+      "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+      "loading.py": "739ac7ea073b227c39b89ab215780b3ee9975f141c9e8dd664e6b1411552fa87",
+      "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+      "seating.py": "fff5d92199a677c37daf345ef1b386e417f06d696fa5188bc99cb9f47179a5bc",
+      "seat_checks.py": "688ea8e04ac913f9608d7ab6fb83e9daef7c648e895c3e535ac5ac36b4da167b",
+      "stationary.py": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+      "lammps.py": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346",
+      "mechanics.py": "b1f545ad4940f39dad5a312ea46db8950f4884b28796919ab7a28fbb275505e5",
+      "elastic.py": "668da6fb9739beab224fb2e59dd887709a41118c2905a95bfc6d62c2ea0ab18e",
+      "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4"
+    }
+  },
+  "source": "a313bccf8667e548743ad1e6f10c918c6d615c994fd926f402daa8f129587f22",
+  "driver": "ce48a3124174583ba4cb97693d61873d1b47f97273ee4c6cdd226f15bb0002ee",
+  "parents": "cb0ccbff6a164a6d32e744f8dde9148dac03397e176ce59b0d07a648fa3aec4c",
+  "group": "static",
+  "study": {
+    "jobs": [
+      {
+        "installation": 0,
+        "candidate": 0,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 12,
+        "record": "3f0c03e2402e67101a18d0ea482ec95714e42da12b98c30a440a0dd0b735cea4",
+        "arrays": "b065be93a196a1ee8627bdf850203afba6ee6c2639277ccd831d7ce9c76d71a8",
+        "labels": [
+          "league-725903/chosen"
+        ]
+      },
+      {
+        "installation": 1,
+        "candidate": 1,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 22,
+        "record": "2dd3cf65f8f299af674fe1b5e069fdbdfc1a2999b7e6bb167a8610305b685851",
+        "arrays": "c0fbbaea30262f7d874aeebd2238ad3818e0bce1108a89873b1b0bb524b76d51",
+        "labels": [
+          "league-121376/chosen"
+        ]
+      },
+      {
+        "installation": 2,
+        "candidate": 2,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 28,
+        "record": "585daa82aa74997a61538f4e75844b03f36425a880e83c6c828903360d2e5a36",
+        "arrays": "5da1d13f404a0f602e798f474c142bc827a13f27e61d4c1c5639b9def656acff",
+        "labels": [
+          "original/chosen"
+        ]
+      },
+      {
+        "installation": 3,
+        "candidate": 3,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 39,
+        "record": "0fe1e879825a515c01f8c93d99d8906fdc483dae2ef0935b43f0ead14e5621b4",
+        "arrays": "8cb39134168227a096908ea2a30d51d98931630bd574865d9007c0e002add8b2",
+        "labels": [
+          "league-584492/intact"
+        ]
+      },
+      {
+        "installation": 4,
+        "candidate": 4,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 55,
+        "record": "e76256686b068aa29fd82dc0f571560dd8f4b7f6db535ef24d2fbb9bc1de0ae1",
+        "arrays": "42c1d9254eba2f0e4eff2fcce2838e69d6402ab82ddf09b22e8da078e02ebc75",
+        "labels": [
+          "league-725903/intact"
+        ]
+      },
+      {
+        "installation": 5,
+        "candidate": 5,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 59,
+        "record": "cbad7cc82ade0bdc43ef2429c89a9dd97d0c65243adaf415cc5e8b1083555933",
+        "arrays": "d69b69dc2fbbf95357da8d8c2cc3cb1a9cc316a8a0f0cfc62631b9036eb7b76d",
+        "labels": [
+          "direct-121376/intact"
+        ]
+      },
+      {
+        "installation": 6,
+        "candidate": 6,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 86,
+        "record": "16548bd65ec1604aa16e0008184dd0430e3c79dda21fde283c093b263a1fa8f9",
+        "arrays": "8be952294849e5754b6f141e77f8db8ee1427808bd2de1b1641177a22311b5cf",
+        "labels": [
+          "direct-121376/chosen"
+        ]
+      },
+      {
+        "installation": 7,
+        "candidate": 7,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 88,
+        "record": "797ab9af95fd12420dbc624bff390279c1a6eb18632c36ead95a9c86ed7d4631",
+        "arrays": "94c28dec2a1793f7867987ace2d617ed62ed33e1783344abd616d3d672f8327c",
+        "labels": [
+          "direct-584492/chosen"
+        ]
+      },
+      {
+        "installation": 8,
+        "candidate": 8,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 91,
+        "record": "77735b90b38183c65e77ef1f951ed73982c6e1150a4be682c47d0d05809ee20f",
+        "arrays": "4081d410782bf798cfbe6d0b6501ca2de89e56dadaec47672a6431dde3f6c4d4",
+        "labels": [
+          "direct-725903/intact"
+        ]
+      },
+      {
+        "installation": 9,
+        "candidate": 9,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 92,
+        "record": "06f770f2e0aa257d82f9ab850d4109283611f688d5ed7f9ab6c224741bcf5903",
+        "arrays": "9424ef78cfa3c83efd85bc454cce1c128dc8406b148422aabbdf99d183a9e572",
+        "labels": [
+          "league-121376/chosen"
+        ]
+      },
+      {
+        "installation": 10,
+        "candidate": 10,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 96,
+        "record": "71d8730106652e3b7b874a05bcf54ad981685806204caf2f52801acf6818fb8e",
+        "arrays": "1baa8d566fe9023e6eff863306c486b719008dfe576561cc556156aed313aea6",
+        "labels": [
+          "league-725903/chosen"
+        ]
+      },
+      {
+        "installation": 11,
+        "candidate": 11,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 100,
+        "record": "f2b9244131b3dd338a43c457b091db2afe3ddf6c8bd44aeaf8b264a4a108ab5d",
+        "arrays": "193ef8739e7a306682e6c2a274bdb592578b39759704842be68ea901ee27aa14",
+        "labels": [
+          "direct-121376/chosen"
+        ]
+      },
+      {
+        "installation": 12,
+        "candidate": 12,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 104,
+        "record": "712182fad87fddf4320490b9df040b11849961dd161217b296f72a8e56f69110",
+        "arrays": "53e8c7a827d734328afd9690d9a67fc8f8e4caec0f44fad22fc812bdc4c1a1a4",
+        "labels": [
+          "direct-725903/chosen"
+        ]
+      },
+      {
+        "installation": 13,
+        "candidate": 13,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 109,
+        "record": "38049a16bfdfecc36eb961b2867e7f538c64fe71f18a1440023501199d26a943",
+        "arrays": "dc1f9a4139fa289ffbb9da918f893327a4b4db3c0d45eda7ed005f922c5e243e",
+        "labels": [
+          "league-584492/intact"
+        ]
+      },
+      {
+        "installation": 14,
+        "candidate": 14,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 111,
+        "record": "30b7d7329071266e9aaf8a544689aa5a1d036b4631ab0b5092670e01ec259d57",
+        "arrays": "f0705f8680c70b94746b883dc424c5e4858c5a824806d01bdce8f5d1a3ce04a1",
+        "labels": [
+          "league-725903/intact"
+        ]
+      },
+      {
+        "installation": 15,
+        "candidate": 15,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 112,
+        "record": "e5a58980d0caaec242e6c02bb1a575c9b9b0adb960c3d3010e3c4f39753e489d",
+        "arrays": "02148afd62327177b730663ac38a015a1214e2dc057d4bb738483a930a6e58b8",
+        "labels": [
+          "original/chosen"
+        ]
+      },
+      {
+        "installation": 16,
+        "candidate": 16,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 115,
+        "record": "7d61148397877a2ca39e7247f4e0c505ab3ac2714e95a0b884151eb72c7c5145",
+        "arrays": "4337d74b97f262faab897eff07a4eedb5ef7968f84ad9bd48d96ed08fb6206d4",
+        "labels": [
+          "direct-121376/intact"
+        ]
+      },
+      {
+        "installation": 17,
+        "candidate": 17,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 117,
+        "record": "bf01f98be3e9d3a3c292ad806e0d8bce7f6744be153c449721463a2c4367d7fd",
+        "arrays": "018018bf7adcb73956c4702a63d00ab351236004476723dac6e9a81cf724b673",
+        "labels": [
+          "direct-584492/intact"
+        ]
+      },
+      {
+        "installation": 18,
+        "candidate": 18,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 132,
+        "record": "0f181033c12ad6aa53c6522d73b97f10d1827743615377bc67ac76945bc8932a",
+        "arrays": "d8465ab318cebafc67adb09ac97a5d7f73fba255399d1081e6504b33c49d3f1b",
+        "labels": [
+          "direct-725903/chosen"
+        ]
+      },
+      {
+        "installation": 19,
+        "candidate": 19,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 137,
+        "record": "dd058895fe8a4b1ea1ddeeb2b991314c25e68245447c9e8eb2853e45542987a8",
+        "arrays": "5e7757f1dfe887ed302cc6bf62dd7e5dadcb7170d9e6c81c31a29450ccfaa70d",
+        "labels": [
+          "league-584492/intact"
+        ]
+      },
+      {
+        "installation": 20,
+        "candidate": 20,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 148,
+        "record": "4c8402d023434b4b72008351d6aa75cc9b6f988d87d0ef48adfbfcaa71ae181d",
+        "arrays": "f2a108a2adf41c35d7f5c6752c41b682fb1d707bb5da82f3ded8f19d93939ece",
+        "labels": [
+          "league-121376/chosen"
+        ]
+      },
+      {
+        "installation": 21,
+        "candidate": 21,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 175,
+        "record": "1ae5a96142255a136c520e48a1960efa811072394c2a6f301cdfd3b42981d065",
+        "arrays": "7b024c1f87ceab9548df421b45a676314527151b9759c68b1353401c792b7819",
+        "labels": [
+          "direct-725903/intact"
+        ]
+      },
+      {
+        "installation": 22,
+        "candidate": 22,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 183,
+        "record": "b03cef7f49004dffa29bf785ecbcb89e48510e591981aa4531617d013c7b5e79",
+        "arrays": "5135a7f9ceab7ae91d84be36a623e12453d9011e4e399f397963a188bbdd363b",
+        "labels": [
+          "original/intact"
+        ]
+      },
+      {
+        "installation": 23,
+        "candidate": 23,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 188,
+        "record": "ff833516bea54af938f78b2b0d86d127e50d90f796bc2193b2761f0d2c191640",
+        "arrays": "675d2a2c5ad45c69f56c838b7a3c547b78a6399b03bb7c6cf980e251ff2bb65e",
+        "labels": [
+          "direct-725903/chosen"
+        ]
+      },
+      {
+        "installation": 24,
+        "candidate": 24,
+        "sign": 1,
+        "core": 10,
+        "split": "test",
+        "trial": 196,
+        "record": "2237a52f65b3fcb4bd4456ee5fd497530a697d187cf1c843e435f8cf51f7ecfd",
+        "arrays": "37d202e314c3363578d6d027af21cfba04655921a4fdee69be65a277f14464dd",
+        "labels": [
+          "original/chosen"
+        ]
+      },
+      {
+        "installation": 25,
+        "candidate": 25,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 210,
+        "record": "74ca6fd29b555fdf4e8832c0a12a76198fd34bf90be618d207dcc8c23752e542",
+        "arrays": "c68cf9da0cf8adb0d7256ba91b7538e253688e53643b37a3df44138482ba35a4",
+        "labels": [
+          "original/chosen"
+        ]
+      },
+      {
+        "installation": 26,
+        "candidate": 26,
+        "sign": -1,
+        "core": 10,
+        "split": "test",
+        "trial": 217,
+        "record": "75ab8658612ce75a0b9527690689403f1384127d13e668ddc03c45aad8324432",
+        "arrays": "1bc0c6816e592c9b31d5f5d8ba285afb88a12f1f8d2f4213518eb5f6e454efc3",
+        "labels": [
+          "direct-725903/intact"
+        ]
+      },
+      {
+        "installation": 27,
+        "candidate": 27,
+        "sign": -1,
+        "core": 15,
+        "split": "test",
+        "trial": 249,
+        "record": "c2afd8e87ffa31e3d49f7741a8df0d26f64d76f52d06218f568e65a1c76fba5f",
+        "arrays": "a79de185c5af31739e46415bcd3dbf48bca6ab55bce73cd48f774df43f37870b",
+        "labels": [
+          "league-584492/intact"
+        ]
+      },
+      {
+        "installation": 28,
+        "candidate": 28,
+        "sign": 1,
+        "core": 15,
+        "split": "test",
+        "trial": 254,
+        "record": "bc66145a54b398de67dc619aa4b9324911efa98ba0aa2bfc8d107d6861a25c48",
+        "arrays": "b9e8dbbad546462ee442ffb30c5565e4f68d60bc33be524d767cce2473c25c0e",
+        "labels": [
+          "direct-121376/chosen"
+        ]
+      },
+      {
+        "installation": 29,
+        "candidate": 29,
+        "sign": 1,
+        "core": 15,
+        "split": "test",
+        "trial": 263,
+        "record": "b5efb2b5832a45885f05aacba2221c225b704602e4e00212d9346024d78991ea",
+        "arrays": "dc6566b2a74cbc7626898ab467d25942fb6e04d4c5c5243298dfbff4780bcbb2",
+        "labels": [
+          "league-584492/intact"
+        ]
+      },
+      {
+        "installation": 30,
+        "candidate": 30,
+        "sign": 1,
+        "core": 10,
+        "split": "repair",
+        "trial": 2,
+        "record": "53f8dea9f6a035cf20f9e347f5559f71ce06c7a81547d18090afc21e6f083a21",
+        "arrays": "6868d12c70dc01be4a6889bdedfe712828a2aecb274c43627653d70fdfb68a7a",
+        "labels": [
+          "000/rule"
+        ]
+      },
+      {
+        "installation": 31,
+        "candidate": 31,
+        "sign": -1,
+        "core": 10,
+        "split": "repair",
+        "trial": 4,
+        "record": "1cce000e9a73eae8ccded6dccd10cdea769a65257a8f5b8aa17b7ace2b663b6c",
+        "arrays": "831c19a2254e167cce9896155ab715b531a7196c28ed6697ad66e73ba340c77a",
+        "labels": [
+          "000/sft",
+          "000/league"
+        ]
+      },
+      {
+        "installation": 32,
+        "candidate": 32,
+        "sign": 1,
+        "core": 10,
+        "split": "repair",
+        "trial": 37,
+        "record": "49999586feff334e510f4235c5e5f66f48d1966be4909a636ed6b17f0c585714",
+        "arrays": "47af1eb1e1012b375bf472a418b280dc1ebd3ed5b84d7e6da0f2d0580241f8fd",
+        "labels": [
+          "009/sft",
+          "009/league"
+        ]
+      },
+      {
+        "installation": 33,
+        "candidate": 33,
+        "sign": -1,
+        "core": 10,
+        "split": "repair",
+        "trial": 51,
+        "record": "0fe82ecaf7ffed46d66ee21f171875ec370a98429246e8a05c76d9ec387061c9",
+        "arrays": "0e9a0ffc6c7c8d25f520c1174505cf502211429f1590db69f2dc451f3ccbfb03",
+        "labels": [
+          "011/opening",
+          "011/base",
+          "011/sft",
+          "011/league",
+          "011/readings",
+          "011/rule"
+        ]
+      },
+      {
+        "installation": 34,
+        "candidate": 34,
+        "sign": -1,
+        "core": 10,
+        "split": "repair",
+        "trial": 59,
+        "record": "9a199720610885a57d6b8c5d88cb0f89b85d11df94ee50c228d370f9ee903c94",
+        "arrays": "7b6d27fc355ec8c3ef68e81207f3b5bf0c308f55d38e5e0eb19b5480d6077e26",
+        "labels": [
+          "013/opening",
+          "013/base",
+          "013/sft",
+          "013/league",
+          "013/readings",
+          "013/rule"
+        ]
+      },
+      {
+        "installation": 35,
+        "candidate": 35,
+        "sign": 1,
+        "core": 10,
+        "split": "repair",
+        "trial": 62,
+        "record": "f60fbe80ec0293ed0375faeb99035196552b0e396249f3412301259d453b8906",
+        "arrays": "6c9b2338b5f0a6047748c042ead4da6c1d5bb07b2f78d2b6ce23ede0b97e863e",
+        "labels": [
+          "014/sft",
+          "014/league"
+        ]
+      },
+      {
+        "installation": 36,
+        "candidate": 36,
+        "sign": -1,
+        "core": 10,
+        "split": "repair",
+        "trial": 67,
+        "record": "23145da2da4efcf3074be08dd922c3c9ee593109022e647c78afda182cde69c4",
+        "arrays": "3ca0c1a3104c4ec1a581cf9f30a7e32f1c9b44d1f9fcf91dabf91ed819589fee",
+        "labels": [
+          "014/rule"
+        ]
+      },
+      {
+        "installation": 37,
+        "candidate": 37,
+        "sign": 1,
+        "core": 10,
+        "split": "repair",
+        "trial": 69,
+        "record": "42cf54f9c9e8c0cf7d1bef89c75d69a230d6f3f3bbf499857539793390a9816d",
+        "arrays": "774536ed48612e686f669c9af13db3399baccb034ba5d53e1c89b84e22fd84ba",
+        "labels": [
+          "015/sft",
+          "015/league"
+        ]
+      }
+    ],
+    "designs": [
+      [
+        0,
+        59,
+        81.561923,
+        -5.497485,
+        0
+      ],
+      [
+        0,
+        59,
+        81.544941,
+        -5.442748,
+        9
+      ],
+      [
+        28,
+        59,
+        79.75,
+        6.0,
+        0
+      ],
+      [
+        0,
+        0,
+        81.342429,
+        -5.808166,
+        14
+      ],
+      [
+        0,
+        0,
+        81.561923,
+        -5.497485,
+        0
+      ],
+      [
+        0,
+        0,
+        81.044662,
+        6.081525,
+        6
+      ],
+      [
+        0,
+        59,
+        81.044662,
+        6.081525,
+        6
+      ],
+      [
+        0,
+        59,
+        81.890608,
+        -5.495045,
+        13
+      ],
+      [
+        0,
+        0,
+        81.507244,
+        5.536261,
+        1
+      ],
+      [
+        0,
+        59,
+        81.544941,
+        -5.442748,
+        9
+      ],
+      [
+        0,
+        59,
+        81.561923,
+        -5.497485,
+        0
+      ],
+      [
+        0,
+        59,
+        81.044662,
+        6.081525,
+        6
+      ],
+      [
+        0,
+        59,
+        81.507244,
+        5.536261,
+        1
+      ],
+      [
+        0,
+        0,
+        81.342429,
+        -5.808166,
+        14
+      ],
+      [
+        0,
+        0,
+        81.561923,
+        -5.497485,
+        0
+      ],
+      [
+        28,
+        59,
+        79.75,
+        6.0,
+        0
+      ],
+      [
+        0,
+        0,
+        81.044662,
+        6.081525,
+        6
+      ],
+      [
+        0,
+        0,
+        81.890608,
+        -5.495045,
+        13
+      ],
+      [
+        0,
+        59,
+        81.507244,
+        5.536261,
+        1
+      ],
+      [
+        0,
+        0,
+        81.342429,
+        -5.808166,
+        14
+      ],
+      [
+        0,
+        59,
+        81.544941,
+        -5.442748,
+        9
+      ],
+      [
+        0,
+        0,
+        81.507244,
+        5.536261,
+        1
+      ],
+      [
+        0,
+        0,
+        79.75,
+        6.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.507244,
+        5.536261,
+        1
+      ],
+      [
+        28,
+        59,
+        79.75,
+        6.0,
+        0
+      ],
+      [
+        28,
+        59,
+        79.75,
+        6.0,
+        0
+      ],
+      [
+        0,
+        0,
+        81.507244,
+        5.536261,
+        1
+      ],
+      [
+        0,
+        0,
+        81.342429,
+        -5.808166,
+        14
+      ],
+      [
+        0,
+        59,
+        81.044662,
+        6.081525,
+        6
+      ],
+      [
+        0,
+        0,
+        81.342429,
+        -5.808166,
+        14
+      ],
+      [
+        0,
+        59,
+        81.85,
+        -3.0,
+        0
+      ],
+      [
+        0,
+        59,
+        82.35,
+        0.0,
+        0
+      ],
+      [
+        0,
+        59,
+        79.75,
+        6.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.6,
+        -4.0,
+        0
+      ],
+      [
+        0,
+        59,
+        82.1,
+        -2.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.1,
+        -5.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.6,
+        -4.25,
+        0
+      ],
+      [
+        0,
+        59,
+        79.75,
+        6.0,
+        0
+      ]
+    ],
+    "challenges": [
+      {
+        "axial": 0.060404234550452296,
+        "diameter": 0.0,
+        "load": -0.5097104205813316,
+        "pitch": 0.0,
+        "span": 0.2811349173753346,
+        "start": 0
+      },
+      {
+        "axial": 0.060404234550452296,
+        "diameter": 0.0,
+        "load": -0.5097104205813316,
+        "pitch": 0.0,
+        "span": 0.2811349173753346,
+        "start": 0
+      },
+      {
+        "axial": 0.9654925105851155,
+        "diameter": 0.0,
+        "load": -0.5151873380388596,
+        "pitch": 0.0,
+        "span": -0.12381278598114953,
+        "start": 1
+      },
+      {
+        "axial": 0.9654925105851155,
+        "diameter": 0.0,
+        "load": -0.5151873380388596,
+        "pitch": 0.0,
+        "span": -0.12381278598114953,
+        "start": 1
+      },
+      {
+        "axial": 0.9654925105851155,
+        "diameter": 0.0,
+        "load": -0.5151873380388596,
+        "pitch": 0.0,
+        "span": -0.12381278598114953,
+        "start": 1
+      },
+      {
+        "axial": 0.9417112623678001,
+        "diameter": 0.0,
+        "load": 0.5569653870213829,
+        "pitch": 0.0,
+        "span": -0.8908530857258432,
+        "start": 2
+      },
+      {
+        "axial": 0.5345196934741834,
+        "diameter": 0.0,
+        "load": 0.836051432975742,
+        "pitch": 0.0,
+        "span": 0.46062115346508237,
+        "start": 3
+      },
+      {
+        "axial": 0.5345196934741834,
+        "diameter": 0.0,
+        "load": 0.836051432975742,
+        "pitch": 0.0,
+        "span": 0.46062115346508237,
+        "start": 3
+      },
+      {
+        "axial": 0.5345196934741834,
+        "diameter": 0.0,
+        "load": 0.836051432975742,
+        "pitch": 0.0,
+        "span": 0.46062115346508237,
+        "start": 3
+      },
+      {
+        "axial": 0.5345196934741834,
+        "diameter": 0.0,
+        "load": 0.836051432975742,
+        "pitch": 0.0,
+        "span": 0.46062115346508237,
+        "start": 3
+      },
+      {
+        "axial": 0.5345196934741834,
+        "diameter": 0.0,
+        "load": 0.836051432975742,
+        "pitch": 0.0,
+        "span": 0.46062115346508237,
+        "start": 3
+      },
+      {
+        "axial": 0.5345196934741834,
+        "diameter": 0.0,
+        "load": 0.836051432975742,
+        "pitch": 0.0,
+        "span": 0.46062115346508237,
+        "start": 3
+      },
+      {
+        "axial": 0.5345196934741834,
+        "diameter": 0.0,
+        "load": 0.836051432975742,
+        "pitch": 0.0,
+        "span": 0.46062115346508237,
+        "start": 3
+      },
+      {
+        "axial": 0.5345196934741834,
+        "diameter": 0.0,
+        "load": 0.836051432975742,
+        "pitch": 0.0,
+        "span": 0.46062115346508237,
+        "start": 3
+      },
+      {
+        "axial": 0.5345196934741834,
+        "diameter": 0.0,
+        "load": 0.836051432975742,
+        "pitch": 0.0,
+        "span": 0.46062115346508237,
+        "start": 3
+      },
+      {
+        "axial": 0.16452080836533423,
+        "diameter": 0.0,
+        "load": -0.2348145199420124,
+        "pitch": 0.0,
+        "span": -0.4342126924644081,
+        "start": 4
+      },
+      {
+        "axial": 0.16452080836533423,
+        "diameter": 0.0,
+        "load": -0.2348145199420124,
+        "pitch": 0.0,
+        "span": -0.4342126924644081,
+        "start": 4
+      },
+      {
+        "axial": 0.16452080836533423,
+        "diameter": 0.0,
+        "load": -0.2348145199420124,
+        "pitch": 0.0,
+        "span": -0.4342126924644081,
+        "start": 4
+      },
+      {
+        "axial": 0.16452080836533423,
+        "diameter": 0.0,
+        "load": -0.2348145199420124,
+        "pitch": 0.0,
+        "span": -0.4342126924644081,
+        "start": 4
+      },
+      {
+        "axial": 0.16452080836533423,
+        "diameter": 0.0,
+        "load": -0.2348145199420124,
+        "pitch": 0.0,
+        "span": -0.4342126924644081,
+        "start": 4
+      },
+      {
+        "axial": -0.8733128539646107,
+        "diameter": 0.0,
+        "load": -0.20466177226309035,
+        "pitch": 0.0,
+        "span": -0.15848975602174487,
+        "start": 5
+      },
+      {
+        "axial": -0.7320895989474483,
+        "diameter": 0.0,
+        "load": 0.9060976152977627,
+        "pitch": 0.0,
+        "span": 0.9487682617100037,
+        "start": 6
+      },
+      {
+        "axial": -0.7320895989474483,
+        "diameter": 0.0,
+        "load": 0.9060976152977627,
+        "pitch": 0.0,
+        "span": 0.9487682617100037,
+        "start": 6
+      },
+      {
+        "axial": -0.7320895989474483,
+        "diameter": 0.0,
+        "load": 0.9060976152977627,
+        "pitch": 0.0,
+        "span": 0.9487682617100037,
+        "start": 6
+      },
+      {
+        "axial": 0.5386211820764326,
+        "diameter": 0.0,
+        "load": 0.009589967649493714,
+        "pitch": 0.0,
+        "span": -0.6248473212291323,
+        "start": 7
+      },
+      {
+        "axial": 0.5386211820764326,
+        "diameter": 0.0,
+        "load": 0.009589967649493714,
+        "pitch": 0.0,
+        "span": -0.6248473212291323,
+        "start": 7
+      },
+      {
+        "axial": 0.5386211820764326,
+        "diameter": 0.0,
+        "load": 0.009589967649493714,
+        "pitch": 0.0,
+        "span": -0.6248473212291323,
+        "start": 7
+      },
+      {
+        "axial": 0.060404234550452296,
+        "diameter": 0.0,
+        "load": -0.5097104205813316,
+        "pitch": 0.0,
+        "span": 0.2811349173753346,
+        "start": 0
+      },
+      {
+        "axial": 0.9654925105851155,
+        "diameter": 0.0,
+        "load": -0.5151873380388596,
+        "pitch": 0.0,
+        "span": -0.12381278598114953,
+        "start": 1
+      },
+      {
+        "axial": 0.9654925105851155,
+        "diameter": 0.0,
+        "load": -0.5151873380388596,
+        "pitch": 0.0,
+        "span": -0.12381278598114953,
+        "start": 1
+      },
+      {
+        "axial": -0.3110255429485853,
+        "diameter": 0.0,
+        "load": 0.745635253143013,
+        "pitch": 0.0,
+        "span": 0.14896328118377333,
+        "start": 7
+      },
+      {
+        "axial": -0.3110255429485853,
+        "diameter": 0.0,
+        "load": 0.745635253143013,
+        "pitch": 0.0,
+        "span": 0.14896328118377333,
+        "start": 7
+      },
+      {
+        "axial": -0.15747986111332213,
+        "diameter": 0.0,
+        "load": -0.23283350619340593,
+        "pitch": 0.0,
+        "span": 0.3879146365408188,
+        "start": 4
+      },
+      {
+        "axial": -0.25185072720180157,
+        "diameter": 0.0,
+        "load": 0.07882857309215385,
+        "pitch": 0.0,
+        "span": 0.6765560792470044,
+        "start": 7
+      },
+      {
+        "axial": -0.5612165330182035,
+        "diameter": 0.0,
+        "load": 0.8007214548148427,
+        "pitch": 0.0,
+        "span": -0.08741676726071246,
+        "start": 3
+      },
+      {
+        "axial": 0.6704346210147423,
+        "diameter": 0.0,
+        "load": -0.3131661849430871,
+        "pitch": 0.0,
+        "span": 0.7323280712969178,
+        "start": 5
+      },
+      {
+        "axial": 0.6704346210147423,
+        "diameter": 0.0,
+        "load": -0.3131661849430871,
+        "pitch": 0.0,
+        "span": 0.7323280712969178,
+        "start": 5
+      },
+      {
+        "axial": 0.5667595372945764,
+        "diameter": 0.0,
+        "load": -0.884342771942177,
+        "pitch": 0.0,
+        "span": 0.3095584839326704,
+        "start": 1
+      }
+    ]
+  }
+}

@@ -2513,3 +2513,7 @@ Published [Static Load](https://huggingface.co/datasets/nicktitterton/atompile/t
 The optional fallback on repeated builds changed the Transformers loader file. Repeated both layout checks on the Mac and Spark. The only change in either receipt was the loader digest. Every tokenizer input and weight comparison matched.
 
 Both hosts reproduced the [128-position schedule](permanent.md#can-the-fixed-design-hold-torque-with-flexible-teeth) before the new static measurements. The plan also specifies a [separate relaxation check](static-load.md#does-another-relaxation-resolve-the-borderline-cases) covering the 38 force-only misses in the two published panels.
+
+## 2026-12-27 · Schedule the second relaxation
+
+Both hosts recovered the same [38 starting points](../reports/static-relax-plan.json) from the public trial tables. Signed harmonic tests checked the position of the minimum after translating coordinates and the energy baseline. The original solver, potential, angle limits and acceptance checks remain in the first study. The [second run](static-load.md#continue-a-recorded-equilibrium-search) retains that history and adds at most 200 steps per selected case.
