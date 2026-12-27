@@ -2340,3 +2340,7 @@ The Mac and Spark agreed on the [first 96 selections](repair-training.md#which-d
 ## 2026-12-27 · Test whether one edit could replace the two proposals
 
 Registered an [informed control](repair-training.md#could-a-single-cut-replace-both-edits) before measuring the first 120B transfer panel. Change only the cuts. Compare immediate installation with making the same change contingent on an improvement in four coarse launches. The separate [static repair panel](../reports/repair-load-plan.json) has 82 distinct starts across six methods and 18 installations.
+
+## 2026-12-27 · Freeze the single-edit control
+
+Both computers reproduced [the one-cut choice](repair-training.md#how-many-choices-does-one-cut-explain) on 192 sessions. Reusing 175 existing groups of four launches left 68 new simulations for selection. The control agreed with 92 of the first 96 self-play deployments. Only four choices can explain a difference in their transfer scores.

@@ -418,3 +418,39 @@ python scripts/workshop/pack_reset.py audit --sha256 "$EPISODES" --verify
 Seeing [the selections](#which-designs-were-selected) suggests a simple control. Starting from each of the 192 requests, use an intact driver and cut 059 on the follower. **Change nothing else.** The [existing engineering rule](repairs.md#what-was-selected) also moves the shafts.
 
 One version installs this pair unconditionally. The other measures the four starts at 20 fs and uses it only if that score beats the opening. The latter spends at most one proposal. Freeze these decisions before collecting any further 5 fs measurements for this control. Repeat the comparison with the learned models separately on the first and second halves of the study. The [diagnostic plan](../configs/one-cut.json) uses the earlier resampling and transfer metrics. We chose the baseline after seeing the deployments and before testing the selected 120B builds.
+
+### Run the one-cut comparison
+
+The first step reads only the coarse attempts in Repairs. A [replay](../src/nanollm/workshop/one_cut.py) checks those against the original selection. It uses a measured cut-059 proposal whenever it finds the exact geometry on the same installation. To fill a gap, run that pair on the original simulator host. If the opening already has those cuts, the two candidates are identical and the opening wins the tie.
+
+```sh
+python scripts/workshop/one_cut.py select --workers 2
+python scripts/workshop/one_cut.py select --verify
+```
+
+Publish the choice file and use its digest as `CUT`. The next stage also uses any identical measurements from the controls and first 96 120B tests. It must run after those panels. The second 96 measurements here are independent of the deployment choices of the reset policy.
+
+```sh
+python scripts/workshop/one_cut.py test --sha256 "$CUT" --workers 4
+python scripts/workshop/one_cut.py test --sha256 "$CUT" --verify
+python scripts/workshop/one_cut.py measure --sha256 "$CUT"
+python scripts/workshop/one_cut.py measure --sha256 "$CUT" --verify
+```
+
+The compressed record from `measure` holds only the additional trials. Replay it alongside Repairs without a model or a new simulation. Set `REPAIRS` to the manifest digest of that dataset. For the second command, also supply the reset selection digest `RESET` and the Repair Episodes dataset digest `EPISODES`.
+
+```sh
+python scripts/workshop/one_cut.py replay --sha256 "$CUT" --repairs-sha256 "$REPAIRS"
+python scripts/workshop/one_cut.py second --sha256 "$CUT" --reset-sha256 "$RESET" \
+    --repairs-sha256 "$REPAIRS" --episodes-sha256 "$EPISODES" --verify
+```
+
+### How many choices does one cut explain?
+
+The [published control](../reports/one-cut-selection.json) makes a change on 41 of the first 96 requests. It matches the supervised deployment on 88 and the self-play deployment on **92 of 96**. Every disagreement involves the one-cut procedure making a change that a trained policy declined or never tried. On the second 96 installations the control makes 40 changes.
+
+The control reused a measurement on 175 out of 192 installations. On 64 the opening already had the requested cuts, on 94 a previous control or 95B attempt gave the exact machine, and on another 17 it was among the first 120B proposals. The remaining 17 needed 68 new direct launches. This count describes the coarse selection. Whether the changes help after a new installation requires a second panel.
+
+```sh
+CUT=1b08cd81ab3ba48f59ef2552b548f0a739bd99ccd97928fd10ae2ef43a1d52c5
+```
