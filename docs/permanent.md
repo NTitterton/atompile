@@ -48,3 +48,20 @@ python scripts/workshop/permanent.py refine --sha256 "$PERMANENT" --workers 4
 python scripts/workshop/permanent.py endurance --sha256 "$PERMANENT" --workers 4
 python scripts/workshop/permanent.py challenge --sha256 "$PERMANENT" --workers 4
 ```
+
+After all four tests, [reproduce the comparisons](../src/nanollm/workshop/permanent_results.py) from the measurements. A missing installation, altered search result or changed deployment prevents scoring.
+
+```sh
+python scripts/workshop/permanent_results.py --sha256 "$PERMANENT"
+python scripts/workshop/permanent_results.py --sha256 "$PERMANENT" --verify
+```
+
+### Separate reliability from energy delivery
+
+For each design, mean credited work averages the delivered fraction across **all** launches, assigning zero on a failure. To explain a difference we add three contributions, each divided by the total number of launches.
+
+1. On common passes take the difference in delivery.
+2. When only the first machine passes, add its delivery.
+3. When only the second passes, subtract its delivery.
+
+These three terms sum to the change in **mean credited work**. The primary score also depends on the worst result in each group of four. A single failure can affect both terms of that score. We report common passes and their delivered energy separately, since a gain on this subset alone could coincide with fewer successful starts.
