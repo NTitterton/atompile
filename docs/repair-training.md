@@ -110,3 +110,30 @@ Add `--guard-service` if sharing the machine with the local vLLM service. An ind
 ```sh
 nanollm repair runs/example --example artifacts/experiments/repair/example.json --policy league --refine
 ```
+
+## Replay the data without a GPU
+
+The [dataset exporter](../scripts/workshop/pack.py) keeps the four replies to each parent together. It also includes the two-step inference sessions from both experiments, including the manual and geometric controls. Keep those sessions for evaluation. Use [Rivals](rivals.md#read-and-replay-the-release) to recover the earlier supervised decisions.
+
+| Table | Split | Rows | Meaning |
+| --- | --- | ---: | --- |
+| `decisions` | train | 288 | Parent, prompt, installation, diagnosis and winning build |
+| `offers` | train | 9,216 | Installation options and tester probabilities |
+| `replies` | train | 1,152 | Sampled six-token actions, conditional probabilities, rewards and advantages |
+| `launches` | train | 5,760 | Direct measurements for the parent and four proposals |
+| `sessions` and `edits` | test | 1,248 and 2,496 | 96 installations × 3 GPT-OSS checkpoints and 192 × 5 other policies |
+| `attempts` | test | 14,976 | Four starts for each opening and each of its two next proposals |
+| `deployed` and `trials` | test | 2,880 and 11,520 | Two 5 fs panels with an opening control for every installation |
+
+These are table sizes for a complete build. The test rows include repeated references to shared measurements, including holds. Count simulations from the run reports. Keep entire installations together when estimating uncertainty. The [card](../cards/repairs.md) explains how to join the tables and reconstruct poses from the shared atom and bond tables.
+
+Use the selection digests and paths above. Set `DATASET` to the printed manifest hash before auditing. To audit on another host bring the checked dataset, a matching source checkout and its contact libraries. No base weights, hidden states, GPU, credentials or inference service are needed.
+
+```sh
+python scripts/workshop/pack.py build --selection-sha256 "$SEAL" --control-sha256 "$CONTROLS"
+python scripts/workshop/pack.py audit --sha256 "$DATASET"
+python scripts/workshop/pack.py audit --sha256 "$DATASET" --verify
+python scripts/workshop/pack.py recover --sha256 "$DATASET" --out runs/repair-replay
+```
+
+The [receipt reader](../src/nanollm/workshop/evidence.py) permits only a fixed list of JSON and compressed JSON files and bounds the decompressed sizes. The [league audit](../src/nanollm/workshop/experience.py) replays the tester updates, sampled token choices, all rewards and promotions. The [evaluation audit](../src/nanollm/workshop/dataset.py) reproduces the paired estimates from the two sets of saved trials and checks the derived tables. This procedure does not recompute GPT-OSS probabilities, its gradients or any atomic integration.
