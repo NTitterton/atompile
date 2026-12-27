@@ -2336,3 +2336,7 @@ Verified [the ASE pair reader](data.md#recover-the-gears-behind-a-repair) on all
 ## 2026-12-27 · Freeze the first 120B deployment
 
 The Mac and Spark agreed on the [first 96 selections](repair-training.md#which-designs-were-selected). The trained policies changed 33 and 37 starting machines. Every retained change was a switch to the same pair of cuts with the original mounting. Publish the selection before measuring either 5 fs panel or testing the static torque of the chosen repairs.
+
+## 2026-12-27 · Test whether one edit could replace the two proposals
+
+Registered an [informed control](repair-training.md#could-a-single-cut-replace-both-edits) before measuring the first 120B transfer panel. Change only the cuts. Compare immediate installation with making the same change contingent on an improvement in four coarse launches. The separate [static repair panel](../reports/repair-load-plan.json) has 82 distinct starts across six methods and 18 installations.

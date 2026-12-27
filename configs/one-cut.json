@@ -1,0 +1,13 @@
+{
+  "version": "one-cut-v1",
+  "context": "Registered after locking the 120B comparison and seeing the 95B comparison. Every retained edit from the supervised and self-play policies switches to the same rotor pair without changing the mounting. The 120B transfer panel has not been measured. This is a deliberately informed diagnostic. Do not change any previous tests or training plan.",
+  "inputs": {
+    "repairs-selection": "eb9b700832f3136ca84000c5cad213abc3d40fad773fe47ee5f097a68a0bd326",
+    "repair-training-selection": "8775532cffaf66f5593b60027d751a8a37e8d814ef0715a997eacccf4800f187"
+  },
+  "rule": "Keep the original mounting at its exact span, axial setting and register. Replace the two cuts by 000 and 059. The first control always deploys this build. The second compares it with the opening at the original 20 fs setting and switches only for a strictly greater unshaped score. No second proposal. Publish these choices before collecting new fine measurements for this control.",
+  "scope": "Use all 192 sessions of Repairs. Reuse original launch groups from that study when possible and verify common measurements on the same host. On both 5 fs panels report the installed score, all-pass counts and credited energy on shared passes. Keep all four launches together.",
+  "primary": "On sessions 0 to 95, transfer score of the self-play repair minus the conditional switch. Use the original paired draws stratified by opening. Also report the two supervised comparisons and the difference between unconditional and conditional use of 059.",
+  "followup": "Apply the same comparison on sessions 96 to 191 with the reset and uninterrupted policies. Earlier studies include 95B results on both halves. Do not pool the two halves for policy selection.",
+  "limits": "This baseline uses knowledge of the chosen designs. Direct installation tests the physical proposal. Conditional installation tests the proposal with access to one set of four additional simulations."
+}

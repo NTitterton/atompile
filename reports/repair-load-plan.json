@@ -1,0 +1,1653 @@
+{
+  "protocol": "dda4ff3976a1dd56b3a8fa8546d655c02cbe4ff897b31e789ef62978bac035ed",
+  "schema": {
+    "settings": "9320099b54d53a581d90a3f94569e8a0cb13f64a59347d78c897bec69651c495",
+    "source": {
+      "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+      "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+      "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+      "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+      "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+      "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+      "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+      "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+      "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+      "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+      "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+      "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+      "loading.py": "739ac7ea073b227c39b89ab215780b3ee9975f141c9e8dd664e6b1411552fa87",
+      "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+      "seating.py": "fff5d92199a677c37daf345ef1b386e417f06d696fa5188bc99cb9f47179a5bc",
+      "seat_checks.py": "688ea8e04ac913f9608d7ab6fb83e9daef7c648e895c3e535ac5ac36b4da167b",
+      "stationary.py": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+      "lammps.py": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346",
+      "mechanics.py": "b1f545ad4940f39dad5a312ea46db8950f4884b28796919ab7a28fbb275505e5",
+      "elastic.py": "668da6fb9739beab224fb2e59dd887709a41118c2905a95bfc6d62c2ea0ab18e",
+      "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4"
+    }
+  },
+  "source": "78d8ad35052ee732cf251b1e8f2a430ce79061b0e87699304c94d2c5dd87b411",
+  "selection": "8775532cffaf66f5593b60027d751a8a37e8d814ef0715a997eacccf4800f187",
+  "controls": "eb9b700832f3136ca84000c5cad213abc3d40fad773fe47ee5f097a68a0bd326",
+  "study": {
+    "challenges": [
+      {
+        "start": 7,
+        "span": 0.14896328118377333,
+        "axial": -0.3110255429485853,
+        "load": 0.745635253143013,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 4,
+        "span": 0.7123723699075286,
+        "axial": 0.9109358658672064,
+        "load": -0.4119764280696263,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 5,
+        "span": -0.23262169852757997,
+        "axial": -0.48457462282612607,
+        "load": 0.37718313004797177,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 0,
+        "span": 0.08666141542547012,
+        "axial": -0.5379958503582554,
+        "load": 0.40303861302759203,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 3,
+        "span": 0.2860958173878161,
+        "axial": 0.609024213600404,
+        "load": -0.3760699301235717,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 6,
+        "span": -0.10927456361954802,
+        "axial": -0.717178001741517,
+        "load": -0.054895213850973956,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 4,
+        "span": -0.35643984142291063,
+        "axial": 0.44434115772778293,
+        "load": 0.03142144050462692,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 1,
+        "span": 0.8834517154460109,
+        "axial": 0.5983309145467992,
+        "load": 0.5488766259928277,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 7,
+        "span": 0.11820592900388771,
+        "axial": -0.6026589571605354,
+        "load": 0.03781856460190691,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 4,
+        "span": 0.3879146365408188,
+        "axial": -0.15747986111332213,
+        "load": -0.23283350619340593,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 1,
+        "span": -0.9133392834994065,
+        "axial": 0.18613002917915988,
+        "load": -0.5599706472489454,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 7,
+        "span": 0.6765560792470044,
+        "axial": -0.25185072720180157,
+        "load": 0.07882857309215385,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 4,
+        "span": -0.9722195835912839,
+        "axial": -0.6265783005694787,
+        "load": 0.31238568179709936,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 3,
+        "span": -0.08741676726071246,
+        "axial": -0.5612165330182035,
+        "load": 0.8007214548148427,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 5,
+        "span": 0.7323280712969178,
+        "axial": 0.6704346210147423,
+        "load": -0.3131661849430871,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 1,
+        "span": 0.3095584839326704,
+        "axial": 0.5667595372945764,
+        "load": -0.884342771942177,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 0,
+        "span": 0.22745445731299352,
+        "axial": 0.9814861735374831,
+        "load": -0.8906122454498626,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 5,
+        "span": -0.855752170261016,
+        "axial": 0.9836787371191671,
+        "load": 0.5662686603571252,
+        "pitch": 0.0,
+        "diameter": 0.0
+      }
+    ],
+    "designs": [
+      [
+        0,
+        0,
+        82.35,
+        0.0,
+        0
+      ],
+      [
+        0,
+        59,
+        82.35,
+        0.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.85,
+        -3.0,
+        0
+      ],
+      [
+        0,
+        59,
+        82.1,
+        -2.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.6,
+        -3.75,
+        0
+      ],
+      [
+        0,
+        60,
+        81.1,
+        -5.0,
+        0
+      ],
+      [
+        28,
+        59,
+        79.75,
+        6.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.75,
+        -4.0,
+        0
+      ],
+      [
+        5,
+        59,
+        80.5,
+        -6.0,
+        3
+      ],
+      [
+        0,
+        59,
+        80.5,
+        -6.0,
+        3
+      ],
+      [
+        0,
+        59,
+        81.625,
+        -4.25,
+        0
+      ],
+      [
+        0,
+        59,
+        81.6,
+        -4.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.6,
+        -4.25,
+        0
+      ],
+      [
+        0,
+        59,
+        79.75,
+        6.0,
+        0
+      ],
+      [
+        28,
+        59,
+        79.625,
+        6.9,
+        11
+      ],
+      [
+        0,
+        59,
+        81.5,
+        -4.5,
+        0
+      ],
+      [
+        1,
+        1,
+        80.975,
+        -5.25,
+        1
+      ],
+      [
+        0,
+        59,
+        81.1,
+        -5.0,
+        0
+      ]
+    ],
+    "jobs": [
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 0,
+        "labels": [
+          "000/opening",
+          "000/base",
+          "000/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 1,
+        "labels": [
+          "000/sft",
+          "000/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": 1,
+        "candidate": 2,
+        "labels": [
+          "000/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 0,
+        "labels": [
+          "000/opening",
+          "000/base",
+          "000/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 1,
+        "labels": [
+          "000/sft",
+          "000/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 0,
+        "sign": -1,
+        "candidate": 2,
+        "labels": [
+          "000/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 3,
+        "labels": [
+          "001/opening",
+          "001/base",
+          "001/sft",
+          "001/league",
+          "001/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": 1,
+        "candidate": 4,
+        "labels": [
+          "001/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 3,
+        "labels": [
+          "001/opening",
+          "001/base",
+          "001/sft",
+          "001/league",
+          "001/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 1,
+        "sign": -1,
+        "candidate": 4,
+        "labels": [
+          "001/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": 1,
+        "candidate": 5,
+        "labels": [
+          "002/opening",
+          "002/base",
+          "002/sft",
+          "002/league",
+          "002/readings",
+          "002/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 2,
+        "sign": -1,
+        "candidate": 5,
+        "labels": [
+          "002/opening",
+          "002/base",
+          "002/sft",
+          "002/league",
+          "002/readings",
+          "002/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 6,
+        "labels": [
+          "003/opening",
+          "003/base",
+          "003/sft",
+          "003/league",
+          "003/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": 1,
+        "candidate": 7,
+        "labels": [
+          "003/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 6,
+        "labels": [
+          "003/opening",
+          "003/base",
+          "003/sft",
+          "003/league",
+          "003/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 3,
+        "sign": -1,
+        "candidate": 7,
+        "labels": [
+          "003/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 8,
+        "labels": [
+          "004/opening",
+          "004/base",
+          "004/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 9,
+        "labels": [
+          "004/sft",
+          "004/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": 1,
+        "candidate": 10,
+        "labels": [
+          "004/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 8,
+        "labels": [
+          "004/opening",
+          "004/base",
+          "004/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 9,
+        "labels": [
+          "004/sft",
+          "004/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 4,
+        "sign": -1,
+        "candidate": 10,
+        "labels": [
+          "004/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": 1,
+        "candidate": 11,
+        "labels": [
+          "005/opening",
+          "005/base",
+          "005/sft",
+          "005/league",
+          "005/readings",
+          "005/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 5,
+        "sign": -1,
+        "candidate": 11,
+        "labels": [
+          "005/opening",
+          "005/base",
+          "005/sft",
+          "005/league",
+          "005/readings",
+          "005/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 0,
+        "labels": [
+          "006/opening",
+          "006/base",
+          "006/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 1,
+        "labels": [
+          "006/sft",
+          "006/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": 1,
+        "candidate": 4,
+        "labels": [
+          "006/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 0,
+        "labels": [
+          "006/opening",
+          "006/base",
+          "006/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 1,
+        "labels": [
+          "006/sft",
+          "006/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 6,
+        "sign": -1,
+        "candidate": 4,
+        "labels": [
+          "006/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": 1,
+        "candidate": 3,
+        "labels": [
+          "007/opening",
+          "007/base",
+          "007/sft",
+          "007/league",
+          "007/readings",
+          "007/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 7,
+        "sign": -1,
+        "candidate": 3,
+        "labels": [
+          "007/opening",
+          "007/base",
+          "007/sft",
+          "007/league",
+          "007/readings",
+          "007/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 8,
+        "sign": 1,
+        "candidate": 5,
+        "labels": [
+          "008/opening",
+          "008/base",
+          "008/sft",
+          "008/league",
+          "008/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 8,
+        "sign": 1,
+        "candidate": 12,
+        "labels": [
+          "008/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 8,
+        "sign": -1,
+        "candidate": 5,
+        "labels": [
+          "008/opening",
+          "008/base",
+          "008/sft",
+          "008/league",
+          "008/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 8,
+        "sign": -1,
+        "candidate": 12,
+        "labels": [
+          "008/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 9,
+        "sign": 1,
+        "candidate": 6,
+        "labels": [
+          "009/opening",
+          "009/base"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 9,
+        "sign": 1,
+        "candidate": 13,
+        "labels": [
+          "009/sft",
+          "009/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 9,
+        "sign": 1,
+        "candidate": 14,
+        "labels": [
+          "009/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 9,
+        "sign": 1,
+        "candidate": 7,
+        "labels": [
+          "009/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 9,
+        "sign": -1,
+        "candidate": 6,
+        "labels": [
+          "009/opening",
+          "009/base"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 9,
+        "sign": -1,
+        "candidate": 13,
+        "labels": [
+          "009/sft",
+          "009/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 9,
+        "sign": -1,
+        "candidate": 14,
+        "labels": [
+          "009/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 9,
+        "sign": -1,
+        "candidate": 7,
+        "labels": [
+          "009/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 10,
+        "sign": 1,
+        "candidate": 8,
+        "labels": [
+          "010/opening",
+          "010/base",
+          "010/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 10,
+        "sign": 1,
+        "candidate": 9,
+        "labels": [
+          "010/sft",
+          "010/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 10,
+        "sign": 1,
+        "candidate": 15,
+        "labels": [
+          "010/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 10,
+        "sign": -1,
+        "candidate": 8,
+        "labels": [
+          "010/opening",
+          "010/base",
+          "010/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 10,
+        "sign": -1,
+        "candidate": 9,
+        "labels": [
+          "010/sft",
+          "010/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 10,
+        "sign": -1,
+        "candidate": 15,
+        "labels": [
+          "010/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 11,
+        "sign": 1,
+        "candidate": 11,
+        "labels": [
+          "011/opening",
+          "011/base",
+          "011/sft",
+          "011/league",
+          "011/readings",
+          "011/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 11,
+        "sign": -1,
+        "candidate": 11,
+        "labels": [
+          "011/opening",
+          "011/base",
+          "011/sft",
+          "011/league",
+          "011/readings",
+          "011/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 12,
+        "sign": 1,
+        "candidate": 0,
+        "labels": [
+          "012/opening",
+          "012/base",
+          "012/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 12,
+        "sign": 1,
+        "candidate": 1,
+        "labels": [
+          "012/sft",
+          "012/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 12,
+        "sign": 1,
+        "candidate": 4,
+        "labels": [
+          "012/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 12,
+        "sign": -1,
+        "candidate": 0,
+        "labels": [
+          "012/opening",
+          "012/base",
+          "012/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 12,
+        "sign": -1,
+        "candidate": 1,
+        "labels": [
+          "012/sft",
+          "012/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 12,
+        "sign": -1,
+        "candidate": 4,
+        "labels": [
+          "012/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 13,
+        "sign": 1,
+        "candidate": 3,
+        "labels": [
+          "013/opening",
+          "013/base",
+          "013/sft",
+          "013/league",
+          "013/readings",
+          "013/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 13,
+        "sign": -1,
+        "candidate": 3,
+        "labels": [
+          "013/opening",
+          "013/base",
+          "013/sft",
+          "013/league",
+          "013/readings",
+          "013/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 14,
+        "sign": 1,
+        "candidate": 5,
+        "labels": [
+          "014/opening",
+          "014/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 14,
+        "sign": 1,
+        "candidate": 16,
+        "labels": [
+          "014/base"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 14,
+        "sign": 1,
+        "candidate": 17,
+        "labels": [
+          "014/sft",
+          "014/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 14,
+        "sign": 1,
+        "candidate": 12,
+        "labels": [
+          "014/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 14,
+        "sign": -1,
+        "candidate": 5,
+        "labels": [
+          "014/opening",
+          "014/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 14,
+        "sign": -1,
+        "candidate": 16,
+        "labels": [
+          "014/base"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 14,
+        "sign": -1,
+        "candidate": 17,
+        "labels": [
+          "014/sft",
+          "014/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 14,
+        "sign": -1,
+        "candidate": 12,
+        "labels": [
+          "014/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 15,
+        "sign": 1,
+        "candidate": 6,
+        "labels": [
+          "015/opening",
+          "015/base",
+          "015/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 15,
+        "sign": 1,
+        "candidate": 13,
+        "labels": [
+          "015/sft",
+          "015/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 15,
+        "sign": 1,
+        "candidate": 7,
+        "labels": [
+          "015/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 15,
+        "sign": -1,
+        "candidate": 6,
+        "labels": [
+          "015/opening",
+          "015/base",
+          "015/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 15,
+        "sign": -1,
+        "candidate": 13,
+        "labels": [
+          "015/sft",
+          "015/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 15,
+        "sign": -1,
+        "candidate": 7,
+        "labels": [
+          "015/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 16,
+        "sign": 1,
+        "candidate": 8,
+        "labels": [
+          "016/opening",
+          "016/base",
+          "016/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 16,
+        "sign": 1,
+        "candidate": 9,
+        "labels": [
+          "016/sft",
+          "016/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 16,
+        "sign": 1,
+        "candidate": 10,
+        "labels": [
+          "016/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 16,
+        "sign": -1,
+        "candidate": 8,
+        "labels": [
+          "016/opening",
+          "016/base",
+          "016/readings"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 16,
+        "sign": -1,
+        "candidate": 9,
+        "labels": [
+          "016/sft",
+          "016/league"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 16,
+        "sign": -1,
+        "candidate": 10,
+        "labels": [
+          "016/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 17,
+        "sign": 1,
+        "candidate": 11,
+        "labels": [
+          "017/opening",
+          "017/base",
+          "017/sft",
+          "017/league",
+          "017/readings",
+          "017/rule"
+        ]
+      },
+      {
+        "core": 10,
+        "installation": 17,
+        "sign": -1,
+        "candidate": 11,
+        "labels": [
+          "017/opening",
+          "017/base",
+          "017/sft",
+          "017/league",
+          "017/readings",
+          "017/rule"
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "opening": [
+          0,
+          3
+        ],
+        "base": [
+          0,
+          3
+        ],
+        "sft": [
+          1,
+          4
+        ],
+        "league": [
+          1,
+          4
+        ],
+        "readings": [
+          0,
+          3
+        ],
+        "rule": [
+          2,
+          5
+        ]
+      },
+      {
+        "opening": [
+          6,
+          8
+        ],
+        "base": [
+          6,
+          8
+        ],
+        "sft": [
+          6,
+          8
+        ],
+        "league": [
+          6,
+          8
+        ],
+        "readings": [
+          6,
+          8
+        ],
+        "rule": [
+          7,
+          9
+        ]
+      },
+      {
+        "opening": [
+          10,
+          11
+        ],
+        "base": [
+          10,
+          11
+        ],
+        "sft": [
+          10,
+          11
+        ],
+        "league": [
+          10,
+          11
+        ],
+        "readings": [
+          10,
+          11
+        ],
+        "rule": [
+          10,
+          11
+        ]
+      },
+      {
+        "opening": [
+          12,
+          14
+        ],
+        "base": [
+          12,
+          14
+        ],
+        "sft": [
+          12,
+          14
+        ],
+        "league": [
+          12,
+          14
+        ],
+        "readings": [
+          12,
+          14
+        ],
+        "rule": [
+          13,
+          15
+        ]
+      },
+      {
+        "opening": [
+          16,
+          19
+        ],
+        "base": [
+          16,
+          19
+        ],
+        "sft": [
+          17,
+          20
+        ],
+        "league": [
+          17,
+          20
+        ],
+        "readings": [
+          16,
+          19
+        ],
+        "rule": [
+          18,
+          21
+        ]
+      },
+      {
+        "opening": [
+          22,
+          23
+        ],
+        "base": [
+          22,
+          23
+        ],
+        "sft": [
+          22,
+          23
+        ],
+        "league": [
+          22,
+          23
+        ],
+        "readings": [
+          22,
+          23
+        ],
+        "rule": [
+          22,
+          23
+        ]
+      },
+      {
+        "opening": [
+          24,
+          27
+        ],
+        "base": [
+          24,
+          27
+        ],
+        "sft": [
+          25,
+          28
+        ],
+        "league": [
+          25,
+          28
+        ],
+        "readings": [
+          24,
+          27
+        ],
+        "rule": [
+          26,
+          29
+        ]
+      },
+      {
+        "opening": [
+          30,
+          31
+        ],
+        "base": [
+          30,
+          31
+        ],
+        "sft": [
+          30,
+          31
+        ],
+        "league": [
+          30,
+          31
+        ],
+        "readings": [
+          30,
+          31
+        ],
+        "rule": [
+          30,
+          31
+        ]
+      },
+      {
+        "opening": [
+          32,
+          34
+        ],
+        "base": [
+          32,
+          34
+        ],
+        "sft": [
+          32,
+          34
+        ],
+        "league": [
+          32,
+          34
+        ],
+        "readings": [
+          32,
+          34
+        ],
+        "rule": [
+          33,
+          35
+        ]
+      },
+      {
+        "opening": [
+          36,
+          40
+        ],
+        "base": [
+          36,
+          40
+        ],
+        "sft": [
+          37,
+          41
+        ],
+        "league": [
+          37,
+          41
+        ],
+        "readings": [
+          38,
+          42
+        ],
+        "rule": [
+          39,
+          43
+        ]
+      },
+      {
+        "opening": [
+          44,
+          47
+        ],
+        "base": [
+          44,
+          47
+        ],
+        "sft": [
+          45,
+          48
+        ],
+        "league": [
+          45,
+          48
+        ],
+        "readings": [
+          44,
+          47
+        ],
+        "rule": [
+          46,
+          49
+        ]
+      },
+      {
+        "opening": [
+          50,
+          51
+        ],
+        "base": [
+          50,
+          51
+        ],
+        "sft": [
+          50,
+          51
+        ],
+        "league": [
+          50,
+          51
+        ],
+        "readings": [
+          50,
+          51
+        ],
+        "rule": [
+          50,
+          51
+        ]
+      },
+      {
+        "opening": [
+          52,
+          55
+        ],
+        "base": [
+          52,
+          55
+        ],
+        "sft": [
+          53,
+          56
+        ],
+        "league": [
+          53,
+          56
+        ],
+        "readings": [
+          52,
+          55
+        ],
+        "rule": [
+          54,
+          57
+        ]
+      },
+      {
+        "opening": [
+          58,
+          59
+        ],
+        "base": [
+          58,
+          59
+        ],
+        "sft": [
+          58,
+          59
+        ],
+        "league": [
+          58,
+          59
+        ],
+        "readings": [
+          58,
+          59
+        ],
+        "rule": [
+          58,
+          59
+        ]
+      },
+      {
+        "opening": [
+          60,
+          64
+        ],
+        "base": [
+          61,
+          65
+        ],
+        "sft": [
+          62,
+          66
+        ],
+        "league": [
+          62,
+          66
+        ],
+        "readings": [
+          60,
+          64
+        ],
+        "rule": [
+          63,
+          67
+        ]
+      },
+      {
+        "opening": [
+          68,
+          71
+        ],
+        "base": [
+          68,
+          71
+        ],
+        "sft": [
+          69,
+          72
+        ],
+        "league": [
+          69,
+          72
+        ],
+        "readings": [
+          68,
+          71
+        ],
+        "rule": [
+          70,
+          73
+        ]
+      },
+      {
+        "opening": [
+          74,
+          77
+        ],
+        "base": [
+          74,
+          77
+        ],
+        "sft": [
+          75,
+          78
+        ],
+        "league": [
+          75,
+          78
+        ],
+        "readings": [
+          74,
+          77
+        ],
+        "rule": [
+          76,
+          79
+        ]
+      },
+      {
+        "opening": [
+          80,
+          81
+        ],
+        "base": [
+          80,
+          81
+        ],
+        "sft": [
+          80,
+          81
+        ],
+        "league": [
+          80,
+          81
+        ],
+        "readings": [
+          80,
+          81
+        ],
+        "rule": [
+          80,
+          81
+        ]
+      }
+    ]
+  }
+}

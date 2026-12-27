@@ -412,3 +412,9 @@ To audit a download, put both datasets under `artifacts/experiments`. Set `EPISO
 python scripts/workshop/pack_reset.py audit --sha256 "$EPISODES"
 python scripts/workshop/pack_reset.py audit --sha256 "$EPISODES" --verify
 ```
+
+## Could a single cut replace both edits?
+
+Seeing [the selections](#which-designs-were-selected) suggests a simple control. Starting from each of the 192 requests, use an intact driver and cut 059 on the follower. **Change nothing else.** The [existing engineering rule](repairs.md#what-was-selected) also moves the shafts.
+
+One version installs this pair unconditionally. The other measures the four starts at 20 fs and uses it only if that score beats the opening. The latter spends at most one proposal. Freeze these decisions before collecting any further 5 fs measurements for this control. Repeat the comparison with the learned models separately on the first and second halves of the study. The [diagnostic plan](../configs/one-cut.json) uses the earlier resampling and transfer metrics. We chose the baseline after seeing the deployments and before testing the selected 120B builds.
