@@ -27,3 +27,23 @@ The main comparison is the **change in the probability of passing all four start
 The earlier prescribed-speed test ramps the input during cold starts and adds half a pitch period. A constant motor begins at full torque from rest. The fixed torque test also requires throughput. Compare the two machines **within each test** before counting transitions between tests. Reusing the original installations helps isolate where a design fails. The new conditions do not create another independent sample of mounting errors.
 
 A viscous brake can consume energy while a shaft oscillates in place. Report the output travel and work relative to ideal alongside pass rates. An energy fraction near one is plausible for a forward turning, rigid, nearly conservative system that has finished accelerating. This fraction leaves out electrical losses, material damping and bearing drag.
+
+## Run or audit a panel
+
+Start with the [training checkout and compiled gear libraries](../AGENTS.md#checks) and the original rotor data. The [runner](../scripts/workshop/fixed_torque.py) uses the locked Fixed Gears deployment and regenerates its three panels. The first command prints the launch counts and schedule hashes. Select `test`, `refine` or `endurance` to simulate a panel. Each process locks its panel, validates saved records and continues with the next installation. A resumed measurement must use the same numerical build.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python scripts/workshop/fixed_torque.py plan
+python scripts/workshop/fixed_torque.py test --stop 1 --workers 2
+python scripts/workshop/fixed_torque.py test --stop 1 --verify --contacts
+for panel in test refine endurance
+do
+    python scripts/workshop/fixed_torque.py "$panel" --workers 2
+    python scripts/workshop/fixed_torque.py "$panel" --verify --contacts
+done
+```
+
+For every step the [measurement code](../src/nanollm/workshop/constant_motor.py) checks the two angle updates, both angular impulses and the energy dissipated in the viscous brake. It then saves a smaller sequence. This includes the initial, middle and final samples, positions at or just before each nominal quarter pitch and the steps of largest shaft speed magnitude on the driver, maximum phase error, maximum contact reaction and closest approach. A failure to seat has no samples.
+
+The last command reconstructs the pass decision from the speed, energy, geometry and elapsed time. With `--contacts` it also evaluates the interaction directly at each retained pair of angles, comparing potential energy, force, both torques and closest reduced distance with the neighbor list implementation that moved the gears. A second host can do this from the records alone with the same source drawings. It does not need the model or the discarded intermediate samples.

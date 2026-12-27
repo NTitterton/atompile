@@ -2573,3 +2573,7 @@ Exercised the [new archive reader](bevel-open-loop.md#reconstruct-an-interval) o
 ## 2026-12-27 · Freeze a test of the selected designs at constant torque
 
 The unadjusted original and trained winners and opening 5 will face the same installation errors as in Fixed Gears. Under [constant torque](fixed-torque.md), the shafts must reach the requested speed on their own. The primary outcome is passing all four starts, with failure to seat counted. Set the comparison after the prescribed-speed results and before these new measurements. No additional design search or paid compute.
+
+## 2026-12-27 · Check the free motion of both shafts
+
+The first twelve scheduled [constant torque launches](fixed-torque.md#run-or-audit-a-panel) retained 823 sampled poses. Repeating the contact calculation on the second computer agreed within 2 × 10⁻¹³ eV/Å per force component and 1 × 10⁻¹¹ eV per radian for either torque. Eighteen tests passed on both machines. Continued on the same two local CPU workers with all three panels. No training data or motor settings changed.
