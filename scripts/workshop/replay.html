@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>A gear repair · nanoLLM</title>
+<style>
+:root{color-scheme:light dark;--paper:#f8f8f4;--ink:#182e36;--dim:#54666f;--rule:#cad2d1;--plate:#edf1ef;--face:#fff;--a:#146498;--b:#a44b11;--mint:#007464;--rust:#ad381f;--act:#12465a;--on:#fafaf7;--gold:#846200;--c1:#347eb4;--c2:#cc7344;--h1:#a3d2e7;--h2:#fbd299;--cap:#05957d}
+@media(prefers-color-scheme:dark){:root{--paper:#111a20;--ink:#eff3ee;--dim:#b1c0c4;--rule:#40505a;--plate:#18282f;--face:#20343a;--a:#89c3ff;--b:#ffb487;--mint:#7ae2c6;--rust:#ff9f83;--act:#a8dbee;--on:#102731;--gold:#f6d061;--c1:#4185c5;--c2:#cf7041;--h1:#b0e0fe;--h2:#ffcd96;--cap:#43f4c2}}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:clamp(13px,3.8vw,43px)}
+[hidden]{display:none!important}button,select{font:inherit;color:inherit;background:var(--face);border:1px solid var(--rule);border-radius:6px;padding:8px 12px}
+button:enabled,select{cursor:pointer}button:hover:enabled{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+button:disabled{opacity:.55}button[aria-pressed=true],#play{background:var(--act);color:var(--on);border-color:var(--act)}
+h1,h2,p,figure{margin:0}h1{font:500 clamp(30px,4.8vw,46px)/1.06 Georgia,serif;letter-spacing:-.032em;margin:7px 0 10px}
+h2{font-size:17px;line-height:1.35;font-weight:600}small,figcaption,.note{font-size:13px;color:var(--dim)}
+code,.stamp,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.stamp{font-size:12px;color:var(--dim);letter-spacing:.065em;text-transform:uppercase}
+.topline{display:flex;align-items:center;gap:9px 26px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--rule);padding:0 0 12px}
+.head{margin:20px 0}#plans{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:9px;margin:12px 0}
+#plans button{text-align:left;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 12px;min-width:0;padding:9px 13px}
+#plans button span:first-child{font-size:14px;width:100%;font-weight:500}
+#plans strong{font-size:23px;line-height:1.18;font-weight:560}
+#plans small{color:inherit;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);align-items:start;gap:clamp(18px,3vw,37px);margin:23px 0 10px}
+#stage{background:var(--plate);border-radius:10px;overflow:hidden;position:relative}
+canvas{display:block;width:100%;touch-action:pan-y}#gears{aspect-ratio:1.59;cursor:grab;touch-action:none}
+#gears:active{cursor:grabbing}#trace{height:155px;cursor:crosshair}
+#empty{position:absolute;inset:0;display:grid;place-content:center;color:var(--dim);padding:28px}
+.key,.inline,.clock{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.key,.clock{font-size:13px;justify-content:space-between}
+.key{padding:8px 13px 0}.key strong{font-weight:600}#s8{color:var(--a)}#h16{color:var(--b)}#caps{color:var(--mint)}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px 14px;margin-top:11px}
+figcaption{margin:10px 0}
+#perspective, #metric, #peak,#play{font-size:14px}
+.clock{display:grid;grid-template-columns:auto 1fr minmax(72px,auto);gap:10px;margin:14px 0}
+#play{min-width:80px}input[type=range]{accent-color:var(--act);width:100%;min-width:0;margin:0;height:26px}#elapsed{text-align:right}
+#starts{display:grid;gap:6px;margin:12px 0}
+#starts button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 7px;text-align:left;font-size:14px;padding:10px 12px}
+#starts button span{text-align:right;font-size:13px}
+#starts button:not([aria-pressed=true]) .win{color:var(--mint)}
+#starts button:not([aria-pressed=true]) .loss{color:var(--rust)}
+#grade{padding-bottom:14px;border-bottom:1px solid var(--rule);font-size:14px}
+#read{margin:16px 0 9px}.inline{justify-content:space-between}
+#now{font-size:18px;font-weight:550}
+#extreme{font-size:14px}
+#why{margin-top:12px}
+#decision{margin:19px 0 7px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px}
+#reply{font-size:15px;letter-spacing:.025em;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:10px 0;font-size:14px}
+dt{color:var(--dim)}dd{margin:0;text-align:right}
+#metricLine{border-top:1px solid var(--rule);margin:14px 0}
+details{border-top:1px solid var(--rule);padding:13px 0;font-size:14px}
+summary{cursor:pointer;font-weight:500}details p,pre{margin:10px 0;max-width:80ch}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:793px){.layout{grid-template-columns:minmax(0,1fr);gap:10px}.layout>section{display:contents}#trials{grid-row:1}#starts{grid-template-columns:1fr 1fr;gap:6px}#starts button{display:flex;justify-content:space-between;flex-wrap:wrap;padding:7px 10px}#starts button span{text-align:left}#plans small{flex-basis:100%}#view{grid-row:2}#diagnostics{grid-row:3}#ledger{grid-row:4}#trace{height:153px}#metricLine{margin-top:0}#plans button{padding:8px 10px}}
+@media(max-width:590px){#plans{grid-template-columns:1fr 1fr;gap:6px}#plans small{flex-basis:auto}#plans strong{font-size:19px}#plans small,#starts button span{font-size:12px}#plans button span:first-child{font-size:13px}#gears{aspect-ratio:1.22}.key{gap:3px 10px;font-size:12px}.head{margin:15px 0}#starts button{display:grid;grid-template-columns:1fr}#starts{margin:9px 0}#starts button span{min-height:18px}.layout{margin:16px 0 9px}#reply{font-size:14px}.tools{justify-content:start}#read{align-items:baseline}#grade{padding-bottom:10px}.clock{gap:7px}.clock output{font-size:12px}button,select,#play{min-height:40px}dt,dd{font-size:13px}}
+@media(pointer:coarse){button,select,#peak,#play,summary,input[type=range]{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="topline"><span class="stamp">nanoLLM &nbsp; / &nbsp; S8 × H16</span><span id="origin" class="note"></span></div>
+<div class="head"><h1 id="headline">A gear repair</h1><p id="request"></p></div>
+</header>
+<div id="plans" role="group" aria-label="Compare builds"></div>
+<p id="selection" class="note" aria-live="polite"></p>
+<div class="layout">
+<section>
+<div id="view">
+<figure>
+<div id="stage">
+<div class="key"><strong id="s8"></strong><strong id="h16"></strong><strong id="caps"></strong></div>
+<canvas id="gears" aria-label="The two gears at the selected simulation time"></canvas>
+<div id="empty" hidden></div>
+</div>
+<div class="tools"><select id="perspective" aria-label="View of the teeth"><option value="slant">Whole pair</option><option value="edge">Mesh close-up</option><option value="top">Along the shafts</option><option value="side">Side view</option><option value="rotate" disabled>Rotated view</option></select><span class="note" id="sites"></span></div>
+<figcaption>Drag to rotate. Pale sites are hydrogen. Green sites cap cuts. Playback follows sampled positions of the two rigid bodies.</figcaption>
+</figure>
+<div class="clock"><button id="play" type="button">Play</button><input type="range" min="0" max="1" value="0" step="1" aria-label="Time in simulation" id="position"><output id="elapsed" for="position"></output></div>
+</div>
+<div id="ledger">
+<div id="decision"><h2 id="step"></h2><code id="reply"></code></div><p id="diagnosis" class="note"></p>
+<dl id="fields"></dl>
+</div>
+</section>
+<section>
+<div id="trials"><h2 id="title">Four launches</h2>
+<div id="starts" role="group" aria-label="Launch condition"></div>
+<p id="grade"></p></div>
+<div id="diagnostics">
+<div id="metricLine"></div>
+<div class="inline" id="read"><select id="metric" aria-label="Measurement during motion"><option value="0">Support force</option><option value="1">Clearance</option><option value="2">Phase error</option></select><output id="now"></output></div>
+<canvas id="trace" aria-label="Measured trace. Choose a time with the playback slider"></canvas>
+<div class="inline"><p id="extreme"></p><button type="button" id="peak">Show peak</button></div>
+<p id="why" class="note"></p></div>
+</section>
+</div>
+<details><summary>Scoring and sampling</summary>
+<p>Each build’s score averages the mean and the worst credited work fraction over four launches. Each passing launch receives work delivered to the load divided by positive drive work plus any drop in stored energy. Any failed check gives that launch zero credit. The first best build at 20 fs wins. A separate 5 fs check, when available, cannot change the choice.</p>
+<p>Two turns of the eight-tooth driver correspond to one output turn. At speed, both gears start in motion. From rest, the drive ramps up over one pitch. Angles, forces, closest approach and phase are sampled during a rigid-body simulation. The display retains the frames with the highest force, closest approach and largest absolute phase error in each time bin, with atom positions in local coordinates rounded to 0.01 Å. Some shorter events between displayed samples may be invisible.</p>
+<p>These are model predictions for motion in a prescribed drive. They do not establish structural stability or feasibility of fabrication.</p>
+</details>
+<details><summary>Data sources and credits</summary><p>Tom Moore · Diamond Machine Parts · 8T_gear.mmp and 16T_gear_hex.mmp. Derived trajectory data under CC BY 4.0. Retain the source notice below.</p><pre id="credits"></pre></details>
+<noscript>This offline comparison needs JavaScript.</noscript>
+</main>
+<script type="application/json" id="raw">{{MEASUREMENTS}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("raw").textContent);
+const candidates=db.choices, names=["At speed  +","At speed  −","From rest  +","From rest  −"];
+const fmt=(v,n=2)=>Number(v).toFixed(n).replace(/^-/,"−"), pct=v=>fmt(v*100,2)+"%";
+const text=(id,value)=>{$(id).textContent=value};
+const active=(el,yes)=>el.setAttribute("aria-pressed",String(yes));
+const pad=n=>String(n).padStart(3,"0");
+const issue=["Pass","No seat","Slip","Collision","Work balance","Clearance","Support","Tracking","Phase"];
+const rgb=()=>getComputedStyle(document.documentElement);
+const color=k=>rgb().getPropertyValue("--"+k).trim();
+let choice=db.winner,trial=0,metric=0,at=0,clock=null;
+let yaw=0,tilt=.39,detail=false;
+function data(){return candidates[choice]}
+function motion(){return data().trials[trial].motion}
+function decoded(raw,bytes,field){
+ const str=atob(raw),arr=new Uint8Array(str.length);
+ for(let i=0;i<arr.length;i++)arr[i]=str.charCodeAt(i);
+ const view=new DataView(arr.buffer);
+ if(view.byteLength%bytes)throw Error("Corrupt trajectory");
+ const a=new (bytes===2?Int16Array:Float32Array)(arr.length/bytes);
+ for(let j=0;j<a.length;j++)a[j]=view[field](j*bytes,true);
+ return a;
+}
+for(const rotor of Object.values(db.parts)){
+ rotor.xyz=decoded(rotor.points,2,"getInt16");
+ if(rotor.xyz.length!==rotor.count*4)throw Error("Missing atoms");
+}
+for(const entry of candidates)for(const item of entry.trials)if(item.motion){
+ const m=item.motion;
+ m.states=decoded(m.path,4,"getFloat32");
+ if(m.states.length!==m.count*6)throw Error("Truncated record");
+}
+function canvas(id){
+ const el=$(id),r=el.getBoundingClientRect(),scale=Math.min(1.7,window.devicePixelRatio||1);
+ const w=Math.max(1,Math.round(r.width*scale)),h=Math.max(1,Math.round(r.height*scale));
+ if(el.width!==w||el.height!==h){el.width=w;el.height=h}
+ return [el.getContext("2d"),w,h,scale]
+}
+let image,depth,shades;
+function palette(){
+ return ["c1","c2","h1","h2","cap"].map(name=>{
+  const q=parseInt(color(name).slice(1),16),r=q>>16,g=q>>8&255,b=q&255;
+  const swatch=[];
+  for(let i=0;i<=127;i++){
+   const t=i/127,s=.43+.66*t,shine=74*Math.pow(t,12);
+   swatch.push([Math.min(255,r*s+shine)|0,Math.min(255,g*s+shine)|0,Math.min(255,b*s+shine)|0]);
+  }
+  return swatch;
+ });
+}
+function paint(cx,cy,z,r,ink,w,h,pixels){
+ const left=Math.max(0,Math.ceil(cx-r)),top=Math.max(0,Math.ceil(cy-r));
+ const right=Math.min(w-1,Math.floor(cx+r)),bottom=Math.min(h-1,Math.floor(cy+r));
+ for(let y=top;y<=bottom;y++){
+  const dy=(y-cy)/r,span=1-dy*dy;
+  for(let x=left;x<=right;x++){
+   const dx=(x-cx)/r,n=y*w+x,remain=span-dx*dx;
+   if(remain<0||depth[n]>z+r)continue;
+   const surface=Math.sqrt(remain),d=z+surface*r;
+   if(depth[n]>=d)continue;
+   depth[n]=d;
+   const col=ink[Math.min(127,Math.max(0,Math.floor(127*(-.37*dx-.49*dy+.79*surface))))];
+   pixels[4*n]=col[0]; pixels[4*n+1]=col[1]; pixels[4*n+2]=col[2]; pixels[4*n+3]=255
+  }
+ }
+}
+function render(){
+ const m=motion(),d=data();
+ $("empty").hidden=!!m;
+ const [ctx,w,h,ratio]=canvas("gears");
+ if(!m){
+  ctx.clearRect(0,0,w,h);
+  text("empty","This launch had no starting seat. Choose another start or build.");
+  return;
+ }
+ if(!image||image.width!==w||image.height!==h){image=ctx.createImageData(w,h);depth=new Float32Array(w*h)}
+ const pixels=image.data;pixels.fill(0);depth.fill(-Infinity);
+ if(!shades)shades=palette();
+ const tx=Math.cos(yaw),ty=Math.sin(yaw),ca=Math.cos(tilt),sa=Math.sin(tilt);
+ const center=detail?30.5:(d.spacing+20)/2;
+ const halfW=detail?22:94;
+ const halfH=detail?22:Math.max(56,59*Math.abs(ca)+25*Math.abs(sa));
+ const scale=.49*Math.min(w/(Math.abs(tx)*halfW+Math.abs(ty)*halfH),h/(Math.abs(ty)*halfW+Math.abs(tx)*halfH));
+ for(let part=0;part<=1;part++){
+  const coords=db.parts[d.parts[part]].xyz,theta=m.states[at*6+1+part];
+  const c=Math.cos(theta),s=Math.sin(theta);
+  for(let k=0;k<coords.length;k+=4){
+   const a=coords[k]*.01,b=coords[k+1]*.01,alt=coords[k+2]*.01+part*d.axial;
+   const x=c*a-s*b+part*d.spacing-center,y=s*a+c*b;
+   const dy=-y*ca+alt*sa,az=y*sa+alt*ca;
+   const u=w*.5+scale*(x*tx-dy*ty),v=h*.5+scale*(x*ty+dy*tx);
+   const atom=coords[k+3],ink=atom===2?4:(atom===6?part:part+2);
+   const radius=Math.max(.88,scale*(atom===6?.8:.54));
+   if(u+radius<0||v+radius<0||u-radius>w||v-radius>h)continue;
+   paint(u,v,scale*az,radius,shades[ink],w,h,pixels);
+  }
+ }
+ ctx.putImageData(image,0,0);
+ const unit=detail?5:20,px=unit*scale,sx=14*ratio,sy=h-15*ratio;
+ ctx.save();
+ ctx.fillStyle=color("plate");
+ ctx.globalAlpha=.93;ctx.fillRect(sx-6*ratio,sy-24*ratio,Math.max(px,36*ratio)+12*ratio,30*ratio);
+ ctx.globalAlpha=1;ctx.fillStyle=color("ink");ctx.font=12*ratio+"px sans-serif";
+ ctx.textAlign="left"; ctx.fillText(unit+" Å",sx,sy-6*ratio);
+ ctx.fillRect(sx,sy,px,Math.max(1,1.25*ratio));ctx.restore()
+}
+const metrics=[
+ {key:5,limit:8,unit:" nN",label:"Peak",digits:2,explain:"Maximum allowed support force is 8 nN. A brief spike still counts."},
+ {key:4,limit:.68,unit:" σ",label:"Minimum",digits:3,explain:"Clearance is the closest separation divided by the pair’s contact diameter. The minimum allowed ratio is 0.68."},
+ {key:3,limit:.30,unit:" teeth",label:"Peak |error|",digits:3,explain:"Absolute phase error measures how far the follower is from its expected angle, in tooth pitches. The limit is 0.30."}
+];
+let scale;
+function signal(m,i){return Math.abs(m.states[6*i+metrics[metric].key])}
+function stamp(v){return fmt(v,metrics[metric].digits)+metrics[metric].unit}
+function trace(){
+ const m=motion();
+ if(!m)return;
+ const [c,w,h,res]=canvas("trace");
+ const W=w/res,H=h/res;
+ c.setTransform(res,0,0,res,0,0);c.clearRect(0,0,W,H);
+ const g=metrics[metric],left=37,right=W-9,top=13,low=H-26,span=right-left;
+ const limit=g.limit;
+ let upper=limit*1.25;
+ for(let i=0;i<m.count;i++)upper=Math.max(upper,signal(m,i)*1.06);
+ const cap=metric===0?Math.ceil(upper):Math.ceil(upper*10)/10;
+ const x=i=>left+span*m.states[i*6]/(m.extent||1),y=v=>low-(low-top)*v/cap;
+ scale={left,right,extent:m.extent};
+ c.font="12px sans-serif";c.textAlign="right";c.textBaseline="middle";
+ function rule(value,ink,dashes,label){
+  c.strokeStyle=color(ink);c.fillStyle=color(label);c.setLineDash(dashes);
+  c.beginPath();c.moveTo(left,y(value));c.lineTo(right,y(value));c.stroke();
+  c.fillText(String(value),left-6,y(value));
+ }
+ c.lineWidth=1;rule(cap,"rule",[],"dim");rule(0,"rule",[],"dim");
+ if(y(limit)>top+14&&y(limit)<low-14)rule(limit,"rust",[5,4],"rust");
+ else {c.strokeStyle=color("rust");c.setLineDash([5,4]);c.beginPath();c.moveTo(left,y(limit));c.lineTo(right,y(limit));c.stroke()}
+ c.setLineDash([]);c.fillStyle=color("dim");c.textAlign="left";c.fillText("0",left,low+16);
+ c.textAlign="right";c.fillText(fmt(m.extent,m.extent<10?2:1)+" ps",right,low+16);
+ if(m.extent>0){c.textAlign="center";c.fillText(fmt(m.extent/2,1),left+span*.5,low+16)}
+ c.strokeStyle=color("a");c.lineWidth=1.45;c.lineJoin="round";c.beginPath();
+ for(let i=0;i<m.count;i++){if(i)c.lineTo(x(i),y(signal(m,i)));else c.moveTo(x(i),y(signal(m,i)))}
+ c.stroke();
+ const X=x(at),Y=y(signal(m,at));
+ c.strokeStyle=color("ink");c.lineWidth=1;c.beginPath();c.moveTo(X,top);c.lineTo(X,low);c.stroke();
+ c.fillStyle=color("ink");c.beginPath();c.arc(X,Y,4.1,0,Math.PI*2);c.fill();
+ text("now",stamp(signal(m,at)));text("extreme",g.label+" "+stamp(signal(m,m.peaks[metric])));
+ text("peak",metric===1?"Show minimum":"Show peak");
+ text("why",g.explain)
+}
+
+const titles=candidates.map((d,i)=>d.fine?"5 fs check":i?"Repair "+i:"Opening");
+const name=i=>titles[i]+(i===db.winner?" · chosen":"");
+const fmtSites=n=>n.toLocaleString("en-US");
+const steps=["Opening design","First edit","Second edit"];
+const source=db.source.kind==="live"?"GPT-OSS-120B · "+db.source.policy:
+ db.source.kind==="manual"?"Manual edits":"Recorded edits · "+db.source.policy;
+text("origin",source+"  /  "+db.session.slice(0,10));
+text("headline",db.source.kind==="live"?"How GPT-OSS repairs the gears":"Repairing a loaded gear pair");
+text("request",fmt(db.load,1)+" pN·nm load in both directions · "+fmt(db.pitch,2)+" ps per tooth · starting tooth "+db.tooth+" · contact diameter ×"+fmt(db.width,4));
+text("credits",db.license+"\nSession SHA-256  "+db.session+"\nResult SHA-256  "+db.verdict+(db.source.model?"\nAdapter manifest SHA-256  "+db.source.model:""));
+const plans=$("plans"),starts=$("starts");
+plans.style.setProperty("--n",candidates.length);
+function child(el,tag,value){
+ const item=document.createElement(tag);item.textContent=value;el.appendChild(item);return item
+}
+candidates.forEach((d,i)=>{
+ const button=child(plans,"button","");
+ child(button,"span",name(i));child(button,"strong",pct(d.score));child(button,"small",d.passed+"/4 pass");
+ button.onclick=()=>select(i,trial)
+});
+for(let i=0;i<4;i++){
+ const b=child(starts,"button",names[i]);child(b,"span","");
+ b.onclick=()=>select(choice,i);
+}
+function when(){return motion()?motion().states[at*6]:0}
+function show(i){
+ at=i;
+ const m=motion(),v=$("position");
+ v.max=m?Math.max(1,m.count-1):1;v.value=at;v.disabled=$("play").disabled=!m||m.count<2;
+ text("elapsed",m?fmt(when(),3)+" ps":"—");
+ v.setAttribute("aria-valuetext",$("elapsed").textContent);
+ render();trace()
+}
+function seek(t){
+ const m=motion();
+ if(!m)return;
+ let a=0,b=m.count-1;
+ while(b-a>1){const j=(a+b)>>1;if(m.states[6*j]<t)a=j;else b=j}
+ show(t-m.states[6*a]<m.states[6*b]-t?a:b)
+}
+function stop(){
+ if(clock!==null)cancelAnimationFrame(clock);
+ clock=null;text("play","Play");
+}
+function select(i,k){
+ stop();const t=trial===k?when():0;
+ choice=i;trial=k;
+ const d=data(),a=db.parts[d.parts[0]],b=db.parts[d.parts[1]],r=d.trials[k];
+ text("selection",name(choice)+" · "+(d.fine?"retested "+titles[db.winner].toLowerCase()+" at 5 fs":"20 fs search")+" · "+names[k]);
+ [...plans.children].forEach((el,j)=>active(el,j===i));
+ d.trials.forEach((x,j)=>{
+  const el=starts.children[j],out=el.lastElementChild;
+  active(el,j===k);
+  out.textContent=x.failed.length?x.failed.map(f=>issue[db.faults.indexOf(f)]).join(" + "):pct(x.credit);
+  out.className=x.failed.length?"loss":"win"
+ });
+ text("grade",r.failed.length?"No credit for this launch. Failed checks appear beside the start.":"This launch passed every check and delivered "+pct(r.credit)+" of the available work.");
+ text("s8","S8 · "+pad(a.cut));text("h16","H16 · "+pad(b.cut));text("caps",fmtSites(a.caps+b.caps)+" caps");
+ text("sites",fmtSites(a.count+b.count)+" atoms · "+fmtSites(a.removed+b.removed)+" removed");
+ text("step",d.fine?"Finer time step":steps[i]);text("reply",d.move?d.move.match(/.../g).join(" "):"");
+ text("diagnosis",d.move?"Prior build · "+issue[d.fault].toLowerCase()+" measured, "+issue[+d.move.slice(0,3)].toLowerCase()+" reported.":"This build "+(d.fine?"repeats the chosen geometry.":"sets the starting geometry."));
+ const fields=$("fields");fields.replaceChildren();
+ function row(key,value){child(fields,"dt",key);child(fields,"dd",value)}
+ row("Shaft spacing",fmt(d.spacing)+" Å");row("Axial offset",fmt(d.axial)+" Å");row("Tooth register",d.build[4]+" of 0–15");
+ row("Driver · removed / caps",fmtSites(a.removed)+" / "+fmtSites(a.caps));row("Follower · removed / caps",fmtSites(b.removed)+" / "+fmtSites(b.caps));
+ row("Simulation steps",r.motion?fmtSites(r.motion.size-1):"—");
+ $("diagnostics").hidden=!r.motion;
+ if(r.motion)seek(t);else show(0)
+}
+$("play").onclick=()=>{
+ if(clock!==null){stop();return}
+ const m=motion();
+ if(!m)return;
+ if(at===m.count-1)show(0);
+ const t=when(),wall=performance.now();
+ text("play","Pause");
+ function update(now){
+  const target=t+.070*(now-wall);
+  seek(target);
+  if(target>=m.extent){stop();return}
+  clock=requestAnimationFrame(update);
+ }
+ clock=requestAnimationFrame(update)
+};
+$("position").oninput=e=>{stop();show(+e.target.value)};
+$("metric").onchange=e=>{metric=+e.target.value;trace()};
+$("peak").onclick=()=>{stop();show(motion().peaks[metric])};
+$("trace").onclick=e=>{
+ if(!motion())return;
+ stop();seek((e.clientX-$("trace").getBoundingClientRect().left-scale.left)/(scale.right-scale.left)*scale.extent)
+};
+$("perspective").onchange=e=>{
+ const v=e.target.value;
+ detail=v==="edge";yaw=0;tilt=v==="side"?Math.PI/2:v==="top"?0:v==="edge"?.23:.39;
+ render()
+};
+let down=null;
+const gear=$("gears");
+gear.onpointerdown=e=>{
+ if(e.button!==0)return;
+ gear.setPointerCapture(e.pointerId);
+ down=[e.clientX,e.clientY,yaw,tilt,e.pointerId]
+};
+gear.onlostpointercapture=()=>{down=null};
+gear.onpointermove=e=>{
+ if(!down||down[4]!==e.pointerId)return;
+ yaw=down[2]+.011*(e.clientX-down[0]);
+ tilt=down[3]+.011*(e.clientY-down[1]);
+ $("perspective").value="rotate";
+ render()
+};
+function resize(){shades=null;render();trace()}
+new ResizeObserver(resize).observe(document.querySelector(".layout"));
+window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",resize);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+select(choice,trial);
+</script>
+</body>
+</html>

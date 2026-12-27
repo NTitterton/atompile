@@ -287,6 +287,7 @@ For placement alone, `nanollm design drive configs/beam.json artifacts/mount --o
 | [Eight into sixteen](examples/beam/gears.html) | Scrub a force trace. Completing one rotation can still count as a failure. |
 | [Editing the teeth](examples/assembly/teeth.html) | Choose **Peak force** to see the closest two atoms. New hydrogen caps appear in pink. |
 | [Search and controls](examples/assembly/search.html) | Compare [25 passes with one](docs/motion.md#measured-tooth-changes) for edited and unedited teeth at the same mount. |
+| [Watch a repair under load](examples/assembly/repairs.html) | Inspect the atoms at peak force and compare two [manual edits](docs/repairs.md#make-two-edits-on-a-cpu) and recheck the winner at 5 fs. |
 | [Six designs for one request](examples/assembly/learned.html) | Compare [the original model, reranking, adaptive searches and a manual edit](docs/synthesis.md#six-designs-for-one-request) under identical loads. |
 | [Edit a fixed installation](examples/retrofit/h16-s16/comparison.html) | Compare 23,188 atoms with 22,388 at the same mount. [Replay both machines](docs/synthesis.md#replay-two-installed-machines), inspect a [revised mount](docs/revision.md#when-the-short-test-misses-an-impact) or try the [8-tooth driver](examples/retrofit/s8-h16/comparison.html). |
 | [Swap the teeth and mount](examples/assembly/crossover.html) | Isolate the effect of each change. Download the [coordinates](examples/assembly/candidate.xyz) or [bonds](examples/assembly/candidate.mol). |

@@ -1,0 +1,83 @@
+"""A motion export keeps true samples, cap identity and every recorded failure."""
+
+import base64
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from nanollm.rival import bench, command, game, session
+
+
+@pytest.fixture
+def view(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    from workshop import replay
+
+    return replay
+
+
+def test_keeps_disjoint_peaks_and_ends(view):
+    samples = np.zeros((64001, 10))
+    samples[:, 0] = np.arange(len(samples)) * 0.005
+    samples[:, 8] = 1.2
+    samples[51, 9] = 61
+    samples[58, 8] = 0.45
+    samples[77, 4] = -0.406
+    samples[36701, 9] = 9
+    data = view.sample(samples)
+    trace = np.frombuffer(base64.b64decode(data["path"]), "<f4").reshape(-1, 6)
+    assert 160 <= data["count"] == len(trace) <= 801
+    assert trace[0, 0] == 0 and trace[-1, 0] == 320 and np.all(np.diff(trace[:, 0]) > 0)
+    assert 9 in trace[:, 5]
+    np.testing.assert_allclose(trace[data["peaks"]], samples[[51, 58, 77]][:, view.CHANNELS])
+    samples[1, 0] = 0
+    with pytest.raises(ValueError):
+        view.sample(samples)
+
+
+def test_rotated_local_sites_and_caps(view):
+    b, stress = bench.request(command.read(Path("examples/briefs/repair.json")))
+    mesh, _ = game.placement(game.Build(0, 59, b.span, b.axial, b.clock), stress)
+    for side, code, rotor, count in ((0, 0, mesh.driver, 0), (1, 59, mesh.follower, 320)):
+        raw = view.body(mesh, side, code)
+        sites = np.frombuffer(base64.b64decode(raw["points"]), "<i2").reshape(-1, 4)
+        assert raw["count"] == len(sites)
+        assert raw["caps"] == count == (sites[:, 3] == 2).sum()
+        assert np.max(abs(sites[:, :3] / 100 - rotor.atoms.xyz)) <= 0.00500000001
+        np.testing.assert_array_equal(
+            np.where(sites[:, 3] == 2, 1, sites[:, 3]), rotor.atoms.numbers
+        )
+
+
+def test_unseated_must_match_reason(view, monkeypatch):
+    b, stress = bench.request(command.read(Path("examples/briefs/repair.json")))
+    mesh, mount = game.placement(b, stress)
+
+    def refuse(*args, **kw):
+        raise ValueError("Unresolved initial load")
+
+    monkeypatch.setattr(view.tandem, "run", refuse)
+    original = dict(status="unseated", reason="Unresolved initial load")
+    assert view.physical(mesh, mount, stress.trials()[1], original, session.MODE) is None
+    original["reason"] = "No initial collision-free mesh"
+    with pytest.raises(ValueError, match="Unresolved"):
+        view.physical(mesh, mount, stress.trials()[1], original, session.MODE)
+
+
+def test_attribution_and_html_safety(view, tmp_path):
+    manual = {"model": {"kind": "manual"}}
+    assert view.attribution(manual, None, None) == manual["model"]
+    with pytest.raises(ValueError, match="live"):
+        view.attribution(manual, None, "3" * 64)
+    file = tmp_path / "view.html"
+    original = {"notice": "</script><script>1</script>"}
+    view.write(original, file)
+    text = file.read_text()
+    assert original["notice"] not in text
+    assert json.loads(re.search(r'id="raw">(.*?)</script>', text).group(1)) == original
+    assert "fetch(" not in text
+    with pytest.raises(FileExistsError):
+        view.write(original, file)

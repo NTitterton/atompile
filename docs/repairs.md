@@ -43,6 +43,16 @@ The [example request](../examples/briefs/repair.json) calls for 925 pN nm at 42 
 
 These [recorded measurements](../reports/repair-example.json) are from the macOS arm64 wheel. This illustration uses manual commands. Use the separate [language model comparison](repair-training.md) to evaluate learning. Small numerical differences can cause [large changes in a trajectory](fast-turns.md#how-often-does-the-verdict-change).
 
+[Watch all four builds under load](../examples/assembly/repairs.html). Open the downloaded file in a browser, choose **Opening** and select **Show peak** for the forward launch at speed. At 325.52 ps the support takes 21.40 nN, more than twice its limit. The second edit peaks at 5.54 nN and the finer check at 5.55 nN. Compare the first repair too. It has more room between teeth on this launch, although the second earns the better score across all four starts.
+
+To replay your own session, run this at the root of the same checkout on the machine that made the measurements.
+
+```sh
+python scripts/workshop/replay.py runs/move2 --out runs/repair.html
+```
+
+The [replay script](../scripts/workshop/replay.py) integrates each seated launch again and checks the measurements before exporting. For an unseated launch it checks why no starting position was available. For a live GPT-OSS run supply `--model-sha256` with the adapter manifest digest as well. The display stores a subset of real poses and keeps each time bin’s force peak, closest approach and largest phase deviation. Local atom positions have 0.01 Å resolution. Use the full session records for precise scores.
+
 To try a new machine, edit the request and pass `--request file.json`. The [allowed ranges](rivals.md#one-round-in-the-workshop) include 650–1,200 pN nm and 32–52 ps per tooth. Alternatively pass both codes at once after `--edits`. Each attempt uses the previous proposal even when its score fell. A hold spends an attempt. The retained design is the highest scoring candidate so far, ties to earliest. The optional 5 fs check runs only on the selected design and cannot replace it.
 
 | Output | Use |

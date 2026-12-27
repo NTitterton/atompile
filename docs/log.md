@@ -2204,3 +2204,7 @@ Registered the [paired static comparison](static-load.md#can-the-language-models
 ## 2026-12-27 · Read permanent and session-specific designs together
 
 The [static load package](static-load.md#read-both-static-panels) now gives one session and method label per participant on each signed measurement in the repair panel. The reader checks both independent deployment commitments and rejects an omitted or unexpected split. A three-split rehearsal on the measured pilot recovered the two shared design labels and all force vectors from the packaged tables. Both hosts passed the 17 tests.
+
+## 2026-12-27 · Replay a complete repair
+
+Reintegrated the [manual example](../examples/assembly/repairs.html) at its recorded time steps. All 16 sets of measurements matched exactly on the original host. The warm forward peak support reaction fell from 21.40 to 5.54 nN in the selected edit, with 5.55 nN in the smaller-step replay. The [exporter](repairs.md#make-two-edits-on-a-cpu) keeps the time of each extreme, capped hydrogens and both rotation angles. Exercised playback, seeking and all three measurement traces at two sizes. Both machines passed the four format and simulation checks.
