@@ -4,6 +4,10 @@ How does a motor respond when its shaft can twist? Follow two gears and their na
 
 {{COUNTS}}
 
+## What the motor measured
+
+For program 59 at 0.1 fs without heating, the shaft end and rim rotated in opposite directions at 5 of the 18 readings in each direction. The mean absolute speed difference was 1.615 times the target speed. The end controller hit a torque limit at 33 of 36 readings. Across the two paired mountings, doubling the gain changed only one of 72 commands. The [per-direction results](https://github.com/NTitterton/atompile/blob/main/docs/bevel-launch.md#why-the-gain-hardly-mattered-at-launch) include the rigid comparison. Warm starts give substantially larger energy residuals and should be analyzed separately.
+
 ## Read the trajectories
 
 ```python

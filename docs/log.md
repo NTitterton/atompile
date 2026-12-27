@@ -2220,3 +2220,11 @@ The [PEFT interface](repair-training.md#use-an-existing-transformers-model) acce
 ## 2026-12-27 · Compare commands with keeping the machine
 
 Added a [train-only export](rivals.md#train-on-changes-that-worked-as-written) of measured improvements and preferences, separate from the registered teacher labels. A rehearsal on 864 real training decisions from three strategies at seed 121376 gave 828 distinct prompts, 428 improvements and 501 preferences. Keeping the original won 73 of these comparisons. Both machines passed eight tests, including shuffled targets, absent validation shards and refusal to pool distinct installations.
+
+## 2026-12-27 · Finish the twelve continuous installation runs
+
+Ran 69,120 launches in 576 rounds across three seeds and four strategies. Replayed the Spark and Mac results, including sampled moves, geometry, policy updates and selections. The [78 candidates](../reports/rivals-candidates.json) are all distinct. They enter the 24-installation [validation panel](rivals.md#what-counts-as-improvement) before any final comparison. These same decision histories provide 2,304 training and 1,152 validation examples for GPT-OSS.
+
+## 2026-12-27 · Check all forty flexible launches
+
+Completed 2,280,000 integration steps with mobile teeth and bearings and rechecked the [signed summaries](../reports/bevel-launch.csv) and motion archive on the original build. Changing the gain changed only one of 72 unheated commands in the [paired 0.1 fs runs](bevel-launch.md#why-the-gain-hardly-mattered-at-launch). The driven end and rim of program 59 moved in opposite directions at five readings per direction. Heated runs have a larger energy residual. The independent LAMMPS force replay and finer heat-bath comparison are separate checks.

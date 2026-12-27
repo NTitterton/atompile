@@ -12,6 +12,45 @@ Use the [locked programs](../reports/bevel-control-validation.json) in a short, 
 | 59 | 1.750 | 1.000 | 10 | Both, selected by the game |
 | 14 | 1.500 | 1.125 | 10 | Choice from the mean ranking |
 
+## Why the gain hardly mattered at launch
+
+**The controller saturates.** Doubling the gain from 5 to 10 left 71 of the 72 unheated torque commands unchanged at 0.1 fs. This compares two mountings, two directions and 18 readings per run. For program 59, 33 of 36 commands hit one of the limits. In both directions the input shaft end and the tooth rim turned in opposite directions at five of the 18 readings. At 1 ps in the forward run, the end was reversing at 1.08 times the target speed while the rim still advanced at 1.16 times the target.
+
+| Program | Forward speed gap | Reverse speed gap | Mean gap | Output travel / requested | Peak mesh force, nN |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 40 | 1.6221 | 1.6170 | 1.6196 | 0.8228 | 1.158 |
+| 41 | 1.6221 | 1.6170 | 1.6196 | 0.8228 | 1.158 |
+| 58 | 1.6323 | 1.5977 | 1.6150 | 0.8112 | 1.173 |
+| 59 | 1.6323 | 1.5977 | 1.6150 | 0.8112 | 1.173 |
+| 14 | 1.6204 | 1.3172 | 1.4688 | 0.8817 | 0.866 |
+
+These are the [0.1 fs launches](../reports/bevel-launch.csv). Gap is the absolute input end versus rim speed difference in units of the target speed. The last two columns average over the two directions. Program 14 had the smallest average gap and the most output travel, but the individual directions reached 105.45% and 70.88% of the requested angle. An average can hide a large directional asymmetry.
+
+The one command difference came at the last reading, at 8.5 ps in reverse. Programs 58 and 59 requested 1.608 and 1.966 times the load. Averaged across directions, the higher gain drew an extra 0.0341 eV from the motor, with less than 10⁻¹² eV difference in load work over 9 ps. The rigid reference misses the distinction between rim and end entirely. It predicts 71.27% of the target output angle for program 59. The flexible assembly reached 81.12% at the output end and 88.73% at its rim.
+
+**Check the start and the time step.** Repeating the unheated runs at 0.2 fs changed the primary speed gap by at most 0.000072. The two warm preparations changed the controller response much more. The gain comparisons then differed at 17 and 12 of the 72 readings, respectively. The largest absolute work residual in a heated drive was 0.131 eV, compared with 0.000028 eV for the unheated 0.1 fs drives. Treat warm comparisons as diagnostics pending the [coupled step check](#does-a-finer-bath-step-reduce-the-heating-error).
+
+The [2,280,000 integration steps](../reports/bevel-launch.json) include the six heat preparations. In 1,510 saved frames no original neighbor was lost and no new intercomponent pair crossed the monitored threshold. The closest mesh separation was 0.736 times the reference pair diameter. These checks use sampled positions. They do not measure chemical bond breaking or rule out shorter events.
+
+To verify the gain comparison from the [archived readings](../reports/bevel-launch-runs.json.gz), run this at the root of the checkout.
+
+```python
+import gzip
+import json
+
+with gzip.open("reports/bevel-launch-runs.json.gz") as f:
+    records = json.load(f)["runs"]
+for start in ("refined", "coarse", "warm-a", "warm-b"):
+    changes = []
+    for base in (40, 58):
+        for sign in ("forward", "reverse"):
+            low, high = (records[f"p{k}-{start}-{sign}"]["readings"]
+                         for k in (base, base + 1))
+            changes.extend((base, sign, a["time_ps"]) for a, b in zip(low, high, strict=True)
+                           if a["command"] != b["command"])
+    print(start, len(changes))
+```
+
 ## How does torque reach the atoms?
 
 The two ends each have a single angular coordinate. At each end, 435 atoms turn together about the corresponding installed axis. Every 0.5 ps the input reads **its own end rate** and applies a torque until the next reading. The torque in multiples of the signed nominal load is `clip(1.25 + gain × (1 − speed / target), 0, 2)`. The output end turns against a viscous load that reaches the nominal torque at target speed. Keep 56 original anchors on each nanotube fixed. All **9,110 remaining sites** move in three dimensions, including the other atoms in the bearings. LAMMPS evaluates every interaction using AIREBO.

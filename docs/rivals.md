@@ -43,6 +43,19 @@ The 1,256-parameter tester scores each offer using its errors and the current bu
 
 Each arm runs 48 rounds × 6 lineages × 5 machines × 4 launches per seed. Count aborts against the same budget. With four arms and three seeds that is **69,120 training launches** at 20 fs. The three uniform arms see the same installations within a seed. The learned arm sees the same menus. A shared stream of random quantiles and jitters samples actions at each round. Even local search can retain successes across rounds.
 
+## Which candidates survived training?
+
+The [complete replay of all twelve fits](../reports/rivals-candidates.json) recovered **72 distinct final machines**. With the six original machines there are 78 candidates for the shared validation panel. The simulator took 2,216,653,448 integration steps, including partial launches that stopped early. Of 3,456 decisions, 2,419 replaced the previous machine. Promotion uses the shaped training score.
+
+| Strategy | Training launches that passed out of 17,280 | Replacements out of 864 |
+| --- | ---: | ---: |
+| Local moves | 6,602 | 619 |
+| Frozen supervised network | 8,787 | 584 |
+| Learning with uniform installations | 10,110 | 625 |
+| Learning with a trained tester | 8,504 | 591 |
+
+The last two rows do not face identical disturbances. A good tester can reduce training passes by selecting harder installations. A poor designer can also reduce them. To tell the difference we must use the same new installations and fix each design in advance.
+
 ## What counts as improvement?
 
 Measure work delivered to the load divided by positive drive work plus any drop in stored energy. Give zero for a collision, slip, unseated gear, inaccurate work balance, overloading, insufficient clearance or tracking failure. Use [the existing thresholds](../src/nanollm/gears/turn_live.py). On each installation take half the mean credited fraction and half the minimum over four launches. Add 0.05 times the mean [simulator utility](../src/nanollm/gears/kinetic.py) only while teaching and training, to give a signal when every design fails.
