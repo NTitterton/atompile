@@ -33,6 +33,7 @@ COMMANDS = {
     "match": "Compare two complete programs under the same randomized disturbances",
     "cycles": "Pick from five GPT-OSS placements on 96 held-out drive requests",
     "turns": "Choose among all 75 mounting positions on 960 drive requests",
+    "repair": "Run four launches, read the failure and make two consecutive six-field edits",
     "joint": "Choose edits and a mounting together, then test the installed S8-H16 drive",
     "bevel": "Rotate 10,092 atoms on crossed shafts and measure work in both directions",
 }
@@ -377,6 +378,10 @@ def configure(parser, mode):
         p.add_argument("--plan", type=Path, default=Path("configs/beam.json"))
     elif mode == "bevel":
         from .bevel import command
+
+        command.configure(p)
+    elif mode == "repair":
+        from .rival import command
 
         command.configure(p)
     elif mode == "joint":
@@ -944,6 +949,12 @@ def bevel(args):
     command.run(args)
 
 
+def repair(args):
+    from .rival import command
+
+    command.run(args)
+
+
 def joint(args):
     from .gears import joint_command
 
@@ -1044,6 +1055,7 @@ def run(args):
         "match": match,
         "cycles": cycles,
         "turns": turns,
+        "repair": repair,
         "joint": joint,
         "bevel": bevel,
     }[args.cmd](args)

@@ -1,0 +1,101 @@
+"""Inspect a running pair, try up to two edits and keep the best measured build."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+
+def configure(parser):
+    parser.add_argument(
+        "dest", type=Path, help="New folder for poses, readings and the next prompt"
+    )
+    src = parser.add_mutually_exclusive_group()
+    src.add_argument(
+        "--request", type=Path, help="JSON with machine and installation in physical units"
+    )
+    src.add_argument(
+        "--resume",
+        type=Path,
+        help="Previous session.json. Try the next edit on the most recent build",
+    )
+    src.add_argument(
+        "--example", type=Path, help="Replay fixed actions from the repair model's example.json"
+    )
+    parser.add_argument(
+        "--policy",
+        choices=("base", "sft", "league"),
+        help="Action source in --example (default league)",
+    )
+    parser.add_argument(
+        "--edits",
+        nargs="+",
+        metavar="DIGITS",
+        help="One or two 18-digit edits, e.g. 005000059005007000",
+    )
+    parser.add_argument("--workers", type=int, choices=range(1, 5), default=2)
+    parser.add_argument(
+        "--refine", action="store_true", help="Recheck the selected machine at 5 fs"
+    )
+
+
+def read(path):
+    if path.stat().st_size > 2_000_000:
+        raise ValueError("Unexpectedly large repair record")
+    return json.loads(path.read_bytes())
+
+
+def start(args):
+    from atompile import resources
+    from atompile.fetch import digest
+
+    from . import bench, program, session
+
+    session.configure()
+    edits = [str(program.Edit.parse(k)) for k in (args.edits or [])]
+    if args.policy and not args.example or args.example and edits:
+        raise ValueError("Use --policy with --example only. A recorded example supplies both edits")
+    if args.example or args.resume:
+        path = args.example or args.resume
+        data = read(path)
+        key = args.policy or "league"
+        prior = session.Session.replay(data[key]["session"] if args.example else data)
+        if args.example:
+            if data[key]["agent"] != key or not prior.finished:
+                raise ValueError("Expected a complete session from the named policy")
+            edits = [v["edit"] for v in prior.record()["candidates"][1:]]
+            provenance = dict(
+                kind="replayed_actions",
+                policy=key,
+                example_sha256=digest(path),
+                index=data[key]["index"],
+                original_choice=prior.choice,
+            )
+        else:
+            if not edits or len(edits) + prior.attempts > session.LIMIT:
+                raise ValueError("Supply only the remaining one or two edits")
+            provenance = dict(kind="manual", prior_sha256=digest(path))
+        return prior.first, prior.installation, edits, data if args.resume else None, provenance
+    if len(edits) > session.LIMIT:
+        raise ValueError("There are only two repair attempts")
+    default = resources.DRIVE_PREVIEW.parents[2] / "examples/briefs/repair.json"
+    build, stress = bench.request(read(args.request or default))
+    return build, stress, edits, None, dict(kind="manual")
+
+
+def run(args):
+    from . import bench
+
+    if args.dest.exists() or args.dest.is_symlink():
+        raise FileExistsError("Use a new directory for the simulation")
+    build, stress, edits, previous, source = start(args)
+    if source["kind"] == "replayed_actions":
+        print("Reapplying saved commands. New measurements can change the selected build.")
+    with bench.simulator(args.workers) as simulator:
+        history = bench.experiment(simulator, build, stress, edits, previous=previous)
+        check = bench.check_winner(history, simulator) if args.refine else None
+    report = bench.write(args.dest, history, check=check, source=source)
+    bench.summary(history, report)
+    if not history.finished:
+        print("Next prompt", args.dest / "prompt.txt")
+    print("Simulation record", args.dest / "session.json")

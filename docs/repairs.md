@@ -21,6 +21,77 @@ Diagnosis is the most frequent first failure among the failing launches. The low
 
 Both conditions include the number of sites, new hydrogen caps, outer radius, inertia and cuts on each side, the mounting, installation errors, load and period. With readings the model also sees the closest initial cold forward atom pair, including its separation vector, and a table of final status, work check, transmission ratio, peak phase error, support force, clearance, work residual and delivery. Neither language-model prompt includes a target build or repair grade. The blind prompt omits the pair and the entire table.
 
+## Make two edits on a CPU
+
+Install nanoLLM, NumPy, SciPy and the other base dependencies with `uv sync --frozen` or a wheel. Use a C11 compiler. The [repair command](../src/nanollm/rival/command.py) builds two kernels in a temporary directory. It works from outside the checkout and needs no model, network connection or prior datasets.
+
+```sh
+nanollm repair runs/opening
+cat runs/opening/prompt.txt
+nanollm repair runs/move1 --resume runs/opening/session.json --edits 005000059005007000
+nanollm repair runs/move2 --resume runs/move1/session.json --edits 000000059003003000 --refine
+```
+
+The [example request](../examples/briefs/repair.json) calls for 925 pN nm at 42 ps per tooth. The shafts are 0.07 Å closer and the follower is 0.28 Å farther along its axis than intended. Start at tooth 3 and multiply the contact diameters by 1.003. Each candidate faces forward and reverse turns at speed, then both from rest. A failure earns zero. The score averages the mean and minimum credited work fractions.
+
+| Hand edit | Span and axial setting in Å | Passes | Score |
+| --- | --- | ---: | ---: |
+| Original teeth | 82.35 and 0.00 | 0/4 | 0.00% |
+| Diagnose clearance, change the H16 cut to 059 and shift the shafts | 81.85 and −3.00 | 4/4 | 58.42% |
+| Diagnose a pass and refine both settings | 81.60 and −3.75 | 4/4 | 59.25% |
+| Same second edit at 5 fs | 81.60 and −3.75 | 4/4 | 59.21% |
+
+These [recorded measurements](../reports/repair-example.json) are from the macOS arm64 wheel. This illustration uses manual commands. Use the separate [language model comparison](repair-training.md) to evaluate learning. Small numerical differences can cause [large changes in a trajectory](fast-turns.md#how-often-does-the-verdict-change).
+
+To try a new machine, edit the request and pass `--request file.json`. The [allowed ranges](rivals.md#one-round-in-the-workshop) include 650–1,200 pN nm and 32–52 ps per tooth. Alternatively pass both codes at once after `--edits`. Each attempt uses the previous proposal even when its score fell. A hold spends an attempt. The retained design is the highest scoring candidate so far, ties to earliest. The optional 5 fs check runs only on the selected design and cannot replace it.
+
+| Output | Use |
+| --- | --- |
+| `session.json` | Review every measured proposal or supply it to `--resume` |
+| `prompt.txt` | Read the most recent installation and four measurements before each remaining edit |
+| `result.json` | Read the selected build, its scores, pose checksums and optional smaller-step check |
+| `forward/pose.xyz`, `reverse/pose.xyz`, `cold_forward/pose.xyz`, `cold_reverse/pose.xyz` | Inspect the selected machine at the beginning of each seated launch. Driver atoms come first |
+| `pose.npz` in each start folder | Load `atomic_numbers`, `positions_angstrom`, zero-based `bonds` and `driver_count` with `numpy.load(path, allow_pickle=False)` |
+
+Unseated launches have no initial pose. If all four fail to seat, the two separate parts are still available as `driver.npz` and `follower.npz`. The [CAD notice](../third_party/Diamond_Machine_Parts.LICENSE) travels with the output. Verify a session's provenance before reusing its measurements. Resume checks the geometry, scores, sequence and trial settings. It does not independently integrate earlier motions.
+
+## Train another policy
+
+Install the `rl` extra. [RepairEnv](../src/nanollm/rival/env.py) is a Gymnasium environment. Its six integer indices select a diagnosis, two cuts, two increments and a register change. Use `encode` and `decode` to translate between array indices and the code string. The diagnosis has an accuracy flag and no reward. The reward is the increase in the best measured score so far. The episode ends after two proposals.
+
+```python
+from nanollm.rival.env import RepairEnv
+
+with RepairEnv(workers=2) as env:
+    state, info = env.reset(seed=257)
+    for attempt in range(2):
+        print(info["prompt"])
+        state, reward, done, truncated, info = env.step(env.action_space.sample())
+        print(info["code"], reward)
+    print(info["session"]["choice"])
+```
+
+The observation has 42 design features, four rows of 22 [motion and installation features](../src/nanollm/rival/features.py), the attempts used and the best score. The default reset samples an opening and fresh installation. To use specific physical units pass `options={"request": request}` on reset, where `request` is the parsed JSON object.
+
+[RepairDuel](../src/nanollm/rival/duel.py) is the turn-based PettingZoo version. The tester first sees the 42 design features and 32 offers with seven features each. It picks one installation. The designer sees a flattened observation and makes two edits with feedback. The final reward is the best score for the designer and its negative for the tester. This two-attempt variant shares the direct solver with the [four-sibling learning experiment](rivals.md). The players have different observation sizes and action types.
+
+```python
+from nanollm.rival.duel import RepairDuel
+
+arena = RepairDuel(workers=2)
+try:
+    arena.reset(seed=422)
+    for name in arena.agent_iter():
+        observation, reward, done, truncated, info = arena.last()
+        action = None if done or truncated else arena.action_space(name).sample()
+        print(name, reward)
+        arena.step(action)
+finally:
+    arena.close()
+```
+
+A single episode can take seconds to minutes on CPU. Each environment keeps its private simulator until closed. Use [saved matches](../examples/drive/README.md) for fast experiments on previously measured machines.
+
 ## Decisions made before testing
 
 The [plan](../configs/repairs.json) assigns **192 independent sessions**, 32 to each starting design in [Rivals](rivals.md). Each session has its own duty and installation. Each of five strategies gets two successive edits, no continuous mutation noise and no feedback on any other strategy. The second attempt starts from the first proposal even if it failed.

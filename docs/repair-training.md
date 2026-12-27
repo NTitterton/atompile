@@ -86,3 +86,27 @@ python scripts/workshop/compare.py measure --sha256 "$SEAL" --control-sha256 "$C
 ```
 
 [The analysis](../src/nanollm/workshop/compare.py) draws 8,192 matched bootstrap samples, preserving all six starting designs with 16 installations each. Read `primary` for the transfer score difference and the 5th and 95th percentiles. Look at `shared` for energy transfer on the launches both competitors passed. The sensitivity section reports how often halving twice from 20 to 5 fs changed a verdict, with the chosen installation fixed. The comparison with the 95B run is descriptive. The two language models have different training, prompts, tokenizers and decoding rules.
+## Export and load the adapter
+
+The [export command](../scripts/workshop/export.py) requires the completed fit, league, comparison and published selection hash. It rejects practice runs. It checks every supervised checkpoint hash, replays promotions and compares the model digests to the frozen decision file. The CPU loader needs the GPT-OSS tokenizer during export. Keep the training run and both sets of measurements until these checks are complete.
+
+```sh
+python scripts/workshop/export.py build --selection-sha256 "$SEAL"
+python scripts/workshop/export.py audit --model-sha256 "$MODEL"
+python scripts/workshop/export.py audit --model-sha256 "$MODEL" --verify
+```
+
+Set `MODEL` to the manifest SHA-256 printed by the first command. The [checker](../src/nanollm/workshop/adapter.py) compares the compact and standard PEFT factors element by element. Every row outside the 61 number tokens must remain zero in the output update. The compact `lm_head.A` already contains the training scale. The [operator test](../src/nanollm/workshop/peft_check.py) loads both directories with PEFT at the original matrix dimensions, using zero base projections to isolate the residual. It exercises six input vectors per projection. End-to-end generation also depends on BF16 rounding and expert routing.
+
+The top level contains the final league model. Its `imitation` subfolder holds the supervised model selected on validation. Both use the original GPT-OSS base model separately. The [model card template](../cards/repair.md) gives the decoding rules. Use the compact weights in the [streaming design command](../scripts/workshop/design.py), which requires the training environment, contact kernels and original checkpoint.
+
+```sh
+python scripts/workshop/design.py runs/new-design --model-sha256 "$MODEL" \
+    --request examples/briefs/repair.json --policy league --refine
+```
+
+Add `--guard-service` if sharing the machine with the local vLLM service. An independent user can also replay the *actions* of the first evaluation session or supply new commands [on a CPU](repairs.md#make-two-edits-on-a-cpu). Replaying actions runs the simulator again and holds the edit sequence fixed even if the new measurements differ.
+
+```sh
+nanollm repair runs/example --example artifacts/experiments/repair/example.json --policy league --refine
+```

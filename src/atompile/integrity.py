@@ -32,8 +32,25 @@ SUPPLEMENTS = (
 FULL_HEAD = "full-turns-output-v1"
 JOINT_HEAD = "joint-design-head-v1"
 RIVAL_POLICIES = "rivals-policies-v1"
+REPAIR = "gpt-oss-repair-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
+    REPAIR: {
+        "README.md",
+        "settings.json",
+        "architecture.json",
+        "example.json",
+        "selection.json",
+        "results.json",
+        "supervised.json",
+        "league.json",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "imitation/adapter_config.json",
+        "imitation/adapter_model.safetensors",
+        "compact/sft.safetensors",
+        "compact/league.safetensors",
+    },
     RIVAL_POLICIES: {
         "README.md",
         "settings.json",

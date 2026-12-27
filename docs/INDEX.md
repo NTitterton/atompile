@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Train on AtomPile | [Structure and label guide](data.md) · [Elements and formulas](formulas.md) | [Export a sample to ASE](data.md#export-a-labeled-sample-for-ase) or read a [few tables](../RELEASE.md#download-selected-tables) |
 | Use the language model | [Base model comparison](comparison.md) · [Training the seven adapters](training.md#how-the-seven-adapters-fit-together) | [Run a new design on the Spark](training.md#run-one-design-on-the-spark) or [replay on CPU](full-turns.md#replay-gpt-oss-on-a-cpu) |
-| Build an agent | [Play on saved outcomes](../examples/drive/README.md) · [Compare observation budgets](../project-design.md#what-can-the-designer-see-before-committing) | [Gymnasium and PettingZoo](../examples/drive/README.md#gymnasium-and-pettingzoo) · [Change motor torque during a run](starting-speed.md#try-a-new-controller) |
+| Build an agent | [Repair an actual simulation](repairs.md#train-another-policy) · [Play on saved outcomes](../examples/drive/README.md) · [Compare observation budgets](../project-design.md#what-can-the-designer-see-before-committing) | [Gymnasium and PettingZoo](../examples/drive/README.md#gymnasium-and-pettingzoo) · [Change motor torque during a run](starting-speed.md#try-a-new-controller) |
 | Reproduce a result | [v1 manifests](../RELEASE.md#recover-the-exact-v1-files) · [Later experiments](../RELEASE.md#download-the-follow-up-experiments) | [Test and build instructions](../AGENTS.md#checks) · [Chronological log](log.md) |
 
 ## Follow a question
