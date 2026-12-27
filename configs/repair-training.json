@@ -1,0 +1,94 @@
+{
+  "version": "repair-training-v1",
+  "question": "Does live self-play improve a 120B language model beyond imitation of good repairs after both have two chances to edit a running gear pair?",
+  "model": "gpt-oss",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "rivals": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+  "repairs": "cf24737e3e81107ed7203d57ae081e89787cbb5699e1d7b07252175111a52167",
+  "method": "Apply rank-32 LoRA to all four attention projections of block 35, and rank-64 to the numeric output rows of the same GPT-OSS-120B. Use all 36 blocks. Field masks are fixed before measurement. The six decoded tokens specify the diagnosis, both complete cuts and three mounting increments.",
+  "tuning": {
+    "rank": 32,
+    "alpha": 64,
+    "width": 64,
+    "scale": 0.15
+  },
+  "examples": {
+    "train": [
+      121376,
+      584492
+    ],
+    "validation": [
+      725903
+    ],
+    "arms": [
+      "league",
+      "direct",
+      "frozen",
+      "local"
+    ],
+    "length_limit": 960,
+    "description": "All 48 rounds of all four arms, six lineages per round. Use the winning proposal and fault, including a hold action when the parent wins. Continuous exploratory jitter appears in the physical outcome but is not a target. All examples from each seed are assigned together."
+  },
+  "cache": {
+    "pack": 144,
+    "batch": 2,
+    "unit": "Cache inputs to the final block on teacher-forced six-token sequences. Only the first five output codes enter the model. Right padding of each microbatch. Run all 35 frozen blocks in order."
+  },
+  "supervise": {
+    "seed": 2731401,
+    "epochs": 5,
+    "batch": 32,
+    "microbatch": 8,
+    "attention_lr": 0.00015,
+    "output_lr": 0.0009,
+    "warmup": 24,
+    "decay": 0.01,
+    "clip": 1,
+    "select": "Lowest mean cross entropy across all six tokens on the reserved trajectory seed. Break ties to earliest."
+  },
+  "league": {
+    "seed": 2731402,
+    "rounds": 24,
+    "lanes": 12,
+    "children": 4,
+    "offers": 32,
+    "dt": 0.02,
+    "pitches": 16,
+    "temperature": 1,
+    "clip": 1,
+    "decay": 0.01,
+    "attention_lr": 0.00004,
+    "output_lr": 0.00025,
+    "anchor": 0.02,
+    "diagnosis": 0.1,
+    "entropy": 0.002,
+    "initial": "Twice through all six Rivals openings. Start the designer at the chosen supervised adapter. Initialize a fresh challenger. The challenger sees 32 fresh offers per build and learns to reduce the current designers' mean return.",
+    "rule": "Sample four independent autoregressive responses per parent, no continuous jitter, each conditioned on current direct simulator readings. Score every child on the same four launches as its parent, using the Rivals shaped grade. Advance the best of five, ties to earliest. Update both players once per round. Use the last policy.",
+    "optimize": "On-policy REINFORCE using the other three samples for centering. Sum the six log probabilities. For each visited prefix add KL to the initial supervised distribution, a small entropy reward and supervised loss on the first fault. Train the challenger by the Rivals tester rule. Keep the exact pre-update log probabilities for replay checks."
+  },
+  "evaluation": {
+    "sessions": 96,
+    "positions": "First sixteen cycles of the separate 192-session repairs plan. All six original builds are equally represented. Independent of the training and validation trajectories. No data produced by the 95B model enter the 120B training loop.",
+    "policies": [
+      "base",
+      "sft",
+      "league"
+    ],
+    "rule": "Two successive greedy six-field edits. Always try the next edit on the previous proposal. Select the highest unshaped score of all three builds at 20 fs. Freeze the choices before 5 fs tests. Test the same installation and the paired transfer installation.",
+    "primary": "Transfer score after live self-play minus transfer score after the chosen supervised checkpoint. Half mean plus half minimum credited fraction across both warm and both cold launches. Average over sessions. Use a paired session bootstrap stratified by opening.",
+    "secondary": [
+      "Against the untouched 120B model, the original mount, the supervised geometry policy, local mutation and the fixed rule",
+      "Against both existing 95B inference conditions as descriptive comparisons",
+      "First failure diagnosis",
+      "Work on common passes",
+      "Sensitivity to changing the timestep on the same installations"
+    ],
+    "seed": 2731403,
+    "resamples": 8192,
+    "percentiles": [
+      5,
+      95
+    ],
+    "scope": "Single adaptive training run and one family of rigid rotors. No claims of materials stability or manufacturing."
+  }
+}
