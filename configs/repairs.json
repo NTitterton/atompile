@@ -1,0 +1,69 @@
+{
+  "version": "repairs-v1",
+  "question": "With the same 95B model, geometry, duty and two attempts, do measurements help it repair a gear pair on a new installation?",
+  "rivals_sha256": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+  "sessions": {
+    "per_opening": 32,
+    "seed": 56702141,
+    "order": "Cycle through all six openings 32 times. Each gets a fresh independent installed duty. Hold the speed and load, draw the other four installation variables independently again for transfer."
+  },
+  "model": {
+    "name": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+    "seed": 56702142,
+    "parameters": {
+      "temperature": 1,
+      "top_p": 1,
+      "min_p": 0.005,
+      "max_tokens": 1
+    },
+    "form": "Causal completion. Encode the prompt once including special tokens. At each of six positions restrict decoding to the single-token numbers allowed at that position. Append that answer to the context. Use one deterministic request seed per session, step and field, matched across arms. Reject any out-of-grammar response. Retry interrupted calls with the same seeds."
+  },
+  "arms": [
+    "readings",
+    "blind",
+    "supervised",
+    "local",
+    "rule"
+  ],
+  "edits": 2,
+  "proposal": "Two successive edits, always applied to the previous result. No continuous jitter. Each step sees only the current geometry and duty, plus the current launches and closest pair in readings mode. Blind mode receives neither. The two use matching seeds in alternating order. No selection outcome appears in either prompt.",
+  "controls": {
+    "supervised": "Argmax at each output of the Rivals actor fitted on 2,400 earlier training examples with seed 121376.",
+    "local": "Draw one edit per step from the local mutation distribution with no added jitter.",
+    "seed": 56702143,
+    "rule": "Take the nearest permitted move toward opening 5 (intact driver and cut 59 on the follower, 81.6 and -4 angstroms, clock zero) at each step."
+  },
+  "select": {
+    "pitches": 16,
+    "dt": 0.02,
+    "criterion": "Choose the highest unshaped grade from the opening and the two successive proposals. Ties to earliest. No holdout data until all machines are fixed."
+  },
+  "test": {
+    "pitches": 16,
+    "dt": 0.005,
+    "panels": [
+      "same",
+      "transfer"
+    ]
+  },
+  "analysis": {
+    "primary": "On transfer measure readings minus blind in half mean plus half minimum credited delivery across four starts. Pair within session and average across sessions. Resample whole sessions within each starting build.",
+    "resamples": 8192,
+    "seed": 56702144,
+    "percentiles": [
+      5,
+      95
+    ],
+    "secondary": [
+      "number of token decisions",
+      "diagnosis",
+      "changed builds",
+      "in-sample improvements",
+      "pass rate",
+      "same installation at 5 fs",
+      "against opening, supervised control, local mutation and fixed rule"
+    ],
+    "scope": "Six fixed starting designs, one rigid gear pair. Withholding the contact and four launch readings together changes prompt length and content. This comparison tests that package, without attributing any effect to a specific internal mechanism."
+  }
+}

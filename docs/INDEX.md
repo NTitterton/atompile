@@ -22,6 +22,7 @@
 
 | Study | What the new experiment checks |
 | --- | --- |
+| [Two-step repairs](repairs.md) | Can a 95B language model use four real simulation results to select better edits under fresh installation errors? |
 | [Continuous disturbances](rivals.md) | Does a learning tester lead to a more robust permanent build than random stress tests on the same budget? |
 | [Joint design](joint-design.md) | Can a chosen tooth cut and mounting do better than one fixed edit on 112 reserved requests? |
 | [Flexible shafts](bevel-launch.md) | Do the motor and teeth report the same speed during a 9 ps launch? |

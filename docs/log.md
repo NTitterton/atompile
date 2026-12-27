@@ -2084,3 +2084,7 @@ Fixed [the analysis for continuous disturbances](rivals.md#check-a-comparison) d
 ## 2026-12-27 · Verify each side of a force comparison
 
 Added [standalone force tables](bevel-forces.md#read-the-paired-force-fields) and a reader that checks the original state and all four predictions. A round trip using synthetic arrays crossed a file boundary and recovered every float. The 28 force and fragment tests passed on each host. The actual whole-machine collection and electronic calculations are still running.
+
+## 2026-12-27 · Decide how to test repair with a live model
+
+Fixed the [192-session comparison](repairs.md) before opening any of its sessions. The two language-model arms differ only in access to the current launches and initial atomic contact. Each makes two edits. Each goes up against local search, an earlier supervised network, the fixed 000–059 rule and the original. The only real language-model calls so far used a training prompt to check output constraints. All 26 mechanics, policy and protocol tests passed on both hosts, including one reduced end-to-end session with synthetic model answers. No weights changed in those model calls.
