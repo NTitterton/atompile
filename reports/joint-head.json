@@ -1,0 +1,19 @@
+{
+  "kind": "adapter",
+  "sha256": "c85e7b3637967a4c4c278021bbd9b7484cc38ea588d69dc3286dedc8af1c2a45",
+  "files": 9,
+  "bytes": 10769109,
+  "experiment": "joint-design-head-v1",
+  "sources": {
+    "README.md": "88112499d7283ca977a93fe5a560588ef86478054b5f43cf2314a6fe21e18c1d",
+    "training.json": "08c0e5ef40e90084dd48120da511ec48d4decee72f6680f768026c6074491a5f",
+    "settings.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "replay.json": "4ffdbccc22a9070ac3eaca09328e17e1cabaf4f5b8cefd4d110ef1c29fed4a0d",
+    "joint-suggested.safetensors": "f376984dd514117be63d128fa4626896f19ceadb40117b6d71ec6b462b10081f",
+    "joint-matched.safetensors": "f7177ab8ff6b02387a476ecce2bea1259ed4f1aaa17d1a3ab07fe1eb4db8f6b7"
+  },
+  "architecture": "ef9c5c58c8b584cd6cbd63018d177caa67166ed5f2a989bf739accd10207d31f",
+  "example": "9e719c175d045b0f859189a5f03b5ab0339282fd73f03bf9333728cb4697f5f3",
+  "result": "f3fc5c2c056f618a0a86f9044690313e1dee150e8c5f236622b18c7c1a9e26b1",
+  "command": "f18fd36cd6a9d6c100ec55162b1bd6008fc7cc68a3eec01aaa7f8a6a1fe005d0"
+}

@@ -1,0 +1,1346 @@
+{
+  "grid": "365711502f8a458c853016d75f852f7f12340e1b7d1bfcf6e379985f4761192d",
+  "test": "55e192517263b61a3113827667a5e605a2618fa5cb361ac422c35c9d4bcf5ab4",
+  "menus": {
+    "intact": {
+      "launches": {
+        "n": 448,
+        "both": 0,
+        "predicted_only": 3,
+        "observed_only": 16,
+        "neither": 429
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 11,
+          "neither": 101
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        },
+        "far": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 2,
+          "observed_only": 3,
+          "neither": 107
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 1,
+          "observed_only": 2,
+          "neither": 109
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0011394118,
+        "observed": 0.0093623946,
+        "error": 0.0105018064,
+        "bias": -0.0082229828
+      },
+      "credit": {
+        "predicted": 0.0022788237,
+        "observed": 0.0187247892,
+        "error": 0.0210036129,
+        "bias": -0.0164459655
+      },
+      "common_delivery": null
+    },
+    "suggested": {
+      "launches": {
+        "n": 3584,
+        "both": 138,
+        "predicted_only": 158,
+        "observed_only": 236,
+        "neither": 3052
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 896,
+          "both": 34,
+          "predicted_only": 4,
+          "observed_only": 122,
+          "neither": 736
+        },
+        "near": {
+          "n": 896,
+          "both": 29,
+          "predicted_only": 40,
+          "observed_only": 58,
+          "neither": 769
+        },
+        "far": {
+          "n": 896,
+          "both": 47,
+          "predicted_only": 82,
+          "observed_only": 28,
+          "neither": 739
+        },
+        "reverse": {
+          "n": 896,
+          "both": 28,
+          "predicted_only": 32,
+          "observed_only": 28,
+          "neither": 808
+        }
+      },
+      "assemblies": {
+        "n": 896,
+        "both": 1,
+        "predicted_only": 5,
+        "observed_only": 11,
+        "neither": 879
+      },
+      "availability": {
+        "n": 112,
+        "both": 2,
+        "predicted_only": 4,
+        "observed_only": 9,
+        "neither": 97
+      },
+      "correctly_identified": 1,
+      "score": {
+        "predicted": 0.0254914757,
+        "observed": 0.0338054054,
+        "error": 0.0296204178,
+        "bias": -0.0083139297
+      },
+      "credit": {
+        "predicted": 0.0472237796,
+        "observed": 0.0601875982,
+        "error": 0.0636148052,
+        "bias": -0.0129638186
+      },
+      "common_delivery": {
+        "predicted": 0.5719790942,
+        "observed": 0.6011959657,
+        "error": 0.0357336405,
+        "bias": -0.0292168715
+      }
+    },
+    "matched": {
+      "launches": {
+        "n": 3584,
+        "both": 6,
+        "predicted_only": 34,
+        "observed_only": 97,
+        "neither": 3447
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 896,
+          "both": 3,
+          "predicted_only": 2,
+          "observed_only": 68,
+          "neither": 823
+        },
+        "near": {
+          "n": 896,
+          "both": 0,
+          "predicted_only": 2,
+          "observed_only": 6,
+          "neither": 888
+        },
+        "far": {
+          "n": 896,
+          "both": 3,
+          "predicted_only": 29,
+          "observed_only": 17,
+          "neither": 847
+        },
+        "reverse": {
+          "n": 896,
+          "both": 0,
+          "predicted_only": 1,
+          "observed_only": 6,
+          "neither": 889
+        }
+      },
+      "assemblies": {
+        "n": 896,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 896
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0034409729,
+        "observed": 0.0084275903,
+        "error": 0.0095280415,
+        "bias": -0.0049866174
+      },
+      "credit": {
+        "predicted": 0.0068819459,
+        "observed": 0.0168551807,
+        "error": 0.0215229108,
+        "bias": -0.0099732348
+      },
+      "common_delivery": {
+        "predicted": 0.6636253333,
+        "observed": 0.6785688461,
+        "error": 0.0195692785,
+        "bias": -0.0149435128
+      }
+    },
+    "all": {
+      "launches": {
+        "n": 6720,
+        "both": 144,
+        "predicted_only": 189,
+        "observed_only": 317,
+        "neither": 6070
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 1680,
+          "both": 37,
+          "predicted_only": 6,
+          "observed_only": 179,
+          "neither": 1458
+        },
+        "near": {
+          "n": 1680,
+          "both": 29,
+          "predicted_only": 42,
+          "observed_only": 64,
+          "neither": 1545
+        },
+        "far": {
+          "n": 1680,
+          "both": 50,
+          "predicted_only": 109,
+          "observed_only": 42,
+          "neither": 1479
+        },
+        "reverse": {
+          "n": 1680,
+          "both": 28,
+          "predicted_only": 32,
+          "observed_only": 32,
+          "neither": 1588
+        }
+      },
+      "assemblies": {
+        "n": 1680,
+        "both": 1,
+        "predicted_only": 5,
+        "observed_only": 11,
+        "neither": 1663
+      },
+      "availability": {
+        "n": 112,
+        "both": 2,
+        "predicted_only": 4,
+        "observed_only": 9,
+        "neither": 97
+      },
+      "correctly_identified": 1,
+      "score": {
+        "predicted": 0.0153546785,
+        "observed": 0.0219001048,
+        "error": 0.0201790579,
+        "bias": -0.0065454263
+      },
+      "credit": {
+        "predicted": 0.0287044653,
+        "observed": 0.0398411628,
+        "error": 0.044006541,
+        "bias": -0.0111366974
+      },
+      "common_delivery": {
+        "predicted": 0.5757976875,
+        "observed": 0.6044198357,
+        "error": 0.0350601254,
+        "bias": -0.0286221482
+      }
+    }
+  },
+  "programs": [
+    {
+      "launches": {
+        "n": 448,
+        "both": 0,
+        "predicted_only": 3,
+        "observed_only": 16,
+        "neither": 429
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 11,
+          "neither": 101
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        },
+        "far": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 2,
+          "observed_only": 3,
+          "neither": 107
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 1,
+          "observed_only": 2,
+          "neither": 109
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0011394118,
+        "observed": 0.0093623946,
+        "error": 0.0105018064,
+        "bias": -0.0082229828
+      },
+      "credit": {
+        "predicted": 0.0022788237,
+        "observed": 0.0187247892,
+        "error": 0.0210036129,
+        "bias": -0.0164459655
+      },
+      "common_delivery": null
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 78,
+        "predicted_only": 64,
+        "observed_only": 76,
+        "neither": 230
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 15,
+          "predicted_only": 0,
+          "observed_only": 36,
+          "neither": 61
+        },
+        "near": {
+          "n": 112,
+          "both": 19,
+          "predicted_only": 23,
+          "observed_only": 21,
+          "neither": 49
+        },
+        "far": {
+          "n": 112,
+          "both": 30,
+          "predicted_only": 30,
+          "observed_only": 7,
+          "neither": 45
+        },
+        "reverse": {
+          "n": 112,
+          "both": 14,
+          "predicted_only": 11,
+          "observed_only": 12,
+          "neither": 75
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 1,
+        "predicted_only": 5,
+        "observed_only": 9,
+        "neither": 97
+      },
+      "availability": {
+        "n": 112,
+        "both": 1,
+        "predicted_only": 5,
+        "observed_only": 9,
+        "neither": 97
+      },
+      "correctly_identified": 1,
+      "score": {
+        "predicted": 0.1062031897,
+        "observed": 0.1226156967,
+        "error": 0.1015444513,
+        "bias": -0.0164125069
+      },
+      "credit": {
+        "predicted": 0.1823330045,
+        "observed": 0.1963167183,
+        "error": 0.178221196,
+        "bias": -0.0139837139
+      },
+      "common_delivery": {
+        "predicted": 0.5795098974,
+        "observed": 0.6015308665,
+        "error": 0.0298615329,
+        "bias": -0.0220209691
+      }
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 3,
+        "predicted_only": 6,
+        "observed_only": 16,
+        "neither": 423
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 2,
+          "predicted_only": 1,
+          "observed_only": 13,
+          "neither": 96
+        },
+        "near": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 111
+        },
+        "far": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 5,
+          "observed_only": 2,
+          "neither": 105
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 1,
+          "neither": 111
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0058310056,
+        "observed": 0.0131080834,
+        "error": 0.0142330865,
+        "bias": -0.0072770778
+      },
+      "credit": {
+        "predicted": 0.0116620112,
+        "observed": 0.0262161667,
+        "error": 0.0312332984,
+        "bias": -0.0145541555
+      },
+      "common_delivery": {
+        "predicted": 0.496151,
+        "observed": 0.5338009531,
+        "error": 0.0376499531,
+        "bias": -0.0376499531
+      }
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 25,
+        "predicted_only": 17,
+        "observed_only": 31,
+        "neither": 375
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 2,
+          "predicted_only": 1,
+          "observed_only": 18,
+          "neither": 91
+        },
+        "near": {
+          "n": 112,
+          "both": 7,
+          "predicted_only": 3,
+          "observed_only": 8,
+          "neither": 94
+        },
+        "far": {
+          "n": 112,
+          "both": 9,
+          "predicted_only": 8,
+          "observed_only": 2,
+          "neither": 93
+        },
+        "reverse": {
+          "n": 112,
+          "both": 7,
+          "predicted_only": 5,
+          "observed_only": 3,
+          "neither": 97
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0252249286,
+        "observed": 0.0339818934,
+        "error": 0.0240048035,
+        "bias": -0.0087569648
+      },
+      "credit": {
+        "predicted": 0.0504498571,
+        "observed": 0.0679637867,
+        "error": 0.0580747725,
+        "bias": -0.0175139296
+      },
+      "common_delivery": {
+        "predicted": 0.54471608,
+        "observed": 0.5723793138,
+        "error": 0.0358228185,
+        "bias": -0.0276632338
+      }
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 1,
+        "predicted_only": 6,
+        "observed_only": 19,
+        "neither": 422
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 0,
+          "observed_only": 8,
+          "neither": 103
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 1,
+          "observed_only": 6,
+          "neither": 105
+        },
+        "far": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 5,
+          "observed_only": 2,
+          "neither": 105
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 3,
+          "neither": 109
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0045690592,
+        "observed": 0.0122469589,
+        "error": 0.0156094556,
+        "bias": -0.0076778998
+      },
+      "credit": {
+        "predicted": 0.0091381183,
+        "observed": 0.0244939178,
+        "error": 0.0312189111,
+        "bias": -0.0153557995
+      },
+      "common_delivery": {
+        "predicted": 0.54054,
+        "observed": 0.5551350965,
+        "error": 0.0145950965,
+        "bias": -0.0145950965
+      }
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 1,
+        "predicted_only": 6,
+        "observed_only": 8,
+        "neither": 433
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 2,
+          "observed_only": 8,
+          "neither": 101
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        },
+        "far": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 4,
+          "observed_only": 0,
+          "neither": 108
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.004594923,
+        "observed": 0.0060079774,
+        "error": 0.0079995571,
+        "bias": -0.0014130544
+      },
+      "credit": {
+        "predicted": 0.009189846,
+        "observed": 0.0120159548,
+        "error": 0.0189428722,
+        "bias": -0.0028261089
+      },
+      "common_delivery": {
+        "predicted": 0.506896,
+        "observed": 0.5468137986,
+        "error": 0.0399177986,
+        "bias": -0.0399177986
+      }
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 28,
+        "predicted_only": 50,
+        "observed_only": 56,
+        "neither": 314
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 12,
+          "predicted_only": 0,
+          "observed_only": 22,
+          "neither": 78
+        },
+        "near": {
+          "n": 112,
+          "both": 2,
+          "predicted_only": 12,
+          "observed_only": 19,
+          "neither": 79
+        },
+        "far": {
+          "n": 112,
+          "both": 7,
+          "predicted_only": 24,
+          "observed_only": 9,
+          "neither": 72
+        },
+        "reverse": {
+          "n": 112,
+          "both": 7,
+          "predicted_only": 14,
+          "observed_only": 6,
+          "neither": 85
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 2,
+        "neither": 110
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 2,
+        "neither": 110
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0518955,
+        "observed": 0.0631048499,
+        "error": 0.0509050314,
+        "bias": -0.0112093499
+      },
+      "credit": {
+        "predicted": 0.103791,
+        "observed": 0.1157386728,
+        "error": 0.1458934775,
+        "bias": -0.0119476728
+      },
+      "common_delivery": {
+        "predicted": 0.5905852857,
+        "observed": 0.6390283392,
+        "error": 0.0514345008,
+        "bias": -0.0484430534
+      }
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 2,
+        "predicted_only": 6,
+        "observed_only": 14,
+        "neither": 426
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 0,
+          "observed_only": 6,
+          "neither": 105
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 1,
+          "observed_only": 4,
+          "neither": 107
+        },
+        "far": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 4,
+          "observed_only": 3,
+          "neither": 104
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 1,
+          "observed_only": 1,
+          "neither": 110
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0044737879,
+        "observed": 0.0100153894,
+        "error": 0.0121651506,
+        "bias": -0.0055416015
+      },
+      "credit": {
+        "predicted": 0.0089475759,
+        "observed": 0.0200307789,
+        "error": 0.0243303012,
+        "bias": -0.011083203
+      },
+      "common_delivery": {
+        "predicted": 0.520582,
+        "observed": 0.5700037927,
+        "error": 0.0494217927,
+        "bias": -0.0494217927
+      }
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 0,
+        "predicted_only": 8,
+        "observed_only": 12,
+        "neither": 428
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 8,
+          "neither": 104
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 1,
+          "observed_only": 0,
+          "neither": 111
+        },
+        "far": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 7,
+          "observed_only": 4,
+          "neither": 101
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0052314074,
+        "observed": 0.0080041244,
+        "error": 0.0121601258,
+        "bias": -0.0027727171
+      },
+      "credit": {
+        "predicted": 0.0104628147,
+        "observed": 0.0160082489,
+        "error": 0.0264710636,
+        "bias": -0.0055454342
+      },
+      "common_delivery": null
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 2,
+        "predicted_only": 10,
+        "observed_only": 15,
+        "neither": 421
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 0,
+          "observed_only": 10,
+          "neither": 101
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 2,
+          "neither": 110
+        },
+        "far": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 10,
+          "observed_only": 2,
+          "neither": 99
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 1,
+          "neither": 111
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0092356808,
+        "observed": 0.0121444665,
+        "error": 0.0116775503,
+        "bias": -0.0029087857
+      },
+      "credit": {
+        "predicted": 0.0184713616,
+        "observed": 0.024288933,
+        "error": 0.0360504916,
+        "bias": -0.0058175714
+      },
+      "common_delivery": {
+        "predicted": 0.7525425,
+        "observed": 0.7627600152,
+        "error": 0.0123066316,
+        "bias": -0.0102175152
+      }
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 0,
+        "predicted_only": 2,
+        "observed_only": 8,
+        "neither": 438
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 5,
+          "neither": 107
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 1,
+          "neither": 111
+        },
+        "far": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 2,
+          "observed_only": 2,
+          "neither": 108
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0015932277,
+        "observed": 0.00609722,
+        "error": 0.0076904477,
+        "bias": -0.0045039923
+      },
+      "credit": {
+        "predicted": 0.0031864554,
+        "observed": 0.0121944401,
+        "error": 0.0153808954,
+        "bias": -0.0090079847
+      },
+      "common_delivery": null
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 2,
+        "predicted_only": 4,
+        "observed_only": 8,
+        "neither": 434
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 1,
+          "observed_only": 6,
+          "neither": 104
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        },
+        "far": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 3,
+          "observed_only": 2,
+          "neither": 106
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0041397879,
+        "observed": 0.0064790172,
+        "error": 0.006652866,
+        "bias": -0.0023392292
+      },
+      "credit": {
+        "predicted": 0.0082795759,
+        "observed": 0.0129580343,
+        "error": 0.0156167628,
+        "bias": -0.0046784584
+      },
+      "common_delivery": {
+        "predicted": 0.635429,
+        "observed": 0.6386680023,
+        "error": 0.0150271831,
+        "bias": -0.0032390023
+      }
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 5,
+        "neither": 443
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 5,
+          "neither": 107
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        },
+        "far": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 0,
+          "neither": 112
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0,
+        "observed": 0.0031835351,
+        "error": 0.0031835351,
+        "bias": -0.0031835351
+      },
+      "credit": {
+        "predicted": 0.0,
+        "observed": 0.0063670702,
+        "error": 0.0063670702,
+        "bias": -0.0063670702
+      },
+      "common_delivery": null
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 2,
+        "predicted_only": 7,
+        "observed_only": 16,
+        "neither": 423
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 1,
+          "observed_only": 11,
+          "neither": 99
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 1,
+          "observed_only": 1,
+          "neither": 110
+        },
+        "far": {
+          "n": 112,
+          "both": 1,
+          "predicted_only": 5,
+          "observed_only": 2,
+          "neither": 104
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 2,
+          "neither": 110
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0061882679,
+        "observed": 0.0113146414,
+        "error": 0.0135226771,
+        "bias": -0.0051263735
+      },
+      "credit": {
+        "predicted": 0.0123765357,
+        "observed": 0.0226292828,
+        "error": 0.0296227426,
+        "bias": -0.0102527471
+      },
+      "common_delivery": {
+        "predicted": 0.6029045,
+        "observed": 0.6342785209,
+        "error": 0.0313740209,
+        "bias": -0.0313740209
+      }
+    },
+    {
+      "launches": {
+        "n": 448,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 17,
+        "neither": 431
+      },
+      "by_condition": {
+        "nominal": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 12,
+          "neither": 100
+        },
+        "near": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 2,
+          "neither": 110
+        },
+        "far": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 2,
+          "neither": 110
+        },
+        "reverse": {
+          "n": 112,
+          "both": 0,
+          "predicted_only": 0,
+          "observed_only": 1,
+          "neither": 111
+        }
+      },
+      "assemblies": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "availability": {
+        "n": 112,
+        "both": 0,
+        "predicted_only": 0,
+        "observed_only": 0,
+        "neither": 112
+      },
+      "correctly_identified": 0,
+      "score": {
+        "predicted": 0.0,
+        "observed": 0.0108353235,
+        "error": 0.0108353235,
+        "bias": -0.0108353235
+      },
+      "credit": {
+        "predicted": 0.0,
+        "observed": 0.0216706471,
+        "error": 0.0216706471,
+        "bias": -0.0216706471
+      },
+      "common_delivery": null
+    }
+  ]
+}

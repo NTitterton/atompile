@@ -1,0 +1,5103 @@
+{
+  "protocol_id": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+  "lock": "2edcb575f763735d13248aea2915ef6addda891b3f1f4c8b3e030219ca55ca10",
+  "script": "5ff900d8d8e69095ec07a96a250992dcb1f6fc7fe454fc15bea3dce5a7534a87",
+  "table": "6136268ec091a209742f12002d7317902f018e6ba9c2e3bd70b432dfaa6518d9",
+  "test": {
+    "report": "55e192517263b61a3113827667a5e605a2618fa5cb361ac422c35c9d4bcf5ab4",
+    "entries": {
+      "suggested.intact": {
+        "requests": 112,
+        "programs": [
+          112,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 16,
+        "distribution": [
+          98,
+          12,
+          2,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 11,
+            "delivery": 0.0501790876
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 3,
+            "delivery": 0.0151815744
+          },
+          "reverse": {
+            "passed": 2,
+            "delivery": 0.0095384947
+          }
+        },
+        "means": {
+          "utility": 0.0093623946,
+          "delivery": 0.0187247892,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0357142857
+        },
+        "status": {
+          "collision": 242,
+          "completed": 206
+        },
+        "failures": {
+          "clearance": 177,
+          "collision": 242,
+          "phase": 4,
+          "support": 155
+        }
+      },
+      "suggested.first_edit": {
+        "requests": 112,
+        "programs": [
+          0,
+          112,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 10,
+        "passed": 154,
+        "distribution": [
+          37,
+          31,
+          19,
+          15,
+          10
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 51,
+            "delivery": 0.2538112162
+          },
+          "near": {
+            "passed": 40,
+            "delivery": 0.2079690331
+          },
+          "far": {
+            "passed": 37,
+            "delivery": 0.1954812547
+          },
+          "reverse": {
+            "passed": 26,
+            "delivery": 0.1280053694
+          }
+        },
+        "means": {
+          "utility": 0.1226156967,
+          "delivery": 0.1963167183,
+          "worst": 0.048914675,
+          "complete": 0.0892857143,
+          "launches": 0.34375
+        },
+        "status": {
+          "collision": 74,
+          "completed": 374
+        },
+        "failures": {
+          "clearance": 180,
+          "collision": 74,
+          "phase": 1,
+          "support": 133
+        }
+      },
+      "suggested.estimated": {
+        "requests": 112,
+        "programs": [
+          33,
+          60,
+          0,
+          2,
+          0,
+          0,
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 10,
+        "passed": 132,
+        "distribution": [
+          50,
+          24,
+          16,
+          12,
+          10
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 38,
+            "delivery": 0.1975782033
+          },
+          "near": {
+            "passed": 35,
+            "delivery": 0.183584807
+          },
+          "far": {
+            "passed": 34,
+            "delivery": 0.1818624886
+          },
+          "reverse": {
+            "passed": 25,
+            "delivery": 0.1257839689
+          }
+        },
+        "means": {
+          "utility": 0.110558521,
+          "delivery": 0.1722023669,
+          "worst": 0.048914675,
+          "complete": 0.0892857143,
+          "launches": 0.2946428571
+        },
+        "status": {
+          "collision": 142,
+          "completed": 306
+        },
+        "failures": {
+          "clearance": 162,
+          "collision": 142,
+          "phase": 12,
+          "support": 97
+        }
+      },
+      "suggested.fixed": {
+        "requests": 112,
+        "programs": [
+          0,
+          112,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 10,
+        "passed": 154,
+        "distribution": [
+          37,
+          31,
+          19,
+          15,
+          10
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 51,
+            "delivery": 0.2538112162
+          },
+          "near": {
+            "passed": 40,
+            "delivery": 0.2079690331
+          },
+          "far": {
+            "passed": 37,
+            "delivery": 0.1954812547
+          },
+          "reverse": {
+            "passed": 26,
+            "delivery": 0.1280053694
+          }
+        },
+        "means": {
+          "utility": 0.1226156967,
+          "delivery": 0.1963167183,
+          "worst": 0.048914675,
+          "complete": 0.0892857143,
+          "launches": 0.34375
+        },
+        "status": {
+          "collision": 74,
+          "completed": 374
+        },
+        "failures": {
+          "clearance": 180,
+          "collision": 74,
+          "phase": 1,
+          "support": 133
+        }
+      },
+      "suggested.supervised": {
+        "requests": 112,
+        "programs": [
+          0,
+          96,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 9,
+        "passed": 147,
+        "distribution": [
+          38,
+          32,
+          20,
+          13,
+          9
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 48,
+            "delivery": 0.2459809698
+          },
+          "near": {
+            "passed": 39,
+            "delivery": 0.2054877425
+          },
+          "far": {
+            "passed": 36,
+            "delivery": 0.1926719843
+          },
+          "reverse": {
+            "passed": 24,
+            "delivery": 0.1189354072
+          }
+        },
+        "means": {
+          "utility": 0.1170048613,
+          "delivery": 0.190769026,
+          "worst": 0.0432406967,
+          "complete": 0.0803571429,
+          "launches": 0.328125
+        },
+        "status": {
+          "collision": 76,
+          "completed": 372
+        },
+        "failures": {
+          "clearance": 186,
+          "collision": 76,
+          "phase": 11,
+          "support": 139
+        }
+      },
+      "suggested.direct": {
+        "requests": 112,
+        "programs": [
+          0,
+          97,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 10,
+        "passed": 149,
+        "distribution": [
+          38,
+          32,
+          19,
+          13,
+          10
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 48,
+            "delivery": 0.246871928
+          },
+          "near": {
+            "passed": 39,
+            "delivery": 0.2052075575
+          },
+          "far": {
+            "passed": 37,
+            "delivery": 0.1986376914
+          },
+          "reverse": {
+            "passed": 25,
+            "delivery": 0.1246093855
+          }
+        },
+        "means": {
+          "utility": 0.1213731578,
+          "delivery": 0.1938316406,
+          "worst": 0.048914675,
+          "complete": 0.0892857143,
+          "launches": 0.3325892857
+        },
+        "status": {
+          "collision": 76,
+          "completed": 372
+        },
+        "failures": {
+          "clearance": 184,
+          "collision": 76,
+          "phase": 11,
+          "support": 139
+        }
+      },
+      "suggested.league": {
+        "requests": 112,
+        "programs": [
+          0,
+          97,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 10,
+        "passed": 149,
+        "distribution": [
+          38,
+          32,
+          19,
+          13,
+          10
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 48,
+            "delivery": 0.246871928
+          },
+          "near": {
+            "passed": 39,
+            "delivery": 0.2052075575
+          },
+          "far": {
+            "passed": 37,
+            "delivery": 0.1986376914
+          },
+          "reverse": {
+            "passed": 25,
+            "delivery": 0.1246093855
+          }
+        },
+        "means": {
+          "utility": 0.1213731578,
+          "delivery": 0.1938316406,
+          "worst": 0.048914675,
+          "complete": 0.0892857143,
+          "launches": 0.3325892857
+        },
+        "status": {
+          "collision": 76,
+          "completed": 372
+        },
+        "failures": {
+          "clearance": 184,
+          "collision": 76,
+          "phase": 11,
+          "support": 139
+        }
+      },
+      "suggested.no_state": {
+        "requests": 112,
+        "programs": [
+          0,
+          97,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 10,
+        "passed": 149,
+        "distribution": [
+          38,
+          32,
+          19,
+          13,
+          10
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 48,
+            "delivery": 0.246871928
+          },
+          "near": {
+            "passed": 39,
+            "delivery": 0.2052075575
+          },
+          "far": {
+            "passed": 37,
+            "delivery": 0.1986376914
+          },
+          "reverse": {
+            "passed": 25,
+            "delivery": 0.1246093855
+          }
+        },
+        "means": {
+          "utility": 0.1213731578,
+          "delivery": 0.1938316406,
+          "worst": 0.048914675,
+          "complete": 0.0892857143,
+          "launches": 0.3325892857
+        },
+        "status": {
+          "collision": 76,
+          "completed": 372
+        },
+        "failures": {
+          "clearance": 184,
+          "collision": 76,
+          "phase": 11,
+          "support": 139
+        }
+      },
+      "suggested.hindsight": {
+        "requests": 112,
+        "programs": [
+          27,
+          55,
+          2,
+          3,
+          2,
+          0,
+          21,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 11,
+        "passed": 175,
+        "distribution": [
+          27,
+          32,
+          27,
+          15,
+          11
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 57,
+            "delivery": 0.2860818783
+          },
+          "near": {
+            "passed": 46,
+            "delivery": 0.2418287542
+          },
+          "far": {
+            "passed": 41,
+            "delivery": 0.2179092183
+          },
+          "reverse": {
+            "passed": 31,
+            "delivery": 0.154915038
+          }
+        },
+        "means": {
+          "utility": 0.1400430741,
+          "delivery": 0.2251837222,
+          "worst": 0.054902426,
+          "complete": 0.0982142857,
+          "launches": 0.390625
+        },
+        "status": {
+          "collision": 128,
+          "completed": 320
+        },
+        "failures": {
+          "clearance": 127,
+          "collision": 128,
+          "phase": 5,
+          "support": 99
+        }
+      },
+      "matched.intact": {
+        "requests": 112,
+        "programs": [
+          112,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 16,
+        "distribution": [
+          98,
+          12,
+          2,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 11,
+            "delivery": 0.0501790876
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 3,
+            "delivery": 0.0151815744
+          },
+          "reverse": {
+            "passed": 2,
+            "delivery": 0.0095384947
+          }
+        },
+        "means": {
+          "utility": 0.0093623946,
+          "delivery": 0.0187247892,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0357142857
+        },
+        "status": {
+          "collision": 242,
+          "completed": 206
+        },
+        "failures": {
+          "clearance": 177,
+          "collision": 242,
+          "phase": 4,
+          "support": 155
+        }
+      },
+      "matched.first_edit": {
+        "requests": 112,
+        "programs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          112,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 12,
+        "distribution": [
+          102,
+          8,
+          2,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 8,
+            "delivery": 0.0420796214
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 4,
+            "delivery": 0.0219533741
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0080041244,
+          "delivery": 0.0160082489,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0267857143
+        },
+        "status": {
+          "collision": 354,
+          "completed": 93,
+          "slipped": 1
+        },
+        "failures": {
+          "clearance": 67,
+          "collision": 354,
+          "phase": 1,
+          "slipped": 1,
+          "support": 65
+        }
+      },
+      "matched.estimated": {
+        "requests": 112,
+        "programs": [
+          87,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          11,
+          1,
+          1,
+          0,
+          6,
+          0
+        ],
+        "complete": 0,
+        "passed": 18,
+        "distribution": [
+          98,
+          10,
+          4,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 13,
+            "delivery": 0.069740379
+          },
+          "near": {
+            "passed": 2,
+            "delivery": 0.012444677
+          },
+          "far": {
+            "passed": 1,
+            "delivery": 0.0032612186
+          },
+          "reverse": {
+            "passed": 2,
+            "delivery": 0.0095384947
+          }
+        },
+        "means": {
+          "utility": 0.0118730962,
+          "delivery": 0.0237461923,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0401785714
+        },
+        "status": {
+          "collision": 254,
+          "completed": 194
+        },
+        "failures": {
+          "clearance": 164,
+          "collision": 254,
+          "phase": 3,
+          "support": 134
+        }
+      },
+      "matched.fixed": {
+        "requests": 112,
+        "programs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          112,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 17,
+        "distribution": [
+          98,
+          11,
+          3,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 11,
+            "delivery": 0.0602868583
+          },
+          "near": {
+            "passed": 2,
+            "delivery": 0.012444677
+          },
+          "far": {
+            "passed": 3,
+            "delivery": 0.0194047103
+          },
+          "reverse": {
+            "passed": 1,
+            "delivery": 0.0050194866
+          }
+        },
+        "means": {
+          "utility": 0.0121444665,
+          "delivery": 0.024288933,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0379464286
+        },
+        "status": {
+          "collision": 305,
+          "completed": 143
+        },
+        "failures": {
+          "clearance": 122,
+          "collision": 305,
+          "phase": 8,
+          "support": 97
+        }
+      },
+      "matched.supervised": {
+        "requests": 112,
+        "programs": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          28,
+          11,
+          8,
+          3,
+          10,
+          28
+        ],
+        "complete": 0,
+        "passed": 17,
+        "distribution": [
+          97,
+          13,
+          2,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 12,
+            "delivery": 0.0668770671
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 5,
+            "delivery": 0.0304754423
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0121690637,
+          "delivery": 0.0243381273,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0379464286
+        },
+        "status": {
+          "collision": 270,
+          "completed": 178
+        },
+        "failures": {
+          "clearance": 148,
+          "collision": 270,
+          "phase": 4,
+          "support": 124
+        }
+      },
+      "matched.direct": {
+        "requests": 112,
+        "programs": [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          28,
+          12,
+          9,
+          0,
+          8,
+          36
+        ],
+        "complete": 0,
+        "passed": 17,
+        "distribution": [
+          97,
+          13,
+          2,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 12,
+            "delivery": 0.0675950518
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 5,
+            "delivery": 0.0302120446
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0122258871,
+          "delivery": 0.0244517741,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0379464286
+        },
+        "status": {
+          "collision": 264,
+          "completed": 184
+        },
+        "failures": {
+          "clearance": 154,
+          "collision": 264,
+          "phase": 5,
+          "support": 130
+        }
+      },
+      "matched.league": {
+        "requests": 112,
+        "programs": [
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          32,
+          11,
+          9,
+          0,
+          7,
+          34
+        ],
+        "complete": 0,
+        "passed": 21,
+        "distribution": [
+          94,
+          15,
+          3,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 15,
+            "delivery": 0.0821550298
+          },
+          "near": {
+            "passed": 1,
+            "delivery": 0.0062244135
+          },
+          "far": {
+            "passed": 5,
+            "delivery": 0.0310677061
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0149308937,
+          "delivery": 0.0298617874,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.046875
+        },
+        "status": {
+          "collision": 263,
+          "completed": 185
+        },
+        "failures": {
+          "clearance": 152,
+          "collision": 263,
+          "phase": 6,
+          "support": 129
+        }
+      },
+      "matched.no_state": {
+        "requests": 112,
+        "programs": [
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          28,
+          21,
+          13,
+          2,
+          7,
+          23
+        ],
+        "complete": 0,
+        "passed": 24,
+        "distribution": [
+          93,
+          14,
+          5,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 14,
+            "delivery": 0.0776684668
+          },
+          "near": {
+            "passed": 2,
+            "delivery": 0.012444677
+          },
+          "far": {
+            "passed": 8,
+            "delivery": 0.0485871939
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0173375422,
+          "delivery": 0.0346750844,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0535714286
+        },
+        "status": {
+          "collision": 273,
+          "completed": 175
+        },
+        "failures": {
+          "clearance": 139,
+          "collision": 273,
+          "phase": 6,
+          "support": 117
+        }
+      },
+      "matched.hindsight": {
+        "requests": 112,
+        "programs": [
+          83,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          7,
+          4,
+          4,
+          0,
+          7,
+          2
+        ],
+        "complete": 0,
+        "passed": 48,
+        "distribution": [
+          77,
+          23,
+          11,
+          1,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 29,
+            "delivery": 0.1430394077
+          },
+          "near": {
+            "passed": 4,
+            "delivery": 0.0247522177
+          },
+          "far": {
+            "passed": 10,
+            "delivery": 0.0569132574
+          },
+          "reverse": {
+            "passed": 5,
+            "delivery": 0.0249539232
+          }
+        },
+        "means": {
+          "utility": 0.0312073508,
+          "delivery": 0.0624147015,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.1071428571
+        },
+        "status": {
+          "collision": 236,
+          "completed": 212
+        },
+        "failures": {
+          "clearance": 156,
+          "collision": 236,
+          "phase": 3,
+          "support": 138
+        }
+      },
+      "best_intact": {
+        "requests": 112,
+        "programs": [
+          112,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 2,
+        "distribution": [
+          110,
+          2,
+          0,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 2,
+            "delivery": 0.0108784673
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0013598084,
+          "delivery": 0.0027196168,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0044642857
+        },
+        "status": {
+          "collision": 306,
+          "completed": 142
+        },
+        "failures": {
+          "clearance": 139,
+          "collision": 306,
+          "phase": 1,
+          "support": 114
+        }
+      },
+      "best_suggested": {
+        "requests": 112,
+        "programs": [
+          24,
+          74,
+          0,
+          1,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 9,
+        "passed": 151,
+        "distribution": [
+          41,
+          28,
+          15,
+          19,
+          9
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 47,
+            "delivery": 0.2370942352
+          },
+          "near": {
+            "passed": 43,
+            "delivery": 0.2257548422
+          },
+          "far": {
+            "passed": 33,
+            "delivery": 0.1790333074
+          },
+          "reverse": {
+            "passed": 28,
+            "delivery": 0.1421427853
+          }
+        },
+        "means": {
+          "utility": 0.1204424319,
+          "delivery": 0.1960062925,
+          "worst": 0.0448785713,
+          "complete": 0.0803571429,
+          "launches": 0.3370535714
+        },
+        "status": {
+          "collision": 136,
+          "completed": 312
+        },
+        "failures": {
+          "clearance": 155,
+          "collision": 136,
+          "phase": 6,
+          "support": 87
+        }
+      },
+      "best_matched": {
+        "requests": 112,
+        "programs": [
+          78,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          14,
+          7,
+          1,
+          0,
+          6,
+          0
+        ],
+        "complete": 0,
+        "passed": 12,
+        "distribution": [
+          103,
+          6,
+          3,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 8,
+            "delivery": 0.0484370291
+          },
+          "near": {
+            "passed": 1,
+            "delivery": 0.0062202634
+          },
+          "far": {
+            "passed": 2,
+            "delivery": 0.012737837
+          },
+          "reverse": {
+            "passed": 1,
+            "delivery": 0.0054921538
+          }
+        },
+        "means": {
+          "utility": 0.0091109104,
+          "delivery": 0.0182218208,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0267857143
+        },
+        "status": {
+          "collision": 298,
+          "completed": 150
+        },
+        "failures": {
+          "clearance": 137,
+          "collision": 298,
+          "phase": 2,
+          "support": 102
+        }
+      },
+      "restore_teeth": {
+        "requests": 112,
+        "programs": [
+          112,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 15,
+        "distribution": [
+          100,
+          9,
+          3,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 10,
+            "delivery": 0.0451690898
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 4,
+            "delivery": 0.0221279444
+          },
+          "reverse": {
+            "passed": 1,
+            "delivery": 0.0047482114
+          }
+        },
+        "means": {
+          "utility": 0.0090056557,
+          "delivery": 0.0180113114,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0334821429
+        },
+        "status": {
+          "collision": 279,
+          "completed": 169
+        },
+        "failures": {
+          "clearance": 148,
+          "collision": 279,
+          "phase": 1,
+          "support": 121
+        }
+      },
+      "restore_mount": {
+        "requests": 112,
+        "programs": [
+          0,
+          97,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 6,
+        "passed": 133,
+        "distribution": [
+          46,
+          23,
+          25,
+          12,
+          6
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 39,
+            "delivery": 0.1995044551
+          },
+          "near": {
+            "passed": 40,
+            "delivery": 0.2088150024
+          },
+          "far": {
+            "passed": 34,
+            "delivery": 0.1891472672
+          },
+          "reverse": {
+            "passed": 20,
+            "delivery": 0.1032306258
+          }
+        },
+        "means": {
+          "utility": 0.103407423,
+          "delivery": 0.1751743376,
+          "worst": 0.0316405085,
+          "complete": 0.0535714286,
+          "launches": 0.296875
+        },
+        "status": {
+          "collision": 111,
+          "completed": 337
+        },
+        "failures": {
+          "clearance": 164,
+          "collision": 111,
+          "phase": 13,
+          "support": 141
+        }
+      }
+    },
+    "available": {
+      "suggested": {
+        "feasible": 11,
+        "by_program": [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "counts": [
+          101,
+          10,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "matched": {
+        "feasible": 0,
+        "by_program": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          112,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "refine": {
+    "report": "1c7bf183211ba694aff25a36ba048ae5755315bc3e55fdb43afd944f04bb1e90",
+    "entries": {
+      "suggested.intact": {
+        "requests": 16,
+        "programs": [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 1,
+        "distribution": [
+          15,
+          1,
+          0,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 1,
+            "delivery": 0.0428455898
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0053556987,
+          "delivery": 0.0107113975,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.015625
+        },
+        "status": {
+          "collision": 37,
+          "completed": 27
+        },
+        "failures": {
+          "clearance": 26,
+          "collision": 37,
+          "phase": 1,
+          "support": 24
+        }
+      },
+      "suggested.first_edit": {
+        "requests": 16,
+        "programs": [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 3,
+        "passed": 26,
+        "distribution": [
+          5,
+          4,
+          2,
+          2,
+          3
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 6,
+            "delivery": 0.2165443048
+          },
+          "near": {
+            "passed": 6,
+            "delivery": 0.2291362065
+          },
+          "far": {
+            "passed": 6,
+            "delivery": 0.2336381208
+          },
+          "reverse": {
+            "passed": 8,
+            "delivery": 0.2769908759
+          }
+        },
+        "means": {
+          "utility": 0.1699670492,
+          "delivery": 0.239077377,
+          "worst": 0.1008567214,
+          "complete": 0.1875,
+          "launches": 0.40625
+        },
+        "status": {
+          "collision": 15,
+          "completed": 49
+        },
+        "failures": {
+          "clearance": 14,
+          "collision": 15,
+          "support": 19
+        }
+      },
+      "suggested.estimated": {
+        "requests": 16,
+        "programs": [
+          5,
+          8,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 3,
+        "passed": 23,
+        "distribution": [
+          5,
+          5,
+          3,
+          0,
+          3
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 6,
+            "delivery": 0.2165443048
+          },
+          "near": {
+            "passed": 5,
+            "delivery": 0.1851933771
+          },
+          "far": {
+            "passed": 5,
+            "delivery": 0.1901841725
+          },
+          "reverse": {
+            "passed": 7,
+            "delivery": 0.2450281881
+          }
+        },
+        "means": {
+          "utility": 0.155047116,
+          "delivery": 0.2092375106,
+          "worst": 0.1008567214,
+          "complete": 0.1875,
+          "launches": 0.359375
+        },
+        "status": {
+          "collision": 26,
+          "completed": 38
+        },
+        "failures": {
+          "clearance": 15,
+          "collision": 26,
+          "support": 11
+        }
+      },
+      "suggested.fixed": {
+        "requests": 16,
+        "programs": [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 3,
+        "passed": 26,
+        "distribution": [
+          5,
+          4,
+          2,
+          2,
+          3
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 6,
+            "delivery": 0.2165443048
+          },
+          "near": {
+            "passed": 6,
+            "delivery": 0.2291362065
+          },
+          "far": {
+            "passed": 6,
+            "delivery": 0.2336381208
+          },
+          "reverse": {
+            "passed": 8,
+            "delivery": 0.2769908759
+          }
+        },
+        "means": {
+          "utility": 0.1699670492,
+          "delivery": 0.239077377,
+          "worst": 0.1008567214,
+          "complete": 0.1875,
+          "launches": 0.40625
+        },
+        "status": {
+          "collision": 15,
+          "completed": 49
+        },
+        "failures": {
+          "clearance": 14,
+          "collision": 15,
+          "support": 19
+        }
+      },
+      "suggested.supervised": {
+        "requests": 16,
+        "programs": [
+          0,
+          13,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 2,
+        "passed": 22,
+        "distribution": [
+          6,
+          4,
+          2,
+          2,
+          2
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 5,
+            "delivery": 0.1790672554
+          },
+          "near": {
+            "passed": 6,
+            "delivery": 0.2311110744
+          },
+          "far": {
+            "passed": 5,
+            "delivery": 0.1918781948
+          },
+          "reverse": {
+            "passed": 6,
+            "delivery": 0.2023669667
+          }
+        },
+        "means": {
+          "utility": 0.1310782635,
+          "delivery": 0.2011058728,
+          "worst": 0.0610506541,
+          "complete": 0.125,
+          "launches": 0.34375
+        },
+        "status": {
+          "collision": 16,
+          "completed": 48
+        },
+        "failures": {
+          "clearance": 18,
+          "collision": 16,
+          "phase": 3,
+          "support": 21
+        }
+      },
+      "suggested.direct": {
+        "requests": 16,
+        "programs": [
+          0,
+          14,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 3,
+        "passed": 24,
+        "distribution": [
+          6,
+          4,
+          1,
+          2,
+          3
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 5,
+            "delivery": 0.1853040742
+          },
+          "near": {
+            "passed": 6,
+            "delivery": 0.2291362065
+          },
+          "far": {
+            "passed": 6,
+            "delivery": 0.2336381208
+          },
+          "reverse": {
+            "passed": 7,
+            "delivery": 0.242173034
+          }
+        },
+        "means": {
+          "utility": 0.1617097902,
+          "delivery": 0.2225628589,
+          "worst": 0.1008567214,
+          "complete": 0.1875,
+          "launches": 0.375
+        },
+        "status": {
+          "collision": 16,
+          "completed": 48
+        },
+        "failures": {
+          "clearance": 16,
+          "collision": 16,
+          "phase": 3,
+          "support": 21
+        }
+      },
+      "suggested.league": {
+        "requests": 16,
+        "programs": [
+          0,
+          14,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 3,
+        "passed": 24,
+        "distribution": [
+          6,
+          4,
+          1,
+          2,
+          3
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 5,
+            "delivery": 0.1853040742
+          },
+          "near": {
+            "passed": 6,
+            "delivery": 0.2291362065
+          },
+          "far": {
+            "passed": 6,
+            "delivery": 0.2336381208
+          },
+          "reverse": {
+            "passed": 7,
+            "delivery": 0.242173034
+          }
+        },
+        "means": {
+          "utility": 0.1617097902,
+          "delivery": 0.2225628589,
+          "worst": 0.1008567214,
+          "complete": 0.1875,
+          "launches": 0.375
+        },
+        "status": {
+          "collision": 16,
+          "completed": 48
+        },
+        "failures": {
+          "clearance": 16,
+          "collision": 16,
+          "phase": 3,
+          "support": 21
+        }
+      },
+      "suggested.no_state": {
+        "requests": 16,
+        "programs": [
+          0,
+          14,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 3,
+        "passed": 24,
+        "distribution": [
+          6,
+          4,
+          1,
+          2,
+          3
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 5,
+            "delivery": 0.1853040742
+          },
+          "near": {
+            "passed": 6,
+            "delivery": 0.2291362065
+          },
+          "far": {
+            "passed": 6,
+            "delivery": 0.2336381208
+          },
+          "reverse": {
+            "passed": 7,
+            "delivery": 0.242173034
+          }
+        },
+        "means": {
+          "utility": 0.1617097902,
+          "delivery": 0.2225628589,
+          "worst": 0.1008567214,
+          "complete": 0.1875,
+          "launches": 0.375
+        },
+        "status": {
+          "collision": 16,
+          "completed": 48
+        },
+        "failures": {
+          "clearance": 16,
+          "collision": 16,
+          "phase": 3,
+          "support": 21
+        }
+      },
+      "suggested.hindsight": {
+        "requests": 16,
+        "programs": [
+          5,
+          8,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 3,
+        "passed": 27,
+        "distribution": [
+          5,
+          3,
+          3,
+          2,
+          3
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 6,
+            "delivery": 0.2181909722
+          },
+          "near": {
+            "passed": 6,
+            "delivery": 0.2360386566
+          },
+          "far": {
+            "passed": 6,
+            "delivery": 0.2392863758
+          },
+          "reverse": {
+            "passed": 9,
+            "delivery": 0.3248279428
+          }
+        },
+        "means": {
+          "utility": 0.1793700094,
+          "delivery": 0.2545859868,
+          "worst": 0.104154032,
+          "complete": 0.1875,
+          "launches": 0.421875
+        },
+        "status": {
+          "collision": 25,
+          "completed": 39
+        },
+        "failures": {
+          "clearance": 12,
+          "collision": 25,
+          "support": 9
+        }
+      },
+      "matched.intact": {
+        "requests": 16,
+        "programs": [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 1,
+        "distribution": [
+          15,
+          1,
+          0,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 1,
+            "delivery": 0.0428455898
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0053556987,
+          "delivery": 0.0107113975,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.015625
+        },
+        "status": {
+          "collision": 37,
+          "completed": 27
+        },
+        "failures": {
+          "clearance": 26,
+          "collision": 37,
+          "phase": 1,
+          "support": 24
+        }
+      },
+      "matched.first_edit": {
+        "requests": 16,
+        "programs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 6,
+        "distribution": [
+          12,
+          2,
+          2,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 2,
+            "delivery": 0.0697458438
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 4,
+            "delivery": 0.1637360625
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0291852383,
+          "delivery": 0.0583704766,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.09375
+        },
+        "status": {
+          "collision": 43,
+          "completed": 20,
+          "slipped": 1
+        },
+        "failures": {
+          "clearance": 13,
+          "collision": 43,
+          "phase": 1,
+          "slipped": 1,
+          "support": 13
+        }
+      },
+      "matched.estimated": {
+        "requests": 16,
+        "programs": [
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "complete": 0,
+        "passed": 2,
+        "distribution": [
+          14,
+          2,
+          0,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 1,
+            "delivery": 0.0375576946
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 1,
+            "delivery": 0.04686321
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0105526131,
+          "delivery": 0.0211052262,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.03125
+        },
+        "status": {
+          "collision": 35,
+          "completed": 29
+        },
+        "failures": {
+          "clearance": 27,
+          "collision": 35,
+          "phase": 1,
+          "support": 22
+        }
+      },
+      "matched.fixed": {
+        "requests": 16,
+        "programs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 3,
+        "distribution": [
+          13,
+          3,
+          0,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 1,
+            "delivery": 0.0430548305
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 2,
+            "delivery": 0.0878912573
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.016368261,
+          "delivery": 0.0327365219,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.046875
+        },
+        "status": {
+          "collision": 48,
+          "completed": 16
+        },
+        "failures": {
+          "clearance": 12,
+          "collision": 48,
+          "phase": 2,
+          "support": 12
+        }
+      },
+      "matched.supervised": {
+        "requests": 16,
+        "programs": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          6,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "complete": 0,
+        "passed": 5,
+        "distribution": [
+          12,
+          3,
+          1,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 1,
+            "delivery": 0.0355011881
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 4,
+            "delivery": 0.1773624779
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0266079582,
+          "delivery": 0.0532159165,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.078125
+        },
+        "status": {
+          "collision": 38,
+          "completed": 26
+        },
+        "failures": {
+          "clearance": 19,
+          "collision": 38,
+          "support": 18
+        }
+      },
+      "matched.direct": {
+        "requests": 16,
+        "programs": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          5,
+          1,
+          0,
+          0,
+          0,
+          3
+        ],
+        "complete": 0,
+        "passed": 5,
+        "distribution": [
+          12,
+          3,
+          1,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 2,
+            "delivery": 0.0766789364
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 3,
+            "delivery": 0.1338382098
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0263146433,
+          "delivery": 0.0526292866,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.078125
+        },
+        "status": {
+          "collision": 39,
+          "completed": 25
+        },
+        "failures": {
+          "clearance": 18,
+          "collision": 39,
+          "support": 17
+        }
+      },
+      "matched.league": {
+        "requests": 16,
+        "programs": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          6,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "complete": 0,
+        "passed": 5,
+        "distribution": [
+          12,
+          3,
+          1,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 2,
+            "delivery": 0.0766789364
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 3,
+            "delivery": 0.1338382098
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0263146433,
+          "delivery": 0.0526292866,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.078125
+        },
+        "status": {
+          "collision": 40,
+          "completed": 24
+        },
+        "failures": {
+          "clearance": 17,
+          "collision": 40,
+          "phase": 1,
+          "support": 16
+        }
+      },
+      "matched.no_state": {
+        "requests": 16,
+        "programs": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          3,
+          2,
+          1,
+          2,
+          1
+        ],
+        "complete": 0,
+        "passed": 5,
+        "distribution": [
+          13,
+          1,
+          2,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 2,
+            "delivery": 0.0771916888
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 3,
+            "delivery": 0.1313455264
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0260671519,
+          "delivery": 0.0521343038,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.078125
+        },
+        "status": {
+          "collision": 35,
+          "completed": 29
+        },
+        "failures": {
+          "clearance": 21,
+          "collision": 35,
+          "support": 21
+        }
+      },
+      "matched.hindsight": {
+        "requests": 16,
+        "programs": [
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 7,
+        "distribution": [
+          11,
+          3,
+          2,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 3,
+            "delivery": 0.1202465193
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 4,
+            "delivery": 0.1782087364
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.037306907,
+          "delivery": 0.0746138139,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.109375
+        },
+        "status": {
+          "collision": 35,
+          "completed": 29
+        },
+        "failures": {
+          "clearance": 21,
+          "collision": 35,
+          "support": 19
+        }
+      },
+      "best_intact": {
+        "requests": 16,
+        "programs": [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 0,
+        "distribution": [
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0,
+          "delivery": 0.0,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0
+        },
+        "status": {
+          "collision": 50,
+          "completed": 14
+        },
+        "failures": {
+          "clearance": 14,
+          "collision": 50,
+          "support": 14
+        }
+      },
+      "best_suggested": {
+        "requests": 16,
+        "programs": [
+          5,
+          8,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 2,
+        "passed": 20,
+        "distribution": [
+          6,
+          5,
+          2,
+          1,
+          2
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 6,
+            "delivery": 0.2069485486
+          },
+          "near": {
+            "passed": 4,
+            "delivery": 0.1500511147
+          },
+          "far": {
+            "passed": 4,
+            "delivery": 0.1605448412
+          },
+          "reverse": {
+            "passed": 6,
+            "delivery": 0.2103225064
+          }
+        },
+        "means": {
+          "utility": 0.120552634,
+          "delivery": 0.1819667527,
+          "worst": 0.0591385152,
+          "complete": 0.125,
+          "launches": 0.3125
+        },
+        "status": {
+          "collision": 28,
+          "completed": 36
+        },
+        "failures": {
+          "clearance": 16,
+          "collision": 28,
+          "support": 9
+        }
+      },
+      "best_matched": {
+        "requests": 16,
+        "programs": [
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 4,
+        "distribution": [
+          13,
+          2,
+          1,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 1,
+            "delivery": 0.0418587075
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 3,
+            "delivery": 0.1346248815
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0220604486,
+          "delivery": 0.0441208972,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.0625
+        },
+        "status": {
+          "collision": 44,
+          "completed": 20
+        },
+        "failures": {
+          "clearance": 16,
+          "collision": 44,
+          "support": 14
+        }
+      },
+      "restore_teeth": {
+        "requests": 16,
+        "programs": [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 2,
+        "distribution": [
+          15,
+          0,
+          1,
+          0,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 1,
+            "delivery": 0.0354781372
+          },
+          "near": {
+            "passed": 0,
+            "delivery": 0.0
+          },
+          "far": {
+            "passed": 1,
+            "delivery": 0.0397672367
+          },
+          "reverse": {
+            "passed": 0,
+            "delivery": 0.0
+          }
+        },
+        "means": {
+          "utility": 0.0094056717,
+          "delivery": 0.0188113435,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.03125
+        },
+        "status": {
+          "collision": 37,
+          "completed": 27
+        },
+        "failures": {
+          "clearance": 23,
+          "collision": 37,
+          "support": 22
+        }
+      },
+      "restore_mount": {
+        "requests": 16,
+        "programs": [
+          0,
+          14,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "complete": 0,
+        "passed": 18,
+        "distribution": [
+          9,
+          1,
+          1,
+          5,
+          0
+        ],
+        "conditions": {
+          "nominal": {
+            "passed": 3,
+            "delivery": 0.1080064629
+          },
+          "near": {
+            "passed": 6,
+            "delivery": 0.2284177494
+          },
+          "far": {
+            "passed": 6,
+            "delivery": 0.229808158
+          },
+          "reverse": {
+            "passed": 3,
+            "delivery": 0.1038080713
+          }
+        },
+        "means": {
+          "utility": 0.0837550552,
+          "delivery": 0.1675101104,
+          "worst": 0.0,
+          "complete": 0.0,
+          "launches": 0.28125
+        },
+        "status": {
+          "collision": 27,
+          "completed": 37
+        },
+        "failures": {
+          "clearance": 12,
+          "collision": 27,
+          "phase": 1,
+          "support": 17
+        }
+      }
+    },
+    "available": {
+      "suggested": {
+        "feasible": 3,
+        "by_program": [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "counts": [
+          13,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "matched": {
+        "feasible": 0,
+        "by_program": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts": [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "protocol": {
+    "library": "suggested",
+    "contrast": [
+      "league",
+      "intact"
+    ],
+    "metric": "half_mean_half_minimum_credited_work",
+    "unit": "installation",
+    "strata": [
+      "load",
+      "pitch"
+    ],
+    "bootstrap": 8192,
+    "seed": 49187031,
+    "interval": [
+      5,
+      95
+    ]
+  },
+  "cells": [
+    {
+      "load": -810,
+      "pitch": 18,
+      "n": 12,
+      "stock": 0.0066161984,
+      "chosen": 0.1556176648,
+      "complete": [
+        0,
+        0
+      ]
+    },
+    {
+      "load": -810,
+      "pitch": 54,
+      "n": 11,
+      "stock": 0.026280322,
+      "chosen": 0.2276153166,
+      "complete": [
+        0,
+        3
+      ]
+    },
+    {
+      "load": -360,
+      "pitch": 18,
+      "n": 16,
+      "stock": 0.0028535663,
+      "chosen": 0.037445437,
+      "complete": [
+        0,
+        0
+      ]
+    },
+    {
+      "load": -360,
+      "pitch": 54,
+      "n": 24,
+      "stock": 0.0090755433,
+      "chosen": 0.054215567,
+      "complete": [
+        0,
+        0
+      ]
+    },
+    {
+      "load": 360,
+      "pitch": 18,
+      "n": 11,
+      "stock": 0.0,
+      "chosen": 0.0126468105,
+      "complete": [
+        0,
+        0
+      ]
+    },
+    {
+      "load": 360,
+      "pitch": 54,
+      "n": 15,
+      "stock": 0.0,
+      "chosen": 0.0531450811,
+      "complete": [
+        0,
+        0
+      ]
+    },
+    {
+      "load": 810,
+      "pitch": 18,
+      "n": 6,
+      "stock": 0.0,
+      "chosen": 0.0633537638,
+      "complete": [
+        0,
+        0
+      ]
+    },
+    {
+      "load": 810,
+      "pitch": 54,
+      "n": 17,
+      "stock": 0.0245082454,
+      "chosen": 0.3532881704,
+      "complete": [
+        0,
+        7
+      ]
+    }
+  ],
+  "primary": {
+    "delta": 0.1120107632,
+    "interval": [
+      0.0958092283,
+      0.1293258747
+    ],
+    "better": 74,
+    "worse": 1,
+    "tied": 37
+  },
+  "comparisons": {
+    "suggested.intact": {
+      "utility": {
+        "delta": 0.1120107632,
+        "interval": [
+          0.0958092283,
+          0.1293258747
+        ],
+        "better": 74,
+        "worse": 1,
+        "tied": 37
+      },
+      "delivery": {
+        "delta": 0.1751068514,
+        "interval": [
+          0.1557775458,
+          0.1947825299
+        ],
+        "better": 74,
+        "worse": 1,
+        "tied": 37
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.296875,
+        "interval": [
+          0.2633928571,
+          0.3325892857
+        ],
+        "better": 72,
+        "worse": 1,
+        "tied": 39
+      },
+      "shared_passes": 13,
+      "shared_delivery": [
+        0.6095036197,
+        0.5350625727
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 5
+    },
+    "suggested.first_edit": {
+      "utility": {
+        "delta": -0.0012425389,
+        "interval": [
+          -0.0042299312,
+          0.0016156656
+        ],
+        "better": 5,
+        "worse": 5,
+        "tied": 102
+      },
+      "delivery": {
+        "delta": -0.0024850777,
+        "interval": [
+          -0.0084598624,
+          0.0032313312
+        ],
+        "better": 5,
+        "worse": 5,
+        "tied": 102
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": -0.0111607143,
+        "interval": [
+          -0.0245535714,
+          0.0
+        ],
+        "better": 2,
+        "worse": 5,
+        "tied": 105
+      },
+      "shared_passes": 146,
+      "shared_delivery": [
+        0.5825670971,
+        0.5767762274
+      ],
+      "same_decisions": 97,
+      "same_program": 97,
+      "same_mount": 97
+    },
+    "suggested.estimated": {
+      "utility": {
+        "delta": 0.0108146368,
+        "interval": [
+          0.0055810568,
+          0.0163638593
+        ],
+        "better": 16,
+        "worse": 3,
+        "tied": 93
+      },
+      "delivery": {
+        "delta": 0.0216292737,
+        "interval": [
+          0.0111621137,
+          0.0327277186
+        ],
+        "better": 16,
+        "worse": 3,
+        "tied": 93
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": 0.0379464286,
+        "interval": [
+          0.0200892857,
+          0.0580357143
+        ],
+        "better": 15,
+        "worse": 2,
+        "tied": 95
+      },
+      "shared_passes": 129,
+      "shared_delivery": [
+        0.5853095319,
+        0.5837920137
+      ],
+      "same_decisions": 69,
+      "same_program": 69,
+      "same_mount": 72
+    },
+    "suggested.fixed": {
+      "utility": {
+        "delta": -0.0012425389,
+        "interval": [
+          -0.0042299312,
+          0.0016156656
+        ],
+        "better": 5,
+        "worse": 5,
+        "tied": 102
+      },
+      "delivery": {
+        "delta": -0.0024850777,
+        "interval": [
+          -0.0084598624,
+          0.0032313312
+        ],
+        "better": 5,
+        "worse": 5,
+        "tied": 102
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": -0.0111607143,
+        "interval": [
+          -0.0245535714,
+          0.0
+        ],
+        "better": 2,
+        "worse": 5,
+        "tied": 105
+      },
+      "shared_passes": 146,
+      "shared_delivery": [
+        0.5825670971,
+        0.5767762274
+      ],
+      "same_decisions": 97,
+      "same_program": 97,
+      "same_mount": 97
+    },
+    "suggested.supervised": {
+      "utility": {
+        "delta": 0.0043682965,
+        "interval": [
+          0.0,
+          0.0131048894
+        ],
+        "better": 1,
+        "worse": 0,
+        "tied": 111
+      },
+      "delivery": {
+        "delta": 0.0030626146,
+        "interval": [
+          0.0,
+          0.0091878439
+        ],
+        "better": 1,
+        "worse": 0,
+        "tied": 111
+      },
+      "worst": {
+        "delta": 0.0056739783,
+        "interval": [
+          0.0,
+          0.0170219349
+        ],
+        "better": 1,
+        "worse": 0,
+        "tied": 111
+      },
+      "complete": {
+        "delta": 0.0089285714,
+        "interval": [
+          0.0,
+          0.0267857143
+        ],
+        "better": 1,
+        "worse": 0,
+        "tied": 111
+      },
+      "launches": {
+        "delta": 0.0044642857,
+        "interval": [
+          0.0,
+          0.0133928571
+        ],
+        "better": 1,
+        "worse": 0,
+        "tied": 111
+      },
+      "shared_passes": 147,
+      "shared_delivery": [
+        0.5818566682,
+        0.5813913172
+      ],
+      "same_decisions": 111,
+      "same_program": 111,
+      "same_mount": 111
+    },
+    "suggested.direct": {
+      "utility": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "delivery": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "shared_passes": 149,
+      "shared_delivery": [
+        0.5827958053,
+        0.5827958053
+      ],
+      "same_decisions": 112,
+      "same_program": 112,
+      "same_mount": 112
+    },
+    "suggested.no_state": {
+      "utility": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "delivery": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "shared_passes": 149,
+      "shared_delivery": [
+        0.5827958053,
+        0.5827958053
+      ],
+      "same_decisions": 112,
+      "same_program": 112,
+      "same_mount": 112
+    },
+    "suggested.hindsight": {
+      "utility": {
+        "delta": -0.0186699163,
+        "interval": [
+          -0.0261350187,
+          -0.0121413164
+        ],
+        "better": 0,
+        "worse": 31,
+        "tied": 81
+      },
+      "delivery": {
+        "delta": -0.0313520816,
+        "interval": [
+          -0.0412106663,
+          -0.022153981
+        ],
+        "better": 0,
+        "worse": 31,
+        "tied": 81
+      },
+      "worst": {
+        "delta": -0.005987751,
+        "interval": [
+          -0.0171676718,
+          0.0
+        ],
+        "better": 0,
+        "worse": 2,
+        "tied": 110
+      },
+      "complete": {
+        "delta": -0.0089285714,
+        "interval": [
+          -0.0267857143,
+          0.0
+        ],
+        "better": 0,
+        "worse": 1,
+        "tied": 111
+      },
+      "launches": {
+        "delta": -0.0580357143,
+        "interval": [
+          -0.078125,
+          -0.0401785714
+        ],
+        "better": 0,
+        "worse": 22,
+        "tied": 90
+      },
+      "shared_passes": 146,
+      "shared_delivery": [
+        0.5816232043,
+        0.5824489873
+      ],
+      "same_decisions": 54,
+      "same_program": 54,
+      "same_mount": 57
+    },
+    "matched.first_edit": {
+      "utility": {
+        "delta": 0.1133690333,
+        "interval": [
+          0.0980424598,
+          0.1298512722
+        ],
+        "better": 74,
+        "worse": 1,
+        "tied": 37
+      },
+      "delivery": {
+        "delta": 0.1778233917,
+        "interval": [
+          0.1588750067,
+          0.1970156272
+        ],
+        "better": 74,
+        "worse": 1,
+        "tied": 37
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.3058035714,
+        "interval": [
+          0.2723214286,
+          0.3392857143
+        ],
+        "better": 72,
+        "worse": 1,
+        "tied": 39
+      },
+      "shared_passes": 10,
+      "shared_delivery": [
+        0.614085204,
+        0.607864768
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 3
+    },
+    "matched.estimated": {
+      "utility": {
+        "delta": 0.1095000616,
+        "interval": [
+          0.0929264879,
+          0.1271832277
+        ],
+        "better": 74,
+        "worse": 1,
+        "tied": 37
+      },
+      "delivery": {
+        "delta": 0.1700854483,
+        "interval": [
+          0.1504384951,
+          0.190307476
+        ],
+        "better": 74,
+        "worse": 1,
+        "tied": 37
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.2924107143,
+        "interval": [
+          0.2566964286,
+          0.328125
+        ],
+        "better": 72,
+        "worse": 1,
+        "tied": 39
+      },
+      "shared_passes": 16,
+      "shared_delivery": [
+        0.6368401722,
+        0.6119534874
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 6
+    },
+    "matched.fixed": {
+      "utility": {
+        "delta": 0.1092286913,
+        "interval": [
+          0.0922912153,
+          0.1272109579
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "delivery": {
+        "delta": 0.1695427076,
+        "interval": [
+          0.1498685292,
+          0.1899463039
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.2946428571,
+        "interval": [
+          0.2589285714,
+          0.3303571429
+        ],
+        "better": 72,
+        "worse": 0,
+        "tied": 40
+      },
+      "shared_passes": 16,
+      "shared_delivery": [
+        0.6469023487,
+        0.6355449499
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 10
+    },
+    "matched.supervised": {
+      "utility": {
+        "delta": 0.1092040941,
+        "interval": [
+          0.0930614499,
+          0.1264591887
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "delivery": {
+        "delta": 0.1694935133,
+        "interval": [
+          0.1502238516,
+          0.1893639987
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.2946428571,
+        "interval": [
+          0.2611607143,
+          0.3303571429
+        ],
+        "better": 73,
+        "worse": 0,
+        "tied": 39
+      },
+      "shared_passes": 16,
+      "shared_delivery": [
+        0.659184566,
+        0.6369223901
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 4
+    },
+    "matched.direct": {
+      "utility": {
+        "delta": 0.1091472707,
+        "interval": [
+          0.0930761349,
+          0.1264324992
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "delivery": {
+        "delta": 0.1693798665,
+        "interval": [
+          0.1506517888,
+          0.1891812349
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.2946428571,
+        "interval": [
+          0.2611607143,
+          0.3303571429
+        ],
+        "better": 72,
+        "worse": 0,
+        "tied": 40
+      },
+      "shared_passes": 16,
+      "shared_delivery": [
+        0.6647814366,
+        0.6401044998
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 3
+    },
+    "matched.league": {
+      "utility": {
+        "delta": 0.1064422641,
+        "interval": [
+          0.0901711833,
+          0.1239652916
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "delivery": {
+        "delta": 0.1639698532,
+        "interval": [
+          0.1448081439,
+          0.1841260956
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.2857142857,
+        "interval": [
+          0.2522321429,
+          0.3214285714
+        ],
+        "better": 70,
+        "worse": 0,
+        "tied": 42
+      },
+      "shared_passes": 20,
+      "shared_delivery": [
+        0.6568400239,
+        0.6332678968
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 4
+    },
+    "matched.no_state": {
+      "utility": {
+        "delta": 0.1040356156,
+        "interval": [
+          0.0879907859,
+          0.1210835479
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "delivery": {
+        "delta": 0.1591565562,
+        "interval": [
+          0.1406954897,
+          0.1780574008
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.2790178571,
+        "interval": [
+          0.2455357143,
+          0.3125
+        ],
+        "better": 72,
+        "worse": 0,
+        "tied": 40
+      },
+      "shared_passes": 23,
+      "shared_delivery": [
+        0.6620759261,
+        0.6444223917
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 5
+    },
+    "matched.hindsight": {
+      "utility": {
+        "delta": 0.090165807,
+        "interval": [
+          0.0750008485,
+          0.1060925086
+        ],
+        "better": 72,
+        "worse": 5,
+        "tied": 35
+      },
+      "delivery": {
+        "delta": 0.1314169391,
+        "interval": [
+          0.1136897474,
+          0.1494585553
+        ],
+        "better": 72,
+        "worse": 5,
+        "tied": 35
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.2254464286,
+        "interval": [
+          0.1941964286,
+          0.2589285714
+        ],
+        "better": 66,
+        "worse": 3,
+        "tied": 43
+      },
+      "shared_passes": 42,
+      "shared_delivery": [
+        0.6274177811,
+        0.5911331304
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 4
+    },
+    "best_intact": {
+      "utility": {
+        "delta": 0.1200133494,
+        "interval": [
+          0.1028476376,
+          0.1381205094
+        ],
+        "better": 74,
+        "worse": 0,
+        "tied": 38
+      },
+      "delivery": {
+        "delta": 0.1911120238,
+        "interval": [
+          0.1713567572,
+          0.2115282232
+        ],
+        "better": 74,
+        "worse": 0,
+        "tied": 38
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.328125,
+        "interval": [
+          0.2924107143,
+          0.3638392857
+        ],
+        "better": 74,
+        "worse": 0,
+        "tied": 38
+      },
+      "shared_passes": 2,
+      "shared_delivery": [
+        0.7166382719,
+        0.6091941678
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 0
+    },
+    "best_suggested": {
+      "utility": {
+        "delta": 0.0009307259,
+        "interval": [
+          -0.0189487984,
+          0.0205632384
+        ],
+        "better": 27,
+        "worse": 24,
+        "tied": 61
+      },
+      "delivery": {
+        "delta": -0.0021746519,
+        "interval": [
+          -0.021145007,
+          0.0164305249
+        ],
+        "better": 27,
+        "worse": 24,
+        "tied": 61
+      },
+      "worst": {
+        "delta": 0.0040361037,
+        "interval": [
+          -0.0214091584,
+          0.0297964065
+        ],
+        "better": 6,
+        "worse": 6,
+        "tied": 100
+      },
+      "complete": {
+        "delta": 0.0089285714,
+        "interval": [
+          -0.0357142857,
+          0.0535714286
+        ],
+        "better": 5,
+        "worse": 4,
+        "tied": 103
+      },
+      "launches": {
+        "delta": -0.0044642857,
+        "interval": [
+          -0.0379464286,
+          0.0290178571
+        ],
+        "better": 20,
+        "worse": 17,
+        "tied": 75
+      },
+      "shared_passes": 120,
+      "shared_delivery": [
+        0.5905877661,
+        0.5917481984
+      ],
+      "same_decisions": 34,
+      "same_program": 71,
+      "same_mount": 34
+    },
+    "best_matched": {
+      "utility": {
+        "delta": 0.1122622474,
+        "interval": [
+          0.0952235099,
+          0.1305956782
+        ],
+        "better": 73,
+        "worse": 2,
+        "tied": 37
+      },
+      "delivery": {
+        "delta": 0.1756098198,
+        "interval": [
+          0.1548398527,
+          0.1967706935
+        ],
+        "better": 73,
+        "worse": 2,
+        "tied": 37
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.3058035714,
+        "interval": [
+          0.2700892857,
+          0.34375
+        ],
+        "better": 73,
+        "worse": 1,
+        "tied": 38
+      },
+      "shared_passes": 10,
+      "shared_delivery": [
+        0.6816848492,
+        0.7005341406
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 2
+    },
+    "restore_teeth": {
+      "utility": {
+        "delta": 0.1123675021,
+        "interval": [
+          0.0954871615,
+          0.1299904931
+        ],
+        "better": 72,
+        "worse": 5,
+        "tied": 35
+      },
+      "delivery": {
+        "delta": 0.1758203292,
+        "interval": [
+          0.1550923191,
+          0.1968218127
+        ],
+        "better": 72,
+        "worse": 5,
+        "tied": 35
+      },
+      "worst": {
+        "delta": 0.048914675,
+        "interval": [
+          0.0292914551,
+          0.0699560037
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "complete": {
+        "delta": 0.0892857143,
+        "interval": [
+          0.0535714286,
+          0.125
+        ],
+        "better": 10,
+        "worse": 0,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.2991071429,
+        "interval": [
+          0.2611607143,
+          0.3370535714
+        ],
+        "better": 72,
+        "worse": 4,
+        "tied": 36
+      },
+      "shared_passes": 9,
+      "shared_delivery": [
+        0.6514699161,
+        0.5524073538
+      ],
+      "same_decisions": 0,
+      "same_program": 0,
+      "same_mount": 112
+    },
+    "restore_mount": {
+      "utility": {
+        "delta": 0.0179657348,
+        "interval": [
+          -0.0033978016,
+          0.0396569249
+        ],
+        "better": 46,
+        "worse": 36,
+        "tied": 30
+      },
+      "delivery": {
+        "delta": 0.018657303,
+        "interval": [
+          -0.0034310904,
+          0.0412310297
+        ],
+        "better": 46,
+        "worse": 36,
+        "tied": 30
+      },
+      "worst": {
+        "delta": 0.0172741665,
+        "interval": [
+          -0.009697789,
+          0.044073176
+        ],
+        "better": 8,
+        "worse": 5,
+        "tied": 99
+      },
+      "complete": {
+        "delta": 0.0357142857,
+        "interval": [
+          -0.0089285714,
+          0.0803571429
+        ],
+        "better": 7,
+        "worse": 3,
+        "tied": 102
+      },
+      "launches": {
+        "delta": 0.0357142857,
+        "interval": [
+          -0.0022321429,
+          0.0758928571
+        ],
+        "better": 34,
+        "worse": 27,
+        "tied": 51
+      },
+      "shared_passes": 93,
+      "shared_delivery": [
+        0.5922317602,
+        0.5987861689
+      ],
+      "same_decisions": 5,
+      "same_program": 112,
+      "same_mount": 5
+    }
+  },
+  "matched": {
+    "matched.intact": {
+      "utility": {
+        "delta": 0.0055684991,
+        "interval": [
+          -0.0009270909,
+          0.0118678566
+        ],
+        "better": 17,
+        "worse": 11,
+        "tied": 84
+      },
+      "delivery": {
+        "delta": 0.0111369982,
+        "interval": [
+          -0.0018541818,
+          0.0237357131
+        ],
+        "better": 17,
+        "worse": 11,
+        "tied": 84
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": 0.0111607143,
+        "interval": [
+          -0.0111607143,
+          0.0334821429
+        ],
+        "better": 15,
+        "worse": 10,
+        "tied": 87
+      },
+      "shared_passes": 3,
+      "shared_delivery": [
+        0.6379615473,
+        0.5761329046
+      ],
+      "same_decisions": 15,
+      "same_program": 15,
+      "same_mount": 17
+    },
+    "matched.first_edit": {
+      "utility": {
+        "delta": 0.0069267692,
+        "interval": [
+          0.0017161271,
+          0.0122392547
+        ],
+        "better": 14,
+        "worse": 7,
+        "tied": 91
+      },
+      "delivery": {
+        "delta": 0.0138535385,
+        "interval": [
+          0.0034322542,
+          0.0244785095
+        ],
+        "better": 14,
+        "worse": 7,
+        "tied": 91
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": 0.0200892857,
+        "interval": [
+          0.0022321429,
+          0.0379464286
+        ],
+        "better": 13,
+        "worse": 6,
+        "tied": 93
+      },
+      "shared_passes": 6,
+      "shared_delivery": [
+        0.6495127709,
+        0.6313836376
+      ],
+      "same_decisions": 4,
+      "same_program": 4,
+      "same_mount": 14
+    },
+    "matched.estimated": {
+      "utility": {
+        "delta": 0.0030577975,
+        "interval": [
+          -0.0032307004,
+          0.0092740357
+        ],
+        "better": 14,
+        "worse": 7,
+        "tied": 91
+      },
+      "delivery": {
+        "delta": 0.0061155951,
+        "interval": [
+          -0.0064614009,
+          0.0185480713
+        ],
+        "better": 14,
+        "worse": 7,
+        "tied": 91
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": 0.0066964286,
+        "interval": [
+          -0.0133928571,
+          0.0267857143
+        ],
+        "better": 11,
+        "worse": 7,
+        "tied": 94
+      },
+      "shared_passes": 8,
+      "shared_delivery": [
+        0.6742563144,
+        0.6550268252
+      ],
+      "same_decisions": 21,
+      "same_program": 21,
+      "same_mount": 24
+    },
+    "matched.fixed": {
+      "utility": {
+        "delta": 0.0027864272,
+        "interval": [
+          -0.001860404,
+          0.0074405613
+        ],
+        "better": 6,
+        "worse": 4,
+        "tied": 102
+      },
+      "delivery": {
+        "delta": 0.0055728543,
+        "interval": [
+          -0.0037208081,
+          0.0148811226
+        ],
+        "better": 6,
+        "worse": 4,
+        "tied": 102
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": 0.0089285714,
+        "interval": [
+          -0.0066964286,
+          0.0245535714
+        ],
+        "better": 6,
+        "worse": 3,
+        "tied": 103
+      },
+      "shared_passes": 11,
+      "shared_delivery": [
+        0.6601252156,
+        0.6601252156
+      ],
+      "same_decisions": 32,
+      "same_program": 32,
+      "same_mount": 36
+    },
+    "matched.supervised": {
+      "utility": {
+        "delta": 0.00276183,
+        "interval": [
+          -0.0002890761,
+          0.0061958532
+        ],
+        "better": 5,
+        "worse": 3,
+        "tied": 104
+      },
+      "delivery": {
+        "delta": 0.00552366,
+        "interval": [
+          -0.0005781523,
+          0.0123917064
+        ],
+        "better": 5,
+        "worse": 3,
+        "tied": 104
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": 0.0089285714,
+        "interval": [
+          -0.0022321429,
+          0.0200892857
+        ],
+        "better": 5,
+        "worse": 2,
+        "tied": 105
+      },
+      "shared_passes": 14,
+      "shared_delivery": [
+        0.6592804535,
+        0.6592804535
+      ],
+      "same_decisions": 85,
+      "same_program": 85,
+      "same_mount": 88
+    },
+    "matched.direct": {
+      "utility": {
+        "delta": 0.0027050066,
+        "interval": [
+          0.0007223559,
+          0.0049559592
+        ],
+        "better": 4,
+        "worse": 0,
+        "tied": 108
+      },
+      "delivery": {
+        "delta": 0.0054100133,
+        "interval": [
+          0.0014447118,
+          0.0099119184
+        ],
+        "better": 4,
+        "worse": 0,
+        "tied": 108
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": 0.0089285714,
+        "interval": [
+          0.0022321429,
+          0.015625
+        ],
+        "better": 4,
+        "worse": 0,
+        "tied": 108
+      },
+      "shared_passes": 16,
+      "shared_delivery": [
+        0.6429224838,
+        0.6429224838
+      ],
+      "same_decisions": 106,
+      "same_program": 106,
+      "same_mount": 106
+    },
+    "matched.no_state": {
+      "utility": {
+        "delta": -0.0024066485,
+        "interval": [
+          -0.0064856293,
+          0.001214141
+        ],
+        "better": 3,
+        "worse": 5,
+        "tied": 104
+      },
+      "delivery": {
+        "delta": -0.004813297,
+        "interval": [
+          -0.0129712586,
+          0.002428282
+        ],
+        "better": 3,
+        "worse": 5,
+        "tied": 104
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": -0.0066964286,
+        "interval": [
+          -0.0200892857,
+          0.0044642857
+        ],
+        "better": 3,
+        "worse": 5,
+        "tied": 104
+      },
+      "shared_passes": 18,
+      "shared_delivery": [
+        0.651709007,
+        0.6521370273
+      ],
+      "same_decisions": 64,
+      "same_program": 64,
+      "same_mount": 67
+    },
+    "matched.hindsight": {
+      "utility": {
+        "delta": -0.0162764571,
+        "interval": [
+          -0.0212782033,
+          -0.0114957055
+        ],
+        "better": 0,
+        "worse": 24,
+        "tied": 88
+      },
+      "delivery": {
+        "delta": -0.0325529141,
+        "interval": [
+          -0.0425564067,
+          -0.0229914111
+        ],
+        "better": 0,
+        "worse": 24,
+        "tied": 88
+      },
+      "worst": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "complete": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "worse": 0,
+        "tied": 112
+      },
+      "launches": {
+        "delta": -0.0602678571,
+        "interval": [
+          -0.078125,
+          -0.0424107143
+        ],
+        "better": 0,
+        "worse": 23,
+        "tied": 89
+      },
+      "shared_passes": 20,
+      "shared_delivery": [
+        0.6366519905,
+        0.6160181621
+      ],
+      "same_decisions": 26,
+      "same_program": 26,
+      "same_mount": 29
+    }
+  },
+  "refinement": {
+    "launches": 1180,
+    "requests": 16,
+    "flips": 16,
+    "changed": [
+      {
+        "index": 17,
+        "program": 1,
+        "code": "301",
+        "condition": "nominal",
+        "passed": [
+          false,
+          true
+        ]
+      },
+      {
+        "index": 78,
+        "program": 1,
+        "code": "401",
+        "condition": "reverse",
+        "passed": [
+          false,
+          true
+        ]
+      },
+      {
+        "index": 78,
+        "program": 0,
+        "code": "401",
+        "condition": "far",
+        "passed": [
+          true,
+          false
+        ]
+      },
+      {
+        "index": 87,
+        "program": 1,
+        "code": "340",
+        "condition": "far",
+        "passed": [
+          true,
+          false
+        ]
+      },
+      {
+        "index": 87,
+        "program": 1,
+        "code": "340",
+        "condition": "reverse",
+        "passed": [
+          false,
+          true
+        ]
+      },
+      {
+        "index": 87,
+        "program": 6,
+        "code": "341",
+        "condition": "nominal",
+        "passed": [
+          true,
+          false
+        ]
+      },
+      {
+        "index": 117,
+        "program": 4,
+        "code": "421",
+        "condition": "reverse",
+        "passed": [
+          true,
+          false
+        ]
+      },
+      {
+        "index": 224,
+        "program": 4,
+        "code": "411",
+        "condition": "nominal",
+        "passed": [
+          false,
+          true
+        ]
+      },
+      {
+        "index": 224,
+        "program": 9,
+        "code": "401",
+        "condition": "nominal",
+        "passed": [
+          false,
+          true
+        ]
+      },
+      {
+        "index": 267,
+        "program": 6,
+        "code": "442",
+        "condition": "nominal",
+        "passed": [
+          true,
+          false
+        ]
+      },
+      {
+        "index": 267,
+        "program": 1,
+        "code": "440",
+        "condition": "far",
+        "passed": [
+          true,
+          false
+        ]
+      },
+      {
+        "index": 278,
+        "program": 6,
+        "code": "240",
+        "condition": "reverse",
+        "passed": [
+          false,
+          true
+        ]
+      },
+      {
+        "index": 278,
+        "program": 1,
+        "code": "110",
+        "condition": "reverse",
+        "passed": [
+          false,
+          true
+        ]
+      },
+      {
+        "index": 285,
+        "program": 1,
+        "code": "301",
+        "condition": "reverse",
+        "passed": [
+          false,
+          true
+        ]
+      },
+      {
+        "index": 303,
+        "program": 8,
+        "code": "442",
+        "condition": "far",
+        "passed": [
+          false,
+          true
+        ]
+      },
+      {
+        "index": 311,
+        "program": 1,
+        "code": "340",
+        "condition": "reverse",
+        "passed": [
+          false,
+          true
+        ]
+      }
+    ],
+    "status_changes": 154,
+    "flip_cases": {
+      "nominal": 5,
+      "reverse": 7,
+      "far": 4
+    },
+    "absolute_credit_gap": {
+      "n": 1180,
+      "mean": 0.0085772331,
+      "max": 0.74981136
+    },
+    "common_success_gap": {
+      "n": 96,
+      "mean": 0.0042748256,
+      "max": 0.0403481145
+    },
+    "absolute_score_gap": {
+      "n": 295,
+      "mean": 0.0046124232,
+      "max": 0.2865489108
+    }
+  }
+}

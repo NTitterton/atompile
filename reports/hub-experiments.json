@@ -1,5 +1,5 @@
 {
-  "index": "28b2747f8e1fc797c2cdcfde8f1c077a44b6a61c3eaf0cb49749a1fbfe6ae2bd",
+  "index": "8fbd98b73cf6cdac18c6ab09c209655a4e1edf48bbd01785ff0d230e79ddacdf",
   "snapshots": {
     "robust": {
       "repo_id": "nicktitterton/atompile",
@@ -91,6 +91,16 @@
       "files": 16,
       "bytes": 117638922
     },
+    "joint-design": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "joint-design",
+      "archive": "49eef83fe730c1b35b383e5c3f5f3053044f16e4",
+      "revision": "498824eeece662cabc80f3c9a320b01429bc7864",
+      "manifest": "b13aa827ba3ded3ebc169bef085deb9631bf0b5ba652db28e63202cb75e45e7b",
+      "files": 40,
+      "bytes": 10694987
+    },
     "cold-starts": {
       "repo_id": "nicktitterton/atompile",
       "repo_type": "dataset",
@@ -150,6 +160,16 @@
       "manifest": "0f9ad07603655a5423f8b5f3b0e1180ef2235e56212baca79582e69fba04aa42",
       "files": 35,
       "bytes": 132878633
+    },
+    "joint-head": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "joint-head",
+      "archive": "61537fd2a9f153836460a478dcfd449a785f6fd3",
+      "revision": "9006bcff4f6bd0f1f1e2317163f7f322a4b5e64a",
+      "manifest": "bd8d4d9466903c058e40c8a41cbf6854409ed9b64b4cf2f82b049b1da25b1de9",
+      "files": 10,
+      "bytes": 10781825
     },
     "placement-head": {
       "repo_id": "nicktitterton/nanollm",

@@ -21,6 +21,7 @@ SUPPLEMENTS = (
     "cycle-play",
     "screens",
     "governor",
+    "joint-design",
     "cold-starts",
     "edited-fields",
     "bevel",
@@ -29,7 +30,9 @@ SUPPLEMENTS = (
     "full-turns",
 )
 FULL_HEAD = "full-turns-output-v1"
+JOINT_HEAD = "joint-design-head-v1"
 HEADS = {
+    "joint-head": JOINT_HEAD,
     "placement-head": "placement-labels-v1",
     "cycle-head": "drive-teaching-v1",
     "full-head": FULL_HEAD,
@@ -55,7 +58,18 @@ EDITIONS = {
 
 
 def head_files(study):
-    """Compact controls travel only with the Full Turns output adapter."""
+    """Register the exact contents of each kind of policy."""
+    if study == JOINT_HEAD:
+        return {
+            "README.md",
+            "architecture.json",
+            "example.json",
+            "settings.json",
+            "training.json",
+            "replay.json",
+            "joint-suggested.safetensors",
+            "joint-matched.safetensors",
+        }
     if study == FULL_HEAD:
         return HEAD_FILES | {
             f"controls/turn-{group}-heads.safetensors" for group in ("short", "scans", "cycles")

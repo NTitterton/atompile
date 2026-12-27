@@ -14,7 +14,7 @@
 ## Follow a question
 
 1. **Can the model pick a useful mounting?** Start with [full turns](full-turns.md) and the [definition of delivered work](motion.md#work-and-admissibility). Compare [robust labels](robust.md), [nonredundant proposals](disjoint-turns.md), [adversarial testing](stress-play.md), [atomic contacts](contact-fields.md) and [approximate motion](fast-turns.md).
-2. **Can it change the design after a failure?** See [revision](revision.md), [five experiments per request](five-probes.md), [tooth synthesis](synthesis.md), [whole programs](library.md) and [joint edits and placement](joint-design.md). Check each study's fixed rules and lookup controls.
+2. **Can it change the design after a failure?** See [revision](revision.md), [five experiments per request](five-probes.md), [tooth synthesis](synthesis.md), [whole programs](library.md) and [joint edits and placement](joint-design.md#what-changed-on-the-112-reserved-requests). Check each study's fixed rules and lookup controls.
 3. **Can it drive a real load in the simulator?** Compare [steady torque](torque.md), [a movable shaft](radial.md), [commissioning](commission.md), [driving either shaft](backdrive.md) and [adding an idler](idler.md). The [4:1 reducer](four-to-one.md) led to a [free idler](free-idler.md), [speed feedback](feedback.md), [initial speed tests](starting-speed.md), [cold starts in both directions](bidirectional.md) and [tooth indexing](tooth-index.md).
 4. **Do the mechanics survive a change in assumptions?** Follow [nanotube bearings](bearings.md), [contact forces](contacts.md) and [local hydrogen motion](hydrogen.md). For crossed shafts, start with [prescribed speed](bevel.md), then try a [torque limit](bevel-motor.md) and a [smaller motor](bevel-control.md).
 
@@ -25,7 +25,6 @@
 | [Training a six-token repair policy](repair-training.md) | Does live self-play improve the 120B designer beyond imitation? |
 | [Two-step repairs](repairs.md) | Can a 95B language model use four real simulation results to select better edits under fresh installation errors? |
 | [Continuous disturbances](rivals.md) | Does a learning tester lead to a more robust permanent build than random stress tests on the same budget? |
-| [Joint design](joint-design.md) | Can a chosen tooth cut and mounting do better than one fixed edit on 112 reserved requests? |
 | [Flexible shafts](bevel-launch.md) | Do the motor and teeth report the same speed during a 9 ps launch? |
 | [Forces on the same atoms](bevel-forces.md) | Does a second force model agree at [fixed and relaxed poses](bevel-flex.md)? What do electronic calculations on smaller pieces say? |
 

@@ -139,6 +139,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [bevel-control](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-control) | Tune a [motor with a hard torque limit](docs/bevel-control.md#what-did-the-smaller-motor-deliver) using 7,296 launches, 4.27 MB |
 | [bevel-flex](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-flex) | Recover [AIREBO forces](docs/bevel-flex.md#did-the-selected-mounting-reduce-the-force-after-relaxation) before and after relaxation, 519 MB |
 | [edited-fields](https://huggingface.co/datasets/nicktitterton/atompile/tree/edited-fields) | Compare 14 [edits to two rotors](docs/joint-design.md#read-the-edited-atom-positions) against the intact pair at 9,172,800 poses each, 3.86 GB |
+| [joint-design](https://huggingface.co/datasets/nicktitterton/atompile/tree/joint-design) | Use [measured payoffs](docs/joint-design.md#play-the-joint-design-game) for edited gears and 2,576 test decisions, 10.69 MB |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |
@@ -150,6 +151,8 @@ The [placement-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/p
 
 The [full-head adapter](https://huggingface.co/nicktitterton/nanollm/tree/full-head) learned from full-turn supervision and then played other designers over the whole 75-position menu. It contains the rank-64 policy selected by validation and three files holding 30 compact sets of weights under `controls`. Read its [test results and limitations](docs/full-turns.md#what-did-full-turn-self-play-improve) before choosing a model. For the primary three-seed ensemble, use the [compact CPU replay](docs/full-turns.md#score-two-players-offline) in the package.
 
+The [joint-head policies](https://huggingface.co/nicktitterton/nanollm/tree/joint-head) run on a CPU with the [Joint Design tables](docs/joint-design.md#play-the-joint-design-game). These are downstream networks with a [NumPy reader](docs/joint-design.md#ask-for-an-edited-assembly). They choose one of eight combinations of tooth shape and mounting per brief. The fixed 059 cut scored as well as self-play on the reserved requests. See the [control comparisons](docs/joint-design.md#what-changed-on-the-112-reserved-requests).
+
 The [five-choice selectors](weights/NOTICE.md) are small CPU models included with the code and Python package. Use the [example](examples/drive/README.md#pick-one-of-five-on-96-unseen-requests) to compare them on the 96 test questions. To retrain them, download `cycle-inputs` and `cycle-play` together.
 
 To download one, several or all of these folders with no sign-in, use the Hub extra and run the commands below. The last command also [checks the published cards and licenses](reports/hub-research-check.json) against the experiment files. Give this check a new receipt path each time.
@@ -158,6 +161,7 @@ To download one, several or all of these folders with no sign-in, use the Hub ex
 python scripts/download_experiments.py
 python scripts/download_experiments.py robust placement-head
 python scripts/download_experiments.py full-turns full-head
+python scripts/download_experiments.py joint-design joint-head
 atompile verify artifacts/experiments/robust --index reports/experiments.json
 python scripts/download_experiments.py --all --check-hub artifacts/checked-supplements.json
 ```

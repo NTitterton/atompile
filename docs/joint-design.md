@@ -6,6 +6,37 @@ Try a different shape where the teeth meet. Let a designer choose a cut and an i
 
 **Scope.** This [experiment](../configs/joint-design.json) revisits known requests with freshly perturbed installations. We have already seen what the stock gears did under the original conditions. The new outcomes concern one gear pair. The teeth are rigid and the drive follows a prescribed motion. No chemical stability or manufacturability claim follows from these simulations.
 
+## What changed on the 112 reserved requests?
+
+**Changing the H16 teeth helped substantially. A fixed cut did as well as the learned choice.** No intact proposal passed all four launches. Ten installations did with an edited follower. In 38 of the 112 requests even the selected edit failed every condition.
+
+The [precommitted comparison](../reports/joint-lock.json) was the suggested-menu self-play choice against the intact option. The score increased by **0.11201**, with a paired 90% interval of **0.09581 to 0.12933**. There were 74 improvements, 37 ties and one loss. The score combines coverage and delivered work, so this difference cannot be read as an efficiency gain on already functioning machines.
+
+| Decision on the same 112 requests | Mean score | Mean credited work | Launches passed / 448 | All four / 112 |
+| --- | ---: | ---: | ---: | ---: |
+| Original teeth, learned mounting | 0.00936 | 1.87% | 16 | 0 |
+| Suggested menu, supervised | 0.11700 | 19.08% | 147 | 9 |
+| Suggested menu, direct reward | 0.12137 | 19.38% | 149 | 10 |
+| Suggested menu, self-play | 0.12137 | 19.38% | 149 | 10 |
+| Same self-play without the extra prompt state in the final choice | 0.12137 | 19.38% | 149 | 10 |
+| Use cut 059 throughout, choose the mounting per request | **0.12262** | **19.63%** | **154** | **10** |
+| Matched menu, self-play | 0.01493 | 2.99% | 21 | 0 |
+| Choose after seeing all eight suggested-menu outcomes | 0.14004 | 22.52% | 175 | 11 |
+
+[Measured comparisons](../reports/joint-design.json) · [One row per decision](../reports/joint-design.csv) · [5 fs launches](../reports/joint-test.json.gz) · [2.5 fs launches](../reports/joint-refine.json.gz)
+
+### Which part of the design mattered?
+
+- **The cut.** In 97 requests the policy kept S8 intact and removed both flanks, upper and lower rows on H16. That is program 1, cut 059. It removes 928 sites and adds 320 H caps. In the remaining 15 requests it chose program 6, cut 060, which removes the tip and diagonal rows as well. Putting the original teeth back on the chosen mounting reduced passes from 149 to 15. Keeping the edits and restoring the intact proposal's mounting retained 133 passes and six complete requests. The estimated score benefit of the new mounting with the same teeth was 0.01797 with a paired interval of −0.00340 to 0.03966.
+- **The candidates.** Among the eight suggested-menu proposals, at least one could pass every launch in 11 requests. Among the eight matched proposals, none could. Self-play on the suggested menu beat its counterpart on the matched menu by 0.10644, with a paired interval of 0.09017 to 0.12397. That compares two specific menus on one gear pair. The earlier model proposed the edits before this test. No discovery on a new rotor family is implied.
+- **The policy.** Direct training and self-play made exactly the same 112 choices, down to the mounting code. Removing the extra GPT-OSS state at the final choice also left all 112 unchanged. The supervised choice differed just once. Always taking the first suggestion, 059, coincided with the fixed edit selected on training. Self-play scored 0.00124 lower than this fixed rule, with an interval from −0.00423 to 0.00162. A simple always-059 control belongs in subsequent experiments.
+
+### Why run the full simulation?
+
+The [early screen on reserved cases](../reports/joint-screen-test.json) predicted only **one of 12** successful assemblies among the 1,680 initial proposals. Another five predicted successes failed. Across 6,720 launches it found 144 passes, missed 317 and predicted 189 additional passes that failed. The estimates are useful for proposing candidates but unreliable as acceptance decisions.
+
+Across 1,180 distinct refinement launches for 16 requests, changing the step from 5 fs to 2.5 fs reversed **16 pass flags**. At the selected assemblies the count changed from 21 to 24 of 64, while fixed 059 went from 22 to 26. The intact option passed one at either resolution. The favorable comparison with the original teeth survives this check. We should be cautious about small differences between good edits.
+
 ## Choose the edits before testing
 
 Use the earlier [GPT-OSS assembly adapter](synthesis.md#can-the-designer-improve-a-fixed-installation). It ranked eight edits at each of two positions on the first three prompts in each of eight operating conditions. Give the first choice eight points, the second seven, down to one. Pool all 48 lists. Break ties by the two edit numbers. Every list began with the intact part. Keep that option and the next seven in the [pooled order](../reports/joint-menu.json). The most popular edit appeared on 44 lists. It removes recurring rows from the 16-tooth follower. After replacing lost bonds with hydrogen it saves 608 sites.

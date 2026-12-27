@@ -99,6 +99,8 @@ Run three kinds of experiments on the same 336 reserved requests. Keep the input
 
 A new [joint designer](docs/joint-design.md) can also change one of the two gears. Earlier model proposals define seven edits. A second menu matches the affected gear with seven different edits. A mounting selector scores each program first. A separate designer and tester then play over eight complete assemblies, including the intact option. Measure actual launches on fresh errors and exchange mounts between the chosen and intact gears. The sensor input still comes from the unedited pair.
 
+On the [112 reserved installations](docs/joint-design.md#what-changed-on-the-112-reserved-requests), earlier edit suggestions produced a large gain over the original teeth. Using 059 throughout did just as well as the learned selection. With four known stresses, a direct optimizer already sees every failure. The next [designer and tester](docs/rivals.md) learn about continuous installation errors, speed and load. A separate [two-edit comparison](docs/repairs.md) tests whether giving a language model the measured failures helps it propose better repairs. The [six-token adapter plan](docs/repair-training.md) tests whether self-play adds to imitation on this task.
+
 ### Which mechanical gains survive a change of conditions?
 
 These experiments optimize physical programs without another language-model update. Separate the benefit of having more design choices from the contribution of the opponent. In particular, compare the game with a static rule, average score or the same controller on the original geometry.

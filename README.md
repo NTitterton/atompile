@@ -36,7 +36,9 @@ These are pass counts. The original model led on static gears, and supervision l
 
 **Where engineering helped.** A [73,560-atom pair](docs/motion.md#three-turns-without-a-reset) finished three turns at prescribed speed in 64 of 64 installations, up from 29. The edited pair delivered more work on those 29 shared passes. With torque limits and a movable shaft, [leaving the mounting alone](docs/commission.md#what-happened-over-three-turns) beat the learned adjustment. These are different tests.
 
-**What to explore next.** Try [choosing the teeth and mount together](docs/joint-design.md#ask-for-an-edited-assembly), [see how to measure a flexible launch](docs/bevel-launch.md), or [compare two force models on the same coordinates](docs/bevel-forces.md). The [study index](docs/INDEX.md) groups experiments by question.
+On [S8–H16](docs/joint-design.md#what-changed-on-the-112-reserved-requests), an edited follower passed 149 of 448 launches, up from 16 with the original teeth. One fixed cut passed 154. Self-play, direct reward and a selector with less information made identical choices on all 112 requests. Try [choosing an assembly](docs/joint-design.md#ask-for-an-edited-assembly) with the [released policies](https://huggingface.co/nicktitterton/nanollm/tree/joint-head) or train on the [measured game](https://huggingface.co/datasets/nicktitterton/atompile/tree/joint-design).
+
+**What to explore next.** Follow [the six-token repair study](docs/repair-training.md), [see how to measure a flexible launch](docs/bevel-launch.md), or [compare two force models on the same coordinates](docs/bevel-forces.md). The [study index](docs/INDEX.md) groups experiments by question.
 
 <details>
 <summary>How full turns, contact measurements and motion estimates changed the ranking</summary>

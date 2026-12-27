@@ -4,6 +4,12 @@ Can a designer improve a gear pair by changing the teeth and the mounting togeth
 
 {{COUNTS}}
 
+## What worked on the reserved installations?
+
+Among the seven earlier GPT-OSS suggestions, the joint policy always kept the S8 driver intact. It chose cut 059 on H16 in 97 requests and 060 in the other 15. On 112 reserved requests it passed 149 of 448 launches, with 10 requests passing all four. The intact assembly passed 16 launches and no complete request. The mean score rose from 0.00936 to 0.12137. The 90% paired interval for the change was 0.09581 to 0.12933.
+
+The simplest strong control used cut 059 for every request and still chose a mounting per request. It passed **154 launches** and the same number of complete requests, scoring 0.12262. Direct reward and the final selector without the extra GPT-OSS observation chose exactly the same assemblies as self-play. The evidence favors access to better teeth. It gives no measurable advantage to the learned opponent in this comparison. Halving the time step changed 16 of 1,180 pass flags across the refinement panel. See [results and controls](https://github.com/NTitterton/atompile/blob/main/docs/joint-design.md#what-changed-on-the-112-reserved-requests).
+
 ## Play from a single training batch
 
 The two small training tables suffice. Join on `id`. Actions 0 through 7 use the suggested menu. Use `[0, 8, 9, 10, 11, 12, 13, 14]` for the equally sized control menu. Program 0 leaves the teeth intact and still chooses a mounting. The other 14 remove repeated rows on one rotor and cap the exposed bonds with hydrogen. A frozen selector proposes the mounting for each program.

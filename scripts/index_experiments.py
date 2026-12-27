@@ -108,7 +108,65 @@ def full_dataset(folder, reports, machines, record, check):
         raise ValueError("Different Full Turns grades, schedule or parent")
 
 
+def joint_adapter(folder, reports):
+    record = read(reports / "joint-head.json")
+    receipt = integrity.verify(folder, sha256=record["sha256"])
+    inputs = {
+        "README.md": Path("cards/joint-head.md"),
+        "training.json": reports / "joint-fit.json",
+        "settings.json": Path("configs/joint-design.json"),
+        "replay.json": reports / "joint-agent.json",
+        **{
+            f"joint-{k}.safetensors": Path("weights") / f"joint-{k}.safetensors"
+            for k in ("suggested", "matched")
+        },
+    }
+    sources = {k: digest(p) for k, p in inputs.items()}
+    if record != dict(
+        **receipt,
+        sources=sources,
+        architecture=digest(folder / "architecture.json"),
+        example=digest(folder / "example.json"),
+        result=digest(reports / "joint-design.json"),
+        command=digest(Path("scripts/joint_head.py")),
+    ) or any(digest(folder / k) != s for k, s in sources.items()):
+        raise ValueError("Unexpected joint selection weights or inputs")
+    layout = read(folder / "architecture.json")
+    training = read(folder / "training.json")
+    replay = read(folder / "replay.json")
+    example = read(folder / "example.json")
+    study = read(reports / "joint-design.json")
+    if (
+        receipt["experiment"] != integrity.JOINT_HEAD
+        or layout["format"] != integrity.JOINT_HEAD
+        or layout["training"] != sources["training.json"]
+        or layout["measurement"] != record["result"]
+        or layout["frozen"] != digest(reports / "joint-lock.json")
+        or replay["lock"] != layout["frozen"]
+        or replay["reader"] != digest(Path("src/nanollm/gears/joint_agent.py"))
+        or replay["script"] != digest(Path("scripts/check_joint_agent.py"))
+        or layout["study"] != sources["settings.json"]
+        or layout["primary"] != study["primary"]
+        or set(layout["entries"]) != {"suggested", "matched"}
+        or set(example) != set(layout["entries"])
+    ):
+        raise ValueError("Unexpected joint selector version or evaluation")
+    for k, r in layout["entries"].items():
+        if (
+            r["file"] != f"joint-{k}.safetensors"
+            or r["sha256"] != sources[r["file"]]
+            or r["sha256"] != training["models"][k]["sha256"]
+            or r["sha256"] != replay["models"][k]["weights"]
+            or replay["models"][k]["locked"] != 896
+            or example[k]["index"] != 1
+        ):
+            raise ValueError("Unexpected portable chooser")
+    return receipt
+
+
 def adapter(folder, name, reports, machines, robust):
+    if name == "joint-head":
+        return joint_adapter(folder, reports)
     if name == "full-head":
         return full_adapter(folder, reports)
     study = name.removesuffix("-head")
@@ -396,6 +454,85 @@ def cold_dataset(folder, reports, record, receipt):
             raise ValueError("Changed bidirectional design or launch archive")
 
 
+def joint_dataset(folder, reports, record, receipt):
+    audit = read(reports / "joint-dataset-audit.json")
+    counts = read(folder / "manifest.json")["counts"]
+    origin = folder / "provenance"
+    locations = {
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        "joint-design.json": Path("configs/joint-design.json"),
+        "robust.json": Path("configs/robust.json"),
+        "analysis.json": reports / "joint-design.json",
+        "decisions.csv": reports / "joint-design.csv",
+        "edited-fields.json": reports / "edited-fields.json",
+        **{
+            f"joint-{k}.json": reports / f"joint-{k}.json"
+            for k in (
+                "scans",
+                "menu",
+                "stock",
+                "forecasts",
+                "mounts",
+                "fit",
+                "lock",
+                "train",
+                "validation",
+                "test",
+                "refine",
+            )
+        },
+    }
+    code_files = [
+        Path("src/nanollm/gears/joint_archive.py"),
+        Path("src/nanollm/gears/joint_game.py"),
+        Path("scripts/edited_fields_package.py"),
+        Path("src/nanollm/gears/edited_fields.py"),
+        Path("scripts/joint_package.py"),
+    ]
+    if record != dict(
+        **receipt,
+        counts=counts,
+        layout=digest(origin / "layout.json"),
+        code={p.name: digest(p) for p in code_files},
+        card=digest(Path("cards/joint-design.md")),
+        sources={k: digest(p) for k, p in locations.items()},
+    ) or any(digest(origin / k) != digest(p) for k, p in locations.items()):
+        raise ValueError("Changed joint design archive")
+    requests = dict(train=160, validation=48, test=112)
+    panels = {s: read(reports / f"joint-{s}.json") for s in (*requests, "refine")}
+    if (
+        counts
+        != dict(
+            requests=requests,
+            payoffs=requests,
+            installations=requests,
+            programs={"train": 15},
+            sites={"train": 149268},
+            bonds={"train": 227214},
+            choices={"test": 23 * 112},
+            launches={s: x["launches"] for s, x in panels.items()},
+        )
+        or counts["launches"]["train"] != 9600
+        or counts["launches"]["validation"] != 2880
+        or {k: audit[k] for k in receipt} != receipt
+        or audit["counts"] != counts
+        or audit["layout"] != record["layout"]
+        or audit["script"] != digest(Path("scripts/check_joint.py"))
+        or audit["decisions"] != 1792
+        or any(
+            audit["stages"][s][k] != x[k]
+            for s, x in panels.items()
+            for k in ("launches", "readings", "steps", "requests")
+        )
+        or read(origin / "analysis.json")["lock"] != digest(origin / "joint-lock.json")
+        or read(origin / "analysis.json")["table"] != digest(origin / "decisions.csv")
+        or any(digest(reports / f"joint-{s}.json.gz") != p["sha256"] for s, p in panels.items())
+    ):
+        raise ValueError("Different joint design experiments or decisions")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -411,6 +548,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "joint-design": read(reports / "joint-dataset.json"),
         "cold-starts": read(reports / "cold-starts-dataset.json"),
         "bevel-control": read(reports / "bevel-control-dataset.json"),
         "bevel-flex": read(reports / "bevel-flex-dataset.json"),
@@ -429,6 +567,7 @@ def index(root, reports):
     flex_dataset(root / "bevel-flex", reports, records["bevel-flex"], out["bevel-flex"])
     control_dataset(root / "bevel-control", reports, records["bevel-control"], out["bevel-control"])
     cold_dataset(root / "cold-starts", reports, records["cold-starts"], out["cold-starts"])
+    joint_dataset(root / "joint-design", reports, records["joint-design"], out["joint-design"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

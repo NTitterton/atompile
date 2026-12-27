@@ -1,0 +1,138 @@
+{
+  "kind": "dataset",
+  "sha256": "1f5696d002ae5c214e0209b212134df1acf00f7584e5a3f639e090cc1e4216ea",
+  "files": 39,
+  "bytes": 10691899,
+  "stages": {
+    "train": {
+      "launches": 9600,
+      "seated_programs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "readings": "23088f0cc46d1132729cbca4c6be7010f2251cde93cfa7cbe9eccb9a80595959",
+      "requests": 160,
+      "steps": 731780229
+    },
+    "validation": {
+      "launches": 2880,
+      "seated_programs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "readings": "abdd9ca9b09f5f059637a17427774ce27f8a3d775c3c510e8686ecb9257fa6fd",
+      "requests": 48,
+      "steps": 224042372
+    },
+    "test": {
+      "launches": 8272,
+      "seated_programs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "readings": "2769fe150d4f8a0d9a1fee1269b0b8dd8fad791a33096a5076fd7df26a0add9b",
+      "requests": 112,
+      "steps": 656979109
+    },
+    "refine": {
+      "launches": 1180,
+      "seated_programs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "readings": "eb604c85d64691b31cfd670f12ea3f9e013e92c6c6081aec0bf7095ad97b4800",
+      "requests": 16,
+      "steps": 174892279
+    }
+  },
+  "decisions": 1792,
+  "script": "96014aba8b403405207758921094af87a7b77179a605d12e9a58e635fb53a7de",
+  "layout": "24f6c3a228a5e92221b7f2ccd1d5754583ed0eead98a61dd4ebc79fa5f692743",
+  "counts": {
+    "bonds": {
+      "train": 227214
+    },
+    "choices": {
+      "test": 2576
+    },
+    "installations": {
+      "test": 112,
+      "train": 160,
+      "validation": 48
+    },
+    "launches": {
+      "refine": 1180,
+      "test": 8272,
+      "train": 9600,
+      "validation": 2880
+    },
+    "payoffs": {
+      "test": 112,
+      "train": 160,
+      "validation": 48
+    },
+    "programs": {
+      "train": 15
+    },
+    "requests": {
+      "test": 112,
+      "train": 160,
+      "validation": 48
+    },
+    "sites": {
+      "train": 149268
+    }
+  }
+}

@@ -395,7 +395,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 15 additional datasets and 3 experimental adapters. Both hosts verified all 368 files, 5,087,437,852 bytes. These folders live under `artifacts/experiments`. The datasets occupy 4,907,726,659 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 16 additional datasets and 4 experimental model releases. Both hosts verified all 416 files, 5,108,898,860 bytes. These folders live under `artifacts/experiments`. The datasets occupy 4,918,418,558 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -408,6 +408,7 @@ The [research index](../reports/experiments.json) covers 15 additional datasets 
 | [bevel-control](bevel-control.md#play-a-training-round) | 82 programs, 96 installations and 7,296 launches including repeats | Choose a mount and motor settings to start in both directions |
 | [bevel-flex](bevel-flex.md#read-the-contact-pairs) | 387 initial structures, 766 minimized structures and 11,595,708 force vectors | Study the effect of relaxing both gears and bearings at a frozen shaft angle |
 | [edited-fields](joint-design.md#read-the-edited-atom-positions) | 15 gear pairs, 137,592,000 stationary poses and 227,700 motion estimates | Reconstruct each cut and learn how changes to the teeth affect force and torque |
+| [joint-design](joint-design.md#play-the-joint-design-game) | 320 gear briefs, 21,932 direct launches, two eight-way choices with four measured stresses | Train a designer and a tester, or reconstruct each seated assembly |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |
@@ -415,7 +416,7 @@ The [research index](../reports/experiments.json) covers 15 additional datasets 
 | [matched](#matched-science) | 129,210 questions and answer keys, 121,670 supervised rows | Separate structural evidence from element and answer frequencies |
 | [moving-contacts](#read-a-moving-contact) | 4,908 capped fragments, 5,008 observations, 29,760 attempted calculations, 9,822 questions | Compare force and energy models on the same instantaneous structures, diagnostic only |
 
-The three experimental adapters, [placement-head](../cards/placement-head.md), [cycle-head](../cards/cycle-head.md) and [full-head](../cards/full-head.md), fit updates to the output layer using cached GPT-OSS states. Keep their parent network and inputs with them. They are separate from the [seven v1 adapters](training.md#v1-adapter-snapshots).
+Three output adapters, [placement-head](../cards/placement-head.md), [cycle-head](../cards/cycle-head.md) and [full-head](../cards/full-head.md), fit updates to the output layer using cached GPT-OSS states. Keep their parent network and inputs with them. The [joint-head policies](../cards/joint-head.md) use GPT-OSS outputs and the proposed gear assemblies as features. All four are separate from the [seven v1 adapters](training.md#v1-adapter-snapshots).
 
 ```sh
 atompile verify artifacts/experiments --all --index reports/experiments.json
