@@ -658,3 +658,46 @@ On transfer, self-play trailed the conditional switch by 0.01632 with a paired 9
 On the original installation, the conditional switch gained 0.02205 [0.01211, 0.03423] over installing 000/059 every time. After remounting, that difference reversed to −0.02599 [−0.04879, −0.00393]. Of 384 new starts, 304 succeeded in both conditions, two only with the conditional switch and 23 only with the unconditional installation. **On the shared passes** the conditional switch delivered 65.48% versus 64.57%. Selection on one installation improved performance there but missed builds that worked under new errors.
 
 The unconditional design also passed 19 more launches than the [earlier rule](#did-self-play-improve-repairs) that changed the mounting. This particular control was prompted by the chosen designs and evaluated on the same gear family. The [additional trials](../reports/one-cut-trials.json.gz) and the public Repairs dataset reproduce the comparison. Keep the second group of 96 installations separate.
+
+## Can a second attempt use the mounting learned in self-play?
+
+On 91 of 96 requests the uninterrupted league's second proposal [repeated one of the two previous builds](#does-a-repeated-prompt-always-get-the-same-answer). A new command can still leave the machine unchanged. A different candidate is valuable only if it runs well. The [next comparison](../configs/second-attempt.json) keeps both the two-attempt budget and the original GPU batches. It changes the interpretation of a repeated **second** proposal.
+
+Take the [two unadjusted winners](permanent.md#which-machine-won-validation) of a separate validation search. Both have cuts 000/059. One comes from the last machines of 120B self-play. The other is the best of the six starting designs. No fine performance result enters this choice.
+
+| Method | First attempt | Second attempt |
+| --- | --- | --- |
+| League | First model reply | Second model reply |
+| Trained target | Same | On a repeated machine, aim for 81.50 Å span, −5.75 Å axial offset and register 5 |
+| Original target | Same | On a repeat, aim for 82.10 Å, −2.00 Å and register 0 |
+| Alternative token | Same | On a repeat, try a different value in one design field |
+| Rule | Install 000/059 at the original mounting | Aim for the trained target on every request |
+
+The [edit helper](../src/nanollm/rival/retry.py) works from the **first proposed machine**, even when it lost to the opening. It chooses the nearest permitted span and axial changes, with ties following the action table. It can set the cuts and register exactly. It retains the original model command if the replacement would also repeat a build. The two targets use the same procedure. The rule uses a product of training but requires no language model at repair time.
+
+The token alternative leaves the diagnosis alone. Among single-field changes that create a new machine, pick the largest ratio of alternative to winning probability at that position. Break ties by field order, then code. Later fields are copied unchanged. Their recorded probabilities describe a different prefix and cannot score the whole new answer.
+
+Choose the best of the opening and two attempts on four 20 fs launches. Keep the earliest on ties. Commit those choices, then run four 5 fs launches both on the original installation and on a different installation under the same requested load and speed. Include [both one-cut controls](#was-it-better-to-install-the-cut-every-time) even though they need fewer attempts.
+
+**The primary comparison** is trained target minus original target on transfer for requests 96 through 191. Use all 96 paired scores, including ties, with the same 8,192 stratified resamples. The first group of 96 is exploratory. Its reference results and the older controls for both groups were already known. We fixed the procedure before the new launches and before the 120B deployment on the second group. The other comparisons help identify what the language model adds to a rule with access to the selected mounting.
+
+### Repeat a comparison
+
+Run from a training checkout after the original [repair comparison](#compare-successive-edits) and [one-cut measurements](#which-edits-did-the-policies-miss). The [runner](../scripts/workshop/second_attempt.py) reuses the recorded model replies and checks all existing grades. For the second group add `--reset-sha256 "$RESET"` to each command. This selects the group that includes the reset policy. Both groups use the **uninterrupted league's** first and second proposals.
+
+```sh
+python scripts/workshop/second_attempt.py select --workers 3
+python scripts/workshop/second_attempt.py select --verify
+```
+
+Publish the selection before the finer runs. Use its printed digest as `PICKS` for that group.
+
+```sh
+python scripts/workshop/second_attempt.py test --workers 3 --sha256 "$PICKS"
+python scripts/workshop/second_attempt.py test --verify --sha256 "$PICKS"
+python scripts/workshop/second_attempt.py measure --sha256 "$PICKS"
+python scripts/workshop/second_attempt.py measure --sha256 "$PICKS" --verify
+python scripts/workshop/second_attempt.py replay --sha256 "$PICKS" --repairs-sha256 "$REPAIRS"
+```
+
+Replay uses the new launch records and the published Repairs data. For the second group also add `--episodes-sha256 "$EPISODES"` to replay. No GPU or reintegration is needed. Replay checks the action, selection, measurements and statistics.

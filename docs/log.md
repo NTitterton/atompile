@@ -2477,3 +2477,7 @@ The [comparison of identical prompts](repair-training.md#does-a-repeated-prompt-
 ## 2026-12-27 · Separate the closest contact from the motion readings
 
 Recorded [all nine fault probabilities](repair-training.md#does-the-closest-pair-of-atoms-help-diagnose-a-fault) on 384 first prompts with the three 120B policies. After self-play the full prompt got 49 correct versus 41 for the motion table alone. The paired interval for the change in log probability included zero. All 16 support, phase and collision faults went undetected. Both hosts replayed the statistics. The original deployment measurements remain unchanged.
+
+## 2026-12-27 · Plan a second attempt on repeated proposals
+
+The [second-attempt study](repair-training.md#can-a-second-attempt-use-the-mounting-learned-in-self-play) fixes two mounting targets using the earlier validation search. The dry run found 96 distinct second attempts relative to the two preceding builds when aiming for the trained target, up from five. These counts measure novelty only. The primary comparison uses the second 96 requests. No new launch results entered the plan.

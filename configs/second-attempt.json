@@ -1,0 +1,24 @@
+{
+  "version": "second-attempt-v1",
+  "question": "Can a mounting found during 120B self-play make better use of a repeated second proposal?",
+  "setting": "The model sees four launch records on the opening and on its own first proposal. Keep the original two-step budget and all recorded uninterrupted league outputs. The first cohort is exploratory after seeing all deployments and the second is specified before completing its 120B comparison. Previous controls already used these installations.",
+  "primary": "On installations 96 through 191, compare transfer score with trained versus original as the target, averaging over all 96 installations including identical outcomes. Positive favors the target from self-play. No adaptation after seeing the first 96 results.",
+  "inputs": {
+    "permanent": "d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae",
+    "cut": "1b08cd81ab3ba48f59ef2552b548f0a739bd99ccd97928fd10ae2ef43a1d52c5",
+    "first": "8775532cffaf66f5593b60027d751a8a37e8d814ef0715a997eacccf4800f187"
+  },
+  "methods": {
+    "league": "Keep the two greedy replies.",
+    "trained": "If the second proposal repeats either prior build, aim one legal edit at the unadjusted trained winner of permanent validation. Retain the diagnosis, set the cuts and tooth register exactly and use the nearest allowed increment on each axis. Keep the original command when the new build also repeats.",
+    "original": "Apply the same procedure using the unadjusted best starting build in permanent validation.",
+    "alternate": "On a duplicate, change one design field to the legal value with largest conditional probability relative to that field's winner that yields a new build. Use the recorded prefix, copy the later fields, break ties by field then code. Keep the answer if no alternative has positive probability. No estimate of the probability of the new full reply.",
+    "rule": "Ignore both model replies. Try cuts 000/059 without moving the shafts, then one legal step from that candidate toward the trained validation winner. This control uses the saved result of training.",
+    "fixed": "Always deploy the single 000/059 edit at the original mounting regardless of trials.",
+    "conditional": "Compare that edit with the opening on the four original launches, with no further attempt.",
+    "opening": "Use the original assembly."
+  },
+  "selection": "Measure all candidates on the original installation at 20 fs, one full output turn per launch. Select by half mean plus half minimum credited work on four launches, ties to the earlier proposal. An unchanged proposal still uses the attempt. Reuse existing identical measurements.",
+  "testing": "Seal all selected geometries per cohort before new fine tests. Run four launches per installation and method at 5 fs on the same and a remounted installation. Pair on the installation and use the same 8192 stratified bootstrap draws and 90 percent intervals as the prior 120B comparison. Report common passes, energy delivery, passes and full installations.",
+  "secondary": "Compare the trained fallback against the original two replies, alternate token, rule, fixed and conditional methods. Compare alternate with league. Report all contrasts for each cohort separately. The same two validation winners apply in both cohorts."
+}
