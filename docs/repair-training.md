@@ -138,6 +138,33 @@ Add `--guard-service` if sharing the machine with the local vLLM service. An ind
 nanollm repair runs/example --example artifacts/experiments/repair/example.json --policy league --refine
 ```
 
+### Use an existing Transformers model
+
+If GPT-OSS-120B already fits on your inference machine, [RepairPolicy](../src/nanollm/workshop/transformers_policy.py) can attach the PEFT weights to a loaded causal language model. Start in the project checkout with the `train` extra. Provide a fresh GPT-OSS-120B `base` and its matching Transformers `tokenizer` from [the pinned revision](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a). Load the exact local package with `scripts/download_experiments.py repair` once available. Set `MODEL` to its manifest digest.
+
+```python
+from nanollm.workshop.transformers_policy import RepairPolicy
+
+policy = RepairPolicy(base, tokenizer, "artifacts/experiments/repair",
+                      sha256=MODEL, policy="league")
+result = policy.design("examples/briefs/repair.json", "runs/peft-repair", workers=2)
+print(result["machine"], result["summary"], result["refinement"]["summary"])
+```
+
+This call changes the supplied base in memory. Use a fresh instance with `policy="sft"` to run the imitation checkpoint. The function runs two edits, tests the retained build at 5 fs by default and writes the same files as [manual play](repairs.md#make-two-edits-on-a-cpu). You can also call `policy.reply(prompt)` on the text of an unfinished simulation's `prompt.txt`. Each reply starts with a fresh cache and masks each next number separately. `codes[0]` contains the whole edit. The six rows of `probabilities[0]` are conditional on the preceding choices.
+
+### Check the PEFT layout on CPU
+
+From the checkout, get only the reference configuration and tokenizer, then [check the module layout](../scripts/workshop/hf_probe.py) and the six example prompts. The checker builds the 36-layer GPT-OSS module tree on the PyTorch meta device with scalar storage for the five base projections. It loads the actual adapters into that tree and matches the recovered tensors to the stored factors element by element. It does no language-model inference.
+
+```sh
+python scripts/models.py gpt-oss
+python scripts/workshop/hf_probe.py --model-sha256 "$MODEL"
+python scripts/workshop/hf_probe.py --model-sha256 "$MODEL" --verify
+```
+
+The [decoder tests](../tests/test_transformers_repair.py) separately compare six incremental calls to a fresh full-context forward pass on a small untrained GPT-OSS fixture. The 120B study uses the memory-bounded decoder. Backend, quantization and rounding differences can change the chosen edit even with the same adapter.
+
 ## Replay the data without a GPU
 
 The [dataset exporter](../scripts/workshop/pack.py) keeps the four replies to each parent together. It also includes the two-step inference sessions from both experiments, including the manual and geometric controls. Keep those sessions for evaluation. Use [Rivals](rivals.md#read-and-replay-the-release) to recover the earlier supervised decisions.

@@ -29,6 +29,8 @@ python scripts/workshop/design.py runs/machine --model-sha256 "$PIN" --refine
 
 For a CPU-only example run `nanollm repair runs/replay --example artifacts/experiments/repair/example.json --policy league`. This uses the saved actions from the first evaluation installation and integrates the motion again. No language model runs in that mode.
 
+If you already have the pinned GPT-OSS-120B loaded with Transformers, [attach either PEFT adapter](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#use-an-existing-transformers-model) and run two edits with the same simulator. The [CPU check](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#check-the-peft-layout-on-cpu) verifies the adapter tensors against the 36-layer module layout and compares the two tokenizers on the example prompts.
+
 ## What the files mean
 
 The standard PEFT adapter in the root is the final self-play checkpoint. The `imitation` directory is the selected supervised adapter. Load one at a time on the unmodified base. The `compact` directory stores the same factors with the 201,027 unused rows removed from the output update. Rank-32 LoRA adapts attention Q/K/V/O in layer 35. Rank-64 LoRA adapts 61 output rows. These are 851,776 trained values in each model.

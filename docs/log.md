@@ -2212,3 +2212,7 @@ Reintegrated the [manual example](../examples/assembly/repairs.html) at its reco
 ## 2026-12-27 · Commit two-step repairs before testing
 
 Finished [the 95B comparison](repairs.md#what-was-selected) in 192 sessions. After 6,792 launches during selection, the chosen edits with and without readings differed in only 26 sessions. Both hosts replayed the records and agreed on the [same selections](../reports/repairs-selection.json). No cases from the 5 fs panels entered the selection.
+
+## 2026-12-27 · Load the repair factors through Transformers
+
+The [PEFT interface](repair-training.md#use-an-existing-transformers-model) accepts an existing GPT-OSS-120B model and its tokenizer. The two prompts from the manual example agreed token for token with the training reader at 809 and 821 tokens. With the 36-layer Transformers architecture on the meta device, both export paths recovered all ten factor matrices of a rehearsal checkpoint exactly. The separate test of cached decoding against a full context used a small untrained fixture. Both hosts passed 14 tests covering the two interfaces, export and session replay.
