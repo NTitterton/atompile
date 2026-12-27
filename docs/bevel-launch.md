@@ -380,9 +380,11 @@ After verifying the continuations, build the comparison and archive from the sam
 ```sh
 python scripts/restart_results.py
 python scripts/restart_results.py --verify
+python scripts/restart_work.py
+python scripts/restart_work.py --verify
 python scripts/restart_package.py build
 python scripts/restart_package.py audit --sha256 "$RESTART_SHA"
 python scripts/restart_package.py audit --sha256 "$RESTART_SHA" --verify
 ```
 
-The [replay](../scripts/restart_package.py) reconstructs all eight trajectories, verifies the averaged forces against the individual predictions and checks the paired differences at the two timesteps. No model call is needed.
+The [replay](../scripts/restart_package.py) reconstructs all eight trajectories, verifies the averaged forces against the individual predictions and checks the paired differences at the two timesteps. It checks the [site and work report](#can-a-neutral-assembly-still-have-extreme-site-charges) from the release as well. A change in a measurement or in a run’s usage label prevents verification. No model call is needed.

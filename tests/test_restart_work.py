@@ -67,3 +67,17 @@ def test_unknown_field_or_missing_frame(checker):
     frames[0][0].charge[1, 0] = np.nan
     with pytest.raises(ValueError, match="Non-finite array"):
         checker.branch(system, frames, 1, 2)
+
+
+def test_cannot_relabel_a_neural_trajectory_for_training(checker, monkeypatch):
+    import restart_package as pkg
+
+    key = "p59-refined-forward-ensemble-50as"
+    assert checker.OUTPUT in pkg.SOURCES
+    expected = {key: {"use": "extrapolation_diagnostic"}}
+    monkeypatch.setattr(pkg.base, "read", lambda path: expected)
+    monkeypatch.setattr(checker, "study", lambda *a, **kw: expected)
+    pkg.check_work()
+    monkeypatch.setattr(checker, "study", lambda *a, **kw: {key: {"use": "reference_continuation"}})
+    with pytest.raises(ValueError, match="usage"):
+        pkg.check_work()

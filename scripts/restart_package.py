@@ -11,6 +11,7 @@ import launch_package as parent
 import numpy as np
 import pyarrow as pa
 import restart_results as analyze
+import restart_work
 
 from atompile.fetch import atomic_json, digest
 from atompile.integrity import verify
@@ -39,6 +40,7 @@ SOURCES = (
     forcecheck.CALIBRATION,
     r.PLAN,
     analyze.REPORT,
+    restart_work.OUTPUT,
 )
 EXPECTED = dict(sites=10092, bonds=14810, starts=2, runs=8, steps=1208, frames=1208, members=2416)
 
@@ -255,6 +257,7 @@ def totals(counts):
         force_vectors=1208 * data.N,
         member_vectors=2416 * data.N,
         report=digest(analyze.REPORT),
+        work=digest(restart_work.OUTPUT),
         builder=digest(Path(__file__)),
         reader=digest(Path(tables.__file__)),
     )
@@ -274,12 +277,20 @@ def locked():
     return report
 
 
+def check_work(dest=None, pin=None):
+    recorded = base.read(restart_work.OUTPUT)
+    replayed = restart_work.study(experiment.ROOT, pin, folder=dest)
+    if not launch_audit.close(recorded, replayed):
+        raise ValueError("Changed work diagnostics or usage labels")
+
+
 def build(dest):
     if dest.exists() or dest.is_symlink():
         raise FileExistsError(dest)
     report = locked()
     if not launch_audit.close(analyze.study(experiment.ROOT), report):
         raise ValueError("Different paired results")
+    check_work()
     experiment.prepare(experiment.ROOT, experiment.DATA, report["source"], verify=True)
     dest.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=dest.parent) as tmp:
@@ -307,6 +318,7 @@ def check(dest, pin):
         if not table.equals(pa.Table.from_batches(list(db.batches(key, "train")))):
             raise ValueError("Different support conditions")
     replay(db, locked())
+    check_work(dest, pin)
     return dict(**result, **info)
 
 

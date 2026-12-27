@@ -4,6 +4,10 @@ What could change in the next **10 femtoseconds** if another force model took ov
 
 **This is an extrapolation test.** There are 6,640 carbons here. The [AIMNet2 authors](https://github.com/isayevlab/aimnetcentral/blob/main/docs/models/aimnet2.md#limitations) describe testing on molecules up to about 100 heavy atoms. This abrupt switch can release strain. The short traces cannot measure operating efficiency or establish which motion is correct.
 
+**Use the neural trajectories only as failure diagnostics.** The four-model mean can include extreme individual predictions even when the total charge is small. To exclude these trajectories from a training set, omit `members` entirely and keep rows in `steps` and `frames` only when the corresponding `runs.method` is `airebo`. Those four continuations serve as a simulation reference. All eight branches share two starting geometries. The label `train` in the file layout gives the location of the tables.
+
+The [work and site report](provenance/bevel-restart-work.json) labels each run with `use` set to `extrapolation_diagnostic` or `reference_continuation`. The listed force and charge maxima are individual predictions on the trajectory of the mean. Indices of ensemble members and atoms start at zero.
+
 {{COUNTS}}
 
 ## Read the rates at the two ends of the interval

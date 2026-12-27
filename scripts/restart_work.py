@@ -65,12 +65,12 @@ def local(root, job):
     return system, ((f, r, s) for _, _, f, r, s, _ in script.walk(root, job))
 
 
-def study(root, sha):
+def study(root, sha, *, folder=None):
     report = results.base.read(results.REPORT)
     if sha:
         import restart_package as pkg
 
-        db = pkg.Snapshot(pkg.DEST, sha256=sha)
+        db = pkg.Snapshot(pkg.DEST if folder is None else folder, sha256=sha)
         initial = pkg.inputs(db)
     runs = {}
     for job in results.r.jobs():
@@ -83,6 +83,9 @@ def study(root, sha):
         item = branch(system, frames, job.steps, 4 if job.model == "ensemble" else 1)
         if item["data_sha256"] != report["runs"][job.name]["outcome"]["data_sha256"]:
             raise ValueError("Different positions or predictions from the paired results")
+        item["use"] = {"ensemble": "extrapolation_diagnostic", "airebo": "reference_continuation"}[
+            job.model
+        ]
         runs[job.name] = item
         print(job.name, item["balance"]["residual_ev"], flush=True)
     return dict(

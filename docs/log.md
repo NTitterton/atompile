@@ -2429,3 +2429,7 @@ Exported the [three alternatives](repair-credit.md#check-the-three-exports) and 
 ## 2026-12-27 · Check forces and charge at individual sites
 
 The 0.05 fs forward continuation ended with a larger energy residual than the 0.1 fs continuation. Applied the same [work accounting](bevel-launch.md#can-a-neutral-assembly-still-have-extreme-site-charges) to the seven completed continuations, including all four AIREBO controls. In both forward neural runs and the coarse reverse run, member 2 had the largest site charge magnitude at carbon 8811. This diagnostic was added after those three neural observations. Seven tests passed on both hosts. The last reverse continuation is still in progress.
+
+## 2026-12-27 · Separate neural extrapolation from the reference
+
+The Bevel Restart package now carries the signed peak site charges, peak forces, member work discrepancies and an explicit usage label for each trajectory. Training readers can exclude every neural restart using the method field. The [replay](bevel-launch.md#how-to-read-the-alternative-forces) reconstructs these labels and values. Both hosts passed 20 checks. The Mac also passed the optional ASE test.
