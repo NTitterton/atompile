@@ -1,0 +1,792 @@
+{
+  "plan": "cf24737e3e81107ed7203d57ae081e89787cbb5699e1d7b07252175111a52167",
+  "seal": "eb9b700832f3136ca84000c5cad213abc3d40fad773fe47ee5f097a68a0bd326",
+  "sessions": 192,
+  "source": "edfa721cedfbfa6c7f52fed81debdbd9f8f92675992a200cbcb9410ef861a63f",
+  "selection": {
+    "grade": 0.3284269892316514,
+    "arms": {
+      "readings": {
+        "improvement": {
+          "difference": 0.011857517852240082,
+          "interval": [
+            0.005064189522342483,
+            0.02032861937514943
+          ],
+          "wins": 16,
+          "ties": 176,
+          "losses": 0,
+          "by_opening": [
+            0.03907769335506031,
+            0.0,
+            0.021828298878815218,
+            0.00015900057414136972,
+            0.00985851767883436,
+            0.0002215966265892294
+          ]
+        },
+        "selections": [
+          176,
+          5,
+          11
+        ],
+        "changed": 339,
+        "before_selection": [
+          0.04166045844929314,
+          0.028261911726117944
+        ],
+        "grade": 0.3402845070838915,
+        "language": {
+          "diagnoses": 67,
+          "first": 51,
+          "labels": {
+            "clearance": 165,
+            "collision": 71,
+            "pass": 84,
+            "phase": 10,
+            "slipped": 6,
+            "support": 47,
+            "unseated": 1
+          },
+          "predicted": {
+            "clearance": 18,
+            "collision": 24,
+            "pass": 211,
+            "phase": 12,
+            "ratio": 13,
+            "slipped": 25,
+            "support": 10,
+            "unseated": 47,
+            "work_balance": 24
+          },
+          "unique_actions": 269,
+          "calls": 384,
+          "prompt_tokens": 292520,
+          "action_tokens": 2304
+        }
+      },
+      "blind": {
+        "improvement": {
+          "difference": 0.008983410708566465,
+          "interval": [
+            0.00387178056735267,
+            0.015204377399444363
+          ],
+          "wins": 11,
+          "ties": 181,
+          "losses": 0,
+          "by_opening": [
+            0.014001096839189257,
+            0.0,
+            0.016876574498380394,
+            0.006146869661142306,
+            0.016385765280810413,
+            0.0004901579718764107
+          ]
+        },
+        "selections": [
+          181,
+          6,
+          5
+        ],
+        "changed": 351,
+        "before_selection": [
+          0.033161057760749596,
+          0.026382784781824816
+        ],
+        "grade": 0.3374103999402179,
+        "language": {
+          "diagnoses": 49,
+          "first": 34,
+          "labels": {
+            "clearance": 193,
+            "collision": 51,
+            "pass": 82,
+            "phase": 9,
+            "slipped": 6,
+            "support": 42,
+            "unseated": 1
+          },
+          "predicted": {
+            "clearance": 18,
+            "collision": 40,
+            "pass": 166,
+            "phase": 21,
+            "ratio": 17,
+            "slipped": 33,
+            "support": 20,
+            "unseated": 43,
+            "work_balance": 26
+          },
+          "unique_actions": 280,
+          "calls": 384,
+          "prompt_tokens": 219324,
+          "action_tokens": 2304
+        }
+      },
+      "supervised": {
+        "improvement": {
+          "difference": 0.15761757887295053,
+          "interval": [
+            0.13512353131234062,
+            0.1812795958864329
+          ],
+          "wins": 79,
+          "ties": 113,
+          "losses": 0,
+          "by_opening": [
+            0.3161014710485341,
+            0.0,
+            0.31890814983719296,
+            0.08864197888736548,
+            0.22205387346461058,
+            0.0
+          ]
+        },
+        "selections": [
+          113,
+          78,
+          1
+        ],
+        "changed": 130,
+        "before_selection": [
+          0.46612403245478723,
+          0.46801096293495736
+        ],
+        "grade": 0.48604456810460195
+      },
+      "local": {
+        "improvement": {
+          "difference": 0.044567925994028555,
+          "interval": [
+            0.03151003152836479,
+            0.05827034931939078
+          ],
+          "wins": 57,
+          "ties": 135,
+          "losses": 0,
+          "by_opening": [
+            0.012633633922773033,
+            0.04742851713980263,
+            0.04944939055875886,
+            0.06630416080216861,
+            0.043772035589354136,
+            0.04781981795131406
+          ]
+        },
+        "selections": [
+          135,
+          39,
+          18
+        ],
+        "changed": 366,
+        "before_selection": [
+          0.21355741208960052,
+          0.1254706249550777
+        ],
+        "grade": 0.37299491522567996
+      },
+      "rule": {
+        "improvement": {
+          "difference": 0.2051768458530985,
+          "interval": [
+            0.18293322753400887,
+            0.227666076810201
+          ],
+          "wins": 111,
+          "ties": 81,
+          "losses": 0,
+          "by_opening": [
+            0.5071120155844253,
+            0.05135669601815833,
+            0.33960846369450504,
+            0.10179121114087378,
+            0.23119268868062867,
+            0.0
+          ]
+        },
+        "selections": [
+          81,
+          62,
+          49
+        ],
+        "changed": 320,
+        "before_selection": [
+          0.46693600064452384,
+          0.43865715363157726
+        ],
+        "grade": 0.53360383508475
+      }
+    },
+    "starts": 6792,
+    "paired": {
+      "difference": 0.0028741071436736176,
+      "interval": [
+        -0.0056846655890796785,
+        0.0115752288200603
+      ],
+      "wins": 16,
+      "ties": 166,
+      "losses": 10,
+      "by_opening": [
+        0.02507659651587106,
+        0.0,
+        0.004951724380434822,
+        -0.005987869087000936,
+        -0.006527247601976054,
+        -0.0002685613452871813
+      ]
+    }
+  },
+  "panels": {
+    "same": {
+      "arms": {
+        "opening": {
+          "grade": 0.3332965821797161,
+          "passes": 448,
+          "all_four": 80,
+          "launches": 768,
+          "coverage": 0.5833333333333334,
+          "credited": 0.39073999334651316,
+          "failed": {
+            "clearance": 190,
+            "collision": 6,
+            "phase": 21,
+            "support": 103
+          },
+          "readings_minus": {
+            "difference": 0.011830000130954983,
+            "interval": [
+              0.00487045553128867,
+              0.02052209367130345
+            ],
+            "wins": 15,
+            "ties": 176,
+            "losses": 1,
+            "by_opening": [
+              0.03906781971686914,
+              0.0,
+              0.02452898519328306,
+              0.00015716694776177686,
+              0.00701901897149806,
+              0.0002070099563178645
+            ]
+          },
+          "readings_only": 23,
+          "control_only": 5,
+          "common": 443,
+          "common_difference": 0.00018365980478220957
+        },
+        "readings": {
+          "grade": 0.34512658231067106,
+          "passes": 466,
+          "all_four": 82,
+          "launches": 768,
+          "coverage": 0.6067708333333334,
+          "credited": 0.4065591708377916,
+          "failed": {
+            "clearance": 184,
+            "collision": 5,
+            "phase": 19,
+            "support": 94
+          },
+          "readings_minus": {
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "ties": 192,
+            "losses": 0,
+            "by_opening": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "readings_only": 0,
+          "control_only": 0,
+          "common": 466,
+          "common_difference": 0.0
+        },
+        "blind": {
+          "grade": 0.3397873687333626,
+          "passes": 459,
+          "all_four": 81,
+          "launches": 768,
+          "coverage": 0.59765625,
+          "credited": 0.4005312891199009,
+          "failed": {
+            "clearance": 192,
+            "collision": 7,
+            "phase": 18,
+            "support": 92
+          },
+          "readings_minus": {
+            "difference": 0.005339213577308418,
+            "interval": [
+              -0.0029951313254569256,
+              0.014091744693813588
+            ],
+            "wins": 16,
+            "ties": 167,
+            "losses": 9,
+            "by_opening": [
+              0.027385705948704847,
+              0.0,
+              0.020006847422329947,
+              -0.005976795294283388,
+              -0.00932125833844841,
+              -5.921827445249002e-05
+            ]
+          },
+          "readings_only": 22,
+          "control_only": 15,
+          "common": 444,
+          "common_difference": 2.0723303598324928e-05
+        },
+        "supervised": {
+          "grade": 0.4776853244067118,
+          "passes": 643,
+          "all_four": 122,
+          "launches": 768,
+          "coverage": 0.8372395833333334,
+          "credited": 0.5431128450536656,
+          "failed": {
+            "clearance": 79,
+            "collision": 1,
+            "support": 45
+          },
+          "readings_minus": {
+            "difference": -0.13255874209604077,
+            "interval": [
+              -0.1556201618199405,
+              -0.11006147198032576
+            ],
+            "wins": 10,
+            "ties": 111,
+            "losses": 71,
+            "by_opening": [
+              -0.2597575724837605,
+              0.0,
+              -0.25474848235824304,
+              -0.06892432080405385,
+              -0.21212908688650492,
+              0.0002070099563178645
+            ]
+          },
+          "readings_only": 10,
+          "control_only": 187,
+          "common": 456,
+          "common_difference": 0.008103167889992734
+        },
+        "local": {
+          "grade": 0.3720778982119188,
+          "passes": 484,
+          "all_four": 91,
+          "launches": 768,
+          "coverage": 0.6302083333333334,
+          "credited": 0.4269154850328461,
+          "failed": {
+            "clearance": 166,
+            "collision": 6,
+            "phase": 15,
+            "support": 97
+          },
+          "readings_minus": {
+            "difference": -0.02695131590124768,
+            "interval": [
+              -0.041850983794071143,
+              -0.012159470051564153
+            ],
+            "wins": 16,
+            "ties": 125,
+            "losses": 51,
+            "by_opening": [
+              0.028644414486399074,
+              -0.040007801684149205,
+              -0.027652035481354434,
+              -0.04579400386071235,
+              -0.03200841983505183,
+              -0.04489004903261732
+            ]
+          },
+          "readings_only": 26,
+          "control_only": 44,
+          "common": 440,
+          "common_difference": -0.007595267615897743
+        },
+        "rule": {
+          "grade": 0.5315662258272584,
+          "passes": 682,
+          "all_four": 140,
+          "launches": 768,
+          "coverage": 0.8880208333333334,
+          "credited": 0.587695840029196,
+          "failed": {
+            "clearance": 64,
+            "collision": 2,
+            "phase": 1,
+            "support": 19
+          },
+          "readings_minus": {
+            "difference": -0.18643964351658737,
+            "interval": [
+              -0.2096571758883342,
+              -0.16288141340960965
+            ],
+            "wins": 10,
+            "ties": 79,
+            "losses": 103,
+            "by_opening": [
+              -0.480687040732783,
+              -0.034750012381927445,
+              -0.29987277776733207,
+              -0.09953030795102608,
+              -0.2040047322227735,
+              0.0002070099563178645
+            ]
+          },
+          "readings_only": 14,
+          "control_only": 230,
+          "common": 452,
+          "common_difference": -0.0004928402434111538
+        }
+      },
+      "origins": {
+        "4143132a3563294c255e4d502fe1fc1c1638b98f9a5cdb9870caf54931542327": {
+          "plan": "cf24737e3e81107ed7203d57ae081e89787cbb5699e1d7b07252175111a52167",
+          "game": {
+            "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+              "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+              "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+              "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+              "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+              "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+              "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+              "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+              "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+            },
+            "mechanics": {
+              "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+              "source": {
+                "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+                "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+                "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+                "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+                "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+                "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+                "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+                "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+                "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+                "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+                "_contact.so": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+                "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+              },
+              "numpy": "2.4.6"
+            },
+            "machine": "aarch64",
+            "system": "Linux",
+            "torch": "2.12.1+cu130",
+            "python": "3.12.3"
+          },
+          "policy": "3668fe6c76e7c9b6a786744952bf18a4d1529f3ed1fb03f4a18f6fcbe87d6a74",
+          "language": "0a6e5bd0120bae6c4271bcf2e1ee96414de87cc5241fb5a6ee89348a85a36737"
+        }
+      },
+      "launches": 1860,
+      "steps": 249745682,
+      "data": "fff2fa17c4a1cdebf6cc315301450b1df1571a77356de5f1ec203b2a3cb1553d"
+    },
+    "transfer": {
+      "arms": {
+        "opening": {
+          "grade": 0.31275850361566004,
+          "passes": 429,
+          "all_four": 74,
+          "launches": 768,
+          "coverage": 0.55859375,
+          "credited": 0.37260929560744777,
+          "failed": {
+            "clearance": 218,
+            "collision": 7,
+            "phase": 13,
+            "support": 101
+          },
+          "readings_minus": {
+            "difference": 0.003137756265993901,
+            "interval": [
+              -0.0034548671896844916,
+              0.011511706709905794
+            ],
+            "wins": 8,
+            "ties": 178,
+            "losses": 6,
+            "by_opening": [
+              0.03409321849565904,
+              0.0,
+              0.008297819588335417,
+              -0.008203367961079167,
+              -0.01291908136838925,
+              -0.002442051158562635
+            ]
+          },
+          "readings_only": 13,
+          "control_only": 10,
+          "common": 419,
+          "common_difference": -0.0004179803088076848
+        },
+        "readings": {
+          "grade": 0.3158962598816539,
+          "passes": 432,
+          "all_four": 75,
+          "launches": 768,
+          "coverage": 0.5625,
+          "credited": 0.3750541578124376,
+          "failed": {
+            "clearance": 217,
+            "collision": 7,
+            "phase": 13,
+            "support": 99
+          },
+          "readings_minus": {
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "ties": 192,
+            "losses": 0,
+            "by_opening": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "readings_only": 0,
+          "control_only": 0,
+          "common": 432,
+          "common_difference": 0.0
+        },
+        "blind": {
+          "grade": 0.31322889564940076,
+          "passes": 435,
+          "all_four": 73,
+          "launches": 768,
+          "coverage": 0.56640625,
+          "credited": 0.37722145009303,
+          "failed": {
+            "clearance": 217,
+            "collision": 7,
+            "phase": 12,
+            "support": 97
+          },
+          "readings_minus": {
+            "difference": 0.0026673642322531713,
+            "interval": [
+              -0.006995874912998154,
+              0.01336870252924051
+            ],
+            "wins": 11,
+            "ties": 169,
+            "losses": 12,
+            "by_opening": [
+              0.005470265603126748,
+              0.0,
+              0.005986971805491174,
+              0.005168654123149515,
+              0.0020692849345440283,
+              -0.0026909910727924346
+            ]
+          },
+          "readings_only": 16,
+          "control_only": 19,
+          "common": 416,
+          "common_difference": 0.0005230761120734491
+        },
+        "supervised": {
+          "grade": 0.4222475632434348,
+          "passes": 585,
+          "all_four": 106,
+          "launches": 768,
+          "coverage": 0.76171875,
+          "credited": 0.4911742783937055,
+          "failed": {
+            "clearance": 122,
+            "collision": 3,
+            "phase": 8,
+            "support": 50
+          },
+          "readings_minus": {
+            "difference": -0.10635130336178093,
+            "interval": [
+              -0.12944550378177008,
+              -0.08364397810268602
+            ],
+            "wins": 21,
+            "ties": 116,
+            "losses": 55,
+            "by_opening": [
+              -0.27355453725834616,
+              0.0,
+              -0.23546809506993535,
+              -0.03096161340674891,
+              -0.09568152327709249,
+              -0.002442051158562635
+            ]
+          },
+          "readings_only": 10,
+          "control_only": 163,
+          "common": 422,
+          "common_difference": 0.009435432406027665
+        },
+        "local": {
+          "grade": 0.29641749968643516,
+          "passes": 414,
+          "all_four": 66,
+          "launches": 768,
+          "coverage": 0.5390625,
+          "credited": 0.3626562650749719,
+          "failed": {
+            "clearance": 236,
+            "collision": 7,
+            "phase": 14,
+            "support": 97
+          },
+          "readings_minus": {
+            "difference": 0.019478760195218738,
+            "interval": [
+              0.0011400152485527395,
+              0.03792465699482921
+            ],
+            "wins": 31,
+            "ties": 133,
+            "losses": 28,
+            "by_opening": [
+              0.029334697478228845,
+              0.03170526608661245,
+              0.011768070205700962,
+              0.04101223146634431,
+              0.005695720057810317,
+              -0.0026434241233844434
+            ]
+          },
+          "readings_only": 47,
+          "control_only": 29,
+          "common": 385,
+          "common_difference": -0.0041041413617805755
+        },
+        "rule": {
+          "grade": 0.4328544350337862,
+          "passes": 600,
+          "all_four": 104,
+          "launches": 768,
+          "coverage": 0.78125,
+          "credited": 0.5126050831866403,
+          "failed": {
+            "clearance": 126,
+            "collision": 2,
+            "phase": 10,
+            "support": 30
+          },
+          "readings_minus": {
+            "difference": -0.1169581751521323,
+            "interval": [
+              -0.1399252578107528,
+              -0.09432277843480237
+            ],
+            "wins": 29,
+            "ties": 81,
+            "losses": 82,
+            "by_opening": [
+              -0.40335014430212357,
+              -0.0016341928104708098,
+              -0.2192703187407974,
+              -0.02638430932195495,
+              -0.0486680345788846,
+              -0.002442051158562635
+            ]
+          },
+          "readings_only": 20,
+          "control_only": 188,
+          "common": 412,
+          "common_difference": 0.006907561746095986
+        }
+      },
+      "origins": {
+        "4143132a3563294c255e4d502fe1fc1c1638b98f9a5cdb9870caf54931542327": {
+          "plan": "cf24737e3e81107ed7203d57ae081e89787cbb5699e1d7b07252175111a52167",
+          "game": {
+            "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+              "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+              "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+              "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+              "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+              "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+              "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+              "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+              "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+            },
+            "mechanics": {
+              "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+              "source": {
+                "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+                "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+                "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+                "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+                "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+                "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+                "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+                "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+                "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+                "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+                "_contact.so": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+                "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+              },
+              "numpy": "2.4.6"
+            },
+            "machine": "aarch64",
+            "system": "Linux",
+            "torch": "2.12.1+cu130",
+            "python": "3.12.3"
+          },
+          "policy": "3668fe6c76e7c9b6a786744952bf18a4d1529f3ed1fb03f4a18f6fcbe87d6a74",
+          "language": "0a6e5bd0120bae6c4271bcf2e1ee96414de87cc5241fb5a6ee89348a85a36737"
+        }
+      },
+      "launches": 1860,
+      "steps": 249681669,
+      "data": "0c827cc60ceafcf6e55fce7e4558ccb922753ad9d3d9faad0bf419de07bebd0e"
+    }
+  },
+  "primary": {
+    "difference": 0.0026673642322531713,
+    "interval": [
+      -0.006995874912998154,
+      0.01336870252924051
+    ],
+    "wins": 11,
+    "ties": 169,
+    "losses": 12,
+    "by_opening": [
+      0.005470265603126748,
+      0.0,
+      0.005986971805491174,
+      0.005168654123149515,
+      0.0020692849345440283,
+      -0.0026909910727924346
+    ]
+  }
+}

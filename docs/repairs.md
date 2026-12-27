@@ -126,6 +126,31 @@ The [locked choices](../reports/repairs-selection.json) cover 192 sessions and 9
 
 The SHA-256 of this file is `eb9b700832f3136ca84000c5cad213abc3d40fad773fe47ee5f097a68a0bd326`. Reusing identical machines within a session leaves 465 distinct session and design pairs. Measuring them on two installations with four starts each requires 3,720 launches.
 
+## Did the readings help on a new installation?
+
+**The 95B model showed little evidence of using the measurements to make a better repair.** Its mean score with readings rose by 0.00267 relative to the same model without them. The paired 90% bootstrap interval was [−0.00700, +0.01337]. It won 11 comparisons, tied 169 and lost 12. This interval includes small losses and small gains. [Inspect the measurements and paired comparisons](../reports/repairs.json).
+
+Each score below averages 192 sessions. Pass counts are out of 768 launches per panel. The last column counts transfer sessions in which all four starts passed.
+
+| Policy | Score on same installation | Passes | Transfer score | Transfer passes | All four |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 0.3333 | 448 | 0.3128 | 429 | 74 |
+| 95B with readings | 0.3451 | 466 | 0.3159 | 432 | 75 |
+| 95B without readings | 0.3398 | 459 | 0.3132 | 435 | 73 |
+| Supervised geometry policy | 0.4777 | 643 | 0.4222 | 585 | 106 |
+| Local changes | 0.3721 | 484 | 0.2964 | 414 | 66 |
+| Fixed mounting rule | 0.5316 | 682 | 0.4329 | 600 | 104 |
+
+The measured 95B strategy improved the original by 0.01183 [0.00487, 0.02052] on the same installation. That difference shrank to 0.00314 [−0.00345, 0.01151] on transfer. On 416 transfer launches where both 95B strategies passed, mean credited delivery differed by +0.00052. There were 16 passes unique to the strategy with readings and 19 unique to the one without them. The slight advantage in the combined score includes the worst of the four trials. A higher mean score can therefore coexist with fewer passes.
+
+The fixed rule gained 168 passes over the model with readings. On the 412 launches both passed, the model delivered a mean **0.00691 more** credited work fraction. Which launches qualify changes when a design changes, so the common passes cannot be used to predict unconditional delivery. The rule covers many more starts and also scores higher overall. Its advantage of 0.11696 on transfer had a paired 90% interval of [0.09432, 0.13993].
+
+### What happened before the controller chose?
+
+The first attempt gives a direct diagnosis comparison on identical machines. With readings the model named the observed fault correctly in 51 of 192 cases. Without them it did so in 34. The second attempts can see different machines. Across both attempts with readings, the model declared all four launches successful 211 times. Only 84 of the 384 observations actually had four passes.
+
+At 20 fs, taking the proposals as submitted would give a mean score of only 0.0417 on the first attempt and 0.0283 on the second, versus 0.3284 for the starting machines. The controller retained the original in 176 sessions. Its ability to reject a poor proposal accounts for most of the final score. The search used 6,792 launches, and the two subsequent measurement panels used 3,720 more. This experiment describes one model with fixed weights and a constrained output language. The [trained 120B comparison](repair-training.md#compare-successive-edits) uses only the first half of the sessions and recomputes its controls on that subset.
+
 ## Local inference and replay
 
 On a separate training example, unconstrained chat at both 1,024 and 4,096 generated tokens reached its limit without an answer. A constrained completion obtained six legal fields in 2.33 s on that example. We fixed **causal completion** for the study. Each request for one token specifies the legal IDs for that field. The next request receives the previous token as part of the prefix. The code checks both the output token and its decoded text and retokenizes the full result. This gives format validity by construction. Useful diagnosis and effective repairs still require measurement.

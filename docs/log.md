@@ -2280,3 +2280,7 @@ Verified all 7,488 [validation launches](rivals.md#what-survived-validation). Al
 ## 2026-12-27 · Keep the three alternative training paths separate
 
 Added [separate PEFT exports](repair-credit.md#export-one-adapter-per-policy) for matched supervision and preference replay. Both computers passed 33 tests with generated factors, including loading all three variants into the native GPT-OSS module layout, rejecting a swapped policy and rejecting an incorrect reference for preference learning. Verified that the [280 static equilibria](../reports/static-load-plan.json) for the committed Rivals choices have the same assignments on both hosts.
+
+## 2026-12-27 · Measure the 95B strategies after the installation changes
+
+On [transfer](repairs.md#did-the-readings-help-on-a-new-installation), the difference from adding observations was +0.00267 [−0.00700, +0.01337] in mean score over 192 sessions. The fixed rule passed 600 of 768 launches, compared with 432 for the model with observations. On the 412 launches they both passed, the model delivered a higher mean fraction by 0.00691. Verified the 3,720 evaluation launches and paired analysis on both hosts. The 120B evaluation will match controls to its own 96 sessions.

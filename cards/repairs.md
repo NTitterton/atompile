@@ -4,6 +4,8 @@ Study how a language model changes a hydrocarbon transmission after seeing it ru
 
 Use the **train** records to study online learning, credit assignment and simulator rewards. A separate game, [AtomPile Rivals](https://huggingface.co/datasets/nicktitterton/atompile/tree/rivals), supplies the supervised examples used before self-play. The **test** records here include comparisons with other policies. Keep all data from a given session together. The 95B model is an inference control. Its choices never entered training.
 
+On all 192 test sessions, the [95B control study](https://github.com/NTitterton/atompile/blob/main/docs/repairs.md#did-the-readings-help-on-a-new-installation) found a +0.0027 score difference for readings versus no readings when installations changed. The 90% paired interval included zero. Restrict comparisons with the 120B policies to the first 96 sessions.
+
 {{COUNTS}}
 
 ## Read a self-play decision
