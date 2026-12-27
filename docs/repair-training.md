@@ -137,3 +137,28 @@ python scripts/workshop/pack.py recover --sha256 "$DATASET" --out runs/repair-re
 ```
 
 The [receipt reader](../src/nanollm/workshop/evidence.py) permits only a fixed list of JSON and compressed JSON files and bounds the decompressed sizes. The [league audit](../src/nanollm/workshop/experience.py) replays the tester updates, sampled token choices, all rewards and promotions. The [evaluation audit](../src/nanollm/workshop/dataset.py) reproduces the paired estimates from the two sets of saved trials and checks the derived tables. This procedure does not recompute GPT-OSS probabilities, its gradients or any atomic integration.
+
+## Do the readings change the repair?
+
+A common pair of cuts, 000 on S8 and 059 on H16, won 467 of 576 decisions in the first two training leagues. A model could learn to repeat that choice and ignore much of the simulator response. We added a [paired test of feedback](../configs/repair-readings.json) after seeing this concentration and before fitting the full 120B repair adapters.
+
+Use both trained policies twice on the 96 openings from the 120B comparison. The ordinary run includes all four launch results and the nearest cold-start contact. In a [separate run](../src/nanollm/workshop/withhold.py) replace those lines with the same short request to predict the fault used for the [95B blind condition](repairs.md). Preserve the parent machine, the assigned installation errors, load, speed, thresholds and action definitions.
+
+Generate **both blind proposals before simulation**. Each second attempt sees the geometry created by its first attempt. Its prompt includes no measured performance. Afterward the same external selector measures each unique build and deploys the best of the starting build and two attempts. Resolve ties in favor of the earliest. Lock these choices before any 5 fs test of the blind proposals.
+
+The primary comparison is the league's transfer score with readings minus the score of the same policy without them. Pair each session and use the existing stratified bootstrap. Repeat for the supervised checkpoint. Compare their differences, diagnoses and whether the two first actions actually yield different structures. Changing the diagnosis token can leave the geometry identical. Even changing a command can give the same mounting at a design limit.
+
+The treatment changes prompt length and removes a familiar observation format. It also changes the mix of prompts in each inference batch. The selector can use the physical outcomes in both conditions. Any measured benefit applies specifically to showing the simulator readings **while proposing edits**.
+
+### Run the paired comparison
+
+Run these commands after both adapters have been fitted. Use `--guard-service` during generation if sharing the Spark with the model server. The remaining steps use CPU workers. Replace `BLIND` with the digest from the second command after publishing that selection. The original 120B deployment digest is `SEAL`. The final step needs both completed test panels and checks that the host and common measurements agree.
+
+```sh
+python scripts/workshop/without_readings.py generate --guard-service --reserve-gb 750
+python scripts/workshop/without_readings.py select --workers 4 --reserve-gb 750
+python scripts/workshop/without_readings.py test --workers 4 --reserve-gb 750 --sha256 "$BLIND"
+python scripts/workshop/without_readings.py measure --sha256 "$BLIND" --reference-sha256 "$SEAL"
+```
+
+Use `--verify` with each command to check the saved tables and decisions. Generation verification checks the exact prompt hashes, legal conditional probabilities and greedy decisions. It does not perform another GPU inference.

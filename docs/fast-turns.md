@@ -194,7 +194,31 @@ python scripts/turn_sensitivity.py --verify
 
 The CSV contains overlapping panels. Filter `panel` to `full` for the table, `subset` for the 15 cases or `10` or `14` for the two illustrations. Pair by request index, policy and case across steps. The `motion` column identifies the shared integration. In the JSON each step is compared to the preceding column.
 
-A [follow-up](../scripts/turn_nominal.py) keeps both nominal mountings on request 14 and halves the step four more times. This is an exploratory check prompted by the reversal at `101`.
+### Do two agreeing passes settle the question?
+
+**Both finer passes for `101` disappeared.** The [follow-up on the nominal launches](../reports/turn-nominal.json) halved the timestep four more times on request 14. Each row in the table gives the maximum reaction over the same 288 ps interval. A pass requires no more than 8 nN and all the other checks. The only passes are in bold.
+
+| Step, fs | `101` peak, nN | `121` peak, nN |
+| ---: | ---: | ---: |
+| 5 | 16.38 | 30.47 |
+| 2.5 | 33.54 | 31.22 |
+| 1.25 | **7.82** | 44.43 |
+| 0.625 | **6.70** | 31.41 |
+| 0.3125 | 8.14 | 31.42 |
+| 0.15625 | 42.69 | 31.42 |
+| 0.078125 | 10.11 | 31.42 |
+| 0.0390625 | 8.94 | 31.42 |
+
+The last row uses 7,372,800 steps per mounting. For `101`, the relative error in the energy balance was below 10⁻¹². Yet by the ninth pitch its angle differed by 0.0109 teeth from the 0.625 fs run and by the eleventh the difference was 0.0597. The force peak moved from the tenth pitch to the thirteenth. Even for `121`, where the last four peaks agreed to two decimal places, the two trajectories differed by 0.104 teeth after pitch twelve. Its largest reaction happened in pitch eight, before this separation. Neither a small energy residual nor a repeatable maximum establishes agreement later in the motion.
+
+The [original driver](../scripts/turn_nominal.py) finished six new trials and reached its five-million-step limit. The [extension](../scripts/turn_refine.py) checks all three source hashes, builds a temporary copy with only the Python and C guards raised to eight million, and requires identical metrics at 0.625 fs for both original controls. The normal installed solver is unchanged. The following commands use the original machine and compiled kernels for the first three steps. The last command regrades the saved results with the Full Turns inputs on either machine.
+
+```sh
+python scripts/turn_refine.py initial
+python scripts/turn_refine.py long
+python scripts/turn_refine.py assemble
+python scripts/turn_refine.py verify
+```
 
 ### Use one prompt on another computer
 

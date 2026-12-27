@@ -1,0 +1,862 @@
+{
+  "origin": {
+    "build": {
+      "os": "Darwin",
+      "arch": "arm64",
+      "contact": "ab3ad3c07da6b3c69cb317e7a9280c9eac48e7b279c0b89f448bb1d5a46b5ab9",
+      "trajectory": "6419db395d71031c7eb230a726afa677fec43b6a9b7b6ac335bc694d3d1f5f7c"
+    },
+    "study": {
+      "protocol": "ed10e8235f8fc38efec7c4fd17d948b7e7916c4d583ea3d28e5e43c8695ed849",
+      "assembly": "H16-S16",
+      "launches": 3106,
+      "settings": "fbf255cbc548d9c35da91622b8e1446aa35943cf500d581e74d455770f7d015d",
+      "source": {
+        "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+        "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+        "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+        "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+        "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+        "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+        "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+        "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+        "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+        "turn_resolution.py": "1aaa6bcef84314ac853212feca2acd759a0b3e7978def5435aa077162e2aadb8",
+        "robust_turns.py": "014eb260fabc6750b8fadab39c96e54b4b547b4d1d5e8911ead3a6e16ab7f549",
+        "joint_records.py": "b322f18218a750d706a9f43d8362902b35db8f990c5e6295e517b12e32b3e084",
+        "turn_view.py": "fb1aaa57b6cf1709a6df3adc82156eb905b565495a2c11c7ef9a7f6b93f3f530",
+        "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+      }
+    },
+    "script": "1172d18c3b0314a01c659d64ecf0e79338d0a391e82c14dee515faeb3b8aded1",
+    "turns": "ac081f038a251a4bd21aad76b4b9b287a66f620284405d79c8fa584cba58514f",
+    "settings": [
+      "c307f2cc1cb412e123797a499c3e0dfa32c0890bfec3bf05bc0f832446db0387",
+      "dd339e6a549b14b3710f84e56c797d13cbe066805282119ff3d506a03276a7db",
+      "802ba68ab9622ff6fa767560c157930d620899266c1016410481902ecb35d676",
+      "dcc960e2f0e78ec38ba451603659a792a981a7bc7953346d56fd41689ea3304f",
+      "93c3fb6af1f21f6a2d5d2e467dace4d859daf2a07379ed45f31867b1de6c26c0",
+      "2a31ca71b1d5802118dc17fa563fa6ebafb14b8b79fa54ed022a48636d901693",
+      "692a28176db3680754340d8972b42daed4eeb8423c33b335035cd506f44378c5",
+      "4bb618e8c2c5301596347fde4e43fa97abe9d026cb7dabff27f3b24d4a21616e"
+    ]
+  },
+  "extension": {
+    "protocol": {
+      "initial": "31ec7cc36ebf17d9a9070a6a1f0698a8b6fcb4c2f9a00075e87f9456341e2a59",
+      "script": "14de790f7f28ece48aababacd4d0f04436dd997b9cac8aae180627a4d8b6138b",
+      "files": {
+        "trajectory.c": "f634ab0270edcb1ad1d871f53c23bdafaef5150fcda70200d6bda929e4953cc9",
+        "dynamics.py": "90fa64b96ea70408f113a2ab5e8576028e3d0bc6f7e7b6b593c326c863107b27",
+        "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7"
+      },
+      "compile": [
+        "-O3",
+        "-std=c11",
+        "-fPIC",
+        "-shared",
+        "-Wall",
+        "-Wextra",
+        "trajectory.c",
+        "-lm",
+        "-o",
+        "_trajectory.so"
+      ],
+      "steps_limit": 8000000,
+      "control_fs": 0.625,
+      "long_fs": 0.0390625
+    },
+    "binary": "31df222b7329b9878e51b4b66cdf1cf69a298a22ecfb26cca62a634c6daca406"
+  },
+  "short": [
+    {
+      "mesh": "H16-S16",
+      "span_angstrom": 98.7,
+      "axial_angstrom": -5.0,
+      "clock": 1,
+      "load_pn_nm": -360.0,
+      "pitch_ps": 18.0,
+      "dt_ps": 0.0003125,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 921600,
+      "initial_phase_teeth": -0.028400085449218723,
+      "requested_pitches": 16,
+      "elapsed_ps": 288.0,
+      "status": "completed",
+      "ratio_fraction": 0.9993352542500603,
+      "peak_phase_teeth": 0.06599554357854132,
+      "phase_std_teeth": 0.030891000458531975,
+      "min_r_over_sigma": 0.6930918258101968,
+      "peak_reaction_nn": 8.139690582406406,
+      "peak_motor_torque_pn_nm": 38157.607823261955,
+      "rms_motor_torque_pn_nm": 6036.24752957005,
+      "positive_work_ev": 66.78345491895911,
+      "net_work_ev": 16.096181222968887,
+      "load_work_ev": 14.791061780884254,
+      "delta_energy_ev": 1.3051194418917396,
+      "energy_error_ev": 1.928937010120535e-10,
+      "energy_error_fraction": 2.88834564258659e-12,
+      "delivery_fraction": 0.22147793639656743
+    },
+    {
+      "mesh": "H16-S16",
+      "span_angstrom": 98.7,
+      "axial_angstrom": -3.0,
+      "clock": 1,
+      "load_pn_nm": -360.0,
+      "pitch_ps": 18.0,
+      "dt_ps": 0.0003125,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 921600,
+      "initial_phase_teeth": -0.029503356933593718,
+      "requested_pitches": 16,
+      "elapsed_ps": 288.0,
+      "status": "completed",
+      "ratio_fraction": 1.0036936937091354,
+      "peak_phase_teeth": 0.08376641641931926,
+      "phase_std_teeth": 0.03505672547618838,
+      "min_r_over_sigma": 0.6399909158230865,
+      "peak_reaction_nn": 31.419584193057133,
+      "peak_motor_torque_pn_nm": 139785.81496410174,
+      "rms_motor_torque_pn_nm": 20501.52984617171,
+      "positive_work_ev": 208.82426226183816,
+      "net_work_ev": 15.380795558912709,
+      "load_work_ev": 17.406781741276117,
+      "delta_energy_ev": -2.0259861442369016,
+      "energy_error_ev": -3.812650595236278e-08,
+      "energy_error_fraction": 1.82576993398196e-10,
+      "delivery_fraction": 0.08255518726139945
+    },
+    {
+      "mesh": "H16-S16",
+      "span_angstrom": 98.7,
+      "axial_angstrom": -5.0,
+      "clock": 1,
+      "load_pn_nm": -360.0,
+      "pitch_ps": 18.0,
+      "dt_ps": 0.00015625,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 1843200,
+      "initial_phase_teeth": -0.028400085449218723,
+      "requested_pitches": 16,
+      "elapsed_ps": 288.0,
+      "status": "completed",
+      "ratio_fraction": 0.998642675087649,
+      "peak_phase_teeth": 0.07902622451250174,
+      "phase_std_teeth": 0.03358773921775256,
+      "min_r_over_sigma": 0.6275495071675987,
+      "peak_reaction_nn": 42.68596557548565,
+      "peak_motor_torque_pn_nm": 190796.2363618678,
+      "rms_motor_torque_pn_nm": 16647.9928355583,
+      "positive_work_ev": 126.68156804703062,
+      "net_work_ev": 18.16451635337299,
+      "load_work_ev": 16.05013498279352,
+      "delta_energy_ev": 2.1143813733585533,
+      "energy_error_ev": -2.7790840739783107e-09,
+      "energy_error_fraction": 2.1937556637652084e-11,
+      "delivery_fraction": 0.12669668705738546
+    },
+    {
+      "mesh": "H16-S16",
+      "span_angstrom": 98.7,
+      "axial_angstrom": -3.0,
+      "clock": 1,
+      "load_pn_nm": -360.0,
+      "pitch_ps": 18.0,
+      "dt_ps": 0.00015625,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 1843200,
+      "initial_phase_teeth": -0.029503356933593718,
+      "requested_pitches": 16,
+      "elapsed_ps": 288.0,
+      "status": "completed",
+      "ratio_fraction": 1.0009608872726679,
+      "peak_phase_teeth": 0.08376516942341272,
+      "phase_std_teeth": 0.03513001610313377,
+      "min_r_over_sigma": 0.6399873119572522,
+      "peak_reaction_nn": 31.42179389190792,
+      "peak_motor_torque_pn_nm": 139795.22467693323,
+      "rms_motor_torque_pn_nm": 22734.661641672283,
+      "positive_work_ev": 231.47919563972403,
+      "net_work_ev": 19.6997261346854,
+      "load_work_ev": 17.751234813972875,
+      "delta_energy_ev": 1.9484913325316682,
+      "energy_error_ev": -1.1819144329905384e-08,
+      "energy_error_fraction": 5.105920770651368e-11,
+      "delivery_fraction": 0.07668609165897151
+    },
+    {
+      "mesh": "H16-S16",
+      "span_angstrom": 98.7,
+      "axial_angstrom": -5.0,
+      "clock": 1,
+      "load_pn_nm": -360.0,
+      "pitch_ps": 18.0,
+      "dt_ps": 7.8125e-05,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 3686400,
+      "initial_phase_teeth": -0.028400085449218723,
+      "requested_pitches": 16,
+      "elapsed_ps": 288.0,
+      "status": "completed",
+      "ratio_fraction": 1.004636578797656,
+      "peak_phase_teeth": 0.0699056332557042,
+      "phase_std_teeth": 0.031075744141648976,
+      "min_r_over_sigma": 0.6891961567998222,
+      "peak_reaction_nn": 10.112846733322842,
+      "peak_motor_torque_pn_nm": 48075.6338819525,
+      "rms_motor_torque_pn_nm": 6315.031299733029,
+      "positive_work_ev": 65.00670916960149,
+      "net_work_ev": 13.274000004339118,
+      "load_work_ev": 15.030463280256255,
+      "delta_energy_ev": -1.7564632758647285,
+      "energy_error_ev": -5.240785583282559e-11,
+      "energy_error_fraction": 8.061914916519511e-13,
+      "delivery_fraction": 0.22513105249055534
+    },
+    {
+      "mesh": "H16-S16",
+      "span_angstrom": 98.7,
+      "axial_angstrom": -3.0,
+      "clock": 1,
+      "load_pn_nm": -360.0,
+      "pitch_ps": 18.0,
+      "dt_ps": 7.8125e-05,
+      "cold_start": false,
+      "sigma_multiplier": 1.0,
+      "steps": 3686400,
+      "initial_phase_teeth": -0.029503356933593718,
+      "requested_pitches": 16,
+      "elapsed_ps": 288.0,
+      "status": "completed",
+      "ratio_fraction": 1.004479154272317,
+      "peak_phase_teeth": 0.08376485297312897,
+      "phase_std_teeth": 0.0345608963280735,
+      "min_r_over_sigma": 0.6399864018158354,
+      "peak_reaction_nn": 31.422354321979,
+      "peak_motor_torque_pn_nm": 139797.61414082232,
+      "rms_motor_torque_pn_nm": 22768.649292988717,
+      "positive_work_ev": 227.25506743838775,
+      "net_work_ev": 18.899422298122893,
+      "load_work_ev": 17.769860171325266,
+      "delta_energy_ev": 1.1295621297012437,
+      "energy_error_ev": -2.9036171245166997e-09,
+      "energy_error_fraction": 1.2776908155431622e-11,
+      "delivery_fraction": 0.07819346064150116
+    }
+  ],
+  "checks": [
+    {
+      "measurement": {
+        "mesh": "H16-S16",
+        "span_angstrom": 98.7,
+        "axial_angstrom": -5.0,
+        "clock": 1,
+        "load_pn_nm": -360.0,
+        "pitch_ps": 18.0,
+        "dt_ps": 0.000625,
+        "cold_start": false,
+        "sigma_multiplier": 1.0,
+        "steps": 460800,
+        "initial_phase_teeth": -0.028400085449218723,
+        "requested_pitches": 16,
+        "elapsed_ps": 288.0,
+        "status": "completed",
+        "ratio_fraction": 1.0043778120629974,
+        "peak_phase_teeth": 0.06517567613315522,
+        "phase_std_teeth": 0.030578215794222093,
+        "min_r_over_sigma": 0.7021258663578273,
+        "peak_reaction_nn": 6.703337851278434,
+        "peak_motor_torque_pn_nm": 32230.66173441646,
+        "rms_motor_torque_pn_nm": 4084.3958334389163,
+        "positive_work_ev": 48.08586315420149,
+        "net_work_ev": 14.248437536070176,
+        "load_work_ev": 14.656459628780235,
+        "delta_energy_ev": -0.40802208617479907,
+        "energy_error_ev": -6.535259999829179e-09,
+        "energy_error_fraction": 1.3590813538839768e-10,
+        "delivery_fraction": 0.3022331486976255
+      },
+      "pitches": [
+        {
+          "step": 8196,
+          "reaction_nn": 1.5673122715724077,
+          "phase_at_end_teeth": -0.038122409439963034
+        },
+        {
+          "step": 57600,
+          "reaction_nn": 2.2442078469105837,
+          "phase_at_end_teeth": 0.06516574737874814
+        },
+        {
+          "step": 69173,
+          "reaction_nn": 3.4388114223359745,
+          "phase_at_end_teeth": 0.023566927934742576
+        },
+        {
+          "step": 94758,
+          "reaction_nn": 0.875675776645729,
+          "phase_at_end_teeth": 0.03586571818831974
+        },
+        {
+          "step": 143941,
+          "reaction_nn": 1.0397446654713909,
+          "phase_at_end_teeth": -0.0535941807567033
+        },
+        {
+          "step": 171419,
+          "reaction_nn": 1.3508349589820292,
+          "phase_at_end_teeth": 0.016838204401205203
+        },
+        {
+          "step": 182096,
+          "reaction_nn": 3.3280766440518668,
+          "phase_at_end_teeth": -0.04035273813481144
+        },
+        {
+          "step": 203918,
+          "reaction_nn": 3.182658230600014,
+          "phase_at_end_teeth": -0.010467690370576932
+        },
+        {
+          "step": 254762,
+          "reaction_nn": 3.6400519631310475,
+          "phase_at_end_teeth": -0.03696402334730209
+        },
+        {
+          "step": 272357,
+          "reaction_nn": 6.703337851278434,
+          "phase_at_end_teeth": -0.018381116916108553
+        },
+        {
+          "step": 310510,
+          "reaction_nn": 1.6231232195912013,
+          "phase_at_end_teeth": -0.009105690535927025
+        },
+        {
+          "step": 338020,
+          "reaction_nn": 1.3261403849925293,
+          "phase_at_end_teeth": 0.03214906379368543
+        },
+        {
+          "step": 364924,
+          "reaction_nn": 1.2801171356613454,
+          "phase_at_end_teeth": 0.030092614995254507
+        },
+        {
+          "step": 393661,
+          "reaction_nn": 1.0169915489100123,
+          "phase_at_end_teeth": 0.033222230255052665
+        },
+        {
+          "step": 431570,
+          "reaction_nn": 3.555566081251266,
+          "phase_at_end_teeth": 0.05792916156617878
+        },
+        {
+          "step": 439825,
+          "reaction_nn": 5.410631065387763,
+          "phase_at_end_teeth": 0.04164490755874084
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "mesh": "H16-S16",
+        "span_angstrom": 98.7,
+        "axial_angstrom": -3.0,
+        "clock": 1,
+        "load_pn_nm": -360.0,
+        "pitch_ps": 18.0,
+        "dt_ps": 0.000625,
+        "cold_start": false,
+        "sigma_multiplier": 1.0,
+        "steps": 460800,
+        "initial_phase_teeth": -0.029503356933593718,
+        "requested_pitches": 16,
+        "elapsed_ps": 288.0,
+        "status": "completed",
+        "ratio_fraction": 1.0032198575221607,
+        "peak_phase_teeth": 0.08377140123171056,
+        "phase_std_teeth": 0.035197099735885445,
+        "min_r_over_sigma": 0.6400053592836104,
+        "peak_reaction_nn": 31.410712993996395,
+        "peak_motor_torque_pn_nm": 139748.0299984898,
+        "rms_motor_torque_pn_nm": 23157.536912916163,
+        "positive_work_ev": 242.05635804110557,
+        "net_work_ev": 20.121848308857388,
+        "load_work_ev": 18.003207581911358,
+        "delta_energy_ev": 2.1186409198865657,
+        "energy_error_ev": -1.9294053599239191e-07,
+        "energy_error_fraction": 7.970893123973513e-10,
+        "delivery_fraction": 0.07437609872182778
+      },
+      "pitches": [
+        {
+          "step": 27970,
+          "reaction_nn": 3.885251787262372,
+          "phase_at_end_teeth": 0.06075284017867322
+        },
+        {
+          "step": 36030,
+          "reaction_nn": 10.093940613376395,
+          "phase_at_end_teeth": -0.0054714189487146125
+        },
+        {
+          "step": 83225,
+          "reaction_nn": 0.9181309730665025,
+          "phase_at_end_teeth": 0.055145682620533876
+        },
+        {
+          "step": 103145,
+          "reaction_nn": 2.7641972056040944,
+          "phase_at_end_teeth": 0.0436611769817743
+        },
+        {
+          "step": 127147,
+          "reaction_nn": 5.567859192373353,
+          "phase_at_end_teeth": -1.879300909823911e-05
+        },
+        {
+          "step": 171562,
+          "reaction_nn": 16.16956908391562,
+          "phase_at_end_teeth": -0.02624559086591116
+        },
+        {
+          "step": 200251,
+          "reaction_nn": 21.21387719817094,
+          "phase_at_end_teeth": -0.04011987390843075
+        },
+        {
+          "step": 216923,
+          "reaction_nn": 31.410712993996395,
+          "phase_at_end_teeth": 0.025034687218065343
+        },
+        {
+          "step": 244359,
+          "reaction_nn": 17.60660380700457,
+          "phase_at_end_teeth": 0.014129290298189545
+        },
+        {
+          "step": 274287,
+          "reaction_nn": 18.148924658107635,
+          "phase_at_end_teeth": 0.025555803752963513
+        },
+        {
+          "step": 288969,
+          "reaction_nn": 18.09232574349014,
+          "phase_at_end_teeth": -0.017515184052060206
+        },
+        {
+          "step": 327236,
+          "reaction_nn": 13.2677324286346,
+          "phase_at_end_teeth": 0.057495259755674155
+        },
+        {
+          "step": 351948,
+          "reaction_nn": 16.018623547664337,
+          "phase_at_end_teeth": 0.05541436825392765
+        },
+        {
+          "step": 395465,
+          "reaction_nn": 16.977925793715603,
+          "phase_at_end_teeth": 0.0349757188791493
+        },
+        {
+          "step": 423686,
+          "reaction_nn": 20.608972014459706,
+          "phase_at_end_teeth": 0.02043758732584422
+        },
+        {
+          "step": 439342,
+          "reaction_nn": 17.004955470773066,
+          "phase_at_end_teeth": 0.022014363420979066
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "mesh": "H16-S16",
+        "span_angstrom": 98.7,
+        "axial_angstrom": -5.0,
+        "clock": 1,
+        "load_pn_nm": -360.0,
+        "pitch_ps": 18.0,
+        "dt_ps": 3.90625e-05,
+        "cold_start": false,
+        "sigma_multiplier": 1.0,
+        "steps": 7372800,
+        "initial_phase_teeth": -0.028400085449218723,
+        "requested_pitches": 16,
+        "elapsed_ps": 288.0,
+        "status": "completed",
+        "ratio_fraction": 1.005217478883698,
+        "peak_phase_teeth": 0.06997096721028839,
+        "phase_std_teeth": 0.03248825551014256,
+        "min_r_over_sigma": 0.6987987202565439,
+        "peak_reaction_nn": 8.94483631672331,
+        "peak_motor_torque_pn_nm": 45458.71697262494,
+        "rms_motor_torque_pn_nm": 7119.105235067621,
+        "positive_work_ev": 75.58941105062064,
+        "net_work_ev": 14.021620148081801,
+        "load_work_ev": 15.22551212898524,
+        "delta_energy_ev": -1.2038919808281494,
+        "energy_error_ev": -7.528955237035007e-11,
+        "energy_error_fraction": 9.960330597089881e-13,
+        "delivery_fraction": 0.19826614467605347
+      },
+      "pitches": [
+        {
+          "step": 131141,
+          "reaction_nn": 1.5673122769402,
+          "phase_at_end_teeth": -0.038122409208362074
+        },
+        {
+          "step": 921600,
+          "reaction_nn": 2.2442068602507668,
+          "phase_at_end_teeth": 0.06516574391896057
+        },
+        {
+          "step": 1106761,
+          "reaction_nn": 3.4388111417261698,
+          "phase_at_end_teeth": 0.02356700336855866
+        },
+        {
+          "step": 1516124,
+          "reaction_nn": 0.8756802151354748,
+          "phase_at_end_teeth": 0.03586414160617224
+        },
+        {
+          "step": 2303101,
+          "reaction_nn": 1.0393471163289427,
+          "phase_at_end_teeth": -0.05359172403201562
+        },
+        {
+          "step": 2742934,
+          "reaction_nn": 1.3422719710706832,
+          "phase_at_end_teeth": 0.0168963483653366
+        },
+        {
+          "step": 2913972,
+          "reaction_nn": 3.3412573642270544,
+          "phase_at_end_teeth": -0.04073036484197612
+        },
+        {
+          "step": 3262109,
+          "reaction_nn": 3.2278772519538554,
+          "phase_at_end_teeth": -0.008606771069862518
+        },
+        {
+          "step": 4147200,
+          "reaction_nn": 4.773872564037223,
+          "phase_at_end_teeth": -0.04787851117334441
+        },
+        {
+          "step": 4352675,
+          "reaction_nn": 5.9882392559019335,
+          "phase_at_end_teeth": -0.01305736961490922
+        },
+        {
+          "step": 4904739,
+          "reaction_nn": 3.041729662732756,
+          "phase_at_end_teeth": 0.050592702219471875
+        },
+        {
+          "step": 5231356,
+          "reaction_nn": 8.609391049777736,
+          "phase_at_end_teeth": -0.024336833780033373
+        },
+        {
+          "step": 5882801,
+          "reaction_nn": 8.94483631672331,
+          "phase_at_end_teeth": -0.022508487287256074
+        },
+        {
+          "step": 6271812,
+          "reaction_nn": 6.515540600325269,
+          "phase_at_end_teeth": 0.005319656622466695
+        },
+        {
+          "step": 6511210,
+          "reaction_nn": 5.211828545425906,
+          "phase_at_end_teeth": 0.044398380121263514
+        },
+        {
+          "step": 6941055,
+          "reaction_nn": 4.454211733795711,
+          "phase_at_end_teeth": 0.05507957668995189
+        }
+      ]
+    },
+    {
+      "measurement": {
+        "mesh": "H16-S16",
+        "span_angstrom": 98.7,
+        "axial_angstrom": -3.0,
+        "clock": 1,
+        "load_pn_nm": -360.0,
+        "pitch_ps": 18.0,
+        "dt_ps": 3.90625e-05,
+        "cold_start": false,
+        "sigma_multiplier": 1.0,
+        "steps": 7372800,
+        "initial_phase_teeth": -0.029503356933593718,
+        "requested_pitches": 16,
+        "elapsed_ps": 288.0,
+        "status": "completed",
+        "ratio_fraction": 1.003564768802069,
+        "peak_phase_teeth": 0.0837647782307247,
+        "phase_std_teeth": 0.035410522611056205,
+        "min_r_over_sigma": 0.6399861869982151,
+        "peak_reaction_nn": 31.42248659678842,
+        "peak_motor_torque_pn_nm": 140610.66248352753,
+        "rms_motor_torque_pn_nm": 24339.236717155312,
+        "positive_work_ev": 249.79303049136587,
+        "net_work_ev": 23.505653964749122,
+        "load_work_ev": 18.18688728559417,
+        "delta_energy_ev": 5.318766680338493,
+        "energy_error_ev": -1.1835421531714019e-09,
+        "energy_error_fraction": 4.738091174294437e-12,
+        "delivery_fraction": 0.07280782514155375
+      },
+      "pitches": [
+        {
+          "step": 447526,
+          "reaction_nn": 3.885251896259367,
+          "phase_at_end_teeth": 0.06075284766283895
+        },
+        {
+          "step": 576480,
+          "reaction_nn": 10.093936721590692,
+          "phase_at_end_teeth": -0.005471516483316119
+        },
+        {
+          "step": 1331601,
+          "reaction_nn": 0.9181187047457534,
+          "phase_at_end_teeth": 0.05514508966837095
+        },
+        {
+          "step": 1650341,
+          "reaction_nn": 2.7642044592992976,
+          "phase_at_end_teeth": 0.043662048833347455
+        },
+        {
+          "step": 2034351,
+          "reaction_nn": 5.568111547022529,
+          "phase_at_end_teeth": -1.7743223509114614e-05
+        },
+        {
+          "step": 2744981,
+          "reaction_nn": 16.167272633549796,
+          "phase_at_end_teeth": -0.026228272666896757
+        },
+        {
+          "step": 3204035,
+          "reaction_nn": 21.20875894288623,
+          "phase_at_end_teeth": -0.04016982978752459
+        },
+        {
+          "step": 3470780,
+          "reaction_nn": 31.42248659678842,
+          "phase_at_end_teeth": 0.025040700972297714
+        },
+        {
+          "step": 3909673,
+          "reaction_nn": 17.630144296792455,
+          "phase_at_end_teeth": 0.013797842512023095
+        },
+        {
+          "step": 4387849,
+          "reaction_nn": 18.4690526337823,
+          "phase_at_end_teeth": 0.029578749540068117
+        },
+        {
+          "step": 4620990,
+          "reaction_nn": 18.686703752212008,
+          "phase_at_end_teeth": -0.030991642689510712
+        },
+        {
+          "step": 5268683,
+          "reaction_nn": 8.91600098229411,
+          "phase_at_end_teeth": -0.04654637728609856
+        },
+        {
+          "step": 5956055,
+          "reaction_nn": 9.937724545908882,
+          "phase_at_end_teeth": 0.023481229027037642
+        },
+        {
+          "step": 6327685,
+          "reaction_nn": 30.88441768274102,
+          "phase_at_end_teeth": -0.03844903361445695
+        },
+        {
+          "step": 6451200,
+          "reaction_nn": 23.267260235075472,
+          "phase_at_end_teeth": 0.04904222953486759
+        },
+        {
+          "step": 7237721,
+          "reaction_nn": 22.746174483822664,
+          "phase_at_end_teeth": 0.02753294389951222
+        }
+      ]
+    }
+  ],
+  "digest": "908907a540004199febf05e8de161ad8e75c9f32636de4e3d19060e24a985a47",
+  "results": {
+    "101": [
+      {
+        "dt_fs": 5,
+        "delta_reaction_nn": null,
+        "passed": false,
+        "reaction_nn": 16.384697187295437,
+        "work": 0.1535298226428563,
+        "clearance": 0.6657732421422088,
+        "failure": "clearance+support"
+      },
+      {
+        "dt_fs": 2.5,
+        "delta_reaction_nn": 17.157885149462984,
+        "passed": false,
+        "reaction_nn": 33.54258233675842,
+        "work": 0.11934711902739355,
+        "clearance": 0.6392440342501946,
+        "failure": "clearance+support"
+      },
+      {
+        "dt_fs": 1.25,
+        "delta_reaction_nn": -25.725609462112068,
+        "passed": true,
+        "reaction_nn": 7.816972874646352,
+        "work": 0.28147082559774855,
+        "clearance": 0.7077641995470149,
+        "failure": ""
+      },
+      {
+        "dt_fs": 0.625,
+        "delta_reaction_nn": -1.1136350233679178,
+        "passed": true,
+        "reaction_nn": 6.703337851278434,
+        "work": 0.3022331486976255,
+        "clearance": 0.7021258663578273,
+        "failure": ""
+      },
+      {
+        "dt_fs": 0.3125,
+        "delta_reaction_nn": 1.4363527311279718,
+        "passed": false,
+        "reaction_nn": 8.139690582406406,
+        "work": 0.22147793639656743,
+        "clearance": 0.6930918258101968,
+        "failure": "support"
+      },
+      {
+        "dt_fs": 0.15625,
+        "delta_reaction_nn": 34.54627499307925,
+        "passed": false,
+        "reaction_nn": 42.68596557548565,
+        "work": 0.12669668705738546,
+        "clearance": 0.6275495071675987,
+        "failure": "clearance+support"
+      },
+      {
+        "dt_fs": 0.078125,
+        "delta_reaction_nn": -32.57311884216281,
+        "passed": false,
+        "reaction_nn": 10.112846733322842,
+        "work": 0.22513105249055534,
+        "clearance": 0.6891961567998222,
+        "failure": "support"
+      },
+      {
+        "dt_fs": 0.0390625,
+        "delta_reaction_nn": -1.1680104165995324,
+        "passed": false,
+        "reaction_nn": 8.94483631672331,
+        "work": 0.19826614467605347,
+        "clearance": 0.6987987202565439,
+        "failure": "support"
+      }
+    ],
+    "121": [
+      {
+        "dt_fs": 5,
+        "delta_reaction_nn": null,
+        "passed": false,
+        "reaction_nn": 30.46799101725275,
+        "work": 0.09257810870807122,
+        "clearance": 0.6415531784635087,
+        "failure": "clearance+support"
+      },
+      {
+        "dt_fs": 2.5,
+        "delta_reaction_nn": 0.7539341276962936,
+        "passed": false,
+        "reaction_nn": 31.221925144949044,
+        "work": 0.08545595051297077,
+        "clearance": 0.6403135355047926,
+        "failure": "clearance+support"
+      },
+      {
+        "dt_fs": 1.25,
+        "delta_reaction_nn": 13.210392646130725,
+        "passed": false,
+        "reaction_nn": 44.43231779107977,
+        "work": 0.06368453460946503,
+        "clearance": 0.6325433440608659,
+        "failure": "clearance+support"
+      },
+      {
+        "dt_fs": 0.625,
+        "delta_reaction_nn": -13.021604797083373,
+        "passed": false,
+        "reaction_nn": 31.410712993996395,
+        "work": 0.07437609872182778,
+        "clearance": 0.6400053592836104,
+        "failure": "clearance+support"
+      },
+      {
+        "dt_fs": 0.3125,
+        "delta_reaction_nn": 0.008871199060738633,
+        "passed": false,
+        "reaction_nn": 31.419584193057133,
+        "work": 0.08255518726139945,
+        "clearance": 0.6399909158230865,
+        "failure": "clearance+support"
+      },
+      {
+        "dt_fs": 0.15625,
+        "delta_reaction_nn": 0.002209698850787589,
+        "passed": false,
+        "reaction_nn": 31.42179389190792,
+        "work": 0.07668609165897151,
+        "clearance": 0.6399873119572522,
+        "failure": "clearance+support"
+      },
+      {
+        "dt_fs": 0.078125,
+        "delta_reaction_nn": 0.0005604300710793098,
+        "passed": false,
+        "reaction_nn": 31.422354321979,
+        "work": 0.07819346064150116,
+        "clearance": 0.6399864018158354,
+        "failure": "clearance+support"
+      },
+      {
+        "dt_fs": 0.0390625,
+        "delta_reaction_nn": 0.00013227480942035186,
+        "passed": false,
+        "reaction_nn": 31.42248659678842,
+        "work": 0.07280782514155375,
+        "clearance": 0.6399861869982151,
+        "failure": "clearance+support"
+      }
+    ]
+  }
+}

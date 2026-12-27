@@ -1,0 +1,16 @@
+{
+  "version": "repair-readings-v1",
+  "experiment": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+  "question": "Do the two trained GPT-OSS-120B policies use the simulator response when repairing a rigid gear pair?",
+  "sessions": 96,
+  "policies": [
+    "sft",
+    "league"
+  ],
+  "batch": 12,
+  "mask": "On both attempts omit the closest pair and all measured outcomes from the existing prompt using the original blind format from the 95B control. Keep the request, parent dimensions and cuts, prescribed installation errors, duty, thresholds and action constraints. The second attempt receives the first proposal's geometry even if it is worse. Give both policies the same external best-of-three selector after the proposals are fixed.",
+  "primary": "League with observations minus the same final league without them, on transfer to the second installation after selection. Pair the 96 sessions. Use the same 8192 bootstrap samples stratified by opening as in repair training.",
+  "secondary": "Supervised difference. Change in the observation effect from supervised to league. Same-installation scores and passes, work on common passes, first diagnosis, first geometry, rate of agreement on the first five physical fields and deployment agreement.",
+  "limits": "This changes text, token count, inference batches and the availability of measurements together. The adapters were trained on prompts containing observations. A gain could reflect prompt familiarity, and a change in diagnosis alone need not change the proposed geometry. The selector sees simulator scores even without prompt feedback.",
+  "commitment": "Use the frozen source experiment and both of its final adapters. Precommit this comparison before training or scoring those policies. Freeze the blind builds before testing them at 5 fs. Do not tune a policy from these outcomes."
+}

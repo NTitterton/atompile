@@ -2148,3 +2148,13 @@ The [table reader and replay](static-load.md#inspect-the-forces-without-running-
 ## 2026-12-27 · Change the speed measurement, keep the motor
 
 The first 9 ps of unheated flexible motion saturated program 59's command on 33 of 36 readings across both directions. The [longer comparison](bevel-launch.md#can-an-average-speed-reading-help) will test feedback from the angular displacement over each preceding interval. Keep the arm selected by the earlier rigid game, both load signs, the same update times and a full 36 ps per trajectory. Score tracking at the output, which neither controller observes. Both machines passed 24 launch and feedback tests.
+
+## 2026-12-27 · Continue the two nominal launches
+
+In [request 14](fast-turns.md#do-two-agreeing-passes-settle-the-question), `101` passed at 1.25 and 0.625 fs and failed at all four finer steps. The finest maximum was 8.94 nN against a limit of 8. The other mounting stayed above 31 nN at every finer step. Its apparent agreement in maximum force concealed a phase difference of over one tenth of a tooth later in the turn. Keep these as two post-selected diagnostics.
+
+The original run stopped at its five-million-step guard after six measurements. An isolated extension reproduced both original 0.625 fs controls exactly before completing the 7,372,800-step cases. The Spark regraded the Mac measurements and confirmed the stored report. The nine overlap and resolution tests passed on each machine.
+
+## 2026-12-27 · Withhold the launch readings from both adapters
+
+Registered a [96-session test](repair-training.md#do-the-readings-change-the-repair) of access to the simulator's observations while proposing edits. Both trained 120B policies will make the two decisions using only the machine, duty and rules. The ordinary runs retain the feedback. Both have the same external best-of-three selector and the same paired transfer installations. The six-session fixture checked both blind edits before any simulation, rejection of changed commitments, paired test replay and regrading. All five comparison tests passed on each host.
