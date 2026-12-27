@@ -2188,3 +2188,7 @@ Registered the [command replay](repair-training.md#can-the-model-reproduce-the-w
 ## 2026-12-27 · Pair simulator evidence with each training target
 
 Added the paired [target reader and replay](rivals.md#was-the-saved-teacher-action-enough). On the first five direct rounds for seed 121376, all 30 decision records and 120 launch records survived conversion to Arrow. Twenty decisions needed new measurements. Twenty-two winners improved the unshaped score over the parent, and 18 instructions did so when issued exactly as written. This is an export check on a training subset. The registered validation comparison uses 1,152 other decisions. Both machines passed all 12 replay, selection and archive checks.
+
+## 2026-12-27 · Continue a measured reversal under a second potential
+
+Specified the paired [force switch](bevel-launch.md#what-if-a-second-model-takes-over-during-the-reversal) after seeing the 1 ps reversal but before testing the neural continuation. On a forward AIREBO rehearsal, a new calculator on the second host restarted from the saved frame and ran the next 100 steps. It resumed after saving three states. Across all 101 samples the largest difference from the original input rate was 3.82 × 10⁻¹⁷ rad/ps. Maximum potential difference was 5.17 × 10⁻¹⁰ eV. Both hosts passed the 19 integration, reader and force tests.

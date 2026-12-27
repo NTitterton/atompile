@@ -1,0 +1,15 @@
+{
+  "version": "bevel-restart-v1",
+  "launch": "45a65db4d47df2e0042ffe77ab56fad28840763ef844fb9474f724a3b9f42c93",
+  "force_check": "85fa7530ebd41de48553730aa6d7d9c877274457c1ce86d15785184ab59e14db",
+  "runs": ["p59-refined-forward", "p59-refined-reverse"],
+  "observed": "After observing a reversal at the first end in these two unheated trajectories and disagreement on static forces, restart from the two measured states. This is a sensitivity study.",
+  "restart_ps": 1.0,
+  "duration_fs": 10,
+  "step_fs": [0.1, 0.05],
+  "models": ["airebo", "ensemble"],
+  "protocol": "Match all positions, velocities and shaft coordinates. Keep the existing command and viscous output load. Reset work and energy accounting at the switch. No minimization, thermostat or new decision. Use the mean energy and mean Cartesian force of four neutral AIMNet2 evaluations at every step of the ensemble trajectory. Use float64 sums. Never substitute an individual member after measurement. Carry forward the shaft constraints and integration order from the original launch.",
+  "primary": "At 10 fs after the switch on the 0.05 fs step, compare input shaft rate in multiples of signed target, ensemble minus AIREBO, separately for each sign. Record signs of the rim and end rates. Include step-halving differences within each model.",
+  "secondary": "Compare free-site positions, speed, energy residual and torque. Keep the four member predictions on their shared trajectory, net force, charge and balance diagnostics. Count distance-graph changes. Compare AIREBO at 0.1 fs with the original trace through 1.010 ps.",
+  "scope": "The change in force field is abrupt. Both starts come from the first potential. This is far outside the molecular regime of the second model. The trajectory spans only 2 percent of a controller interval. Neither agreement nor disagreement establishes the true dynamics or efficiency."
+}

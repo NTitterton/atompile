@@ -200,3 +200,29 @@ planned = np.clip(run["bias"] + run["gain"] * (1 - observed), 0, run["limit"])
 actual = trace["command_ev"][:-1:step] * dynamics.TORQUE / run["load_pn_nm"]
 np.testing.assert_allclose(actual, planned, rtol=0, atol=1e-8)
 ```
+
+## What if a second model takes over during the reversal?
+
+At 1 ps the end of the input shaft is moving backward relative to its target while the rim is moving forward. The motor has just chosen its maximum torque. How much of its next motion depends on the force law?
+
+The [restart plan](../configs/bevel-restart.json) uses the two unheated 0.1 fs trajectories of program 59, one for each sign of the load. Start at the observed positions, velocities, angles and rates at 1 ps. Keep the motor torque fixed until the end of the test and keep the same viscous load. Zero the work counters and use the new initial energy under each potential. There is no intermediate relaxation.
+
+- In one branch continue with AIREBO. In the other, evaluate all four [AIMNet2 members](bevel-forces.md#what-is-fixed) on **every new pose**. Average the four energies and four Cartesian fields. The same assembly advances under that mean force. Member disagreement along this path cannot measure differences between four independently driven assemblies.
+- For each branch take either 100 steps of 0.1 fs or 200 of 0.05 fs. Use the same [constrained shaft integrator](../src/nanollm/bevel/launch.py) and the same initial state for both resolutions. Compare the coarse AIREBO trace with the original 101 samples, including the starting one.
+- At 1.010 ps subtract the AIREBO input end rate from the neural result and divide by signed target speed. Report this separately for both directions at 0.05 fs. Check the change with timestep, the direction of the rim, the energy residual, site motion and the distance graph.
+
+This deliberately probes an abrupt change of model at an unusual moment. Both initial conditions came from AIREBO. The assembly exceeds the [size range validated by the AIMNet2 authors](https://github.com/isayevlab/aimnetcentral/blob/main/docs/models/aimnet2.md#limitations) by a large factor. Only 2% of a feedback interval elapses. A short continuation can show sensitivity to the initial forces. It cannot establish whether either model predicts the next motor command correctly.
+
+### Repeat the switch
+
+Use Bevel Launch in the standard download folder and its manifest digest as `LAUNCH_SHA`. The [runner](../scripts/restart_gear.py) prepares two small input files. Run the neural branch in the [separate CPU environment](bevel-forces.md#reproduce-the-force-measurements) after completing the arithmetic checks on the cold reference. Pass the resulting file as `CHECK`. Keep one thread per process. The two environments can share the same run directory.
+
+```sh
+python scripts/restart_gear.py prepare --sha256 "$LAUNCH_SHA"
+python scripts/restart_gear.py run --model airebo
+.validator/bin/python scripts/restart_gear.py run --model ensemble --check "$CHECK"
+python scripts/restart_gear.py inputs --sha256 "$LAUNCH_SHA"
+python scripts/restart_gear.py verify
+```
+
+The last two commands recover the source states and check the entire integration from the stored predictions. This includes both force impulses, the drift, the work ledger, the shaft constraints and reconstructed velocities at every step. The replay makes no calls to either force calculator.
