@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Speed through a flexible gear · AtomPile</title>
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f6f7f3;--ink:#142429;--dim:#465e65;--line:#c4cfcc;--wash:#e8eeea;
+  --shaft:#00687b;--rim:#b54110;--pulse:#485d91;
+  --space:#101d24;--glow:#253b45;--metal:#b5c8c7;--gear:#789395;--far:#556b7b;
+  --probe:#21d6ed;--outer:#ff873c;--h:#e5f0eb;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media(prefers-color-scheme:dark){
+ :root{
+  color-scheme:dark;
+  --paper:#111c20;--ink:#e6f1f1;--dim:#aec2c7;--line:#3b5056;--wash:#203136;
+  --shaft:#45d5e2;--rim:#ff9d65;--pulse:#a6b6ec;
+  --space:#081114;--glow:#1c343e;--metal:#a4b6be;--gear:#779395;--far:#516372;
+  --probe:#3dd8f0;--outer:#ff9344;--h:#e5f0f6;
+ }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1330px;margin:auto;padding:clamp(16px,3vw,46px)}
+header,.bar,.choices,.meter,.ticks,.stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header,.bar,.meter,.ticks,.stats{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--dim);font:12px/1.5 var(--mono)}
+.brand{font-weight:700;letter-spacing:.12em;color:var(--ink)}
+h1,h2,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.044em;line-height:1.14;font-weight:590}
+h2{font-size:17px;line-height:1.26;font-weight:590;letter-spacing:-.02em}
+.bar{padding:24px 0}
+.choices{gap:4px}
+button,summary,a{color:inherit}
+button{font:inherit;min-height:38px;min-width:38px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;background:transparent;cursor:pointer}
+button:hover{background:var(--wash)}
+button[aria-pressed="true"],#start{color:var(--paper);border-color:var(--ink);background:var(--ink)}
+button:disabled{opacity:.42;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(340px,1fr);gap:clamp(16px,3vw,45px)}
+canvas{display:block;width:100%;touch-action:none}
+#atoms{cursor:grab;aspect-ratio:1.26;border-radius:12px;background:var(--space)}
+#atoms:active{cursor:grabbing}
+#traces{height:282px;cursor:crosshair}
+#run{overflow-wrap:anywhere}
+.meter{padding:8px 0 0;font-size:13px;color:var(--dim)}
+.meter button{font-size:13px}
+.meter .choices button{padding:4px 9px}
+small,.sub,dt,summary,.source{color:var(--dim);font-size:13px}
+.sub{margin-top:7px}
+.probes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 4px}
+.probes strong{display:block;font-size:clamp(24px,3.2vw,37px);font-weight:540;line-height:1.32;letter-spacing:-.04em}
+.end{color:var(--shaft)}.edge{color:var(--rim)}
+.probes span,.ticks{font-weight:560}
+.remarks{padding-top:11px;border-top:1px solid var(--line);min-height:42px;font-size:14px}
+.ticks{margin-top:16px}
+.controls{display:grid;grid-template-columns:auto auto minmax(120px,1fr) auto;gap:14px;align-items:center;border-block:1px solid var(--line);margin-top:22px;padding:14px 0}
+#start{min-width:82px}
+#timer{font:560 15px/1.4 var(--mono)}
+input{width:100%;accent-color:var(--ink);cursor:pointer;margin:0;min-height:38px}
+.stats{align-items:flex-start;gap:24px;padding:18px 0}
+.stats strong,dd{font:500 18px/1.55 var(--mono)}
+dl>div{min-width:130px}
+details{margin-top:2px;border-top:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;width:fit-content}
+.source{max-width:90ch;overflow-wrap:anywhere}
+.source p{margin-top:12px}
+code,pre{font:12px/1.52 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+[hidden]{display:none}
+@media(max-width:870px){.grid{grid-template-columns:minmax(0,1fr)}#atoms{max-height:485px}#traces{height:257px}.bar{padding:17px 0}.controls{grid-template-columns:auto 1fr auto}.controls input{grid-area:2/1/3/4}.controls #timer{text-align:right} .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}dl>div{min-width:0}dd{font-size:15px}}
+@media(max-width:450px){.bar{gap:14px}.controls{gap:6px}.choices button,button{padding:5px 9px}.meter small{flex-basis:100%}#timer{font-size:13px}.stats{gap:10px}.stats dt{font-size:12px}.probes span{font-size:14px}#atoms{aspect-ratio:1.1}}
+@media(pointer:coarse){button,input,summary{min-height:44px;min-width:44px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">ATOMPILE / FLEXIBLE GEARS</span><span id="run"></span></header>
+<div class="bar">
+<h1>Speed through a flexible gear</h1>
+<div class="choices" aria-label="Measured shaft" role="group">
+<button id="input" aria-pressed="true">Input</button>
+<button id="output" aria-pressed="false">Output</button>
+</div>
+</div>
+<noscript>Enable JavaScript to inspect the simulated motion.</noscript>
+<div id="failure" role="alert" hidden></div>
+<div class="grid">
+<figure>
+<canvas id="atoms" role="img" aria-label="Atomic positions in the right-angle transmission"></canvas>
+<figcaption class="meter">
+<div class="choices">
+<button id="isolate" aria-pressed="false">One gear</button>
+<button id="left" aria-label="Rotate left">↶</button>
+<button id="right" aria-label="Rotate right">↷</button>
+<button id="home">Original view</button>
+</div>
+<small>Drag to rotate</small>
+</figcaption>
+<p class="sub" id="sites"></p>
+</figure>
+<section>
+<div class="ticks"><h2 id="probeTitle">Instantaneous speed</h2><span id="when"></span></div>
+<p class="sub">Relative to the target at 1×. Negative means turning backward.</p>
+<div class="probes">
+<div class="end"><span>● &nbsp;Shaft end</span><strong id="end"></strong></div>
+<div class="edge"><span>◆ &nbsp;Tooth rim</span><strong id="rim"></strong></div>
+</div>
+<canvas id="traces" role="img" aria-label="Signed shaft and rim speeds, with the command applied to the input"></canvas>
+<p id="insight" class="remarks"></p>
+</section>
+</div>
+<div class="controls">
+<button id="start" disabled>Play</button>
+<div class="choices">
+<button id="prev" aria-label="Previous atomic frame">←</button>
+<button id="next" aria-label="Next atomic frame">→</button>
+</div>
+<input id="time" aria-label="Time in picoseconds" type="range" min="0" max="36" step="1" value="0">
+<output id="timer" for="time"></output>
+</div>
+<dl class="stats">
+<div><dt id="policy">Motor reading</dt><dd id="value"></dd></div>
+<div><dt>Applied to input</dt><dd id="applied"></dd></div>
+<div><dt>Output travel</dt><dd id="travel"></dd></div>
+<div><dt>Mesh reaction</dt><dd id="mesh"></dd></div>
+<div><dt>Work on load</dt><dd id="work"></dd></div>
+</dl>
+<span aria-live="polite" class="sr" id="say"></span>
+<details>
+<summary>Measurement, display precision and source</summary>
+<div class="source">
+<p id="conditions"></p>
+<p>The imposed input torque acts on 435 end atoms, with an opposing viscous load on the other shaft. The rim measurement uses the outer 480 sites of each gear. Both measurements follow angular motion about the original axis. A local reversal can occur while the rest of the gear is turning forward. This brief simulation cannot demonstrate steady efficiency, wear or feasibility.</p>
+<p>Atomic positions come from the saved simulation every 0.25 ps. Each coordinate is rounded to 0.01 Å. No intermediate motion is synthesized. The speed curves connect every 0.005 ps sample. They can miss faster oscillations. Dots on the curves mark 0.5 ps command times. The controller takes only the input reading at a decision. The table shows the reading in use until the next decision. The final state has no further command. Travel uses the original axis sign, independent of the target direction.</p>
+<p id="identity"></p>
+<p>From Tom Moore’s <a href="https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3">Diamond Machine Parts</a> · 90_deg_spur_gear_sing_sup.mmp. Simulation data by Nick Titterton, CC BY 4.0. Viewer under MIT. <a href="https://github.com/NTitterton/atompile/blob/main/docs/bevel-launch.md">Reproduce the measurement</a></p>
+<pre>__CREDIT__</pre>
+</div>
+</details>
+</main>
+<script type="application/json" id="raw">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const show=(id,value)=>{$(id).textContent=value};
+const {pin,atoms,xyz,record,method,frames,curves,target,opposed,clipped}=JSON.parse($("raw").textContent);
+const last=frames.length-1, duration=frames[last].time, N=10092;
+const css=key=>getComputedStyle(document.documentElement).getPropertyValue("--"+key).trim();
+const rgb=key=>css(key).slice(1).match(/../g).map(x=>parseInt(x,16));
+const fmt=(x,n=2)=>Number(x).toFixed(n).replace(/^-/,"−");
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+const neg=frames.findIndex(f=>f.next&&f.rates[0][0]<0&&f.rates[0][1]>0);
+let at=neg<0?0:neg,part=0,alone=false,yaw,tilt,roll,positions,labels,request=0;
+let pausedAt=0,startedAt=0,drag=null;
+function origin(){
+  [yaw,tilt,roll]=alone?(part?[-1.23,.47,.23]:[-1.1,.52,-.45]):[-.94,.685,.86];
+}
+function unpackInt(bytes){
+  const out=new Int16Array(bytes.length/2);
+  const data=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  for(let k=0;k<out.length;k++)out[k]=data.getInt16(k*2,true);
+  return out;
+}
+async function unzip(s){
+  const compressed=Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+  const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function prepare(){
+  const [a,b,c]=await Promise.all([atoms,xyz.initial,xyz.delta].map(unzip));
+  const first=unpackInt(b),delta=xyz.width===1?new Int8Array(c.buffer):unpackInt(c);
+  if(a.length!==N||first.length!==N*3||delta.length!==N*3*last)throw Error("Inconsistent atom counts");
+  labels=a;positions=[first];
+  for(let t=0;t<last;t++){
+    const q=new Int16Array(3*N),p=positions[t];
+    for(let i=0;i<q.length;i++)q[i]=p[i]+delta[t*q.length+i];
+    positions.push(q);
+  }
+  $("start").disabled=false;
+  redraw();
+}
+function axes(){
+  const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(tilt),d=Math.sin(tilt),e=Math.cos(roll),f=Math.sin(roll);
+  return [[-b*e-a*d*f, a*e-b*d*f, c*f],[b*f-a*d*e,-a*f-b*d*e,c*e],[a*c,b*c,d]];
+}
+function size(id){
+  const canvas=$(id),rect=canvas.getBoundingClientRect(),s=Math.min(2,devicePixelRatio||1,1440/Math.max(1,rect.width));
+  const w=Math.max(1,Math.round(rect.width*s)),h=Math.max(1,Math.round(rect.height*s));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  return [canvas.getContext("2d",{alpha:false}),w,h,s];
+}
+function theme(){
+  return ["far","gear","metal","probe","outer","h","space","glow"].map(rgb);
+}
+let inks;
+function scene(){
+  if(!positions)return;
+  const [ctx,w,h,s]=size("atoms"),[u,v,n]=axes();
+  const x=positions[at],chosen=part?3:2;
+  const center=alone?(part?[22,-4.5,11.2]:[21,29.4,47]):[21.5,12,29];
+  const scale=alone?Math.min(w/78,h/78):Math.min(w/107,h/101);
+  const dot=(a,i)=>a[0]*(x[i]*.01-center[0])+a[1]*(x[i+1]*.01-center[1])+a[2]*(x[i+2]*.01-center[2]);
+  const depth=new Float32Array(w*h).fill(-Infinity);
+  const image=ctx.createImageData(w,h),pix=image.data;
+  const bg=inks[6],light=inks[7];
+  for(let y=0,i=0;y<h;y++)for(let j=0;j<w;j++,i+=4){
+    let t=Math.max(0,1-2.6*((j/w-.55)**2+(y/h-.48)**2));
+    for(let channel=0;channel<3;channel++)pix[i+channel]=bg[channel]+(light[channel]-bg[channel])*t;
+    pix[i+3]=255;
+  }
+  for(let a=0,i=0;a<N;a++,i+=3){
+    const code=labels[a],gear=code&3,focus=gear===chosen;
+    if(alone&&!focus)continue;
+    const hydrogen=code&4;
+    const marker=focus&&(code&24);
+    const tone=marker?(code&8?4:3):hydrogen?5:focus?2:gear<2?1:0;
+    const paint=inks[tone];
+    const rx=w/2+scale*dot(u,i),ry=h*(alone ? .50 : .47)-scale*dot(v,i),rz=scale*dot(n,i);
+    const radius=Math.max(1,scale*(hydrogen ? .54 : .89));
+    const inverse=1/radius,r2=radius*radius;
+    const shade=clamp(1+rz/scale/149,.5,1.12)*(focus?1:(hydrogen ? .62 : .87));
+    const x1=Math.max(0,Math.ceil(rx-radius)),x2=Math.min(w-1,Math.floor(rx+radius));
+    const y1=Math.max(0,Math.ceil(ry-radius)),y2=Math.min(h-1,Math.floor(ry+radius));
+    for(let y=y1;y<=y2;y++){
+      const dy=y-ry,c=r2-dy*dy;
+      for(let j=x1,z=y*w+j;j<=x2;j++,z++){
+        const dx=j-rx,cap=c-dx*dx;
+        if(cap<=0)continue;
+        const dz=Math.sqrt(cap);
+        if(rz+dz<=depth[z])continue;
+        depth[z]=rz+dz;
+        const norm=Math.max(0,(dz*.72-dy*.57-dx*.39)*inverse);
+        const base=shade*(.31+.78*norm+.11*(1-dz*inverse)**2);
+        let g=Math.max(0,(dz*.94-dy*.28-dx*.19)*inverse);
+        g*=g;g*=g;g*=g;g*=g;
+        const line=z*4,spot=72*g*g*shade;
+        for(let k=0;k<3;k++)pix[line+k]=base*paint[k]+spot;
+      }
+    }
+  }
+  // Darken recessed parts of a surface, including gaps behind the tooth tips.
+  const step=Math.ceil(1.6*scale);
+  for(let y=step;y<h-step;y++)for(let j=step,z=y*w+j;j<w-step;j++,z++){
+    const d=depth[z];
+    if(!Number.isFinite(d))continue;
+    let count=0;
+    if(depth[z+step]>d+scale)count++;
+    if(depth[z-step]>d+scale)count++;
+    if(depth[z+w*step]>d+scale)count++;
+    if(depth[z-w*step]>d+scale)count++;
+    if(count)for(let k=0;k<3;k++)pix[4*z+k]*=1-.072*count;
+  }
+  ctx.putImageData(image,0,0);
+  // Orthographic scale bar in the image plane.
+  ctx.fillStyle="rgb("+inks[5].join(",")+")";
+  ctx.fillRect(16*s,h-18*s,10*scale,2*s);
+  ctx.font=(12*s)+"px system-ui";
+  ctx.fillText("10 Å",16*s,h-25*s);
+}
+let ruler=[0,1];
+function plot(){
+  const [c,W,H,s]=size("traces");
+  c.setTransform(s,0,0,s,0,0);
+  const w=W/s,h=H/s;
+  const ink=css("ink"),axis=css("dim"),grid=css("line"),line=[css("shaft"),css("rim")];
+  const l=48,r=w-12,top=17,bottom=h-111,base=h-32;
+  const X=t=>l+(r-l)*t/duration;
+  ruler=[l,r-l];
+  const trace=curves[part];
+  let lo=-.2,hi=1.3;
+  for(const a of trace)for(const v of a){lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  const step=[.25,.5,1,2,5,10,20,50,100,200,500,1000].find(k=>k>=(hi-lo)/5.6)||1000;
+  lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  const Y=v=>top+(bottom-top)*(hi-v)/(hi-lo);
+  const T=value=>base-40*value/record.limit;
+  c.fillStyle=css("paper");c.fillRect(0,0,w,h);
+  c.font="12px system-ui";c.textBaseline="middle";c.lineJoin="round";
+  function segment(x,y,u,v,col,width=1){
+    c.beginPath();c.strokeStyle=col;c.lineWidth=width;c.moveTo(x,y);c.lineTo(u,v);c.stroke();
+  }
+  function text(msg,x,y,align="right",col=axis){
+    c.textAlign=align;c.fillStyle=col;c.fillText(msg,x,y);
+  }
+  for(let val=lo;val<hi+.001;val+=step){
+    segment(l,Y(val),r,Y(val),val===0?axis:grid,val===0?1.2:.65);
+    text(fmt(val,Number.isInteger(val)?0:step===.25?2:1),l-7,Y(val));
+  }
+  c.setLineDash([3,3]);segment(l,Y(1),r,Y(1),axis);c.setLineDash([]);
+  for(let series=1;series>=0;series--){
+    c.strokeStyle=line[series];c.beginPath();c.lineWidth=duration>9?1.3:1.7;
+    for(let i=0;i<trace.length;i++){
+      const y=Y(trace[i][series]),x=X(i*.005);
+      if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
+    }
+    c.stroke();
+    for(let i=0;i<last;i+=2){
+      mark(i,series,duration>9?1.45:2.9);
+    }
+  }
+  function mark(i,series,radius){
+    const x=X(i*.25),y=Y(frames[i].rates[part][series]);
+    c.fillStyle=line[series];c.beginPath();
+    if(!series)c.arc(x,y,radius,0,2*Math.PI);
+    else{
+      const t=radius*1.23;
+      c.moveTo(x-t,y);c.lineTo(x,y-t);c.lineTo(x+t,y);c.lineTo(x,y+t);c.closePath();
+    }
+    if(i===at){
+       c.strokeStyle=css("paper");c.lineWidth=3;c.stroke();
+    }
+    c.fill();
+  }
+  text("Input torque / nominal load",l,base-58,"left",ink);
+  text("0",l-7,base);text(fmt(record.limit,0),l-7,T(record.limit));
+  segment(l,base,r,base,axis);
+  segment(l,T(record.limit),r,T(record.limit),grid,.75);
+  for(let i=0;i<last;i+=2){
+    const x=X(i*.25),y=T(frames[i].command),u=X((i+2)*.25);
+    c.fillStyle=css("pulse");c.globalAlpha=.31;
+    c.fillRect(x,y,u-x,base-y);c.globalAlpha=1;
+    segment(x,y,u,y,css("pulse"),2);
+    if(i>0)segment(x,y,x,T(frames[i-2].command),css("pulse"),1.1);
+  }
+  const tick=(duration>9?6:1)*(w<330?2:1);
+  for(let t=0;t<duration-.35*tick;t+=tick)text(t===0?"0 ps":String(t),X(t),h-13,t===0?"left":"center");
+  text(String(duration),r,h-13);
+  const x=X(at*.25);
+  segment(x,top-7,x,bottom+4,ink,1.2);
+  segment(x,T(record.limit)-5,x,base+4,ink,1.2);
+  for(let j=0;j<2;j++)mark(at,j,4.2);
+}
+function summary(){
+  const f=frames[at],pair=f.rates[part];
+  const now=fmt(f.time,2)+" ps";
+  $("time").value=at;$("time").setAttribute("aria-valuetext",now);
+  $("prev").disabled=at===0;$("next").disabled=at===last;
+  show("timer",now);show("when",f.next?"Command "+(1+at/2)+" of "+last/2:at===last?"Final sample":"Between commands");
+  show("end",fmt(pair[0])+"×");show("rim",fmt(pair[1])+"×");
+  show("value",f.reading===null?"—":fmt(f.reading)+"×");
+  show("applied",f.command===null?"—":fmt(f.command*record.load_pn_nm,1)+" pN nm");
+  show("travel",fmt(f.travel[1],4)+" teeth");show("mesh",fmt(f.mesh,3)+" nN");show("work",fmt(f.load,4)+" eV");
+  const opposite=pair[0]*pair[1]<0;
+  const state=opposite?"The end and rim are moving in opposite directions.":pair[0]*pair[1]>0?"The end and rim are moving in the same direction.":"One reading is zero.";
+  show("insight",state+" Their directions differ at "+opposed[part]+" of "+last/2+" command times.");
+  show("sites",(alone?"One gear":"10,092 atoms")+" · Blue marks the "+(part?"load":"motor")+" end. Orange marks the outer tooth sites.");
+  $("atoms").setAttribute("aria-label",(alone?"Isolated gear":"Flexible gears")+" at "+now+" with the "+(part?"output":"input")+" probes highlighted.");
+  if(!request)show("say",now+". Shaft end "+fmt(pair[0])+", tooth rim "+fmt(pair[1])+" times target. "+state);
+}
+function redraw(){summary();plot();scene()}
+function pause(){
+  if(request)cancelAnimationFrame(request);
+  request=0;show("start","Play");
+}
+function tick(clock){
+  const next=pausedAt+Math.floor((clock-startedAt)/155);
+  if(next>=last){pause();at=last;redraw();return}
+  if(next!==at){at=next;redraw()}
+  request=requestAnimationFrame(tick);
+}
+function seek(i){pause();at=clamp(Math.round(i),0,last);redraw()}
+$("start").onclick=()=>{
+  if(request){pause();summary();return}
+  if(at===last)seek(0);
+  pausedAt=at;startedAt=performance.now();
+  show("start","Pause");request=requestAnimationFrame(tick);
+};
+$("prev").onclick=()=>seek(at-1);$("next").onclick=()=>seek(at+1);
+$("time").max=last;
+$("time").oninput=e=>seek(Number(e.target.value));
+$("traces").onpointerdown=e=>{
+  const x=e.clientX-$("traces").getBoundingClientRect().left;
+  seek(last*(x-ruler[0])/ruler[1]);
+};
+$("isolate").onclick=()=>{
+  alone=!alone;$("isolate").setAttribute("aria-pressed",String(alone));
+  origin();redraw();
+};
+for(const [p,id] of ["input","output"].entries())$(id).onclick=()=>{
+  part=p;
+  $("input").setAttribute("aria-pressed",String(!part));
+  $("output").setAttribute("aria-pressed",String(!!part));
+  if(alone)origin();
+  redraw();
+};
+$("home").onclick=()=>{origin();scene()};
+$("left").onclick=()=>{yaw-=.23;scene()};
+$("right").onclick=()=>{yaw+=.23;scene()};
+const drawing=$("atoms");
+drawing.onpointerdown=e=>{
+  if(!e.isPrimary)return;
+  drag=[e.pointerId,e.clientX,e.clientY,yaw,tilt];
+  drawing.setPointerCapture(e.pointerId);
+};
+drawing.onpointermove=e=>{
+  if(!drag||drag[0]!==e.pointerId)return;
+  yaw=drag[3]-(e.clientX-drag[1])*.01;
+  tilt=clamp(drag[4]+(e.clientY-drag[2])*.01,-1.56,1.56);
+  scene();
+};
+drawing.onpointercancel=drawing.onpointerup=drawing.onlostpointercapture=()=>{drag=null};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+window.addEventListener("resize",redraw);
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{inks=theme();redraw()});
+show("run","Program "+record.program+"  /  "+(record.load_pn_nm>0?"Forward":"Reverse")+"  /  "+record.step_fs+" fs");
+show("policy",method==="instant"?"Instant input":"0.5 ps mean input");
+show("conditions",record.run+" · "+duration+" ps. Requested input speed "+fmt(target,6)+" rad/ps. The dashed line is the target. The motor reads "+(method==="average"?"mean speed over the preceding interval":"instantaneous speed")+" every 0.5 ps. Its torque is zero or at its upper bound on "+clipped+" of the "+last/2+" updates.");
+show("identity","AtomPile manifest SHA-256 "+pin+". Trace SHA-256 "+record.trace_sha256+".");
+origin();inks=theme();summary();plot();
+prepare().catch(err=>{
+  $("failure").hidden=false;
+  show("failure","Could not decode the atom positions. Open this file in a browser with gzip stream support. "+err.message);
+});
+</script>
+</body>
+</html>

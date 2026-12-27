@@ -101,6 +101,21 @@ DRIVE_SHA=$(python -c 'import json; print(json.load(open("reports/bevel-launch-d
 python scripts/check_launch.py "$DRIVE_DIR" --sha256 "$DRIVE_SHA" --out reports/bevel-launch-audit.json
 ```
 
+### When does the shaft end turn backward?
+
+At **1.00 ps** in the forward, unheated 0.1 fs launch of program 59, the motor end was turning at **−1.084** times its target speed. The outer tooth sites were moving at **+1.162**. The controller responded to the end reading with its maximum torque of 1,620 pN nm. A half picosecond later it cut the torque to zero. In the reverse run at the same instant, the two readings were −1.106 and +1.333 relative to the reversed target. The signs differed at **5 of the 18 decisions** in each direction. The velocity of the end group can give the wrong direction for the teeth.
+
+The [trajectory exporter](../scripts/shaft_view.py) reads either a Bevel Launch or a Bevel Pitch snapshot without the original run folders. Pass the corresponding manifest digest. Choose a drive run from the `runs` table. It checks the command history against the specified feedback law and refuses to replace an existing file.
+
+```sh
+python scripts/shaft_view.py artifacts/experiments/bevel-launch --sha256 "$LAUNCH_SHA" \
+    --run p59-refined-forward --out runs/shaft.html
+python scripts/shaft_view.py artifacts/experiments/bevel-pitch --sha256 "$PITCH_SHA" \
+    --run p59-refined-reverse-average --out runs/reverse.html
+```
+
+Switch between the input and output. The chart uses the signed target for both shafts and shows the applied input torque below. Each visible atomic frame is a measured snapshot 0.25 ps apart, with each position rounded to 0.01 Å. Speed samples are 0.005 ps apart. At the command times the rates come directly from the integration, before the next impulse. The terminal frame has no command. Use a browser with gzip stream decoding. The replay runs offline.
+
 ## Can an average speed reading help?
 
 In the first 9 ps, program 59 applied either zero torque or the maximum torque at **17 of 18** forward updates and **16 of 18** reverse updates. At those instants, the average absolute difference between drive end and rim speed was 1.63 and 1.60 times the target speed respectively. These readings come from the finer unheated launches. The coarser calculation gave the same saturation counts. We examined these openings before deciding on a longer comparison.

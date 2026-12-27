@@ -2166,3 +2166,7 @@ In [48 launches](fast-turns.md#does-the-last-digit-of-the-starting-angle-matter)
 ## 2026-12-27 · Keep each motor decision causal in the exported data
 
 The [pitch reader](bevel-launch.md#reconstruct-a-motor-command-from-the-public-tables) distinguishes speed measured before the decision from speed delivered over the next 0.5 ps. The unheated coarse pilot went from two overlapping runs to Arrow and back. All six frame records and 5,002 scalar samples agreed exactly, including the first command boundary. Both controllers initially chose zero torque at 0.5 ps in this direction. The moving-atom, pitch and export tests passed 26 of 26 on both machines with the serial LAMMPS library enabled.
+
+## 2026-12-27 · Locate the speed reversal on the moving gear
+
+In two [unheated launches](bevel-launch.md#when-does-the-shaft-end-turn-backward) the end and outer tooth sites moved in opposite directions at 5 of 18 command instants per run. The application at 1 ps was the maximum torque in both directions. The display recovered all 1,120,212 forward coordinate components after rounding to 0.01 Å. Native canvas tests covered both trajectories, narrow and wide layouts, the two shafts, seeking, playback and the terminal sample. All eight reader and export checks passed on each host.
