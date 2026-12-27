@@ -290,6 +290,30 @@ nanollm repair runs/example --example artifacts/experiments/repair/example.json 
 
 **What to expect from this example.** On the Mac, the packaged simulator reproduced the first session's choice and all twelve coarse verdicts. Its grades agreed with the original within 8 × 10⁻¹¹. The opening failed every launch. The model correctly called a clearance failure and switched H16 to 059. One of four starts now passed. The second answer incorrectly called a pass and made no change. The finer check also passed one start, with score 0.07758. The [manual example](repairs.md#make-two-edits-on-a-cpu) uses a different installation.
 
+### What did the released adapter do on a fresh request?
+
+[Watch the live repair and the fixed cut](../examples/assembly/live-gear.html). We ran the command above on the Spark with the published league adapter and the [example request](../examples/briefs/repair.json). It starts with intact teeth, 82.35 Å spacing before installation error, zero axial shift and register zero. The load is 925 pN nm at 42 ps per tooth.
+
+The model called the clearance failure correctly. It then returned **005 000 000 000 000 000** twice. The final five numbers kept the original teeth and mounting. The [recorded prompts and conditional probabilities](../reports/live-gear/result.json) are identical between attempts. A hold produces the same input to the next greedy decision.
+
+After choosing the intact driver, the model gave the intact follower 34.72% probability. The next two follower choices were 027 at 17.01% and 059 at 15.02%. These are probabilities of actions given the preceding choices. They are not estimates of the chance of mechanical success.
+
+| Same installation | Passes at 20 fs | Passes at 5 fs | Fine score |
+| --- | ---: | ---: | ---: |
+| Opening and both model proposals | 0/4 each | 0/4 on the retained opening | 0 |
+| Fixed cuts 000/059 at original mounting | 4/4 | 4/4 | 0.59048 |
+
+At 5 fs all four launches of the opening exceeded the 8 nN support limit. The fixed cut was an independent control outside selection. The [history](../reports/live-gear/session.json) records the three coarse candidates. This demonstration uses one request outside the paired study.
+
+To run both **recorded actions** and the [separate fixed control](repairs.md#make-two-edits-on-a-cpu) on a CPU, use two fresh output paths. The Mac wheel reproduced all 12 failed coarse starts and all four failed fine starts for the model's choices.
+
+```sh
+nanollm repair runs/holds --request examples/briefs/repair.json \
+    --edits 005000000000000000 005000000000000000 --refine
+nanollm repair runs/cut59 --request examples/briefs/repair.json \
+    --edits 005000059000000000 --refine
+```
+
 ### Use an existing Transformers model
 
 If GPT-OSS-120B already fits on your inference machine, [RepairPolicy](../src/nanollm/workshop/transformers_policy.py) can attach the PEFT weights to a loaded causal language model. Start in the project checkout with the `train` extra. Provide a fresh GPT-OSS-120B `base` and its matching Transformers `tokenizer` from [the pinned revision](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a). Load the exact local package with `python scripts/download_experiments.py repair`. Set `MODEL` to its manifest digest.

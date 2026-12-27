@@ -2461,3 +2461,7 @@ The [10 fs restarts](bevel-launch.md#what-happened-after-the-switch) kept the ri
 ## 2026-12-27 · Publish the Rivals game, three 120B alternatives and force restarts
 
 Published [five more public WIP branches](../RELEASE.md#download-the-follow-up-experiments). Anonymous readers loaded twelve sets of Rivals weights and checked ten projections for each of Gain, Random and Preference. The two-table download for Rivals used 1,663,781 bytes and reproduced the [1,108 supervised examples and 1,323 preferences](rivals.md#train-on-changes-that-worked-as-written) exactly. The public Edit Credit tables reproduced the three largest losses to the matched control. Anonymous retrieval recovered all 1,193 original follow-up files across 29 branches, 8,542,992,513 bytes. The 31 registry and release checks passed on each computer.
+
+## 2026-12-27 · Replay a live request with the published 120B adapter
+
+Both greedy turns [diagnosed clearance and retained the failed opening](repair-training.md#what-did-the-released-adapter-do-on-a-fresh-request). The two prompts and conditional distributions matched exactly. We reintegrated the recorded launches on the Spark, checked the responses on the Mac and reproduced the failed verdicts with the CPU wheel. The fixed cut outside selection achieved 4/4 at both timesteps. The [offline comparison](../examples/assembly/live-gear.html) includes each measurement.

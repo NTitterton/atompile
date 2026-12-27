@@ -45,6 +45,8 @@ These [recorded measurements](../reports/repair-example.json) are from the macOS
 
 [Compare the repairs with a fixed cut under load](../examples/assembly/repairs.html). Open the downloaded file in a browser, choose **Opening** and select **Show peak** for the forward launch at speed. At 325.52 ps the support takes 21.40 nN, more than twice its limit. The second edit peaks at 5.54 nN and the finer check at 5.55 nN. Compare the first repair too. It has more room between teeth on this launch, although the second earns the better score across all four starts.
 
+Compare the [live GPT-OSS edits](../examples/assembly/live-gear.html) on this same request. The adapter [predicted the failure](repair-training.md#what-did-the-released-adapter-do-on-a-fresh-request) and kept the original geometry on both attempts.
+
 To replay your own session, run this at the root of the same checkout on the machine that made the measurements.
 
 ```sh
