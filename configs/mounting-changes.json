@@ -1,0 +1,18 @@
+{
+  "version": "mounting-changes-v1",
+  "question": "Which mounting changes account for the difference between the two unadjusted validation winners?",
+  "timing": "Planned after the two winners, nominal launches and first repair comparisons were known. The main Fixed Gears test had run, endurance was incomplete, and we had not opened the aggregate results. This analysis reuses the test installations and both endpoints. It is explanatory and cannot be used to choose a new winner on this panel.",
+  "selection": "d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae",
+  "original": [0, 59, 82.1, -2.0, 0],
+  "trained": [0, 59, 81.5, -5.75, 5],
+  "fields": ["span", "axial", "clock"],
+  "panel": "test",
+  "installations": 192,
+  "additional_launches": 4608,
+  "grouping": "Each three-bit name has a 1 when the trained setting replaces the original value of span, axial offset or clock in order. Reuse the two unadjusted builds from the original 5 fs measurements on the same host, and integrate the six new combinations at those same settings.",
+  "analysis": {
+    "primary": "Allocate the achieved difference in mean grade by averaging the three sequential changes over all six orders. Preserve the minimum and maximum conditional effects as a measure of how much the order matters. Report all twelve effects from toggling one coordinate while the others stay put.",
+    "secondary": "Use the same decomposition for the complete installation indicator, pass rate and mean credited work. For the energy comparison keep only starts passing at all eight mountings. Report total input, load work and their ratio on that subset, with counts. A launch that is not seated still counts as a failure in the main analysis.",
+    "resampling": "Use the Fixed Gears seed, 8192 paired draws of 192 whole installations, and 5th and 95th percentiles. Compute every sequential difference and allocation in a shared draw. No correction for multiple comparisons. One trained machine and one original machine with the same cuts."
+  }
+}

@@ -2529,3 +2529,7 @@ Registered a [matched search comparison](controls.md) before the new searches an
 ## 2026-12-27 · Keep the losing edits in the control experiment
 
 Added the [archive reader](controls.md#replay-the-matched-searches) for the matched searches. Ten tests passed on each host. Shared-round replay recovered 12 parents, 384 installation offers, 48 candidate edits and 240 launches from the original commitments. The new tables leave diagnosis accuracy empty on both mutation controls because those policies receive the answer.
+
+## 2026-12-27 · Disentangle three mounting changes
+
+Both unadjusted validation winners used the same teeth. Specified the [six mixed builds](mounting-changes.md) before running them or reading the aggregate result of the fixed-machine test. Their 4,608 new launches share the original 192 installations. This explains one contrast and cannot establish the performance of a newly selected design.
