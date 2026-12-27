@@ -93,3 +93,32 @@ The last command prints the dataset manifest hash. Set `DATA` to this hash. The 
 python scripts/rival/seat_package.py audit --selection-sha256 "$SEAL" --sha256 "$DATA"
 python scripts/rival/seat_package.py audit --selection-sha256 "$SEAL" --sha256 "$DATA" --verify
 ```
+
+## Can the language model's repair hold the load?
+
+The static test above measures one permanent design per policy. In the [two-step repair experiment](repair-training.md), the designer makes a new choice after observing a particular installation. Which of these choices hold torque when the teeth can flex?
+
+The [paired protocol](../configs/repair-load.json) fixes the first 18 sessions, three per opening, before either language-model experiment begins its 5 fs transfer tests. Use the saved repair with the highest 20 fs score, retaining the opening if neither proposal won. Compare six machines in every session.
+
+| Entry | Machine |
+| --- | --- |
+| `opening` | Original machine before any repair |
+| `base` | Untuned GPT-OSS-120B |
+| `sft` | Same model after imitating six-token repairs |
+| `league` | Same model after live simulator self-play |
+| `readings` | Separate 95B model with measured feedback |
+| `rule` | Fixed two-edit rule heading toward the sixth opening |
+
+Apply the fresh **transfer** installation to each choice, keeping its tooth, shaft errors and load. As in the static test, use standard diameters. There is no prescribed speed. Keep 10 Å cores and try both signs. Every machine gets a result even if there is no rigid seat. When multiple methods select the same build on an installation they receive the same measurements. There are 216 signed entries before sharing.
+
+A session passes only when **both directions** meet all static criteria. The primary count pairs `league` with `sft` across the 18 sessions, reporting how often both passed, only one passed or neither did. Also compare net forces on identical signed conditions where both succeeded. This sample describes possible failure mechanisms. It cannot settle the full experiment's question about delivered energy.
+
+Use both published deployment hashes. The [driver](../scripts/rival/repair_loads.py) shares the static solver and independent force checks. The summary verifies the registered sessions, hashes and coverage, and counts repeated choices once when totaling simulator work.
+
+```sh
+for stage in plan run replay verify summary
+do
+  python scripts/rival/repair_loads.py "$stage" --sha256 "$SEAL" --control-sha256 "$CONTROLS"
+done
+python scripts/rival/repair_loads.py summary --sha256 "$SEAL" --control-sha256 "$CONTROLS" --verify
+```

@@ -2196,3 +2196,7 @@ Specified the paired [force switch](bevel-launch.md#what-if-a-second-model-takes
 ## 2026-12-27 · Check the switched-force trajectory reader
 
 The [restart reader](bevel-launch.md#how-to-read-the-alternative-forces) recovers both the mean force used to move the gears and the four predictions on those same coordinates. A full-size **synthetic** test exercised all eight branches with mock fields, 1,208 frames and 2,416 individual neural records. It reproduced the signed shaft contrasts from the packaged tables. ASE recovered every force and charge, with a maximum velocity difference of 4.45 × 10⁻¹⁶ Å/ps after conversion. This test checks storage and integration only. The mock files are excluded from the release. All 31 focused tests passed on each computer.
+
+## 2026-12-27 · Check the first 18 language-model deployments under load
+
+Registered the [paired static comparison](static-load.md#can-the-language-models-repair-hold-the-load) during training data collection and before either repair study tested its selected machines. Cross the same six participants with each original starting geometry three times. Use the fresh shaft errors and load, restore standard interaction diameters and count a success only if both load signs pass. Sixteen tests passed on each host, including a forced failure on one sign, shared designs, changed selection hashes, one measured pilot and the archive checks.

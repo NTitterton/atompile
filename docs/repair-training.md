@@ -111,6 +111,8 @@ python scripts/workshop/compare.py measure --sha256 "$SEAL" --control-sha256 "$C
 ```
 
 [The analysis](../src/nanollm/workshop/compare.py) draws 8,192 matched bootstrap samples, preserving all six starting designs with 16 installations each. Read `primary` for the transfer score difference and the 5th and 95th percentiles. Look at `shared` for energy transfer on the launches both competitors passed. The sensitivity section reports how often halving twice from 20 to 5 fs changed a verdict, with the chosen installation fixed. The comparison with the 95B run is descriptive. The two language models have different training, prompts, tokenizers and decoding rules.
+The [static check on the first three cycles of six openings](static-load.md#can-the-language-models-repair-hold-the-load) takes the saved decisions to an all-atom solver. It checks torque balance at rest on the corresponding fresh installations. These measurements cannot change the deployed choices.
+
 ## Export and load the adapter
 
 The [export command](../scripts/workshop/export.py) requires the completed fit, league, comparison and published selection hash. It rejects practice runs. It checks every supervised checkpoint hash, replays promotions and compares the model digests to the frozen decision file. The CPU loader needs the GPT-OSS tokenizer during export. Keep the training run and both sets of measurements until these checks are complete.
