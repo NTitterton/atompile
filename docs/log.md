@@ -2304,3 +2304,7 @@ Replayed [3,456 sets of conditional predictions](repair-training.md#how-many-exa
 ## 2026-12-27 · Register a second 120B training condition
 
 After observing the training and imitation results, [fix the comparison on the other 96 requests](repair-training.md#does-returning-to-the-starting-machines-help). Keep the learning process and budget the same and return to the original starting builds every two rounds. The initial two updates are identical by construction. The policies can encounter different challenges after that. The original 120B proposals were still being generated and no 120B transfer panel had been measured.
+
+## 2026-12-27 · Verify the shared starting point
+
+Prepared [a second 120B league](repair-training.md#fork-the-original-checkpoint) through the first two updates. Both computers replayed the original round records with 40 then 35 changes and five then six promotions. Checked that modifying a copied optimizer in a test folder leaves the starting policy untouched.

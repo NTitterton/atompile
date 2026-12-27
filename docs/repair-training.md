@@ -330,3 +330,17 @@ The [reset experiment](../configs/repair-reset.json) changes only how the traini
 Both policies get 5,760 training launches. Sharing the first 480 leaves **5,280 new launches**. Training still gives the tester a fresh installation each round. In deployment the two attempts face the same installation. The second attempt starts from the first proposal even if that proposal failed.
 
 Compare the supervised adapter, uninterrupted league and reset policy on the **other 96 requests**, numbered 96 through 191. The [control experiment](repairs.md#did-the-readings-help-on-a-new-installation) already reported aggregate results including these requests. No GPT-OSS comparison had used them when we wrote the plan. The primary result is the paired difference in transfer score between the reset and uninterrupted leagues. Reuse the [two-step protocol](#compare-successive-edits), reference machines, resampling scheme and checks of common measurements. The first comparison on requests 0 through 95 stays fixed.
+
+### Fork the original checkpoint
+
+Use the same training checkout with the supervised and uninterrupted runs in place. The [runner](../scripts/workshop/episodes.py) copies the first two training rounds into `runs/repair-reset/league`. It verifies each copy against the [committed checksums](../reports/repair-league.json). At the first reset the previous checksum and the new study identity together become the start of the new chain. No optimizer file is shared for writing. The [training code](../src/nanollm/workshop/episodes.py) calls the original optimizer and simulator.
+
+```sh
+python scripts/workshop/episodes.py prepare
+python scripts/workshop/episodes.py verify --rounds 2
+python scripts/workshop/episodes.py train --guard-service
+python scripts/workshop/episodes.py verify
+python scripts/workshop/episodes.py gradients --guard-service
+```
+
+For a free GPU omit `--guard-service` and optionally add `--resident`. Only `train` and `gradients` use the GPU. The last command recomputes the designer updates from saved states for all 24 rounds, including the shared prefix. A partial fit can resume with the same training command.
