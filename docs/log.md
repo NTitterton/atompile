@@ -2489,3 +2489,7 @@ Added [an optional mounting target](repairs.md#try-a-different-mounting-on-a-rep
 ## 2026-12-27 · Freeze the first 96 second attempts
 
 The [trained mounting target](repair-training.md#which-second-attempts-won-the-first-96-trials) changed 64 deployments. Both hosts agreed on all 96 choices for each method before finer tests. For the optional repair command the documentation and tests now use the original, identical `examples/assembly/trained.json`. Both hosts passed the 48 related checks.
+
+## 2026-12-27 · Separate output travel from speed variation
+
+On the nominal example, [speed variation accounted for 8.77 eV](permanent.md#did-the-load-receive-less-work-because-the-output-slowed-down) of the 9.11 eV difference in brake work. The Mac reproduced the recorded metrics and checked the angular increments on all 12 full traces. Spark reintegration disagreed with the strict check of stored energy by up to 5.85 × 10⁻⁹ eV. It passed the separate angle and admissibility check. Added a comparison on common passes across the four panels while the remaining tests were running. It uses the same installation draws and leaves the primary endpoint unchanged.
