@@ -70,6 +70,25 @@ Both machines used the same tooth cuts. The search changed their mounting. The d
 
 **Did the extra grid search help?** Moving the trained shafts another 0.23 Å closer led to 13 more complete installations. It was a tradeoff. Scores rose in 39 installations and fell in 153. The mean change of +0.02049 [−0.00176, 0.04355] includes the benefit of avoiding failures. On 683 common passes the load received 67.66% of supply, down from 68.83%. Adjusting the rule helped it catch up. The adjusted self-play build still led the adjusted rule by 0.05362 [0.02704, 0.08077].
 
+### Inspect one installation
+
+[Compare the two machines at the same loads](../examples/assembly/installations.html). Open the downloaded file and choose a point. The horizontal axis gives the score for B and the vertical axis for A. The installation list includes all points, even when two are exactly on top of each other. The nine comparisons cover eight distinct machines. Choose a panel to repeat the comparison at a smaller step, over three turns or under an installation chosen by a tester.
+
+At **test 0000** the load is 744.98 pN nm at 39.77 ps per tooth. The original installation exceeds the support limit twice, going forward at speed and backward from rest. The trained mounting passes all four. Open **Run either machine on a CPU** to save the two requests. Each contains the unrounded starting geometry and the six physical installation fields.
+
+```sh
+nanollm repair run-test-0000-a --request fixed-test-0000-trained.json --refine
+nanollm repair run-test-0000-b --request fixed-test-0000-original.json --refine
+```
+
+On the Mac the installed wheel reproduced all eight 5 fs launch records exactly. The scores were 0.63271 and 0.14183. Another numerical build can give a [different trajectory](fast-turns.md#how-often-does-the-verdict-change). The command always checks a single turn at 5 fs. On the longer and finer panels the downloaded request preserves the machine and operating conditions. Use [the study runner](#reproduce-the-choice) to repeat those simulation settings.
+
+The [builder](../scripts/workshop/installations.py) verifies every score and all 36 paired comparisons, then embeds the conditions and compact measurements. Only displayed work, supply and fractions have reduced precision. Both hosts reconstructed identical files. To repeat this check, first [download the two test tables](#does-this-account-for-the-other-installations).
+
+```sh
+python scripts/workshop/installations.py --folder artifacts/tables/fixed-gears --verify
+```
+
 ### Did the advantage survive longer runs?
 
 The first 24 and first 32 installations also occur in the main panel. Count each installation only once when estimating the effect of changing the machine. The last panel comes from the earlier Rivals testers. These challenging installations are a separate check with a different distribution.

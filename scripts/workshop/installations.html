@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>Fixed gears under load · AtomPile</title>
+<style>
+:root{color-scheme:light dark;--paper:#f7f6f1;--ink:#14272b;--muted:#52616a;--line:#c8d1d1;--face:#fff;--wash:#e9eeeb;--win:#036957;--loss:#a33c16;--link:#225e91;--pale:#dcebe7}
+@media(prefers-color-scheme:dark){:root{--paper:#111b1e;--ink:#eef4ee;--muted:#b7c3c8;--line:#43575e;--face:#19282f;--wash:#22363c;--win:#72dfbe;--loss:#ffa482;--link:#94cfff;--pale:#25443f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.43 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1150px,100%);margin:auto;padding:clamp(14px,3.4vw,40px)}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(29px,4.5vw,48px);letter-spacing:-.038em;line-height:1.1;max-width:100%;font-weight:620;text-wrap:balance}
+h2{font-size:18px;letter-spacing:-.02em}
+a{color:var(--link);text-underline-offset:3px}
+b,strong{font-weight:620}
+.muted,small{color:var(--muted)}
+header,footer,.line,nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em}
+header{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+header span:first-child{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:13px}
+header span:last-child{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted)}
+#finding{font-size:clamp(15px,2.1vw,19px);line-height:1.45;margin-top:10px}
+#finding b{white-space:nowrap}
+form{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:20px 0}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);font-weight:550;min-width:0}
+select,button{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--face);border-radius:5px;min-height:38px;min-width:0;padding:6px 9px}
+select{width:100%;font-size:15px;font-weight:450;text-overflow:ellipsis}
+button:enabled,select,summary{cursor:pointer}
+button:hover:enabled,button:focus-visible,select:focus-visible{background:var(--wash)}
+button:disabled{opacity:.48}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.97fr);align-items:start;gap:clamp(18px,3.3vw,44px)}
+figure{padding-top:8px}
+.plot{width:100%;max-width:536px;margin:0 auto}
+#plane{width:100%;display:block;touch-action:manipulation}
+#plane text{font-family:inherit;font-size:12px;fill:var(--muted)}
+#plane .dot{cursor:crosshair}
+.axis{font-size:14px;font-weight:570}
+#axisY{padding-left:29px}
+#axisX{text-align:center;margin-top:2px}
+.key{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:4px 15px;font-size:13px;margin:9px 0 6px}
+.win{color:var(--win)}
+.loss{color:var(--loss)}
+figure p.caption{font-size:13px;max-width:45ch;margin:8px auto 0;text-align:center;color:var(--muted)}
+article{background:var(--face);border-radius:10px;padding:clamp(14px,2.2vw,24px);border:1px solid var(--line)}
+nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin-top:11px}
+nav button{font-size:21px;width:42px;line-height:1}
+#station{font-weight:560}
+#conditions{font-size:14px;margin:11px 0 14px;line-height:1.6}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;text-align:right}
+th,td{vertical-align:middle;padding:8px 3px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+th{font-weight:500}
+th:first-child,td:first-child{text-align:left;padding-left:0;width:30%;color:var(--muted)}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-top:none;font-weight:620;vertical-align:bottom}
+#scores td{font-size:19px;font-weight:650}
+small{display:block;font-size:12px;line-height:1.4}
+.down{font-size:13px;color:var(--loss);line-height:1.3}
+td.failed{font-size:13px;color:var(--loss)}
+td.passed{color:var(--win);font-weight:570}
+#legend{margin:10px 0;font-size:13px;color:var(--muted)}
+details{border-top:1px solid var(--line);margin-top:20px;padding:12px 0 0}
+summary{font-weight:580}
+details p{margin-top:9px;font-size:14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-radius:5px;padding:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+#export{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#export button{font-size:14px}
+footer{padding:20px 0 0;margin-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer a{white-space:nowrap}
+.group{margin:16px auto 0;padding-top:12px;border-top:1px solid var(--line)}
+.group p{margin-top:4px;font-size:14px}
+@media(max-width:820px){
+main{max-width:650px}
+section{grid-template-columns:minmax(0,1fr)}
+form{gap:10px}
+.plot{max-width:450px}
+}
+@media(max-width:540px){
+form{grid-template-columns:1fr;margin:12px 0 8px}select{font-size:16px}
+header span:last-child{font-size:12px}
+.key{gap:4px 11px}
+table{font-size:13px}#scores td{font-size:17px}
+#export{grid-template-columns:1fr}
+}
+@media(max-width:385px){article{padding:11px 9px}small{font-size:11.5px}th,td{padding:7px 2px}td.failed{font-size:12px}}
+@media(pointer:coarse){button,select,summary{min-height:44px}nav button{min-width:44px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>AtomPile / Fixed gears</span><span>S8 × H16 · rigid drive</span></header>
+<div aria-live="polite" aria-atomic="true"><h1 id="heading">Comparing two mountings</h1><p id="finding"></p></div>
+<form onsubmit="return false">
+<label>Machine A against machine B<select id="pair"></select></label>
+<label>Simulation panel<select id="stage">
+<option value="test">New installations · 5 fs</option>
+<option value="refine">Finer step · 2.5 fs</option>
+<option value="endurance">Three turns · 5 fs</option>
+<option value="challenge">Opponents’ choices · 5 fs</option>
+</select></label>
+</form>
+<section>
+<figure>
+<div class="plot">
+<p id="axisY" class="axis"></p>
+<svg id="plane" role="img" xmlns="http://www.w3.org/2000/svg" aria-labelledby="chartTitle chartDesc"></svg>
+<p id="axisX" class="axis"></p>
+</div>
+<figcaption>
+<div class="key"><span class="win" id="above"></span><span class="loss" id="below"></span><span id="ties"></span></div>
+<p class="caption">One point per installation. Select a point or choose an installation by number.</p>
+</figcaption>
+<div class="group">
+<h2>Across the panel</h2><p id="complete"></p><p id="shared"></p>
+</div>
+</figure>
+<article>
+<div class="line"><h2>One installation</h2><strong id="change"></strong></div>
+<nav aria-label="Inspect an installation">
+<select id="station" aria-label="Installation number and scores"></select>
+<button type="button" id="back" aria-label="Previous installation">←</button><button type="button" id="next" aria-label="Next installation">→</button>
+</nav>
+<div aria-live="polite" aria-atomic="true">
+<p id="conditions"></p>
+<table aria-label="Geometry and launch results for this installation">
+<thead><tr><th scope="col">Machine</th><th id="left" scope="col"></th><th id="right" scope="col"></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<p id="legend">Each pass shows delivered energy as a share of supply, then load work / supply in eV. A failed start earns zero.</p>
+<details id="downloads"><summary>Run either machine on a CPU</summary>
+<p>Save the request for this installation. Put it in your working folder with nanoLLM installed.</p>
+<div id="export"><button id="getA" type="button"></button><button id="getB" type="button"></button></div>
+<pre><code id="command"></code></pre>
+<p id="rerun"></p>
+<p>Use a fresh output folder for each run. A different computer or build can change the result.</p>
+</details>
+</article>
+</section>
+<details><summary>What counts as a good result?</summary>
+<p>At each installation, the two fixed machines see the same load, starting tooth, speed and errors. Their score is half the mean and half the lowest of the four credited fractions. Failures count as zero. All four launches must pass for a complete installation.</p>
+<p>The 90% interval resamples whole installations in pairs 8,192 times. The finer and longer panels repeat the first 24 and 32 test installations. The opposing policies chose a separate set of 48 difficult conditions.</p>
+<p>When counting common successes, the energy fraction is the sum of work delivered to the brake divided by total supply on starts both machines passed. Supply includes positive motor work and any net release of stored energy. The model assumes a prescribed input rate and rigid gears. It cannot establish chemical stability.</p>
+<p>The self-play machine won a validation comparison among twelve final designs. Original won among six starting designs. Rule uses one of those designs throughout. Adjustment means another round of selection among neighboring mountings. Restoring intact teeth leaves the specified mounting unchanged.</p>
+<p>Span and axial offset are the installed values after adding the shared errors. Register identifies the follower tooth before advancing to the starting position. The two cut indices identify the S8 and H16 drawings.</p>
+</details>
+<footer>
+<span>Recorded launches · no model or live simulation</span>
+<a href="https://github.com/NTitterton/atompile/blob/main/docs/permanent.md">Methods and results</a>
+<a href="https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-gears">AtomPile records</a>
+</footer>
+</main>
+<script type="application/json" id="evidence">{{MEASUREMENTS}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),data=JSON.parse($("evidence").textContent);
+const pct=v=>(100*v).toFixed(1)+"%", fmt=(v,n=3)=>v===0?"0":v.toFixed(n).replace("-","−");
+const signed=(v,n=3)=>v===0?"0":(v>0?"+":"−")+Math.abs(v).toFixed(n), pad=v=>String(v).padStart(4,"0");
+const put=(id,content)=>$(id).textContent=content;
+const names=data.roles;
+const stages=Object.keys(data.panels);
+const pairs=data.pairs.map(([a,b])=>a+"-"+b);
+const tag=()=>stages.includes($("stage").value)?$("stage").value:stages[0];
+const key=()=>$("pair").value;
+const active=()=>data.panels[tag()];
+const parsed=()=>data.pairs[pairs.indexOf(key())];
+const label=role=>names[role];
+const option=(selector,text,value)=>{selector.add(new Option(text,value))};
+data.pairs.forEach(([a,b],i)=>option($("pair"),label(a)+" / "+label(b),pairs[i]));
+let chosen=0,points=[],width=0;
+function fields(i){
+  const p=active(),[a,b]=parsed(),[s,measurements]=p.items[i];
+  return {s,a,b,l:measurements[p.index[a]],r:measurements[p.index[b]]};
+}
+function heading(){
+  const p=active(),s=p.pairs[key()],[a,b]=parsed(),n=p.items.length;
+  put("heading",label(a)+" scored higher on "+s.higher+" of "+n+" installations");
+  put("finding","Mean score "+fmt(s.score[0])+" vs "+fmt(s.score[1])+"   ·   Difference "+signed(s.delta)+"   ·   Paired 90% interval ["+s.interval.map(v=>signed(v)).join(", ")+"]");
+  put("complete","All four starts passed on "+s.complete[0]+" installations for A and "+s.complete[1]+" for B.");
+  put("shared",s.count?"Across "+s.count+" shared passes, A delivered "+pct(s.fraction[0])+" of total supply and B delivered "+pct(s.fraction[1])+".":"There were no common passes for an energy comparison.");
+  put("above","● A higher  "+s.higher);
+  put("below","◆ B higher  "+s.lower);
+  put("ties","■ Equal  "+(n-s.higher-s.lower));
+  put("axisY","↑  A  ·  "+label(a)+" score");
+  put("axisX","B  ·  "+label(b)+" score  →");
+  const list=$("station");
+  list.replaceChildren();
+  p.items.forEach((row,i)=>{
+    const {l,r}=fields(i);
+    option(list,pad(i)+"  ·  "+fmt(l[0])+" / "+fmt(r[0]),String(i));
+  });
+}
+function draw(){
+  const svg=$("plane"),p=active(),n=p.items.length;
+  width=Math.max(168,Math.round(svg.getBoundingClientRect().width));
+  const inset=width<330?30:36,edge=width-inset-13,Y=12+edge;
+  const x=v=>inset+edge*v,y=v=>Y-edge*v;
+  const height=Y+25;
+  svg.setAttribute("height",String(height));
+  svg.setAttribute("viewBox",[0,0,width,height].join(" "));
+  const nodes=[];
+  function mark(name,attrs={},text=""){
+    const m=document.createElementNS(svg.namespaceURI,name);
+    for(const [k,v] of Object.entries(attrs))m.setAttribute(k,v);
+    if(text)m.textContent=text;
+    nodes.push(m);
+    return m;
+  }
+  mark("title",{id:"chartTitle"},"Two four-start scores for each installation");
+  mark("desc",{id:"chartDesc"},$("heading").textContent+". Points above the diagonal favor A. Use the installation list to inspect any pair.");
+  mark("rect",{x:inset,y:12,width:edge,height:edge,fill:"var(--face)"});
+  const ticks=width<330?4:5;
+  for(let i=0;i<=ticks;i++){
+    const t=i/ticks,txt=Number(t.toFixed(2)).toString();
+    mark("line",{x1:inset,y1:y(t),x2:x(1),y2:y(t),stroke:"var(--line)","stroke-width":.7});
+    mark("line",{x1:x(t),y1:12,x2:x(t),y2:Y,stroke:"var(--line)","stroke-width":.7});
+    mark("text",{x:x(t),y:Y+19,"text-anchor":"middle"},txt);
+    mark("text",{x:inset-6,y:y(t)+4,"text-anchor":"end"},txt);
+  }
+  mark("line",{x1:inset,y1:Y,x2:x(1),y2:12,stroke:"var(--muted)","stroke-dasharray":"5 4"});
+  const radius=width<330?2.75:3.65;
+  points=[];
+  for(let i=0;i<n;i++){
+    const {l,r}=fields(i),cx=x(r[0]),cy=y(l[0]),d=l[0]-r[0];
+    points.push({cx,cy});
+    const q={class:"dot",opacity:n>80?.62:.83,fill:d>0?"var(--win)":d<0?"var(--loss)":"var(--muted)"};
+    const z=radius*1.33;
+    if(d>0)mark("circle",{...q,cx,cy,r:radius});
+    else if(d<0)mark("polygon",{...q,points:[[cx-z,cy],[cx,cy-z],[cx+z,cy],[cx,cy+z]].map(x=>x.join(",")).join(" ")});
+    else mark("rect",{...q,x:cx-radius,y:cy-radius,width:radius*2,height:radius*2});
+  }
+  mark("circle",{id:"focusMark",r:radius+4,fill:"none",stroke:"var(--ink)","stroke-width":2,"pointer-events":"none"});
+  svg.replaceChildren(...nodes);
+  indicate();
+}
+function indicate(){
+  const dot=points[chosen];
+  $("focusMark").setAttribute("cx",dot.cx);
+  $("focusMark").setAttribute("cy",dot.cy);
+}
+function line(title,values,print,id=""){
+  const row=document.createElement("tr");
+  if(id)row.id=id;
+  const th=document.createElement("th");
+  th.scope="row"; th.textContent=title; row.append(th);
+  for(const v of values){
+    const td=document.createElement("td");
+    const msg=print(v,td);
+    if(typeof msg==="string")td.textContent=msg;
+    row.append(td);
+  }
+  $("rows").append(row);
+}
+function request(role){
+  return {machine:data.builds[role],installation:fields(chosen).s};
+}
+function filename(role){
+  return "fixed-"+tag()+"-"+pad(chosen)+"-"+role+".json";
+}
+function download(role){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(request(role),null,2)+String.fromCharCode(10)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download=filename(role);
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function update(i,save=true){
+  if(!Number.isInteger(i)||i<0||i>=active().items.length)return;
+  chosen=i;
+  $("station").value=String(i);
+  $("back").disabled=i===0;$("next").disabled=i===active().items.length-1;
+  const {a,b,s,l,r}=fields(i),z=[l,r],build=[data.builds[a],data.builds[b]];
+  put("change",signed(l[0]-r[0])+" score");
+  $("change").className=l[0]>r[0]?"win":l[0]<r[0]?"loss":"muted";
+  put("conditions","Tooth "+s.start+"  ·  "+fmt(s.load_pn_nm,1)+" pN nm  ·  "+fmt(s.pitch_ps,2)+" ps per tooth  ·  Diameter ×"+fmt(s.sigma_multiplier,4));
+  put("left","A · "+label(a));put("right","B · "+label(b));
+  $("rows").replaceChildren();
+  line("Score",z,v=>fmt(v[0]),"scores");
+  line("Cuts",build,m=>String(m.driver).padStart(3,"0")+" / "+String(m.follower).padStart(3,"0"));
+  line("Span",build,m=>fmt(m.span+s.span_error_angstrom)+" Å");
+  line("Axial",build,m=>fmt(m.axial+s.axial_error_angstrom)+" Å");
+  line("Register",build,m=>String(m.clock));
+  ["Forward","Reverse","From rest →","From rest ←"].forEach((title,j)=>line(title,z,(v,td)=>{
+    const q=v[j+1];
+    if(typeof q==="string"){
+      td.className="failed";return q;
+    }
+    td.className="passed";
+    td.append(document.createTextNode(pct(q[0])));
+    const energy=document.createElement("small");
+    energy.textContent=fmt(q[1],1)+" / "+fmt(q[2],1);
+    td.append(energy);
+  }));
+  put("getA","Save A · "+label(a));put("getB","Save B · "+label(b));
+  $("getA").onclick=()=>download(a);$("getB").onclick=()=>download(b);
+  put("command",[a,b].map((role,j)=>"nanollm repair run-"+tag()+"-"+pad(chosen)+"-"+(j?"b":"a")+" --request "+filename(role)+" --refine").join(String.fromCharCode(10)));
+  put("rerun","These commands check one turn at 5 fs."+
+       (tag()==="refine"?" The selected panel uses 2.5 fs.":tag()==="endurance"?" The selected panel runs three turns.":""));
+  indicate();
+  if(save){
+    const hash="#"+[tag(),key(),chosen].join("/");
+    try{history.replaceState(null,"",hash)}catch{}
+  }
+}
+function show(i){
+  chosen=Math.min(i,active().items.length-1);
+  heading();draw();update(chosen);
+}
+function restore(){
+  const [s,k,id]=location.hash.slice(1).split("/");
+  $("stage").value=stages.includes(s)?s:"test";
+  $("pair").value=pairs.includes(k)?k:pairs[0];
+  const i=Number(id);
+  chosen=Number.isInteger(i)&&i>=0&&i<active().items.length?i:0;
+  heading();draw();update(chosen,false);
+}
+$("stage").onchange=()=>show(chosen<active().items.length?chosen:0);
+$("pair").onchange=()=>show(chosen);
+$("station").onchange=()=>update(Number($("station").value));
+$("next").onclick=()=>update(chosen+1);
+$("back").onclick=()=>update(chosen-1);
+$("plane").addEventListener("click",e=>{
+  const bounds=$("plane").getBoundingClientRect(),x=e.clientX-bounds.left,y=e.clientY-bounds.top;
+  const distances=points.map(p=>Math.hypot(p.cx-x,p.cy-y));
+  const best=Math.min(...distances);
+  if(best>22)return;
+  const equal=distances.map((d,i)=>Math.abs(d-best)<.00001?i:-1).filter(i=>i!==-1);
+  update(equal[(equal.indexOf(chosen)+1)%equal.length]);
+});
+window.addEventListener("hashchange",restore);
+restore();
+if("ResizeObserver" in window)new ResizeObserver(()=>{
+  if(Math.round($("plane").getBoundingClientRect().width)!==width)requestAnimationFrame(draw);
+}).observe($("plane"));
+else window.addEventListener("resize",draw);
+</script>
+</body>
+</html>

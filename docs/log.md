@@ -2541,3 +2541,7 @@ Both hosts recovered the [fixed comparison](permanent.md#which-machine-worked-on
 Among 626 shared successes the [trained mounting](permanent.md#does-this-account-for-the-other-installations) delivered 68.90% of supply to the brake against 62.08%. On average the motor supplied 8.196 eV less per shared start. Brake work dropped by 0.912 eV, including 0.853 eV less due to speed variation. An adjustment grid around the fixed rule closed most of the efficiency gap when both machines received that search.
 
 Published [Fixed Gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-gears) at `dda6af3c2b73822dfab8406f11c3396f3957c52e`. Independently downloaded the edition without credentials. All public file checks passed. Repeated the work comparison with only the two test tables, a 2,194,855-byte transfer. These are rigid simulations with a prescribed drive. Both the designer control searches and the flexible torque checks continue.
+
+## 2026-12-27 · Run an individual Fixed Gears test
+
+[Inspect any paired result](permanent.md#inspect-one-installation) and save a request for either machine. Recovered all 9,472 launches from two public tables. The Python 3.12 reader initially rejected a Python 3.11 mean due to the order of floating-point additions. Restoring left-to-right addition for the original mean gave byte-identical output on both computers. Both sizes of the comparison showed all 2,664 installation and machine pairs at their recorded scores. The wheel repeated the eight launches of the two primary machines at test 0000 exactly.
