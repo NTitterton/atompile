@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AtomPile · Find a table</title>
+<style>
+:root{color-scheme:light dark;--base:light-dark(#f6f7f5,#151a1b);--ink:light-dark(#1b302d,#e0e9e6);--muted:light-dark(#546660,#acbab8);--sheet:light-dark(#fff,#1d2526);--hair:light-dark(#d1ddd6,#374949);--green:light-dark(#066459,#83dfcc);--faint:color-mix(in srgb,var(--green) 8%,var(--sheet));--accent:light-dark(#a54909,#ffc788);--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+main,header,footer{max-width:1220px;margin:auto;padding:0 clamp(14px,3.7vw,42px)}
+header{padding-top:28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header strong{letter-spacing:-.03em;font-size:19px}
+nav,.line{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.17;font-weight:570;letter-spacing:-.04em;margin:28px 0 6px}
+h2{font:600 clamp(20px,3vw,26px)/1.27 var(--mono);overflow-wrap:anywhere}
+h3{font-size:16px;font-weight:630}
+button,input,select{font:inherit;color:inherit;min-width:0;max-width:100%}
+button,input:not([type=checkbox]),select{min-height:42px;padding:8px 11px;background:var(--sheet);border:1px solid var(--hair);border-radius:8px}
+input:not([type=checkbox]),select{display:block;width:100%;margin-top:5px}
+input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;margin:0}
+label{font-weight:560;display:block;margin:0;font-size:14px}
+input,select{font-weight:410;font-size:16px}
+button{cursor:pointer;font-size:14px}
+button:disabled{cursor:default;color:var(--muted);opacity:.72}
+button:hover:enabled{border-color:var(--green);color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+[hidden]{display:none!important}
+.muted,aside,footer,.details{color:var(--muted)}
+aside,footer,.details{font-size:13px}
+.intro{max-width:77ch}
+.find{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end;margin-top:24px}
+.examples{display:flex;align-items:baseline;gap:3px 13px;margin:9px 0 16px;flex-wrap:wrap}
+.examples button{padding:4px 0;min-height:30px;color:var(--green);background:none;border:none;text-decoration:underline;text-underline-offset:3px}
+.split{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:20px;align-items:start}
+article,.results{min-width:0}
+article{background:var(--sheet);border:1px solid var(--hair);border-radius:13px;padding:clamp(14px,2.4vw,26px)}
+#count{font-weight:550;padding:6px 0 10px}
+#choices{display:grid;gap:5px}
+#choices button{border:1px solid var(--hair);padding:10px 13px;display:grid;text-align:left;gap:3px;width:100%}
+#choices button[aria-pressed=true]{border-color:var(--green);background:var(--faint);box-shadow:inset 4px 0 var(--green)}
+#choices button:hover{border-color:var(--green)}
+#choices b{font:560 15px/1.35 var(--mono);overflow-wrap:anywhere}
+.group,.hint{display:flex;gap:6px 13px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+#choices span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#choices .name{color:var(--green);font-weight:580}
+#choices .selected{color:var(--ink);font-weight:600}
+#page{justify-content:space-between;margin:11px 0}
+#identity{font-size:14px;color:var(--green);font-weight:600}
+#shape{margin-top:6px;color:var(--muted)}
+#use{margin:10px 0 0;font-size:14px;color:var(--accent);font-weight:500}
+section{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+.range{margin:9px 0;display:grid;gap:10px;align-items:end;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.toggle{display:flex;gap:7px;min-height:42px;align-items:center}
+.amount{font-size:23px;letter-spacing:-.02em;font-weight:570;color:var(--green)}
+#transfer{padding-top:2px}
+#error{color:var(--accent);font-weight:600}
+code,pre,td{font:13px/1.55 var(--mono);overflow-wrap:anywhere}
+pre{background:var(--faint);padding:13px;margin:12px 0;white-space:pre-wrap;border-radius:8px;user-select:all}
+summary{cursor:pointer;color:var(--green);min-height:34px}
+summary::marker{color:var(--green)}
+#setup{margin-top:10px}
+#status{font-size:13px}
+table{border-collapse:collapse;table-layout:fixed;width:100%;margin-top:6px}
+th,td{padding:6px 0;text-align:left;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:500}
+td+td,th+th{padding-left:12px;width:55%}
+td+td{color:var(--muted)}
+.match td:first-child{font-weight:660;color:var(--green);background:var(--faint)}
+footer{padding-bottom:35px;padding-top:24px;max-width:1220px;overflow-wrap:anywhere}
+article,pre,#choices button{overflow-wrap:anywhere}
+@media(max-width:800px){.split{grid-template-columns:1fr}.find{grid-template-columns:1fr 1fr}.find label:first-child{grid-column:1/-1}#choices{grid-template-columns:repeat(2,minmax(0,1fr))}.group{gap:2px 7px}aside{max-width:75ch}.hint{justify-content:flex-start}}
+@media(max-width:470px){.find,.range{gap:8px}.toggle{grid-column:1/-1;min-height:33px}#choices{grid-template-columns:1fr}#choices button{padding:7px 12px}nav{font-size:13px}body{font-size:14px}td,pre{font-size:12px}}
+@media(pointer:coarse){button,.examples button,input:not([type=checkbox]),select,summary,.toggle{min-height:44px}}
+</style>
+</head>
+<body>
+<header>
+ <strong>AtomPile</strong>
+ <nav><a href="breakdown.html">What’s in v1</a><a href="../../docs/data.md">Data guide</a><a href="https://huggingface.co/datasets/nicktitterton/atompile">Hugging Face</a></nav>
+</header>
+<main>
+<h1>Find a table</h1>
+<p class="muted intro" id="about"></p>
+<div class="find">
+ <label>Search tables and fields<input id="words" type="search" autocomplete="off" placeholder="Try load_work_ev or atomic_numbers"></label>
+ <label>Edition<select id="edition"><option value="">All editions</option></select></label>
+ <label>Split<select id="part"><option value="">All splits</option></select></label>
+</div>
+<div class="examples">
+ <span class="muted">Open an example</span>
+ <button type="button" data-key="atompile/frames/pool">Atomic structures</button>
+ <button type="button" data-key="preferences/assembly/train">Preferences</button>
+ <button type="button" data-key="repairs/decisions/train">Self-play</button>
+ <button type="button" data-key="repairs/edits/test">Repair attempts</button>
+</div>
+<div class="split">
+ <div class="results">
+  <div id="count" role="status"></div>
+  <div id="choices"></div>
+  <div id="page" class="line"><button id="prev" type="button">Previous</button><span id="where" class="muted"></span><button id="next" type="button">Next</button></div>
+  <aside>Tables can overlap across editions. A row can be a frame, a machine, a launch or an entire game. Count examples using the grouping keys in the data guide.</aside>
+ </div>
+ <article id="entry">
+  <div class="group"><span id="identity"></span><a id="pinned" referrerpolicy="no-referrer">Pinned data files ↗</a></div>
+  <h2 id="title"></h2>
+  <p id="shape"></p>
+  <p id="use"></p>
+  <section>
+   <h3>Download a row range</h3>
+   <div class="range"><label>First row, from 0<input id="offset" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+    <label>Rows requested<input id="take" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+    <label class="toggle"><input type="checkbox" id="rest">To the end</label>
+   </div>
+   <p id="error" role="alert" hidden></p>
+   <div id="transfer" aria-live="polite">
+    <p id="total" class="amount"></p>
+    <p id="contents"></p><p id="extra" class="details"></p>
+   </div>
+   <div id="instructions">
+    <details id="setup"><summary>First time in the project?</summary>
+     <p>In the <a href="https://github.com/NTitterton/atompile">project checkout</a>, install the Hub dependencies and activate the environment.</p>
+     <pre>uv sync --frozen --extra hub
+. .venv/bin/activate</pre>
+    </details>
+    <div class="group"><h3>Run from the project root</h3><button type="button" id="copy">Copy commands</button></div>
+    <pre id="commands"></pre>
+    <p id="status" role="status"></p>
+    <p class="details">Plan reads the two manifests. The next command fetches missing files within the printed limit in decimal MB. Verify rechecks the selection offline. Inspect reads the saved data.</p>
+   </div>
+  </section>
+  <section><h3 id="fields"></h3>
+   <table><thead><tr><th>Column</th><th>Arrow type</th></tr></thead><tbody id="columns"></tbody></table>
+  </section>
+ </article>
+</div>
+</main>
+<footer>Search and estimates work offline. Download size assumes an empty directory. Sizes omit network overhead. Keep source credits and licenses with the data. The <a href="../../RELEASE.md">release guide</a> covers redistribution and model access.</footer>
+<script type="application/json" id="raw">{{DIRECTORY}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const book=JSON.parse($("raw").textContent);
+const fmt=n=>n.toLocaleString("en-US");
+const by=n=>n<1000?fmt(n)+" B":n<1e6?(n/1000).toFixed(1)+" kB":n<1e9?(n/1e6).toFixed(2)+" MB":(n/1e9).toFixed(2)+" GB";
+function element(tag,text,cls){
+ const node=document.createElement(tag);node.textContent=text;
+ if(cls) node.className=cls;
+ return node;
+}
+const tables=[];
+for(const [edition,source] of Object.entries(book.editions)){
+ $("edition").add(new Option(edition,edition));
+ for(const t of source.tables){
+  const columns=book.schemas[t.schema];
+  const key=[edition,t.config,t.split].join("/");
+  tables.push({...t,key,edition,source,columns,
+   hay:[edition,t.config,t.split,...columns.map(c=>c[0])].join(" ").toLowerCase(),
+   rows:t.parts.reduce((z,v)=>z+v[0],0),bytes:t.parts.reduce((z,v)=>z+v[1],0)});
+ }
+}
+for(const s of [...new Set(tables.map(x=>x.split))].sort())$("part").add(new Option(s,s));
+$("about").textContent=fmt(tables.length)+" table splits across "+Object.keys(book.editions).length+" public editions. Check a schema and estimate a download before copying any data.";
+const narrow=matchMedia("(max-width:800px)");
+const per=()=>narrow.matches?4:10;
+let items=tables.slice(),current=null,page=0,terms=[];
+function estimate(t,offset,take){
+ if(!Number.isSafeInteger(offset)||offset<0||offset>=t.rows)throw new Error("Choose a first row between 0 and "+fmt(t.rows-1)+".");
+ if(take!==null&&(!Number.isSafeInteger(take)||take<1))throw new Error("Enter a positive whole number of rows.");
+ const end=take===null?t.rows:Math.min(t.rows,offset+take);
+ let start=0,stored=0,bytes=0,shards=0;
+ for(const [count,size] of t.parts){
+  if(start+count>offset&&start<end){stored+=count;bytes+=size;shards++}
+  start+=count;
+  if(start>=end)break;
+ }
+ const payload=bytes+t.source.other_bytes;
+ const selected=end-offset;
+ let base="python scripts/download_tables.py "+t.edition+" --table "+t.config+" "+t.split;
+ if(offset)base+=" --offset "+offset;
+ if(take!==null)base+=" --take "+take;
+ base+=" --limit-mb "+Math.ceil(payload/1e6);
+ let read="atompile inspect artifacts/tables/"+t.edition+" "+t.config+" "+t.split+" --sha256 "+t.source.manifest;
+ read+=offset===0?" --schema":" --files --offset "+offset+" --take "+selected;
+ return {selected,stored,bytes,shards,total:payload+t.source.manifest_bytes,
+         commands:[base+" --plan",base,base+" --verify",read]};
+}
+function update(){
+ $("take").disabled=$("rest").checked;
+ $("status").textContent="";
+ $("commands").textContent="";
+ $("error").hidden=true;
+ $("transfer").hidden=$("instructions").hidden=true;
+ if(!current)return;
+ try{
+  const stats=estimate(current,$("offset").valueAsNumber,$("rest").checked?null:$("take").valueAsNumber);
+  $("total").textContent=by(stats.total)+" · "+fmt(stats.total)+" bytes";
+  $("contents").textContent=fmt(stats.selected)+" requested "+(stats.selected===1?"row":"rows")+" in "+fmt(stats.shards)+(stats.shards===1?" complete shard":" complete shards")+" holding "+fmt(stats.stored)+(stats.stored===1?" row.":" rows.");
+  $("extra").textContent=by(stats.bytes)+" of Parquet data and "+by(stats.total-stats.bytes)+" for manifests, notices and support files.";
+  $("commands").textContent=stats.commands.join("\n");
+  $("transfer").hidden=$("instructions").hidden=false;
+ }catch(e){$("error").textContent=e.message;$("error").hidden=false}
+}
+function details(){
+ $("entry").hidden=!current;
+ if(!current){update();return}
+ $("identity").textContent=current.edition+"  /  "+current.split;
+ $("title").textContent=current.config;
+ $("pinned").href="https://huggingface.co/datasets/nicktitterton/atompile/tree/"+current.source.revision+"/data/"+current.config+"/"+current.split;
+ $("shape").textContent=fmt(current.rows)+" rows · "+current.columns.length+" columns · "+by(current.bytes)+" across "+fmt(current.parts.length)+(current.parts.length===1?" file":" files");
+ const info={test:"Held-out outcomes. Keep these cases out of training and selection.",
+ validation:"For validation and selection. Reserve separate data for final scoring.",
+ diagnostic:"These records are for checking behavior. Check for repeated trials and shared inputs."};
+ $("use").textContent=info[current.split]||"";
+ $("use").hidden=!info[current.split];
+ $("fields").textContent="Schema · "+fmt(current.columns.length)+" columns";
+ $("columns").replaceChildren(...current.columns.map(([key,type])=>{
+   const r=document.createElement("tr");
+   if(terms.some(word=>key.toLowerCase().includes(word)))r.className="match";
+   r.append(element("td",key),element("td",type));return r;
+ }));
+ $("offset").max=current.rows-1;
+ $("offset").value="0";$("take").value="1";$("rest").checked=false;
+ update();
+}
+function results(){
+ $("count").textContent=items.length?fmt(items.length)+" matching "+(items.length===1?"split":"splits"):"No matches. Clear a search term or choose a wider scope.";
+ const n=per(),start=page*n;
+ $("choices").replaceChildren(...items.slice(start,start+n).map(t=>{
+   const btn=document.createElement("button");
+   const active=t===current;btn.type="button";btn.setAttribute("aria-pressed",String(active));
+   const title=element("span","","group");
+   title.append(element("span",t.edition,"name"),element("span",t.split));
+   const bottom=element("span","","hint");
+   bottom.append(element("span",fmt(t.rows)+" rows"),element("span",active?"Selected":by(t.bytes),active?"selected":""));
+   btn.append(title,element("b",t.config),bottom);
+   btn.addEventListener("click",()=>{
+     if(current===t)return;
+     current=t;results();details();
+     const pick=$("choices").querySelector('[aria-pressed="true"]');
+     if(pick)pick.focus({preventScroll:true});
+   });
+   return btn;
+ }));
+ $("where").textContent=fmt(start+1)+"–"+fmt(Math.min(start+n,items.length))+" of "+fmt(items.length);
+ $("prev").disabled=page===0;$("next").disabled=start+n>=items.length;
+ $("page").hidden=items.length<=n;
+}
+function select(index,reset){
+ const next=items[index]||null;
+ page=Math.floor(index/per());
+ if(reset||current!==next){current=next;details()}
+ results();
+}
+function filter(){
+ terms=$("words").value.toLowerCase().split(/\s+/).filter(Boolean);
+ const group=$("edition").value,part=$("part").value;
+ items=tables.filter(x=>(!group||x.edition===group)&&(!part||x.split===part)&&terms.every(w=>x.hay.includes(w)));
+ select(0,true);
+}
+function openKey(key){
+ $("words").value=$("edition").value=$("part").value="";
+ terms=[];items=tables.slice();
+ const slot=tables.findIndex(t=>t.key===key);
+ select(slot<0?0:slot,true);
+}
+for(const id of ["words","part","edition"])$(id).addEventListener("input",filter);
+for(const id of ["offset","take","rest"])$(id).addEventListener("input",update);
+$("prev").onclick=()=>select((page-1)*per(),true);
+$("next").onclick=()=>select((page+1)*per(),true);
+for(const btn of document.querySelectorAll("[data-key]"))btn.onclick=()=>openKey(btn.dataset.key);
+narrow.addEventListener("change",()=>select(Math.max(0,items.indexOf(current)),false));
+$("copy").onclick=async()=>{
+ const snippet=$("commands").textContent;
+ if(!snippet)return;
+ try{await navigator.clipboard.writeText(snippet);if($("commands").textContent===snippet)$("status").textContent="Commands copied."}
+ catch{
+   if($("commands").textContent!==snippet)return;
+   const range=document.createRange();range.selectNodeContents($("commands"));
+   const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+   $("status").textContent="Commands selected. Use your keyboard to copy.";
+ }
+};
+openKey(location.hash.slice(1)||"atompile/frames/pool");
+window.addEventListener("hashchange",()=>openKey(location.hash.slice(1)));
+</script>
+</body>
+</html>

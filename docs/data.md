@@ -1,6 +1,6 @@
 # Working with AtomPile
 
-[Stream examples from Hugging Face](../RELEASE.md#stream-a-few-rows-first) or [download an exact v1 snapshot](../RELEASE.md#recover-the-exact-v1-files). The published card and license notices are recorded separately from the original manifest.
+[Find tables by field and estimate transfer sizes](#find-a-table-before-downloading), [stream examples from Hugging Face](../RELEASE.md#stream-a-few-rows-first) or [download an exact v1 snapshot](../RELEASE.md#recover-the-exact-v1-files). The published card and license notices are recorded separately from the original manifest.
 
 [**Explore the v1 breakdown**](../examples/data/breakdown.html) to see where the data came from, find frames with several labels, compare the science tasks used for fitting, inspect how many machines have solutions or find a table by its fields. It runs offline without the raw corpus. Open a source family to see individual collections and their citations. The [pair lookup](../examples/data/pairs.html) links minimum distances to physical frames and the text the models saw.
 
@@ -28,6 +28,37 @@ The [full audit](../reports/atompile.json) covers 2,268,438,651,571 verified byt
 | Frames with charges | 15,876,071 |
 
 The last four rows overlap. The trajectory and calculation readers wrote 26,325,568,594 bytes of normalized frames and 5,243,801,735 bytes of associated measurements. The Moore archive is the remaining 131,712,399-byte input. Its atoms and bonds are counted separately. See [the sampling rules](../project-design.md#1-atompile) before using these numbers to estimate coverage of a material or property.
+
+## Find a table before downloading
+
+Open the [searchable table guide](../examples/data/tables.html) from a downloaded checkout. Search for `forces_ev_a` or `load_work_ev`. Choose an edition and split, then choose the row range. The page shows the stored Arrow types, links to the pinned Hub directory and prints the exact download and verification commands. Search and calculations run offline. Keep the [license and credit files](../RELEASE.md#licensing-and-attribution) with the data.
+
+The same [index](../reports/table-guide.json) ships in the wheel. Use `atompile find` for published tables and `atompile list` for upstream source objects. All search words must match somewhere in the edition, configuration, split or top-level column names. Each `--field` requires an exact column. A column's presence does not guarantee a non-null measurement. See [label coverage](#which-measurements-occur-together) before choosing a training set.
+
+```sh
+atompile find --field positions_angstrom --field forces_ev_a
+atompile find load_work_ev --split test
+atompile find --edition atompile --config frames --split pool --schema
+atompile find --edition repairs --config edits --split test --commands
+```
+
+The last command prints a recipe for the first row, using the scripts from the checkout. Add `--take 500` to ask for 500 rows, `--offset 1000` to begin at row 1,000 counting from zero, or `--all-rows` for the rest of that split. `--json` includes the machine-readable plan, columns and pinned revision for every match. Nothing in `find` fetches or executes the recipes.
+
+**Why can one row cost 52.86 MB?** In `atompile/frames/pool` the first row shares a Parquet file with many others. Requests fetch every shard the range touches. In an empty directory the same one-row request for `repairs/edits/test` takes 840,620 bytes including the two manifests, source credits, license and action definitions. When several requests share a folder, use the printed `--plan` command to account for files already present. The byte limit applies after fetching the manifests. Network overhead varies.
+
+```sh
+python scripts/download_tables.py repairs --table edits test --take 1 --limit-mb 1
+atompile inspect artifacts/tables/repairs edits test --take 1 --columns id policy code
+```
+
+`inspect` prints stored binary values as JSON objects with a `$base64` key. For native bytes, use the [Python reader](#read-a-few-rows-before-copying-everything). The guide indexes splits separately, including related examples shared across editions. Do not add their row counts to estimate unique machines.
+
+To recreate the page from the checked-in index, the first command needs no network or datasets. To verify the entire [directory builder](../scripts/table_guide.py), start with complete copies of the v1 datasets and the later datasets in their default folders. The second command fetches missing manifests into `artifacts/tables` and verifies each local Parquet shard's hash, count, field names and types against the index. Omit `--fetch-manifests` to work strictly offline when the manifests are present.
+
+```sh
+python scripts/table_guide.py --from-index --page examples/data/local-tables.html
+python scripts/table_guide.py --verify --page examples/data/tables.html --fetch-manifests
+```
 
 ## Which sources supplied the training examples?
 

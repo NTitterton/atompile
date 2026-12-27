@@ -2493,3 +2493,7 @@ The [trained mounting target](repair-training.md#which-second-attempts-won-the-f
 ## 2026-12-27 · Separate output travel from speed variation
 
 On the nominal example, [speed variation accounted for 8.77 eV](permanent.md#did-the-load-receive-less-work-because-the-output-slowed-down) of the 9.11 eV difference in brake work. The Mac reproduced the recorded metrics and checked the angular increments on all 12 full traces. Spark reintegration disagreed with the strict check of stored energy by up to 5.85 × 10⁻⁹ eV. It passed the separate angle and admissibility check. Added a comparison on common passes across the four panels while the remaining tests were running. It uses the same installation draws and leaves the primary endpoint unchanged.
+
+## 2026-12-27 · Search the public editions without a download
+
+Indexed 433 table splits in the 27 published dataset editions. The [guide](data.md#find-a-table-before-downloading) checked 5,621 Parquet shards across both release series and found 154 distinct ordered schemas. Verified the fresh transfer sizes for 959 row ranges against the downloader. The page returned matching commands and byte counts in both navigation layouts. A fresh wheel with no Torch installation read the same index and a downloaded repair edit. The 29 CLI, reader and partial download checks passed.

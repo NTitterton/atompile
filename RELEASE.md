@@ -42,6 +42,8 @@ The archived cards originally described a private candidate. Publication added t
 
 ## Download selected tables
 
+Use the [table guide](examples/data/tables.html) or [search offline](docs/data.md#find-a-table-before-downloading) with `atompile find --field forces_ev_a`. Both show the whole-shard download size for a row range.
+
 For the gear experiments, **41.59 MB** covers all 100 rotor records across the three parts tables, 5,120 reference reducer trials, their selection and grading records, both manifests, the data license and source notices. Some rotor shapes appear in several tables. With the Hub extra installed, run the following from the checkout.
 
 ```sh

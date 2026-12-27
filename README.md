@@ -16,7 +16,7 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 
 | Product | What you can do | Guide |
 | --- | --- | --- |
-| **AtomPile** | Explore 36 million structures drawn from 2.268 TB of verified inputs, train on worked designs or learn from duels | [Interactive breakdown](examples/data/breakdown.html) · [Reader and training guide](docs/data.md) · [After v1](docs/data.md#what-came-after-v1) |
+| **AtomPile** | Explore 36 million structures drawn from 2.268 TB of verified inputs, train on worked designs or learn from duels | [Find a table](examples/data/tables.html) · [Interactive breakdown](examples/data/breakdown.html) · [Reader and training guide](docs/data.md) · [After v1](docs/data.md#what-came-after-v1) |
 | **Designer** | Run GPT-OSS-120B with a trained adapter, or replay its saved predictions on a CPU | [Model comparison](docs/comparison.md) · [Training pipeline](docs/training.md#how-the-seven-adapters-fit-together) · [Run sizes](docs/training.md#how-much-training-ran-on-the-spark) · [Use the Spark](docs/training.md#run-one-design-on-the-spark) |
 | **Environment** | Play against frozen policies, revise a mounting after a failed test or design both rotors | [Repair a machine](docs/repairs.md#make-two-edits-on-a-cpu) · [Live assembly game](examples/drive/README.md#simulate-your-own-assemblies-during-play) · [Gymnasium and PettingZoo](examples/drive/README.md#gymnasium-and-pettingzoo) · [Designer vs tester](docs/stress-play.md#play-the-training-game-from-machines-v1) · [Right-angle bearings](docs/bevel.md#play-the-bearing-game) · [Geometry programs](docs/synthesis.md) · [Motion tests](docs/motion.md) |
 

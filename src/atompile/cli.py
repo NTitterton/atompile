@@ -20,6 +20,9 @@ def parser():
     p = argparse.ArgumentParser(prog="atompile", description=__doc__)
     p.add_argument("--sources", type=Path, default=SOURCES, help="Override the bundled source lock")
     sub = p.add_subparsers(required=True, dest="command")
+    from . import guide
+
+    guide.configure(sub)
     view = sub.add_parser("inspect", help="List snapshot tables, check a schema or read rows")
     view.add_argument("snapshot", type=Path, help="Directory containing manifest.json")
     view.add_argument("config", nargs="?", help="One dataset configuration")
@@ -326,6 +329,15 @@ def listing(shards, args):
     print(f"{len(shards)} remote objects. {sum(s.size for s in shards):,} source bytes.")
 
 
+def binary_cell(value):
+    """Retain byte strings such as compressed session receipts in JSON Lines."""
+    import base64
+
+    if isinstance(value, bytes):
+        return {"$base64": base64.b64encode(value).decode("ascii")}
+    raise TypeError("Expected a JSON value or binary column")
+
+
 def inspect_table(args):
     from .snapshot import Snapshot
 
@@ -346,7 +358,7 @@ def inspect_table(args):
             args.config, args.split, columns=args.columns, offset=args.offset, take=args.take
         ):
             for row in batch.to_pylist():
-                print(json.dumps(row, ensure_ascii=False, allow_nan=False))
+                print(json.dumps(row, ensure_ascii=False, allow_nan=False, default=binary_cell))
     else:
         rows = book.tables(args.config, args.split)
         print(f"{'Configuration':30} {'Split':16} {'Rows':>13} {'Shards':>7} {'Bytes':>16}")
@@ -358,6 +370,10 @@ def inspect_table(args):
 
 
 def run(args):
+    if args.command == "find":
+        from . import guide
+
+        return guide.show(args)
     if args.command == "question":
         from .question import export
 
