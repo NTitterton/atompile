@@ -1,0 +1,1850 @@
+{
+  "study": "355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f",
+  "script": "69598a3cd5b47fa17e80b5a6f315f3dd4ed1881d3adc39f0e83dbb566f214cef",
+  "sessions": 288,
+  "duplicate_second": {
+    "base": 0,
+    "sft": 88,
+    "league": 91
+  },
+  "by_policy": {
+    "base": {
+      "repeated": 2,
+      "changed_probabilities": 2,
+      "max_probability_delta": 0.062182873487472534,
+      "changed_codes": 2,
+      "changed_builds": 2,
+      "changed_selections": 0,
+      "first_changed_field": {
+        "fault": 1,
+        "driver": 1
+      }
+    },
+    "sft": {
+      "repeated": 47,
+      "changed_probabilities": 24,
+      "max_probability_delta": 0.2494843304157257,
+      "changed_codes": 7,
+      "changed_builds": 6,
+      "changed_selections": 4,
+      "first_changed_field": {
+        "follower": 5,
+        "fault": 1,
+        "driver": 1
+      }
+    },
+    "league": {
+      "repeated": 42,
+      "changed_probabilities": 20,
+      "max_probability_delta": 0.23506683111190796,
+      "changed_codes": 10,
+      "changed_builds": 5,
+      "changed_selections": 4,
+      "first_changed_field": {
+        "follower": 5,
+        "fault": 5
+      }
+    }
+  },
+  "by_batch": {
+    "neither": {
+      "repeated": 46,
+      "changed_probabilities": 1,
+      "max_probability_delta": 5.781650543212891e-06,
+      "changed_codes": 0,
+      "changed_builds": 0,
+      "changed_selections": 0,
+      "first_changed_field": {}
+    },
+    "neighbor": {
+      "repeated": 24,
+      "changed_probabilities": 24,
+      "max_probability_delta": 0.2494843304157257,
+      "changed_codes": 11,
+      "changed_builds": 11,
+      "changed_selections": 7,
+      "first_changed_field": {
+        "follower": 9,
+        "fault": 1,
+        "driver": 1
+      }
+    },
+    "width": {
+      "repeated": 18,
+      "changed_probabilities": 18,
+      "max_probability_delta": 0.23506683111190796,
+      "changed_codes": 6,
+      "changed_builds": 0,
+      "changed_selections": 0,
+      "first_changed_field": {
+        "fault": 6
+      }
+    },
+    "both": {
+      "repeated": 3,
+      "changed_probabilities": 3,
+      "max_probability_delta": 0.15897777676582336,
+      "changed_codes": 2,
+      "changed_builds": 2,
+      "changed_selections": 1,
+      "first_changed_field": {
+        "follower": 1,
+        "driver": 1
+      }
+    }
+  },
+  "repeated": {
+    "repeated": 91,
+    "changed_probabilities": 46,
+    "max_probability_delta": 0.2494843304157257,
+    "changed_codes": 19,
+    "changed_builds": 13,
+    "changed_selections": 8,
+    "first_changed_field": {
+      "follower": 10,
+      "fault": 7,
+      "driver": 2
+    }
+  },
+  "panels": {
+    "same": {
+      "by_policy": {
+        "base": {
+          "original": {
+            "passes": 228,
+            "complete": 44,
+            "grade": 0.35213283699569503
+          },
+          "reuse": {
+            "passes": 228,
+            "complete": 44,
+            "grade": 0.35213283699569503
+          },
+          "difference": {
+            "left": 0.35213283699569503,
+            "right": 0.35213283699569503,
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "installations": 96,
+            "higher": 0,
+            "lower": 0,
+            "by_opening": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "sft": {
+          "original": {
+            "passes": 304,
+            "complete": 61,
+            "grade": 0.47022136776471085
+          },
+          "reuse": {
+            "passes": 290,
+            "complete": 59,
+            "grade": 0.4533984539784613
+          },
+          "difference": {
+            "left": 0.4533984539784613,
+            "right": 0.47022136776471085,
+            "delta": -0.016822913786249515,
+            "interval": [
+              -0.03158290936201678,
+              -0.00467515921028507
+            ],
+            "installations": 96,
+            "higher": 0,
+            "lower": 4,
+            "by_opening": [
+              -0.087104639850244,
+              0.0,
+              -0.01383284286725309,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "league": {
+          "original": {
+            "passes": 317,
+            "complete": 64,
+            "grade": 0.49280809496817457
+          },
+          "reuse": {
+            "passes": 303,
+            "complete": 62,
+            "grade": 0.4746424879372406
+          },
+          "difference": {
+            "left": 0.4746424879372406,
+            "right": 0.49280809496817457,
+            "delta": -0.018165607030934006,
+            "interval": [
+              -0.03408618703262385,
+              -0.0046147124283203835
+            ],
+            "installations": 96,
+            "higher": 0,
+            "lower": 4,
+            "by_opening": [
+              -0.10899364218560406,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "paired": {
+        "league-sft": {
+          "original": {
+            "left": 0.49280809496817457,
+            "right": 0.47022136776471085,
+            "delta": 0.02258672720346372,
+            "interval": [
+              0.0034475806081125672,
+              0.04426271599243443
+            ],
+            "installations": 96,
+            "higher": 6,
+            "lower": 2,
+            "by_opening": [
+              0.033042750870278165,
+              0.0,
+              0.10247761235050415,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reuse": {
+            "left": 0.4746424879372406,
+            "right": 0.4533984539784613,
+            "delta": 0.02124403395877922,
+            "interval": [
+              0.0038432827400415167,
+              0.0417751775394029
+            ],
+            "installations": 96,
+            "higher": 6,
+            "lower": 2,
+            "by_opening": [
+              0.011153748534918122,
+              0.0,
+              0.11631045521775722,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "sft-base": {
+          "original": {
+            "left": 0.47022136776471085,
+            "right": 0.35213283699569503,
+            "delta": 0.1180885307690158,
+            "interval": [
+              0.08628090286763691,
+              0.1510610225548751
+            ],
+            "installations": 96,
+            "higher": 32,
+            "lower": 2,
+            "by_opening": [
+              0.2577346104846763,
+              0.0,
+              0.15802476868827117,
+              0.055888274966377854,
+              0.2368835304747695,
+              0.0
+            ]
+          },
+          "reuse": {
+            "left": 0.4533984539784613,
+            "right": 0.35213283699569503,
+            "delta": 0.10126561698276627,
+            "interval": [
+              0.06983474560721976,
+              0.1340805738546886
+            ],
+            "installations": 96,
+            "higher": 28,
+            "lower": 2,
+            "by_opening": [
+              0.17062997063443225,
+              0.0,
+              0.14419192582101809,
+              0.055888274966377854,
+              0.2368835304747695,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "transfer": {
+      "by_policy": {
+        "base": {
+          "original": {
+            "passes": 215,
+            "complete": 38,
+            "grade": 0.3182287330723469
+          },
+          "reuse": {
+            "passes": 215,
+            "complete": 38,
+            "grade": 0.3182287330723469
+          },
+          "difference": {
+            "left": 0.3182287330723469,
+            "right": 0.3182287330723469,
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "installations": 96,
+            "higher": 0,
+            "lower": 0,
+            "by_opening": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "sft": {
+          "original": {
+            "passes": 281,
+            "complete": 54,
+            "grade": 0.42272553650235306
+          },
+          "reuse": {
+            "passes": 267,
+            "complete": 51,
+            "grade": 0.4023150629909442
+          },
+          "difference": {
+            "left": 0.4023150629909442,
+            "right": 0.42272553650235306,
+            "delta": -0.020410473511408855,
+            "interval": [
+              -0.03807433362387039,
+              -0.006242108351557675
+            ],
+            "installations": 96,
+            "higher": 0,
+            "lower": 4,
+            "by_opening": [
+              -0.08472608129469995,
+              0.0,
+              -0.037736759773753153,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "league": {
+          "original": {
+            "passes": 294,
+            "complete": 55,
+            "grade": 0.4389253795812307
+          },
+          "reuse": {
+            "passes": 281,
+            "complete": 53,
+            "grade": 0.4208376633739612
+          },
+          "difference": {
+            "left": 0.4208376633739612,
+            "right": 0.4389253795812307,
+            "delta": -0.01808771620726938,
+            "interval": [
+              -0.03469851179597771,
+              -0.0038403362935694033
+            ],
+            "installations": 96,
+            "higher": 0,
+            "lower": 4,
+            "by_opening": [
+              -0.10852629724361627,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "paired": {
+        "league-sft": {
+          "original": {
+            "left": 0.4389253795812307,
+            "right": 0.42272553650235306,
+            "delta": 0.016199843078877597,
+            "interval": [
+              -0.003894223174929301,
+              0.037697267462370336
+            ],
+            "installations": 96,
+            "higher": 6,
+            "lower": 2,
+            "by_opening": [
+              0.019304734734640297,
+              0.0,
+              0.0778943237386253,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reuse": {
+            "left": 0.4208376633739612,
+            "right": 0.4023150629909442,
+            "delta": 0.018522600383017073,
+            "interval": [
+              -0.001316962036871021,
+              0.03975989556710382
+            ],
+            "installations": 96,
+            "higher": 6,
+            "lower": 2,
+            "by_opening": [
+              -0.004495481214276009,
+              0.0,
+              0.11563108351237845,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "sft-base": {
+          "original": {
+            "left": 0.42272553650235306,
+            "right": 0.3182287330723469,
+            "delta": 0.10449680343000615,
+            "interval": [
+              0.07241457434632488,
+              0.13834277568829417
+            ],
+            "installations": 96,
+            "higher": 28,
+            "lower": 6,
+            "by_opening": [
+              0.26219238693948943,
+              0.0,
+              0.13450310768645213,
+              0.05485015016073936,
+              0.17543517579335605,
+              0.0
+            ]
+          },
+          "reuse": {
+            "left": 0.4023150629909442,
+            "right": 0.3182287330723469,
+            "delta": 0.08408632991859732,
+            "interval": [
+              0.05388070575595058,
+              0.11612859015073537
+            ],
+            "installations": 96,
+            "higher": 24,
+            "lower": 6,
+            "by_opening": [
+              0.17746630564478946,
+              0.0,
+              0.09676634791269897,
+              0.05485015016073936,
+              0.17543517579335605,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "repair.001.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.001.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.001.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.001.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.002.sft",
+      "first": "005000060000000000",
+      "second": "005000059000000000",
+      "first_difference": "follower",
+      "max_probability_delta": 0.1561947762966156,
+      "different_build": true,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.002.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.005.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.005.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.005.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.005.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.006.sft",
+      "first": "005000000000000000",
+      "second": "005000059000000000",
+      "first_difference": "follower",
+      "max_probability_delta": 0.05632829666137695,
+      "different_build": true,
+      "different_selection": true,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.006.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.007.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.007.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.007.league",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.007.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.008.sft",
+      "first": "005000060000000000",
+      "second": "005000060000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.09181684255599976,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.008.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.008.league",
+      "first": "005000060000000000",
+      "second": "005000060000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.03468143939971924,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.009.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.011.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.011.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.011.league",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 5.781650543212891e-06,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.011.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.013.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.013.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.013.league",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.013.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.017.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.026015587151050568,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.017.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.017.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.03352274000644684,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.017.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.018.sft",
+      "first": "005000000000000000",
+      "second": "005000000000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0579327791929245,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.018.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.018.league",
+      "first": "005000000000000000",
+      "second": "005000059000000000",
+      "first_difference": "follower",
+      "max_probability_delta": 0.07292488217353821,
+      "different_build": true,
+      "different_selection": true,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.019.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.019.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.11995571851730347,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.019.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.019.league",
+      "first": "000000059000000000",
+      "second": "005000059000000000",
+      "first_difference": "fault",
+      "max_probability_delta": 0.17274940013885498,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.019.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.023.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.03249436616897583,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.023.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.023.league",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.03339618444442749,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.023.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.024.league",
+      "first": "005000000000000000",
+      "second": "005000059000000000",
+      "first_difference": "follower",
+      "max_probability_delta": 0.19016024470329285,
+      "different_build": true,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.025.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.025.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.025.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.025.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.025.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.029.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.029.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.029.league",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.029.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.030.base",
+      "first": "000000000000000000",
+      "second": "001001001001001001",
+      "first_difference": "fault",
+      "max_probability_delta": 0.062182873487472534,
+      "different_build": true,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.030.sft",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.031.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.031.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.031.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.031.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.032.sft",
+      "first": "005000060000000000",
+      "second": "005000060000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.1284450888633728,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.032.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.032.league",
+      "first": "005000060000000000",
+      "second": "005000060000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.09011530876159668,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.033.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.035.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.035.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.035.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.035.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.036.base",
+      "first": "000000000000000000",
+      "second": "000001001001000010",
+      "first_difference": "driver",
+      "max_probability_delta": 0.06089627742767334,
+      "different_build": true,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.036.sft",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.036.league",
+      "first": "005000000000000000",
+      "second": "005000000000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.13254472613334656,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.037.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.037.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.037.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.037.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.037.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.038.sft",
+      "first": "005000060000000000",
+      "second": "005000059000000000",
+      "first_difference": "follower",
+      "max_probability_delta": 0.1955864131450653,
+      "different_build": true,
+      "different_selection": true,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.038.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.041.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.041.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.041.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.041.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.042.sft",
+      "first": "005000000000000000",
+      "second": "005000000000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.038871586322784424,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.042.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.042.league",
+      "first": "005000000000000000",
+      "second": "005000000000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.06962457299232483,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.043.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.043.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.043.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.043.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.043.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.047.sft",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.047.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.047.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.047.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.048.sft",
+      "first": "005000000000000000",
+      "second": "005000000000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.11730951070785522,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.048.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.048.league",
+      "first": "005000000000000000",
+      "second": "005000059000000000",
+      "first_difference": "follower",
+      "max_probability_delta": 0.0936642587184906,
+      "different_build": true,
+      "different_selection": true,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.049.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.049.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.049.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.049.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.049.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.050.sft",
+      "first": "005000060000000000",
+      "second": "005000060000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.2494843304157257,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.050.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.053.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.053.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.053.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.053.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.055.sft",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.055.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.055.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.055.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.059.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.059.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.059.league",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.059.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.060.league",
+      "first": "005000000000000000",
+      "second": "005000000000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.04015657305717468,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.061.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.061.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.061.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.061.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.061.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.062.sft",
+      "first": "005000060000000000",
+      "second": "005000060000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.07448500022292137,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.062.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.065.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.22491911053657532,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.065.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.065.league",
+      "first": "000000059000000000",
+      "second": "005000059000000000",
+      "first_difference": "fault",
+      "max_probability_delta": 0.23506683111190796,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.065.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.067.sft",
+      "first": "005000059000000000",
+      "second": "000000059000000000",
+      "first_difference": "fault",
+      "max_probability_delta": 0.17398536205291748,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.067.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.067.league",
+      "first": "005000059000000000",
+      "second": "000000059000000000",
+      "first_difference": "fault",
+      "max_probability_delta": 0.1577795147895813,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.067.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.071.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.024488210678100586,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.071.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.071.league",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.024567514657974243,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.071.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.073.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0921122133731842,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.073.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.073.league",
+      "first": "000000059000000000",
+      "second": "005000059000000000",
+      "first_difference": "fault",
+      "max_probability_delta": 0.08090761303901672,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.073.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.076.sft",
+      "first": "005005059000000000",
+      "second": "005000059000000000",
+      "first_difference": "driver",
+      "max_probability_delta": 0.15897777676582336,
+      "different_build": true,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.076.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.077.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.025768518447875977,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.077.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.077.league",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.016435861587524414,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.077.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.079.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.13394027948379517,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.079.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.079.league",
+      "first": "000000059000000000",
+      "second": "005000059000000000",
+      "first_difference": "fault",
+      "max_probability_delta": 0.17427203059196472,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        832
+      ],
+      "neighbor": "repair.079.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.080.sft",
+      "first": "005000060000000000",
+      "second": "005000060000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.11378413438796997,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.080.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.083.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.083.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.083.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.083.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.084.sft",
+      "first": "005000000000000000",
+      "second": "005000059000000000",
+      "first_difference": "follower",
+      "max_probability_delta": 0.0677710771560669,
+      "different_build": true,
+      "different_selection": true,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.084.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.084.league",
+      "first": "005000000000000000",
+      "second": "005000059000000000",
+      "first_difference": "follower",
+      "max_probability_delta": 0.15486498177051544,
+      "different_build": true,
+      "different_selection": true,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.085.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.085.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.085.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.085.league",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.085.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.089.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.089.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.089.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.089.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.090.sft",
+      "first": "005000000000000000",
+      "second": "005000059000000000",
+      "first_difference": "follower",
+      "max_probability_delta": 0.07513038069009781,
+      "different_build": true,
+      "different_selection": true,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.090.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.090.league",
+      "first": "005000000000000000",
+      "second": "005000059000000000",
+      "first_difference": "follower",
+      "max_probability_delta": 0.2109365612268448,
+      "different_build": true,
+      "different_selection": true,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.091.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.091.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.091.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.091.league",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.091.sft",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.092.sft",
+      "first": "005000060000000000",
+      "second": "005000060000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.12663842737674713,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.092.base",
+      "neighbor_changed": true
+    },
+    {
+      "id": "repair.095.sft",
+      "first": "000000059000000000",
+      "second": "000000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.095.league",
+      "neighbor_changed": false
+    },
+    {
+      "id": "repair.095.league",
+      "first": "005000059000000000",
+      "second": "005000059000000000",
+      "first_difference": null,
+      "max_probability_delta": 0.0,
+      "different_build": false,
+      "different_selection": false,
+      "widths": [
+        848,
+        848
+      ],
+      "neighbor": "repair.095.sft",
+      "neighbor_changed": false
+    }
+  ]
+}

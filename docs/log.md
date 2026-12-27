@@ -2469,3 +2469,7 @@ Both greedy turns [diagnosed clearance and retained the failed opening](repair-t
 ## 2026-12-27 · Check which labels the three adapters recovered
 
 Scored every field on 1,152 validation prompts. Random, Gain and Preference [recovered 3, 2 and 0 improving commands](repair-credit.md#how-many-useful-edits-did-the-models-reproduce) out of 549. All 222 exact matches for Preference kept the parent machine. Both hosts checked the grouping. A second replay from the public Rivals and Repair Credit releases reproduced the report.
+
+## 2026-12-27 · Check greedy decoding across repeated prompts
+
+The [comparison of identical prompts](repair-training.md#does-a-repeated-prompt-always-get-the-same-answer) found 19 changed greedy codes in 91 repeats. Eight changed the selected machine. Holding answers fixed on repeated prompts reduced transfer passes by 14 for supervised and 13 for self-play. The paired interval on the difference in scores still included zero. Both computers reproduced the result from the public tables and passed 14 checks.

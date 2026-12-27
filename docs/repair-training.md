@@ -314,6 +314,37 @@ nanollm repair runs/cut59 --request examples/briefs/repair.json \
     --edits 005000059000000000 --refine
 ```
 
+### Does a repeated prompt always get the same answer?
+
+No. On **91 of the 288** policy and session pairs, the first answer kept the opening. Those prompts repeated exactly. In the [saved batches](../reports/repairs-repeated.json), 19 second answers differed, 13 built a different machine and 8 changed the deployment. All eight changed the follower choice. These came from six sessions, since both policies changed on 84 and 90.
+
+| Policy | Identical prompts | Different codes on those prompts | Different selected machines | Second proposal repeated either earlier build, all sessions |
+| --- | ---: | ---: | ---: | ---: |
+| Base | 2 | 2 | 0 | 0/96 |
+| Supervised | 47 | 7 | 4 | 88/96 |
+| Self-play | 42 | 10 | 4 | 91/96 |
+
+For the first 35 layers, [the generator](../src/nanollm/workshop/generate.py) pads each group of 24 inputs to one width and runs them in pairs. Among the 46 repeats with both the same width and the same neighboring prompt, the largest absolute probability change for any legal action was 0.00000579 or less. No decision changed. When only the neighbor changed, 11 of 24 codes differed. When only the padded width changed, 6 of 18 differed. When both changed, 2 of 3 differed. We compare probabilities only through the first different token. Later choices condition on different prefixes.
+
+These are associations within the original batches. Other prompts and the numerical work performed in the final layer can also change. Identical greedy answers in the single-request demonstration and exact replays of a saved batch are compatible with different outputs when regrouping examples.
+
+We tested a simple deployment rule after seeing the repeated hold. Reuse the first answer exactly if the second prompt repeats. It must leave the machine unchanged again. In that case read the already measured 5 fs results for the opening. Keep every other recorded choice, including the first answer even when its batch also contained one of the affected requests. This calculation does not predict the output of another GPU or a fresh batch.
+
+| After remounting | Recorded passes | With reuse | Recorded score | Score with reuse |
+| --- | ---: | ---: | ---: | ---: |
+| Base | 215 | 215 | 0.31823 | 0.31823 |
+| Supervised | 281 | 267 | 0.42273 | 0.40232 |
+| Self-play | 294 | 281 | 0.43893 | 0.42084 |
+
+The paired difference between self-play and supervised moved from +0.01620 [−0.00389, +0.03770] to +0.01852 [−0.00132, +0.03976]. There are 384 launches per row and the intervals resample the 96 sessions by opening. This sensitivity check leaves the primary result unchanged.
+
+To reproduce [the audit](../scripts/workshop/repeats.py) with the training extra, download the `sessions`, `edits` and `deployed` tables from the test split. No base weights are needed. The same calculation with `--reset` applies to the second 96 once Repair Episodes is available.
+
+```sh
+python scripts/download_tables.py repairs --table sessions test --table edits test --table deployed test
+python scripts/workshop/repeats.py --root artifacts/tables --verify
+```
+
 ### Use an existing Transformers model
 
 If GPT-OSS-120B already fits on your inference machine, [RepairPolicy](../src/nanollm/workshop/transformers_policy.py) can attach the PEFT weights to a loaded causal language model. Start in the project checkout with the `train` extra. Provide a fresh GPT-OSS-120B `base` and its matching Transformers `tokenizer` from [the pinned revision](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a). Load the exact local package with `python scripts/download_experiments.py repair`. Set `MODEL` to its manifest digest.
