@@ -102,6 +102,20 @@ done
 
 Use the same host for repeated measurements of an installation wherever possible. The trajectory records include source and library hashes. Differences between architectures can affect sensitive turns even with the same source and timestep.
 
+### What survived validation?
+
+All 78 candidates completed the [selection procedure](../reports/rivals-selection.json) on the same 24 installations, for 7,488 launches. Each cell below gives the best average unshaped score among six candidates. The best original build scored **0.5155**. The numbers here determined the selections.
+
+| Seed | Local | Frozen | Direct | League |
+| ---: | ---: | ---: | ---: | ---: |
+| 121376 | 0.4646 | 0.5889 | 0.5658 | 0.6032 |
+| 584492 | 0.4167 | 0.5617 | 0.5357 | 0.6116 |
+| 725903 | 0.5615 | 0.5148 | 0.6198 | 0.6183 |
+
+Every frozen, direct and league run selected the **same two cuts**, driver 0 and follower 59. Their mountings differ. The three league runs selected spacings between 81.34 and 81.57 Å and axial offsets between −5.81 and −5.44 Å. Two direct runs put the follower on the positive side instead. A difference between these policies on the primary test would reflect a choice of mounting at fixed tooth geometry.
+
+There are 13 different selections including the reference. Restoring both sets of teeth gives 13 more machines. We committed these selections and all 48 challenge installations with SHA-256 `b1e9bad34e16afdfde6aca26d92e57a7361d15efcbcc11eb8af0f205b10e67c4` before testing.
+
 ## Check a comparison
 
 Once every part of the panel is present on one host, use the seal from selection. The [analysis](../src/nanollm/rival/results.py) reconstructs the training returns, challenger probabilities, promoted edits and evaluation contrasts. The raw trajectory step count covers direct computations even when one installed machine represents several named policies. Policy averages give all three seeds equal weight regardless of shared designs.

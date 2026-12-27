@@ -2272,3 +2272,7 @@ Both hosts verified the [fragment measurements](bevel-forces.md#does-a-larger-fr
 ## 2026-12-27 · Share the forces with the original coordinates
 
 Published [Bevel Forces](https://huggingface.co/datasets/nicktitterton/atompile/tree/305a0a0361fee8263ea2aeb44c823d3e81ec7236). The two local audits matched, including the signed projections, member identities and derivative flags. ASE read all 2,032 member predictions. A public download reproduced the 535,857,512-byte source snapshot. An independent Datasets client opened the public table and matched the first three diagnostic rows.
+
+## 2026-12-27 · Fix the machines before testing
+
+Verified all 7,488 [validation launches](rivals.md#what-survived-validation). All nine runs with a learned designer selected the same pair of cuts. The selected spacings, offsets and registers varied. Locked the original reference, 12 trained or searched builds and 48 stress tests. The next comparison measures these machines without further edits.
