@@ -1,5 +1,5 @@
 {
-  "registry": "00a2d5780fa6971e0612ef2e3cad74ad9cf064f4f5f2a10a9296e1078f98d5c1",
+  "registry": "4d34a375e11f11abf6b77ccc7af14e12f144994111eaa18470bf85a2e92a50ca",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "static-load": {
+      "archive": "1d7909c807ebbb4c76c858e4822a15c6455d2738",
+      "public": "1312801ba92042b769ae0b9ca0b5aac0adde5110",
+      "files": 71,
+      "bytes": 533638500,
+      "git": 21,
+      "lfs": 50,
+      "manifest": "bd042106d73bf500d7ba3f207c5d9c9ed99ed2d343cd6bff9c1b91c2d3670b19",
       "license_file": "LICENSE.md"
     },
     "bevel-restart": {

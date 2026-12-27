@@ -182,3 +182,22 @@ python scripts/workshop/pack_permanent.py build --selection-sha256 "$PERMANENT"
 python scripts/workshop/pack_permanent.py audit --sha256 "$FIXED"
 python scripts/workshop/pack_permanent.py audit --sha256 "$FIXED" --verify
 ```
+
+## Can the fixed design hold torque with flexible teeth?
+
+The [stationary repair study](static-load.md#what-passed-both-tests) found that an installation can pass a rigid motion test and miss the stationary force tolerance. We added the [following comparison](../configs/fixed-load.json) while the permanent gear panels were in progress. It does not enter model selection. The [test order](../reports/fixed-load-plan.json) fixes the machines, shaft errors, loads and starting teeth before running any of these new static trials.
+
+Start with the first **16 installations** of the 192. They also occur in the finer and longer panels. Use the **unadjusted** self-play and original winners, the fixed rule, and the self-play mounting with both teeth restored. Check both load signs, giving 128 positions. Fix the core radius at 10 Å. Use the original [stationary checks](static-load.md#what-holds-the-gear) including all torque, contact and numerical limits. Omit speed and the simulated diameter error at rest. The AIREBO potential defines its own interactions.
+
+The primary measurement is the paired count of installations that hold both signs with the trained and original designs. Count failures of the original solver in the denominator. Also count how often the same machine on the same installation passes both stationary checks and all four launches on each of the three moving panels. These use different mechanical assumptions. A combined pass would still leave open what happens to the flexible teeth during a turn.
+
+With the [native builds](../AGENTS.md#which-native-code-do-i-need), run the steps below. Several workers may share `run`. Finish all of them before replaying. Use a second LAMMPS build on the same files for `replay`. Copy the resulting `reports/fixed-load-replay.json` back before `verify`.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+SEAL=d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae
+python scripts/rival/fixed_loads.py check --sha256 "$SEAL"
+python scripts/rival/fixed_loads.py run --sha256 "$SEAL"
+python scripts/rival/fixed_loads.py replay --sha256 "$SEAL"
+python scripts/rival/fixed_loads.py verify --sha256 "$SEAL"
+```

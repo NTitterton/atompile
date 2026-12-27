@@ -1,6 +1,7 @@
 """Select one permanent gear assembly from GPT-OSS self-play and evaluate it without further edits."""
 
 import argparse
+from contextlib import nullcontext
 from pathlib import Path
 
 from nanollm.rival import endurance, league
@@ -36,10 +37,13 @@ def main():
     else:
         spec = study.panel(stage, study.locked(a.selection, a.sha256))
     folder = study.directory(a.root, stage)
-    with league.lock(folder / study.mode(stage), verify=a.verify):
+    mode = study.mode(stage)
+    # The endurance evaluator takes its own directory lock. Acquiring it twice
+    # via separate descriptors makes a single writer contend with itself.
+    with nullcontext() if mode == "endurance" else league.lock(folder / mode, verify=a.verify):
         endurance.assess(
             folder,
-            study.mode(stage),
+            mode,
             spec,
             a.workers,
             verify_only=a.verify,

@@ -143,6 +143,23 @@ done
 python scripts/rival/repair_loads.py summary --sha256 "$SEAL" --control-sha256 "$CONTROLS" --verify
 ```
 
+### Did the repaired machines hold the stationary load?
+
+**Self-play and imitation made identical choices on all 18 installations.** Both held the load in both directions on 11. Four installations passed with the opening and failed with both trained policies. There was no change the other way. At nine installations these policies retained the original machine.
+
+| Policy | Positive / 18 | Negative / 18 | Both / 18 |
+| --- | ---: | ---: | ---: |
+| Opening | 18 | 15 | 15 |
+| GPT-OSS-120B before training | 18 | 15 | 15 |
+| Imitation | 15 | 14 | 11 |
+| Self-play | 15 | 14 | 11 |
+| 95B with readings | 18 | 15 | 15 |
+| Rule | 17 | 15 | 14 |
+
+Sharing identical measurements left 41 installed builds and 82 signed trials. All reached the solver. Of the 10 failed trials, nine exceeded the tolerance for residual forces on unconstrained atoms, two missed the torque tolerance and two reached the angle limit. These causes overlap. A solver that stops with residual forces above tolerance leaves the equilibrium unresolved. It does not show that a tooth broke.
+
+The [result](../reports/repair-load.json) covers 67,210 force evaluations. A [second LAMMPS build](../reports/repair-load-replay.json) recomputed the endpoints of every trial. The largest discrepancy in atomic force was below 2 × 10⁻¹⁰ eV/Å. Replaying the same potential checks the calculation. Establishing its physical accuracy would require independent evidence.
+
 ### Read both static panels
 
 The full release puts the permanent designs in `test` and the repair sessions in a separate split called `repair`. The pilot stays in `diagnostic`. Within each split join `trials` and `atoms` on `id`. The `designs` list in the repair split contains one or more labels such as `002/league`, meaning the third deployment after 120B self-play. Each of the six players has two signed trials per session after expanding shared measurements.
@@ -176,6 +193,8 @@ python scripts/rival/seat_package.py audit --selection-sha256 "$RIVALS" \
 
 ## Can the same repair hold torque and complete a turn?
 
+These [stationary trials](https://huggingface.co/datasets/nicktitterton/atompile/tree/static-load) and the [moving starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) are public. The two tables needed for this comparison total 2,962,454 bytes with their manifests.
+
 Use two `trials` tables to test both requirements. A **hold** needs equilibrium in both directions with the flexible teeth. A **turn** needs all four 5 fs launches to pass the [rigid motion tests](motion.md#work-and-admissibility), starting from rest and at speed in both directions. Keep the force tolerance failures visible. This is a descriptive comparison added after the transfer results. It has no role in assigning a repair or selecting a checkpoint.
 
 The [reader](../scripts/rival/hold_and_turn.py) matches `000/league` to `transfer.000.league`, and similarly for each session and player. It requires exact agreement on both cuts, register, starting tooth, installed separation, axial offset and signed load. Within an installation all players must face the same speed and interaction scale during motion. The stationary calculation uses standard diameters. The force fields and mechanical constraints differ. Passing both checks still leaves the motion of a flexible gear untested.
@@ -187,3 +206,25 @@ python scripts/download_tables.py repairs --out artifacts/tables --table trials 
 python scripts/download_tables.py static-load --out artifacts/tables --table trials repair --limit-mb 4
 python scripts/rival/hold_and_turn.py --root artifacts/tables --verify
 ```
+
+### What passed both tests?
+
+**12 of 41 installed builds met both criteria.** This count gives each distinct machine on each installation one vote. Of the 31 that held both signs, 19 missed at least one moving start. Five more passed all four starts but failed the stationary check. All five failures were solely due to unresolved atomic forces. A longer relaxation might change these five classifications.
+
+| Policy | Held and turned | Held only | Turned only | Neither |
+| --- | ---: | ---: | ---: | ---: |
+| Opening | 4 | 11 | 2 | 1 |
+| GPT-OSS-120B before training | 3 | 12 | 2 | 1 |
+| Imitation | 6 | 5 | 4 | 3 |
+| Self-play | 6 | 5 | 4 | 3 |
+| 95B with readings | 4 | 11 | 2 | 1 |
+| Rule | 7 | 7 | 3 | 1 |
+| **Distinct installations and builds** | **12** | **19** | **5** | **5** |
+
+These are 18 sessions per policy. The same hardware can appear on several rows. The [paired records](../reports/hold-and-turn.json) identify the policies, both static trials and every failed start. In session 0 the opening held the load but failed all four starts. The [energy and force checks](#did-the-repaired-machines-hold-the-stationary-load) and a complete turn answer different mechanical questions.
+
+## Does another relaxation resolve the borderline cases?
+
+Every stationary trial that failed **only** the residual force check stopped at a relative energy tolerance. There are 30 of these in `test` and eight in `repair`. At the scale of the total energy the remaining differences can be very small. The five builds that passed every start but missed the stationary criteria are among these cases.
+
+We will give **all 38** a second local minimization from their archived endpoint. Subtract the starting field energy as a constant in the objective. Keep the original load, angle limits and all original acceptance thresholds. Allow at most 200 additional iterations. Retain the endpoint of lowest loaded potential, including the original endpoint. Repeat the angular probes, contact and force checks. Report all new outcomes separately as a numerical sensitivity check, without changing the primary counts or overwriting any deposited record. Apply the same procedure to any trials that miss only the force check in the [fixed gear test](permanent.md#can-the-fixed-design-hold-torque-with-flexible-teeth).

@@ -1,0 +1,21 @@
+{
+  "version": "fixed-load-v1",
+  "permanent": "d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae",
+  "settings": "9320099b54d53a581d90a3f94569e8a0cb13f64a59347d78c897bec69651c495",
+  "count": 16,
+  "directions": [
+    1,
+    -1
+  ],
+  "core_a": 10,
+  "roles": [
+    "trained",
+    "original",
+    "rule",
+    "trained_intact"
+  ],
+  "question": "Does the unadjusted installation from GPT-OSS self-play hold both signs of the same load with flexible teeth, as well as running under the rigid motion tests?",
+  "sampling": "Use the first 16 test installations in Permanent, including identical initial tooth, center errors and load. Set pitch error and diameter error to zero only for the stationary test. The potential has its own interactions. This subset is also present in the finer and longer panels. No substitutions or selection on results.",
+  "primary": "Count paired outcomes for holding both load signs at 10 Å core radius, trained versus original. Keep the full original static criteria, including failures to converge. Report the rule and restoration of intact teeth on the trained mounting separately. Never replace any original measurement with a later numerical sensitivity check.",
+  "secondary": "For each machine, count installations passing both stationary directions, all four starts in each of test, refine and endurance, and their intersection. Report each missed check. This is a descriptive follow-up motivated by numerical failures in the earlier static study. It does not change the permanent gear comparison."
+}

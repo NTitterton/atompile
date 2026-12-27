@@ -1,0 +1,1649 @@
+{
+  "protocol": "9aa7cc5a8fdd240e590962f65586588afd27634c574df78377f65d2c7fe2360f",
+  "schema": {
+    "settings": "9320099b54d53a581d90a3f94569e8a0cb13f64a59347d78c897bec69651c495",
+    "source": {
+      "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+      "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+      "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+      "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+      "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+      "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+      "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+      "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+      "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+      "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+      "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+      "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+      "loading.py": "739ac7ea073b227c39b89ab215780b3ee9975f141c9e8dd664e6b1411552fa87",
+      "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+      "seating.py": "fff5d92199a677c37daf345ef1b386e417f06d696fa5188bc99cb9f47179a5bc",
+      "seat_checks.py": "688ea8e04ac913f9608d7ab6fb83e9daef7c648e895c3e535ac5ac36b4da167b",
+      "stationary.py": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+      "lammps.py": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346",
+      "mechanics.py": "b1f545ad4940f39dad5a312ea46db8950f4884b28796919ab7a28fbb275505e5",
+      "elastic.py": "668da6fb9739beab224fb2e59dd887709a41118c2905a95bfc6d62c2ea0ab18e",
+      "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4"
+    }
+  },
+  "source": "6ee8300e18fd10684a23a7a82d08bde69bb3c14f93f226077940e48e799a5e1f",
+  "selection": "d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae",
+  "panels": {
+    "test": "7e594a9ba1f78c60270e7c2d2183fec53aa06210cfa8c5a0272157e5df148e7a",
+    "refine": "9c4f9726234e4577a0f41e4833716a453e589964e9e6b5216b42c05753d497a6",
+    "endurance": "15c93299780f178fe3b2590b1da7f0fb985d717ad6c5dedb756972765e903f72"
+  },
+  "study": {
+    "roles": [
+      "trained",
+      "original",
+      "rule",
+      "trained_intact"
+    ],
+    "designs": [
+      [
+        0,
+        59,
+        81.5,
+        -5.75,
+        5
+      ],
+      [
+        0,
+        59,
+        82.1,
+        -2.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.6,
+        -4.0,
+        0
+      ],
+      [
+        0,
+        0,
+        81.5,
+        -5.75,
+        5
+      ]
+    ],
+    "challenges": [
+      {
+        "start": 4,
+        "span": 0.026318219942270904,
+        "axial": -0.7159082474271483,
+        "load": -0.6546241361655483,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 5,
+        "span": -0.10456221248283093,
+        "axial": -0.536568689192696,
+        "load": 0.502546265333395,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 7,
+        "span": -0.04522329646087209,
+        "axial": -0.9200288420977427,
+        "load": -0.35849305903828954,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 3,
+        "span": 0.24020591110213685,
+        "axial": -0.218778449115566,
+        "load": 0.2792636016880643,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 1,
+        "span": -0.20219523040548948,
+        "axial": -0.510984789621477,
+        "load": -0.14486659761708043,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 3,
+        "span": 0.551586775776586,
+        "axial": -0.061060878875866864,
+        "load": -0.89428254643436,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 0,
+        "span": 0.4295095958855746,
+        "axial": 0.5286010473279801,
+        "load": -0.1005035077350378,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 7,
+        "span": 0.46562870426201663,
+        "axial": -0.6085912997500325,
+        "load": 0.7384666351379952,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 4,
+        "span": -0.5447868145745547,
+        "axial": 0.4292060162082325,
+        "load": 0.12032138223040012,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 6,
+        "span": -0.5169246805212475,
+        "axial": -0.46409424824769396,
+        "load": -0.7472817579394944,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 4,
+        "span": -0.5301588084264721,
+        "axial": 0.13319910893402254,
+        "load": 0.2724490361999854,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 6,
+        "span": 0.10180470026699462,
+        "axial": -0.7375161757808197,
+        "load": 0.023946133701947536,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 0,
+        "span": -0.9807772461314894,
+        "axial": 0.4207385179737755,
+        "load": -0.3579633277304757,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 0,
+        "span": -0.7457236147075246,
+        "axial": 0.6439592849280016,
+        "load": 0.8358804690933401,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 3,
+        "span": -0.37289151185049607,
+        "axial": -0.11327284914655311,
+        "load": -0.7149616979640052,
+        "pitch": 0.0,
+        "diameter": 0.0
+      },
+      {
+        "start": 3,
+        "span": 0.6334031217713838,
+        "axial": -0.2679785032874855,
+        "load": -0.6086552214945364,
+        "pitch": 0.0,
+        "diameter": 0.0
+      }
+    ],
+    "jobs": [
+      {
+        "installation": 0,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "000/trained"
+        ]
+      },
+      {
+        "installation": 0,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "000/original"
+        ]
+      },
+      {
+        "installation": 0,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "000/rule"
+        ]
+      },
+      {
+        "installation": 0,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "000/trained_intact"
+        ]
+      },
+      {
+        "installation": 0,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "000/trained"
+        ]
+      },
+      {
+        "installation": 0,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "000/original"
+        ]
+      },
+      {
+        "installation": 0,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "000/rule"
+        ]
+      },
+      {
+        "installation": 0,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "000/trained_intact"
+        ]
+      },
+      {
+        "installation": 1,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "001/trained"
+        ]
+      },
+      {
+        "installation": 1,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "001/original"
+        ]
+      },
+      {
+        "installation": 1,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "001/rule"
+        ]
+      },
+      {
+        "installation": 1,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "001/trained_intact"
+        ]
+      },
+      {
+        "installation": 1,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "001/trained"
+        ]
+      },
+      {
+        "installation": 1,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "001/original"
+        ]
+      },
+      {
+        "installation": 1,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "001/rule"
+        ]
+      },
+      {
+        "installation": 1,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "001/trained_intact"
+        ]
+      },
+      {
+        "installation": 2,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "002/trained"
+        ]
+      },
+      {
+        "installation": 2,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "002/original"
+        ]
+      },
+      {
+        "installation": 2,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "002/rule"
+        ]
+      },
+      {
+        "installation": 2,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "002/trained_intact"
+        ]
+      },
+      {
+        "installation": 2,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "002/trained"
+        ]
+      },
+      {
+        "installation": 2,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "002/original"
+        ]
+      },
+      {
+        "installation": 2,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "002/rule"
+        ]
+      },
+      {
+        "installation": 2,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "002/trained_intact"
+        ]
+      },
+      {
+        "installation": 3,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "003/trained"
+        ]
+      },
+      {
+        "installation": 3,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "003/original"
+        ]
+      },
+      {
+        "installation": 3,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "003/rule"
+        ]
+      },
+      {
+        "installation": 3,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "003/trained_intact"
+        ]
+      },
+      {
+        "installation": 3,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "003/trained"
+        ]
+      },
+      {
+        "installation": 3,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "003/original"
+        ]
+      },
+      {
+        "installation": 3,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "003/rule"
+        ]
+      },
+      {
+        "installation": 3,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "003/trained_intact"
+        ]
+      },
+      {
+        "installation": 4,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "004/trained"
+        ]
+      },
+      {
+        "installation": 4,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "004/original"
+        ]
+      },
+      {
+        "installation": 4,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "004/rule"
+        ]
+      },
+      {
+        "installation": 4,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "004/trained_intact"
+        ]
+      },
+      {
+        "installation": 4,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "004/trained"
+        ]
+      },
+      {
+        "installation": 4,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "004/original"
+        ]
+      },
+      {
+        "installation": 4,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "004/rule"
+        ]
+      },
+      {
+        "installation": 4,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "004/trained_intact"
+        ]
+      },
+      {
+        "installation": 5,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "005/trained"
+        ]
+      },
+      {
+        "installation": 5,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "005/original"
+        ]
+      },
+      {
+        "installation": 5,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "005/rule"
+        ]
+      },
+      {
+        "installation": 5,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "005/trained_intact"
+        ]
+      },
+      {
+        "installation": 5,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "005/trained"
+        ]
+      },
+      {
+        "installation": 5,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "005/original"
+        ]
+      },
+      {
+        "installation": 5,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "005/rule"
+        ]
+      },
+      {
+        "installation": 5,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "005/trained_intact"
+        ]
+      },
+      {
+        "installation": 6,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "006/trained"
+        ]
+      },
+      {
+        "installation": 6,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "006/original"
+        ]
+      },
+      {
+        "installation": 6,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "006/rule"
+        ]
+      },
+      {
+        "installation": 6,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "006/trained_intact"
+        ]
+      },
+      {
+        "installation": 6,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "006/trained"
+        ]
+      },
+      {
+        "installation": 6,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "006/original"
+        ]
+      },
+      {
+        "installation": 6,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "006/rule"
+        ]
+      },
+      {
+        "installation": 6,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "006/trained_intact"
+        ]
+      },
+      {
+        "installation": 7,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "007/trained"
+        ]
+      },
+      {
+        "installation": 7,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "007/original"
+        ]
+      },
+      {
+        "installation": 7,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "007/rule"
+        ]
+      },
+      {
+        "installation": 7,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "007/trained_intact"
+        ]
+      },
+      {
+        "installation": 7,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "007/trained"
+        ]
+      },
+      {
+        "installation": 7,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "007/original"
+        ]
+      },
+      {
+        "installation": 7,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "007/rule"
+        ]
+      },
+      {
+        "installation": 7,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "007/trained_intact"
+        ]
+      },
+      {
+        "installation": 8,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "008/trained"
+        ]
+      },
+      {
+        "installation": 8,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "008/original"
+        ]
+      },
+      {
+        "installation": 8,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "008/rule"
+        ]
+      },
+      {
+        "installation": 8,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "008/trained_intact"
+        ]
+      },
+      {
+        "installation": 8,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "008/trained"
+        ]
+      },
+      {
+        "installation": 8,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "008/original"
+        ]
+      },
+      {
+        "installation": 8,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "008/rule"
+        ]
+      },
+      {
+        "installation": 8,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "008/trained_intact"
+        ]
+      },
+      {
+        "installation": 9,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "009/trained"
+        ]
+      },
+      {
+        "installation": 9,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "009/original"
+        ]
+      },
+      {
+        "installation": 9,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "009/rule"
+        ]
+      },
+      {
+        "installation": 9,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "009/trained_intact"
+        ]
+      },
+      {
+        "installation": 9,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "009/trained"
+        ]
+      },
+      {
+        "installation": 9,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "009/original"
+        ]
+      },
+      {
+        "installation": 9,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "009/rule"
+        ]
+      },
+      {
+        "installation": 9,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "009/trained_intact"
+        ]
+      },
+      {
+        "installation": 10,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "010/trained"
+        ]
+      },
+      {
+        "installation": 10,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "010/original"
+        ]
+      },
+      {
+        "installation": 10,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "010/rule"
+        ]
+      },
+      {
+        "installation": 10,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "010/trained_intact"
+        ]
+      },
+      {
+        "installation": 10,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "010/trained"
+        ]
+      },
+      {
+        "installation": 10,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "010/original"
+        ]
+      },
+      {
+        "installation": 10,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "010/rule"
+        ]
+      },
+      {
+        "installation": 10,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "010/trained_intact"
+        ]
+      },
+      {
+        "installation": 11,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "011/trained"
+        ]
+      },
+      {
+        "installation": 11,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "011/original"
+        ]
+      },
+      {
+        "installation": 11,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "011/rule"
+        ]
+      },
+      {
+        "installation": 11,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "011/trained_intact"
+        ]
+      },
+      {
+        "installation": 11,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "011/trained"
+        ]
+      },
+      {
+        "installation": 11,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "011/original"
+        ]
+      },
+      {
+        "installation": 11,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "011/rule"
+        ]
+      },
+      {
+        "installation": 11,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "011/trained_intact"
+        ]
+      },
+      {
+        "installation": 12,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "012/trained"
+        ]
+      },
+      {
+        "installation": 12,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "012/original"
+        ]
+      },
+      {
+        "installation": 12,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "012/rule"
+        ]
+      },
+      {
+        "installation": 12,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "012/trained_intact"
+        ]
+      },
+      {
+        "installation": 12,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "012/trained"
+        ]
+      },
+      {
+        "installation": 12,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "012/original"
+        ]
+      },
+      {
+        "installation": 12,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "012/rule"
+        ]
+      },
+      {
+        "installation": 12,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "012/trained_intact"
+        ]
+      },
+      {
+        "installation": 13,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "013/trained"
+        ]
+      },
+      {
+        "installation": 13,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "013/original"
+        ]
+      },
+      {
+        "installation": 13,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "013/rule"
+        ]
+      },
+      {
+        "installation": 13,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "013/trained_intact"
+        ]
+      },
+      {
+        "installation": 13,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "013/trained"
+        ]
+      },
+      {
+        "installation": 13,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "013/original"
+        ]
+      },
+      {
+        "installation": 13,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "013/rule"
+        ]
+      },
+      {
+        "installation": 13,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "013/trained_intact"
+        ]
+      },
+      {
+        "installation": 14,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "014/trained"
+        ]
+      },
+      {
+        "installation": 14,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "014/original"
+        ]
+      },
+      {
+        "installation": 14,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "014/rule"
+        ]
+      },
+      {
+        "installation": 14,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "014/trained_intact"
+        ]
+      },
+      {
+        "installation": 14,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "014/trained"
+        ]
+      },
+      {
+        "installation": 14,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "014/original"
+        ]
+      },
+      {
+        "installation": 14,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "014/rule"
+        ]
+      },
+      {
+        "installation": 14,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "014/trained_intact"
+        ]
+      },
+      {
+        "installation": 15,
+        "sign": 1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "015/trained"
+        ]
+      },
+      {
+        "installation": 15,
+        "sign": 1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "015/original"
+        ]
+      },
+      {
+        "installation": 15,
+        "sign": 1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "015/rule"
+        ]
+      },
+      {
+        "installation": 15,
+        "sign": 1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "015/trained_intact"
+        ]
+      },
+      {
+        "installation": 15,
+        "sign": -1,
+        "core": 10,
+        "candidate": 0,
+        "labels": [
+          "015/trained"
+        ]
+      },
+      {
+        "installation": 15,
+        "sign": -1,
+        "core": 10,
+        "candidate": 1,
+        "labels": [
+          "015/original"
+        ]
+      },
+      {
+        "installation": 15,
+        "sign": -1,
+        "core": 10,
+        "candidate": 2,
+        "labels": [
+          "015/rule"
+        ]
+      },
+      {
+        "installation": 15,
+        "sign": -1,
+        "core": 10,
+        "candidate": 3,
+        "labels": [
+          "015/trained_intact"
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "trained": [
+          0,
+          4
+        ],
+        "original": [
+          1,
+          5
+        ],
+        "rule": [
+          2,
+          6
+        ],
+        "trained_intact": [
+          3,
+          7
+        ]
+      },
+      {
+        "trained": [
+          8,
+          12
+        ],
+        "original": [
+          9,
+          13
+        ],
+        "rule": [
+          10,
+          14
+        ],
+        "trained_intact": [
+          11,
+          15
+        ]
+      },
+      {
+        "trained": [
+          16,
+          20
+        ],
+        "original": [
+          17,
+          21
+        ],
+        "rule": [
+          18,
+          22
+        ],
+        "trained_intact": [
+          19,
+          23
+        ]
+      },
+      {
+        "trained": [
+          24,
+          28
+        ],
+        "original": [
+          25,
+          29
+        ],
+        "rule": [
+          26,
+          30
+        ],
+        "trained_intact": [
+          27,
+          31
+        ]
+      },
+      {
+        "trained": [
+          32,
+          36
+        ],
+        "original": [
+          33,
+          37
+        ],
+        "rule": [
+          34,
+          38
+        ],
+        "trained_intact": [
+          35,
+          39
+        ]
+      },
+      {
+        "trained": [
+          40,
+          44
+        ],
+        "original": [
+          41,
+          45
+        ],
+        "rule": [
+          42,
+          46
+        ],
+        "trained_intact": [
+          43,
+          47
+        ]
+      },
+      {
+        "trained": [
+          48,
+          52
+        ],
+        "original": [
+          49,
+          53
+        ],
+        "rule": [
+          50,
+          54
+        ],
+        "trained_intact": [
+          51,
+          55
+        ]
+      },
+      {
+        "trained": [
+          56,
+          60
+        ],
+        "original": [
+          57,
+          61
+        ],
+        "rule": [
+          58,
+          62
+        ],
+        "trained_intact": [
+          59,
+          63
+        ]
+      },
+      {
+        "trained": [
+          64,
+          68
+        ],
+        "original": [
+          65,
+          69
+        ],
+        "rule": [
+          66,
+          70
+        ],
+        "trained_intact": [
+          67,
+          71
+        ]
+      },
+      {
+        "trained": [
+          72,
+          76
+        ],
+        "original": [
+          73,
+          77
+        ],
+        "rule": [
+          74,
+          78
+        ],
+        "trained_intact": [
+          75,
+          79
+        ]
+      },
+      {
+        "trained": [
+          80,
+          84
+        ],
+        "original": [
+          81,
+          85
+        ],
+        "rule": [
+          82,
+          86
+        ],
+        "trained_intact": [
+          83,
+          87
+        ]
+      },
+      {
+        "trained": [
+          88,
+          92
+        ],
+        "original": [
+          89,
+          93
+        ],
+        "rule": [
+          90,
+          94
+        ],
+        "trained_intact": [
+          91,
+          95
+        ]
+      },
+      {
+        "trained": [
+          96,
+          100
+        ],
+        "original": [
+          97,
+          101
+        ],
+        "rule": [
+          98,
+          102
+        ],
+        "trained_intact": [
+          99,
+          103
+        ]
+      },
+      {
+        "trained": [
+          104,
+          108
+        ],
+        "original": [
+          105,
+          109
+        ],
+        "rule": [
+          106,
+          110
+        ],
+        "trained_intact": [
+          107,
+          111
+        ]
+      },
+      {
+        "trained": [
+          112,
+          116
+        ],
+        "original": [
+          113,
+          117
+        ],
+        "rule": [
+          114,
+          118
+        ],
+        "trained_intact": [
+          115,
+          119
+        ]
+      },
+      {
+        "trained": [
+          120,
+          124
+        ],
+        "original": [
+          121,
+          125
+        ],
+        "rule": [
+          122,
+          126
+        ],
+        "trained_intact": [
+          123,
+          127
+        ]
+      }
+    ]
+  }
+}

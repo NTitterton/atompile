@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "static-load": {
+      "kind": "dataset",
+      "sha256": "bd042106d73bf500d7ba3f207c5d9c9ed99ed2d343cd6bff9c1b91c2d3670b19",
+      "files": 71,
+      "bytes": 533638500
+    },
     "bevel-restart": {
       "kind": "dataset",
       "sha256": "c298c168c3ba6f2bcee0d28f68d65f71a99e094808ef8043cf52bca978ba5ddc",
@@ -184,6 +190,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 1193,
-  "bytes": 8542992513
+  "files": 1264,
+  "bytes": 9076631013
 }

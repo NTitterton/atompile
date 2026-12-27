@@ -719,3 +719,22 @@ Aiming at the trained target and the rule picked the same machine in 91 sessions
 ```sh
 PICKS=c274bdc7a8cc2dd377ca22422f933c23616d9be73d64676308650f3b5d42e99f
 ```
+
+### Did the second attempt improve the repaired machine?
+
+**Aiming at the trained mounting helped. A rule using that mounting did just as well.** This first group is exploratory. The [measurements](../reports/second-attempt-first.json) include 976 additional launches at 5 fs, totaling 134,078,308 integration steps. Both computers reproduced the comparison. The Mac also read the earlier launches directly from the public [Repairs tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs), alongside the [new trials](../reports/second-attempt-first-trials.json.gz).
+
+| Strategy | Original score | Original passes / 384 | Transfer score | Transfer passes / 384 | All four on transfer / 96 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unmodified league | 0.49281 | 317 | 0.43893 | 294 | 55 |
+| Alternative token | 0.51892 | 336 | 0.45602 | 307 | 57 |
+| Original target | 0.54264 | 349 | 0.46905 | 318 | 60 |
+| **Trained target on a repeat** | **0.60137** | **357** | **0.55541** | **337** | **72** |
+| Rule with the trained mounting | 0.61881 | 364 | 0.55924 | 340 | 72 |
+| Always install 000/059 | 0.48454 | 322 | 0.48124 | 327 | 62 |
+
+**Which part helped?** Targeting the trained mounting beat targeting the best original by 0.08635 on transfer, paired 90% interval [0.05977, 0.11419]. It scored higher on 57 installations, lower on eight and tied on 31. Merely changing one token gained 0.01709 [−0.00366, 0.03879] over the unmodified league. The trained fallback trailed the rule by 0.00383 [−0.01506, 0.00810] even though both used the same target. These results give little reason to pay for two model calls on these six openings if the rule is available.
+
+**What about efficiency?** Among the 308 transfer starts that passed with both targets, the trained target delivered 13,163 eV from 19,192 eV of supply (68.59%). The original target delivered 13,293 eV from 20,466 eV (64.95%). The trained target used less input and delivered slightly less work. The score already includes failed starts. These energy fractions describe only shared successes.
+
+Try the [same intervention on a single installation](repairs.md#try-a-different-mounting-on-a-repeat). The [other group](#can-a-second-attempt-use-the-mounting-learned-in-self-play) remains the primary comparison.

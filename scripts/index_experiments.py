@@ -948,6 +948,58 @@ def restart_dataset(folder, reports, record, receipt):
         raise ValueError("Different gear force continuation or coupled motion data")
 
 
+def static_dataset(folder, reports, record, receipt):
+    import hashlib
+
+    def fingerprint(value):
+        return hashlib.sha256(
+            json.dumps(value, sort_keys=True, allow_nan=False).encode()
+        ).hexdigest()
+
+    origin = folder / "provenance"
+    audit = read(reports / "static-load-audit.json")
+    pairs = read(reports / "repair-load.json")
+    permanent = read(reports / "static-load.json")
+    plan = read(reports / "static-load-plan.json")
+    trials = read(reports / "repair-load-plan.json")
+    counts = read(folder / "manifest.json")["counts"]
+    required = dict(
+        diagnostic=1, test=len(plan["study"]["jobs"]), repair=len(trials["study"]["jobs"])
+    )
+    key = fingerprint(plan)
+    pairing = fingerprint(trials)
+    if (
+        record
+        != dict(
+            **receipt,
+            counts=counts,
+            schedule=key,
+            code=digest(Path("scripts/rival/seat_package.py")),
+            reader=digest(Path("src/nanollm/rival/seat_tables.py")),
+            vectors=permanent["vectors"],
+            repair_schedule=pairing,
+            repair_vectors=pairs["vectors"],
+        )
+        or audit["snapshot"] != receipt
+        or audit["rows"] != required["test"]
+        or audit["repairs"]["rows"] != required["repair"]
+        or audit["repairs"]["comparison"] != fingerprint(pairs)
+        or audit["comparison"] != fingerprint(permanent)
+        or pairs["sessions"] != 18
+        or read(origin / "results.json") != permanent
+        or read(origin / "repair_results.json") != pairs
+        or read(origin / "schedule.json") != plan
+        or read(origin / "repair_schedule.json") != trials
+        or plan["selection"] != digest(reports / "rivals-selection.json")
+        or pairs["selection"] != digest(reports / "repair-training-selection.json")
+        or pairs["controls"] != digest(reports / "repairs-selection.json")
+        or read(origin / "check.json") != read(reports / "static-load-replay.json")
+        or read(origin / "repair_check.json") != read(reports / "repair-load-replay.json")
+        or counts != {"trials": required, "atoms": required}
+    ):
+        raise ValueError("Different deployment, force or balance comparison")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -963,6 +1015,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "static-load": read(reports / "static-load-dataset.json"),
         "bevel-restart": read(reports / "bevel-restart-dataset.json"),
         "edit-credit": read(reports / "edit-credit-dataset.json")["dataset"],
         "rivals": read(reports / "rivals-dataset.json")["dataset"],
@@ -992,6 +1045,7 @@ def index(root, reports):
     launch_dataset(root / "bevel-launch", reports, records["bevel-launch"], out["bevel-launch"])
     force_dataset(root / "bevel-forces", reports, records["bevel-forces"], out["bevel-forces"])
     restart_dataset(root / "bevel-restart", reports, records["bevel-restart"], out["bevel-restart"])
+    static_dataset(root / "static-load", reports, records["static-load"], out["static-load"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

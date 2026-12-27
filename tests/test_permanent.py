@@ -121,3 +121,41 @@ def test_reject_overlap_and_nonfinite_candidate(monkeypatch):
         p.experiment("test", {"none": []}, challenge, {})
     with pytest.raises(ValueError, match="outside"):
         g.Build(0, 59, float("nan"), 3.0, 0)
+
+
+@pytest.mark.parametrize("mode", p.PANELS)
+@pytest.mark.parametrize("verify", [False, True])
+def test_cli_takes_one_panel_lock(tmp_path, monkeypatch, mode, verify):
+    """Exercise the real lock paths without starting a simulation."""
+    import runpy
+    import sys
+
+    from nanollm.rival import league
+
+    folder = p.directory(tmp_path, mode) / mode
+    if verify:
+        folder.mkdir(parents=True)
+    argv = ["scripts/workshop/permanent.py", mode, "--root", str(tmp_path), "--sha256", "a" * 64]
+    monkeypatch.setattr(sys, "argv", argv + (["--verify"] if verify else []))
+    monkeypatch.setattr(p, "locked", lambda *_: {})
+    monkeypatch.setattr(p, "panel", lambda *_: ({"stage": mode}, [], [None]))
+
+    class AtSimulationStart(Exception):
+        pass
+
+    def check_access():
+        with pytest.raises(BlockingIOError), league.lock(folder, verify=False):
+            pytest.fail("An independent writer could enter")
+        if verify:
+            with league.lock(folder, verify=True):
+                pass
+        else:
+            with pytest.raises(BlockingIOError), league.lock(folder, verify=True):
+                pytest.fail("An independent reader could enter")
+        raise AtSimulationStart()
+
+    monkeypatch.setattr(league, "identity", check_access)
+    with pytest.raises(AtSimulationStart):
+        runpy.run_path(argv[0], run_name="__main__")
+    with league.lock(folder, verify=False):
+        pass

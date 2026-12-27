@@ -1,0 +1,2116 @@
+{
+  "plan": "68ceb8df0b447f85a69d8e18ecf38b2fed75fd93f631c3bac16e71c620e6b458",
+  "script": "c6e752f557914941d3a409b9c53d1deb367f4eddaf5408304278c92ee3adef34",
+  "edit": "7f5705740df54614bed9a41a69de00a4cb6f2dce6b52fcefdcbb5c547600dbc3",
+  "reset": null,
+  "inputs": {
+    "permanent": "d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae",
+    "cut": "1b08cd81ab3ba48f59ef2552b548f0a739bd99ccd97928fd10ae2ef43a1d52c5",
+    "first": "8775532cffaf66f5593b60027d751a8a37e8d814ef0715a997eacccf4800f187"
+  },
+  "selection": "c274bdc7a8cc2dd377ca22422f933c23616d9be73d64676308650f3b5d42e99f",
+  "tests": "5c693aa04fd8d2abd99fcd89c8d24328c250045d370556a95df76fe7bce26e12",
+  "extra": {
+    "select": {
+      "launches": 1032,
+      "steps": 35156424
+    },
+    "test": {
+      "launches": 976,
+      "steps": 134078308
+    }
+  },
+  "proposals": {
+    "league": {
+      "novel_second": 5,
+      "different_second": 0,
+      "accepted_second": 4,
+      "different_deployment": 0
+    },
+    "trained": {
+      "novel_second": 96,
+      "different_second": 91,
+      "accepted_second": 68,
+      "different_deployment": 64
+    },
+    "original": {
+      "novel_second": 80,
+      "different_second": 75,
+      "accepted_second": 28,
+      "different_deployment": 24
+    },
+    "alternate": {
+      "novel_second": 96,
+      "different_second": 91,
+      "accepted_second": 38,
+      "different_deployment": 34
+    },
+    "rule": {
+      "novel_second": 96,
+      "different_second": 96,
+      "accepted_second": 67,
+      "different_deployment": 68
+    }
+  },
+  "primary": {
+    "left": 0.5554057510673921,
+    "right": 0.4690514813883855,
+    "delta": 0.08635426967900657,
+    "interval": [
+      0.05976678684187841,
+      0.11419105931438367
+    ],
+    "installations": 96,
+    "higher": 57,
+    "lower": 8,
+    "by_opening": [
+      0.10005707390748299,
+      0.050978939223295605,
+      0.12533138202097394,
+      -0.024573006045322306,
+      0.16839863300843244,
+      0.09793259595917671
+    ]
+  },
+  "panels": {
+    "same": {
+      "summaries": {
+        "league": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 317,
+          "complete": 64,
+          "means": {
+            "score": 0.49280809496817457,
+            "complete": 0.6666666666666666,
+            "mean_credit": 0.5472130607186086,
+            "pass_rate": 0.8255208333333334
+          },
+          "by_seed": {
+            "score": [
+              0.49280809496817457
+            ],
+            "complete": [
+              0.6666666666666666
+            ],
+            "mean_credit": [
+              0.5472130607186086
+            ],
+            "pass_rate": [
+              0.8255208333333334
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "support": 50,
+            "clearance": 47,
+            "phase": 2
+          },
+          "passes_by_case": [
+            77,
+            84,
+            82,
+            74
+          ],
+          "delivered_by_case": [
+            0.5342474281786033,
+            0.579060047445473,
+            0.564858076694784,
+            0.5106866905555737
+          ]
+        },
+        "trained": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 357,
+          "complete": 79,
+          "means": {
+            "score": 0.6013685807005035,
+            "complete": 0.8229166666666666,
+            "mean_credit": 0.6411153000046633,
+            "pass_rate": 0.9296875
+          },
+          "by_seed": {
+            "score": [
+              0.6013685807005035
+            ],
+            "complete": [
+              0.8229166666666666
+            ],
+            "mean_credit": [
+              0.6411153000046633
+            ],
+            "pass_rate": [
+              0.9296875
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "clearance": 21,
+            "support": 14,
+            "phase": 3
+          },
+          "passes_by_case": [
+            87,
+            92,
+            92,
+            86
+          ],
+          "delivered_by_case": [
+            0.6278073814725835,
+            0.6614827416851164,
+            0.6574219047505402,
+            0.6177491721104126
+          ]
+        },
+        "original": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 349,
+          "complete": 72,
+          "means": {
+            "score": 0.5426401476663903,
+            "complete": 0.75,
+            "mean_credit": 0.5967798604965177,
+            "pass_rate": 0.9088541666666666
+          },
+          "by_seed": {
+            "score": [
+              0.5426401476663903
+            ],
+            "complete": [
+              0.75
+            ],
+            "mean_credit": [
+              0.5967798604965177
+            ],
+            "pass_rate": [
+              0.9088541666666666
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "support": 30,
+            "clearance": 18,
+            "phase": 2
+          },
+          "passes_by_case": [
+            86,
+            91,
+            89,
+            83
+          ],
+          "delivered_by_case": [
+            0.589637621132375,
+            0.6220346179286282,
+            0.6075081978025877,
+            0.5679390051224787
+          ]
+        },
+        "alternate": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 336,
+          "complete": 67,
+          "means": {
+            "score": 0.5189209259076292,
+            "complete": 0.6979166666666666,
+            "mean_credit": 0.5790421292761977,
+            "pass_rate": 0.875
+          },
+          "by_seed": {
+            "score": [
+              0.5189209259076292
+            ],
+            "complete": [
+              0.6979166666666666
+            ],
+            "mean_credit": [
+              0.5790421292761977
+            ],
+            "pass_rate": [
+              0.875
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "clearance": 33,
+            "support": 39,
+            "phase": 2
+          },
+          "passes_by_case": [
+            80,
+            90,
+            85,
+            81
+          ],
+          "delivered_by_case": [
+            0.5543370561758089,
+            0.6187823380827658,
+            0.5851929238467134,
+            0.5578561989995021
+          ]
+        },
+        "rule": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 364,
+          "complete": 82,
+          "means": {
+            "score": 0.6188121941574433,
+            "complete": 0.8541666666666666,
+            "mean_credit": 0.654725064689082,
+            "pass_rate": 0.9479166666666666
+          },
+          "by_seed": {
+            "score": [
+              0.6188121941574433
+            ],
+            "complete": [
+              0.8541666666666666
+            ],
+            "mean_credit": [
+              0.654725064689082
+            ],
+            "pass_rate": [
+              0.9479166666666666
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "clearance": 16,
+            "support": 9,
+            "phase": 3
+          },
+          "passes_by_case": [
+            90,
+            93,
+            94,
+            87
+          ],
+          "delivered_by_case": [
+            0.6496960659533286,
+            0.6701036145832838,
+            0.6718281799703082,
+            0.627272398249407
+          ]
+        },
+        "fixed": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 322,
+          "complete": 63,
+          "means": {
+            "score": 0.4845382033256238,
+            "complete": 0.65625,
+            "mean_credit": 0.5452728538935309,
+            "pass_rate": 0.8385416666666666
+          },
+          "by_seed": {
+            "score": [
+              0.4845382033256238
+            ],
+            "complete": [
+              0.65625
+            ],
+            "mean_credit": [
+              0.5452728538935309
+            ],
+            "pass_rate": [
+              0.8385416666666666
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "support": 47,
+            "clearance": 42,
+            "phase": 2
+          },
+          "passes_by_case": [
+            78,
+            87,
+            81,
+            76
+          ],
+          "delivered_by_case": [
+            0.5288039513045352,
+            0.5897289121367398,
+            0.547401353142151,
+            0.5151571989906977
+          ]
+        },
+        "conditional": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 330,
+          "complete": 65,
+          "means": {
+            "score": 0.5065833429465574,
+            "complete": 0.6770833333333334,
+            "mean_credit": 0.5679955378781467,
+            "pass_rate": 0.859375
+          },
+          "by_seed": {
+            "score": [
+              0.5065833429465574
+            ],
+            "complete": [
+              0.6770833333333334
+            ],
+            "mean_credit": [
+              0.5679955378781467
+            ],
+            "pass_rate": [
+              0.859375
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "support": 39,
+            "clearance": 37,
+            "phase": 2
+          },
+          "passes_by_case": [
+            80,
+            88,
+            85,
+            77
+          ],
+          "delivered_by_case": [
+            0.5532088111909025,
+            0.6047609308538221,
+            0.584230397426761,
+            0.5297820120411006
+          ]
+        },
+        "opening": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 225,
+          "complete": 43,
+          "means": {
+            "score": 0.3459555459441641,
+            "complete": 0.4479166666666667,
+            "mean_credit": 0.3942492229012932,
+            "pass_rate": 0.5859375
+          },
+          "by_seed": {
+            "score": [
+              0.3459555459441641
+            ],
+            "complete": [
+              0.4479166666666667
+            ],
+            "mean_credit": [
+              0.3942492229012932
+            ],
+            "pass_rate": [
+              0.5859375
+            ]
+          },
+          "status": {
+            "completed": 380,
+            "collision": 4
+          },
+          "failures": {
+            "clearance": 99,
+            "support": 116,
+            "phase": 28,
+            "collision": 4
+          },
+          "passes_by_case": [
+            53,
+            62,
+            53,
+            57
+          ],
+          "delivered_by_case": [
+            0.3759728544606431,
+            0.4323657930206333,
+            0.37245913080156456,
+            0.3961991133223317
+          ]
+        }
+      },
+      "contrasts": {
+        "trained-original": {
+          "grade": {
+            "left": 0.6013685807005035,
+            "right": 0.5426401476663903,
+            "delta": 0.05872843303411298,
+            "interval": [
+              0.034374621298345946,
+              0.0846249161705319
+            ],
+            "installations": 96,
+            "higher": 56,
+            "lower": 9,
+            "by_opening": [
+              0.08550673093800812,
+              0.04755090572642047,
+              0.07187471161718938,
+              0.006659033490281548,
+              0.038874061373187024,
+              0.10190515505959138
+            ]
+          },
+          "passes": {
+            "left": 0.9296875,
+            "right": 0.9088541666666666,
+            "delta": 0.020833333333333332,
+            "interval": [
+              0.0,
+              0.044270833333333336
+            ],
+            "installations": 96,
+            "higher": 9,
+            "lower": 4,
+            "by_opening": [
+              0.03125,
+              0.0,
+              0.03125,
+              -0.015625,
+              0.015625,
+              0.0625
+            ]
+          },
+          "complete": {
+            "left": 0.8229166666666666,
+            "right": 0.75,
+            "delta": 0.07291666666666667,
+            "interval": [
+              0.020833333333333332,
+              0.125
+            ],
+            "installations": 96,
+            "higher": 9,
+            "lower": 2,
+            "by_opening": [
+              0.125,
+              0.0,
+              0.0625,
+              0.0,
+              0.0625,
+              0.1875
+            ]
+          },
+          "shared": {
+            "observations": 339,
+            "left": {
+              "average": 0.6893294175064022,
+              "work_ev": 14385.136000214505,
+              "supply_ev": 20823.911026750226,
+              "fraction": 0.6907989561487983
+            },
+            "right": {
+              "average": 0.6577416090953004,
+              "work_ev": 14482.454460356785,
+              "supply_ev": 22057.78300568275,
+              "fraction": 0.6565689061600464
+            },
+            "left_only": 18,
+            "right_only": 10
+          }
+        },
+        "trained-league": {
+          "grade": {
+            "left": 0.6013685807005035,
+            "right": 0.49280809496817457,
+            "delta": 0.10856048573232886,
+            "interval": [
+              0.08083301837200998,
+              0.13857560555484502
+            ],
+            "installations": 96,
+            "higher": 61,
+            "lower": 3,
+            "by_opening": [
+              0.2084883084453797,
+              0.04755090572642047,
+              0.21373630118674933,
+              0.005638126175972797,
+              0.03899455343495387,
+              0.13695471942449708
+            ]
+          },
+          "passes": {
+            "left": 0.9296875,
+            "right": 0.8255208333333334,
+            "delta": 0.10416666666666667,
+            "interval": [
+              0.06770833333333333,
+              0.14322916666666666
+            ],
+            "installations": 96,
+            "higher": 19,
+            "lower": 1,
+            "by_opening": [
+              0.3125,
+              0.0,
+              0.234375,
+              -0.015625,
+              0.015625,
+              0.078125
+            ]
+          },
+          "complete": {
+            "left": 0.8229166666666666,
+            "right": 0.6666666666666666,
+            "delta": 0.15625,
+            "interval": [
+              0.10416666666666667,
+              0.20833333333333334
+            ],
+            "installations": 96,
+            "higher": 15,
+            "lower": 0,
+            "by_opening": [
+              0.25,
+              0.0,
+              0.375,
+              0.0,
+              0.0625,
+              0.25
+            ]
+          },
+          "shared": {
+            "observations": 312,
+            "left": {
+              "average": 0.6903386584213689,
+              "work_ev": 13274.078377391808,
+              "supply_ev": 19188.961515716583,
+              "fraction": 0.6917559538862886
+            },
+            "right": {
+              "average": 0.6629192955818631,
+              "work_ev": 13353.55290959472,
+              "supply_ev": 20134.771814993597,
+              "fraction": 0.6632085544496134
+            },
+            "left_only": 45,
+            "right_only": 5
+          }
+        },
+        "trained-alternate": {
+          "grade": {
+            "left": 0.6013685807005035,
+            "right": 0.5189209259076292,
+            "delta": 0.08244765479287425,
+            "interval": [
+              0.0579675252027523,
+              0.1086414093708738
+            ],
+            "installations": 96,
+            "higher": 58,
+            "lower": 8,
+            "by_opening": [
+              0.15598196653539673,
+              0.04494208398786655,
+              0.14594984264338848,
+              0.006138083873848867,
+              0.036811951176705944,
+              0.10486200054003889
+            ]
+          },
+          "passes": {
+            "left": 0.9296875,
+            "right": 0.875,
+            "delta": 0.0546875,
+            "interval": [
+              0.028645833333333332,
+              0.08333333333333333
+            ],
+            "installations": 96,
+            "higher": 15,
+            "lower": 2,
+            "by_opening": [
+              0.140625,
+              0.0,
+              0.140625,
+              -0.015625,
+              0.015625,
+              0.046875
+            ]
+          },
+          "complete": {
+            "left": 0.8229166666666666,
+            "right": 0.6979166666666666,
+            "delta": 0.125,
+            "interval": [
+              0.07291666666666667,
+              0.17708333333333334
+            ],
+            "installations": 96,
+            "higher": 12,
+            "lower": 0,
+            "by_opening": [
+              0.25,
+              0.0,
+              0.25,
+              0.0,
+              0.0625,
+              0.1875
+            ]
+          },
+          "shared": {
+            "observations": 330,
+            "left": {
+              "average": 0.6895816700732897,
+              "work_ev": 14018.662170631162,
+              "supply_ev": 20286.468923688302,
+              "fraction": 0.6910351044021127
+            },
+            "right": {
+              "average": 0.6618714233307681,
+              "work_ev": 14099.383437845967,
+              "supply_ev": 21302.510523034212,
+              "fraction": 0.6618648737481168
+            },
+            "left_only": 27,
+            "right_only": 6
+          }
+        },
+        "trained-rule": {
+          "grade": {
+            "left": 0.6013685807005035,
+            "right": 0.6188121941574433,
+            "delta": -0.017443613456939847,
+            "interval": [
+              -0.03288118950396354,
+              -0.005154455064321738
+            ],
+            "installations": 96,
+            "higher": 0,
+            "lower": 5,
+            "by_opening": [
+              -0.10466168074163909,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "passes": {
+            "left": 0.9296875,
+            "right": 0.9479166666666666,
+            "delta": -0.018229166666666668,
+            "interval": [
+              -0.0390625,
+              -0.0026041666666666665
+            ],
+            "installations": 96,
+            "higher": 0,
+            "lower": 4,
+            "by_opening": [
+              -0.109375,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "left": 0.8229166666666666,
+            "right": 0.8541666666666666,
+            "delta": -0.03125,
+            "interval": [
+              -0.0625,
+              -0.010416666666666666
+            ],
+            "installations": 96,
+            "higher": 0,
+            "lower": 3,
+            "by_opening": [
+              -0.1875,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "shared": {
+            "observations": 357,
+            "left": {
+              "average": 0.6896030117697218,
+              "work_ev": 15175.328436766738,
+              "supply_ev": 21956.804767356854,
+              "fraction": 0.6911446632402486
+            },
+            "right": {
+              "average": 0.6912432903098625,
+              "work_ev": 15170.99631846659,
+              "supply_ev": 21890.490109765386,
+              "fraction": 0.6930405049130801
+            },
+            "left_only": 0,
+            "right_only": 7
+          }
+        },
+        "trained-fixed": {
+          "grade": {
+            "left": 0.6013685807005035,
+            "right": 0.4845382033256238,
+            "delta": 0.11683037737487963,
+            "interval": [
+              0.089652424223366,
+              0.1453461076761105
+            ],
+            "installations": 96,
+            "higher": 79,
+            "lower": 1,
+            "by_opening": [
+              0.16663561978418884,
+              0.04755090572642047,
+              0.18397253926858778,
+              0.0847158206577531,
+              0.08115265938783059,
+              0.13695471942449708
+            ]
+          },
+          "passes": {
+            "left": 0.9296875,
+            "right": 0.8385416666666666,
+            "delta": 0.09114583333333333,
+            "interval": [
+              0.059895833333333336,
+              0.125
+            ],
+            "installations": 96,
+            "higher": 22,
+            "lower": 1,
+            "by_opening": [
+              0.171875,
+              0.0,
+              0.171875,
+              0.078125,
+              0.046875,
+              0.078125
+            ]
+          },
+          "complete": {
+            "left": 0.8229166666666666,
+            "right": 0.65625,
+            "delta": 0.16666666666666666,
+            "interval": [
+              0.11458333333333333,
+              0.22916666666666666
+            ],
+            "installations": 96,
+            "higher": 16,
+            "lower": 0,
+            "by_opening": [
+              0.25,
+              0.0,
+              0.3125,
+              0.0625,
+              0.125,
+              0.25
+            ]
+          },
+          "shared": {
+            "observations": 317,
+            "left": {
+              "average": 0.6903931000514318,
+              "work_ev": 13502.454243986098,
+              "supply_ev": 19520.53679716358,
+              "fraction": 0.691705068579265
+            },
+            "right": {
+              "average": 0.6506141579140915,
+              "work_ev": 13566.16998239552,
+              "supply_ev": 20825.38628918687,
+              "fraction": 0.6514246503768076
+            },
+            "left_only": 40,
+            "right_only": 5
+          }
+        },
+        "trained-conditional": {
+          "grade": {
+            "left": 0.6013685807005035,
+            "right": 0.5065833429465574,
+            "delta": 0.09478523775394603,
+            "interval": [
+              0.06914018326969512,
+              0.12235657642067944
+            ],
+            "installations": 96,
+            "higher": 60,
+            "lower": 4,
+            "by_opening": [
+              0.16663561978418884,
+              0.04755090572642047,
+              0.1729375019776431,
+              0.005638126175972797,
+              0.03899455343495387,
+              0.13695471942449708
+            ]
+          },
+          "passes": {
+            "left": 0.9296875,
+            "right": 0.859375,
+            "delta": 0.0703125,
+            "interval": [
+              0.041666666666666664,
+              0.1015625
+            ],
+            "installations": 96,
+            "higher": 17,
+            "lower": 2,
+            "by_opening": [
+              0.171875,
+              0.0,
+              0.171875,
+              -0.015625,
+              0.015625,
+              0.078125
+            ]
+          },
+          "complete": {
+            "left": 0.8229166666666666,
+            "right": 0.6770833333333334,
+            "delta": 0.14583333333333334,
+            "interval": [
+              0.09375,
+              0.19791666666666666
+            ],
+            "installations": 96,
+            "higher": 14,
+            "lower": 0,
+            "by_opening": [
+              0.25,
+              0.0,
+              0.3125,
+              0.0,
+              0.0625,
+              0.25
+            ]
+          },
+          "shared": {
+            "observations": 324,
+            "left": {
+              "average": 0.6896855546899807,
+              "work_ev": 13760.864771214276,
+              "supply_ev": 19912.5636989803,
+              "fraction": 0.6910644445003812
+            },
+            "right": {
+              "average": 0.6611190087198014,
+              "work_ev": 13855.911815018286,
+              "supply_ev": 20953.283709158422,
+              "fraction": 0.6612763902472258
+            },
+            "left_only": 33,
+            "right_only": 6
+          }
+        },
+        "alternate-league": {
+          "grade": {
+            "left": 0.5189209259076292,
+            "right": 0.49280809496817457,
+            "delta": 0.02611283093945463,
+            "interval": [
+              0.012679651409709988,
+              0.04223643150592138
+            ],
+            "installations": 96,
+            "higher": 29,
+            "lower": 5,
+            "by_opening": [
+              0.05250634190998294,
+              0.0026088217385539167,
+              0.06778645854336085,
+              -0.0004999576978760708,
+              0.0021826022582479253,
+              0.03209271888445818
+            ]
+          },
+          "passes": {
+            "left": 0.875,
+            "right": 0.8255208333333334,
+            "delta": 0.049479166666666664,
+            "interval": [
+              0.0234375,
+              0.078125
+            ],
+            "installations": 96,
+            "higher": 9,
+            "lower": 0,
+            "by_opening": [
+              0.171875,
+              0.0,
+              0.09375,
+              0.0,
+              0.0,
+              0.03125
+            ]
+          },
+          "complete": {
+            "left": 0.6979166666666666,
+            "right": 0.6666666666666666,
+            "delta": 0.03125,
+            "interval": [
+              0.010416666666666666,
+              0.0625
+            ],
+            "installations": 96,
+            "higher": 3,
+            "lower": 0,
+            "by_opening": [
+              0.0,
+              0.0,
+              0.125,
+              0.0,
+              0.0,
+              0.0625
+            ]
+          },
+          "shared": {
+            "observations": 314,
+            "left": {
+              "average": 0.6648083016826306,
+              "work_ev": 13415.674605624976,
+              "supply_ev": 20175.310169566434,
+              "fraction": 0.6649550610558608
+            },
+            "right": {
+              "average": 0.6633376051169507,
+              "work_ev": 13433.202403669216,
+              "supply_ev": 20240.60290477215,
+              "fraction": 0.6636760014941084
+            },
+            "left_only": 22,
+            "right_only": 3
+          }
+        },
+        "rule-fixed": {
+          "grade": {
+            "left": 0.6188121941574433,
+            "right": 0.4845382033256238,
+            "delta": 0.13427399083181948,
+            "interval": [
+              0.10631631441811802,
+              0.16334448213962938
+            ],
+            "installations": 96,
+            "higher": 83,
+            "lower": 0,
+            "by_opening": [
+              0.27129730052582796,
+              0.04755090572642047,
+              0.18397253926858778,
+              0.0847158206577531,
+              0.08115265938783059,
+              0.13695471942449708
+            ]
+          },
+          "passes": {
+            "left": 0.9479166666666666,
+            "right": 0.8385416666666666,
+            "delta": 0.109375,
+            "interval": [
+              0.078125,
+              0.14583333333333334
+            ],
+            "installations": 96,
+            "higher": 25,
+            "lower": 0,
+            "by_opening": [
+              0.28125,
+              0.0,
+              0.171875,
+              0.078125,
+              0.046875,
+              0.078125
+            ]
+          },
+          "complete": {
+            "left": 0.8541666666666666,
+            "right": 0.65625,
+            "delta": 0.19791666666666666,
+            "interval": [
+              0.13541666666666666,
+              0.2604166666666667
+            ],
+            "installations": 96,
+            "higher": 19,
+            "lower": 0,
+            "by_opening": [
+              0.4375,
+              0.0,
+              0.3125,
+              0.0625,
+              0.125,
+              0.25
+            ]
+          },
+          "shared": {
+            "observations": 318,
+            "left": {
+              "average": 0.6919777508827748,
+              "work_ev": 13540.490796211372,
+              "supply_ev": 19523.823584844533,
+              "fraction": 0.693536833979705
+            },
+            "right": {
+              "average": 0.6504824549822491,
+              "work_ev": 13608.538652920943,
+              "supply_ev": 20894.9877344593,
+              "fraction": 0.6512824427495694
+            },
+            "left_only": 46,
+            "right_only": 4
+          }
+        }
+      }
+    },
+    "transfer": {
+      "summaries": {
+        "league": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 294,
+          "complete": 55,
+          "means": {
+            "score": 0.4389253795812307,
+            "complete": 0.5729166666666666,
+            "mean_credit": 0.5026251653018422,
+            "pass_rate": 0.765625
+          },
+          "by_seed": {
+            "score": [
+              0.4389253795812307
+            ],
+            "complete": [
+              0.5729166666666666
+            ],
+            "mean_credit": [
+              0.5026251653018422
+            ],
+            "pass_rate": [
+              0.765625
+            ]
+          },
+          "status": {
+            "completed": 381,
+            "collision": 3
+          },
+          "failures": {
+            "support": 65,
+            "clearance": 58,
+            "phase": 7,
+            "collision": 3
+          },
+          "passes_by_case": [
+            77,
+            80,
+            67,
+            70
+          ],
+          "delivered_by_case": [
+            0.5251648572513995,
+            0.5460572391286357,
+            0.46017669246451437,
+            0.4791018723628191
+          ]
+        },
+        "trained": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 337,
+          "complete": 72,
+          "means": {
+            "score": 0.5554057510673921,
+            "complete": 0.75,
+            "mean_credit": 0.6012267695159123,
+            "pass_rate": 0.8776041666666666
+          },
+          "by_seed": {
+            "score": [
+              0.5554057510673921
+            ],
+            "complete": [
+              0.75
+            ],
+            "mean_credit": [
+              0.6012267695159123
+            ],
+            "pass_rate": [
+              0.8776041666666666
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "clearance": 28,
+            "support": 28,
+            "phase": 6
+          },
+          "passes_by_case": [
+            89,
+            88,
+            80,
+            80
+          ],
+          "delivered_by_case": [
+            0.6323261330454168,
+            0.6292943272195629,
+            0.5708066133517479,
+            0.5724800044469219
+          ]
+        },
+        "original": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 318,
+          "complete": 60,
+          "means": {
+            "score": 0.4690514813883855,
+            "complete": 0.625,
+            "mean_credit": 0.5369956570905713,
+            "pass_rate": 0.828125
+          },
+          "by_seed": {
+            "score": [
+              0.4690514813883855
+            ],
+            "complete": [
+              0.625
+            ],
+            "mean_credit": [
+              0.5369956570905713
+            ],
+            "pass_rate": [
+              0.828125
+            ]
+          },
+          "status": {
+            "completed": 383,
+            "collision": 1
+          },
+          "failures": {
+            "support": 48,
+            "clearance": 34,
+            "phase": 4,
+            "collision": 1
+          },
+          "passes_by_case": [
+            85,
+            86,
+            70,
+            77
+          ],
+          "delivered_by_case": [
+            0.5723627606419637,
+            0.5832922726067927,
+            0.4741120896791129,
+            0.5182155054344154
+          ]
+        },
+        "alternate": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 307,
+          "complete": 57,
+          "means": {
+            "score": 0.45601983369617916,
+            "complete": 0.59375,
+            "mean_credit": 0.523940886380297,
+            "pass_rate": 0.7994791666666666
+          },
+          "by_seed": {
+            "score": [
+              0.45601983369617916
+            ],
+            "complete": [
+              0.59375
+            ],
+            "mean_credit": [
+              0.523940886380297
+            ],
+            "pass_rate": [
+              0.7994791666666666
+            ]
+          },
+          "status": {
+            "completed": 383,
+            "collision": 1
+          },
+          "failures": {
+            "support": 48,
+            "phase": 6,
+            "clearance": 47,
+            "collision": 1
+          },
+          "passes_by_case": [
+            83,
+            82,
+            69,
+            73
+          ],
+          "delivered_by_case": [
+            0.5646103567034984,
+            0.5585159886928627,
+            0.4730283450392753,
+            0.49960885508555153
+          ]
+        },
+        "rule": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 340,
+          "complete": 72,
+          "means": {
+            "score": 0.5592352502673646,
+            "complete": 0.75,
+            "mean_credit": 0.6077789841275569,
+            "pass_rate": 0.8854166666666666
+          },
+          "by_seed": {
+            "score": [
+              0.5592352502673646
+            ],
+            "complete": [
+              0.75
+            ],
+            "mean_credit": [
+              0.6077789841275569
+            ],
+            "pass_rate": [
+              0.8854166666666666
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "clearance": 26,
+            "support": 24,
+            "phase": 6
+          },
+          "passes_by_case": [
+            90,
+            88,
+            81,
+            81
+          ],
+          "delivered_by_case": [
+            0.6409493686734664,
+            0.6307049838008303,
+            0.5788654120440332,
+            0.5805961719918983
+          ]
+        },
+        "fixed": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 327,
+          "complete": 62,
+          "means": {
+            "score": 0.4812374214409258,
+            "complete": 0.6458333333333334,
+            "mean_credit": 0.5485816895202462,
+            "pass_rate": 0.8515625
+          },
+          "by_seed": {
+            "score": [
+              0.4812374214409258
+            ],
+            "complete": [
+              0.6458333333333334
+            ],
+            "mean_credit": [
+              0.5485816895202462
+            ],
+            "pass_rate": [
+              0.8515625
+            ]
+          },
+          "status": {
+            "completed": 384
+          },
+          "failures": {
+            "support": 39,
+            "clearance": 35
+          },
+          "passes_by_case": [
+            87,
+            89,
+            75,
+            76
+          ],
+          "delivered_by_case": [
+            0.5796811889271022,
+            0.5976115316771516,
+            0.5046887969320574,
+            0.5123452405446737
+          ]
+        },
+        "conditional": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 306,
+          "complete": 57,
+          "means": {
+            "score": 0.4552470633879824,
+            "complete": 0.59375,
+            "mean_credit": 0.5221211812850116,
+            "pass_rate": 0.796875
+          },
+          "by_seed": {
+            "score": [
+              0.4552470633879824
+            ],
+            "complete": [
+              0.59375
+            ],
+            "mean_credit": [
+              0.5221211812850116
+            ],
+            "pass_rate": [
+              0.796875
+            ]
+          },
+          "status": {
+            "completed": 383,
+            "collision": 1
+          },
+          "failures": {
+            "support": 55,
+            "clearance": 49,
+            "phase": 6,
+            "collision": 1
+          },
+          "passes_by_case": [
+            81,
+            83,
+            69,
+            73
+          ],
+          "delivered_by_case": [
+            0.5507606340068892,
+            0.5654851469495675,
+            0.47359619458310553,
+            0.49864274960048394
+          ]
+        },
+        "opening": {
+          "installations": 96,
+          "seeds": 1,
+          "observations": 384,
+          "passed": 225,
+          "complete": 41,
+          "means": {
+            "score": 0.3389211637536442,
+            "complete": 0.4270833333333333,
+            "mean_credit": 0.3937244131520284,
+            "pass_rate": 0.5859375
+          },
+          "by_seed": {
+            "score": [
+              0.3389211637536442
+            ],
+            "complete": [
+              0.4270833333333333
+            ],
+            "mean_credit": [
+              0.3937244131520284
+            ],
+            "pass_rate": [
+              0.5859375
+            ]
+          },
+          "status": {
+            "completed": 380,
+            "collision": 4
+          },
+          "failures": {
+            "clearance": 101,
+            "support": 126,
+            "phase": 18,
+            "collision": 4
+          },
+          "passes_by_case": [
+            58,
+            62,
+            45,
+            60
+          ],
+          "delivered_by_case": [
+            0.411919004162511,
+            0.4289608391877034,
+            0.3196278743949876,
+            0.41438993486291137
+          ]
+        }
+      },
+      "contrasts": {
+        "trained-original": {
+          "grade": {
+            "left": 0.5554057510673921,
+            "right": 0.4690514813883855,
+            "delta": 0.08635426967900657,
+            "interval": [
+              0.05976678684187841,
+              0.11419105931438367
+            ],
+            "installations": 96,
+            "higher": 57,
+            "lower": 8,
+            "by_opening": [
+              0.10005707390748299,
+              0.050978939223295605,
+              0.12533138202097394,
+              -0.024573006045322306,
+              0.16839863300843244,
+              0.09793259595917671
+            ]
+          },
+          "passes": {
+            "left": 0.8776041666666666,
+            "right": 0.828125,
+            "delta": 0.049479166666666664,
+            "interval": [
+              0.0234375,
+              0.078125
+            ],
+            "installations": 96,
+            "higher": 18,
+            "lower": 5,
+            "by_opening": [
+              0.078125,
+              -0.015625,
+              0.078125,
+              -0.015625,
+              0.078125,
+              0.09375
+            ]
+          },
+          "complete": {
+            "left": 0.75,
+            "right": 0.625,
+            "delta": 0.125,
+            "interval": [
+              0.0625,
+              0.1875
+            ],
+            "installations": 96,
+            "higher": 14,
+            "lower": 2,
+            "by_opening": [
+              0.125,
+              0.0,
+              0.1875,
+              -0.0625,
+              0.375,
+              0.125
+            ]
+          },
+          "shared": {
+            "observations": 308,
+            "left": {
+              "average": 0.6848596596553994,
+              "work_ev": 13163.17737221982,
+              "supply_ev": 19191.558162388108,
+              "fraction": 0.6858837235017844
+            },
+            "right": {
+              "average": 0.6503082122825113,
+              "work_ev": 13292.852602359322,
+              "supply_ev": 20466.42911427848,
+              "fraction": 0.6494954507274313
+            },
+            "left_only": 29,
+            "right_only": 10
+          }
+        },
+        "trained-league": {
+          "grade": {
+            "left": 0.5554057510673921,
+            "right": 0.4389253795812307,
+            "delta": 0.1164803714861614,
+            "interval": [
+              0.0814061697499799,
+              0.1522766326918088
+            ],
+            "installations": 96,
+            "higher": 58,
+            "lower": 6,
+            "by_opening": [
+              0.18942740711359315,
+              0.050978939223295605,
+              0.20745647838286665,
+              -0.010925696854852375,
+              0.1384240974487967,
+              0.12352100360326865
+            ]
+          },
+          "passes": {
+            "left": 0.8776041666666666,
+            "right": 0.765625,
+            "delta": 0.11197916666666667,
+            "interval": [
+              0.06770833333333333,
+              0.15625
+            ],
+            "installations": 96,
+            "higher": 25,
+            "lower": 5,
+            "by_opening": [
+              0.265625,
+              -0.015625,
+              0.21875,
+              0.03125,
+              0.0625,
+              0.109375
+            ]
+          },
+          "complete": {
+            "left": 0.75,
+            "right": 0.5729166666666666,
+            "delta": 0.17708333333333334,
+            "interval": [
+              0.10416666666666667,
+              0.25
+            ],
+            "installations": 96,
+            "higher": 20,
+            "lower": 3,
+            "by_opening": [
+              0.25,
+              0.0,
+              0.375,
+              -0.0625,
+              0.3125,
+              0.1875
+            ]
+          },
+          "shared": {
+            "observations": 284,
+            "left": {
+              "average": 0.6859192924922302,
+              "work_ev": 12209.989149693847,
+              "supply_ev": 17776.16463617122,
+              "fraction": 0.6868742160977047
+            },
+            "right": {
+              "average": 0.6581564840387196,
+              "work_ev": 12305.334041700904,
+              "supply_ev": 18696.92957843621,
+              "fraction": 0.6581473171880079
+            },
+            "left_only": 53,
+            "right_only": 10
+          }
+        },
+        "trained-alternate": {
+          "grade": {
+            "left": 0.5554057510673921,
+            "right": 0.45601983369617916,
+            "delta": 0.09938591737121294,
+            "interval": [
+              0.06621619834779745,
+              0.13349078696179875
+            ],
+            "installations": 96,
+            "higher": 59,
+            "lower": 7,
+            "by_opening": [
+              0.09501240079577426,
+              0.08683403117615869,
+              0.16981719105516319,
+              0.004585767003830574,
+              0.11838496043319954,
+              0.1216811537631513
+            ]
+          },
+          "passes": {
+            "left": 0.8776041666666666,
+            "right": 0.7994791666666666,
+            "delta": 0.078125,
+            "interval": [
+              0.041666666666666664,
+              0.11458333333333333
+            ],
+            "installations": 96,
+            "higher": 23,
+            "lower": 5,
+            "by_opening": [
+              0.078125,
+              0.03125,
+              0.171875,
+              0.015625,
+              0.0625,
+              0.109375
+            ]
+          },
+          "complete": {
+            "left": 0.75,
+            "right": 0.59375,
+            "delta": 0.15625,
+            "interval": [
+              0.08333333333333333,
+              0.22916666666666666
+            ],
+            "installations": 96,
+            "higher": 18,
+            "lower": 3,
+            "by_opening": [
+              0.125,
+              0.0625,
+              0.3125,
+              0.0,
+              0.25,
+              0.1875
+            ]
+          },
+          "shared": {
+            "observations": 295,
+            "left": {
+              "average": 0.6860606006520187,
+              "work_ev": 12690.034986122486,
+              "supply_ev": 18472.295371223423,
+              "fraction": 0.6869766172043417
+            },
+            "right": {
+              "average": 0.6572813518107596,
+              "work_ev": 12795.768599392992,
+              "supply_ev": 19474.074906831676,
+              "fraction": 0.6570668265686974
+            },
+            "left_only": 42,
+            "right_only": 12
+          }
+        },
+        "trained-rule": {
+          "grade": {
+            "left": 0.5554057510673921,
+            "right": 0.5592352502673646,
+            "delta": -0.0038294991999726145,
+            "interval": [
+              -0.015064052265218543,
+              0.008096356610250108
+            ],
+            "installations": 96,
+            "higher": 1,
+            "lower": 4,
+            "by_opening": [
+              -0.022976995199835686,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "passes": {
+            "left": 0.8776041666666666,
+            "right": 0.8854166666666666,
+            "delta": -0.0078125,
+            "interval": [
+              -0.0234375,
+              0.0026041666666666665
+            ],
+            "installations": 96,
+            "higher": 1,
+            "lower": 2,
+            "by_opening": [
+              -0.046875,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "left": 0.75,
+            "right": 0.75,
+            "delta": 0.0,
+            "interval": [
+              -0.020833333333333332,
+              0.020833333333333332
+            ],
+            "installations": 96,
+            "higher": 1,
+            "lower": 1,
+            "by_opening": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "shared": {
+            "observations": 336,
+            "left": {
+              "average": 0.6851207829249013,
+              "work_ev": 14372.570487866571,
+              "supply_ev": 20945.572180341973,
+              "fraction": 0.6861865774836958
+            },
+            "right": {
+              "average": 0.686563315511253,
+              "work_ev": 14361.859812270988,
+              "supply_ev": 20885.009467599004,
+              "fraction": 0.68766355287279
+            },
+            "left_only": 1,
+            "right_only": 4
+          }
+        },
+        "trained-fixed": {
+          "grade": {
+            "left": 0.5554057510673921,
+            "right": 0.4812374214409258,
+            "delta": 0.07416832962646634,
+            "interval": [
+              0.035260814008701,
+              0.1134054911788319
+            ],
+            "installations": 96,
+            "higher": 67,
+            "lower": 13,
+            "by_opening": [
+              0.12310380013137259,
+              0.050978939223295605,
+              0.12804193526378652,
+              -0.0315034401867401,
+              0.05086773972381468,
+              0.12352100360326865
+            ]
+          },
+          "passes": {
+            "left": 0.8776041666666666,
+            "right": 0.8515625,
+            "delta": 0.026041666666666668,
+            "interval": [
+              -0.015625,
+              0.06770833333333333
+            ],
+            "installations": 96,
+            "higher": 21,
+            "lower": 12,
+            "by_opening": [
+              0.109375,
+              -0.015625,
+              0.078125,
+              -0.078125,
+              -0.046875,
+              0.109375
+            ]
+          },
+          "complete": {
+            "left": 0.75,
+            "right": 0.6458333333333334,
+            "delta": 0.10416666666666667,
+            "interval": [
+              0.020833333333333332,
+              0.1875
+            ],
+            "installations": 96,
+            "higher": 18,
+            "lower": 8,
+            "by_opening": [
+              0.1875,
+              0.0,
+              0.25,
+              -0.125,
+              0.125,
+              0.1875
+            ]
+          },
+          "shared": {
+            "observations": 301,
+            "left": {
+              "average": 0.6853728031493453,
+              "work_ev": 12933.574843124456,
+              "supply_ev": 18844.051997179515,
+              "fraction": 0.6863478643054206
+            },
+            "right": {
+              "average": 0.6462866954682065,
+              "work_ev": 12993.148038722598,
+              "supply_ev": 20081.403484511146,
+              "fraction": 0.6470239019271864
+            },
+            "left_only": 36,
+            "right_only": 26
+          }
+        },
+        "trained-conditional": {
+          "grade": {
+            "left": 0.5554057510673921,
+            "right": 0.4552470633879824,
+            "delta": 0.10015868767940968,
+            "interval": [
+              0.06801785653184522,
+              0.13269808856031332
+            ],
+            "installations": 96,
+            "higher": 58,
+            "lower": 6,
+            "by_opening": [
+              0.1327912974325717,
+              0.050978939223295605,
+              0.16616248522337781,
+              -0.010925696854852375,
+              0.1384240974487967,
+              0.12352100360326865
+            ]
+          },
+          "passes": {
+            "left": 0.8776041666666666,
+            "right": 0.796875,
+            "delta": 0.08072916666666667,
+            "interval": [
+              0.044270833333333336,
+              0.1171875
+            ],
+            "installations": 96,
+            "higher": 23,
+            "lower": 5,
+            "by_opening": [
+              0.140625,
+              -0.015625,
+              0.15625,
+              0.03125,
+              0.0625,
+              0.109375
+            ]
+          },
+          "complete": {
+            "left": 0.75,
+            "right": 0.59375,
+            "delta": 0.15625,
+            "interval": [
+              0.08333333333333333,
+              0.22916666666666666
+            ],
+            "installations": 96,
+            "higher": 18,
+            "lower": 3,
+            "by_opening": [
+              0.1875,
+              0.0,
+              0.3125,
+              -0.0625,
+              0.3125,
+              0.1875
+            ]
+          },
+          "shared": {
+            "observations": 296,
+            "left": {
+              "average": 0.6854577623138162,
+              "work_ev": 12707.821620769066,
+              "supply_ev": 18514.184700279264,
+              "fraction": 0.6863829991162065
+            },
+            "right": {
+              "average": 0.6567665932585588,
+              "work_ev": 12816.245706769721,
+              "supply_ev": 19517.22268648605,
+              "fraction": 0.6566633948201984
+            },
+            "left_only": 41,
+            "right_only": 10
+          }
+        },
+        "alternate-league": {
+          "grade": {
+            "left": 0.45601983369617916,
+            "right": 0.4389253795812307,
+            "delta": 0.01709445411494847,
+            "interval": [
+              -0.003656083999682602,
+              0.03879210861641438
+            ],
+            "installations": 96,
+            "higher": 21,
+            "lower": 13,
+            "by_opening": [
+              0.09441500631781886,
+              -0.03585509195286309,
+              0.037639287327703504,
+              -0.015511463858682949,
+              0.02003913701559713,
+              0.0018398498401173378
+            ]
+          },
+          "passes": {
+            "left": 0.7994791666666666,
+            "right": 0.765625,
+            "delta": 0.033854166666666664,
+            "interval": [
+              0.0026041666666666665,
+              0.06770833333333333
+            ],
+            "installations": 96,
+            "higher": 9,
+            "lower": 4,
+            "by_opening": [
+              0.1875,
+              -0.046875,
+              0.046875,
+              0.015625,
+              0.0,
+              0.0
+            ]
+          },
+          "complete": {
+            "left": 0.59375,
+            "right": 0.5729166666666666,
+            "delta": 0.020833333333333332,
+            "interval": [
+              -0.020833333333333332,
+              0.0625
+            ],
+            "installations": 96,
+            "higher": 4,
+            "lower": 2,
+            "by_opening": [
+              0.125,
+              -0.0625,
+              0.0625,
+              -0.0625,
+              0.0625,
+              0.0
+            ]
+          },
+          "shared": {
+            "observations": 286,
+            "left": {
+              "average": 0.6580830844589546,
+              "work_ev": 12366.060777455219,
+              "supply_ev": 18791.039538088957,
+              "fraction": 0.6580828459431172
+            },
+            "right": {
+              "average": 0.6563229542732044,
+              "work_ev": 12384.855190789196,
+              "supply_ev": 18867.67824099469,
+              "fraction": 0.6564058933271418
+            },
+            "left_only": 21,
+            "right_only": 8
+          }
+        },
+        "rule-fixed": {
+          "grade": {
+            "left": 0.5592352502673646,
+            "right": 0.4812374214409258,
+            "delta": 0.07799782882643895,
+            "interval": [
+              0.03894849119532682,
+              0.11672820454267109
+            ],
+            "installations": 96,
+            "higher": 70,
+            "lower": 13,
+            "by_opening": [
+              0.1460807953312083,
+              0.050978939223295605,
+              0.12804193526378652,
+              -0.0315034401867401,
+              0.05086773972381468,
+              0.12352100360326865
+            ]
+          },
+          "passes": {
+            "left": 0.8854166666666666,
+            "right": 0.8515625,
+            "delta": 0.033854166666666664,
+            "interval": [
+              -0.0078125,
+              0.07552083333333333
+            ],
+            "installations": 96,
+            "higher": 22,
+            "lower": 12,
+            "by_opening": [
+              0.15625,
+              -0.015625,
+              0.078125,
+              -0.078125,
+              -0.046875,
+              0.109375
+            ]
+          },
+          "complete": {
+            "left": 0.75,
+            "right": 0.6458333333333334,
+            "delta": 0.10416666666666667,
+            "interval": [
+              0.020833333333333332,
+              0.1875
+            ],
+            "installations": 96,
+            "higher": 18,
+            "lower": 8,
+            "by_opening": [
+              0.1875,
+              0.0,
+              0.25,
+              -0.125,
+              0.125,
+              0.1875
+            ]
+          },
+          "shared": {
+            "observations": 301,
+            "left": {
+              "average": 0.6869830720829472,
+              "work_ev": 12922.86416752887,
+              "supply_ev": 18783.489284436546,
+              "fraction": 0.6879906055706264
+            },
+            "right": {
+              "average": 0.6462866954682065,
+              "work_ev": 12993.148038722598,
+              "supply_ev": 20081.403484511146,
+              "fraction": 0.6470239019271864
+            },
+            "left_only": 39,
+            "right_only": 26
+          }
+        }
+      }
+    }
+  }
+}

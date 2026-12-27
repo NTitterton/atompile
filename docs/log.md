@@ -2497,3 +2497,19 @@ On the nominal example, [speed variation accounted for 8.77 eV](permanent.md#did
 ## 2026-12-27 · Search the public editions without a download
 
 Indexed 433 table splits in the 27 published dataset editions. The [guide](data.md#find-a-table-before-downloading) checked 5,621 Parquet shards across both release series and found 154 distinct ordered schemas. Verified the fresh transfer sizes for 959 row ranges against the downloader. The page returned matching commands and byte counts in both navigation layouts. A fresh wheel with no Torch installation read the same index and a downloaded repair edit. The 29 CLI, reader and partial download checks passed.
+
+## 2026-12-27 · Test the first 96 second attempts after remounting
+
+After [fixing the choices](repair-training.md#which-second-attempts-won-the-first-96-trials) and running 976 new fine trials, the trained fallback passed 337 of 384 transfer starts, the unmodified league 294 and the rule 340. Aiming at the trained mounting instead of the original target helped in 57 sessions and hurt in eight. Reproduced [the report](repair-training.md#did-the-second-attempt-improve-the-repaired-machine) from the new launches and the released Repairs data. The first group is exploratory.
+
+## 2026-12-27 · Fix the lock in the permanent gear runner
+
+The endurance evaluator already held an exclusive lock on its panel. The launcher tried to take the same lock a second time, stopping the first endurance attempt before it wrote a record. The launcher now defers locking to that evaluator for endurance and keeps its own lock for the other panels. Added concurrent reader and writer checks for all eight combinations of panel and access mode. The selected machines, solver and measurements are unchanged.
+
+## 2026-12-27 · Release AtomPile Static Load and register a fixed gear comparison
+
+Published [Static Load](https://huggingface.co/datasets/nicktitterton/atompile/tree/static-load) with 363 trials including the pilot. Both machines reproduced the force archive checks. [Matching the stationary and motion trials](static-load.md#what-passed-both-tests) gave 12 of 41 distinct installations and builds passing both criteria. Verified this join from two signed-out partial downloads and again offline. The supervised and self-play models chose identical builds on all 18 installations.
+
+The optional fallback on repeated builds changed the Transformers loader file. Repeated both layout checks on the Mac and Spark. The only change in either receipt was the loader digest. Every tokenizer input and weight comparison matched.
+
+Both hosts reproduced the [128-position schedule](permanent.md#can-the-fixed-design-hold-torque-with-flexible-teeth) before the new static measurements. The plan also specifies a [separate relaxation check](static-load.md#does-another-relaxation-resolve-the-borderline-cases) covering the 38 force-only misses in the two published panels.

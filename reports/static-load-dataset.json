@@ -1,0 +1,24 @@
+{
+  "kind": "dataset",
+  "sha256": "bd042106d73bf500d7ba3f207c5d9c9ed99ed2d343cd6bff9c1b91c2d3670b19",
+  "files": 71,
+  "bytes": 533638500,
+  "counts": {
+    "trials": {
+      "diagnostic": 1,
+      "test": 280,
+      "repair": 82
+    },
+    "atoms": {
+      "diagnostic": 1,
+      "test": 280,
+      "repair": 82
+    }
+  },
+  "schedule": "8739ed59227b4d4d407c22058b8b389a8659d287ad35a30a147589e8ec395522",
+  "code": "188dfc17205051f10d04c3684fc68930a35b835ebbc33a191ff98a16b3a7f2bf",
+  "reader": "62c3fbc2a9f2b09ff6e32ba00d6f2271b59add921a776af81f3e06d719e9b7ad",
+  "vectors": 9008000,
+  "repair_schedule": "2105d40f05bdf9bbf4857158aaf25d452c569cd6108de85d54c28ae67549700d",
+  "repair_vectors": 2593088
+}
