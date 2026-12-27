@@ -323,6 +323,20 @@ On step 100 alone, member 2 produced an endpoint discrepancy of **−52.97 eV**.
 
 The apparent agreement at four intervals on step 94 also disappeared at eight. The last two rows give no evidence of a stable estimate near the scale of the work at the load. We cannot attribute the remaining discrepancy to a particular force defect from these samples, or infer how the other three models would behave if they advanced the gears separately.
 
+### Can a neutral assembly still have extreme site charges?
+
+The force models predict a signed partial charge on each atom. The net charge can be small when several large positive and negative predictions cancel. In the original [rate comparison](../scripts/restart_results.py), `max_abs_charge_e` is the largest absolute **sum** of the charges of a single model on one frame. To check individual predictions, the [work audit](../scripts/restart_work.py) records the site with the largest absolute charge in each model over each run. It also identifies the largest force magnitude and the largest single-step difference between the change in potential energy and the endpoint estimate of force work. Atom and ensemble indices start at zero. Step 0 is the restart frame. A step number for a work increment refers to its end.
+
+We added this check after inspecting the coarse restart and seeing that the forward 0.05 fs energy discrepancy was larger than at 0.1 fs. It uses **all** the recorded steps at both resolutions. Unlike the extra evaluations on four [straight lines](#how-much-of-the-energy-error-comes-from-the-forces), it requires no further model calls.
+
+```sh
+python scripts/restart_work.py
+python scripts/restart_work.py --verify
+python scripts/restart_work.py --verify --sha256 "$RESTART_SHA"
+```
+
+The first two commands read the completed local restart runs. The third reads only the downloaded Bevel Restart tables and the checked-in reports. All three compare a hash of every position, velocity, angle, rate, scalar reading and individual model prediction with the original analysis. The decomposition uses the same [kinetic and potential terms](../src/nanollm/bevel/work.py) as the forward experiment.
+
 ### Repeat the switch
 
 Use Bevel Launch in the standard download folder and its manifest digest as `LAUNCH_SHA`. The [runner](../scripts/restart_gear.py) prepares two small input files. Run the neural branch in the [separate CPU environment](bevel-forces.md#reproduce-the-force-measurements) after completing the arithmetic checks on the cold reference. Pass the resulting file as `CHECK`. Keep one thread per process. The two environments can share the same run directory.

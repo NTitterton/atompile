@@ -2425,3 +2425,7 @@ Locked the [deployment choices](../reports/repair-credit-selection.json) before 
 ## 2026-12-27 · Recover the three masked and preference policies
 
 Exported the [three alternatives](repair-credit.md#check-the-three-exports) and verified both the compact factors and PEFT layouts on the Mac and Spark. The CPU wheel replayed the Preference example, including the mistaken pass diagnosis. Separately, a clean wheel without Torch resumed a hand edit from a record with compensated sums and reproduced the recorded 5 fs measurements exactly.
+
+## 2026-12-27 · Check forces and charge at individual sites
+
+The 0.05 fs forward continuation ended with a larger energy residual than the 0.1 fs continuation. Applied the same [work accounting](bevel-launch.md#can-a-neutral-assembly-still-have-extreme-site-charges) to the seven completed continuations, including all four AIREBO controls. In both forward neural runs and the coarse reverse run, member 2 had the largest site charge magnitude at carbon 8811. This diagnostic was added after those three neural observations. Seven tests passed on both hosts. The last reverse continuation is still in progress.
