@@ -2042,3 +2042,9 @@ At matched angles the [static mesh force](bevel-flex.md#did-the-selected-mountin
 ## 2026-12-27 · Ask for a tooth edit from a wheel
 
 The [joint command](joint-design.md#ask-for-an-edited-assembly) retrieves up to 19,135,573 bytes once for a wheel installation. The source checkout uses its local files. Recovered all [5,120 policy decisions](../reports/joint-agent.json) on the Mac before and after adding the cache. In a fresh Python 3.11 environment the wheel fetched all three files anonymously, checked them offline, read both menus and ran eight fresh simulations. The edited machine passed one stress and the intact machine passed none on draw 480 of the first training request. The 112 evaluation requests stay separate.
+
+## 2026-12-27 · Check interrupted downloads and native inputs
+
+Fixed the disk reserve check on downloads resumed partway through a block. A test simulates a full disk after 256 more blocks and checks that the next request starts at the saved byte. Synchronized the transfer counter used by parallel workers.
+
+New builds validate site types, coordinates, sizes and poses at the contact entry point. The [numerical kernel](../src/nanollm/gears/contact.c) behind published receipts is unchanged. The [private build test](../tests/test_kernel_bounds.py) reproduced every output for 64 valid poses and rejected invalid inputs. Coincident bearing sites and nonfinite centers now fail explicitly. All 35 focused checks passed on both machines, including a separate Linux run with the LAMMPS path set. The Linux joint policy replay also matched all 5,120 decisions.

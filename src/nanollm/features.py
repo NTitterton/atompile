@@ -39,6 +39,9 @@ def pair_basis(a, b, center, *, native=None):
     basis expansion, with no distances or energies from the LAMMPS referee.
     """
     a, b = (np.ascontiguousarray(x, dtype=np.float64) for x in (a, b))
+    center = np.asarray(center, dtype=np.float64)
+    if center.shape not in ((2,), (3,)) or not np.isfinite(center).all():
+        raise ValueError("Expected a finite 2D or 3D rotation center")
     for part in (a, b):
         if (
             part.ndim != 2
@@ -50,14 +53,20 @@ def pair_basis(a, b, center, *, native=None):
     if native or (native is None and KERNEL.exists()):
         out = np.zeros((5, 6))
         _library()(len(a), a, len(b), b, center[0], center[1], out)
-        if not np.isfinite(out).all():
-            raise ValueError("Nonfinite basis, possible overlapping atoms")
-        return out
-    # Portable NumPy path, also used as an independent check of the optional kernel.
+    else:
+        with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+            out = _numpy_basis(a, b, center)
+    if not np.isfinite(out).all():
+        raise ValueError("Nonfinite basis, possible overlapping atoms")
+    return out
+
+
+def _numpy_basis(a, b, center):
+    # Portable path, also used as an independent check of the optional kernel.
     d = a[:, None, :3] - b[None, :, :3]
     d2 = np.einsum("ijk,ijk->ij", d, d)
-    if np.any(d2 == 0):
-        raise ValueError("Overlapping atoms")
+    if np.any(d2 == 0) or not np.isfinite(d2).all():
+        raise ValueError("Nonfinite distance or overlapping atoms")
     k = (a[:, None, 3] + b[None, :, 3]).astype(int)
     i, j = np.nonzero(d2 < 9 * SIGMA[k] ** 2)
     d, d2, k = d[i, j], d2[i, j], k[i, j]

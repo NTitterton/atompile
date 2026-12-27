@@ -109,3 +109,28 @@ def test_neighbor_list_motion(pinion, load, cold):
         (one,) = play_location(Grid(pinion, 0), 7, 6, loads=(load,), speeds=(18,))
         assert one["pitch_ps"] == 18 and one["steps"] == 1800
         assert one["status"] == "completed" and one["delivery_fraction"] > 0
+
+
+def test_contact_domain_before_kernel(monkeypatch):
+    from nanollm.gears import parts
+
+    def unexpected():
+        pytest.fail("Invalid arguments reached the contact library")
+
+    monkeypatch.setattr(parts, "kernel", unexpected)
+    a, b = simple_part(), simple_part()
+    mesh = Mesh(a, b)
+    pose = [0, 0, 4, 0]
+    for width in (0, np.inf, np.nan):
+        with pytest.raises(ValueError, match="contact width"):
+            mesh.contacts(pose, scale=width)
+    for bad in ([np.nan, 0, 4, 0], [0, np.inf, 4, 0], np.empty((0, 4))):
+        with pytest.raises(ValueError, match="pose"):
+            mesh.contacts(bad)
+    a.atoms.xyz[0, 1] = np.nan
+    with pytest.raises(ValueError, match="C/H"):
+        mesh.contacts(pose)
+    a.atoms.xyz[0, 1] = 0
+    b.atoms.numbers[-1] = 7
+    with pytest.raises(ValueError, match="C/H"):
+        mesh.contacts(pose)

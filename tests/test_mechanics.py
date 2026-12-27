@@ -90,3 +90,20 @@ def test_linear_head():
     np.testing.assert_allclose(fit_interactions(x, x @ expected), expected, atol=1e-11)
     with pytest.raises(ValueError):
         fit_interactions(x * 0, x @ expected)
+
+
+@pytest.mark.parametrize("native", [False, True])
+def test_invalid_basis_inputs(native):
+    if native and not KERNEL.exists():
+        pytest.skip("Compile the optional pair library")
+    a = np.array([[0.0, 1, 0, 0]])
+    b = np.array([[3.0, 1, 0, 1]])
+    for bad in [(np.nan, 0), (0, 0, np.inf), (), [0], [0] * 4, [[0], [1]]]:
+        with pytest.raises(ValueError, match="center"):
+            pair_basis(a, b, bad, native=native)
+    for bad in ([[3, 1, 0, -1]], [[3, 1, 0, 0.5]], [[3, np.nan, 1, 1]]):
+        with pytest.raises(ValueError, match="hydrogen"):
+            pair_basis(a, bad, (0, 0), native=native)
+    for gap in (0, 1e-31):
+        with pytest.raises(ValueError, match="overlapping atoms"):
+            pair_basis(a, [[gap, 1, 0, 1]], (0, 0), native=native)

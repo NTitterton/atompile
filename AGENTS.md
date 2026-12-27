@@ -31,6 +31,18 @@ For simulator changes, run the LAMMPS integration tests with the pinned potentia
 
 Keep the two training environments separate. The checkout's uv lock uses CPU Torch on Linux. The Spark's CUDA environment needs a compatible CUDA Torch wheel, Transformers, Triton and Python development headers. Do not run a default uv sync over that environment. Run only one full checkpoint at a time. Feature receipts include the encoding source digest. Changing the encoder requires a fresh cache. Use [the comparison protocol](docs/comparison.md) before modifying any selection metric.
 
+### Which native code do I need?
+
+| Work | Build | Kernels |
+| --- | --- | --- |
+| Contact grids, bearings and transmissions in a checkout | `sh scripts/build-contacts.sh` | `contact_checked.c` includes `contact.c`. Also builds `pairs`, `trajectory`, `chain`, `torque`, `radial`, `coupled`, `governor` and `free_idler` |
+| Optional rigid trajectory approximation | `sh scripts/build-surrogate.sh` | `gears/surrogate.c` |
+| Fast turns, bevel gears and interactive motor control | Temporary build on first use | `fast_turn`, `right_angle`, `motor` and `interactive` |
+| Portable demos and matches | Temporary build in `demo.kernels` | Contact and trajectory kernels plus `coupled` for motor runs |
+| Flexible gear and nanotube studies | [LAMMPS build and potential](docs/bevel-flex.md#reproduce-the-comparison) | External engine. Set `NANOLLM_LMP` and `NANOLLM_CH` for a nondefault installation |
+
+Use a C11 compiler. Build in a fresh checkout when another experiment is using the installed libraries. Use the Python interfaces for array and unit validation. The original numerical source `gears/contact.c` is pinned in earlier measurements. Compile the checked entry point for new work. `pytest -q tests/test_kernel_bounds.py` builds both in isolation and compares their valid outputs.
+
 ## Costs and publication
 
 The first experiment has a total ceiling of $200, including a model comparison capped at $15, with a target spend of $100–150. Recover the same run ledger on restart. Do not treat the ceiling as a spending target or start duplicate chargeable jobs. Keep unpublished weights and corpus shards private until release is requested. Confirm redistribution terms and the author's preferred license before preparing a public upload.

@@ -70,11 +70,17 @@ class Budget:
                 raise ValueError("Transfer limit exhausted")
             self.written += size
 
+    @property
+    def transferred(self):
+        with self._lock:
+            return self.written
+
     def check(self, directory: Path, remaining: int):
         if remaining < 0:
             raise ValueError("Partial object longer than the pinned size")
-        if self.written + remaining > self.limit:
-            raise ValueError(f"Transfer limit exceeded. Need {self.written + remaining:,} bytes")
+        required = self.transferred + remaining
+        if required > self.limit:
+            raise ValueError(f"Transfer limit exceeded. Need {required:,} bytes")
         if shutil.disk_usage(directory).free < remaining + self.reserve:
             raise ValueError("Insufficient disk space above the configured reserve")
 
@@ -178,14 +184,19 @@ def _stream(network, shard, part, length, budget):
         ):
             raise ValueError(f"Server returned unexpected length for {shard.key}")
         with part.open("ab") as f:
+            since_check = 0
             for block in response.iter_bytes(BLOCK):
                 if pos + len(block) > length:
                     raise ValueError(f"Excess data for {shard.key}")
                 budget.charge(len(block))
                 f.write(block)
                 pos += len(block)
-                if pos % (256 * BLOCK) == 0:
+                # A resumed transfer can start at an arbitrary byte offset.
+                since_check += len(block)
+                if since_check >= 256 * BLOCK:
+                    f.flush()
                     budget.check(part.parent, length - pos)
+                    since_check = 0
     if pos != length:
         raise httpx.ReadError("Incomplete transfer")
     return etag
@@ -264,7 +275,7 @@ def fetch_all(shards, root, budget: Budget, *, prefix=None, jobs=1):
                 r = task.result()
                 tag = "complete" if r.complete else "prefix"
                 print(
-                    f"[{i}/{len(plan)}] {r.key} {r.size:,} bytes ({tag}). Transferred {budget.written:,}",
+                    f"[{i}/{len(plan)}] {r.key} {r.size:,} bytes ({tag}). Transferred {budget.transferred:,}",
                     flush=True,
                 )
         finally:

@@ -91,7 +91,7 @@ def kernels(work, *, motor=False):
                 "-std=c11",
                 "-fPIC",
                 "-shared",
-                f"{name}.c",
+                "contact_checked.c" if name == "contact" else f"{name}.c",
                 "-lm",
                 "-o",
                 f"_{name}.so",
@@ -203,6 +203,7 @@ def compare(program, challenge, workers):
                 name: digest(Path("nanollm/gears") / name)
                 for name in (
                     "contact.c",
+                    "contact_checked.c",
                     "trajectory.c",
                     "_contact.so",
                     "_trajectory.so",

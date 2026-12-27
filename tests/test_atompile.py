@@ -167,6 +167,50 @@ def test_resumption_prefix_and_concurrent_cache(tmp_path):
         check_receipt(s, target, rehash=True)
 
 
+def test_unaligned_resume_rechecks_disk_reserve_and_keeps_partial(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from atompile import fetch as module
+
+    monkeypatch.setattr(module, "BLOCK", 4)
+    payload = bytes(range(256)) * 6
+    s = shard(payload)
+    target = s.local(tmp_path)
+    target.parent.mkdir(parents=True)
+    part = target.with_name("a.tar.partial")
+    part.write_bytes(payload[:3])
+    budget = Budget(len(payload) - 3, 100)
+    sizes = []
+
+    def disk_usage(directory):
+        assert directory == part.parent
+        sizes.append(part.stat().st_size)
+        return SimpleNamespace(free=100 if len(sizes) == 2 else 10_000)
+
+    def request(req):
+        pos = part.stat().st_size
+        end = len(payload) - 1
+        assert req.headers["Range"] == f"bytes={pos}-{end}"
+        return httpx.Response(
+            206,
+            headers={"Content-Range": f"bytes {pos}-{end}/{len(payload)}"},
+            content=payload[pos:],
+        )
+
+    monkeypatch.setattr(module.shutil, "disk_usage", disk_usage)
+    with httpx.Client(transport=httpx.MockTransport(request)) as http:
+        with pytest.raises(ValueError, match="disk space"):
+            fetch(http, s, tmp_path, budget)
+        assert sizes == [3, 3 + 1024]
+        assert not target.exists() and part.read_bytes() == payload[:1027]
+        assert not module.receipt_path(target).exists()
+        assert budget.transferred == 1024
+        assert fetch(http, s, tmp_path, budget).complete
+    assert target.read_bytes() == payload
+    assert budget.transferred == len(payload) - 3
+    assert check_receipt(s, target, rehash=True).complete
+
+
 def test_transfer_refusals(tmp_path):
     payload = b"12345678"
     s = shard(payload)
