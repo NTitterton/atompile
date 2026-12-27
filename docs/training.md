@@ -4,6 +4,8 @@ The [matched comparison](comparison.md) determines which complete checkpoint to 
 
 [Fit on the Spark](#execution) · [Placement results](#held-out-placement-results) · [First design](#run-one-design-on-the-spark) · [Switch adapters](#change-tasks-without-reloading-gpt-oss) · [CPU replay](#replay-the-proposals-on-a-cpu) · [Force transfer](#transfer-to-two-moving-carbon-systems)
 
+For repairs after a failed launch, use the [six-token GPT-OSS policy](repair-training.md#export-and-load-the-adapter) trained on new [simulator feedback](rivals.md). It can change the teeth and mounting twice, with a simulation between attempts. [Compare its results](repair-training.md#did-self-play-improve-repairs) with the engineering rule. This study follows the seven v1 adapters below.
+
 ## How the seven adapters fit together
 
 One copy of GPT-OSS-120B runs each task. The adapter changes which program the model prefers. For the 15,104-atom example, the network picks two tooth edits and three mounting settings. The [geometry builder](synthesis.md#from-a-request-to-coordinates) uses the CAD models and the cut rules to place the atoms, add hydrogen and reconstruct bonds.

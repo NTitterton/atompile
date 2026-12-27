@@ -2,9 +2,11 @@
 
 Study how a language model changes a hydrocarbon transmission after seeing it run. Each record connects a geometric command to atom positions, a load, four measured outcomes and a decision. [The study](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md) uses GPT-OSS-120B to diagnose a fault and propose changes to both gears and their mounting.
 
-Use the **train** records to study online learning, credit assignment and simulator rewards. A separate game, [AtomPile Rivals](https://huggingface.co/datasets/nicktitterton/atompile/tree/rivals), supplies the supervised examples used before self-play. The **test** records here include comparisons with other policies. Keep all data from a given session together. The 95B model is an inference control. Its choices never entered training.
+Use the **train** records to study online learning, credit assignment and simulator rewards. A separate game, [AtomPile Rivals](https://github.com/NTitterton/atompile/blob/main/docs/rivals.md), supplies the supervised examples used before self-play. The **test** records here include comparisons with other policies. Keep all data from a given session together. The 95B model is an inference control. Its choices never entered training.
 
 On all 192 test sessions, the [95B control study](https://github.com/NTitterton/atompile/blob/main/docs/repairs.md#did-the-readings-help-on-a-new-installation) found a +0.0027 score difference for readings versus no readings when installations changed. The 90% paired interval included zero. Restrict comparisons with the 120B policies to the first 96 sessions.
+
+In those 96 sessions the [self-play adapter](https://huggingface.co/nicktitterton/nanollm/tree/repair) passed 294 of 384 starts after the installation changed. The supervised adapter passed 281. The paired score difference was +0.0162, with a 90% interval of −0.0039 to +0.0377. Both models kept the same geometry in 88 sessions. The [full comparison](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#did-self-play-improve-repairs) includes an engineering rule which passed 308 starts.
 
 {{COUNTS}}
 

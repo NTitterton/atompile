@@ -1,0 +1,33 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "5a0ca54979d49e69ba11b1057ddce2801294c81d260f10f70d6419c17a6dc5f0",
+    "files": 15,
+    "bytes": 117001062,
+    "experiment": "gpt-oss-repair-v1"
+  },
+  "settings": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+  "selection": "8775532cffaf66f5593b60027d751a8a37e8d814ef0715a997eacccf4800f187",
+  "results": "0fe89469d248f300526833b413ce3fbce7fae6a01a0155c41830b88945ed5473",
+  "card": "c8deeefbf380837adc2f9257785ba7770ec4510c2d9e2307813c2239030ba5a2",
+  "models": {
+    "supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+    "updates": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "base": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "sft": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+    "league": "2ca36e014570b567a15491f8bb902528963ed4e980e2bbf75cfe25e2e7417fba"
+  },
+  "sources": {
+    "protocol": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "modules": {
+      "nanollm.workshop.adapter": "621325a4360a360d7b294b52fd037211be3527c3f6149004a93fc2aaad428636",
+      "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+      "nanollm.workshop.traces": "6412a315fb3a26837047e2fb9e370a6c9d4bc88577f35a8144ddc764b7faadc2",
+      "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+      "nanollm.workshop.supervised": "8bb4a62a2f6ee354ae1aeb5fb826e1f4f55dd5657029daf6d440b16bb7c28055",
+      "nanollm.workshop.assess": "c54559ce9b60c68e0848c6ca61251f7c5451f954232fd25d75cf780ba00ea635",
+      "nanollm.workshop.compare": "0ba652f15b4eddcf622374783098b69a57490b3733a8921ff348a884dd280711"
+    }
+  },
+  "export": "77460caff1131e4a38d6d8e1e4ff9dffa4cff94b8203058f8411f35eea229804"
+}

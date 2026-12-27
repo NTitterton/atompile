@@ -1,0 +1,85 @@
+{
+  "dataset": {
+    "kind": "dataset",
+    "sha256": "355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f",
+    "files": 272,
+    "bytes": 37624642
+  },
+  "counts": {
+    "receipts": {
+      "train": 100,
+      "test": 3498
+    },
+    "rotors": {
+      "train": 88
+    },
+    "sites": {
+      "train": 705616
+    },
+    "bonds": {
+      "train": 1066064
+    },
+    "decisions": {
+      "train": 288
+    },
+    "replies": {
+      "train": 1152
+    },
+    "offers": {
+      "train": 9216
+    },
+    "launches": {
+      "train": 5760
+    },
+    "sessions": {
+      "test": 1248
+    },
+    "edits": {
+      "test": 2496
+    },
+    "attempts": {
+      "test": 14976
+    },
+    "deployed": {
+      "test": 2880
+    },
+    "trials": {
+      "test": 11520
+    }
+  },
+  "models": {
+    "supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+    "updates": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "base": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "sft": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+    "league": "2ca36e014570b567a15491f8bb902528963ed4e980e2bbf75cfe25e2e7417fba"
+  },
+  "sources": {
+    "rivals.json": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "joint-design.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "robust.json": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+    "repair-training.json": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "repairs.json": "cf24737e3e81107ed7203d57ae081e89787cbb5699e1d7b07252175111a52167",
+    "selection.json": "8775532cffaf66f5593b60027d751a8a37e8d814ef0715a997eacccf4800f187",
+    "results.json": "0fe89469d248f300526833b413ce3fbce7fae6a01a0155c41830b88945ed5473",
+    "controls-selection.json": "eb9b700832f3136ca84000c5cad213abc3d40fad773fe47ee5f097a68a0bd326",
+    "controls-results.json": "1129f876f51d169bcde8d756f9d4a466be7b6d3c7f3a3da5a64cf5b35c5f392a",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "card": "eefa9a854ea0ee351284a3364eb190a7fdab2108fc0c6bc5ef602001f13f12f3",
+  "package": "e635119d0f655a7364c2d0b429cd2029f48312ae8d9f2db2531dc6d1f4d55a24",
+  "scripts": {
+    "protocol": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "modules": {
+      "nanollm.rival.program": "0a6e5bd0120bae6c4271bcf2e1ee96414de87cc5241fb5a6ee89348a85a36737",
+      "nanollm.rival.session": "56faf221fc3725f3738e28dd3cd0b765c1cd73d656585ba107adb344ec6194d4",
+      "nanollm.workshop.traces": "6412a315fb3a26837047e2fb9e370a6c9d4bc88577f35a8144ddc764b7faadc2",
+      "nanollm.workshop.assess": "c54559ce9b60c68e0848c6ca61251f7c5451f954232fd25d75cf780ba00ea635",
+      "nanollm.workshop.experience": "1a2932d838f5d511232d969748f97375b3450556d9c1ee2c41276e50a756197b",
+      "nanollm.workshop.evaluations": "cebca4319f21a072972009eb7cd5d662facdd8faf65ef4142d7bd46e0cdb68e4",
+      "nanollm.workshop.evidence": "3dbcac0995d8187a7de60632f773f57ada5936303f828d3d60771f9f856951ae"
+    }
+  }
+}

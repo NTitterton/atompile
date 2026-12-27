@@ -2,7 +2,7 @@
 
 A designer should be able to **see a failure, change the machine and try again**. [Earlier adapters](training.md) generally answered each prompt with one move ID. Here GPT-OSS writes [six consecutive tokens](repairs.md#six-numbers-for-a-repair). Together they name the first failed check, both tooth cuts and the three changes to the mounting. After a real turn in the simulator we can return the measurements and request another edit.
 
-This is an experiment in progress. The [training plan](../configs/repair-training.json) specifies the split, update budget, simulator and primary comparison. The public [v1 adapters](https://huggingface.co/nicktitterton/nanollm) remain a separate release.
+After supervision and self-play the model passed [294 of 384 launches](#did-self-play-improve-repairs) under fresh installation errors. A fixed rule passed 308. The [training plan](../configs/repair-training.json) specifies the split, update budget, simulator and primary comparison. The public [v1 adapters](https://huggingface.co/nicktitterton/nanollm) remain a separate release.
 
 ## Where the labels come from
 
@@ -216,12 +216,44 @@ The [static check on the first three cycles of six openings](static-load.md#can-
 
 Both hosts reconstructed the [committed selections](../reports/repair-training-selection.json) from 576 proposed edits at 20 fs. The unmodified model changed six of 96 machines. The supervised model changed 33 and the self-play model changed 37. **Every change kept by either trained policy used the intact driver and cut 059, leaving shaft span, axial setting and tooth register unchanged.**
 
-The two trained policies agreed on 88 of 96 installations. They both kept the opening 57 times and both switched to the same new machine 31 times. In six more cases only self-play switched, and in two only supervision did. Only these eight differences can contribute to the paired transfer score. The outcomes below depend on a new integration at 5 fs.
+The two trained policies agreed on 88 of 96 installations. They both kept the opening 57 times and both switched to the same new machine 31 times. In six more cases only self-play switched, and in two only supervision did. Only these eight differences can contribute to the paired transfer score. We repeated the integration at 5 fs for both panels.
 
 ```sh
 SEAL=8775532cffaf66f5593b60027d751a8a37e8d814ef0715a997eacccf4800f187
 CONTROLS=eb9b700832f3136ca84000c5cad213abc3d40fad773fe47ee5f097a68a0bd326
 ```
+
+### Did self-play improve repairs?
+
+**The trained model recovered more launches than the original GPT-OSS. The extra benefit of self-play over supervised training is uncertain.** On fresh installations the score rose by 0.1045 after supervision and by a further 0.0162 after self-play. The 90% paired intervals were [0.0724, 0.1383] and [−0.0039, 0.0377]. The second difference is the [primary comparison](../configs/repair-training.json). Both computers reproduced the [analysis](../reports/repair-training.json) from the saved trials.
+
+Each row covers the same 96 requests. The two panels use 5 fs steps. For transfer we changed the starting tooth, the two mounting errors and the diameter perturbation. The speed and load stayed the same. Each score averages the mean and the worst credited work fraction over four launches, then averages across requests. A failure earns zero.
+
+| Designer | Original installation score | Transfer score | Transfer passes out of 384 | Passed all four out of 96 |
+| --- | ---: | ---: | ---: | ---: |
+| Keep the starting machine | 0.3460 | 0.3389 | 225 | 41 |
+| GPT-OSS-120B | 0.3521 | 0.3182 | 215 | 38 |
+| Supervised GPT-OSS | 0.4702 | 0.4227 | 281 | 54 |
+| GPT-OSS after live self-play | 0.4928 | 0.4389 | 294 | 55 |
+| 95B with readings | 0.3606 | 0.3458 | 228 | 42 |
+| 95B without readings | 0.3534 | 0.3524 | 235 | 42 |
+| Supervised geometry policy | 0.5133 | 0.4428 | 303 | 55 |
+| Local mutation | 0.3881 | 0.3433 | 224 | 42 |
+| Move toward mounting 5 with follower 059 | 0.5455 | 0.4621 | 308 | 58 |
+
+Of the eight deployments where the trained policies differed, self-play earned a higher score six times and a lower score twice. **The difference came from launch reliability.** Another 18 launches passed only after self-play, while five passed only after supervision. On the 276 launches both passed, both delivered exactly the same average fraction of energy, 65.50%. For comparison, the gap in score on the original installations was +0.0226 [0.0034, 0.0443].
+
+The [engineering rule](repairs.md#what-was-selected) had the highest transfer score. Self-play minus this rule was −0.0231 [−0.0576, 0.0115]. That rule also moves the shafts. The [one-cut test](#could-a-single-cut-replace-both-edits) asks how far the tooth edit alone goes. The 95B figures here use only the first half of the earlier comparison. Model size, supervision, prompting and sampling all differ.
+
+| GPT-OSS checkpoint | Correct first diagnosis | Kept the opening | Kept first edit | Kept second edit |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 28 | 90 | 3 | 3 |
+| Supervised | 60 | 63 | 28 | 5 |
+| Self-play | 50 | 59 | 33 | 4 |
+
+Each diagnosis concerns the same parent across the three models. Self-play correctly diagnosed fewer openings than supervision. It proposed cuts 000 and 059 in 177 of 192 replies, including holds. The controller chose its second proposal just four times. Retesting at 5 fs instead of 20 fs changed seven launch verdicts for each checkpoint on the original installation.
+
+These intervals resample complete requests with equal representation of the starting machines. They do not capture variation across training seeds or new rotor families. The [separate test of fixed builds](permanent.md) asks what a builder can get from the league without any installation-specific proposals.
 
 ## Export and load the adapter
 
@@ -247,6 +279,8 @@ Add `--guard-service` if sharing the machine with the local vLLM service. An ind
 ```sh
 nanollm repair runs/example --example artifacts/experiments/repair/example.json --policy league --refine
 ```
+
+**What to expect from this example.** On the Mac, the packaged simulator reproduced the first session's choice and all twelve coarse verdicts. Its grades agreed with the original within 8 × 10⁻¹¹. The opening failed every launch. The model correctly called a clearance failure and switched H16 to 059. One of four starts now passed. The second answer incorrectly called a pass and made no change. The finer check also passed one start, with score 0.07758. The [manual example](repairs.md#make-two-edits-on-a-cpu) uses a different installation.
 
 ### Use an existing Transformers model
 
@@ -274,6 +308,12 @@ python scripts/workshop/hf_probe.py --model-sha256 "$MODEL" --verify
 ```
 
 The [decoder tests](../tests/test_transformers_repair.py) separately compare six incremental calls to a fresh full-context forward pass on a small untrained GPT-OSS fixture. The 120B study uses the memory-bounded decoder. Backend, quantization and rounding differences can change the chosen edit even with the same adapter.
+
+The Mac and Spark reproduced the [operator checks](../reports/repair-peft.json) and [Transformers layout and tokenizer checks](../reports/repair-transformers.json) on the exported package. The largest absolute error in the isolated projection updates was 1.20 × 10⁻⁷ or less. The following digest identifies the model manifest used for those tests.
+
+```sh
+MODEL=5a0ca54979d49e69ba11b1057ddce2801294c81d260f10f70d6419c17a6dc5f0
+```
 
 ## Replay the data without a GPU
 

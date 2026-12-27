@@ -1,0 +1,134 @@
+{
+  "audit": "Transformers module layout and tokenizer only. No base weights or inference.",
+  "model": {
+    "kind": "adapter",
+    "sha256": "5a0ca54979d49e69ba11b1057ddce2801294c81d260f10f70d6419c17a6dc5f0",
+    "files": 15,
+    "bytes": 117001062,
+    "experiment": "gpt-oss-repair-v1"
+  },
+  "config": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+  "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+  "peft": "0.22.0",
+  "transformers": "5.27.1",
+  "prompts": {
+    "base": [
+      {
+        "tokens": 810,
+        "sha256": "528c1f9fdee91352e82905d8ca585af6caf92dbfc636b7483df2a2ae87182ee6"
+      },
+      {
+        "tokens": 807,
+        "sha256": "a4a2592ff1edffc4dde146e901ca8522cc19ef84130b194182a7007ce0b77f23"
+      }
+    ],
+    "sft": [
+      {
+        "tokens": 810,
+        "sha256": "528c1f9fdee91352e82905d8ca585af6caf92dbfc636b7483df2a2ae87182ee6"
+      },
+      {
+        "tokens": 822,
+        "sha256": "3279f036af344e0a66c6b6f36324f946d159aee4dd6e716bca0cc40d42524b77"
+      }
+    ],
+    "league": [
+      {
+        "tokens": 810,
+        "sha256": "528c1f9fdee91352e82905d8ca585af6caf92dbfc636b7483df2a2ae87182ee6"
+      },
+      {
+        "tokens": 822,
+        "sha256": "3279f036af344e0a66c6b6f36324f946d159aee4dd6e716bca0cc40d42524b77"
+      }
+    ]
+  },
+  "factors": {
+    "league": {
+      "base_model.model.lm_head.lora_A.weight": [
+        64,
+        2880
+      ],
+      "base_model.model.lm_head.lora_B.weight": [
+        201088,
+        64
+      ],
+      "base_model.model.model.layers.35.self_attn.k_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.k_proj.lora_B.weight": [
+        512,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.o_proj.lora_A.weight": [
+        32,
+        4096
+      ],
+      "base_model.model.model.layers.35.self_attn.o_proj.lora_B.weight": [
+        2880,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.q_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.q_proj.lora_B.weight": [
+        4096,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.v_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.v_proj.lora_B.weight": [
+        512,
+        32
+      ]
+    },
+    "sft": {
+      "base_model.model.lm_head.lora_A.weight": [
+        64,
+        2880
+      ],
+      "base_model.model.lm_head.lora_B.weight": [
+        201088,
+        64
+      ],
+      "base_model.model.model.layers.35.self_attn.k_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.k_proj.lora_B.weight": [
+        512,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.o_proj.lora_A.weight": [
+        32,
+        4096
+      ],
+      "base_model.model.model.layers.35.self_attn.o_proj.lora_B.weight": [
+        2880,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.q_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.q_proj.lora_B.weight": [
+        4096,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.v_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.v_proj.lora_B.weight": [
+        512,
+        32
+      ]
+    }
+  },
+  "reader": "d8ebda5237c9f4a2a39bc33578d8dea0d40970f02b10886d5f1286fef5d016db",
+  "script": "0e2900256e3e312dd8e329631050faff5591b59d2f4473430aeba677b62a7c52"
+}

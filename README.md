@@ -38,7 +38,9 @@ These are pass counts. The original model led on static gears, and supervision l
 
 On [S8–H16](docs/joint-design.md#what-changed-on-the-112-reserved-requests), an edited follower passed 149 of 448 launches, up from 16 with the original teeth. One fixed cut passed 154. Self-play, direct reward and a selector with less information made identical choices on all 112 requests. Try [choosing an assembly](docs/joint-design.md#ask-for-an-edited-assembly) with the [released policies](https://huggingface.co/nicktitterton/nanollm/tree/joint-head) or train on the [measured game](https://huggingface.co/datasets/nicktitterton/atompile/tree/joint-design).
 
-**What to explore next.** Follow [the six-token repair study](docs/repair-training.md), [see how to measure a flexible launch](docs/bevel-launch.md), or [compare two force models on the same coordinates](docs/bevel-forces.md). The [study index](docs/INDEX.md) groups experiments by question.
+**Can the model repair a failed machine?** Given two edits, [GPT-OSS-120B](docs/repair-training.md#did-self-play-improve-repairs) passed 215 of 384 launches after the installation changed. Supervised training raised that to 281, then live self-play reached 294. On the 276 launches both trained policies passed, they delivered the same energy fraction. A fixed rule passed 308. The extra benefit of self-play remains uncertain.
+
+[Try an edit on your CPU](docs/repairs.md#make-two-edits-on-a-cpu) · [See how to measure a flexible launch](docs/bevel-launch.md) · [Compare two force models on the same coordinates](docs/bevel-forces.md) · [Browse the studies](docs/INDEX.md)
 
 <details>
 <summary>How full turns, contact measurements and motion estimates changed the ranking</summary>

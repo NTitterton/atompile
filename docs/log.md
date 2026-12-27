@@ -2367,3 +2367,7 @@ The [two trained models with readings withheld](repair-training.md#which-deploym
 ## 2026-12-27 · Finish the matched 120B fits
 
 Both computers verified the two 360-update [masked fits](repair-credit.md#how-did-the-fits-differ) and 72 preference updates. Random reproduced 233 commands on the validation seed and Gain reproduced 117. We kept the final epoch in each run. Added a conditional prediction check to separate actions that leave a machine unchanged from those that help it.
+
+## 2026-12-27 · Measure transfer after two edits
+
+Both computers verified the [first 96 requests](repair-training.md#did-self-play-improve-repairs) on the fresh 5 fs installations. GPT-OSS passed 215 out of 384 launches, supervision 281, self-play 294 and the fixed rule 308. The primary score difference for self-play over supervision was +0.0162 [−0.0039, 0.0377]. On 276 common passes their energy delivery was identical.

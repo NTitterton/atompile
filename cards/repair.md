@@ -15,6 +15,14 @@ tags:
 
 This experimental adapter reads a machine specification and four simulated launches. It emits an 18-digit command for a rigid hydrocarbon transmission. Use it with the [repair simulator](https://github.com/NTitterton/atompile/blob/main/docs/repairs.md#make-two-edits-on-a-cpu) and the pinned [GPT-OSS-120B checkpoint](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a). It has no open-ended dialogue training in this project.
 
+## What happened after a fresh installation?
+
+Each of 96 requests had four simulated launches. The original GPT-OSS-120B passed 215 of 384 starts. The supervised adapter passed 281 and the self-play adapter passed 294. An engineering rule passed 308. The rule sets the tooth cuts and moves the shafts.
+
+The [paired score](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#did-self-play-improve-repairs) rose from 0.3182 to 0.4227 to 0.4389. The self-play gain over supervision was +0.0162 with a 90% interval of −0.0039 to +0.0377. The two trained models picked the same machine on 88 requests. Where both passed, average energy delivery was identical. **Use this checkpoint as an experimental repair policy.** Try the simple baselines on your own load and tolerances too.
+
+[Training and test data](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) · [Frozen decisions](selection.json) · [Test scores](results.json)
+
 ## Run the model
 
 From a checkout of [nanoLLM](https://github.com/NTitterton/atompile), use the [training environment](https://github.com/NTitterton/atompile/blob/main/docs/training.md#execution) and [streaming decoder](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#export-and-load-the-adapter). The downloader checks the files against the public manifest. The local copy uses the original card. This Hub branch adds licensing and publication details.
