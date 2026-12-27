@@ -344,3 +344,23 @@ python scripts/workshop/episodes.py gradients --guard-service
 ```
 
 For a free GPU omit `--guard-service` and optionally add `--resident`. Only `train` and `gradients` use the GPU. The last command recomputes the designer updates from saved states for all 24 rounds, including the shared prefix. A partial fit can resume with the same training command.
+
+### Test the other 96 installations
+
+The [comparison](../src/nanollm/workshop/reset_test.py) keeps supervised and uninterrupted training in their usual batch positions. The first position now goes to the reset policy. The report names all three arms explicitly. The command uses original session numbers throughout, so the first deployment is session 96. Run on the same host as the controls. The first command is the only one that uses the GPU.
+
+```sh
+python scripts/workshop/reset.py fit --guard-service --workers 4
+python scripts/workshop/reset.py fit --verify
+python scripts/workshop/reset.py select
+python scripts/workshop/reset.py select --verify
+```
+
+Publish the selection before any finer evaluation. Use its printed hash as `RESET` and the earlier [95B deployment digest](repairs.md#what-was-selected) as `CONTROLS`.
+
+```sh
+python scripts/workshop/reset.py test --sha256 "$RESET" --workers 4
+python scripts/workshop/reset.py test --sha256 "$RESET" --verify
+python scripts/workshop/reset.py measure --sha256 "$RESET" --control-sha256 "$CONTROLS"
+python scripts/workshop/reset.py measure --sha256 "$RESET" --control-sha256 "$CONTROLS" --verify
+```
