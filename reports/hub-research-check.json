@@ -1,5 +1,5 @@
 {
-  "registry": "507edb4baecb1f8884c0cabe1a65a7ec41ba07e805f890908ae698d7f2f584e3",
+  "registry": "9918ff43bc8786fd98f20a802cc4cd11ffc3eb66961f56f5e36830de54e5778c",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "bevel-launch": {
+      "archive": "0b0469a7d1178c4d9ba8204cfe88c4a10e3e0570",
+      "public": "de2c774c899a9effe0713474acd2f7f9b34cd7f8",
+      "files": 110,
+      "bytes": 1337705600,
+      "git": 13,
+      "lfs": 97,
+      "manifest": "311744c4ba6017572732e219d9eca2539e873c20147318c484a655f5a9a43a8c",
       "license_file": "LICENSE.md"
     },
     "joint-design": {

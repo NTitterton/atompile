@@ -395,7 +395,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 16 additional datasets and 4 experimental model releases. Both hosts verified all 416 files, 5,108,898,860 bytes. These folders live under `artifacts/experiments`. The datasets occupy 4,918,418,558 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 17 additional datasets and 4 experimental model releases. Both hosts verified all 526 files, 6,446,604,460 bytes. These folders live under `artifacts/experiments`. The datasets occupy 6,256,124,158 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -406,6 +406,7 @@ The [research index](../reports/experiments.json) covers 16 additional datasets 
 | [full-turns](full-turns.md) | 10,944 prompts and GPT-OSS states, 820,800 placements, 147,072 distinct motions and 3,283,200 grades | Fit policies with all 75 actions and evaluate a single proposal under four conditions |
 | [bevel](bevel.md#read-the-bearing-game-as-data) | 10,092 atoms, 2,592 right-angle builds, 31,896 prescribed-speed records and 1,018 torque launches | Recover initial structures, play the bearing game or compare speed feedback with a fixed motor |
 | [bevel-control](bevel-control.md#play-a-training-round) | 82 programs, 96 installations and 7,296 launches including repeats | Choose a mount and motor settings to start in both directions |
+| [bevel-launch](bevel-launch.md#follow-one-shaft-through-the-frames) | 46 trajectories, 2,280,046 samples, 1,510 atomic frames with forces and velocities | Check how a flexible shaft twists when the motor reads its speed at the end |
 | [bevel-flex](bevel-flex.md#read-the-contact-pairs) | 387 initial structures, 766 minimized structures and 11,595,708 force vectors | Study the effect of relaxing both gears and bearings at a frozen shaft angle |
 | [edited-fields](joint-design.md#read-the-edited-atom-positions) | 15 gear pairs, 137,592,000 stationary poses and 227,700 motion estimates | Reconstruct each cut and learn how changes to the teeth affect force and torque |
 | [joint-design](joint-design.md#play-the-joint-design-game) | 320 gear briefs, 21,932 direct launches, two eight-way choices with four measured stresses | Train a designer and a tester, or reconstruct each seated assembly |

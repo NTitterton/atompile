@@ -2232,3 +2232,7 @@ Completed 2,280,000 integration steps with mobile teeth and bearings and recheck
 ## 2026-12-27 · Complete the second force evaluation
 
 Evaluated four neural force fields and charge assignments on each of 508 complete right-angle assemblies. All 20,506,944 neural force vectors passed the archive checks on both machines. The [matched comparison](bevel-forces.md#does-the-force-difference-survive-a-change-of-model) changes sign when omitting member 0 or 2. The output-side vectors of the ensemble and AIREBO make an obtuse angle in 246 of 254 relaxed cases. A net balance check alone would have missed this disagreement.
+
+## 2026-12-27 · Replay both shaft speeds from the public tables
+
+A second LAMMPS build checked the forces and potential energies at all 1,516 saved states. The [dataset audit](../reports/bevel-launch-audit.json) recovered the six preparations and 40 driven launches on both machines. The [public tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-launch) include 15,238,920 vectors on moving trajectories, including reaction forces at the fixed sites. The [replay](../examples/bevel/shaft.html) shows the unheated forward launch at a 0.1 fs step. It opens at the first reversal in the motor readings.

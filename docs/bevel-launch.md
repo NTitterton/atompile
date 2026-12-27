@@ -127,11 +127,13 @@ python scripts/launch_results.py --verify
 
 The optional `--recompute` opens a new serial LAMMPS instance for each of the six starting and minimized structures and 1,510 time checkpoints. It checks every force component and total potential energy. To audit on another numerical build, use a new replay report. A successful replay checks the saved states. It does not imply that roundoff would allow trajectories to remain identical under continued integration.
 
+On the [second build](../reports/bevel-launch-replay.json), all 1,516 AIREBO evaluations agreed to within **4.81 × 10⁻¹⁰ eV/Å** per force component and **5.39 × 10⁻¹⁰ eV** in potential energy. This checks the numerical implementation of a single force law. See the [comparison of force laws](bevel-forces.md) for a separate check on physical assumptions.
+
 The [summary script](../scripts/launch_results.py) keeps one row per direction, preparation and program. It adds a rigid comparison with the same mounting, load, end torque rule and launch duration at a 2.5 fs step. In the rigid model the end and rim rates coincide by construction. The reported command gap is the average absolute difference in multiples of the nominal load. The force columns include the maximum instantaneous magnitude and the largest trapezoidal mean magnitude over 0.1 ps. The terminal sample does not enter the list of controller readings.
 
 ## Follow one shaft through the frames
 
-The [reader](../src/nanollm/bevel/launch_data.py) keeps each force vector next to its atom, including atoms held by the bearings. For a prepared copy of [Bevel Launch](../cards/bevel-launch.md), inspect program 59 and its timing this way. All tables belong to a single training split because the starts and geometry are shared. Keep whole runs and their related preparations together when selecting examples.
+The [reader](../src/nanollm/bevel/launch_data.py) keeps each force vector next to its atom, including atoms held by the bearings. For a prepared copy of [Bevel Launch](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-launch), inspect program 59 and its timing this way. All tables belong to a single training split because the starts and geometry are shared. Keep whole runs and their related preparations together when selecting examples.
 
 ```python
 import json
@@ -163,11 +165,14 @@ python scripts/check_launch.py "$DRIVE_DIR" --sha256 "$DRIVE_SHA" --out reports/
 
 ### When does the shaft end turn backward?
 
+Open the [launch replay](../examples/bevel/shaft.html) from a local copy of the repository. Step between motor readings to see when the shaft end and rim disagree. The 37 position frames are from the [data release](../reports/bevel-launch-dataset.json).
+
 At **1.00 ps** in the forward, unheated 0.1 fs launch of program 59, the motor end was turning at **−1.084** times its target speed. The outer tooth sites were moving at **+1.162**. The controller responded to the end reading with its maximum torque of 1,620 pN nm. A half picosecond later it cut the torque to zero. In the reverse run at the same instant, the two readings were −1.106 and +1.333 relative to the reversed target. The signs differed at **5 of the 18 decisions** in each direction. The velocity of the end group can give the wrong direction for the teeth.
 
 The [trajectory exporter](../scripts/shaft_view.py) reads either a Bevel Launch or a Bevel Pitch snapshot without the original run folders. Pass the corresponding manifest digest. Choose a drive run from the `runs` table. It checks the command history against the specified feedback law and refuses to replace an existing file.
 
 ```sh
+LAUNCH_SHA=$(python -c 'import json; print(json.load(open("reports/bevel-launch-dataset.json"))["sha256"])')
 python scripts/shaft_view.py artifacts/experiments/bevel-launch --sha256 "$LAUNCH_SHA" \
     --run p59-refined-forward --out runs/shaft.html
 python scripts/shaft_view.py artifacts/experiments/bevel-pitch --sha256 "$PITCH_SHA" \

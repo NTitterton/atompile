@@ -10,7 +10,7 @@ nanoLLM trains a language model to design **hydrocarbon gears and nanotube beari
 
 [**Inspect six designs for one motor**](examples/assembly/learned.html) · [**Turn 73,560 atoms**](examples/large/assembly.html) · [**Place the gears yourself**](examples/drive/lab.html) · [**Estimate a turn**](docs/fast-turns.md#try-an-estimate) · [**Run a match**](#run-a-match-in-under-a-minute)
 
-[Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
+[Watch the shaft reverse](examples/bevel/shaft.html) · [Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
 
 The viewers work offline. Open the HTML files from a local checkout. The gears come from [Tom Moore’s Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). All performance numbers here come from simulations.
 
@@ -296,6 +296,7 @@ For placement alone, `nanollm design drive configs/beam.json artifacts/mount --o
 | [A 32-tooth output gear](examples/large/assembly.html) | [Rebuild the pair](docs/motion.md#turn-the-s16s32-gears) or open its [coordinates](examples/large/compact.xyz) and [bonds](examples/large/compact.mol). Compare the peak reaction before and after cutting the teeth. |
 | [Why the 4:1 drive stalled](examples/large/reducer.html) | Compare the distance turned and work delivered by all 16 designs at [64 installations](docs/four-to-one.md#where-did-the-output-stop). |
 | [Speed trials](examples/assembly/speed.html) | Inspect the peak reaction and delivery of nine designs or [repeat a case](docs/motion.md#repeat-a-particular-case). |
+| [A twisting motor shaft](examples/bevel/shaft.html) | Compare [shaft and tooth speeds](docs/bevel-launch.md#when-does-the-shaft-end-turn-backward) as a controller drives a flexible gear through its first quarter pitch. |
 | [Follow a moving hydrogen](examples/contacts/moving.html) | Compare two gear contacts over time. [Try a site](docs/data.md#read-a-moving-contact) where three methods prefer three different steps. |
 | [A hydrogen at the bushing](examples/contacts/forces.html) | Compare force models and [inspect four electronic structure calculations](docs/contacts.md). |
 | [A model-selected bearing](docs/bearings.md) | Inspect the [658 atoms](examples/placement/bearing.xyz) and [all five proposals](examples/placement/bearing.json) at 4.2 nN. |

@@ -533,6 +533,41 @@ def joint_dataset(folder, reports, record, receipt):
         raise ValueError("Different joint design experiments or decisions")
 
 
+def launch_dataset(folder, reports, record, receipt):
+    origin = folder / "provenance"
+    audit = read(reports / "bevel-launch-audit.json")
+    replay = read(reports / "bevel-launch-replay.json")
+    table = read(reports / "bevel-launch.json")
+    source = digest(reports / "bevel-launch-runs.json.gz")
+    counts = read(folder / "manifest.json")["counts"]
+    facts = dict(
+        frames=1510, force_vectors=1510 * 10092, samples=2280046, trajectories=46, archive=source
+    )
+    required = dict(sites=10092, bonds=14810, relaxations=3, runs=46, steps=2280046, frames=1510)
+    if (
+        record
+        != dict(
+            **receipt,
+            **facts,
+            counts=counts,
+            command=digest(Path("scripts/launch_package.py")),
+            reader=digest(Path("src/nanollm/bevel/launch_data.py")),
+        )
+        or audit != dict(**receipt, **facts, script=digest(Path("scripts/check_launch.py")))
+        or replay["archive"] != source
+        or replay["states"] != 1516
+        or replay["checker"] != digest(Path("scripts/launch_audit.py"))
+        or max(replay["energy_ev"], replay["force_ev_a"]) > 2e-6
+        or digest(origin / "bevel-launch-runs.json.gz") != source
+        or replay != read(origin / "bevel-launch-replay.json")
+        or table["archive"] != source
+        or table != read(origin / "outcomes.json")
+        or table["protocol"] != digest(origin / "plan.json")
+        or counts != {k: dict(train=v) for k, v in required.items()}
+    ):
+        raise ValueError("Different mobile launches, motion or force replay")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -548,6 +583,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "bevel-launch": read(reports / "bevel-launch-dataset.json"),
         "joint-design": read(reports / "joint-dataset.json"),
         "cold-starts": read(reports / "cold-starts-dataset.json"),
         "bevel-control": read(reports / "bevel-control-dataset.json"),
@@ -568,6 +604,7 @@ def index(root, reports):
     control_dataset(root / "bevel-control", reports, records["bevel-control"], out["bevel-control"])
     cold_dataset(root / "cold-starts", reports, records["cold-starts"], out["cold-starts"])
     joint_dataset(root / "joint-design", reports, records["joint-design"], out["joint-design"])
+    launch_dataset(root / "bevel-launch", reports, records["bevel-launch"], out["bevel-launch"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

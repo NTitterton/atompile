@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "bevel-launch",
     "full-turns",
 )
 FULL_HEAD = "full-turns-output-v1"

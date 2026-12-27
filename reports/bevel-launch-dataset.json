@@ -1,0 +1,33 @@
+{
+  "kind": "dataset",
+  "sha256": "311744c4ba6017572732e219d9eca2539e873c20147318c484a655f5a9a43a8c",
+  "files": 110,
+  "bytes": 1337705600,
+  "counts": {
+    "sites": {
+      "train": 10092
+    },
+    "bonds": {
+      "train": 14810
+    },
+    "relaxations": {
+      "train": 3
+    },
+    "frames": {
+      "train": 1510
+    },
+    "steps": {
+      "train": 2280046
+    },
+    "runs": {
+      "train": 46
+    }
+  },
+  "frames": 1510,
+  "force_vectors": 15238920,
+  "samples": 2280046,
+  "trajectories": 46,
+  "archive": "6c8d027a47141a9ca7853473d5aa7e184915983d0d59eceec8e3eba2e52484f2",
+  "command": "da33697fa4eb77af6ebfa541cc62ff484d7ea70416a36ca68194cd619ab65620",
+  "reader": "0a334ad7d78ef304da420d4bb4e417a73160076fd8909918a4e21a943a0f65b0"
+}

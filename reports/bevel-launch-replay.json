@@ -1,0 +1,18 @@
+{
+  "archive": "6c8d027a47141a9ca7853473d5aa7e184915983d0d59eceec8e3eba2e52484f2",
+  "checker": "60942c61e49272ec9ae6cb5c5a6d4cc070c8e6ec35ef4670dd24555dfe21d92e",
+  "build": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "version": "3.11.15",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "library": "f2baffa73a1a4e58c5c8d82b6313045edbdcda543cc1d818ba29b9912fd38c3f"
+  },
+  "states": 1516,
+  "digest": "9549aa4b431facff927e85f9e1c4e2b06dd4615512292fde8f8188bce7c3abbe",
+  "energy_ev": 5.384208634495735e-10,
+  "energy_frame": "p40-warm-a-reverse-018",
+  "force_ev_a": 4.80053552465165e-10,
+  "force_frame": "p40-warm-b-forward-022"
+}
