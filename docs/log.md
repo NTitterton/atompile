@@ -2062,3 +2062,9 @@ Started [a separate fragment study](bevel-forces.md#which-pieces-can-be-checked-
 ## 2026-12-27 · Find a starting point
 
 Added a [reading order](INDEX.md) for AtomPile, the adapters, the games and the mechanics studies. Grouped the detailed results on the front page. The command line now introduces six common tasks before listing the remaining commands by purpose. The help check covers all 37 entries. Existing command names and invocation syntax are unchanged.
+
+## 2026-12-27 · Let the tester vary the installation
+
+Fixed the [live repair study](rivals.md) before the main fits. The designer sees forces, tracking, energy delivery and failures on its current machine. The tester picks from newly sampled disturbances. Keep the rollout budget identical for a local search rule, the supervised proposal, policy gradients with random tests and opposing policy gradients.
+
+All 13 checks passed on both hosts. On a reduced trial with a separate seed, short launches and two lineages, interrupted and resumed all four methods. Recovered the decisions, updates and model weights from 320 direct launches. A change to the training code during an earlier rehearsal invalidated that rehearsal's receipt. Repeated it in a fresh directory.

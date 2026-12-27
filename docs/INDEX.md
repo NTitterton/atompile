@@ -22,6 +22,7 @@
 
 | Study | What the new experiment checks |
 | --- | --- |
+| [Continuous disturbances](rivals.md) | Does a learning tester lead to a more robust permanent build than random stress tests on the same budget? |
 | [Joint design](joint-design.md) | Can a chosen tooth cut and mounting do better than one fixed edit on 112 reserved requests? |
 | [Flexible shafts](bevel-launch.md) | Do the motor and teeth report the same speed during a 9 ps launch? |
 | [Forces on the same atoms](bevel-forces.md) | Does a second force model agree at [fixed and relaxed poses](bevel-flex.md)? What do electronic calculations on smaller pieces say? |

@@ -1,0 +1,68 @@
+# Can a learned tester find weaknesses in a running machine?
+
+A designer chooses the teeth, shaft spacing, axial offset and initial register for an S8–H16 transmission. A tester can vary the installation, running speed and load. After checking four launches, the designer gets to repair the machine. Both players can learn from the results. At the end we have to commit to **one permanent build** per run. No further repairs are available during evaluation.
+
+The [earlier joint game](joint-design.md) had four known tests for any proposed assembly. Direct optimization could evaluate the worst of those four exactly. Here there are five continuous disturbances and eight starting teeth. Picking a particularly difficult combination requires a prediction. Every launch runs the [same atomistic contact calculation](motion.md#work-and-admissibility) on the proposed geometry, with a driven input and freely rotating output. Both gears remain rigid.
+
+## One round in the workshop
+
+1. Start with six machines from the [plan](../configs/rivals.json). These include an intact pair, choices motivated by the [earlier GPT-OSS suggestions](joint-design.md#choose-the-edits-before-testing) and two combinations previously studied on a [different follower](motion.md#fresh-crossover-study). Each keeps its own sequence of repairs.
+2. For each current machine draw 32 fresh installation offers. A tester sees the machine geometry and proposed conditions. It must choose an offer **before** running the simulator. Three control arms select uniformly. The learned tester mixes its current probabilities with 25% uniform sampling.
+3. Run the parent forward and backward at operating speed and again from rest in each direction. Keep installation, starting tooth, magnitude of the load and pitch time fixed across these four cases.
+4. Give the designer the parent, the four tests and their outcomes. Sample four repairs independently. Each proposes two complete cuts out of 44 valid options per rotor, two shifts and a change of register. Replace exposed bonds with hydrogen and recompute the inertia. Simulate all four proposals on the same installation. The highest score advances. Ties favor the parent, then the earliest proposal.
+5. Update the learning players and repeat. Each lineage now has a different machine to test. The observation contains the current machine and its measurements. Older trials affect it through the retained geometry and any changes to the networks.
+
+| Quantity | Distribution or limit |
+| --- | --- |
+| Shaft spacing | 79–83.6 Å, plus a uniform error of ±0.23 Å |
+| Axial shift | ±6.9 Å, plus a uniform error of ±0.92 Å |
+| Register | 16 legal follower indices |
+| Starting tooth | Uniform on the eight driver teeth, offset the follower to preserve registration |
+| Viscous load at nominal speed | 650–1,200 pN nm, uniform magnitude |
+| Drive period per tooth | 32–52 ps, uniform |
+| Interaction diameter multiplier | 0.99–1.01, uniform |
+| Bearing reaction | At most 8 nN |
+| Travel | One output turn of 16 pitches, plus the extra half pitch of time required when accelerating from rest |
+
+Independent draws define the reference distribution. There is no extra credit for choosing a slower duty. Only the tester selects the disturbance. A 24-case timing pilot with separate random numbers saw different pass flags in seven cases between four pitches at 20 fs and 16 pitches at 5 fs. Both duration and step size changed in that pilot. Use the whole turn throughout training.
+
+## What is trained?
+
+The [repair network](../src/nanollm/rival/policy.py) has 13,368 parameters. It encodes the four measurements separately, pools their means and maxima, and combines these with the current machine. A pair of queries scores the legal cuts against keys learned from [atomic descriptors](../src/nanollm/rival/features.py). The descriptors include repeated row deletions, inertia, atom count, outer radius and changes in the number of C and H atoms near the rim at three axial positions. A separate output gives probabilities for transverse and axial increments and relative tooth index. Add Gaussian offsets with standard deviations 0.055 and 0.125 Å to the two increments. Clip to the allowed mounting range. All proposals mix in the local mutation rule so uncommon cuts remain possible.
+
+Start with **2,400 worked examples** from [Joint Design training](../reports/joint-train.json.gz). For each of 160 requests, teach repairs from each of 15 candidates toward the best of those 15 under the training score. Round shifts to the nearest allowed increments. The 15 examples on a request share a target. Ten passes of cross entropy give the common supervised initialization. Neither validation nor evaluation data from that experiment enter the update. GPT-OSS contributed to the earlier starting designs and examples. Its parameters stay fixed throughout this study.
+
+The 1,256-parameter tester scores each offer using its errors and the current build. The designer gets one return per repair. The tester gets the negative mean return of the four repairs. This zero-sum payoff concerns the children, including ones that do not advance. Optimize both policies by REINFORCE. Subtract the other three returns in the same lineage as a mean baseline for each designer action. For the tester, use the mean of the other five independent lineages in the same round. Regularize the designer toward the supervised probabilities and give both policies an entropy bonus. The promotion decision affects the next round. Gradients apply to the current round alone.
+
+| Arm | Repair proposal | Installation choice |
+| --- | --- | --- |
+| `local` | Independent mutations favoring unchanged cuts and small shifts | Uniform |
+| `frozen` | Supervised model with no subsequent weight updates | Uniform |
+| `direct` | Supervision followed by policy gradients | Uniform |
+| `league` | Same designer learning rule | Opposing policy trained on the current population |
+
+Each arm runs 48 rounds × 6 lineages × 5 machines × 4 launches per seed. Count aborts against the same budget. With four arms and three seeds that is **69,120 training launches** at 20 fs. The three uniform arms see the same installations within a seed. The learned arm sees the same menus. A shared stream of random quantiles and jitters samples actions at each round. Even local search can retain successes across rounds.
+
+## What counts as improvement?
+
+Measure work delivered to the load divided by positive drive work plus any drop in stored energy. Give zero for a collision, slip, unseated gear, inaccurate work balance, overloading, insufficient clearance or tracking failure. Use [the existing thresholds](../src/nanollm/gears/turn_live.py). On each installation take half the mean credited fraction and half the minimum over four launches. Add 0.05 times the mean [simulator utility](../src/nanollm/gears/kinetic.py) only while teaching and training, to give a signal when every design fails.
+
+- **Validation** runs the six final builds in each arm and seed and the six originals on 24 new installations at 10 fs. Select a single build by mean unshaped score in each group, resolving ties in list order. Record the winners, original reference and challenge panel before opening evaluation.
+- **Primary evaluation** compares `league` with `direct` at 5 fs on 192 common new installations. Average the difference across the three paired seeds within each installation. Take the mean and the 5th and 95th percentiles from 8,192 bootstrap resamples of whole installations. Report each seed, passes, delivery, the other two controls, the validation-selected original and results with intact teeth restored at the selected mountings. Also report energy delivered where both designs pass so an increase in coverage can be distinguished from more efficient work transfer.
+- **Sensitivity** uses the first 24 installations at 2.5 fs and the first 32 for three full output turns at 5 fs. A further 48 installations use fresh menus of 32 offers. Score each menu with the three final testers, each seeing its own selected build. Choose the highest average centered log probability. Run every player on that same panel. It represents deliberate stress selection, separate from the primary distribution.
+
+The intervals describe variation in installations, conditional on these learned policies and this pair. Both players can exploit errors in the coarse rigid-body simulation. A pass has no implication for chemical stability, wear or fabrication.
+
+## Train and replay
+
+From the checkout, install the training extra and [compile the contact kernels](../AGENTS.md#checks). Use CPU Torch with one thread per operator and parallelize only the direct launches. Run whole seeds on one host to preserve matched comparisons.
+
+```sh
+export PYTHONPATH="$PWD/src" CUDA_VISIBLE_DEVICES=""
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python scripts/rival/train.py --seeds 121376 --arms league --workers 4 --rounds 1
+python scripts/rival/train.py --workers 4
+python scripts/rival/train.py --verify
+```
+
+Training verifies completed rounds as it restarts. The [replay](../src/nanollm/rival/league.py) checks the inputs, sampled offers, conditional repairs, all work balances and verdicts, policy gradients, promotions and final arrays. It reads saved measurements without rerunning the integrator. Use `--verify --portable` on another host to start from the recorded supervised weights and allow small differences in intermediate probabilities. Sampled actions must agree exactly. The full round records and model arrays live under `runs/rivals/training`.
