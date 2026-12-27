@@ -10,9 +10,9 @@ import numpy as np
 from atompile.fetch import digest
 from nanollm.gears.tournament import fingerprint
 
+from . import endurance, league
 from . import evaluation as ev
 from . import game as g
-from . import league
 
 REPORT = Path("reports/rivals.json")
 METRICS = ("score", "complete", "mean_credit", "pass_rate")
@@ -250,7 +250,7 @@ def result(root, book, seal):
     primary = None
     for stage in ("test", "refine", "endurance", "challenge"):
         spec = ev.admitted(stage, book, seal)
-        results, meta = ev.read(root, stage, spec)
+        results, meta = endurance.read(root, stage, spec)
         out, z = readout(results, meta)
         if stage == "test":
             primary = z

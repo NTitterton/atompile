@@ -15,7 +15,7 @@ from atompile.snapshot import Snapshot
 from nanollm.gears import joint, turn_live
 from nanollm.gears.mount_report import compare_lock
 from nanollm.gears.tournament import fingerprint
-from nanollm.rival import archive, bench, drawings, game, league, package, results
+from nanollm.rival import archive, bench, drawings, endurance, game, league, package, results
 from nanollm.rival import evaluation as ev
 
 from . import permanent as study
@@ -54,7 +54,7 @@ def sources():
 def scripts():
     return {
         mod.__name__: digest(Path(mod.__file__))
-        for mod in (study, stats, ev, results, archive, bench, drawings, package)
+        for mod in (study, stats, ev, results, archive, bench, drawings, package, endurance)
     }
 
 
@@ -88,7 +88,7 @@ def placements(root, spec):
     study_plan, builds, installs = spec
     stage = study_plan["action"]
     mode = study.mode(stage)
-    rows, stamp = ev.read(study.directory(root, stage), mode, spec)
+    rows, stamp = endurance.read(study.directory(root, stage), mode, spec)
     labels = [[] for _ in builds]
     for name, indices in study_plan["groups"].items():
         for j, i in enumerate(indices):

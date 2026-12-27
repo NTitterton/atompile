@@ -22,6 +22,7 @@ from . import (
     archive,
     checkpoint,
     drawings,
+    endurance,
     evaluation,
     game,
     label_report,
@@ -212,6 +213,7 @@ def prepare(dest, root):
                 archive.__file__,
                 checkpoint.__file__,
                 drawings.__file__,
+                endurance.__file__,
                 examples.__file__,
                 program.__file__,
             )

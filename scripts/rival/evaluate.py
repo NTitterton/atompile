@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from nanollm.rival import endurance
 from nanollm.rival import evaluation as ev
 from nanollm.rival import game as g
 
@@ -33,7 +34,7 @@ def main():
         ev.publish(a.selection, ev.selection(expected, a.root), verify_only=a.verify)
     else:
         spec = ev.open_release(a.stage, a.candidates, a.selection, a.sha256)
-        ev.assess(
+        endurance.assess(
             a.root,
             a.stage,
             spec,

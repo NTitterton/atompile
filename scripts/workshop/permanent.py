@@ -3,8 +3,8 @@
 import argparse
 from pathlib import Path
 
+from nanollm.rival import endurance, league
 from nanollm.rival import evaluation as ev
-from nanollm.rival import league
 from nanollm.workshop import permanent as study
 
 
@@ -37,7 +37,7 @@ def main():
         spec = study.panel(stage, study.locked(a.selection, a.sha256))
     folder = study.directory(a.root, stage)
     with league.lock(folder / study.mode(stage), verify=a.verify):
-        ev.assess(
+        endurance.assess(
             folder,
             study.mode(stage),
             spec,

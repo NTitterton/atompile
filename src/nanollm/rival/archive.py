@@ -12,7 +12,7 @@ from nanollm.gears import joint_archive as trial
 from nanollm.gears.tournament import fingerprint
 from nanollm.workshop import examples
 
-from . import evaluation, game, league
+from . import endurance, evaluation, game, league
 
 BUILD = pa.struct(
     dict(
@@ -134,7 +134,7 @@ def restore(row, expected):
 
 def launches(name, index, build, stress, group, mode):
     """Use actual simulator values including the adjusted integration step whenever seated."""
-    game.check(build, stress, mode, group)
+    endurance.check(build, stress, mode, group)
     mesh, mount = game.placement(build, stress)
     common = dict(
         id=name,
@@ -251,7 +251,7 @@ def training(root, seed, arm, *, limit=None):
 def deployment(root, stage, book, selections):
     spec = evaluation.admitted(stage, book, selections)
     experiment, builds, stresses = spec
-    records, meta = evaluation.read(root, stage, spec)
+    records, meta = endurance.read(root, stage, spec)
     assignments = [[] for _ in builds]
     for name, slots in experiment["groups"].items():
         options = (

@@ -102,6 +102,16 @@ done
 
 Use the same host for repeated measurements of an installation wherever possible. The trajectory records include source and library hashes. Differences between architectures can affect sensitive turns even with the same source and timestep.
 
+### Verify three turns at the exact step
+
+The [motion integrator](../src/nanollm/gears/dynamics.py) accelerates the driver over the first pitch when starting from rest. To get 48 pitches of motion in total, it sets the end time to `pitch * 48 + 0.5 * pitch`. The original checker used `pitch * 48.5`. These two expressions are mathematically equal. In double precision they can round differently.
+
+The second endurance installation stopped at this check. At 37.11442855377401 ps per pitch, the integrator used 0.004999999402400043 ps per step and the original checker expected 0.004999999402400044 ps. The difference is one unit in the last place. It affects the cold starts on Rivals indices 1, 9, 11 and 29, and on [Fixed Gears](permanent.md) indices 10, 20 and 28. The step counts agree for every installation.
+
+The [endurance reader](../src/nanollm/rival/endurance.py) checks the recorded step **exactly** against the integrator's order of operations. It rejects a changed step count. Only after this check does it use a temporary copy with the factored interval for the existing installation and work tests. Raw records and published time steps retain the value used for motion. The integration, time budget, panel, comparison and acceptance rules are unchanged. The original single-turn check still runs for the other panels.
+
+The [regression test](../tests/test_endurance_grid.py) simulates the affected installation, exercises both verifiers and inspects the resulting archive rows. Replacing the integrator’s actual value by the adjacent floating-point value in either direction must fail.
+
 ### What survived validation?
 
 All 78 candidates completed the [selection procedure](../reports/rivals-selection.json) on the same 24 installations, for 7,488 launches. Each cell below gives the best average unshaped score among six candidates. The best original build scored **0.5155**. The numbers here determined the selections.

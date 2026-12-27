@@ -2407,3 +2407,7 @@ Completed [coupled-noise comparisons](bevel-launch.md#what-changed-when-the-step
 ## 2026-12-27 · Inspect all twelve self-play histories
 
 Reconstructed [288 decisions](data.md#follow-all-24-rounds-of-self-play), 1,152 sampled commands and 5,760 starts from three training tables. Both computers produced the same result. In 38 cases the extra utility term led to a difference in reconstructed reward of at most 1.12 × 10⁻¹⁶ across machines. The check allows one unit of roundoff at 1.0 for that calculation. Action, launch verdict, score and winner checks still use exact values.
+
+## 2026-12-27 · Match the verifier to the three-turn integrator
+
+An exact check rejected the second endurance installation. The older verifier distributed the 0.5-pitch start adjustment differently from the integrator. Their steps differed by one unit in the last place at [seven of 64 endurance installations](rivals.md#verify-three-turns-at-the-exact-step). The new reader verifies the raw step against the actual integration formula and requires equal step counts before reusing the older physical checks. Both hosts passed 41 tests including the affected installation, altered grid values and recovery from the release tables.

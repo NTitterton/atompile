@@ -8,8 +8,7 @@ import numpy as np
 
 from atompile.fetch import digest
 from nanollm.gears.tournament import fingerprint
-from nanollm.rival import evaluation as ev
-from nanollm.rival import results
+from nanollm.rival import endurance, results
 
 from . import permanent as study
 
@@ -84,7 +83,7 @@ def measure(root, path, sha):
     stability = {}
     for stage in study.PANELS:
         spec = study.panel(stage, doc)
-        records, meta = ev.read(study.directory(root, stage), stage, spec)
+        records, meta = endurance.read(study.directory(root, stage), stage, spec)
         studies[stage], scores = panel(records, meta)
         if stage == "test":
             reference = scores
