@@ -863,6 +863,34 @@ To check a copy, run `python scripts/check_ase.py artifacts/snapshots/v1/carbon 
 
 The [ASE check](../reports/ase.json) reconstructed 76 examples from all 34 carbon sources, with 4,364 atoms. The sample includes 52 periodic structures, three changed ANI force mappings and one flagged force residual. It exercises all four splits. The complete [carbon counts](../reports/carbon.json) come from the full build.
 
+### Recover the gears behind a repair
+
+A six-token edit is short. The machine it describes can have over 16,000 atoms. [Repairs](repair-training.md#replay-the-data-without-a-gpu), [Repair Episodes](repair-training.md#reconstruct-the-two-round-games) and [Rivals](rivals.md) store the 88 part drawings once per dataset, along with the measured starting geometry of each seated launch. The [ASE reader](../src/atompile/ase.py) assembles the machine in world coordinates with the measured phase, initial tooth and installation errors. You need the `ase` extra and no training dependencies.
+
+Set `REPAIRS` to the digest of the Repairs manifest. Reuse the drawing inventory across launches. The following code writes an extended XYZ and a zero-based bond list for a seated start. For [Fixed Gears](permanent.md#use-the-machine-in-another-study), pass that dataset and its digest, and replace `"launches", "train"` with `"measurements", "test"`. For the selected 120B repairs use `"trials", "test"`.
+
+```python
+import os
+import numpy as np
+from ase.io import write
+from atompile.ase import gear_start
+from atompile.snapshot import Snapshot
+from nanollm.rival.drawings import Drawings
+
+db = Snapshot("artifacts/experiments/repairs", sha256=os.environ["REPAIRS"])
+library = Drawings.open(db)
+rows = (r for batch in db.batches("launches", "train") for r in batch.to_pylist())
+row = next(r for r in rows if r["status"] != "unseated")
+atoms, bonds = gear_start(library, row)
+print(atoms.info["id"], atoms.info["case"], len(atoms), len(bonds))
+write("start.extxyz", atoms)
+np.save("bonds.npy", bonds, allow_pickle=False)
+```
+
+The eight-tooth driver comes first. `atoms.arrays["component"]` and `atoms.arrays["site"]` identify the rotor and local site index, including any added hydrogen caps. Index `atoms.positions` directly with `bonds` to get both ends of each bond. The pose has no velocity or single-point calculator attached. A launch that slipped or collided can still have a valid **starting** pose. An unseated attempt cannot.
+
+A wheel installed without Torch, Transformers or Datasets recovered all 5,760 starts from the uninterrupted training league. Of those launches, 5,690 reached the end, 60 collided and 10 slipped. Completion alone does not imply a pass. Use `admissible` and `failed` in the measurement row.
+
 ### Read the right-angle gears with ASE
 
 A force on a constrained atom can be large. Dropping it would change the net reaction. Both readers below attach **single-point observations** and keep restraint masks as arrays. There is no active constraint in the returned ASE objects. Use the [support definitions](bevel-flex.md#what-moves) to select atoms. The independent force fields and the moving shafts have different table layouts.

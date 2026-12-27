@@ -2328,3 +2328,7 @@ Evaluated four networks at 60 interior positions on the forward neural restart. 
 ## 2026-12-27 · Give each fixed design a reusable installation request
 
 Added the [data archive and simulator requests](permanent.md#use-the-machine-in-another-study). Seven checks passed on both computers using all 88 drawings and a synthetic shortened competition. The replay recovered every selection and load comparison with new simulation disabled. The physical selection runs are still in progress.
+
+## 2026-12-27 · Recover atom positions from repair commands
+
+Verified [the ASE pair reader](data.md#recover-the-gears-behind-a-repair) on all 5,760 launches in the 120B training league using a wheel with the ASE extra alone. The first machine had 16,400 sites. Its site IDs and components survived extended XYZ export. Both hosts passed 26 ASE checks, including direct comparison with the simulator coordinates and bonds at all four starts of a modified machine.

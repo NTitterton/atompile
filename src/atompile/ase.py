@@ -219,3 +219,76 @@ def iter_bevel_forces(db, *, member=None, offset=0, take=None):
                 atoms, energy=state.info["energy_ev"], forces=state.forces
             )
         yield atoms
+
+
+def gear_start(drawings, row):
+    """Return (ASE atoms, zero-based bonds) for a seated S8–H16 launch.
+
+    Pass a nanollm.rival.drawings.Drawings inventory and a single launch row,
+    including the initial phase. Rows record the installed geometry. The
+    reaction peaks and work measurements describe the subsequent motion and
+    are not per-atom labels for this pose.
+    """
+    from ase import Atoms
+
+    if row["status"] == "unseated":
+        raise ValueError("An unseated launch has no initial pose")
+    if row["status"] not in ("completed", "slipped", "collision"):
+        raise ValueError("Unknown launch status")
+    name = row["case"]
+    if name not in ("warm_forward", "warm_reverse", "cold_forward", "cold_reverse"):
+        raise ValueError("Expected a signed launch case")
+    if any(type(row[k]) is not int or row[k] not in range(16) for k in ("clock", "register")):
+        raise ValueError("Invalid tooth register")
+    if any(
+        type(row[k]) not in (int, float) or not np.isfinite(row[k])
+        for k in (
+            "initial_phase_teeth",
+            "span_angstrom",
+            "axial_angstrom",
+            "load_pn_nm",
+            "pitch_ps",
+            "sigma_multiplier",
+        )
+    ):
+        raise ValueError("Incomplete installation")
+    if (
+        name.startswith("cold") != row["cold_start"]
+        or np.sign(row["load_pn_nm"]) != (1 if name.endswith("forward") else -1)
+        or min(row["pitch_ps"], row["span_angstrom"], row["sigma_multiplier"]) <= 0
+    ):
+        raise ValueError("Inconsistent launch case or installation")
+    keys = (("S8", row["driver_cut"]), ("H16", row["follower_cut"]))
+    if any(type(k[1]) is not int or k not in drawings.parts_by_cut for k in keys):
+        raise ValueError("Missing rotor cut")
+    left, right = drawings.pose(row)
+    lengths = len(left), len(right)
+    local = [drawings.parts_by_cut[k].bonds for k in keys]
+    bonds = np.concatenate((local[0], local[1] + len(left)), axis=0).astype(np.int64)
+    numbers = np.concatenate((left.numbers, right.numbers))
+    xyz = np.vstack((left.xyz, right.xyz))
+    info = {
+        k: row[k]
+        for k in (
+            "id",
+            "candidate",
+            "case",
+            "mesh",
+            "start",
+            "register",
+            "clock",
+            "initial_phase_teeth",
+            "span_angstrom",
+            "axial_angstrom",
+            "sigma_multiplier",
+            "load_pn_nm",
+            "pitch_ps",
+            "driver_cut",
+            "follower_cut",
+            "cold_start",
+        )
+    }
+    atoms = Atoms(numbers=numbers, positions=xyz, pbc=False, info=info)
+    atoms.new_array("component", np.repeat(np.array(["S8", "H16"]), lengths))
+    atoms.new_array("site", np.concatenate([np.arange(n, dtype=np.int32) for n in lengths]))
+    return atoms, bonds
