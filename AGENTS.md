@@ -1,6 +1,6 @@
 # Working on nanoLLM
 
-Start with [the overview](README.md), [research design](project-design.md) and [experiment log](docs/log.md). Keep the log chronological and distinguish an observed result from an experiment we intend to run.
+Start with [the overview](README.md), [study index](docs/INDEX.md), [research design](project-design.md) and [experiment log](docs/log.md). Use UTC dates for new entries. Keep the log chronological and distinguish an observed result from an experiment we intend to run.
 
 ## Priorities
 

@@ -141,3 +141,21 @@ def test_compare_three_steps(monkeypatch, tmp_path, capsys):
     save(second)
     with pytest.raises(ValueError, match="Missing"):
         check.load(second)
+
+
+def test_command_directory_is_complete_and_each_help_page_renders():
+    import argparse
+    from collections import Counter
+
+    parser = cli.parser()
+    actions = [a for a in parser._actions if isinstance(a, argparse._SubParsersAction)]
+    assert len(actions) == 1
+    choices = actions[0].choices
+    names = [*cli.START, *(name for group in cli.MORE.values() for name in group.split())]
+    assert Counter(names) == Counter(choices.keys())
+    help_text = parser.format_help()
+    short, rest = help_text.split("Other commands")
+    assert all(name in short.split() for name in cli.START)
+    assert all(group in rest for group in cli.MORE.values())
+    for name, child in choices.items():
+        assert name in child.format_help()

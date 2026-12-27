@@ -2058,3 +2058,7 @@ Registered [508 fixed coordinates](bevel-forces.md) and four AIMNet2 members. Th
 On member 2 the charge sum moved when the same atoms were presented in a different order. Applied the original charge updates in double precision and returned the values to float32 for the next layer. The same [seven checks](bevel-forces.md#what-changed-on-the-repeat) now pass, including the energy derivative. The largest slope discrepancy across members fell from 0.160 to 0.014 eV/Å. Eleven regression checks passed on both computers. The sensitivity to damping remains a physical concern.
 
 Started [a separate fragment study](bevel-forces.md#which-pieces-can-be-checked-with-electrons) on the cold control. Retained six sizes around one contact and six around a carbon inside the output gear. The final design comparison excludes the cold control.
+
+## 2026-12-27 · Find a starting point
+
+Added a [reading order](INDEX.md) for AtomPile, the adapters, the games and the mechanics studies. Grouped the detailed results on the front page. The command line now introduces six common tasks before listing the remaining commands by purpose. The help check covers all 37 entries. Existing command names and invocation syntax are unchanged.

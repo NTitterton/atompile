@@ -1,6 +1,6 @@
 # nanoLLM
 
-[**AtomPile on Hugging Face**](https://huggingface.co/datasets/nicktitterton/atompile) · [**GPT-OSS adapters**](https://huggingface.co/nicktitterton/nanollm) · [**Editions and licenses**](RELEASE.md)
+[**AtomPile on Hugging Face**](https://huggingface.co/datasets/nicktitterton/atompile) · [**GPT-OSS adapters**](https://huggingface.co/nicktitterton/nanollm) · [**Editions and licenses**](RELEASE.md) · [**Study index**](docs/INDEX.md)
 
 nanoLLM trains a language model to design **hydrocarbon gears and nanotube bearings**. Give it a load, speed and mounting limits. It chooses parts, edits the teeth and places the shafts. The simulator builds the atoms and bonds, applies disturbances and measures how much work reaches the load.
 
@@ -16,13 +16,13 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 
 | Product | What you can do | Guide |
 | --- | --- | --- |
-| **AtomPile** | Explore 36 million structures, train on worked designs or learn from duels | [Interactive breakdown](examples/data/breakdown.html) · [Reader and training guide](docs/data.md) · [After v1](docs/data.md#what-came-after-v1) |
+| **AtomPile** | Explore 36 million structures drawn from 2.268 TB of verified inputs, train on worked designs or learn from duels | [Interactive breakdown](examples/data/breakdown.html) · [Reader and training guide](docs/data.md) · [After v1](docs/data.md#what-came-after-v1) |
 | **Designer** | Run GPT-OSS-120B with a trained adapter, or replay its saved predictions on a CPU | [Model comparison](docs/comparison.md) · [Training pipeline](docs/training.md#how-the-seven-adapters-fit-together) · [Run sizes](docs/training.md#how-much-training-ran-on-the-spark) · [Use the Spark](docs/training.md#run-one-design-on-the-spark) |
 | **Environment** | Play against frozen policies, revise a mounting after a failed test or design both rotors | [Live assembly game](examples/drive/README.md#simulate-your-own-assemblies-during-play) · [Gymnasium and PettingZoo](examples/drive/README.md#gymnasium-and-pettingzoo) · [Designer vs tester](docs/stress-play.md#play-the-training-game-from-machines-v1) · [Right-angle bearings](docs/bevel.md#play-the-bearing-game) · [Geometry programs](docs/synthesis.md) · [Motion tests](docs/motion.md) |
 
 ## What worked
 
-**Placement improved after self-play.** GPT-OSS-120B beat Inkling 2 Mini Base on the [matched three-seed comparison](docs/comparison.md#result-on-the-spark). Inkling did better on the science questions. We continued GPT-OSS with supervised updates to the last four attention blocks and output head, followed by 1,248,768 self-play duels. The winning adapter has 2,904,192 trainable parameters.
+**Moving gear placement improved after self-play.** GPT-OSS-120B beat Inkling 2 Mini Base on the [matched three-seed comparison](docs/comparison.md#result-on-the-spark). Inkling did better on the science questions. We continued GPT-OSS with supervised updates to the last four attention blocks and output head, followed by 1,248,768 self-play duels. The winning adapter has 2,904,192 trainable parameters.
 
 | First proposal on unseen machines | Original GPT-OSS | Supervised | Self-play | Solvable on the grid |
 | --- | ---: | ---: | ---: | ---: |
@@ -30,7 +30,16 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 | Static gears, 960 requests | **267** | 196 | 245 | 450 |
 | Bearings, 512 requests | 501 | **504** | 491 | 512 |
 
-These are pass counts. The [weighted score](docs/training.md#held-out-placement-results) includes partial credit and 2,502 science questions. It rose from 0.4269 to 0.4644 to 0.4801. All solvable moving requests were on H16–S16. Longer [complete-cycle tests](docs/motion.md#what-survived-a-full-cycle) narrowed the difference between self-play and supervision to 70 versus 69 passes in 288 cases.
+These are pass counts. The original model led on static gears, and supervision led on bearings. The [weighted score](docs/training.md#held-out-placement-results) includes partial credit and 2,502 science questions. It rose from 0.4269 to 0.4644 to 0.4801. All solvable moving requests were on H16–S16. Longer [complete-cycle tests](docs/motion.md#what-survived-a-full-cycle) narrowed the difference between self-play and supervision to 70 versus 69 passes in 288 cases.
+
+**Where the result changes.** Given all 75 mounting choices, the [earlier attention adapter](docs/full-turns.md#what-did-full-turn-self-play-improve) passed all four turns on 58 of 336 requests. A policy with [motion estimates](docs/fast-turns.md#did-the-approximations-help-the-policy) reached 76. An [eight-neighbor lookup](docs/library.md#what-would-the-same-eight-neighbors-choose-under-torque) also beat the model on whole programs under torque. No method has yet improved both efficiency and robustness across unseen gear families.
+
+**Where engineering helped.** A [73,560-atom pair](docs/motion.md#three-turns-without-a-reset) finished three turns at prescribed speed in 64 of 64 installations, up from 29. The edited pair delivered more work on those 29 shared passes. With torque limits and a movable shaft, [leaving the mounting alone](docs/commission.md#what-happened-over-three-turns) beat the learned adjustment. These are different tests.
+
+**What to explore next.** Try [choosing the teeth and mount together](docs/joint-design.md#ask-for-an-edited-assembly), [see how to measure a flexible launch](docs/bevel-launch.md), or [compare two force models on the same coordinates](docs/bevel-forces.md). The [study index](docs/INDEX.md) groups experiments by question.
+
+<details>
+<summary>How full turns, contact measurements and motion estimates changed the ranking</summary>
 
 **The simulator can catch mistakes the short tests miss.** On [384 further requests](docs/robust.md#did-longer-labels-improve-actual-motion), switching to full-turn training labels improved delivered work by 1.67 percentage points after supervision and 0.15 points after short-test self-play. Seven model proposals contained a design that passed all four full turns on [77 requests](docs/robust.md#did-the-model-propose-a-workable-design). Requiring that design to pass all 36 short tests first would reduce the count to 51.
 
@@ -40,11 +49,21 @@ These are pass counts. The [weighted score](docs/training.md#held-out-placement-
 
 **What the model could measure made a large difference.** On those same 336 requests, a selector given both physical positions and a GPT-OSS state achieved 13.54% delivery after league training. Adding [atomic contacts at each position](docs/contact-fields.md#did-the-contact-at-the-proposed-position-matter) raised it to 19.38%. Replacing contacts with [approximate motion](docs/fast-turns.md#did-the-approximations-help-the-policy) raised it to 20.87%. With motion data, supervised learning reached 21.00%. The strongest evidence here favors better information. Whether an opponent helped depends on the task and the starting model. [Compare input and test budgets](project-design.md#what-can-the-designer-see-before-committing).
 
+</details>
+
+<details>
+<summary>Editing teeth and choosing whole assemblies under torque</summary>
+
 **Designing the teeth remains harder.** A [second adapter](docs/synthesis.md#complete-cycles-on-reserved-requests) chose both tooth cuts and the mount. Supervision passed 119 of 384 complete-cycle tests, self-play 116. Correcting for how often the teacher showed each cut helped on [128 fresh requests](docs/synthesis.md#does-the-corrected-self-play-model-generalize). With the self-play model and mounts fixed, passes rose from 156 to 197 of 512 and delivery on their 138 common passes rose from 77.8% to 82.4%. The adjusted policy still failed every test on the reversed gear pair. A separate [single-pair search](docs/motion.md#fresh-crossover-study) raised passes from 59 to 98 in 192 trials but delivered slightly less work per unit of input on their common successes. The project has yet to demonstrate simultaneous gains in efficiency and robustness across unseen machine families.
 
 **Choosing a complete program helped.** From a library of 16 programs per request, [self-play passed 217 of 384 tests](docs/library.md#full-cycles-on-96-familiar-and-32-reversed-requests) on familiar mesh orders, up from 198 after supervision. An engineering control using one fixed index per mesh passed 209. A lookup using the eight nearest training examples led with **254**. On the reversed pair, self-play tied the fixed rule at 44 of 128.
 
 **[Training under steady torque](docs/library.md#full-cycles-under-steady-torque) improved work delivered to the load.** With both shaft speeds free, the motor policy passed 265 of 384 tests on familiar gear pairs, up from 250 after supervision and 240 for the policy trained at fixed speed. It delivered 64.7% of target work, counting failures as zero. The eight-tooth pair accounted for 24 of the 25 additional passes over fixed-speed training. The [lookup with motor scores](docs/library.md#what-would-the-same-eight-neighbors-choose-under-torque) passed 273. On the reversed pair, it led the motor policy 60 to 41 in 128 tests.
+
+</details>
+
+<details>
+<summary>Three turns on the larger pair and the crossed-shaft tests</summary>
 
 **On [one larger gear pair](docs/motion.md#the-large-pair-at-five-speeds), simulation search improved both measures.** At 150 ps per tooth the compact edited design passed [three consecutive turns](docs/motion.md#three-turns-without-a-reset) in all 64 installations, compared with 29 for the wide intact gears. On those 29 common passes it delivered 69.6% of input work to the load, up from 56.1%. The study used a speed chosen after exploring the pair, prescribed shaft motion and rigid rotors.
 
@@ -52,13 +71,25 @@ These are pass counts. The [weighted score](docs/training.md#held-out-placement-
 
 **The [right-angle gears](docs/bevel.md#did-the-selected-machine-improve-on-fresh-installations) worked in both directions on 32 of 32 installations**, up from 21 for the pilot. In a separate game a designer picked shaft positions and tube angles against a tester choosing mounting errors. On the 53 launches both designs passed, the work fraction rose from 85.00% to 91.31%. The selected assembly passed 16 of 16 longer launches and 15 of 16 cold starts. At prescribed speed, its peak torque still reached 24 times the load. [Inspect two installations](examples/bevel/selected.html) and compare the same instant on three builds. With a [smaller motor](docs/bevel-control.md#what-did-the-smaller-motor-deliver), both self-play and mean selection passed all four starts at 64 of 64 installations. [Relaxing the atoms](docs/bevel-flex.md#did-the-selected-mounting-reduce-the-force-after-relaxation) largely erased the difference in static mesh forces at matched angles.
 
+</details>
+
+<details>
+<summary>What failed on the 4:1 reducer and which changes helped</summary>
+
 **The [4:1 reduction test](docs/four-to-one.md#where-did-the-output-stop) exposed a limit of the available designs.** The frozen motor policy chose the same two cuts at all 64 installations. None of the 16 choices passed any of the 4,096 trials. Even the best full-duration run achieved only 70% of the requested rotation. This test cannot separate policies by work credit. A separate [engineering study with a flywheel](docs/four-to-one.md#did-the-extra-inertia-help) reached nearly one turn at the nominal load. Its three-turn test exceeded the support limit on both computers at the finest integration step. A [softer support](docs/four-to-one.md#did-the-softer-support-help) brought that nominal peak under 8 nN but missed the required speed. Both supports failed every new overload.
 
 **A [speed controller](docs/feedback.md#did-live-feedback-improve-the-drive) improved a separate 4:1 design.** With two gear tracks and a flywheel, the controller passed 20 of 32 fresh starts, compared with 15 for scheduled torque and 11 for replay of an earlier run. Assigning zero to failures, delivery rose from 39.8% to 53.0% over scheduled torque. On 13 common successes it fell from 84.8% to 84.3%. All eight reverse starts failed. Inspect the [contact between the two gears](examples/large/governor.html) in 144 recorded launches or change torque every picosecond in the [live control environment](docs/starting-speed.md#try-a-new-controller).
 
 **[Rotating just one of the 4:1 gears](docs/tooth-index.md#what-changed-on-32-fresh-installations) by three teeth improved two-way cold starts.** Seven of 32 installations passed both directions, up from one. The static rule chose four teeth and reached six. In the longer test none of eight installations passed both directions at both durations. On a separate panel, [varying shaft position and orientation](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) improved the selected design from 4 to 13 of 32 two-way passes. Only one of eight worked for three turns.
 
+</details>
+
+<details>
+<summary>AtomPile coverage, corrected labels and rare contacts</summary>
+
 **AtomPile is larger than the training run.** We [verified 2.268 TB](docs/data.md) of inputs from 61 sources and kept 36,028,913 structures with 1,217,739,432 atom positions. The [model curricula](docs/training.md#data-boundaries) use subsets of the questions and simulated briefs. For new training, start with the 2,955,770 questions in `tasks_aligned`. The [ANI-2x audit](docs/data.md#independent-alignment-with-the-authors-archive) found 498,857 retained rows with different site ordering. The release keeps the original labels to reproduce earlier runs. A [search for compressed contacts](docs/data.md#what-the-search-found) found just 57 matching hydrogen sites in the Carbon training split. All 57 are in a separate [force training supplement](docs/data.md#train-on-the-contact-sites). Including structures with other elements raises the count to 282. None match the [eight neighbor distances](docs/data.md#how-close-is-the-rest-of-the-neighborhood) within 0.05 Å.
+
+</details>
 
 [Research design](project-design.md) · [Experiment log](docs/log.md) · [Contributor guide](AGENTS.md) · [Source catalog](sources/catalog.json)
 

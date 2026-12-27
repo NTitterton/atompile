@@ -14,16 +14,34 @@ MODELS = Path("weights")
 CACHE = Path(".local")
 
 
+START = ("demo", "turns", "joint", "bevel", "compose", "query")
+MORE = {
+    "Design a pair": "design cuts carve synthesize",
+    "Revise a design": "optimize retrofit engineer revise",
+    "Compare designs": "cycles match challenge view",
+    "Run a drivetrain": "idler backdrive large torque radial duty commission",
+    "Inspect motion": "hydrogen step measure stress",
+    "Build data": "simulate build verify",
+    "Bearing baselines": "bearing-control duel train-control evaluate-control",
+    "Legacy MLX": "ask",
+}
+
+
 def parser():
     p = argparse.ArgumentParser(
         prog="nanollm",
         description=__doc__,
-        epilog="For 120B training, see docs/training.md and docs/synthesis.md.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="Other commands\n"
+        + "\n".join(f"  {group:<20}{names}" for group, names in MORE.items())
+        + "\n\nUse nanollm COMMAND --help for options. For AtomPile use atompile --help."
+        + "\nSee docs/INDEX.md for study guides and docs/training.md for 120B training.",
     )
-    commands = p.add_subparsers(required=True, dest="cmd")
+    commands = p.add_subparsers(required=True, dest="cmd", title="Start here", metavar="COMMAND")
 
     def command(name, help):
-        return commands.add_parser(name, help=help, description=help)
+        details = {"help": help} if name in START else {}
+        return commands.add_parser(name, description=help, **details)
 
     def data_cmd(name, help):
         c = command(name, help)
@@ -49,15 +67,15 @@ def parser():
         "--workers", type=int, default=2, help="Concurrent challenge trials from 1 to 12"
     )
 
-    for name, help in product.COMMANDS.items():
-        product.configure(command(name, help), name)
+    for name in dict.fromkeys((*START[1:], *product.COMMANDS)):
+        product.configure(command(name, product.COMMANDS[name]), name)
 
     for name in ("bearing-control", "ask"):
         c = command(
             name,
             "Propose atom positions using the small bearing control"
             if name == "bearing-control"
-            else "Parse a request with the MLX adapter and propose a bearing",
+            else "Parse a request with the legacy MLX adapter from an archived installation",
         )
         if name == "ask":
             c.add_argument("prompt")

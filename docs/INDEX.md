@@ -1,0 +1,29 @@
+# Reading nanoLLM
+
+[Run a match in under a minute](../README.md#run-a-match-in-under-a-minute) · [Open a gear simulation](../README.md#run-the-gears-on-your-cpu) · [Choose a release](../RELEASE.md) · [Read the research question](../project-design.md#research-question)
+
+## Start with the product you want
+
+| Goal | Start here | Then try |
+| --- | --- | --- |
+| Train on AtomPile | [Structure and label guide](data.md) · [Elements and formulas](formulas.md) | [Export a sample to ASE](data.md#export-a-labeled-sample-for-ase) or read a [few tables](../RELEASE.md#download-selected-tables) |
+| Use the language model | [Base model comparison](comparison.md) · [Training the seven adapters](training.md#how-the-seven-adapters-fit-together) | [Run a new design on the Spark](training.md#run-one-design-on-the-spark) or [replay on CPU](full-turns.md#replay-gpt-oss-on-a-cpu) |
+| Build an agent | [Play on saved outcomes](../examples/drive/README.md) · [Compare observation budgets](../project-design.md#what-can-the-designer-see-before-committing) | [Gymnasium and PettingZoo](../examples/drive/README.md#gymnasium-and-pettingzoo) · [Change motor torque during a run](starting-speed.md#try-a-new-controller) |
+| Reproduce a result | [v1 manifests](../RELEASE.md#recover-the-exact-v1-files) · [Later experiments](../RELEASE.md#download-the-follow-up-experiments) | [Test and build instructions](../AGENTS.md#checks) · [Chronological log](log.md) |
+
+## Follow a question
+
+1. **Can the model pick a useful mounting?** Start with [full turns](full-turns.md) and the [definition of delivered work](motion.md#work-and-admissibility). Compare [robust labels](robust.md), [nonredundant proposals](disjoint-turns.md), [adversarial testing](stress-play.md), [atomic contacts](contact-fields.md) and [approximate motion](fast-turns.md).
+2. **Can it change the design after a failure?** See [revision](revision.md), [five experiments per request](five-probes.md), [tooth synthesis](synthesis.md), [whole programs](library.md) and [joint edits and placement](joint-design.md). Check each study's fixed rules and lookup controls.
+3. **Can it drive a real load in the simulator?** Compare [steady torque](torque.md), [a movable shaft](radial.md), [commissioning](commission.md), [driving either shaft](backdrive.md) and [adding an idler](idler.md). The [4:1 reducer](four-to-one.md) led to a [free idler](free-idler.md), [speed feedback](feedback.md), [initial speed tests](starting-speed.md), [cold starts in both directions](bidirectional.md) and [tooth indexing](tooth-index.md).
+4. **Do the mechanics survive a change in assumptions?** Follow [nanotube bearings](bearings.md), [contact forces](contacts.md) and [local hydrogen motion](hydrogen.md). For crossed shafts, start with [prescribed speed](bevel.md), then try a [torque limit](bevel-motor.md) and a [smaller motor](bevel-control.md).
+
+## Active experiments
+
+| Study | What the new experiment checks |
+| --- | --- |
+| [Joint design](joint-design.md) | Can a chosen tooth cut and mounting do better than one fixed edit on 112 reserved requests? |
+| [Flexible shafts](bevel-launch.md) | Do the motor and teeth report the same speed during a 9 ps launch? |
+| [Forces on the same atoms](bevel-forces.md) | Does a second force model agree at [fixed and relaxed poses](bevel-flex.md)? What do electronic calculations on smaller pieces say? |
+
+The [release guide](../RELEASE.md) separates the frozen v1 files from the later work. A pass in one study need not count as a pass in another. Compare the load, duration, allowed adjustments and failure rules before comparing numbers.
