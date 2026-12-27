@@ -212,6 +212,17 @@ python scripts/workshop/compare.py measure --sha256 "$SEAL" --control-sha256 "$C
 [The analysis](../src/nanollm/workshop/compare.py) draws 8,192 matched bootstrap samples, preserving all six starting designs with 16 installations each. Read `primary` for the transfer score difference and the 5th and 95th percentiles. Look at `shared` for energy transfer on the launches both competitors passed. The sensitivity section reports how often halving twice from 20 to 5 fs changed a verdict, with the chosen installation fixed. The comparison with the 95B run is descriptive. The two language models have different training, prompts, tokenizers and decoding rules.
 The [static check on the first three cycles of six openings](static-load.md#can-the-language-models-repair-hold-the-load) takes the saved decisions to an all-atom solver. It checks torque balance at rest on the corresponding fresh installations. These measurements cannot change the deployed choices.
 
+### Which designs were selected?
+
+Both hosts reconstructed the [committed selections](../reports/repair-training-selection.json) from 576 proposed edits at 20 fs. The unmodified model changed six of 96 machines. The supervised model changed 33 and the self-play model changed 37. **Every change kept by either trained policy used the intact driver and cut 059, leaving shaft span, axial setting and tooth register unchanged.**
+
+The two trained policies agreed on 88 of 96 installations. They both kept the opening 57 times and both switched to the same new machine 31 times. In six more cases only self-play switched, and in two only supervision did. Only these eight differences can contribute to the paired transfer score. The outcomes below depend on a new integration at 5 fs.
+
+```sh
+SEAL=8775532cffaf66f5593b60027d751a8a37e8d814ef0715a997eacccf4800f187
+CONTROLS=eb9b700832f3136ca84000c5cad213abc3d40fad773fe47ee5f097a68a0bd326
+```
+
 ## Export and load the adapter
 
 The [export command](../scripts/workshop/export.py) requires the completed fit, league, comparison and published selection hash. It rejects practice runs. It checks every supervised checkpoint hash, replays promotions and compares the model digests to the frozen decision file. The CPU loader needs the GPT-OSS tokenizer during export. Keep the training run and both sets of measurements until these checks are complete.

@@ -2332,3 +2332,7 @@ Added the [data archive and simulator requests](permanent.md#use-the-machine-in-
 ## 2026-12-27 · Recover atom positions from repair commands
 
 Verified [the ASE pair reader](data.md#recover-the-gears-behind-a-repair) on all 5,760 launches in the 120B training league using a wheel with the ASE extra alone. The first machine had 16,400 sites. Its site IDs and components survived extended XYZ export. Both hosts passed 26 ASE checks, including direct comparison with the simulator coordinates and bonds at all four starts of a modified machine.
+
+## 2026-12-27 · Freeze the first 120B deployment
+
+The Mac and Spark agreed on the [first 96 selections](repair-training.md#which-designs-were-selected). The trained policies changed 33 and 37 starting machines. Every retained change was a switch to the same pair of cuts with the original mounting. Publish the selection before measuring either 5 fs panel or testing the static torque of the chosen repairs.
