@@ -173,3 +173,17 @@ python scripts/rival/seat_package.py audit --selection-sha256 "$RIVALS" \
 python scripts/rival/seat_package.py audit --selection-sha256 "$RIVALS" \
     --repair-sha256 "$SEAL" --control-sha256 "$CONTROLS" --sha256 "$DATA" --verify
 ```
+
+## Can the same repair hold torque and complete a turn?
+
+Use two `trials` tables to test both requirements. A **hold** needs equilibrium in both directions with the flexible teeth. A **turn** needs all four 5 fs launches to pass the [rigid motion tests](motion.md#work-and-admissibility), starting from rest and at speed in both directions. Keep the force tolerance failures visible. This is a descriptive comparison added after the transfer results. It has no role in assigning a repair or selecting a checkpoint.
+
+The [reader](../scripts/rival/hold_and_turn.py) matches `000/league` to `transfer.000.league`, and similarly for each session and player. It requires exact agreement on both cuts, register, starting tooth, installed separation, axial offset and signed load. Within an installation all players must face the same speed and interaction scale during motion. The stationary calculation uses standard diameters. The force fields and mechanical constraints differ. Passing both checks still leaves the motion of a flexible gear untested.
+
+There are 108 policy choices on 18 transfer installations. Counting each installed build once per session leaves **41**. To reproduce the comparison from the two releases, download only the two tables. The last command checks the counts, shared assignments and individual failures.
+
+```sh
+python scripts/download_tables.py repairs --out artifacts/tables --table trials test --limit-mb 4
+python scripts/download_tables.py static-load --out artifacts/tables --table trials repair --limit-mb 4
+python scripts/rival/hold_and_turn.py --root artifacts/tables --verify
+```

@@ -2445,3 +2445,7 @@ The CPU wheel ran three [nominal requests](permanent.md#how-much-energy-did-one-
 ## 2026-12-27 · Check the Rivals gears at rest
 
 Of 280 positions in the [flexible static comparison](static-load.md#did-the-cut-help-the-teeth-hold-torque), 221 passed. With 10 Å cores the league builds held both directions on 10/24 installations against 17/24 with intact teeth at the same mounting. Changing support radius reversed the league versus direct ordering on the two repeated installations. Thirty failures across the full panel missed only the force tolerance. An independent LAMMPS build checked all 9,008,000 endpoint force vectors.
+
+## 2026-12-27 · Join the stationary and moving tests by installation
+
+The [two-table comparison](static-load.md#can-the-same-repair-hold-torque-and-complete-a-turn) keeps repeated choices together. The scheduled geometries and signed loads matched all 432 motion records for the first 18 transfers, with 41 distinct installed builds across the 108 choices. The matching check used the plan and existing motion data while static calculations continued. Both hosts passed 19 checks.
