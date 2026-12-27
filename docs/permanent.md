@@ -70,6 +70,53 @@ Both machines used the same tooth cuts. The search changed their mounting. The d
 
 **Did the extra grid search help?** Moving the trained shafts another 0.23 Å closer led to 13 more complete installations. It was a tradeoff. Scores rose in 39 installations and fell in 153. The mean change of +0.02049 [−0.00176, 0.04355] includes the benefit of avoiding failures. On 683 common passes the load received 67.66% of supply, down from 68.83%. Adjusting the rule helped it catch up. The adjusted self-play build still led the adjusted rule by 0.05362 [0.02704, 0.08077].
 
+### Check the headline numbers in Python
+
+Use the [installed reader](data.md#install-just-the-reader) and Hub client in any writable directory. This example fetches two tables, their manifests and credits. They take 2,194,855 bytes in a new directory. Rerun it offline once you have those files. To require a local copy, add `verify=True` to `tables.obtain`.
+
+The test split contains the primary experiment and three follow-ups. Keep IDs beginning with `test.` and use the labels on each candidate to find the two **unadjusted** selections. Match launches by installation and starting condition. Keep failures when counting successful installations. Only restrict to shared passes for the separate ratio of total brake work to total supply. Supply includes released stored energy.
+
+```python
+from math import fsum
+from pathlib import Path
+from atompile import tables
+from atompile.snapshot import Snapshot
+
+parts = [("panels", "test"), ("measurements", "test")]
+info = tables.obtain("fixed-gears", tables=parts, limit_mb=3)
+data = Snapshot(Path("artifacts/tables/fixed-gears"), sha256=info["manifest"])
+
+def main_rows(name):
+    for batch in data.batches(name, "test"):
+        for row in batch.to_pylist():
+            if row["id"].startswith("test."):
+                yield row
+
+machines = ("trained", "original")
+labels = {(p["id"], p["candidate"]): p["labels"] for p in main_rows("panels")}
+starts = {name: {} for name in machines}
+for row in main_rows("measurements"):
+    for name in machines:
+        if name in labels[row["id"], row["candidate"]]:
+            key = (row["id"], row["case"])
+            assert key not in starts[name]
+            starts[name][key] = row
+
+assert starts["trained"].keys() == starts["original"].keys()
+cases = ("warm_forward", "warm_reverse", "cold_forward", "cold_reverse")
+assert set(starts["trained"]) == {(f"test.{i:04}", c) for i in range(192) for c in cases}
+shared = [k for k in starts["trained"] if all(s[k]["admissible"] for s in starts.values())]
+print(len(shared), "shared passes")
+for name, group in starts.items():
+    failed = {k[0] for k in group if not group[k]["admissible"]}
+    rows = [group[k] for k in shared]
+    work = fsum(x["load_work_ev"] for x in rows)
+    supply = fsum(x["positive_work_ev"] + max(0, -x["delta_energy_ev"]) for x in rows)
+    print(name, 192 - len(failed), "complete", f"{work / supply:.2%}", "delivered")
+```
+
+The expected output is `626 shared passes`, `trained 149 complete 68.90% delivered` and `original 124 complete 62.08% delivered`. This calculation audits the measured outcomes. Use the [exported requests](#inspect-one-installation) to integrate trajectories again.
+
 ### Inspect one installation
 
 [Compare the two machines at the same loads](../examples/assembly/installations.html). Open the downloaded file and choose a point. The horizontal axis gives the score for B and the vertical axis for A. The installation list includes all points, even when two are exactly on top of each other. The nine comparisons cover eight distinct machines. Choose a panel to repeat the comparison at a smaller step, over three turns or under an installation chosen by a tester.

@@ -20,9 +20,14 @@ def parser():
     p = argparse.ArgumentParser(prog="atompile", description=__doc__)
     p.add_argument("--sources", type=Path, default=SOURCES, help="Override the bundled source lock")
     sub = p.add_subparsers(required=True, dest="command")
-    from . import guide
+    from . import guide, tables
 
     guide.configure(sub)
+    tables.configure(
+        sub.add_parser(
+            "download", help="Download or verify tables from the public AtomPile datasets"
+        )
+    )
     view = sub.add_parser("inspect", help="List snapshot tables, check a schema or read rows")
     view.add_argument("snapshot", type=Path, help="Directory containing manifest.json")
     view.add_argument("config", nargs="?", help="One dataset configuration")
@@ -374,6 +379,10 @@ def run(args):
         from . import guide
 
         return guide.show(args)
+    if args.command == "download":
+        from . import tables
+
+        return tables.run(args)
     if args.command == "question":
         from .question import export
 

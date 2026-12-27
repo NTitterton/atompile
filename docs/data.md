@@ -42,12 +42,13 @@ atompile find --edition atompile --config frames --split pool --schema
 atompile find --edition repairs --config edits --split test --commands
 ```
 
-The last command prints a recipe for the first row, using the scripts from the checkout. Add `--take 500` to ask for 500 rows, `--offset 1000` to begin at row 1,000 counting from zero, or `--all-rows` for the rest of that split. `--json` includes the machine-readable plan, columns and pinned revision for every match. Nothing in `find` fetches or executes the recipes.
+The last command prints a recipe for the first row. The [installed reader](#install-just-the-reader) can run it anywhere with write access. Add `--take 500` to ask for 500 rows, `--offset 1000` to begin at row 1,000 counting from zero, or `--all-rows` for the rest of that split. `--json` includes the machine-readable plan, columns and pinned revision for every match. Nothing in `find` fetches or executes the recipes.
 
 **Why can one row cost 52.86 MB?** In `atompile/frames/pool` the first row shares a Parquet file with many others. Requests fetch every shard the range touches. In an empty directory the same one-row request for `repairs/edits/test` takes 840,620 bytes including the two manifests, source credits, license and action definitions. When several requests share a folder, use the printed `--plan` command to account for files already present. The byte limit applies after fetching the manifests. Network overhead varies.
 
 ```sh
-python scripts/download_tables.py repairs --table edits test --take 1 --limit-mb 1
+atompile download repairs --table edits test --take 1 --limit-mb 1
+atompile download repairs --table edits test --take 1 --verify
 atompile inspect artifacts/tables/repairs edits test --take 1 --columns id policy code
 ```
 
@@ -644,18 +645,20 @@ On [observation 4803](../examples/contacts/moving.html#4803-10), AIREBO prefers 
 
 ## Install just the reader
 
-The wheel includes the source catalog, complete object lock, v1 selection, four dataset cards, a measured drive preview, an [eight-neighbor CPU designer](library.md#build-a-gear-pair-from-nearby-training-examples) and a [two-gear demonstration](../examples/drive/README.md#try-your-own-tooth-cuts). It requires Python 3.11 through 3.13. To try it in an empty workspace, run these commands once from the checkout.
+The wheel includes the [table index and download commands](#find-a-table-before-downloading), source catalog, complete object lock, v1 selection, four dataset cards, a measured drive preview, an [eight-neighbor CPU designer](library.md#build-a-gear-pair-from-nearby-training-examples) and a [two-gear demonstration](../examples/drive/README.md#try-your-own-tooth-cuts). It requires Python 3.11 through 3.13. To try it in an empty workspace, run these commands once from the checkout.
 
 ```sh
 uv build --wheel
 uv venv artifacts/reader
-uv pip install --python artifacts/reader/bin/python dist/nanollm-0.3.0-py3-none-any.whl
+uv pip install --python artifacts/reader/bin/python dist/nanollm-0.3.0-py3-none-any.whl 'huggingface-hub>=1,<3'
 . artifacts/reader/bin/activate
 mkdir -p artifacts/reader/work
 cd artifacts/reader/work
 atompile list --v1
 atompile list --v1 qm9-density --objects
 ```
+
+If you already have the wheel, start with the second command and substitute its path on the third. The Hub client is only needed to download missing files from the published datasets. No account, token, Torch or Datasets package is required. Run `atompile find` to search offline, `atompile download` to restore rows from the pinned release and `atompile inspect` to read them. Use the [Python interface](permanent.md#check-the-headline-numbers-in-python) to reproduce the main comparison directly from 2.2 MB of data.
 
 This installation can fetch and process input files, stream a local snapshot and derive new editions without Torch. The full datasets and model weights stay separate. Install the [`rl` extra](../examples/drive/README.md#gymnasium-and-pettingzoo) for a 168-request demonstration with Gymnasium and PettingZoo. With a C11 compiler, the installed `nanollm demo first` command also simulates two geared assemblies offline. Use the full [developer environment](../README.md#try-it) for the training scripts, full simulator and tests.
 

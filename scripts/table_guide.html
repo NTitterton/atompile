@@ -123,12 +123,12 @@ article,pre,#choices button{overflow-wrap:anywhere}
     <p id="contents"></p><p id="extra" class="details"></p>
    </div>
    <div id="instructions">
-    <details id="setup"><summary>First time in the project?</summary>
-     <p>In the <a href="https://github.com/NTitterton/atompile">project checkout</a>, install the Hub dependencies and activate the environment.</p>
-     <pre>uv sync --frozen --extra hub
+    <details id="setup"><summary>Install the reader</summary>
+     <p>Use Python 3.11–3.13 with <a href="https://github.com/NTitterton/atompile/blob/main/docs/data.md#install-just-the-reader">nanoLLM and the Hub client</a>. An installed wheel works from any directory. To install from a checkout, run these commands once.</p>
+     <pre>uv sync --frozen --no-dev --extra hub
 . .venv/bin/activate</pre>
     </details>
-    <div class="group"><h3>Run from the project root</h3><button type="button" id="copy">Copy commands</button></div>
+    <div class="group"><h3>Get the rows</h3><button type="button" id="copy">Copy commands</button></div>
     <pre id="commands"></pre>
     <p id="status" role="status"></p>
     <p class="details">Plan reads the two manifests. The next command fetches missing files within the printed limit in decimal MB. Verify rechecks the selection offline. Inspect reads the saved data.</p>
@@ -181,7 +181,7 @@ function estimate(t,offset,take){
  }
  const payload=bytes+t.source.other_bytes;
  const selected=end-offset;
- let base="python scripts/download_tables.py "+t.edition+" --table "+t.config+" "+t.split;
+ let base="atompile download "+t.edition+" --table "+t.config+" "+t.split;
  if(offset)base+=" --offset "+offset;
  if(take!==null)base+=" --take "+take;
  base+=" --limit-mb "+Math.ceil(payload/1e6);

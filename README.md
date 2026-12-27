@@ -24,7 +24,7 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 
 **One design from GPT-OSS self-play improved both reliability and efficiency in simulation.** The [fixed S8–H16 transmission](docs/permanent.md#which-machine-worked-on-new-installations) passed every start on **149 of 192 new installations**, compared with **124** for the best starting machine. The two used the same teeth. On the 626 starts that both passed, the self-play mounting used 11.8% less input and delivered 2.1% less load work. The fraction reaching the load rose from 62.08% to 68.90%. [Smoother motion](docs/permanent.md#does-this-account-for-the-other-installations) explains most of the small drop in load work.
 
-This compares designs selected from one run in a rigid simulator with prescribed speed. A [separate comparison](docs/controls.md) tests how much of the gain required updating the language model. [Inspect all 192 installations](examples/assembly/installations.html), [run an exported design on a CPU](docs/permanent.md#inspect-one-installation) or [inspect the gears in motion](examples/assembly/permanent.html).
+This compares designs selected from one run in a rigid simulator with prescribed speed. A [separate comparison](docs/controls.md) tests how much of the gain required updating the language model. [Reproduce the numbers from 2.2 MB](docs/permanent.md#check-the-headline-numbers-in-python), [inspect all 192 installations](examples/assembly/installations.html), [run an exported design on a CPU](docs/permanent.md#inspect-one-installation) or [inspect the gears in motion](examples/assembly/permanent.html).
 
 **Moving gear placement improved after self-play.** GPT-OSS-120B beat Inkling 2 Mini Base on the [matched three-seed comparison](docs/comparison.md#result-on-the-spark). Inkling did better on the science questions. We continued GPT-OSS with supervised updates to the last four attention blocks and output head, followed by 1,248,768 self-play duels. The winning adapter has 2,904,192 trainable parameters.
 
@@ -109,6 +109,16 @@ On [S8–H16](docs/joint-design.md#what-changed-on-the-112-reserved-requests), a
 
 ## Explore AtomPile offline
 
+After [installing the reader and Hub client](docs/data.md#install-just-the-reader), try a single GPT-OSS repair. The first download takes 840,620 bytes including the public and training manifests, machine definitions and credits. The other two commands work offline.
+
+```sh
+atompile download repairs --table edits test --take 1 --limit-mb 1
+atompile download repairs --table edits test --take 1 --verify
+atompile inspect artifacts/tables/repairs edits test --take 1 --columns id policy code
+```
+
+Use `atompile find --field forces_ev_a` to locate atomic forces, or `atompile find --edition repairs --config edits --split test --commands` to estimate a download before making it.
+
 | Question | Open in a browser | Read the measurements |
 | --- | --- | --- |
 | Which systems and labels are present? | [61 collections](examples/data/breakdown.html) · [Physical labels](examples/data/breakdown.html#labels) | [Table index](reports/tables.csv) · [Export to ASE](docs/data.md#export-a-labeled-sample-for-ase) |
@@ -120,7 +130,7 @@ On [S8–H16](docs/joint-design.md#what-changed-on-the-112-reserved-requests), a
 
 **Work in progress.** The [download guide](RELEASE.md#recover-the-exact-v1-files) lists ready editions and immutable revisions. After installing the Hub extra, run `python scripts/download_v1.py preferences nanollm` for a small dataset and the main adapter.
 
-To start with the gears, `python scripts/download_tables.py --rotors` retrieves all three rotor tables and 5,120 reducer trials in **41.59 MB**. The [same command](RELEASE.md#download-selected-tables) can retrieve a range of training questions or a single dataset split.
+To start with the gears, `atompile download --rotors` retrieves all three rotor tables and 5,120 reducer trials in **41.59 MB**. The [same command](RELEASE.md#download-selected-tables) can retrieve a range of training questions or a single dataset split.
 
 The [release index](reports/snapshots.json) lists 5,469 files totaling 47.45 GB. The folders live under `artifacts/snapshots/v1/`, outside Git. Copy just the folder for the task you want. Each smaller dataset includes data derived from the parent, so the sizes overlap in content.
 

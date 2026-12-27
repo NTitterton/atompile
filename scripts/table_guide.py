@@ -64,6 +64,7 @@ def edition(folder, public, key, ref, sha, schemas):
         archive=ref["archive"],
         branch=ref["branch"],
         manifest=sha,
+        public_manifest=ref["manifest"],
         manifest_bytes=meta.stat().st_size + manifest.stat().st_size,
         other_bytes=sum(files[p]["bytes"] for p in shared),
         other_files=len(shared),

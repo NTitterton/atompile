@@ -44,11 +44,11 @@ The archived cards originally described a private candidate. Publication added t
 
 Use the [table guide](examples/data/tables.html) or [search offline](docs/data.md#find-a-table-before-downloading) with `atompile find --field forces_ev_a`. Both show the whole-shard download size for a row range.
 
-For the gear experiments, **41.59 MB** covers all 100 rotor records across the three parts tables, 5,120 reference reducer trials, their selection and grading records, both manifests, the data license and source notices. Some rotor shapes appear in several tables. With the Hub extra installed, run the following from the checkout.
+For the gear experiments, **41.59 MB** covers all 100 rotor records across the three parts tables, 5,120 reference reducer trials, their selection and grading records, both manifests, the data license and source notices. Some rotor shapes appear in several tables. Use an [installed reader and Hub client](docs/data.md#install-just-the-reader) or the checkout with the Hub extra.
 
 ```sh
-python scripts/download_tables.py --rotors
-python scripts/download_tables.py --rotors --verify
+atompile download --rotors
+atompile download --rotors --verify
 atompile inspect artifacts/tables/atompile reducer_motion test
 atompile reducer artifacts/tables/atompile artifacts/reduction.html
 ```
@@ -58,14 +58,14 @@ The final command checks the reference motions and writes an offline viewer. Use
 For other data, select a configuration and split. This example reads seven training questions across a file boundary. It transfers two whole Parquet files with 50,000 rows in total. A fresh download including metadata takes 10.32 MB.
 
 ```sh
-python scripts/download_tables.py --table tasks_aligned train --offset 24997 --take 7 --plan
-python scripts/download_tables.py --table tasks_aligned train --offset 24997 --take 7
+atompile download --table tasks_aligned train --offset 24997 --take 7 --plan
+atompile download --table tasks_aligned train --offset 24997 --take 7
 atompile inspect artifacts/tables/atompile tasks_aligned train --offset 24997 --take 7 --columns source task prompt
 ```
 
-- To select another dataset, supply its folder name before `--table`. For example, `python scripts/download_tables.py machines --table machine_prompts test`. When selecting complete splits, repeat `--table CONFIG SPLIT` for each.
+- To select another dataset, supply its folder name before `--table`. For example, `atompile download machines --table machine_prompts test`. When selecting complete splits, repeat `--table CONFIG SPLIT` for each.
 - `--plan` retrieves just the pinned manifests and lists the files and remaining bytes. The default transfer limit is 100 MB per invocation after the manifests. Use `--limit-mb` to change it. Rerunning a selection adds missing files and checks the originals. `--verify` uses only local files.
-- The [downloader](scripts/download_tables.py) keeps partial copies under `artifacts/tables/`. Use `--out` to change that parent directory. Keep complete editions separate. The original manifest lists every table in the edition even when only a few files are present. `HUB-MANIFEST.json` pins the published notice. All requested data files must match **both** manifests.
+- The [downloader](src/atompile/tables.py) keeps partial copies under `artifacts/tables/`. Use `--out` to change that parent directory. Keep complete editions separate. The original manifest lists every table in the edition even when only a few files are present. `HUB-MANIFEST.json` pins the published notice. All requested data files must match **both** manifests. The [original checkout script](scripts/download_tables.py) uses the same verifier while building the guide for a new release.
 
 ## Stream a few rows first
 

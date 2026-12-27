@@ -2587,3 +2587,7 @@ Checked the [torque panels and sample table offsets](fixed-torque.md#pair-the-re
 ## 2026-12-27 · Finish both mutation controls
 
 Reconstructed all [11,520 launches from the two local searches](controls.md#how-far-did-the-searches-move) from the stored measurements on both machines. The unrestricted search ended with twelve different tooth pairs and missed 000/059 in all twelve final designs. With that pair supplied, the mounting search accepted 215 changes. The original self-play run accepted 64. The fair test uses new shared installations after validation and includes GPT-OSS with its supervised weights fixed.
+
+## 2026-12-27 · Download published rows from an installed reader
+
+Moved the [partial downloader](../src/atompile/tables.py) into the package. Added the second manifest digest to the guide and compared the new and old download plans for 1,009 ranges across 455 splits. Both machines passed 35 tests. From a fresh installation outside the source tree with no credentials, Torch or Datasets package, downloaded 840,620 bytes of repair data and credits and 10,324,463 bytes for seven questions across two shards. Repeated the reads offline. Recovered [the primary Fixed Gears pass counts and work fractions](permanent.md#check-the-headline-numbers-in-python) directly from the 2,194,855-byte public subset. No model calls or new simulations.

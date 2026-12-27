@@ -35,6 +35,9 @@ def validate(book):
             or not r["tables"]
             or any(not re.fullmatch("[0-9a-f]{40}", r[k]) for k in ("revision", "archive"))
             or not re.fullmatch("[0-9a-f]{64}", r["manifest"])
+            or not re.fullmatch("[0-9a-f]{64}", r.get("public_manifest", ""))
+            or r["manifest"] == r["public_manifest"]
+            or r["revision"] == r["archive"]
             or any(not positive(r[k]) for k in ("manifest_bytes", "other_bytes", "other_files"))
         ):
             raise ValueError("Invalid release or byte counts")
@@ -107,7 +110,7 @@ def describe(book, edition, table, *, offset=0, take=1):
     name = table["config"]
     split = table["split"]
     limit = (data + 999999) // 1000000
-    base = f"python scripts/download_tables.py {edition} --table {name} {split}"
+    base = f"atompile download {edition} --table {name} {split}"
     if offset:
         base += f" --offset {offset}"
     if take is not None:

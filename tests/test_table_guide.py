@@ -47,6 +47,7 @@ def test_offline_find_command_and_pinned_registry(module, capsys):
     for key, (ref, pin) in editions.items():
         item = book["editions"][key]
         assert item["manifest"] == pin
+        assert item["public_manifest"] == ref["manifest"]
         for field in ("archive", "revision", "branch"):
             assert item[field] == ref[field]
 
@@ -71,7 +72,7 @@ def test_offline_find_command_and_pinned_registry(module, capsys):
     assert row["selection"]["bytes"] >= row["selection"]["parquet_bytes"] > 0
     assert len(row["commands"]) == 4
     output = find("--edition", "repairs", "edits", "--split", "test", "--commands")
-    assert "scripts/download_tables.py repairs --table edits test --take 1" in output
+    assert "atompile download repairs --table edits test --take 1" in output
     assert "--plan" in output and "--verify" in output
     assert "--schema" in output and "atompile inspect" in output
     assert (
@@ -104,3 +105,104 @@ def test_json_inspection_preserves_binary():
     assert base64.b64decode(converted["raw"]["$base64"], validate=True) == payload
     with pytest.raises(TypeError):
         cli.binary_cell(Path("other"))
+
+
+def test_installed_download_uses_both_public_pins(module, fake, tmp_path, monkeypatch, capsys):
+    """No project scripts or Hub package are needed once a partial copy is present."""
+    import sys
+
+    from atompile import tables
+
+    ref, sha = module.releases()["atompile"]
+    book = {
+        "editions": {
+            "atompile": dict(
+                revision=ref["revision"],
+                archive=ref["archive"],
+                public_manifest=ref["manifest"],
+                manifest=sha,
+                tables=[dict(config="info", split="test", parts=[[2, 1], [2, 1], [2, 1]])],
+            )
+        }
+    }
+    monkeypatch.setattr(guide, "read", lambda: book)
+    _, calls = fake
+
+    def run(*args):
+        cli.run(
+            cli.parser().parse_args(
+                [
+                    "download",
+                    "--table",
+                    "info",
+                    "test",
+                    "--offset",
+                    "1",
+                    "--take",
+                    "3",
+                    "--out",
+                    str(tmp_path),
+                    *args,
+                ]
+            )
+        )
+        return json.loads(capsys.readouterr().out)
+
+    plan = run("--plan")
+    assert calls == [("new", "manifest.json"), ("archive", "manifest.json")]
+    assert plan.pop("missing_bytes") > 0
+    assert run() == plan
+    before = list(calls)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", None)
+    assert run("--verify") == plan
+    assert plan["tables"][0]["stored_rows"] == 4
+    assert plan["tables"][0]["selected_rows"] == 3
+    assert plan["manifest"] == sha
+    assert (
+        tables.obtain(tables=[("info", "test")], out=tmp_path, offset=1, take=3, verify=True)
+        == plan
+    )
+    assert calls == before
+    with pytest.raises(RuntimeError, match="hub extra"):
+        tables.obtain(tables=[("info", "test")], out=tmp_path)
+    r = book["editions"]["atompile"]
+    for field in ("manifest", "public_manifest"):
+        pin = r[field]
+        r[field] = "0" * 64
+        with pytest.raises(ValueError, match="Wrong file"):
+            run("--verify")
+        r[field] = pin
+
+
+def test_invalid_installed_download_never_starts_transfer(tmp_path):
+    from atompile import tables
+
+    out = tmp_path / "unused"
+    for name, t, opts in (
+        ("../outside", [], {}),
+        ("atompile", [], {}),
+        ("repairs", [], dict(rotors=True)),
+        ("atompile", [("wrong", "test")], {}),
+        ("repairs", [("edits", "test")], dict(offset=10**9)),
+        ("repairs", [("edits", "test")], dict(take=0)),
+        ("repairs", [("edits", "test")], dict(limit_mb=-1)),
+        ("repairs", [("edits", "test")] * 2, dict(offset=1)),
+    ):
+        with pytest.raises(ValueError):
+            tables.obtain(name, tables=t, out=out, plan=True, **opts)
+        assert not out.exists()
+
+
+@pytest.mark.parametrize("field", ["archive", "revision", "public_manifest", "manifest"])
+def test_guide_rejects_missing_or_reused_hashes(field):
+    doc = guide.read()
+    item = doc["editions"]["repairs"]
+    other = dict(
+        archive="revision",
+        revision="archive",
+        public_manifest="manifest",
+        manifest="public_manifest",
+    )
+    item[field] = item[other[field]]
+    with pytest.raises(ValueError):
+        guide.validate(doc)
