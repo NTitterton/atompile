@@ -507,6 +507,21 @@ nanollm repair runs/first --request examples/briefs/first-repair.json \
 
 Our [independent CPU replay](../reports/first-repair.json) reproduced all four passes at 20 fs and 5 fs. With cuts 000/059, separation 81.85 Å, axial offset −0.75 Å and register 15, the score went from 57.683% to 57.651% at the shorter step. This was a sampled training reply on one installation. Use the [reserved sessions](repair-training.md#did-self-play-improve-repairs) to compare trained policies.
 
+### Follow all 24 rounds of self-play
+
+[Explore all 288 decisions](../examples/data/self-play.html). Choose one of the twelve histories. Each bar counts distinct proposed machines, and a dot marks a change of machine. Select a proposal to see its six tokens, the probability of each draw given the preceding tokens and the four measured starts. A reply can diagnose the fault incorrectly and still lead to a useful edit.
+
+For a case where reward and score disagree, choose history **08**, round **24**, or append `#league.023.07-2` to the address. Edit 2 moved the register back one tooth. Its score fell from 14.218% to 14.176% while its training reward rose from 0.14652 to 0.14997. It was the only promotion in this run that reduced the score. The opponent changes the installation for the following decision, so compare proposals **within** a round.
+
+Rebuild it with the training dependencies and [partial downloader](../RELEASE.md#download-selected-tables). The three public tables and provenance occupy 2,605,672 bytes. The [builder](../scripts/workshop/choices.py) checks the motion records, fault labels, reward calculations, sampled action probabilities and continuity between rounds. It preserves every measured command and winner. Display values are rounded. Use the tables for training or analysis.
+
+```sh
+python scripts/download_tables.py repairs --table decisions train --table replies train --table launches train --limit-mb 4
+python scripts/workshop/choices.py --dataset artifacts/tables/repairs --verify
+```
+
+To write a new copy, replace `--verify` with `--out runs/self-play.html`.
+
 ### Start from the prompt states
 
 [Cycle Inputs](../cards/cycle-inputs.md) fits in 26.8 MB compressed. The design question and each of its five proposed placements stay together. The features are sufficient to rerun the input side of the [complete-cycle game](robust.md#can-gpt-oss-learn-from-the-consequences-of-full-turns) on a CPU. The base model would still be needed to compute states for **new** prompts.

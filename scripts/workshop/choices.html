@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>Four attempts at a better gear · AtomPile</title>
+<style>
+:root{color-scheme:light dark;--paper:#faf9f5;--ink:#192631;--sub:#53606a;--rule:#c5ccd0;--light:#e3e6e5;--face:#fff;--accent:#174f89;--tint:#e4eff9;--green:#006747;--red:#a13424;--solid:#f9fbfc}
+@media(prefers-color-scheme:dark){:root{--paper:#14191e;--ink:#eef1f3;--sub:#b6c1ca;--rule:#4d5860;--light:#303941;--face:#1b2329;--accent:#95c9fc;--tint:#213c54;--green:#6ad7ac;--red:#ff9d8c;--solid:#131b23}}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(100%,1090px);padding:clamp(12px,3.5vw,42px);margin:0 auto}
+button,select{font:inherit;color:inherit;background:var(--face);border:0;border-radius:5px;padding:0;min-width:0}
+button,select,summary{cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:hover{background:var(--tint)}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1{font:500 clamp(32px,5.2vw,52px)/1.02 Georgia,serif;letter-spacing:-.035em;margin:17px 0 9px}
+h2{font-size:20px;font-weight:560;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:590}
+b,strong{font-weight:600}
+.flex{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+small,.dim,.axis,dt,.hdr,.note,footer{color:var(--sub);font-size:13px}
+.mono,code,pre{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+.mono{font-size:12px;letter-spacing:.04em}
+.brand{color:var(--accent);font-size:13px;letter-spacing:.04em}
+header{padding-bottom:18px}
+nav{border-top:1px solid var(--rule);padding:16px 0 13px;border-bottom:1px solid var(--rule)}
+label{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:14px}
+select{border:1px solid var(--rule);padding:5px 8px;max-width:100%}
+#rounds{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:12px 0 6px}
+#rounds button{display:grid;gap:2px;justify-items:center;padding:5px 0;color:var(--sub);font-size:12px;line-height:1.24;background:transparent}
+#rounds button:hover{background:var(--tint)}
+#rounds button[aria-pressed=true]{color:var(--solid);background:var(--accent);font-weight:600}
+.gauge{display:flex;width:57%;flex-direction:column-reverse;gap:2px;height:22px}
+.gauge i{height:4px;background:currentColor}
+#rounds button[aria-pressed=false] .gauge{color:var(--accent)}
+#rounds button .flag{height:6px;width:6px;border-radius:50%}
+#rounds .yes{background:currentColor}
+#scenario{padding-top:17px}
+#situation{font-weight:500;margin:4px 0}
+#brief{margin-top:4px}
+.matrix{margin:16px 0 8px}
+.cells{display:grid;align-items:center;text-align:right;grid-template-columns:1fr 1.12fr 1.65fr .62fr .8fr .86fr;gap:16px}
+.hdr{padding:0 12px 5px}
+.cells>:nth-child(-n+2),.hdr>:nth-child(3){text-align:left}
+#offers{display:grid;gap:3px}
+#offers button{width:100%;min-height:43px;font-size:14px;border-radius:3px;padding:7px 12px}
+#offers button[aria-pressed=true]{background:var(--tint);box-shadow:inset 3px 0 var(--accent)}
+#offers strong{font-weight:550}
+#offers em{display:inline-block;color:var(--accent);font-size:12px;font-style:normal;margin-left:7px}
+#offers code{font-size:14px;letter-spacing:.025em}
+.score{display:grid;grid-template-columns:1fr 4.4em;align-items:center;gap:6px}
+.line{height:6px;background:var(--light);position:relative}
+.line i{background:var(--accent);display:block;height:100%}
+.ok{color:var(--green)}.loss{color:var(--red)}
+#change{margin:10px 0 21px}
+#inspection{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.23fr);gap:28px;padding:16px 0 22px;border-top:1px solid var(--rule)}
+#inspection p{font-size:14px;margin:5px 0 11px}
+#words{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0}
+#words div{padding:7px 0;background:var(--face);text-align:center;border-radius:4px}
+#words dt{font-size:12px}
+#words code{display:block;font-size:17px;letter-spacing:.02em}
+#words .p{color:var(--accent);font-size:12px;margin-top:2px}
+#words.parent{display:none}
+.wrap{max-width:100%;overflow:auto}
+table{font-size:14px;border-collapse:collapse;border-spacing:0;width:100%}
+td,th{font-weight:400;padding:6px 5px;text-align:right;border-bottom:1px solid var(--light)}
+th{font-size:12px;color:var(--sub)}
+td:first-child,th:first-child{text-align:left;padding-left:0;white-space:nowrap}
+td:last-child,th:last-child{text-align:left;padding-right:0;padding-left:8px}
+#inspection .note{font-size:13px}
+details{border-top:1px solid var(--rule);padding:10px 0}
+summary{font-weight:550;padding:6px 0}
+details p{max-width:80ch;margin:7px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:13px;background:var(--face);padding:14px;margin:6px 0}
+footer{border-top:1px solid var(--rule);padding-top:12px;overflow-wrap:anywhere}
+footer .mono{display:block;letter-spacing:0;margin-top:4px}
+@media(max-width:910px){#inspection{grid-template-columns:1fr;gap:10px}.cells{grid-template-columns:1.03fr .92fr 1.4fr .6fr .75fr .84fr;gap:9px}#offers em{display:block;margin:1px 0 0}#words{max-width:510px}}
+@media(max-width:725px){#rounds{grid-template-columns:repeat(12,1fr);row-gap:5px}
+.cells{grid-template-columns:minmax(62px,.9fr) 1fr 1.6fr 38px;gap:6px}
+.cells>:nth-child(n+5){display:none}
+#offers button,.hdr{padding-left:8px;padding-right:8px}
+#offers button,#offers code{font-size:13px}
+#offers button{min-height:52px}
+#offers em{font-size:11px}
+}
+@media(max-width:475px){
+body{font-size:14px}
+#rounds{grid-template-columns:repeat(8,1fr)}
+#rounds button{padding:3px 0}
+#words{grid-template-columns:repeat(3,1fr)}
+td,th{font-size:12px;padding:5px 3px}
+#situation{font-size:14px}
+.hdr{font-size:12px}
+.cells{grid-template-columns:.95fr 1fr 1.13fr 32px;gap:5px}
+#offers button,.hdr{padding-left:7px;padding-right:5px}
+#offers code{font-size:12px;letter-spacing:0}
+.score{grid-template-columns:1fr;gap:3px}
+.line{grid-row:2}
+#offers .score{font-size:13px}
+#offers strong{white-space:nowrap}
+td:last-child,th:last-child{padding-left:5px}
+select{font-size:16px}
+}
+@media(pointer:coarse){#rounds button,select,summary{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="flex"><span class="brand mono">AtomPile / Repairs</span><span class="dim">GPT-OSS-120B · Training only</span></div>
+<h1>Four attempts at a better gear</h1>
+<p>A tester picked an installation. The model saw four starts and proposed four edits. Follow one of the twelve machines across 24 rounds.</p>
+</header>
+<nav aria-label="Training decision">
+<div class="flex">
+<label>Machine history <select id="lane"></select></label>
+<span id="roundLabel"></span>
+</div>
+<div id="rounds" role="group" aria-label="Choose one of the 24 rounds"></div>
+<div class="flex note"><span>Bars count distinct proposals, from one to four. A dot marks a change of machine.</span><span id="history"></span></div>
+</nav>
+
+<div id="scenario" aria-live="polite">
+<div class="flex"><h2 id="setting"></h2><span class="mono" id="key"></span></div>
+<p id="situation"></p><p class="dim" id="brief"></p>
+</div>
+<section class="matrix" aria-label="Select a candidate to inspect">
+<div class="cells hdr"><span>Inspect</span><span>Cuts</span><span>Score</span><span>Pass</span><span>Reward</span><span>Advantage</span></div>
+<div id="offers" role="group" aria-label="Candidates"></div>
+</section>
+<p id="change"></p>
+<div id="inspection">
+<section>
+<h3 id="picked"></h3>
+<p id="mount"></p>
+<dl id="words"></dl>
+<p id="diagnosis"></p>
+<p id="explain" class="note"></p>
+</section>
+<section>
+<h3>Four starts under load</h3>
+<div class="wrap">
+<table>
+<thead><tr><th>Start</th><th>Support<br>nN</th><th>Gap<br>r / σ</th><th>Phase<br>teeth</th><th>Credit</th><th>Result</th></tr></thead>
+<tbody id="motion"></tbody>
+</table>
+</div>
+<p class="note">Peak support ≤ 8 nN, minimum gap ≥ 0.68 contact diameters and peak phase error ≤ 0.30 teeth. Failures earn zero. The result column uses the full measurements before rounding.</p>
+</section>
+</div>
+<details>
+<summary id="showPrompt">Read the full prompt</summary>
+<pre id="prompt"></pre>
+</details>
+<details>
+<summary>How did the model learn?</summary>
+<p>The adaptive tester chose a starting tooth, mounting errors, contact diameter, load and pitch time from 32 offers. Every candidate in a round saw the same four trials. The next installation can be different even when the machine stays the same.</p>
+<p><b>Score</b> averages the mean and the minimum credited work fractions. Each successful start earns the work delivered to the load divided by positive drive work plus any drop in stored energy.</p>
+<p><b>Reward</b> adds 0.05 times mean simulator utility to the score. The highest reward advances. Ties favor the parent, then the earliest proposal. Choosing by score alone can give a different outcome.</p>
+<p><b>Advantage</b> compares each proposal’s reward with the average of the other three. The parent stays outside that average. When all four rewards are equal, this part of the policy update is zero. The training loss also includes diagnosis accuracy, entropy and a penalty for moving away from the supervised policy.</p>
+<p>The bars above count distinct physical builds among the four attempts, including any that reproduce the parent. Both cuts, shaft separation, axial offset and tooth register must match for two builds to count as identical.</p>
+<p id="whole"></p>
+</details>
+<footer>
+Source · AtomPile Repairs · decisions, replies and launches · training split · CC BY 4.0 · Nick Titterton, 2026.
+<br>Rigid S8 and H16 from Tom Moore’s Diamond Machine Parts. Four prescribed turns at a nominal 20 fs step per candidate, one output revolution each. These are simulations.
+<span class="mono" id="digest"></span>
+</footer>
+</main>
+<script type="application/json" id="raw">{{GAME}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const text=(id,value)=>{$(id).textContent=value};
+const db=JSON.parse($("raw").textContent);
+const num=(v,n=2)=>v==null?"—":v.toFixed(n).replace("-","−");
+const pad=(n,count=3)=>String(n).padStart(count,"0");
+const pct=(x,n=2)=>num(x*100,n)+"%";
+const plus=(x,n)=>Math.abs(x)<.5*10**(-n)?num(0,n):(x>0?"+":"")+num(x,n);
+const wordChance=p=>p<.0001?"<0.01%":p>.9999&&p<1?">99.99%":pct(p,p>.995||p<.01?2:1);
+const build=b=>pad(b[0])+" / "+pad(b[1]);
+const same=(a,b)=>a.every((x,j)=>x===b[j]);
+const places=x=>Number(x.toFixed(4)).toString().replace("-","−");
+const space=b=>places(b[2])+" Å apart · axial "+places(b[3])+" Å · register "+b[4];
+const issue=["Pass","Unseated","Slip","Collision","Work balance","Clearance","Support","Ratio","Phase"];
+const names=["Fault","Driver","Follower","Span","Axial","Register"];
+const actions=["Parent","Edit 1","Edit 2","Edit 3","Edit 4"];
+const labels=["Fast +","Fast −","Rest +","Rest −"];
+const items=(round,lane)=>db.items[round*db.lanes+lane];
+const diversity=r=>new Set(r.options.slice(1).map(o=>o.build.join("/"))).size;
+function tag(parent,kind,value,cls){
+ const el=document.createElement(kind);
+ if(cls)el.className=cls;
+ if(value!=null)el.textContent=value;
+ parent.appendChild(el);
+ return el
+}
+let lane=0,round=0,focusIndex=0;
+const select=$("lane");
+for(let i=0;i<db.lanes;i++){
+ const start=items(0,i).options[0].build;
+ tag(select,"option",pad(i+1,2)+" · starts at "+build(start)).value=String(i);
+}
+select.onchange=()=>choose(round,Number(select.value));
+const rounds=$("rounds"),offers=$("offers");
+for(let j=0;j<db.rounds;j++){
+ const b=tag(rounds,"button");b.type="button";
+ tag(b,"span",null,"gauge");tag(b,"span",j+1);tag(b,"span",null,"flag");
+ b.onclick=()=>choose(j,lane)
+}
+for(let i=0;i<5;i++){
+ const b=tag(offers,"button",null,"cells");
+ b.type="button";b.onclick=()=>inspect(i)
+}
+function candidate(b,o,i,d){
+ b.replaceChildren();
+ const name=tag(b,"strong",actions[i]);
+ if(i===d.kept)tag(name,"em","Kept");
+ tag(b,"code",build(o.build));
+ const score=tag(b,"span",null,"score");
+ const bar=tag(score,"span",null,"line");tag(bar,"i").style.width=100*o.score+"%";
+ tag(score,"span",pct(o.score));
+ const passed=o.tests.filter(x=>!x[0]).length;
+ tag(b,"span",passed+"/4");
+ tag(b,"span",num(o.reward,4));
+ tag(b,"span",i?plus(o.advantage,4):"—",o.advantage>0?"ok":o.advantage<0?"loss":"");
+ b.setAttribute("aria-label",[actions[i],i===d.kept?"kept":"",build(o.build),space(o.build),"score "+pct(o.score),passed+" of four passed","reward "+num(o.reward,4),i?"advantage "+plus(o.advantage,4):""].filter(Boolean).join(", "))
+}
+function inspect(i,link=true){
+ focusIndex=i;
+ const d=items(round,lane),o=d.options[i],base=d.options[0];
+ [...offers.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+ text("picked",actions[i]+" · "+build(o.build)+(i===d.kept?" · kept":""));
+ text("mount",space(o.build)+(i&&same(o.build,base.build)?" · same as parent":""));
+ const words=$("words");words.replaceChildren();words.classList.toggle("parent",!i);
+ if(i){
+   o.code.match(/.../g).forEach((v,j)=>{
+    const p=tag(words,"div");tag(p,"dt",names[j]);
+    const item=tag(p,"dd");
+    tag(item,"code",v);tag(item,"div",wordChance(o.prob[j]),"p")
+   });
+   text("diagnosis","Reported "+issue[+o.code.slice(0,3)].toLowerCase()+" · observed "+issue[d.diagnosis].toLowerCase()+". Reward "+num(o.reward,5)+" · advantage "+plus(o.advantage,5)+".");
+   text("explain","Each percentage is the chance of that token given this prompt and the preceding tokens. The last three fields select increments. The mounting above includes clipping and register wrap.");
+ }else{
+   text("diagnosis","Observed "+issue[d.diagnosis].toLowerCase()+". Reward "+num(o.reward,5)+".");
+   text("explain","All four replies start from this parent. Only the retained machine advances to the next round.")
+ }
+ const motion=$("motion");motion.replaceChildren();
+ o.tests.forEach(([mask,credit,support,gap,phase],j)=>{
+  const row=tag(motion,"tr");
+  tag(row,"td",labels[j]);
+  tag(row,"td",num(support),mask&64?"loss":"");
+  tag(row,"td",num(gap,3),mask&32?"loss":"");
+  tag(row,"td",num(phase,3),mask&256?"loss":"");
+  tag(row,"td",pct(credit,1));
+  tag(row,"td",mask?issue.filter((x,i)=>mask&(1<<i)).join(" + "):"Pass",mask?"loss":"ok")
+ });
+ if(link&&location.hash!=="#"+d.id+"-"+i){
+   const fragment="#"+d.id+"-"+i;
+   try{history.replaceState(null,"",fragment)}catch(e){location.replace(fragment)}
+ }
+}
+function choose(j,k,chosen=null,link=true){
+ round=j;lane=k;select.value=String(k);
+ const d=items(j,k),root=d.options[0],pick=d.options[d.kept];
+ let changes=0;
+ [...rounds.children].forEach((b,i)=>{
+   const r=items(i,k),v=diversity(r),m=!same(r.options[0].build,r.options[r.kept].build);
+   if(m)changes++;
+   b.setAttribute("aria-pressed",String(i===j));
+   b.setAttribute("aria-label","Round "+(i+1)+", "+v+" different "+(v===1?"build":"builds")+(m?", machine changed":""));
+   b.firstChild.replaceChildren();
+   for(let z=0;z<v;z++)tag(b.firstChild,"i");
+   b.lastChild.classList.toggle("yes",m)
+ });
+ text("history",changes+" changes in this history");
+ text("roundLabel","Round "+(j+1)+" of "+db.rounds);
+ text("setting","Round "+(j+1)+" · "+diversity(d)+(diversity(d)===1?" distinct proposal":" distinct proposals"));
+ text("key",d.id);
+ text("situation","Parent "+build(root.build)+" · "+space(root.build));
+ text("brief",d.prompt.split("\n").slice(4,6).join(" ").replace("Trial errors","Mount errors").replace("+/-","±").replaceAll(" A,"," Å,"));
+ d.options.forEach((o,i)=>candidate(offers.children[i],o,i,d));
+ const allSame=d.options.slice(1).every(o=>o.reward===d.options[1].reward);
+ const best=Math.max(...d.options.map(o=>o.score));
+ const end=allSame?"All four rewards tied. The advantage was zero for each reply.":pick.score<best?"Selection by shaped reward differed from the highest score.":"";
+ const scene=d.kept?actions[d.kept]+" replaced the parent. Score change "+plus(100*(pick.score-root.score),2)+" percentage points.":"The parent stayed in place.";
+ text("change",scene+(end?" "+end:""));
+ text("showPrompt","Read the full prompt · "+d.count+" tokens");
+ text("prompt",d.prompt+db.suffix);
+ inspect(chosen??d.kept,link)
+}
+function openLocation(){
+ const found=/^#league\.(\d{3})\.(\d{2})(?:-([0-4]))?$/.exec(location.hash);
+ if(found&&+found[1]<db.rounds&&+found[2]<db.lanes)choose(+found[1],+found[2],found[3]?+found[3]:null,false);
+ else choose(0,0,null,false)
+}
+const total=db.summary;
+text("whole","In "+total.parents+" decisions, "+total.promotions+" edits replaced the parent and "+total.improvements+" improved its score. In "+total.distinct_builds["1"]+" decisions the four replies built the same machine.");
+text("digest","Manifest SHA-256 "+db.manifest);
+window.addEventListener("hashchange",()=>{
+ if(location.hash!=="#"+items(round,lane).id+"-"+focusIndex)openLocation()
+});
+openLocation();
+</script>
+</body>
+</html>

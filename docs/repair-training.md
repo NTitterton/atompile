@@ -165,6 +165,8 @@ The two last commands perform just the parts that need the language model. Conti
 
 ### How much did the four replies differ?
 
+[Follow one of the twelve machines](data.md#follow-all-24-rounds-of-self-play) through the proposals, including the rejected commands.
+
 **The model explored fewer alternatives as training progressed.** In the last eight rounds it proposed four distinct builds on none of 96 decisions. It used an intact driver and cut 059 on the follower on 375 of 384 replies. All 12 [final machines](../reports/repair-league.json) had that pair of cuts, at 12 different mountings.
 
 Each row covers 96 parents and 384 replies. Count distinct machines after applying the edit, including clipping and wrapping. Four different diagnoses can still produce just one machine. The score spread compares the four replies, excluding the parent. Improvements compare the machine retained after the round with its parent on that same installation, using scores **without** the utility bonus.

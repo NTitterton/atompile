@@ -2403,3 +2403,7 @@ The [manual repair example](repairs.md#make-two-edits-on-a-cpu) now measures cut
 ## 2026-12-27 · Refine heating and the first motor decision
 
 Completed [coupled-noise comparisons](bevel-launch.md#what-changed-when-the-step-was-halved-twice) across three flexible gear mountings and two seeds. Moving from 0.20 to 0.10 to 0.05 fs reduced the median peak energy residual from 0.31919 to 0.07655 to 0.02047 eV. For the second shifted preparation both finer steps called for twice the load torque after 0.5 ps. The coarse step called for 0.960 times the load. Both hosts reproduced the audit.
+
+## 2026-12-27 · Inspect all twelve self-play histories
+
+Reconstructed [288 decisions](data.md#follow-all-24-rounds-of-self-play), 1,152 sampled commands and 5,760 starts from three training tables. Both computers produced the same result. In 38 cases the extra utility term led to a difference in reconstructed reward of at most 1.12 × 10⁻¹⁶ across machines. The check allows one unit of roundoff at 1.0 for that calculation. Action, launch verdict, score and winner checks still use exact values.
