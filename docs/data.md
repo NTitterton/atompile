@@ -861,6 +861,45 @@ To check a copy, run `python scripts/check_ase.py artifacts/snapshots/v1/carbon 
 
 The [ASE check](../reports/ase.json) reconstructed 76 examples from all 34 carbon sources, with 4,364 atoms. The sample includes 52 periodic structures, three changed ANI force mappings and one flagged force residual. It exercises all four splits. The complete [carbon counts](../reports/carbon.json) come from the full build.
 
+### Read the right-angle gears with ASE
+
+A force on a constrained atom can be large. Dropping it would change the net reaction. Both readers below attach **single-point observations** and keep restraint masks as arrays. There is no active constraint in the returned ASE objects. Use the [support definitions](bevel-flex.md#what-moves) to select atoms. The independent force fields and the moving shafts have different table layouts.
+
+Use [Bevel Flex](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-flex) for the relaxation endpoints and their shared starting poses. The reader recovered 1,153 structures in the original site order. All 1,149 measured force fields and potential energies matched the source arrays. Four poses have positions alone because a contact exclusion prevented the calculation. They have no calculator attached.
+
+```python
+from pathlib import Path
+import json
+from atompile.ase import iter_bevel_forces
+from atompile.snapshot import Snapshot
+
+def open_study(name):
+    receipt = json.loads(Path(f"reports/{name}-dataset.json").read_bytes())
+    return Snapshot(Path("artifacts/experiments") / name, sha256=receipt["sha256"])
+
+for atoms in iter_bevel_forces(open_study("bevel-flex"), take=3):
+    print(atoms.info["state_id"], atoms.info["support"])
+    if atoms.calc is None:
+        continue
+    output = (atoms.arrays["component"] == "gear_b") | (atoms.arrays["component"] == "tube_b")
+    print(atoms.get_potential_energy(), atoms.get_forces()[output].sum(axis=0))
+```
+
+The vector sum is in eV/Å. Support masks are `fixed_anchors` and `fixed_tubes`. On [Bevel Forces](bevel-forces.md#read-the-paired-force-fields), add `member=0` through `member=3` for the energy, partial charges and forces from one AIMNet2 member. Compare `state_id` and positions when pairing it with AIREBO. The four models extrapolate well beyond their reported molecular size range. Never subtract absolute energies across the two methods.
+
+For [Bevel Launch or Bevel Pitch](bevel-launch.md#follow-one-shaft-through-the-frames), specify a complete run. The reader sets the atomic masses and converts velocities in Å/ps to [ASE time units](https://docs.ase-lib.org/ase/units.html). Each frame carries its step, time in ps, source manifest and masks for the two shaft ends, stationary tube sites and outer teeth. Interaction forces omit the applied motor and load. Continuing the dynamics requires the original machinery for rotor constraints, feedback and damping.
+
+```python
+from ase import units
+from atompile.ase import iter_bevel_motion
+
+db = open_study("bevel-launch")
+for atoms in iter_bevel_motion(db, "p59-refined-forward"):
+    v_angstrom_ps = atoms.get_velocities() * (1000 * units.fs)
+    end = atoms.arrays["motor"]
+    print(atoms.info["time_ps"], v_angstrom_ps[end][0], atoms.get_forces()[end].sum(axis=0))
+```
+
 ### Recover the order of a reserved trajectory
 
 The [MD22 work check](training.md#check-the-recorded-work) uses the source frame numbers for the two reserved systems. These numbers differ from the order of records in the physical tables. Use `frame` in `md22_sequence` to sort. Then join to coordinates on `(lock_id, frame_row)`. The carbon edition includes a copy of this map.

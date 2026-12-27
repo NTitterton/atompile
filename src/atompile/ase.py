@@ -90,3 +90,106 @@ def iter_atoms(batches):
             if labels:
                 atoms.calc = SinglePointCalculator(atoms, **labels)
             yield atoms
+
+
+def _bevel_sites(db, layout, split):
+    import pyarrow as pa
+
+    table = pa.Table.from_batches(list(db.batches("sites", split)))
+    expected, _ = layout.reference()
+    if not expected.equals(table):
+        raise ValueError("Different right-angle drawing, site order or masks")
+    return table
+
+
+def _bevel(table, x, **info):
+    from ase import Atoms
+
+    from nanollm.bevel import geometry
+
+    z = table["number"].to_numpy()
+    atoms = Atoms(numbers=z, masses=geometry.mass(z), positions=x, pbc=False, info=info)
+    atoms.new_array("site", table["site"].to_numpy().copy())
+    atoms.new_array("component", np.array(table["component"].to_pylist(), dtype="U6"))
+    return atoms
+
+
+def iter_bevel_motion(db, run):
+    """Read one Bevel Launch or Bevel Pitch run in ASE units, including the initial state.
+
+    The ordinary single-point forces include interactions at constrained sites.
+    The end groups and tube anchors are masks, so get_forces() does not zero them.
+    The histories do not supply an ASE integrator, motor or thermostat.
+    """
+    from ase import units
+    from ase.calculators.singlepoint import SinglePointCalculator
+
+    from nanollm.bevel import launch_data
+
+    sites = _bevel_sites(db, launch_data, "train")
+    meta = launch_data.find(db, run)
+    modes = np.asarray(sites["actuation"].to_pylist())
+    mask = np.asarray(sites["rim"].to_pylist(), dtype=bool)
+    fields = ("stage", "assembly", "start", "program", "step_fs", "load_pn_nm", "seed", "method")
+    more = {k: meta[k] for k in fields if meta.get(k) is not None}
+    for frame in launch_data.read_frames(db, run):
+        if not np.isclose(frame.time_ps, frame.step * meta["step_fs"] / 1000, rtol=0, atol=1e-12):
+            raise ValueError("Frame and integration clock do not match")
+        atoms = _bevel(
+            sites,
+            frame.positions,
+            manifest_sha256=db.sha256,
+            run=run,
+            step=frame.step,
+            time_ps=frame.time_ps,
+            force_model="AIREBO",
+            split="train",
+            **more,
+        )
+        atoms.new_array("rim", mask.copy())
+        for key in ("motor", "load", "fixed"):
+            atoms.new_array(key, modes == key)
+        atoms.set_velocities(frame.velocities / (1000 * units.fs))
+        atoms.calc = SinglePointCalculator(atoms, energy=frame.energy_ev, forces=frame.forces)
+        yield atoms
+
+
+def iter_bevel_forces(db, *, member=None, offset=0, take=None):
+    """Stream stationary Bevel Flex or Bevel Forces test states, keeping energy references separate.
+
+    The default reads AIREBO labels where present. Choose member 0–3 on Bevel
+    Forces for one AIMNet2 energy, charge and force prediction at the same pose.
+    These are extrapolations on a very large cluster. Use the stored support
+    masks to select sites after reading all physical forces.
+    """
+    from ase.calculators.singlepoint import SinglePointCalculator
+
+    from nanollm.bevel import crosscheck, relaxed
+
+    if member is not None and (
+        type(member) is not int or member not in range(4) or "predictions" not in db.counts
+    ):
+        raise ValueError("Select member 0 to 3 on Bevel Forces")
+    sites = _bevel_sites(db, relaxed, "test")
+    source = relaxed.frames if member is None else crosscheck.predictions
+    for item in source(db, offset=offset, take=take):
+        state = item if member is None else item.frame
+        info = {k: v for k, v in state.info.items() if k != "energy_ev" and v is not None}
+        atoms = _bevel(sites, state.positions, manifest_sha256=db.sha256, split="test", **info)
+        for key in relaxed.SUPPORTS:
+            name = "fixed_" + key
+            atoms.new_array(name, np.array(sites[name].to_pylist(), dtype=bool))
+        if member is not None:
+            atoms.info.update(force_model="AIMNet2-wB97M-D3", member=member)
+            atoms.calc = SinglePointCalculator(
+                atoms,
+                energy=float(item.energy[member]),
+                charges=item.charges[member],
+                forces=item.forces[member],
+            )
+        elif state.forces is not None:
+            atoms.info.update(force_model="AIREBO")
+            atoms.calc = SinglePointCalculator(
+                atoms, energy=state.info["energy_ev"], forces=state.forces
+            )
+        yield atoms

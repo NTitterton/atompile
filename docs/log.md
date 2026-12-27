@@ -2176,3 +2176,7 @@ In two [unheated launches](bevel-launch.md#when-does-the-shaft-end-turn-backward
 Registered a [thermal check](bevel-launch.md#does-a-finer-bath-step-reduce-the-heating-error) for the six preparations. Repeating the first 1,250 steps of the centered warm-a control matched every original sample and all endpoint arrays on the integration host. The study splits each Gaussian kick in two and then in four, retaining the coarser forcing. It includes 210,000 additional integration steps and two short starting tests at each resolution.
 
 The full local suite before the new thermal checks passed 1,667 tests with five PettingZoo advisories about differing observations and actions. Both hosts passed the 18 focused tests, including five new checks on the random increments, energy balance and schedule.
+
+## 2026-12-27 · Read the flexible machines as ASE observations
+
+The [ASE reader](data.md#read-the-right-angle-gears-with-ase) preserves interacting forces at constrained sites and the distinction between labels and geometry alone. All 1,149 measured states in Bevel Flex retained their potential energy and force array exactly. The four unlabeled starts remained unlabeled. Both machines passed 24 reader and packaging checks, including motion through extended XYZ, velocities in ASE units, four separate force predictions and rejection of reordered sites.
