@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 import pyarrow as pa
 import pyarrow.parquet as pq
+import repair_loads as extra
 import seat
 import seat_results as results
 
@@ -74,7 +75,64 @@ def store(pkg, index, split, items):
         path.unlink()
 
 
-def staged(dest, root, plan):
+def repair_files():
+    from nanollm.workshop import assess, study
+
+    return dict(
+        repair_settings=extra.exp.CONFIG,
+        repair_schedule=extra.PLAN,
+        repair_check=extra.AUDIT,
+        repair_results=extra.OUT,
+        repair_selection=assess.SEAL,
+        repair_plan=study.CONFIG,
+        controls_plan=extra.exp.repair.CONFIG,
+        controls_selection=extra.exp.CONTROLS,
+    )
+
+
+def additional(pkg, plan, root):
+    for name, path in repair_files().items():
+        pkg.add(path, f"provenance/{name}.json")
+    staged_rows = []
+    observed = []
+    for i, key, args in seat.tasks(plan):
+        row, frame, arrays = seat.collect(root / f"trial-{i:04}", key, args)
+        labels = plan["study"]["jobs"][i]["labels"]
+        observed.append(row)
+        staged_rows.append(tables.encode(i, labels, args, row, frame, arrays))
+        if len(staged_rows) == 16:
+            store(pkg, i // 16, "repair", staged_rows)
+            staged_rows = []
+    if staged_rows:
+        store(pkg, len(observed) // 16, "repair", staged_rows)
+    measured = extra.summary(plan, seat.read(extra.AUDIT), observed)
+    if measured != seat.read(extra.OUT):
+        raise ValueError("Changed language policy measurement")
+    return measured["vectors"]
+
+
+def recover_repairs(db, plan):
+    for name, source in repair_files().items():
+        if digest(source) != digest(db.root / "provenance" / f"{name}.json"):
+            raise ValueError("Changed repair provenance")
+    observations = []
+    for item, (i, key, args) in zip(
+        tables.measurements(db, "repair"), seat.tasks(plan), strict=True
+    ):
+        roles = plan["study"]["jobs"][i]["labels"]
+        observations.append(item.verify(roles, args, key))
+    measured = extra.summary(plan, seat.read(extra.AUDIT), observations)
+    if measured != seat.read(extra.OUT):
+        raise ValueError("Different comparison of repairs")
+    return dict(
+        rows=len(observations),
+        observations=fingerprint(observations),
+        comparison=fingerprint(measured),
+        vectors=measured["vectors"],
+    )
+
+
+def staged(dest, root, plan, repairs=None, repair_root=extra.exp.ROOT):
     pkg = Package(dest)
     for name, path in inputs().items():
         pkg.add(path, "provenance/" + name)
@@ -95,6 +153,14 @@ def staged(dest, root, plan):
     report = seat.read(results.REPORT)
     fields = {k: turn_live.CAD[k] for k in joint.KEYS}
     fields["VECTORS"] = f"{report['vectors']:,}"
+    details = {}
+    fields["REPAIRS"] = ""
+    if repairs is not None:
+        vectors = additional(pkg, repairs, repair_root)
+        details.update(repair_schedule=fingerprint(repairs), repair_vectors=vectors)
+        fields["REPAIRS"] = (
+            Path("cards/static-repairs.md").read_text().strip().replace("{{TOTAL}}", f"{vectors:,}")
+        )
     pkg.finish(CARD, "AtomPile Static Load", "trials", fields)
     pin = digest(dest / "manifest.json")
     return dict(
@@ -104,15 +170,20 @@ def staged(dest, root, plan):
         code=digest(Path(__file__)),
         reader=digest(Path(tables.__file__)),
         vectors=report["vectors"],
+        **details,
     )
 
 
-def audit(path, pin, plan):
+def audit(path, pin, plan, repairs=None):
     info = verify(path, sha256=pin)
     db = Snapshot(path, sha256=pin)
     for name, source in inputs().items():
         if digest(source) != digest(path / "provenance" / name):
             raise ValueError("Different provenance")
+    expected = {"test", "diagnostic"} | ({"repair"} if repairs is not None else set())
+    if set(db.counts) != {"atoms", "trials"} or any(set(v) != expected for v in db.counts.values()):
+        raise ValueError("Different static load splits")
+    details = {} if repairs is None else dict(repairs=recover_repairs(db, repairs))
     (demo,) = tables.measurements(db, "diagnostic")
     if demo.verify(["pilot"], ex.opening(), pilot()) != seat.read(seat.PILOT):
         raise ValueError("Pilot recovery failed")
@@ -132,6 +203,7 @@ def audit(path, pin, plan):
         observations=fingerprint(rows),
         comparison=fingerprint(measured),
         vectors=measured["vectors"],
+        **details,
     )
 
 
@@ -139,16 +211,24 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("command", choices=("build", "audit"))
     cli.add_argument("--selection-sha256", required=True)
+    cli.add_argument("--repair-sha256")
+    cli.add_argument("--control-sha256")
+    cli.add_argument("--repair-root", type=Path, default=extra.exp.ROOT)
     cli.add_argument("--sha256", help="Dataset manifest SHA-256 for audit")
     cli.add_argument("--dest", type=Path, default=DEST)
     cli.add_argument("--root", type=Path, default=ex.DATA)
     cli.add_argument("--verify", action="store_true")
     args = cli.parse_args()
     plan = seat.prepared(args.selection_sha256)
+    if bool(args.repair_sha256) != bool(args.control_sha256):
+        cli.error("Include both repair selections or neither")
+    repairs = (
+        extra.prepared(args.repair_sha256, args.control_sha256) if args.repair_sha256 else None
+    )
     if args.command == "audit":
         if not args.sha256:
             cli.error("Supply --sha256 before auditing")
-        checked = audit(args.dest, args.sha256, plan)
+        checked = audit(args.dest, args.sha256, plan, repairs)
         if args.verify:
             if seat.read(AUDIT) != checked:
                 raise ValueError("Different audit")
@@ -161,7 +241,7 @@ def main():
         args.dest.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=args.dest.parent) as scratch:
             folder = Path(scratch) / "snapshot"
-            report = staged(folder, args.root, plan)
+            report = staged(folder, args.root, plan, repairs, args.repair_root)
             if args.dest.exists() or args.dest.is_symlink():
                 raise FileExistsError("Destination occupied")
             folder.rename(args.dest)

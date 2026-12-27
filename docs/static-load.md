@@ -122,3 +122,34 @@ do
 done
 python scripts/rival/repair_loads.py summary --sha256 "$SEAL" --control-sha256 "$CONTROLS" --verify
 ```
+
+### Read both static panels
+
+The full release puts the permanent designs in `test` and the repair sessions in a separate split called `repair`. The pilot stays in `diagnostic`. Within each split join `trials` and `atoms` on `id`. The `designs` list in the repair split contains one or more labels such as `002/league`, meaning the third deployment after 120B self-play. Each of the six players has two signed trials per session after expanding shared measurements.
+
+```python
+from collections import defaultdict
+from datasets import load_dataset
+
+fits = defaultdict(dict)
+for trial in load_dataset("nicktitterton/atompile", "trials", revision="static-load",
+                          split="repair", streaming=True):
+    for role in trial["designs"]:
+        assert trial["direction"] not in fits[role]
+        fits[role][trial["direction"]] = trial["passed"]
+
+assert len(fits) == 18 * 6 and all(set(row) == {-1, 1} for row in fits.values())
+for arm in ("opening", "base", "sft", "league", "readings", "rule"):
+    print(arm, sum(all(fits[f"{i:03}/{arm}"].values()) for i in range(18)))
+```
+
+For the full release use the following commands in place of the earlier single-panel packaging commands. Set `RIVALS` to the Rivals selection hash, `SEAL` to the 120B commitment and `CONTROLS` to the 95B and controls commitment. The compiler and training dependencies are required to verify the protocols. The last command reads from the archive without the measured run folders.
+
+```sh
+python scripts/rival/seat_package.py build --selection-sha256 "$RIVALS" \
+    --repair-sha256 "$SEAL" --control-sha256 "$CONTROLS"
+python scripts/rival/seat_package.py audit --selection-sha256 "$RIVALS" \
+    --repair-sha256 "$SEAL" --control-sha256 "$CONTROLS" --sha256 "$DATA"
+python scripts/rival/seat_package.py audit --selection-sha256 "$RIVALS" \
+    --repair-sha256 "$SEAL" --control-sha256 "$CONTROLS" --sha256 "$DATA" --verify
+```

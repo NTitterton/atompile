@@ -2200,3 +2200,7 @@ The [restart reader](bevel-launch.md#how-to-read-the-alternative-forces) recover
 ## 2026-12-27 · Check the first 18 language-model deployments under load
 
 Registered the [paired static comparison](static-load.md#can-the-language-models-repair-hold-the-load) during training data collection and before either repair study tested its selected machines. Cross the same six participants with each original starting geometry three times. Use the fresh shaft errors and load, restore standard interaction diameters and count a success only if both load signs pass. Sixteen tests passed on each host, including a forced failure on one sign, shared designs, changed selection hashes, one measured pilot and the archive checks.
+
+## 2026-12-27 · Read permanent and session-specific designs together
+
+The [static load package](static-load.md#read-both-static-panels) now gives one session and method label per participant on each signed measurement in the repair panel. The reader checks both independent deployment commitments and rejects an omitted or unexpected split. A three-split rehearsal on the measured pilot recovered the two shared design labels and all force vectors from the packaged tables. Both hosts passed the 17 tests.

@@ -4,6 +4,8 @@ A starting gear angle can look correct in a rigid simulation even when the teeth
 
 {{COUNTS}}
 
+{{REPAIRS}}
+
 ## Read one pair
 
 ```python

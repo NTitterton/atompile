@@ -67,8 +67,9 @@ def test_roundtrip(tmp_path):
         trial.verify(["pilot"], args, record["key"])
 
 
-def test_pilot_package(tmp_path, monkeypatch):
-    """Build and read a two-split pilot fixture, without an inference or LAMMPS dependency."""
+@pytest.mark.parametrize("with_repairs", [False, True])
+def test_pilot_package(tmp_path, monkeypatch, with_repairs):
+    """Read both pilot-only archives and archives with an extra repair cohort."""
     if not (stage.DATA / "pilot" / "atoms.npz").exists() or not stage.seat.parts.LIBRARY.is_file():
         pytest.skip("Needs the loaded pilot and native contacts")
     monkeypatch.syspath_prepend(str(Path("scripts/rival").resolve()))
@@ -78,7 +79,10 @@ def test_pilot_package(tmp_path, monkeypatch):
 
     target = tmp_path / "test-load"
     plan = dict(
-        study=dict(indices={"fixture": {"chosen": 0, "intact": 0}}, jobs=[{"candidate": 0}])
+        study=dict(
+            indices={"fixture": {"chosen": 0, "intact": 0}},
+            jobs=[{"candidate": 0, "labels": ["002/league", "002/opening"]}],
+        )
     )
     obs = stage.opening()
     raw = json.loads(pkg.seat.PILOT.read_bytes())
@@ -102,9 +106,23 @@ def test_pilot_package(tmp_path, monkeypatch):
         return proof
 
     monkeypatch.setattr(pkg.results, "summary", compare)
-    res = pkg.staged(target, root, plan)
-    assert res["counts"]["trials"] == {"diagnostic": 1, "test": 1}
+    monkeypatch.setattr(pkg.extra, "summary", compare)
+    monkeypatch.setattr(pkg.extra, "AUDIT", test)
+    monkeypatch.setattr(pkg.extra, "OUT", test)
+    monkeypatch.setattr(pkg, "repair_files", lambda: {"repair_plan": test})
+    repairs = plan if with_repairs else None
+    res = pkg.staged(target, root, plan, repairs, root)
+    expected = {"diagnostic": 1, "test": 1}
+    if with_repairs:
+        expected["repair"] = 1
+        assert "002/league" in (target / "README.md").read_text()
+    assert res["counts"]["trials"] == expected
     pin = digest(target / "manifest.json")
-    assert pkg.audit(target, pin, plan)["rows"] == 1
+    recovered = pkg.audit(target, pin, plan, repairs)
+    assert recovered["rows"] == 1
+    if with_repairs:
+        assert recovered["repairs"]["rows"] == 1 and recovered["repairs"]["vectors"] == 31584
+    with pytest.raises(ValueError, match="splits"):
+        pkg.audit(target, pin, plan, None if with_repairs else plan)
     with pytest.raises(ValueError):
         pkg.audit(target, "1" * 64, plan)
