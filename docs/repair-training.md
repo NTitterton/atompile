@@ -454,3 +454,9 @@ The control reused a measurement on 175 out of 192 installations. On 64 the open
 ```sh
 CUT=1b08cd81ab3ba48f59ef2552b548f0a739bd99ccd97928fd10ae2ef43a1d52c5
 ```
+
+### Which edits did the policies miss?
+
+In 64 of the first 96 sessions the proposed cut would change the machine. The simulation favored switching in 41. The supervised policy offered this exact machine in 54 of the 64, including 33 of the 41 improvements. Self-play raised those counts to 59 and 37. On the four remaining improvements, sessions 8, 36, 42 and 60, the league left the machine unchanged **on both attempts**. None of these four was a case of the selector rejecting an improved proposal.
+
+For a case-by-case check, add `--differences reports/one-cut-differences.json --verify` to the first archive replay command. For the second group, add `--differences reports/one-cut-second-differences.json` to the command that already includes `--verify`. Omit `--verify` to write a new diagnostic file. In either group, `eligible` excludes starting machines already fitted with that exact cut. `offered` counts sessions where at least one attempt produced the exact build. `helpful` uses the original four 20 fs launches. Each disagreement preserves both command strings, the faults the simulator reported, the final choice and the two fine tests. The replay checks that the per-session differences sum to the measured policy gap after dividing by all 96 sessions.

@@ -1,6 +1,7 @@
 """Run or replay the fixed-059 baseline with and without an acceptance test."""
 
 import argparse
+import math
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,7 +9,7 @@ from tempfile import TemporaryDirectory
 from atompile import integrity
 from atompile.fetch import digest
 from atompile.snapshot import Snapshot
-from nanollm.rival import evaluation, league, repair
+from nanollm.rival import evaluation, game, league, repair
 from nanollm.workshop import assess, dataset, episode_archive, evidence, reset_test
 from nanollm.workshop import one_cut as cut
 
@@ -28,6 +29,73 @@ def published(tmp, folder, pin, *, episodes=False):
     return roots
 
 
+def differences(book, rows, doc, learned, *, reset=None, reset_sha=None):
+    """Explain disagreements without changing the decisions or the paired comparison."""
+    cfg, _, first = cut.inputs()
+    ids = range(doc["first"], doc["stop"])
+    if reset is None:
+        origin = first
+        root, pin = learned, cfg["repair-training-selection"]
+        observed, batches = assess.select(root, origin["models"])
+        names = {k: k for k in ("sft", "league")}
+    else:
+        origin = reset_test.locked(reset_test.SEAL, reset_sha)
+        root, pin = reset, reset_sha
+        observed, batches = reset_test.selection(root, origin["models"])
+        names = reset_test.SLOTS
+    if origin != observed:
+        raise ValueError("Changed repair sessions")
+    details = {name: [] for name in names.values()}
+    counters = {k: dict(eligible=0, offered=0, helpful=0, offered_helpful=0) for k in details}
+    cases = (v for batch in batches for v in batch["records"])
+    for i, session, mapping in zip(ids, cases, origin["builds"], strict=True):
+        rule = book["builds"][i]
+        if i != session["index"] or rule["opening"] != session["opening"]:
+            raise ValueError("Different initial machines")
+        deployed = mapping if reset is None else reset_test.slots(mapping)
+        for slot, name in names.items():
+            answer = session["arms"][slot]
+            moves = answer["turns"]
+            offered = any(m["build"] == rule["fixed"] for m in moves)
+            adopted = rule["conditional"] != rule["opening"]
+            if rule["fixed"] != rule["opening"]:
+                count = counters[name]
+                count["eligible"] += 1
+                count["offered"] += offered
+                count["helpful"] += adopted
+                count["offered_helpful"] += offered and adopted
+            if answer["build"] == rule["conditional"]:
+                continue
+            entry = dict(
+                index=i,
+                codes=[m["code"] for m in moves],
+                actual=[m["diagnosis"] for m in moves],
+                choice=answer["choice"],
+                selected=answer["build"],
+                offered=offered,
+                rule=rule["conditional"],
+                original=rule["opening"],
+                coarse_model=answer["scores"][answer["choice"]],
+                coarse_rule=max(rule["grades"]),
+            )
+            for label in doc["panels"]:
+                _, start, changed = rows[i, label]
+                trial = assess.panel(root, pin, i, label, deployed)["results"][slot]
+                entry[label] = dict(
+                    model=game.grade(trial), rule=game.grade(changed if adopted else start)
+                )
+            details[name].append(entry)
+    for name, changes in details.items():
+        if len(changes) + doc["agree"][name] != len(ids):
+            raise ValueError("Missed a deployment difference")
+        for label, report in doc["panels"].items():
+            expected = report["contrasts"][name + "-conditional"]["grade"]["delta"]
+            actual = sum(r[label]["model"] - r[label]["rule"] for r in changes) / len(ids)
+            if not math.isclose(actual, expected, abs_tol=1e-12):
+                raise ValueError("Disagreements do not explain the mean difference")
+    return dict(selection=doc["selection"], models=pin, coarse=counters, disagreements=details)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=("select", "test", "measure", "replay", "second"))
@@ -44,6 +112,11 @@ def main():
     p.add_argument("--episodes", type=Path, default=episode_archive.FOLDER)
     p.add_argument("--episodes-sha256")
     p.add_argument("--report", type=Path)
+    p.add_argument(
+        "--differences",
+        type=Path,
+        help="Record the cases where the model and conditional cut differ",
+    )
     p.add_argument("--workers", type=int, choices=range(1, 17), default=2)
     p.add_argument("--reserve-gb", type=float, default=10)
     p.add_argument("--verify", action="store_true")
@@ -52,6 +125,8 @@ def main():
     replay = a.stage == "replay"
     if bool(a.sha256) != (a.stage != "select") or bool(a.reset_sha256) != second:
         p.error("Supply --sha256 after selection and --reset-sha256 only for second")
+    if a.differences and not (replay or second):
+        p.error("Use --differences with replay or second")
     if not 0 <= a.reserve_gb < 100000:
         p.error("Expected a finite disk reserve")
     report = a.report or Path("reports/one-cut-second.json" if second else "reports/one-cut.json")
@@ -100,6 +175,10 @@ def main():
                 league.store(a.archive, data)
             doc = cut.study(book, rows, a.sha256, a.learned, **kwargs)
             evaluation.publish(report, doc, verify_only=a.verify or replay)
+            if a.differences:
+                paths = differences(book, rows, doc, a.learned, **kwargs)
+                league.ensure(a.differences, paths, verify=a.verify)
+                print(paths["coarse"])
             print(doc["primary"])
 
 

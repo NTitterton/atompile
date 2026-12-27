@@ -83,6 +83,60 @@ def test_control_reuses_shared_launches_and_replays_without_new_integrations(tmp
     assert cut.play(fresh, copies["controls"], copies["evaluation"], pinned) == rows
     note = cut.study(book, second, pinned, learned)
     assert note["agree"] == {"sft": 6, "league": 6} and note["primary"]["delta"] == 0
+    paths = cli.differences(book, second, note, learned)
+    assert paths["disagreements"] == {"league": [], "sft": []}
+    assert paths["coarse"]["league"]["eligible"] == 4
+    assert paths["coarse"]["league"]["helpful"] == 0
+    note["panels"]["same"]["contrasts"]["league-conditional"]["grade"]["delta"] = 0.2
+    with pytest.raises(ValueError, match="mean difference"):
+        cli.differences(book, second, note, learned)
     with pytest.raises(ValueError, match="Incomplete"):
         league.store(fresh / "extra.json.gz", {})
         cut.evidence(fresh, book, second, pinned)
+
+
+def test_second_half_difference_uses_reset_slot_and_absolute_index(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    cli = importlib.import_module("workshop.one_cut")
+    b = game.openings()[0]
+    x, y = b.program, cut.offer(b).program
+    assert x != y
+    before = dict(code="005000000000000000", diagnosis=5, build=x)
+    after = dict(code="005000059000000000", diagnosis=5, build=y)
+    change = dict(turns=[after, after], choice=1, scores=[0, 0.6, 0.6], build=y)
+    hold = dict(turns=[before, before], choice=0, scores=[0, 0, 0], build=x)
+    session = dict(index=96, opening=x, arms=dict(base=hold, sft=change, league=change))
+    origin = dict(models={}, builds=[dict(opening=x, reset=x, sft=y, league=y)])
+    monkeypatch.setattr(cut, "inputs", lambda: ({}, None, None))
+    monkeypatch.setattr(cli.reset_test, "locked", lambda *args: origin)
+    monkeypatch.setattr(
+        cli.reset_test, "selection", lambda *args: (origin, [dict(records=[session])])
+    )
+    book = dict(builds=[None] * 96 + [dict(opening=x, fixed=y, conditional=y, grades=[0, 0.6])])
+
+    def trials(v):
+        return [dict(credit=v)] * 4
+
+    def panel(root, pin, i, label, deployed):
+        assert (root, pin, i) == ("new", "pin", 96) and deployed["base"] == x
+        return dict(results=dict(base=trials(0.1)))
+
+    monkeypatch.setattr(cli.assess, "panel", panel)
+    rows = {(96, "transfer"): ("new", trials(0.1), trials(0.3))}
+    comparisons = {
+        k + "-conditional": dict(grade=dict(delta=v))
+        for k, v in (("sft", 0), ("league", 0), ("reset", -0.2))
+    }
+    doc = dict(
+        first=96,
+        stop=97,
+        selection="rule",
+        agree=dict(sft=1, league=1, reset=0),
+        panels={"transfer": dict(contrasts=comparisons)},
+    )
+    data = cli.differences(book, rows, doc, None, reset="new", reset_sha="pin")
+    assert data["coarse"]["reset"] == dict(eligible=1, offered=0, helpful=1, offered_helpful=0)
+    assert data["coarse"]["league"]["offered_helpful"] == 1
+    (diff,) = data["disagreements"]["reset"]
+    assert diff["index"] == 96 and diff["codes"] == [before["code"]] * 2
+    assert diff["transfer"] == dict(model=0.1, rule=0.3)

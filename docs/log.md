@@ -2344,3 +2344,7 @@ Registered an [informed control](repair-training.md#could-a-single-cut-replace-b
 ## 2026-12-27 · Freeze the single-edit control
 
 Both computers reproduced [the one-cut choice](repair-training.md#how-many-choices-does-one-cut-explain) on 192 sessions. Reusing 175 existing groups of four launches left 68 new simulations for selection. The control agreed with 92 of the first 96 self-play deployments. Only four choices can explain a difference in their transfer scores.
+
+## 2026-12-27 · Distinguish missed repairs from rejected ones
+
+[Traced both attempts](repair-training.md#which-edits-did-the-policies-miss) on the original 96 requests. Of 41 coarse improvements available with just one cut, 33 appeared in a supervised proposal and 37 appeared after self-play. For the other four the model left the opening unchanged twice. Added a replay check for the contribution of every differing choice to the final score gap.
