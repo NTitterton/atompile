@@ -95,6 +95,26 @@ do
 done
 ```
 
+### How much energy did one installation deliver?
+
+[Compare three mountings in motion](../examples/assembly/permanent.html). Open the downloaded page in a browser. Choose a start and select **Show peak** under Support force. Switch between mountings to inspect the teeth near that time. The playback uses the same cuts, 15,792 atoms, 925 pN nm load magnitude and 42 ps period per tooth in every run. The shaft settings change. Every start passed the 20 fs and 5 fs checks.
+
+| Nominal machine at 5 fs | Supplied | Delivered | Delivered / supplied | Highest reaction | Four-start score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 303.91 eV | **181.91 eV** | 59.86% | 6.65 nN | 0.59685 |
+| Self-play | **254.55 eV** | 172.80 eV | **67.88%** | **4.64 nN** | **0.67487** |
+| Self-play with adjustment | 260.25 eV | 173.24 eV | 66.57% | 6.08 nN | 0.66286 |
+
+**Self-play raised the delivered fraction by using less energy.** Across these four starts the design used 49.35 eV less and delivered 9.11 eV less than the original. Supplied energy counts positive drive work plus any decrease in stored energy on each run. The ratio column divides the totals. The score weights the mean and worst individual ratios equally. These [nominal results](../reports/permanent-example.json) use one starting tooth and no installation errors. Robustness requires the full panels.
+
+To rebuild the comparison, run the following in the checkout with the contact kernels. Every 5 fs trajectory must reproduce its recorded measurements before export. Small numerical differences can prevent this on a different host. The archived playback works without reintegration.
+
+```sh
+python scripts/workshop/replay.py reports/permanent-example.json --mounts --out runs/mountings.html
+```
+
+### Reuse all nine requests
+
 The [Fixed Gears archive](../cards/fixed-gears.md) includes an input file for each of the nine roles. With the downloaded folder under `artifacts/experiments`, use these requests to compare the raw and adjusted winners at the same nominal load on a CPU. Use a new output folder for each run.
 
 ```sh

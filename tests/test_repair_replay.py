@@ -180,3 +180,67 @@ def test_portable_still_checks_all_values(view, override):
         data["candidates"][1]["changed"] = False
     with pytest.raises(ValueError):
         view.check(data, info, None)
+
+
+def test_public_mountings_recover_physical_work(view, monkeypatch):
+    from atompile.fetch import digest
+
+    source = Path("reports/permanent-example.json")
+    readings = json.loads(source.read_bytes())
+    # Geometry, work, starts and the lock come from real measurements. Leave integration to the exporter.
+    monkeypatch.setattr(view, "physical", lambda *a: None)
+    result = view.nominal(source)
+    assert result["session"] == digest(source)
+    assert result["verdict"] == readings["selection"]
+    assert result["source"] == dict(kind="mounts")
+    assert result["initial"] == 1
+    assert len(result["choices"]) == 3
+    for record, name in zip(
+        result["choices"], ["original", "trained", "trained_adjusted"], strict=True
+    ):
+        assert record["fine"] and record["passed"] == 4 and record["parts"] == ["S8-0", "H16-59"]
+        assert (
+            record["build"] == game.Build(**readings["designs"][name]["result"]["machine"]).program
+        )
+        assert np.isclose(sum(t["load_ev"] for t in record["trials"]), record["load_ev"])
+        assert np.isclose(sum(t["cost_ev"] for t in record["trials"]), record["cost_ev"])
+        assert all(np.isclose(t["load_ev"] / t["cost_ev"], t["credit"]) for t in record["trials"])
+    a, b, c = result["choices"]
+    assert a["load_ev"] > c["load_ev"] > b["load_ev"]
+    assert a["load_ev"] / a["cost_ev"] < c["load_ev"] / c["cost_ev"] < b["load_ev"] / b["cost_ev"]
+
+
+def test_mixed_nominal_examples_fail_before_integration(view, tmp_path):
+    source = Path("reports/permanent-example.json")
+    data = json.loads(source.read_bytes())
+    data["designs"]["original"] = data["designs"]["trained"]
+    target = tmp_path / "mix.json"
+    target.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="nominal"):
+        view.nominal(target)
+    target.write_text(json.dumps(dict(data, selection="0" * 64)))
+    with pytest.raises(ValueError, match="SHA-256"):
+        view.nominal(target)
+
+
+def test_export_keeps_every_measured_nominal_motion():
+    import hashlib
+
+    source = Path("reports/permanent-example.json")
+    document = Path("examples/assembly/permanent.html").read_text()
+    payload = json.loads(re.search(r'id="raw">(.*?)</script>', document).group(1))
+    assert payload["session"] == hashlib.sha256(source.read_bytes()).hexdigest()
+    stored = json.loads(source.read_bytes())
+    for row, name in zip(
+        payload["choices"], ["original", "trained", "trained_adjusted"], strict=True
+    ):
+        actual = stored["designs"][name]["result"]["refinement"]
+        assert row["score"] == actual["summary"]["grade"] and row["build"] == actual["build"]
+        for trial, expected in zip(row["trials"], actual["measurements"], strict=True):
+            assert trial["load_ev"] == expected["load_work_ev"]
+            assert trial["credit"] == expected["delivery_fraction"]
+            track = trial["motion"]
+            frames = np.frombuffer(base64.b64decode(track["path"]), dtype="<f4").reshape(-1, 6)
+            assert track["count"] == len(frames) and track["size"] == expected["steps"] + 1
+            assert frames[-1, 0] == pytest.approx(expected["elapsed_ps"])
+            assert frames[track["peaks"][0], 5] == pytest.approx(expected["peak_reaction_nn"])

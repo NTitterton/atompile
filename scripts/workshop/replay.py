@@ -166,6 +166,46 @@ def fixed_cut(history, measure):
     return [game.pack(fixed, s, measure(fixed, s, mode)) for mode in (session.MODE, session.TEST)]
 
 
+def run_cases(pool, entries, stress):
+    samples = stress.trials()
+    cases = []
+    parts = {}
+    for j, record in enumerate(entries):
+        build = game.Build(*record["build"])
+        mesh, mount = game.placement(build, stress)
+        mode = record.get("mode", session.MODE)
+        measurements = record["measurements"]
+        starts = [
+            pool.submit(physical, mesh, mount, c, r, mode)
+            for c, r in zip(samples, measurements, strict=True)
+        ]
+        keys = [f"S8-{build.driver}", f"H16-{build.follower}"]
+        for side, key in enumerate(keys):
+            if key not in parts:
+                parts[key] = body(mesh, side, build.program[side])
+        case = dict(
+            build=build.program,
+            parts=keys,
+            move=record.get("edit"),
+            fault=record.get("fault_before"),
+            issue=program.diagnosis(measurements),
+            score=record["summary"]["grade"],
+            passed=record["summary"]["passed"],
+            fine="mode" in record,
+            spacing=mount.span + samples[0]["span_delta"],
+            axial=mount.axial + samples[0]["axial_delta"],
+            trials=[
+                dict(failed=r["failed"], credit=r["credit"], motion=job.result())
+                for r, job in zip(measurements, starts, strict=True)
+            ],
+        )
+        if record.get("control"):
+            case["control"] = True
+        cases.append(case)
+        print(j, case["passed"], round(case["score"], 7), flush=True)
+    return cases, parts
+
+
 def load(folder, workers=2, pin=None, *, one_cut=False):
     session.configure()
     data = command.read(folder / "session.json")
@@ -173,8 +213,6 @@ def load(folder, workers=2, pin=None, *, one_cut=False):
     history, provenance = check(data, info, pin)
     stress = history.installation
     samples = stress.trials()
-    cases = []
-    parts = {}
     with ThreadPoolExecutor(workers) as pool:
         entries = list(history.entries())
         if info["refinement"] is not None:
@@ -184,39 +222,7 @@ def load(folder, workers=2, pin=None, *, one_cut=False):
             extra = fixed_cut(history, session.simulate(pool))
             entries.append(dict(control=True, **extra[0]))
             entries.append(dict(control=True, mode=dict(session.TEST), **extra[1]))
-        for j, record in enumerate(entries):
-            build = game.Build(*record["build"])
-            mesh, mount = game.placement(build, stress)
-            mode = record.get("mode", session.MODE)
-            measurements = record["measurements"]
-            starts = [
-                pool.submit(physical, mesh, mount, c, r, mode)
-                for c, r in zip(samples, measurements, strict=True)
-            ]
-            keys = [f"S8-{build.driver}", f"H16-{build.follower}"]
-            for side, key in enumerate(keys):
-                if key not in parts:
-                    parts[key] = body(mesh, side, build.program[side])
-            case = dict(
-                build=build.program,
-                parts=keys,
-                move=record.get("edit"),
-                fault=record.get("fault_before"),
-                issue=program.diagnosis(measurements),
-                score=record["summary"]["grade"],
-                passed=record["summary"]["passed"],
-                fine="mode" in record,
-                spacing=mount.span + samples[0]["span_delta"],
-                axial=mount.axial + samples[0]["axial_delta"],
-                trials=[
-                    dict(failed=r["failed"], credit=r["credit"], motion=job.result())
-                    for r, job in zip(measurements, starts, strict=True)
-                ],
-            )
-            if record.get("control"):
-                case["control"] = True
-            cases.append(case)
-            print(j, case["passed"], round(case["score"], 7), flush=True)
+        cases, parts = run_cases(pool, entries, stress)
     return dict(
         session=digest(folder / "session.json"),
         verdict=digest(folder / "result.json"),
@@ -228,6 +234,64 @@ def load(folder, workers=2, pin=None, *, one_cut=False):
         tooth=stress.start,
         width=samples[0]["scale"],
         winner=history.choice,
+        parts=parts,
+        license=resources.MOORE_NOTICE.read_text(),
+        faults=program.FAULTS,
+    )
+
+
+def nominal(path, workers=2):
+    """Reintegrate twelve nominal starts using only the three precommitted mountings."""
+    from nanollm.rival import results
+    from nanollm.workshop import permanent
+
+    session.configure()
+    data = command.read(path)
+    book = permanent.locked(permanent.SEAL, data["selection"])
+    names = {
+        "original": "Original",
+        "trained": "Self-play",
+        "trained_adjusted": "Self-play + adjustment",
+    }
+    if data["designs"].keys() != names.keys():
+        raise ValueError("Unexpected set of mountings")
+    entries = []
+    duty = game.Installation(0, *[0.0] * 5)
+    for role in names:
+        example = data["designs"][role]
+        info = example["result"]
+        history, _ = check(example["session"], info, None)
+        if (
+            history.attempts != 0
+            or history.first.program != book["deployments"][role]
+            or history.installation != duty
+            or info["refinement"] is None
+            or info["refinement"]["summary"]["passed"] != 4
+        ):
+            raise ValueError("Different nominal request or result")
+        entries.append(info["refinement"])
+    with ThreadPoolExecutor(workers) as pool:
+        cases, parts = run_cases(pool, entries, duty)
+    for label, case, entry in zip(names.values(), cases, entries, strict=True):
+        work = results.scores([[entry["measurements"]]])
+        case.update(
+            label=label, load_ev=float(work["useful"].sum()), cost_ev=float(work["cost"].sum())
+        )
+        for trial, out, used in zip(
+            case["trials"], work["useful"].ravel(), work["cost"].ravel(), strict=True
+        ):
+            trial.update(load_ev=float(out), cost_ev=float(used))
+    sample = duty.trials()[0]
+    return dict(
+        session=digest(path),
+        verdict=data["selection"],
+        choices=cases,
+        source=dict(kind="mounts"),
+        load=sample["load_pn_nm"],
+        pitch=sample["pitch_ps"],
+        tooth=duty.start,
+        width=sample["scale"],
+        initial=1,
         parts=parts,
         license=resources.MOORE_NOTICE.read_text(),
         faults=program.FAULTS,
@@ -249,7 +313,10 @@ def write(data, path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("folder", type=Path)
+    p.add_argument("folder", type=Path, help="Repair directory or nominal comparison JSON")
+    p.add_argument(
+        "--mounts", action="store_true", help="Read the permanent designs at nominal load"
+    )
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--model-sha256")
     p.add_argument("--workers", type=int, choices=range(1, 5), default=2)
@@ -261,7 +328,12 @@ def main():
     a = p.parse_args()
     if a.out.exists() or a.out.is_symlink():
         p.error("Choose a new file")
-    write(load(a.folder, a.workers, a.model_sha256, one_cut=a.one_cut), a.out)
+    if a.mounts:
+        if a.model_sha256 or a.one_cut:
+            p.error("Nominal starts have no online edits or alternative cuts")
+        write(nominal(a.folder, a.workers), a.out)
+    else:
+        write(load(a.folder, a.workers, a.model_sha256, one_cut=a.one_cut), a.out)
 
 
 if __name__ == "__main__":

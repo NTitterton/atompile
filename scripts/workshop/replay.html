@@ -61,6 +61,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
 @media(max-width:590px){#plans{grid-template-columns:1fr 1fr;gap:6px}#plans small{flex-basis:auto}#plans strong{font-size:19px}#plans small,#starts button span{font-size:12px}#plans button span:first-child{font-size:13px}#gears{aspect-ratio:1.22}.key{gap:3px 10px;font-size:12px}.head{margin:15px 0}#starts button{display:grid;grid-template-columns:1fr}#starts{margin:9px 0}#starts button span{min-height:18px}.layout{margin:16px 0 9px}#reply{font-size:14px}.tools{justify-content:start}#read{align-items:baseline}#grade{padding-bottom:10px}.clock{gap:7px}.clock output{font-size:12px}button,select,#play{min-height:40px}dt,dd{font-size:13px}}
 @media(pointer:coarse){button,select,#peak,#play,summary,input[type=range]{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+#plans.mounts button{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto;gap:4px}
+#plans.mounts strong{font-size:clamp(19px,2.6vw,26px)}
+#plans.mounts small{font-size:14px}
+#balance{font-size:14px;margin:4px 0}
+@media(max-width:590px){#plans.mounts{grid-template-columns:1fr}#plans.mounts button{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:0 12px}
+#plans.mounts span:first-child{font-weight:600;align-self:end}#plans.mounts small{font-size:13px;grid-area:2/1}
+#plans.mounts strong{grid-area:1/2/3/3;font-size:17px}}
 </style>
 </head>
 <body>
@@ -69,6 +76,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
 <div class="topline"><span class="stamp">nanoLLM &nbsp; / &nbsp; S8 × H16</span><span id="origin" class="note"></span></div>
 <div class="head"><h1 id="headline">A gear repair</h1><p id="request"></p></div>
 </header>
+<p id="balance" hidden>Energy delivered to the load across all four starts. Each percentage compares total load work with total energy supplied.</p>
 <div id="plans" role="group" aria-label="Compare builds"></div>
 <p id="comparison" class="note" hidden>The fixed cut keeps the original shaft positions and tooth register. These extra tests are outside the repair decision.</p>
 <p id="selection" class="note" aria-live="polite"></p>
@@ -104,7 +112,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
 </section>
 </div>
 <details><summary>Scoring and sampling</summary>
-<p>Each build’s score averages the mean and the worst credited work fraction over four launches. Each passing launch receives work delivered to the load divided by positive drive work plus any drop in stored energy. Any failed check gives that launch zero credit. The first best build at 20 fs among the submitted attempts and the opening wins. A separate 5 fs check, when available, cannot change the choice.</p>
+<p>Each build’s score averages the mean and the worst credited work fraction over four launches. Each passing launch receives work delivered to the load divided by positive drive work plus any drop in stored energy. Any failed check gives that launch zero credit. <span id="policyScoring">The first best build at 20 fs among the submitted attempts and the opening wins. A separate 5 fs check, when available, cannot change the choice.</span></p>
 <p>Two turns of the eight-tooth driver correspond to one output turn. At speed, both gears start in motion. From rest, the drive ramps up over one pitch. Angles, forces, closest approach and phase are sampled during a rigid-body simulation. The display retains the frames with the highest force, closest approach and largest absolute phase error in each time bin, with atom positions in local coordinates rounded to 0.01 Å. Some shorter events between displayed samples may be invisible.</p>
 <p>These are model predictions for motion in a prescribed drive. They do not establish structural stability or feasibility of fabrication.</p>
 </details>
@@ -124,7 +132,8 @@ const pad=n=>String(n).padStart(3,"0");
 const issue=["Pass","No seat","Slip","Collision","Work balance","Clearance","Support","Tracking","Phase"];
 const rgb=()=>getComputedStyle(document.documentElement);
 const color=k=>rgb().getPropertyValue("--"+k).trim();
-let choice=db.winner,trial=0,metric=0,at=0,clock=null;
+const mounts=db.source.kind==="mounts";
+let choice=mounts?db.initial:db.winner,trial=0,metric=0,at=0,clock=null;
 let yaw=0,tilt=.39,detail=false;
 function data(){return candidates[choice]}
 function motion(){return data().trials[trial].motion}
@@ -266,17 +275,27 @@ function trace(){
 
 const paired=candidates.some(d=>d.control);
 $("comparison").hidden=!paired;
-const titles=candidates.map((d,i)=>d.control?(d.fine?"Cut at 5 fs":"Fixed cut"):d.fine?"5 fs check":i?"Repair "+i:"Opening");
-const name=i=>titles[i]+(i===db.winner?" · chosen":"");
+const titles=candidates.map((d,i)=>mounts?d.label:d.control?(d.fine?"Cut at 5 fs":"Fixed cut"):d.fine?"5 fs check":i?"Repair "+i:"Opening");
+const name=i=>titles[i]+(!mounts&&i===db.winner?" · chosen":"");
 const fmtSites=n=>n.toLocaleString("en-US");
 const steps=["Opening design","First edit","Second edit"];
-const source=db.source.kind==="live"?"GPT-OSS-120B · "+db.source.policy:
+const source=mounts?"GPT-OSS-120B · fixed designs":db.source.kind==="live"?"GPT-OSS-120B · "+db.source.policy:
  db.source.kind==="manual"?"Manual edits":"Recorded edits · "+db.source.policy;
 text("origin",source+"  /  "+db.session.slice(0,10));
-text("headline",paired?(db.source.kind==="live"?"GPT-OSS and a fixed tooth cut":"A repair and a fixed tooth cut"):db.source.kind==="live"?"How GPT-OSS repairs the gears":"Repairing a loaded gear pair");
+text("headline",mounts?"Three mountings, the same teeth":paired?(db.source.kind==="live"?"GPT-OSS and a fixed tooth cut":"A repair and a fixed tooth cut"):db.source.kind==="live"?"How GPT-OSS repairs the gears":"Repairing a loaded gear pair");
 text("request",fmt(db.load,1)+" pN·nm load in both directions · "+fmt(db.pitch,2)+" ps per tooth · starting tooth "+db.tooth+" · contact diameter ×"+fmt(db.width,4));
 text("credits",db.license+"\nSession SHA-256  "+db.session+"\nResult SHA-256  "+db.verdict+(db.source.model?"\nAdapter manifest SHA-256  "+db.source.model:""));
+if(mounts){
+ document.title=$("headline").textContent+" · nanoLLM";
+ $("balance").hidden=false;
+ text("policyScoring","These three machines use the same tooth cuts and a 5 fs step. The percentages on the buttons use the ratio of summed work across the four starts. The selection score includes a worst-start term. This single installation is separate from the study of remounting errors.");
+ text("credits",db.license+"\nNominal record SHA-256  "+db.session+"\nDesign selection SHA-256  "+db.verdict);
+ const change=n=>(n>0?"+":"")+fmt(n,1);
+ text("comparison","Self-play compared with the original · "+change(candidates[1].load_ev-candidates[0].load_ev)+" eV delivered · "+change(candidates[1].cost_ev-candidates[0].cost_ev)+" eV supplied. One installation, no mounting errors.");
+ $("comparison").hidden=false;
+}
 const plans=$("plans"),starts=$("starts");
+plans.classList.toggle("mounts",mounts);
 plans.style.setProperty("--n",candidates.length);
 plans.classList.toggle("paired",paired);
 function child(el,tag,value){
@@ -284,7 +303,9 @@ function child(el,tag,value){
 }
 candidates.forEach((d,i)=>{
  const button=child(plans,"button","");
- child(button,"span",name(i));child(button,"strong",pct(d.score));child(button,"small",d.passed+"/4 pass");
+ child(button,"span",name(i));
+ child(button,"strong",pct(mounts?d.load_ev/d.cost_ev:d.score));
+ child(button,"small",mounts?fmt(d.load_ev,1)+" of "+fmt(d.cost_ev,1)+" eV":d.passed+"/4 pass");
  button.onclick=()=>select(i,trial)
 });
 for(let i=0;i<4;i++){
@@ -315,7 +336,7 @@ function select(i,k){
  stop();const t=trial===k?when():0;
  choice=i;trial=k;
  const d=data(),a=db.parts[d.parts[0]],b=db.parts[d.parts[1]],r=d.trials[k];
- const runLabel=d.control?(d.fine?"independent 5 fs test":"independent 20 fs test"):(d.fine?"retested "+titles[db.winner].toLowerCase()+" at 5 fs":"20 fs search");
+ const runLabel=mounts?"5 fs · all four passed":d.control?(d.fine?"independent 5 fs test":"independent 20 fs test"):(d.fine?"retested "+titles[db.winner].toLowerCase()+" at 5 fs":"20 fs search");
  text("selection",name(choice)+" · "+runLabel+" · "+names[k]);
  [...plans.children].forEach((el,j)=>active(el,j===i));
  d.trials.forEach((x,j)=>{
@@ -324,15 +345,25 @@ function select(i,k){
   out.textContent=x.failed.length?x.failed.map(f=>issue[db.faults.indexOf(f)]).join(" + "):pct(x.credit);
   out.className=x.failed.length?"loss":"win"
  });
- text("grade",r.failed.length?"No credit for this launch. Failed checks appear beside the start.":"This launch passed every check and delivered "+pct(r.credit)+" of the available work.");
+ if(!mounts)text("grade",r.failed.length?"No credit for this launch. Failed checks appear beside the start.":"This launch passed every check and delivered "+pct(r.credit)+" of the available work.");
+ if(mounts)text("grade","Load work "+fmt(r.load_ev)+" eV · Energy supplied "+fmt(r.cost_ev)+" eV · "+pct(r.credit)+" delivered");
  text("s8","S8 · "+pad(a.cut));text("h16","H16 · "+pad(b.cut));text("caps",fmtSites(a.caps+b.caps)+" caps");
  text("sites",fmtSites(a.count+b.count)+" atoms · "+fmtSites(a.removed+b.removed)+" removed");
- text("step",d.control?"Fixed cut at "+(d.fine?"5":"20")+" fs":d.fine?"Finer time step":steps[i]);text("reply",d.move?d.move.match(/.../g).join(" "):"");
- text("diagnosis",d.control?"An independent test of cuts 000/059 with the original mounting. This design was excluded from the repair decision.":d.move?"Prior build · "+issue[d.fault].toLowerCase()+" measured, "+issue[+d.move.slice(0,3)].toLowerCase()+" reported.":"This build "+(d.fine?"repeats the chosen geometry.":"sets the starting geometry."));
+ if(!mounts)text("step",d.control?"Fixed cut at "+(d.fine?"5":"20")+" fs":d.fine?"Finer time step":steps[i]);
+ text("reply",d.move?d.move.match(/.../g).join(" "):"");
+ if(!mounts)text("diagnosis",d.control?"An independent test of cuts 000/059 with the original mounting. This design was excluded from the repair decision.":d.move?"Prior build · "+issue[d.fault].toLowerCase()+" measured, "+issue[+d.move.slice(0,3)].toLowerCase()+" reported.":"This build "+(d.fine?"repeats the chosen geometry.":"sets the starting geometry."));
+ if(mounts){
+  text("step",d.label);
+  text("diagnosis",["Selected from six starting machines.","Selected from twelve machines after 24 rounds of self-play.","The same self-play machine with its shafts 0.23 Å closer after a separate search."][i]);
+ }
  const fields=$("fields");fields.replaceChildren();
  function row(key,value){child(fields,"dt",key);child(fields,"dd",value)}
  row("Shaft spacing",fmt(d.spacing)+" Å");row("Axial offset",fmt(d.axial)+" Å");row("Tooth register",d.build[4]+" of 0–15");
  row("Driver · removed / caps",fmtSites(a.removed)+" / "+fmtSites(a.caps));row("Follower · removed / caps",fmtSites(b.removed)+" / "+fmtSites(b.caps));
+ if(mounts){
+  row("Worst delivery",pct(Math.min(...d.trials.map(x=>x.credit))));
+  row("Four-start score",fmt(d.score,5));
+ }
  row("Simulation steps",r.motion?fmtSites(r.motion.size-1):"—");
  $("diagnostics").hidden=!r.motion;
  if(r.motion)seek(t);else show(0)

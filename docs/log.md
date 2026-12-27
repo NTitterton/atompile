@@ -2437,3 +2437,7 @@ The Bevel Restart package now carries the signed peak site charges, peak forces,
 ## 2026-12-27 · Choose one machine before the fresh installations
 
 Locked the [two-stage selection](permanent.md#which-machine-won-validation) after 4,320 launches at 10 fs. Both hosts recovered all nine assignments. The first six and all twelve machines from self-play had the same winner. The original and trained winners both used 000/059. The chosen self-play span fell from 81.50 to 81.27 Å in the separate grid adjustment. Three nominal requests are available for CPU replay. The primary comparison uses the unadjusted winners.
+
+## 2026-12-27 · Run the locked winners outside the training checkout
+
+The CPU wheel ran three [nominal requests](permanent.md#how-much-energy-did-one-installation-deliver) with all four starts at both integration steps. The trained machine delivered 67.88% of the total supply at 5 fs, compared with 59.86% for the original. It used 49.35 eV less and delivered 9.11 eV less. The [offline comparison](../examples/assembly/permanent.html) reproduced all twelve fine trajectories. Both computers passed 31 checks. These requests do not include the reserved installation errors.

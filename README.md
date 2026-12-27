@@ -40,6 +40,8 @@ On [S8–H16](docs/joint-design.md#what-changed-on-the-112-reserved-requests), a
 
 **Can the model repair a failed machine?** Given two edits, [GPT-OSS-120B](docs/repair-training.md#did-self-play-improve-repairs) passed 215 of 384 launches after the installation changed. Supervised training raised that to 281, then live self-play reached 294. On the 276 launches both trained policies passed, they delivered the same energy fraction. A fixed rule passed 308. A [follow-up control](docs/repair-training.md#was-it-better-to-install-the-cut-every-time) using the model’s usual cuts 000/059 and leaving the shafts in place passed **327**. The extra benefit of self-play remains uncertain. [Removing the simulator readings](docs/repair-training.md#did-seeing-the-readings-help-on-transfer) reduced the trained self-play model’s passes from 294 to 258.
 
+[**Compare three mountings of the same gears**](examples/assembly/permanent.html) · [Energy and load work](docs/permanent.md#how-much-energy-did-one-installation-deliver) · [Try the self-play design on CPU](docs/permanent.md#use-the-machine-in-another-study)
+
 [Get the repair adapters](https://huggingface.co/nicktitterton/nanollm/tree/repair) · [Train on the measured game](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) · [Explore 288 self-play decisions](examples/data/self-play.html) · [Reproduce the first one](docs/data.md#follow-the-first-repair-from-prompt-to-launch) · [Try an edit on your CPU](docs/repairs.md#make-two-edits-on-a-cpu) · [See how to measure a flexible launch](docs/bevel-launch.md) · [Compare two force models on the same coordinates](docs/bevel-forces.md) · [Browse the studies](docs/INDEX.md)
 
 <details>
