@@ -2433,3 +2433,7 @@ The 0.05 fs forward continuation ended with a larger energy residual than the 0.
 ## 2026-12-27 · Separate neural extrapolation from the reference
 
 The Bevel Restart package now carries the signed peak site charges, peak forces, member work discrepancies and an explicit usage label for each trajectory. Training readers can exclude every neural restart using the method field. The [replay](bevel-launch.md#how-to-read-the-alternative-forces) reconstructs these labels and values. Both hosts passed 20 checks. The Mac also passed the optional ASE test.
+
+## 2026-12-27 · Choose one machine before the fresh installations
+
+Locked the [two-stage selection](permanent.md#which-machine-won-validation) after 4,320 launches at 10 fs. Both hosts recovered all nine assignments. The first six and all twelve machines from self-play had the same winner. The original and trained winners both used 000/059. The chosen self-play span fell from 81.50 to 81.27 Å in the separate grid adjustment. Three nominal requests are available for CPU replay. The primary comparison uses the unadjusted winners.

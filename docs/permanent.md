@@ -23,6 +23,24 @@ On 24 common independent installations at 10 fs, start each pair forward and in 
 
 As a separate experiment, adjust the trained winner, original winner and rule with the same search budget. Keep the tooth cuts and register. Try all combinations of the three span settings (unchanged or ±0.23 Å) and three axial settings (unchanged or ±0.92 Å). Clip at the limits, deduplicate and compare on **another 24 installations**. The original center remains an option. Credit any gains here to the grid search.
 
+### Which machine won validation?
+
+**The best self-play design and the best starting machine used the same teeth.** Both have an intact driver and cut 059 on the follower. Self-play selected a smaller span and moved the follower along its axis and around its shaft. Its winning design came from lane 4, counting from zero. Expanding the list from the first six to all twelve did not change that choice.
+
+The first panel required 1,728 launches and the second 2,592. Columns two and three below score the same unadjusted machines on different sets of 24 installations. Compare columns three and four to see how much the mounting search helped on the second panel.
+
+| Machine | First panel | Second panel before adjustment | Second panel after adjustment | Span, axial offset in Å and register before → after |
+| --- | ---: | ---: | ---: | --- |
+| Self-play | 0.57236 | 0.58159 | 0.62271 | 81.50, −5.75, 5 → 81.27, −5.75, 5 |
+| Original | 0.52215 | 0.53029 | 0.53992 | 82.10, −2.00, 0 → 82.10, −1.08, 0 |
+| Rule | 0.43837 | 0.52172 | 0.60924 | 81.60, −4.00, 0 → 81.60, −4.92, 0 |
+
+We [committed these choices](../reports/permanent-selection.json) before running the evaluation panels. There are nine roles and eight distinct builds. Both hosts recovered the same winners and selection digest. The apparent gains on the panels used for selection can overstate the benefit on new installations.
+
+```sh
+PERMANENT=d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae
+```
+
 ## Evaluate without further edits
 
 Publish the selections first. Compare all machines on **192 fresh installations** at 5 fs. The primary result is trained minus original with **neither machine adjusted**. Report the mean paired difference in score with a 90% interval from 8,192 bootstrap draws over installations. Separately check how many launches and complete installations passed, and how much energy reached the load where both passed. Compare with the fixed rule, the six-candidate run and the adjusted machines. Also restore intact teeth on both mountings of the trained winner.
@@ -67,6 +85,15 @@ For each design, mean credited work averages the delivered fraction across **all
 These three terms sum to the change in **mean credited work**. The primary score also depends on the worst result in each group of four. A single failure can affect both terms of that score. We report common passes and their delivered energy separately, since a gain on this subset alone could coincide with fewer successful starts.
 
 ## Use the machine in another study
+
+For a short comparison in the source checkout, use the [original](../examples/assembly/original.json), [trained](../examples/assembly/trained.json) and [adjusted](../examples/assembly/trained_adjusted.json) requests. Each is a complete physical specification. This runs only the starting design and its 5 fs check, with no repair proposals.
+
+```sh
+for name in original trained trained_adjusted
+do
+  nanollm repair "runs/bench-$name" --request "examples/assembly/$name.json" --refine
+done
+```
 
 The [Fixed Gears archive](../cards/fixed-gears.md) includes an input file for each of the nine roles. With the downloaded folder under `artifacts/experiments`, use these requests to compare the raw and adjusted winners at the same nominal load on a CPU. Use a new output folder for each run.
 

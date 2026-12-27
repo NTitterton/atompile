@@ -40,3 +40,16 @@ def test_all_selections_reconstruct_without_simulation(tmp_path, selected, monke
         files.audit(path, pin, tmp_path / "replay")
     with pytest.raises(ValueError, match="training"):
         files.cases("train")
+
+
+def test_public_examples_use_the_locked_winners():
+    import json
+    from pathlib import Path
+
+    book = study.locked(
+        study.SEAL, "d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae"
+    )
+    choices = dict(files.requests(book))
+    for key in ("original", "trained", "trained_adjusted"):
+        example = json.loads((Path("examples/assembly") / f"{key}.json").read_bytes())
+        assert example == choices[f"requests/{key}.json"]
