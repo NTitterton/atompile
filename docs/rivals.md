@@ -99,3 +99,50 @@ python scripts/rival/measure.py --sha256 "$SEAL" --verify
 ```
 
 Read `primary` for the test score. The `common` field in each comparison keeps launches where both machines passed. There, `average` weights each such launch equally and `fraction` divides total delivered work by total supplied work. `left_only` and `right_only` count passes lost by the other machine. A higher credited fraction can come entirely from covering additional cases. Check all three measures before describing a gain in energy transfer.
+
+## Read and replay the release
+
+The [dataset builder](../scripts/rival/package.py) and [reader](../src/nanollm/rival/archive.py) are ready for the completed run. They use two separate folders. The dataset contains all training and evaluation decisions and the 88 edited rotors. The [model folder](../cards/rival-policies.md) stores every seed's starting parameters and the trained players in one SafeTensors file. Both folders are required to reproduce the updates, while the [imitation examples](repair-training.md#where-the-labels-come-from) and individual launches can be read using just the dataset.
+
+```sh
+python scripts/rival/package.py build
+python scripts/rival/package.py audit --dataset-sha256 "$DATA" --model-sha256 "$MODEL"
+python scripts/rival/package.py audit --dataset-sha256 "$DATA" --model-sha256 "$MODEL" --verify
+```
+
+Use the two printed hashes as `DATA` and `MODEL`. The audit rebuilds the original directory in a temporary folder. It reconstructs each checkpoint, replays every sampled command against the measured trajectories, verifies the validation choices, recalculates the transfer metrics and checks the resulting tables against the archive. No model inference service is involved.
+
+To recover a permanent copy, choose a new directory. The following commands restore every round and replay the policy updates on the current machine.
+
+```sh
+python scripts/rival/package.py recover --root runs/recovered-rivals --dataset-sha256 "$DATA" --model-sha256 "$MODEL"
+python scripts/rival/train.py --root runs/recovered-rivals/training --verify --portable
+```
+
+### Inspect a launch from the coordinates
+
+A `launches` row includes the drawing IDs, the starting driver tooth, actual shaft locations and initial tracking error. The [reader](../src/nanollm/rival/drawings.py) rebuilds the atom positions of a seated launch from the public tables alone. Failures before seating have no initial pose.
+
+```python
+from atompile.snapshot import Snapshot
+from nanollm.rival.drawings import Drawings
+
+db = Snapshot("artifacts/experiments/rivals")
+rotors = Drawings.open(db)
+batch = next(db.batches("launches", "train"))
+row = next(r for r in batch.to_pylist() if r["status"] != "unseated")
+driver, follower = rotors.pose(row)
+print(row["id"], row["case"], driver.xyz.shape, follower.xyz.shape)
+print(row["failed"], row["credit"])
+```
+
+Use `id` and `candidate` to join against `replies`. Candidate zero is the unmodified parent for that decision, including any earlier repairs. The discrete command and the perturbed machine are both recorded. The normalized errors in `installation` perturb the final machine again during the four launches. These are three different points in a repair and should be kept distinct when learning from the traces.
+
+### Ask a trained tester for an installation
+
+The [example](../scripts/rival/demo.py) tests the most likely installation from a new random menu, tries one greedy edit, and compares the measured launch groups. The output contains the six-field code, with the observed diagnosis supplied by the simulator. Use `--uniform` to take the first installation from the same menu. Neither command modifies the weights.
+
+```sh
+python scripts/rival/demo.py --sha256 "$MODEL" --opening 0 --trial 761593 --prompt
+python scripts/rival/demo.py --sha256 "$MODEL" --opening 0 --trial 761593 --uniform
+```

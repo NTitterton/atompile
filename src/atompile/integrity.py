@@ -31,6 +31,18 @@ SUPPLEMENTS = (
 )
 FULL_HEAD = "full-turns-output-v1"
 JOINT_HEAD = "joint-design-head-v1"
+RIVAL_POLICIES = "rivals-policies-v1"
+# A local bundle must have a known layout before it can enter the public index.
+MODEL_LAYOUTS = {
+    RIVAL_POLICIES: {
+        "README.md",
+        "settings.json",
+        "architecture.json",
+        "policies.safetensors",
+        "selection.json",
+        "results.json",
+    },
+}
 HEADS = {
     "joint-head": JOINT_HEAD,
     "placement-head": "placement-labels-v1",
@@ -59,6 +71,8 @@ EDITIONS = {
 
 def head_files(study):
     """Register the exact contents of each kind of policy."""
+    if study in MODEL_LAYOUTS:
+        return set(MODEL_LAYOUTS[study])
     if study == JOINT_HEAD:
         return {
             "README.md",
@@ -134,7 +148,8 @@ def verify(root: Path, *, sha256=None, index=None):
     if experiment is not None:
         if (
             set(record) != {"experiment", "files"}
-            or experiment not in HEADS.values()
+            or not isinstance(experiment, str)
+            or experiment not in (*HEADS.values(), *MODEL_LAYOUTS)
             or set(files) != head_files(experiment)
         ):
             raise ValueError("Unrecognized experimental adapter")
