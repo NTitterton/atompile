@@ -44,9 +44,14 @@ The updating designer ended with twelve distinct machines. All used cut 059 for 
 | Steady motor search | Physical changes / 1,152 proposals | Accepted / 288 | Raised the physical score | Passing starts before / after retention |
 | --- | ---: | ---: | ---: | ---: |
 | [Updating GPT-OSS](../reports/motor-online.json) | 1,021 | 184 | 129 | 317 / 464 |
+| [Frozen GPT-OSS](../reports/motor-frozen.json) | 1,006 | 167 | 111 | 321 / 439 |
 | [Known cuts](../reports/motor-known.json) | 1,080 | 204 | 149 | 351 / 511 |
 
 Each side of the last column has 1,152 starts. The accepted proposal maximizes the score **including** the proximity bonus. Only the fourth column counts how often the unmodified score improved. Each opponent learned to choose difficult installations for its own population. Compare the winners on the same installations to evaluate generalization.
+
+**The frozen designer also proposed a variety of repairs.** It changed 244 of its last 288 proposals. Eight of its twelve final machines used the intact driver. The other four used cuts 007, 008, 040 and 055. Every follower again used cut 059. The shared first round contributed 240 of the 5,760 starts in each arm. Completing the frozen run on the Spark took 159 minutes. The Spark verified the recorded inputs, tokens, choices and contact measurements on CPU.
+
+The diagnosis matched the simulator on 537 of 1,152 sampled answers during Motor and 407 during Frozen. This field receives a separate supervised signal. It cannot move a gear. After the first round, the two populations no longer necessarily face the same failures. The [single-repair comparison](#compare-the-editors) uses identical inputs to test the final policies.
 
 ## Play one training round
 

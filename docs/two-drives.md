@@ -82,6 +82,72 @@ Each survivor gets four rounds of adjustments to its mounting. Each round tests 
 
 That gives **23,744 requested starts per search**, excluding the shared parent selection. Identical machines within a stage share their measurements. All designs see the same installations within each stage. Recompute scores from scratch when changing stages.
 
+## Did cutting the teeth usually help?
+
+**Keeping the parent's teeth worked best on the first four training installations.** In 286 paired proposals, trying a new shape improved the joint score nine times, tied once and made it worse 276 times. Eight of the nine gains came from changing the larger rotor. The table compares scores before any work tie break.
+
+| Rotor allowed to change | Comparison | Better | Equal | Worse |
+| --- | --- | ---: | ---: | ---: |
+| S8 | New vs Mount | 1 | 0 | 142 |
+| H16 | New vs Mount | 8 | 1 | 134 |
+| S8 | Catalog vs Mount | 13 | 9 | 121 |
+| H16 | Catalog vs Mount | 3 | 3 | 137 |
+| S8 | New vs Catalog | 31 | 8 | 104 |
+| H16 | New vs Catalog | 71 | 26 | 46 |
+
+All four parents already used H16 mask 963. Three used the intact S8 and one had mask 64. These parents survived the earlier self-play runs and the two-drive parent selection. A random cut from the original menu also usually performed worse than keeping the parent's shape. **The mean quality of a menu and the quality of its best surviving design are different questions.**
+
+| Group | Mean joint score | All eight, of 1,144 machine and installation pairs | Prescribed-speed passes / 4,576 | Torque passes / 4,576 |
+| --- | ---: | ---: | ---: | ---: |
+| Keep both shapes (Mount) | 0.3511 | 27 | 3,875 | 2,336 |
+| Original choices (Catalog) | 0.1270 | 4 | 1,639 | 654 |
+| Additional shapes (New) | 0.0964 | 3 | 1,231 | 510 |
+
+At prescribed speed 871 New starts ended in a collision compared with 14 for Mount. Under steady torque only one New start ended in a collision, but 3,687 missed the late speed check and 3,394 exceeded the shaft force limit. The corresponding numbers for Mount were 1,262 and 1,532. Failures can overlap.
+
+Each search used 286 proposed mountings crossed with just **four distinct sets of installation errors**. The numbers count every proposal, including shared measurements. Across the 858 proposals, the 853 distinct machines required 27,296 integrations and 950,004,441 timesteps. The 24 highest-ranked designs per search proceed to new errors. These counts describe training at 20 fs.
+
+### Reconstruct the matched comparison
+
+Run the following with a `Snapshot` of the Two Drives data. The code needs only the `train` part of `members` and `panels`. It joins the three proposals by their slot and verifies which parts of each machine stayed the same.
+
+```python
+from collections import Counter, defaultdict
+from statistics import mean
+from atompile.snapshot import Snapshot
+
+def screen(db):
+    def rows(table):
+        for batch in db.batches(table,"train"):
+            for r in batch.to_pylist():
+                if r["stage"] == "screen":
+                    yield r
+    points = defaultdict(list)
+    builds = {}
+    for row in rows("panels"):
+        j = row["candidate"]
+        assert builds.setdefault(j, row["build"]) == row["build"]
+        points[j].append(row)
+    assert len(points) == 853 and all(len(v) == 4 for v in points.values())
+    grades = {j: mean(r["score"] for r in items) for j, items in points.items()}
+    index = {(r["arm"], r["slot"]):r["candidate"] for r in rows("members")}
+    assert len(index) == 3 * 286
+    for side, slots in (("S8", range(143)), ("H16", range(143, 286))):
+        for left, right in (("new", "mount"), ("catalog", "mount"), ("new", "catalog")):
+            outcomes = Counter()
+            for i in slots:
+                a, b = index[left, i], index[right, i]
+                fixed = "h16_mask" if side == "S8" else "s8_mask"
+                assert all(builds[a][k] == builds[b][k] for k in (fixed,"span","axial","clock"))
+                d = grades[a] - grades[b]
+                outcomes["better" if d>0 else "worse" if d<0 else "same"] += 1
+            print(side, left, right, dict(outcomes))
+    return index, points, builds, grades
+
+db = Snapshot("artifacts/experiments/two-drives")
+index, points, builds, grades = screen(db)
+```
+
 ## Selection and the final test
 
 Select the best machine per search on **32 new installations at 10 fs**. Also select from the original 24 language model proposals, the 24 machines from two [known-cut](../reports/designer-known.json) [searches](../reports/motor-known.json), and the six [openings](../configs/rivals.json). Publish all choices before the test. Keep the original GPT-OSS parent of the New winner and the two intermediate designs made by changing just its teeth or just its mounting.

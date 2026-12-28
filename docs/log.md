@@ -2743,3 +2743,9 @@ The wheel reproduced the 187 canonical masks for each rotor. The viewer checks t
 ## 2026-12-28 · Separate cuts and mountings in training prompts
 
 The published replay tree passed 2,142 tests on the Spark. Two reader checks await the public tables. The new [training exporter](two-drives.md#turn-the-search-into-training-examples) constructs matched choices from the search schedule. The screening compares tooth cuts at fixed shaft positions. The four adjustment rounds compare shaft positions with both gears fixed. All 34 tests of this and the earlier repair exporters passed, using synthetic scores on the two-drive schedule while the real search runs.
+
+## 2026-12-28 · Compare cuts on matching shafts
+
+The [first screen](two-drives.md#did-cutting-the-teeth-usually-help) finished 27,296 starts at 20 fs. A new cut beat keeping the parent shape in 9 of 286 paired proposals. A cut from the original menu beat keeping the parent shape in 16 of 286. The 24 survivors from each group will now face 12 different installations. Reconstructing the comparison from the table builder agreed with counting the verified simulator records.
+
+The [supervised motor designer with frozen weights](motor-league.md#what-changed-during-training) completed its last 23 rounds on the Spark after sharing the first round with Motor. It improved the unshaped physical score in 111 of 288 decisions. The updating run did so in 129. The first-round records agreed. The Spark verified the frozen policy's stored tokens, tester, proposals, promotions and contact sample checks. Validation and the collection of single edits are in progress.
