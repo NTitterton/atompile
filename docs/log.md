@@ -2727,3 +2727,9 @@ The Spark verified all 2,572 files in the preceding public tree. The offline sui
 ## 2026-12-28 · Match the original teeth and drives
 
 The [two-drive implementation](two-drives.md#reproduce-the-search) reproduced the atoms, bonds and caps for the original 44 cuts on each of the two gears. All eight results for the first Fixed Torque installation at 20 fs matched the earlier paths. The 284 new draws, including the 192 test installations, were distinct from one another and the prior offers and evaluations checked by the code. The Spark passed 13 focused tests. The two-drive search will use the Spark's CPUs.
+
+## 2026-12-28 · Select four parents and check the atom changes
+
+After 2,304 starts and 78,597,556 integration steps at 20 fs, lanes 1 and 7 from the fixed-speed run and lanes 1 and 4 from the motor run entered the [three searches](two-drives.md#three-searches-with-equal-budgets). The first comparison has 858 proposals and 853 physically distinct machines. One parent uses a driver cut, mask 64. All use follower mask 963.
+
+The earlier full mask catalog on S8–S16 and the new catalog agreed on the mapping from S8 edits to masks. The [compact geometry tables](two-drives.md#recover-the-atom-graph) also reproduced all 187 H16 variants. The two geometry files in a temporary export took 713,261 bytes. The Spark passed 13 archive checks and 27 comparison tests. Two reader tests await the corresponding public releases.

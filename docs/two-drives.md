@@ -6,6 +6,8 @@ The [plan](../configs/two-drives.json) starts from the twelve final GPT-OSS-120B
 
 ## How much can the teeth change?
 
+An [earlier search](motion.md#the-complete-surface-row-library) used all combinations on the S8–S16 pair. Here the follower is H16. We use the same mask convention and compare changes with the 44 choices the repair model could make on each rotor.
+
 The [cutting program](../src/nanollm/gears/carve.py) identifies ten rows of carbon sites on each tooth. Each instruction removes the selected rows on every tooth, along with their attached hydrogens. It adds one hydrogen on the retained side of each broken carbon bond. Two row sets can remove the same atoms where the paths overlap.
 
 | For each of S8 and H16 | Count |
@@ -78,3 +80,17 @@ python scripts/workshop/measure_drives.py --sha256 "$CHOICES" --verify
 ```
 
 In each drive's comparison, `common` counts shared passing starts. It sums brake work and supplied energy over those starts before taking their ratio. A bootstrap sample with no common pass cannot supply a ratio. The report gives the number of usable draws for that interval. The primary success comparison always uses all 8,192 draws.
+
+## Recover the atom graph
+
+The [archive](../src/nanollm/workshop/two_archive.py) represents the 374 rotors as two intact geometries and one set of atom deletions and hydrogen additions per shape. It keeps the responses to all 1,024 masks, including rejected and duplicate cuts. This makes it possible to tell an invalid edit from a different name for the same atoms.
+
+The [NumPy reader](../src/atompile/tooth_masks.py) takes the aligned base and a canonical mask. It works independently of the force code. All atom IDs in the change list refer to the original rotor. The reader computes which bonds cross the cut, adds the listed caps and renumbers the graph. It checks atomic counts, bonds, valence, radius and moment of inertia. Rebuilding each of the 374 shapes on the Spark reproduced all 2,955,008 site positions and their bonds exactly. Sites shared between shapes count each time.
+
+To export after all panels have been measured, use the same selection digest as before. Set `RELEASE` to the manifest digest printed by the builder. The audit reconstructs the search from its receipts, checks both levels of selection and compares every released table.
+
+```sh
+python scripts/workshop/pack_drives.py build --selection-sha256 "$CHOICES"
+python scripts/workshop/pack_drives.py audit --sha256 "$RELEASE"
+python scripts/workshop/pack_drives.py audit --sha256 "$RELEASE" --verify
+```
