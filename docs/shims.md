@@ -181,3 +181,49 @@ python scripts/workshop/pack_shims.py build --choices "$SHIMS"
 python scripts/workshop/pack_shims.py audit --sha256 "$RELEASE"
 python scripts/workshop/pack_shims.py audit --sha256 "$RELEASE" --verify
 ```
+
+### Does the example survive a smaller timestep?
+
+After inspecting the first training game we ran `nanollm drives` on **all six choices** for that one installation, changing the maximum step from 20 to 5 fs. The replay preserved the six installation requests at full precision. The prescribed-speed verdicts agreed on all 24 starts. The torque verdicts changed on eight of 24.
+
+| Mounting | Torque starts passed at 20 fs | At 5 fs |
+| --- | --- | --- |
+| A | None | 4 |
+| B | None | None |
+| C | 4 | None |
+| D | 4, 5, 7 | 4 |
+| E | 4, 5, 6 | 4, 6 |
+| F | 4, 6 | 5 |
+
+E was still best against uniform starts. Its joint score fell from 0.4375 to 0.375. **At 5 fs no mounting passes 7.** A tester picking 7 every time holds the designer to zero even if the designer randomizes. For D, reverse from rest under torque now fails the late-speed and support checks. This one example motivates a separate label check. It cannot measure the frequency of such reversals.
+
+## Pick a mounting with a trained adapter
+
+The [player](../src/nanollm/workshop/shim_player.py) reads the conditions once. The designer predicts the letter and the tester predicts a likely failure on the same prompt. For a recorded choice use a training checkout with the published decision report. This path reads no GPT-OSS weights.
+
+```sh
+python scripts/workshop/select_shim.py artifacts/recorded-shim --recorded 0
+nanollm drives artifacts/retry-shim --request artifacts/recorded-shim/request.json
+```
+
+A new prediction requires the pinned checkpoint and the [verified adapter bundle](../src/nanollm/workshop/shim_package.py). The first seed, 2731503, always supplies the default self-play weights at the root of the bundle. This choice precedes the training results. All reported comparisons include **all three** seeds.
+
+```sh
+python scripts/workshop/select_shim.py artifacts/shim-demo --demo
+python scripts/workshop/select_shim.py artifacts/shim-control \
+  --request artifacts/shim-demo/request.json --policy supervised --seed 2731504
+```
+
+Use `--seed` to choose 2731503, 2731504 or 2731505 and `--policy` to choose `league`, `direct`, `supervised` or `base`. The tester is always the corresponding seed's final self-play opponent. The letter can come from any of those four designers. Both predictions are simultaneous. The tester does not inspect the selected mounting. Neither call measures a pass. `choice.json` records both calculations and `request.json` gives the primary choice to the simulator.
+
+For your own installation, pass a [drive request](two-drives.md#change-the-teeth-or-mounting). Only the installation is used. The six machines are derived from the same three fixed bases as in training. Remove the optional `normalized` array before editing physical inputs. The batch dimensions for a single prediction differ from those for the formal test. They can cause numerical changes. Use `--recorded` to reproduce the published answers.
+
+### Check all twelve adapters
+
+Use the published choice hash in `SHIMS`, the Shims archive manifest digest in `RELEASE` and the adapter manifest digest printed by the exporter in `PLAYERS`. The audit requires the tokenization files and PEFT. It checks all 12 adapters and rebuilds the policy objectives and outcomes from `games/train`, `games/test` and the recorded model scores. It loads the target modules without allocating a full copy of the base parameters.
+
+```sh
+python scripts/workshop/export_shims.py build --choices "$SHIMS" --manifest "$RELEASE"
+python scripts/workshop/export_shims.py audit --model-sha256 "$PLAYERS"
+python scripts/workshop/export_shims.py audit --model-sha256 "$PLAYERS" --verify
+```

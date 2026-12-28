@@ -53,8 +53,43 @@ CREDIT = "gpt-oss-repair-credit-v1"
 RESET = "gpt-oss-repair-reset-v1"
 MOTOR_EDIT = "gpt-oss-motor-repair-v1"
 DRIVE_SELECTOR = "gpt-oss-drive-selector-v1"
+SHIM_PLAYERS = "gpt-oss-shim-players-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
+    SHIM_PLAYERS: {
+        "README.md",
+        "settings.json",
+        "hardware.json",
+        "architecture.json",
+        "example.json",
+        "measurements.json",
+        "training.json",
+        "choices.json",
+        "results.json",
+        "logits/base.safetensors",
+        "logits/scores.safetensors",
+        "logits/alternate.safetensors",
+        *(
+            f"logits/{seed}-{name}.safetensors"
+            for seed in (2731503, 2731504, 2731505)
+            for name in ("trace", "scores")
+        ),
+        *(
+            prefix + path
+            for prefix in (
+                "",
+                "supervised/",
+                "direct/",
+                "tester/",
+                *(
+                    f"{seed}/{policy}/"
+                    for seed in (2731504, 2731505)
+                    for policy in ("supervised", "direct", "league", "tester")
+                ),
+            )
+            for path in ("adapter_config.json", "adapter_model.safetensors")
+        ),
+    },
     DRIVE_SELECTOR: {
         "README.md",
         "settings.json",

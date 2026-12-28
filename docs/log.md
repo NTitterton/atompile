@@ -2891,3 +2891,9 @@ The [player check](../scripts/workshop/check_shim_players.py) exercised the actu
 The first four training games cover 192 physical launches and 6,273,564 integration steps. A trial export on the Spark compared every field of those games and measurements and both finished rotors after loading through Hugging Face Datasets. All matched. Nine archive, game and environment tests passed. Two full-dataset checks await the final tables.
 
 For [the first game](shims.md#what-can-an-opponent-exploit), no deterministic choice survives a tester who can anticipate it. A fair coin between D and E earns at least 0.25 against any simultaneous move. The [hindsight solver](../src/atompile/shim_game.py) checks the guarantees of both players. This example was inspected after fixing the training plan. It changes no labels, choices or evaluation rules.
+
+## 2026-12-28 · Check resolution on the first training game
+
+[Replaying all six choices](shims.md#does-the-example-survive-a-smaller-timestep) through the public drive CLI, the Spark recovered all the original installation inputs. At a step limit of 5 fs instead of 20 fs it reproduced 24 of 24 speed verdicts and 16 of 24 torque verdicts. The value against an optimal tester changed from 0.25 to zero. This additional replay uses training installation zero, outside any evaluation. It motivates checking more training labels while leaving the planned fit and decisions unchanged.
+
+The Shims [model exporter](../scripts/workshop/export_shims.py) places the first seed's self-play policy at the root before seeing training or test performance. The remaining eleven adapters have separate directories. An export with artificial factors passed its integrity check and was rejected after modifying the tester weights. The combined package checks for Shims and Drive Selector passed 16 tests with one awaiting the completed archive.
