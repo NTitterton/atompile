@@ -2823,3 +2823,9 @@ The [new selector plan](drive-selector.md) separates choosing complete machines 
 Two small GPU exercises used the full GPT-OSS-120B network with synthetic scores. The first checked gradient updates, memory pressure and a second way to compute the last layer. The second reloaded all adapters, recovered the logged objectives, and used a separate synthetic menu for predictions. The largest absolute logit difference between computation paths on the latter menu was 0.0371. Both paths picked the same machine for all four policies. We will retain both outputs for all 48 requests.
 
 The Spark passed 80 focused CPU tests. Two public-data checks await the final measurements. The simulator on that host is still working on the last round of mounting adjustments. No physical labels from the two-drive study entered the pilot fits.
+
+## 2026-12-28 · Connect the selector to the simulator
+
+A [selector answer](drive-selector.md#try-the-selector) now includes one simulator request for each installation, with a common choice of hardware. The game also exposes the exact normalized inputs to both players before they move. The acceptance tests covered both menu sizes, action ordering, the physical units and rejection of inconsistent coordinates.
+
+The Spark loaded synthetic factors in all four projections of the Transformers GPT-OSS model structure without loading its base weights. The PEFT updates agreed with the training formula on six test vectors per projection. The output vocabulary stayed unchanged. Of 65 focused tests, 61 passed and four await data. These checks precede the fit on the measured menus.

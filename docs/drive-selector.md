@@ -60,3 +60,49 @@ Publish the deployment file. After the mechanical study has finished, set `ANSWE
 python scripts/workshop/selector.py measure --selection "$CHOICES" --choices "$ANSWERS"
 python scripts/workshop/selector.py measure --selection "$CHOICES" --choices "$ANSWERS" --verify
 ```
+
+## Try the selector
+
+The [reader](../src/nanollm/workshop/drive_player.py) accepts two to six complete machines and four or eight distinct installations. The model picks one machine to use on every installation. Its action is a zero-based position in the displayed menu, ordered by the SHA-256 of each compact machine description. Reordering the input JSON list does not give an option priority.
+
+The commands below describe the release interface. Recorded choices require the deployment report. Fresh inference requires the verified selector export and the [GPU setup](training.md#execution). The `--demo` example also uses the `rl` extra. Both use a source checkout with the `train` extra and a new directory for each answer.
+
+```sh
+python scripts/workshop/select_machine.py artifacts/pick --recorded 0
+nanollm drives artifacts/first-trial --request artifacts/pick/request-0.json
+```
+
+The recorded path checks the committed logits on CPU. It does not load the 120B weights. The second command runs eight starts at the first installation. The remaining files `request-1.json` through `request-3.json` use the other three installations with **the same machine**. Set `--policy` to `base`, `supervised`, `direct` for the uniform tester, or `league` for self-play. The default is `league`.
+
+Run a fresh prediction on the [live example](two-drives.md#try-your-own-machines) and rescore its menu with the supervised control. Add `--guard-service` to each invocation on a shared host running vLLM on port 8000.
+
+```sh
+python scripts/workshop/select_machine.py artifacts/live-pick --demo
+python scripts/workshop/select_machine.py artifacts/live-sft \
+    --menu artifacts/live-pick/menu.json --policy supervised
+```
+
+Use `menu.json` as a starting point for your own designs. The `machines` entries use [row masks, shaft spacing, axial displacement and tooth registration](two-drives.md#change-the-teeth-or-mounting). The `installations` entries use physical units. To change the operating conditions, remove the optional `normalized` field before editing. Keeping both representations preserves full precision when returning to the simulator. The reader checks that they agree.
+
+Read `choice.json` to see every prompt, logit difference, decision, alternate final-block calculation and simulator request. Ties go to the first maximum. A fresh GPU call on one menu can differ from a call in a larger batch because changing padding and matrix shapes can alter low-precision arithmetic. The recorded choices define the comparison.
+
+For an existing [two-player game](two-drives.md#play-against-an-installation-tester), take the information from `reset`. This runs the model on a GPU and submits the selected action at the same time as the tester. The example tester always chooses the first installation.
+
+```python
+from nanollm.posttrain.backbone import CHECKPOINTS
+from nanollm.workshop import drive_player
+from nanollm.workshop.drive_duel import DESIGNER, TESTER
+from nanollm.workshop.drive_package import STAGE
+
+obs, info = env.reset(seed=17)
+menu = drive_player.from_info(info[DESIGNER])
+choice, pin = drive_player.predict(menu, "league", CHECKPOINTS, STAGE)
+_, rewards, _, _, details = env.step({DESIGNER: choice["action"], TESTER: 0})
+print(choice["action"], rewards, details[DESIGNER]["request"])
+```
+
+## What the export preserves
+
+The [exporter](../scripts/workshop/export_selector.py) takes the original float32 factors unchanged. The root is the self-play adapter. `supervised/` and `direct/` are complete alternatives. Load exactly one on the original model. Each has four attention updates and leaves the vocabulary projection alone. `architecture.json` records the chat template and answer tokens. The included example is request zero under self-play, chosen by index regardless of its outcome.
+
+The [audit](../src/nanollm/workshop/drive_package.py) reconstructs the input token checksums, supervised targets, training traces, tester distributions, policy objectives, deployments and group comparisons. It uses `members/train`, `panels/train` and `panels/test` from Two Drives. It also loads each adapter into the Transformers GPT-OSS module tree with the base weights omitted, tests the projection updates at their full dimensions, and checks the tokenizer on the example. These checks can run on CPU. A new forward pass requires the base weights.

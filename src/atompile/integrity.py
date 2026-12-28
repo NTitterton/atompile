@@ -52,8 +52,26 @@ REPAIR = "gpt-oss-repair-v1"
 CREDIT = "gpt-oss-repair-credit-v1"
 RESET = "gpt-oss-repair-reset-v1"
 MOTOR_EDIT = "gpt-oss-motor-repair-v1"
+DRIVE_SELECTOR = "gpt-oss-drive-selector-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
+    DRIVE_SELECTOR: {
+        "README.md",
+        "settings.json",
+        "hardware.json",
+        "architecture.json",
+        "example.json",
+        "training.json",
+        "choices.json",
+        "results.json",
+        "training-trace.json",
+        "fit-scores.json",
+        *(
+            prefix + path
+            for prefix in ("", "supervised/", "direct/")
+            for path in ("adapter_config.json", "adapter_model.safetensors")
+        ),
+    },
     MOTOR_EDIT: {
         "README.md",
         "settings.json",

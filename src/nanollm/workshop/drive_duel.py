@@ -131,7 +131,13 @@ class _Duel(ParallelEnv):
         obs = _observations(menu, self._cfg)
         self._menu = menu
         self.agents = list(self.possible_agents)
-        common = dict(id=menu.id, machines=menu.codes, current=menu.codes.index(menu.hold))
+        common = dict(
+            id=menu.id,
+            machines=menu.codes,
+            current=menu.codes.index(menu.hold),
+            # Preserve full precision when handing the menu to the model or the replay tool.
+            installations=tuple(tuple(site[k] for k in AXES) for site in menu.sites),
+        )
         # The label export prompt describes a uniform mean. A tester here can shift that mean.
         return obs, {DESIGNER: dict(**common, prompt=menu.prompt), TESTER: common}
 
