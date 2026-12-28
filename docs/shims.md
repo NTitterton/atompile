@@ -88,6 +88,22 @@ Both controls passed every start on 114 installations per seed. Self-play someti
 
 These scores use the same 20 fs games that trained the models. The primary comparison uses the choices fixed in advance for new settings at 5 fs.
 
+## What did the designers choose before simulation?
+
+After publishing the [training records](https://github.com/NTitterton/atompile/commit/3897631806251e913ea5912f8158b0a720965f72), we scored the 256 new installations without measuring outcomes. We committed [all choices and logits](../reports/shims-choices.json) with SHA-256 `d1fa6a83e51dc2879bcf77bc44e13cb1e81fddceb7ca991e8009507dc38d6f60`. These same choices apply to the two repeat panels.
+
+**Supervision, reward training against a uniform tester and the best training correction all chose E everywhere.** Those controls make identical physical predictions here. All three testers put the most weight on start 7 for every installation.
+
+| Self-play seed | A | D | E | Other letters | Different with all final queries |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2731503 | 32 | 30 | 194 | 0 | 0 |
+| 2731504 | 47 | 4 | 205 | 0 | 2 |
+| 2731505 | 50 | 2 | 204 | 0 | 3 |
+
+At 160 sites all three self-play designers chose E too. Exactly one deviated at 47 sites, two at 29 and all three at 20. Thus **96 installations** can contribute a nonzero difference from supervision. Keep all 256 in the primary estimate. The fixed rule always chose A. The original GPT-OSS model chose A at 252 and D at four. The 32-neighbor rule chose A through F on 48, 16, 8, 41, 129 and 14 installations respectively.
+
+The [second calculation](#reproduce-the-two-player-fit) changed five of 768 self-play choices, each a different physical mounting. For seed 2731504 it changed E to A on site 15 and E to D on 204. For seed 2731505 it changed A to E on 31, 39 and 215. At site 31 the A minus E logit difference moved from +0.079 to −0.712. Even a clear margin in one calculation can change when the numerical path differs. We keep the original last-query choices. The other designers and the testers gave the same top actions under both calculations.
+
 ## Run the mechanical panels
 
 The [schedule](../src/nanollm/workshop/shims.py) checks both independent draws against each other and the [earlier installation lists](../src/nanollm/workshop/two_drives.py). The repeats keep their original decisions and use the first 32 and 48 test installations. Each design at each site requires eight launches. When the rounded correction is zero in both directions the two corresponding action letters share the same measurements.
