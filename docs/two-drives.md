@@ -1,0 +1,52 @@
+# One transmission for two drives
+
+An S8–H16 transmission [selected at fixed speed](permanent.md#which-machine-worked-on-new-installations) passed all four starts on 149 of 192 installations. With [steady torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) it passed on just ten. Can we change the teeth so the **same machine** works in both settings?
+
+The [plan](../configs/two-drives.json) starts from the twelve final GPT-OSS-120B designs from each of two self-play runs. One run used [a prescribed speed](../reports/repair-league.json), the other [a steady torque](../reports/motor-online.json). The additional optimization described here is a mechanical search. GPT-OSS never saw the additional cuts, and the search does not update the model.
+
+## How much can the teeth change?
+
+The [cutting program](../src/nanollm/gears/carve.py) identifies ten rows of carbon sites on each tooth. Each instruction removes the selected rows on every tooth, along with their attached hydrogens. It adds one hydrogen on the retained side of each broken carbon bond. Two row sets can remove the same atoms where the paths overlap.
+
+| For each of S8 and H16 | Count |
+| --- | ---: |
+| Subsets of ten rows | 1,024 |
+| Rejected due to carbon coordination | 687 |
+| Equivalent to an earlier cut | 150 |
+| Distinct admissible shapes, including intact | **187** |
+| Already available to the model | 44 |
+| Additional shapes | **143** |
+
+All candidates have to pass the same checks on connectivity, bond counts, cap clearance and lateral balance. Passing these checks does not establish that a structure can be made or remains stable when the atoms can move.
+
+**Mask numbers differ from model cut IDs.** Bit zero denotes the first row, `flank-`, and bit nine the last, `lower+`. Use the smallest mask for each set of removed atoms. For instance, model cut 059 removes both flanks and both upper and lower rows. Its mask is 963, the sum of 1, 2, 64, 128, 256 and 512. The intact rotor has mask zero.
+
+## What counts as a win?
+
+One installation fixes a starting tooth, shaft errors, target period, brake load magnitude and contact diameter error. **All eight starts have to pass.** Each drive runs forward and in reverse, once from rest and once from motion. We retain the existing checks for [fixed speed](permanent.md#select-the-machines) and [steady torque](fixed-torque.md#hold-the-torque-and-let-the-shafts-move). The speed controller ramps up from rest. The torque drive applies constant torque from the outset. A machine cannot change its teeth or its mounting between starts.
+
+For search and selection, average the fraction of complete installations with the fraction of individual starts that pass. A machine with seven good starts out of eight earns 0.4375 on that installation. Passing the last start takes it to 1. Break ties by averaging the product of the two work credits for each matching direction and start. A failure gets zero. The fixed-speed credit measures the fraction of supply delivered to the brake. The steady-torque credit measures brake work relative to the commanded speed and duration, capped at one. If still tied, keep the earlier design.
+
+## Three searches with equal budgets
+
+Choose two parents from each run using 12 common installations at a maximum timestep of 20 fs. Keep 16 nominal pitches throughout search and selection. For each parent and proposed mounting, compare three ways of changing the teeth.
+
+| Search | What can change on the selected rotor? |
+| --- | --- |
+| New | Try each of the 143 additional shapes once on the driver and once on the follower. Keep the other rotor as proposed by GPT-OSS. |
+| Catalog | Use shuffled cycles of the 44 original shapes, including intact. Keep the other rotor. |
+| Mount | Keep both original shapes and try only the proposed mounting. |
+
+For each of the 286 matched proposals, cycle through the same four parents and use the same shaft displacement and tooth register across searches. Score all proposals on four new installations. Retest the best 24 per search on twelve further installations. Keep eight from each group.
+
+Each survivor gets four rounds of adjustments to its mounting. Each round tests five changes against the current mounting on eight new installations. The first round can move the axes by up to twice the installation tolerances. Halve that range each round. Carry only the winning machine into the next round.
+
+That gives **23,744 requested starts per search**, excluding the shared parent selection. Identical machines within a stage share their measurements. All designs see the same installations within each stage. Recompute scores from scratch when changing stages.
+
+## Selection and the final test
+
+Select the best machine per search on **32 new installations at 10 fs**. Also select from the original 24 language model proposals, the 24 machines from two [known-cut](../reports/designer-known.json) [searches](../reports/motor-known.json), and the six [openings](../configs/rivals.json). Publish all choices before the test. Keep the original GPT-OSS parent of the New winner and the two intermediate designs made by changing just its teeth or just its mounting.
+
+The **primary comparison** is the change in the fraction of installations passing all eight starts for New minus Catalog on 192 new installations at 5 fs. Resample whole installations together in 8,192 paired draws and show the middle 90%. This compares two full searches from one set of parents. Their survivors can have different mountings. Restoring the original teeth at the same mounting tests how much the specific tooth change contributed.
+
+Report brake work and supplied energy separately on starts where both machines pass. A higher delivered fraction can accompany a reduction in delivered work. Repeat the first 24 installations at 2.5 fs and the first 32 at three times the duration. These repeats reuse the same errors. This is one search seed, one gear family and a rigid contact model. The intervals describe variation across installations.

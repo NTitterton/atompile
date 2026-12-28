@@ -1,0 +1,113 @@
+{
+  "version": "two-drives-v1",
+  "question": "Can a single change outside the original tooth menu make one fixed S8–H16 machine work reliably with either prescribed input speed or steady torque?",
+  "timing": "After the fixed-speed controls, Fixed Torque and the training round reports below. Before the Motor League selection, before testing any of the extra cuts in motion, and before drawing installations for this comparison. We have counted valid cuts, inspected the final training builds and timed the existing simulators.",
+  "rivals": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+  "motor": "e3d98d4c96ab2aa8072c701022c1965555cd99bfcda2281b4a2106e583df4e3c",
+  "sources": {
+    "repair-league": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "motor-online": "1ac66a7a3c041283fb238463cc52032576227061e8dbd1e01aef3216844dfbac",
+    "designer-known": "a6ee4d9c8145304fb18e9c37e2edc922c0108cf032d8f3a6660f610d512bf4db",
+    "motor-known": "4d9208a88fe1fd833a06ae4b3ae0b6b1319a3d3d6c68832dc1ff11e08049c595"
+  },
+  "geometry": {
+    "rows": [
+      "flank-",
+      "flank+",
+      "tip-",
+      "tip+",
+      "diagonal-",
+      "diagonal+",
+      "upper-",
+      "upper+",
+      "lower-",
+      "lower+"
+    ],
+    "bits": 10,
+    "representative": "Lowest mask with identical removed atom IDs. Bit zero is flank-. Keep every structural check in carve.cut. Check equivalence against legacy cut IDs separately on each rotor.",
+    "original": 44,
+    "additional": 143
+  },
+  "launch": "Use the Rivals installation distribution and four starts with both existing drive models and their original pass and credit rules. All eight runs see the same gear pair, register, load magnitude, target period, errors and starting tooth. Unseated, incomplete and failed starts count as failures. Never edit between starts.",
+  "rank": "Half the fraction passing all eight plus half the fraction of individual starts passing. Tie break by the mean of speed credit times torque credit across matched starts. Credit is zero on failure, delivered fraction at prescribed speed and brake work over ideal capped at one under steady torque. Final ties to first occurrence.",
+  "search": {
+    "arms": [
+      "new",
+      "catalog",
+      "mount"
+    ],
+    "seed": 2731481,
+    "mutations": 2731482,
+    "pitches": 16,
+    "dt": 0.02,
+    "stages": {
+      "parents": 12,
+      "screen": 4,
+      "confirm": 12,
+      "round0": 8,
+      "round1": 8,
+      "round2": 8,
+      "round3": 8
+    },
+    "parents": "Test 12 final GPT-OSS designs from each motor. Retain the best two from each under both drives together.",
+    "screen": "For each side, randomly permute all 143 additional masks and put each on a parent, cycling through the four parents. Keep the other rotor. Catalog uses fresh shuffled cycles of the 44 legacy masks for the same side. Mount leaves both cuts alone. Use the same mounting proposal across searches for each of the 286 slots.",
+    "offsets": "Perturb span and axial by independent uniform errors. Use +/- one tolerance on even slots, +/- three on odd slots. Every fourth slot draws a new register uniformly. Reflect at the design limits and round distances to six decimals. Deduplicate physical launches within a stage, preserving every search slot.",
+    "confirm": "Retest the best 24 slots per search on fresh errors. Carry eight survivors per search, ordered by the new scores only.",
+    "rounds": "Four rounds. In each of eight lineages keep both cuts. Compare the parent and five mount changes on eight fresh installations. First four use random displacements, the last also samples a new register. Use identical draws between arms. Keep the best of six per lane and round. No pooling scores between stages.",
+    "scale": [
+      2,
+      1,
+      0.5,
+      0.25
+    ],
+    "slots_per_arm": 2968
+  },
+  "selection": {
+    "seed": 2731483,
+    "count": 32,
+    "pitches": 16,
+    "dt": 0.01,
+    "groups": [
+      "new",
+      "catalog",
+      "mount",
+      "model",
+      "known",
+      "opening"
+    ],
+    "rule": "Rescore once on common new installations. Select one fixed winner per search out of eight. Also select one each among the 24 unmodified GPT-OSS finalists, the 24 finalists from both known-cut searches and the original six. Save and publish the choices before the test."
+  },
+  "analysis": {
+    "seed": 2731484,
+    "resampling": 2731485,
+    "draws": 8192,
+    "percentiles": [
+      5,
+      95
+    ],
+    "panels": {
+      "test": [
+        192,
+        16,
+        0.005
+      ],
+      "refine": [
+        24,
+        16,
+        0.0025
+      ],
+      "endurance": [
+        32,
+        48,
+        0.005
+      ]
+    },
+    "extra": [
+      "ancestor",
+      "recut",
+      "remount"
+    ],
+    "primary": "New minus Catalog probability of passing all eight starts on 192 new installations. Middle 90% of paired bootstrap differences resampling whole installations. One pair and search seed. Intervals quantify installation variability only.",
+    "secondary": "Report both motor tests separately, failures, pass counts, supplied and brake work on shared passes and travel under steady torque. Compare New with the other selected groups. Reassemble the exact GPT ancestor of New unchanged, with just the new cut, and with just the new mounting. Repeat all comparisons at half step on the first 24 and triple duration on the first 32. These are correlated checks."
+  }
+}

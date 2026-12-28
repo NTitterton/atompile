@@ -2717,3 +2717,9 @@ One local read on the Spark aborted during interpreter shutdown after opening al
 [GPT-OSS-120B](motor-league.md#what-changed-during-training) completed 24 further live rounds and 5,760 new starts. The 184 accepted moves included 129 increases in the unshaped physical score. The last six rounds changed 269 of 288 proposals. The Spark rechecked the saved prompts, sampler, contact measurements, tester and retained builds with the GPU hidden. The frozen search uses the same first 240 launches.
 
 The [new public releases](../RELEASE.md#download-the-follow-up-experiments) bring the supplement index to 31 datasets and eight model releases. Verified 1,522 files and 11,416,595,259 bytes anonymously on the Spark. The standalone wheel reproduced all three hardware comparisons. The directory covers 502 splits in 36 dataset editions with 1,109 size checks.
+
+## 2026-12-28 · Test one gear pair under both drives
+
+Applying all 1,024 combinations of the existing carbon rows to each gear produced 187 distinct admissible shapes per rotor. The model had 44 of these. [The comparison plan](two-drives.md) commits to testing all 143 additional shapes on each side, with equally many opportunities to try the original menu or to adjust only the mounting. It uses the last machines from each self-play run. The motor search with frozen weights is still in progress.
+
+The Spark verified all 2,572 files in the preceding public tree. The offline suite passed 2,101 checks. The pending Motor League reader test requires the finished release. Ten PettingZoo warnings concerned differences between players' observation and action spaces.
