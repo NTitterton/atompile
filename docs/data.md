@@ -10,7 +10,7 @@
 | Work with coordinates | [Element coverage](#which-elements-are-represented) · [Formula lookup](../examples/data/formulas.html) · [Source browser](#browse-the-sources-offline) · [Labeled XYZ](#export-a-labeled-sample-for-ase) · [ASE](#use-atompile-with-ase) · [Stream batches](#stream-structures-for-training) · [Trace a label](#resolve-a-question-by-id-or-row) |
 | Predict forces | [Which labels occur together](#which-measurements-occur-together) · [Carbon edition](#train-on-carbon-sites-and-forces) · [Hydrogen fit](hydrogen.md) · [Gear contact coverage](#what-the-search-found) · [Eight neighbors](#how-close-is-the-rest-of-the-neighborhood) · [Force ordering](#verify-force-labels-before-fitting) · [Reserved trajectories](#recover-the-order-of-a-reserved-trajectory) |
 | Train a designer | [Supervised examples](#train-from-conversation-pairs) · [Balanced sample](#balance-design-and-science-in-a-training-file) · [Preference pairs](#train-on-self-play-comparisons) · [Held-out evaluation](#score-a-new-model) · [Science accuracy](#what-did-gpt-oss-learn-from-the-science-questions) · [Matched Science](#matched-science) |
-| Simulate machines | [Task counts and solvability](#how-many-machine-requests-have-a-solution) · [Machine edition](#build-atompile-machines) · [Drive Cycles](robust.md#use-the-drive-cycles-training-supplement) · [Restore the simulator](#run-a-design-episode-from-a-snapshot) · [Atoms and bonds](#from-a-program-to-its-atoms-and-contacts) |
+| Simulate machines | [Compare two designs from 3.5 MB](#compare-two-machines-without-running-a-simulation) · [Task counts and solvability](#how-many-machine-requests-have-a-solution) · [Machine edition](#build-atompile-machines) · [Drive Cycles](robust.md#use-the-drive-cycles-training-supplement) · [Restore the simulator](#run-a-design-episode-from-a-snapshot) · [Atoms and bonds](#from-a-program-to-its-atoms-and-contacts) |
 | Rebuild the collection | [Frozen inputs](#reproduce-the-audited-subset) · [Complete snapshot](#assemble-the-complete-edition) · [Training coverage](#how-much-of-the-collection-reached-the-model) |
 
 The [full audit](../reports/atompile.json) covers 2,268,438,651,571 verified bytes in 2,404 objects from 61 sources. Every downloaded raw object and every normalized table was hashed again. Of 2,585 objects in the original [lock](../sources/objects.csv), 181 remain outside this build. We completed 59 sources, retained 20 of 90 Materials Project phonon files and 23 of 134 QM9 density files. The [sample](../reports/atompile-sample.json) and [core](../reports/atompile-core.json) audits are earlier subsets. Avoid adding their counts.
@@ -60,6 +60,34 @@ To recreate the page from the checked-in index, the first command needs no netwo
 python scripts/table_guide.py --from-index --page examples/data/local-tables.html
 python scripts/table_guide.py --verify --page examples/data/tables.html --fetch-manifests
 ```
+
+## Compare two machines without running a simulation
+
+[Install the reader](#install-just-the-reader) with the Hub extra. These two commands download **3,532,826 bytes** in total, including the manifests, source notices and licenses. They read two public tables from each experiment.
+
+```sh
+atompile compare fixed-gears --download --limit-mb 3
+atompile compare fixed-torque --download --limit-mb 2
+```
+
+Each row of the output compares two designs on the same 192 installations. Pass counts include all four starts per installation, both directions at speed and from rest. The difference column gives the left value minus the right value, as a fraction for counts. An asterisk marks the planned primary comparison.
+
+| Experiment | Self-play design | Best starting design | Paired difference and middle 90% interval |
+| --- | ---: | ---: | ---: |
+| [Fixed Gears](permanent.md#which-machine-worked-on-new-installations), prescribed speed, score | 0.57774 | 0.46473 | +0.11301 [+0.08723, +0.13775] |
+| [Fixed Torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down), all starts passed | 10/192 | 13/192 | −0.01562 [−0.05208, +0.02083] |
+
+**Use the tables offline.** Leave off `--download` after the first use. Pass `--root artifacts/experiments` to read full snapshots instead of the default partial downloads in `artifacts/tables`. Choose another pair, compare the first 24 installations at half the timestep or check the first 32 over three turns. The JSON output includes the pinned manifest digest, counts by start and the seed used to draw 8,192 paired resamples of whole installations. The shorter panels repeat installations from the main test.
+
+```sh
+atompile compare fixed-gears --left trained --right rule
+atompile compare fixed-gears --panel refine --json
+atompile compare fixed-torque --panel endurance
+```
+
+**Where the scores come from.** The [reader](../src/atompile/comparison.py) joins the four measurements to each mounting, checking that the candidate and installation agree. It checks work credit against recorded energy and assigns zero credit to every failed start. The score averages the mean and the minimum credit. Fixed Gears credits the fraction of input energy delivered to the brake. Fixed Torque instead credits the fraction of target brake work, capped at one. It also changes the cold start and acceptance rules. Compare designs within each experiment.
+
+The last lines report total brake work divided by total input energy on exactly the starts that both passed. Input includes positive drive work and any net draw on stored energy. For example, the fixed-speed self-play design delivered 68.90% on the 626 shared starts. Its absolute brake work was 2.1% lower. This conditional fraction can be high even if most installations fail. The intervals describe installation variation for fixed designs and leave retraining variability open.
 
 ## Which sources supplied the training examples?
 

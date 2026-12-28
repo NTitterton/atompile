@@ -2689,3 +2689,9 @@ The last full checkout run on the Mac passed 2,082 tests. Its ten warnings conce
 ## 2026-12-28 · A second attempt at a better mounting
 
 On [requests 96 through 191](repair-training.md#did-the-trained-mounting-help-on-the-second-group), aiming a repeated proposal at the mounting found in self-play raised transfer passes from 294 to 326 compared with aiming at the best original mounting. The paired gain was 0.09867 [0.06282, 0.13548]. The rule using the same trained target reached 321. Only sessions 96 and 108 distinguish the rule and the trained fallback. The Spark repeated the analysis against the public training and deployment tables after verifying the new measurements.
+
+## 2026-12-28 · Compare designs from the public tables
+
+The [comparison command](data.md#compare-two-machines-without-running-a-simulation) reproduced the fixed-speed score change of +0.11301 and the fixed-torque all-four change of −0.01562. The two downloads came to 3,532,826 bytes. On the Spark, an anonymous download and an offline reader wheel agreed. The tests checked the counts, common work fractions and paired intervals in both reports on all three panels. The reader uses the saved acceptance flags and work measurements. Repeating the original dynamics requires the simulators.
+
+The previous tree passed 2,084 tests with all optional fixtures present on the Spark. A wheel built after compiling the native kernels in a checkout without Git metadata included local shared objects. Explicitly excluded these from the portable wheel. Verified that the rebuilt wheel retained the C sources and ran without Torch or the training environment.

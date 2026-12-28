@@ -32,6 +32,8 @@ atompile = "atompile.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/atompile", "src/nanollm"]
+# Local simulator builds target one CPU. Keep the C sources in the portable wheel.
+exclude = ["**/*.so", "**/*.dylib", "**/*.pyd", "**/*.pyc", "**/__pycache__/**"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "reports/table-guide.json" = "atompile/_assets/reports/table-guide.json"
