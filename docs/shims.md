@@ -109,3 +109,75 @@ The [trainer](../src/nanollm/workshop/shim_fit.py) uses exact expectations over 
 The [CPU check](../src/nanollm/workshop/shim_audit.py) recovers the presentations, teacher distributions, expected scores and penalties from the recorded logits. It checks the common first batch in both branches. The deployment record preserves the absolute tester and base logits. Subtract in float32 before taking the argmax over the eight start tokens. Use the six letter scores directly for the designer.
 
 The [analysis](../src/nanollm/workshop/shim_match.py) compares the choices with identical physical outcomes. The nearest-neighbor rule uses squared Euclidean distance on the five normalized continuous settings and breaks distance ties in training order. It ignores the starting tooth. For all choices, ties go to the first maximum. The bootstrap draws entire installations so the matched seeds, eight starts and all choices stay together.
+
+## What can an opponent exploit?
+
+Consider `train.0000`, the first installation in training order. The spacing bias is +0.03373 Å and the axial bias −0.90256 Å. Each cell shows whether that start passed at the 20 fs training setting. A, B and C are the fixed mountings. D, E and F apply the same measured correction to them.
+
+| Mounting | Speed 0 | 1 | 2 | 3 | Torque 4 | 5 | 6 | 7 | Score with uniform starts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0.2500 |
+| B | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0.1250 |
+| C | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0.3125 |
+| D | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 1 | 0.3750 |
+| E | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0.4375 |
+| F | 1 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0.3750 |
+
+**E wins against uniform starts.** But a tester facing E every time can always pick 7, reverse from rest under torque. Only D passes 7. D fails 2 and 6, which E passes.
+
+**A fair coin between D and E guarantees at least 0.25 expected reward** against a tester who cannot see the draw. Every column has a pass in D or E and passing the selected start pays half a point. Conversely, if the tester chooses equally between 6 and 7, every row fails at least one of those starts. Since no row passes all eight, no designer can guarantee more than 0.25. This proves the value of this simultaneous game given the table. A mixture cannot make one installed machine pass all eight.
+
+The [matrix reader](../src/atompile/shim_game.py) includes a linear program for this hindsight check. It returns one optimal strategy for each side and checks both guarantees. It uses measured outcomes unavailable to the deployed model. Different solvers can return different optimal mixtures.
+
+## Use the training games
+
+The [AtomPile export](../src/nanollm/workshop/shim_archive.py) puts a full training game in one row of `games/train`. With the [base reader](data.md#install-just-the-reader) and a verified edition, the following uses no neural network or compiler. Set `folder` to the dataset folder and `release` to the SHA-256 of its archive manifest.
+
+```python
+from atompile import shim_game
+
+row = next(shim_game.training(folder, sha256=release))
+assert row["id"] == "train.0000"
+matrix = shim_game.matrix(row)
+designer, tester, value = shim_game.equilibrium(row)
+print(row["prompt"])
+print(matrix.mean(axis=1))
+print(designer, tester, value)
+```
+
+Each action letter has its own row, including when two actions describe the same machine. `candidate` maps those letters to the physical measurements. Join on both `id` and `candidate`, then select `drive` and `case`. Candidate numbers start again at zero for each installation. The `rotors/geometry` table contains the two **finished** atomic graphs. Do not apply a second cut. Use the matching rotor, tooth register and starting tooth when placing them.
+
+### Play a simultaneous game
+
+Install the `rl` extra. The [PettingZoo environment](../src/nanollm/workshop/shim_env.py) accepts only the training table. Here the designer picks E and the tester picks its one failing start.
+
+```python
+import json
+from pathlib import Path
+from nanollm.workshop.shim_env import DESIGNER, TESTER, ShimDuel
+
+env = ShimDuel(folder, sha256=release)
+try:
+    obs, info = env.reset(options={"id": "train.0000"})
+    print(info[DESIGNER]["prompt"])
+    _, reward, done, _, result = env.step({DESIGNER: 4, TESTER: 7})
+    assert reward[DESIGNER] == 0 and done[DESIGNER]
+    with Path("shim-e.json").open("x") as f:
+        json.dump(result[DESIGNER]["request"], f)
+finally:
+    env.close()
+```
+
+Use `env.reset(seed=17)` to sample a game. The observation for each player includes `site` with starting tooth divided by seven followed by normalized spacing, axial, load, pitch and diameter errors. The `machines` array has six rows with nominal spacing and axial positions scaled to [−1, 1] and register divided by 15. Both get the same prompt. The action index chooses a letter or digit from `info[player]["actions"]`. Readings become available only after both players commit.
+
+To check the chosen mounting again at up to 5 fs, run `nanollm drives artifacts/verify-e --request shim-e.json` with a C compiler. Open `drives.html` in the output folder. This is a new simulation. The training record uses 20 fs.
+
+### Build or check the dataset
+
+Keep the choice digest in `SHIMS`. Set `RELEASE` to the digest printed by the builder. The audit reads the compressed receipts, checks all physical assignments, recreates the prompt and table columns and compares the policy summaries. It does not need the model checkpoint.
+
+```sh
+python scripts/workshop/pack_shims.py build --choices "$SHIMS"
+python scripts/workshop/pack_shims.py audit --sha256 "$RELEASE"
+python scripts/workshop/pack_shims.py audit --sha256 "$RELEASE" --verify
+```
