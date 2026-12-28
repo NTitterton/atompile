@@ -2603,3 +2603,7 @@ The [six new mountings](mounting-changes.md#when-did-each-change-help) took 4,60
 A clean build of the public code at `b37fdac` passed 1,888 tests with 111 skips. With the local datasets and simulation caches, 1,998 passed on the Mac. The remaining module required Triton. Both tests in that module passed in the Spark environment. The five PettingZoo warnings cover the different action and observation spaces of the two players.
 
 Published [Mounting Changes](https://huggingface.co/datasets/nicktitterton/atompile/tree/mounting-changes) as a public work in progress. An anonymous download recovered the same 20 files totaling 2,697,066 bytes. The additional [paired interaction calculation](mounting-changes.md#check-the-interaction-in-two-small-tables) uses only the two public panel tables. No paid compute.
+
+## 2026-12-28 · Commit to training against steady torque
+
+The main Fixed Torque panel produced 10 complete installations for the winner under prescribed speed and 13 for the original. The longer and finer checks are still running. Locked the [new motor searches and held-out comparisons](motor-league.md) before drawing any new installations. This will test the surviving physical machines and the last language model checkpoints separately, including a search with supervised weights frozen. The Spark inference service stays online. No paid compute planned.

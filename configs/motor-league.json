@@ -1,0 +1,124 @@
+{
+  "version": "motor-league-v1",
+  "question": "Do designs found with a steady motor outperform the designs found with a speed controller when both get the same motor selection test?",
+  "timing": "After the 192 main Fixed Torque installations, before a single trajectory in the new searches or any draws from the new panels. The earlier designer controls and the episode comparison are in progress. This is a response to a failed change of motor.",
+  "study": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+  "motor": "f029f471f274c43af592b395f7a24137eb2afff97251459c0cd3f5932417c3e2",
+  "controls": "fd1a4d5842e0c2ff2ef83a36a53bebbca3aaf3ac3423fb083b8e581228b50300",
+  "anchor": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+  "reference": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+  "search": {
+    "arms": [
+      "motor",
+      "frozen",
+      "known"
+    ],
+    "seed": 2731402,
+    "rounds": 24,
+    "lanes": 12,
+    "children": 4,
+    "offers": 32,
+    "pitches": 16,
+    "dt": 0.02,
+    "launches": 5760,
+    "shared": 240,
+    "new_launches": 17040,
+    "motor": "Use the Repair Training league with the supervised checkpoint and its original hyperparameters, draw streams and initial machines. Feed back measurements from gain 1 constant torque with fixed axes and viscous drag. Update the designer and tester at every step. Use the last round for hardware and adapter.",
+    "frozen": "Same as motor, always using the starting supervised weights. Share only the first pre-update batch. Continue promoting and training the opponent.",
+    "known": "Use the Designer Control known-cut mutations including cuts 000/059. Copy the diagnosis as an annotation only. Retain the same tester policy, survivor rule and simulator budget.",
+    "score": "Half mean plus half minimum work credit over four starts. Use existing Fixed Torque checks. Credit equals brake work divided by ideal work capped at one for each passing start, zero otherwise.",
+    "reward": "Add 0.05 times the mean proximity over the four launches in training only. Proximity is zero on an early stop, an energy failure or missing speed. Otherwise it is exp of minus the sum of six positive normalized limit exceedances. Initialize both players from scratch relative to earlier RL runs.",
+    "limits": {
+      "ratio": [
+        0.95,
+        1.05,
+        0.05
+      ],
+      "overall": [
+        0.8,
+        1.2,
+        0.2
+      ],
+      "late": [
+        0.9,
+        1.1,
+        0.1
+      ],
+      "support": [
+        0,
+        8,
+        8
+      ],
+      "minimum_gap": [
+        0.68,
+        null,
+        0.06
+      ],
+      "phase": [
+        0,
+        0.3,
+        0.3
+      ]
+    },
+    "diagnosis": "For each launch use the first fault in code order. 0 pass, 1 unseated, 2 slipped, 3 collision, 4 energy, 5 clearance, 6 support, 7 ratio or overall or late speed, 8 phase. Use the most frequent fault among failing starts, ties to earliest. Use zero when all pass."
+  },
+  "selection": {
+    "seed": 2731471,
+    "count": 24,
+    "pitches": 16,
+    "dt": 0.01,
+    "groups": [
+      "motor",
+      "speed",
+      "frozen",
+      "known",
+      "openings",
+      "trained",
+      "original",
+      "rule"
+    ],
+    "rule": "For each of the three new searches and the reference prescribed-speed league take the twelve final lanes, keeping duplicates for per-lane averages. Also compare the six openings as a group. Select each group's largest average unshaped motor score on the same fresh validation installations, ties to earliest. Include the three fixed mounts trained, original and rule from Fixed Torque unchanged. Evaluate each distinct build once per installation. Publish the selection before the main test. No adjustment."
+  },
+  "analysis": {
+    "test": 2731472,
+    "seed": 2731473,
+    "resamples": 8192,
+    "percentiles": [
+      5,
+      95
+    ],
+    "panels": {
+      "test": [
+        192,
+        16,
+        0.005
+      ],
+      "refine": [
+        24,
+        16,
+        0.0025
+      ],
+      "endurance": [
+        32,
+        48,
+        0.005
+      ]
+    },
+    "primary": "Mean motor minus speed score on 192 new installations. Pair all four starts within installation and resample whole installations. Compare the two winning machines with no further intervention.",
+    "secondary": "Compare with the frozen designer, known cuts, openings and three mountings from Fixed Torque. Report all-four and individual passes, reasons, credited work, delivered fraction on shared passes and signed travel. Repeat on the first 24 with a smaller step and the first 32 with three times the duration.",
+    "limits": "One run per condition and one pair. A change to the search environment includes changes to the observation, reward and induced sequence of opponents. The known-cut search has prior information. Intervals cover installation variation only."
+  },
+  "deployment": {
+    "requests": 96,
+    "draw": 2731474,
+    "seed": 2731475,
+    "policies": [
+      "sft",
+      "speed",
+      "motor"
+    ],
+    "batch": 8,
+    "rule": "Cycle the six starting machines evenly on further independent installations. Give all three 120B adapters the same real motor prompt at 20 fs. Take the first greedy six-field move, without screening or a second attempt. Publish a commitment to the actions before 5 fs integration. Retest the opening and all three proposed machines on the same installation. Use 16 nominal pitches throughout.",
+    "comparison": "Compare the last motor adapter with the initial supervised designer on the unshaped 5 fs score. Also show changes from the last speed adapter and the starting machine, diagnosis accuracy at 20 fs and the number of distinct physical edits. Secondary evidence. Resample within opening using the analysis interval and number of draws."
+  }
+}
