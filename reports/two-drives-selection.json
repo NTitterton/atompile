@@ -1,0 +1,2022 @@
+{
+  "version": "two-drives-v1",
+  "protocol": "b6f88c38d6000ee8326b33255d1870889729720b69895f976eb5210ef261fda6",
+  "inputs": {
+    "repair-league": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "motor-online": "1ac66a7a3c041283fb238463cc52032576227061e8dbd1e01aef3216844dfbac",
+    "designer-known": "a6ee4d9c8145304fb18e9c37e2edc922c0108cf032d8f3a6660f610d512bf4db",
+    "motor-known": "4d9208a88fe1fd833a06ae4b3ae0b6b1319a3d3d6c68832dc1ff11e08049c595"
+  },
+  "inventories": {
+    "S8": {
+      "shapes": 187,
+      "original": 44,
+      "new": 143,
+      "equivalent": 150,
+      "rejected": {
+        "Undercoordinated core or flexible terminal carbon": 687
+      }
+    },
+    "H16": {
+      "shapes": 187,
+      "original": 44,
+      "new": 143,
+      "equivalent": 150,
+      "rejected": {
+        "Undercoordinated core or flexible terminal carbon": 687
+      }
+    }
+  },
+  "slots_per_arm": {
+    "new": 2968,
+    "catalog": 2968,
+    "mount": 2968
+  },
+  "stages": {
+    "parents": {
+      "plan": "47b997fd02cda5fd0c07e39ae58125c66440c5e2f42d90c416f5ef19e540fae2",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "f608a71f8ae7cdf4d4d17b9abfb20949d4e1aab79a2b87dc2f4ed25eb5233eb0",
+          "workshop/two_drives.py": "d6c76ecf15ada65d5627f727fa11300ba6f3a031ca37118062d2606e11b1c0f2",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "receipts": "1e9a574d922fe69c3ebf343c1c513c84245dadcb805e948d9621471e8bb6bc65",
+      "batches": 24,
+      "installations": 12,
+      "slots": {
+        "repair-league": 12,
+        "motor-online": 12
+      },
+      "machines": 24,
+      "launches": 2304,
+      "steps": 78597556,
+      "rankings": {
+        "repair-league": [
+          {
+            "design": [
+              0,
+              963,
+              82.35,
+              0.75,
+              15
+            ],
+            "source": "repair-league",
+            "lane": 0,
+            "score": 0.375,
+            "work_tiebreak": 0.27310728146847746
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.975,
+              -2.5,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 1,
+            "score": 0.4322916666666667,
+            "work_tiebreak": 0.3627517527155914
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.6,
+              -6.9,
+              15
+            ],
+            "source": "repair-league",
+            "lane": 2,
+            "score": 0.13541666666666666,
+            "work_tiebreak": 0.08868517152842499
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.75,
+              6.9,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 3,
+            "score": 0.3333333333333333,
+            "work_tiebreak": 0.237642157653028
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.5,
+              -5.75,
+              5
+            ],
+            "source": "repair-league",
+            "lane": 4,
+            "score": 0.3854166666666667,
+            "work_tiebreak": 0.3499245113436575
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.725,
+              -4.25,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 5,
+            "score": 0.328125,
+            "work_tiebreak": 0.2504162785513527
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.85,
+              -3.0,
+              1
+            ],
+            "source": "repair-league",
+            "lane": 6,
+            "score": 0.4010416666666667,
+            "work_tiebreak": 0.2757535128857003
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.1,
+              -2.75,
+              13
+            ],
+            "source": "repair-league",
+            "lane": 7,
+            "score": 0.4166666666666667,
+            "work_tiebreak": 0.32701785766971264
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.225,
+              -6.9,
+              13
+            ],
+            "source": "repair-league",
+            "lane": 8,
+            "score": 0.3697916666666667,
+            "work_tiebreak": 0.2863710951527346
+          },
+          {
+            "design": [
+              0,
+              963,
+              79.875,
+              5.25,
+              12
+            ],
+            "source": "repair-league",
+            "lane": 9,
+            "score": 0.2552083333333333,
+            "work_tiebreak": 0.11213449562903989
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.625,
+              -4.5,
+              3
+            ],
+            "source": "repair-league",
+            "lane": 10,
+            "score": 0.2552083333333333,
+            "work_tiebreak": 0.13120481706305426
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.725,
+              -5.25,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 11,
+            "score": 0.3958333333333333,
+            "work_tiebreak": 0.2927573379854001
+          }
+        ],
+        "motor-online": [
+          {
+            "design": [
+              0,
+              963,
+              81.475,
+              -1.5,
+              14
+            ],
+            "source": "motor-online",
+            "lane": 0,
+            "score": 0.3072916666666667,
+            "work_tiebreak": 0.2209220922262607
+          },
+          {
+            "design": [
+              64,
+              963,
+              82.1,
+              1.0,
+              8
+            ],
+            "source": "motor-online",
+            "lane": 1,
+            "score": 0.4583333333333333,
+            "work_tiebreak": 0.3546303025244734
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.475,
+              -6.15,
+              11
+            ],
+            "source": "motor-online",
+            "lane": 2,
+            "score": 0.3802083333333333,
+            "work_tiebreak": 0.27268617219527086
+          },
+          {
+            "design": [
+              128,
+              963,
+              82.0,
+              -3.1,
+              4
+            ],
+            "source": "motor-online",
+            "lane": 3,
+            "score": 0.40625,
+            "work_tiebreak": 0.3111604796812248
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.0,
+              -5.15,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 4,
+            "score": 0.4114583333333333,
+            "work_tiebreak": 0.2796772222660682
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.1,
+              -0.25,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 5,
+            "score": 0.2604166666666667,
+            "work_tiebreak": 0.1124579935985206
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.6,
+              0.5,
+              8
+            ],
+            "source": "motor-online",
+            "lane": 6,
+            "score": 0.265625,
+            "work_tiebreak": 0.1355214096592777
+          },
+          {
+            "design": [
+              512,
+              963,
+              80.975,
+              -5.65,
+              13
+            ],
+            "source": "motor-online",
+            "lane": 7,
+            "score": 0.13541666666666666,
+            "work_tiebreak": 0.05259804581978463
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.475,
+              -4.9,
+              1
+            ],
+            "source": "motor-online",
+            "lane": 8,
+            "score": 0.265625,
+            "work_tiebreak": 0.12954257111683393
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.375,
+              6.9,
+              9
+            ],
+            "source": "motor-online",
+            "lane": 9,
+            "score": 0.40625,
+            "work_tiebreak": 0.3371698776443974
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.0,
+              -4.25,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 10,
+            "score": 0.3125,
+            "work_tiebreak": 0.23460978056546558
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.6,
+              -3.0,
+              12
+            ],
+            "source": "motor-online",
+            "lane": 11,
+            "score": 0.11458333333333333,
+            "work_tiebreak": 0.05631284213278339
+          }
+        ]
+      }
+    },
+    "screen": {
+      "plan": "7a86b930cf4a752f29877a4bc6a742820f27834f87b30c1fff323808c59d6355",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "f608a71f8ae7cdf4d4d17b9abfb20949d4e1aab79a2b87dc2f4ed25eb5233eb0",
+          "workshop/two_drives.py": "d6c76ecf15ada65d5627f727fa11300ba6f3a031ca37118062d2606e11b1c0f2",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "receipts": "4f94a861f16dec4cd5f7cce4c842daacc688b4bf61e3267af82ad09b1aa54363",
+      "batches": 288,
+      "installations": 4,
+      "slots": {
+        "new": 286,
+        "catalog": 286,
+        "mount": 286
+      },
+      "machines": 853,
+      "launches": 27296,
+      "steps": 950004441
+    },
+    "confirm": {
+      "plan": "2ce9283ea85510c7f0db06bd9198327603269c4b6f48f7ac8ac75471b8dbe5ab",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "f608a71f8ae7cdf4d4d17b9abfb20949d4e1aab79a2b87dc2f4ed25eb5233eb0",
+          "workshop/two_drives.py": "d6c76ecf15ada65d5627f727fa11300ba6f3a031ca37118062d2606e11b1c0f2",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "receipts": "b56172cc3cf376bbc623a8dab5bb1593b681b496c37376eda3be91cd84d2bd3f",
+      "batches": 72,
+      "installations": 12,
+      "slots": {
+        "new": 24,
+        "catalog": 24,
+        "mount": 24
+      },
+      "machines": 71,
+      "launches": 6816,
+      "steps": 232318907
+    },
+    "round0": {
+      "plan": "c7920397b6806d8a0aa780a00af4cf896f4d3a0129e34265508e30492d48f29b",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "f608a71f8ae7cdf4d4d17b9abfb20949d4e1aab79a2b87dc2f4ed25eb5233eb0",
+          "workshop/two_drives.py": "d6c76ecf15ada65d5627f727fa11300ba6f3a031ca37118062d2606e11b1c0f2",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "receipts": "4e315be370cde4bb570663a77f5b85a8d504b39f57cd7a404582bb63864bf9b6",
+      "batches": 96,
+      "installations": 8,
+      "slots": {
+        "new": 48,
+        "catalog": 48,
+        "mount": 48
+      },
+      "machines": 144,
+      "launches": 9216,
+      "steps": 300984134
+    },
+    "round1": {
+      "plan": "4f80816647b99fcffe77b6a94ba20e0321b805d6edea5c23327abdc03ef73f86",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "f608a71f8ae7cdf4d4d17b9abfb20949d4e1aab79a2b87dc2f4ed25eb5233eb0",
+          "workshop/two_drives.py": "d6c76ecf15ada65d5627f727fa11300ba6f3a031ca37118062d2606e11b1c0f2",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "receipts": "5174e0315f3c174b9f13de280dc16bc842a2f4371e29231612e788b04caa3f15",
+      "batches": 96,
+      "installations": 8,
+      "slots": {
+        "new": 48,
+        "catalog": 48,
+        "mount": 48
+      },
+      "machines": 144,
+      "launches": 9216,
+      "steps": 321945764
+    },
+    "round2": {
+      "plan": "fc688d8a6f57d570598c16e93064f1feecd5032b0f4cc903cfa5118abff9f8e1",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "f608a71f8ae7cdf4d4d17b9abfb20949d4e1aab79a2b87dc2f4ed25eb5233eb0",
+          "workshop/two_drives.py": "d6c76ecf15ada65d5627f727fa11300ba6f3a031ca37118062d2606e11b1c0f2",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "receipts": "5003913999152581848940eb2bc016c5cf07b52afc967d79706fbe71245c7e93",
+      "batches": 96,
+      "installations": 8,
+      "slots": {
+        "new": 48,
+        "catalog": 48,
+        "mount": 48
+      },
+      "machines": 144,
+      "launches": 9216,
+      "steps": 306167188
+    },
+    "round3": {
+      "plan": "99404f913e6b11e756d826e4ec17ecafe2d6479dd6e7e473faf0949b459f1d01",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "f608a71f8ae7cdf4d4d17b9abfb20949d4e1aab79a2b87dc2f4ed25eb5233eb0",
+          "workshop/two_drives.py": "d6c76ecf15ada65d5627f727fa11300ba6f3a031ca37118062d2606e11b1c0f2",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "receipts": "6f9bb27298f23d3ca8e68cac696b99e0c85f3cfb4a3276de0126e3401f75c1e5",
+      "batches": 96,
+      "installations": 8,
+      "slots": {
+        "new": 48,
+        "catalog": 48,
+        "mount": 48
+      },
+      "machines": 144,
+      "launches": 9216,
+      "steps": 302687649
+    },
+    "validation": {
+      "plan": "583919f1f7d26ee97a1db65fd44f008ff5fea42e2ddd49bd232a49b8f49bc178",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "f608a71f8ae7cdf4d4d17b9abfb20949d4e1aab79a2b87dc2f4ed25eb5233eb0",
+          "workshop/two_drives.py": "d6c76ecf15ada65d5627f727fa11300ba6f3a031ca37118062d2606e11b1c0f2",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "receipts": "beb0d59c64f0af6fb459235cfdc3869d57ca7a5b0d0691bb9a6918f6f1e6e9c8",
+      "batches": 224,
+      "installations": 32,
+      "slots": {
+        "new": 8,
+        "catalog": 8,
+        "mount": 8,
+        "model": 24,
+        "known": 24,
+        "opening": 6
+      },
+      "machines": 78,
+      "launches": 19968,
+      "steps": 1271789637,
+      "rankings": {
+        "new": [
+          {
+            "design": [
+              0,
+              387,
+              81.293575,
+              -5.235543,
+              7
+            ],
+            "source": "motor-online",
+            "lane": 4,
+            "score": 0.25,
+            "work_tiebreak": 0.14160352157170733
+          },
+          {
+            "design": [
+              64,
+              419,
+              82.381497,
+              -0.043412,
+              8
+            ],
+            "source": "motor-online",
+            "lane": 1,
+            "score": 0.216796875,
+            "work_tiebreak": 0.15198081799465638
+          },
+          {
+            "design": [
+              64,
+              595,
+              81.874538,
+              -1.035343,
+              8
+            ],
+            "source": "motor-online",
+            "lane": 1,
+            "score": 0.29296875,
+            "work_tiebreak": 0.22312150248127857
+          },
+          {
+            "design": [
+              896,
+              963,
+              81.536743,
+              -0.191243,
+              8
+            ],
+            "source": "motor-online",
+            "lane": 1,
+            "score": 0.251953125,
+            "work_tiebreak": 0.15519698956217343
+          },
+          {
+            "design": [
+              164,
+              963,
+              80.778813,
+              -5.991696,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 4,
+            "score": 0.1875,
+            "work_tiebreak": 0.08507978472344964
+          },
+          {
+            "design": [
+              832,
+              963,
+              82.208954,
+              -0.353894,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 1,
+            "score": 0.298828125,
+            "work_tiebreak": 0.20084909051526992
+          },
+          {
+            "design": [
+              0,
+              451,
+              81.757381,
+              -2.716828,
+              13
+            ],
+            "source": "repair-league",
+            "lane": 7,
+            "score": 0.25390625,
+            "work_tiebreak": 0.1811359993554334
+          },
+          {
+            "design": [
+              0,
+              771,
+              82.327854,
+              -4.202117,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 1,
+            "score": 0.21484375,
+            "work_tiebreak": 0.1369531578358727
+          }
+        ],
+        "catalog": [
+          {
+            "design": [
+              64,
+              963,
+              81.871913,
+              -4.366206,
+              14
+            ],
+            "source": "motor-online",
+            "lane": 4,
+            "score": 0.2890625,
+            "work_tiebreak": 0.1694728669605336
+          },
+          {
+            "design": [
+              64,
+              963,
+              82.164391,
+              0.703945,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 1,
+            "score": 0.25390625,
+            "work_tiebreak": 0.1824772588305708
+          },
+          {
+            "design": [
+              192,
+              963,
+              80.93374,
+              -6.029489,
+              3
+            ],
+            "source": "motor-online",
+            "lane": 4,
+            "score": 0.27734375,
+            "work_tiebreak": 0.16649694538540394
+          },
+          {
+            "design": [
+              128,
+              963,
+              81.122067,
+              -5.63795,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 4,
+            "score": 0.30078125,
+            "work_tiebreak": 0.18722127601694266
+          },
+          {
+            "design": [
+              768,
+              963,
+              82.066982,
+              -0.244606,
+              13
+            ],
+            "source": "motor-online",
+            "lane": 1,
+            "score": 0.275390625,
+            "work_tiebreak": 0.18650098981107205
+          },
+          {
+            "design": [
+              192,
+              963,
+              82.151447,
+              -1.285243,
+              4
+            ],
+            "source": "repair-league",
+            "lane": 1,
+            "score": 0.27734375,
+            "work_tiebreak": 0.1698855179317595
+          },
+          {
+            "design": [
+              192,
+              963,
+              82.227428,
+              -1.861461,
+              7
+            ],
+            "source": "repair-league",
+            "lane": 1,
+            "score": 0.287109375,
+            "work_tiebreak": 0.23095810386698712
+          },
+          {
+            "design": [
+              192,
+              963,
+              82.285127,
+              0.729697,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 1,
+            "score": 0.234375,
+            "work_tiebreak": 0.14655920395613375
+          }
+        ],
+        "mount": [
+          {
+            "design": [
+              0,
+              963,
+              81.01036,
+              -5.847371,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 4,
+            "score": 0.28515625,
+            "work_tiebreak": 0.17882448414790234
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.035116,
+              -5.597457,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 4,
+            "score": 0.310546875,
+            "work_tiebreak": 0.20101122919538408
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.199107,
+              -3.133771,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 1,
+            "score": 0.22265625,
+            "work_tiebreak": 0.13625767691630186
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.475498,
+              -1.691426,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 1,
+            "score": 0.23046875,
+            "work_tiebreak": 0.13493510151129837
+          },
+          {
+            "design": [
+              64,
+              963,
+              81.903745,
+              0.480834,
+              15
+            ],
+            "source": "motor-online",
+            "lane": 1,
+            "score": 0.28515625,
+            "work_tiebreak": 0.17689094510017836
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.666005,
+              -1.772896,
+              13
+            ],
+            "source": "repair-league",
+            "lane": 7,
+            "score": 0.29296875,
+            "work_tiebreak": 0.19323576614342264
+          },
+          {
+            "design": [
+              64,
+              963,
+              81.726717,
+              0.444101,
+              8
+            ],
+            "source": "motor-online",
+            "lane": 1,
+            "score": 0.271484375,
+            "work_tiebreak": 0.16978000400534277
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.143284,
+              -0.758589,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 1,
+            "score": 0.271484375,
+            "work_tiebreak": 0.2067960619367446
+          }
+        ],
+        "model": [
+          {
+            "design": [
+              0,
+              963,
+              82.35,
+              0.75,
+              15
+            ],
+            "source": "repair-league",
+            "lane": 0,
+            "score": 0.240234375,
+            "work_tiebreak": 0.16097188086136502
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.975,
+              -2.5,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 1,
+            "score": 0.279296875,
+            "work_tiebreak": 0.20460854588281763
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.6,
+              -6.9,
+              15
+            ],
+            "source": "repair-league",
+            "lane": 2,
+            "score": 0.10546875,
+            "work_tiebreak": 0.06414226454009034
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.75,
+              6.9,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 3,
+            "score": 0.22265625,
+            "work_tiebreak": 0.12039981355084324
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.5,
+              -5.75,
+              5
+            ],
+            "source": "repair-league",
+            "lane": 4,
+            "score": 0.32421875,
+            "work_tiebreak": 0.22906549275541765
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.725,
+              -4.25,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 5,
+            "score": 0.25,
+            "work_tiebreak": 0.14035939123151409
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.85,
+              -3.0,
+              1
+            ],
+            "source": "repair-league",
+            "lane": 6,
+            "score": 0.265625,
+            "work_tiebreak": 0.17433787907106582
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.1,
+              -2.75,
+              13
+            ],
+            "source": "repair-league",
+            "lane": 7,
+            "score": 0.259765625,
+            "work_tiebreak": 0.18948240505695935
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.225,
+              -6.9,
+              13
+            ],
+            "source": "repair-league",
+            "lane": 8,
+            "score": 0.234375,
+            "work_tiebreak": 0.17256722173441708
+          },
+          {
+            "design": [
+              0,
+              963,
+              79.875,
+              5.25,
+              12
+            ],
+            "source": "repair-league",
+            "lane": 9,
+            "score": 0.240234375,
+            "work_tiebreak": 0.10356718553175588
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.625,
+              -4.5,
+              3
+            ],
+            "source": "repair-league",
+            "lane": 10,
+            "score": 0.205078125,
+            "work_tiebreak": 0.09599103359865165
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.725,
+              -5.25,
+              0
+            ],
+            "source": "repair-league",
+            "lane": 11,
+            "score": 0.259765625,
+            "work_tiebreak": 0.1692807912881785
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.475,
+              -1.5,
+              14
+            ],
+            "source": "motor-online",
+            "lane": 0,
+            "score": 0.236328125,
+            "work_tiebreak": 0.14510004214929006
+          },
+          {
+            "design": [
+              64,
+              963,
+              82.1,
+              1.0,
+              8
+            ],
+            "source": "motor-online",
+            "lane": 1,
+            "score": 0.271484375,
+            "work_tiebreak": 0.18223935871830613
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.475,
+              -6.15,
+              11
+            ],
+            "source": "motor-online",
+            "lane": 2,
+            "score": 0.173828125,
+            "work_tiebreak": 0.08959882385787751
+          },
+          {
+            "design": [
+              128,
+              963,
+              82.0,
+              -3.1,
+              4
+            ],
+            "source": "motor-online",
+            "lane": 3,
+            "score": 0.23046875,
+            "work_tiebreak": 0.144169001904268
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.0,
+              -5.15,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 4,
+            "score": 0.259765625,
+            "work_tiebreak": 0.1859096550551588
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.1,
+              -0.25,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 5,
+            "score": 0.1953125,
+            "work_tiebreak": 0.11346769426841735
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.6,
+              0.5,
+              8
+            ],
+            "source": "motor-online",
+            "lane": 6,
+            "score": 0.134765625,
+            "work_tiebreak": 0.06626466844685708
+          },
+          {
+            "design": [
+              512,
+              963,
+              80.975,
+              -5.65,
+              13
+            ],
+            "source": "motor-online",
+            "lane": 7,
+            "score": 0.138671875,
+            "work_tiebreak": 0.05037938160895268
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.475,
+              -4.9,
+              1
+            ],
+            "source": "motor-online",
+            "lane": 8,
+            "score": 0.22265625,
+            "work_tiebreak": 0.10259336562820427
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.375,
+              6.9,
+              9
+            ],
+            "source": "motor-online",
+            "lane": 9,
+            "score": 0.306640625,
+            "work_tiebreak": 0.19065768752844386
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.0,
+              -4.25,
+              0
+            ],
+            "source": "motor-online",
+            "lane": 10,
+            "score": 0.255859375,
+            "work_tiebreak": 0.16707027390508425
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.6,
+              -3.0,
+              12
+            ],
+            "source": "motor-online",
+            "lane": 11,
+            "score": 0.08984375,
+            "work_tiebreak": 0.05009383875356952
+          }
+        ],
+        "known": [
+          {
+            "design": [
+              0,
+              963,
+              82.475,
+              5.15,
+              8
+            ],
+            "source": "designer-known",
+            "lane": 0,
+            "score": 0.126953125,
+            "work_tiebreak": 0.0606737394350493
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.225,
+              -6.15,
+              14
+            ],
+            "source": "designer-known",
+            "lane": 1,
+            "score": 0.287109375,
+            "work_tiebreak": 0.18871269896251275
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.85,
+              -5.15,
+              5
+            ],
+            "source": "designer-known",
+            "lane": 2,
+            "score": 0.296875,
+            "work_tiebreak": 0.19572068591984979
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.75,
+              -5.1,
+              15
+            ],
+            "source": "designer-known",
+            "lane": 3,
+            "score": 0.263671875,
+            "work_tiebreak": 0.1478322512914366
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.5,
+              -0.5,
+              7
+            ],
+            "source": "designer-known",
+            "lane": 4,
+            "score": 0.20703125,
+            "work_tiebreak": 0.11790465132955799
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.1,
+              -6.15,
+              15
+            ],
+            "source": "designer-known",
+            "lane": 5,
+            "score": 0.287109375,
+            "work_tiebreak": 0.17803051441786288
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.725,
+              6.15,
+              15
+            ],
+            "source": "designer-known",
+            "lane": 6,
+            "score": 0.171875,
+            "work_tiebreak": 0.09290101881401025
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.35,
+              -5.9,
+              1
+            ],
+            "source": "designer-known",
+            "lane": 7,
+            "score": 0.28515625,
+            "work_tiebreak": 0.1779997275768534
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.6,
+              -4.75,
+              6
+            ],
+            "source": "designer-known",
+            "lane": 8,
+            "score": 0.328125,
+            "work_tiebreak": 0.19658214144833436
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.5,
+              6.9,
+              9
+            ],
+            "source": "designer-known",
+            "lane": 9,
+            "score": 0.322265625,
+            "work_tiebreak": 0.18714812221030258
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.5,
+              -6.15,
+              0
+            ],
+            "source": "designer-known",
+            "lane": 10,
+            "score": 0.21484375,
+            "work_tiebreak": 0.15051892388366983
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.85,
+              -5.5,
+              12
+            ],
+            "source": "designer-known",
+            "lane": 11,
+            "score": 0.216796875,
+            "work_tiebreak": 0.13962205147909665
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.1,
+              -0.25,
+              8
+            ],
+            "source": "motor-known",
+            "lane": 0,
+            "score": 0.2578125,
+            "work_tiebreak": 0.17996517224883743
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.475,
+              6.15,
+              3
+            ],
+            "source": "motor-known",
+            "lane": 1,
+            "score": 0.255859375,
+            "work_tiebreak": 0.15085706181651895
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.725,
+              6.9,
+              1
+            ],
+            "source": "motor-known",
+            "lane": 2,
+            "score": 0.158203125,
+            "work_tiebreak": 0.10462113174814637
+          },
+          {
+            "design": [
+              0,
+              963,
+              79.75,
+              6.65,
+              9
+            ],
+            "source": "motor-known",
+            "lane": 3,
+            "score": 0.208984375,
+            "work_tiebreak": 0.16645665526189046
+          },
+          {
+            "design": [
+              0,
+              963,
+              79.875,
+              -5.15,
+              6
+            ],
+            "source": "motor-known",
+            "lane": 4,
+            "score": 0.2578125,
+            "work_tiebreak": 0.129025680905828
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.975,
+              6.65,
+              10
+            ],
+            "source": "motor-known",
+            "lane": 5,
+            "score": 0.2890625,
+            "work_tiebreak": 0.16931069849713506
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.475,
+              5.75,
+              8
+            ],
+            "source": "motor-known",
+            "lane": 6,
+            "score": 0.2734375,
+            "work_tiebreak": 0.13652822644631174
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.6,
+              -3.75,
+              8
+            ],
+            "source": "motor-known",
+            "lane": 7,
+            "score": 0.28515625,
+            "work_tiebreak": 0.19397891220107
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.6,
+              -3.9,
+              5
+            ],
+            "source": "motor-known",
+            "lane": 8,
+            "score": 0.24609375,
+            "work_tiebreak": 0.13893669758818497
+          },
+          {
+            "design": [
+              0,
+              963,
+              80.875,
+              5.4,
+              9
+            ],
+            "source": "motor-known",
+            "lane": 9,
+            "score": 0.25390625,
+            "work_tiebreak": 0.13758919198210154
+          },
+          {
+            "design": [
+              0,
+              963,
+              79.5,
+              -5.65,
+              1
+            ],
+            "source": "motor-known",
+            "lane": 10,
+            "score": 0.18359375,
+            "work_tiebreak": 0.08275031188302212
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.975,
+              -1.0,
+              1
+            ],
+            "source": "motor-known",
+            "lane": 11,
+            "score": 0.259765625,
+            "work_tiebreak": 0.18300428198972774
+          }
+        ],
+        "opening": [
+          {
+            "design": [
+              0,
+              0,
+              82.35,
+              0.0,
+              0
+            ],
+            "source": "opening",
+            "lane": 0,
+            "score": 0.0,
+            "work_tiebreak": 0.0
+          },
+          {
+            "design": [
+              0,
+              963,
+              82.1,
+              -2.0,
+              0
+            ],
+            "source": "opening",
+            "lane": 1,
+            "score": 0.328125,
+            "work_tiebreak": 0.22284524043026951
+          },
+          {
+            "design": [
+              0,
+              975,
+              81.1,
+              -5.0,
+              0
+            ],
+            "source": "opening",
+            "lane": 2,
+            "score": 0.08984375,
+            "work_tiebreak": 0.045584614773241855
+          },
+          {
+            "design": [
+              12,
+              963,
+              79.75,
+              6.0,
+              0
+            ],
+            "source": "opening",
+            "lane": 3,
+            "score": 0.248046875,
+            "work_tiebreak": 0.11875115891361389
+          },
+          {
+            "design": [
+              16,
+              963,
+              80.5,
+              -6.0,
+              3
+            ],
+            "source": "opening",
+            "lane": 4,
+            "score": 0.126953125,
+            "work_tiebreak": 0.02870982728070227
+          },
+          {
+            "design": [
+              0,
+              963,
+              81.6,
+              -4.0,
+              0
+            ],
+            "source": "opening",
+            "lane": 5,
+            "score": 0.24609375,
+            "work_tiebreak": 0.15385095294067497
+          }
+        ]
+      }
+    }
+  },
+  "winners": {
+    "new": {
+      "design": [
+        832,
+        963,
+        82.208954,
+        -0.353894,
+        0
+      ],
+      "source": "repair-league",
+      "lane": 1
+    },
+    "catalog": {
+      "design": [
+        128,
+        963,
+        81.122067,
+        -5.63795,
+        0
+      ],
+      "source": "motor-online",
+      "lane": 4
+    },
+    "mount": {
+      "design": [
+        0,
+        963,
+        81.035116,
+        -5.597457,
+        0
+      ],
+      "source": "motor-online",
+      "lane": 4
+    },
+    "model": {
+      "design": [
+        0,
+        963,
+        81.5,
+        -5.75,
+        5
+      ],
+      "source": "repair-league",
+      "lane": 4
+    },
+    "known": {
+      "design": [
+        0,
+        963,
+        81.6,
+        -4.75,
+        6
+      ],
+      "source": "designer-known",
+      "lane": 8
+    },
+    "opening": {
+      "design": [
+        0,
+        963,
+        82.1,
+        -2.0,
+        0
+      ],
+      "source": "opening",
+      "lane": 1
+    },
+    "ancestor": {
+      "design": [
+        0,
+        963,
+        81.975,
+        -2.5,
+        0
+      ],
+      "source": "repair-league",
+      "lane": 1
+    },
+    "recut": {
+      "design": [
+        832,
+        963,
+        81.975,
+        -2.5,
+        0
+      ],
+      "source": "repair-league",
+      "lane": 1
+    },
+    "remount": {
+      "design": [
+        0,
+        963,
+        82.208954,
+        -0.353894,
+        0
+      ],
+      "source": "repair-league",
+      "lane": 1
+    }
+  }
+}

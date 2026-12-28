@@ -112,6 +112,12 @@ The primary result is the change in mean joint score from supervision to self-pl
 
 The policies can encounter familiar hardware. The new installation errors and operating conditions are held out. The results cover one training run on one rigid gear family. This test does not measure the ability to propose an unseen cut or predict how a physical gear deforms.
 
+### Which machines did the selector see during training?
+
+[Validation chose six different machines](two-drives.md#which-machines-survived-validation). Each of New, Catalog and Mount appeared exactly once in the 1,429 training prompts, each with eight installations. The exact builds for Model, Known and Opening were absent. This check compares both masks, both shaft positions and the register. All six share the same follower. None of the 192 test installation vectors occurs among the 36 training vectors.
+
+Known and Opening tied on validation score. Opening had the higher work tie break, so the fixed policy uses Opening for every group. This baseline uses the 32 validation installations. The model will receive the physical machines and the four operating conditions in each group without the labels or validation scores.
+
 ## What enters the language model?
 
 The [input builder](../src/nanollm/workshop/drive_selection.py) converts the two masks to row names. It writes shaft spacing and axial displacement in Å to six decimals. Each installation has a starting tooth, errors in those two positions, target pitch period, load and contact scale. Those five continuous values appear in the prompt to five, five, four, three and six decimals respectively. Simulation uses the original coordinates at full precision. Names of searches, earlier scores, whether the machine is the current one and alternative machines are absent.

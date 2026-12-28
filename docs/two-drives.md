@@ -208,6 +208,27 @@ The **primary comparison** is the change in the fraction of installations passin
 
 Report brake work and supplied energy separately on starts where both machines pass. A higher delivered fraction can accompany a reduction in delivered work. Repeat the first 24 installations at 2.5 fs and the first 32 at three times the duration. These repeats reuse the same errors. This is one search seed, one gear family and a rigid contact model. The intervals describe variation across installations.
 
+## Which machines survived validation?
+
+The Spark ran the 78 distinct machines on the same 32 installations at a maximum step of 10 fs. The [selection report](../reports/two-drives-selection.json) gives every candidate and both ranking values. Its SHA-256 is `028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a`. Use this as `CHOICES` in the replay commands.
+
+Every winner used **H16 mask 963**. Two had a cut on the S8 driver. New removed rows `upper-`, `lower-` and `lower+`. Catalog removed `upper+`. Clock gives follower registration before applying the starting tooth.
+
+| Role | S8 mask | Spacing, Å | Axial, Å | Clock | Speed / 128 | Torque / 128 | All eight / 32 | Score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| New | 832 | 82.208954 | −0.353894 | 0 | 101 | 44 | 1 | 0.29883 |
+| Catalog | 128 | 81.122067 | −5.637950 | 0 | 113 | 41 | 0 | 0.30078 |
+| Mount | 0 | 81.035116 | −5.597457 | 0 | 107 | 44 | 1 | 0.31055 |
+| Model | 0 | 81.500000 | −5.750000 | 5 | 109 | 49 | 1 | 0.32422 |
+| Known | 0 | 81.600000 | −4.750000 | 6 | 104 | 40 | 3 | 0.32813 |
+| Opening | 0 | 82.100000 | −2.000000 | 0 | 94 | 50 | 3 | 0.32813 |
+
+**Opening won the tie break.** Known and Opening each passed 144 starts and three complete installations. Opening scored 0.22285 on matching work credits against 0.19658 for Known. This makes Opening the fixed choice for the [selector comparison](drive-selector.md#what-would-count-as-progress). All six remain in the menu.
+
+New came from the second final machine of the fixed-speed repair league in report order. Its **Ancestor** has the intact S8 driver, spacing 81.975 Å, axial offset −2.5 Å and clock zero. **Recut** changes only the driver to mask 832. **Remount** keeps the intact S8 on the new axes. These three controls bring the test to nine distinct machines. The comparisons with them isolate changes relative to one parent. New and Catalog have different parents and mountings.
+
+These 19,968 starts were used to select hardware. The test uses a fresh set of 192 installations.
+
 ## Reproduce the search
 
 Use a [training checkout](../AGENTS.md#checks) with the native kernels. The two-drive search needs the public final designs and pinned drawings. It runs on CPU and needs no model weights. Running all stages involves over 100,000 starts and may take many hours. To check the original designs and the search logic first, run `pytest -q tests/test_two_drives.py`.

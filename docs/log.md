@@ -2855,3 +2855,9 @@ On the Spark, ten focused tests passed. A new CPU wheel repeated the eight examp
 The [repeat reader](data.md#which-starts-still-pass-after-both-checks) matches the individual starts on the first 24 and 32 installations and takes the intersection over the first 24. On Fixed Gears the self-play and original designs passed all four starts in all three runs on 20 and 17 installations respectively. On Fixed Torque they each retained three installations, with only one in common. The Motor League policies each retained one, at different installation IDs. These are checks on the existing test cases.
 
 The Spark verified the four released studies with an isolated CPU wheel. The comparison tests passed 26 checks with the Two Drives public-table check awaiting results. A synthetic example tests the case where the number of passes stays fixed despite changes to individual launches.
+
+## 2026-12-28 · Commit the nine machines before the two-drive test
+
+The Spark completed 19,968 validation launches and 1,271,789,637 integration steps. A second pass recovered the [selection](../reports/two-drives-selection.json) from the saved measurements. Its SHA-256 is `028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a`. The six winners and three controls are distinct.
+
+New selected driver mask 832, Catalog 128. All six winners kept H16 mask 963. The [validation tie](two-drives.md#which-machines-survived-validation) went to Opening on work credit. New, Catalog and Mount each occurred in exactly one training prompt. The remaining three complete machines had no exact match in the selector training menus. No test launch had been run at selection.
