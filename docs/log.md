@@ -2843,3 +2843,9 @@ The [three-way fit](../reports/drive-selector-fit.json) finished on the Spark be
 The 40-minute run kept the vLLM service online. The adapter trained 331,776 parameters, retained 3,423,283,200 bytes of input states on the host and peaked at 2,747,249,664 bytes allocated by PyTorch on the GPU. The Spark replayed the epoch objectives from the training logits with maximum mean error below 10⁻⁸. The fit report has SHA-256 `35554e1cf7afd912e6a01ac4e23a6cd86cbcfcb9ecd78f6a06ad5a32699db56a`.
 
 Self-play made a best choice on [296 of 382 training menus](drive-selector.md#what-changed-on-the-training-menus). The uniform tester reached 300, supervision 283 and the original model 147. On inspection, keeping the incoming option would have reached 286. Self-play changed only two incoming tooth choices, while it changed 79 of the 96 mountings. The incoming option was withheld from the model as a label. It remains available as a control in the records. The held-out comparison has no designated incumbent.
+
+## 2026-12-28 · Inspect the loaded teeth at a recorded step
+
+[The pose exporter](two-drives.md#open-one-frame-in-a-molecular-viewer) reads a `nanollm drives` recording. It checks the original cuts, placement, measured geometry and minimum separation, then writes a bonded V3000 file, XYZ coordinates, atom provenance and a reusable request. It accepts failed starts that seated. It rejects unmeasured steps and starts that never seated.
+
+On the Spark, ten focused tests passed. A new CPU wheel repeated the eight example launches and checked five events on each start without a compiler available during export. In reverse from rest under torque, the 8.0395 nN reaction peak at 97.019 ps and the 0.67631 minimum reduced distance at 293.888 ps involve different atom pairs. These times refer to the earlier Fixed Gears machine on Fixed Torque installation zero.

@@ -34,6 +34,7 @@ COMMANDS = {
     "cycles": "Pick from five GPT-OSS placements on 96 held-out drive requests",
     "turns": "Choose among all 75 mounting positions on 960 drive requests",
     "drives": "Test one S8–H16 assembly under both prescribed speed and steady torque",
+    "pose": "Export the atoms and bonds at one saved step of a two-drive simulation",
     "steady": "Measure a mounting and optional edit under constant torque in both directions",
     "repair": "Run four launches, read the failure and make two consecutive six-field edits",
     "joint": "Choose edits and a mounting together, then test the installed S8-H16 drive",
@@ -388,6 +389,10 @@ def configure(parser, mode):
         from .workshop import drive_replay
 
         drive_replay.configure(p)
+    elif mode == "pose":
+        from .workshop import drive_pose
+
+        drive_pose.configure(p)
     elif mode == "steady":
         from .rival import steady
 
@@ -978,6 +983,12 @@ def drives(args):
     drive_replay.run(args)
 
 
+def pose(args):
+    from .workshop import drive_pose
+
+    drive_pose.run(args)
+
+
 def steady(args):
     from .rival import steady as motor
 
@@ -1092,6 +1103,7 @@ def run(args):
         "turns": turns,
         "repair": repair,
         "drives": drives,
+        "pose": pose,
         "steady": steady,
         "joint": joint,
         "bevel": bevel,

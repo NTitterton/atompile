@@ -41,6 +41,30 @@ Use row masks in driver, follower order. Specify shaft spacing and axial displac
 
 The Spark ran the example from an isolated wheel without Torch. Against the original measurements for `test.0000` in [Fixed Gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-gears) and [Fixed Torque](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-torque), step counts, all pass decisions and all failure reasons agreed. The largest absolute difference in brake work was 1.24 × 10⁻⁹ eV under prescribed speed and 2.49 × 10⁻⁴ eV under steady torque. Fresh integration on another build can change a trajectory. The archived measurements remain the reference for scoring.
 
+### Open one frame in a molecular viewer
+
+After `nanollm drives`, use `pose` on the **directory** with the saved arrays. It needs the base package and the original recording. It works without a compiler or a model. For example, inspect the two limits that the steady motor missed in reverse from rest.
+
+```sh
+nanollm pose artifacts/my-drives artifacts/closest --drive torque --case cold_reverse --at closest
+nanollm pose artifacts/my-drives artifacts/peak --drive torque --case cold_reverse --at largest
+```
+
+On a repeat of this example on the Spark, the largest force occurred **before** the closest approach. The following are the nearest atoms at each instant, using the one-based IDs in `pair.mol`. The force is the total support reaction across the contact. It cannot be attributed to the two listed atoms alone.
+
+| Event | Time, ps | MOL atoms | Distance, Å | Distance / contact diameter | Reaction, nN |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Largest reaction | 97.019 | 2236 and 15710 | 1.81539 | 0.68876 | 8.0395 |
+| Closest approach | 293.888 | 2740 and 15790 | 1.78259 | 0.67631 | 6.9833 |
+
+`closest` minimizes the distance divided by the contact diameter for those elements. `phase` selects the largest absolute tracking error in teeth. Use `initial` and `final` for the first and last measured steps, including early stops. To choose an exact stored step instead, replace `--at closest` with `--step 0` or another integer from the `steps` array. Missing steps are rejected. A start that never seated has no poses to export. The default is the closest approach for `torque` and `cold_reverse`.
+
+- Open `pair.mol` in a viewer that reads V3000 records. It supplies every covalent bond. The driver comes first. The two rotors make contact without sharing any bonds. `pair.xyz` contains the same atoms in Å. A viewer that guesses bonds from distances alone may draw an extra bond between rotors.
+- Use `geometry.npz` for full-precision coordinates, zero-based bonds and the cut history. `source_index` points into each original rotor. A new cap has index −1. Each row of `driver_caps` or `follower_caps` names the retained and deleted carbon in original order. `positions_angstrom` gives the installed positions, while `body_angstrom` contains the two local frames.
+- Read `pose.json` for the stored measurements, pass decision, failure reasons and file hashes. The nearest pair has both combined zero-based indices and one-based MOL numbers. `request.json` repeats the original input for `nanollm drives`. Keep Tom Moore's included license with the parts.
+
+The exporter checks both CAD rotors against the saved machine, uses the full-precision angles and recomputes the closest pair. These are rigid simulated poses. Relaxing the atoms or changing the interaction model could change the contact.
+
 ## How much can the teeth change?
 
 An [earlier search](motion.md#the-complete-surface-row-library) used all combinations on the S8–S16 pair. Here the follower is H16. We use the same mask convention and compare changes with the 44 choices the repair model could make on each rotor.

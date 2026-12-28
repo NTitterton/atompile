@@ -250,7 +250,7 @@ uv run --isolated --frozen --no-dev nanollm turns simulate artifacts/placement \
   --request examples/briefs/cycle-placement.json --left short-league --right 121
 ```
 
-To test one transmission in both directions with two drives, run `uv run --isolated --frozen --no-dev nanollm drives artifacts/my-drives`. [Inspect all eight starts](examples/assembly/drives.html) or [change the carbon rows and shaft mounting](docs/two-drives.md#change-the-teeth-or-mounting). The example passes all four starts at prescribed speed. Only the forward start from rest passes with steady torque. To pit a design policy against an installation tester, [play the simultaneous game](docs/two-drives.md#play-against-an-installation-tester) with your own machines.
+To test one transmission in both directions with two drives, run `uv run --isolated --frozen --no-dev nanollm drives artifacts/my-drives`. [Inspect all eight starts](examples/assembly/drives.html), [open a measured frame in a molecular viewer](docs/two-drives.md#open-one-frame-in-a-molecular-viewer) or [change the carbon rows and shaft mounting](docs/two-drives.md#change-the-teeth-or-mounting). The example passes all four starts at prescribed speed. Only the forward start from rest passes with steady torque. To pit a design policy against an installation tester, [play the simultaneous game](docs/two-drives.md#play-against-an-installation-tester) with your own machines.
 
 ### Choose the teeth and mounting together
 

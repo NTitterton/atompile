@@ -20,7 +20,7 @@ MORE = {
     "Revise a design": "repair steady optimize retrofit engineer revise",
     "Compare designs": "drives cycles match challenge view",
     "Run a drivetrain": "idler backdrive large torque radial duty commission",
-    "Inspect motion": "hydrogen step measure stress",
+    "Inspect motion": "pose hydrogen step measure stress",
     "Build data": "simulate build verify",
     "Bearing baselines": "bearing-control duel train-control evaluate-control",
     "Legacy MLX": "ask",
