@@ -12,17 +12,19 @@ import numpy as np
 from . import guide, tables
 from .snapshot import Snapshot
 
-# Match the paired draws in the four study plans. Torque transfer used the
+# Match the paired draws in each study plan. Torque transfer used the
 # Fixed Gears installations and declared all-four success as its primary metric.
 PLANS = {
     "fixed-gears": ("trained", "original", 2731454),
     "fixed-torque": ("trained", "original", 2731454),
     "designer-control": ("online", "frozen", 2731463),
     "motor-league": ("motor", "speed", 2731473),
+    "two-drives": ("new", "catalog", 2731485),
 }
 COUNTS = {"test": 192, "refine": 24, "endurance": 32, "live": 96}
 CASES = ("warm_forward", "warm_reverse", "cold_forward", "cold_reverse")
 DRAWS = 8192
+DRIVES = ("speed", "torque")
 
 
 def configure(sub):
@@ -104,15 +106,27 @@ def read(db, name, panel):
         "positive_work_ev",
         "delta_energy_ev",
     ]
-    if torque:
+    dual = name == "two-drives"
+    if torque or dual:
         columns.append("ideal_work_ev")
+    if dual:
+        columns.append("drive")
     trials = defaultdict(dict)
     for r in rows("measurements", columns):
         item = r["id"], r[key]
-        if item not in hardware or r["case"] not in CASES or r["case"] in trials[item]:
+        if dual and r["drive"] not in DRIVES:
+            raise ValueError("Unknown drive")
+        target = trials[item, r["drive"]] if dual else trials[item]
+        if item not in hardware or r["case"] not in CASES or r["case"] in target:
             raise ValueError("Unknown or repeated start")
-        trials[item][r["case"]] = r
-    values = {k: recover(row, trials[k], torque) for k, row in hardware.items()}
+        target[r["case"]] = r
+    if dual:
+        values = {
+            k: both(row, {drive: trials[k, drive] for drive in DRIVES})
+            for k, row in hardware.items()
+        }
+    else:
+        values = {k: recover(row, trials[k], torque) for k, row in hardware.items()}
     if panel == "live":
         if "opening" not in groups[ids[0]]:
             raise ValueError("Missing original machine in the repair panel")
@@ -169,6 +183,24 @@ def recover(row, starts, torque):
     return out
 
 
+def both(row, starts):
+    """Verify each drive against its own energy denominator before joining starts."""
+    result = {
+        name: recover(dict(passed=row[name + "_passed"]), starts[name], name == "torque")
+        for name in DRIVES
+    }
+    total = sum(row[k + "_passed"] for k in DRIVES)
+    expected = 0.5 * (total == 8) + total / 16
+    work = math.fsum(x[1] * y[1] for x, y in zip(*result.values(), strict=True)) / 4
+    if (
+        row["passed"] != total
+        or row["score"] != expected
+        or not math.isclose(row["work_tiebreak"], work, abs_tol=1e-12, rel_tol=1e-12)
+    ):
+        raise ValueError("Inconsistent combined result")
+    return result
+
+
 def measures(rows):
     ok, credit, work, supply = np.moveaxis(np.asarray(rows), -1, 0)
     ok = ok.astype(bool)
@@ -183,9 +215,8 @@ def measures(rows):
     )
 
 
-def estimate(a, b, seed, *, live):
-    # Bound temporary memory. Keep all four launches and both methods together.
-    keys = ("score", "complete", "pass_rate", "mean_credit")
+def estimate(a, b, seed, *, live, keys=("score", "complete", "pass_rate", "mean_credit")):
+    # Bound temporary memory. Keep every launch and both methods together.
     diff = np.array([a[k] - b[k] for k in keys])
     n = diff.shape[1]
     rng = np.random.default_rng(seed)
@@ -209,14 +240,7 @@ def estimate(a, b, seed, *, live):
     }
 
 
-def summarize(name, panel, roles, left=None, right=None):
-    first, second, seed = plan(name, panel)
-    left, right = left or first, right or second
-    if left == right or left not in roles or right not in roles:
-        raise ValueError("Choose two distinct names from " + ", ".join(sorted(roles)))
-    if any(len(roles[k]) != COUNTS[panel] for k in (left, right)):
-        raise ValueError("Incomplete paired panel")
-    a, b = measures(roles[left]), measures(roles[right])
+def paired_drive(a, b, seed, live):
     same = a["ok"] & b["ok"]
 
     def shared(z):
@@ -226,21 +250,64 @@ def summarize(name, panel, roles, left=None, right=None):
         return dict(load_ev=load, supply_ev=supply, fraction=load / supply)
 
     return dict(
+        starts=int(same.size),
+        estimates=estimate(a, b, seed, live=live),
+        shared=dict(starts=int(same.sum()), left=shared(a), right=shared(b)),
+        by_start={case: [int(v["ok"][:, j].sum()) for v in (a, b)] for j, case in enumerate(CASES)},
+    )
+
+
+def two_drives(left, right, seed):
+    def metrics(data):
+        per_drive = {k: measures([row[k] for row in data]) for k in DRIVES}
+        passed = np.column_stack([m["ok"] for m in per_drive.values()])
+        rates = passed.mean(1)
+        complete = passed.all(1).astype(float)
+        # Products always pair matching start and direction, never arbitrary launches.
+        tie = np.asarray([[[start[1] for start in pair[k]] for k in DRIVES] for pair in data])
+        return per_drive, dict(
+            complete=complete,
+            pass_rate=rates,
+            score=(rates + complete) / 2,
+            work_tiebreak=(tie[:, 0] * tie[:, 1]).mean(1),
+        )
+
+    a, x = metrics(left)
+    b, y = metrics(right)
+    return dict(
+        starts=8 * len(left),
+        estimates=estimate(x, y, seed, live=False, keys=tuple(x)),
+        drives={k: paired_drive(a[k], b[k], seed, False) for k in DRIVES},
+    )
+
+
+def summarize(name, panel, roles, left=None, right=None):
+    first, second, seed = plan(name, panel)
+    left, right = left or first, right or second
+    if left == right or left not in roles or right not in roles:
+        raise ValueError("Choose two distinct names from " + ", ".join(sorted(roles)))
+    if any(len(roles[k]) != COUNTS[panel] for k in (left, right)):
+        raise ValueError("Incomplete paired panel")
+    primary = None
+    if panel == "test" and (left, right) == (first, second):
+        primary = "complete" if name in ("fixed-torque", "two-drives") else "score"
+    out = dict(
         edition=name,
         panel=panel,
         left=left,
         right=right,
-        installations=len(same),
-        starts=int(same.size),
+        installations=COUNTS[panel],
         seed=seed,
         draws=DRAWS,
-        primary=("complete" if name == "fixed-torque" else "score")
-        if panel == "test" and (left, right) == (first, second)
-        else None,
-        estimates=estimate(a, b, seed, live=panel == "live"),
-        shared=dict(starts=int(same.sum()), left=shared(a), right=shared(b)),
-        by_start={case: [int(v["ok"][:, j].sum()) for v in (a, b)] for j, case in enumerate(CASES)},
+        primary=primary,
     )
+    if name == "two-drives":
+        out.update(two_drives(roles[left], roles[right], seed))
+    else:
+        out.update(
+            paired_drive(measures(roles[left]), measures(roles[right]), seed, panel == "live")
+        )
+    return out
 
 
 def show(result):
@@ -249,11 +316,15 @@ def show(result):
         f"{result['edition']} / {result['panel']}    {n} installations, {total} starts per method"
     )
     print(f"{'':20} {result['left']:>18} {result['right']:>18}   Left minus right [90% interval]")
+    dual = "drives" in result
+    work = (
+        ("work_tiebreak", "Work tie break", None) if dual else ("mean_credit", "Work credit", None)
+    )
     for key, label, units in (
-        ("complete", "All four pass", n),
+        ("complete", "All eight pass" if dual else "All four pass", n),
         ("pass_rate", "Passing starts", total),
         ("score", "Score", None),
-        ("mean_credit", "Work credit", None),
+        work,
     ):
         if result["primary"] == key:
             label += " *"
@@ -268,6 +339,17 @@ def show(result):
     if result["primary"]:
         print("* Primary comparison specified before testing.")
     print("Differences for counts are changes in the fraction passing.")
+    if dual:
+        print("The score averages complete installations and individual passes.")
+        print("The tie break multiplies matching work credits across drives.")
+        for k, label in (("speed", "Prescribed speed"), ("torque", "Steady torque")):
+            info = result["drives"][k]
+            item = info["estimates"]["complete"]
+            print(
+                f"\n{label}    all four pass on {round(n * item['left'])} vs {round(n * item['right'])} installations"
+            )
+            show_shared(result, info["shared"])
+        return
     print(
         "Work credit uses "
         + (
@@ -276,7 +358,10 @@ def show(result):
             else "supplied energy."
         )
     )
-    common = result["shared"]
+    show_shared(result, result["shared"])
+
+
+def show_shared(result, common):
     print(f"\nWork on the {common['starts']} starts both passed")
     if common["starts"]:
         for key in ("left", "right"):

@@ -65,3 +65,16 @@ python scripts/workshop/two_drives.py validation --verify
 ```
 
 Each receipt contains the installation and batch indices, an identifier for the complete plan and the scalar measurements for all eight starts. The solver checks the torque impulses and reevaluates contacts at sampled angles before discarding the full traces. Verification reconstructs the paired inputs, energy accounts, pass decisions and promotions. It cannot independently recover the step of the largest contact force from a scalar maximum.
+
+With `CHOICES` set to the published selection SHA-256, run each final panel and then [measure the results](../src/nanollm/workshop/two_results.py). The verification command checks the report against all three panels. Each panel includes the same nine roles. The number of different machines can be smaller.
+
+```sh
+for panel in test refine endurance
+do
+    python scripts/workshop/two_drives.py "$panel" --sha256 "$CHOICES" --workers 4
+done
+python scripts/workshop/measure_drives.py --sha256 "$CHOICES"
+python scripts/workshop/measure_drives.py --sha256 "$CHOICES" --verify
+```
+
+In each drive's comparison, `common` counts shared passing starts. It sums brake work and supplied energy over those starts before taking their ratio. A bootstrap sample with no common pass cannot supply a ratio. The report gives the number of usable draws for that interval. The primary success comparison always uses all 8,192 draws.
