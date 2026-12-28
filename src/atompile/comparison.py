@@ -34,6 +34,11 @@ def configure(sub):
         "--panel", choices=tuple(COUNTS), default="test", help="Use live for motor repairs"
     )
     p.add_argument(
+        "--selector",
+        action="store_true",
+        help="Compare saved model choices on groups of four in two-drives",
+    )
+    p.add_argument(
         "--repeats",
         action="store_true",
         help="Match individual starts at half step and triple duration to the original test",
@@ -381,6 +386,11 @@ def show_shared(result, common):
 
 
 def run(args):
+    selector = getattr(args, "selector", False)
+    if selector and not getattr(args, "repeats", False):
+        from . import selector_results
+
+        return selector_results.run(args)
     registry = guide.read()["editions"]
     name = args.edition
     if name not in PLANS or name not in registry:
@@ -392,6 +402,15 @@ def run(args):
     check = getattr(args, "repeats", False)
     if check and args.panel != "test":
         raise ValueError("--repeats compares both repeats to test. Leave --panel at test")
+    if selector:
+        from . import selector_results
+
+        if name != "two-drives" or any(
+            k not in (*selector_results.MODELS, "fixed", None) for k in (args.left, args.right)
+        ):
+            raise ValueError(
+                "Selector repeats require two-drives and a single committed choice per group"
+            )
     split = "editor" if args.panel == "live" else "test"
     needed = ["panels", "measurements"]
     if name == "motor-league":
@@ -407,7 +426,7 @@ def run(args):
     if check:
         from . import repeats
 
-        result = repeats.measure(db, name, args.left, args.right)
+        result = repeats.measure(db, name, args.left, args.right, selector=selector)
     else:
         result = summarize(name, args.panel, read(db, name, args.panel), args.left, args.right)
     result.update(manifest=db.sha256, tables=needed, split=split)

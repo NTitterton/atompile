@@ -1,5 +1,5 @@
 {
-  "registry": "dcece449acf2503adf0e5e2e9bbbf98d7380329eb887c15217aa6e46c781efe9",
+  "registry": "18571b00d8903667bc32a9b8dea4c954e6c56f0f361d271c7040ee9f44313f9a",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "two-drives": {
+      "archive": "42c7435109f381972d21d159f9de6a0df081d4fc",
+      "public": "d2c0c794f0ee8b26f4a1c5f747dd48ebffdaca2d",
+      "files": 31,
+      "bytes": 48473592,
+      "git": 17,
+      "lfs": 14,
+      "manifest": "ab62ead6c4ba0f931a4a6a4e511cec2693c1607e838eff516c01e6d31e18047f",
       "license_file": "LICENSE.md"
     },
     "motor-league": {
@@ -340,6 +350,16 @@
       "git": 10,
       "lfs": 2,
       "manifest": "4b196b05bf859cfaa1cba8ab366b2967b35d6ae2cbaa13bfea6ff3374f8d6f9e",
+      "license_file": "LICENSE"
+    },
+    "drive-selector": {
+      "archive": "be20bd0b65b3e49307c461668c6c50b62fdaa9f6",
+      "public": "aa9a5a6be02a5d65f20f1db781713ab457acc68c",
+      "files": 17,
+      "bytes": 5164176,
+      "git": 14,
+      "lfs": 3,
+      "manifest": "3a3427b852a7fdd028d98cc2d8e8e627ade4e886eca0b03186fd07ba8fc35a0c",
       "license_file": "LICENSE"
     },
     "repair-reset": {

@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "two-drives": {
+      "kind": "dataset",
+      "sha256": "ab62ead6c4ba0f931a4a6a4e511cec2693c1607e838eff516c01e6d31e18047f",
+      "files": 31,
+      "bytes": 48473592
+    },
     "motor-league": {
       "kind": "dataset",
       "sha256": "ffa1eefc8fa698320ec8e4f05ad3986ed5600708b2a5233c98b3e22d880dbb11",
@@ -208,6 +214,13 @@
       "bytes": 58930242,
       "experiment": "gpt-oss-motor-repair-v1"
     },
+    "drive-selector": {
+      "kind": "adapter",
+      "sha256": "3a3427b852a7fdd028d98cc2d8e8e627ade4e886eca0b03186fd07ba8fc35a0c",
+      "files": 17,
+      "bytes": 5164176,
+      "experiment": "gpt-oss-drive-selector-v1"
+    },
     "repair-reset": {
       "kind": "adapter",
       "sha256": "ff2b0440fb27c29c50493ae9e488ae47bfdb79ae280cfdb43dd65ccfdcead793",
@@ -258,6 +271,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 1577,
-  "bytes": 11772968638
+  "files": 1625,
+  "bytes": 11826606406
 }

@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "two-drives",
     "motor-league",
     "bevel-open-loop",
     "designer-control",
@@ -177,6 +178,7 @@ MODEL_LAYOUTS = {
 HEADS = {
     "joint-head": JOINT_HEAD,
     "motor-repair": MOTOR_EDIT,
+    "drive-selector": DRIVE_SELECTOR,
     "repair-reset": RESET,
     "repair-credit": CREDIT,
     "rival-policies": RIVAL_POLICIES,

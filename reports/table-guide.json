@@ -598,6 +598,22 @@
       {"config":"trials","split":"diagnostic","schema":137,"parts":[[1,20874]]},
       {"config":"trials","split":"repair","schema":137,"parts":[[16,87946],[16,88074],[16,87594],[16,88253],[16,87885],[2,22161]]},
       {"config":"trials","split":"test","schema":137,"parts":[[16,88007],[16,88322],[16,88048],[16,88028],[16,87650],[16,88700],[16,88332],[16,88103],[16,88032],[16,88647],[16,88226],[16,88732],[16,88041],[16,87964],[16,87658],[16,88387],[16,88042],[8,45281]]}
+    ]},
+    "two-drives": {"revision":"d2c0c794f0ee8b26f4a1c5f747dd48ebffdaca2d","archive":"42c7435109f381972d21d159f9de6a0df081d4fc","branch":"two-drives","manifest":"ab62ead6c4ba0f931a4a6a4e511cec2693c1607e838eff516c01e6d31e18047f","public_manifest":"e1b6e66d9281ba4a84d8bc28f56e03a88b1113bec9408542e0e7fdc020836546","manifest_bytes":12467,"other_bytes":691748,"other_files":5, "tables":[
+      {"config":"masks","split":"geometry","schema":176,"parts":[[2048,146280]]},
+      {"config":"measurements","split":"test","schema":177,"parts":[[17856,2979472]]},
+      {"config":"measurements","split":"train","schema":177,"parts":[[73280,12129294]]},
+      {"config":"measurements","split":"validation","schema":177,"parts":[[19968,3284494]]},
+      {"config":"members","split":"test","schema":178,"parts":[[27,2078]]},
+      {"config":"members","split":"train","schema":178,"parts":[[1530,6726]]},
+      {"config":"members","split":"validation","schema":178,"parts":[[78,2364]]},
+      {"config":"panels","split":"test","schema":179,"parts":[[2232,33766]]},
+      {"config":"panels","split":"train","schema":179,"parts":[[9160,96479]]},
+      {"config":"panels","split":"validation","schema":179,"parts":[[2496,25166]]},
+      {"config":"receipts","split":"test","schema":115,"parts":[[248,4583484]]},
+      {"config":"receipts","split":"train","schema":115,"parts":[[768,18237058]]},
+      {"config":"receipts","split":"validation","schema":115,"parts":[[224,5015906]]},
+      {"config":"rotors","split":"geometry","schema":180,"parts":[[2,520587]]}
     ]}
   },
   "schemas": [
@@ -776,6 +792,11 @@
     [["id","string"],["prompt","string"],["details","string"],["mesh","string"],["goal","string"],["support_nn","double"],["nominal_target","string"],["robust_target","string"],["nominal_short_passes","int32"],["robust_short_passes","int32"],["strict_contrast","bool"],["same_code","bool"],["nominal_primary","double"],["robust_primary","double"],["nominal_refined","double"],["robust_refined","double"]],
     [["mesh","string"],["span_angstrom","double"],["axial_angstrom","double"],["clock","int16"],["millionths","fixed_size_list<element: int32>[60]"]],
     [["mesh","string"],["span_angstrom","double"],["axial_angstrom","double"],["clock","int16"],["nominal_load_pn_nm","int16"],["setting","string"],["status","string"],["completion","double"],["initial_phase_teeth","double"],["peak_phase_teeth","double"],["ratio_fraction","double"],["peak_reaction_nn","double"],["min_r_over_sigma","double"],["energy_error_fraction","double"],["delivery_fraction","double"]],
-    [["mesh","string"],["partition","string"],["driver","string"],["follower","string"],["driver_teeth","int64"],["follower_teeth","int64"],["repeat_pitches","int64"],["follower_inertia_ev_ps2","double"]]
+    [["mesh","string"],["partition","string"],["driver","string"],["follower","string"],["driver_teeth","int64"],["follower_teeth","int64"],["repeat_pitches","int64"],["follower_inertia_ev_ps2","double"]],
+    [["rotor","string"],["mask","int16"],["rows","list<element: string>"],["canonical","int16"],["legacy_id","int16"],["rejected","string"],["removed","list<element: int32>"],["caps","list<element: fixed_size_list<element: int32>[2]>"],["cap_length_angstrom","double"],["atoms","int32"],["carbons","int32"],["hydrogens","int32"],["bonds","int32"],["inertia_amu_a2","double"],["radius_angstrom","double"],["center_change_angstrom","double"]],
+    [["id","string"],["candidate","int16"],["drive","string"],["case","string"],["driver_start","int16"],["clock","int16"],["cold","bool"],["span_angstrom","double"],["axial_angstrom","double"],["scale","double"],["pitch_ps","double"],["load_pn_nm","double"],["pitches","int16"],["requested_steps","int32"],["steps","int32"],["dt_ps","double"],["initial_phase_teeth","double"],["elapsed_ps","double"],["driver_turns","double"],["follower_turns","double"],["ratio_fraction","double"],["throughput","double"],["late_throughput","double"],["peak_speed_ratio","double"],["peak_phase_teeth","double"],["min_r_over_sigma","double"],["peak_reaction_nn","double"],["peak_motor_torque_pn_nm","double"],["rms_motor_torque_pn_nm","double"],["net_work_ev","double"],["positive_work_ev","double"],["load_work_ev","double"],["delta_driver_ev","double"],["delta_follower_ev","double"],["delta_contact_ev","double"],["delta_energy_ev","double"],["energy_error_ev","double"],["energy_error_fraction","double"],["delivery_fraction","double"],["work_vs_ideal","double"],["phase_std_teeth","double"],["ideal_work_ev","double"],["target_driver_rad_ps","double"],["torque_pn_nm","double"],["driver_inertia_ev_ps2","double"],["follower_inertia_ev_ps2","double"],["drag_ev_ps","double"],["status","string"],["reason","string"],["admissible","bool"],["credit","double"],["failures","list<element: string>"]],
+    [["stage","string"],["arm","string"],["slot","int16"],["candidate","int16"],["source","string"],["lane","int16"]],
+    [["id","string"],["stage","string"],["candidate","int16"],["build","struct<s8_mask: int16, h16_mask: int16, span: double, axial: double, clock: int16>"],["installation","struct<start: int8, span: double, axial: double, load: double, pitch: double, diameter: double>"],["labels","list<element: string>"],["speed_passed","int16"],["torque_passed","int16"],["passed","int16"],["score","double"],["work_tiebreak","double"]],
+    [["rotor","string"],["teeth","int16"],["source","string"],["origin","string"],["atomic_numbers","list<element: int8>"],["positions_angstrom","list<element: fixed_size_list<element: double>[3]>"],["bond_index","list<element: fixed_size_list<element: int32>[2]>"]]
   ]
 }

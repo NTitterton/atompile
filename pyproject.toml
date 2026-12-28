@@ -37,6 +37,7 @@ exclude = ["**/*.so", "**/*.dylib", "**/*.pyd", "**/*.pyc", "**/__pycache__/**"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "reports/table-guide.json" = "atompile/_assets/reports/table-guide.json"
+"reports/drive-selector-choices.json" = "atompile/_assets/reports/drive-selector-choices.json"
 "configs/rivals.json" = "atompile/_assets/configs/rivals.json"
 "examples/briefs/repair.json" = "atompile/_assets/examples/briefs/repair.json"
 "reports/joint-menu.json" = "atompile/_assets/reports/joint-menu.json"

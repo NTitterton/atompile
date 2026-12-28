@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import numpy as np
 
 from . import comparison as c
@@ -67,18 +69,41 @@ def intersect(test, refine, endurance):
     )
 
 
-def measure(db, name, left=None, right=None):
+def measure(db, name, left=None, right=None, *, selector=False):
     a, b, _ = c.plan(name, "test")
+    if selector:
+        from . import selector_results as sr
+
+        if name != "two-drives":
+            raise ValueError("Recorded policy choices require two-drives")
+        a, b = "league", "supervised"
+        doc = sr.load()
     left, right = left or a, right or b
     dual = name == "two-drives"
     single = "torque" if name in ("motor-league", "fixed-torque") else "speed"
     drives = c.DRIVES if dual else (single,)
     data, builds, sites = c.read(db, name, "test", with_keys=True)
-    if left == right or any(k not in data for k in (left, right)):
-        raise ValueError("Choose two distinct designs from " + ", ".join(sorted(data)))
+    if selector:
+        options = (*sr.MODELS, "fixed")
+        if any(
+            builds.get(role) != json.loads(code)
+            for role, code in doc["deployment"]["machines"].items()
+        ):
+            raise ValueError("Different hardware between choices and measurements")
+    else:
+        options = tuple(sorted(data))
+    if left == right or any(k not in options for k in (left, right)):
+        raise ValueError("Choose two distinct designs or policies from " + ", ".join(options))
 
     def decisions(view, label):
-        items = view[label]
+        if selector:
+            # Use only the original group's action. No repeat outcome enters the decision.
+            items = []
+            for group in range(len(view["new"]) // 4):
+                role = sr.assignment(doc, label, group)["roles"][0]
+                items.extend(view[role][4 * group : 4 * group + 4])
+        else:
+            items = view[label]
         values = [[row[d] for d in drives] for row in items] if dual else [[row] for row in items]
         return np.array([[[x[0] for x in starts] for starts in row] for row in values])
 
@@ -97,7 +122,10 @@ def measure(db, name, left=None, right=None):
         )
         for label, panels in observations.items()
     }
-    return dict(edition=name, left=left, right=right, results=results)
+    report = dict(edition=name, left=left, right=right, results=results)
+    if selector:
+        report["choices"] = sr.PIN
+    return report
 
 
 def show(report):

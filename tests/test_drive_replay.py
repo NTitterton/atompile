@@ -118,3 +118,118 @@ def test_unseated_pair_stays_unseated():
     result.update(status="completed")
     with pytest.raises(ValueError, match="Missing"):
         view.observation(None, "speed", "warm_forward", entry, None, None, None, None)
+
+
+def test_choose_published_installation(tmp_path, monkeypatch):
+    from dataclasses import asdict
+
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from atompile import guide, tables
+    from atompile.fetch import digest
+    from atompile.snapshot import Snapshot
+
+    root = tmp_path / "two-drives"
+    key = "data/panels/test/first.parquet"
+    file = root / key
+    file.parent.mkdir(parents=True)
+    stress = game.Installation(*player.EXAMPLE)
+    case = dict(
+        id="test.0001",
+        stage="test",
+        candidate=3,
+        build=dict(zip(player.FIELDS, player.MACHINE, strict=True)),
+        installation=asdict(stress),
+        labels=["catalog", "remount"],
+        passed=5,
+        speed_passed=4,
+        torque_passed=1,
+    )
+    cases = [
+        case,
+        dict(case, id="refine.0001", stage="refine"),
+        dict(case, candidate=4, labels=["new"], passed=7, speed_passed=3, torque_passed=4),
+    ]
+    pq.write_table(pa.Table.from_pylist(cases), file)
+    meta = dict(
+        config="panels", split="test", bytes=file.stat().st_size, rows=3, sha256=digest(file)
+    )
+    manifest = root / "manifest.json"
+    manifest.write_text(json.dumps(dict(counts={"panels": {"test": 3}}, files={key: meta})))
+    sha = digest(manifest)
+    db = Snapshot(root, sha256=sha)
+    monkeypatch.setattr(guide, "read", lambda: {"editions": {"two-drives": dict(manifest=sha)}})
+    calls = []
+    monkeypatch.setattr(tables, "obtain", lambda *a, **k: calls.append((a, k)))
+    args = ["simulation", "--role", "catalog", "--installation", "1", "--tables", str(tmp_path)]
+    packet = player.choose(parse(args))
+    assert not calls
+    assert packet["source"] == dict(
+        kind="two-drives",
+        manifest=sha,
+        id="test.0001",
+        role="catalog",
+        candidate=3,
+        archived_passed=dict(speed=4, torque=1),
+        original=list(player.MACHINE),
+    )
+    assert tuple(packet["machine"]) == player.MACHINE and packet["installation"] == stress.vector
+    other = player.choose(parse([*args, "--rows", "64", "963", "--panel", "refine", "--download"]))
+    assert calls == [(("two-drives",), dict(tables=[("panels", "test")], out=tmp_path, limit_mb=2))]
+    assert other["installation"] == packet["installation"]
+    assert other["source"]["id"] == "refine.0001"
+    assert other["machine"][0] == 64 and other["source"]["original"] == list(player.MACHINE)
+    assert player.panel_request(db, "remount", "test", 1)[2]["candidate"] == 3
+    assert player.panel_request(db, "new", "test", 1)[2]["archived_passed"] == dict(
+        speed=3, torque=4
+    )
+    with pytest.raises(ValueError, match="Expected one"):
+        player.panel_request(db, "ancestor", "test", 1)
+    for flags in [["--installation", "1"], ["--tables", str(tmp_path)], ["--download"]]:
+        with pytest.raises(ValueError, match="require --role"):
+            player.choose(parse(["result", *flags]))
+    for panel, n in player.SIZES.items():
+        with pytest.raises(ValueError, match="installation must"):
+            player.choose(
+                parse(
+                    [
+                        "result",
+                        "--panel",
+                        panel,
+                        "--installation",
+                        str(n),
+                        "--role",
+                        "model",
+                        "--download",
+                    ]
+                )
+            )
+    assert len(calls) == 1
+    manifest.write_bytes(manifest.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="Different snapshot"):
+        player.choose(parse(args))
+
+
+def test_published_role_rejects_ambiguous_or_inconsistent_rows():
+    from types import SimpleNamespace
+
+    import pyarrow as pa
+
+    def check(rows):
+        db = SimpleNamespace(batches=lambda *args: [pa.RecordBatch.from_pylist(rows)])
+        player.panel_request(db, "mount", "endurance", 0)
+
+    example = dict(
+        id="endurance.0000",
+        stage="endurance",
+        labels=["mount"],
+        build={},
+        passed=7,
+        speed_passed=4,
+        torque_passed=4,
+    )
+    with pytest.raises(ValueError, match="Expected one"):
+        check([example, example])
+    with pytest.raises(ValueError, match="Inconsistent"):
+        check([example])

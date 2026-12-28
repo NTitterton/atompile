@@ -1,0 +1,26 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "3a3427b852a7fdd028d98cc2d8e8e627ade4e886eca0b03186fd07ba8fc35a0c",
+    "files": 17,
+    "bytes": 5164176,
+    "experiment": "gpt-oss-drive-selector-v1"
+  },
+  "dataset": "ab62ead6c4ba0f931a4a6a4e511cec2693c1607e838eff516c01e6d31e18047f",
+  "sources": {
+    "README.md": "c72a051e09a0ed5f141470ad2c625acce5da886198ed98108a77e50189b137aa",
+    "settings.json": "40a29fe3805fed785b5bad3025714fe82d9682efc4063a9e776c6deab42db75d",
+    "hardware.json": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+    "training.json": "35554e1cf7afd912e6a01ac4e23a6cd86cbcfcb9ecd78f6a06ad5a32699db56a",
+    "choices.json": "21701121811496841ebec9a675505b0604e43ebcc9fa7d947c7b6318c9f564a8",
+    "results.json": "86c7eaa7e5fea11bbe6f73fdcf49bc4afc0ae6ed1cfe3160a1a8d42382e2ec18"
+  },
+  "adapters": {
+    "supervised": "879afea7fc936c94762b8ec15652f912ca822f1516d54dc3e58f86a36f117bd5",
+    "direct": "3bc0232d699c34320780b23b27ba5299bc64827cf471d7a3f903fbf78947657d",
+    "league": "e5b83cfd66cbf971db5bfefe87bfff1ffc8b41e93dcca7c29e1805111fd3e467"
+  },
+  "package": "bf8d702f2a63c7591a972b0d332332b6f3b3d656e1390836630c6eb75ececd31",
+  "reader": "a0459ead9bb20462b761279ce0446d68086d06c07273b7b5ddd67c97dbe4f6d1",
+  "analysis": "899770fef27574c779d2ee4f30b362429015b4564d7c0d9d84e577b19c196f8d"
+}

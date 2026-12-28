@@ -1,0 +1,196 @@
+{
+  "audit": "Reconstruct objectives and panel scores. Load all PEFT factors into the GPT-OSS module tree. Check delta operators only. No base weights or new inference.",
+  "model": {
+    "kind": "adapter",
+    "sha256": "3a3427b852a7fdd028d98cc2d8e8e627ade4e886eca0b03186fd07ba8fc35a0c",
+    "files": 17,
+    "bytes": 5164176,
+    "experiment": "gpt-oss-drive-selector-v1"
+  },
+  "recovery": {
+    "dataset": "ab62ead6c4ba0f931a4a6a4e511cec2693c1607e838eff516c01e6d31e18047f",
+    "menus": 382,
+    "questions": 1429,
+    "requests": 48,
+    "predictions": 192,
+    "replay": {
+      "supervised": {
+        "updates": 144,
+        "seen": 1146,
+        "tokens": 1686729,
+        "pairs": 0,
+        "max_mean_error": 9.743110762627794e-09,
+        "tester_mean_peak": 0.21858638743455497
+      },
+      "direct": {
+        "updates": 240,
+        "seen": 1910,
+        "tokens": 2811215,
+        "pairs": 40100,
+        "max_mean_error": 4.581694301730721e-09,
+        "tester_mean_peak": 0.21858638743455497
+      },
+      "league": {
+        "updates": 240,
+        "seen": 1910,
+        "tokens": 2811215,
+        "pairs": 40100,
+        "max_mean_error": 7.831583347106541e-09,
+        "tester_mean_peak": 0.4650817519145393
+      }
+    },
+    "panels": {
+      "test": 192,
+      "refine": 24,
+      "endurance": 32
+    }
+  },
+  "peft": "0.22.0",
+  "transformers": "5.27.1",
+  "config": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+  "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+  "prompts": [
+    {
+      "tokens": 352,
+      "sha256": "6431fd8acc5401fcb596368a9bd94dd949821fb2863c3311a171ff65386290d8"
+    },
+    {
+      "tokens": 352,
+      "sha256": "2be54772be320065ae846736a98ace4652b1b1653ee15a881ee36561976af48e"
+    },
+    {
+      "tokens": 352,
+      "sha256": "9088f1d7d0ac0a70f67662832203ab1df849654cca0b0bcfea2066c58b002ef2"
+    },
+    {
+      "tokens": 352,
+      "sha256": "b7fb92da6b2756078f185865a7cd648d987c9957fef453dad85aa0b131f653a3"
+    },
+    {
+      "tokens": 352,
+      "sha256": "1d0810058e7183ec299b048c23465e709f912750a8b61d6c5c95307c9f392932"
+    },
+    {
+      "tokens": 356,
+      "sha256": "db2efee43d945f9092ee93f2cf204657c5689839c3f123397590589948758b2f"
+    }
+  ],
+  "operators": {
+    "supervised": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "direct": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "league": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    }
+  },
+  "shapes": {
+    "base_model.model.model.layers.35.self_attn.q_proj.lora_A.weight": [
+      16,
+      2880
+    ],
+    "base_model.model.model.layers.35.self_attn.q_proj.lora_B.weight": [
+      4096,
+      16
+    ],
+    "base_model.model.model.layers.35.self_attn.k_proj.lora_A.weight": [
+      16,
+      2880
+    ],
+    "base_model.model.model.layers.35.self_attn.k_proj.lora_B.weight": [
+      512,
+      16
+    ],
+    "base_model.model.model.layers.35.self_attn.v_proj.lora_A.weight": [
+      16,
+      2880
+    ],
+    "base_model.model.model.layers.35.self_attn.v_proj.lora_B.weight": [
+      512,
+      16
+    ],
+    "base_model.model.model.layers.35.self_attn.o_proj.lora_A.weight": [
+      16,
+      4096
+    ],
+    "base_model.model.model.layers.35.self_attn.o_proj.lora_B.weight": [
+      2880,
+      16
+    ]
+  },
+  "package": "bf8d702f2a63c7591a972b0d332332b6f3b3d656e1390836630c6eb75ececd31",
+  "targets": "957df36c788f4384fad87a91def8b963b66c21286b07b76131725001456ee3ed",
+  "script": "e7ea4ce7f96434e9aaffab9a0ef7f2cbde6b5d0a74dc5a140d8d939e81a53d85",
+  "probe": "0e2900256e3e312dd8e329631050faff5591b59d2f4473430aeba677b62a7c52"
+}

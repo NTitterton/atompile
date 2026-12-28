@@ -110,6 +110,18 @@ def test_a_viewer_can_read_the_bonds_and_closest_sites(recording, capsys):
         caps = geometry["source_index"] == -1
         assert caps.sum() == len(geometry["follower_caps"]) > 0
         assert (z[caps] == 1).all() and not caps[:split].any()
+        assert not np.any((bonds[:, 0] < split) != (bonds[:, 1] < split))
+        degree = np.bincount(bonds.ravel(), minlength=n)
+        for name, start, end in (("S8", 0, split), ("H16", split, n)):
+            part = rows.material(name)[0]
+            source = geometry["source_index"][start:end]
+            retained = source >= 0
+            assert np.all(np.diff(source[retained]) > 0)
+            before = np.bincount(part.bonds.ravel(), minlength=len(part.atoms))
+            assert np.array_equal(degree[start:end][retained], before[source[retained]])
+        assert (degree[caps] == 1).all()
+        # Preserve the original coordination, including the three-neighbor S8 carbons.
+        assert np.count_nonzero((z[:split] == 6) & (degree[:split] == 3)) == 864
     # Complex multiplication checks the independent z rotation convention.
     expected = body.copy()
     for idx, name in ((slice(None, split), "driver"), (slice(split, None), "follower")):

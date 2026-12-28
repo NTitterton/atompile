@@ -1,0 +1,51 @@
+{
+  "dataset": "ab62ead6c4ba0f931a4a6a4e511cec2693c1607e838eff516c01e6d31e18047f",
+  "protocol": "b6f88c38d6000ee8326b33255d1870889729720b69895f976eb5210ef261fda6",
+  "selection": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+  "counts": {
+    "rotors": {
+      "geometry": 2
+    },
+    "masks": {
+      "geometry": 2048
+    },
+    "members": {
+      "train": 1530,
+      "validation": 78,
+      "test": 27
+    },
+    "panels": {
+      "train": 9160,
+      "validation": 2496,
+      "test": 2232
+    },
+    "measurements": {
+      "train": 73280,
+      "validation": 19968,
+      "test": 17856
+    },
+    "receipts": {
+      "train": 768,
+      "validation": 224,
+      "test": 248
+    }
+  },
+  "package": "360ff98c65a7bde3a4b5308b6171f88cecbdf459934aeb0926c00235e817df59",
+  "reports": {
+    "plan.json": "b6f88c38d6000ee8326b33255d1870889729720b69895f976eb5210ef261fda6",
+    "two-drive-verifier.json": "be1466797608a35b1559c2f4d229973f5cd76d1edeb0aa312adcfab6c728439e",
+    "rivals.json": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "motor-league.json": "e3d98d4c96ab2aa8072c701022c1965555cd99bfcda2281b4a2106e583df4e3c",
+    "robust.json": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+    "joint-design.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "selection.json": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+    "results.json": "b647608ce5d59944ec2b9dc648cdc5e22974dc040135bd8d138b4f3b16cb3eb5",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "repair-league.json": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "motor-online.json": "1ac66a7a3c041283fb238463cc52032576227061e8dbd1e01aef3216844dfbac",
+    "designer-known.json": "a6ee4d9c8145304fb18e9c37e2edc922c0108cf032d8f3a6660f610d512bf4db",
+    "motor-known.json": "4d9208a88fe1fd833a06ae4b3ae0b6b1319a3d3d6c68832dc1ff11e08049c595"
+  }
+}

@@ -48,10 +48,99 @@ EXAMPLE = (
 MACHINE = (0, 963, 81.5, -5.75, 5)
 
 
+ROLES = ("new", "catalog", "mount", "model", "known", "opening", "ancestor", "recut", "remount")
+SIZES = dict(test=192, refine=24, endurance=32)
+
+
+def panel_request(db, role, panel, number):
+    """Use the committed hardware and measured installation, without reading solution trajectories."""
+    if (
+        role not in ROLES
+        or panel not in SIZES
+        or type(number) is not int
+        or not 0 <= number < SIZES[panel]
+    ):
+        raise ValueError("Unknown design or installation for this panel")
+    identifier = f"{panel}.{number:04}"
+    matches = []
+    for batch in db.batches("panels", "test"):
+        matches.extend(
+            r for r in batch.to_pylist() if r["id"] == identifier and role in r["labels"]
+        )
+    if len(matches) != 1:
+        raise ValueError(f"Expected one {role} design for {identifier}")
+    r = matches[0]
+    counts = {kind: r[kind + "_passed"] for kind in rows.DRIVES}
+    if (
+        r["stage"] != panel
+        or set(r["build"]) != set(FIELDS)
+        or any(type(n) is not int or not 0 <= n <= 4 for n in counts.values())
+        or sum(counts.values()) != r["passed"]
+    ):
+        raise ValueError("Inconsistent panel row")
+    design = rows.Design(*(r["build"][k] for k in FIELDS))
+    stress = game.Installation(**r["installation"])
+    source = dict(
+        kind="two-drives",
+        manifest=db.sha256,
+        id=identifier,
+        role=role,
+        candidate=r["candidate"],
+        archived_passed=counts,
+    )
+    return design, stress, source
+
+
+def published(args):
+    from atompile import guide, tables
+    from atompile.snapshot import Snapshot
+
+    name = "two-drives"
+    number = 0 if args.installation is None else args.installation
+    if not 0 <= number < SIZES[args.panel]:
+        raise ValueError(f"{args.panel} installation must be 0 to {SIZES[args.panel] - 1}")
+    root = args.tables or tables.DEFAULT
+    editions = guide.read()["editions"]
+    if name not in editions:
+        raise ValueError("Use the AtomPile release containing Two Drives")
+    if args.download:
+        tables.obtain(name, tables=[("panels", "test")], out=root, limit_mb=2)
+    if not (root / name / "manifest.json").is_file():
+        raise ValueError("Missing Two Drives panels. Supply --download or --tables DIRECTORY")
+    db = Snapshot(root / name, sha256=editions[name]["manifest"])
+    if args.selector is None:
+        return panel_request(db, args.role, args.panel, number)
+    from atompile import selector_results
+
+    choice = selector_results.assignment(selector_results.load(), args.selector, number // 4)
+    design, stress, source = panel_request(db, choice["roles"][0], args.panel, number)
+    if design.vector != [choice["machine"][k] for k in FIELDS]:
+        raise ValueError("Different selected and measured hardware")
+    return design, stress, dict(source, selector=choice)
+
+
 def configure(parser):
     parser.add_argument("dest", type=Path, help="New directory for the machine and measurements")
-    parser.add_argument(
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument(
         "--request", type=Path, help="Use a repair brief or a saved two-drive request"
+    )
+    inputs.add_argument("--role", choices=ROLES, help="Use a published Two Drives design")
+    inputs.add_argument(
+        "--selector",
+        choices=("base", "supervised", "direct", "league", "fixed"),
+        help="Use the recorded machine for this group of four from the drive selector",
+    )
+    parser.add_argument(
+        "--installation",
+        type=int,
+        help="Zero-based panel index with --role or --selector (default 0)",
+    )
+    parser.add_argument("--tables", type=Path, help="Parent of the two-drives dataset folder")
+    parser.add_argument(
+        "--download",
+        action="store_true",
+        help="Fetch missing public panels (2 MB shard limit)",
     )
     parser.add_argument(
         "--rows",
@@ -105,7 +194,15 @@ def request(value):
 
 def choose(args):
     session.configure()
-    if args.request is not None:
+    if (
+        args.role is None
+        and args.selector is None
+        and (args.installation is not None or args.tables is not None or args.download)
+    ):
+        raise ValueError("--installation, --tables and --download require --role or --selector")
+    if args.role is not None or args.selector is not None:
+        design, stress, source = published(args)
+    elif args.request is not None:
         design, stress = request(command.read(args.request))
         source = dict(kind="file", sha256=digest(args.request))
     else:
@@ -353,6 +450,20 @@ def run(args):
     print(
         f"S8 and H16   {report['geometry']['sites']:,} atoms   {report['geometry']['bonds']:,} bonds"
     )
+    source = report["source"]
+    if source["kind"] == "two-drives":
+        if "selector" in source:
+            pick = source["selector"]
+            print(f"Selector  {pick['policy']}    group {pick['group']}    action {pick['action']}")
+        passes = source["archived_passed"]
+        print(
+            f"Archive   {source['id']}   {source['role']}   {passes['speed']}/4 at speed   {passes['torque']}/4 with torque"
+        )
+        print(
+            "Fresh simulation"
+            if source["original"] == packet["machine"]
+            else "Fresh simulation after your edits"
+        )
     for key, label in (("speed", "Prescribed speed"), ("torque", "Steady torque")):
         print(f"{label:18} {report['passed'][key]}/4 passed")
         for name in steady.CASES:

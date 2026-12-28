@@ -59,7 +59,7 @@ On a repeat of this example on the Spark, the largest force occurred **before** 
 
 `closest` minimizes the distance divided by the contact diameter for those elements. `phase` selects the largest absolute tracking error in teeth. Use `initial` and `final` for the first and last measured steps, including early stops. To choose an exact stored step instead, replace `--at closest` with `--step 0` or another integer from the `steps` array. Missing steps are rejected. A start that never seated has no poses to export. The default is the closest approach for `torque` and `cold_reverse`.
 
-- Open `pair.mol` in a viewer that reads V3000 records. It supplies every covalent bond. The driver comes first. The two rotors make contact without sharing any bonds. `pair.xyz` contains the same atoms in Å. A viewer that guesses bonds from distances alone may draw an extra bond between rotors.
+- Open `pair.mol` in a viewer that reads V3000 records. The single-bond code records connectivity. Keep the supplied hydrogens and turn off automatic addition of hydrogens. The original S8 has 864 carbon sites with three neighbors. The driver comes first. The two rotors make contact without sharing any bonds. `pair.xyz` contains the same atoms in Å. A viewer that guesses bonds from distances alone may draw an extra bond between rotors.
 - Use `geometry.npz` for full-precision coordinates, zero-based bonds and the cut history. `source_index` points into each original rotor. A new cap has index −1. Each row of `driver_caps` or `follower_caps` names the retained and deleted carbon in original order. `positions_angstrom` gives the installed positions, while `body_angstrom` contains the two local frames.
 - Read `pose.json` for the stored measurements, pass decision, failure reasons and file hashes. The nearest pair has both combined zero-based indices and one-based MOL numbers. `request.json` repeats the original input for `nanollm drives`. Keep Tom Moore's included license with the parts.
 
@@ -228,6 +228,107 @@ Every winner used **H16 mask 963**. Two had a cut on the S8 driver. New removed 
 New came from the second final machine of the fixed-speed repair league in report order. Its **Ancestor** has the intact S8 driver, spacing 81.975 Å, axial offset −2.5 Å and clock zero. **Recut** changes only the driver to mask 832. **Remount** keeps the intact S8 on the new axes. These three controls bring the test to nine distinct machines. The comparisons with them isolate changes relative to one parent. New and Catalog have different parents and mountings.
 
 These 19,968 starts were used to select hardware. The test uses a fresh set of 192 installations.
+
+## Did the additional tooth choices help?
+
+**The test did not establish a gain from the wider search.** New passed all eight starts at 13 of 192 unseen installations. Catalog passed at 9. Both passed at 4, only New at 9 and only Catalog at 5. The paired difference was **+2.08 percentage points** with a 90% interval from −1.04 to +5.21. The [nine machines](https://github.com/NTitterton/atompile/commit/04a0140cee0c3fb281f156c9ce1b2a4084bd9a87) and the [model decisions](https://github.com/NTitterton/atompile/commit/bb52bae5eb15f00f41d0009a2a06d0ea4afdd1d3) were fixed publicly before the first test launch.
+
+Here are the [results](../reports/two-drives.json). Each drive contributes 768 starts. The last two columns count complete installations on two overlapping subsets of the 192. The finer step covers 24 sites and the longer run covers 32.
+
+| Machine | All eight / 192 | Speed passes | Torque passes | Joint score | 2.5 fs / 24 | 48 pitches / 32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| New | 13 | 653 | 343 | 0.3581 | 2 | 3 |
+| Catalog | 9 | 722 | 320 | 0.3626 | 1 | 1 |
+| Mount | 15 | 693 | 332 | 0.3727 | 1 | 1 |
+| Model | 8 | 722 | 333 | 0.3643 | 1 | 0 |
+| Known | 6 | 666 | 301 | 0.3304 | 1 | 2 |
+| Opening | 12 | 639 | 376 | 0.3617 | 1 | 2 |
+| Ancestor | 17 | 653 | 370 | 0.3773 | 3 | 4 |
+| Recut | 2 | 639 | 268 | 0.3005 | 0 | 0 |
+| Remount | 11 | 591 | 341 | 0.3320 | 1 | 1 |
+
+New gained 23 torque passes over Catalog while losing 69 prescribed-speed passes. Its overall joint score was 0.0046 lower (90% interval −0.0254 to +0.0176). **Reverse from rest under torque** was especially difficult for New. Only 23 of 192 passed, against 102, 114 and 104 for the other three torque starts. The shafts finished all 768 torque runs. The support limit failed on 395, late speed on 190 and clearance on 182. Failures overlap.
+
+### When did the new cut help?
+
+The four versions of one parent tell a different part of the story. On the original axes the new cut reduced the mean joint score from 0.3773 (Ancestor) to 0.3005 (Recut), a change of −0.0768 with a paired 90% interval of −0.0990 to −0.0563. On the new axes the same cut raised it from 0.3320 (Remount) to 0.3581 (New), a change of +0.0260 with an interval of +0.0036 to +0.0475.
+
+The effect of the tooth cut changed sign with shaft placement. Jointly changing both left the score below the unmodified parent by 0.0192 (interval −0.0446 to +0.0052). The parent passed the most complete installations of the nine in this test. It was a diagnostic control outside the selector's six-machine menu. Picking it now would require another independent test.
+
+### Where did the energy go?
+
+Only compare output and supply directly on the **same passing starts**. Supply includes positive input work and any net decrease in mechanical energy. The table sums energy in eV across those shared starts. The fraction is total brake work divided by total supply.
+
+| Drive | Shared starts | Machine | Supply, eV | Brake work, eV | Fraction |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Prescribed speed | 626 | New | 41,915.06 | 27,582.31 | 65.805% |
+| Prescribed speed | 626 | Catalog | 39,806.77 | 27,019.73 | 67.877% |
+| Steady torque | 216 | New | 7,600.11 | 7,546.76 | 99.298% |
+| Steady torque | 216 | Catalog | 7,511.18 | 7,449.06 | 99.173% |
+
+At prescribed speed New needed 5.30% more supply for 2.08% more brake work. The delivered fraction fell by 2.07 percentage points (90% interval −2.37 to −1.76). Under torque New delivered 1.31% more work and used 1.18% more supply. Its delivered fraction rose by 0.125 points (+0.061 to +0.194).
+
+Those high torque fractions apply to just 216 of 768 starts, across 103 installations. The brake can collect almost all the supplied energy while the shaft runs slowly. Average output speed on these starts was 93.70% of target for New and 92.56% for Catalog. None of these fractions account for a real motor, a bearing or flexible teeth.
+
+### Which passes lasted?
+
+Of the 24 installations tested three ways, New passed every start on **5 and 8**, Catalog on **5**, and Ancestor on **0, 7 and 11**. These are zero-based installation numbers. At each of those sites the same eight starts passed at 5 fs for 16 pitches, at 2.5 fs for 16 pitches and at 5 fs for 48 pitches. The tests vary one setting at a time.
+
+Compare each repeat with its own subset of the first run. Lost means a pass turned into a failure. Gained means a failure turned into a pass. The finer runs cover 96 starts per drive, the longer runs 128.
+
+| Repeat | Machine | Drive | First passes | Lost | Gained | Repeat passes |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Finer | New | Speed | 79 | 1 | 2 | 80 |
+| Finer | New | Torque | 47 | 0 | 3 | 50 |
+| Finer | Catalog | Speed | 85 | 1 | 3 | 87 |
+| Finer | Catalog | Torque | 39 | 5 | 3 | 37 |
+| Longer | New | Speed | 105 | 8 | 0 | 97 |
+| Longer | New | Torque | 58 | 11 | 0 | 47 |
+| Longer | Catalog | Speed | 116 | 10 | 0 | 106 |
+| Longer | Catalog | Torque | 47 | 17 | 3 | 33 |
+
+The complete successes for New and Catalog survived both checks on their respective subsets. The individual starts show why that count can be misleading. Catalog lost 17 of its 47 torque passes in the longer runs. Three other starts then passed. The [mounting study](mounting-repeats.md) records when specific limits fail and how output speed changes during a long run.
+
+## Compare the recorded machines
+
+Use the [standalone reader](data.md#install-just-the-reader) and the [Two Drives branch](https://huggingface.co/datasets/nicktitterton/atompile/tree/two-drives). The first command retrieves the test panels and measurements. The comparisons that follow use that copy. They do not run the simulator.
+
+```sh
+atompile compare two-drives --download
+atompile compare two-drives --left new --right ancestor --json
+atompile compare two-drives --left recut --right ancestor
+atompile compare two-drives --left new --right remount
+atompile compare two-drives --repeats
+```
+
+The default is New against Catalog. Keep the parent mounting to compare Recut with Ancestor. Keep the new one to compare New with Remount. The last command counts which pass decisions changed on the second and third measurements. The [selector comparison](drive-selector.md#replay-the-selector-without-a-model) applies saved choices to the same physical outcomes.
+
+### Simulate one of the nine candidates
+
+With a C11 compiler, give the drive command a new output directory. Use `--download` once if you have not retrieved the test panels. Installation IDs start at zero. Choose `new`, `catalog`, `mount`, `model`, `known`, `opening`, `ancestor`, `recut` or `remount`.
+
+```sh
+nanollm drives artifacts/first --role new --installation 0 --download
+nanollm drives artifacts/parent --role ancestor --installation 0
+nanollm drives artifacts/finer --role new --installation 0 --panel refine
+nanollm drives artifacts/longer --role new --installation 0 --panel endurance
+```
+
+Open `drives.html` in any of these directories. The comparison pairs the same direction, starting condition and physical installation across both drives. Use `--rows 0 963` to try restoring the original S8 on the selected axes. This last change defines another machine. The archived readings apply to the original selection. Different platforms can also change the fresh measurements. For a molecular viewer, [export the pose](#open-one-frame-in-a-molecular-viewer).
+
+### Inspect a passing and a failing start
+
+Take installation 5, the first one where New passed every start in all three panels. Catalog also passed every one there. For a contrasting example use installation 0, the first one in the test. New passed seven times. When the steady motor reversed from rest, the output reached 96.27% of the target in the second half and the closest pair stayed above 0.68 contact diameters. Yet **the reaction peaked at 9.27 nN**, exceeding the 8 nN limit. Ancestor and the [selector's choice](drive-selector.md#replay-the-selector-without-a-model) both passed all eight starts there.
+
+```sh
+nanollm drives artifacts/new-5 --role new --installation 5 --download
+nanollm drives artifacts/catalog-5 --role catalog --installation 5
+nanollm pose artifacts/new-5 artifacts/new-5-peak --at largest
+nanollm pose artifacts/first artifacts/first-contact
+nanollm pose artifacts/first artifacts/first-peak --at largest
+```
+
+The last two commands use `artifacts/first` from the preceding example. Compare the events in `pose.json`. On the Spark the nearest atoms at peak reaction on the two New builds had the **same MOL IDs, 1975 and 11744**. At installation 5 the peak was 7.73 nN. At installation 0 it came one integration step before the closest approach. The peak force acts across the whole interface.
 
 ## Reproduce the search
 

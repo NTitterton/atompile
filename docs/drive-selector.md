@@ -116,7 +116,7 @@ The policies can encounter familiar hardware. The new installation errors and op
 
 [Validation chose six different machines](two-drives.md#which-machines-survived-validation). Each of New, Catalog and Mount appeared exactly once in the 1,429 training prompts, each with eight installations. The exact builds for Model, Known and Opening were absent. This check compares both masks, both shaft positions and the register. All six share the same follower. None of the 192 test installation vectors occurs among the 36 training vectors.
 
-Known and Opening tied on validation score. Opening had the higher work tie break, so the fixed policy uses Opening for every group. This baseline uses the 32 validation installations. The model will receive the physical machines and the four operating conditions in each group without the labels or validation scores.
+Known and Opening tied on validation score. Opening had the higher work tie break, so the fixed policy uses Opening for every group. This baseline uses the 32 validation installations. The model received the physical machines and the four operating conditions in each group without the labels or validation scores.
 
 ## What did each policy choose?
 
@@ -158,6 +158,39 @@ The intervention diagnoses numerical sensitivity. It changes no deployed picks a
 python scripts/workshop/check_selector_precision.py --verify
 ```
 
+## Did the opponent improve selection?
+
+**We did not detect an improvement over supervision.** Each answer picked one of six complete machines for four installations. In the [test on 48 new groups](../reports/drive-selector.json), self-play scored higher on seven groups, tied on 33 and scored lower on eight. Its mean change was −0.00098 with a paired 90% interval of −0.01302 to +0.01107.
+
+| Policy | Mean score | All eight / 192 | Speed passes / 768 | Torque passes / 768 | Score after randomly reassigning its choices |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original GPT-OSS-120B | 0.35352 | 8 | 694 | 328 | 0.36033 |
+| Supervised | 0.36003 | 12 | 670 | 340 | 0.36013 |
+| Uniform tester during updates | 0.36491 | 12 | 688 | 337 | 0.36156 |
+| Self-play | 0.35905 | 11 | 673 | 342 | 0.36145 |
+| Opening on every group | 0.36165 | 12 | 639 | 376 | 0.36165 |
+| Uniform over the six options | 0.35829 | 10.5 | 682.5 | 334.2 | 0.35829 |
+| Highest score on each group in hindsight | 0.44141 | 31 | 717 | 391 | 0.36304 |
+
+Uniform action counts are expectations. The last column keeps each policy's choice frequencies and averages over random assignments to groups. For self-play this was 0.00240 above the actual score. There is little evidence here that it learned which mounting suited which conditions. **Choosing with hindsight left room to improve** even on this small menu. That row uses all the test outcomes to maximize joint score. It was unavailable to every deployed policy.
+
+The uniform tester during updates is a control for the additional training. It outscored self-play by 0.00586 (90% interval +0.00098 to +0.01172). Opening outscored self-play by 0.00260 (−0.02279 to +0.02572). These are secondary comparisons on the same groups. They do not include variation from training another model.
+
+### How sensitive was the ranking?
+
+The [original answers](https://github.com/NTitterton/atompile/commit/bb52bae5eb15f00f41d0009a2a06d0ea4afdd1d3) stay fixed throughout. On the same six groups, reducing the step from 5 to 2.5 fs reversed the sign of the mean difference. In the longer repeat, three groups scored worse under self-play and five tied.
+
+| Repeat | Groups | Self-play minus supervised at 5 fs and 16 pitches | On repeat |
+| --- | ---: | ---: | ---: |
+| 2.5 fs, 16 pitches | First 6 | −0.00521 | +0.02344 |
+| 5 fs, 48 pitches | First 8 | −0.00391 | −0.02148 |
+
+Only three groups had different scores under the two policies in each of these comparisons. In group 3, counting from zero, the difference changed from −0.12500 to +0.04688 under refinement. These are sensitivity checks on overlapping subsets.
+
+Using all query positions in the [last attention block](#why-did-five-choices-change) would have raised the primary self-play and supervised means to 0.36133 and 0.36230. Their difference was unchanged. It would have lowered the uniform-tester result to 0.36263, making its margin over self-play 0.00130.
+
+The [next study](shims.md) offers each model one correction per installation and uses 1,536 independent training installations. This changes the information available at deployment and the allowed actions. Compare its policies to one another.
+
 ## What enters the language model?
 
 The [input builder](../src/nanollm/workshop/drive_selection.py) converts the two masks to row names. It writes shaft spacing and axial displacement in Å to six decimals. Each installation has a starting tooth, errors in those two positions, target pitch period, load and contact scale. Those five continuous values appear in the prompt to five, five, four, three and six decimals respectively. Simulation uses the original coordinates at full precision. Names of searches, earlier scores, whether the machine is the current one and alternative machines are absent.
@@ -195,11 +228,37 @@ python scripts/workshop/selector.py measure --selection "$CHOICES" --choices "$A
 python scripts/workshop/selector.py measure --selection "$CHOICES" --choices "$ANSWERS" --verify
 ```
 
+## Replay the selector without a model
+
+[Inspect one group](../examples/assembly/choices.html) or use the [AtomPile reader](data.md#install-just-the-reader). The reader checks the [published logits](../reports/drive-selector-choices.json) against the chosen actions, joins all four installations in each group to the physical measurements, and reports the paired score change. It keeps the four installations together when resampling.
+
+```sh
+atompile compare two-drives --selector --download
+atompile compare two-drives --selector --right direct
+atompile compare two-drives --selector --right fixed --json
+atompile compare two-drives --selector --panel refine
+atompile compare two-drives --selector --panel endurance
+atompile compare two-drives --selector --repeats
+```
+
+The default comparison is self-play (`league`) minus `supervised`. The comparison also accepts the frozen `base`, uniform-tester training (`direct`), the validation winner (`fixed`), expected uniform play (`uniform`) and hindsight selection (`oracle`). The repeats hold the decisions fixed. The oracle and the expected uniform choice are comparison values.
+
+With a C11 compiler, [launch all eight starts](two-drives.md#simulate-one-of-the-nine-candidates) on the first installation. The model's decision covers installations 0 through 3. Only the requested member of the group runs.
+
+```sh
+nanollm drives artifacts/league-choice --selector league --installation 0 --download
+nanollm drives artifacts/supervised-choice --selector supervised --installation 0
+```
+
+On the Spark the [exported adapter](https://huggingface.co/nicktitterton/nanollm/tree/drive-selector) picked the third option, Mount, for the first group. A fresh single-menu prediction matched all six recorded self-play scores exactly. The second calculation also picked Mount. Other batch shapes or GPU kernels can affect the result.
+
+Only **installation 0** passed all eight starts on all three panels for the self-play, supervised and uniform-tester policies. All three chose Mount for that group. The unmodified model picked Catalog for the group and passed all three panels on installation 5 in the following group. Using the fixed validation choice everywhere passed all three on installation 11. These counts cover just 24 installations with both repeats. The [individual machines](two-drives.md#which-passes-lasted) sometimes succeeded on different sites.
+
 ## Try the selector
 
 The [reader](../src/nanollm/workshop/drive_player.py) accepts two to six complete machines and four or eight distinct installations. The model picks one machine to use on every installation. Its action is a zero-based position in the displayed menu, ordered by the SHA-256 of each compact machine description. Reordering the input JSON list does not give an option priority.
 
-The commands below describe the release interface. Recorded choices require the deployment report. Fresh inference requires the verified selector export and the [GPU setup](training.md#execution). The `--demo` example also uses the `rl` extra. Both use a source checkout with the `train` extra and a new directory for each answer.
+Recorded choices require the [deployment report](../reports/drive-selector-choices.json). Fresh inference requires the verified selector export and the [GPU setup](training.md#execution). The `--demo` example also uses the `rl` extra. Both use a source checkout with the `train` extra and a new directory for each answer.
 
 ```sh
 python scripts/workshop/select_machine.py artifacts/pick --recorded 0

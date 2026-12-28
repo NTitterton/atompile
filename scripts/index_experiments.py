@@ -556,7 +556,101 @@ def motor_adapter(folder, reports):
     return receipt
 
 
+def selection_adapter(folder, reports):
+    release = read(reports / "drive-selector-export.json")
+    checked = read(reports / "drive-selector-audit.json")
+    inputs = {
+        "README.md": Path("cards/drive-selector.md"),
+        "settings.json": Path("configs/drive-selector.json"),
+        "hardware.json": reports / "two-drives-selection.json",
+        "training.json": reports / "drive-selector-fit.json",
+        "choices.json": reports / "drive-selector-choices.json",
+        "results.json": reports / "drive-selector.json",
+    }
+    pins = {k: digest(p) for k, p in inputs.items()}
+    code = Path("src/nanollm/workshop")
+    catalog = read(reports / "two-drives-dataset.json")
+    fit = read(inputs["training.json"])
+    plan = read(inputs["choices.json"])
+    results = read(inputs["results.json"])
+    receipt = integrity.verify(folder, sha256=release["model"]["sha256"])
+    if (
+        receipt != release["model"]
+        or checked["model"] != receipt
+        or receipt["experiment"] != integrity.DRIVE_SELECTOR
+        or pins != release["sources"]
+        or any(digest(folder / k) != v for k, v in pins.items())
+        or release["dataset"] != catalog["sha256"]
+        or checked["recovery"]["dataset"] != release["dataset"]
+        or checked["recovery"]["replay"] != fit["checks"]
+        or checked["recovery"]["requests"] != 48
+        or checked["recovery"]["predictions"] != 192
+        or checked["recovery"]["panels"] != dict(test=192, refine=24, endurance=32)
+        or checked["recovery"]["menus"] != fit["training"]["menus"]
+        or checked["recovery"]["questions"] != fit["training"]["options"]
+        or len(checked["shapes"]) != 8
+        or len(checked["prompts"]) != len(plan["options"])
+        or len(plan["choices"]) != 4
+        or any(len(v["suffix"]) != 48 for v in plan["choices"].values())
+        or checked["tokenizer"] != fit["run"]["tokenizer"]
+        or release["package"] != digest(code / "drive_package.py")
+        or release["package"] != checked["package"]
+        or checked["targets"] != digest(code / "peft_check.py")
+        or release["analysis"] != digest(code / "drive_metrics.py")
+        or release["reader"] != digest(code / "drive_player.py")
+        or checked["script"] != digest(Path("scripts/workshop/export_selector.py"))
+        or checked["probe"] != digest(Path("scripts/workshop/hf_probe.py"))
+        or pins["settings.json"] != plan["protocol"]
+        or pins["settings.json"] != results["protocol"]
+        or pins["training.json"] != plan["training"]
+        or pins["choices.json"] != results["choices"]
+        or pins["hardware.json"] != catalog["selection"]
+        or pins["hardware.json"] != plan["selection"]
+        or pins["hardware.json"] != results["selection"]
+        or pins["hardware.json"] != plan["deployment"]["selection"]
+        or digest(folder / "fit-scores.json") != fit["run"]["scores"]
+        or digest(folder / "training-trace.json") != fit["run"]["trace"]
+        or release["adapters"] != plan["run"]["adapters"]
+        or release["adapters"] != fit["run"]["adapters"]
+        or set(release["adapters"]) != {"supervised", "direct", "league"}
+        or checked["operators"].keys() != release["adapters"].keys()
+        or any(
+            len(ops) != 4 or any(m["rows"] != 6 for m in ops.values())
+            for ops in checked["operators"].values()
+        )
+    ):
+        raise ValueError("Changed selector, commitments, data, weights or loader")
+    for name, sub in {"league": ".", "direct": "direct", "supervised": "supervised"}.items():
+        if release["adapters"][name] != digest(folder / sub / "adapter_model.safetensors"):
+            raise ValueError("Changed selector PEFT weights")
+    modules = {
+        name: digest(Path("src") / Path(*name.split(".")).with_suffix(".py"))
+        for name in (
+            "nanollm.workshop.drive_fit",
+            "nanollm.workshop.drive_selection",
+            "nanollm.workshop.blocks",
+            "nanollm.workshop.head",
+            "nanollm.workshop.stream",
+            "nanollm.workshop.cache",
+            "nanollm.posttrain.decoder",
+            "nanollm.posttrain.packed",
+            "nanollm.posttrain.text",
+            "atompile.drive_choices",
+        )
+    }
+    for run in (fit["run"], plan["run"]):
+        if (
+            run["modules"] != modules
+            or run["parameters"] != 331776
+            or run["protocol"] != pins["settings.json"]
+        ):
+            raise ValueError("Different selector implementation or training protocol")
+    return receipt
+
+
 def adapter(folder, name, reports, machines, robust):
+    if name == "drive-selector":
+        return selection_adapter(folder, reports)
     if name == "motor-repair":
         return motor_adapter(folder, reports)
     if name == "repair-reset":
@@ -1709,6 +1803,126 @@ def motor_dataset(folder, reports, record, receipt):
         raise ValueError("Inconsistent motor experiment or incomplete physical measurements")
 
 
+def two_drives(folder, reports, record, receipt):
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("rivals", "motor-league", "robust", "joint-design", "two-drive-verifier")
+        },
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        "plan.json": Path("configs/two-drives.json"),
+        "selection.json": reports / "two-drives-selection.json",
+        "results.json": reports / "two-drives.json",
+        **{
+            k + ".json": reports / (k + ".json")
+            for k in ("repair-league", "motor-online", "designer-known", "motor-known")
+        },
+    }
+    inputs = {k: digest(path) for k, path in paths.items()}
+    plan = read(paths["plan.json"])
+    selection = read(paths["selection.json"])
+    report = read(paths["results.json"])
+    code = digest(Path("src/nanollm/workshop/two_archive.py"))
+    modules = repair_sources(
+        [
+            "workshop.tooth_rows",
+            "workshop.two_drives",
+            "workshop.two_results",
+            "gears.carve",
+            "rival.archive",
+            "rival.package",
+            "workshop.motor_archive",
+        ]
+    )["modules"]
+    proof = read(reports / "two-drives-audit.json")
+    counts = read(folder / "manifest.json")["counts"]
+    details = dict(
+        protocol=inputs["plan.json"],
+        selection=inputs["selection.json"],
+        package=code,
+        counts=counts,
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            **details,
+            card=digest(Path("cards/two-drives.md")),
+            sources=inputs,
+            scripts=modules,
+        )
+        or proof != dict(dataset=receipt["sha256"], **details, reports=inputs)
+        or any(digest(folder / "provenance" / k) != v for k, v in inputs.items())
+        or selection["inputs"] != plan["sources"]
+        or plan["rivals"] != inputs["rivals.json"]
+        or plan["motor"] != inputs["motor-league.json"]
+        or any(inputs[k + ".json"] != v for k, v in selection["inputs"].items())
+        or report["protocol"] != details["protocol"]
+        or selection["protocol"] != details["protocol"]
+        or report["selection"] != details["selection"]
+        or report["primary"] != report["panels"]["test"]["paired"]["new-catalog"]["complete"]
+    ):
+        raise ValueError("Inconsistent two-drive sources, code, selection or test")
+    roles = set(plan["selection"]["groups"] + plan["analysis"]["extra"])
+    slots = selection["slots_per_arm"]
+    if (
+        slots != dict.fromkeys(("new", "catalog", "mount"), 2968)
+        or set(selection["winners"]) != roles
+        or len(roles) != 9
+        or set(report["panels"]) != {"test", "refine", "endurance"}
+    ):
+        raise ValueError("Incomplete two-drive comparison")
+    expected = dict(
+        rotors={"geometry": 2},
+        masks={"geometry": 2048},
+        members={},
+        panels={},
+        measurements={},
+        receipts={},
+    )
+    for split, stages in {
+        "train": plan["search"]["stages"],
+        "validation": {"validation": 32},
+        "test": {"test": 192, "refine": 24, "endurance": 32},
+    }.items():
+        members = panels = batches = 0
+        for stage, n in stages.items():
+            if split == "test":
+                item = report["panels"][stage]
+                stamp = item["stamp"]
+                if (
+                    set(item["members"]) != roles
+                    or set(item["results"]) != roles
+                    or set(item["members"].values()) != set(range(stamp["machines"]))
+                ):
+                    raise ValueError("Unexpected two-drive roles")
+            else:
+                stamp = selection["stages"][stage]
+            designs = stamp["machines"]
+            count = sum(stamp["slots"].values())
+            if (
+                not 1 <= designs <= count
+                or stamp["installations"] != n
+                or stamp["launches"] != 8 * n * designs
+                or stamp["batches"] != n * ((designs + 11) // 12)
+            ):
+                raise ValueError("Unexpected number of eight-start measurements")
+            members += count
+            panels += designs * n
+            batches += stamp["batches"]
+        for table, value in (
+            ("members", members),
+            ("panels", panels),
+            ("measurements", panels * 8),
+            ("receipts", batches),
+        ):
+            expected[table][split] = value
+    if counts != expected:
+        raise ValueError("Incomplete sets of two-drive measurements")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -1724,6 +1938,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "two-drives": read(reports / "two-drives-dataset.json"),
         "motor-league": read(reports / "motor-league-dataset.json"),
         "bevel-open-loop": read(reports / "bevel-open-loop-dataset.json"),
         "designer-control": read(reports / "designer-control-dataset.json"),
@@ -1780,6 +1995,7 @@ def index(root, reports):
         root / "bevel-open-loop", reports, records["bevel-open-loop"], out["bevel-open-loop"]
     )
     motor_dataset(root / "motor-league", reports, records["motor-league"], out["motor-league"])
+    two_drives(root / "two-drives", reports, records["two-drives"], out["two-drives"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
