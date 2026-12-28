@@ -2763,3 +2763,7 @@ The CPU [environment replay](motor-league.md#build-offline-examples-for-the-same
 ## 2026-12-28 · Specify a separate check of the assignment of edits
 
 Across 96 requests, Motor proposed only two or three physical answers per opening. The [reassignment plan](motor-league.md#does-it-matter-which-installation-gets-each-repair) asks whether the chosen edits go to installations where they work better than random assignment within opening. It also completes the 000 / 059 control. We inspected the committed actions before specifying this check. The fine tests were running and their results had not been inspected. This exploratory analysis does not change the published tests or train a new policy.
+
+## 2026-12-28 · Test reassignment with known answers
+
+The [implementation](motor-league.md#repeat-the-reassignment-check) found the expected 113 missing pairs on 82 of the 96 installations. Synthetic outcomes with a perfect response match scored above every shuffle. With a constant answer all 8,192 shuffles gave the original score. The Spark passed all 35 checks of the assignment, archive, editor and panel interfaces.

@@ -210,6 +210,19 @@ python scripts/workshop/motor_live.py test --verify --contacts --sha256 "$EDITS"
 python scripts/workshop/motor_live.py measure --sha256 "$EDITS"
 ```
 
+### Repeat the reassignment check
+
+After completing and verifying the editor test, run both commands in the training checkout. The first uses the published [edits](../reports/motor-edits.json) and their original receipts. It measures only previously unseen combinations. The second checks the saved results and recomputes contact forces at the sampled angles for those additional starts.
+
+```sh
+python scripts/workshop/reassign_motor.py --workers 2
+python scripts/workshop/reassign_motor.py --verify --contacts
+```
+
+For opening `k`, form a 16 × 16 matrix. Row `i` uses the installation of request `k + 6*i`. Column `j` uses the machine that Motor proposed for request `k + 6*j`. The actual score is the mean of all diagonals. The expected score after random reassignment is the mean of all cells in the six matrices. This counts distinct assignments of repeated answers correctly.
+
+The archive's `assignment` split preserves this multiplicity in `members`. Each of the 96 IDs has one `motor` and one `rule` entry, plus 16 `assigned` entries indexed by column. Join to `panels` and `measurements` by ID and candidate. The 1,088 starts in this split include 636 already recorded in `editor`. Do not count them twice. Withhold both complete splits from training.
+
 ## Test a repair with a constant motor
 
 The `nanollm steady` command measures the two freely accelerating shafts on a CPU. Use the [base installation](repairs.md#make-two-edits-on-a-cpu) with a C11 compiler. It builds temporary kernels and can run offline from a wheel. It needs no training packages, model weights or existing run folders. Run these commands once in fresh destinations.

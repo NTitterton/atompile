@@ -13,7 +13,7 @@ from nanollm.workshop import motor_archive as data
 def test_paths_are_disjoint_and_respect_shared_batch():
     inventory = {k: set(data.files(k)) for k in data.SPLITS}
     assert {k: len(v) for k, v in inventory.items()} == dict(
-        train=290, validation=24, test=248, editor=204
+        train=290, validation=24, test=248, editor=204, assignment=82
     )
     assert sum(map(len, inventory.values())) == len(set().union(*inventory.values()))
     assert all(not p.endswith(".safetensors") for _, p in inventory["train"])

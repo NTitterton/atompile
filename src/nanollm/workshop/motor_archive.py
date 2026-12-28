@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pyarrow as pa
 
-from atompile import integrity
+from atompile import integrity, reassignment
 from atompile.fetch import digest
 from atompile.release import Package
 from atompile.snapshot import Snapshot
@@ -27,13 +27,14 @@ from . import motor_game as g
 from . import motor_live as live
 from . import motor_panels as panels
 from . import motor_play as play
+from . import motor_reassignment as reassign
 
 NAME = "motor-league"
 FOLDER = Path("artifacts/experiments") / NAME
 CARD = Path("cards") / (NAME + ".md")
 RECEIPT = Path("reports") / (NAME + "-dataset.json")
 PROOF = Path("reports") / (NAME + "-audit.json")
-SPLITS = ("train", "validation", "test", "editor")
+SPLITS = ("train", "validation", "test", "editor", "assignment")
 LIMIT = 10_000_000
 CASE = pa.string()
 INT = pa.int16()
@@ -131,6 +132,8 @@ def inputs():
         "hardware-results.json": panels.REPORT,
         "editor-actions.json": live.SEAL,
         "editor-results.json": live.REPORT,
+        "reassignment.json": reassign.CONFIG,
+        "assignment-results.json": reassign.REPORT,
         "catalog.json": Path("sources/catalog.json"),
         "objects.csv": Path("sources/objects.csv"),
         "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
@@ -154,6 +157,10 @@ def files(split):
             for i in range(int(arm == "frozen"), cfg["search"]["rounds"]):
                 for filename in (*play.DATA, "commit.json"):
                     yield arm, f"round-{i:03}/{filename}"
+        return
+    if split == "assignment":
+        for i in range(reassign.NEW_REQUESTS):
+            yield "editor", str(ev.record_path(Path("alternative"), i))
         return
     if split == "editor":
         spec = cfg["deployment"]
@@ -428,6 +435,20 @@ def editors(root, sha):
     return merged
 
 
+def assignments(root, book, *, pool=None, reserve=10, contacts=False):
+    plan, measurements, info = reassign.collect(
+        root, book, pool=pool, reserve=reserve, contacts=contacts
+    )
+    tables = panel_tables(plan, measurements)
+    grid = reassignment.grid(*(tables[k].to_pylist() for k in reassignment.TABLES))
+    report = dict(**info, results=reassignment.evaluate(*grid))
+    primary = play.read(live.REPORT)
+    if report["live"] != {k: primary["fine"][k] for k in report["live"]}:
+        raise ValueError("Different physical evidence for Motor")
+    compare_lock(primary["fine"]["arms"]["motor"]["score"], report["results"]["score"]["motor"])
+    return tables, report
+
+
 def all_tables(root, sha, edits):
     book = panels.locked(root / "panels", sha)
     compare_lock(play.read(panels.REPORT), panels.measure(root / "panels", sha))
@@ -437,6 +458,9 @@ def all_tables(root, sha, edits):
             data = training(root)
         elif split == "editor":
             data = editors(root / "editor", edits)
+        elif split == "assignment":
+            data, report = assignments(root / "editor", play.read(live.SEAL))
+            compare_lock(play.read(reassign.REPORT), report)
         else:
             data = hardware(root / "panels", book, split)
         yield from ((k, split, v) for k, v in data.items())
@@ -461,7 +485,9 @@ def prepare(dest, root, sha, edits):
         edits=edits,
         protocol=g.PIN,
         package=digest(Path(__file__)),
-        scripts=study.identity([g, play, panels, live, constant_results, archive, package]),
+        scripts=study.identity(
+            [g, play, panels, live, constant_results, archive, package, reassign, reassignment]
+        ),
         sources=sources(),
         card=digest(CARD),
         counts=dict(pkg.totals),
