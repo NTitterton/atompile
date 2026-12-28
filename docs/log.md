@@ -2849,3 +2849,9 @@ Self-play made a best choice on [296 of 382 training menus](drive-selector.md#wh
 [The pose exporter](two-drives.md#open-one-frame-in-a-molecular-viewer) reads a `nanollm drives` recording. It checks the original cuts, placement, measured geometry and minimum separation, then writes a bonded V3000 file, XYZ coordinates, atom provenance and a reusable request. It accepts failed starts that seated. It rejects unmeasured steps and starts that never seated.
 
 On the Spark, ten focused tests passed. A new CPU wheel repeated the eight example launches and checked five events on each start without a compiler available during export. In reverse from rest under torque, the 8.0395 nN reaction peak at 97.019 ps and the 0.67631 minimum reduced distance at 293.888 ps involve different atom pairs. These times refer to the earlier Fixed Gears machine on Fixed Torque installation zero.
+
+## 2026-12-28 · Check whether the same starts survived both repeats
+
+The [repeat reader](data.md#which-starts-still-pass-after-both-checks) matches the individual starts on the first 24 and 32 installations and takes the intersection over the first 24. On Fixed Gears the self-play and original designs passed all four starts in all three runs on 20 and 17 installations respectively. On Fixed Torque they each retained three installations, with only one in common. The Motor League policies each retained one, at different installation IDs. These are checks on the existing test cases.
+
+The Spark verified the four released studies with an isolated CPU wheel. The comparison tests passed 26 checks with the Two Drives public-table check awaiting results. A synthetic example tests the case where the number of passes stays fixed despite changes to individual launches.

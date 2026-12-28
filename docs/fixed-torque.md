@@ -59,7 +59,7 @@ The shorter step changes how finely the solver resolves contacts. The longer dri
 | Three times as long | Original | 128 | 74 | 12 | 5 | 67 | 3/32 |
 | Three times as long | Fixed rule | 128 | 58 | 16 | 4 | 46 | 3/32 |
 
-Halving the step changed 29 of 288 pass decisions. Tripling the duration changed 57 of 384. For each of self-play and original, the same three installations passed all four starts in both repeats as in the corresponding prefix of the first test. Only one of those three also passed with the other mounting. The aggregate pass rate can hide substantial changes at the level of one launch.
+Halving the step changed 29 of 288 pass decisions. Tripling the duration changed 57 of 384. For each of self-play and original, the same three installations passed all four starts in both repeats as in the corresponding prefix of the first test. Only one of those three also passed with the other mounting. The aggregate pass rate can hide substantial changes at the level of one launch. [Recover each change](data.md#which-starts-still-pass-after-both-checks) using `atompile compare fixed-torque --repeats --download`.
 
 ### Reproduce the counts from one table
 

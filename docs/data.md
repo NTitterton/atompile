@@ -105,6 +105,29 @@ atompile compare motor-league --panel live --download
 
 The hardware study compares training under torque with training at fixed speed. The repair study compares the last torque adapter with the supervised policy it started from. Use [the training iterator](motor-league.md#build-offline-examples-for-the-same-game) for learning from this dataset. Keep `editor` and `assignment` out of training and selection. Both describe the same 96 installations, including 636 shared starts.
 
+### Which starts still pass after both checks?
+
+`--repeats` matches individual launches to the original measurements. The first 24 installations have a repeat at half the maximum timestep. The first 32 have a separate repeat at triple the nominal duration. The [reader](../src/atompile/repeats.py) verifies the same designs and exact normalized installation inputs before comparing verdicts.
+
+```sh
+atompile compare fixed-gears --repeats --download
+atompile compare fixed-torque --repeats --json --download
+atompile compare motor-league --repeats --left motor --right frozen --download
+```
+
+**Lost** counts passes that fail on the repeat. **Gained** counts failures that pass. **Both** counts passes retained from the original. For instance, at half step the original Fixed Torque machine still passed 57 of 96 launches. Four earlier passes failed and four earlier failures passed. Use `--json` for the zero-based installation, drive, start and original verdict of each change in `results.original.refine.changed`.
+
+Only the first 24 installations have all three measurements. The table counts an installation once when every start passed in **each** run. The first column of counts gives the number that passed that same subset in the original test.
+
+| Experiment | Machine | Original out of 24 | Passed all three out of 24 |
+| --- | --- | ---: | ---: |
+| [Fixed Gears](permanent.md) | Self-play / Original | 22 / 17 | **20 / 17** |
+| [Fixed Torque](fixed-torque.md) | Self-play / Original | 3 / 3 | **3 / 3** |
+| [Designer Control](controls.md) | Online / Frozen | 18 / 16 | **16 / 16** |
+| [Motor League](motor-league.md) | Motor / Speed | 1 / 1 | **1 / 1** |
+
+Equal counts can refer to different installations. In Fixed Torque the self-play machine passed all three runs on installations 7, 15 and 23. The original did so on 15, 17 and 19. In Motor League the two machines passed on 16 and 9 respectively. See `all_three.indices` for the full list per design. These checks describe sensitivity to the integration step and duration. They add no independent installations, and they keep the rotors rigid.
+
 ## Which sources supplied the training examples?
 
 The [guide](../examples/data/breakdown.html) uses the same figures. Switch the sort order between verified size, physical frame count, corrected questions and science prompts used by the model. Under **Science**, pick a task to see the sample sizes and test scores for its sources. Rebuild it from this checkout with `python scripts/breakdown.py reports --out artifacts/breakdown.html`.

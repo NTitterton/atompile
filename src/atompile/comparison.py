@@ -33,6 +33,11 @@ def configure(sub):
     p.add_argument(
         "--panel", choices=tuple(COUNTS), default="test", help="Use live for motor repairs"
     )
+    p.add_argument(
+        "--repeats",
+        action="store_true",
+        help="Match individual starts at half step and triple duration to the original test",
+    )
     p.add_argument("--left", help="First design or policy, defaults to the study comparison")
     p.add_argument("--right", help="Second design or policy")
     p.add_argument("--root", type=Path, default=tables.DEFAULT, help="Parent of the edition folder")
@@ -51,7 +56,7 @@ def plan(name, panel):
     return PLANS[name]
 
 
-def read(db, name, panel):
+def read(db, name, panel, *, with_keys=False):
     """Resolve physical candidates to roles, preserving aliases and the four starts."""
     split = "editor" if panel == "live" else "test"
     key = "design" if name == "fixed-torque" else "candidate"
@@ -138,7 +143,11 @@ def read(db, name, panel):
             build = hardware[ids[0], j]["build"]
             if any(hardware[i, groups[i][label]]["build"] != build for i in ids):
                 raise ValueError("A fixed machine changed between installations")
-    return {label: [values[i, groups[i][label]] for i in ids] for label in groups[ids[0]]}
+    outcomes = {label: [values[i, groups[i][label]] for i in ids] for label in groups[ids[0]]}
+    if with_keys:
+        builds = {label: hardware[ids[0], j]["build"] for label, j in groups[ids[0]].items()}
+        return outcomes, builds, [draws[i] for i in ids]
+    return outcomes
 
 
 def recover(row, starts, torque):
@@ -380,6 +389,9 @@ def run(args):
             + ", ".join(sorted(PLANS.keys() & registry.keys()))
         )
     plan(name, args.panel)
+    check = getattr(args, "repeats", False)
+    if check and args.panel != "test":
+        raise ValueError("--repeats compares both repeats to test. Leave --panel at test")
     split = "editor" if args.panel == "live" else "test"
     needed = ["panels", "measurements"]
     if name == "motor-league":
@@ -392,9 +404,16 @@ def run(args):
     if not (root / "manifest.json").is_file():
         raise ValueError(f"Missing {root}. Use --download to fetch the public tables")
     db = Snapshot(root, sha256=registry[name]["manifest"])
-    result = summarize(name, args.panel, read(db, name, args.panel), args.left, args.right)
+    if check:
+        from . import repeats
+
+        result = repeats.measure(db, name, args.left, args.right)
+    else:
+        result = summarize(name, args.panel, read(db, name, args.panel), args.left, args.right)
     result.update(manifest=db.sha256, tables=needed, split=split)
     if args.json:
         print(json.dumps(result, indent=2, allow_nan=False))
+    elif check:
+        repeats.show(result)
     else:
         show(result)
