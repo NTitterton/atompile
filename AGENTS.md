@@ -19,7 +19,7 @@ Start with [the overview](README.md), [study index](docs/INDEX.md), [research de
 
 The Mac is also a daily workstation. Run model work, simulations, large exports and full test suites on the DGX Spark by default. Use the Mac for editing, SSH, small checks and authenticated publication. Keep local checks serial and short. When a local step needs more than a quick check, use background scheduling and one worker with single-threaded numerical libraries. Avoid overlapping local jobs. Leave the desktop usable throughout a run.
 
-On the Spark, keep the existing service online when using the shared training path. Preserve the project disk and memory reserves. Record where a result was measured and where it was replayed. A second process on one host is a repeat on that host.
+Prefer the Spark for nanoLLM work whenever possible. Leave vLLM stopped on the project Spark, including between runs. If the host is shared with an active inference service again, use the service guard for compatible GPU jobs. Preserve the project disk and memory reserves. Record where a result was measured and where it was replayed. A second process on one host is a repeat on that host.
 
 ## Checks
 
