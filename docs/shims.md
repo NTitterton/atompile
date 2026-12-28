@@ -233,6 +233,24 @@ Use `--site` for one six-by-eight grid and the tester's choice. The optional `--
 
 The final command reads only `games/train` and `games/resolution`. It reports how often each drive's pass labels changed at the finer step, counting letters and distinct physical builds separately. It also computes the average score lost by choosing a 20 fs winner, giving each tied winner equal probability.
 
+### Inspect individual starts
+
+The [game viewer](../scripts/workshop/shim_view.py) combines all 336 evaluation games and the 128 paired training games at both resolutions. Each row gives one mounting. Each cell gives the pass decision for a single start. Select a cell to see the failed checks, the coordinates and the original outcome for a repeat. On evaluation games the three designer buttons show the chosen mounting against the same tester. The tester always acts without seeing the designer's move.
+
+The [sensitivity script](../scripts/workshop/shim_sensitivity.py) asks which checks were violated when changing the step limit changed a verdict. This is a descriptive follow-up. It counts each distinct machine at each installation once. `any_failure` counts every failed check, so one changed start can appear several times. `only_failure` counts starts with exactly one failed check. Differences in physical readings cover changed verdicts where both runs completed. A failure category describes the recorded symptom. It does not identify the cause of the divergence.
+
+Once the Shims release appears in the installed guide, these commands retrieve the four small game and decision tables and three measurement tables, then build the inspection page locally. Run inside the source checkout.
+
+```sh
+atompile shims --download
+atompile shims --resolution --download
+python scripts/workshop/shim_sensitivity.py --download
+python scripts/workshop/shim_view.py
+python scripts/workshop/shim_view.py --verify
+```
+
+A saved request uses the selected machine and full-precision installation. The [drive command](two-drives.md#change-the-teeth-or-mounting) can repeat all eight starts. For a 20 fs training example it runs the corresponding 5 fs comparison.
+
 ## Pick a mounting with a trained adapter
 
 The [player](../src/nanollm/workshop/shim_player.py) reads the conditions once. The designer predicts the letter and the tester predicts a likely failure on the same prompt. For a recorded choice use a training checkout with the published decision report. This path reads no GPT-OSS weights.

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>Eight starts, one mounting · AtomPile</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --paper:light-dark(#f7f6f1,#101c20); --ink:light-dark(#162c31,#eef4ed);
+  --surface:light-dark(#fffefa,#192b30); --muted:light-dark(#53666a,#bbcccb);
+  --rule:light-dark(#c3d0cd,#4c6267); --accent:light-dark(#1a5b88,#a6d4ff);
+  --pass:light-dark(#00654c,#8aebc6); --fail:light-dark(#99381b,#ffb491);
+  --wash:color-mix(in srgb,var(--accent) 10%,var(--surface));
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:clamp(12px,3.4vw,42px)}
+nav,footer,.legend,.line,.answer,.policy{display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px}
+nav,footer,.line,.answer{justify-content:space-between}
+nav,footer{font-size:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:640}
+.brand svg{width:31px;height:24px;color:var(--pass)}
+nav{margin-bottom:24px}
+a{color:var(--accent);text-underline-offset:.18em}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(32px,4.5vw,48px);line-height:1.09;letter-spacing:-.047em;text-wrap:balance}
+h2{font-size:clamp(19px,2.1vw,23px);letter-spacing:-.025em}
+h1,h2,strong,b,summary{font-weight:630}
+header p{margin-top:8px;max-width:74ch;font-size:16px}
+button,select{color:var(--ink);background:var(--surface);cursor:pointer;font:inherit;font-variant-numeric:tabular-nums}
+select{display:block;margin-top:4px;border:1px solid var(--rule);border-radius:6px;padding:6px 27px 6px 9px;width:100%;min-height:40px;font-size:15px}
+button{border:0;border-radius:4px;font-weight:550}
+label{min-width:0;font-size:13px;font-weight:540}
+.controls{display:grid;gap:12px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr);margin:19px 0 12px}
+#conditions,small,footer,.legend,summary+div,.small{color:var(--muted);font-size:13px}
+#conditions{white-space:normal}
+.policy{gap:7px;font-size:14px;margin-top:10px}
+.policy button{padding:5px 10px;background:var(--wash);color:var(--accent);min-height:34px}
+.policy button:hover{text-decoration:underline}
+#challenge{margin-left:auto}
+figure{margin-top:16px}
+.answer{padding:13px 16px;border-radius:7px;background:var(--surface);margin-bottom:14px;gap:5px 18px}
+.answer>div{min-width:0}
+.answer a{font-size:14px}
+#outcome{font-size:16px;font-weight:560}
+#outcome.good{color:var(--pass)}
+#outcome.bad{color:var(--fail)}
+#relative{font-size:14px}
+#hardware{color:var(--muted);font-size:13px}
+#setup{margin:2px 0 0}
+.matrix{display:grid;gap:5px}
+.lane{display:grid;grid-template-columns:108px 1fr 1fr 72px;gap:15px;align-items:center}
+.set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;text-align:center;align-items:center}
+.head{font-size:13px;margin-bottom:3px;color:var(--muted);font-weight:550}
+.head .set{gap:3px 5px}
+.head strong{grid-column:1/-1;font-size:15px;color:var(--ink)}
+.head span span{font-size:12px}
+.head .target{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.head>span:last-child{text-align:right}
+.letter{display:flex;align-items:center;justify-content:flex-start;gap:10px}
+.letter b{display:grid;place-items:center;width:33px;height:33px;flex-shrink:0;background:var(--surface);border-radius:50%;font-size:16px}
+.letter span{font-size:13px;color:var(--muted)}
+.count{text-align:right;font-size:15px;line-height:1.15}
+.count small{display:block;font-size:12px;margin-top:1px}
+.lane.current .letter b,.cell[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lane.current .letter span,.lane.current .count{font-weight:650;color:var(--ink)}
+.lane.cut{margin-top:6px;padding-top:11px;border-top:1px dashed var(--rule)}
+.cell{display:grid;place-items:center;min-width:0;min-height:42px;padding:4px 2px;font-size:19px;line-height:1;font-weight:610}
+.cell.good{background:color-mix(in srgb,var(--pass) 17%,var(--surface));color:var(--pass)}
+.cell.bad{background:color-mix(in srgb,var(--fail) 11%,var(--surface));color:var(--fail)}
+.cell[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cell:hover{filter:brightness(.91);text-decoration:underline;text-underline-offset:3px}
+.short,.set i{display:none}
+.legend{margin-top:11px;font-size:13px}
+.legend b{font-size:15px;margin-right:3px}
+.good{color:var(--pass)}
+.bad{color:var(--fail)}
+#finding{margin:18px 0;border-block:1px solid var(--rule);padding:13px 0;font-size:15px;max-width:100%;text-wrap:pretty}
+details{margin:13px 0}
+summary{cursor:pointer}
+details p{margin:7px 0;max-width:86ch}
+code{display:block;overflow-wrap:anywhere;font-size:13px;margin:5px 0;padding:7px 10px;background:var(--surface)}
+footer{padding:18px 0 4px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ .lane{grid-template-columns:94px 1fr 1fr 56px;gap:10px}
+ .head span span{font-size:11px}
+ .letter{gap:6px}
+}
+@media(max-width:670px){
+ .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .controls label:first-child,.controls label:nth-child(2):has(+[hidden]){grid-column:1/-1}
+ .lane{grid-template-columns:36px minmax(0,1fr) 48px;gap:4px}
+ .lane>.letter,.lane>span:first-child{grid-column:1;grid-row:1/3}
+ .lane>.count,.lane>span:last-child{grid-column:3;grid-row:1/3}
+ .lane>.set{grid-template-columns:16px repeat(4,minmax(0,1fr));grid-column:2;gap:4px}
+ .set i{display:block;font-style:normal;color:var(--muted);font-size:11px}
+ .head .set strong,.head .set:last-of-type{display:none}
+ .head span span{font-size:12px}
+ .head>span:first-child{font-size:0}
+ .head>span:first-child:after{content:"Pick";font-size:12px}
+ .letter{flex-direction:column;gap:4px}
+ .letter span{font-size:11px}
+ .short{display:inline}
+ .long{display:none}
+ .count,.head>span:last-child{font-size:13px}
+ .count small{font-size:11px}
+ .matrix{gap:8px}
+ .answer{padding:11px 12px}
+ .cell{min-height:36px}
+ .legend{gap:4px 12px}
+ #challenge{margin-left:0;width:100%}
+}
+@media(max-width:380px){
+ main{padding:10px}
+ .lane{grid-template-columns:32px minmax(0,1fr) 44px;gap:3px}
+ .lane>.set{grid-template-columns:11px repeat(4,minmax(0,1fr));gap:3px}
+ .letter b{width:29px;height:29px}
+ .letter span{font-size:10px}
+ .policy{font-size:13px;gap:5px}
+ .policy button{padding-inline:7px}
+}
+@media(pointer:coarse){button,.cell,.policy button,select{min-height:44px}select{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<nav>
+<span class="brand"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M6 7 16 2 27 8 25 19 13 21 6 7M16 2 13 21M6 7 27 8" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor"><circle cx="6" cy="7" r="4"/><circle cx="16" cy="3" r="3"/><circle cx="27" cy="8" r="4.5"/><circle cx="25" cy="19" r="3.5"/></g></svg>AtomPile &nbsp; / &nbsp; Shims</span>
+<a href="https://github.com/NTitterton/atompile/blob/main/docs/shims.md">Study and methods</a>
+</nav>
+<header>
+<h1>Eight starts, one mounting</h1>
+<p>Which shaft setting keeps both gears turning? A–C stay fixed. D–F adjust the same three settings for the measured error. Select a start to inspect its result.</p>
+</header>
+<div class="controls">
+<label>Simulation
+<select id="panel">
+<optgroup label="Same choices on unseen installations">
+<option value="test">Main test · 5 fs</option>
+<option value="refine">Finer step · 2.5 fs</option>
+<option value="endurance">Longer run · 48 pitches</option>
+</optgroup>
+<optgroup label="Training labels at two step limits">
+<option value="train">Training · 20 fs</option>
+<option value="resolution">Training repeat · 5 fs</option>
+</optgroup>
+</select></label>
+<label>Installation<select id="site"></select></label>
+<label id="run-label">Training seed<select id="seed"></select></label>
+</div>
+<p id="conditions"></p>
+<div id="policy" class="policy">
+<button type="button" id="league"></button><button type="button" id="supervised"></button><button type="button" id="direct"></button>
+<span id="challenge"></span>
+</div>
+<figure aria-label="Six mountings by eight starts">
+<figcaption class="answer">
+<div role="status" aria-live="polite" aria-atomic="true">
+<h2 id="choice"></h2>
+<p id="outcome"></p>
+<p id="relative"></p>
+<p id="hardware"></p>
+</div>
+<a id="export" download="installation.json">Save drive request</a>
+</figcaption>
+<div class="matrix" id="grid">
+<div class="lane head" aria-hidden="true">
+<span>Mounting</span>
+<div class="set" id="speed"><strong>Prescribed speed</strong><i></i></div>
+<div class="set" id="torque"><strong>Steady torque</strong><i></i></div>
+<span>Passes</span>
+</div>
+</div>
+<div class="legend">
+<span class="short">S speed &nbsp; T torque</span>
+<span><b class="good">✓</b>Pass</span><span><b class="bad">×</b>Fail</span>
+<span id="diff"><b class="good">+</b>Gained &nbsp; <b class="bad">−</b>Lost</span>
+<span>→ Forward &nbsp; ← Reverse</span><span>Cold means from rest</span>
+</div>
+</figure>
+<p id="finding"></p>
+<details>
+<summary>What do the scores mean?</summary>
+<div>
+<p>One designer selects a mounting. A tester independently selects a start that it expects to fail. Passing all eight starts earns half a point. Passing the chosen start earns the other half. The score shown averages that reward across all eight possible tester moves.</p>
+<p>The main test uses 256 installations. The first 32 repeat at half the timestep and the first 48 run for three times as long. Both repeats reuse the players’ choices. The separate training comparison shows 128 settings at 20 and 5 fs. Repeats use the same installation numbers as their originals.</p>
+<p>The comparison averages the three seed differences at each installation. The 90% intervals use 8,192 paired bootstrap samples of whole installations. All scores describe rigid gears with constrained shafts.</p>
+</div>
+</details>
+<details>
+<summary>Reproduce the selected installation</summary>
+<div>
+<p>Save the drive request above. With nanoLLM and a C11 compiler, run the command below in a new directory. The file preserves the full input precision.</p>
+<code id="command"></code>
+<p id="replay-note"></p>
+<p>AtomPile Shims manifest SHA-256</p>
+<code id="pin"></code>
+</div>
+</details>
+<footer><span>Simulated S8–H16 gears · 15,792 atoms</span><a href="https://huggingface.co/datasets/nicktitterton/atompile/tree/shims">Download the dataset</a></footer>
+</main>
+<script id="measurements" type="application/json">__SHIMS_JSON__</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id)
+const put=(id,text)=>{byId(id).textContent=text}
+const book=JSON.parse(byId("measurements").textContent)
+const codes="ABCDEF", phases=["moving forward","moving in reverse","forward from rest","reverse from rest"]
+const motors=["Speed","Torque"]
+const names=["Self-play","Supervised","Direct"]
+const reasons={
+  support:"support force above 8 nN",clearance:"insufficient clearance",energy:"energy imbalance",
+  work_balance:"work imbalance",ratio:"gear ratio out of range",phase:"too much phase error",
+  throughput:"mean speed outside target range",settled:"late speed outside target range",
+  completed:"stopped early",unseated:"could not seat",collision:"collision",slipped:"slip"
+}
+const previous={refine:"test",endurance:"test",resolution:"train"}
+const reference={refine:"main test",endurance:"16 pitches",resolution:"20 fs"}
+const labels=[],lanes=[],counts=[],cells=[]
+const panel=byId("panel"),site=byId("site"),seed=byId("seed")
+const inputs=["league","supervised","direct"]
+const id4=x=>String(x).padStart(4,"0")
+const pass=x=>x===0
+const symbol=(x,other)=>other!==undefined && pass(x)!==pass(other)?(pass(x)?"+":"−"):(pass(x)?"✓":"×")
+const desc=j=>motors[Math.floor(j/4)]+" · "+phases[j%4]
+const detail=x=>x===0?"passed":book.labels[x].map(k=>reasons[k]||k.replaceAll("_"," ")).join(", ")
+const signed=(x,n=5)=>(x>0?"+":"")+x.toFixed(n)
+const add=(where,tag,text="",cls="")=>{
+  const node=document.createElement(tag)
+  node.textContent=text
+  if(cls)node.className=cls
+  where.append(node)
+  return node
+}
+let a=0,j=0,active=null,group="",caseID=0
+function build(){
+  put("pin",book.manifest)
+  book.seeds.forEach((s,i)=>seed.add(new Option(s,i)))
+  for(let k=0;k<8;k++){
+    const block=byId(k<4?"speed":"torque")
+    const title=add(block,"span")
+    add(title,"span",(k%4<2?"Move ":"Cold ")+(k%2?"←":"→"))
+    labels.push(title)
+  }
+  for(let i=0;i<6;i++){
+    const lane=add(byId("grid"),"div","","lane"+(i===3?" cut":""))
+    lane.setAttribute("role","group")
+    lane.setAttribute("aria-label","Mounting "+codes[i])
+    const label=add(lane,"div","","letter")
+    add(label,"b",codes[i])
+    add(label,"span",i<3?"Fixed":"Adjusted","long")
+    add(label,"span",i<3?"Fixed":"Adj.","short")
+    lanes.push(lane)
+    const line=[]
+    for(let d=0;d<2;d++){
+      const start=add(lane,"div","","set")
+      add(start,"i",motors[d][0])
+      for(let t=0;t<4;t++){
+        const k=t+4*d
+        const b=add(start,"button","","cell")
+        b.type="button"
+        b.onclick=()=>{a=i;j=k;inspect()}
+        line.push(b)
+      }
+    }
+    cells.push(line)
+    counts.push(add(lane,"div","","count"))
+  }
+  inputs.forEach((name,i)=>{byId(name).onclick=()=>{const r=active.picks[Number(seed.value)];a=r[i];j=r[3];inspect()}})
+  panel.onchange=choosePanel
+  site.onchange=()=>load(false)
+  seed.onchange=()=>load(false)
+  choosePanel()
+}
+function choosePanel(){
+  const type=panel.value==="train"||panel.value==="resolution"?"training":"deployment"
+  const preserve=group===type
+  group=type
+  byId("run-label").hidden=byId("policy").hidden=type==="training"
+  site.replaceChildren()
+  const offset=group==="training"?4:0
+  let found=false
+  book[group].forEach((item,i)=>{
+    if(!item.panels[panel.value])return
+    if(i+offset===caseID)found=true
+    site.add(new Option(id4(i+offset),i))
+  })
+  if(preserve && found)site.value=caseID-offset
+  load(preserve&&found)
+}
+function load(keep){
+  const key=panel.value
+  const training=group==="training"
+  caseID=Number(site.value)+(training?4:0)
+  active=book[group][Number(site.value)]
+  const p=active.installation
+  put("conditions","Tooth "+p.start+" · Spacing error "+signed(p.span_error_angstrom,3)+" Å · Axial error "+signed(p.axial_error_angstrom,3)+" Å · "+p.pitch_ps.toFixed(2)+" ps per pitch · "+p.load_pn_nm.toFixed(1)+" pN nm · Contact scale "+p.sigma_multiplier.toFixed(4))
+  const picks=active.picks[Number(seed.value)]
+  if(!keep){a=training?0:picks[0];j=training?0:picks[3]}
+  labels.forEach((el,k)=>el.classList.toggle("target",!training&&picks[3]===k))
+  if(!training){
+    inputs.forEach((name,i)=>put(name,names[i]+" · "+codes[picks[i]]))
+    put("challenge","Tester chose "+desc(picks[3]).toLowerCase())
+  }
+  const old=active.panels[previous[key]]
+  byId("diff").hidden=!old
+  let changes=0
+  active.panels[key].forEach((row,i)=>{
+    const n=row.filter(pass).length
+    counts[i].replaceChildren()
+    add(counts[i],"b",n+" / 8")
+    add(counts[i],"small",(n===8?1:n/16).toFixed(4))
+    row.forEach((v,k)=>{
+      const el=cells[i][k],prior=old?.[i]?.[k]
+      el.textContent=symbol(v,prior)
+      el.className="cell "+(pass(v)?"good":"bad")
+      const priorText=old?", "+reference[key]+" "+detail(prior):""
+      el.setAttribute("aria-label","Mounting "+codes[i]+", "+desc(k)+", "+detail(v)+priorText)
+      if(old&&pass(v)!==pass(prior))changes++
+    })
+  })
+  const t=book.flips,b=book.paired[key]
+  const prefix=old?changes+" of 48 outcomes changed from "+reference[key]+" here. ":""
+  const percent=x=>(100*x).toFixed(1)+"%"
+  put("finding",prefix+(training?
+    "Across 128 training installations, "+percent(t.mean)+" of torque verdicts changed between 20 and 5 fs. The 90% interval is "+percent(t.low)+" to "+percent(t.high)+".":
+    "Across "+site.options.length+" installations and all three seeds, the self-play score minus the supervised score was "+signed(b.mean,4)+". The 90% interval is "+signed(b.low,4)+" to "+signed(b.high,4)+"."))
+  inspect()
+}
+function inspect(){
+  const key=panel.value
+  const old=active.panels[previous[key]]
+  const row=active.panels[key][a],x=row[j]
+  const [span,axial,clock]=active.machines[a]
+  const n=row.filter(pass).length
+  lanes.forEach((el,i)=>{
+    el.classList.toggle("current",a===i)
+    cells[i].forEach((b,k)=>b.setAttribute("aria-pressed",String(i===a&&k===j)))
+  })
+  put("choice",codes[a]+" · "+n+" of 8 passed · Score "+(n===8?1:n/16).toFixed(4))
+  byId("outcome").className=pass(x)?"good":"bad"
+  put("outcome",desc(j)+" · "+(pass(x)?"Passed":"Failed — "+detail(x)))
+  byId("relative").hidden=!old
+  if(old)put("relative","At "+reference[key]+" · "+(pass(old[a][j])?"Passed":"Failed — "+detail(old[a][j])))
+  put("hardware","Spacing "+span.toFixed(2)+" Å · Axial offset "+axial.toFixed(2)+" Å · Register "+clock)
+  const request={machine:{s8_mask:0,h16_mask:963,span,axial,clock},installation:active.installation,normalized:active.normalized}
+  const link=byId("export")
+  link.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(request,null,2))
+  link.download="shims-"+key+"-"+id4(caseID)+"-"+codes[a]+".json"
+  const replay=group==="training"?"test":key
+  put("command","nanollm drives runs/shims-"+key+"-"+id4(caseID)+"-"+codes[a]+" --panel "+replay+" --request "+link.download)
+  put("replay-note",key==="train"?"The CPU command uses 5 fs. Compare its verdicts to the training repeat, which is also at 5 fs.":"The command matches this step limit and duration. Hardware and numerical libraries may affect a replay.")
+}
+build()
+</script>
+</body>
+</html>

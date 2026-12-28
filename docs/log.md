@@ -2919,3 +2919,9 @@ For Shims, 18 focused tests passed on the Spark. They include checking the in-me
 ## 2026-12-28 · Reconstruct the comparisons without model dependencies
 
 The new [Shims reader](shims.md#check-the-policy-results-without-a-model) recovered every planned paired score interval from synthetic labels and predictions for 336 games and 5,712 decisions on the Spark. The check covered all 13 contrasts per panel, the three seeds and export of the chosen machine to the CPU simulator. A separate synthetic fixture counted changes with duplicate builds at half the installations. Twenty-one focused tests passed. Three await the published tables. No Shims test outcomes entered this check.
+
+## 2026-12-28 · Trace a changed label to the failing checks
+
+Before completing the 128-site [timestep comparison](shims.md#are-the-training-verdicts-stable-at-5-fs), we added a descriptive [breakdown of changed launches](shims.md#inspect-individual-starts). It pairs distinct physical builds between the two step limits on the training subset and between the main and fine panels for the 32 repeated test sites. It checks the inputs, initial phase, time step and requested number of steps. These summaries cannot affect the choice of either player.
+
+The Spark passed 13 checks of the calculation and the game viewer. One requires the published tables. On synthetic scores, an interaction check exercised 480 selected cells and 54 policy selections, checking all 534 resulting simulator requests. No synthetic example is part of the release.
