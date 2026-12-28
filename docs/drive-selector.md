@@ -47,6 +47,61 @@ for width in (4, 8):
     print(width, len(group), len(machines), len(sites), tradeoffs)
 ```
 
+## What changed on the training menus?
+
+The [fit report](../reports/drive-selector-fit.json) covers the menus used in training. In this table each policy makes its highest-ranked choice. We evaluate that choice on **all** the installations in its menu with equal weight. Each menu counts once. Worst gives the mean of the lowest installation scores, one minimum per menu. A tie for the highest average counts as a best choice.
+
+| Policy | Mean score | Worst | Best tooth choice / 286 | Best mounting / 96 | Best overall / 382 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Base GPT-OSS | 0.24564 | 0.12974 | 128 | 19 | 147 |
+| Supervised | 0.34048 | 0.20697 | 256 | 27 | 283 |
+| Uniform tester | 0.35189 | 0.21335 | 263 | 37 | 300 |
+| Self-play | 0.34972 | 0.21302 | 262 | 34 | 296 |
+| Keep the incoming design | 0.34784 | 0.21270 | 262 | 24 | 286 |
+
+The best choice on every menu in hindsight would score 0.36537. A uniform random choice would score 0.22507. These are training comparisons. They cannot tell us how well the choices transfer.
+
+**On tooth shapes, self-play nearly always chose the original teeth.** Even though the question omits which machine is current, self-play made the same choice as keeping the original teeth in 284 of 286 cases. One change helped and one hurt. Keeping the original teeth means using the proposed mounting for that menu. Some original designs already had cuts. The two trained game policies disagreed on just two tooth choices.
+
+**On mounting, self-play changed the incoming design on 79 of 96 menus.** The changes improved the mean score on 42, tied on four and reduced it on 33. Self-play and the uniform-tester policy differed on 35 of those 96 menus. Here self-play had a lower average score (0.34847 vs 0.35319) and a slightly higher average of the worst installation scores (0.08854 vs 0.08529).
+
+The tester learned to concentrate its probability. Across menus, the most likely installation started with 21.86% probability on average and ended with 46.51%. The two policy branches had identical first-pass rewards. By the fifth pass the training rewards were 0.3445 against the uniform tester and 0.2677 against the learning tester. Those numbers use different opponents. The table compares the final choices under the same distribution.
+
+### Check whether the model kept the incoming machine
+
+Once the [model archive](../RELEASE.md#download-the-follow-up-experiments) and the [training tables](two-drives.md#turn-the-search-into-training-examples) are available, use the code below in a checkout with the base reader. It prints the number of installations per menu, menus, times the incoming machine tied or won, changes by self-play, changes that helped and changes that hurt.
+
+```python
+from pathlib import Path
+import json
+from atompile import drive_choices as choices
+from atompile.fetch import digest
+
+model = Path("artifacts/experiments/drive-selector")
+db, cfg, _ = choices.training("artifacts/tables/two-drives")
+run = json.loads((model / "training.json").read_bytes())["run"]
+assert digest(model / "fit-scores.json") == run["scores"]
+scores = json.loads((model / "fit-scores.json").read_bytes())
+records = sorted((row for _, row in choices.examples(db, cfg)),
+                 key=lambda r: (len(r["installations"]), r["id"]))
+assert len(records) == len(scores["league"]) == 382
+for size in (4, 8):
+    seen = kept_best = changed = won = lost = 0
+    for row, logits in zip(records, scores["league"], strict=True):
+        if len(row["installations"]) != size:
+            continue
+        codes = choices.ordered(row["starts"])
+        totals = [sum(x[2] for x in row["starts"][c]) for c in codes]
+        old = codes.index(row["hold"])
+        new = logits.index(max(logits))
+        seen += 1
+        kept_best += totals[old] == max(totals)
+        changed += new != old
+        won += totals[new] > totals[old]
+        lost += totals[new] < totals[old]
+    print(size, seen, kept_best, changed, won, lost)
+```
+
 ## What would count as progress?
 
 Offer the winners of New, Catalog, Mount, Model, Known and Opening. If two winners are physically identical, include the machine once. Give all options the same four installations and require **one choice before any measured outcomes**. Use the 192 test installations in their original order, making 48 groups. Fix all answers before scoring. Keep those choices on the shorter-step and longer-duration repeats.
