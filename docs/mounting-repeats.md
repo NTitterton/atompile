@@ -36,6 +36,37 @@ Record the first sampled crossing of each of three limits, including a violation
 
 The two windows share a trajectory. The independent 16-pitch run rounds the step count separately from the longer run, so its early motion can differ. A window alone cannot tell us that a machine passed all the other checks.
 
+## Do small changes in the step also change the motion?
+
+A machine can narrowly miss a limit even if its trajectory scarcely changes. Alternatively, two numerical runs can agree on the final decision and differ on the force or useful work. Use the [continuous measurements](../scripts/workshop/step_response.py) to check both possibilities. These comparisons are exploratory. They use the same training installations as the main report. No new simulations or tests of a model enter them.
+
+1. Match each distinct physical launch, including failures. Check the mounting, starting tooth, direction, initial phase, load, contact scale, ramp and time grid. Count duplicate action letters once.
+2. Compare the work at the brake, peak reaction, minimum clearance and worst phase error on launches that finish both runs. For torque, include the output speed relative to target over the full run and its second half. Check the subset that changed pass decision separately. A stopped launch contributes to counts and has no full-duration comparison.
+3. For launches that finish at all three steps of 5, 2.5 and 1.25 fs, compare adjacent changes on the same sample. For example, `101` means a pass at 5 fs, a failure at 2.5 fs and a pass at 1.25 fs. A single refinement would have missed the second reversal.
+
+The original [20 to 5 fs check](shims.md#what-changed-when-we-reduced-the-step) already shows a spread. All 3,048 distinct torque starts finished both runs. Across those starts the median absolute change in late speed was **1.44 percentage points of target**. Among the 416 with a changed verdict it was **4.10 points**. The corresponding medians for peak reaction were 0.22 and 1.81 nN, and for brake work 0.31 and 0.84 eV. Several checks can fail together. The larger changes among starts with different verdicts do not establish which measurement caused each reversal.
+
+### Compare the same 8 pitches twice
+
+At each of the two step limits with long runs, compare pitches 8 through 16 from the short torque measurement with pitches 8 through 16 from the long one. This holds the observation interval fixed. Changes in this statistic cannot be attributed to wear or to what happens after pitch 16.
+
+The integrator uses an even number of steps. To cover time $T$ at a requested maximum step $h$, it uses $n = 2\lceil T/(2h)\rceil$ steps of $T/n$. Tripling the duration can give $3n$, $3n-2$ or $3n-4$ steps. The report separates three cases.
+
+| Key | What changed |
+| --- | --- |
+| `same_step` | Exactly three times as many steps with the same stored step size |
+| `roundoff` | Three times as many steps but division yields different floating-point step sizes |
+| `different_count` | Fewer than three times as many steps. The long run interpolates angles where a boundary falls between samples. |
+
+For each group, compare the signed speed with the target and check for a change in whether it fell between 90% and 110%. Compare sampled crossings of the contact, force and phase limits through pitch 16. `over_1e_10` counts speed differences above $10^{-10}$ of target, a reporting tolerance for the two arithmetic paths. The groups contain different installations. Their relative sizes and differences describe this solver and these inputs.
+
+With the base reader and the Hub extra, the following uses `games`, `measurements` and `windows` on the training split.
+
+```sh
+python scripts/workshop/step_response.py --download --out steps.json
+python scripts/workshop/step_response.py --verify steps.json
+```
+
 ## Repeat the measurements
 
 Start with the [build instructions](../AGENTS.md#checks) and the original training and [resolution](shims.md#are-the-training-verdicts-stable-at-5-fs) receipts. The exact comparison checks the earlier ordered digests and the numerical build, including the compiled kernels. For the cold start it allows only [the recorded verifier correction](two-drives.md#why-two-verifier-versions-appear-in-the-receipts).
