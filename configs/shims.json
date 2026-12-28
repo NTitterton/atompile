@@ -1,0 +1,114 @@
+{
+  "version": "shims-v1",
+  "question": "With known installation errors, can two GPT-OSS-120B players learn to choose small shaft corrections that improve on supervised deployment under both drives?",
+  "timing": "After the Two Drives hardware selection and validation, while its blind panel is running. The choices below use only the selection file. Before simulating any Shims installation. This is a separate deployment setting.",
+  "study": "b6f88c38d6000ee8326b33255d1870889729720b69895f976eb5210ef261fda6",
+  "selection": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+  "roles": [
+    "opening",
+    "model",
+    "known"
+  ],
+  "actions": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "starts": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "shim": {
+    "span": 0.05,
+    "axial": 0.2,
+    "units": "angstrom",
+    "operation": "Keep the fixed mountings A B C or subtract the observed span and axial errors, each rounded independently to the nearest increment with ties to even, to give D E F. Use full precision errors to compute corrections. Retain the actual error after installing. Never change the register or the teeth within a pair. Count equivalent actions but integrate each distinct build once per installation."
+  },
+  "panels": {
+    "train": {
+      "seed": 2731501,
+      "count": 1536,
+      "pitches": 16,
+      "dt": 0.02
+    },
+    "test": {
+      "seed": 2731502,
+      "count": 256,
+      "pitches": 16,
+      "dt": 0.005
+    },
+    "refine": {
+      "count": 32,
+      "pitches": 16,
+      "dt": 0.0025
+    },
+    "endurance": {
+      "count": 48,
+      "pitches": 48,
+      "dt": 0.005
+    }
+  },
+  "conditions": "Draw independent training and test installations from Rivals including one starting tooth, five continuous disturbances and four starts per drive. Exclude all earlier Two Drives draws and the earlier studies checked there. Refine and endurance use prefixes of test. Same action on all eight launches and repeats, with no retries.",
+  "backbone": "openai/gpt-oss-120b",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "adapter": {
+    "layer": 35,
+    "targets": [
+      "q",
+      "k",
+      "v",
+      "o"
+    ],
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0
+  },
+  "inputs": "Single prompt per installation. Give the observed conditions and the legal mountings. No search names, labels, scores or simulator feedback. Use the next-token logits for A to F or 0 to 7 at the last query, with the final vocabulary dot products in float32. Tester logits are the residual above its own frozen base on those eight tokens. Softmax within each role. Ties to first maximum.",
+  "fit": {
+    "seeds": [
+      2731503,
+      2731504,
+      2731505
+    ],
+    "batch": 16,
+    "clip": 1,
+    "supervised_epochs": 4,
+    "game_epochs": 6,
+    "supervised_lr": 0.00015,
+    "game_lr": 0.00005,
+    "tester_lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "designer_kl": 0.025,
+    "tester_kl": 0.05
+  },
+  "supervision": "Cross entropy on the actions with highest joint score, dividing probability equally on ties. Omit constant rows during supervision. Three independent initializations. No external data or earlier adapter.",
+  "game": "A designer and a tester choose simultaneously given the same conditions. Tester action order is prescribed speed then steady torque, within each moving forward, moving reverse, cold forward, cold reverse. Pay half an all-eight pass plus half the selected start pass. With a uniform tester this equals the Two Drives joint score in expectation. Fork identical supervised weights with fresh AdamW for a fixed uniform tester and for a learning tester initialized at the unmodified backbone. The latter uses a separate LoRA on the same checkpoint. Use exact matrix expectations, simultaneous detached-opponent policy gradients and penalties for forward KL away from the supervised policy for the designer and uniform for the tester. Same training installations and order in the two branches. Retain final weights, no selection by test.",
+  "commit": "Publish test choices, logits for both roles, baseline choices and training digests before any test launch. Use the same choice on repeats. Record only one answer for the base. Do not select a best seed.",
+  "analysis": {
+    "primary": "Mean test joint score of the self-play designer minus supervision, first averaging the paired differences over the three training seeds at each installation. Equal weight on each installation. Paired bootstrap of whole installations, fixed fitted policies.",
+    "draws": 8192,
+    "seed": 2731506,
+    "percentiles": [
+      5,
+      95
+    ],
+    "neighbors": 32,
+    "controls": "Compare self-play to uniform-tester updates, base, training-best A to C, training-best D to F, training-best A to F, 32 nearest training points by squared distance on the five normalized continuous settings (ties by training order), uniform actions and the per-installation hindsight maximum. Fit baselines by mean joint score. Use first maximum. Compare with independent random reassignment of action letters using the exact expected score. For reassignment D to F apply the destination site's own correction. Show each fixed action separately.",
+    "secondary": "Report test passes by drive, all eight, worst start pass frequency, work credit, consequences of the learned tester for each policy, per-seed scores, refinement and endurance. Compare D E F to their uncorrected counterparts. Include the duplicate action count.",
+    "limits": "Assumes exact observation of mounting bias before commissioning and permits one change for each installation. Only one rigid gear family and finite choices. Reads operating settings unavailable to an uncalibrated fixed machine. The confidence interval describes installation sampling alone. No claim about manufacturing, force-field validity or performance on earlier panels."
+  }
+}
