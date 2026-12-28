@@ -231,7 +231,7 @@ After building the [archive](#recover-the-atom-graph), use its manifest digest. 
 atompile drive-set artifacts/experiments/two-drives artifacts/drive-examples --sha256 "$RELEASE"
 ```
 
-Use `supervised.jsonl` for prompt and completion pairs and `preferences.jsonl` for prompt, chosen and rejected responses. Each answer is a complete machine for the `machine` field in a saved `nanollm drives` request. The [earlier 18-digit editor](motor-league.md#ask-for-a-repair-under-steady-torque) cannot name every new shape. It did not train on these examples.
+Use `supervised.jsonl` for prompt and completion pairs and `preferences.jsonl` for prompt, chosen and rejected responses. Each answer is a complete machine for the `machine` field in a saved `nanollm drives` request. The [earlier 18-digit editor](motor-league.md#ask-for-a-repair-under-steady-torque) cannot name every new shape. It did not train on these examples. The separate [GPT-OSS selector](drive-selector.md) reads complete proposed machines, so it can consider every admissible shape in this menu.
 
 Follow the same `id` into `measurements.jsonl` for per-installation start counts, exact normalized inputs, decision IDs, candidates and scores. Prompts sharing a stage use the same errors. Different rounds can descend from the same machine. Treat them all as training examples. Randomly splitting individual rows would leak information across the split.
 

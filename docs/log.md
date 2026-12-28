@@ -2817,3 +2817,9 @@ For the [live example](two-drives.md#try-your-own-machines), the Spark simulated
 ## 2026-12-28 · Fix the two-drive selector comparison
 
 The [new selector plan](drive-selector.md) separates choosing complete machines from creating them. It uses only the training menus to fit the final attention layer of GPT-OSS-120B, then compares two forms of policy training with the same feedback. The 48 four-installation requests will use the six validation winners of the original hardware comparison. This plan precedes selector fitting, two-drive validation and the final panels. The mechanical search and its primary comparison stay unchanged.
+
+## 2026-12-28 · Verify the selector on synthetic rewards
+
+Two small GPU exercises used the full GPT-OSS-120B network with synthetic scores. The first checked gradient updates, memory pressure and a second way to compute the last layer. The second reloaded all adapters, recovered the logged objectives, and used a separate synthetic menu for predictions. The largest absolute logit difference between computation paths on the latter menu was 0.0371. Both paths picked the same machine for all four policies. We will retain both outputs for all 48 requests.
+
+The Spark passed 80 focused CPU tests. Two public-data checks await the final measurements. The simulator on that host is still working on the last round of mounting adjustments. No physical labels from the two-drive study entered the pilot fits.
