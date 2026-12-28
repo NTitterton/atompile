@@ -30,6 +30,64 @@ Train on the best actions by that joint score for four passes. Keep a supervised
 
 Before measuring test outcomes, commit all the decisions. The primary comparison is **self-play minus supervision** at 5 fs. Average the three differences for each installation before bootstrapping whole installations in pairs. Compare with choices from the unmodified model, a uniform tester during training, the strongest fixed and corrected options in training, the 32 nearest training settings, uniform random actions and hindsight. Also check the expected result of randomly reassigning the same choices across installations. A reassigned action D, E or F uses the receiving installation's errors.
 
+## What can any of the six mountings achieve?
+
+The [training run](../reports/shims-train.json) measured 1,536 installations at up to 20 fs per step. The six choices give 9,216 assignments. At 23 installations the correction rounded to zero on both axes, so the solver ran 9,147 distinct machine and installation pairs, each with eight starts. That took **73,176 launches and 2,461,368,138 integration steps** on the Spark.
+
+| Possible outcome in training | Installations | Implication for a tester |
+| --- | ---: | --- |
+| At least one mounting passes every start | 339 | Some choice scores 1 against any tester. |
+| Each start passes somewhere, but no mounting passes them all | 439 | Randomizing can protect a designer against a simultaneous move. Once the tester knows the mounting, it can force a failure. |
+| At least one start defeats all six mountings | 758 | Even a designer that sees that start in advance cannot fix it here. |
+
+At **631** of those 758 installations, reversing from rest under torque defeated every mounting. Even perfect foresight would let an installer pass all eight starts on only **22.1%** of this training panel. A player allowed to change teeth might have other options.
+
+| Mounting | Speed passes / 6,144 | Torque passes / 6,144 | All eight / 1,536 | Mean joint score | Sole best |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 5,076 | 2,923 | 139 | 0.37073 | 89 |
+| B | 5,598 | 2,762 | 80 | 0.36621 | 101 |
+| C | 5,409 | 2,418 | 73 | 0.34224 | 54 |
+| D | 5,139 | 2,963 | 140 | 0.37524 | 80 |
+| E | 5,981 | 3,062 | 114 | **0.40507** | 254 |
+| F | 5,439 | 2,262 | 75 | 0.33777 | 39 |
+
+The [plan](../configs/shims.json) selects A as the fixed control and E as the best correction and the best overall by mean score. D passed every start more often than E, but E passed 941 more individual starts. Picking the best mounting at each site with the benefit of hindsight would score 0.50936.
+
+Of the 1,536 installations, 617 had a single best letter, 732 had ties among two to five letters and 187 had the same joint score for every choice. Supervision used the 1,349 with unequal scores. The later reward updates used all 1,536. Equal scores can conceal quite different ways to fail.
+
+To check the three groups above with the [training reader](#use-the-training-games), use the verified release folder and its manifest digest.
+
+```python
+import numpy as np
+from atompile import shim_game
+
+bits = np.asarray([r["passed"] for r in shim_game.training(folder, sha256=release)], dtype=bool)
+complete = bits.all(axis=2).any(axis=1)
+covered = bits.any(axis=1)
+print(complete.sum(), (~complete & covered.all(axis=1)).sum(), (~covered.all(axis=1)).sum())
+print((~covered).sum(axis=0))
+```
+
+## What did GPT-OSS learn on the training games?
+
+Across three seeds, the supervised designer chose E on **4,603 of 4,608** training decisions. Six more passes with equal weight on all eight starts made that 4,608. Self-play chose E on 3,746, A on 669 and D on 193. The unmodified designer chose A everywhere except for 16 choices of D in a single pass through the training set.
+
+| Seed | Supervised score | Uniform tester score | Self-play score | All eight under self-play / 1,536 | Mean tester probability on start 7 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2731503 | 0.40507 | 0.40507 | 0.40120 | 128 | 83.27% |
+| 2731504 | 0.40495 | 0.40507 | 0.39551 | 111 | 84.58% |
+| 2731505 | 0.40507 | 0.40507 | 0.40210 | 124 | 83.17% |
+
+Both controls passed every start on 114 installations per seed. Self-play sometimes traded away individual passes to gain complete installations. The tester's most likely move on **every training example** in every seed was 7, reverse from rest under steady torque. Its distribution over starts still matters for the gradient. A single difficult launch can dominate that distribution. To find out if the designer actually learned which sites need different mountings, compare the choices to the same mix of letters reassigned across installations.
+
+### How large was the fit?
+
+- The [cached input](../src/nanollm/workshop/shim_prefix.py) contained 532,028 tokens in 1,536 distinct questions. The longest was 347 tokens. Computing block inputs once on the Spark took 673 seconds.
+- The [fit](../reports/shims-fit.json) covered **24,759,168 prompt tokens** across the three seeds, counting repeated examples and counting a simultaneous move only once. The optimizer used 340 supervised steps per seed and 576 steps in each reward branch. Each branch used the full table of 48 outcomes for each of its 9,216 training games per seed.
+- The 12 adapters each change 331,776 parameters. The final-block fit and scoring on training inputs took 374 seconds and used a peak of 10.05 GB of PyTorch GPU allocations. These times exclude the simulator, data collection and verification. The [CPU audit](../src/nanollm/workshop/shim_audit.py) recovered the recorded means from the training trace to within $3.6\times10^{-8}$.
+
+These scores use the same 20 fs games that trained the models. The primary comparison uses the choices fixed in advance for new settings at 5 fs.
+
 ## Run the mechanical panels
 
 The [schedule](../src/nanollm/workshop/shims.py) checks both independent draws against each other and the [earlier installation lists](../src/nanollm/workshop/two_drives.py). The repeats keep their original decisions and use the first 32 and 48 test installations. Each design at each site requires eight launches. When the rounded correction is zero in both directions the two corresponding action letters share the same measurements.
@@ -268,6 +326,21 @@ python scripts/workshop/shim_view.py --verify
 ```
 
 A saved request uses the selected machine and full-precision installation. The [drive command](two-drives.md#change-the-teeth-or-mounting) can repeat all eight starts. For a 20 fs training example it runs the corresponding 5 fs comparison.
+
+### Measure energy on the same starts
+
+The joint score rewards passing starts. The reported work credit combines two different quantities. Under prescribed speed it uses delivery divided by supply. Under torque it compares delivery to work at the ideal speed and caps the ratio at one. A credit of one therefore means something different on each drive.
+
+We added a [separate energy comparison](../scripts/workshop/shim_work.py) after the training panel and before measuring any test outcomes. The original comparison and decisions stay fixed. Compare self-play to supervision first, then to training with a uniform tester, the best letter in training, nearest neighbors, the best fixed letter and the base model.
+
+For each drive, match the installation, direction, starting speed and training seed. Count joint passes, then divide total brake work by total supply on those passes. Supply is positive input work plus any decrease in stored mechanical energy. The same physical launch can enter for several seeds. A deterministic rule uses the same answer against every seed. Report the eligible seed and start combinations and number of contributing installations. Keep all seeds and starts at one site together in each of 8,192 bootstrap draws. For the 90% interval, use the 5th and 95th percentiles of the paired differences of fractions. Count draws with no common passes and leave their ratios undefined.
+
+Each comparison has its own subset. A high delivered fraction on an easy subset can coexist with many failures elsewhere. Read the pass counts and work totals together. The code below uses only the test split of `games`, `decisions` and `measurements` after the public release.
+
+```sh
+python scripts/workshop/shim_work.py --download --out energy.json
+python scripts/workshop/shim_work.py --verify energy.json
+```
 
 ## Pick a mounting with a trained adapter
 
