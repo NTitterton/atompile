@@ -2861,3 +2861,9 @@ The Spark verified the four released studies with an isolated CPU wheel. The com
 The Spark completed 19,968 validation launches and 1,271,789,637 integration steps. A second pass recovered the [selection](../reports/two-drives-selection.json) from the saved measurements. Its SHA-256 is `028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a`. The six winners and three controls are distinct.
 
 New selected driver mask 832, Catalog 128. All six winners kept H16 mask 963. The [validation tie](two-drives.md#which-machines-survived-validation) went to Opening on work credit. New, Catalog and Mount each occurred in exactly one training prompt. The remaining three complete machines had no exact match in the selector training menus. No test launch had been run at selection.
+
+## 2026-12-28 · Commit 192 choices before the blind comparison
+
+After [fixing the nine hardware roles](https://github.com/NTitterton/atompile/commit/04a0140cee0c3fb281f156c9ce1b2a4084bd9a87), the Spark prepared 48 groups and scored each of the six validation winners once per group with four GPT-OSS policies. [All decisions and logits](../reports/drive-selector-choices.json) have SHA-256 `21701121811496841ebec9a675505b0604e43ebcc9fa7d947c7b6318c9f564a8`. The run took 645 seconds including pauses for the shared service. No physics outcomes from these installations were available.
+
+Self-play changed 15 of the supervised choices. Both game policies chose intact S8 drivers and H16 mask 963 for every group. Using every query position in the last block changed five of the 192 decisions. We retain all of them as a sensitivity check and keep the original [last-query decisions](drive-selector.md#what-did-each-policy-choose) for scoring.

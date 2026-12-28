@@ -118,6 +118,21 @@ The policies can encounter familiar hardware. The new installation errors and op
 
 Known and Opening tied on validation score. Opening had the higher work tie break, so the fixed policy uses Opening for every group. This baseline uses the 32 validation installations. The model will receive the physical machines and the four operating conditions in each group without the labels or validation scores.
 
+## What did each policy choose?
+
+After [fixing the machines](https://github.com/NTitterton/atompile/commit/04a0140cee0c3fb281f156c9ce1b2a4084bd9a87), we supplied 288 prompts covering 101,424 tokens before padding. Each row gives the number of groups assigned to each machine out of 48. Numbers in the header are zero-based actions. These [recorded decisions](../reports/drive-selector-choices.json) precede the first test simulation. Their SHA-256 is `21701121811496841ebec9a675505b0604e43ebcc9fa7d947c7b6318c9f564a8`. Use this as `ANSWERS` below.
+
+| Policy | 0 Opening | 1 Model | 2 Mount | 3 Known | 4 Catalog | 5 New |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base GPT-OSS | 5 | 4 | 3 | 3 | 23 | 10 |
+| Supervised | 17 | 13 | 10 | 7 | 1 | 0 |
+| Uniform tester | 14 | 15 | 13 | 6 | 0 | 0 |
+| Self-play | 16 | 13 | 13 | 6 | 0 | 0 |
+
+The first four actions all use an intact S8 and H16 mask 963. **Both game policies varied only the mounting.** The original model picked a cut driver on 33 groups. After supervision it did so on just one. Self-play disagreed with supervision on 15 groups and with the uniform tester on nine. No group had an exact tie for first place under the primary calculation.
+
+**How sensitive are the choices to the last block?** Performing the [full calculation](#what-enters-the-language-model) changed five of 192 choices. Supervision switched on groups 3 and 24, the uniform tester on 13 and 23, and self-play on 25. The original model kept all its choices. On group 25, self-play picked Mount by 0.393 over Known using the final query alone. With all query positions, Known led Mount by 0.281. The largest absolute difference in a Yes minus No logit was 0.684. Some differences are larger than a near tie. We report how using these alternate choices affects the mean, while keeping the original calculation for the planned test.
+
 ## What enters the language model?
 
 The [input builder](../src/nanollm/workshop/drive_selection.py) converts the two masks to row names. It writes shaft spacing and axial displacement in Å to six decimals. Each installation has a starting tooth, errors in those two positions, target pitch period, load and contact scale. Those five continuous values appear in the prompt to five, five, four, three and six decimals respectively. Simulation uses the original coordinates at full precision. Names of searches, earlier scores, whether the machine is the current one and alternative machines are absent.
