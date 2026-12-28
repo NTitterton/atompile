@@ -30,12 +30,41 @@ Each of the 288 decisions compares the current machine with four replies. Changi
 | Search | Changed machines out of 1,152 proposals | Accepted changes out of 288 decisions | Final cut pairs |
 | --- | ---: | ---: | ---: |
 | [Updating GPT-OSS](../reports/repair-league.json) | 273 | 64 | 1 |
+| [Frozen GPT-OSS](../reports/designer-frozen.json) | 795 | 169 | 4 |
 | [Local changes to teeth and mounting](../reports/designer-local.json) | 1,097 | 201 | 12 |
 | [Local changes with known cuts](../reports/designer-known.json) | 1,082 | 215 | 1 |
 
-GPT-OSS ended every lane with cuts 000/059. None of the twelve designs from the unrestricted local search ended with that pair. When given those cuts at every decision, the second local search accepted more than three times as many changes as GPT-OSS did. Each search finished with twelve distinct machines. The number of edits alone says little about the quality of the resulting designs, since both the incumbents and the testers change. Compare the machines under a common load before judging either designer.
+Updating the designer concentrated its choices. All twelve final machines used cuts 000/059. Keeping the designer frozen produced the same cuts in nine lanes and left three different driver cuts in the others. All twelve frozen machines used follower cut 059. The unrestricted local search finished with twelve different cut pairs and missed 000/059. Each search finished with twelve distinct machines.
 
-To check the counts, sum `outcomes.changed` and `outcomes.promoted` over `rounds` in the linked reports. Each entry of `final` gives the two cuts, span and axial offset in Å, then the register.
+**The gap in exploration grew over time.** Each group of six rounds contains 288 proposals and 72 decisions. The last column counts how often the two testers chose the same installation for the same lane in the same round. The machine in that lane could differ.
+
+| Rounds | Changes proposed, updating | Changes proposed, frozen | Changes accepted, updating | Changes accepted, frozen | Same installation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0–5 | 139 | 203 | 27 | 36 | 67/72 |
+| 6–11 | 68 | 200 | 17 | 42 | 46/72 |
+| 12–17 | 42 | 197 | 13 | 48 | 48/72 |
+| 18–23 | 24 | 195 | 7 | 43 | 30/72 |
+
+Over the last six rounds, GPT-OSS with updates proposed just 16 different physical machines per round on average, counting across all 48 replies. Frozen GPT-OSS averaged 40.5. The testers chose the same installation in 191 of 288 decisions. The counts alone cannot tell us whether the designer learned to keep a good machine or stopped exploring too soon.
+
+After the shared first round, the Spark took 167 minutes to finish the frozen search alongside its inference service. Those 5,520 new launches used 174,959,071 integration steps. Together the three controls added 536,917,339 steps. Retained machines reuse one of the five measurements at each decision.
+
+To check the counts, sum `outcomes.changed` and `outcomes.promoted` over `rounds` in the linked reports. Average `outcomes.distinct` for diversity. Compare `outcomes.stress` by round and lane for installation matches. Each entry of `final` gives the two cuts, span and axial offset in Å, then the register.
+
+### When were all four replies the same?
+
+At **133 of 288 decisions** the updating model made four replies that all kept the parent machine. The frozen model did this twice. Even when sampling produced a variety of machines, the training reward sometimes favored one with a smaller physical score. The reward includes a small bonus for near misses. The score in this table excludes that bonus.
+
+| Search | Four copies of the parent | Four distinct proposals | Accepted changes that raised the score | Accepted changes that lowered it |
+| --- | ---: | ---: | ---: | ---: |
+| Updating GPT-OSS | 133 | 31 | 60 | 1 |
+| Frozen GPT-OSS | 2 | 165 | 158 | 3 |
+| Local changes | 0 | 278 | 168 | 7 |
+| Known cuts | 0 | 273 | 208 | 1 |
+
+To reproduce the last two columns, join `decisions.choice` to `replies.candidate` within each decision. Ignore choice zero. Compare the selected reply's `grade` with its parent's, treating differences within 10⁻¹² as ties.
+
+These are observations of two evolving searches. After the shared opening round, just 26 of 276 corresponding decisions gave the two models identical prompts. In those 26 decisions, the two models produced the same machine on 41 of 104 paired draws. Differences in the remaining prompts include previous decisions and can affect later exploration.
 
 ## Choose once and remount
 
@@ -45,6 +74,23 @@ To check the counts, sum `outcomes.changed` and `outcomes.promoted` over `rounds
 4. Recheck the first 24 at 2.5 fs and the first 32 over three output turns. The same 192 installation draws supply both prefixes.
 
 The **primary comparison** is the mean score of the online winner minus the frozen winner on the 192 installations. Use 8,192 paired bootstrap samples over whole installations and report the middle 90%. Also report load work and supplied energy on common passes, complete installations and the effects of longer and finer simulation. There is one seed for training. An interval over installations cannot tell us how often a new training run will find an equally good machine.
+
+## Which machines won validation?
+
+The rankings depend on whether we keep an entire population or just its winner. Across twelve lanes, local mutations with known cuts had the highest mean. **The best single machine came from updating GPT-OSS.** Comparing winners on the same 24 installations that selected them can overstate their performance.
+
+| Method | Mean across lanes | Best score | Lane | Driver / follower cuts | Span (Å) | Axial offset (Å) | Register |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Updating GPT-OSS | 0.47461 | 0.64328 | 4 | 000/059 | 81.500 | −5.75 | 5 |
+| Frozen GPT-OSS | 0.46090 | 0.61369 | 3 | 010/059 | 81.500 | +6.15 | 10 |
+| Local mutations | 0.28985 | 0.50378 | 4 | 010/059 | 81.875 | +4.75 | 7 |
+| Known cuts | 0.50510 | 0.61545 | 3 | 000/059 | 81.750 | −5.10 | 15 |
+| Best opening | 0.35422 | 0.56529 | 3 | 028/059 | 79.750 | +6.00 | 0 |
+| Fixed rule | 0.43825 | 0.43825 | 0 | 000/059 | 81.600 | −4.00 | 0 |
+
+Indices start at zero within each group. The opening group has six machines, and the rule has just one, opening 5. The 54 distinct candidates took 5,184 validation launches. Every selected machine uses follower cut 059. The updating model's winner matches the earlier [Fixed Gears selection](permanent.md#which-machine-won-validation). The opening winner changed from 000/059 to 028/059.
+
+We recorded all six [choices and per-lane scores](../reports/designer-selection.json) before running the three test panels. The SHA-256 of the selection file is `6da11142238f0998f13b5572e13819ae0f33195070cbdb237ca8242aafc8686a`.
 
 ## Reproduce the search
 

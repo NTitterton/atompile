@@ -2695,3 +2695,9 @@ On [requests 96 through 191](repair-training.md#did-the-trained-mounting-help-on
 The [comparison command](data.md#compare-two-machines-without-running-a-simulation) reproduced the fixed-speed score change of +0.11301 and the fixed-torque all-four change of −0.01562. The two downloads came to 3,532,826 bytes. On the Spark, an anonymous download and an offline reader wheel agreed. The tests checked the counts, common work fractions and paired intervals in both reports on all three panels. The reader uses the saved acceptance flags and work measurements. Repeating the original dynamics requires the simulators.
 
 The previous tree passed 2,084 tests with all optional fixtures present on the Spark. A wheel built after compiling the native kernels in a checkout without Git metadata included local shared objects. Explicitly excluded these from the portable wheel. Verified that the rebuilt wheel retained the C sources and ran without Torch or the training environment.
+
+## 2026-12-28 · Select the six fixed-speed machines
+
+The supervised designer with [fixed weights](controls.md#how-far-did-the-searches-move) finished all 24 rounds. Its four replies all repeated the parent on two decisions, compared with 133 for the updating model. The Spark replay verified the shared first round and reconstructed all 17,040 new launches across the controls.
+
+On the [24 validation installations](controls.md#which-machines-won-validation), the known-cut search had the strongest average lane at 0.50510. Updating GPT-OSS supplied the best single machine at 0.64328, ahead of frozen GPT-OSS at 0.61369. Recorded all six selections before running any of the 192 test installations. The primary comparison remains updating minus frozen.
