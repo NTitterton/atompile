@@ -32,6 +32,8 @@ nanollm repair runs/move1 --resume runs/opening/session.json --edits 00500005900
 nanollm repair runs/move2 --resume runs/move1/session.json --edits 000000059003003000 --refine
 ```
 
+To check an edit with a motor that can slow down, use [nanollm steady](motor-league.md#test-a-repair-with-a-constant-motor). Both commands accept the same physical request. The constant motor also measures the minimum clearance and identifies the two limiting atoms.
+
 The [example request](../examples/briefs/repair.json) calls for 925 pN nm at 42 ps per tooth. The shafts are 0.07 Å closer and the follower is 0.28 Å farther along its axis than intended. Start at tooth 3 and multiply the contact diameters by 1.003. Each candidate faces forward and reverse turns at speed, then both from rest. A failure earns zero. The score averages the mean and minimum credited work fractions.
 
 | Hand edit | Span and axial setting in Å | Passes | Score |

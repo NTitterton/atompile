@@ -61,7 +61,7 @@ def inputs(work, source):
             )
 
 
-def kernels(work, *, motor=False):
+def kernels(work, *, motor=False, steady=False):
     """Keep the installed package, the user's working tree and active simulator builds intact."""
     compiler = shutil.which(os.environ.get("CC", "cc"))
     if compiler is None:
@@ -83,6 +83,8 @@ def kernels(work, *, motor=False):
     builds = [("gears", "contact"), ("gears", "trajectory")]
     if motor:
         builds.append(("transmission", "coupled"))
+    if steady:
+        builds.append(("transmission", "torque"))
     for module, name in builds:
         subprocess.run(
             [

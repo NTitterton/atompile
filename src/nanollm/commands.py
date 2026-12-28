@@ -33,6 +33,7 @@ COMMANDS = {
     "match": "Compare two complete programs under the same randomized disturbances",
     "cycles": "Pick from five GPT-OSS placements on 96 held-out drive requests",
     "turns": "Choose among all 75 mounting positions on 960 drive requests",
+    "steady": "Measure a mounting and optional edit under constant torque in both directions",
     "repair": "Run four launches, read the failure and make two consecutive six-field edits",
     "joint": "Choose edits and a mounting together, then test the installed S8-H16 drive",
     "bevel": "Rotate 10,092 atoms on crossed shafts and measure work in both directions",
@@ -380,6 +381,10 @@ def configure(parser, mode):
         from .bevel import command
 
         command.configure(p)
+    elif mode == "steady":
+        from .rival import steady
+
+        steady.configure(p)
     elif mode == "repair":
         from .rival import command
 
@@ -949,6 +954,12 @@ def bevel(args):
     command.run(args)
 
 
+def steady(args):
+    from .rival import steady as motor
+
+    motor.run(args)
+
+
 def repair(args):
     from .rival import command
 
@@ -1056,6 +1067,7 @@ def run(args):
         "cycles": cycles,
         "turns": turns,
         "repair": repair,
+        "steady": steady,
         "joint": joint,
         "bevel": bevel,
     }[args.cmd](args)

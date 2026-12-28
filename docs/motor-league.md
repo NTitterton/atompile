@@ -97,6 +97,72 @@ python scripts/workshop/motor_live.py test --verify --contacts --sha256 "$EDITS"
 python scripts/workshop/motor_live.py measure --sha256 "$EDITS"
 ```
 
+## Test a repair with a constant motor
+
+The `nanollm steady` command measures the two freely accelerating shafts on a CPU. Use the [base installation](repairs.md#make-two-edits-on-a-cpu) with a C11 compiler. It builds temporary kernels and can run offline from a wheel. It needs no training packages, model weights or existing run folders. Run these commands once in fresh destinations.
+
+```sh
+nanollm steady runs/steady --edit 006000059005007000
+nanollm steady runs/fine --request runs/steady/proposed.json --panel refine
+nanollm steady runs/long --request runs/steady/proposed.json --panel endurance
+```
+
+With no input request, the first command uses [the example brief](../examples/briefs/repair.json) and the [hand-written edit](#ask-for-a-repair-under-steady-torque). Use `--request` to supply your own starting machine, installation and operating conditions. Omit `--edit` to test it unchanged. The main run uses 5 fs and 16 nominal pitches. `refine` halves the maximum timestep and `endurance` triples the target duration. Optionally set `--workers` to an integer from one through four. The default is two.
+
+| Machine on the example brief | Passes | Score |
+| --- | ---: | ---: |
+| Opening | 0/4 | 0 |
+| Edited | 4/4 | 0.89863 |
+| Edited, smaller step | 4/4 | 0.89496 |
+| Edited, longer run | 3/4 | 0.34858 |
+
+On the Mac, the longer warm reverse drive exceeded the 8 nN support limit at 1,288.49 ps, after the 672 ps short test had ended. Its peak was 9.03 nN and the mean speed in the final half was 88.93% of target, below the required 90%. The score gives equal weight to average and worst credit. One failure brings the worst credit to zero. Use the trial as a worked example. An individual contact trajectory can depend on the computer and integration settings.
+
+Use `nanollm steady runs/from-answer --example example.json` with the Motor Repair example or a single response saved by the editor below. The command reads only the opening, installation, chosen move and proposed machine. It checks the six greedy choices if given probabilities. It runs the action from scratch and ignores saved scores. To check the original prompt and measurements use the editor's `--replay` option. A repeat of the opening uses one set of measurements with `unchanged` set to true. Neither a repeated edit nor an omitted edit produces a `proposed.json`.
+
+### Inspect the closest atom pair
+
+The gear simulator uses the minimum of $r/\sigma$, where $r$ is the center distance in Å and $\sigma$ depends on both element types and the installation. The [reader](../src/nanollm/rival/steady.py) independently finds the limiting pair from the two sets of site coordinates, accounting for the three different contact diameters. Site numbers are zero-based in the full assembly. The follower starts at `driver_count`. The two geometry files can have different site counts and indexing.
+
+In the cold forward launch above, the closest pair on the original assembly was H2132 and H13638 at 403.765 ps. The distance was 1.782 Å, 0.6703 times the contact diameter. On the edit it was H2348 and H11446 at 286.880 ps, 1.908 Å or 0.7180. The cutoff is 0.68. The moments of closest approach and greatest bearing force can differ.
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+
+root = Path("runs/steady")
+report = json.loads((root / "result.json").read_text())
+case = "cold_forward"
+for design in ("opening", "proposed"):
+    run = report[design]["cases"][case]
+    m = run["result"]
+    if run["inspection"] is None:
+        print(design, m["reason"])
+        continue
+    hit = run["inspection"]
+    with np.load(root / design / "rotors.npz", allow_pickle=False) as parts:
+        xyz = parts["local_angstrom"]
+        split = parts["driver_count"].item()
+    with np.load(root / design / (case + ".npz"), allow_pickle=False) as data:
+        index = np.where(data["steps"] == hit["closest_step"])[0].item()
+        frame = dict(zip(report["columns"], data["motion"][index], strict=True))
+
+    def rotate(pos, angle):
+        c, s = np.cos(angle), np.sin(angle)
+        return pos @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
+
+    xyz[:split] = rotate(xyz[:split], frame["driver_rad"])
+    xyz[split:] = rotate(xyz[split:], frame["follower_rad"])
+    xyz[split:] += [m["span_angstrom"], 0, m["axial_angstrom"]]
+    pair = hit["pair"]
+    delta = xyz[pair["follower_index"]] - xyz[pair["driver_index"]]
+    np.testing.assert_allclose(delta, pair["delta_angstrom"], atol=1e-10, rtol=0)
+    print(design, frame["time_ps"], np.linalg.norm(delta), pair["r_over_sigma"])
+```
+
+Each `rotors.npz` contains local coordinates, atomic numbers, the split index and a bond list. The starting tooth is already incorporated. Each seated launch has a separate motion archive with 64 samples per nominal pitch and additional samples for extrema, middle and end. Use the step numbers or `time_ps` for timing. The four directions and initial conditions use the same names as [Fixed Torque](fixed-torque.md). The full integration produced the summary fields. A gear pair that cannot seat has no motion file. All output directories include the original drawing license.
+
 ## Ask for a repair under steady torque
 
 You can pose the question, try a change yourself or ask the 120B model. Use the [source checkout](../AGENTS.md#checks) with the training dependencies. The CPU path uses the same physics and code grammar with no GPU, checkpoint or remote API. Edit a copy of [the example brief](../examples/briefs/repair.json) to change gear cuts, alignment errors, tooth indexing, pitch time, brake load or contact diameter.

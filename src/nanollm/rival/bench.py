@@ -80,15 +80,13 @@ def worker():
 
 
 @contextmanager
-def simulator(workers=2):
-    """Each process keeps the same privately built kernels for multiple edits."""
-    if type(workers) is not int or workers not in range(1, 5):
-        raise ValueError("Choose from one to four launch workers")
+def workshop(*, steady=False):
+    """An isolated build for prescribed speed or constant torque, even from a wheel."""
     session.configure()
     src = resources.DRIVE_PREVIEW.parents[2]
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        demo.kernels(work)
+        demo.kernels(work, steady=steady)
         for file in (
             *[resources.DRIVE_PREVIEW.with_name(k + ".mmp.gz") for k in joint.KEYS],
             resources.MOORE_NOTICE,
@@ -98,6 +96,15 @@ def simulator(workers=2):
             target = work / file.relative_to(src)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(file, target)
+        yield work
+
+
+@contextmanager
+def simulator(workers=2):
+    """Each process keeps the same privately built kernels for multiple edits."""
+    if type(workers) is not int or workers not in range(1, 5):
+        raise ValueError("Choose from one to four launch workers")
+    with workshop() as work:
         child = (
             "import sys\nsys.path.insert(0,'.')\nfrom nanollm.rival.bench import worker\nworker()"
         )
