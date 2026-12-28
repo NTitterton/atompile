@@ -266,3 +266,60 @@ The [second pass](../reports/static-relax.json) used 826 additional field evalua
 The median norm among these 38 positions fell from 0.001370 to 0.000789 eV/Å. The median drop in loaded potential was 1.58 × 10⁻⁸ eV. The [independent check](../reports/static-relax-replay.json) of energies, slopes and forces found a maximum force component discrepancy of 1.71 × 10⁻¹⁰ eV/Å. Reproduce the [analysis](../scripts/rival/relax_results.py) using `python scripts/rival/relax_results.py --verify` after the steps above.
 
 The seven-installation difference between the self-play designs and their intact controls remains after this change. Further relaxation might resolve other numerical misses. The cases that reached an angle limit with unbalanced torque would require a different mechanical investigation.
+
+## Restart data and verified lineage
+
+The [Gear Balance tables](../cards/gear-balance.md) contain the 128 fixed trials, 38 continuations from Static Load and 11 continuations from the fixed trials. Each restart retains the complete earlier solver history, repeats its original starting geometry and links to its parent's final arrays by SHA-256. To measure the displacement caused by the extra minimization, compare the two `loaded` arrays. For frames with the same parent, training and testing on opposite sides of this link would be leakage.
+
+The example below needs the [installed reader](data.md#install-just-the-reader) with Hub access. It checks the eleven links against the parent arrays' recorded digests. Only the trial and continuation metadata tables are needed for this count. Keep the signs together. A change in the number of signed passes need not imply the same change in complete installations.
+
+```python
+from collections import defaultdict
+from pathlib import Path
+from atompile import tables
+from atompile.snapshot import Snapshot
+
+name = "gear-balance"
+parts = [("trials", "fixed"), ("continuations", "fixed_relaxed")]
+info = tables.obtain(name, tables=parts, limit_mb=8)
+db = Snapshot(Path("artifacts/tables") / name, sha256=info["manifest"])
+
+def read(key):
+    return [r for batch in db.batches(*key) for r in batch.to_pylist()]
+
+parents = {r["id"]: r for r in read(parts[0])}
+extra = {r["parent_id"]: r for r in read(parts[1])}
+assert len(parents) == 128 and len(extra) == 11
+for i, link in extra.items():
+    assert link["parent_edition"] == name and link["parent_split"] == "fixed"
+    assert parents[i]["failed"] == ["free_force"]
+    assert parents[i]["arrays"] == link["parent_arrays"]
+
+for retry in (False, True):
+    pairs = defaultdict(dict)
+    for i, row in parents.items():
+        value = extra[i] if retry and i in extra else row
+        label, = row["designs"]
+        assert row["direction"] not in pairs[label]
+        pairs[label][row["direction"]] = value["passed"]
+    assert len(pairs) == 64 and all(set(v) == {-1, 1} for v in pairs.values())
+    for role in ("trained", "original", "rule", "trained_intact"):
+        print(retry, role, sum(all(pairs[f"{j:03}/{role}"].values()) for j in range(16)))
+```
+
+The first column distinguishes the original result from the sensitivity check. The original counts in this order are 6, 13, 11 and 10. They become 9, 14, 12 and 13 with the extra relaxations. The [full paired results](permanent.md#what-changed-after-more-iterations) include motion and show how many original advantages survive the change.
+
+To replay the complete study from the tables, recover [Static Load](../cards/static-load.md), [Fixed Gears](../cards/fixed-gears.md) and [Gear Balance](../cards/gear-balance.md) under `artifacts/experiments`. Use the published Gear Balance manifest digest as `BALANCE`.
+
+```sh
+python scripts/rival/balance_package.py audit --sha256 "$BALANCE" --verify
+```
+
+To reproduce the solver runs, start with the [original fixed trials](permanent.md#can-the-fixed-design-hold-torque-with-flexible-teeth). Run `replay` on the second host and return `reports/fixed-relax-replay.json` to the first before verifying. Use a new output directory when building a copy.
+
+```sh
+python scripts/rival/relax.py fixed run
+python scripts/rival/relax.py fixed replay
+python scripts/rival/relax.py fixed verify
+python scripts/rival/fixed_balance.py --continued --verify
+```

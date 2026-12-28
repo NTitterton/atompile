@@ -38,3 +38,5 @@ print(decision["choice"], decision["selected"])
 ```
 
 The installation coordinates in structured rows are normalized to the [Rivals limits](https://github.com/NTitterton/atompile/blob/main/configs/rivals.json). Launch data use Å, ps, pN nm, nN and eV. The sign of the load selects the direction. The torque is half the signed load. Power at the brake can include oscillation. Read it beside the signed speed, starting condition and acceptance checks. Rigid mechanics alone cannot demonstrate that a design would be stable or efficient in a physical machine.
+
+The atomic geometries derive from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). The source files are `Diamondback Blocks/8T_gear.mmp` (SHA-256 `{{S8}}`) and `Diamondback Blocks/16T_gear_hex.mmp` (`{{H16}}`). The changes include removing surface sites, capping exposed bonds with hydrogen, changing shaft positions and simulating the assembly. Retain the [original license](provenance/Diamond_Machine_Parts.LICENSE). [Catalog](provenance/catalog.json) · [Object list](provenance/objects.csv)

@@ -2623,3 +2623,9 @@ The [128 measurements](permanent.md#what-held-at-rest-and-turned-under-load) cov
 ## 2026-12-28 · Record the motor inputs for 96 direct edits
 
 Completed 384 launches on new installations and checked all saved contacts on a second processor. Both hosts verified the same input records. The [Motor League reader](motor-league.md#read-motor-league) recovered these 96 sets of four measurements and the separate 240 training starts in the first mutation round. All 57 tests passed on both hosts with the recorded data. Model proposals and held-out fine simulations are pending.
+
+## 2026-12-28 · Check all eleven force-only misses in the fixed gears
+
+[Eight additional positions passed](permanent.md#what-changed-after-more-iterations). The original held both signs on 14 installations and self-play on nine after these numerical checks. Seven self-play installations now passed the stationary check and the three moving panels. The original stayed at nine. Both computers recovered the same trials and scores. The largest difference in a force component was 1.12 × 10⁻¹⁰ eV/Å or less. The [restart guide](static-load.md#restart-data-and-verified-lineage) shows how to recover the counts.
+
+Confirmed the Rotor S8 and H16 drawing hashes and notice in the Motor League card. A partial archive of 1,200 search launches and 384 observation launches survived a Parquet round trip with the decisions, offers and conditional reply probabilities unchanged.

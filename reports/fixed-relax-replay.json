@@ -1,0 +1,99 @@
+{
+  "schedule": "bf4f299ba63a294f74103eefdda0117fbc0d822cc91a2fd9f7dfc3f79867cf6d",
+  "origins": {
+    "d9a4dd9b259b87e759f9e7adc80a07edae91338b3807700a69aec608c729a239": {
+      "contacts": {
+        "os": "Darwin",
+        "arch": "arm64",
+        "contact": "ab3ad3c07da6b3c69cb317e7a9280c9eac48e7b279c0b89f448bb1d5a46b5ab9",
+        "trajectory": "6419db395d71031c7eb230a726afa677fec43b6a9b7b6ac335bc694d3d1f5f7c"
+      },
+      "library": "f2baffa73a1a4e58c5c8d82b6313045edbdcda543cc1d818ba29b9912fd38c3f",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "version": 20250722
+    }
+  },
+  "records": [
+    "4e096a1ebc2b746c46e5c22a43469c9b065bda4c25a5d5d413effc4e957a8d8c",
+    "946ca9e86dab33a4ab1f293bc78c43fa5b4a1de2c660ad595ff0e0f8c0157969",
+    "04ea4e81387b7b82809b05b4418bd0f3c64c366aad9d57db008ce47ff278a794",
+    "25c1e970cc2ab0ea118dc3777c22bf3142cdace7133d7193898e4cd870363372",
+    "02145f5bde740cea66a7d9810223e71e03a623e246814a602088809124aa012c",
+    "5dbc0b9ef63676ed8e320512bf75788e48d242868f609ef95a1687dfbba8f522",
+    "8a74f94cd43a4bcb6d609d572f072810417b4223a6e81b36aaced7246d2fc24e",
+    "3ca0948b526469865a28f771d1a7254b46a01ca36f95e41eea265f59e293c8bd",
+    "01835d0249f00b87263b47169da3ebade5c0051de1d23ca6d569875e13e3effd",
+    "810a76b6d5c54fd439bcc3a72876ead39612928241cf8c48279c3542b14cdfd7",
+    "2fae4d33576c2f44cab72b6dbe0ddf45ef1a79e7d1acae83ce8b92b3ea322c94"
+  ],
+  "auditor": {
+    "contacts": {
+      "os": "Linux",
+      "arch": "aarch64",
+      "contact": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+      "trajectory": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+    },
+    "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "version": 20250722
+  },
+  "checks": [
+    {
+      "energy_ev": 1.1641532182693481e-10,
+      "force_ev_a": 6.9646438505158e-11,
+      "moment_pn_nm": 1.4347278920467943e-10
+    },
+    {
+      "energy_ev": 1.4551915228366852e-11,
+      "force_ev_a": 1.1119535972500566e-10,
+      "moment_pn_nm": 2.1464074961841106e-10
+    },
+    {
+      "energy_ev": 2.9103830456733704e-11,
+      "force_ev_a": 6.78815275296474e-11,
+      "moment_pn_nm": 2.3533175408374518e-11
+    },
+    {
+      "energy_ev": 1.0186340659856796e-10,
+      "force_ev_a": 5.1512044629831166e-11,
+      "moment_pn_nm": 1.2073542166035622e-10
+    },
+    {
+      "energy_ev": 5.820766091346741e-11,
+      "force_ev_a": 6.754874641964659e-11,
+      "moment_pn_nm": 1.2846612662542611e-10
+    },
+    {
+      "energy_ev": 1.1641532182693481e-10,
+      "force_ev_a": 4.065726379696988e-11,
+      "moment_pn_nm": 2.659135134308599e-10
+    },
+    {
+      "energy_ev": 2.9103830456733704e-11,
+      "force_ev_a": 4.4842088375851574e-11,
+      "moment_pn_nm": 2.0543211576296017e-10
+    },
+    {
+      "energy_ev": 2.9103830456733704e-11,
+      "force_ev_a": 3.9779179950016896e-11,
+      "moment_pn_nm": 2.6216184778604656e-10
+    },
+    {
+      "energy_ev": 2.9103830456733704e-11,
+      "force_ev_a": 2.4868121450971614e-11,
+      "moment_pn_nm": 6.662048690486699e-11
+    },
+    {
+      "energy_ev": 2.9103830456733704e-11,
+      "force_ev_a": 7.989958694665233e-11,
+      "moment_pn_nm": 1.417674866388552e-10
+    },
+    {
+      "energy_ev": 4.3655745685100555e-11,
+      "force_ev_a": 8.130788177174153e-11,
+      "moment_pn_nm": 1.8451373762218282e-10
+    }
+  ]
+}

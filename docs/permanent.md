@@ -349,3 +349,16 @@ With [Fixed Gears](#use-the-machine-in-another-study) under `artifacts/experimen
 python scripts/rival/fixed_balance.py --verify
 python scripts/rival/relax.py fixed check
 ```
+
+### What changed after more iterations?
+
+Of the [eleven eligible positions](../reports/fixed-relax.json), eight reached the target during an additional 164 field evaluations. Three stopped again at the relative energy criterion. Their original IDs are 96, 113 and 121. The median residual force fell from 0.001211 to 0.000741 eV/Å, with a median change in loaded potential of −2.88 × 10⁻⁸ eV. The largest site shift in any of the eleven cases was 0.000024 Å. The largest independent [force component discrepancy](../reports/fixed-relax-replay.json) was below 1.12 × 10⁻¹⁰ eV/Å.
+
+| Design | Held both signs before → after | Passed stationary and all moving tests before → after |
+| --- | ---: | ---: |
+| Self-play | 6 → 9 | 5 → 7 |
+| Original | 13 → 14 | 9 → 9 |
+| Fixed rule | 11 → 12 | 7 → 8 |
+| Self-play mounting with teeth restored | 10 → 13 | 0 → 0 |
+
+These are sensitivity counts on the same 16 installations. The numerical change reduced the difference between the original and self-play designs at rest from seven installations to five. Even after the restarts, seven held both signs only with the original and two only with self-play. One design on its own would hide the fact that these two sets of installations differ. [Read the recorded trials](static-load.md#restart-data-and-verified-lineage) to check which ones changed.

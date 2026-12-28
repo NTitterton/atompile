@@ -1,0 +1,1850 @@
+{
+  "protocol": "97aaa21aae2335ab1dcc1751c04e430286409dd73bcfa533364129bdaabef73c",
+  "plan": "bf4f299ba63a294f74103eefdda0117fbc0d822cc91a2fd9f7dfc3f79867cf6d",
+  "replay": "74860f6bc1d76cdc58cf5567a03bf90af12fe9e3b2eb7d6ac9ac57225ca15913",
+  "code": "d6b59958778367ce1a17620e24b67f05429b321f643bb37095d806a80d4086cd",
+  "records": [
+    {
+      "split": "fixed",
+      "trial": 1,
+      "restart": 0,
+      "original": 0.0015101846902011188,
+      "current": 0.0005002488104999029,
+      "additional_iterations": 6,
+      "evaluations": 10,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 4.013334923332751e-08,
+      "max_shift_a": 1.722439824717973e-05,
+      "drop_ev": 2.8798240236938e-08,
+      "failed": []
+    },
+    {
+      "split": "fixed",
+      "trial": 14,
+      "restart": 1,
+      "original": 0.001113186127576338,
+      "current": 0.0006965731887634125,
+      "additional_iterations": 3,
+      "evaluations": 5,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -1.707995722285971e-08,
+      "max_shift_a": 1.0372599228344936e-05,
+      "drop_ev": 4.3757609091699123e-08,
+      "failed": []
+    },
+    {
+      "split": "fixed",
+      "trial": 24,
+      "restart": 2,
+      "original": 0.001253388695207602,
+      "current": 0.0006130565836684718,
+      "additional_iterations": 7,
+      "evaluations": 30,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -1.1368451534668478e-07,
+      "max_shift_a": 1.8280706330181567e-05,
+      "drop_ev": 4.035246092826128e-08,
+      "failed": []
+    },
+    {
+      "split": "fixed",
+      "trial": 44,
+      "restart": 3,
+      "original": 0.0010212503189144899,
+      "current": 0.0006467195175364443,
+      "additional_iterations": 3,
+      "evaluations": 9,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 1.619785823872566e-08,
+      "max_shift_a": 6.235966479873154e-06,
+      "drop_ev": 1.1059455573558807e-08,
+      "failed": []
+    },
+    {
+      "split": "fixed",
+      "trial": 47,
+      "restart": 4,
+      "original": 0.004437624756589371,
+      "current": 0.0005995790707928642,
+      "additional_iterations": 6,
+      "evaluations": 8,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -1.2770222588762148e-07,
+      "max_shift_a": 2.393491767632583e-05,
+      "drop_ev": 1.461448846384883e-07,
+      "failed": []
+    },
+    {
+      "split": "fixed",
+      "trial": 84,
+      "restart": 5,
+      "original": 0.0011307172377211414,
+      "current": 0.0007560533143538448,
+      "additional_iterations": 1,
+      "evaluations": 3,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": -4.603663221469656e-09,
+      "max_shift_a": 2.5114586112562807e-06,
+      "drop_ev": 6.941263563930988e-09,
+      "failed": []
+    },
+    {
+      "split": "fixed",
+      "trial": 91,
+      "restart": 6,
+      "original": 0.0010790029378650438,
+      "current": 0.0007618390692842368,
+      "additional_iterations": 4,
+      "evaluations": 10,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 7.97071311037234e-08,
+      "max_shift_a": 1.3936280962101724e-05,
+      "drop_ev": 2.935121301561594e-08,
+      "failed": []
+    },
+    {
+      "split": "fixed",
+      "trial": 96,
+      "restart": 7,
+      "original": 0.0010621909321105025,
+      "current": 0.0010603000024212508,
+      "additional_iterations": 2,
+      "evaluations": 25,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": 9.080968832800296e-12,
+      "max_shift_a": 9.082461196430227e-09,
+      "drop_ev": 2.6338966563344e-09,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "fixed",
+      "trial": 107,
+      "restart": 8,
+      "original": 0.0012221478663758838,
+      "current": 0.0007412623523906104,
+      "additional_iterations": 5,
+      "evaluations": 7,
+      "stop": "`callback` raised `StopIteration`.",
+      "delta_rad": 7.980675785067975e-08,
+      "max_shift_a": 2.2147271480770627e-05,
+      "drop_ev": 4.876346793025732e-08,
+      "failed": []
+    },
+    {
+      "split": "fixed",
+      "trial": 113,
+      "restart": 9,
+      "original": 0.001249578409554211,
+      "current": 0.0012495784095542689,
+      "additional_iterations": 1,
+      "evaluations": 23,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": 0.0,
+      "max_shift_a": 0.0,
+      "drop_ev": 1.4551915228366852e-11,
+      "failed": [
+        "free_force"
+      ]
+    },
+    {
+      "split": "fixed",
+      "trial": 121,
+      "restart": 10,
+      "original": 0.0012110668393437527,
+      "current": 0.0010837666326090414,
+      "additional_iterations": 2,
+      "evaluations": 34,
+      "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "delta_rad": -1.0315108940617268e-09,
+      "max_shift_a": 4.357445142938577e-06,
+      "drop_ev": 1.229636836796999e-08,
+      "failed": [
+        "free_force"
+      ]
+    }
+  ],
+  "status": {
+    "`callback` raised `StopIteration`.": 8,
+    "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 3
+  },
+  "evaluations": 164,
+  "passed": 8,
+  "errors": {
+    "energy_ev": 1.1641532182693481e-10,
+    "force_ev_a": 1.1119535972500566e-10,
+    "moment_pn_nm": 2.659135134308599e-10
+  },
+  "spread": {
+    "original": {
+      "low": 0.0010212503189144899,
+      "median": 0.0012110668393437527,
+      "high": 0.004437624756589371
+    },
+    "current": {
+      "low": 0.0005002488104999029,
+      "median": 0.0007412623523906104,
+      "high": 0.0012495784095542689
+    },
+    "delta_rad": {
+      "low": -1.2770222588762148e-07,
+      "median": 0.0,
+      "high": 7.980675785067975e-08
+    },
+    "max_shift_a": {
+      "low": 0.0,
+      "median": 1.0372599228344936e-05,
+      "high": 2.393491767632583e-05
+    },
+    "drop_ev": {
+      "low": 1.4551915228366852e-11,
+      "median": 2.8798240236938e-08,
+      "high": 1.461448846384883e-07
+    }
+  },
+  "source": "6c18c1489d6e2cf715eddbe91e5a2e333a14a76a5348698951cf13c8e42a7499",
+  "after": {
+    "primary": {
+      "both": 7,
+      "first_only": 2,
+      "second_only": 7,
+      "neither": 0
+    },
+    "controls": {
+      "rule": {
+        "both": 5,
+        "first_only": 4,
+        "second_only": 7,
+        "neither": 0
+      },
+      "trained_intact": {
+        "both": 8,
+        "first_only": 1,
+        "second_only": 5,
+        "neither": 2
+      }
+    },
+    "counts": {
+      "trained": {
+        "installations": 16,
+        "held": 9,
+        "by_panel": {
+          "test": 15,
+          "refine": 15,
+          "endurance": 13
+        },
+        "all_moving": 13,
+        "both": 7,
+        "only_stationary": 2,
+        "only_moving": 6,
+        "neither": 1,
+        "hold_faults": {
+          "torque": 8,
+          "angle_stop": 7,
+          "free_force": 2
+        }
+      },
+      "original": {
+        "installations": 16,
+        "held": 14,
+        "by_panel": {
+          "test": 11,
+          "refine": 11,
+          "endurance": 11
+        },
+        "all_moving": 11,
+        "both": 9,
+        "only_stationary": 5,
+        "only_moving": 2,
+        "neither": 0,
+        "hold_faults": {
+          "free_force": 2
+        }
+      },
+      "rule": {
+        "installations": 16,
+        "held": 12,
+        "by_panel": {
+          "test": 12,
+          "refine": 12,
+          "endurance": 11
+        },
+        "all_moving": 11,
+        "both": 8,
+        "only_stationary": 4,
+        "only_moving": 3,
+        "neither": 1,
+        "hold_faults": {
+          "free_force": 2,
+          "torque": 4,
+          "angle_stop": 4
+        }
+      },
+      "trained_intact": {
+        "installations": 16,
+        "held": 13,
+        "by_panel": {
+          "test": 0,
+          "refine": 0,
+          "endurance": 0
+        },
+        "all_moving": 0,
+        "both": 0,
+        "only_stationary": 13,
+        "only_moving": 0,
+        "neither": 3,
+        "hold_faults": {
+          "torque": 3,
+          "angle_stop": 2,
+          "free_force": 1
+        }
+      }
+    },
+    "records": {
+      "trained": [
+        {
+          "index": 0,
+          "static_ids": [
+            0,
+            4
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": [
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 1,
+          "static_ids": [
+            8,
+            12
+          ],
+          "failed": [
+            [
+              "torque",
+              "angle_stop"
+            ],
+            [
+              "torque",
+              "angle_stop"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 2,
+          "static_ids": [
+            16,
+            20
+          ],
+          "failed": [
+            [],
+            [
+              "torque",
+              "angle_stop"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": [
+              "warm_reverse",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 3,
+          "static_ids": [
+            24,
+            28
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 4,
+          "static_ids": [
+            32,
+            36
+          ],
+          "failed": [
+            [],
+            [
+              "free_force",
+              "torque"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 5,
+          "static_ids": [
+            40,
+            44
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 6,
+          "static_ids": [
+            48,
+            52
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 7,
+          "static_ids": [
+            56,
+            60
+          ],
+          "failed": [
+            [],
+            [
+              "torque",
+              "angle_stop"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 8,
+          "static_ids": [
+            64,
+            68
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 9,
+          "static_ids": [
+            72,
+            76
+          ],
+          "failed": [
+            [
+              "torque",
+              "angle_stop"
+            ],
+            []
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 10,
+          "static_ids": [
+            80,
+            84
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 11,
+          "static_ids": [
+            88,
+            92
+          ],
+          "failed": [
+            [
+              "torque",
+              "angle_stop"
+            ],
+            [
+              "torque",
+              "angle_stop"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 12,
+          "static_ids": [
+            96,
+            100
+          ],
+          "failed": [
+            [
+              "free_force"
+            ],
+            []
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 13,
+          "static_ids": [
+            104,
+            108
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 14,
+          "static_ids": [
+            112,
+            116
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 15,
+          "static_ids": [
+            120,
+            124
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        }
+      ],
+      "original": [
+        {
+          "index": 0,
+          "static_ids": [
+            1,
+            5
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 1,
+          "static_ids": [
+            9,
+            13
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 2,
+          "static_ids": [
+            17,
+            21
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 3,
+          "static_ids": [
+            25,
+            29
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "cold_reverse"
+            ],
+            "refine": [
+              "cold_reverse"
+            ],
+            "endurance": [
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 4,
+          "static_ids": [
+            33,
+            37
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "cold_reverse"
+            ],
+            "refine": [
+              "cold_reverse"
+            ],
+            "endurance": [
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 5,
+          "static_ids": [
+            41,
+            45
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_reverse"
+            ],
+            "refine": [
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 6,
+          "static_ids": [
+            49,
+            53
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 7,
+          "static_ids": [
+            57,
+            61
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 8,
+          "static_ids": [
+            65,
+            69
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "cold_forward"
+            ],
+            "refine": [
+              "cold_forward"
+            ],
+            "endurance": [
+              "cold_forward"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 9,
+          "static_ids": [
+            73,
+            77
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 10,
+          "static_ids": [
+            81,
+            85
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 11,
+          "static_ids": [
+            89,
+            93
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 12,
+          "static_ids": [
+            97,
+            101
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 13,
+          "static_ids": [
+            105,
+            109
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 14,
+          "static_ids": [
+            113,
+            117
+          ],
+          "failed": [
+            [
+              "free_force"
+            ],
+            []
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 15,
+          "static_ids": [
+            121,
+            125
+          ],
+          "failed": [
+            [
+              "free_force"
+            ],
+            []
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        }
+      ],
+      "rule": [
+        {
+          "index": 0,
+          "static_ids": [
+            2,
+            6
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "cold_reverse"
+            ],
+            "refine": [
+              "cold_reverse"
+            ],
+            "endurance": [
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 1,
+          "static_ids": [
+            10,
+            14
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 2,
+          "static_ids": [
+            18,
+            22
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 3,
+          "static_ids": [
+            26,
+            30
+          ],
+          "failed": [
+            [],
+            [
+              "free_force",
+              "torque",
+              "angle_stop"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 4,
+          "static_ids": [
+            34,
+            38
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 5,
+          "static_ids": [
+            42,
+            46
+          ],
+          "failed": [
+            [],
+            [
+              "torque",
+              "angle_stop"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 6,
+          "static_ids": [
+            50,
+            54
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 7,
+          "static_ids": [
+            58,
+            62
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 8,
+          "static_ids": [
+            66,
+            70
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": [
+              "warm_forward",
+              "cold_forward"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 9,
+          "static_ids": [
+            74,
+            78
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 10,
+          "static_ids": [
+            82,
+            86
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 11,
+          "static_ids": [
+            90,
+            94
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 12,
+          "static_ids": [
+            98,
+            102
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "cold_forward"
+            ],
+            "refine": [
+              "cold_forward"
+            ],
+            "endurance": [
+              "cold_forward"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 13,
+          "static_ids": [
+            106,
+            110
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "cold_forward"
+            ],
+            "refine": [
+              "warm_forward",
+              "cold_forward"
+            ],
+            "endurance": [
+              "warm_forward",
+              "cold_forward"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 14,
+          "static_ids": [
+            114,
+            118
+          ],
+          "failed": [
+            [],
+            [
+              "torque",
+              "angle_stop"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        },
+        {
+          "index": 15,
+          "static_ids": [
+            122,
+            126
+          ],
+          "failed": [
+            [],
+            [
+              "free_force",
+              "torque",
+              "angle_stop"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [],
+            "refine": [],
+            "endurance": []
+          },
+          "turned": true
+        }
+      ],
+      "trained_intact": [
+        {
+          "index": 0,
+          "static_ids": [
+            3,
+            7
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 1,
+          "static_ids": [
+            11,
+            15
+          ],
+          "failed": [
+            [],
+            [
+              "torque",
+              "angle_stop"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 2,
+          "static_ids": [
+            19,
+            23
+          ],
+          "failed": [
+            [],
+            [
+              "torque",
+              "angle_stop"
+            ]
+          ],
+          "held": false,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 3,
+          "static_ids": [
+            27,
+            31
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 4,
+          "static_ids": [
+            35,
+            39
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 5,
+          "static_ids": [
+            43,
+            47
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 6,
+          "static_ids": [
+            51,
+            55
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 7,
+          "static_ids": [
+            59,
+            63
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 8,
+          "static_ids": [
+            67,
+            71
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 9,
+          "static_ids": [
+            75,
+            79
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 10,
+          "static_ids": [
+            83,
+            87
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 11,
+          "static_ids": [
+            91,
+            95
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 12,
+          "static_ids": [
+            99,
+            103
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 13,
+          "static_ids": [
+            107,
+            111
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 14,
+          "static_ids": [
+            115,
+            119
+          ],
+          "failed": [
+            [
+              "free_force",
+              "torque"
+            ],
+            []
+          ],
+          "held": false,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        },
+        {
+          "index": 15,
+          "static_ids": [
+            123,
+            127
+          ],
+          "failed": [
+            [],
+            []
+          ],
+          "held": true,
+          "missed": {
+            "test": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "refine": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ],
+            "endurance": [
+              "warm_forward",
+              "warm_reverse",
+              "cold_forward",
+              "cold_reverse"
+            ]
+          },
+          "turned": false
+        }
+      ]
+    }
+  }
+}
