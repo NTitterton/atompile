@@ -2829,3 +2829,9 @@ The Spark passed 80 focused CPU tests. Two public-data checks await the final me
 A [selector answer](drive-selector.md#try-the-selector) now includes one simulator request for each installation, with a common choice of hardware. The game also exposes the exact normalized inputs to both players before they move. The acceptance tests covered both menu sizes, action ordering, the physical units and rejection of inconsistent coordinates.
 
 The Spark loaded synthetic factors in all four projections of the Transformers GPT-OSS model structure without loading its base weights. The PEFT updates agreed with the training formula on six test vectors per projection. The output vocabulary stayed unchanged. Of 65 focused tests, 61 passed and four await data. These checks precede the fit on the measured menus.
+
+## 2026-12-28 · Finish the four mounting rounds
+
+The last four rounds on the Spark used 36,864 starts. Of 96 [mounting decisions](two-drives.md#did-moving-the-shafts-help), 72 improved the pass score on their own training installations. Two more changed because of the work tie break. Across the seven training stages the simulator completed 73,280 launches, including early stops, with 2,492,705,639 timesteps. Validation started after replaying the training receipts.
+
+The [GPT-OSS inputs](drive-selector.md#which-measurements-train-the-model) recovered 382 distinct menus with 1,429 options and 562,243 prompt tokens before padding. Of the 73,280 launches, 64,160 supply the training scores directly. They use 1,333 physical machines and 36 installations. There was no common best option across all installations on 147 of the 382 menus. The training input file has SHA-256 `d9176a50c365ca77f48bfb66503d71dba505be271d84ea3a629fce0f6882c199`.

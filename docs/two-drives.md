@@ -2,7 +2,7 @@
 
 An S8–H16 transmission [selected at fixed speed](permanent.md#which-machine-worked-on-new-installations) passed all four starts on 149 of 192 installations. With [steady torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) it passed on just ten. Can we change the teeth so the **same machine** works in both settings?
 
-The [plan](../configs/two-drives.json) starts from the twelve final GPT-OSS-120B designs from each of two self-play runs. One run used [a prescribed speed](../reports/repair-league.json), the other [a steady torque](../reports/motor-online.json). The additional optimization described here is a mechanical search. GPT-OSS never saw the additional cuts, and the search does not update the model.
+The [plan](../configs/two-drives.json) starts from the twelve final GPT-OSS-120B designs from each of two self-play runs. One run used [a prescribed speed](../reports/repair-league.json), the other [a steady torque](../reports/motor-online.json). The additional optimization here is a mechanical search. It uses the original GPT-OSS proposals without updating the model. A [separate selector](drive-selector.md) later learns to choose from complete machines, including the new cuts.
 
 ## Run one transmission on CPU
 
@@ -161,6 +161,20 @@ Each group kept its 24 highest-ranked designs and tried them on the same twelve 
 **The leader changed in every group.** Using the work tie break, the new leaders had ranked 3rd, 23rd and 6th respectively on the original screen. The drops in score reflect both screening on favorable outcomes and changes in the installations. The 72 entries represented 71 distinct machines. The 6,816 integrations used 232,318,907 timesteps.
 
 Five of the eight New designs that advanced changed the follower and three changed the driver. All eight advancing Catalog designs changed the driver. The different groups now contain different sets of mountings. Only the [original screening](#did-cutting-the-teeth-usually-help) compared every new cut with the same shaft positions and unmodified teeth.
+
+## Did moving the shafts help?
+
+All 24 survivors kept both tooth shapes for the four adjustment rounds. In each round a survivor faced five changes to the mounting on the same eight installations. Across the 96 decisions, 72 changed to a mounting with a higher score and two more changed on the work tie break. The other 22 kept the incumbent.
+
+| Search | Changed / 32 | Higher score / 32 | Mean score before → after | All eight / 256 | Speed / 1,024 | Torque / 1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| New | 26 | 25 | 0.3210 → 0.3708 | 18 → 33 | 758 → 788 | 413 → 467 |
+| Catalog | 22 | 21 | 0.3523 → 0.3948 | 18 → 35 | 848 → 857 | 451 → 480 |
+| Mount | 26 | 26 | 0.3408 → 0.4070 | 16 → 41 | 816 → 842 | 452 → 497 |
+
+Each pair compares the incoming mounting with the one chosen **on that round's installations**. Selection favors the highest observed scores. The 256 cases per search use only 32 distinct installations and follow the same eight survivors. They cannot tell us how much of the increase will carry over. For example, in the first adjustment round Catalog improved its complete count from two to five even as its speed passes fell from 226 to 222.
+
+The four adjustments used 36,864 launches and 1,231,784,735 timesteps. Together with the shared parent trials, screening and confirmation, this gives **73,280 training launches and 2,492,705,639 timesteps**. The [selector](drive-selector.md#which-measurements-train-the-model) uses a subset of these measurements.
 
 ## Selection and the final test
 

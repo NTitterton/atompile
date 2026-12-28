@@ -14,6 +14,39 @@ Score one machine at a time. Each prompt gives its removed rows, mounting and th
 2. **Play against two kinds of tester.** Fork the supervised weights. In one run give every installation equal weight. In the other, start each tester at uniform and train it to put more weight on installations where the designer is weak. Both runs make five passes over the same training menus with fresh optimizer states.
 3. **Use all the measured outcomes.** The game has at most six machines and eight installations per menu. Sum over every pair of moves to compute the policy gradient. Use the same penalty for moving away from the supervised policy. The tester and designer each update against the other player's current distribution. This trains against the [simultaneous game](two-drives.md#play-against-an-installation-tester) using the stored physics results. A repeat of a measurement in a gradient does not count as a new simulation.
 
+## Which measurements train the model?
+
+The [mechanical search](two-drives.md#did-moving-the-shafts-help) generated **382 menus**. Each option in a menu gets its own question. There are 1,429 questions and 1,333 distinct machines. The same machine can return with a different set of installations.
+
+| Training stage | Menus | Questions | Distinct machines | Distinct installations | Machine and installation pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Choose teeth | 286 | 853 | 853 | 4 | 3,412 |
+| Adjust the mounting | 96 | 576 | 504 | 32 | 4,608 |
+| Combined | 382 | 1,429 | 1,333 | 36 | 8,020 |
+
+Each of the 8,020 pairs has eight measured starts, giving **64,160 starts** at a maximum timestep of 20 fs. Parent selection and the second check of the 24 leading designs per search contribute no direct training labels. Their results affect which machines appear later. All measurements used for learning share just **36 sets of operating conditions**.
+
+Five menus have two choices, 281 have three and 96 have six. All 382 had at least two different mean scores. In 370 there was one best choice. In eleven there were two tied winners and in one there were three. The selector uses all 382 menus for supervision, including those where keeping the original option is best. The separate [repair exporter](two-drives.md#turn-the-search-into-training-examples) only emits a supervised repair when the current option can be improved.
+
+**Where could a tester change the decision?** In 52 of the 286 tooth choices and 95 of the 96 mounting choices, no single machine tied or beat all its rivals on every installation. A designer that knew which installation the tester would pick could sometimes improve on a fixed choice. The simultaneous game hides that move. After preparing the inputs, recover these counts without loading a model.
+
+```python
+import json
+from pathlib import Path
+
+menus = json.loads(Path("runs/drive-selector/fit-menus.json").read_bytes())["menus"]
+for width in (4, 8):
+    group = [m for m in menus if len(m["sites"]) == width]
+    machines = {c for m in group for c in m["codes"]}
+    sites = {tuple(s) for m in group for s in m["sites"]}
+    tradeoffs = 0
+    for m in group:
+        outcomes = m["units"]
+        best_at_each_site = [max(col) for col in zip(*outcomes, strict=True)]
+        tradeoffs += best_at_each_site not in outcomes
+    print(width, len(group), len(machines), len(sites), tradeoffs)
+```
+
 ## What would count as progress?
 
 Offer the winners of New, Catalog, Mount, Model, Known and Opening. If two winners are physically identical, include the machine once. Give all options the same four installations and require **one choice before any measured outcomes**. Use the 192 test installations in their original order, making 48 groups. Fix all answers before scoring. Keep those choices on the shorter-step and longer-duration repeats.
