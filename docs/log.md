@@ -2611,3 +2611,7 @@ The main Fixed Torque panel produced 10 complete installations for the winner un
 ## 2026-12-28 · Check the first steady motor search round
 
 The first [known-cut control](motor-league.md#reproduce-the-steady-motor-search) used 240 launches. All 48 initial launches completed but only 16 passed. Local mounting changes replaced all twelve parents and improved the unshaped score in eight cases. Reconstructed the contacts, speed, work, token lengths and choices on both hosts. Thirty-three tests passed on each machine, including a simulated restart and a check that changing one greedy edit invalidates a deployment. The language model has yet to play this motor game.
+
+## 2026-12-28 · Exercise a steady torque edit without an adapter
+
+Added a [single-edit CPU command](motor-league.md#ask-for-a-repair-under-steady-torque), saved decision replay, a guarded native model path, and PEFT export checks. The hand-written edit `006000059005007000` on the example brief raised the score from 0 to 0.89863 on the Mac. The saved contacts and scores checked on both hosts. This is an illustration with the prior cut pair, separate from the reserved model tests. The CPU replay rejects a manual record presented as a model answer.

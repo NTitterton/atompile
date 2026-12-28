@@ -96,3 +96,42 @@ python scripts/workshop/motor_live.py test --workers 4 --sha256 "$EDITS"
 python scripts/workshop/motor_live.py test --verify --contacts --sha256 "$EDITS"
 python scripts/workshop/motor_live.py measure --sha256 "$EDITS"
 ```
+
+## Ask for a repair under steady torque
+
+You can pose the question, try a change yourself or ask the 120B model. Use the [source checkout](../AGENTS.md#checks) with the training dependencies. The CPU path uses the same physics and code grammar with no GPU, checkpoint or remote API. Edit a copy of [the example brief](../examples/briefs/repair.json) to change gear cuts, alignment errors, tooth indexing, pitch time, brake load or contact diameter.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python scripts/workshop/motor_editor.py --observe --request examples/briefs/repair.json
+python scripts/workshop/motor_editor.py --edit 006000059005007000 --output runs/manual-motor.json
+python scripts/workshop/motor_editor.py --replay runs/manual-motor.json
+```
+
+The **manual** answer splits into `006 000 059 005 007 000`. It diagnoses a support overload, keeps the driver intact, cuts the follower, reduces the axis spacing by 0.5 Å, shifts the follower by −3 Å and keeps the register. For this example the four fine launches went from zero passes to four, raising the score from 0 to 0.89863. The example is outside the held-out study. Changing only the diagnosis has no effect on the motion. The editor reads four 20 fs trials and tests both the proposed and original mountings at 5 fs. It saves the actual failures, including several simultaneous failures in one start. A replay checks the original observations, applies the edit again and recomputes the scores and contacts from the saved samples.
+
+For the language model path, use the [pinned base checkpoint](comparison.md) and the standalone Motor Repair adapter. Set `MODEL` to the SHA-256 of the adapter's `manifest.json`. A new answer requires a CUDA machine with the model files and streaming environment. To reproduce a recorded answer on CPU, use the last command alone with the downloaded `example.json` in place of `runs/my-motor.json`.
+
+```sh
+python scripts/workshop/motor_editor.py --request examples/briefs/repair.json \
+    --model-sha256 "$MODEL" --output runs/my-motor.json
+python scripts/workshop/motor_editor.py --replay runs/my-motor.json
+```
+
+If the complete base model and its tokenizer are already loaded into Transformers, [MotorPolicy](../src/nanollm/workshop/motor_editor.py) attaches the PEFT weights and constrains each next token. Use a fresh base with no other adapters. In the example below, `model`, `tokenizer` and `manifest_sha256` are supplied by the caller.
+
+```python
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from nanollm.rival import bench, command
+from nanollm.workshop.motor_editor import MotorPolicy
+
+folder = Path("artifacts/experiments/motor-repair")
+agent = MotorPolicy(model, tokenizer, folder, sha256=manifest_sha256)
+build, stress = bench.request(command.read(Path("examples/briefs/repair.json")))
+with ThreadPoolExecutor(2) as pool:
+    trace, results = agent.repair(pool, build, stress)
+print(trace["prediction"]["code"], results)
+```
+
+The [export check](../scripts/workshop/export_motor.py) tests the five PEFT projections against the compact adapter. Its Transformers probe loads the actual module layout without full base weights. Quantization and arithmetic can change the greedy choice. The held-out experiment uses the streamed native checkpoint throughout.

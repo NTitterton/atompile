@@ -45,8 +45,22 @@ RIVAL_POLICIES = "rivals-policies-v1"
 REPAIR = "gpt-oss-repair-v1"
 CREDIT = "gpt-oss-repair-credit-v1"
 RESET = "gpt-oss-repair-reset-v1"
+MOTOR_EDIT = "gpt-oss-motor-repair-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
+    MOTOR_EDIT: {
+        "README.md",
+        "settings.json",
+        "motor.json",
+        "architecture.json",
+        "example.json",
+        "selection.json",
+        "results.json",
+        "league.json",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "compact/motor.safetensors",
+    },
     RESET: {
         "README.md",
         "settings.json",
