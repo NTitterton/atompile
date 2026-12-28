@@ -2767,3 +2767,21 @@ Across 96 requests, Motor proposed only two or three physical answers per openin
 ## 2026-12-28 · Test reassignment with known answers
 
 The [implementation](motor-league.md#repeat-the-reassignment-check) found the expected 113 missing pairs on 82 of the 96 installations. Synthetic outcomes with a perfect response match scored above every shuffle. With a constant answer all 8,192 shuffles gave the original score. The Spark passed all 35 checks of the assignment, archive, editor and panel interfaces.
+
+## 2026-12-28 · Score hardware and one-shot repairs separately
+
+The [192-installation hardware comparison](motor-league.md#did-training-under-torque-improve-the-machine) found no clear advantage from training under steady torque. The mean score change from Speed to Motor was +0.00304 with a paired 90% interval of −0.02505 to +0.03106. The counts of installations passing all four starts were 14 for Speed, 16 for Motor and 24 for the original opening. Motor passed the clearance check more often and the shaft force check less often than Speed.
+
+On the [96 editor requests](motor-league.md#did-one-motor-repair-help), Motor passed 179 of 384 starts, Supervised 154 and Speed 171. Motor improved the mean score by 0.03925 [0.01509, 0.06429] over Supervised. About 78% of that improvement came from one starting assembly. Motor got all four starts right in seven cases. These estimates use all committed answers.
+
+## 2026-12-28 · Retest the best 24 before refining their mountings
+
+Retesting [72 entries](two-drives.md#how-did-the-top-24-hold-up) on the same twelve new installations changed the top design in each group. New passed all eight starts in 5 of 288 cases, Catalog in 14 and Mount in 9. All eight advancing Catalog machines kept the original H16 follower from their self-play parent. Eight lineages per group continued into the four mounting rounds.
+
+## 2026-12-28 · Reassign the same repairs
+
+The [452 extra starts](motor-league.md#did-the-editor-match-repairs-to-installations) completed the set of measured options. Motor scored 0.24543 versus an expected 0.23638 after reassignment. Of 8,192 shuffles, 873 matched or beat the actual assignment. The fixed cut rule passed 173 starts compared with 179 for Motor. The score difference of +0.01206 [−0.01330, +0.03725] leaves its advantage uncertain. All results use the same 96 requests as the one-repair test.
+
+## 2026-12-28 · Repeat the torque comparison at a smaller step and over a longer run
+
+All six builds kept every all-four verdict at half the step. [Individual starts](motor-league.md#does-the-ranking-depend-on-timestep-or-duration) changed 34 times out of 576. With three times the duration, Motor and Speed each passed 58 of 128 starts and all four on two of 32 installations. Frozen passed 68 starts and all four on seven. The 5,952 hardware measurements, including these repeats, took 1,099,641,696 integration steps on the Spark. The smaller and longer panels repeat the initial test installations.

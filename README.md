@@ -2,15 +2,20 @@
 
 [**AtomPile on Hugging Face**](https://huggingface.co/datasets/nicktitterton/atompile) · [**GPT-OSS adapters**](https://huggingface.co/nicktitterton/nanollm) · [**Editions and licenses**](RELEASE.md) · [**Study index**](docs/INDEX.md)
 
-nanoLLM trains a language model to design **hydrocarbon gears and nanotube bearings**. Give it a load, speed and mounting limits. It chooses parts, edits the teeth and places the shafts. The simulator builds the atoms and bonds, applies disturbances and measures how much work reaches the load.
+nanoLLM trains **GPT-OSS-120B** to design hydrocarbon gears and nanotube bearings. Give it a load, speed and mounting limits. It chooses parts, edits the teeth and places the shafts. In self-play a second policy looks for installations that make the design fail. The simulator builds the atoms and bonds and measures how much work reaches the load.
 
 [![The adjusted eight-tooth driver in blue meshing with a sixteen-tooth output gear in orange. The light sites are hydrogen.](examples/assembly/adjusted.png)](examples/assembly/learned.html)
 
 *An [assembly of 15,104 atoms](docs/synthesis.md#six-designs-for-one-request) proposed by GPT-OSS-120B after adjusting for how often each tooth cut appeared in training. It passed 9 of 15 simulated stresses on this request.*
 
-[**Compare eight starts on one machine**](examples/assembly/drives.html) · [**Inspect six designs for one motor**](examples/assembly/learned.html) · [**Turn 73,560 atoms**](examples/large/assembly.html) · [**Place the gears yourself**](examples/drive/lab.html) · [**Estimate a turn**](docs/fast-turns.md#try-an-estimate) · [**Run a match**](#run-a-match-in-under-a-minute)
+[**Compare eight starts**](examples/assembly/drives.html) · [**Place the gears yourself**](examples/drive/lab.html) · [**Run a match**](#run-a-match-in-under-a-minute) · [**Simulate a machine on CPU**](#run-the-gears-on-your-cpu) · [**Read a repair offline**](#explore-atompile-offline)
 
-[Watch the shaft reverse](examples/bevel/shaft.html) · [Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
+<details>
+<summary>More offline examples</summary>
+
+[Inspect six designs for one motor](examples/assembly/learned.html) · [Turn 73,560 atoms](examples/large/assembly.html) · [Estimate a turn](docs/fast-turns.md#try-an-estimate) · [Watch the shaft reverse](examples/bevel/shaft.html) · [Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
+
+</details>
 
 The viewers work offline. Open the HTML files from a local checkout. The gears come from [Tom Moore’s Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). All performance numbers here come from simulations.
 
@@ -24,9 +29,16 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 
 **With prescribed speed, one design from GPT-OSS self-play improved reliability and the fraction of input work reaching the brake.** The [fixed S8–H16 transmission](docs/permanent.md#which-machine-worked-on-new-installations) passed every start on **149 of 192 new installations**, compared with **124** for the best starting machine. The two used the same teeth. On the 626 starts that both passed, the self-play mounting used 11.8% less input and delivered 2.1% less load work. The fraction reaching the load rose from 62.08% to 68.90%. [Smoother motion](docs/permanent.md#does-this-account-for-the-other-installations) explains most of the small drop in load work.
 
+**What happened under steady torque?** After [training with a steady motor](docs/motor-league.md#did-training-under-torque-improve-the-machine), the selected machine passed every start on **16 of 192** new installations. The design from speed training did so on **14** and the best starting machine on **24**. The trained [repair policy](docs/motor-league.md#did-one-motor-repair-help) did better than supervision on a separate set of installations, passing **179 of 384 starts** versus **154**. Just seven of its 96 repairs passed all four starts. A single opening design accounted for 78% of the score gain. A [fixed pair of cuts](docs/motor-league.md#did-the-editor-match-repairs-to-installations) passed 173 starts without changing any mounting.
+
+**Moving gear placement improved after self-play.** GPT-OSS-120B beat Inkling 2 Mini Base on the [matched three-seed comparison](docs/comparison.md#result-on-the-spark). Inkling did better on the science questions. We continued GPT-OSS with supervised updates to the last four attention blocks and output head, followed by 1,248,768 self-play duels. On 960 [moving gear requests](docs/training.md#held-out-placement-results), the original model solved 42 on the first try, supervision raised that to 86 and self-play to 175. The gain narrowed to one additional pass in [288 longer trials](docs/motion.md#what-survived-a-full-cycle).
+
+<details>
+<summary>Which changes helped the transmission and where it failed</summary>
+
 **The changes worked together.** [Testing all eight combinations](docs/mounting-changes.md#what-worked) showed that narrowing the span alone reduced the number of complete installations to 114. Shifting the follower along its shaft alone reduced it to 65. Doing both brought the count to 146. Changing the starting tooth as well gave 149.
 
-**The advantage depends on the test.** Under [constant motor torque](docs/fixed-torque.md#what-happened-when-the-motor-could-slow-down), only **10 of 192** installations passed all four starts with the self-play mounting and **13** with the original. The difference was inconclusive. Both mountings finished all 768 starts, but clearance failed on 336 starts for self-play and 99 for the original.
+**The advantage depends on the test.** In the [first torque test](docs/fixed-torque.md#what-happened-when-the-motor-could-slow-down) we repeated the 192 installations from the fixed-speed test. The later Motor League used a fresh sample. In the first test, only **10 of 192** installations passed all four starts with the self-play mounting and **13** with the original. The difference was inconclusive. Both mountings finished all 768 starts, but clearance failed on 336 starts for self-play and 99 for the original.
 
 With [flexible teeth at rest](docs/permanent.md#what-held-at-rest-and-turned-under-load), the same self-play mounting held the load in both directions on 6 of 16 installations. The original held 13. [Further relaxation](docs/permanent.md#what-changed-after-more-iterations) raised those counts to 9 and 14. These checks use a different force model from the rigid motion test.
 
@@ -34,7 +46,10 @@ With [flexible teeth at rest](docs/permanent.md#what-held-at-rest-and-turned-und
 
 [Reproduce both motor comparisons from 3.5 MB](docs/data.md#compare-two-machines-without-running-a-simulation), [check the fixed-speed numbers in Python](docs/permanent.md#check-the-headline-numbers-in-python), [inspect all 192 installations](examples/assembly/installations.html), [run an exported design on a CPU](docs/permanent.md#inspect-one-installation) or [inspect the gears in motion](examples/assembly/permanent.html).
 
-**Moving gear placement improved after self-play.** GPT-OSS-120B beat Inkling 2 Mini Base on the [matched three-seed comparison](docs/comparison.md#result-on-the-spark). Inkling did better on the science questions. We continued GPT-OSS with supervised updates to the last four attention blocks and output head, followed by 1,248,768 self-play duels. The winning adapter has 2,904,192 trainable parameters.
+</details>
+
+<details>
+<summary>First proposals on unseen machines and transfer to longer runs</summary>
 
 | First proposal on unseen machines | Original GPT-OSS | Supervised | Self-play | Solvable on the grid |
 | --- | ---: | ---: | ---: | ---: |
@@ -42,13 +57,18 @@ With [flexible teeth at rest](docs/permanent.md#what-held-at-rest-and-turned-und
 | Static gears, 960 requests | **267** | 196 | 245 | 450 |
 | Bearings, 512 requests | 501 | **504** | 491 | 512 |
 
-These are pass counts. The original model led on static gears, and supervision led on bearings. The [weighted score](docs/training.md#held-out-placement-results) includes partial credit and 2,502 science questions. It rose from 0.4269 to 0.4644 to 0.4801. All solvable moving requests were on H16–S16. Longer [complete-cycle tests](docs/motion.md#what-survived-a-full-cycle) narrowed the difference between self-play and supervision to 70 versus 69 passes in 288 cases.
+These are pass counts. The placement adapter has 2,904,192 trainable parameters. The original model led on static gears, and supervision led on bearings. The [weighted score](docs/training.md#held-out-placement-results) includes partial credit and 2,502 science questions. It rose from 0.4269 to 0.4644 to 0.4801. All solvable moving requests were on H16–S16. Longer [complete-cycle tests](docs/motion.md#what-survived-a-full-cycle) narrowed the difference between self-play and supervision to 70 versus 69 passes in 288 cases.
 
 **Where the result changes.** Given all 75 mounting choices, the [earlier attention adapter](docs/full-turns.md#what-did-full-turn-self-play-improve) passed all four turns on 58 of 336 requests. A policy with [motion estimates](docs/fast-turns.md#did-the-approximations-help-the-policy) reached 76. An [eight-neighbor lookup](docs/library.md#what-would-the-same-eight-neighbors-choose-under-torque) also beat the model on whole programs under torque. No method has yet improved both efficiency and robustness across unseen gear families.
 
 **Where engineering helped.** A [73,560-atom pair](docs/motion.md#three-turns-without-a-reset) finished three turns at prescribed speed in 64 of 64 installations, up from 29. The edited pair delivered more work on those 29 shared passes. With torque limits and a movable shaft, [leaving the mounting alone](docs/commission.md#what-happened-over-three-turns) beat the learned adjustment. These are different tests.
 
 On [S8–H16](docs/joint-design.md#what-changed-on-the-112-reserved-requests), an edited follower passed 149 of 448 launches, up from 16 with the original teeth. One fixed cut passed 154. Self-play, direct reward and a selector with less information made identical choices on all 112 requests. Try [choosing an assembly](docs/joint-design.md#ask-for-an-edited-assembly) with the [released policies](https://huggingface.co/nicktitterton/nanollm/tree/joint-head) or train on the [measured game](https://huggingface.co/datasets/nicktitterton/atompile/tree/joint-design).
+
+</details>
+
+<details>
+<summary>How the trained repair policies compare with simple rules</summary>
 
 **Can the model repair a failed machine?** Given two edits, [GPT-OSS-120B](docs/repair-training.md#did-self-play-improve-repairs) passed 215 of 384 launches after the installation changed. Supervised training raised that to 281, then live self-play reached 294. On the 276 launches both trained policies passed, they delivered the same energy fraction. A fixed rule passed 308. A [follow-up control](docs/repair-training.md#was-it-better-to-install-the-cut-every-time) using the model’s usual cuts 000/059 and leaving the shafts in place passed **327**. The extra benefit of self-play remains uncertain. [Removing the simulator readings](docs/repair-training.md#did-seeing-the-readings-help-on-transfer) reduced the trained self-play model’s passes from 294 to 258.
 
@@ -63,6 +83,8 @@ In a [separate stationary test](docs/static-load.md#what-passed-both-tests), 12 
 [**Compare three mountings of the same gears**](examples/assembly/permanent.html) · [Energy and load work](docs/permanent.md#how-much-energy-did-one-installation-deliver) · [Try the self-play design on CPU](docs/permanent.md#use-the-machine-in-another-study)
 
 [Get the repair adapters](https://huggingface.co/nicktitterton/nanollm/tree/repair) · [Run the reset model](https://huggingface.co/nicktitterton/nanollm/tree/repair-reset) · [Export 1,305 measured repairs](docs/rivals.md#train-on-both-gpt-oss-leagues) · [Train on the measured game](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) · [Explore 288 self-play decisions](examples/data/self-play.html) · [Reproduce the first one](docs/data.md#follow-the-first-repair-from-prompt-to-launch) · [Try an edit on your CPU](docs/repairs.md#make-two-edits-on-a-cpu) · [Recover a repeated attempt](docs/repairs.md#try-a-different-mounting-on-a-repeat) · [See how to measure a flexible launch](docs/bevel-launch.md) · [Compare two force models on the same coordinates](docs/bevel-forces.md) · [Browse the studies](docs/INDEX.md)
+
+</details>
 
 <details>
 <summary>How full turns, contact measurements and motion estimates changed the ranking</summary>

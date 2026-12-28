@@ -148,6 +148,20 @@ db = Snapshot("artifacts/experiments/two-drives")
 index, points, builds, grades = screen(db)
 ```
 
+## How did the top 24 hold up?
+
+Each group kept its 24 highest-ranked designs and tried them on the same twelve new installations. The first two columns compare the **same 24 designs** on four screening installations and twelve new ones. The last three columns count successes on the twelve. These are still training data.
+
+| Group | Screening mean | New mean | All eight / 288 | Prescribed speed / 1,152 | Steady torque / 1,152 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| New | 0.33789 | 0.22548 | 5 | 705 | 294 |
+| Catalog | 0.41341 | 0.30946 | 14 | 867 | 447 |
+| Mount | 0.53255 | 0.29753 | 9 | 865 | 434 |
+
+**The leader changed in every group.** Using the work tie break, the new leaders had ranked 3rd, 23rd and 6th respectively on the original screen. The drops in score reflect both screening on favorable outcomes and changes in the installations. The 72 entries represented 71 distinct machines. The 6,816 integrations used 232,318,907 timesteps.
+
+Five of the eight New designs that advanced changed the follower and three changed the driver. All eight advancing Catalog designs changed the driver. The different groups now contain different sets of mountings. Only the [original screening](#did-cutting-the-teeth-usually-help) compared every new cut with the same shaft positions and unmodified teeth.
+
 ## Selection and the final test
 
 Select the best machine per search on **32 new installations at 10 fs**. Also select from the original 24 language model proposals, the 24 machines from two [known-cut](../reports/designer-known.json) [searches](../reports/motor-known.json), and the six [openings](../configs/rivals.json). Publish all choices before the test. Keep the original GPT-OSS parent of the New winner and the two intermediate designs made by changing just its teeth or just its mounting.

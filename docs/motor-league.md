@@ -1,5 +1,7 @@
 # Design the gears with a steady motor
 
+[Hardware test](#did-training-under-torque-improve-the-machine) · [First repair](#did-one-motor-repair-help) · [Check the numbers](#compare-the-released-machines-and-editors) · [Run a machine](#test-a-repair-with-a-constant-motor) · [Play a round](#play-one-training-round)
+
 Five settings specify a machine in this experiment. Two choose which surface atoms to remove from the S8 and H16 gears, two set the distance and offset of their axes, and one sets the initial tooth register. Both rotors are rigid. Each cut includes the hydrogens needed to cap the exposed carbon sites.
 
 The [winner under a speed controller](permanent.md#which-machine-worked-on-new-installations) passed all four starts on 149 of 192 installations. With a [constant input torque](fixed-torque.md) the same mounting managed 10, compared with 13 for the original. That result prompted a new trial. What if the designer gets to observe both shafts speeding up and slowing down while it learns?
@@ -70,11 +72,11 @@ The Spark evaluated 54 physically distinct machines on 24 validation installatio
 
 **Motor alone cuts the driver.** It removes the `upper-` carbon row on each S8 tooth, mask 64 in the [expanded menu](two-drives.md#how-much-can-the-teeth-change). Every winner uses the same H16 follower. Switching the selection test to torque picked the same Speed and Openings machines as the previous fixed-speed comparison. They duplicate Trained and Original. The eight roles therefore require six physical simulations per start.
 
-The [selection file](../reports/motor-selection.json) fixes the machines before any fine tests. Its SHA-256 is `ab1b32eb0c11c8d817c9b9e8407651a6282aee18bda27b69afe561c408fa24ca`. Selection favors machines that fit these 24 installations. The primary test uses another 192 and keeps the chosen machines fixed.
+The [selection file](../reports/motor-selection.json), [published before testing](https://github.com/NTitterton/atompile/commit/68c99109514bd34909b73cfdc68463750c0632f7), fixes the machines before any fine tests. Its SHA-256 is `ab1b32eb0c11c8d817c9b9e8407651a6282aee18bda27b69afe561c408fa24ca`. Selection favors machines that fit these 24 installations. The primary test uses another 192 and keeps the chosen machines fixed.
 
 ## What did the three adapters propose?
 
-The [published answers](../reports/motor-edits.json) fix all 288 edits before their 5 fs tests. All three adapters saw the same 96 measured openings, with 16 installations for each of the six starting machines. Each proposed exactly one change, which could leave the design unchanged. The commitment SHA-256 is `d80a3253aa4ad982deb14bef6320030ce8e63f8479753c3b00625218ed2efaac`.
+The [answers](../reports/motor-edits.json) fix all 288 edits. We [published them](https://github.com/NTitterton/atompile/commit/5b1d166db3dc0023cc7aad41aac6e5213668366a) before their 5 fs tests. All three adapters saw the same 96 measured openings, with 16 installations for each of the six starting machines. Each proposed exactly one change, which could leave the design unchanged. The commitment SHA-256 is `d80a3253aa4ad982deb14bef6320030ce8e63f8479753c3b00625218ed2efaac`.
 
 | Greedy editor | Changed the machine | Moved a shaft | Chose cuts 000 / 059 | Different final machines | Matched the diagnosis |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -99,6 +101,107 @@ For each of the six openings, keep Motor's 16 answers with repetitions. Try ever
 Shuffle the 16 answers within each opening in 8,192 draws, preserving the four starts in every trial. The middle 90% of the shuffled means describes the effect of random reassignment. It is not a confidence interval for performance after retraining.
 
 Also try 000 / 059 at the original mounting on all 96 requests. This reference changes no shafts and needs no measurements. The committed proposals and openings already supply this result on 95 requests. The combined diagnostic needs 272 machine and installation pairs. The existing test covers 159, leaving 113 additional combinations or 452 starts.
+
+## Did training under torque improve the machine?
+
+**There was no clear gain.** In the [comparison on 192 unseen installations](../reports/motor-comparison.json), Motor's score was higher 82 times, lower 82 times and tied 28 times. The mean difference from Speed was **+0.00304**, with a paired 90% interval of **−0.02505 to +0.03106**. The strongest result came from the original opening with an intact driver, follower cut 059 and 82.1 Å between the shafts.
+
+| Machine | Mean score | Mean work credit | Passing starts out of 768 | Passed all four out of 192 |
+| --- | ---: | ---: | ---: | ---: |
+| Motor | 0.26719 | 0.46114 | 385 | 16 |
+| Speed / Trained | 0.26414 | 0.46299 | 386 | 14 |
+| Frozen | 0.24442 | 0.43500 | 367 | 12 |
+| Known | 0.26033 | 0.44747 | 375 | 16 |
+| Openings / Original | 0.29489 | 0.47917 | 399 | 24 |
+| Rule | 0.20170 | 0.38034 | 317 | 5 |
+
+Despite similar pass counts, **only two installations passed all four starts with both Motor and Speed**. Fourteen passed all four with Motor alone, twelve with Speed alone and 164 with neither. For the all-four success rate the paired difference was +1.04 percentage points [−3.13, +5.21].
+
+The 4,608 starts took 624,964,032 integration steps. These installations are independent of the [earlier torque test](fixed-torque.md#what-happened-when-the-motor-could-slow-down), which used some of the same machines. Mean work credit counts failures as zero. The score puts half the weight on the worst of the four credits for each installation.
+
+Updating the weights gave Motor an advantage of +0.02277 over Frozen with an interval of −0.00186 to +0.04694. The difference from Known was +0.00686 [−0.02113, +0.03426] and from Original was −0.02770 [−0.05006, −0.00553]. These are secondary comparisons for one training seed, without adjustments for testing multiple alternatives.
+
+### Which starts changed?
+
+Motor and Speed differ in the driver and in all three mounting settings. Comparing them measures the consequences of selecting these two machines together with their mountings. It cannot identify the effect of that cut alone.
+
+| Machine | Moving forward | Moving reverse | Rest forward | Rest reverse | Clearance misses | Support overloads |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Motor | 130 | 109 | 115 | 31 | 180 | 358 |
+| Speed | 128 | 118 | 94 | 46 | 304 | 295 |
+
+Each start column counts passes out of 192. The two failure columns count starts out of 768. Motor improved clearance, but overloaded the shaft more often. It missed the second-half speed target 198 times versus 171. Starting from rest, it gained 21 passes in one direction and lost 15 in the other. A start can miss several limits.
+
+On the **280 starts both machines passed**, Motor delivered 9,877.42 eV to the brake from 9,941.38 eV of supply. Speed delivered 9,921.79 eV from 9,979.95 eV. The delivered fractions were 99.36% and 99.42%. The difference was −0.061 percentage points [−0.100, −0.021]. These high fractions describe rigid rotation with no internal losses. Measured against brake work at the target speed, the same starts delivered 92.68% and 93.09%. Motor transmitted slightly less work by both measures.
+
+### Does the ranking depend on timestep or duration?
+
+The repeats use the first 24 or 32 installations in the 192-installation test. They give no new independent cases. The two changes are separate. The smaller step keeps the original duration. The longer run keeps the original step.
+
+| Machine | Half step, passes / 96 | All four / 24 | Triple duration, passes / 128 | All four / 32 |
+| --- | ---: | ---: | ---: | ---: |
+| Motor | 52 | 1 | 58 | 2 |
+| Speed | 52 | 1 | 58 | 2 |
+| Frozen | 56 | 4 | 68 | 7 |
+| Known | 55 | 2 | 69 | 3 |
+| Original | 58 | 2 | 69 | 4 |
+| Rule | 45 | 0 | 58 | 1 |
+
+Halving the maximum timestep to 2.5 fs changed 34 of 576 individual verdicts across the six distinct machines. **Every all-four verdict stayed the same.** Motor gained two starts and lost three. Speed gained four and lost one. The Motor minus Speed score difference was +0.00098 [−0.06434, +0.06710].
+
+At 48 nominal pitches both machines fell from 67 to 58 passing starts on the same 32 installations. Motor gained two and lost eleven. Speed gained one and lost ten. The Motor minus Speed score difference was −0.00099 [−0.04823, +0.04522].
+
+**Frozen led on the longer subset.** It had already passed 72 individual starts on these installations at the original duration. Its score over 48 pitches was 0.34513, compared with 0.24018 for Motor. The difference for Motor minus Frozen was −0.10496 [−0.17840, −0.03704]. Only three reverse starts from rest succeeded with Motor compared with 13 for Frozen. This is a secondary comparison on a small subset. It does not isolate the effect of duration from the choice of installations when comparing with the full test.
+
+The [report](../reports/motor-comparison.json) includes 5,952 hardware starts across the three panels, with 1,099,641,696 integration steps. The Spark verified the checks at 507,226 sampled states.
+
+## Did one motor repair help?
+
+**Yes, compared with the supervised editor on these requests.** The Motor adapter raised the mean score by 0.03925 [0.01509, 0.06429]. It beat the supervised score 28 times, tied it 50 times and lost 18 times. All three policies saw the same coarse measurements from 96 new installations. The [fine outcomes](../reports/motor-repairs.json) include the 45 identical proposals from Motor and Supervised.
+
+| One decision per installation | Mean score | Mean work credit | Passing starts out of 384 | Passed all four out of 96 |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged | 0.11839 | 0.20058 | 84 | 4 |
+| Supervised | 0.20617 | 0.36730 | 154 | 5 |
+| Speed | 0.23083 | 0.40755 | 171 | 6 |
+| Motor | 0.24543 | 0.42677 | 179 | 7 |
+
+Compared with supervision, Motor gained 41 starts and lost 16 for a net gain of 25. All four starts passed on three more installations but one previously complete installation lost its all-four pass. The all-four difference was +2.08 percentage points [−1.04, +5.21]. Compared with the editor trained at fixed speed, the mean score difference was +0.01460 [−0.01143, +0.03993]. The intervals use paired resampling within each opening, holding the six opening frequencies fixed.
+
+On the 138 starts where Motor and Supervised both passed, brake work was nearly identical, 4,805.94 eV against 4,806.10 eV. Motor needed 4,847.03 eV in supply and Supervised 4,848.68 eV. The difference in delivered fraction was +0.030 percentage points [+0.003, +0.061]. More starts succeeded, with little change in work on shared successes.
+
+### Was the improvement spread over the six openings?
+
+Each row covers 16 installations. These are the **starting machines**. An editor can change the teeth, span, offset and register.
+
+| Driver / follower | Span in Å | Axial in Å | Register | Unchanged | Supervised | Speed | Motor |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 000 / 000 | 82.35 | 0 | 0 | 0.00000 | 0.20783 | 0.23717 | 0.20914 |
+| 000 / 059 | 82.1 | −2 | 0 | 0.33750 | 0.33750 | 0.33750 | 0.35854 |
+| 000 / 060 | 81.1 | −5 | 0 | 0.03474 | 0.19317 | 0.24098 | 0.37623 |
+| 028 / 059 | 79.75 | 6 | 0 | 0.11392 | 0.15991 | 0.15991 | 0.10567 |
+| 005 / 059 | 80.5 | −6 | 3 | 0.04394 | 0.15838 | 0.22914 | 0.23603 |
+| 000 / 059 | 81.6 | −4 | 0 | 0.18027 | 0.18027 | 0.18027 | 0.18696 |
+
+The 000 / 060 opening accounts for 77.7% of Motor's net score gain over Supervised. On 13 of its 16 installations, Motor replaced the follower with cut 059 and moved it by −0.25 Å. Across the other five openings the mean gain was only 0.01049. On 028 / 059, Motor's mean fell below even the unchanged score. These are descriptive comparisons. They do not show transfer to unfamiliar gears.
+
+The underlying prompt measurements used 384 starts at 20 fs on the Mac. The Spark produced the model answers, ran all 840 distinct fine starts and verified 57,735 sampled states. Each opening or edit is measured once per installation, even if several policies propose it.
+
+### Did the editor match repairs to installations?
+
+**The chosen assignment did a little better than average, but the evidence is weak.** Motor scored 0.24543. The same 96 proposals randomly reassigned within opening would average 0.23638. The difference was +0.00905. In 8,192 shuffles, 873 (10.7%) matched or beat Motor. The middle 90% of shuffled scores ran from 0.22392 to 0.24865.
+
+| Assignment | Mean score | Starts passed out of 384 | All four out of 96 |
+| --- | ---: | ---: | ---: |
+| Chosen by Motor | 0.24543 | 179 | 7 |
+| Expected with random assignment | 0.23638 | 173.5 | 6.5 |
+| Cuts 000 / 059, unchanged mounting | 0.23337 | 173 | 6 |
+
+The fractional counts are exact averages over possible assignments. The [exploratory check](#does-it-matter-which-installation-gets-each-repair) used 452 extra starts and 60,261,664 integration steps. The Spark checked 31,053 sampled states. Read the [measurements and estimates](../reports/motor-reassignment.json) alongside the editor results.
+
+**A fixed rule came close.** Choosing 000 / 059 and leaving the shafts alone beat supervision by 19 starts. The model gained six more starts relative to the rule, with a score difference of +0.01206 and a paired 90% interval of −0.01330 to +0.03725. On the 155 starts that both passed, Motor delivered 5,344.71 eV and the rule delivered 5,344.04 eV.
+
+For the 000 / 060 opening, the rule passed 32 starts, Motor passed 41 and random assignment of Motor's proposals would average 37.625. For 028 / 059, the rule passed 19, Motor passed 15 and random assignment would average 18.125. Favoring a particular edit on a familiar machine and choosing the best edit for each installation are different abilities. These results leave the second uncertain.
 
 ## Play one training round
 
@@ -332,7 +435,7 @@ The [export check](../scripts/workshop/export_motor.py) tests the five PEFT proj
 
 ## Read Motor League
 
-[The table guide](../cards/motor-league.md) separates decisions during development from two kinds of held-out measurements. For each of the 852 distinct parent decisions the training records preserve the four 18-digit answers, probability of each allowed number given the preceding fields, assignment of credit and survival of each child. The 384 opening measurements for the separate first-edit test live in the `editor` split. Keep the entire split out of training. The item called `installation` in a structured row uses normalized errors. Use the physical quantities in `measurements` when comparing the actual applied torques.
+[The table guide](../cards/motor-league.md) separates decisions during development from two kinds of held-out measurements. For each of the 852 distinct parent decisions the training records preserve the four 18-digit answers, probability of each allowed number given the preceding fields, assignment of credit and survival of each child. The 384 opening measurements for the separate first-edit test live in the `editor` split. Its `assignment` companion reuses the same installations with other proposed repairs. Withhold both splits from training. The item called `installation` in a structured row uses normalized errors. Use the physical quantities in `measurements` when comparing the actual applied torques.
 
 For a training prompt `motor.000.00`, read its four initial launches in `measurements` at candidate 0 and compare them with the sixteen child launches at candidates 1 through 4. The same ID and candidate numbers join them to `decisions` and `replies`. A candidate with better early speed can still lose for approaching too closely late in a run. Frozen begins from the same physical choices and uses this first round only once.
 
@@ -363,6 +466,38 @@ print(totals)
 Each example has the tester's `menu` and chosen `offer`, the designer's `observation` and prompt, a 4 × 6 integer `action`, a 4 × 6 × 61 table of conditional field probabilities and four per-reply advantages. Use the six raw numbers in each entry of `codes` to index the probabilities. The action indices refer to positions in each field's allowed list. They can differ from the literal code numbers. The mean training payoff is `reward`. `physical` contains the five scores without shaping, beginning with the parent. `next_observation` is the retained machine under the current installation, at the end of the game. A new round changes the installation.
 
 Expect 288 Motor decisions, 276 Frozen and 288 Known. The first twelve decisions are shared between Motor and Frozen. The Known control uses the measured diagnosis as its first field. Exclude it from estimates of learned diagnostic accuracy. The iterator rebuilds the offers, proposals, rewards, training prompts and survival decisions. It keeps the original floating-point labels after checking consistency. The Spark checked the 288 decisions in each run, including both copies of the first twelve. The per-proposal rewards agreed exactly for Motor and Frozen. For Known, which originally ran on the Mac, the maximum discrepancy was 5.56 × 10⁻¹⁷. Every retained machine, prompt, chosen offer and vector of four advantages agreed. The tester and designer payoffs summed to zero within 1.12 × 10⁻¹⁶.
+
+### Compare the released machines and editors
+
+The [AtomPile reader](data.md#install-just-the-reader) can recompute the results from three tables per split. The commands below use the **Motor League** edition of the [table guide](../RELEASE.md#download-selected-tables). They do not run a training job or a simulator.
+
+```sh
+atompile compare motor-league --download
+atompile compare motor-league --right frozen
+atompile compare motor-league --panel refine
+atompile compare motor-league --panel endurance
+atompile compare motor-league --panel live --download
+atompile compare motor-league --panel live --right speed --json
+```
+
+The first command compares Motor with Speed on the hardware test. Expect **16** versus **14** complete installations. The `live` panel compares editors. By default it uses Motor and Supervised. Expect **179** versus **154** passing starts. It keeps the six opening frequencies fixed during resampling. Use `--right opening` to compare with the unchanged machine. Omit `--download` when repeating the comparisons offline.
+
+For the [separate assignment analysis](#does-it-matter-which-installation-gets-each-repair), use three tables from `assignment`. The [reader](../src/atompile/reassignment.py) verifies that each repeated answer identifies the same machine on all 16 installations, then reconstructs the scores and the 8,192 shuffles.
+
+```python
+from pathlib import Path
+from atompile import tables
+from atompile.snapshot import Snapshot
+from atompile.reassignment import TABLES, summarize
+
+name = "motor-league"
+picks = [(key, "assignment") for key in TABLES]
+info = tables.obtain(name, tables=picks, limit_mb=2)
+db = Snapshot(Path("artifacts/tables") / name, sha256=info["manifest"])
+results = summarize(db)
+print(results["score"], results["permutation"])
+print(results["rule"]["estimates"]["score"])
+```
 
 ### Compare a hardware result
 

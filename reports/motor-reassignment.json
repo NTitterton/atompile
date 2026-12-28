@@ -1,0 +1,371 @@
+{
+  "protocol": "a1ffa5df74bd523f4ac0d05fb13064b82659e9cb9c624a7cf055cc7cd5255a5c",
+  "edits": "d80a3253aa4ad982deb14bef6320030ce8e63f8479753c3b00625218ed2efaac",
+  "plan": "03c1eed485f69518568e41b580fe5897f4c117ffee3f1f23122cfa0a1837618a",
+  "live": {
+    "plan": "56ba4962dbcccc2b047dbf73fb01df6bf8b1bef40e398b1e3af33ede7570b70b",
+    "receipts": "b7f36cd217ecb361ad8d35e2e4774b86783a597076131e8deb7b0680255bc44b",
+    "host": {
+      "launch": {
+        "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+        "source": {
+          "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+          "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+          "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+          "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+          "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+          "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+          "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+          "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+          "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+        },
+        "mechanics": {
+          "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+            "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+            "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+            "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+            "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+            "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+            "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+            "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+            "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+            "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+            "_contact.so": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+            "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+          },
+          "numpy": "2.4.6"
+        },
+        "machine": "aarch64",
+        "system": "Linux",
+        "torch": "2.12.1+cu130",
+        "python": "3.12.3"
+      },
+      "binary": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3"
+    },
+    "launches": 840,
+    "steps": 114800904,
+    "samples": 57735
+  },
+  "additional": {
+    "plan": "dd217fccb30eae6f764cc317008c1f4dbfff4e374ecd6bef6f15a803405fc3d1",
+    "receipts": "a91c9f3e2b8cc298277358551ca2e64d3dfaeab876c18201b328aba2a8a6f355",
+    "host": {
+      "launch": {
+        "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+        "source": {
+          "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+          "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+          "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+          "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+          "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+          "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+          "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+          "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+          "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+        },
+        "mechanics": {
+          "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+            "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+            "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+            "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+            "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+            "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+            "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+            "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+            "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+            "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+            "_contact.so": "39c44b738747cacca1568f48c082a7fac4294d7cbb79b9b70a20a1269592fec0",
+            "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+          },
+          "numpy": "2.4.6"
+        },
+        "machine": "aarch64",
+        "system": "Linux",
+        "torch": "2.12.1+cu130",
+        "python": "3.12.3"
+      },
+      "binary": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3"
+    },
+    "launches": 452,
+    "steps": 60261664,
+    "samples": 31053
+  },
+  "results": {
+    "score": {
+      "motor": 0.24542820981266456,
+      "expected": 0.23637722056577948,
+      "delta": 0.009050989246885077,
+      "rule": 0.23337097933699624
+    },
+    "permutation": {
+      "seed": 2731476,
+      "draws": 8192,
+      "mean": 0.23638482002904537,
+      "interval": [
+        0.2239229401300261,
+        0.24865085215578622
+      ],
+      "at_least": 873
+    },
+    "complete": {
+      "motor": 0.07291666666666667,
+      "expected": 0.06770833333333333,
+      "delta": 0.005208333333333343,
+      "rule": 0.0625
+    },
+    "pass_rate": {
+      "motor": 0.4661458333333333,
+      "expected": 0.4518229166666667,
+      "delta": 0.01432291666666663,
+      "rule": 0.4505208333333333
+    },
+    "mean_credit": {
+      "motor": 0.4267727380260809,
+      "expected": 0.41334958189923815,
+      "delta": 0.01342315612684275,
+      "rule": 0.4126373891044519
+    },
+    "by_opening": [
+      {
+        "score": {
+          "motor": 0.20914179979435377,
+          "expected": 0.20922885935515478,
+          "delta": -8.705956080101718e-05,
+          "rule": 0.2371738092924926
+        },
+        "complete": {
+          "motor": 0.0,
+          "expected": 0.0,
+          "delta": 0.0,
+          "rule": 0.0
+        },
+        "pass_rate": {
+          "motor": 0.453125,
+          "expected": 0.4541015625,
+          "delta": -0.0009765625,
+          "rule": 0.515625
+        },
+        "mean_credit": {
+          "motor": 0.41828359958870753,
+          "expected": 0.41845771871030957,
+          "delta": -0.00017411912160203435,
+          "rule": 0.4743476185849852
+        }
+      },
+      {
+        "score": {
+          "motor": 0.35853620637380995,
+          "expected": 0.3307204448696962,
+          "delta": 0.027815761504113745,
+          "rule": 0.3374985617637225
+        },
+        "complete": {
+          "motor": 0.25,
+          "expected": 0.23828125,
+          "delta": 0.01171875,
+          "rule": 0.25
+        },
+        "pass_rate": {
+          "motor": 0.546875,
+          "expected": 0.49609375,
+          "delta": 0.05078125,
+          "rule": 0.5
+        },
+        "mean_credit": {
+          "motor": 0.4997924098679346,
+          "expected": 0.4542981066192535,
+          "delta": 0.04549430324868109,
+          "rule": 0.4577171206477596
+        }
+      },
+      {
+        "score": {
+          "motor": 0.37623437972554463,
+          "expected": 0.34001151295221044,
+          "delta": 0.036222866773334195,
+          "rule": 0.25623786966800416
+        },
+        "complete": {
+          "motor": 0.1875,
+          "expected": 0.16015625,
+          "delta": 0.02734375,
+          "rule": 0.0625
+        },
+        "pass_rate": {
+          "motor": 0.640625,
+          "expected": 0.587890625,
+          "delta": 0.052734375,
+          "rule": 0.5
+        },
+        "mean_credit": {
+          "motor": 0.5852466727352852,
+          "expected": 0.5373595579804193,
+          "delta": 0.047887114754865845,
+          "rule": 0.4581115595967224
+        }
+      },
+      {
+        "score": {
+          "motor": 0.10567341142182608,
+          "expected": 0.1295360236000455,
+          "delta": -0.02386261217821943,
+          "rule": 0.15991198861391753
+        },
+        "complete": {
+          "motor": 0.0,
+          "expected": 0.0078125,
+          "delta": -0.0078125,
+          "rule": 0.0625
+        },
+        "pass_rate": {
+          "motor": 0.234375,
+          "expected": 0.283203125,
+          "delta": -0.048828125,
+          "rule": 0.296875
+        },
+        "mean_credit": {
+          "motor": 0.21134682284365217,
+          "expected": 0.252449142850307,
+          "delta": -0.04110232000665484,
+          "rule": 0.2668407424295627
+        }
+      },
+      {
+        "score": {
+          "motor": 0.23602787143910126,
+          "expected": 0.2280366483244451,
+          "delta": 0.007991223114656165,
+          "rule": 0.2291374644680175
+        },
+        "complete": {
+          "motor": 0.0,
+          "expected": 0.0,
+          "delta": 0.0,
+          "rule": 0.0
+        },
+        "pass_rate": {
+          "motor": 0.515625,
+          "expected": 0.498046875,
+          "delta": 0.017578125,
+          "rule": 0.5
+        },
+        "mean_credit": {
+          "motor": 0.4720557428782025,
+          "expected": 0.4560732966488902,
+          "delta": 0.01598244622931233,
+          "rule": 0.458274928936035
+        }
+      },
+      {
+        "score": {
+          "motor": 0.18695559012135177,
+          "expected": 0.18072983429312467,
+          "delta": 0.0062257558282270975,
+          "rule": 0.18026618221582347
+        },
+        "complete": {
+          "motor": 0.0,
+          "expected": 0.0,
+          "delta": 0.0,
+          "rule": 0.0
+        },
+        "pass_rate": {
+          "motor": 0.40625,
+          "expected": 0.3916015625,
+          "delta": 0.0146484375,
+          "rule": 0.390625
+        },
+        "mean_credit": {
+          "motor": 0.37391118024270353,
+          "expected": 0.36145966858624934,
+          "delta": 0.012451511656454195,
+          "rule": 0.36053236443164693
+        }
+      }
+    ],
+    "rule": {
+      "starts": 384,
+      "estimates": {
+        "score": {
+          "left": 0.24542820981266456,
+          "right": 0.23337097933699624,
+          "delta": 0.01205723047566828,
+          "interval": [
+            -0.013298873971065262,
+            0.03725384771034492
+          ],
+          "higher": 21,
+          "lower": 22
+        },
+        "complete": {
+          "left": 0.07291666666666667,
+          "right": 0.0625,
+          "delta": 0.010416666666666666,
+          "interval": [
+            -0.03125,
+            0.052083333333333336
+          ],
+          "higher": 3,
+          "lower": 2
+        },
+        "pass_rate": {
+          "left": 0.4661458333333333,
+          "right": 0.4505208333333333,
+          "delta": 0.015625,
+          "interval": [
+            -0.013020833333333334,
+            0.044270833333333336
+          ],
+          "higher": 16,
+          "lower": 11
+        },
+        "mean_credit": {
+          "left": 0.4267727380260809,
+          "right": 0.4126373891044519,
+          "delta": 0.014135348921628937,
+          "interval": [
+            -0.012290994143525863,
+            0.0407872651511279
+          ],
+          "higher": 21,
+          "lower": 22
+        }
+      },
+      "shared": {
+        "starts": 155,
+        "left": {
+          "load_ev": 5344.709513404903,
+          "supply_ev": 5390.572712076784,
+          "fraction": 0.9914919617781741
+        },
+        "right": {
+          "load_ev": 5344.042274510237,
+          "supply_ev": 5390.549601051334,
+          "fraction": 0.9913724332427946
+        }
+      },
+      "by_start": {
+        "warm_forward": [
+          57,
+          55
+        ],
+        "warm_reverse": [
+          58,
+          57
+        ],
+        "cold_forward": [
+          33,
+          31
+        ],
+        "cold_reverse": [
+          31,
+          30
+        ]
+      }
+    }
+  }
+}
