@@ -214,6 +214,22 @@ python scripts/workshop/shim_resolution.py --verify
 
 The new measurements go into a separate `resolution` split. Join `resolution.0004` to `train.0004` by site number, then match the candidate, drive and start. Never concatenate these splits to obtain more independent installations. The [training code](../src/nanollm/workshop/shim_fit.py) uses only the original 20 fs records.
 
+### What changed when we reduced the step?
+
+**The aggregate torque pass count moved by just five, while 421 individual decisions changed.** The [paired measurements](../reports/shim-resolution.json) give every letter equal weight, including the two sites where each corrected letter duplicates its fixed counterpart. Lost and gained count changes from 20 to 5 fs. The intervals are paired 90% bootstrap intervals over installations.
+
+| Verdict | Passed at 20 fs | Passed at 5 fs | Lost | Gained | Fraction changed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Torque | 1,285 / 3,072 | 1,290 / 3,072 | 208 | 213 | 13.70% (11.98–15.46%) |
+| Speed | 2,683 / 3,072 | 2,679 / 3,072 | 59 | 55 | 3.71% (2.67–4.85%) |
+| All eight starts | 39 / 768 | 41 / 768 | 6 | 8 | 1.82% (1.04–2.73%) |
+
+Counting each physical start just once gives 416 changes among 3,048 torque starts and 114 among 3,048 prescribed-speed starts. All the changed runs reached the end. In 321 of the 416 changed torque starts the failing run missed the late-speed requirement. In 147 it missed only that requirement. The [breakdown](#inspect-individual-starts) allows a run to fail several tests.
+
+The set of best letters changed at 70 of 128 installations. Ties are frequent, and **19 installations had no winning letter in common**. With ties broken uniformly, a winner at 20 fs was still a winner at 5 fs 72.54% of the time. Choosing this way cost 0.0428 points on average (0.0309–0.0555) relative to the best choice with hindsight at 5 fs, which scored 0.5034.
+
+A designer who knew the results in advance could guarantee a positive payoff against any tester in 58 games at 20 fs and 61 at 5 fs. Six lost that property and nine gained it. This check measures sensitivity to the solver settings on training cases. Both settings approximate a rigid machine. We kept all original training labels and the separate 5 fs test as planned.
+
 ## Check the policy results without a model
 
 The [standalone reader](../src/atompile/shim_results.py) uses two tables per comparison from the Shims release. Install the [base package](../README.md#run-the-gears-on-your-cpu) and the `hub` extra for downloads. A local copy also works offline without that extra. For a checkout without a Shims entry in `atompile find`, first build or download the release with an updated guide.

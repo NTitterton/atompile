@@ -2925,3 +2925,9 @@ The new [Shims reader](shims.md#check-the-policy-results-without-a-model) recove
 Before completing the 128-site [timestep comparison](shims.md#are-the-training-verdicts-stable-at-5-fs), we added a descriptive [breakdown of changed launches](shims.md#inspect-individual-starts). It pairs distinct physical builds between the two step limits on the training subset and between the main and fine panels for the 32 repeated test sites. It checks the inputs, initial phase, time step and requested number of steps. These summaries cannot affect the choice of either player.
 
 The Spark passed 13 checks of the calculation and the game viewer. One requires the published tables. On synthetic scores, an interaction check exercised 480 selected cells and 54 policy selections, checking all 534 resulting simulator requests. No synthetic example is part of the release.
+
+## 2026-12-28 · How often does a training winner survive at 5 fs?
+
+The Spark completed and verified 6,096 new launches and 813,099,864 integration steps on training installations 4 through 131. The [resolution report](../reports/shim-resolution.json) records 421 changed torque verdicts across 3,072 action and start pairs (13.70%, paired 90% interval 11.98–15.46%). Only five more pairs passed in aggregate. On 19 installations the sets of highest-scoring actions had no overlap. The [analysis](shims.md#what-changed-when-we-reduced-the-step) distinguishes the 416 changes on distinct physical runs from the letter-weighted total. Sixteen focused tests passed on the Spark.
+
+The diagnostic has its own split. The players will see only the original 20 fs training outcomes. The Two Drives endurance repeat and the rest of the Shims training simulations are still in progress.
