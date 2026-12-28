@@ -131,3 +131,26 @@ python scripts/workshop/pack_drives.py build --selection-sha256 "$CHOICES"
 python scripts/workshop/pack_drives.py audit --sha256 "$RELEASE"
 python scripts/workshop/pack_drives.py audit --sha256 "$RELEASE" --verify
 ```
+
+## Turn the search into training examples
+
+The [choice exporter](../src/atompile/drive_choices.py) takes only `members` and `panels` from `train`, plus the original settings and credits. Each question lists a current machine, alternatives and the same installations for all the options. It asks for one of the listed machines as JSON. No score, search name, candidate number or previous rank enters the question.
+
+| Where the choices come from | Decisions | Options per decision | What is shared |
+| --- | ---: | ---: | --- |
+| First screening | 286 | 2 or 3 | One rotor, both shaft positions, tooth register and four installations |
+| Mounting adjustments | 96 | Up to 6 | Both rotors and eight installations |
+
+In the first group the current option uses the parent's teeth **at the proposed mounting**. Compare those teeth with the original catalog and one new cut. In the second group, compare the incoming mounting with five adjustments. Options with the same geometry appear once in the question. The audit retains each original slot.
+
+Score by the same [joint pass criterion](#what-counts-as-a-win) as the search. A tie in passes stays tied here even if the work credits differ. A best option gets a supervised example only if it beats the current machine. The best and worst produce a preference pair only if their scores differ. On ties favor the current machine, then the first in lexical order of the JSON. Add `--min-gain 0.05` to require a gain greater than 0.05 on the 0–1 scale.
+
+After building the [archive](#recover-the-atom-graph), use its manifest digest. The output directory must be new.
+
+```sh
+atompile drive-set artifacts/experiments/two-drives artifacts/drive-examples --sha256 "$RELEASE"
+```
+
+Use `supervised.jsonl` for prompt and completion pairs and `preferences.jsonl` for prompt, chosen and rejected responses. Each answer is a complete machine for the `machine` field in a saved `nanollm drives` request. The [earlier 18-digit editor](motor-league.md#ask-for-a-repair-under-steady-torque) cannot name every new shape. It did not train on these examples.
+
+Follow the same `id` into `measurements.jsonl` for per-installation start counts, exact normalized inputs, decision IDs, candidates and scores. Prompts sharing a stage use the same errors. Different rounds can descend from the same machine. Treat them all as training examples. Randomly splitting individual rows would leak information across the split.

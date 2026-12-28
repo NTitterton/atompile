@@ -203,18 +203,31 @@ def check_destination(dest, minimum, *sources):
         raise ValueError("Write outside the snapshot")
 
 
-def publish(db, dest, examples, minimum, *, source, **metadata):
+def publish(
+    db,
+    dest,
+    examples,
+    minimum,
+    *,
+    source,
+    include_layout=True,
+    score="Mean of average and minimum credited work over four starts at 20 fs, without jitter.",
+    **metadata,
+):
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         folder = Path(tmp) / "training"
         folder.mkdir()
         totals = write(folder, examples, minimum)
-        for name in ("layout.json", "rivals.json", "catalog.json", "Diamond_Machine_Parts.LICENSE"):
+        definitions = ("rivals.json", "catalog.json", "Diamond_Machine_Parts.LICENSE")
+        if include_layout:
+            definitions = ("layout.json", *definitions)
+        for name in definitions:
             shutil.copyfile(provenance(db, name), folder / name)
         info = dict(
             **metadata,
             split="train",
-            score="Mean of average and minimum credited work over four starts at 20 fs, without jitter.",
+            score=score,
             minimum_exclusive=minimum,
             license="CC BY 4.0 for new data. See Diamond_Machine_Parts.LICENSE.",
             source=source,

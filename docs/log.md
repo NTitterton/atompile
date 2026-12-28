@@ -2739,3 +2739,7 @@ The earlier full mask catalog on S8–S16 and the new catalog agreed on the mapp
 The [two-drive replay](two-drives.md#run-one-transmission-on-cpu) ran offline in an isolated wheel on the Spark. All eight decisions and their failure reasons agreed with the original Fixed Gears and Fixed Torque tables. The largest brake-work discrepancy was 0.000249 eV. At fixed speed the machine passed all four starts. On the steady motor, only the forward start from rest passed, with second-half speed 90.03% of target.
 
 The wheel reproduced the 187 canonical masks for each rotor. The viewer checks the extremal frames and the closest atom pair against the original integration before export. Both the wide and narrow layouts passed offline rendering checks.
+
+## 2026-12-28 · Separate cuts and mountings in training prompts
+
+The published replay tree passed 2,142 tests on the Spark. Two reader checks await the public tables. The new [training exporter](two-drives.md#turn-the-search-into-training-examples) constructs matched choices from the search schedule. The screening compares tooth cuts at fixed shaft positions. The four adjustment rounds compare shaft positions with both gears fixed. All 34 tests of this and the earlier repair exporters passed, using synthetic scores on the two-drive schedule while the real search runs.

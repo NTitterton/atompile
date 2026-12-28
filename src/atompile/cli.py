@@ -124,6 +124,23 @@ def parser():
     mix.add_argument("--seed", type=int, default=0)
     mix.add_argument("--sha256", help="Expected SHA-256 of the SFT manifest")
 
+    drives = sub.add_parser(
+        "drive-set", help="Create matched gear choices for both drive types from Two Drives"
+    )
+    drives.add_argument(
+        "snapshot", type=Path, help="Folder with the Two Drives members and panels training tables"
+    )
+    drives.add_argument("dest", type=Path, help="New folder for the JSON Lines files")
+    drives.add_argument(
+        "--sha256", help="Manifest SHA-256 of a local build, defaults to the published edition"
+    )
+    drives.add_argument(
+        "--min-gain",
+        type=float,
+        default=0.0,
+        help="Require a score increase strictly above this margin",
+    )
+
     sets = sub.add_parser(
         "repair-set",
         help="Build measured training examples from Rivals, optionally including self-play",
@@ -418,6 +435,12 @@ def run(args):
             args.snapshot, args.dest, sections=args.sections, split=args.split, sha256=args.sha256
         )
         print(json.dumps(report, indent=2))
+        return
+    if args.command == "drive-set":
+        from .drive_choices import build as build_choices
+
+        info = build_choices(args.snapshot, args.dest, minimum=args.min_gain, sha256=args.sha256)
+        print(json.dumps(info, indent=2))
         return
     if args.command == "repair-set":
         if args.with_self_play:
