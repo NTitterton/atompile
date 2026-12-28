@@ -46,6 +46,19 @@ These are **prompt tokens seen in training batches**, including repeats across e
 
 The per-epoch fitting timers sum to 10.14 hours, including waits for the live physics environment during fitting. Downloading data, building simulation tables, loading the backbone, preparing the frozen layer outputs, validation and independent tests took additional time. The full experiment used the existing Spark and Mac. Paid provider charges were $0. Each snapshot's `audit.json` contains its recorded training figures. See [the combined check](#match-model-snapshots-to-atompile) for how the counts are reconciled.
 
+### Which checkpoint should I start from for a repair?
+
+If the input is an existing gear pair and a failed launch, use the [repair branch](https://huggingface.co/nicktitterton/nanollm/tree/repair) with the original GPT-OSS-120B weights. The model emits a sequence of six numbers. The decoder masks unsupported numbers after each choice. Load **one** of the following on the base model.
+
+| What to run | In the downloaded repair folder | Evidence and limits |
+| --- | --- | --- |
+| Imitation baseline | `imitation/` | [Supervised training](repair-training.md#what-did-the-supervised-model-learn) on winning edits from simulator games |
+| Designer after 24 rounds | Root directory | [Two-edit result](repair-training.md#did-self-play-improve-repairs) and an [example of repeating a failed choice](repair-training.md#what-did-the-released-adapter-do-on-a-fresh-request) |
+
+Use the [streamed decoder](repair-training.md#export-and-load-the-adapter) on a memory-constrained GPU or attach [PEFT to a fresh Transformers model](repair-training.md#use-an-existing-transformers-model). For CPU work, [play the simulator](repairs.md#make-two-edits-on-a-cpu) or [recover the selected machine](permanent.md#use-the-machine-in-another-study). The last option needs no language model at deployment.
+
+The repair policies have a different input and output format from the seven v1 adapters. [The training plan](../project-design.md#learn-a-repair-and-keep-a-machine) distinguishes policy improvements from the use of a good machine found during search.
+
 ## Data boundaries
 
 The target is one choice in a constrained geometry language. A legal three-digit token maps to an exact placement of atomistic parts. Mechanical performance is measured separately. The science questions use letters. The policy sees the observation and the program syntax. It never reads a target token, a list of scored candidates, or a simulator's stress table.

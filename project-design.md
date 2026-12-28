@@ -26,6 +26,12 @@ Keep every structurally valid frame in the focused carbon, solid, lattice and de
 
 Group reduced compositions globally before splitting questions so repeated structures, atom reorderings and supercells stay together. Drop prompts with conflicting labels or group assignments. Reserve the nanotube and host–guest MD22 trajectories and the graphene dispersion comparisons for checks. Readers do not presume statistical independence between simulations in related studies.
 
+### Link an action to its atoms
+
+A short program has meaning only with its drawings, numbering, installation and motor. In [the repair game](docs/data.md#follow-the-first-repair-from-prompt-to-launch), connect the prompt to the conditional probabilities of each number, the executed edit, the placed gears and the four launch results. Keep the original proposal separate from any later displacement or fallback. Retain a failed attempt even if no starting pose exists.
+
+The [table guide](docs/data.md#find-a-table-before-downloading) describes each published configuration and split. The new editions share drawings, some early training rounds and a number of test installations. To count independent examples, [check their ancestry](docs/data.md#which-repair-examples-can-be-combined). To reproduce a claim, pin the manifest, join the launch keys and state which starts were included. A repeated trial ID may refer to one simulated trajectory scored in several comparisons.
+
 ## 2. Physics environment
 
 ### Bearings
@@ -71,6 +77,22 @@ For a [five-call episode](docs/revision.md), keep the placement policy’s openi
 
 The [whole-program experiment](docs/library.md) starts from the selected assembly adapter. It ranks complete programs shortlisted on training conditions. This preserves dependencies between edits and spacing that the five independent choices can lose. Controls include the same unmodified adapter on that shortlist and predictions from nearby training windows. Every entrant gets the same number of simulator calls in each comparison.
 
+### Learn a repair and keep a machine
+
+The [six-token experiment](docs/repair-training.md) adapts GPT-OSS-120B directly from the base model. The first token identifies a fault. The next two specify the driver and follower cuts, and the final three specify mounting changes. Fit 851,776 parameters on 2,304 decisions from earlier games and choose an epoch using 1,152 decisions from a separate seed.
+
+In [live self-play](docs/repair-training.md#run-live-self-play) the designer competes with a tester that can choose among 32 offers per machine. The tester sees the current design. The language model sees its four motion results. Each round has twelve machines, four proposed repairs per machine and four starts for every original or edited build. Over 24 rounds that gives 5,760 training launches. Save the full decision, including proposals that were rejected and holds that reproduced the parent.
+
+Three questions call for different experiments.
+
+| Question | What to take out of training | How to test it |
+| --- | --- | --- |
+| Can the policy repair a new installation? | The model weights | Compare [two consecutive edits](docs/repair-training.md#compare-successive-edits) with imitation, the base model and fixed rules. Keep the best observed build and transfer it to a new installation. |
+| Can one machine work across many installations? | The twelve final builds | [Choose one](docs/permanent.md#select-the-machines) by mean validation score, freeze its cuts and mounting and use it on every test installation. |
+| Did updating the designer help the search? | A validation winner from each search | [Match the launch budgets](docs/controls.md). Freeze only the supervised designer in one run, let both testers learn, and compare with two local searches. |
+
+The uninterrupted training run lets each surviving machine compete again in the next round. [Two-round episodes](docs/repair-training.md#does-returning-to-the-starting-machines-help) instead restore the opening machines every other round while both players keep learning. Report how often the proposals differ, how many edits survive and how well the resulting policy transfers. More varied proposals create learning opportunities. They do not guarantee better repairs.
+
 ### Composing a transmission
 
 The [shared-idler experiment](docs/idler.md) combines two pair predictions into a single 8–16–16 transmission. Both contacts act on one freely accelerating middle rotor. Measure how using the language model as a prior changes outcomes after an equal number of self-play duels. Reassess the best machines over full cycles with the complete three-rotor dynamics.
@@ -115,6 +137,16 @@ These experiments optimize physical programs without another language-model upda
 
 Check matched trajectory prefixes when extending a run. A speed criterion calculated over the final half can recover with time. A force peak above the limit cannot. Report each failure reason and keep the original thresholds when comparing a longer run with its opening.
 
+### Can the designs carry load under different assumptions?
+
+Start with the [two unadjusted S8–H16 validation winners](docs/permanent.md#which-machine-won-validation). They have identical cuts, so changing the shaft spacing, axial position and tooth alignment gives a complete eight-point experiment. [Simulate all combinations](docs/mounting-changes.md) because an edit can reverse sign depending on the other two settings. These are explanations of one measured gain.
+
+- **Prescribed speed** gives the driver whatever torque it requires. Count failures in the score. Compare the brake work and supplied energy on exactly the same passing starts and report how many remain. [Brake work can rise when speed fluctuates](docs/permanent.md#recover-speed-variation-from-the-brake-work).
+- **[Constant torque](docs/fixed-torque.md)** lets both shafts speed up or slow down. Check the work delivered in the available time, including cold starts. A high fraction of a small energy input may do little useful work.
+- **[Flexible teeth at rest](docs/static-load.md)** allow individual atoms to move. Require a balanced reaction in both directions. Record incomplete relaxation separately from a physical failure. Passing a stationary check does not demonstrate operation at speed.
+
+Use the same installation errors across these comparisons where the models permit it. A rerun at a finer timestep or with a different motor is another measurement of the same installation. Treat it as such in uncertainty estimates.
+
 ### Which results can be used for selection?
 
 | Question | What can change | What stays out of training |
@@ -132,6 +164,8 @@ Check matched trajectory prefixes when extending a run. A speed criterion calcul
 | Can two pair proposals share one idler? | Nine-field policy trained in the coupled environment | Odd initial teeth with new loads and periods |
 | Does a learning [tester](docs/rivals.md) produce a more robust permanent build? | One geometric designer and an opponent over installations. Compare with direct reward on uniform installations | 192 common new installations plus separate challenges, finer timesteps and extra turns |
 | Can GPT-OSS [use the previous failure](docs/repair-training.md) to make a better machine? | Final attention block and numeric decoder. Select the imitation epoch on one reserved seed and then train for 24 live rounds | Independent sessions on the same gear family, locked before the 5 fs tests. [A separate force check](docs/static-load.md#can-the-language-models-repair-hold-the-load) uses the first 18 selected machines per method |
+| Does giving the designer a fresh start help? | [Two-round resets](docs/repair-training.md#how-did-the-resets-change-training) from a common checkpoint | Requests 96–191 kept separate from the first 96 GPT-OSS comparisons. An earlier control used the full set. |
+| Does adapting the designer improve the final hardware? | [Four searches](docs/controls.md) with the same launch budget and two stages of evaluation | 24 validation installations for selection and 192 separate installations for scoring. No adjustments on test. |
 | Do local axes help? | Force-specific checkpoint on new frame IDs | Held-out compositions and finite energy steps |
 
 The single-mesh search and small sequential editor have their own learned parameters. Attribute the designs to the method that actually proposed them. The late [complete-cycle check](docs/motion.md#complete-cycles-on-held-out-meshes) and the [reader comparison](docs/training.md#v1-adapter-snapshots) assess deployment. They cannot change the chosen language model. Use a fresh held-out split to evaluate a change prompted by those results.
