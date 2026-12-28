@@ -185,6 +185,21 @@ The single-mesh search and small sequential editor have their own learned parame
 3. [Test the learned policies](docs/shims.md#what-both-players-learn) against simple choices given the same information. Ask whether training against a tester helps beyond the same number of direct updates. Keep all seeds and repeat the locked choices for longer and finer trials.
 4. If the numerical changes dominate the policy differences, prioritize resolving the drivetrain dynamics and check any correction on fresh installations. If the labels hold up but a fixed choice or simple correction matches the model, address the training distribution and the available actions first. If a learned improvement holds across the checks, test transfer to another geometry before scaling up.
 
+### What would count as progress this week?
+
+The working plan for **28 December 2026 through 3 January 2027** is to put one proposed machine and its strongest practical alternative through the same tests. The schedule is approximate. A numerical problem can move the training run back.
+
+| When | Work | Decision or deliverable |
+| --- | --- | --- |
+| 28–29 Dec | Finish [Two Drives](docs/two-drives.md), the [selector](docs/drive-selector.md) and [Shims](docs/shims.md). Repeat the published choices with smaller steps and for longer durations. | Public WIP data and weights, paired results, and an example someone can run without a GPU. |
+| 29–30 Dec | Match the physical launches across step sizes. Check late speed, work, contact loads and pass decisions separately. Investigate failures that appear only after the first 16 pitches. | An AtomPile training subset with repeat measurements and uncertainty attached. Preserve disagreements and failed runs. Avoid counting repeated simulations as new installations. |
+| 31 Dec–1 Jan | If the rankings hold up, let a designer change the teeth and the mounting together, then revise them after a measured failure. Let the opponent search for difficult starts. | Compare supervised GPT-OSS, self-play, a fixed correction and ordinary search. Give each method the same information and limit on new simulations. Account for offline training separately. |
+| 2–3 Jan | Lock candidates before running fresh installations. Reserve another gear geometry for a transfer check if the solver is stable there. | For each machine, publish its atoms, bonds, assembly, operating conditions, work and failures. Include a replay of a demanding start and a comparison with the best simple method. |
+
+The [first timestep check](docs/shims.md#what-changed-when-we-reduced-the-step) motivates the order. A small change in total passes can hide a reversal of the recommended mounting. Compare methods on the same installations with their choices fixed. Report how much the **paired score difference** moves under refinement. If refinement reverses the conclusion or shifts the difference as much as the apparent gain, resolve that sensitivity before spending more compute on training.
+
+A useful result improves the chance of passing every start while retaining delivered work at the requested load. Report input and output work on common passing starts, the number of common starts and the failures across the entire panel. Keep the call budget visible. A rule that matches the learned policy is a useful design result and limits what we can attribute to learning.
+
 ## Operational boundaries
 
 Keep private checkpoints and generated release folders under `runs/` and `artifacts/`. A local Spark run uses no billable cloud API. The first version has an overall ceiling of $200, including the $15 comparison ceiling. Record any paid commitments before starting them. Publish only after checking attribution, model and data rights, and the intended namespace. Preserve hashes, trial configurations and failures alongside successful checkpoints.
