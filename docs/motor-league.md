@@ -88,6 +88,18 @@ The fault label is a separate prediction. Motor answered 005, insufficient clear
 
 The Spark produced the proposals in 75 minutes alongside vLLM. A CPU pass checked the stored probabilities and the greedy choice of each of 1,728 fields, retokenized the prompts and reconstructed every edited machine. This check uses the saved distributions.
 
+## Does it matter which installation gets each repair?
+
+For the intact opening at 82.35 Å, Motor used the same physical edit 15 times out of 16. The answer without a diagnosis is one of just two choices for that opening. A policy could look useful by recognizing a familiar pair of gears even if the installation measurements did nothing.
+
+The [reassignment check](../configs/motor-reassignment.json) is exploratory. We designed it after seeing all committed actions, while the fine tests were running and before inspecting their results. It leaves the original comparisons unchanged.
+
+For each of the six openings, keep Motor's 16 answers with repetitions. Try every distinct one on all 16 installations of that opening. Compare the policy's actual mean score with the mean over all assignments, weighting a common edit by how often it was used. A positive difference means the policy placed its answers better than a random assignment of those same answers. This cannot tell us whether the decisive input was a specific sensor reading or some other part of the prompt.
+
+Shuffle the 16 answers within each opening in 8,192 draws, preserving the four starts in every trial. The middle 90% of the shuffled means describes the effect of random reassignment. It is not a confidence interval for performance after retraining.
+
+Also try 000 / 059 at the original mounting on all 96 requests. This reference changes no shafts and needs no measurements. The committed proposals and openings already supply this result on 95 requests. The combined diagnostic needs 272 machine and installation pairs. The existing test covers 159, leaving 113 additional combinations or 452 starts.
+
 ## Play one training round
 
 [MotorDuel and MotorRound](../src/nanollm/workshop/motor_env.py) run one lane of the 120B training game on a CPU in a source checkout. Install the `rl` and `train` extras, [build the native kernels](../AGENTS.md#checks) and run from the project root. The environment uses the training code for observations and rewards. It does not open a checkpoint or train the players.

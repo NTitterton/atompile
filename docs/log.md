@@ -2759,3 +2759,7 @@ After [5,184 validation starts](motor-league.md#which-designs-reached-the-steady
 On [96 common requests](motor-league.md#what-did-the-three-adapters-propose) the greedy Motor adapter changed 48 mountings. The supervised adapter changed six and Speed changed none. Every Motor diagnosis was a clearance fault, matching only the majority label. The [saved programs](../reports/motor-edits.json) imply 840 fine launches including the openings. The Spark verified the prompts, distributions and choices before any of these fine measurements. The vLLM service still passed its health check after generation.
 
 The CPU [environment replay](motor-league.md#build-offline-examples-for-the-same-game) recovered all 864 training decisions counting both copies of the shared round. Every retained machine and every per-reply advantage agreed. The largest discrepancy from a zero sum of the two players' rewards was below 1.12 × 10⁻¹⁶.
+
+## 2026-12-28 · Specify a separate check of the assignment of edits
+
+Across 96 requests, Motor proposed only two or three physical answers per opening. The [reassignment plan](motor-league.md#does-it-matter-which-installation-gets-each-repair) asks whether the chosen edits go to installations where they work better than random assignment within opening. It also completes the 000 / 059 control. We inspected the committed actions before specifying this check. The fine tests were running and their results had not been inspected. This exploratory analysis does not change the published tests or train a new policy.

@@ -1,0 +1,29 @@
+{
+  "version": "motor-reassignment-v1",
+  "question": "Does Motor assign its physical answers to suitable installations, given the set of answers it actually used for each opening?",
+  "status": "Exploratory diagnostic within Motor League. Defined after inspecting all greedy actions and earlier training observations. The committed tests were already running. We have not read the fine outcomes of these repairs.",
+  "edits": "d80a3253aa4ad982deb14bef6320030ce8e63f8479753c3b00625218ed2efaac",
+  "motor": "e3d98d4c96ab2aa8072c701022c1965555cd99bfcda2281b4a2106e583df4e3c",
+  "design": "Use the original 96 requests in order with the original installation vectors and motor conditions. Each of six openings has 16 installations. For each opening score every distinct physical build Motor proposed there at every installation of that opening. Include the reference 000/059 at the opening mounting every time. Reuse identical builds within one installation. Keep each 5 fs measurement and the four starts together. Never transfer a machine across openings.",
+  "counts": {
+    "openings": 6,
+    "each": 16,
+    "motor_designs": 16,
+    "assignments": 272,
+    "reused": 159,
+    "new": 113,
+    "new_starts": 452
+  },
+  "metric": "Use the unshaped four-start score of Motor League. For each installation subtract the mean score under the 16 physical answers from its opening, with repetitions. Average the differences over all 96. This is the difference from the exact expected score of a uniform random permutation within each opening. Include assignments back to the same request. Report complete installations, passing starts, credit and per-opening scores alongside it.",
+  "permutations": {
+    "seed": 2731476,
+    "draws": 8192,
+    "percentiles": [
+      5,
+      95
+    ],
+    "order": "NumPy default_rng. Independently permute the 16 answers for every opening within each draw, in draw then opening order. Count scores equal to or above the observed mean within 1e-12. Describe this random assignment distribution conditional on these actions and installations. No inference across training seeds."
+  },
+  "reference": "Report Motor minus always using the intact S8 and H16 cut 059 without moving the opening. Use the same paired resampling within each opening as the committed editor comparison.",
+  "limits": "The alternative actions are other outputs on the same evaluation set. This is a matched reassignment check on a fixed policy. It cannot establish which inputs mattered, or how the model behaves on new machine families. No policy changes, selection, retraining or additional response generation."
+}
