@@ -152,6 +152,8 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [fixed-gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-gears) | [Build the trained machine](docs/permanent.md#reuse-all-nine-requests) or download 2.2 MB to reproduce the paired energy comparisons |
 | [bevel-pitch](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-pitch) | Compare instantaneous and averaged feedback over the time allowed for one tooth to pass |
 | [mounting-changes](https://huggingface.co/datasets/nicktitterton/atompile/tree/mounting-changes) | [Separate three mounting changes](docs/mounting-changes.md#when-did-each-change-help) with the six new combinations and the two Fixed Gears endpoints |
+| [gear-balance](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-balance) | 128 stationary tests of the permanent gears, positions, force vectors and 49 more relaxations with links to the parents |
+| [fixed-torque](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-torque) | 2,976 constant-torque starts, drive and brake work, both shaft angles and speeds, contact forces and timing checks |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |

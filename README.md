@@ -26,7 +26,9 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 
 **The changes worked together.** [Testing all eight combinations](docs/mounting-changes.md#what-worked) showed that narrowing the span alone reduced the number of complete installations to 114. Shifting the follower along its shaft alone reduced it to 65. Doing both brought the count to 146. Changing the starting tooth as well gave 149.
 
-**The advantage depends on the test.** With [flexible teeth at rest](docs/permanent.md#what-held-at-rest-and-turned-under-load), the same self-play mounting held the load in both directions on 6 of 16 installations. The original held 13. [Further relaxation](docs/permanent.md#what-changed-after-more-iterations) raised those counts to 9 and 14. These checks use a different force model from the rigid motion test.
+**The advantage depends on the test.** Under [constant motor torque](docs/fixed-torque.md#what-happened-when-the-motor-could-slow-down), only **10 of 192** installations passed all four starts with the self-play mounting and **13** with the original. The difference was inconclusive. Both mountings finished all 768 starts, but clearance failed on 336 starts for self-play and 99 for the original.
+
+With [flexible teeth at rest](docs/permanent.md#what-held-at-rest-and-turned-under-load), the same self-play mounting held the load in both directions on 6 of 16 installations. The original held 13. [Further relaxation](docs/permanent.md#what-changed-after-more-iterations) raised those counts to 9 and 14. These checks use a different force model from the rigid motion test.
 
 A [separate comparison](docs/controls.md) tests how much of the gain required updating the language model. [Reproduce the numbers from 2.2 MB](docs/permanent.md#check-the-headline-numbers-in-python), [inspect all 192 installations](examples/assembly/installations.html), [run an exported design on a CPU](docs/permanent.md#inspect-one-installation) or [inspect the gears in motion](examples/assembly/permanent.html).
 

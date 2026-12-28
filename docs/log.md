@@ -2629,3 +2629,15 @@ Completed 384 launches on new installations and checked all saved contacts on a 
 [Eight additional positions passed](permanent.md#what-changed-after-more-iterations). The original held both signs on 14 installations and self-play on nine after these numerical checks. Seven self-play installations now passed the stationary check and the three moving panels. The original stayed at nine. Both computers recovered the same trials and scores. The largest difference in a force component was 1.12 × 10⁻¹⁰ eV/Å or less. The [restart guide](static-load.md#restart-data-and-verified-lineage) shows how to recover the counts.
 
 Confirmed the Rotor S8 and H16 drawing hashes and notice in the Motor League card. A partial archive of 1,200 search launches and 384 observation launches survived a Parquet round trip with the decisions, offers and conditional reply probabilities unchanged.
+
+## 2026-12-28 · Recheck torque on the permanent designs
+
+The Mac completed [2,976 starts](fixed-torque.md#what-happened-when-the-motor-could-slow-down) in 554,519,928 steps. Both hosts checked 253,518 saved states against a separate contact evaluator and recovered the same comparison. All four starts passed on 10 of 192 installations with the self-play mounting, 13 with the original and nine with the fixed rule. For self-play versus original the 90% interval was −5.21 to +2.08 percentage points. The advantage at prescribed speed did not carry over. On the first 24 installations, 29 of 288 individual pass decisions changed with a smaller step. On the first 32, a threefold increase in duration changed 57 of 384.
+
+Both hosts rebuilt the fixed stationary comparison and two solver sensitivity tests from the portable [Gear Balance records](static-load.md#restart-data-and-verified-lineage). The first export recovered the integer 10 Å core radius as a double. The reader now checks equality and uses the plan's original JSON type for the signed record. The archive contents and the observations stayed identical.
+
+## 2026-12-28 · Publish stationary states and motor trajectories
+
+[Gear Balance](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-balance) and [Fixed Torque](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-torque) are public WIP datasets. Both computers verified their tables. A signed-out [download](../RELEASE.md#download-the-follow-up-experiments) checked the new releases against the manifest hashes. The registry now covers 28 additional datasets and seven model releases. The [guide](../examples/data/tables.html) has 470 splits across 33 dataset editions and 1,043 checked download plans.
+
+The [stationary](static-load.md#restart-data-and-verified-lineage), [steady motor](fixed-torque.md#reproduce-the-counts-from-one-table) and [ASE](fixed-torque.md#replay-a-launch-as-atoms) reader examples all ran from a new signed-out download and again offline. On the Mac, the reconstruction from all 253,518 retained poses recovered the angular speeds with maximum error 8.33 × 10⁻¹⁷ rad/ps. These are rigid motions.

@@ -1,5 +1,5 @@
 {
-  "registry": "ad478c9d72531c03fec47efe84ebfe3faa7483ccd098a7059a71ce61ee2f83cd",
+  "registry": "e1426861bffc6c33caffc68bd0b7104b7516b992366b2284d635949a62c7241a",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -90,6 +90,26 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "fixed-torque": {
+      "archive": "386df233284233f7a21f379676fd89ba559f1f08",
+      "public": "b32afd001958ae63055fa223772cc3b34525ee28",
+      "files": 21,
+      "bytes": 65331673,
+      "git": 17,
+      "lfs": 4,
+      "manifest": "5aa63e0046a620bf73b6840caba9e9b6cf1c94b85e20334291800ff09b35d3ec",
+      "license_file": "LICENSE.md"
+    },
+    "gear-balance": {
+      "archive": "f58feb1efc0fab6ff039c32617b636b1c2f802d8",
+      "public": "2a73cec3522523353f2689db77567b9ceb500401",
+      "files": 46,
+      "bytes": 252744382,
+      "git": 20,
+      "lfs": 26,
+      "manifest": "c2e45d19a35821c624bb9c1e1c334c61ff6b56284680de384c67cc25cedc8b71",
       "license_file": "LICENSE.md"
     },
     "mounting-changes": {

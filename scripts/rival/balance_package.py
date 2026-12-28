@@ -234,7 +234,11 @@ def audit(folder, pin, root):
         tables.measurements(archive, "fixed"), seat.tasks(plan), strict=True
     ):
         read_trial(item, plan, i, key, args)
-        rows["fixed"].append(item.trial)
+        # The signed plan uses integer radii. Verify each value and restore
+        # its original JSON type after reading the float64 column.
+        if item.trial["core_a"] != args[-1]:
+            raise ValueError("Different core radius")
+        rows["fixed"].append(dict(item.trial, core_a=args[-1]))
     first = fixed_balance.summary(plan, seat.read(fixed_load.AUDIT), rows, moving.sha256, failed)
     if first != seat.read(fixed_balance.OUT):
         raise ValueError("Different initial comparison")

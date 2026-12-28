@@ -427,7 +427,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 26 additional datasets and 7 experimental model releases. Both hosts verified all 1,352 files, 10,183,159,179 bytes. These folders live under `artifacts/experiments`. The datasets occupy 9,698,889,918 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 28 additional datasets and 7 experimental model releases. Both hosts verified all 1,419 files, 10,501,235,234 bytes. These folders live under `artifacts/experiments`. The datasets occupy 10,016,965,973 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -451,6 +451,8 @@ The [research index](../reports/experiments.json) covers 26 additional datasets 
 | [fixed-gears](permanent.md#which-machine-worked-on-new-installations) | Nine deployments, 4,320 validation launches and 9,472 test launches | Use a machine from GPT-OSS self-play unchanged or separate the effects of reliability and delivered energy |
 | [bevel-pitch](bevel-launch.md#what-happened-after-36-ps) | Eight 36 ps runs, 576 motor decisions and 1,160 full atomic frames | Reconstruct two feedback laws from the readings before each command |
 | [mounting-changes](mounting-changes.md#when-did-each-change-help) | Six mixed mountings on 192 installations, 4,608 starts | Hold tooth cuts fixed, then separate shaft spacing, axial position and starting tooth using the two Fixed Gears endpoints |
+| [gear-balance](static-load.md#restart-data-and-verified-lineage) | 128 flexible stationary tests of fixed designs, plus 49 continuations with the same forces and restraints | Link each restart to the exact parent state and rebuild the sensitivity tests |
+| [fixed-torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | 2,976 steady-torque starts on three hardware designs from Fixed Gears. Includes 253,518 samples | Compare motor regimes and [rebuild atomic velocities](fixed-torque.md#replay-a-launch-as-atoms) |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

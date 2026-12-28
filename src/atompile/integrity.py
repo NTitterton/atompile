@@ -27,6 +27,8 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "fixed-torque",
+    "gear-balance",
     "mounting-changes",
     "bevel-pitch",
     "fixed-gears",

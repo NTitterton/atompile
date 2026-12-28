@@ -6,6 +6,14 @@ Can the fixed transmission selected after GPT-OSS self-play still turn when the 
 
 **[Recover atomic motion in ASE](https://github.com/NTitterton/atompile/blob/main/docs/fixed-torque.md#replay-a-launch-as-atoms)** by pairing these tables with the `rotors`, `sites` and `bonds` tables of Fixed Gears. The reader reconstructs 15,792 positions and velocities at each sampled time. These rigid motions supply no individual atomic force labels.
 
+## What happened to the fixed designs?
+
+The self-play mounting passed all four starts on **10 of 192 installations**. The best original mounting passed 13 and the rule passed nine. The paired 90% interval for self-play minus original runs from −5.21 to +2.08 percentage points. The earlier prescribed-speed result was 149 versus 124 on these same installations. The operating conditions change which designs look robust.
+
+Counting starts separately gives 342 of 768 for self-play and 375 for the original. The tight clearance check failed on 336 versus 99 starts. Peak support force exceeded 8 nN on 290 versus 360. These failures can overlap. All 2,304 primary runs finished. Among the 249 starts both designs passed, each delivered over 99% of the energy it drew to the idealized brake. A high fraction on shared successes says little about the chance of passing all four starts.
+
+Changing the maximum timestep from 5 to 2.5 fs on the first 24 installations changed 29 of 288 pass decisions across the three mountings. Tripling the duration on the first 32 changed 57 of 384. Self-play and original still passed every start on three installations each in both repeats.
+
 ## Compare all four starts
 
 ```python

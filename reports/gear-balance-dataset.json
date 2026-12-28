@@ -1,0 +1,38 @@
+{
+  "kind": "dataset",
+  "sha256": "c2e45d19a35821c624bb9c1e1c334c61ff6b56284680de384c67cc25cedc8b71",
+  "files": 46,
+  "bytes": 252744382,
+  "counts": {
+    "trials": {
+      "fixed": 128,
+      "static_relaxed": 38,
+      "fixed_relaxed": 11
+    },
+    "atoms": {
+      "fixed": 128,
+      "static_relaxed": 38,
+      "fixed_relaxed": 11
+    },
+    "continuations": {
+      "static_relaxed": 38,
+      "fixed_relaxed": 11
+    }
+  },
+  "parents": {
+    "static-load": "bd042106d73bf500d7ba3f207c5d9c9ed99ed2d343cd6bff9c1b91c2d3670b19",
+    "fixed-gears": "3bff1d69ab5944846ec898f96f02fbcd9d6b7f488caf629fc7291c4c931e796c"
+  },
+  "code": "3f5377c1ffc920336dc7475b6f03283cc562712fcb1de908edcffc6f37d8dc52",
+  "scripts": {
+    "fixed_balance.py": "0aec776e576e2220ca44a69829013e51661f61ea154697363476b16eee57b50c",
+    "relax.py": "ce48a3124174583ba4cb97693d61873d1b47f97273ee4c6cdd226f15bb0002ee",
+    "relax_results.py": "d6b59958778367ce1a17620e24b67f05429b321f643bb37095d806a80d4086cd",
+    "seat_package.py": "188dfc17205051f10d04c3684fc68930a35b835ebbc33a191ff98a16b3a7f2bf",
+    "seat_tables.py": "62c3fbc2a9f2b09ff6e32ba00d6f2271b59add921a776af81f3e06d719e9b7ad",
+    "fixed_load.py": "6ee8300e18fd10684a23a7a82d08bde69bb3c14f93f226077940e48e799a5e1f",
+    "relaxation.py": "a313bccf8667e548743ad1e6f10c918c6d615c994fd926f402daa8f129587f22",
+    "load_motion.py": "1238183421466a25e7d5456dd49fc34b906370899c8f744bf86eb82237aa14a7"
+  },
+  "card": "369ee0dd9c1fb5c68532ec1fd13d3e57bbe7dd371128ab8583ab39e1a2f9e982"
+}

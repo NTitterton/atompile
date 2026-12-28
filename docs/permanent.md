@@ -146,7 +146,7 @@ The first 24 and first 32 installations also occur in the main panel. Count each
 | Three turns | 26/32 | 22/32 | 27/32 | +0.09974 [0.03571, 0.16174] |
 | Opponent choices | 15/48 | 1/48 | 18/48 | +0.22577 [0.17436, 0.27850] |
 
-Halving the step changed the pass decision on three of the trained machine’s 96 starts and five of the original machine’s. Extending to three turns cost the trained design six passes and gained one. The original lost four. Even the best adjusted design missed at least one start on 30 of the 48 challenger installations. All of these results use the rigid simulator. The [stationary load test](#can-the-fixed-design-hold-torque-with-flexible-teeth) asks a different question about tooth deformation.
+Halving the step changed the pass decision on three of the trained machine’s 96 starts and five of the original machine’s. Extending to three turns cost the trained design six passes and gained one. The original lost four. Even the best adjusted design missed at least one start on 30 of the 48 challenger installations. All of these results use the rigid simulator. In a separate [constant-torque test](fixed-torque.md#what-happened-when-the-motor-could-slow-down), only 10 of the 149 self-play successes survived. That check also changes the cold start and sets minimum throughput. The [stationary load test](#can-the-fixed-design-hold-torque-with-flexible-teeth) asks a different question about tooth deformation.
 
 ## Reproduce the choice
 

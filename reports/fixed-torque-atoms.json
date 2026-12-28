@@ -1,0 +1,22 @@
+{
+  "fixed": "3bff1d69ab5944846ec898f96f02fbcd9d6b7f488caf629fc7291c4c931e796c",
+  "motor": "5aa63e0046a620bf73b6840caba9e9b6cf1c94b85e20334291800ff09b35d3ec",
+  "designs": {
+    "trained": 992,
+    "original": 992,
+    "rule": 992
+  },
+  "status": {
+    "completed": 2976
+  },
+  "atoms": 15792,
+  "bonds": 23880,
+  "launches": 2976,
+  "poses": 253518,
+  "positions": 4003556256,
+  "velocities": 4003556256,
+  "ase_fs": 0.09822694788464063,
+  "expected_energy_ratio": 0.9999999908227607,
+  "max_relative_kinetic_difference": 9.17723996796127e-09,
+  "max_spin_error_rad_ps": 8.326672684688674e-17
+}

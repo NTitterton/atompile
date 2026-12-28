@@ -1,0 +1,48 @@
+{
+  "kind": "dataset",
+  "sha256": "5aa63e0046a620bf73b6840caba9e9b6cf1c94b85e20334291800ff09b35d3ec",
+  "files": 21,
+  "bytes": 65331673,
+  "counts": {
+    "panels": {
+      "test": 744
+    },
+    "measurements": {
+      "test": 2976
+    },
+    "motion": {
+      "test": 253518
+    },
+    "evaluations": {
+      "test": 248
+    }
+  },
+  "parent": "3bff1d69ab5944846ec898f96f02fbcd9d6b7f488caf629fc7291c4c931e796c",
+  "scripts": {
+    "constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+    "constant_results.py": "3cb0741ea443873f3872df242064a2c99263160cfe42d9a5dca9bc58e8a86240",
+    "fixed_gears.py": "8a006b383e1502e848d52c288b02aae7b45719c0316a08f71c252591a7391f7f",
+    "permanent_results.py": "806270ebfb7414bfa1827cffb5c145153825ce36ae82f455facb1bee280057a3",
+    "archive.py": "94d6fe09e86866554e6d28ff550af556ed9717b1e982f4f732f2bf32e8169271",
+    "package.py": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834"
+  },
+  "package": "eeb52c3eddb5fff81752ad836a57d9fc594edbd16df8b1ea77edd1f321e67105",
+  "card": "09a3db369ddf9c52ef797d844dba178932f92b1b739b9af87dd702a21877e9bb",
+  "sources": {
+    "permanent.json": "5f30bad3318291158a1ff84c8b5af2daa08a5b7b071552f2f74bc40dff00e039",
+    "selection.json": "d14e6a7475d2713b9f011a8c5c582bcc91fa834840d9673b11da84610ed261ae",
+    "results.json": "a3973bc9b2dfd4d85361e8c5545cf53d2f97e3a7fcff91769c5961662de3ec80",
+    "rivals-selection.json": "b1e9bad34e16afdfde6aca26d92e57a7361d15efcbcc11eb8af0f205b10e67c4",
+    "repair-league.json": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "repair-training.json": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "rivals.json": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "joint-design.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "robust.json": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "fixed-torque.json": "f029f471f274c43af592b395f7a24137eb2afff97251459c0cd3f5932417c3e2",
+    "effects.json": "3a224b6d7a69e564a88f41ef0ecaf5d73c8ba0279a98278c8d686099266a29d6",
+    "fixed-gears-dataset.json": "5d66b94852de6d309677544a87d2e77643f8df2ad625182219e2e02dc211575d"
+  }
+}

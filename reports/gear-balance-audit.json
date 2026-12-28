@@ -1,0 +1,33 @@
+{
+  "snapshot": {
+    "kind": "dataset",
+    "sha256": "c2e45d19a35821c624bb9c1e1c334c61ff6b56284680de384c67cc25cedc8b71",
+    "files": 46,
+    "bytes": 252744382
+  },
+  "parents": {
+    "static-load": "bd042106d73bf500d7ba3f207c5d9c9ed99ed2d343cd6bff9c1b91c2d3670b19",
+    "fixed-gears": "3bff1d69ab5944846ec898f96f02fbcd9d6b7f488caf629fc7291c4c931e796c"
+  },
+  "results": {
+    "fixed": "6c18c1489d6e2cf715eddbe91e5a2e333a14a76a5348698951cf13c8e42a7499",
+    "static_relaxed": "9c4ad7e7ecdb29788b999febce0ec77b3d40ce4333cf4755b9862fc231386e79",
+    "fixed_relaxed": "02ac2b4a276f753bf9707a627257f63e7fad0370161b83a66fd770e4259abd87"
+  },
+  "counts": {
+    "atoms": {
+      "fixed": 128,
+      "fixed_relaxed": 11,
+      "static_relaxed": 38
+    },
+    "continuations": {
+      "fixed_relaxed": 11,
+      "static_relaxed": 38
+    },
+    "trials": {
+      "fixed": 128,
+      "fixed_relaxed": 11,
+      "static_relaxed": 38
+    }
+  }
+}

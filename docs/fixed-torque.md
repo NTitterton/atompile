@@ -28,6 +28,78 @@ The earlier prescribed-speed test ramps the input during cold starts and adds ha
 
 A viscous brake can consume energy while a shaft oscillates in place. Report the output travel and work relative to ideal alongside pass rates. An energy fraction near one is plausible for a forward turning, rigid, nearly conservative system that has finished accelerating. This fraction leaves out electrical losses, material damping and bearing drag.
 
+## What happened when the motor could slow down?
+
+**The prescribed-speed advantage disappeared.** The [full comparison](../reports/fixed-torque.json) counts eight installations where only self-play passed all four starts and eleven where only the original did. Two passed with both. The self-play change was −1.56 percentage points with a paired 90% interval from −5.21 to +2.08. This small difference leaves the ranking uncertain. Neither mounting worked consistently in this motor regime.
+
+| Mounting | All four, of 192 | Moving forward | Moving reverse | From rest forward | From rest reverse | Total, of 768 | Mean credit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Self-play | 10 | 107 | 101 | 97 | 37 | 342 | 0.4082 |
+| Original | 13 | 121 | 113 | 85 | 56 | 375 | 0.4490 |
+| Fixed rule | 9 | 95 | 88 | 66 | 44 | 293 | 0.3502 |
+
+A start earns the fraction of ideal brake work delivered in the allotted time, capped at one and set to zero on failure. The original earned more credit on average. For self-play minus original, the paired interval for this change was −0.0694 to −0.0117. The individual start pass rate fell by 4.30 points, with an interval from −7.42 to −1.17. These are secondary comparisons. The resampling keeps each set of four starts together.
+
+All 2,304 trajectories ran to completion. The self-play mounting breached the clearance threshold on **336 starts** compared with **99** for the original. The original exceeded the support force limit more often, 360 versus 290. Failures overlap. In fact both averaged about 90% of the target speed across all starts, including failures. Completing a revolution at roughly the requested speed can hide a large tooth load.
+
+On the 249 starts where both passed, self-play delivered 8,274 eV to the brake from 8,332 eV supplied. The original delivered 8,259 eV from 8,319 eV. These fractions of 99.30% and 99.28% differ by 0.027 percentage points, with a paired interval from −0.019 to +0.074. This comparison drops most starts. It gives little reason to prefer either design for an unknown installation.
+
+Of the 149 installations where self-play passed every start with prescribed speed, 139 lost at least one pass. All ten constant-torque successes came from that original set. Of the 124 original mounting successes, 111 lost at least one pass. [Changing the training motor](motor-league.md) tests whether an editor can find a different solution under this load.
+
+### How sensitive were the pass decisions?
+
+The shorter step changes how finely the solver resolves contacts. The longer drive can expose a later load spike or give the speed time to settle. Each row compares the same starts. A lost pass was successful in the first test and failed on repeat. A gain changed in the other direction.
+
+| Repeat | Mounting | Starts | First passes | Lost | Gained | Repeat passes | Repeat installations passing all four |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2.5 fs | Self-play | 96 | 53 | 3 | 6 | 56 | 3/24 |
+| 2.5 fs | Original | 96 | 57 | 4 | 4 | 57 | 3/24 |
+| 2.5 fs | Fixed rule | 96 | 48 | 5 | 7 | 50 | 4/24 |
+| Three times as long | Self-play | 128 | 63 | 13 | 7 | 57 | 3/32 |
+| Three times as long | Original | 128 | 74 | 12 | 5 | 67 | 3/32 |
+| Three times as long | Fixed rule | 128 | 58 | 16 | 4 | 46 | 3/32 |
+
+Halving the step changed 29 of 288 pass decisions. Tripling the duration changed 57 of 384. For each of self-play and original, the same three installations passed all four starts in both repeats as in the corresponding prefix of the first test. Only one of those three also passed with the other mounting. The aggregate pass rate can hide substantial changes at the level of one launch.
+
+### Reproduce the counts from one table
+
+With [AtomPile installed](../RELEASE.md#download-selected-tables), the following reads about 0.62 MB including the manifest. It checks a possible explanation for the start-level difference. Clearance was the only failed check in 45 self-play starts, one original start and 40 rule starts. That excess of 44 exceeds the overall gap of 33 starts. The calculation is a diagnostic. The clearance requirement still applies.
+
+```python
+from collections import Counter
+from pathlib import Path
+from atompile import tables
+from atompile.snapshot import Snapshot
+
+edition = "fixed-torque"
+key = ("measurements", "test")
+info = tables.obtain(edition, tables=[key], limit_mb=8)
+db = Snapshot(Path("artifacts/tables") / edition, sha256=info["manifest"])
+
+runs = {}
+fails = Counter()
+for batch in db.batches(*key):
+    for row in batch.to_pylist():
+        stage, i = row["id"].split(".")
+        design, case = row["design"], row["case"]
+        entry = (stage, design, int(i), case)
+        assert entry not in runs
+        runs[entry] = row["admissible"]
+        if stage == "test" and not row["admissible"]:
+            fails[design, tuple(sorted(row["failures"]))] += 1
+assert len(runs) == 2976
+
+for design in ("trained", "original", "rule"):
+    print(design, fails[design, ("clearance",)], "clearance alone")
+    for second in ("refine", "endurance"):
+        pairs = Counter(
+            (runs["test", name, i, case], passed)
+            for (stage, name, i, case), passed in runs.items()
+            if name == design and stage == second
+        )
+        print(second, pairs[True, False], "lost", pairs[False, True], "gained")
+```
+
 ## Run or audit a panel
 
 Start with the [training checkout and compiled gear libraries](../AGENTS.md#checks) and the original rotor data. The [runner](../scripts/workshop/fixed_torque.py) uses the locked Fixed Gears deployment and regenerates its three panels. The first command prints the launch counts and schedule hashes. Select `test`, `refine` or `endurance` to simulate a panel. Each process locks its panel, validates saved records and continues with the next installation. A resumed measurement must use the same numerical build.
@@ -104,6 +176,10 @@ The two axes run along positive z through the origin and through the recorded fo
 ### Check a full stream
 
 For bulk use, `atompile.fixed_motion.launches(motion)` yields `panel, measurement, samples` for each start. It keeps failures to seat with an empty sample list. Pass all three values after `library` to `atompile.fixed_motion.frames`. This reads each source table once. Keep the iteration going to check for missing starts and unused samples at the end.
+
+The example starts from rest. It reads 15,792 atoms and 23,880 bonds, finishing at 636.304632 ps with 0.773030 eV of kinetic energy. After downloading these rows, both frames survived an Extended XYZ round trip on the Mac. The maximum difference between initial and final bond lengths on disk was 1.94 × 10⁻⁸ Å or smaller, from rounding the coordinates.
+
+The [full reconstruction](../reports/fixed-torque-atoms.json) covers 253,518 poses with 4,003,556,256 site positions and as many site velocities. The geometry comes from the two source rotors and the recorded angles. Each rigid rotor reuses the same atomic coordinates in its own frame.
 
 In a checkout with ASE, run the [kinematic check](../scripts/workshop/atomic_motion.py) on the same partial tables, using the two manifest hashes as `FIXED` and `TORQUE`. It sums angular momentum separately about each installed axis and divides by the corresponding inertia to recover each signed rotation rate. It also compares the kinetic energy of all sites with the two rotational energies. The atomic mass conversion in the integrator gives a relative difference of about 9.18 × 10⁻⁹ from ASE's default conversion. The check accounts for that factor explicitly.
 

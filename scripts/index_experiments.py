@@ -1186,6 +1186,152 @@ def mounting_dataset(folder, reports, record, receipt):
         raise ValueError("Changed settings, endpoints or mounting effects")
 
 
+def balance_dataset(folder, reports, record, receipt):
+    import hashlib
+
+    names = (
+        "fixed-load-plan",
+        "fixed-load-replay",
+        "permanent-selection",
+        "hold-and-turn",
+        "fixed-load",
+        "fixed-relax",
+        "static-relax",
+        "static-relax-plan",
+        "static-relax-replay",
+        "fixed-relax-plan",
+        "fixed-relax-replay",
+    )
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("static-load", "static-relax", "fixed-load", "permanent")
+        },
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        **{"reports/" + k + ".json": reports / (k + ".json") for k in names},
+    }
+    scripts = {}
+    for base, names in (
+        ("scripts/rival", ("fixed_balance", "relax", "relax_results", "seat_package")),
+        ("src/nanollm/rival", ("seat_tables", "relaxation")),
+        ("src/nanollm/workshop", ("fixed_load", "load_motion")),
+    ):
+        scripts.update({s + ".py": digest(Path(base) / (s + ".py")) for s in names})
+    version = digest(Path("scripts/rival/balance_package.py"))
+    counts = read(folder / "manifest.json")["counts"]
+    proof = read(reports / "gear-balance-audit.json")
+    parents = {
+        k: read(reports / (k + "-dataset.json"))["sha256"] for k in ("static-load", "fixed-gears")
+    }
+    results = {
+        split: hashlib.sha256(
+            json.dumps(read(reports / (name + ".json")), sort_keys=True, allow_nan=False).encode()
+        ).hexdigest()
+        for split, name in (
+            ("fixed", "fixed-load"),
+            ("static_relaxed", "static-relax"),
+            ("fixed_relaxed", "fixed-relax"),
+        )
+    }
+    additional = len(read(reports / "fixed-relax-plan.json")["study"]["jobs"])
+    extra = dict(static_relaxed=38)
+    if additional:
+        extra["fixed_relaxed"] = additional
+    trials = dict(fixed=128, **extra)
+    if (
+        record
+        != dict(
+            **receipt,
+            counts=counts,
+            parents=parents,
+            code=version,
+            scripts=scripts,
+            card=digest(Path("cards/gear-balance.md")),
+        )
+        or any(digest(folder / "provenance" / k) != digest(v) for k, v in paths.items())
+        or proof != dict(snapshot=receipt, parents=parents, counts=counts, results=results)
+        or counts != dict(trials=trials, atoms=trials, continuations=extra)
+        or read(paths["static-relax.json"])["published"] != parents["static-load"]
+        or read(reports / "fixed-load.json")["moving"] != parents["fixed-gears"]
+    ):
+        raise ValueError("Changed parent links, restart trials or fixed measurements")
+
+
+def fixed_torque_dataset(folder, reports, record, receipt):
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("permanent", "repair-training", "rivals", "joint-design", "robust")
+        },
+        "fixed-torque.json": Path("configs/fixed-torque.json"),
+        "effects.json": reports / "fixed-torque.json",
+        "fixed-gears-dataset.json": reports / "fixed-gears-dataset.json",
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        "repair-league.json": reports / "repair-league.json",
+        "rivals-selection.json": reports / "rivals-selection.json",
+        "selection.json": reports / "permanent-selection.json",
+        "results.json": reports / "permanent.json",
+    }
+    inputs = {k: digest(p) for k, p in paths.items()}
+    effects = read(paths["effects.json"])
+    parent = read(paths["fixed-gears-dataset.json"])["sha256"]
+    scripts = {
+        k + ".py": digest(Path("src/nanollm") / name / (k + ".py"))
+        for name, modules in (
+            (
+                "workshop",
+                ("constant_motor", "constant_results", "fixed_gears", "permanent_results"),
+            ),
+            ("rival", ("archive", "package")),
+        )
+        for k in modules
+    }
+    version = digest(Path("scripts/workshop/pack_torque.py"))
+    counts = read(folder / "manifest.json")["counts"]
+    audit = read(reports / "fixed-torque-audit.json")
+    if (
+        record
+        != dict(
+            **receipt,
+            counts=counts,
+            parent=parent,
+            scripts=scripts,
+            package=version,
+            card=digest(Path("cards/fixed-torque.md")),
+            sources=inputs,
+        )
+        or any(digest(folder / "provenance" / k) != v for k, v in inputs.items())
+        or audit
+        != dict(
+            dataset=receipt["sha256"],
+            parent=parent,
+            counts=counts,
+            package=version,
+            effects=inputs["effects.json"],
+        )
+        or counts
+        != {
+            "evaluations": {"test": 248},
+            "panels": {"test": 744},
+            "measurements": {"test": 2976},
+            "motion": {"test": effects["samples"]},
+        }
+        or effects["fixed"] != parent
+        or effects["selection"] != inputs["selection.json"]
+        or effects["protocol"] != inputs["fixed-torque.json"]
+        or effects["launches"] != 2976
+        or any(
+            effects["panels"][k]["prior"] != read(paths["results.json"])["panels"][k]["inputs"]
+            for k in ("test", "refine", "endurance")
+        )
+    ):
+        raise ValueError("Changed settings, endpoints or torque measurements")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -1201,6 +1347,8 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "fixed-torque": read(reports / "fixed-torque-dataset.json"),
+        "gear-balance": read(reports / "gear-balance-dataset.json"),
         "mounting-changes": read(reports / "mounting-changes-dataset.json"),
         "bevel-pitch": read(reports / "bevel-pitch-dataset.json"),
         "fixed-gears": read(reports / "fixed-gears-dataset.json"),
@@ -1239,6 +1387,10 @@ def index(root, reports):
     pitch_dataset(root / "bevel-pitch", reports, records["bevel-pitch"], out["bevel-pitch"])
     mounting_dataset(
         root / "mounting-changes", reports, records["mounting-changes"], out["mounting-changes"]
+    )
+    balance_dataset(root / "gear-balance", reports, records["gear-balance"], out["gear-balance"])
+    fixed_torque_dataset(
+        root / "fixed-torque", reports, records["fixed-torque"], out["fixed-torque"]
     )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
