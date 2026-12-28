@@ -97,6 +97,8 @@ The uninterrupted training run lets each surviving machine compete again in the 
 
 The [two-drive search](docs/two-drives.md) starts from the final machines from both kinds of training. It compares a new tooth shape with an old shape and unchanged teeth at **the same mounting**. During the next stage the teeth stay fixed and the shafts move. All eight starts have to pass on the same machine to count as a successful installation. These choices can supply examples for a new model. The existing repair adapter has no code for the added tooth shapes.
 
+The [two-drive game](docs/two-drives.md#play-against-an-installation-tester) uses the same proposals and errors for a different objective. The designer and tester see all the options, then choose a machine and installation simultaneously. Against a uniform tester the expected grade is the measured mean over the panel. Against an adaptive tester the best fixed design can change. The live environment accepts new menus. The recorded one uses only training outcomes.
+
 ### Composing a transmission
 
 The [shared-idler experiment](docs/idler.md) combines two pair predictions into a single 8–16–16 transmission. Both contacts act on one freely accelerating middle rotor. Measure how using the language model as a prior changes outcomes after an equal number of self-play duels. Reassess the best machines over full cycles with the complete three-rotor dynamics.

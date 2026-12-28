@@ -234,3 +234,79 @@ atompile drive-set artifacts/experiments/two-drives artifacts/drive-examples --s
 Use `supervised.jsonl` for prompt and completion pairs and `preferences.jsonl` for prompt, chosen and rejected responses. Each answer is a complete machine for the `machine` field in a saved `nanollm drives` request. The [earlier 18-digit editor](motor-league.md#ask-for-a-repair-under-steady-torque) cannot name every new shape. It did not train on these examples.
 
 Follow the same `id` into `measurements.jsonl` for per-installation start counts, exact normalized inputs, decision IDs, candidates and scores. Prompts sharing a stage use the same errors. Different rounds can descend from the same machine. Treat them all as training examples. Randomly splitting individual rows would leak information across the split.
+
+## Play against an installation tester
+
+The [PettingZoo environment](../src/nanollm/workshop/drive_duel.py) turns the same physical measurements into a game. It is separate from the [three mechanical searches](#three-searches-with-equal-budgets). Both players see the machine choices and the installation menu. They commit **simultaneously**. The designer chooses a machine. The tester picks the installation for that machine without seeing the designer's move.
+
+A game lasts one step. The designer earns the [joint score](#what-counts-as-a-win) on the chosen installation. The tester receives its negative. Uniform sampling over the installations recovers the expected scores in `drive-set`. A trained tester can put more weight on hard installations. No work tie break enters the game.
+
+### Try your own machines
+
+Use a fresh source checkout with the `rl` extra and [built contact kernels](../AGENTS.md#checks). The first machine is the current design. Supply two to six different machines with **row masks**. `LiveDriveDuel` draws four installations, or eight with `sites=8`. Each step simulates just the chosen machine and installation, using a maximum timestep of 20 fs. It defaults to one worker.
+
+```python
+import json
+from pathlib import Path
+from nanollm.workshop.drive_duel import DESIGNER, TESTER, LiveDriveDuel
+
+base = dict(s8_mask=0, h16_mask=963, span=81.5, axial=-5.75, clock=5)
+env = LiveDriveDuel([base, dict(base, s8_mask=64)])
+try:
+    obs, info = env.reset(seed=17)
+    pick = info[DESIGNER]["current"]
+    _, rewards, _, _, result = env.step({DESIGNER: pick, TESTER: 2})
+    sample = result[DESIGNER]
+    print(sample["speed_passed"], sample["torque_passed"], rewards)
+    with Path("duel.json").open("x") as file:
+        json.dump(sample["request"], file)
+finally:
+    env.close()
+```
+
+The design in this example is the [earlier self-play winner](permanent.md#which-machine-worked-on-new-installations). The alternative removes one S8 row without moving either shaft. The Spark tested both machines at each of the four installations using the same seed. Each cell gives **prescribed-speed passes / steady-torque passes** out of four apiece.
+
+| S8 mask | Installation 0 | Installation 1 | Installation 2 | Installation 3 | Mean score | Lowest score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 4 / 3 | 3 / 0 | 0 / 0 | 4 / 3 | 0.265625 | 0 |
+| 64 | 4 / 1 | 3 / 0 | 1 / 0 | 4 / 3 | 0.250000 | 0.0625 |
+
+**The choice depends on the opponent.** Keeping the driver intact gives a higher mean. A tester can choose installation 2 every time. Cutting the row then earns 1/16, since just one start succeeds under prescribed speed. Neither machine passes all eight starts anywhere in this example. These four installations are separate from the scored experiment.
+
+The saved `request` includes the exact normalized inputs. To repeat the selected challenge at up to 5 fs and inspect both motions, run the following on CPU.
+
+```sh
+nanollm drives runs/duel-intact --request duel.json
+nanollm drives runs/duel-cut --request duel.json --rows 64 963
+```
+
+Reducing the maximum step from 20 to 5 fs gave the same counts on this installation. The intact driver passed none. The cut driver still passed one prescribed-speed start and no steady-torque starts. The replay checks one chosen example. Use the full test panels for any claim about reliability.
+
+### Train on recorded choices
+
+`DriveDuel` reads only the training tables and settings used by [the choice exporter](#turn-the-search-into-training-examples). Install the `rl` extra. It needs no compiler, model or GPU. Once you have built the archive, set `RELEASE` in Python to the manifest SHA-256 string.
+
+```python
+from nanollm.workshop.drive_duel import DriveDuel, DESIGNER, TESTER
+
+env = DriveDuel("artifacts/experiments/two-drives", sha256=RELEASE)
+try:
+    obs, info = env.reset(seed=17)
+    for n, code in enumerate(info[DESIGNER]["machines"]):
+        print(n, code)
+    moves = {a: env.action_space(a).sample(mask=obs[a]["action_mask"]) for a in env.agents}
+    _, rewards, _, _, result = env.step(moves)
+    print(moves, rewards, result[DESIGNER]["request"])
+finally:
+    env.close()
+```
+
+Use `env.reset(options={"id": prompt_id})` with an ID from `env.ids` or `measurements.jsonl` to repeat a particular question. The move indices follow the listed order in `info[DESIGNER]["prompt"]`. That prompt matches the training text exactly and asks for the best average. Tell a text policy about the opponent separately if you want it to optimize for a different distribution.
+
+| Observation | Shape | Columns |
+| --- | --- | --- |
+| `machines` | 6 × 25 | Valid, current, ten S8 bits, ten H16 bits, span and axial offset scaled to [−1, 1], clock divided by 15 |
+| `installations` | 8 × 7 | Valid, starting tooth divided by 7, normalized span error, axial error, load, pitch time and diameter error |
+| `action_mask` | 6 or 8 | Legal choices for that player. Zero throughout after the decision |
+
+Bits start with the lowest bit of each mask. The text prompt lists the pitch time before the load in physical units. In normalized arrays load comes first. The two players have separate copies of their observations. After both moves, `result` gives the request, both chosen indices, pass counts and score. Use live mode to test new options. Keep all recorded menus in training, including all ties.

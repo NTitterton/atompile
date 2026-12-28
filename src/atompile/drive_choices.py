@@ -70,9 +70,14 @@ def condition(row, cfg):
     ]
 
 
+def ordered(choices):
+    """Stable action order shared by text prompts and the two-player environment."""
+    return sorted(choices, key=lambda s: hashlib.sha256(s.encode()).digest())
+
+
 def prompt(hold, choices, settings):
     """No outcome, search arm, candidate index, or rank is available to the model."""
-    options = sorted(choices, key=lambda s: hashlib.sha256(s.encode()).digest())
+    options = ordered(choices)
     return "\n".join(
         (
             "Choose one rigid S8–H16 gear pair for every listed installation. Return just one offered JSON object.",
@@ -219,7 +224,8 @@ def examples(db, cfg):
     yield from groups.items()
 
 
-def build(source, dest, *, minimum=0.0, sha256=None):
+def training(source, sha256=None):
+    """Open a verified Two Drives release and the settings shared by its training games."""
     ref = guide.read()["editions"].get("two-drives")
     if sha256 is None and ref:
         sha256 = ref["manifest"]
@@ -231,15 +237,20 @@ def build(source, dest, *, minimum=0.0, sha256=None):
         source_url = (
             "https://huggingface.co/datasets/nicktitterton/atompile/tree/" + ref["revision"]
         )
-    dest = Path(dest)
-    labels.check_destination(dest, minimum, db)
     path = labels.provenance(db, "rivals.json")
     if digest(path) != RIVALS:
         raise ValueError("Different installation settings")
+    return db, json.loads(path.read_bytes()), source_url
+
+
+def build(source, dest, *, minimum=0.0, sha256=None):
+    db, cfg, source_url = training(source, sha256)
+    dest = Path(dest)
+    labels.check_destination(dest, minimum, db)
     return labels.publish(
         db,
         dest,
-        examples(db, json.loads(path.read_bytes())),
+        examples(db, cfg),
         minimum,
         source=source_url,
         version="atompile-drive-choices-v1",

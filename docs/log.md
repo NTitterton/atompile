@@ -2807,3 +2807,9 @@ The [steady motor exporter](motor-league.md#export-measured-repairs-and-preferen
 After grouping 26 repeated prompts and keeping one entry per physical machine in each decision, we found [396 supervised improvements and 592 preference pairs](../reports/motor-lessons.json). Seven repeated scores differed by less than 2.5 × 10⁻⁹. With a strict margin of 0.05 the counts fell to 277 and 568. The Spark reproduced both exports with an isolated base wheel and again from just 5,419,665 bytes of inputs including credits. All 62 focused checks passed, including comparison with the saved checksums. These examples did not enter the released weights.
 
 The Spark also finished the Motor League release check on the public tree before this addition. It passed 2,168 tests. The check for the upcoming Two Drives tables skipped pending the data.
+
+## 2026-12-28 · Choose a machine and an installation simultaneously
+
+The [two-drive environment](two-drives.md#play-against-an-installation-tester) now accepts two simultaneous PettingZoo actions. It exposes the menu before each player commits and reveals just the selected pair of pass counts afterwards. Training on the archive uses the same prompt and action order as the choice exporter. The live environment takes new machines and draws fresh installations. Neither environment changes the original search.
+
+For the [live example](two-drives.md#try-your-own-machines), the Spark simulated 64 starts on four fresh installations at up to 20 fs. Keeping the old driver scored higher in the mean but lower at the hardest installation. At 5 fs on that installation the counts were still zero and one out of eight. The environment tests checked visibility, simultaneous actions, padding, random seeds and the saved request. The Spark passed 75 focused tests. Reading the full public choices awaits the two-drive release.
