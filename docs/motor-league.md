@@ -258,6 +258,36 @@ The [export check](../scripts/workshop/export_motor.py) tests the five PEFT proj
 
 For a training prompt `motor.000.00`, read its four initial launches in `measurements` at candidate 0 and compare them with the sixteen child launches at candidates 1 through 4. The same ID and candidate numbers join them to `decisions` and `replies`. A candidate with better early speed can still lose for approaching too closely late in a run. Frozen begins from the same physical choices and uses this first round only once.
 
+### Build offline examples for the same game
+
+The [training iterator](../src/nanollm/workshop/motor_examples.py) reads only `decisions`, `offers`, `replies` and `measurements`. It replays the two environment turns using the recorded actions and measurement tables. It uses no fresh integration and cannot score hypothetical actions. Use the live game above to try different answers. In a checkout with the `rl`, `train` and `hub` extras, use the following once the Motor League edition is installed in the [table guide](../RELEASE.md#download-selected-tables).
+
+```python
+from collections import Counter
+from pathlib import Path
+from atompile import tables
+from atompile.snapshot import Snapshot
+from nanollm.workshop.motor_examples import TABLES, rounds
+
+name = "motor-league"
+picks = [(k, "train") for k in TABLES]
+info = tables.obtain(name, tables=picks, limit_mb=64)
+db = Snapshot(Path("artifacts/tables") / name, sha256=info["manifest"])
+totals = Counter()
+for sample in rounds(db):
+    totals[sample["arm"]] += 1
+    if sample["id"] == "known.000.00":
+        print(sample["menu"].shape, sample["offer"], sample["action"].shape)
+        print(sample["rewards"], sample["choice"], sample["retained"])
+print(totals)
+```
+
+Each example has the tester's `menu` and chosen `offer`, the designer's `observation` and prompt, a 4 × 6 integer `action`, a 4 × 6 × 61 table of conditional field probabilities and four per-reply advantages. Use the six raw numbers in each entry of `codes` to index the probabilities. The action indices refer to positions in each field's allowed list. They can differ from the literal code numbers. The mean training payoff is `reward`. `physical` contains the five scores without shaping, beginning with the parent. `next_observation` is the retained machine under the current installation, at the end of the game. A new round changes the installation.
+
+Expect 288 Motor decisions, 276 Frozen and 288 Known. The first twelve decisions are shared between Motor and Frozen. The Known control uses the measured diagnosis as its first field. Exclude it from estimates of learned diagnostic accuracy. The iterator rebuilds the offers, proposals, rewards, training prompts and survival decisions. It keeps the original floating-point labels after checking consistency. For the Known control, the largest change in a reconstructed per-proposal reward on the second host was 5.56 × 10⁻¹⁷. Every selected machine agreed.
+
+### Compare a hardware result
+
 To check a hardware result, join `members` to `panels` on **both ID and candidate**. The former maps each method to the exact machine the simulator evaluated. This also works when two methods find the same machine. Use the 192 IDs beginning with `test.` for the primary comparison. The remaining two prefixes correspond to repeats of test installations.
 
 With both commitments published, the [builder](../scripts/workshop/pack_motor.py) takes the two selection digests above. The second command reconstructs the measurements, model responses, tester updates, promotions, validation decision and fine scores in a new temporary directory. It reads the deposited model responses in place of loading a checkpoint. Use the manifest digest printed by the builder as `LEAGUE`.

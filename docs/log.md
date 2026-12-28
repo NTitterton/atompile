@@ -2663,3 +2663,7 @@ The [closest contact example](../examples/assembly/contact.html) comes from the 
 [The second 96 choices](repair-training.md#which-second-attempts-won-on-requests-96-through-191) are ready. Both hosts checked all 1,048 additional 20 fs starts. The trained fallback agreed with the rule on 94 deployments. We will compare the two mounting targets after transfer.
 
 Added [a four-proposal Gymnasium task and a PettingZoo opponent](motor-league.md#play-one-training-round) for the motor experiment. Both hosts passed 39 checks including the original two-attempt games. On the Mac, live integration recovered the training prompts, rewards, advantages and retained machines for Known round zero lane zero and round 19 lane seven. One retained a child, the other the parent. A separate clean checkout of the preceding public commit passed 1,929 tests with 116 skips and five warnings.
+
+## 2026-12-28 · Replay the known-cut torque search as environment transitions
+
+The [offline iterator](motor-league.md#build-offline-examples-for-the-same-game) reproduced all 288 training decisions of the Known control from the four training tables. Both processors agreed on the prompts, actions and 204 promotions. Per-reply rewards differed by at most 5.56 × 10⁻¹⁷. The published labels are preserved as measured. Both hosts passed 51 tests including shuffled and corrupted examples, unsupported actions, timing and diagnosis checks. The Motor and Frozen searches still need their checks.

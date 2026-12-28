@@ -170,8 +170,10 @@ class MotorDuel(InstallationDuel):
         "is_parallelizable": False,
     }
 
+    arena = MotorRound
+
     def __init__(self, *, workers=2, render_mode=None):
-        super().__init__(MotorRound(workers=workers), 42 + 4 * SENSORS, render_mode=render_mode)
+        super().__init__(self.arena(workers=workers), 42 + 4 * SENSORS, render_mode=render_mode)
 
     def draw(self, rng, options):
         parent = options.get("parent")
