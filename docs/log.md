@@ -2681,3 +2681,11 @@ The integrity check detected that a new torque setup had changed a helper pinned
 The [combined export](rivals.md#train-on-both-gpt-oss-leagues) checks the 24 shared decisions and 96 duplicated proposals before excluding them. Fourteen further prompts match exactly across runs. Pooling their proposals and including Rivals gave 2,755 distinct prompts, 1,305 improving repairs and 1,664 preferences at zero minimum margin. The audit keeps each original diagnosis even where the training label uses the observed fault.
 
 The [three JSON Lines digests](../reports/repair-pool.json) matched between the two hosts, a 4,963,187-byte anonymous download and a base wheel with no Torch. Both hosts passed 25 focused checks. The eight original Rivals output files remained byte-identical.
+
+## 2026-12-28 · Keep the Mac available
+
+The last full checkout run on the Mac passed 2,082 tests. Its ten warnings concern differing PettingZoo action and observation spaces for designer and tester. The two tests in the module that needs Triton passed on the Spark with CUDA hidden. Future large checks, exports and simulations will use the Spark by default. The remaining fixed-speed, torque and flexible motor comparisons will report the host used for each replay.
+
+## 2026-12-28 · A second attempt at a better mounting
+
+On [requests 96 through 191](repair-training.md#did-the-trained-mounting-help-on-the-second-group), aiming a repeated proposal at the mounting found in self-play raised transfer passes from 294 to 326 compared with aiming at the best original mounting. The paired gain was 0.09867 [0.06282, 0.13548]. The rule using the same trained target reached 321. Only sessions 96 and 108 distinguish the rule and the trained fallback. The Spark repeated the analysis against the public training and deployment tables after verifying the new measurements.

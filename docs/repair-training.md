@@ -825,3 +825,27 @@ The [second set of choices](../reports/second-attempt-second-selection.json) req
 | Rule | 96 | 72 | 73 | 0.58665 |
 
 The unmodified league repeated an earlier build on its second try in 95 of 96 sessions. Directing a repeated proposal toward the trained mounting selected the same machine as the hand-written rule in 94 sessions. The primary comparison is between the two mounting targets on the changed installations at 5 fs.
+
+### Did the trained mounting help on the second group?
+
+**Yes. The choice of target mattered more than how we got there.** On requests 96 through 191, aiming a repeated proposal at the trained mounting gained **0.09867 [0.06282, 0.13548]** in transfer score over aiming at the best original mounting. This was the [planned comparison](#can-a-second-attempt-use-the-mounting-learned-in-self-play). The trained target scored higher on 61 installations and lower on 13, with 22 ties. It gained 17 complete installations and lost five. Both targets used the same first answer from the uninterrupted model.
+
+| Strategy | Original score | Original passes / 384 | Transfer score | Transfer passes / 384 | All four on transfer / 96 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unmodified league | 0.41269 | 278 | 0.35911 | 249 | 45 |
+| Alternative token | 0.47825 | 319 | 0.39704 | 284 | 48 |
+| Original target | 0.48292 | 327 | 0.42250 | 294 | 54 |
+| **Trained target on a repeat** | **0.58891** | **353** | **0.52117** | **326** | **66** |
+| Rule with the trained mounting | 0.59368 | 355 | 0.50996 | 321 | 64 |
+| Always install 000/059 | 0.44603 | 313 | 0.46533 | 313 | 63 |
+
+**What did the language model add?** Only sessions 96 and 108 distinguish the trained fallback from the rule. In both, the model initially proposed no change to the intact machine.
+
+- On 96, the second answer repeated the opening. The fallback selected the new mounting. The rule had also tried changing only the follower, which beat the new mounting on the initial test.
+- On 108, the model changed only the follower on its second attempt. That proposal was new, so the fallback never ran. The rule tried both options and selected the new mounting.
+
+The fallback won on transfer in both cases. It gained five starts and 0.01121 [0, 0.02474] in transfer score over the rule. The interval reaches zero. In the [first group](#did-the-second-attempt-improve-the-repaired-machine) the rule led by three starts. Neither comparison establishes a reliable advantage for calling the model when this mounting is known.
+
+**Energy accounting.** On 277 transfer starts that passed with both targets, the trained target delivered 11,888 eV from 17,356 eV of supply (68.50%). The original target delivered 12,025 eV from 18,718 eV (64.24%). The trained target used 7.3% less input and delivered 1.1% less work. The remaining starts included 49 successes unique to the trained target and 17 unique to the original. All starts count toward the score.
+
+The [paired analysis](../reports/second-attempt-second.json) used [1,088 additional fine launches](../reports/second-attempt-second-trials.json.gz) with 144,742,712 integration steps. We verified the saved trials and repeated the analysis from the [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) and [Repair Episodes](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-episodes) tables on the Spark. Both groups used the same six familiar opening builds. These findings concern a prescribed-speed rigid drive.

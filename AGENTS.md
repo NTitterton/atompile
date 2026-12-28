@@ -15,6 +15,12 @@ Start with [the overview](README.md), [study index](docs/INDEX.md), [research de
 - `sources/catalog.json` and `sources/objects.csv` pin provenance. Review upstream license, citation and split changes before accepting a refreshed lock. Retain third-party notices. Do not run downloaded scripts, unpickle raw data or pass generated code to a simulator.
 - Use explicit byte limits, resumable downloads and disk reserves. The shared Spark is a data and compute host. Isolate project environments, leave unrelated processes alone and avoid storing any service keys on the Spark.
 
+## Keep the Mac available
+
+The Mac is also a daily workstation. Run model work, simulations, large exports and full test suites on the DGX Spark by default. Use the Mac for editing, SSH, small checks and authenticated publication. Keep local checks serial and short. When a local step needs more than a quick check, use background scheduling and one worker with single-threaded numerical libraries. Avoid overlapping local jobs. Leave the desktop usable throughout a run.
+
+On the Spark, keep the existing service online when using the shared training path. Preserve the project disk and memory reserves. Record where a result was measured and where it was replayed. A second process on one host is a repeat on that host.
+
 ## Checks
 
 ```sh
