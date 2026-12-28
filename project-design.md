@@ -173,9 +173,17 @@ Use the same installation errors across these comparisons where the models permi
 | Does giving the designer a fresh start help? | [Two-round resets](docs/repair-training.md#how-did-the-resets-change-training) from a common checkpoint | Requests 96–191 kept separate from the first 96 GPT-OSS comparisons. An earlier control used the full set. |
 | Does adapting the designer improve the final hardware? | [Four searches](docs/controls.md) with the same launch budget and two stages of evaluation | 24 validation installations for selection and 192 separate installations for scoring. No adjustments on test. |
 | Can GPT-OSS choose a machine for two drives? | [Shared scoring](docs/drive-selector.md) with final-layer attention LoRA, trained first on winning choices then against uniform and adaptive testers | 48 groups of four new installations. The selector gets the same six finalist roles per group and has to keep one machine for the whole group. |
+| Can a designer use measured mounting errors to withstand both drives? | [Shims](docs/shims.md) trains two GPT-OSS-120B policies on 1,536 installations. One picks a mounting and the other challenges it with a start. Compare three initializations with supervision and a uniform tester. | 256 fresh installations, plus repeats of the same decisions on the first 32 and 48. A [timestep check](docs/shims.md#are-the-training-verdicts-stable-at-5-fs) repeats 128 training installations at test resolution. No corrected training labels enter the fit. |
 | Do local axes help? | Force-specific checkpoint on new frame IDs | Held-out compositions and finite energy steps |
 
 The single-mesh search and small sequential editor have their own learned parameters. Attribute the designs to the method that actually proposed them. The late [complete-cycle check](docs/motion.md#complete-cycles-on-held-out-meshes) and the [reader comparison](docs/training.md#v1-adapter-snapshots) assess deployment. They cannot change the chosen language model. Use a fresh held-out split to evaluate a change prompted by those results.
+
+## How to choose the next experiment
+
+1. [Compare the hardware](docs/two-drives.md#selection-and-the-final-test) under prescribed speed and steady torque on the same installations. Check all eight starts, load work and energy input separately. A gain under one drive can hide a loss under the other.
+2. [Check the training labels](docs/shims.md#are-the-training-verdicts-stable-at-5-fs) against shorter timesteps. Count both which starts change and what choosing a coarse winner costs at the finer setting. A large change in verdicts can leave the best mounting intact.
+3. [Test the learned policies](docs/shims.md#what-both-players-learn) against simple choices given the same information. Ask whether training against a tester helps beyond the same number of direct updates. Keep all seeds and repeat the locked choices for longer and finer trials.
+4. If the numerical changes dominate the policy differences, prioritize resolving the drivetrain dynamics and check any correction on fresh installations. If the labels hold up but a fixed choice or simple correction matches the model, address the training distribution and the available actions first. If a learned improvement holds across the checks, test transfer to another geometry before scaling up.
 
 ## Operational boundaries
 

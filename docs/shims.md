@@ -244,3 +244,13 @@ python scripts/workshop/export_shims.py build --choices "$SHIMS" --manifest "$RE
 python scripts/workshop/export_shims.py audit --model-sha256 "$PLAYERS"
 python scripts/workshop/export_shims.py audit --model-sha256 "$PLAYERS" --verify
 ```
+
+### Repeat every prediction from the base model
+
+[The full replay](../scripts/workshop/replay_shim_players.py) starts from the pinned base weights and the exported bundle. It builds the 256 prompts again, runs the first 35 blocks and checks the digest of the activations in memory. It then loads all twelve adapters into the final block one at a time. Each pass compares every logit and every action with the committed scores. This includes the frozen model and the second attention calculation.
+
+```sh
+python scripts/workshop/replay_shim_players.py --model-sha256 "$PLAYERS"
+```
+
+This check targets the recorded numerical stack, batch sizes and GPU. A different stack can change one score without changing the chosen letter. The check reports a mismatch in that case too. You do not need cached activations, training logs or the original simulation directories for this step.
