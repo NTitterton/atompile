@@ -1,0 +1,32 @@
+{
+  "version": "atompile-pooled-repairs-v1",
+  "parent": {
+    "rivals": "023a7e4693a9d847e8fda21900a5ddf77dfbca247ea4986f48546b45152e2a3b",
+    "repairs": "355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f",
+    "repair-episodes": "f85cc6f54018886f90f3845214a62c6092416bd2cc225f820a0b451797f20790"
+  },
+  "shared_decisions_excluded": 24,
+  "diagnosis": "Replace the first field by the measured parent diagnosis. observations in measurements.jsonl retain each original answer.",
+  "split": "train",
+  "score": "Mean of average and minimum credited work over four starts at 20 fs, without jitter.",
+  "minimum_exclusive": 0.0,
+  "license": "CC BY 4.0 for new data. See Diamond_Machine_Parts.LICENSE.",
+  "source": {
+    "rivals": "https://huggingface.co/datasets/nicktitterton/atompile/tree/3a124e4d923a6bfab97e0b096a27dd7cd066219a",
+    "repairs": "https://huggingface.co/datasets/nicktitterton/atompile/tree/0b7d298a07110cb744fe93133defbd5d022710fb",
+    "repair-episodes": "https://huggingface.co/datasets/nicktitterton/atompile/tree/a6392e2ef271b4d5d1f9830a7b35f87c8102941e"
+  },
+  "counts": {
+    "prompts": 2755,
+    "decisions": 2856,
+    "supervised": 1305,
+    "preferences": 1664,
+    "hold_preferred": 359,
+    "hold_rejected": 1229
+  },
+  "files": {
+    "supervised.jsonl": "239084f75c949b6e44b8c98f476b776c83517c6e520e76e7f176deea12e376d1",
+    "preferences.jsonl": "ff14a5f8422283d0c10652112ed7505a15659aca5533df5cb5f1175b121e2984",
+    "measurements.jsonl": "e49c2f69da8f099a7c5a12a805d14d8f16648aa11df60ceeaa3536789993e63f"
+  }
+}

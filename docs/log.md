@@ -2675,3 +2675,9 @@ With [two-round episodes](repair-training.md#did-short-episodes-improve-repairs-
 The [Repair Episodes training data](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-episodes) and [reset adapter](https://huggingface.co/nicktitterton/nanollm/tree/repair-reset) are public WIP. Both hosts verified the exports. Ten PEFT tensors and the data reader matched anonymously. The [cross-release check](data.md#how-many-requests-are-distinct) took 7,803,322 bytes without weights and reproduced offline. It found no exact installation overlap for the 192 test requests. All six starting builds were familiar. The offline guide now covers 34 editions, 484 splits and 166 schemas. The existing 470 splits retained their transfer estimates.
 
 The integrity check detected that a new torque setup had changed a helper pinned by Fixed Gears. Restored the published helper, isolated the setup in the steady motor command and added a test for the archived scripts and inputs. The motor and fixed-speed checks pass on both hosts. The fresh base wheel repeated the manual motor case with four passing starts after the edit.
+
+## 2026-12-28 · Build training files across both repair leagues
+
+The [combined export](rivals.md#train-on-both-gpt-oss-leagues) checks the 24 shared decisions and 96 duplicated proposals before excluding them. Fourteen further prompts match exactly across runs. Pooling their proposals and including Rivals gave 2,755 distinct prompts, 1,305 improving repairs and 1,664 preferences at zero minimum margin. The audit keeps each original diagnosis even where the training label uses the observed fault.
+
+The [three JSON Lines digests](../reports/repair-pool.json) matched between the two hosts, a 4,963,187-byte anonymous download and a base wheel with no Torch. Both hosts passed 25 focused checks. The eight original Rivals output files remained byte-identical.

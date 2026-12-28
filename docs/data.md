@@ -493,6 +493,8 @@ python scripts/repair_coverage.py --verify
 
 `shared_distinct` counts distinct values held in common. `rows_seen` counts every matching row, including repeats. A build includes both cuts, span, axial offset and register. An installation includes all five continuous settings and the starting tooth. Duty keeps only load and pitch time. A case combines a build with an installation. Prompt comparisons use the exact strings before tokenization. Policies without a text observation contribute to the physical counts only. Even if exact overlaps are absent, two nearby installations can behave alike. The six initial machines are deliberately familiar.
 
+To train a new policy, [combine the six training tables](rivals.md#train-on-both-gpt-oss-leagues). This separate download needs 4.96 MB. It yields supervised examples and preference pairs with command scores, without reading validation or test data.
+
 #### How many requests are distinct?
 
 The [four releases together](../reports/repair-coverage.json) give **2,856 training decisions** after accounting for common rounds and relabeling. They cover 2,755 distinct combinations of machine and installation. Duplicates can carry different actions or labels. The validation seed adds 1,152 decisions on 1,114 distinct cases.

@@ -274,6 +274,31 @@ On the complete training split the 2,304 decisions describe 2,217 distinct promp
 
 The [matched supervision study](repair-credit.md#which-decisions-contribute-to-the-gradient) instead counts individual decisions before grouping by prompt. It keeps 1,147 commands with a strict gain. Its later preference run uses new replies drawn during self-play. Those comparisons have different parent machines and a different eligibility test.
 
+### Train on both GPT-OSS leagues
+
+Use `--with-self-play` to add [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) and [Repair Episodes](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-episodes) to the original Rivals lessons. These commands use only training tables. They need **4,963,187 bytes** from a clean download, including manifests and source notices. Use a build containing [the three pinned revisions](../reports/repair-pool.json) and install the [Hub dependencies](../RELEASE.md#download-selected-tables) for the first three commands. The export runs offline without Torch or a GPU.
+
+```sh
+atompile download rivals --table decisions train --table targets train --limit-mb 6
+atompile download repairs --table decisions train --table replies train --limit-mb 6
+atompile download repair-episodes --table decisions train --table replies train --limit-mb 6
+atompile repair-set artifacts/tables/rivals runs/combined --with-self-play
+cmp runs/combined/selection.json reports/repair-pool.json
+```
+
+The [exporter](../src/atompile/repair_pool.py) looks for `repairs` and `repair-episodes` beside `rivals`. It checks each manifest against the installed guide and verifies the shards as it reads them. The first 24 decisions and 96 replies of the reset run have to match the other league. Count these records once. **Fourteen more prompts recur after the leagues diverge.** The exporter combines their proposals when the full installation, opening build, diagnosis and opening score agree. It rejects inconsistent grades for the same command.
+
+**Only the five geometry fields cause the measured outcome.** For each sampled reply, use the measured parent diagnosis as the first field in the training answer. Keep the two cuts and three mounting actions unchanged. The six fields must still reconstruct the measured build. This corrects the diagnosis on 1,300 of 2,208 new proposals before grouping. The `observations` array in `measurements.jsonl` preserves every original answer, source ID and candidate number. Use those originals to study diagnosis accuracy. The export uses the physical grade, without the extra training reward. It includes a measured hold in each group.
+
+| Training examples | Distinct prompts | Supervised improvements | Preference pairs |
+| --- | ---: | ---: | ---: |
+| Rivals | 2,217 | 1,108 | 1,323 |
+| Two additional leagues | 538 | 197 | 341 |
+| Combined | 2,755 | 1,305 | 1,664 |
+| Combined with `--min-gain 0.01` | 2,755 | 1,116 | 1,404 |
+
+The default preferences favor holding on 359 prompts and favor an edit over holding on 1,229. The other 76 compare two edits. The supervised and preference files overlap. Use `id` to join them with the measurements and keep related trajectories together. See the [split audit](data.md#which-repair-examples-can-be-combined). These are new training examples for reuse. The original published models did not train from this combined export.
+
 ## Ask a trained tester for an installation
 
 The [example](../scripts/rival/demo.py) tests the most likely installation from a new random menu, tries one greedy edit, and compares the measured launch groups. The output contains the six-field code, with the observed diagnosis supplied by the simulator. Use `--uniform` to take the first installation from the same menu. Neither command modifies the weights.

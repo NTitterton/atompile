@@ -125,11 +125,17 @@ def parser():
 
     sets = sub.add_parser(
         "repair-set",
-        help="Build supervised examples and measured preferences from Rivals training data",
+        help="Build measured training examples from Rivals, optionally including self-play",
     )
-    sets.add_argument("snapshot", type=Path)
+    sets.add_argument("snapshot", type=Path, help="Folder containing the Rivals manifest")
     sets.add_argument("dest", type=Path)
-    sets.add_argument("--sha256", required=True, help="SHA-256 of the Rivals manifest")
+    inputs = sets.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--sha256", help="Use only Rivals with the given manifest SHA-256")
+    inputs.add_argument(
+        "--with-self-play",
+        action="store_true",
+        help="Combine the pinned Rivals release with sibling repairs and repair-episodes folders",
+    )
     sets.add_argument(
         "--min-gain",
         type=float,
@@ -409,9 +415,14 @@ def run(args):
         print(json.dumps(report, indent=2))
         return
     if args.command == "repair-set":
-        from .repair_set import build
+        if args.with_self_play:
+            from .repair_pool import build_pool
 
-        info = build(args.snapshot, args.dest, sha256=args.sha256, minimum=args.min_gain)
+            info = build_pool(args.snapshot, args.dest, minimum=args.min_gain)
+        else:
+            from .repair_set import build
+
+            info = build(args.snapshot, args.dest, sha256=args.sha256, minimum=args.min_gain)
         print(json.dumps(info, indent=2))
         return
     if args.command == "inspect":

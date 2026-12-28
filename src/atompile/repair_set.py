@@ -125,20 +125,19 @@ def pairs(decisions, targets, layout, config):
                 t["commanded"] == parent and score != before
             ):
                 raise ValueError("Contradictory scores for the same repair")
-        # Prefer the hold on either side of a tie, then the lexicographically first edit.
-        best = min(scores, key=lambda a: (-scores[a], a != hold, a))
-        worst = min(scores, key=lambda a: (scores[a], a != hold, a))
-        yield (
-            prompt,
-            dict(
-                id=hashlib.sha256(prompt.encode()).hexdigest(),
-                decisions=ids,
-                hold=hold,
-                scores=scores,
-                best=best,
-                worst=worst,
-            ),
-        )
+        yield prompt, ranked(prompt, ids, hold, scores)
+
+
+def ranked(prompt, ids, hold, scores):
+    # Prefer the hold on either side of a tie, then the lexicographically first edit.
+    return dict(
+        id=hashlib.sha256(prompt.encode()).hexdigest(),
+        decisions=ids,
+        hold=hold,
+        scores=scores,
+        best=min(scores, key=lambda a: (-scores[a], a != hold, a)),
+        worst=min(scores, key=lambda a: (scores[a], a != hold, a)),
+    )
 
 
 def write(folder, examples, minimum):
@@ -183,42 +182,42 @@ def write(folder, examples, minimum):
     return dict(counts=dict(stats), files={name: digest(folder / name) for name in names})
 
 
-def build(source, dest, *, sha256, minimum=0.0):
-    """Read only the Rivals train decisions, train targets and provenance."""
-    if not isinstance(sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", sha256):
-        raise ValueError("Supply the Rivals manifest SHA-256")
+def provenance(db, name):
+    return referenced(db.root, db.files, "provenance/" + name)
+
+
+def rivals(db):
+    layout = json.loads(provenance(db, "layout.json").read_bytes())
+    if layout["game"] != digest(provenance(db, "rivals.json")):
+        raise ValueError("Different game settings")
+    config = json.loads(provenance(db, "rivals.json").read_bytes())
+    return rows(db, "decisions"), rows(db, "targets"), layout, config
+
+
+def check_destination(dest, minimum, *sources):
     if type(minimum) not in (int, float) or not math.isfinite(minimum) or not 0 <= minimum <= 1:
         raise ValueError("Expected a minimum score difference between zero and one")
-    db = Snapshot(source, sha256=sha256)
-    dest = Path(dest)
     if dest.exists() or dest.is_symlink():
         raise FileExistsError(dest)
-    if dest.resolve().is_relative_to(db.root):
+    if any(dest.resolve().is_relative_to(db.root) for db in sources):
         raise ValueError("Write outside the snapshot")
 
-    def path(name):
-        return referenced(db.root, db.files, "provenance/" + name)
 
-    layout = json.loads(path("layout.json").read_bytes())
-    if layout["game"] != digest(path("rivals.json")):
-        raise ValueError("Different game settings")
-    config = json.loads(path("rivals.json").read_bytes())
-    examples = pairs(rows(db, "decisions"), rows(db, "targets"), layout, config)
+def publish(db, dest, examples, minimum, *, source, **metadata):
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         folder = Path(tmp) / "training"
         folder.mkdir()
         totals = write(folder, examples, minimum)
         for name in ("layout.json", "rivals.json", "catalog.json", "Diamond_Machine_Parts.LICENSE"):
-            shutil.copyfile(path(name), folder / name)
+            shutil.copyfile(provenance(db, name), folder / name)
         info = dict(
-            version="atompile-repair-training-v1",
-            parent=db.sha256,
+            **metadata,
             split="train",
             score="Mean of average and minimum credited work over four starts at 20 fs, without jitter.",
             minimum_exclusive=minimum,
             license="CC BY 4.0 for new data. See Diamond_Machine_Parts.LICENSE.",
-            source="https://huggingface.co/datasets/nicktitterton/atompile/tree/rivals",
+            source=source,
             **totals,
         )
         atomic_json(folder / "selection.json", info)
@@ -226,3 +225,21 @@ def build(source, dest, *, sha256, minimum=0.0):
             raise FileExistsError(dest)
         folder.rename(dest)
     return info
+
+
+def build(source, dest, *, sha256, minimum=0.0):
+    """Read only the Rivals train decisions, train targets and provenance."""
+    if not isinstance(sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", sha256):
+        raise ValueError("Supply the Rivals manifest SHA-256")
+    db = Snapshot(source, sha256=sha256)
+    dest = Path(dest)
+    check_destination(dest, minimum, db)
+    return publish(
+        db,
+        dest,
+        pairs(*rivals(db)),
+        minimum,
+        version="atompile-repair-training-v1",
+        parent=db.sha256,
+        source="https://huggingface.co/datasets/nicktitterton/atompile/tree/rivals",
+    )
