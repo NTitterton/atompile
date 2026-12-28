@@ -197,6 +197,21 @@ After inspecting the first training game we ran `nanollm drives` on **all six ch
 
 E was still best against uniform starts. Its joint score fell from 0.4375 to 0.375. **At 5 fs no mounting passes 7.** A tester picking 7 every time holds the designer to zero even if the designer randomizes. For D, reverse from rest under torque now fails the late-speed and support checks. This one example motivates a separate label check. It cannot measure the frequency of such reversals.
 
+## Are the training verdicts stable at 5 fs?
+
+The [separate resolution check](../configs/shim-resolution.json) was designed after seeing the reversal in the first example. It uses training installations **4 through 131**. The first four had been used to test the release pipeline and are excluded. We compared the proposed inputs and simulator build with the originals before launching the finer simulations. No input comes from the held-out panels.
+
+Keep the same six choices, commands and operating conditions. Repeat each distinct physical build at a 5 fs step limit. Two of the 128 installations have identical fixed and corrected positions. That gives 6,096 new starts, one for each start and distinct physical machine at a site. For the policy comparison each of the six actions still gets equal weight. The question is how often the torque pass decision changes. Report a paired 90% interval over 8,192 bootstrap samples of whole installations.
+
+As additional checks, compare the sets of highest-scoring letters and calculate the expected score at 5 fs of an action chosen from the 20 fs winners, giving ties equal weight. Its shortfall from the maximum at 5 fs measures the cost of trusting the coarser ordering. The value of the game uses hindsight at each timestep. Even a 5 fs calculation can change under further refinement.
+
+```sh
+python scripts/workshop/shim_resolution.py --workers 4
+python scripts/workshop/shim_resolution.py --verify
+```
+
+The new measurements go into a separate `resolution` split. Join `resolution.0004` to `train.0004` by site number, then match the candidate, drive and start. Never concatenate these splits to obtain more independent installations. The [training code](../src/nanollm/workshop/shim_fit.py) uses only the original 20 fs records.
+
 ## Pick a mounting with a trained adapter
 
 The [player](../src/nanollm/workshop/shim_player.py) reads the conditions once. The designer predicts the letter and the tester predicts a likely failure on the same prompt. For a recorded choice use a training checkout with the published decision report. This path reads no GPT-OSS weights.

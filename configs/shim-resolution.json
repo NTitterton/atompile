@@ -1,0 +1,28 @@
+{
+  "version": "shim-resolution-v1",
+  "question": "How often does a 20 fs training label differ at the 5 fs deployment setting?",
+  "timing": "Exploratory diagnostic after comparing all six actions on training installation 0 at 5 fs. Before measuring any installation from this check at 5 fs or fitting a designer to the training outcomes. Exclude training IDs 0–3, used in a pipeline smoke test. No changes to training, deployment or test scoring.",
+  "shims": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+  "selection": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+  "sample": {
+    "first": 4,
+    "count": 128,
+    "stage": "resolution",
+    "source": "train",
+    "dt": 0.005,
+    "pitches": 16
+  },
+  "compare": "For each of train.0004 through train.0131 inclusive keep the same full precision inputs, actions, torque checks and speed tests. Reuse the existing 20 fs measurements. Recompute every distinct build at 5 fs. Keep six actions in comparisons. For a zero correction duplicate letters share one integration.",
+  "primary": "Fraction of individual torque starts changing pass label, giving each installation, letter and start equal weight.",
+  "secondary": "Prescribed-speed flips, direction and initial speed breakdown, all-eight flips, changes to the set of best letters, mean fine score loss from choosing a coarse winner (uniform over ties), per-letter joint scores and work credits. Hindsight game value and loss of a positive guaranteed payoff. Show letter-level and unique physical flip counts separately.",
+  "bootstrap": {
+    "draws": 8192,
+    "seed": 2731508,
+    "percentiles": [
+      5,
+      95
+    ],
+    "unit": "installation"
+  },
+  "limits": "This checks a prefix of training within the existing rigid solver. The finer measurement is another numerical approximation. It is not the primary test and never supplies a replacement label."
+}

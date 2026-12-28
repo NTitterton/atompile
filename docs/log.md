@@ -2897,3 +2897,9 @@ For [the first game](shims.md#what-can-an-opponent-exploit), no deterministic ch
 [Replaying all six choices](shims.md#does-the-example-survive-a-smaller-timestep) through the public drive CLI, the Spark recovered all the original installation inputs. At a step limit of 5 fs instead of 20 fs it reproduced 24 of 24 speed verdicts and 16 of 24 torque verdicts. The value against an optimal tester changed from 0.25 to zero. This additional replay uses training installation zero, outside any evaluation. It motivates checking more training labels while leaving the planned fit and decisions unchanged.
 
 The Shims [model exporter](../scripts/workshop/export_shims.py) places the first seed's self-play policy at the root before seeing training or test performance. The remaining eleven adapters have separate directories. An export with artificial factors passed its integrity check and was rejected after modifying the tester weights. The combined package checks for Shims and Drive Selector passed 16 tests with one awaiting the completed archive.
+
+## 2026-12-28 · Commit a check on 128 training labels per mounting
+
+The [resolution plan](shims.md#are-the-training-verdicts-stable-at-5-fs) uses training IDs 0004 through 0131. We fixed the sample and comparisons after observing the first case and before running any refinement on the chosen 128. The [protocol](../configs/shim-resolution.json) has SHA-256 `15f366a7b5f494e04d9483dd991532a973f7f1238138a0ab7eb5ffb3c0c8bad0`. The expected 6,096 new physical launches use the original solver build. Fourteen focused tests passed. Three checks await measured releases.
+
+The two-drive refinement completed and verified 1,728 starts and 462,687,568 integration steps. The longer-duration repeat is underway. No blind outcomes have been scored.

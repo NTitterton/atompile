@@ -22,6 +22,7 @@ from . import shim_audit as audit
 from . import shim_fit as fit
 from . import shim_match as match
 from . import shim_prefix as prefix
+from . import shim_resolution as resolution
 from . import tooth_rows as rows
 from . import two_archive as two
 
@@ -68,6 +69,8 @@ def inputs():
         "two-drives.json": shims.study.CONFIG,
         "selection.json": shims.study.SEAL,
         "training.json": shims.TRAIN,
+        "resolution-plan.json": resolution.CONFIG,
+        "resolution.json": resolution.REPORT,
         "choices.json": shims.SEAL,
         "results.json": shims.REPORT,
         "rivals.json": game.CONFIG,
@@ -86,7 +89,20 @@ def sources():
 def scripts():
     return {
         m.__name__: digest(Path(m.__file__))
-        for m in (shims, fit, audit, match, prefix, shims.study, rows, two, motor_archive, package)
+        for m in (
+            shims,
+            fit,
+            audit,
+            match,
+            prefix,
+            shims.study,
+            rows,
+            two,
+            motor_archive,
+            package,
+            resolution,
+            resolution.shim_game,
+        )
     }
 
 
@@ -182,7 +198,7 @@ class Measurements:
             self.pending = []
 
     def __call__(self, panel, i, site, records):
-        spec = shims.mode(panel)
+        spec = shims.mode("test" if panel == resolution.PANEL else panel)
         builds = list(dict.fromkeys(shims.choices(site)))
         for j, (b, pair) in enumerate(zip(builds, records, strict=True)):
             for drive in rows.DRIVES:
@@ -199,6 +215,10 @@ class Measurements:
 
 
 def evidence_paths(split):
+    if split == resolution.PANEL:
+        for i in resolution.indices():
+            yield split, f"site-{i:04d}.json.gz"
+        return
     for panel in SPLITS[split]:
         for i in range(shims.settings()["panels"][panel]["count"]):
             yield panel, f"site-{i:04d}.json.gz"
@@ -264,6 +284,21 @@ def all_tables(root, sha):
         yield "measurements", split, m.table()
         yield "receipts", split, receipts(root, split)
     compare_lock(fit.read(shims.REPORT), match.report(root, sha, data=recovered))
+    # Keep the exploratory fidelity check physically separate from all learning and deployment.
+    yield from resolution_tables(root)
+
+
+def resolution_tables(root):
+    m = Measurements()
+    note, labels = resolution.run(root, emit=m)
+    compare_lock(fit.read(resolution.REPORT), note)
+    games = [
+        game_row(resolution.PANEL, i, shims.sites()["train"][i], r)
+        for i, r in zip(resolution.indices(), labels, strict=True)
+    ]
+    yield "games", resolution.PANEL, pa.Table.from_pylist(games, schema=GAMES)
+    yield "measurements", resolution.PANEL, m.table()
+    yield "receipts", resolution.PANEL, receipts(root, resolution.PANEL)
 
 
 def recover_labels(db, split):
@@ -326,6 +361,7 @@ def check(folder, sha, dest):
     for split in SPLITS:
         restore(dest, split, table("receipts", split))
         recover_labels(db, split)
+    restore(dest, resolution.PANEL, table("receipts", resolution.PANEL))
     counts = {}
     answers = digest(shims.SEAL)
     for key, split, expected in all_tables(dest, answers):
