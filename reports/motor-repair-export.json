@@ -1,0 +1,34 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "4b196b05bf859cfaa1cba8ab366b2967b35d6ae2cbaa13bfea6ff3374f8d6f9e",
+    "files": 12,
+    "bytes": 58930242,
+    "experiment": "gpt-oss-motor-repair-v1"
+  },
+  "settings": "e3d98d4c96ab2aa8072c701022c1965555cd99bfcda2281b4a2106e583df4e3c",
+  "selection": "d80a3253aa4ad982deb14bef6320030ce8e63f8479753c3b00625218ed2efaac",
+  "results": "e18013ff14b79d4ef26352483f1fcc75f604cc1af7fe5bb1f8c1e0ac0ecbbd44",
+  "card": "929a4e9d44aee39928b647bd5250ed86cf29e2382b1aad0f8ccf512f935a296d",
+  "models": {
+    "base": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "sft": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+    "speed": "2ca36e014570b567a15491f8bb902528963ed4e980e2bbf75cfe25e2e7417fba",
+    "motor": "d0be3033b76bb268fc849db500735dab8c3293483214431f293f3918c7c64c96",
+    "reference": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "updates": "1ac66a7a3c041283fb238463cc52032576227061e8dbd1e01aef3216844dfbac"
+  },
+  "sources": {
+    "protocol": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "modules": {
+      "nanollm.workshop.adapter": "621325a4360a360d7b294b52fd037211be3527c3f6149004a93fc2aaad428636",
+      "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+      "nanollm.rival.program": "0a6e5bd0120bae6c4271bcf2e1ee96414de87cc5241fb5a6ee89348a85a36737",
+      "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+      "nanollm.workshop.motor_game": "19d611bac1c083a9d4b2a7ca0764490586a822c45d4d877b00edaef4977dd911",
+      "nanollm.workshop.motor_play": "55cdd4675301f81f257b253dd01d37dacd190cc3d093f6afb7bcb0ca554abfb5",
+      "nanollm.workshop.motor_live": "035c22d59cedaf5c2a18f208f86082033b33fe1592cd4b7390575cfb0a948c1d"
+    }
+  },
+  "export": "968c65a85356fb1275a5a575be46d3a0d18dd56b076503b353e5f64c60878f18"
+}

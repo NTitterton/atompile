@@ -1,6 +1,7 @@
 """Interoperability and tamper checks for a single motor-editing adapter."""
 
 import copy
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -12,6 +13,7 @@ from test_repair_release import TOKENS
 
 from atompile import integrity
 from atompile.fetch import digest
+from nanollm.rival import bench, steady
 from nanollm.workshop import adapter
 from nanollm.workshop import motor_editor as editor
 from nanollm.workshop import motor_live as live
@@ -50,19 +52,38 @@ def test_one_step_motor_peft(tmp_path, monkeypatch):
         editor.MotorPolicy(policy.model, tok, model, sha256="b" * 64)
 
 
-def test_replay_one_real_launch_and_reject_replacement():
-    path = live.panels.ev.record_path(live.g.motor.ROOT / "test", 0)
-    if not path.is_file():
-        pytest.skip("Optional physical recordings")
-    m = live.g.motor
-    _, builds, conditions = m.plan("test")
-    first = builds[0]
-    stress = conditions[0]
-    trials = m.league.restore(path)["measurements"]["trained"]
-    # A fixture to exercise both 20 fs input and 5 fs scoring without a model.
-    records = copy.deepcopy(trials)
-    if all(r["result"]["admissible"] for r in trials):
-        assert all(r["result"]["credit"] > 0 for r in trials)
+@pytest.fixture
+def sample():
+    # The standalone example is outside the 96 paired editor cases.
+    row = json.loads(Path("reports/motor-example.json").read_bytes())
+    request = json.loads(Path("examples/briefs/repair.json").read_bytes())
+    model = json.loads(Path("reports/motor-repair-export.json").read_bytes())
+    assert row["model"] == model["model"]["sha256"]
+    start, stress = bench.request(request)
+    assert start.program == row["opening"] and stress.vector == row["installation"]
+    return start, stress, row
+
+
+def test_example_and_base_reader_agree_on_action(sample):
+    first, stress, row = sample
+    assert row["prediction"]["code"] == "005000059000001000"
+    assert row["diagnosis"] == 6
+    build, draw, action, origin = steady.read_action(row)
+    assert (build, draw, origin) == (first, stress, "recorded_greedy")
+    result = bundle.check_response(row)
+    assert action.apply(build).program == result["motor"]["build"] == [0, 59, 82.35, -0.25, 0]
+    assert result["opening"]["passes"] == 0
+    assert result["motor"]["passes"] == 3
+    assert result["motor"]["score"] == pytest.approx(0.34686125750087005)
+    assert result["motor"]["failures"] == [[], [], [], ["settled"]]
+    for key, value in (("prompt", row["prompt"] + " "), ("proposed", row["opening"])):
+        with pytest.raises(ValueError, match="input, diagnosis or edit"):
+            bundle.check_response({**row, key: value})
+
+
+def test_replay_one_real_launch_and_reject_replacement(sample):
+    first, stress, row = sample
+    records = copy.deepcopy(row["test"]["opening"])
     assert len(live.g.verify([records], [first], [stress], live.g.mode("test"))) == 1
     with pytest.raises(ValueError):
         live.g.verify([records], [first], [stress], live.g.mode("search"))
@@ -72,14 +93,9 @@ def test_replay_one_real_launch_and_reject_replacement():
         editor.reply(reply(["case", "case"], ["motor", "motor"]))
 
 
-def test_verified_edit_includes_the_paired_machine():
-    path = live.panels.ev.record_path(live.ROOT / "readings", 0)
-    if not path.is_file():
-        pytest.skip("Optional live torque inputs")
-    row = live.league.restore(path)
-    p = live.initial()[0]
-    stress = live.panels.conditions("live")[0]
-    readings = row["measurements"][0]
+def test_verified_edit_includes_the_paired_machine(sample):
+    p, stress, row = sample
+    readings = row["observations"]
     raw = [r["result"] for r in readings]
     prompt = live.g.describe(p, stress, raw)
     data = dict(
@@ -98,13 +114,9 @@ def test_verified_edit_includes_the_paired_machine():
         bundle.check_response(invalid)
 
 
-def test_manual_edit_is_never_counted_as_a_model_response():
-    path = live.panels.ev.record_path(live.ROOT / "readings", 0)
-    if not path.is_file():
-        pytest.skip("Optional live motor inputs")
-    rows = live.league.restore(path)["measurements"][0]
-    q = live.initial()[0]
-    stress = live.panels.conditions("live")[0]
+def test_manual_edit_is_never_counted_as_a_model_response(sample):
+    q, stress, row = sample
+    rows = row["observations"]
     records = [r["result"] for r in rows]
     observed = dict(
         opening=q.program,

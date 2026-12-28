@@ -2785,3 +2785,17 @@ The [452 extra starts](motor-league.md#did-the-editor-match-repairs-to-installat
 ## 2026-12-28 · Repeat the torque comparison at a smaller step and over a longer run
 
 All six builds kept every all-four verdict at half the step. [Individual starts](motor-league.md#does-the-ranking-depend-on-timestep-or-duration) changed 34 times out of 576. With three times the duration, Motor and Speed each passed 58 of 128 starts and all four on two of 32 installations. Frozen passed 68 starts and all four on seven. The 5,952 hardware measurements, including these repeats, took 1,099,641,696 integration steps on the Spark. The smaller and longer panels repeat the initial test installations.
+
+## 2026-12-28 · Load the released Motor Repair weights and try the example
+
+The [adapter](motor-league.md#get-the-released-motor-adapter) passed the compact, PEFT and Transformers checks. A [fresh response](motor-league.md#try-the-same-edit-on-two-installations) from the full GPT-OSS-120B base and the exported weights made the same edit as the first held-out response. Three of four starts passed on the example brief. None passed on the first test installation. Both had support faults and both were labelled as clearance faults.
+
+The first attempt at the wheel test used a reader environment missing the declared safetensors dependency. A private test environment with all five base dependencies reproduced all 16 verdicts, failure lists and brake work readings on the Spark. Five CPU tests checked the editor and its format, including the recorded response in Git. The verification uses no optional private recordings for those cases.
+
+## 2026-12-28 · Publish Motor Repair and Motor League
+
+The [Motor Repair adapter](https://huggingface.co/nicktitterton/nanollm/tree/8fa062bfebd8b89e005b06ead5908d67b95366ff) and [Motor League dataset](https://huggingface.co/datasets/nicktitterton/atompile/tree/29cc855f9208b613a045a030b3e7b2bc49ebd21d) are public WIP branches. The Spark checked all [41 follow-up archives](../reports/hub-research-check.json) without sign-in against 1,577 local files containing 11,772,968,638 bytes. The streaming sample matched. The original v1 branches are unchanged.
+
+Two replays from the 848 receipts on the Spark agreed on all Motor League tables. A fresh [6.54 MB training download](motor-league.md#build-offline-examples-for-the-same-game) recovered all 852 decisions. The comparisons needed 1.91 MB for hardware, 0.99 MB for repairs and 0.95 MB for reassignment as separate downloads. Using just the small tables, the reader repeated all 8,192 shuffles and reproduced the reported 873 that matched or beat the policy. The wheel built from this checkout reproduced both score differences without Torch. All 51 focused tests passed.
+
+The [table guide](../examples/data/tables.html) now covers 37 dataset editions, 524 splits and 176 schemas. The Spark checked 1,153 download plans and the desktop and mobile layouts agreed on the estimates. The Mac handled authenticated publication and a short single-process check of the offline guide. The Spark handled packaging, the full dataset reads and the simulations.

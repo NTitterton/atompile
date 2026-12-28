@@ -1,13 +1,17 @@
 """Check the committed action matrix separately from the fine motor outcomes."""
 
 import copy
+import json
 from dataclasses import asdict
+from pathlib import Path
 
 import numpy as np
 import pyarrow as pa
 import pytest
 
+from atompile import guide
 from atompile import reassignment as a
+from atompile.snapshot import Snapshot
 from nanollm.rival import game
 from nanollm.workshop import motor_reassignment as re
 
@@ -138,3 +142,25 @@ def test_refuse_unmatched_outcomes(study, damage):
         p[0]["installation"]["start"] += 1
     with pytest.raises(ValueError):
         a.summarize(db)
+
+
+def test_reproduce_real_assignments_from_public_tables():
+    name = "motor-league"
+    folder = Path("artifacts/experiments") / name
+    entry = guide.read()["editions"].get(name)
+    if entry is None or not (folder / "manifest.json").is_file():
+        pytest.skip("Install Motor League to validate the public assignment results")
+    db = Snapshot(folder, sha256=entry["manifest"])
+    got = a.summarize(db)
+    expected = json.loads(Path("reports/motor-reassignment.json").read_bytes())["results"]
+    for key in ("score", "pass_rate", "complete", "mean_credit"):
+        assert got[key] == pytest.approx(expected[key], abs=1e-12)
+        for actual, original in zip(got["by_opening"], expected["by_opening"], strict=True):
+            assert actual[key] == pytest.approx(original[key], abs=1e-12)
+        estimates = got["rule"]["estimates"][key]
+        for field, value in expected["rule"]["estimates"][key].items():
+            assert estimates[field] == pytest.approx(value, abs=1e-12)
+    assert got["permutation"]["at_least"] == 873
+    assert got["permutation"]["interval"] == pytest.approx(
+        expected["permutation"]["interval"], abs=1e-12
+    )

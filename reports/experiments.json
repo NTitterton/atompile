@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "motor-league": {
+      "kind": "dataset",
+      "sha256": "ffa1eefc8fa698320ec8e4f05ad3986ed5600708b2a5233c98b3e22d880dbb11",
+      "files": 43,
+      "bytes": 297443137
+    },
     "bevel-open-loop": {
       "kind": "dataset",
       "sha256": "8ae96289b161f3c58bd67d63678af7a5b05bd5bcbf84f1b7749f415cf5b18b76",
@@ -195,6 +201,13 @@
       "bytes": 10769109,
       "experiment": "joint-design-head-v1"
     },
+    "motor-repair": {
+      "kind": "adapter",
+      "sha256": "4b196b05bf859cfaa1cba8ab366b2967b35d6ae2cbaa13bfea6ff3374f8d6f9e",
+      "files": 12,
+      "bytes": 58930242,
+      "experiment": "gpt-oss-motor-repair-v1"
+    },
     "repair-reset": {
       "kind": "adapter",
       "sha256": "ff2b0440fb27c29c50493ae9e488ae47bfdb79ae280cfdb43dd65ccfdcead793",
@@ -245,6 +258,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 1522,
-  "bytes": 11416595259
+  "files": 1577,
+  "bytes": 11772968638
 }

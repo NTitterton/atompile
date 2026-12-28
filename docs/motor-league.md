@@ -1,6 +1,6 @@
 # Design the gears with a steady motor
 
-[Hardware test](#did-training-under-torque-improve-the-machine) · [First repair](#did-one-motor-repair-help) · [Check the numbers](#compare-the-released-machines-and-editors) · [Run a machine](#test-a-repair-with-a-constant-motor) · [Play a round](#play-one-training-round)
+[Motor Repair adapter](https://huggingface.co/nicktitterton/nanollm/tree/motor-repair) · [Motor League data](https://huggingface.co/datasets/nicktitterton/atompile/tree/motor-league) · [Hardware test](#did-training-under-torque-improve-the-machine) · [First repair](#did-one-motor-repair-help) · [Check the numbers](#compare-the-released-machines-and-editors) · [Run a machine](#test-a-repair-with-a-constant-motor) · [Play a round](#play-one-training-round)
 
 Five settings specify a machine in this experiment. Two choose which surface atoms to remove from the S8 and H16 gears, two set the distance and offset of their axes, and one sets the initial tooth register. Both rotors are rigid. Each cut includes the hydrogens needed to cap the exposed carbon sites.
 
@@ -407,7 +407,26 @@ python scripts/workshop/motor_editor.py --replay runs/manual-motor.json
 
 The **manual** answer splits into `006 000 059 005 007 000`. It diagnoses a support overload, keeps the driver intact, cuts the follower, reduces the axis spacing by 0.5 Å, shifts the follower by −3 Å and keeps the register. For this example the four fine launches went from zero passes to four, raising the score from 0 to 0.89863. The example is outside the held-out study. Changing only the diagnosis has no effect on the motion. The editor reads four 20 fs trials and tests both the proposed and original mountings at 5 fs. It saves the actual failures, including several simultaneous failures in one start. A replay checks the original observations, applies the edit again and recomputes the scores and contacts from the saved samples.
 
-For the language model path, use the [pinned base checkpoint](comparison.md) and the standalone Motor Repair adapter. Set `MODEL` to the SHA-256 of the adapter's `manifest.json`. A new answer requires a CUDA machine with the model files and streaming environment. To reproduce a recorded answer on CPU, use the last command alone with the downloaded `example.json` in place of `runs/my-motor.json`.
+### Get the released motor adapter
+
+Use the [Hub extra](data.md#install-just-the-reader) in the source checkout. The following retrieves the **59 MB adapter** and its first test response. It does not download GPT-OSS. Run the second command with a C11 compiler and a new destination. It measures the action again, with no language model or GPU.
+
+```sh
+python scripts/download_experiments.py motor-repair
+nanollm steady runs/first-motor --example artifacts/experiments/motor-repair/example.json
+```
+
+**This example fails.** On request zero the model read 874 tokens and answered `005 000 059 000 001 000`. It reported insufficient clearance. The simulation's diagnosis was excessive support force. The model changed the follower to cut 059 and shifted it along its shaft by −0.25 Å. At 5 fs the maximum force over all four starts fell from 14.48 to 11.19 nN. Each start still exceeded 8 nN, and all four now missed the second-half speed check. The original and the proposed machine both scored zero.
+
+For the checked loader, use the exact experiment folder that the download command restores. The public branch includes an additional license and an expanded model card, so its manifest differs. The [export receipt](../reports/motor-repair-export.json) pins the original. The [PEFT check](../reports/motor-repair-peft.json) found zero error on the projection probes and 201,027 unchanged output rows. The [Transformers check](../reports/motor-repair-transformers.json) checked the actual tokenizer and adapter layout. Neither probe measures how well the model repairs a machine.
+
+```sh
+MODEL=4b196b05bf859cfaa1cba8ab366b2967b35d6ae2cbaa13bfea6ff3374f8d6f9e
+```
+
+### Get a fresh answer
+
+Use the [pinned base checkpoint](comparison.md) with Motor Repair. A new answer requires a CUDA machine with the model files and streaming environment. Add `--guard-service` when sharing the Spark with vLLM. To reproduce a recorded answer on CPU, use the last command alone with the downloaded `example.json` in place of `runs/my-motor.json`.
 
 ```sh
 python scripts/workshop/motor_editor.py --request examples/briefs/repair.json \
@@ -431,7 +450,29 @@ with ThreadPoolExecutor(2) as pool:
 print(trace["prediction"]["code"], results)
 ```
 
-The [export check](../scripts/workshop/export_motor.py) tests the five PEFT projections against the compact adapter. Its Transformers probe loads the actual module layout without full base weights. Quantization and arithmetic can change the greedy choice. The held-out experiment uses the streamed native checkpoint throughout.
+Quantization and arithmetic can change the greedy choice. The held-out experiment uses the streamed native checkpoint throughout.
+
+### Try the same edit on two installations
+
+We ran the exported adapter with the full GPT-OSS-120B base on the [example brief](../examples/briefs/repair.json), outside the editor test. The Spark took 5 minutes 33 seconds to simulate the observations, decode the six fields and test the reply while sharing the device with vLLM. The [recorded answer](../reports/motor-example.json) includes the 874-token prompt, six conditional distributions and all twelve measured trajectories.
+
+**The two examples have the same opening and the same edit.** Both start with 16,400 atoms and end with 15,792. The answer `005 000 059 000 001 000` changes the follower teeth, shifts it by −0.25 Å and leaves the shaft spacing at 82.35 Å. The simulator reports support overload as the main fault on both openings. On the example brief the model gave clearance 56.61% and support 34.97%. Those are probabilities of the first token. More than one limit can fail.
+
+| Four starts at 5 fs | First held-out request | Example brief |
+| --- | ---: | ---: |
+| Opening passes | 0 | 0 |
+| Edited passes | 0 | 3 |
+| Peak support, opening | 14.48 nN | 15.04 nN |
+| Peak support, edited | 11.19 nN | 7.66 nN |
+| Edited score | 0 | 0.34686 |
+
+On the brief, only the reverse start from rest failed after the edit. Its late speed reached 88.10% of target, below the required 90%. The earlier [hand-written edit](#ask-for-a-repair-under-steady-torque) makes larger changes and passed all four. These examples illustrate the sensitivity to the installation. Use [the complete test](#did-one-motor-repair-help) to compare methods.
+
+Run the command below from the repository to replay the fresh edit with the CPU simulator. Open `contact.html` in its output directory. Use the [first example command](#get-the-released-motor-adapter) for the other installation. The Spark replayed both cases with the base wheel and no Torch. All 16 individual pass decisions, failure lists and brake work readings matched the saved outcomes exactly on that host.
+
+```sh
+nanollm steady runs/brief-motor --example reports/motor-example.json
+```
 
 ## Read Motor League
 
@@ -465,7 +506,7 @@ print(totals)
 
 Each example has the tester's `menu` and chosen `offer`, the designer's `observation` and prompt, a 4 × 6 integer `action`, a 4 × 6 × 61 table of conditional field probabilities and four per-reply advantages. Use the six raw numbers in each entry of `codes` to index the probabilities. The action indices refer to positions in each field's allowed list. They can differ from the literal code numbers. The mean training payoff is `reward`. `physical` contains the five scores without shaping, beginning with the parent. `next_observation` is the retained machine under the current installation, at the end of the game. A new round changes the installation.
 
-Expect 288 Motor decisions, 276 Frozen and 288 Known. The first twelve decisions are shared between Motor and Frozen. The Known control uses the measured diagnosis as its first field. Exclude it from estimates of learned diagnostic accuracy. The iterator rebuilds the offers, proposals, rewards, training prompts and survival decisions. It keeps the original floating-point labels after checking consistency. The Spark checked the 288 decisions in each run, including both copies of the first twelve. The per-proposal rewards agreed exactly for Motor and Frozen. For Known, which originally ran on the Mac, the maximum discrepancy was 5.56 × 10⁻¹⁷. Every retained machine, prompt, chosen offer and vector of four advantages agreed. The tester and designer payoffs summed to zero within 1.12 × 10⁻¹⁶.
+The four training tables and their metadata take **6,541,462 bytes**. Expect 288 Motor decisions, 276 Frozen and 288 Known. The first twelve decisions are shared between Motor and Frozen. The Known control uses the measured diagnosis as its first field. Exclude it from estimates of learned diagnostic accuracy. The iterator rebuilds the offers, proposals, rewards, training prompts and survival decisions. It keeps the original floating-point labels after checking consistency. The Spark checked the 288 decisions in each run, including both copies of the first twelve. The per-proposal rewards agreed exactly for Motor and Frozen. For Known, which originally ran on the Mac, the maximum discrepancy was 5.56 × 10⁻¹⁷. Every retained machine, prompt, chosen offer and vector of four advantages agreed. The tester and designer payoffs summed to zero within 1.12 × 10⁻¹⁶.
 
 ### Compare the released machines and editors
 
@@ -480,9 +521,9 @@ atompile compare motor-league --panel live --download
 atompile compare motor-league --panel live --right speed --json
 ```
 
-The first command compares Motor with Speed on the hardware test. Expect **16** versus **14** complete installations. The `live` panel compares editors. By default it uses Motor and Supervised. Expect **179** versus **154** passing starts. It keeps the six opening frequencies fixed during resampling. Use `--right opening` to compare with the unchanged machine. Omit `--download` when repeating the comparisons offline.
+The first command compares Motor with Speed on the hardware test. Its download takes 1,909,160 bytes, including the metadata. Expect **16** versus **14** complete installations. The `live` panel compares editors and takes 986,177 bytes as a separate download. By default it uses Motor and Supervised. Expect **179** versus **154** passing starts. It keeps the six opening frequencies fixed during resampling. Use `--right opening` to compare with the unchanged machine. Omit `--download` when repeating the comparisons offline.
 
-For the [separate assignment analysis](#does-it-matter-which-installation-gets-each-repair), use three tables from `assignment`. The [reader](../src/atompile/reassignment.py) verifies that each repeated answer identifies the same machine on all 16 installations, then reconstructs the scores and the 8,192 shuffles.
+For the [separate assignment analysis](#does-it-matter-which-installation-gets-each-repair), use three tables from `assignment` (954,295 bytes including metadata). The [reader](../src/atompile/reassignment.py) verifies that each repeated answer identifies the same machine on all 16 installations, then reconstructs the scores and the 8,192 shuffles.
 
 ```python
 from pathlib import Path
@@ -502,6 +543,8 @@ print(results["rule"]["estimates"]["score"])
 ### Compare a hardware result
 
 To check a hardware result, join `members` to `panels` on **both ID and candidate**. The former maps each method to the exact machine the simulator evaluated. This also works when two methods find the same machine. Use the 192 IDs beginning with `test.` for the primary comparison. The remaining two prefixes correspond to repeats of test installations.
+
+For a full local copy, use `python scripts/download_experiments.py motor-league` from the checkout with the Hub extra. This restores 297,443,137 bytes with manifest digest `ffa1eefc8fa698320ec8e4f05ad3986ed5600708b2a5233c98b3e22d880dbb11`. The [archive check](../reports/motor-league-audit.json) recovered all 22 splits from the 848 receipts. Of the 30,488 measurement rows, 636 refer to previously measured starts in `editor`, leaving **29,852 simulations**. The read-only audit below works with that download. It needs neither the private run directory nor the 120B model.
 
 With both commitments published, the [builder](../scripts/workshop/pack_motor.py) takes the two selection digests above. The second command reconstructs the measurements, model responses, tester updates, promotions, validation decision and fine scores in a new temporary directory. It reads the deposited model responses in place of loading a checkpoint. Use the manifest digest printed by the builder as `LEAGUE`.
 

@@ -1,5 +1,5 @@
 {
-  "registry": "04c43705a63716e41f59febe74f6d45c242e65779457fdc4933ac61b915087c0",
+  "registry": "dcece449acf2503adf0e5e2e9bbbf98d7380329eb887c15217aa6e46c781efe9",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "motor-league": {
+      "archive": "efd4aeb2200d163abc54e980bd322b8339020688",
+      "public": "29cc855f9208b613a045a030b3e7b2bc49ebd21d",
+      "files": 43,
+      "bytes": 297443137,
+      "git": 21,
+      "lfs": 22,
+      "manifest": "ffa1eefc8fa698320ec8e4f05ad3986ed5600708b2a5233c98b3e22d880dbb11",
       "license_file": "LICENSE.md"
     },
     "bevel-open-loop": {
@@ -320,6 +330,16 @@
       "git": 7,
       "lfs": 2,
       "manifest": "c85e7b3637967a4c4c278021bbd9b7484cc38ea588d69dc3286dedc8af1c2a45",
+      "license_file": "LICENSE"
+    },
+    "motor-repair": {
+      "archive": "6bfec16f66b2f1946bf88f7a95e35fed76e08e37",
+      "public": "8fa062bfebd8b89e005b06ead5908d67b95366ff",
+      "files": 12,
+      "bytes": 58930242,
+      "git": 10,
+      "lfs": 2,
+      "manifest": "4b196b05bf859cfaa1cba8ab366b2967b35d6ae2cbaa13bfea6ff3374f8d6f9e",
       "license_file": "LICENSE"
     },
     "repair-reset": {

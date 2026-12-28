@@ -1,0 +1,48 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "4b196b05bf859cfaa1cba8ab366b2967b35d6ae2cbaa13bfea6ff3374f8d6f9e",
+    "files": 12,
+    "bytes": 58930242,
+    "experiment": "gpt-oss-motor-repair-v1"
+  },
+  "peft": "0.22.0",
+  "script": "957df36c788f4384fad87a91def8b963b66c21286b07b76131725001456ee3ed",
+  "parameters": 851776,
+  "zero_rows": 201027,
+  "max_error": 0.0,
+  "probes": {
+    "motor": {
+      "model.layers.35.self_attn.q_proj": {
+        "inputs": 2880,
+        "outputs": 4096,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "inputs": 2880,
+        "outputs": 512,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "inputs": 2880,
+        "outputs": 512,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "inputs": 4096,
+        "outputs": 2880,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "lm_head": {
+        "inputs": 2880,
+        "outputs": 201088,
+        "rows": 6,
+        "max_error": 0.0
+      }
+    }
+  }
+}

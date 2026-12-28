@@ -96,6 +96,15 @@ atompile compare designer-control --download
 atompile compare designer-control --right known
 ```
 
+The [steady motor comparison](motor-league.md#compare-the-released-machines-and-editors) has two distinct tests. The first fixes each chosen machine across all 192 installations. The second uses a single repair chosen by each policy for each of 96 different installations. Each command downloads only the three tables needed for its own test.
+
+```sh
+atompile compare motor-league --download
+atompile compare motor-league --panel live --download
+```
+
+The hardware study compares training under torque with training at fixed speed. The repair study compares the last torque adapter with the supervised policy it started from. Use [the training iterator](motor-league.md#build-offline-examples-for-the-same-game) for learning from this dataset. Keep `editor` and `assignment` out of training and selection. Both describe the same 96 installations, including 636 shared starts.
+
 ## Which sources supplied the training examples?
 
 The [guide](../examples/data/breakdown.html) uses the same figures. Switch the sort order between verified size, physical frame count, corrected questions and science prompts used by the model. Under **Science**, pick a task to see the sample sizes and test scores for its sources. Rebuild it from this checkout with `python scripts/breakdown.py reports --out artifacts/breakdown.html`.
@@ -462,7 +471,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 31 additional datasets and 8 experimental model releases. The Spark verified all 1,522 files, 11,416,595,259 bytes. These folders live under `artifacts/experiments`. The datasets occupy 10,873,700,090 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 32 additional datasets and 9 experimental model releases. The Spark verified all 1,577 files, 11,772,968,638 bytes. These folders live under `artifacts/experiments`. The datasets occupy 11,171,143,227 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -491,6 +500,7 @@ The [research index](../reports/experiments.json) covers 31 additional datasets 
 | [gear-balance](static-load.md#restart-data-and-verified-lineage) | 128 flexible stationary tests of fixed designs, plus 49 continuations with the same forces and restraints | Link each restart to the exact parent state and rebuild the sensitivity tests |
 | [bevel-open-loop](bevel-open-loop.md#which-drive-tracked-the-target) | Six flexible drive histories with 1,620,006 samples and 870 full atomic frames | Compare constant torque with feedback or exchange the last 23 recorded commands. Shares early states with Bevel Pitch |
 | [fixed-torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | 2,976 steady-torque starts on three hardware designs from Fixed Gears. Includes 253,518 samples | Compare motor regimes and [rebuild atomic velocities](fixed-torque.md#replay-a-launch-as-atoms) |
+| [motor-league](motor-league.md#read-motor-league) | 852 decisions with 3,408 proposals and 29,852 simulated starts over all splits | Play the [two-player game](motor-league.md#play-one-training-round), replay proposals from the recorded distributions or [compare repairs](motor-league.md#compare-the-released-machines-and-editors) |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

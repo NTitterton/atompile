@@ -1,12 +1,16 @@
 """Recorded motor actions should be directly usable with the live observation and reward API."""
 
 import copy
+from pathlib import Path
 
 import numpy as np
+import pyarrow as pa
 import pytest
 
 pytest.importorskip("gymnasium")
 pytest.importorskip("pettingzoo")
+from atompile import guide
+from atompile.snapshot import Snapshot
 from nanollm.rival import program
 from nanollm.workshop import motor_archive as archive
 from nanollm.workshop import motor_examples as examples
@@ -43,7 +47,30 @@ def test_mask_and_shape():
 def raw():
     path = archive.g.ROOT
     if not (path / "known/round-000/commit.json").exists():
-        pytest.skip("Requires the recorded training examples")
+        name = "motor-league"
+        src = Path("artifacts/experiments") / name
+        if name not in guide.read()["editions"] or not (src / "manifest.json").is_file():
+            pytest.skip("Install Motor League or retain the original training receipts")
+        # Frozen shares round zero with Motor. Known follows both in each table.
+        cfg = archive.g.settings()["search"]
+        offset = (2 * cfg["rounds"] - 1) * cfg["lanes"]
+        db = Snapshot(src, sha256=guide.read()["editions"][name]["manifest"])
+        widths = {
+            "decisions": 1,
+            "offers": cfg["offers"],
+            "replies": cfg["children"],
+            "measurements": (1 + cfg["children"]) * len(archive.g.SLOTS),
+        }
+        tables = {
+            k: pa.Table.from_batches(
+                list(db.batches(k, "train", offset=offset * w, take=cfg["lanes"] * w))
+            )
+            for k, w in widths.items()
+        }
+        assert tables["decisions"]["id"].to_pylist() == [
+            f"known.000.{i:02}" for i in range(cfg["lanes"])
+        ]
+        return tables
     data = []
     archive.play.run(
         "known",

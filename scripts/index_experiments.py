@@ -498,7 +498,67 @@ def reset_adapter(folder, reports):
     return receipt
 
 
+def motor_adapter(folder, reports):
+    data = read(reports / "motor-repair-export.json")
+    tests = read(reports / "motor-repair-peft.json")
+    loaded = read(reports / "motor-repair-transformers.json")
+    receipt = integrity.verify(folder, sha256=data["model"]["sha256"])
+    files = {
+        "settings.json": Path("configs/repair-training.json"),
+        "motor.json": Path("configs/motor-league.json"),
+        "README.md": Path("cards/motor-repair.md"),
+        "league.json": reports / "motor-online.json",
+        "selection.json": reports / "motor-edits.json",
+        "results.json": reports / "motor-repairs.json",
+    }
+    code = Path("src/nanollm/workshop")
+    sources = [
+        "workshop.adapter",
+        "posttrain.decoder",
+        "rival.program",
+        "workshop.head",
+        "workshop.motor_game",
+        "workshop.motor_play",
+        "workshop.motor_live",
+    ]
+    inputs = {k: digest(p) for k, p in files.items()}
+    record = read(reports / "motor-league-dataset.json")
+    if (
+        receipt != data["model"]
+        or receipt != tests["model"]
+        or receipt != loaded["model"]
+        or receipt["experiment"] != integrity.MOTOR_EDIT
+        or data["settings"] != inputs["motor.json"]
+        or data["settings"] != record["protocol"]
+        or data["selection"] != record["edits"]
+        or data["selection"] != inputs["selection.json"]
+        or data["results"] != inputs["results.json"]
+        or data["card"] != inputs["README.md"]
+        or any(digest(folder / k) != v for k, v in inputs.items())
+        or data["models"] != read(files["selection.json"])["models"]
+        or data["models"]["updates"] != inputs["league.json"]
+        or data["models"]["motor"] != digest(folder / "compact/motor.safetensors")
+        or data["models"]["motor"] != read(files["league.json"])["adapter"]
+        or data["sources"] != repair_sources(sources)
+        or data["export"] != digest(code / "motor_publication.py")
+        or loaded["reader"] != digest(code / "motor_editor.py")
+        or loaded["script"] != digest(Path("scripts/workshop/export_motor.py"))
+        or loaded["probe"] != digest(Path("scripts/workshop/hf_probe.py"))
+        or set(loaded["factors"]) != {"motor"}
+        or len(loaded["factors"]["motor"]) != 10
+        or set(loaded["prompts"]) != {"motor"}
+        or len(loaded["prompts"]["motor"]) != 1
+        or tests["script"] != digest(code / "peft_check.py")
+        or tests["parameters"] != 851776
+        or tests["zero_rows"] != 201027
+    ):
+        raise ValueError("Changed torque editor, targets or PEFT weights")
+    return receipt
+
+
 def adapter(folder, name, reports, machines, robust):
+    if name == "motor-repair":
+        return motor_adapter(folder, reports)
     if name == "repair-reset":
         return reset_adapter(folder, reports)
     if name == "repair-credit":
@@ -1544,6 +1604,111 @@ def open_dataset(folder, reports, record, receipt):
         raise ValueError("Different prescribed drive data or verification")
 
 
+def motor_dataset(folder, reports, record, receipt):
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("repair-training", "rivals", "fixed-torque", "designer-control")
+        },
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        "repair-league.json": reports / "repair-league.json",
+        "repair-supervised.json": reports / "repair-supervised.json",
+        "plan.json": Path("configs/motor-league.json"),
+        "motor.json": reports / "motor-online.json",
+        "known.json": reports / "motor-known.json",
+        "frozen.json": reports / "motor-frozen.json",
+        "hardware-selection.json": reports / "motor-selection.json",
+        "hardware-results.json": reports / "motor-comparison.json",
+        "editor-actions.json": reports / "motor-edits.json",
+        "editor-results.json": reports / "motor-repairs.json",
+        "reassignment.json": Path("configs/motor-reassignment.json"),
+        "assignment-results.json": reports / "motor-reassignment.json",
+    }
+    pins = {k: digest(p) for k, p in paths.items()}
+    results = read(paths["hardware-results.json"])
+    chosen = read(paths["hardware-selection.json"])
+    edits = read(paths["editor-results.json"])
+    jobs = read(paths["editor-actions.json"])
+    assignment = read(paths["assignment-results.json"])
+    scripts = repair_sources(
+        [
+            "workshop." + s
+            for s in (
+                "motor_game",
+                "motor_play",
+                "motor_panels",
+                "motor_live",
+                "constant_results",
+                "motor_reassignment",
+            )
+        ]
+        + ["rival.archive", "rival.package"]
+    )
+    scripts["modules"]["atompile.reassignment"] = digest(Path("src/atompile/reassignment.py"))
+    code = digest(Path("src/nanollm/workshop/motor_archive.py"))
+    counts = read(folder / "manifest.json")["counts"]
+    proof = read(reports / "motor-league-audit.json")
+    physical = dict(
+        validation=results["validation_launches"],
+        test=results["test_launches"],
+        editor=edits["prompts"]["launches"] + edits["fine"]["launches"],
+        assignment=272 * 4,
+    )
+    expected = {
+        k: dict(train=n) for k, n in dict(decisions=852, replies=3408, offers=27264).items()
+    }
+    expected.update(
+        measurements=dict(train=17040, **physical),
+        panels={k: v // 4 for k, v in physical.items()},
+        members=dict(
+            validation=(12 * 4 + 6 + 3) * 24, test=248 * 8, editor=96 * 5, assignment=96 * 18
+        ),
+        edits=dict(editor=288),
+        receipts=dict(train=290, validation=24, test=248, editor=204, assignment=82),
+    )
+    details = dict(
+        selection=pins["hardware-selection.json"],
+        edits=pins["editor-actions.json"],
+        protocol=pins["plan.json"],
+        package=code,
+        counts=counts,
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            **details,
+            scripts=scripts,
+            card=digest(Path("cards/motor-league.md")),
+            sources=pins,
+        )
+        or any(digest(folder / "provenance" / k) != v for k, v in pins.items())
+        or proof != dict(dataset=receipt["sha256"], **details, reports=pins)
+        or counts != expected
+        or results["training_launches"] != 17040
+        or len(chosen["winners"]) != 8
+        or results["primary"]["installations"] != 192
+        or results["selection"] != details["selection"]
+        or results["deployments"] != chosen["winners"]
+        or edits["selection"] != details["edits"]
+        or edits["comparison"]["installations"] != 96
+        or assignment["protocol"] != pins["reassignment.json"]
+        or assignment["edits"] != details["edits"]
+        or assignment["live"]["receipts"] != edits["fine"]["receipts"]
+        or assignment["additional"]["launches"] != 452
+        or abs(assignment["results"]["score"]["motor"] - edits["fine"]["arms"]["motor"]["score"])
+        > 1e-11
+        or len(jobs["requests"]) != 96
+        or jobs["models"] != edits["models"]
+        or edits["models"]["updates"] != pins["motor.json"]
+        or edits["models"]["reference"] != pins["repair-league.json"]
+        or any(read(paths[k + ".json"])["launches"] != 5760 for k in ("motor", "known", "frozen"))
+    ):
+        raise ValueError("Inconsistent motor experiment or incomplete physical measurements")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -1559,6 +1724,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "motor-league": read(reports / "motor-league-dataset.json"),
         "bevel-open-loop": read(reports / "bevel-open-loop-dataset.json"),
         "designer-control": read(reports / "designer-control-dataset.json"),
         "repair-episodes": read(reports / "repair-episodes-dataset.json")["dataset"],
@@ -1613,6 +1779,7 @@ def index(root, reports):
     open_dataset(
         root / "bevel-open-loop", reports, records["bevel-open-loop"], out["bevel-open-loop"]
     )
+    motor_dataset(root / "motor-league", reports, records["motor-league"], out["motor-league"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

@@ -1,0 +1,69 @@
+{
+  "audit": "Transformers layout and tokenizer. No base weights or prediction.",
+  "model": {
+    "kind": "adapter",
+    "sha256": "4b196b05bf859cfaa1cba8ab366b2967b35d6ae2cbaa13bfea6ff3374f8d6f9e",
+    "files": 12,
+    "bytes": 58930242,
+    "experiment": "gpt-oss-motor-repair-v1"
+  },
+  "config": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+  "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+  "transformers": "5.27.1",
+  "peft": "0.22.0",
+  "prompts": {
+    "motor": [
+      {
+        "tokens": 874,
+        "sha256": "08ab9b33bdea4ae8818ca81d70840b02d81b6a32358b0d22d1756483bba522be"
+      }
+    ]
+  },
+  "factors": {
+    "motor": {
+      "base_model.model.lm_head.lora_A.weight": [
+        64,
+        2880
+      ],
+      "base_model.model.lm_head.lora_B.weight": [
+        201088,
+        64
+      ],
+      "base_model.model.model.layers.35.self_attn.k_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.k_proj.lora_B.weight": [
+        512,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.o_proj.lora_A.weight": [
+        32,
+        4096
+      ],
+      "base_model.model.model.layers.35.self_attn.o_proj.lora_B.weight": [
+        2880,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.q_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.q_proj.lora_B.weight": [
+        4096,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.v_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.v_proj.lora_B.weight": [
+        512,
+        32
+      ]
+    }
+  },
+  "reader": "c357a3aceb0a069a161fa9b3fe77f35194d26dbb5c19bff957c2603f510abd6a",
+  "probe": "0e2900256e3e312dd8e329631050faff5591b59d2f4473430aeba677b62a7c52",
+  "script": "9e10a4428efa9b11cdde2c4cda7dfbca6c166140d862ebc1b17f219b6ba7bf15"
+}
