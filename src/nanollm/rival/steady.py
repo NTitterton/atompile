@@ -17,7 +17,8 @@ from scipy.spatial import cKDTree
 
 from atompile import resources
 from atompile.fetch import atomic_json, digest
-from nanollm.gears import duty, joint, tandem
+from nanollm import demo
+from nanollm.gears import duty, joint, tandem, turn_live
 from nanollm.transmission import torque
 
 from . import bench, command, game, program, session
@@ -305,13 +306,31 @@ def show(result):
             print(f"  {name:<14} {text}")
 
 
+def prepare(work):
+    """Stage the steady motor without changing the pinned fixed-speed simulator."""
+    session.configure()
+    src = resources.DRIVE_PREVIEW.parents[2]
+    demo.kernels(work, steady=True)
+    for file in (
+        *[resources.DRIVE_PREVIEW.with_name(k + ".mmp.gz") for k in joint.KEYS],
+        resources.MOORE_NOTICE,
+        src / turn_live.RECIPES,
+        game.CONFIG,
+    ):
+        target = work / file.relative_to(src)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file, target)
+
+
 def run(args):
     dest = args.dest
     if dest.exists() or dest.is_symlink():
         raise FileExistsError("Use a new output folder")
     packet = request(args)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=dest.parent) as tmp, bench.workshop(steady=True) as work:
+    with TemporaryDirectory(dir=dest.parent) as tmp, TemporaryDirectory() as scratch:
+        work = Path(scratch)
+        prepare(work)
         folder = Path(tmp).resolve() / "run"
         child = "import sys;sys.path.insert(0,'.');from nanollm.rival.steady import worker;worker()"
         subprocess.run(

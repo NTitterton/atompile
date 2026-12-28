@@ -145,6 +145,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [bevel-flex](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-flex) | Recover [AIREBO forces](docs/bevel-flex.md#did-the-selected-mounting-reduce-the-force-after-relaxation) before and after relaxation, 519 MB |
 | [edited-fields](https://huggingface.co/datasets/nicktitterton/atompile/tree/edited-fields) | Compare 14 [edits to two rotors](docs/joint-design.md#read-the-edited-atom-positions) against the intact pair at 9,172,800 poses each, 3.86 GB |
 | [rivals](https://huggingface.co/datasets/nicktitterton/atompile/tree/rivals) | [Read each proposed repair](docs/rivals.md#read-and-replay-the-release) or replay all twelve training histories |
+| [repair-episodes](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-episodes) | [Trace short episodes](docs/repair-training.md#reconstruct-the-two-round-games), merge with Repairs or compare 288 two-edit sessions |
 | [edit-credit](https://huggingface.co/datasets/nicktitterton/atompile/tree/edit-credit) | [Study edit labels and preferences](docs/repair-credit.md#replay-the-released-comparisons) and compare five policies with and without simulator feedback |
 | [repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs) | [Analyze each edit](docs/repair-training.md#replay-the-data-without-a-gpu) from GPT-OSS self-play and replay the two-step comparison on unfamiliar installations |
 | [joint-design](https://huggingface.co/datasets/nicktitterton/atompile/tree/joint-design) | Use [measured payoffs](docs/joint-design.md#play-the-joint-design-game) for edited gears and 2,576 test decisions, 10.69 MB |
@@ -162,6 +163,8 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [matched](https://huggingface.co/datasets/nicktitterton/atompile/tree/matched) | Compare questions with the same element patterns and different correct answers |
 
 The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/rival-policies) contains the CPU designers and testers. Use a [fixed load and speed](docs/rivals.md#stress-a-transmission-at-a-fixed-duty) to challenge your own installation. To train a language model on the game, [export just the worked repairs and preferences](docs/rivals.md#train-on-changes-that-worked-as-written) from Rivals.
+
+The [repair-reset branch](https://huggingface.co/nicktitterton/nanollm/tree/repair-reset) contains the GPT-OSS-120B adapter from [short self-play episodes](docs/repair-training.md#use-the-model-trained-with-resets). Start with its own `example.json` and `--policy reset`. [Repair Episodes](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-episodes) and Repairs share two training rounds. See [which examples can be combined](docs/data.md#which-repair-examples-can-be-combined).
 
 The [repair-credit branch](https://huggingface.co/nicktitterton/nanollm/tree/repair-credit) contains three alternative GPT-OSS-120B adapters. [Load Gain, Random or Preference](docs/repair-credit.md#export-one-adapter-per-policy) to reproduce the training comparison. Edit Credit and Repairs reuse evaluation sessions. Keep all variants of a request in the same split.
 

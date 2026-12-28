@@ -1,5 +1,8 @@
 """Reproduce every placement, the simulator API requests and comparisons from the package."""
 
+import json
+from pathlib import Path
+
 import pytest
 from test_permanent import selected as selected
 
@@ -11,6 +14,13 @@ from nanollm.rival import game
 from nanollm.workshop import fixed_gears as files
 from nanollm.workshop import permanent as study
 from nanollm.workshop import permanent_results as stats
+
+
+def test_fixed_gears_sources_match_published_receipt():
+    """Catch edits to the measured simulator even in a checkout without the Parquet files."""
+    record = json.loads(Path("reports/fixed-gears-dataset.json").read_bytes())
+    assert files.scripts() == record["scripts"]
+    assert files.sources() == record["sources"]
 
 
 def test_all_selections_reconstruct_without_simulation(tmp_path, selected, monkeypatch):

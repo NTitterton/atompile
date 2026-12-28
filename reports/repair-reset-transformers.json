@@ -1,0 +1,72 @@
+{
+  "audit": "Transformers module layout and tokenizer only. No base weights or inference.",
+  "model": {
+    "kind": "adapter",
+    "sha256": "ff2b0440fb27c29c50493ae9e488ae47bfdb79ae280cfdb43dd65ccfdcead793",
+    "files": 12,
+    "bytes": 58625908,
+    "experiment": "gpt-oss-repair-reset-v1"
+  },
+  "config": "933aeb666a3fd851133ddd7686414f369bc564c4185fb5704416550879f10566",
+  "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+  "peft": "0.22.0",
+  "transformers": "5.27.1",
+  "prompts": {
+    "reset": [
+      {
+        "tokens": 809,
+        "sha256": "829d346e11c630f4c45dc63c3decfac4ab37cb04bc1b21de8fac469d04faa6e0"
+      },
+      {
+        "tokens": 821,
+        "sha256": "edb54ea00130e9b82ba26ff5e0fe765eaf96457e556ce819ac6786cf66f86da4"
+      }
+    ]
+  },
+  "factors": {
+    "reset": {
+      "base_model.model.lm_head.lora_A.weight": [
+        64,
+        2880
+      ],
+      "base_model.model.lm_head.lora_B.weight": [
+        201088,
+        64
+      ],
+      "base_model.model.model.layers.35.self_attn.k_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.k_proj.lora_B.weight": [
+        512,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.o_proj.lora_A.weight": [
+        32,
+        4096
+      ],
+      "base_model.model.model.layers.35.self_attn.o_proj.lora_B.weight": [
+        2880,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.q_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.q_proj.lora_B.weight": [
+        4096,
+        32
+      ],
+      "base_model.model.model.layers.35.self_attn.v_proj.lora_A.weight": [
+        32,
+        2880
+      ],
+      "base_model.model.model.layers.35.self_attn.v_proj.lora_B.weight": [
+        512,
+        32
+      ]
+    }
+  },
+  "reader": "650a5ab3df3504618c39004a21a20f13e34a191a8ed9e3b1a3f51c905fdf80cc",
+  "script": "0e2900256e3e312dd8e329631050faff5591b59d2f4473430aeba677b62a7c52"
+}

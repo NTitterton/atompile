@@ -427,7 +427,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 28 additional datasets and 7 experimental model releases. Both hosts verified all 1,419 files, 10,501,235,234 bytes. These folders live under `artifacts/experiments`. The datasets occupy 10,016,965,973 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 29 additional datasets and 8 experimental model releases. Both hosts verified all 1,460 files, 10,587,996,342 bytes. These folders live under `artifacts/experiments`. The datasets occupy 10,045,101,173 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -444,6 +444,7 @@ The [research index](../reports/experiments.json) covers 28 additional datasets 
 | [bevel-flex](bevel-flex.md#read-the-contact-pairs) | 387 initial structures, 766 minimized structures and 11,595,708 force vectors | Study the effect of relaxing both gears and bearings at a frozen shaft angle |
 | [edited-fields](joint-design.md#read-the-edited-atom-positions) | 15 gear pairs, 137,592,000 stationary poses and 227,700 motion estimates | Reconstruct each cut and learn how changes to the teeth affect force and torque |
 | [rivals](rivals.md#read-and-replay-the-release) | 3,456 design decisions, 110,592 offered installations and 69,120 training launches split by seed | Compare local, frozen, direct and self-play strategies or build supervised repair examples |
+| [repair-episodes](repair-training.md#reconstruct-the-two-round-games) | 288 decisions in two-round episodes, 24 shared with Repairs, and 288 test sessions across three policies | Join by `shared_id` for the two common rounds. Compare the last 96 requests by installation index |
 | [edit-credit](repair-credit.md#replay-the-released-comparisons) | 2,304 prompts with two masks, 288 groups of competing replies, 99 preference pairs and 480 evaluation sessions | Compare which examples teach a successful edit and measure the value of readings on transfer |
 | [repairs](repair-training.md#replay-the-data-without-a-gpu) | 288 self-play decisions, 1,152 replies, 5,760 training launches, 1,248 two-edit sessions across policies | Study the influence of simulator feedback, or recover the exact commands and compare transfer on 192 requests |
 | [joint-design](joint-design.md#play-the-joint-design-game) | 320 gear briefs, 21,932 direct launches, two eight-way choices with four measured stresses | Train a designer and a tester, or reconstruct each seated assembly |
@@ -491,6 +492,29 @@ python scripts/repair_coverage.py --verify
 ```
 
 `shared_distinct` counts distinct values held in common. `rows_seen` counts every matching row, including repeats. A build includes both cuts, span, axial offset and register. An installation includes all five continuous settings and the starting tooth. Duty keeps only load and pitch time. A case combines a build with an installation. Prompt comparisons use the exact strings before tokenization. Policies without a text observation contribute to the physical counts only. Even if exact overlaps are absent, two nearby installations can behave alike. The six initial machines are deliberately familiar.
+
+#### How many requests are distinct?
+
+The [four releases together](../reports/repair-coverage.json) give **2,856 training decisions** after accounting for common rounds and relabeling. They cover 2,755 distinct combinations of machine and installation. Duplicates can carry different actions or labels. The validation seed adds 1,152 decisions on 1,114 distinct cases.
+
+| Training source | Decisions to count | Distinct builds | Distinct installations | Distinct cases |
+| --- | ---: | ---: | ---: | ---: |
+| Rivals supervision | 2,304 | 1,551 | 987 | 2,217 |
+| Repairs self-play | 288 | 64 | 288 | 288 |
+| Additional Repair Episodes | 264 | 70 | 264 | 264 |
+| Combined after grouping | 2,856 | 1,668 | 1,374 | 2,755 |
+
+**The test changes the installation while reusing known hardware.** All 192 openings use one of six builds seen in training or validation. None of the 192 installations or load and speed pairs is an exact match. Across 4,032 attempts, 3,221 begin with a familiar build. Those attempts include different policies and two consecutive proposals on the same request. Use the request as the unit for comparing policies. Keep all records of the same installation in the same split.
+
+The check uses 147 files totaling **7,803,322 bytes** with licenses and metadata. We verified the result on a fresh anonymous download and again offline. Use the [checkout with the Hub extra](../RELEASE.md#download-selected-tables) so the commands use the published revisions recorded for these four releases.
+
+```sh
+python scripts/download_tables.py rivals --table decisions train --table decisions validation --limit-mb 4
+python scripts/download_tables.py repairs --table decisions train --table sessions test --table edits test --limit-mb 4
+python scripts/download_tables.py edit-credit --table supervision train --table preferences train --table sessions test --table edits test --limit-mb 4
+python scripts/download_tables.py repair-episodes --table decisions train --table sessions test --table edits test --limit-mb 4
+python scripts/repair_coverage.py --root artifacts/tables --verify
+```
 
 ### Follow the first repair from prompt to launch
 

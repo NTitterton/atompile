@@ -21,6 +21,12 @@ After [supervised learning](https://github.com/NTitterton/atompile/blob/main/doc
 
 [Study design](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#does-returning-to-the-starting-machines-help) · [Training record](league.json) · [Committed choices](selection.json) · [Paired tests](results.json)
 
+## How did it do?
+
+On 96 requests with a changed installation, the reset policy passed 286 of 384 starts. The uninterrupted policy passed 249 and the supervised adapter passed 246. The paired score gain over uninterrupted self-play was 0.05174 with a 90% interval of [0.03072, 0.07442]. The policies differed on 12 decisions and the reset policy scored higher on all 12. They transferred exactly the same work on the 249 starts they both passed.
+
+**A simple rule reproduced all 96 choices.** Keep the opening mounting and try the intact driver with cut 059 on the follower. Make the switch only if the score improves on the first installation. Always installing that pair passed 313 starts after remounting. This [control](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#did-the-reset-policy-reproduce-a-single-cut-rule) uses knowledge of the family. The experiment shows a benefit of short training episodes for this adapter. It gives no evidence of general repair skill across unseen gear families.
+
 ## Try a repair
 
 Use the [project checkout](https://github.com/NTitterton/atompile) with the Hub and training extras. The first example uses saved commands from session 96, the first request in this comparison. The CPU simulator remeasures all three machines. To ask the model for new commands, follow the [GPU instructions](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#export-and-load-the-adapter) and use the second command block.

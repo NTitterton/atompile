@@ -29,6 +29,8 @@ Keep all test rows out of training. Sessions 96–191 compare the two self-play 
 
 `sessions`, `edits` and `attempts` record the two-step searches at 20 fs. Each of `deployed` and `trials` includes the opening and three selected machines on the original and the transfer installation at 5 fs. Multiple policies can share a measurement. The [audit](https://github.com/NTitterton/atompile/blob/main/scripts/workshop/pack_reset.py) uses `receipts` and the original control records in Repairs to reconstruct the decisions and paired analysis.
 
+On changed installations, the [reset model](https://huggingface.co/nicktitterton/nanollm/tree/repair-reset) passed 286 of 384 starts and the uninterrupted model passed 249. The paired score difference was +0.05174, with a 90% interval of [0.03072, 0.07442]. A rule that tries cuts 000/059 at the starting mounting and adopts them only on improvement selected exactly the same 96 machines as the reset model. [See the comparison with always installing those cuts](https://github.com/NTitterton/atompile/blob/main/docs/repair-training.md#did-the-reset-policy-reproduce-a-single-cut-rule).
+
 {{COUNTS}}
 
 ## Coordinates and units

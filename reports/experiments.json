@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "repair-episodes": {
+      "kind": "dataset",
+      "sha256": "f85cc6f54018886f90f3845214a62c6092416bd2cc225f820a0b451797f20790",
+      "files": 29,
+      "bytes": 28135200
+    },
     "fixed-torque": {
       "kind": "dataset",
       "sha256": "5aa63e0046a620bf73b6840caba9e9b6cf1c94b85e20334291800ff09b35d3ec",
@@ -177,6 +183,13 @@
       "bytes": 10769109,
       "experiment": "joint-design-head-v1"
     },
+    "repair-reset": {
+      "kind": "adapter",
+      "sha256": "ff2b0440fb27c29c50493ae9e488ae47bfdb79ae280cfdb43dd65ccfdcead793",
+      "files": 12,
+      "bytes": 58625908,
+      "experiment": "gpt-oss-repair-reset-v1"
+    },
     "repair-credit": {
       "kind": "adapter",
       "sha256": "ac2393291987914a39937d16e9c03ebc6c07c2e2ad2d8682ae513b7214607e54",
@@ -220,6 +233,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 1419,
-  "bytes": 10501235234
+  "files": 1460,
+  "bytes": 10587996342
 }

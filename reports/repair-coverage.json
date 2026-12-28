@@ -1,0 +1,851 @@
+{
+  "manifests": {
+    "rivals": "023a7e4693a9d847e8fda21900a5ddf77dfbca247ea4986f48546b45152e2a3b",
+    "repairs": "355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f",
+    "edit-credit": "35f3e1110d27db8815fd42c9ff85330159a104828ff1bdb3cc00950c4797aaa2",
+    "repair-episodes": "f85cc6f54018886f90f3845214a62c6092416bd2cc225f820a0b451797f20790"
+  },
+  "decisions": {
+    "supervision": {
+      "rows": 2304,
+      "distinct": {
+        "cuts": 136,
+        "build": 1551,
+        "installation": 987,
+        "duty": 987,
+        "case": 2217,
+        "prompt": 2217
+      }
+    },
+    "league": {
+      "rows": 288,
+      "distinct": {
+        "cuts": 13,
+        "build": 64,
+        "installation": 288,
+        "duty": 288,
+        "case": 288,
+        "prompt": 288
+      }
+    },
+    "episodes": {
+      "rows": 264,
+      "distinct": {
+        "cuts": 12,
+        "build": 70,
+        "installation": 264,
+        "duty": 264,
+        "case": 264,
+        "prompt": 264
+      }
+    }
+  },
+  "combined": {
+    "rows": 2856,
+    "distinct": {
+      "cuts": 139,
+      "build": 1668,
+      "installation": 1374,
+      "duty": 1374,
+      "case": 2755,
+      "prompt": 2755
+    }
+  },
+  "validation_vs_training": {
+    "rows": 1152,
+    "distinct": {
+      "cuts": 57,
+      "build": 772,
+      "installation": 500,
+      "duty": 500,
+      "case": 1114,
+      "prompt": 1114
+    },
+    "shared_distinct": {
+      "cuts": 39,
+      "build": 6,
+      "installation": 0,
+      "duty": 0,
+      "case": 0,
+      "prompt": 0
+    },
+    "rows_seen": {
+      "cuts": 1061,
+      "build": 35,
+      "installation": 0,
+      "duty": 0,
+      "case": 0,
+      "prompt": 0
+    }
+  },
+  "requests_vs_training_and_validation": {
+    "rows": 192,
+    "distinct": {
+      "cuts": 5,
+      "build": 6,
+      "installation": 192,
+      "duty": 192,
+      "case": 192,
+      "prompt": 0
+    },
+    "shared_distinct": {
+      "cuts": 5,
+      "build": 6,
+      "installation": 0,
+      "duty": 0,
+      "case": 0,
+      "prompt": 0
+    },
+    "rows_seen": {
+      "cuts": 192,
+      "build": 192,
+      "installation": 0,
+      "duty": 0,
+      "case": 0,
+      "prompt": 0
+    }
+  },
+  "attempts_vs_training_and_validation": {
+    "rows": 4032,
+    "distinct": {
+      "cuts": 225,
+      "build": 525,
+      "installation": 192,
+      "duty": 192,
+      "case": 1181,
+      "prompt": 1342
+    },
+    "shared_distinct": {
+      "cuts": 47,
+      "build": 20,
+      "installation": 0,
+      "duty": 0,
+      "case": 0,
+      "prompt": 0
+    },
+    "rows_seen": {
+      "cuts": 3689,
+      "build": 3221,
+      "installation": 0,
+      "duty": 0,
+      "case": 0,
+      "prompt": 0
+    }
+  },
+  "strategies": {
+    "base.first": {
+      "sessions": 96,
+      "repeated_prompt": 2,
+      "repeat_changed_code": 2,
+      "different_first_build": 94,
+      "new_second_build": 96,
+      "selected_first": 3,
+      "selected_second": 3,
+      "rows": 192,
+      "distinct": {
+        "cuts": 15,
+        "build": 45,
+        "installation": 96,
+        "duty": 96,
+        "case": 190,
+        "prompt": 190
+      },
+      "shared_distinct": {
+        "cuts": 7,
+        "build": 6,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 123,
+        "build": 98,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "blind.first": {
+      "sessions": 96,
+      "repeated_prompt": 11,
+      "repeat_changed_code": 6,
+      "different_first_build": 85,
+      "new_second_build": 88,
+      "selected_first": 4,
+      "selected_second": 2,
+      "rows": 192,
+      "distinct": {
+        "cuts": 56,
+        "build": 82,
+        "installation": 96,
+        "duty": 96,
+        "case": 181,
+        "prompt": 181
+      },
+      "shared_distinct": {
+        "cuts": 10,
+        "build": 6,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 130,
+        "build": 107,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "blind.second": {
+      "sessions": 96,
+      "repeated_prompt": 8,
+      "repeat_changed_code": 5,
+      "different_first_build": 88,
+      "new_second_build": 89,
+      "selected_first": 2,
+      "selected_second": 3,
+      "rows": 192,
+      "distinct": {
+        "cuts": 65,
+        "build": 88,
+        "installation": 96,
+        "duty": 96,
+        "case": 184,
+        "prompt": 184
+      },
+      "shared_distinct": {
+        "cuts": 11,
+        "build": 6,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 128,
+        "build": 104,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "blind_league.first": {
+      "sessions": 96,
+      "repeated_prompt": 51,
+      "repeat_changed_code": 1,
+      "different_first_build": 45,
+      "new_second_build": 2,
+      "selected_first": 25,
+      "selected_second": 1,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 11,
+        "installation": 96,
+        "duty": 96,
+        "case": 141,
+        "prompt": 141
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 191,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "blind_sft.first": {
+      "sessions": 96,
+      "repeated_prompt": 65,
+      "repeat_changed_code": 2,
+      "different_first_build": 31,
+      "new_second_build": 1,
+      "selected_first": 21,
+      "selected_second": 1,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 96,
+        "duty": 96,
+        "case": 127,
+        "prompt": 127
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 192,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "gain.first": {
+      "sessions": 96,
+      "repeated_prompt": 18,
+      "repeat_changed_code": 1,
+      "different_first_build": 78,
+      "new_second_build": 36,
+      "selected_first": 32,
+      "selected_second": 17,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 17,
+        "installation": 96,
+        "duty": 96,
+        "case": 174,
+        "prompt": 174
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 14,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 177,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "league.first": {
+      "sessions": 96,
+      "repeated_prompt": 42,
+      "repeat_changed_code": 10,
+      "different_first_build": 54,
+      "new_second_build": 5,
+      "selected_first": 33,
+      "selected_second": 4,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 96,
+        "duty": 96,
+        "case": 150,
+        "prompt": 150
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 192,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "league.second": {
+      "sessions": 96,
+      "repeated_prompt": 44,
+      "repeat_changed_code": 7,
+      "different_first_build": 52,
+      "new_second_build": 1,
+      "selected_first": 27,
+      "selected_second": 1,
+      "rows": 192,
+      "distinct": {
+        "cuts": 6,
+        "build": 11,
+        "installation": 96,
+        "duty": 96,
+        "case": 148,
+        "prompt": 148
+      },
+      "shared_distinct": {
+        "cuts": 6,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 191,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "local.first": {
+      "sessions": 96,
+      "repeated_prompt": 0,
+      "repeat_changed_code": 0,
+      "different_first_build": 90,
+      "new_second_build": 92,
+      "selected_first": 14,
+      "selected_second": 13,
+      "rows": 192,
+      "distinct": {
+        "cuts": 32,
+        "build": 93,
+        "installation": 96,
+        "duty": 96,
+        "case": 186,
+        "prompt": 0
+      },
+      "shared_distinct": {
+        "cuts": 19,
+        "build": 12,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 179,
+        "build": 108,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "local.second": {
+      "sessions": 96,
+      "repeated_prompt": 0,
+      "repeat_changed_code": 0,
+      "different_first_build": 94,
+      "new_second_build": 89,
+      "selected_first": 25,
+      "selected_second": 5,
+      "rows": 192,
+      "distinct": {
+        "cuts": 40,
+        "build": 98,
+        "installation": 96,
+        "duty": 96,
+        "case": 190,
+        "prompt": 0
+      },
+      "shared_distinct": {
+        "cuts": 20,
+        "build": 7,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 172,
+        "build": 99,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "preference.first": {
+      "sessions": 96,
+      "repeated_prompt": 36,
+      "repeat_changed_code": 1,
+      "different_first_build": 60,
+      "new_second_build": 3,
+      "selected_first": 30,
+      "selected_second": 3,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 11,
+        "installation": 96,
+        "duty": 96,
+        "case": 156,
+        "prompt": 156
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 183,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "random.first": {
+      "sessions": 96,
+      "repeated_prompt": 39,
+      "repeat_changed_code": 4,
+      "different_first_build": 57,
+      "new_second_build": 6,
+      "selected_first": 32,
+      "selected_second": 5,
+      "rows": 192,
+      "distinct": {
+        "cuts": 6,
+        "build": 11,
+        "installation": 96,
+        "duty": 96,
+        "case": 153,
+        "prompt": 153
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 188,
+        "build": 188,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "readings.first": {
+      "sessions": 96,
+      "repeated_prompt": 6,
+      "repeat_changed_code": 3,
+      "different_first_build": 90,
+      "new_second_build": 85,
+      "selected_first": 4,
+      "selected_second": 6,
+      "rows": 192,
+      "distinct": {
+        "cuts": 58,
+        "build": 84,
+        "installation": 96,
+        "duty": 96,
+        "case": 186,
+        "prompt": 186
+      },
+      "shared_distinct": {
+        "cuts": 13,
+        "build": 7,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 138,
+        "build": 103,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "readings.second": {
+      "sessions": 96,
+      "repeated_prompt": 12,
+      "repeat_changed_code": 7,
+      "different_first_build": 84,
+      "new_second_build": 78,
+      "selected_first": 1,
+      "selected_second": 5,
+      "rows": 192,
+      "distinct": {
+        "cuts": 55,
+        "build": 78,
+        "installation": 96,
+        "duty": 96,
+        "case": 180,
+        "prompt": 180
+      },
+      "shared_distinct": {
+        "cuts": 10,
+        "build": 7,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 137,
+        "build": 109,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "reset.second": {
+      "sessions": 96,
+      "repeated_prompt": 32,
+      "repeat_changed_code": 0,
+      "different_first_build": 64,
+      "new_second_build": 0,
+      "selected_first": 40,
+      "selected_second": 0,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 96,
+        "duty": 96,
+        "case": 160,
+        "prompt": 160
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 192,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "rule.first": {
+      "sessions": 96,
+      "repeated_prompt": 0,
+      "repeat_changed_code": 0,
+      "different_first_build": 80,
+      "new_second_build": 80,
+      "selected_first": 27,
+      "selected_second": 25,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 11,
+        "installation": 96,
+        "duty": 96,
+        "case": 176,
+        "prompt": 0
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 7,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 128,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "rule.second": {
+      "sessions": 96,
+      "repeated_prompt": 0,
+      "repeat_changed_code": 0,
+      "different_first_build": 80,
+      "new_second_build": 80,
+      "selected_first": 35,
+      "selected_second": 24,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 11,
+        "installation": 96,
+        "duty": 96,
+        "case": 176,
+        "prompt": 0
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 7,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 128,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "sft.first": {
+      "sessions": 96,
+      "repeated_prompt": 47,
+      "repeat_changed_code": 7,
+      "different_first_build": 49,
+      "new_second_build": 8,
+      "selected_first": 28,
+      "selected_second": 5,
+      "rows": 192,
+      "distinct": {
+        "cuts": 6,
+        "build": 12,
+        "installation": 96,
+        "duty": 96,
+        "case": 145,
+        "prompt": 145
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 190,
+        "build": 190,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "sft.second": {
+      "sessions": 96,
+      "repeated_prompt": 53,
+      "repeat_changed_code": 10,
+      "different_first_build": 43,
+      "new_second_build": 6,
+      "selected_first": 22,
+      "selected_second": 4,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 96,
+        "duty": 96,
+        "case": 139,
+        "prompt": 139
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 192,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "supervised.first": {
+      "sessions": 96,
+      "repeated_prompt": 0,
+      "repeat_changed_code": 0,
+      "different_first_build": 64,
+      "new_second_build": 1,
+      "selected_first": 40,
+      "selected_second": 1,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 14,
+        "installation": 96,
+        "duty": 96,
+        "case": 160,
+        "prompt": 0
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 173,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    },
+    "supervised.second": {
+      "sessions": 96,
+      "repeated_prompt": 0,
+      "repeat_changed_code": 0,
+      "different_first_build": 64,
+      "new_second_build": 1,
+      "selected_first": 38,
+      "selected_second": 0,
+      "rows": 192,
+      "distinct": {
+        "cuts": 5,
+        "build": 13,
+        "installation": 96,
+        "duty": 96,
+        "case": 160,
+        "prompt": 0
+      },
+      "shared_distinct": {
+        "cuts": 5,
+        "build": 10,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      },
+      "rows_seen": {
+        "cuts": 192,
+        "build": 176,
+        "installation": 0,
+        "duty": 0,
+        "case": 0,
+        "prompt": 0
+      }
+    }
+  }
+}

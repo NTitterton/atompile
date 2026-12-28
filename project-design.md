@@ -91,7 +91,7 @@ Three questions call for different experiments.
 | Can one machine work across many installations? | The twelve final builds | [Choose one](docs/permanent.md#select-the-machines) by mean validation score, freeze its cuts and mounting and use it on every test installation. |
 | Did updating the designer help the search? | A validation winner from each search | [Match the launch budgets](docs/controls.md). Freeze only the supervised designer in one run, let both testers learn, and compare with two local searches. |
 
-The uninterrupted training run lets each surviving machine compete again in the next round. [Two-round episodes](docs/repair-training.md#does-returning-to-the-starting-machines-help) instead restore the opening machines every other round while both players keep learning. Report how often the proposals differ, how many edits survive and how well the resulting policy transfers. More varied proposals create learning opportunities. They do not guarantee better repairs.
+The uninterrupted training run lets each surviving machine compete again in the next round. [Two-round episodes](docs/repair-training.md#does-returning-to-the-starting-machines-help) instead restore the opening machines every other round while both players keep learning. The number of decisions with four physically identical proposals fell from 133 to 46 of 288. Transfer improved on [12 of 96 deployments](docs/repair-training.md#did-short-episodes-improve-repairs-on-a-changed-installation) and tied on 84. The entire difference came from trying a known cut more consistently. A [conditional switch](docs/repair-training.md#did-the-reset-policy-reproduce-a-single-cut-rule) to exactly that cut matched all 96 deployments.
 
 ### Composing a transmission
 

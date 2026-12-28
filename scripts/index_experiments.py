@@ -411,7 +411,96 @@ def credit_adapter(folder, reports):
     return receipt
 
 
+def reset_adapter(folder, reports):
+    data = read(reports / "repair-reset-export.json")
+    tests = read(reports / "repair-reset-peft.json")
+    loaded = read(reports / "repair-reset-transformers.json")
+    files = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("repairs", "repair-training", "repair-reset")
+        },
+        "selection.json": reports / "repair-reset-selection.json",
+        "results.json": reports / "repair-reset.json",
+        "contrast.json": reports / "repair-reset-contrast.json",
+    }
+    receipt, record, audit, inputs, counts = repair_pair(
+        folder.parent,
+        reports,
+        "repair-episodes",
+        files,
+        "repair-reset",
+        data["card"],
+        data["model"]["sha256"],
+    )
+    code = Path("src/nanollm/workshop")
+    scripts = [
+        "workshop." + s
+        for s in (
+            "episodes",
+            "contrast",
+            "reset_test",
+            "assess",
+            "experience",
+            "traces",
+            "evaluations",
+            "evidence",
+        )
+    ]
+    sources = [
+        "workshop.adapter",
+        "posttrain.decoder",
+        "workshop.traces",
+        "workshop.head",
+        "workshop.episodes",
+        "workshop.reset_test",
+    ]
+    details = record["layout"]
+    other = folder.parent / "repair-episodes" / "provenance/layout.json"
+    if (
+        receipt != data["model"]
+        or receipt != tests["model"]
+        or receipt != loaded["model"]
+        or data["settings"] != inputs["repair-reset.json"]
+        or digest(folder / "reset.json") != data["settings"]
+        or data["selection"] != audit["selection"]
+        or data["results"] != inputs["results.json"]
+        or data["models"] != read(files["selection.json"])["models"]
+        or data["models"] != details["models"]
+        or data["models"]["updates"] != digest(folder / "league.json")
+        or data["models"]["updates"] != digest(reports / "repair-reset-league.json")
+        or data["sources"] != repair_sources(sources)
+        or data["export"] != digest(code / "reset_publication.py")
+        or loaded["reader"] != digest(code / "transformers_policy.py")
+        or loaded["script"] != digest(Path("scripts/workshop/hf_probe.py"))
+        or set(loaded["factors"]) != {"reset"}
+        or len(loaded["factors"]["reset"]) != 10
+        or set(loaded["prompts"]) != {"reset"}
+        or len(loaded["prompts"]["reset"]) != 2
+        or audit["layout"] != digest(other)
+        or details != read(other)
+        or details["repairs"] != read(reports / "repairs-dataset.json")["dataset"]["sha256"]
+        or details["repairs"] != audit["repairs"]
+        or details["first"] != 96
+        or details["stop"] != 192
+        or record["scripts"] != repair_sources(scripts)
+        or record["package"] != digest(code / "episode_archive.py")
+        or record["card"] != digest(Path("cards/repair-episodes.md"))
+        or tests["script"] != digest(code / "peft_check.py")
+        or tests["parameters"] != 851776
+        or tests["zero_rows"] != 201027
+        or counts["decisions"] != {"train": 288}
+        or counts["launches"] != {"train": 5760}
+        or counts["sessions"] != {"test": 288}
+        or counts["trials"] != {"test": 3072}
+    ):
+        raise ValueError("Changed two-round training, deployment study or adapter")
+    return receipt
+
+
 def adapter(folder, name, reports, machines, robust):
+    if name == "repair-reset":
+        return reset_adapter(folder, reports)
     if name == "repair-credit":
         return credit_adapter(folder, reports)
     if name == "rival-policies":
@@ -1347,6 +1436,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "repair-episodes": read(reports / "repair-episodes-dataset.json")["dataset"],
         "fixed-torque": read(reports / "fixed-torque-dataset.json"),
         "gear-balance": read(reports / "gear-balance-dataset.json"),
         "mounting-changes": read(reports / "mounting-changes-dataset.json"),

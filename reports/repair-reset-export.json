@@ -1,0 +1,42 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "ff2b0440fb27c29c50493ae9e488ae47bfdb79ae280cfdb43dd65ccfdcead793",
+    "files": 12,
+    "bytes": 58625908,
+    "experiment": "gpt-oss-repair-reset-v1"
+  },
+  "settings": "17cb0e39bb3cc6b48891fd6daebdb73acc2831eae560cbb7c85bc803c3db24fb",
+  "selection": "0f532ce5d16bc85ce9312d4b3da58244c76e4461fceac43c8102f38f4f204f84",
+  "results": "56ff78cd876f3af21c99f536ab97ac0e4a5623752ae661bbec511ccf2d9d2a11",
+  "card": "f67058df129da8eb75f9584957f73bb6a24fb01bf171803fd81d839eb6ece1f3",
+  "models": {
+    "protocol": "17cb0e39bb3cc6b48891fd6daebdb73acc2831eae560cbb7c85bc803c3db24fb",
+    "reference": {
+      "supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+      "updates": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+      "base": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "sft": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+      "league": "2ca36e014570b567a15491f8bb902528963ed4e980e2bbf75cfe25e2e7417fba"
+    },
+    "slots": {
+      "base": "reset",
+      "sft": "sft",
+      "league": "league"
+    },
+    "reset": "b21ca5d3e3c715abc6d8d6fa6a0e3b870ca946899c869d387c99082619c7877a",
+    "updates": "9742a661920696f714ab7e10c03be803ae044cfe9f623a87656536f826092e0a"
+  },
+  "sources": {
+    "protocol": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "modules": {
+      "nanollm.workshop.adapter": "621325a4360a360d7b294b52fd037211be3527c3f6149004a93fc2aaad428636",
+      "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+      "nanollm.workshop.traces": "6412a315fb3a26837047e2fb9e370a6c9d4bc88577f35a8144ddc764b7faadc2",
+      "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+      "nanollm.workshop.episodes": "8f3e1abef4a07e79e820594deb466953e0519dc621fad1abf5a3c41974009bfe",
+      "nanollm.workshop.reset_test": "9c80bdbc206947ddc0b1f231a0c4b3f1e3523cab2b0cd5aed41248e24b60aafa"
+    }
+  },
+  "export": "bf176ddce42326d5bfa2f180fe08da79c9c93a31ff2b719b0a15c465eed0ee80"
+}

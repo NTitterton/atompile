@@ -1,0 +1,48 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "ff2b0440fb27c29c50493ae9e488ae47bfdb79ae280cfdb43dd65ccfdcead793",
+    "files": 12,
+    "bytes": 58625908,
+    "experiment": "gpt-oss-repair-reset-v1"
+  },
+  "peft": "0.22.0",
+  "script": "957df36c788f4384fad87a91def8b963b66c21286b07b76131725001456ee3ed",
+  "parameters": 851776,
+  "zero_rows": 201027,
+  "max_error": 5.960464477539063e-08,
+  "probes": {
+    "reset": {
+      "model.layers.35.self_attn.q_proj": {
+        "inputs": 2880,
+        "outputs": 4096,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "inputs": 2880,
+        "outputs": 512,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "inputs": 2880,
+        "outputs": 512,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "inputs": 4096,
+        "outputs": 2880,
+        "rows": 6,
+        "max_error": 0.0
+      },
+      "lm_head": {
+        "inputs": 2880,
+        "outputs": 201088,
+        "rows": 6,
+        "max_error": 5.960464477539063e-08
+      }
+    }
+  }
+}

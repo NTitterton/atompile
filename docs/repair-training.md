@@ -338,7 +338,7 @@ We tested a simple deployment rule after seeing the repeated hold. Reuse the fir
 
 The paired difference between self-play and supervised moved from +0.01620 [−0.00389, +0.03770] to +0.01852 [−0.00132, +0.03976]. There are 384 launches per row and the intervals resample the 96 sessions by opening. This sensitivity check leaves the primary result unchanged.
 
-To reproduce [the audit](../scripts/workshop/repeats.py) with the training extra, download the `sessions`, `edits` and `deployed` tables from the test split. No base weights are needed. The same calculation with `--reset` applies to the second 96 once Repair Episodes is available.
+To reproduce [the audit](../scripts/workshop/repeats.py) with the training extra, download the `sessions`, `edits` and `deployed` tables from the test split. No base weights are needed. For the second group, change the branch to `repair-episodes` on the first line and add `--reset` on the second.
 
 ```sh
 python scripts/download_tables.py repairs --table sessions test --table edits test --table deployed test
@@ -587,9 +587,31 @@ python scripts/workshop/reset.py measure --sha256 "$RESET" --control-sha256 "$CO
 
 The reset and uninterrupted models selected identical machines on 84 requests. In all 12 remaining cases, the uninterrupted policy kept the opening and the reset policy chose 059 on the follower. Eleven were intact pairs and one had cut 060 on the follower. The supervised and reset choices coincided on 82 requests. **None of the selected machines changed shaft spacing, axial offset or tooth register.** Although resets produced a wider variety of proposals in training, only these twelve decisions can affect the primary paired result.
 
+### Did short episodes improve repairs on a changed installation?
+
+**Yes, in this group.** The [paired test](../reports/repair-reset.json) gave a score gain of **0.05174** over uninterrupted self-play, with a 90% interval of **[0.03072, 0.07442]**. All 12 changes improved the score, and the other 84 installations tied. Seven more installations passed all four starts. The two policies used exactly the same amount of input and load work on all 249 starts they both passed. The reset policy succeeded on 37 more starts.
+
+| Policy | Original score | Original passes / 384 | Transfer score | Transfer passes / 384 | All four on transfer / 96 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Keep the opening | 0.32064 | 223 | 0.28660 | 204 | 33 |
+| GPT-OSS after supervision | 0.40164 | 272 | 0.35331 | 246 | 44 |
+| Uninterrupted self-play | 0.41269 | 278 | 0.35911 | 249 | 45 |
+| **Two-round episodes** | **0.45376** | **310** | **0.41085** | **286** | **52** |
+| Earlier rule with a mounting change | 0.51761 | 338 | 0.40365 | 292 | 46 |
+
+**What changed?** The reset model offered 000/059 in every session where those cuts were absent. The 40 selected changes were all first attempts. Its second answer never won selection. The [one-cut control](#did-the-reset-policy-reproduce-a-single-cut-rule) explains all 96 deployments. A policy that always installs 000/059 in place did even better on transfer. The earlier rule in the table also changes the mounting.
+
+The two panels used 1,088 integrations with 144,960,241 steps, counting identical machines just once per request and panel within the new study. At the original installation, switching from the 20 fs selection test to 5 fs changed 19 of 384 verdicts for the reset policy and 18 each for the other two models. Both computers reproduced the comparisons from the saved runs. The intervals measure variation across installations of these six openings. They do not account for variability across independently trained models.
+
+### Did the second call matter after resets?
+
+[All 96 second calls](../reports/repair-episodes-repeated.json) from the reset policy reproduced either the opening or its first proposal. On 32 sessions, even the prompts were identical. In those 32 pairs the probabilities sometimes changed but the greedy codes never did. Reusing the first answer on an identical prompt left every reset deployment unchanged.
+
+For the supervised policy, the same [reuse check](#does-a-repeated-prompt-always-get-the-same-answer) reduced transfer passes from 246 to 237. For the uninterrupted policy it reduced them from 249 to 245. With reuse, the paired reset advantage over uninterrupted self-play was +0.05851 [0.03690, 0.08165]. All figures here use the recorded first calls. A new batch can also change the first answer.
+
 ### Use the model trained with resets
 
-The [reset package](../cards/repair-reset.md) stores only the reset adapter, along with its training report, selection and one session. It requires no other adapter for inference. For the CPU replay use the recorded actions from the first session in this comparison, indexed 96. Use the same [live decoder](#export-and-load-the-adapter) or [Transformers interface](#use-an-existing-transformers-model) with `policy="reset"`.
+The [published reset package](https://huggingface.co/nicktitterton/nanollm/tree/repair-reset) stores only the reset adapter, along with its training report, selection and one session. It requires no other adapter for inference. For the CPU replay use the recorded actions from the first session in this comparison, indexed 96. Use the same [live decoder](#export-and-load-the-adapter) or [Transformers interface](#use-an-existing-transformers-model) with `policy="reset"`.
 
 To produce this package from the finished experiment, use the selection digest `RESET` above and the new model digest `MODEL` printed by the build. Repeat both checks with `--verify` to compare with saved measurements. A fresh checkout and the published model are sufficient for the audit. The Transformers check also needs the reference configuration and tokenizer.
 
@@ -600,9 +622,15 @@ python scripts/workshop/hf_probe.py --reset --model-sha256 "$MODEL"
 nanollm repair runs/recorded-reset --example artifacts/experiments/repair-reset/example.json --policy reset
 ```
 
+For a fresh checkout, download the [adapter](../RELEASE.md#download-the-follow-up-experiments) before the CPU command. A base installation can also use just [the example](https://huggingface.co/nicktitterton/nanollm/blob/repair-reset/example.json) and a C11 compiler. Add `--refine` to check the selected build at 5 fs.
+
+**Session 96** starts with intact gears. All four launches overload the supports. The first answer, `005000059000000000`, keeps the driver and installs cut 059 on H16. Four starts pass, with a score of 0.55937. The next command changes the diagnosis to ‘pass’ and reproduces that machine. At 5 fs it still passes all four starts and scores 0.55523.
+
+The Spark CPU replay matched the archived session exactly. The Mac wheel agreed on all 12 coarse and four refined verdicts. **One diagnostic differed.** The last launch of the starting machine reached a minimum separation of 0.677293 on the Spark and 0.680647 on the Mac in units of the interaction diameter. The threshold is 0.68. Both failed the support limit, but only the first failed clearance too. Counting the [first failed check per launch](../src/nanollm/rival/program.py) gave a tie on the Spark, resolved in favor of clearance. Support won on the Mac. The two refined scores differed by less than 2.1 × 10⁻¹⁰. Use the published observations when reproducing the model's input.
+
 ## Reconstruct the two-round games
 
-Use [Repair Episodes](../cards/repair-episodes.md) with [Repairs](../cards/repairs.md). The new decisions have IDs starting with `reset.`. Each decision, offer, reply and training launch has an episode number and a position within that episode. The `shared_id` column points back to the original training decision for rounds 0 and 1. Keep only rows where that column is null when **adding** the reset data to the original league. This avoids double counting 24 decisions and 480 launches. Use the full 24 rounds to study the policy on its own.
+Use [Repair Episodes](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-episodes) with [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs). The new decisions have IDs starting with `reset.`. Each decision, offer, reply and training launch has an episode number and a position within that episode. The `shared_id` column points back to the original training decision for rounds 0 and 1. Keep only rows where that column is null when **adding** the reset data to the original league. This avoids double counting 24 decisions and 480 launches. Use the full 24 rounds to study the policy on its own.
 
 Before looking at deployment, check the training decisions. These commands read the completed round records and compare them with the recorded training history.
 
@@ -689,6 +717,20 @@ On transfer, self-play trailed the conditional switch by 0.01632 with a paired 9
 On the original installation, the conditional switch gained 0.02205 [0.01211, 0.03423] over installing 000/059 every time. After remounting, that difference reversed to −0.02599 [−0.04879, −0.00393]. Of 384 new starts, 304 succeeded in both conditions, two only with the conditional switch and 23 only with the unconditional installation. **On the shared passes** the conditional switch delivered 65.48% versus 64.57%. Selection on one installation improved performance there but missed builds that worked under new errors.
 
 The unconditional design also passed 19 more launches than the [earlier rule](#did-self-play-improve-repairs) that changed the mounting. This particular control was prompted by the chosen designs and evaluated on the same gear family. The [additional trials](../reports/one-cut-trials.json.gz) and the public Repairs dataset reproduce the comparison. Keep the second group of 96 installations separate.
+
+### Did the reset policy reproduce a single-cut rule?
+
+**It made the same 96 choices as the conditional rule.** Of the 64 start machines that differed from 000/059, 40 benefited from that change in the 20 fs test. The [per-request records](../reports/one-cut-second-differences.json) show that the supervised model proposed the exact change on 26 of those 40 requests. Uninterrupted self-play proposed it on 28. The reset model proposed it on all 40, and on the other 24 too.
+
+| Choice on requests 96 to 191 | Original score | Original passes / 384 | Transfer score | Transfer passes / 384 | All four on transfer / 96 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Uninterrupted model | 0.41269 | 278 | 0.35911 | 249 | 45 |
+| Reset model or conditional switch | 0.45376 | 310 | 0.41085 | 286 | 52 |
+| Always install 000/059 | 0.44603 | 313 | 0.46533 | 313 | 63 |
+
+**Committing to the cut before seeing the installation helped on transfer.** The [second set of measurements](../reports/one-cut-second.json) gave a paired difference for conditional minus unconditional of −0.05448 [−0.07992, −0.02982]. Both passed 284 starts. Two passed only with the conditional rule and 29 only with the unconditional one. Within the shared successes, the conditional rule had a slightly higher fraction of input work reaching the brake, 64.39% versus 63.57%.
+
+On the original installation the conditional rule gained 0.00773 [−0.00198, 0.01851]. A good choice for the original installation can be a poor bet after remounting. These results apply to a known S8–H16 tooth pair on a prescribed-speed drive. They say little about an unfamiliar family or a [constant-torque motor](fixed-torque.md).
 
 ## Can a second attempt use the mounting learned in self-play?
 

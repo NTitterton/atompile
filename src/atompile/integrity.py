@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "repair-episodes",
     "fixed-torque",
     "gear-balance",
     "mounting-changes",
@@ -119,6 +120,7 @@ MODEL_LAYOUTS = {
 }
 HEADS = {
     "joint-head": JOINT_HEAD,
+    "repair-reset": RESET,
     "repair-credit": CREDIT,
     "rival-policies": RIVAL_POLICIES,
     "repair": REPAIR,

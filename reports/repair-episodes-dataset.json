@@ -1,0 +1,312 @@
+{
+  "dataset": {
+    "kind": "dataset",
+    "sha256": "f85cc6f54018886f90f3845214a62c6092416bd2cc225f820a0b451797f20790",
+    "files": 29,
+    "bytes": 28135200
+  },
+  "layout": {
+    "format": "atompile-repair-episodes-v1",
+    "game": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "training": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "comparison": "cf24737e3e81107ed7203d57ae081e89787cbb5699e1d7b07252175111a52167",
+    "conditions": [
+      "warm_forward",
+      "warm_reverse",
+      "cold_forward",
+      "cold_reverse"
+    ],
+    "fields": [
+      "fault",
+      "driver",
+      "follower",
+      "span",
+      "axial",
+      "clock"
+    ],
+    "legal": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        35,
+        36,
+        38,
+        40,
+        42,
+        45,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        57,
+        59,
+        60
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        35,
+        36,
+        38,
+        40,
+        42,
+        45,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        57,
+        59,
+        60
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "diagnoses": [
+      "pass",
+      "unseated",
+      "slipped",
+      "collision",
+      "work_balance",
+      "clearance",
+      "support",
+      "ratio",
+      "phase"
+    ],
+    "fixed": [
+      "reset",
+      "sft",
+      "league"
+    ],
+    "controls": [
+      "opening"
+    ],
+    "duty": {
+      "goal": "delivery",
+      "support": 8,
+      "pitch": 42,
+      "load": 925
+    },
+    "tolerance": {
+      "span_angstrom": 0.23,
+      "axial_angstrom": 0.92,
+      "load_pn_nm": 275,
+      "pitch_ps": 10,
+      "diameter": 0.01,
+      "start_teeth": 8,
+      "cases": [
+        "forward",
+        "reverse",
+        "cold_forward",
+        "cold_reverse"
+      ],
+      "law": "Independent uniform errors about the duty point. Each test installation shares all five errors and a single initial tooth across four launches. The same installation is offered to all competing designs."
+    },
+    "reset": "17cb0e39bb3cc6b48891fd6daebdb73acc2831eae560cbb7c85bc803c3db24fb",
+    "repairs": "355ea569e1a5dd57588cbfc83d4f6266c315604a4ccf82c8f562d76e8b02771f",
+    "selection": "0f532ce5d16bc85ce9312d4b3da58244c76e4461fceac43c8102f38f4f204f84",
+    "models": {
+      "protocol": "17cb0e39bb3cc6b48891fd6daebdb73acc2831eae560cbb7c85bc803c3db24fb",
+      "reference": {
+        "supervised": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+        "updates": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+        "base": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "sft": "5c66de55957276fbd946137b58184d65888b9a01674c46cd41db193b987d6441",
+        "league": "2ca36e014570b567a15491f8bb902528963ed4e980e2bbf75cfe25e2e7417fba"
+      },
+      "slots": {
+        "base": "reset",
+        "sft": "sft",
+        "league": "league"
+      },
+      "reset": "b21ca5d3e3c715abc6d8d6fa6a0e3b870ca946899c869d387c99082619c7877a",
+      "updates": "9742a661920696f714ab7e10c03be803ae044cfe9f623a87656536f826092e0a"
+    },
+    "first": 96,
+    "stop": 192
+  },
+  "counts": {
+    "rotors": {
+      "train": 88
+    },
+    "sites": {
+      "train": 705616
+    },
+    "bonds": {
+      "train": 1066064
+    },
+    "decisions": {
+      "train": 288
+    },
+    "replies": {
+      "train": 1152
+    },
+    "offers": {
+      "train": 9216
+    },
+    "launches": {
+      "train": 5760
+    },
+    "sessions": {
+      "test": 288
+    },
+    "edits": {
+      "test": 576
+    },
+    "attempts": {
+      "test": 3456
+    },
+    "deployed": {
+      "test": 768
+    },
+    "trials": {
+      "test": 3072
+    },
+    "receipts": {
+      "train": 99,
+      "test": 456
+    }
+  },
+  "sources": {
+    "rivals.json": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "joint-design.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "robust.json": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+    "repair-training.json": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "repairs.json": "cf24737e3e81107ed7203d57ae081e89787cbb5699e1d7b07252175111a52167",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "repair-reset.json": "17cb0e39bb3cc6b48891fd6daebdb73acc2831eae560cbb7c85bc803c3db24fb",
+    "selection.json": "0f532ce5d16bc85ce9312d4b3da58244c76e4461fceac43c8102f38f4f204f84",
+    "results.json": "56ff78cd876f3af21c99f536ab97ac0e4a5623752ae661bbec511ccf2d9d2a11",
+    "contrast.json": "0e860f29c46b5a3b521b366e623c16c90df0bab4651b0ff7820dca9020d4a9b8"
+  },
+  "card": "78dd4f58a1752a7a7cabbd247be59a70fbffd0505240487792c540c64debebf4",
+  "package": "3c3812659e18008adf7e403c603c35d83c324e51707cd30414e3f929a44b48e4",
+  "scripts": {
+    "protocol": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "modules": {
+      "nanollm.workshop.episodes": "8f3e1abef4a07e79e820594deb466953e0519dc621fad1abf5a3c41974009bfe",
+      "nanollm.workshop.contrast": "a7986797915877851d2b2106a2ab4729529a0aa0084a7e5f75d6fb963755bda8",
+      "nanollm.workshop.reset_test": "9c80bdbc206947ddc0b1f231a0c4b3f1e3523cab2b0cd5aed41248e24b60aafa",
+      "nanollm.workshop.assess": "c54559ce9b60c68e0848c6ca61251f7c5451f954232fd25d75cf780ba00ea635",
+      "nanollm.workshop.experience": "1a2932d838f5d511232d969748f97375b3450556d9c1ee2c41276e50a756197b",
+      "nanollm.workshop.traces": "6412a315fb3a26837047e2fb9e370a6c9d4bc88577f35a8144ddc764b7faadc2",
+      "nanollm.workshop.evaluations": "cebca4319f21a072972009eb7cd5d662facdd8faf65ef4142d7bd46e0cdb68e4",
+      "nanollm.workshop.evidence": "3dbcac0995d8187a7de60632f773f57ada5936303f828d3d60771f9f856951ae"
+    }
+  }
+}
