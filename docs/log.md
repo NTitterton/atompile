@@ -2937,3 +2937,9 @@ The diagnostic has its own split. The players will see only the original 20 fs t
 The [next comparison](mounting-repeats.md) pairs 128 Shims training installations at 2.5 and 1.25 fs with the existing 20 and 5 fs measurements. At the first 64 sites it also triples the travel at 5 and 1.25 fs. We set the sample and the [primary comparison](../configs/mounting-repeats.json) before measuring these new panels. No held-out choices or results enter this diagnostic. The published Shims protocol stays unchanged.
 
 A pilot on mounting A at the excluded training installation zero completed 32 launches and 20,645,502 steps on the Spark. It exercised all four new settings, including the first force, clearance and phase violations and the two speed windows. The pilot contributes no data. After syncing the required reader to the isolated checkout with the [updated verifier](two-drives.md#why-two-verifier-versions-appear-in-the-receipts), 29 focused checks passed. Synthetic tests include changed joins, tied winners, missing windows, truncation and omitted coarse labels.
+
+## 2026-12-28 · Start the training repeats and test an independent reader
+
+After [publishing the comparison](https://github.com/NTitterton/atompile/commit/e9ab38417641b6087c01a6036fb1c6daa9c6007b), the Spark started the first 6,096 repeats at up to 2.5 fs on six background CPU workers. No additional model is being fit to the repeats.
+
+[The base reader](mounting-repeats.md#check-the-labels-without-a-model) reproduced all seven planned comparisons on synthetic training games and matched the speed-window counts from the simulator's report code. The Spark passed 35 focused checks in the isolated checkout. Those checks cover omitted and duplicated measurements, the six- and four-panel cases, preservation of nulls through Parquet and the boundary between training and evaluation.

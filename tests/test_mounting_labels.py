@@ -129,3 +129,87 @@ def test_horizon_counts():
     assert z["physical"] == 6 and z["unseated"] == 1 and z["first_window"] == 5
     assert z["both"] == 4 and z["both_in"] == z["both_out"] == z["lost"] == z["recovered"] == 1
     assert z["first_crossings"]["support"] == dict(through_16=2, after_16=1)
+
+
+class RepeatedTables:
+    def __init__(self, games):
+        import pyarrow as pa
+
+        from nanollm.workshop import repeat_archive as edition
+
+        panels = labels.organize(games)
+        self.windows = []
+        for key in ("long", "deep"):
+            for row in panels[key].values():
+                for j in sorted(set(row["candidate"])):
+                    for case in labels.game.CASES:
+                        self.windows.append(
+                            dict(
+                                id=row["id"],
+                                candidate=j,
+                                case=case,
+                                status="completed",
+                                steps=120,
+                                requested_steps=120,
+                                angles=[0.0, 1.0, 2.0, 5.0],
+                                early=1.0,
+                                late=1.0,
+                                first_support=None,
+                                first_phase=None,
+                                first_clearance=None,
+                            )
+                        )
+        self.items = dict(
+            games=pa.Table.from_pylist(games, schema=db.GAMES),
+            labels=pa.Table.from_pylist(list(labels.labels(panels)), schema=edition.TARGETS),
+            windows=pa.Table.from_pylist(self.windows, schema=edition.WINDOWS),
+        )
+
+    def batches(self, key, split):
+        assert split == "train"
+        yield from self.items[key].to_batches(max_chunksize=123)
+
+
+def test_minimal_replay(fake):
+    from atompile import mounting_check as check
+
+    tables = RepeatedTables(fake)
+    summary = check.read(tables)
+    assert summary["windows"]["deep"] == report.describe(
+        [r for r in tables.windows if r["id"].startswith("deep.")]
+    )
+    assert summary["windows"]["long"]["both_in"] == 1512
+    item = check.read(tables, 4, "F")
+    assert item["request"] == labels.game.request(fake[0], "F")
+    assert len(item["windows"]) == 8
+    assert len(item["stages"]) == 6
+    late = check.read(tables, 131, "D")
+    assert not late["windows"] and late["extended"] is None
+    assert len(late["stages"]) == 4
+    for entry in (summary, item, late):
+        check.show(entry)
+
+
+def test_invalid_windows_and_site(fake):
+    from atompile import cli
+    from atompile import mounting_check as check
+
+    w = RepeatedTables(fake).windows
+    groups = labels.organize(fake)
+    for rows in (
+        w[1:],
+        w + [w[0]],
+        [dict(w[0], late=None), *w[1:]],
+        [dict(w[0], first_support=121), *w[1:]],
+        [dict(w[0], early=float("nan")), *w[1:]],
+    ):
+        with pytest.raises(ValueError):
+            check.check_windows(rows, groups)
+    for args in (
+        ["--site", "0"],
+        ["--site", "132"],
+        ["--mounting", "B"],
+        ["--request", "new.json"],
+    ):
+        with pytest.raises(ValueError, match="--site"):
+            cli.run(cli.parser().parse_args(["mounting-repeats", *args]))

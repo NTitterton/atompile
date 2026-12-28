@@ -66,3 +66,26 @@ With the original paired records and the four repeat panels, use the [report bui
 python scripts/workshop/repeat_report.py
 python scripts/workshop/repeat_report.py --verify
 ```
+
+## Check the labels without a model
+
+With the [base reader and Hub extra](data.md#install-just-the-reader) and a guide containing Mounting Repeats, the following needs only `games/train`, `labels/train` and `windows/train`. It reconstructs every target from the games, verifies the separate physical starts and recovers the paired comparisons. Once downloaded the tables work offline.
+
+```sh
+atompile mounting-repeats --download
+atompile mounting-repeats --site 4 --mounting E --json
+atompile mounting-repeats --site 4 --mounting E --request site-4.json
+nanollm drives artifacts/site-4 --request site-4.json
+```
+
+The middle commands show each score and the measured pass decisions. The question mark in the text view means the included runs disagree for that letter and start. The JSON also includes the individual speed windows, first crossings and input geometry. The request carries the exact installation and machine to the [drive simulator](two-drives.md#change-the-teeth-or-mounting). Its default 5 fs, 16-pitch mode corresponds to `resolution`. Use `--panel refine` for `half` or `--panel endurance` for `long`. To run the 1.25 fs panels use the research commands above.
+
+### Rebuild the training supplement
+
+The [builder](../src/nanollm/workshop/repeat_archive.py) stores the two finished rotors, games, derived labels, long torque windows, measured launches and 640 checksummed receipts. It includes only the paired training files from Shims. The data check uses the manifest digest printed by the builder. It reconstructs the measurements from a new copy of the receipts and compares all six tables.
+
+```sh
+python scripts/workshop/pack_repeats.py build
+python scripts/workshop/pack_repeats.py audit --sha256 "$RELEASE"
+python scripts/workshop/pack_repeats.py audit --sha256 "$RELEASE" --verify
+```

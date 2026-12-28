@@ -20,10 +20,11 @@ def parser():
     p = argparse.ArgumentParser(prog="atompile", description=__doc__)
     p.add_argument("--sources", type=Path, default=SOURCES, help="Override the bundled source lock")
     sub = p.add_subparsers(required=True, dest="command")
-    from . import comparison, guide, shim_results, tables
+    from . import comparison, guide, mounting_check, shim_results, tables
 
     comparison.configure(sub)
     shim_results.configure(sub)
+    mounting_check.configure(sub)
     guide.configure(sub)
     tables.configure(
         sub.add_parser(
@@ -405,6 +406,10 @@ def inspect_table(args):
 
 
 def run(args):
+    if args.command == "mounting-repeats":
+        from . import mounting_check
+
+        return mounting_check.run(args)
     if args.command == "shims":
         from . import shim_results
 
