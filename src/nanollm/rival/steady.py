@@ -224,6 +224,8 @@ def record(folder, build, stress, panel, pool):
 
 def worker():
     session.configure()
+    from . import clearance
+
     packet = json.load(sys.stdin)
     dest = Path(packet["output"])
     dest.mkdir()
@@ -256,6 +258,7 @@ def worker():
             report[key] = record(dest / key, machine, stress, panel, pool)
     shutil.copyfile(resources.MOORE_NOTICE, dest / resources.MOORE_NOTICE.name)
     atomic_json(dest / "result.json", report)
+    clearance.write(dest, report, dest / "contact.html")
 
 
 def request(args):
@@ -330,3 +333,4 @@ def run(args):
         folder.rename(dest)
     show(result)
     print("Launch results", dest / "result.json")
+    print("Closest contact", dest / "contact.html")

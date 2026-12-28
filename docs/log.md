@@ -2653,3 +2653,7 @@ The four constant-command bevel runs and both reverse crossover runs matched the
 The Spark decoded 576 greedy replies in about 150 minutes with vLLM still available. Peak Torch allocation was 2.64 GB. Both computers verified [the 96 choices for each of three policies](repair-training.md#what-did-the-three-policies-select-on-requests-96-through-191). Among the twelve differences between reset and uninterrupted, each used the same alternate cut pair. The selection digest is `0f532ce5d16bc85ce9312d4b3da58244c76e4461fceac43c8102f38f4f204f84`. No fine result entered the decision.
 
 Completed [all 5,760 training starts](../reports/motor-known.json) for the known-cut torque control. Of 288 turns, 204 replaced the parent and 149 of those improved the physical score. The twelve final machines all had different mountings. This control receives the diagnosis directly and does not use the language model. It still needs the same selection and test installations as the other searches.
+
+## 2026-12-28 · Inspect the atoms limiting clearance
+
+The [closest contact example](../examples/assembly/contact.html) comes from the base wheel with the hand-written torque edit. It shows the sites and bonds at each machine's measured minimum reduced distance in four starts. The view rotates about the separation vector. Both hosts verified the atom IDs, the distance and a three-bond neighborhood. All 18 steady motor tests passed on each host. The wheel reproduced the same measurements for a typed edit and a recorded manual response.

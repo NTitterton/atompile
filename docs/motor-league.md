@@ -122,6 +122,8 @@ Use `nanollm steady runs/from-answer --example example.json` with the Motor Repa
 
 ### Inspect the closest atom pair
 
+Open `runs/steady/contact.html` or the [included comparison](../examples/assembly/contact.html) in a browser. Choose one of the four starts. The ring marks the contact in an axial view of both gears. The two enlarged views use the same scale and center each machine on its own limiting atom pair. Rotate the view about the line joining those two atoms to inspect up to three bonds on either side. Each side shows a single instant. The two minima can occur at different times. The separately reported peak load can also occur at a different time.
+
 The gear simulator uses the minimum of $r/\sigma$, where $r$ is the center distance in Å and $\sigma$ depends on both element types and the installation. The [reader](../src/nanollm/rival/steady.py) independently finds the limiting pair from the two sets of site coordinates, accounting for the three different contact diameters. Site numbers are zero-based in the full assembly. The follower starts at `driver_count`. The two geometry files can have different site counts and indexing.
 
 In the cold forward launch above, the closest pair on the original assembly was H2132 and H13638 at 403.765 ps. The distance was 1.782 Å, 0.6703 times the contact diameter. On the edit it was H2348 and H11446 at 286.880 ps, 1.908 Å or 0.7180. The cutoff is 0.68. The moments of closest approach and greatest bearing force can differ.

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Closest contact · nanoLLM</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f5f0;--panel:#fffefa;--ink:#172e35;--sub:#506067;--line:#d5ddd8;--left:#007382;--right:#b75920;--bad:#aa3021;--good:#137153;--glint:#fff;--floor:#eceee7}
+@media(prefers-color-scheme:dark){:root{--paper:#10191c;--panel:#182326;--ink:#f0f5f0;--sub:#b2c5c7;--line:#394b4f;--left:#5ed3dd;--right:#ffa560;--bad:#ff9386;--good:#62d2a8;--glint:#e4ffff;--floor:#243337}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;padding:clamp(14px,3vw,40px);margin:auto}
+.head,.controls,.line,.readout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.head{gap:8px 32px;margin-bottom:16px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-weight:600}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3.5vw,38px);letter-spacing:-.04em;line-height:1.25;font-weight:600}
+h2{font-size:20px;font-weight:600;letter-spacing:-.02em}
+#brief,#intro,.fine{color:var(--sub);font-size:14px}
+#brief{margin-top:5px}
+#intro{margin:-3px 0 18px;max-width:76ch}
+.controls{justify-content:start;gap:10px 20px;max-width:100%}
+label{display:grid;gap:5px;font-size:13px;font-weight:500}
+label:last-child{flex:1 1 155px}
+select{min-height:44px;border:1px solid var(--line);border-radius:8px;font-size:16px;font-family:inherit;color:inherit;background:var(--panel);padding:0 6px;max-width:100%}
+input{height:36px;accent-color:var(--left);min-width:130px;width:100%;margin:0}
+.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:16px}
+.comparison.single{max-width:640px;margin:0 auto}
+article{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:clamp(12px,2vw,22px)}
+.label{font-size:14px;color:var(--sub)}
+.hardware{margin:2px 0 4px;color:var(--sub);font-size:13px}
+.readout{padding:12px 0;border-top:1px solid var(--line);align-items:baseline;gap:1px 8px}
+.readout strong{font-size:21px;font-weight:600}
+.left{color:var(--left)}.right{color:var(--right)}
+.ok{color:var(--good)}.warn{color:var(--bad)}
+.sites{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:14px;font-weight:550}
+.tiny{font-size:13px;color:var(--sub)}
+canvas{display:block;width:100%;height:auto}
+canvas.local{aspect-ratio:1.57}
+canvas.whole{aspect-ratio:1.48;max-width:156px;width:35%;flex:none}
+.context{display:flex;align-items:center;gap:8px 14px;padding:7px 0 10px}
+.context p{font-size:13px}
+.fact{line-height:1.65;border-top:1px solid var(--line);padding:10px 0 6px}
+#foot{margin:14px auto 0;font-size:13px;color:var(--sub);max-width:98ch}
+details{margin-top:10px;font-size:13px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+summary{padding:6px 0}
+code{font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:410px){.sites,.context p{font-size:12px}.context{gap:8px}.controls{gap:5px}.tiny{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header class="head">
+<div><div class="eyebrow">nanoLLM · Steady torque</div><h1>Closest contact</h1><p id="brief"></p></div>
+<div class="controls">
+<label>Launch<select id="case">
+<option value="warm_forward">Moving forward</option>
+<option value="warm_reverse">Moving reverse</option>
+<option value="cold_forward">Forward from rest</option>
+<option value="cold_reverse">Reverse from rest</option>
+</select></label>
+<label><span>View around pair &nbsp;<output id="angle">0°</output></span>
+<input aria-label="Rotate about the contact axis" id="orbit" type="range" min="-180" max="180" value="0" step="1"></label>
+</div>
+</header>
+<p id="intro"></p>
+<div class="comparison" id="machines" aria-live="polite"></div>
+<div id="foot">
+<p>The ring locates the contact as seen along the shafts. The enlarged view shows up to three bonds from each marked atom. Its dashed line measures center distance. The rotors have no bond between them. Small spheres mark hydrogen and large spheres mark carbon. Sizes are schematic and site numbers start at zero.</p>
+<details><summary>Simulation, edit and drawing credits</summary><p id="source"></p><pre id="notice"></pre></details>
+</div>
+</main>
+<template id="unit">
+<article>
+<div class="line"><h2></h2><span class="label"></span></div>
+<p class="hardware"></p>
+<div class="contact">
+<div class="context"><canvas class="whole" aria-label="The location of the contact on both gears"></canvas><div><p class="when"></p><p class="tiny limit"></p></div></div>
+<div class="readout"><strong class="distance"></strong><span class="margin"></span></div>
+<div class="sites"><span class="left"></span><span class="right"></span></div>
+<canvas class="local" aria-label="Bonded sites around both contact atoms"></canvas>
+<p class="line fact"><span class="ratio"></span><span class="force"></span></p>
+</div>
+<p class="status"></p>
+</article>
+</template>
+<script type="application/json" id="evidence">__STEADY_EVIDENCE__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("evidence").textContent);
+const names=["opening","proposed"].filter(key=>data[key]);
+const terms={unseated:"seating",completed:"completion",clearance:"clearance",throughput:"overall speed",settled:"late speed",phase:"phase",energy:"energy balance",support:"support load",ratio:"ratio"};
+const fmt=(v,n=2)=>v.toFixed(n);
+const title=s=>(s[1]===1?"H":"C")+s[0];
+function surface(canvas){
+ const w=Math.max(1,canvas.getBoundingClientRect().width);
+ const h=w/(canvas.classList.contains("whole")?1.48:1.57);
+ const dpi=Math.min(3,window.devicePixelRatio||1);
+ canvas.width=Math.round(w*dpi);canvas.height=Math.round(h*dpi);
+ const ctx=canvas.getContext("2d");
+ ctx.scale(dpi,dpi);
+ const theme=getComputedStyle(document.documentElement);
+ const color=k=>theme.getPropertyValue("--"+k).trim();
+ return {ctx,w,h,color};
+}
+function dot(ctx,x,y,r,ink){
+ ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+}
+function decode(raw,n){
+ const bytes=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));
+ if(bytes.length!==n*4)throw Error("Wrong site count");
+ const reader=new DataView(bytes.buffer),xy=[];
+ for(let i=0;i<n;i++)xy.push([reader.getInt16(4*i,true)/100,reader.getInt16(4*i+2,true)/100]);
+ return xy;
+}
+const machines=names.map(name=>{
+ const a=el("unit").content.firstElementChild.cloneNode(true),m=data[name];
+ const q=k=>a.querySelector(k);
+ el("machines").append(a);
+ const b=m.machine;
+ q("h2").textContent=name==="opening"?"Opening":"With edit";
+ q(".label").textContent=m.passes+"/4 passed · score "+fmt(m.score,3);
+ const cut=x=>String(x).padStart(3,"0");
+ q(".hardware").textContent=cut(b.driver)+" / "+cut(b.follower)+" · "+fmt(b.span)+" Å span · "+fmt(b.axial)+" Å axial · tooth "+b.clock;
+ return {m,q,points:decode(m.plan,m.sites),row:null};
+});
+function topView(unit){
+ const {m,q,points,row}=unit;
+ const {ctx,w,h,color}=surface(q(".whole"));
+ const centers=[[0,0],[row.span,0]];
+ const geom=centers.map(([x,y],i)=>[x,y,Math.cos(row.angles[i]),Math.sin(row.angles[i])]);
+ let x0=Infinity,x1=-Infinity,h0=0;
+ const pts=points.map(([u,v],i)=>{
+  const [d,k,c,s]=geom[+(i>=m.split)];
+  const x=d+c*u-s*v,y=k+s*u+c*v;
+  x0=Math.min(x0,x);x1=Math.max(x1,x);h0=Math.max(h0,Math.abs(y));
+  return [x,y];
+ });
+ const scale=Math.min((w-6)/(x1-x0),(h-6)/(2*h0));
+ const dx=x=>w/2+(x-(x0+x1)/2)*scale,dy=y=>h/2-y*scale;
+ ctx.globalAlpha=.74;
+ const a=Math.max(.75,scale*1.15);
+ pts.forEach(([x,y],i)=>{
+   if(i===0||i===m.split)ctx.fillStyle=color(i?"right":"left");
+   ctx.fillRect(dx(x)-a/2,dy(y)-a/2,a,a);
+ });
+ ctx.globalAlpha=1;
+ ctx.beginPath();ctx.arc(dx(row.center[0]),dy(row.center[1]),Math.max(6,7*scale),0,2*Math.PI);
+ ctx.lineWidth=4;ctx.strokeStyle=color("panel");ctx.stroke();
+ ctx.lineWidth=1.75;ctx.strokeStyle=color("ink");ctx.stroke();
+}
+function closeView({q,row}){
+ if(!row.sites)return;
+ const {ctx,w,h,color}=surface(q(".local")),t=Number(el("orbit").value)*Math.PI/180;
+ // Rotate the camera about the contact axis so the marked separation remains to scale.
+ const sites=machines.flatMap(u=>u.row.sites||[]);
+ const radius=sites.map(v=>v[1]===1 ? .276 : .435);
+ const wide=Math.max(5.2,...sites.map((v,i)=>Math.abs(v[3])+radius[i]));
+ const high=Math.max(3.25,...sites.map((v,i)=>Math.hypot(v[4],v[5])+radius[i]));
+ const scale=Math.min((w-14)/(2*wide),(h-36)/(2*high));
+ const inks=[color("left"),color("right")];
+ const points=row.sites.map(([id,n,k,x,y,z],i)=>({
+  n,x:w/2+x*scale,y:h/2-(y*Math.cos(t)-z*Math.sin(t))*scale,
+  depth:z*Math.cos(t)+y*Math.sin(t),r:(n===6 ? .435:.276)*scale,
+  ink:inks[k],id,focus:i<2
+ }));
+ const queue=[];
+ for(const [i,j] of row.links){
+   const a=points[i],b=points[j];
+   queue.push({d:(a.depth+b.depth)*.5-.22,paint(){
+      ctx.strokeStyle=a.ink;ctx.lineWidth=scale*.136;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+   }});
+ }
+ function draw(p){
+  const {x,y,r,n,ink}=p;
+  const pigment=ctx.createRadialGradient(x-r*.28,y-r*.32,r*.05,x,y,r*1.06);
+  pigment.addColorStop(0,color("glint"));
+  pigment.addColorStop(n===1 ? .72:.43,n===1?color("panel"):ink);
+  pigment.addColorStop(1,n===1?ink:color("ink"));
+  dot(ctx,x,y,r,pigment);
+  ctx.lineWidth=Math.max(.8,scale*.031);ctx.strokeStyle=ink;ctx.stroke();
+ }
+ for(const p of points.slice(2))queue.push({d:p.depth,paint(){draw(p)}});
+ queue.sort((a,b)=>a.d-b.d);
+ for(const item of queue){
+  ctx.globalAlpha=Math.max(.22,Math.min(.94,.72+.15*item.d));item.paint();
+ }
+ ctx.globalAlpha=1;
+ const [l,r]=points;
+ for(const p of [l,r])dot(ctx,p.x,p.y,p.r+4,color("panel"));
+ ctx.lineCap="butt";ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(r.x,r.y);
+ ctx.lineWidth=4;ctx.strokeStyle=color("panel");ctx.stroke();
+ ctx.lineWidth=1.7;ctx.strokeStyle=color("ink");ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);
+ for(const p of [l,r]){
+    draw(p);
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r+2.5,0,Math.PI*2);
+    ctx.lineWidth=1.8;ctx.strokeStyle=p.ink;ctx.stroke();
+ }
+ const len=scale*2;
+ ctx.strokeStyle=color("ink");ctx.lineWidth=1.15;
+ ctx.beginPath();ctx.moveTo(4,h-10);ctx.lineTo(4,h-5);ctx.lineTo(4+len,h-5);ctx.lineTo(4+len,h-10);ctx.stroke();
+ ctx.font="12px system-ui";ctx.textAlign="left";ctx.fillStyle=color("ink");ctx.fillText("2 Å",10+len,h-3);
+}
+function choose(unit){
+ const {m,q}=unit;
+ const d=m.cases[el("case").value];unit.row=d;
+ q(".contact").hidden=!d.sites;
+ const status=q(".status");
+ const failed=d.failures.length>0;
+ status.textContent=failed?"Failed on "+d.failures.map(k=>terms[k]||k).join(", ")+".":"All launch checks passed.";
+ status.className="status "+(failed?"warn":"ok");
+ if(!d.sites){
+  status.textContent=d.noninteracting?"Outside the contact cutoff. "+status.textContent:"Could not seat this pair. No trajectory.";
+  return;
+ }
+ q(".when").textContent="Closest at "+fmt(d.time,3)+" ps";
+ q(".limit").textContent="Minimum allowed "+fmt(.68*d.sigma,3)+" Å";
+ q(".distance").textContent=fmt(d.distance,3)+" Å apart";
+ const pass=d.reduced>=.68, gap=Math.abs(d.distance-.68*d.sigma);
+ const margin=q(".margin");
+ margin.className="margin "+(pass?"ok":"warn");
+ margin.textContent=gap===0?"At limit":(gap<.0005?"< 0.001":fmt(gap,3))+" Å "+(pass?"clear":"short");
+ q(".left").textContent="Driver · "+title(d.sites[0]);
+ q(".right").textContent=title(d.sites[1])+" · Output";
+ q(".ratio").textContent="r / σ   "+fmt(d.reduced,4);
+ q(".force").textContent="Peak load "+fmt(d.force)+" nN at "+fmt(d.peak,2)+" ps";
+ q(".local").setAttribute("aria-label","Contact between "+title(d.sites[0])+" and "+title(d.sites[1])+" at "+fmt(d.distance,3)+" angstroms");
+}
+function paint(){
+ for(const unit of machines)if(unit.row.sites){topView(unit);closeView(unit)}
+}
+function refresh(){
+ for(const unit of machines)choose(unit);
+ el("orbit").disabled=!machines.some(u=>u.row.sites);
+ paint();
+}
+el("machines").classList.toggle("single",names.length===1);
+const from=data.source.kind==="manual"?"Manual edit":data.source.kind==="recorded_manual"?"Saved manual edit":data.source.kind==="recorded_greedy"?"Recorded greedy action":"No edit";
+el("source").textContent=from+(data.edit?" "+data.edit:"")+". Fixed axes and rigid atoms. Positions come from the integration step with the lowest distance relative to the contact diameter. Rotor drawings adapted from Tom Moore’s Diamond Machine Parts.";
+el("notice").textContent=data.notice;
+el("brief").textContent=data.pitches+" nominal pitches · up to "+fmt(1000*data.max_dt_ps,1)+" fs per step";
+el("intro").textContent="Clearance requires a center distance of at least 0.68 times the pair’s contact diameter (σ). "+(names.length>1?"Each view shows its own closest approach.":data.unchanged?"The edit left this machine unchanged.":"");
+const measured=Object.entries(data.opening.cases).filter(([,v])=>v.sites).sort((a,b)=>a[1].reduced-b[1].reduced);
+if(measured.length)el("case").value=measured[0][0];
+el("case").addEventListener("change",refresh);
+el("orbit").addEventListener("input",()=>{
+ el("angle").textContent=el("orbit").value+"°";
+ for(const u of machines)closeView(u);
+});
+window.addEventListener("resize",paint);
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint);
+refresh();
+</script>
+</body>
+</html>

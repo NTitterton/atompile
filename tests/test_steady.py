@@ -173,3 +173,86 @@ def test_single_cold_and_moving_experiment(tmp_path):
         credit = [t["result"]["credit"] for t in x["cases"].values()]
         assert x["score"] == pytest.approx((min(credit) + sum(credit) / 4) / 2)
     assert (dest / resources.MOORE_NOTICE.name).is_file()
+    from nanollm.rival import clearance
+
+    page = (dest / "contact.html").read_text()
+    embedded = json.loads(page.split('id="evidence">')[1].split("</script>", 1)[0])
+    assert embedded == clearance.inspect(dest, r)
+    assert embedded["notice"] == resources.MOORE_NOTICE.read_text()
+    for role in ("opening", "proposed"):
+        for k, trial in r[role]["cases"].items():
+            if trial["inspection"] is None:
+                continue
+            data = embedded[role]["cases"][k]
+            pair = trial["inspection"]["pair"]
+            assert [v[0] for v in data["sites"][:2]] == [
+                pair["driver_index"],
+                pair["follower_index"],
+            ]
+            assert data["distance"] == pair["distance_angstrom"]
+            assert data["reduced"] == trial["result"]["min_r_over_sigma"]
+    attack = "</script><script>throw Error(1)</script>"
+    save = tmp_path / "test.html"
+    clearance.write(dest, dict(r, source=dict(kind=attack)), save)
+    assert attack not in save.read_text()
+    with pytest.raises(FileExistsError):
+        clearance.write(dest, r, save)
+
+
+def test_contact_basis_uses_the_full_three_dimensional_distance():
+    from nanollm.rival import clearance
+
+    for v in ([1, 0, 0], [0, 0, 2], [0, 0, -2], [-0.7, 0.83, 1.41]):
+        b = clearance.axis(v)
+        np.testing.assert_allclose(b.T @ b, np.eye(3), rtol=0, atol=1e-14)
+        np.testing.assert_allclose(v @ b, [np.linalg.norm(v), 0, 0], rtol=0, atol=1e-14)
+        assert np.linalg.det(b) == pytest.approx(1.0)
+
+
+def test_contact_graph_empty_and_noninteracting(tmp_path):
+    from nanollm.rival import clearance
+
+    missing = dict(
+        inspection=None, result=dict(status="unseated", failures=["unseated"], credit=0.0)
+    )
+    item = clearance.panel(tmp_path, "x", missing, None, None, None, None)
+    assert "sites" not in item and item["status"] == "unseated"
+    missing["result"]["status"] = "completed"
+    with pytest.raises(ValueError):
+        clearance.panel(tmp_path, "x", missing, None, None, None, None)
+    z = np.zeros((2, 14))
+    z[:, 12] = 1000
+    f = tmp_path / "x.npz"
+    np.savez(f, motion=z, steps=np.array([0, 10]))
+    row = dict(
+        result=dict(status="completed", failures=["ratio"], credit=0.0, min_r_over_sigma=1000.0),
+        inspection=dict(closest_step=0, sha256=digest(f), pair={}),
+    )
+    assert clearance.panel(tmp_path, "x", row, None, None, None, None)["noninteracting"]
+    row["inspection"]["sha256"] = "0" * 64
+    with pytest.raises(ValueError):
+        clearance.panel(tmp_path, "x", row, None, None, None, None)
+
+
+def test_three_bond_range():
+    from nanollm.rival import clearance
+
+    xyz = np.zeros((10, 3))
+    xyz[:, 0] = np.arange(10) * 1.2
+    z = np.full(10, 6)
+    pair = dict(
+        driver_index=4,
+        follower_index=5,
+        driver_z=6,
+        follower_z=6,
+        delta_angstrom=[1.2, 0.0, 0.0],
+        distance_angstrom=1.2,
+    )
+    edges = np.array([(i, i + 1) for i in range(9) if i != 4])
+    view = clearance.neighborhood(pair, xyz, z, 5, edges)
+    assert [x[0] for x in view["sites"]] == [4, 5, 1, 2, 3, 6, 7, 8]
+    assert len(view["links"]) == 6
+    with pytest.raises(ValueError):
+        clearance.neighborhood(pair, xyz, z, 5, np.vstack((edges, [4, 5])))
+    with pytest.raises(ValueError):
+        clearance.neighborhood(dict(pair, distance_angstrom=2.4), xyz, z, 5, edges)
