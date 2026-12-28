@@ -427,7 +427,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 25 additional datasets and 7 experimental model releases. Both hosts verified all 1,332 files, 10,180,462,113 bytes. These folders live under `artifacts/experiments`. The datasets occupy 9,696,192,852 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 26 additional datasets and 7 experimental model releases. Both hosts verified all 1,352 files, 10,183,159,179 bytes. These folders live under `artifacts/experiments`. The datasets occupy 9,698,889,918 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -450,6 +450,7 @@ The [research index](../reports/experiments.json) covers 25 additional datasets 
 | [static-load](static-load.md#what-passed-both-tests) | 280 fixed and 82 repair trials with 11,601,088 force vectors, plus one pilot | Compare rigid motion with signed torque under flexible teeth |
 | [fixed-gears](permanent.md#which-machine-worked-on-new-installations) | Nine deployments, 4,320 validation launches and 9,472 test launches | Use a machine from GPT-OSS self-play unchanged or separate the effects of reliability and delivered energy |
 | [bevel-pitch](bevel-launch.md#what-happened-after-36-ps) | Eight 36 ps runs, 576 motor decisions and 1,160 full atomic frames | Reconstruct two feedback laws from the readings before each command |
+| [mounting-changes](mounting-changes.md#when-did-each-change-help) | Six mixed mountings on 192 installations, 4,608 starts | Hold tooth cuts fixed, then separate shaft spacing, axial position and starting tooth using the two Fixed Gears endpoints |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

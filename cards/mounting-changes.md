@@ -10,6 +10,10 @@ A label such as `101` means to take the first and third settings from the self-p
 | Second | Axial offset, Å | −2.00 | −5.75 |
 | Third | Register, teeth | 0 | 5 |
 
+**The spacing and axial changes worked together.** The original mounting passed all four starts on 124 of 192 installations. Using only the narrower span gave 114. Changing only axial position gave 65 and changing only register gave 103. Narrowing the span and moving the follower along its shaft together gave **146**. The full self-play mounting gave **149**. All eight builds use identical cuts.
+
+Averaged over the six possible orders, the span change contributed +0.10257 of the +0.11301 score gain. At the original axial setting and register, the same change lowered the score by 0.05923. See [all twelve conditional effects](https://github.com/NTitterton/atompile/blob/main/docs/mounting-changes.md#when-did-each-change-help) before applying a setting in isolation.
+
 {{COUNTS}}
 
 ## Match the measurements

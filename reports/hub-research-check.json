@@ -1,5 +1,5 @@
 {
-  "registry": "38ef6eee0178184245cf0209d8db9ea8c388b4470c38af9d17298551d3f1966a",
+  "registry": "ad478c9d72531c03fec47efe84ebfe3faa7483ccd098a7059a71ce61ee2f83cd",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "mounting-changes": {
+      "archive": "1528e836d8586a22ad4398d2aae3ebd35a413b1f",
+      "public": "74963678b988f2dfb02e986df0974531fe3031d2",
+      "files": 20,
+      "bytes": 2697066,
+      "git": 17,
+      "lfs": 3,
+      "manifest": "fa2641cf79d7eb992d503edfbe2704451541092c7217b028b9cc80e8a448a33e",
       "license_file": "LICENSE.md"
     },
     "bevel-pitch": {

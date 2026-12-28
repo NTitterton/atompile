@@ -1121,6 +1121,71 @@ def pitch_dataset(folder, reports, record, receipt):
         raise ValueError("Different motor decisions, paired histories or force replay")
 
 
+def mounting_dataset(folder, reports, record, receipt):
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("permanent", "repair-training", "rivals", "joint-design", "robust")
+        },
+        "mounting-changes.json": Path("configs/mounting-changes.json"),
+        "effects.json": reports / "mounting-changes.json",
+        "fixed-gears-dataset.json": reports / "fixed-gears-dataset.json",
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        "repair-league.json": reports / "repair-league.json",
+        "rivals-selection.json": reports / "rivals-selection.json",
+        "selection.json": reports / "permanent-selection.json",
+        "results.json": reports / "permanent.json",
+    }
+    inputs = {k: digest(p) for k, p in paths.items()}
+    effects = read(paths["effects.json"])
+    parent = read(paths["fixed-gears-dataset.json"])["sha256"]
+    scripts = {
+        k + ".py": digest(Path("src/nanollm") / name / (k + ".py"))
+        for name, modules in (
+            (
+                "workshop",
+                ("mounting_changes", "mounting_effects", "fixed_gears", "permanent_results"),
+            ),
+            ("rival", ("archive", "package")),
+        )
+        for k in modules
+    }
+    version = digest(Path("scripts/workshop/pack_mountings.py"))
+    counts = read(folder / "manifest.json")["counts"]
+    audit = read(reports / "mounting-changes-audit.json")
+    if (
+        record
+        != dict(
+            **receipt,
+            counts=counts,
+            parent=parent,
+            scripts=scripts,
+            package=version,
+            card=digest(Path("cards/mounting-changes.md")),
+            sources=inputs,
+        )
+        or any(digest(folder / "provenance" / k) != v for k, v in inputs.items())
+        or audit
+        != dict(
+            dataset=receipt["sha256"],
+            parent=parent,
+            counts=counts,
+            package=version,
+            effects=inputs["effects.json"],
+        )
+        or counts
+        != {"evaluations": {"test": 192}, "panels": {"test": 1152}, "measurements": {"test": 4608}}
+        or effects["fixed_gears"] != parent
+        or effects["selection"] != inputs["selection.json"]
+        or effects["protocol"] != inputs["mounting-changes.json"]
+        or effects["additional"] != 4608
+        or effects["reference"] != read(paths["results.json"])["panels"]["test"]["inputs"]
+    ):
+        raise ValueError("Changed settings, endpoints or mounting effects")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -1136,6 +1201,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "mounting-changes": read(reports / "mounting-changes-dataset.json"),
         "bevel-pitch": read(reports / "bevel-pitch-dataset.json"),
         "fixed-gears": read(reports / "fixed-gears-dataset.json"),
         "static-load": read(reports / "static-load-dataset.json"),
@@ -1171,6 +1237,9 @@ def index(root, reports):
     static_dataset(root / "static-load", reports, records["static-load"], out["static-load"])
     fixed_dataset(root / "fixed-gears", reports, records["fixed-gears"], out["fixed-gears"])
     pitch_dataset(root / "bevel-pitch", reports, records["bevel-pitch"], out["bevel-pitch"])
+    mounting_dataset(
+        root / "mounting-changes", reports, records["mounting-changes"], out["mounting-changes"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

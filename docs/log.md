@@ -2595,3 +2595,11 @@ Moved the [partial downloader](../src/atompile/tables.py) into the package. Adde
 ## 2026-12-28 · Check the velocities behind a motor trace
 
 The [Fixed Torque motion reader](fixed-torque.md#replay-a-launch-as-atoms) joined the first 12 measured launches to the public drawings. The Mac and Spark reconstructed 823 poses with 12,996,816 site positions and velocities. The largest discrepancy between a saved shaft speed and the speed recovered from atomic momenta on the Mac was below 5 × 10⁻¹⁷ rad/ps. A fresh wheel matched those numbers without a model, simulator or network. All 24 endpoints survived an extended XYZ round trip. Thirty-five tests passed on each computer. The full measurement panels are still in progress.
+
+## 2026-12-28 · Separate the effects of shaft spacing, axial shift and starting tooth
+
+The [six new mountings](mounting-changes.md#when-did-each-change-help) took 4,608 launches. Changing one setting at a time from the original lowered the score in all three cases. Changing the span and axial offset together gave 146 complete installations, compared with 124 originally and 149 for the full self-play design. The order-averaged span contribution to score was +0.10257, ranging from −0.05923 to +0.26627 over the four comparisons. The two least reliable mountings had the highest brake fractions on the 227 shared passes. Replayed the saved results and portable data on both hosts.
+
+A clean build of the public code at `b37fdac` passed 1,888 tests with 111 skips. With the local datasets and simulation caches, 1,998 passed on the Mac. The remaining module required Triton. Both tests in that module passed in the Spark environment. The five PettingZoo warnings cover the different action and observation spaces of the two players.
+
+Published [Mounting Changes](https://huggingface.co/datasets/nicktitterton/atompile/tree/mounting-changes) as a public work in progress. An anonymous download recovered the same 20 files totaling 2,697,066 bytes. The additional [paired interaction calculation](mounting-changes.md#check-the-interaction-in-two-small-tables) uses only the two public panel tables. No paid compute.
