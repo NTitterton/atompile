@@ -2915,3 +2915,7 @@ The Spark passed 58 focused tests in an isolated checkout, including a fresh 42.
 The Spark restarted the entire endurance repeat with [the corrected verifier](https://github.com/NTitterton/atompile/commit/3128c94d51a06f209c3964d30845f126d2b00b71). All 72 measurements in the first batch matched the preserved batch exactly. The original and repeated data have the same canonical digest `4cb94f5946f396405e1226d736d35dffc5f1d63f511b5e962c4608e50fe8bf85`. We count this installation once. The comparison checked equality without displaying any outcomes.
 
 For Shims, 18 focused tests passed on the Spark. They include checking the in-memory digest against a saved prefix and detecting changes to each of 13 sets of synthetic scores. The [full adapter replay](shims.md#repeat-every-prediction-from-the-base-model) will use the original numerical stack once the policies have been trained and the bundle exported.
+
+## 2026-12-28 · Reconstruct the comparisons without model dependencies
+
+The new [Shims reader](shims.md#check-the-policy-results-without-a-model) recovered every planned paired score interval from synthetic labels and predictions for 336 games and 5,712 decisions on the Spark. The check covered all 13 contrasts per panel, the three seeds and export of the chosen machine to the CPU simulator. A separate synthetic fixture counted changes with duplicate builds at half the installations. Twenty-one focused tests passed. Three await the published tables. No Shims test outcomes entered this check.

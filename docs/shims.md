@@ -214,6 +214,25 @@ python scripts/workshop/shim_resolution.py --verify
 
 The new measurements go into a separate `resolution` split. Join `resolution.0004` to `train.0004` by site number, then match the candidate, drive and start. Never concatenate these splits to obtain more independent installations. The [training code](../src/nanollm/workshop/shim_fit.py) uses only the original 20 fs records.
 
+## Check the policy results without a model
+
+The [standalone reader](../src/atompile/shim_results.py) uses two tables per comparison from the Shims release. Install the [base package](../README.md#run-the-gears-on-your-cpu) and the `hub` extra for downloads. A local copy also works offline without that extra. For a checkout without a Shims entry in `atompile find`, first build or download the release with an updated guide.
+
+```sh
+atompile shims --download
+atompile shims --panel refine
+atompile shims --panel endurance --json
+atompile shims --site 0 --request installation.json
+nanollm drives runs/installation --request installation.json
+atompile shims --resolution --download
+```
+
+The first command reads `games/test` and `decisions/test`. It checks choices against logits, joins them to the measured outcomes, and requires repeats to keep the same input and decision. For each policy it shows the score and the number of installations passing all eight starts in each of the three runs. Controls that use no training seed have the same count in all three columns. Intervals resample installations after averaging seed differences. `oracle` uses hindsight. `uniform` gives each letter the same probability, including duplicates.
+
+Use `--site` for one six-by-eight grid and the tester's choice. The optional `--request` file contains a complete machine and installation for the [CPU simulator](two-drives.md#change-the-teeth-or-mounting). It defaults to the first seed and self-play designer. Try `--policy supervised` with the same `--site` and `--seed` for comparison. For a longer or finer repeat, give **both** commands the same `--panel` argument. The file preserves the physical inputs, while the panel controls the step limit and duration.
+
+The final command reads only `games/train` and `games/resolution`. It reports how often each drive's pass labels changed at the finer step, counting letters and distinct physical builds separately. It also computes the average score lost by choosing a 20 fs winner, giving each tied winner equal probability.
+
 ## Pick a mounting with a trained adapter
 
 The [player](../src/nanollm/workshop/shim_player.py) reads the conditions once. The designer predicts the letter and the tester predicts a likely failure on the same prompt. For a recorded choice use a training checkout with the published decision report. This path reads no GPT-OSS weights.
