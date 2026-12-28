@@ -2657,3 +2657,9 @@ Completed [all 5,760 training starts](../reports/motor-known.json) for the known
 ## 2026-12-28 · Inspect the atoms limiting clearance
 
 The [closest contact example](../examples/assembly/contact.html) comes from the base wheel with the hand-written torque edit. It shows the sites and bonds at each machine's measured minimum reduced distance in four starts. The view rotates about the separation vector. Both hosts verified the atom IDs, the distance and a three-bond neighborhood. All 18 steady motor tests passed on each host. The wheel reproduced the same measurements for a typed edit and a recorded manual response.
+
+## 2026-12-28 · Lock the remaining second attempts and expose a training round
+
+[The second 96 choices](repair-training.md#which-second-attempts-won-on-requests-96-through-191) are ready. Both hosts checked all 1,048 additional 20 fs starts. The trained fallback agreed with the rule on 94 deployments. We will compare the two mounting targets after transfer.
+
+Added [a four-proposal Gymnasium task and a PettingZoo opponent](motor-league.md#play-one-training-round) for the motor experiment. Both hosts passed 39 checks including the original two-attempt games. On the Mac, live integration recovered the training prompts, rewards, advantages and retained machines for Known round zero lane zero and round 19 lane seven. One retained a child, the other the parent. A separate clean checkout of the preceding public commit passed 1,929 tests with 116 skips and five warnings.

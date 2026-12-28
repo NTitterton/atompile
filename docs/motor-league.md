@@ -35,6 +35,54 @@ The primary result is the **Motor winner's mean score minus the Speed winner's**
 
 These comparisons cover the sampled installations at fixed checkpoints. One seed does not tell us how stable a learning algorithm is across retraining. Giving the designer another motor changes its inputs, rewards and eventually the installations chosen by its opponent. The search test covers that whole intervention. No result establishes long-term stability, manufacturability or efficiency under material losses.
 
+## Play one training round
+
+[MotorDuel and MotorRound](../src/nanollm/workshop/motor_env.py) run one lane of the 120B training game on a CPU in a source checkout. Install the `rl` and `train` extras, [build the native kernels](../AGENTS.md#checks) and run from the project root. The environment uses the training code for observations and rewards. It does not open a checkpoint or train the players.
+
+**MotorDuel** is a [PettingZoo game](https://pettingzoo.farama.org/api/aec/). The tester sees the parent and 32 candidate installations. It chooses one. The designer sees the four starts and commits four six-field commands together. Each applies to the same parent. The simulator measures all four proposals. The designer receives their mean training reward and the tester its negative. The highest training score among the parent and the proposals determines the retained hardware. Ties favor the earliest option, starting with the parent.
+
+These are the actual first four commands from lane zero of the [Known search](../reports/motor-known.json). Known supplies the diagnosis and fixes the cuts. The tester chose offer six. Round, lane and offer numbers start at zero.
+
+```python
+from nanollm.rival.duel import DESIGNER, TESTER
+from nanollm.workshop.motor_env import MotorDuel
+
+moves = ["006000059000002000", "006000059007000000",
+         "006000059000004001", "006000059004005015"]
+game = MotorDuel(workers=2, render_mode="ansi")
+try:
+    game.reset(options={"round": 0, "lane": 0})
+    assert game.agent_selection == TESTER
+    game.step(6)
+    assert game.agent_selection == DESIGNER
+    print(game.render())
+    game.step(game.bench.encode(moves))
+    reply = game.infos[DESIGNER]
+    print(reply["rewards"], reply["advantage"], reply["choice"])
+    print(reply["retained"], game.rewards)
+    assert game.rewards[TESTER] == -game.rewards[DESIGNER]
+finally:
+    game.close()
+```
+
+On the training host, command three won with `[0, 59, 82.35, 0.75, 1]`. The mean reply reward was 0.66059. Choice zero would retain the parent. For a new game use `game.reset(seed=721)`. To continue from a retained design with fresh offers, pass `options={"parent": reply["retained"]}`. To replay a later round, also specify `round` and `lane` with the appropriate parent from the prior round. A training round uses its recorded offer schedule regardless of the random seed supplied to reset.
+
+**MotorRound** is the [Gymnasium](https://gymnasium.farama.org/api/env/) version with the installation already chosen. A reset returns a 42-value design vector and four 24-value launch rows. Each row extends the [22 repair features](../src/nanollm/rival/features.py) with the overall and late speed deviations divided by their respective tolerances of 0.2 and 0.1. Both are clipped to ±3, with −3 for unavailable speed. Raw values and the training prompt are available in the accompanying information. The two-player game flattens this state to 138 entries for the designer. The tester receives 266 entries.
+
+```python
+from nanollm.workshop.motor_env import MotorRound
+
+with MotorRound() as env:
+    state, info = env.reset(seed=721)
+    print(info["prompt"])
+    actions = env.action_space.sample()
+    print(env.decode(actions))
+    retained, reward, done, truncated, result = env.step(actions)
+    print(result["summary"], result["choice"], result["payoff"])
+```
+
+Use `options={"request": request}` for a physical [request](../examples/briefs/repair.json). One episode ends at the promotion decision. The action has four rows of six legal **indices**. Use `encode` for code strings because the cut IDs skip some integers. The result includes the five physical grades, four shaped rewards and per-action advantages. Each advantage subtracts the mean payoff of the other three replies. The diagnosis does not affect motion. The live experiment also updates a tester across twelve lanes and teaches the diagnosis separately. These two environment interfaces leave those updates to the caller.
+
 ## Reproduce the steady motor search
 
 Use the [repair training environment](repair-training.md), [compiled kernels](../AGENTS.md#which-native-code-do-i-need) and pinned tokenizer. Start from the original supervised and self-play training directories. The [three search arms](../scripts/workshop/motor_play.py) have independent locks. The Frozen replay reads the first Motor round, so finish Motor first. Known can run on a CPU in parallel. It uses the tokenizer to record comparable prompt lengths.

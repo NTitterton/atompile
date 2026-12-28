@@ -769,3 +769,17 @@ PICKS=c274bdc7a8cc2dd377ca22422f933c23616d9be73d64676308650f3b5d42e99f
 **What about efficiency?** Among the 308 transfer starts that passed with both targets, the trained target delivered 13,163 eV from 19,192 eV of supply (68.59%). The original target delivered 13,293 eV from 20,466 eV (64.95%). The trained target used less input and delivered slightly less work. The score already includes failed starts. These energy fractions describe only shared successes.
 
 Try the [same intervention on a single installation](repairs.md#try-a-different-mounting-on-a-repeat). The [other group](#can-a-second-attempt-use-the-mounting-learned-in-self-play) remains the primary comparison.
+
+### Which second attempts won on requests 96 through 191?
+
+The [second set of choices](../reports/second-attempt-second-selection.json) required 1,048 additional launches and 34,926,097 steps. Both hosts recovered the same selection, with digest `d6d064a37b3c3625e576594ba9c154c690df5cef7073d5e9d6e464cacc1ac331`. The score below uses the 20 fs measurements that selected the machine.
+
+| Method | Distinct second builds / 96 | Second attempt selected | Deployment differs from league | Selection score at 20 fs |
+| --- | ---: | ---: | ---: | ---: |
+| League | 1 | 1 | 0 | 0.42289 |
+| Trained target | 96 | 73 | 72 | 0.58184 |
+| Original target | 80 | 26 | 25 | 0.49853 |
+| Alternative token | 96 | 47 | 46 | 0.49100 |
+| Rule | 96 | 72 | 73 | 0.58665 |
+
+The unmodified league repeated an earlier build on its second try in 95 of 96 sessions. Directing a repeated proposal toward the trained mounting selected the same machine as the hand-written rule in 94 sessions. The primary comparison is between the two mounting targets on the changed installations at 5 fs.
