@@ -1,6 +1,6 @@
 # Design the gears with a steady motor
 
-[Motor Repair adapter](https://huggingface.co/nicktitterton/nanollm/tree/motor-repair) · [Motor League data](https://huggingface.co/datasets/nicktitterton/atompile/tree/motor-league) · [Hardware test](#did-training-under-torque-improve-the-machine) · [First repair](#did-one-motor-repair-help) · [Check the numbers](#compare-the-released-machines-and-editors) · [Run a machine](#test-a-repair-with-a-constant-motor) · [Play a round](#play-one-training-round)
+[Motor Repair adapter](https://huggingface.co/nicktitterton/nanollm/tree/motor-repair) · [Motor League data](https://huggingface.co/datasets/nicktitterton/atompile/tree/motor-league) · [Hardware test](#did-training-under-torque-improve-the-machine) · [First repair](#did-one-motor-repair-help) · [Check the numbers](#compare-the-released-machines-and-editors) · [Run a machine](#test-a-repair-with-a-constant-motor) · [Play a round](#play-one-training-round) · [Get training pairs](#export-measured-repairs-and-preferences)
 
 Five settings specify a machine in this experiment. Two choose which surface atoms to remove from the S8 and H16 gears, two set the distance and offset of their axes, and one sets the initial tooth register. Both rotors are rigid. Each cut includes the hydrogens needed to cap the exposed carbon sites.
 
@@ -507,6 +507,61 @@ print(totals)
 Each example has the tester's `menu` and chosen `offer`, the designer's `observation` and prompt, a 4 × 6 integer `action`, a 4 × 6 × 61 table of conditional field probabilities and four per-reply advantages. Use the six raw numbers in each entry of `codes` to index the probabilities. The action indices refer to positions in each field's allowed list. They can differ from the literal code numbers. The mean training payoff is `reward`. `physical` contains the five scores without shaping, beginning with the parent. `next_observation` is the retained machine under the current installation, at the end of the game. A new round changes the installation.
 
 The four training tables and their metadata take **6,541,462 bytes**. Expect 288 Motor decisions, 276 Frozen and 288 Known. The first twelve decisions are shared between Motor and Frozen. The Known control uses the measured diagnosis as its first field. Exclude it from estimates of learned diagnostic accuracy. The iterator rebuilds the offers, proposals, rewards, training prompts and survival decisions. It keeps the original floating-point labels after checking consistency. The Spark checked the 288 decisions in each run, including both copies of the first twelve. The per-proposal rewards agreed exactly for Motor and Frozen. For Known, which originally ran on the Mac, the maximum discrepancy was 5.56 × 10⁻¹⁷. Every retained machine, prompt, chosen offer and vector of four advantages agreed. The tester and designer payoffs summed to zero within 1.12 × 10⁻¹⁶.
+
+### Export measured repairs and preferences
+
+To teach a new editor, [install the reader with Hub support](data.md#install-just-the-reader) and download three training tables. They take **5,419,665 bytes** including the manifests, definitions and credits. The second command works offline on CPU without Torch or a simulator. Use an empty path that does not exist yet.
+
+```sh
+atompile download motor-league --table decisions train --table replies train \
+    --table measurements train --limit-mb 6
+atompile repair-set artifacts/tables/motor-league runs/motor-lessons --torque
+```
+
+The [exporter](../src/atompile/motor_set.py) compares the parent with four proposals using the [physical work score](#how-to-score-a-design) at 20 fs. It leaves out the training bonus. The released Motor adapter predates these labels. All 17,040 starts here belong to training. The held-out comparisons above use separate installations.
+
+| Required gain, strictly greater than | Supervised repairs | Preference pairs | Pairs choosing no change | Pairs rejecting no change |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 396 | 592 | 196 | 173 |
+| 0.05 | 277 | 568 | 190 | 172 |
+
+Pass `--min-gain 0.05` and a new output path for the second row. Compare `selection.json` from the default run with the [counts and checksums](../reports/motor-lessons.json). Use each `id`, the SHA-256 of the original prompt, to join these files.
+
+- `supervised.jsonl` pairs the `prompt` with a `completion` that beats holding the parent fixed.
+- `preferences.jsonl` compares the best and worst observed machines in `chosen` and `rejected`. Keeping the machine as it stands can be a good answer.
+- `measurements.jsonl` records all requests, including ties. Its `observations` list preserves the original decision, candidate, proposed `code`, resulting machine, four pass flags, grade and retention. Candidate zero is the parent. Its `code` is null because the exporter constructs a hold command.
+
+**The diagnosis in an answer comes from the parent measurements.** An editor can name the wrong fault and still improve the machine. Each `command` keeps the physical edit and uses the measured diagnosis. This changes the first field of 1,323 of 3,408 proposals. Use `code` for the original predictions and exclude Known, which copies the measured fault. Code 007 includes speed and ratio faults under torque. Keep these examples separate from [prescribed-speed repairs](rivals.md#train-on-both-gpt-oss-leagues).
+
+The 852 decisions contain **826 distinct prompts**. The 26 repeats share the full machine, installation and diagnosis. Count a build once per decision even if different edits clip to the same limits. The `representative` command for equivalent edits favors holding the machine, then the first in lexical order. In all, the data contain 3,847 distinct prompt and build combinations. All options tied in 234 prompts.
+
+Rank each build by its mean grade across occurrences, breaking ties the same way. Seven builds had a nonzero spread in repeated grades, all below 2.5 × 10⁻⁹. The exporter records `score_ranges` and tests the minimum grade of the best build against the maximum of the comparison build. Never split the two types of examples for one prompt across training and evaluation.
+
+#### How often did the training bonus change the choice?
+
+Across the original 852 decisions, 410 offered a physical improvement over the parent. The league kept an improvement 383 times. On **71 decisions** the retained design scored below the physical best, including **19 below the parent**. Only one gap exceeded 0.01. In `motor.014.01` the league kept the fourth proposal with grade 0.10152 when the first reached 0.11677. These counts describe choices among proposals already made. Removing the bonus during training could also change which proposals the model makes.
+
+```python
+import json
+from pathlib import Path
+
+out = Path("runs/motor-lessons")
+by_decision = {}
+with (out / "measurements.jsonl").open() as rows:
+    for line in rows:
+        for obs in json.loads(line)["observations"]:
+            by_decision.setdefault(obs["id"], []).append(obs)
+
+below_best = below_parent = large_gap = 0
+for key, choices in by_decision.items():
+    assert [r["candidate"] for r in choices] == list(range(5))
+    kept, = [r["grade"] for r in choices if r["retained"]]
+    gap = max(r["grade"] for r in choices) - kept
+    below_best += gap > 0
+    below_parent += kept < choices[0]["grade"]
+    large_gap += gap > 0.01
+print(len(by_decision), below_best, below_parent, large_gap)
+```
 
 ### Compare the released machines and editors
 

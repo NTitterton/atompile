@@ -153,6 +153,13 @@ atompile inspect artifacts/tables/repairs edits test --take 1 --columns id polic
 
 Use `atompile find --field forces_ev_a` to locate atomic forces, or `atompile find --edition repairs --config edits --split test --commands` to estimate a download before making it.
 
+For a small training set, these two commands [export steady-torque repairs](docs/motor-league.md#export-measured-repairs-and-preferences) from 5.42 MB of public data. You get **396 supervised examples** and **592 preference pairs**, with all measured alternatives in a separate file. Only the first command needs a network connection.
+
+```sh
+atompile download motor-league --table decisions train --table replies train --table measurements train --limit-mb 6
+atompile repair-set artifacts/tables/motor-league runs/motor-lessons --torque
+```
+
 | Question | Open in a browser | Read the measurements |
 | --- | --- | --- |
 | Which systems and labels are present? | [61 collections](examples/data/breakdown.html) · [Physical labels](examples/data/breakdown.html#labels) | [Table index](reports/tables.csv) · [Export to ASE](docs/data.md#export-a-labeled-sample-for-ase) |

@@ -158,8 +158,15 @@ def write(folder, examples, minimum):
         for prompt, record in sorted(examples, key=lambda item: item[1]["id"]):
             scores = record["scores"]
             best, worst, hold = record["best"], record["worst"], record["hold"]
-            left = scores[best] - scores[hold] > minimum
-            both = scores[best] - scores[worst] > minimum
+            bounds = record.get("score_ranges")
+            # With measurements on multiple hosts, require separation even for
+            # the least favorable observed combination. Single scores are exact.
+            if bounds is None:
+                left = scores[best] - scores[hold] > minimum
+                both = scores[best] - scores[worst] > minimum
+            else:
+                left = bounds[best][0] - bounds[hold][1] > minimum
+                both = bounds[best][0] - bounds[worst][1] > minimum
             question = dict(id=record["id"], prompt=message("user", prompt))
             if left:
                 line(sft, **question, completion=message("assistant", best))

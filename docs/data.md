@@ -540,7 +540,9 @@ python scripts/repair_coverage.py --verify
 
 `shared_distinct` counts distinct values held in common. `rows_seen` counts every matching row, including repeats. A build includes both cuts, span, axial offset and register. An installation includes all five continuous settings and the starting tooth. Duty keeps only load and pitch time. A case combines a build with an installation. Prompt comparisons use the exact strings before tokenization. Policies without a text observation contribute to the physical counts only. Even if exact overlaps are absent, two nearby installations can behave alike. The six initial machines are deliberately familiar.
 
-To train a new policy, [combine the six training tables](rivals.md#train-on-both-gpt-oss-leagues). This separate download needs 4.96 MB. It yields supervised examples and preference pairs with command scores, without reading validation or test data.
+For prescribed speed, [combine the six training tables](rivals.md#train-on-both-gpt-oss-leagues). This separate download needs 4.96 MB. It yields supervised examples and preference pairs with command scores, without reading validation or test data.
+
+For steady input torque, [export Motor League repairs](motor-league.md#export-measured-repairs-and-preferences) separately with `atompile repair-set` and `--torque`. The three training tables with credits take 5.42 MB. They give 396 supervised repairs and 592 preference pairs across 826 distinct prompts. The speed readings, diagnosis and work score change with the drive. The coverage counts below refer to the four prescribed-speed releases.
 
 #### How many requests are distinct?
 

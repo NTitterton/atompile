@@ -143,9 +143,9 @@ def parser():
 
     sets = sub.add_parser(
         "repair-set",
-        help="Build measured training examples from Rivals, optionally including self-play",
+        help="Build measured training examples from Rivals or Motor League",
     )
-    sets.add_argument("snapshot", type=Path, help="Folder containing the Rivals manifest")
+    sets.add_argument("snapshot", type=Path, help="Rivals folder, or Motor League with --torque")
     sets.add_argument("dest", type=Path)
     inputs = sets.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--sha256", help="Use only Rivals with the given manifest SHA-256")
@@ -153,6 +153,11 @@ def parser():
         "--with-self-play",
         action="store_true",
         help="Combine the pinned Rivals release with sibling repairs and repair-episodes folders",
+    )
+    inputs.add_argument(
+        "--torque",
+        action="store_true",
+        help="Use only the pinned Motor League training split under steady torque",
     )
     sets.add_argument(
         "--min-gain",
@@ -443,7 +448,11 @@ def run(args):
         print(json.dumps(info, indent=2))
         return
     if args.command == "repair-set":
-        if args.with_self_play:
+        if args.torque:
+            from .motor_set import build as build_motor
+
+            info = build_motor(args.snapshot, args.dest, minimum=args.min_gain)
+        elif args.with_self_play:
             from .repair_pool import build_pool
 
             info = build_pool(args.snapshot, args.dest, minimum=args.min_gain)

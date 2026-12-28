@@ -1,0 +1,37 @@
+{
+  "parent": "ffa1eefc8fa698320ec8e4f05ad3986ed5600708b2a5233c98b3e22d880dbb11",
+  "version": "atompile-motor-repairs-v1",
+  "diagnosis": "Use the modal nonzero first fault of the parent, breaking ties toward the lowest code. Use 000 if all starts pass. Code 007 covers ratio and speed. The observations retain the original proposals. Known copies the diagnosis.",
+  "geometry": [
+    "driver",
+    "follower",
+    "span",
+    "axial",
+    "clock"
+  ],
+  "starts": [
+    "warm_forward",
+    "warm_reverse",
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "repeats": "Rank builds by mean score, counting each decision once per build. The minimum for the top build must beat the maximum for the parent (supervised) or the bottom build (preferences) by more than the requested margin.",
+  "split": "train",
+  "score": "Half the mean plus half the minimum capped fraction of ideal brake work, zero on failures. Four starts at up to 20 fs. No proximity bonus.",
+  "minimum_exclusive": 0.0,
+  "license": "CC BY 4.0 for new data. See Diamond_Machine_Parts.LICENSE.",
+  "source": "https://huggingface.co/datasets/nicktitterton/atompile/tree/29cc855f9208b613a045a030b3e7b2bc49ebd21d",
+  "counts": {
+    "prompts": 826,
+    "decisions": 852,
+    "supervised": 396,
+    "preferences": 592,
+    "hold_preferred": 196,
+    "hold_rejected": 173
+  },
+  "files": {
+    "supervised.jsonl": "2ccd56d9b32585b231eb1b9be1fe65215815a7d928a07f4da2e6734f696a65b2",
+    "preferences.jsonl": "209eb0706a96687b8949388191c450553874eefe14369703f285576f6f9e6e7a",
+    "measurements.jsonl": "365d46dd0fe3240687c64303bf9a4306d8356cd8eb2aaf8ba757c55073264cba"
+  }
+}

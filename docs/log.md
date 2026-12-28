@@ -2799,3 +2799,11 @@ The [Motor Repair adapter](https://huggingface.co/nicktitterton/nanollm/tree/8fa
 Two replays from the 848 receipts on the Spark agreed on all Motor League tables. A fresh [6.54 MB training download](motor-league.md#build-offline-examples-for-the-same-game) recovered all 852 decisions. The comparisons needed 1.91 MB for hardware, 0.99 MB for repairs and 0.95 MB for reassignment as separate downloads. Using just the small tables, the reader repeated all 8,192 shuffles and reproduced the reported 873 that matched or beat the policy. The wheel built from this checkout reproduced both score differences without Torch. All 51 focused tests passed.
 
 The [table guide](../examples/data/tables.html) now covers 37 dataset editions, 524 splits and 176 schemas. The Spark checked 1,153 download plans and the desktop and mobile layouts agreed on the estimates. The Mac handled authenticated publication and a short single-process check of the offline guide. The Spark handled packaging, the full dataset reads and the simulations.
+
+## 2026-12-28 · Extract repairs from measured work under torque
+
+The [steady motor exporter](motor-league.md#export-measured-repairs-and-preferences) uses only three training tables. A separate check with the four-table game reconstructed all 852 decisions, 3,408 replies, physical scores and survivor choices. The score used in self-play includes a proximity bonus. On 71 decisions the retained score before the bonus fell below the best available physical score. Only one gap exceeded 0.01.
+
+After grouping 26 repeated prompts and keeping one entry per physical machine in each decision, we found [396 supervised improvements and 592 preference pairs](../reports/motor-lessons.json). Seven repeated scores differed by less than 2.5 × 10⁻⁹. With a strict margin of 0.05 the counts fell to 277 and 568. The Spark reproduced both exports with an isolated base wheel and again from just 5,419,665 bytes of inputs including credits. All 62 focused checks passed, including comparison with the saved checksums. These examples did not enter the released weights.
+
+The Spark also finished the Motor League release check on the public tree before this addition. It passed 2,168 tests. The check for the upcoming Two Drives tables skipped pending the data.

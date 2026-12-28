@@ -4,7 +4,7 @@ The [matched comparison](comparison.md) determines which complete checkpoint to 
 
 [Fit on the Spark](#execution) · [Placement results](#held-out-placement-results) · [First design](#run-one-design-on-the-spark) · [Switch adapters](#change-tasks-without-reloading-gpt-oss) · [CPU replay](#replay-the-proposals-on-a-cpu) · [Force transfer](#transfer-to-two-moving-carbon-systems)
 
-For repairs after a failed launch, use the [six-token GPT-OSS policy](repair-training.md#export-and-load-the-adapter) trained on new [simulator feedback](rivals.md). It can change the teeth and mounting twice, with a simulation between attempts. [Compare its results](repair-training.md#did-self-play-improve-repairs) with the engineering rule. This study follows the seven v1 adapters below.
+For repairs after a failed launch, [choose a six-token GPT-OSS policy](#which-checkpoint-should-i-start-from-for-a-repair) that matches the drive. The prescribed-speed studies allow two attempts with a simulation between them. The [steady torque test](motor-league.md#did-one-motor-repair-help) allows one. These policies follow the seven v1 adapters below.
 
 ## How the seven adapters fit together
 
@@ -48,14 +48,18 @@ The per-epoch fitting timers sum to 10.14 hours, including waits for the live ph
 
 ### Which checkpoint should I start from for a repair?
 
-If the input is an existing gear pair and a failed launch, use the [repair branch](https://huggingface.co/nicktitterton/nanollm/tree/repair) with the original GPT-OSS-120B weights. The model emits a sequence of six numbers. The decoder masks unsupported numbers after each choice. Load **one** of the following on the base model.
+Load **one** of the following adapters on the original GPT-OSS-120B weights. For a given S8–H16 machine and four measured starts, the model outputs a diagnosis and five settings for tooth cuts and mounting. The decoder masks unsupported numbers at each step.
 
-| What to run | In the downloaded repair folder | Evidence and limits |
+| Experiment | Branch and folder | Evidence and limits |
 | --- | --- | --- |
-| Imitation baseline | `imitation/` | [Supervised training](repair-training.md#what-did-the-supervised-model-learn) on winning edits from simulator games |
-| Designer after 24 rounds | Root directory | [Two-edit result](repair-training.md#did-self-play-improve-repairs) and an [example of repeating a failed choice](repair-training.md#what-did-the-released-adapter-do-on-a-fresh-request) |
+| Imitation baseline | [repair](https://huggingface.co/nicktitterton/nanollm/tree/repair) under `imitation/` | [Supervised training](repair-training.md#what-did-the-supervised-model-learn) on winning edits from prescribed-speed simulator games |
+| Prescribed speed, 24 continuous rounds | [repair](https://huggingface.co/nicktitterton/nanollm/tree/repair) at the root | [Two-edit result](repair-training.md#did-self-play-improve-repairs) and an [example of repeating a failed choice](repair-training.md#what-did-the-released-adapter-do-on-a-fresh-request) |
+| Prescribed speed, two-round episodes | [repair-reset](https://huggingface.co/nicktitterton/nanollm/tree/repair-reset) | [Improved transfer](repair-training.md#did-short-episodes-improve-repairs-on-a-changed-installation), but a rule using one pair of cuts explained all 96 deployments |
+| Steady input torque, 24 continuous rounds | [motor-repair](https://huggingface.co/nicktitterton/nanollm/tree/motor-repair) | [Passed 179 of 384 starts](motor-league.md#did-one-motor-repair-help). Predicted insufficient clearance on every request. Check the fault against the physical readings |
 
-Use the [streamed decoder](repair-training.md#export-and-load-the-adapter) on a memory-constrained GPU or attach [PEFT to a fresh Transformers model](repair-training.md#use-an-existing-transformers-model). For CPU work, [play the simulator](repairs.md#make-two-edits-on-a-cpu) or [recover the selected machine](permanent.md#use-the-machine-in-another-study). The last option needs no language model at deployment.
+Use the [torque prompt and decoder](motor-league.md#ask-for-a-repair-under-steady-torque) for Motor Repair. Its prompt includes late speed and code 007 covers both ratio and speed. Both drives have training examples you can use without running a model. Export [prescribed-speed examples](rivals.md#train-on-both-gpt-oss-leagues) and [steady-torque examples](motor-league.md#export-measured-repairs-and-preferences) separately.
+
+For prescribed speed, use the [streamed decoder](repair-training.md#export-and-load-the-adapter) on a memory-constrained GPU or attach [PEFT to a fresh Transformers model](repair-training.md#use-an-existing-transformers-model). For CPU work, [play the simulator](repairs.md#make-two-edits-on-a-cpu) or [recover the selected machine](permanent.md#use-the-machine-in-another-study). The last option needs no language model at deployment.
 
 The repair policies have a different input and output format from the seven v1 adapters. [The training plan](../project-design.md#learn-a-repair-and-keep-a-machine) distinguishes policy improvements from the use of a good machine found during search.
 
