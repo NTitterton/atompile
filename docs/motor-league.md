@@ -53,6 +53,25 @@ Each side of the last column has 1,152 starts. The accepted proposal maximizes t
 
 The diagnosis matched the simulator on 537 of 1,152 sampled answers during Motor and 407 during Frozen. This field receives a separate supervised signal. It cannot move a gear. After the first round, the two populations no longer necessarily face the same failures. The [single-repair comparison](#compare-the-editors) uses identical inputs to test the final policies.
 
+## Which designs reached the steady motor test?
+
+The Spark evaluated 54 physically distinct machines on 24 validation installations at a maximum timestep of 10 fs. The 5,184 starts took 350,662,408 integration steps. The table gives the selected positions in Å before installation errors. The lane index starts at zero. The first five groups were selected independently. The last three machines came from [Fixed Torque](fixed-torque.md) without further selection.
+
+| Source | Lane | Driver / follower cut | Span | Axial | Register | Group mean score | Selected score |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| Motor | 1 | 007 / 059 | 82.1 | 1 | 8 | 0.19372 | 0.26724 |
+| Speed | 4 | 000 / 059 | 81.5 | −5.75 | 5 | 0.19162 | 0.29844 |
+| Frozen | 0 | 000 / 059 | 81.6 | −2.5 | 8 | 0.16200 | 0.28220 |
+| Known | 11 | 000 / 059 | 81.975 | −1 | 1 | 0.19847 | 0.26079 |
+| Openings | 1 | 000 / 059 | 82.1 | −2 | 0 | 0.13040 | 0.27066 |
+| Trained | — | 000 / 059 | 81.5 | −5.75 | 5 | — | 0.29844 |
+| Original | — | 000 / 059 | 82.1 | −2 | 0 | — | 0.27066 |
+| Rule | — | 000 / 059 | 81.6 | −4 | 0 | — | 0.18994 |
+
+**Motor alone cuts the driver.** It removes the `upper-` carbon row on each S8 tooth, mask 64 in the [expanded menu](two-drives.md#how-much-can-the-teeth-change). Every winner uses the same H16 follower. Switching the selection test to torque picked the same Speed and Openings machines as the previous fixed-speed comparison. They duplicate Trained and Original. The eight roles therefore require six physical simulations per start.
+
+The [selection file](../reports/motor-selection.json) fixes the machines before any fine tests. Its SHA-256 is `ab1b32eb0c11c8d817c9b9e8407651a6282aee18bda27b69afe561c408fa24ca`. Selection favors machines that fit these 24 installations. The primary test uses another 192 and keeps the chosen machines fixed.
+
 ## Play one training round
 
 [MotorDuel and MotorRound](../src/nanollm/workshop/motor_env.py) run one lane of the 120B training game on a CPU in a source checkout. Install the `rl` and `train` extras, [build the native kernels](../AGENTS.md#checks) and run from the project root. The environment uses the training code for observations and rewards. It does not open a checkpoint or train the players.
