@@ -292,3 +292,18 @@ def gear_start(drawings, row):
     atoms.new_array("component", np.repeat(np.array(["S8", "H16"]), lengths))
     atoms.new_array("site", np.concatenate([np.arange(n, dtype=np.int32) for n in lengths]))
     return atoms, bonds
+
+
+def iter_fixed_torque(db, drawings, installation, *, design="trained", case="warm_forward"):
+    """Yield (ASE Atoms, zero-based bonds) for the saved samples of one Fixed Torque start.
+
+    Supply the Fixed Torque Snapshot, Drawings.open on Fixed Gears, an ID such
+    as "test.0000", and a mounting and launch case. Samples are irregular.
+    Positions are in angstroms, momenta use ASE units, and info["time_ps"] is
+    measured from the start. info records shaft speeds in rad/ps and the net
+    contact force on the follower in eV/angstrom. No per-site forces are inferred.
+    The trajectory can end in a slip or collision. An unseated launch has no frames.
+    """
+    from .fixed_motion import frames, read
+
+    yield from frames(drawings, *read(db, installation, design, case))

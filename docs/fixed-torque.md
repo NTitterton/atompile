@@ -63,3 +63,54 @@ python scripts/workshop/pack_torque.py audit --fixed-sha256 "$FIXED" --sha256 "$
 For the last two commands use the digest printed by the build as `TORQUE`. The [archive](../cards/fixed-torque.md) contains four tables. The public replay uses the recorded measurements in `evaluations` to reconstruct the other three tables, including all retained samples. A machine with no recorded motion still has a trial row. Treat the first 24 finer-step and 32 longer installations as repeated measurements. For a paired comparison of the 192 main installations, use only IDs beginning with `test.`.
 
 Within a run we measure the output travel relative to target, the work at the load relative to ideal, and the fraction of available energy reaching the load. Only the second quantity enters work credit. Invalid runs get zero credit and values above one are capped. The [comparison](../src/nanollm/workshop/constant_results.py) sums input and output energy on shared successful starts before dividing. It reports the number of starts retained and the number of bootstrap draws with any shared passes. A result based on very few common successes describes only that subset.
+
+## Replay a launch as atoms
+
+The motion tables store shaft coordinates and velocities. A rigid rotor needs only its drawing, its center and a signed angle and angular speed at each sample. [The ASE reader](../src/atompile/fixed_motion.py) uses these measurements directly. A reaction on the whole shaft does not specify the forces on individual sites.
+
+Here is the first installation, with the self-play mounting starting in reverse from rest. This example uses the [installed reader](data.md#install-just-the-reader), the Hub client and ASE 3.30.0. It needs the edition `fixed-torque` in `atompile find`. It writes both endpoints and a separate zero-based bond list in the current directory.
+
+```python
+from pathlib import Path
+import numpy as np
+from ase.io import write
+from atompile import tables
+from atompile.ase import iter_fixed_torque
+from atompile.snapshot import Snapshot
+from nanollm.rival.drawings import Drawings
+
+def dataset(edition, names, split):
+    info = tables.obtain(edition, tables=[(name, split) for name in names], limit_mb=64)
+    return Snapshot(Path("artifacts/tables") / edition, sha256=info["manifest"])
+
+hardware = dataset("fixed-gears", ["rotors", "sites", "bonds"], "train")
+motion = dataset("fixed-torque", ["panels", "measurements", "motion"], "test")
+library = Drawings.open(hardware)
+run = iter_fixed_torque(motion, library, "test.0000", design="trained", case="cold_reverse")
+start, bonds = next(run)
+last = start
+for last, _ in run:
+    pass
+
+print(len(start), len(bonds), last.info["time_ps"], last.get_kinetic_energy())
+write("reverse.extxyz", [start, last])
+np.save("bonds.npy", bonds, allow_pickle=False)
+```
+
+The example has 15,792 atoms and 23,880 bonds. The last saved time is 636.305 ps and the final kinetic energy is 0.77303 eV. For another start use `warm_forward`, `warm_reverse` or `cold_forward`. Select `original` or `rule` to compare mountings. Check the terminal status before treating a trajectory as a complete run. An unseated start has no geometry to export.
+
+The two axes run along positive z through the origin and through the recorded follower center. The starting tooth rotates the driver and shifts the follower register oppositely. Each velocity is the cross product of the signed shaft angular velocity with the displacement from its axis. Multiply `atoms.get_velocities()` by `1000 * ase.units.fs` to convert from [ASE units](https://docs.ase-lib.org/ase/units.html) to Å/ps. Use `atoms.arrays["component"]` and `atoms.arrays["site"]` together as the site ID. The samples are irregular. Their time differences can be long compared with a contact, so differencing positions will miss speed changes.
+
+### Check a full stream
+
+For bulk use, `atompile.fixed_motion.launches(motion)` yields `panel, measurement, samples` for each start. It keeps failures to seat with an empty sample list. Pass all three values after `library` to `atompile.fixed_motion.frames`. This reads each source table once. Keep the iteration going to check for missing starts and unused samples at the end.
+
+In a checkout with ASE, run the [kinematic check](../scripts/workshop/atomic_motion.py) on the same partial tables, using the two manifest hashes as `FIXED` and `TORQUE`. It sums angular momentum separately about each installed axis and divides by the corresponding inertia to recover each signed rotation rate. It also compares the kinetic energy of all sites with the two rotational energies. The atomic mass conversion in the integrator gives a relative difference of about 9.18 × 10⁻⁹ from ASE's default conversion. The check accounts for that factor explicitly.
+
+```sh
+python scripts/workshop/atomic_motion.py --fixed artifacts/tables/fixed-gears \
+  --motor artifacts/tables/fixed-torque --fixed-sha256 "$FIXED" --sha256 "$TORQUE" \
+  --verify --extxyz
+```
+
+The `--extxyz` flag additionally writes and reads the endpoints of each seated trajectory in memory. Omit it to check only the in-memory dynamics, topology and counts.

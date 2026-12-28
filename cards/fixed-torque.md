@@ -4,6 +4,8 @@ Can the fixed transmission selected after GPT-OSS self-play still turn when the 
 
 {{COUNTS}}
 
+**[Recover atomic motion in ASE](https://github.com/NTitterton/atompile/blob/main/docs/fixed-torque.md#replay-a-launch-as-atoms)** by pairing these tables with the `rotors`, `sites` and `bonds` tables of Fixed Gears. The reader reconstructs 15,792 positions and velocities at each sampled time. These rigid motions supply no individual atomic force labels.
+
 ## Compare all four starts
 
 ```python

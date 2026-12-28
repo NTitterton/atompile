@@ -2591,3 +2591,7 @@ Reconstructed all [11,520 launches from the two local searches](controls.md#how-
 ## 2026-12-27 · Download published rows from an installed reader
 
 Moved the [partial downloader](../src/atompile/tables.py) into the package. Added the second manifest digest to the guide and compared the new and old download plans for 1,009 ranges across 455 splits. Both machines passed 35 tests. From a fresh installation outside the source tree with no credentials, Torch or Datasets package, downloaded 840,620 bytes of repair data and credits and 10,324,463 bytes for seven questions across two shards. Repeated the reads offline. Recovered [the primary Fixed Gears pass counts and work fractions](permanent.md#check-the-headline-numbers-in-python) directly from the 2,194,855-byte public subset. No model calls or new simulations.
+
+## 2026-12-28 · Check the velocities behind a motor trace
+
+The [Fixed Torque motion reader](fixed-torque.md#replay-a-launch-as-atoms) joined the first 12 measured launches to the public drawings. The Mac and Spark reconstructed 823 poses with 12,996,816 site positions and velocities. The largest discrepancy between a saved shaft speed and the speed recovered from atomic momenta on the Mac was below 5 × 10⁻¹⁷ rad/ps. A fresh wheel matched those numbers without a model, simulator or network. All 24 endpoints survived an extended XYZ round trip. Thirty-five tests passed on each computer. The full measurement panels are still in progress.
