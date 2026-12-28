@@ -34,3 +34,65 @@ The primary result is the **Motor winner's mean score minus the Speed winner's**
 **Ask for a single repair.** The last adapter can behave differently from the machine that survived a search. On another 96 installations ask the supervised, last Speed and last Motor adapters for one greedy edit each. All three get the same measured 20 fs motor prompt. Each starting machine appears 16 times. Commit all answers before measuring at 5 fs. Score every resulting design and every opening including failures, without a retry. Report Motor minus supervised as a separate diagnostic with the same interval, resampling within opening.
 
 These comparisons cover the sampled installations at fixed checkpoints. One seed does not tell us how stable a learning algorithm is across retraining. Giving the designer another motor changes its inputs, rewards and eventually the installations chosen by its opponent. The search test covers that whole intervention. No result establishes long-term stability, manufacturability or efficiency under material losses.
+
+## Reproduce the steady motor search
+
+Use the [repair training environment](repair-training.md), [compiled kernels](../AGENTS.md#which-native-code-do-i-need) and pinned tokenizer. Start from the original supervised and self-play training directories. The [three search arms](../scripts/workshop/motor_play.py) have independent locks. The Frozen replay reads the first Motor round, so finish Motor first. Known can run on a CPU in parallel. It uses the tokenizer to record comparable prompt lengths.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python scripts/workshop/motor_play.py known --workers 4
+python scripts/workshop/motor_play.py motor --workers 4
+python scripts/workshop/motor_play.py frozen --workers 4
+for arm in known motor frozen
+do
+    python scripts/workshop/motor_play.py "$arm" --verify --contacts --tokens
+done
+```
+
+Use `--rounds 1` to check the first round. Repeating the original command checks all committed rounds and proceeds with the next. On a shared Spark, add `--guard-service` to both language model runs to yield to pending inference requests on the local vLLM metrics endpoint. The streamed 120B runner caps the Torch allocator at 3.75 GiB and checks a 6 GB host memory reserve. `--reserve-gb` separately protects disk space.
+
+Each message gives the exact cut names and site counts, inertia, alignment and probe readings including an atom pair near contact. Readings at the threshold retain extra digits to avoid rounding onto a passing value. The designer sees the four launches of its parent. It has no access to results of its proposed changes before committing all four.
+
+The [trainer](../src/nanollm/workshop/motor_play.py) saves conditional probabilities, actions and hashes of the activations. For each update it runs the optimizer twice from the same prior weights, moments and behavior states. It requires exact agreement on all adapter and optimizer tensors before committing. It then releases the temporary hidden states. To repeat the gradient calculation later requires a model run. The CPU check recovers the choices, tester updates and resulting machines from the recorded data. Add `--portable` to `--verify` to do those checks without private weight or optimizer files.
+
+## Compare the selected machines
+
+The [panel runner](../scripts/workshop/motor_panels.py) integrates identical builds once per installation, even when multiple searches produce the same result. It preserves the multiplicity of lanes when computing the validation averages.
+
+```sh
+python scripts/workshop/motor_panels.py validation --workers 4
+python scripts/workshop/motor_panels.py select
+python scripts/workshop/motor_panels.py select --verify
+```
+
+Publish `reports/motor-selection.json` before testing. Set `CHOICES` to its printed SHA-256 digest. The runner reconstructs the selection from the full validation measurements before accepting that file.
+
+```sh
+for panel in test refine endurance
+do
+    python scripts/workshop/motor_panels.py "$panel" --workers 4 --sha256 "$CHOICES"
+    python scripts/workshop/motor_panels.py "$panel" --verify --contacts --sha256 "$CHOICES"
+done
+python scripts/workshop/motor_panels.py measure --sha256 "$CHOICES"
+```
+
+## Compare the editors
+
+[The editor test](../scripts/workshop/motor_live.py) measures each opening under steady torque. Only `predict` requires the 120B model. Use the same inference guard as above when sharing a GPU. The verification path checks all 1,728 greedy fields against the stored distributions and retokenizes the questions with `--tokens`.
+
+```sh
+python scripts/workshop/motor_live.py readings --workers 4
+python scripts/workshop/motor_live.py readings --verify --contacts
+python scripts/workshop/motor_live.py predict
+python scripts/workshop/motor_live.py predict --verify --tokens
+python scripts/workshop/motor_live.py commit
+```
+
+Publish `reports/motor-edits.json` and use its digest as `EDITS`. An unchanged design counts as a response. All policies that propose the same machine on the same request get the same measurement.
+
+```sh
+python scripts/workshop/motor_live.py test --workers 4 --sha256 "$EDITS"
+python scripts/workshop/motor_live.py test --verify --contacts --sha256 "$EDITS"
+python scripts/workshop/motor_live.py measure --sha256 "$EDITS"
+```

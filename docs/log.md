@@ -2607,3 +2607,7 @@ Published [Mounting Changes](https://huggingface.co/datasets/nicktitterton/atomp
 ## 2026-12-28 · Commit to training against steady torque
 
 The main Fixed Torque panel produced 10 complete installations for the winner under prescribed speed and 13 for the original. The longer and finer checks are still running. Locked the [new motor searches and held-out comparisons](motor-league.md) before drawing any new installations. This will test the surviving physical machines and the last language model checkpoints separately, including a search with supervised weights frozen. The Spark inference service stays online. No paid compute planned.
+
+## 2026-12-28 · Check the first steady motor search round
+
+The first [known-cut control](motor-league.md#reproduce-the-steady-motor-search) used 240 launches. All 48 initial launches completed but only 16 passed. Local mounting changes replaced all twelve parents and improved the unshaped score in eight cases. Reconstructed the contacts, speed, work, token lengths and choices on both hosts. Thirty-three tests passed on each machine, including a simulated restart and a check that changing one greedy edit invalidates a deployment. The language model has yet to play this motor game.
