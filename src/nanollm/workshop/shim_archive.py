@@ -67,6 +67,7 @@ def inputs():
     return {
         "plan.json": shims.CONFIG,
         "two-drives.json": shims.study.CONFIG,
+        "two-drive-verifier.json": shims.study.VERIFIER,
         "selection.json": shims.study.SEAL,
         "training.json": shims.TRAIN,
         "resolution-plan.json": resolution.CONFIG,

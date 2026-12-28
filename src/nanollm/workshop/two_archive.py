@@ -121,6 +121,7 @@ SCHEMAS = dict(members=MEMBERS, panels=PANELS, measurements=MEASUREMENTS)
 def inputs():
     files = {
         "plan.json": study.CONFIG,
+        "two-drive-verifier.json": study.VERIFIER,
         "rivals.json": game.CONFIG,
         "motor-league.json": study.motor_game.CONFIG,
         "robust.json": turn_live.RECIPES,
@@ -207,8 +208,13 @@ def split_for(stage):
 
 def measurement(uid, j, name, slot, design, case, spec, v):
     is_torque = name == "torque"
-    duration = case["pitch_ps"] * (spec["pitches"] + (0 if is_torque else case["cold"] * 0.5))
-    steps = v["requested_steps"] if is_torque else math.ceil(duration / spec["dt"])
+    if is_torque:
+        steps = v["requested_steps"]
+        dt = case["pitch_ps"] * spec["pitches"] / steps
+    else:
+        steps, dt = rows.speed_grid(case, spec)
+    if v["status"] != "unseated" and dt != v["dt_ps"]:
+        raise ValueError("Different integration step in archive")
     return dict(
         id=uid,
         candidate=j,
@@ -225,7 +231,7 @@ def measurement(uid, j, name, slot, design, case, spec, v):
         pitches=spec["pitches"],
         requested_steps=steps,
         steps=v["steps"],
-        dt_ps=duration / steps,
+        dt_ps=dt,
         **{k: v.get(k) for k in PHYSICAL},
         status=v["status"],
         reason=v.get("reason"),

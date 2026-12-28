@@ -50,6 +50,8 @@ python scripts/workshop/shims.py train --workers 4
 python scripts/workshop/shims.py train --verify
 ```
 
+The training run and its resolution check use the same original verifier. For the 48-pitch repeat, use the [corrected cold-start check](two-drives.md#why-two-verifier-versions-appear-in-the-receipts). The solver, scoring and planned number of steps are unchanged. A single panel must use the same code throughout.
+
 After committing the predictions, set `SHIMS` to the SHA-256 of `reports/shims-choices.json`.
 
 ```sh

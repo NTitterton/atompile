@@ -1,3 +1,4 @@
+import json
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from dataclasses import replace
@@ -205,3 +206,47 @@ def test_receipts(tmp_path, monkeypatch):
     league.store(path, raw)
     with pytest.raises(ValueError):
         d.run_stage(tmp_path, stage, groups, "source")
+
+
+def test_only_the_exact_earlier_host_is_compatible(monkeypatch):
+    lock = json.loads(d.SEAL.read_bytes())
+    prior = lock["stages"]["validation"]["host"]
+    current = d.identity()
+    assert {k for k, v in current["code"].items() if prior["code"][k] != v} == {
+        "workshop/tooth_rows.py",
+        "workshop/two_drives.py",
+    }
+    d.compatible(prior)
+    d.compatible(current)
+    for key in prior["code"]:
+        bad = deepcopy(prior)
+        bad["code"][key] = "0" * 64
+        with pytest.raises(ValueError, match="code"):
+            d.compatible(bad)
+    for key in ("workshop/tooth_rows.py", "workshop/two_drives.py"):
+        bad = deepcopy(prior)
+        bad["code"][key] = current["code"][key]
+        with pytest.raises(ValueError, match="code"):
+            d.compatible(bad)
+    changed = deepcopy(current)
+    changed["code"]["workshop/two_drives.py"] = "0" * 64
+    monkeypatch.setattr(d, "identity", lambda: changed)
+    with pytest.raises(ValueError, match="code"):
+        d.compatible(prior)
+
+
+def test_all_scheduled_grids_match_the_graders_step_count():
+    from math import ceil
+
+    from nanollm.workshop import shims
+
+    for schedule, mode in [(d.installations(), d.mode), (shims.sites(), shims.mode)]:
+        for panel, sites in schedule.items():
+            spec = mode(panel)
+            for site in sites:
+                for case in site.trials():
+                    steps, dt = rows.speed_grid(case, spec)
+                    pitch = case["pitch_ps"]
+                    n, cold = spec["pitches"], case["cold"]
+                    assert steps == ceil(pitch * (n + 0.5 * cold) / spec["dt"])
+                    assert dt == (pitch * n + (0.5 * pitch if cold else 0)) / steps

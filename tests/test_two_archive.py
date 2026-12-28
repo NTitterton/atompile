@@ -118,3 +118,36 @@ def test_restore_only_expected_evidence(monkeypatch, tmp_path):
         with pytest.raises(ValueError):
             data.restore(tmp_path / key, "test", pa.Table.from_pylist([r], schema=raw.schema))
     assert not (tmp_path / "escape.gz").exists()
+
+
+def test_cold_launch_uses_actual_grid_and_keeps_the_receipt():
+    # Synthetic pitch on a prior deployment. Factoring out the pitch gives
+    # exactly 5 fs, one binary64 value above the integrator's actual step.
+    build = study.game.Build(*study.constant_motor.settings()["choices"]["trained"])
+    design = data.rows.Design.from_build(build)
+    case = {**study.constant_motor.plan("test")[2][0].trials()[2], "pitch_ps": 42.4}
+    spec = study.mode("endurance")
+    row = data.rows.launch(design, case, spec, "speed")
+    assert row["status"] != "unseated"
+    assert row["dt_ps"] == np.nextafter(0.005, 0.0)
+    before = copy.deepcopy(row)
+    data.rows.check(design, case, spec, "speed", row)
+
+    def export(record):
+        return data.measurement("trial", 0, "speed", 2, design, case, spec, record)
+
+    saved = export(row)
+    assert saved["requested_steps"] == 411280
+    assert saved["dt_ps"] == row["dt_ps"]
+    assert row == before
+    with pytest.raises(ValueError, match="integration step"):
+        export({**row, "dt_ps": 0.005})
+    for field, value in [
+        ("dt_ps", 0.005),
+        ("elapsed_ps", float(np.nextafter(row["elapsed_ps"], np.inf))),
+        ("clock", row["clock"] + 1),
+        ("load_work_ev", row["load_work_ev"] + 1),
+        ("admissible", not row["admissible"]),
+    ]:
+        with pytest.raises(ValueError):
+            data.rows.check(design, case, spec, "speed", {**row, field: value})

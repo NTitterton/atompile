@@ -2903,3 +2903,9 @@ The Shims [model exporter](../scripts/workshop/export_shims.py) places the first
 The [resolution plan](shims.md#are-the-training-verdicts-stable-at-5-fs) uses training IDs 0004 through 0131. We fixed the sample and comparisons after observing the first case and before running any refinement on the chosen 128. The [protocol](../configs/shim-resolution.json) has SHA-256 `15f366a7b5f494e04d9483dd991532a973f7f1238138a0ab7eb5ffb3c0c8bad0`. The expected 6,096 new physical launches use the original solver build. Fourteen focused tests passed. Three checks await measured releases.
 
 The two-drive refinement completed and verified 1,728 starts and 462,687,568 integration steps. The longer-duration repeat is underway. No blind outcomes have been scored.
+
+## 2026-12-28 · Correct the cold-start time check before scoring
+
+The verifier stopped on the second 48-pitch installation. One batch of 72 starts had been saved. The second failed verification before a receipt was written. The two [expressions for the duration](two-drives.md#why-two-verifier-versions-appear-in-the-receipts) disagree at the final bit for some cold starts. A scan of the planned inputs found no change to any step count. We decided to keep the first batch outside the study, restart the full repeat and compare the rerun of that batch with its original readings. We have not scored the test, refinement or endurance panels.
+
+The Spark passed 58 focused tests in an isolated checkout, including a fresh 42.4 ps example that rejects a one-increment change to either time field. Three checks await the complete archives. The updated verifier replayed the full prior search and validation, reproducing selection SHA-256 `028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a`. The training-only Shims resolution comparison began separately on the original code.

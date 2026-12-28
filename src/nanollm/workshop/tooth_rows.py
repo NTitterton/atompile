@@ -199,6 +199,32 @@ def launch(design, case, mode, drive, *, inspect=None):
     return dict(**result, failed=failed, credit=0.0 if failed else result["delivery_fraction"])
 
 
+def speed_grid(case, mode):
+    """Recompute the integrator grid, including its order of operations."""
+    pitch = case["pitch_ps"]
+    ramp = pitch if case["cold"] else 0.0
+    duration = pitch * mode["pitches"] + 0.5 * ramp
+    steps = math.ceil(duration / mode["dt"])
+    return steps, duration / steps
+
+
+def verify_speed(row, move, case, mode, brief):
+    if row["status"] == "unseated":
+        verify_trial(row, move, case, mode, brief)
+        return
+    steps, dt = speed_grid(case, mode)
+    if row["dt_ps"] != dt or row["elapsed_ps"] != row["steps"] * dt:
+        raise ValueError("Different integrator time grid")
+    # The pinned tandem grader and mount verifier factor out the pitch. That
+    # rounds differently for some 48-pitch ramps. Insist on identical step
+    # counts and adapt only the verifier's view of the already checked dt.
+    # Never rewrite a measurement or a receipt.
+    factored = case["pitch_ps"] * (mode["pitches"] + 0.5 * case["cold"])
+    if math.ceil(factored / mode["dt"]) != steps:
+        raise ValueError("Different integrator and grader step counts")
+    verify_trial({**row, "dt_ps": factored / steps}, move, case, mode, brief)
+
+
 def check(design, case, mode, drive, row):
     """Rebuild the inputs and check the stored scalar results independently."""
     pair, mount, req = setup(design, case, mode)
@@ -217,7 +243,7 @@ def check(design, case, mode, drive, row):
         raise ValueError("Invalid physical reading")
     if drive == "speed":
         brief = game.settings()["duty"]
-        verify_trial(row, design.vector, case, mode, brief)
+        verify_speed(row, design.vector, case, mode, brief)
         faults = turn_live.failures(row, SimpleNamespace(**brief))
         if (
             row["failed"] != faults

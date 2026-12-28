@@ -20,6 +20,7 @@ from . import cache, constant_motor, motor_game, motor_panels, permanent
 from . import tooth_rows as rows
 
 CONFIG = game.ROOT / "configs/two-drives.json"
+VERIFIER = game.ROOT / "configs/two-drive-verifier.json"
 PIN = "b6f88c38d6000ee8326b33255d1870889729720b69895f976eb5210ef261fda6"
 SEAL = Path("reports/two-drives-selection.json")
 ROOT = Path("runs/two-drives")
@@ -69,7 +70,18 @@ def identity():
 
 def compatible(host):
     league.consistent(host["league"])
-    if host["code"] != identity()["code"]:
+    current = identity()["code"]
+    if host["code"] == current:
+        return
+    # Read-only replay across the cold-start grid correction. Each stage
+    # still requires one exact host record, including both file digests.
+    pair = json.loads(VERIFIER.read_bytes())
+    keys = ("workshop/tooth_rows.py", "workshop/two_drives.py")
+    if (
+        set(pair["previous"]) != set(keys)
+        or pair["current"] != {k: current[k] for k in keys}
+        or host["code"] != {**current, **pair["previous"]}
+    ):
         raise ValueError("Unexpected simulator or search code")
 
 

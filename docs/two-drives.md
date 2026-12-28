@@ -257,6 +257,14 @@ python scripts/workshop/measure_drives.py --sha256 "$CHOICES" --verify
 
 In each drive's comparison, `common` counts shared passing starts. It sums brake work and supplied energy over those starts before taking their ratio. A bootstrap sample with no common pass cannot supply a ratio. The report gives the number of usable draws for that interval. The primary success comparison always uses all 8,192 draws.
 
+### Why two verifier versions appear in the receipts
+
+A cold launch adds a half pitch for acceleration. With `p` picoseconds per pitch and `n` pitches, [the integrator](../src/nanollm/gears/dynamics.py) uses `p*n + 0.5*p`. The earlier verifier used `p*(n + 0.5)`. At 48 pitches those can differ by one rounding increment. For example, at 42.4 ps per pitch both request 411,280 steps. The actual step is the floating-point value immediately below 5 fs. The factored form gives 5 fs.
+
+The verifier halted on the second endurance installation. We kept the single complete batch separate and chose to repeat the entire panel. The [corrected check](../src/nanollm/workshop/tooth_rows.py) requires exact agreement with the integrator's step and elapsed time and the same step count as the grader. It runs the original work, placement and scoring checks. The archive records the integrator step. Four of the 32 endurance inputs and 11 of the 48 Shims endurance inputs show the rounding difference. All prescribed-speed step counts agree across both studies.
+
+The [two pairs of source digests](../configs/two-drive-verifier.json) let readers verify the earlier receipts. A single stage cannot mix versions. [The original implementation](https://github.com/NTitterton/atompile/tree/5fc1972dd072c3971e0f8479c7a39241d885e430) produced the search, validation, main test and fine repeat. The integrator, grader, installations and selected designs are unchanged. For a fresh simulation use a separate working directory with an empty `runs/` and `reports/`. Use its newly generated selection digest for follow-up simulations. The published digest identifies the original measurements, including their code and host records.
+
 ## Recover the atom graph
 
 The [archive](../src/nanollm/workshop/two_archive.py) represents the 374 rotors as two intact geometries and one set of atom deletions and hydrogen additions per shape. It keeps the responses to all 1,024 masks, including rejected and duplicate cuts. This makes it possible to tell an invalid edit from a different name for the same atoms.
