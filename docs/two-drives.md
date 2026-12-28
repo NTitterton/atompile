@@ -50,3 +50,18 @@ Select the best machine per search on **32 new installations at 10 fs**. Also se
 The **primary comparison** is the change in the fraction of installations passing all eight starts for New minus Catalog on 192 new installations at 5 fs. Resample whole installations together in 8,192 paired draws and show the middle 90%. This compares two full searches from one set of parents. Their survivors can have different mountings. Restoring the original teeth at the same mounting tests how much the specific tooth change contributed.
 
 Report brake work and supplied energy separately on starts where both machines pass. A higher delivered fraction can accompany a reduction in delivered work. Repeat the first 24 installations at 2.5 fs and the first 32 at three times the duration. These repeats reuse the same errors. This is one search seed, one gear family and a rigid contact model. The intervals describe variation across installations.
+
+## Reproduce the search
+
+Use a [training checkout](../AGENTS.md#checks) with the native kernels. The two-drive search needs the public final designs and pinned drawings. It runs on CPU and needs no model weights. Running all stages involves over 100,000 starts and may take many hours. To check the original designs and the search logic first, run `pytest -q tests/test_two_drives.py`.
+
+The [row library](../src/nanollm/workshop/tooth_rows.py) expands each mask into a graph and validates the original menu against the new one. In the [search](../src/nanollm/workshop/two_drives.py), alternate small and large displacements and draw a register on every fourth proposal. Rotate the first parent in each block of four so that the same parent does not always receive a new register. Reflect oversteps at the design limits. The five proposals per adjustment round draw fresh displacements and the last also draws a register.
+
+The command resumes completed batches if their checksums, assignments, code and host match. `validation` includes all seven search stages, from the parents through the last round. To stop early, replace it with `parents`, `screen`, `confirm` or `round0` through `round3`. The second command checks the saved records and selection without integrating again.
+
+```sh
+python scripts/workshop/two_drives.py validation --workers 4
+python scripts/workshop/two_drives.py validation --verify
+```
+
+Each receipt contains the installation and batch indices, an identifier for the complete plan and the scalar measurements for all eight starts. The solver checks the torque impulses and reevaluates contacts at sampled angles before discarding the full traces. Verification reconstructs the paired inputs, energy accounts, pass decisions and promotions. It cannot independently recover the step of the largest contact force from a scalar maximum.

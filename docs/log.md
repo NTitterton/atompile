@@ -2723,3 +2723,7 @@ The [new public releases](../RELEASE.md#download-the-follow-up-experiments) brin
 Applying all 1,024 combinations of the existing carbon rows to each gear produced 187 distinct admissible shapes per rotor. The model had 44 of these. [The comparison plan](two-drives.md) commits to testing all 143 additional shapes on each side, with equally many opportunities to try the original menu or to adjust only the mounting. It uses the last machines from each self-play run. The motor search with frozen weights is still in progress.
 
 The Spark verified all 2,572 files in the preceding public tree. The offline suite passed 2,101 checks. The pending Motor League reader test requires the finished release. Ten PettingZoo warnings concerned differences between players' observation and action spaces.
+
+## 2026-12-28 · Match the original teeth and drives
+
+The [two-drive implementation](two-drives.md#reproduce-the-search) reproduced the atoms, bonds and caps for the original 44 cuts on each of the two gears. All eight results for the first Fixed Torque installation at 20 fs matched the earlier paths. The 284 new draws, including the 192 test installations, were distinct from one another and the prior offers and evaluations checked by the code. The Spark passed 13 focused tests. The two-drive search will use the Spark's CPUs.
