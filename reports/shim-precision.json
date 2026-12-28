@@ -1,0 +1,505 @@
+{
+  "version": "shim-precision-v1",
+  "script": "4f8ba6d11d192919aee29ff4718ed129dfde5ec52437f0f386b4652a9e774613",
+  "probe": "a69b2db4e458a2fd8e20f12484a94af9eaa76a0f4e277d317a50ce73242efcfd",
+  "choices": "d1fa6a83e51dc2879bcf77bc44e13cb1e81fddceb7ca991e8009507dc38d6f60",
+  "training": "2aa11efe6d32775046d7009c4793234fd068b72ff8c300ee963b6faff3117e27",
+  "activations": "4b43488d426520def1beebe16e83934c63f0aa19633389d7d060c39d9b0204f1",
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "designers": {
+    "2731503-supervised": {
+      "all_queries": {
+        "items": 256,
+        "different_sets": 5,
+        "tied_boundary": 4,
+        "same_residual": 4,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.16988487243652345,
+          0.012184524536132812
+        ],
+        "decisions": []
+      },
+      "one_prompt": {
+        "items": 256,
+        "different_sets": 4,
+        "tied_boundary": 3,
+        "same_residual": 0,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.16195344924926758,
+          0.016566038131713867
+        ],
+        "decisions": []
+      }
+    },
+    "2731503-direct": {
+      "all_queries": {
+        "items": 256,
+        "different_sets": 1,
+        "tied_boundary": 1,
+        "same_residual": 1,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.5128574371337891,
+          0.0
+        ],
+        "decisions": []
+      },
+      "one_prompt": {
+        "items": 256,
+        "different_sets": 3,
+        "tied_boundary": 3,
+        "same_residual": 0,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.4610970815022786,
+          0.010896046956380209
+        ],
+        "decisions": []
+      }
+    },
+    "2731503-league": {
+      "all_queries": {
+        "items": 256,
+        "different_sets": 0,
+        "tied_boundary": 0,
+        "same_residual": 0,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": null,
+        "decisions": []
+      },
+      "one_prompt": {
+        "items": 256,
+        "different_sets": 1,
+        "tied_boundary": 0,
+        "same_residual": 0,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.6483039855957031,
+          0.0124359130859375
+        ],
+        "decisions": []
+      }
+    },
+    "2731504-supervised": {
+      "all_queries": {
+        "items": 256,
+        "different_sets": 4,
+        "tied_boundary": 4,
+        "same_residual": 3,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.2322525978088379,
+          0.0024247169494628906
+        ],
+        "decisions": []
+      },
+      "one_prompt": {
+        "items": 256,
+        "different_sets": 4,
+        "tied_boundary": 4,
+        "same_residual": 0,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.23792362213134766,
+          0.005869150161743164
+        ],
+        "decisions": []
+      }
+    },
+    "2731504-direct": {
+      "all_queries": {
+        "items": 256,
+        "different_sets": 4,
+        "tied_boundary": 4,
+        "same_residual": 4,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.4077644348144531,
+          0.011895179748535156
+        ],
+        "decisions": []
+      },
+      "one_prompt": {
+        "items": 256,
+        "different_sets": 3,
+        "tied_boundary": 3,
+        "same_residual": 0,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.42508697509765625,
+          0.012091954549153646
+        ],
+        "decisions": []
+      }
+    },
+    "2731504-league": {
+      "all_queries": {
+        "items": 256,
+        "different_sets": 2,
+        "tied_boundary": 2,
+        "same_residual": 1,
+        "different_action": 2,
+        "still_different": 2,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.7275009155273438,
+          0.008365631103515625
+        ],
+        "decisions": [
+          {
+            "index": 15,
+            "changed": false,
+            "ties": false,
+            "left": 4,
+            "right": 0,
+            "forced": 4,
+            "gap_left": 0.1015625,
+            "gap_right": 0.1015625,
+            "left_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "right_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "residual": 0.0,
+            "logit": 0.01468658447265625,
+            "after": 0.01468658447265625
+          },
+          {
+            "index": 204,
+            "changed": false,
+            "ties": false,
+            "left": 4,
+            "right": 3,
+            "forced": 4,
+            "gap_left": 0.0078125,
+            "gap_right": 0.0078125,
+            "left_experts": [
+              111,
+              98,
+              51,
+              80
+            ],
+            "right_experts": [
+              111,
+              98,
+              51,
+              80
+            ],
+            "residual": 0.0,
+            "logit": 0.01526641845703125,
+            "after": 0.01526641845703125
+          }
+        ]
+      },
+      "one_prompt": {
+        "items": 256,
+        "different_sets": 3,
+        "tied_boundary": 3,
+        "same_residual": 0,
+        "different_action": 1,
+        "still_different": 1,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.6789703369140625,
+          0.014440536499023438
+        ],
+        "decisions": [
+          {
+            "index": 204,
+            "changed": false,
+            "ties": false,
+            "left": 4,
+            "right": 3,
+            "forced": 4,
+            "gap_left": 0.0078125,
+            "gap_right": 0.0078125,
+            "left_experts": [
+              111,
+              98,
+              51,
+              80
+            ],
+            "right_experts": [
+              111,
+              98,
+              51,
+              80
+            ],
+            "residual": 32.0,
+            "logit": 0.015054702758789062,
+            "after": 0.015054702758789062
+          }
+        ]
+      }
+    },
+    "2731505-supervised": {
+      "all_queries": {
+        "items": 256,
+        "different_sets": 3,
+        "tied_boundary": 3,
+        "same_residual": 3,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.2400487263997396,
+          0.002715428670247396
+        ],
+        "decisions": []
+      },
+      "one_prompt": {
+        "items": 256,
+        "different_sets": 2,
+        "tied_boundary": 2,
+        "same_residual": 0,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.22267723083496094,
+          0.007587432861328125
+        ],
+        "decisions": []
+      }
+    },
+    "2731505-direct": {
+      "all_queries": {
+        "items": 256,
+        "different_sets": 1,
+        "tied_boundary": 1,
+        "same_residual": 1,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.6169719696044922,
+          0.0
+        ],
+        "decisions": []
+      },
+      "one_prompt": {
+        "items": 256,
+        "different_sets": 3,
+        "tied_boundary": 3,
+        "same_residual": 0,
+        "different_action": 0,
+        "still_different": 0,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.4986654917399089,
+          0.024272600809733074
+        ],
+        "decisions": []
+      }
+    },
+    "2731505-league": {
+      "all_queries": {
+        "items": 256,
+        "different_sets": 1,
+        "tied_boundary": 1,
+        "same_residual": 1,
+        "different_action": 3,
+        "still_different": 2,
+        "other_input_affected": 0,
+        "mean_max_logit_change": [
+          0.7179660797119141,
+          0.008420944213867188
+        ],
+        "decisions": [
+          {
+            "index": 31,
+            "changed": true,
+            "ties": true,
+            "left": 0,
+            "right": 4,
+            "forced": 4,
+            "gap_left": 0.0078125,
+            "gap_right": 0.0,
+            "left_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "right_experts": [
+              111,
+              98,
+              51,
+              80
+            ],
+            "residual": 0.0,
+            "logit": 0.7179660797119141,
+            "after": 0.008420944213867188
+          },
+          {
+            "index": 39,
+            "changed": false,
+            "ties": false,
+            "left": 0,
+            "right": 4,
+            "forced": 0,
+            "gap_left": 0.1015625,
+            "gap_right": 0.09375,
+            "left_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "right_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "residual": 0.0,
+            "logit": 0.029327392578125,
+            "after": 0.029327392578125
+          },
+          {
+            "index": 215,
+            "changed": false,
+            "ties": false,
+            "left": 0,
+            "right": 4,
+            "forced": 0,
+            "gap_left": 0.1796875,
+            "gap_right": 0.171875,
+            "left_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "right_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "residual": 0.0,
+            "logit": 0.00890350341796875,
+            "after": 0.00890350341796875
+          }
+        ]
+      },
+      "one_prompt": {
+        "items": 256,
+        "different_sets": 0,
+        "tied_boundary": 0,
+        "same_residual": 0,
+        "different_action": 3,
+        "still_different": 3,
+        "other_input_affected": 0,
+        "mean_max_logit_change": null,
+        "decisions": [
+          {
+            "index": 68,
+            "changed": false,
+            "ties": false,
+            "left": 0,
+            "right": 4,
+            "forced": 0,
+            "gap_left": 0.15625,
+            "gap_right": 0.1484375,
+            "left_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "right_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "residual": 16.0,
+            "logit": 0.013950347900390625,
+            "after": 0.013950347900390625
+          },
+          {
+            "index": 73,
+            "changed": false,
+            "ties": false,
+            "left": 4,
+            "right": 0,
+            "forced": 4,
+            "gap_left": 0.09375,
+            "gap_right": 0.09375,
+            "left_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "right_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "residual": 32.0,
+            "logit": 0.03468894958496094,
+            "after": 0.03468894958496094
+          },
+          {
+            "index": 238,
+            "changed": false,
+            "ties": false,
+            "left": 4,
+            "right": 3,
+            "forced": 4,
+            "gap_left": 0.140625,
+            "gap_right": 0.140625,
+            "left_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "right_experts": [
+              111,
+              98,
+              51,
+              88
+            ],
+            "residual": 32.0,
+            "logit": 0.022182464599609375,
+            "after": 0.022182464599609375
+          }
+        ]
+      }
+    }
+  }
+}

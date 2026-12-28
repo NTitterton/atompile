@@ -104,6 +104,26 @@ At 160 sites all three self-play designers chose E too. Exactly one deviated at 
 
 The [second calculation](#reproduce-the-two-player-fit) changed five of 768 self-play choices, each a different physical mounting. For seed 2731504 it changed E to A on site 15 and E to D on 204. For seed 2731505 it changed A to E on 31, 39 and 215. At site 31 the A minus E logit difference moved from +0.079 to −0.712. Even a clear margin in one calculation can change when the numerical path differs. We keep the original last-query choices. The other designers and the testers gave the same top actions under both calculations.
 
+### Why did site 31 change by so much?
+
+An [additional calculation](../reports/shim-precision.json) after the [choices were fixed](https://github.com/NTitterton/atompile/commit/6ebec764f04e1f30d4a1d56952169ac629a43827) used no simulated test outcomes. It recovered every A–F score under both recorded calculations for all nine trained designers. We kept the first 35 blocks and their input batches unchanged. The reference uses the last query in block 36 and 16 prompts per batch.
+
+| Change in the last block | Different expert sets / 2,304 | Fourth and fifth tied in at least one calculation among changes | Different choices | Still different after matching the expert sets |
+| --- | ---: | ---: | ---: | ---: |
+| All queries, eight prompts per batch | 21 | 20 | 5 | 4 |
+| Last query, one prompt at a time | 23 | 21 | 4 | 4 |
+
+The final layer routes each token to four experts. For seed 2731505 at site 31, both recorded calculations produced the **same vector after attention**. The reference used experts 111, 98, 51 and 88. With all queries, the fourth and fifth experts tied and expert 80 replaced 88. Substituting the second set of experts in the reference calculation moved the choice from A to E and cut the largest absolute difference across the six logits from **0.718 to 0.0084**. The control with the reference sets restored every score exactly.
+
+The other four recorded reversals occurred without changing the expert set for the deciding token. Likewise, processing one prompt at a time in the last block changed the answers for seed 2731504 at site 204 and seed 2731505 at sites 68, 73 and 238 without changing their sets. This second check holds the input to block 36 fixed. A complete one-prompt pass can also change earlier activations.
+
+To repeat on the recorded stack, [prepare the test prefix](#reproduce-the-two-player-fit) and load the exported players. The [diagnostic](../scripts/workshop/check_shim_precision.py) checks hashes and exact logits before comparing rankings. The deployment record remains the source for every policy decision used in scoring.
+
+```sh
+python scripts/workshop/check_shim_precision.py --cache "$PREFIX/test" \
+    --release artifacts/experiments/shim-players --verify
+```
+
 ## Run the mechanical panels
 
 The [schedule](../src/nanollm/workshop/shims.py) checks both independent draws against each other and the [earlier installation lists](../src/nanollm/workshop/two_drives.py). The repeats keep their original decisions and use the first 32 and 48 test installations. Each design at each site requires eight launches. When the rounded correction is zero in both directions the two corresponding action letters share the same measurements.
