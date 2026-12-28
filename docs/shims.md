@@ -59,3 +59,53 @@ do
   python scripts/workshop/shims.py "$panel" --sha256 "$SHIMS" --verify
 done
 ```
+
+## Reproduce the two-player fit
+
+Start in a [GPU training checkout](training.md#execution). `PREFIX` below is a private, empty directory on fast storage or a memory filesystem. It needs about 4 GB in addition to the free space reserve. Keep each panel in its own new subdirectory. These states are temporary and depend on both the base weights and the exact software. The CPU verification path does not need them.
+
+```sh
+python scripts/workshop/shim_prefix.py train "$PREFIX/train"
+python scripts/workshop/shim_prefix.py train "$PREFIX/train" --verify
+python scripts/workshop/check_shim_players.py "$PREFIX/train"
+```
+
+The [prefix builder](../src/nanollm/workshop/shim_prefix.py) has no access to simulation outcomes through its inputs. It can run while the mechanical training set is being produced. The optional [player check](../scripts/workshop/check_shim_players.py) uses 32 training prompts with random success indicators. It checks the real projections and optimizers, reloads all four adapters, recomputes both players' objectives on CPU and discards the check weights. Do not score those weights on test.
+
+After the entire training panel passes verification, train all three seeds. The final epoch of each branch is the deployment candidate for that seed. No tuning or model selection uses test outcomes. The GPU limit for this step is 32 GiB of PyTorch allocations, with a separate 12 GB host memory reserve. The CPU verification step requires the tokenizer, the training records and the saved model files. It does not rerun backpropagation.
+
+```sh
+python scripts/workshop/shim_players.py fit --cache "$PREFIX/train"
+python scripts/workshop/shim_players.py fit --verify
+```
+
+Publish the training receipt and the fit report. Then compute the test inputs and the decisions, without launching the test machines.
+
+```sh
+python scripts/workshop/shim_prefix.py test "$PREFIX/test"
+python scripts/workshop/shim_prefix.py test "$PREFIX/test" --verify
+python scripts/workshop/shim_players.py predict --cache "$PREFIX/test"
+python scripts/workshop/shim_players.py commit
+python scripts/workshop/shim_players.py commit --verify
+```
+
+Publish the decision report, then run the [three physical panels](#run-the-mechanical-panels). Use the same decision hash for scoring.
+
+```sh
+python scripts/workshop/shim_players.py measure --choices "$SHIMS"
+python scripts/workshop/shim_players.py measure --choices "$SHIMS" --verify
+```
+
+On a shared machine with vLLM on port 8000, add `--guard-service` to the GPU calls. `--reserve-gb` refers to the filesystem that holds the command's outputs. For the study we used 750 decimal GB on disk and a separate reserve on the Spark's memory filesystem.
+
+### What the players see
+
+The same [prompt](../src/nanollm/workshop/shim_prefix.py) lists the six nominal mountings after correction and the remaining installation conditions. It gives the original errors, which are added to each listed mounting in the solver. The text rounds spacing and axial error to five decimals, pitch time to three, load to two and contact scale to five. It prints nominal positions to two decimals. The solver uses full precision for the errors.
+
+Both players use the same frozen first 35 blocks of [GPT-OSS-120B](https://huggingface.co/openai/gpt-oss-120b/tree/b5c939de8f754692c1647ca79fbf85e8c1e70f8a). Each has **331,776 separate trainable parameters** in the last attention block. Keys and values cover the complete prompt. Only the final query is needed to score the next token. All legal codes occupy single tokens. We also calculate every query in the last block on the test prompts as a numerical sensitivity check. The last-query choices always determine the primary comparison.
+
+The [trainer](../src/nanollm/workshop/shim_fit.py) uses exact expectations over 48 action pairs per installation. If $p$ is the probability of each mounting, $q$ is the probability of each start and $M$ is the matrix of payoffs, the expected score is $p^T Mq$. The designer maximizes this value with a penalty of 0.025 times its KL divergence from the supervised designer. The tester minimizes this value plus 0.05 times its KL divergence from uniform. Each loss holds the other player's probabilities fixed. Gradients for both players are computed before either optimizer takes a step.
+
+The [CPU check](../src/nanollm/workshop/shim_audit.py) recovers the presentations, teacher distributions, expected scores and penalties from the recorded logits. It checks the common first batch in both branches. The deployment record preserves the absolute tester and base logits. Subtract in float32 before taking the argmax over the eight start tokens. Use the six letter scores directly for the designer.
+
+The [analysis](../src/nanollm/workshop/shim_match.py) compares the choices with identical physical outcomes. The nearest-neighbor rule uses squared Euclidean distance on the five normalized continuous settings and breaks distance ties in training order. It ignores the starting tooth. For all choices, ties go to the first maximum. The bootstrap draws entire installations so the matched seeds, eight starts and all choices stay together.
