@@ -133,6 +133,31 @@ The first four actions all use an intact S8 and H16 mask 963. **Both game polici
 
 **How sensitive are the choices to the last block?** Performing the [full calculation](#what-enters-the-language-model) changed five of 192 choices. Supervision switched on groups 3 and 24, the uniform tester on 13 and 23, and self-play on 25. The original model kept all its choices. On group 25, self-play picked Mount by 0.393 over Known using the final query alone. With all query positions, Known led Mount by 0.281. The largest absolute difference in a Yes minus No logit was 0.684. Some differences are larger than a near tie. We report how using these alternate choices affects the mean, while keeping the original calculation for the planned test.
 
+### Why did five choices change?
+
+A [follow-up numerical check](../reports/drive-selector-precision.json) replayed both calculations on the Spark using only the committed prompts and weights. All 1,152 Yes minus No scores in each calculation matched the saved values exactly. The two calculations share the first 35 layers. This isolates differences in the last layer on this hardware.
+
+For the last prompt token, a router selects four of the layer's 128 experts. **The two calculations selected different sets for 17 scores. Every change swapped expert 50 with expert 76.** For 16 of these scores, fourth and fifth place tied in the router in at least one calculation. On 11, even the incoming residual vector after attention was identical. The difference was still possible because normalization and routing used arrays of different shapes.
+
+To test the effect of that swap, keep the final-query calculation's residual vector, normalized input and router logits. Replace the list of experts with the full calculation's list wherever the set differs. Recompute the four mixture weights from the retained logits and evaluate the experts. As a control, supplying the original lists must exactly recover the original scores.
+
+| Policy | Different sets / 288 | Different choices / 48 | Choices still different after matching sets |
+| --- | ---: | ---: | ---: |
+| Base | 0 | 0 | 0 |
+| Supervised | 8 | 2 | 1 |
+| Uniform tester | 4 | 2 | 0 |
+| Self-play | 5 | 1 | 0 |
+
+For those 17 scores the mean absolute difference fell from 0.55821 to 0.00631. In group 25, switching the last expert for Mount from 50 to 76 moved its self-play score from 6.94138 to 6.26271, close to 6.25705 with all queries. Only the supervised decision on group 24 still differed. The original two leading options were 0.00406 apart there.
+
+In one group the intervention also changed a score whose own expert list was fixed. The change was 0.0000153 for Opening in group 29 under the uniform tester. Restoring that score made no difference to any choice. Regrouping tokens can change the dimensions of the expert computations.
+
+The intervention diagnoses numerical sensitivity. It changes no deployed picks and uses no test outcomes. To reproduce it with the [exported factors](#what-the-export-preserves) and the pinned checkpoint, run the following on a compatible GPU. Add `--guard-service` on a shared host. Supply `--root runs/drive-selector` to use the original training files instead. To inspect a different GPU or software stack, use `--out runs/precision.json` in place of `--verify`. The latter requires an exact match.
+
+```sh
+python scripts/workshop/check_selector_precision.py --verify
+```
+
 ## What enters the language model?
 
 The [input builder](../src/nanollm/workshop/drive_selection.py) converts the two masks to row names. It writes shaft spacing and axial displacement in Å to six decimals. Each installation has a starting tooth, errors in those two positions, target pitch period, load and contact scale. Those five continuous values appear in the prompt to five, five, four, three and six decimals respectively. Simulation uses the original coordinates at full precision. Names of searches, earlier scores, whether the machine is the current one and alternative machines are absent.
