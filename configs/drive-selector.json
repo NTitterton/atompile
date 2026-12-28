@@ -1,0 +1,68 @@
+{
+  "version": "drive-selector-v1",
+  "question": "Given the installation settings, can GPT-OSS choose one S8-H16 transmission that works with both motors? Does a learning installation tester improve selection?",
+  "timing": "After seeing screening, confirmation and a separate live environment example. Before any selector fit, two-drive validation or two-drive test. This does not change the primary mechanical comparison.",
+  "study": "b6f88c38d6000ee8326b33255d1870889729720b69895f976eb5210ef261fda6",
+  "backbone": "openai/gpt-oss-120b",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "train": "Use the training menus from the matched cut screen and four mounting rounds in Two Drives. Collapse identical prompt and machine repeats as in drive-set. Keep all menus, including all ties for the game. No validation outcomes, end panels, prior weights or extra features in fitting.",
+  "readout": "Ask a separate Yes or No question for each machine and the entire set of installations on the menu. The shared score is the difference in the two next-token logits, with the final dot product in float32. Use a softmax over the menu in training. Take the highest logit difference in deployment. Break ties by ascending SHA-256 of each compact JSON machine. Never put role names, ranks, outcomes, choice indices or a preferred machine in the query.",
+  "adapter": {
+    "layer": 35,
+    "targets": [
+      "q",
+      "k",
+      "v",
+      "o"
+    ],
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0
+  },
+  "fit": {
+    "seed": 2731491,
+    "batch": 8,
+    "clip": 1,
+    "supervised_epochs": 3,
+    "game_epochs": 5,
+    "supervised_lr": 0.00015,
+    "game_lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "tester_rate": 2,
+    "kl": 0.025
+  },
+  "supervision": "Cross entropy over the best mean joint score on each menu with targets uniform across equally good winners. Omit menus with a constant grade. AdamW on batches of menus. Use the last epoch.",
+  "game": "Fork two identical copies of the supervised adapter with fresh optimizers. One faces uniform installations, one learns against a tester that starts uniform with a separate distribution for each menu. Use all recorded action pairs to differentiate expected joint score exactly, with a penalty for KL from the supervised designer. Simultaneous updates. Adjust the tester log weight for each site by minus tester_rate times expected score there under the pre-update designer. Same menu order and number of updates in both arms. Use the last epoch.",
+  "test": {
+    "roles": [
+      "new",
+      "catalog",
+      "mount",
+      "model",
+      "known",
+      "opening"
+    ],
+    "requests": 48,
+    "installations_per_request": 4,
+    "panels": [
+      "test",
+      "refine",
+      "endurance"
+    ],
+    "seed": 2731492,
+    "draws": 8192,
+    "percentiles": [
+      5,
+      95
+    ]
+  },
+  "choices": "Use the six published validation winners. Collapse identical builds. Group the 192 fresh test installations in consecutive sets of four. Choose once per group without seeing any test measurements. Commit all selections before scoring. Repeat the same decisions for the first six groups at half step and the first eight at triple duration. No retries or updates.",
+  "primary": "Mean joint score of self-play minus supervised on the 48 groups at 5 fs. Middle 90% interval over paired bootstrap draws resampling whole groups. One training run and one family.",
+  "controls": "Report the unmodified base, supervised, uniform-opponent training and self-play. Compare with a fixed machine chosen by the highest validation score then work tie break then earlier role, uniform choices and a per-group oracle. Compare each policy with uniform reassignment of its own selections across groups. Report the exact expected reassignment mean, worst installation within each group, complete installations, and successes by drive. These checks reuse the same test and are secondary.",
+  "limits": "The machines can be familiar from training or validation. The new installations are held out. A measured game with a finite menu tests ranking. It does not train new cuts, establish physical efficiency or validate a flexible model."
+}
