@@ -1,0 +1,87 @@
+{
+  "version": "mounting-repeats-v1",
+  "question": "How much of the mounting decision at 5 fs survives two further reductions in the maximum step, and which machines continue to work when we triple the requested travel?",
+  "timing": "Exploratory follow-up after inspecting the 20 and 5 fs training diagnostic. Before any of these finer and longer repeats. Keep the deployed Shims study unchanged and separate. Never read test measurements or policy scores.",
+  "source": "c28f534ab6d23258a6eb19b3402a1e3f738c8ea8595c380feb8ecbda76dd93da",
+  "study": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+  "population": "Use only Shims training installations 4 to 131, in order. For the longer tests use the first 64 of those sites, irrespective of outcomes. Both fixed and corrected letters share their physical launch when the rounded corrections are zero.",
+  "first": 4,
+  "existing": {
+    "train": {
+      "count": 128,
+      "pitches": 16,
+      "dt": 0.02
+    },
+    "resolution": {
+      "count": 128,
+      "pitches": 16,
+      "dt": 0.005
+    }
+  },
+  "additional": {
+    "half": {
+      "count": 128,
+      "pitches": 16,
+      "dt": 0.0025
+    },
+    "quarter": {
+      "count": 128,
+      "pitches": 16,
+      "dt": 0.00125
+    },
+    "long": {
+      "count": 64,
+      "pitches": 48,
+      "dt": 0.005
+    },
+    "deep": {
+      "count": 64,
+      "pitches": 48,
+      "dt": 0.00125
+    }
+  },
+  "primary": "For every site compare the best 16-pitch joint score at 1.25 fs with the mean score at 1.25 fs of all 5 fs winners. Average the loss over sites. Keep ties, duplicate letters and failed starts. These are hindsight rankings, not new model results.",
+  "comparisons": [
+    [
+      "resolution",
+      "quarter"
+    ],
+    [
+      "train",
+      "quarter"
+    ],
+    [
+      "resolution",
+      "half"
+    ],
+    [
+      "half",
+      "quarter"
+    ],
+    [
+      "long",
+      "deep"
+    ],
+    [
+      "resolution",
+      "long"
+    ],
+    [
+      "quarter",
+      "deep"
+    ]
+  ],
+  "secondary": "Compare pass changes, completion of all eight starts, best action overlap, regret and fixed versus corrected scores. Pair the same designs. Report physical counts as well as six-letter counts. On the 64 longer sites compare the change over duration at each resolution. Compare the two durations separately from the two step limits. All step limits in the plan are ps.",
+  "measurements": "For each longer steady torque run measure the mean signed output speed from 8 to 16 and 24 to 48 nominal pitches relative to target, using linearly interpolated output angle at the requested times. Count the first sampled violation of each shaft force, clearance and phase limit before or at 16 pitches versus later. Never call the first 16 pitches a separately graded run. Retain unseated, truncated and missing observations.",
+  "training": "Keep every label. For each letter and start, record agreement at 5, 2.5 and 1.25 fs over 16 pitches, the minimum and maximum score over these three runs, and every winning letter shared by the three panels. On longer sites record the corresponding intersection and extrema over these three and both 48-pitch runs. Exclude the original 20 fs labels from these derived targets. Keep all repeats of one site together.",
+  "bootstrap": {
+    "seed": 2731510,
+    "draws": 8192,
+    "percentiles": [
+      5,
+      95
+    ],
+    "unit": "whole training installation including every mounting and launch"
+  },
+  "limits": "The diagnostic covers one rigid geometry. A smaller step is another numerical approximation. Runs of differing durations use the same requested step limit but their actual steps can differ. Absolute contact forces, the force law, flexible behavior and manufacture are not validated here."
+}

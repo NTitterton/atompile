@@ -1,0 +1,68 @@
+# How much does the recommended mounting depend on the simulation?
+
+A [comparison of 20 and 5 fs steps](shims.md#what-changed-when-we-reduced-the-step) changed the set of best mountings on 70 of 128 training installations. In 19 cases none of the original winners was still best. Two questions remain.
+
+1. If we choose a mounting with a 5 fs limit, what does that choice cost at 1.25 fs?
+2. If we give the machine three times as long to run, do the same failures appear? A motor may come up to speed late. A tooth that hit a force limit cannot undo that event.
+
+The [follow-up plan](../configs/mounting-repeats.json) was written after the first comparison. It keeps all 128 training installations and reuses the first 64 for the longer test. It excludes the separate Shims test set and all model predictions. The original Shims policies train only on their original labels. Repeated measurements here are for studying the simulator and for future training.
+
+## Which starts repeat?
+
+At each installation use the same [three base mountings and their corrections](shims.md#what-the-installer-can-change). Run both drives from rest and in motion, forward and backward. Do not change the machine between starts. A correction rounds to zero at two of the installations. At those two sites each letter still gets a score, but a duplicate launch is only integrated once.
+
+| Panel | Training IDs, inclusive | Nominal pitches | Maximum step, fs | Distinct starts | Source |
+| --- | --- | ---: | ---: | ---: | --- |
+| train | 4–131 | 16 | 20 | 6,096 | Shims training subset |
+| resolution | 4–131 | 16 | 5 | 6,096 | Original paired check |
+| half | 4–131 | 16 | 2.5 | 6,096 | New |
+| quarter | 4–131 | 16 | 1.25 | 6,096 | New |
+| long | 4–67 | 48 | 5 | 3,024 | New |
+| deep | 4–67 | 48 | 1.25 | 3,024 | New |
+
+This gives **18,240 new launches** and 12,192 earlier ones. Each site has six possible commands and eight starts. Use the installation number for splitting and resampling. A repeat or an action that happens to describe the same machine contributes no additional independent installation.
+
+## How to decide whether a change matters
+
+Take the letters with the highest [joint score](two-drives.md#what-counts-as-a-win) at 5 fs. At 1.25 fs, average the scores of just those letters and subtract this average from the highest score available at 1.25 fs. For example, if two letters tied at 5 fs and their new scores are 1 and 0.375, the loss is 0.3125. Even when one letter stays best, a user breaking the tie at random risks a worse score.
+
+The primary estimate averages this loss over 128 installations. A paired bootstrap resamples entire installations 8,192 times and uses the 5th and 95th percentiles. Inspect changes to individual torque launches, the all-eight requirement and which corrected mountings helped. Compare 16 and 48 pitches only on common sites. The finest step is another approximation within a rigid force model.
+
+### Separate a slow start from a later failure
+
+The [runner](../src/nanollm/workshop/mounting_repeats.py) observes the long torque runs before it discards their full trajectories. In each one, look at the signed output angle from 8 to 16 nominal pitches and from 24 to 48. Interpolate the angles linearly between adjacent integration samples at each boundary. Divide the angular change by the commanded displacement in the same window. A value of 1 means the output kept up. Values between 0.9 and 1.1 inclusive meet the late-speed requirement.
+
+Record the first sampled crossing of each of three limits, including a violation at the starting pose. The shaft reaction must stay at or below 8 nN, the closest pair at or above 0.68 contact diameters, and absolute phase error at or below 0.30 teeth. A missing window remains missing if the shaft stops early.
+
+The two windows share a trajectory. The independent 16-pitch run rounds the step count separately from the longer run, so its early motion can differ. A window alone cannot tell us that a machine passed all the other checks.
+
+## Repeat the measurements
+
+Start with the [build instructions](../AGENTS.md#checks) and the original training and [resolution](shims.md#are-the-training-verdicts-stable-at-5-fs) receipts. The exact comparison checks the earlier ordered digests and the numerical build, including the compiled kernels. For the cold start it allows only [the recorded verifier correction](two-drives.md#why-two-verifier-versions-appear-in-the-receipts).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/workshop/mounting_repeats.py plan
+for panel in half quarter long deep
+do
+  python scripts/workshop/mounting_repeats.py "$panel" --workers 4
+  python scripts/workshop/mounting_repeats.py "$panel" --verify
+done
+```
+
+Each new installation has an atomic, checksummed receipt in `runs/mounting-repeats`. Repeating a command reuses verified installations. The read-only check reconstructs the physical inputs and grades, checks that every new measurement references the same pair of earlier receipts, and compares the long-run measurements to the solver summary. It does not recover the transient trajectory or independently prove the first crossing time.
+
+## Build training targets from agreement
+
+The [reader](../src/atompile/mounting_labels.py) matches on the installation, six machines, candidate indices and prompt. It produces a `short` target for all 128 sites and an `extended` target for the first 64. The short target uses 5, 2.5 and 1.25 fs over 16 pitches. The extended target adds both 48-pitch panels. The original 20 fs measurement remains available for comparison. Neither target uses it.
+
+- `agreement` is a six-by-eight array. A value of 1 means the start passed in every included run, 0 means it failed in every run, and −1 marks disagreement. Mask −1 when learning only from consistent examples.
+- `minimum` and `maximum` are the lowest and highest joint scores actually seen for each mounting. A componentwise vote over starts can describe a game that never occurred.
+- `winners` lists all letters tied for best in **every** included panel. An empty list is a valid outcome. A missing extended target means the site has no longer runs.
+
+With the original paired records and the four repeat panels, use the [report builder](../src/nanollm/workshop/repeat_report.py) to check the inputs, recompute the original diagnostic and recover all seven comparisons.
+
+```sh
+python scripts/workshop/repeat_report.py
+python scripts/workshop/repeat_report.py --verify
+```

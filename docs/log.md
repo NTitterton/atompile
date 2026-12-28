@@ -2931,3 +2931,9 @@ The Spark passed 13 checks of the calculation and the game viewer. One requires 
 The Spark completed and verified 6,096 new launches and 813,099,864 integration steps on training installations 4 through 131. The [resolution report](../reports/shim-resolution.json) records 421 changed torque verdicts across 3,072 action and start pairs (13.70%, paired 90% interval 11.98–15.46%). Only five more pairs passed in aggregate. On 19 installations the sets of highest-scoring actions had no overlap. The [analysis](shims.md#what-changed-when-we-reduced-the-step) distinguishes the 416 changes on distinct physical runs from the letter-weighted total. Sixteen focused tests passed on the Spark.
 
 The diagnostic has its own split. The players will see only the original 20 fs training outcomes. The Two Drives endurance repeat and the rest of the Shims training simulations are still in progress.
+
+## 2026-12-28 · Can we trust a 5 fs winner?
+
+The [next comparison](mounting-repeats.md) pairs 128 Shims training installations at 2.5 and 1.25 fs with the existing 20 and 5 fs measurements. At the first 64 sites it also triples the travel at 5 and 1.25 fs. We set the sample and the [primary comparison](../configs/mounting-repeats.json) before measuring these new panels. No held-out choices or results enter this diagnostic. The published Shims protocol stays unchanged.
+
+A pilot on mounting A at the excluded training installation zero completed 32 launches and 20,645,502 steps on the Spark. It exercised all four new settings, including the first force, clearance and phase violations and the two speed windows. The pilot contributes no data. After syncing the required reader to the isolated checkout with the [updated verifier](two-drives.md#why-two-verifier-versions-appear-in-the-receipts), 29 focused checks passed. Synthetic tests include changed joins, tied winners, missing windows, truncation and omitted coarse labels.

@@ -230,6 +230,8 @@ The set of best letters changed at 70 of 128 installations. Ties are frequent, a
 
 A designer who knew the results in advance could guarantee a positive payoff against any tester in 58 games at 20 fs and 61 at 5 fs. Six lost that property and nine gained it. This check measures sensitivity to the solver settings on training cases. Both settings approximate a rigid machine. We kept all original training labels and the separate 5 fs test as planned.
 
+The [longer and finer training repeats](mounting-repeats.md) use the same training IDs. They compare 5 fs with 2.5 and 1.25 fs and measure two speed windows on each longer torque trajectory. These measurements remain separate from the supervised and self-play fits.
+
 ## Check the policy results without a model
 
 The [standalone reader](../src/atompile/shim_results.py) uses two tables per comparison from the Shims release. Install the [base package](../README.md#run-the-gears-on-your-cpu) and the `hub` extra for downloads. A local copy also works offline without that extra. For a checkout without a Shims entry in `atompile find`, first build or download the release with an updated guide.
