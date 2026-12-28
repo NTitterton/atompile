@@ -18,7 +18,7 @@ START = ("demo", "turns", "joint", "bevel", "compose", "query")
 MORE = {
     "Design a pair": "design cuts carve synthesize",
     "Revise a design": "repair steady optimize retrofit engineer revise",
-    "Compare designs": "cycles match challenge view",
+    "Compare designs": "drives cycles match challenge view",
     "Run a drivetrain": "idler backdrive large torque radial duty commission",
     "Inspect motion": "hydrogen step measure stress",
     "Build data": "simulate build verify",

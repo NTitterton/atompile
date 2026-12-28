@@ -8,7 +8,7 @@ nanoLLM trains a language model to design **hydrocarbon gears and nanotube beari
 
 *An [assembly of 15,104 atoms](docs/synthesis.md#six-designs-for-one-request) proposed by GPT-OSS-120B after adjusting for how often each tooth cut appeared in training. It passed 9 of 15 simulated stresses on this request.*
 
-[**Inspect six designs for one motor**](examples/assembly/learned.html) · [**Turn 73,560 atoms**](examples/large/assembly.html) · [**Place the gears yourself**](examples/drive/lab.html) · [**Estimate a turn**](docs/fast-turns.md#try-an-estimate) · [**Run a match**](#run-a-match-in-under-a-minute)
+[**Compare eight starts on one machine**](examples/assembly/drives.html) · [**Inspect six designs for one motor**](examples/assembly/learned.html) · [**Turn 73,560 atoms**](examples/large/assembly.html) · [**Place the gears yourself**](examples/drive/lab.html) · [**Estimate a turn**](docs/fast-turns.md#try-an-estimate) · [**Run a match**](#run-a-match-in-under-a-minute)
 
 [Watch the shaft reverse](examples/bevel/shaft.html) · [Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
 
@@ -220,6 +220,8 @@ To test an installation of unedited gears, give two players the same brief and r
 uv run --isolated --frozen --no-dev nanollm turns simulate artifacts/placement \
   --request examples/briefs/cycle-placement.json --left short-league --right 121
 ```
+
+To test one transmission in both directions with two drives, run `uv run --isolated --frozen --no-dev nanollm drives artifacts/my-drives`. [Inspect all eight starts](examples/assembly/drives.html) or [change the carbon rows and shaft mounting](docs/two-drives.md#change-the-teeth-or-mounting). The example passes all four starts at prescribed speed. Only the forward start from rest passes with steady torque.
 
 ### Choose the teeth and mounting together
 

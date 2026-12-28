@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>One transmission, two drives · nanoLLM</title>
+<style>
+:root{--paper:#f6f5f0;--sheet:#fffefa;--ink:#1b3138;--sub:#52646a;--rule:#ccd6d4;--soft:#e5ece9;--lineA:#006684;--lineB:#90446f;--warn:#ac3726;--ok:#146850;--mark:#0a7281;--a:#168e9f;--b:#d06d34;--small:#dbe1d9;--spark:#feffff;--core:#203f47}
+@media(prefers-color-scheme:dark){:root{--paper:#111c20;--sheet:#18282d;--ink:#edf5f2;--sub:#acbdbf;--rule:#3a5053;--soft:#21383c;--lineA:#69d4f8;--lineB:#ecadd9;--warn:#ff927c;--ok:#71dcb6;--mark:#80dbdf;--a:#46c1d6;--b:#ed9854;--small:#cbdadc;--spark:#e4fcff;--core:#14252a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:clamp(14px,3.4vw,36px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4vw,42px);font-weight:600;letter-spacing:-.05em;line-height:1.18;margin:5px 0 9px}
+h2{line-height:1.3;font-size:clamp(18px,2.25vw,24px);letter-spacing:-.035em;font-weight:600}
+small,.note,#machine,#setting,footer{color:var(--sub);font-size:13px}
+#machine,#setting{font-size:14px}
+.kicker{font-weight:600;font-size:11px;letter-spacing:.13em;color:var(--mark);text-transform:uppercase}
+.row,.bar,.legend,.metric{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.bar{margin:20px 0 14px;gap:10px 24px}
+.bar label{display:flex;align-items:center;gap:8px 11px;flex-wrap:wrap;min-width:0}
+button,select{background:var(--sheet);color:var(--ink);border:1px solid var(--rule);font:inherit;font-weight:500;border-radius:7px;padding:7px 11px;min-height:39px;max-width:100%}
+button{cursor:pointer}
+button[aria-pressed=true],#play{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:hover:not(:disabled),select:hover{border-color:var(--mark)}
+button:disabled,input:disabled{opacity:.55;cursor:default}
+nav{display:flex;gap:5px;max-width:100%;flex-wrap:wrap}
+.legend{margin-left:auto;gap:8px 16px;font-size:13px;color:var(--sub)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{display:inline-block;height:11px;width:11px;border-radius:50%;background:var(--a)}
+.legend .b{background:var(--b)}
+.legend .h{background:var(--small);border:1px solid var(--sub);width:8px;height:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--sheet)}
+article{padding:16px 20px 14px;min-width:0}
+article+article{border-left:1px solid var(--rule)}
+.count{font-size:14px;font-weight:500}
+.when{color:var(--sub);font-size:13px;margin-top:4px}
+canvas{width:100%;display:block}
+.assembly{aspect-ratio:1.62}
+.status{min-height:1.5em;font-size:14px;font-weight:550;overflow-wrap:anywhere;margin-bottom:5px}
+.status[data-pass=yes]{color:var(--ok)}
+.status[data-pass=no]{color:var(--warn)}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 3px}
+.numbers strong{display:block;font-size:clamp(16px,2.2vw,22px);font-weight:550;letter-spacing:-.025em;line-height:1.3}
+.numbers small{display:block;font-size:12px}
+.numbers div{min-width:0;overflow-wrap:anywhere}
+.changed{color:var(--warn)}
+#playing,#inspecting{padding:15px 0 0}
+#play{min-width:84px}
+.timeline{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:11px;margin-bottom:12px}
+input[type=range]{height:35px;min-width:0;width:100%;margin:0;accent-color:var(--mark)}
+output{font-size:14px;text-align:end;min-width:80px}
+.metric{justify-content:space-between;gap:10px 16px;font-size:14px}
+.metric label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.metric select{font-size:14px;min-height:34px}
+#lines{height:148px;touch-action:pan-y}
+.trace{display:inline-flex;align-items:center;gap:6px}
+.trace::before{content:"";display:inline-block;width:17px;height:0;border-top:2px solid currentColor}
+.first{color:var(--lineA)}
+.second{color:var(--lineB)}
+.second::before{border-top-style:dashed}
+#readings{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:500}
+#readings span{text-align:right}
+#scale{font-size:13px;color:var(--sub)}
+#orbit-zone{display:flex;align-items:center;gap:14px;margin:8px 0}
+#orbit-zone input{max-width:355px}
+.summary{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+.summary h2{font-size:18px}
+.summary p{max-width:83ch;margin:8px 0}
+table{font-size:14px;width:100%;border-spacing:0;margin-top:11px;text-align:right}
+th,td{font-weight:400;padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:550}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+footer{display:flex;justify-content:space-between;gap:10px 26px;flex-wrap:wrap;margin-top:22px}
+a{color:var(--mark);text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  .legend{margin-left:0}
+  article{padding:13px 11px}
+  .row{gap:5px 9px}
+  .count{font-size:13px}
+  .numbers{gap:5px}
+}
+@media(max-width:600px){
+  .pair{grid-template-columns:minmax(0,1fr)}
+  article+article{border-top:1px solid var(--rule);border-left:0}
+  article{padding:13px 11px}
+  .assembly{max-width:390px;margin:auto}
+  h2{font-size:20px}
+  .bar{margin:16px 0 11px}
+  .timeline{gap:7px}
+  #play{min-width:65px}
+  output{min-width:66px}
+  #lines{height:132px}
+  #readings{gap:6px 12px;font-size:13px}
+  table{font-size:13px;table-layout:fixed}
+  th,td{padding:7px 4px;overflow-wrap:anywhere}
+  #orbit-zone{flex-wrap:wrap;gap:4px}
+}
+@media(pointer:coarse){button,select,.metric select,input[type=range]{min-height:44px;font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">AtomPile &nbsp; / &nbsp; rigid hydrocarbon gears</p>
+<h1>One transmission, two drives</h1>
+<p id="machine"></p>
+<p id="setting"></p>
+</header>
+<div class="bar">
+<label>Start
+<select id="start">
+<option value="warm_forward">Forward at speed</option>
+<option value="warm_reverse">Reverse at speed</option>
+<option value="cold_forward">Forward from rest</option>
+<option value="cold_reverse">Reverse from rest</option>
+</select></label>
+<nav aria-label="Inspection view">
+<button type="button" id="whole" aria-pressed="true">Both gears</button>
+<button type="button" id="close" aria-pressed="false">Closest atoms</button>
+</nav>
+<div class="legend"><span><i></i>S8 driver</span><span><i class="b"></i>H16 follower</span><span><i class="h"></i>Hydrogen</span></div>
+</div>
+<section class="pair" aria-label="Measurements on the same installation">
+<article id="speed">
+<div class="row"><h2>Prescribed speed</h2><span class="count"></span></div>
+<p class="when"></p>
+<canvas class="assembly" role="img" aria-label="Prescribed speed gear motion"></canvas>
+<p class="status" aria-live="polite"></p>
+<p class="detail note"></p>
+<div class="numbers">
+<div><small>Min. distance / σ</small><strong class="gap"></strong></div>
+<div><small>Peak force</small><strong class="force"></strong></div>
+<div><small>Brake work</small><strong class="work"></strong></div>
+</div>
+</article>
+<article id="torque">
+<div class="row"><h2>Steady torque</h2><span class="count"></span></div>
+<p class="when"></p>
+<canvas class="assembly" role="img" aria-label="Steady torque gear motion"></canvas>
+<p class="status" aria-live="polite"></p>
+<p class="detail note"></p>
+<div class="numbers">
+<div><small>Min. distance / σ</small><strong class="gap"></strong></div>
+<div><small>Peak force</small><strong class="force"></strong></div>
+<div><small>Brake work</small><strong class="work"></strong></div>
+</div>
+</article>
+</section>
+<section id="playing" aria-label="Shared physical time">
+<div class="timeline">
+<button type="button" id="play">Play</button>
+<input id="time" type="range" min="0" max="10000" step="1" value="0" aria-label="Elapsed time in both runs">
+<output id="elapsed" for="time"></output>
+</div>
+<div class="metric">
+<label>Trace
+<select id="metric">
+<option value="speed">Output speed</option>
+<option value="gap">Contact distance</option>
+<option value="load">Shaft reaction</option>
+<option value="phase">Phase error</option>
+</select></label>
+<div id="readings">
+<span class="trace first" id="a"></span>
+<span class="trace second" id="b"></span>
+</div>
+</div>
+<canvas id="lines" role="img" aria-label="Traces against the same elapsed time"></canvas>
+<p id="scale"></p>
+</section>
+<section id="inspecting" hidden>
+<div id="orbit-zone">
+<label for="orbit">Rotate about the contact</label>
+<input type="range" min="-180" max="180" step="1" value="28" id="orbit">
+<output id="angle" for="orbit"></output>
+</div>
+<p class="note">Each side shows its own minimum separation relative to the contact diameter σ. The highlighted sites are on different rotors. A dashed line marks the distance between their nuclei. Solid lines show bonds within three steps of the pair.</p>
+</section>
+<section class="summary">
+<h2>Work and travel for this start</h2>
+<table>
+<thead><tr><th>Drive</th><th>Supply<br>(eV)</th><th>Brake<br>(eV)</th><th>Delivered</th><th>Output<br>turns</th></tr></thead>
+<tbody id="accounts"></tbody>
+</table>
+<p class="note" id="footer"></p>
+<p class="note">Supply includes positive motor work and any drop in stored energy. The brake can absorb work during oscillations. A high delivered fraction alone cannot show whether a start succeeded.</p>
+</section>
+<footer><span>Simulated rigid motion · No thermal or internal losses</span><a href="https://github.com/NTitterton/atompile/blob/main/docs/two-drives.md">Method and limits</a><a href="https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3">Drawings by Tom Moore</a></footer>
+<details class="note" style="margin-top:12px">
+<summary>Data and code licenses</summary>
+<p>Simulations by Nick Titterton, AtomPile, 2026. The new measurements use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The drawings were aligned, edited, capped with hydrogen and placed in the simulated assembly.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit">MIT License
+
+Copyright (c) 2025 Tom Moore (original gear drawings)
+Copyright (c) 2026 Nick Titterton (code)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+</details>
+</main>
+<script id="payload" type="application/json">__PAIR_MOTION__</script>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const data=JSON.parse($("payload").textContent);
+const {machine:M,operating:P}=data;
+const binary=s=>Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+const floats=s=>new Float32Array(binary(s).buffer);
+const z=binary(data.z), points=floats(data.xyz);
+const col=s=>getComputedStyle(document.documentElement).getPropertyValue("--"+s).trim();
+const color=s=>[1,3,5].map(i=>parseInt(col(s).slice(i,i+2),16));
+const fmt=(v,n=2)=>Number.isFinite(v)?v.toFixed(n):"—";
+const tau=2*Math.PI;
+const width=7;
+const driveNames=["speed","torque"];
+const cards=driveNames.map(name=>{
+  const block=$(name), part=cls=>block.querySelector("."+cls);
+  part("count").textContent=data.counts[name]+" of 4 starts pass";
+  return {name,block,part,canvas:part("assembly")};
+});
+for (const drive of Object.values(data.cases)) for(const run of Object.values(drive)) {
+  if (run.motion) {
+    run.frames=floats(run.motion);
+    run.n=run.frames.length/width;
+    run.motion=null;
+  }
+}
+$("machine").textContent=z.length.toLocaleString("en-US")+" atoms  ·  Row masks "+M.s8_mask+" and "+M.h16_mask+
+  "  ·  Nominal span "+Number(M.span.toFixed(6))+" Å  ·  Axial offset "+Number(M.axial.toFixed(6))+" Å  ·  Register "+M.clock;
+$("setting").textContent="Installed at "+fmt(data.span,3)+" Å  ·  Load "+fmt(P.load_pn_nm,1)+" pN nm  ·  Target "+fmt(P.pitch_ps,2)+" ps per pitch  ·  Step ≤ "+Number((1000*data.mode.dt).toFixed(2))+" fs";
+let closeUp=false,time=0,duration=1,playing=false,lastFrame=0,handle=0;
+const label={slipped:"slipped",unseated:"gears could not seat",collision:"collision",completed:"early stop",energy:"energy balance",work_balance:"work balance",ratio:"angle ratio",phase:"phase error",support:"shaft force",clearance:"clearance",throughput:"average speed",settled:"late speed"};
+const sign=()=>$("start").value.endsWith("reverse")?-1:1;
+const cold=()=>$("start").value.startsWith("cold");
+const distance=v=>v.toFixed(3)+" Å";
+function capCanvas(canvas,h,limit){
+  const w=Math.max(100,canvas.getBoundingClientRect().width);
+  const scale=Math.min(2,Math.max(1.5,window.devicePixelRatio||1),limit/w);
+  const x=Math.round(w*scale),y=Math.round(h(w)*scale);
+  if(canvas.width!==x || canvas.height!==y){canvas.width=x;canvas.height=y}
+  return [canvas.getContext("2d"),x,y,scale];
+}
+function rotorRange(lo,hi,dz){
+  let r=0,top=0,bottom=0;
+  for(let i=lo;i<hi;i++){
+    const p=3*i,rad=Math.hypot(points[p],points[p+1]);
+    r=Math.max(r,rad);
+    top=Math.max(top,rad*.872+(points[p+2]+dz)*.49);
+    bottom=Math.min(bottom,-rad*.872+(points[p+2]+dz)*.49);
+  }
+  return {r,top,bottom};
+}
+const leftRange=rotorRange(0,data.split,0);
+const rightRange=rotorRange(data.split,z.length,data.axial);
+const scene={min:-leftRange.r-4,max:data.span+rightRange.r+4,
+  top:Math.max(leftRange.top,rightRange.top)+4,bottom:Math.min(leftRange.bottom,rightRange.bottom)-4};
+function frameAt(run,t){
+  const f=run.frames;
+  if(!f)return null;
+  let lo=0,hi=run.n-1;
+  while(lo<hi){
+    const mid=(lo+hi)>>1;
+    if(f[mid*width]<t)lo=mid+1;else hi=mid;
+  }
+  const k=lo*width,j=Math.max(0,k-width);
+  const u=k===j?0:Math.min(1,Math.max(0,(t-f[j])/(f[k]-f[j])));
+  const sample=Math.abs(t-f[j])<=Math.abs(t-f[k])?j:k;
+  return {angle:[1,2].map(d=>f[j+d]+u*(f[k+d]-f[j+d])),sample};
+}
+function blank(ctx,w,h,s,text){
+  ctx.clearRect(0,0,w,h);ctx.fillStyle=col("sub");
+  ctx.font=(14*s)+"px system-ui";ctx.textAlign="center";ctx.fillText(text,w/2,h/2);
+}
+
+function sphereStamps(pixel,rgb){
+  // Project small opaque spheres. Store front-surface depth and directional light.
+  const rad=pixel,reach=Math.ceil(rad),stamps=[];
+  for(let sy=0;sy<2;sy++)for(let sx=0;sx<2;sx++){
+    const stamp=[];
+    for(let i=-reach;i<=reach;i++)for(let j=-reach;j<=reach;j++){
+      const dx=(j+.25-.5*sx)/rad,dy=(i+.25-.5*sy)/rad;
+      const dz2=1-dx*dx-dy*dy;
+      if(dz2<=0)continue;
+      const nz=Math.sqrt(dz2),lambert=Math.max(0,-.42*dx-.65*dy+.63*nz);
+      const gloss=.20*Math.pow(Math.max(0,-.25*dx-.35*dy+.902*nz),18);
+      const channels=rgb.map(c=>Math.min(255,Math.round(c*(.48+.66*lambert)+255*gloss)));
+      const packed=(255<<24)|(channels[2]<<16)|(channels[1]<<8)|channels[0];
+      stamp.push(j,i,rad*nz,packed);
+    }
+    stamps.push(new Float64Array(stamp));
+  }
+  return stamps;
+}
+function full(card,angles){
+  const [ctx,w,h,s]=capCanvas(card.canvas,x=>x/1.62,880);
+  const zoom=Math.min(w/(scene.max-scene.min),h/(scene.top-scene.bottom));
+  const x0=(w-(scene.min+scene.max)*zoom)*.5, y0=(h+(scene.top+scene.bottom)*zoom)*.5;
+  let sprite=card.surface;
+  if(!sprite||sprite.w!==w||sprite.h!==h){
+    const pixels=ctx.createImageData(w,h);
+    sprite={w,h,pixels,rgba:new Uint32Array(pixels.data.buffer),front:new Float32Array(w*h),
+      paint:[sphereStamps(.97*zoom,color("a")),sphereStamps(.97*zoom,color("b")),
+             sphereStamps(.59*zoom,color("small"))]};
+    card.surface=sprite;
+  }
+  const {rgba,front,paint,pixels}=sprite;
+  rgba.fill(0);front.fill(-Infinity);
+  for(let part=0;part<2;part++){
+    const a=angles[part],c=Math.cos(a),sin=Math.sin(a);
+    const start=part?data.split:0,end=part?z.length:data.split;
+    const shift=part?data.span:0,dz=part?data.axial:0;
+    for(let k=start;k<end;k++){
+      const i=k*3,xa=points[i],ya=points[i+1],za=points[i+2]+dz;
+      const x=c*xa-sin*ya+shift,y=sin*xa+c*ya;
+      const px=x0+zoom*x,py=y0-zoom*(.871722*y+.49*za),depth=zoom*(.871722*za-.49*y);
+      const lx=Math.floor(px),ly=Math.floor(py);
+      const fill=paint[z[k]===1?2:part][(px-lx>=.5?1:0)+(py-ly>=.5?2:0)];
+      const base=ly*w+lx;
+      for(let q=0;q<fill.length;q+=4){
+        const index=base+fill[q+1]*w+fill[q],surface=depth+fill[q+2];
+        if(surface>front[index]){
+          front[index]=surface;
+          rgba[index]=fill[q+3];
+        }
+      }
+    }
+  }
+  ctx.putImageData(pixels,0,0);
+  ctx.strokeStyle=col("ink");ctx.fillStyle=col("ink");
+  ctx.lineWidth=1.25*s;
+  const scale=10*zoom;
+  ctx.beginPath();ctx.moveTo(5*s,h-9*s);ctx.lineTo(5*s+scale,h-9*s);ctx.stroke();
+  ctx.font=11.5*s+"px system-ui";ctx.textAlign="left";
+  ctx.fillText("10 Å",5*s,h-14*s);
+}
+function detail(card,local){
+  const [ctx,w,h,s]=capCanvas(card.canvas,x=>x/1.62,980);
+  const t=$("orbit").value*Math.PI/180;
+  const sites=local.sites.map(([id,element,side,x,y,z],i)=>({
+    id,el:element,side,x,y:y*Math.cos(t)-z*Math.sin(t),depth:y*Math.sin(t)+z*Math.cos(t),i
+  }));
+  const side=Math.max(...local.sites.map(v=>Math.abs(v[3]))),
+        reach=Math.max(...local.sites.map(v=>Math.hypot(v[4],v[5])));
+  const zoom=Math.min(.46*w/(side+.62),.46*h/(reach+.62));
+  for(const m of sites){
+    m.x=w*.5+m.x*zoom;m.y=h*.5-m.y*zoom;
+    m.r=zoom*(m.el===1 ? .25 : .42);
+  }
+  ctx.clearRect(0,0,w,h);
+  const queue=sites.map(v=>({type:"atom",depth:v.depth,v}));
+  for(const [a,b] of local.links)queue.push({type:"bond",depth:(sites[a].depth+sites[b].depth)*.5-.2,a:sites[a],b:sites[b]});
+  queue.sort((a,b)=>a.depth-b.depth);
+  ctx.lineCap="round";
+  for(const item of queue){
+    if(item.type==="bond"){
+      ctx.strokeStyle=col(item.a.side?"b":"a");
+      ctx.lineWidth=zoom*.113;
+      const dx=item.b.x-item.a.x,dy=item.b.y-item.a.y,length=Math.hypot(dx,dy);
+      const u=item.a.r*.92/length,v=item.b.r*.92/length;
+      if(length>0 && u+v<1){
+        ctx.beginPath();ctx.moveTo(item.a.x+u*dx,item.a.y+u*dy);
+        ctx.lineTo(item.b.x-v*dx,item.b.y-v*dy);ctx.stroke();
+      }
+      continue;
+    }
+    const {x,y,r,el,side}=item.v;
+    const base=col(el===1?"small":side?"b":"a");
+    const gradient=ctx.createRadialGradient(x-r*.3,y-r*.36,r*.08,x,y,r);
+    gradient.addColorStop(0,col("spark"));gradient.addColorStop(.45,base);
+    gradient.addColorStop(.85,base);gradient.addColorStop(1,col("core"));
+    ctx.fillStyle=gradient;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+  }
+  ctx.lineWidth=1.4*s;ctx.strokeStyle=col("ink");
+  ctx.setLineDash([3*s,4*s]);
+  ctx.beginPath();ctx.moveTo(sites[0].x+sites[0].r,h/2);ctx.lineTo(sites[1].x-sites[1].r,h/2);
+  ctx.stroke();ctx.setLineDash([]);
+  for(const p of sites.slice(0,2)){
+    ctx.lineWidth=1.6*s;ctx.strokeStyle=col("ink");
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r+2.4*s,0,tau);ctx.stroke();
+  }
+}
+const metrics={
+  speed:{unit:"%",title:"Output speed as a percentage of target",ref:100,desc:"100% marks target speed. The torque test checks mean speed overall and in the second half.",digits:0,
+    value:(f,i)=>-sign()*f[i+3]*16*P.pitch_ps*100/tau},
+  gap:{unit:" σ",title:"Closest contact in diameters",ref:.68,desc:"Every site pair must stay at least 0.68 contact diameters apart.",digits:3,value:(f,i)=>f[i+5]},
+  load:{unit:" nN",title:"Shaft reaction in nN",ref:8,desc:"The peak shaft reaction may not exceed 8 nN.",digits:2,value:(f,i)=>f[i+6]},
+  phase:{unit:"",title:"Absolute phase error in teeth",ref:.3,desc:"Phase error may not exceed 0.30 tooth.",digits:3,value:(f,i)=>Math.abs(f[i+4])}
+};
+let plot=null;
+function chart(){
+  const current=metrics[$("metric").value],canvas=$("lines");
+  const [ctx,w,h,s]=capCanvas(canvas,()=>canvas.getBoundingClientRect().height||148,2048);
+  const base=document.createElement("canvas");base.width=w;base.height=h;
+  const a=base.getContext("2d");
+  let low=current.ref,high=current.ref;
+  for(const {run} of cards)if(run.frames){
+    for(let i=0;i<run.frames.length;i+=width){
+      const y=current.value(run.frames,i);low=Math.min(low,y);high=Math.max(high,y);
+    }
+  }
+  let step=Math.pow(10,Math.floor(Math.log10(Math.max(.00001,high-low)/3.0)));
+  if((high-low)/step>16)step*=5;
+  else if((high-low)/step>8)step*=2;
+  if(low===high)step=current.ref*.2;
+  low=Math.floor(low/step)*step;high=Math.ceil(high/step)*step;
+  if(high-low<step){low-=step;high+=step}
+  if((high-low)/step>5.1){step*=2;low=Math.floor(low/step)*step;high=Math.ceil(high/step)*step}
+  const x0=48*s,x1=w-13*s,y0=h-24*s,y1=13*s;
+  const X=t=>x0+(x1-x0)*(t/duration),Y=v=>y0-(y0-y1)*(v-low)/(high-low);
+  const ticks=w/s<440?2:4;
+  a.font=11.5*s+"px system-ui";a.textAlign="right";a.textBaseline="middle";
+  const precision=Math.max(0,-Math.floor(Math.log10(step)+.00001));
+  a.fillStyle=col("sub");a.strokeStyle=col("rule");a.lineWidth=.7*s;
+  for(let j=0;j<=Math.round((high-low)/step);j++){
+    const v=low+j*step,y=Y(v);
+    a.fillText(v.toFixed(precision),x0-8*s,y);
+    a.beginPath();a.moveTo(x0,y);a.lineTo(x1,y);a.stroke();
+  }
+  for(let j=0;j<=ticks;j++){
+    const t=duration*j/ticks;
+    a.textAlign=j===0?"left":j===ticks?"right":"center";
+    a.fillText(t.toFixed(duration<10?2:0)+" ps",X(t),h-9*s);
+  }
+  a.setLineDash([3*s,3*s]);a.strokeStyle=col($("metric").value==="speed"?"sub":"warn");a.lineWidth=1.25*s;
+  a.beginPath();a.moveTo(x0,Y(current.ref));a.lineTo(x1,Y(current.ref));a.stroke();
+  cards.forEach(({run},k)=>{
+    const f=run.frames;
+    if(!f)return;
+    a.strokeStyle=col(k===0?"lineA":"lineB");a.lineWidth=1.45*s;
+    a.setLineDash(k===0?[]:[4*s,2*s]);a.beginPath();
+    for(let i=0;i<f.length;i+=width){
+      const x=X(f[i]),y=Y(current.value(f,i));
+      if(i===0)a.moveTo(x,y);else a.lineTo(x,y);
+    }
+    a.stroke();
+  });
+  plot={ctx,base,s,X,Y,x0,x1,y0,y1,current};
+  canvas.setAttribute("aria-label",current.title+" by elapsed time. "+current.desc);
+  $("scale").textContent=current.desc+" Lines join saved samples, including extrema of force, distance and phase.";
+}
+function cursor(){
+  const {ctx,base,s,X,Y,y0,y1,current}=plot;
+  ctx.clearRect(0,0,base.width,base.height);ctx.drawImage(base,0,0);
+  ctx.lineWidth=s;ctx.strokeStyle=col("ink");ctx.beginPath();ctx.moveTo(X(time),y0);ctx.lineTo(X(time),y1);ctx.stroke();
+  cards.forEach(({run},k)=>{
+    const f=run.frames,point=frameAt(run,time);
+    let text="—";
+    if(point && time<=run.ended+1e-6){
+      const i=point.sample,v=current.value(f,i);
+      text=v.toFixed(current.digits)+current.unit;
+      ctx.fillStyle=col(k===0?"lineA":"lineB");
+      ctx.beginPath();ctx.arc(X(f[i]),Y(v),3.4*s,0,tau);ctx.fill();
+    }
+    $(k?"b":"a").textContent=(k?"Torque  ":"Speed  ")+text;
+  });
+}
+
+function update(){
+  $("elapsed").textContent=fmt(time,1)+" ps";
+  $("time").value=Math.round(time/duration*10000);
+  $("time").setAttribute("aria-valuetext",$("elapsed").textContent);
+  $("angle").textContent=$("orbit").value+"°";
+  for(const card of cards){
+    const {run,part}=card;
+    if(!run.frames){
+      blank(...capCanvas(card.canvas,x=>x/1.62,880),"No seated pose");
+      part("when").textContent="Could not start";
+      continue;
+    }
+    if(closeUp){
+      detail(card,run.contact);
+      part("when").textContent="Minimum at "+fmt(run.contact.time,2)+" ps";
+    }else{
+      const point=frameAt(run,time);
+      full(card,point.angle);
+      const turns=-sign()*(point.angle[1]-run.frames[2])/tau;
+      part("when").textContent=(time>run.ended+1e-6?"Stopped at "+fmt(run.ended,1)+" ps  ·  ":"")+
+        fmt(turns,3)+" output turns";
+    }
+  }
+  if(!closeUp&&plot)cursor();
+}
+function paused(){
+  playing=false;
+  if(handle)cancelAnimationFrame(handle);
+  handle=0;
+  $("play").textContent=time>=duration?"Replay":"Play";
+}
+function step(now){
+  if(!playing)return;
+  if(!lastFrame||now-lastFrame>49){
+    const delta=lastFrame?Math.min(120,now-lastFrame):0;
+    time=Math.min(duration,time+delta*P.pitch_ps/780);
+    lastFrame=now;
+    update();
+  }
+  if(time<duration)handle=requestAnimationFrame(step);
+  else paused();
+}
+function jump(t){
+  time=Math.max(0,Math.min(duration,t));paused();update();
+}
+function readout(){
+  const accounts=$("accounts");
+  accounts.replaceChildren();
+  cards.forEach(({name,part,run,canvas})=>{
+    const status=part("status");
+    status.dataset.pass=run.passed?"yes":"no";
+    status.textContent=run.passed?"Passed this start":"Failed · "+run.failures.map(x=>label[x]||x).join(", ");
+    const local=run.contact;
+    const pair=part("detail");
+    if(!local)pair.textContent="No clearance reading";
+    else if(closeUp){
+      const identify=s=>(s[1]===1?"H":"C")+" "+s[0];
+      pair.textContent=identify(local.sites[0])+" to "+identify(local.sites[1])+"  ·  "+distance(local.distance)+"  ·  σ "+distance(local.sigma);
+    }else{
+      pair.textContent=name==="speed"?
+        (cold()?"Ramps to the target in one pitch":"Starts at the target speed"):
+        fmt(P.load_pn_nm/2,1)+" pN nm  ·  "+(run.late==null?"No late speed":fmt(100*run.late,1)+"% of target in the last half");
+    }
+    part("gap").textContent=fmt(run.gap,4);
+    part("gap").classList.toggle("changed",run.gap<.68);
+    part("force").textContent=local?fmt(run.reaction,2)+" nN":"—";
+    part("force").classList.toggle("changed",run.reaction>8);
+    part("work").textContent=local?fmt(run.load,2)+" eV":"—";
+    canvas.setAttribute("aria-label",(closeUp?"Closest pair. ":"Moving assembly. ")+status.textContent+". "+pair.textContent);
+    const tr=document.createElement("tr");
+    const turns=!local?null:-sign()*(run.frames[run.frames.length-width+2]-run.frames[2])/tau;
+    for(const text of [name==="speed"?"Speed":"Torque",fmt(run.supply),fmt(run.load),
+                       run.efficiency==null?"—":fmt(100*run.efficiency,2)+"%",fmt(turns,3)]){
+      const td=document.createElement("td");td.textContent=text;tr.append(td);
+    }
+    accounts.append(tr);
+  });
+  $("footer").textContent="The table covers the entire launch, including failures. Positive turns are in the intended direction. "+
+    (cold()?"The speed ramp adds half a pitch period to the run. ":"")+
+    "The torque test checks average speed and speed in the last half.";
+}
+function view(detailMode){
+  paused();closeUp=detailMode;
+  $("whole").setAttribute("aria-pressed",String(!closeUp));
+  $("close").setAttribute("aria-pressed",String(closeUp));
+  $("inspecting").hidden=!closeUp;
+  $("playing").hidden=closeUp;
+  readout();
+  if(!closeUp)chart();
+  update();
+}
+function change(){
+  time=0;
+  cards.forEach(c=>c.run=data.cases[c.name][$("start").value]);
+  const longest=Math.max(...cards.map(c=>c.run.ended||0));
+  $("play").disabled=$("time").disabled=longest<=0;
+  duration=longest||P.pitch_ps*data.mode.pitches;
+  view(closeUp);
+}
+$("whole").onclick=()=>view(false);
+$("close").onclick=()=>view(true);
+$("start").onchange=change;
+$("orbit").oninput=update;
+$("metric").onchange=()=>{chart();cursor()};
+$("time").oninput=()=>jump(duration*Number($("time").value)/10000);
+$("lines").onclick=e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  jump(duration*((e.clientX-r.left)*plot.s-plot.x0)/(plot.x1-plot.x0));
+};
+$("play").onclick=()=>{
+  if(playing){paused();return}
+  if(time>=duration)time=0;
+  playing=true;lastFrame=0;$("play").textContent="Pause";handle=requestAnimationFrame(step);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)paused()});
+function resize(){
+  cards.forEach(c=>c.surface=null);
+  if(!closeUp)chart();
+  update();
+}
+window.addEventListener("resize",resize);
+window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",resize);
+change();
+</script>
+</body>
+</html>

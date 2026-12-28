@@ -44,7 +44,7 @@ Keep the two training environments separate. The checkout's uv lock uses CPU Tor
 | Contact grids, bearings and transmissions in a checkout | `sh scripts/build-contacts.sh` | `contact_checked.c` includes `contact.c`. Also builds `pairs`, `trajectory`, `chain`, `torque`, `radial`, `coupled`, `governor` and `free_idler` |
 | Optional rigid trajectory approximation | `sh scripts/build-surrogate.sh` | `gears/surrogate.c` |
 | Fast turns, bevel gears and interactive motor control | Temporary build on first use | `fast_turn`, `right_angle`, `motor` and `interactive` |
-| Portable demos and matches | Temporary build in `demo.kernels` | Contact and trajectory kernels plus `coupled` for motor runs or `torque` for `nanollm steady` |
+| Portable demos and matches | Temporary build in `demo.kernels` | Contact and trajectory kernels plus `coupled` for motor runs or `torque` for `nanollm steady` and `nanollm drives` |
 | Sparse neural force check | Temporary build in `neural_contract.library` | CPU feature sums and first derivatives in `neural_contract.c` |
 | Flexible gear and nanotube studies | [LAMMPS build and potential](docs/bevel-flex.md#reproduce-the-comparison) | External engine. Set `NANOLLM_LMP` and `NANOLLM_CH` for a nondefault installation |
 

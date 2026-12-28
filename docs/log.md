@@ -2733,3 +2733,9 @@ The [two-drive implementation](two-drives.md#reproduce-the-search) reproduced th
 After 2,304 starts and 78,597,556 integration steps at 20 fs, lanes 1 and 7 from the fixed-speed run and lanes 1 and 4 from the motor run entered the [three searches](two-drives.md#three-searches-with-equal-budgets). The first comparison has 858 proposals and 853 physically distinct machines. One parent uses a driver cut, mask 64. All use follower mask 963.
 
 The earlier full mask catalog on S8–S16 and the new catalog agreed on the mapping from S8 edits to masks. The [compact geometry tables](two-drives.md#recover-the-atom-graph) also reproduced all 187 H16 variants. The two geometry files in a temporary export took 713,261 bytes. The Spark passed 13 archive checks and 27 comparison tests. Two reader tests await the corresponding public releases.
+
+## 2026-12-28 · Replay eight starts on one machine
+
+The [two-drive replay](two-drives.md#run-one-transmission-on-cpu) ran offline in an isolated wheel on the Spark. All eight decisions and their failure reasons agreed with the original Fixed Gears and Fixed Torque tables. The largest brake-work discrepancy was 0.000249 eV. At fixed speed the machine passed all four starts. On the steady motor, only the forward start from rest passed, with second-half speed 90.03% of target.
+
+The wheel reproduced the 187 canonical masks for each rotor. The viewer checks the extremal frames and the closest atom pair against the original integration before export. Both the wide and narrow layouts passed offline rendering checks.

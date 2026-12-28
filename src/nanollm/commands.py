@@ -33,6 +33,7 @@ COMMANDS = {
     "match": "Compare two complete programs under the same randomized disturbances",
     "cycles": "Pick from five GPT-OSS placements on 96 held-out drive requests",
     "turns": "Choose among all 75 mounting positions on 960 drive requests",
+    "drives": "Test one S8–H16 assembly under both prescribed speed and steady torque",
     "steady": "Measure a mounting and optional edit under constant torque in both directions",
     "repair": "Run four launches, read the failure and make two consecutive six-field edits",
     "joint": "Choose edits and a mounting together, then test the installed S8-H16 drive",
@@ -197,9 +198,11 @@ def configure(parser, mode):
         p.add_argument("--pitch", type=float, default=54, help="Time per pitch in ps, default 54")
         p.add_argument("--dt", type=float, default=0.005, help="Maximum step in ps, default 0.005")
     elif mode == "cuts":
-        p.add_argument("part", choices=("S8", "S16"))
+        p.add_argument("part", choices=("S8", "S16", "H16"))
         p.add_argument(
-            "--all-rows", action="store_true", help="List the expanded masks for the carve command"
+            "--all-rows",
+            action="store_true",
+            help="Show the expanded masks for carve (S8–S16) or drives (S8–H16)",
         )
         p.add_argument("--report", type=Path, help="Save the detailed edit catalog as JSON")
     elif mode == "commission":
@@ -381,6 +384,10 @@ def configure(parser, mode):
         from .bevel import command
 
         command.configure(p)
+    elif mode == "drives":
+        from .workshop import drive_replay
+
+        drive_replay.configure(p)
     elif mode == "steady":
         from .rival import steady
 
@@ -546,11 +553,22 @@ def cuts(args):
 
     if args.report and args.report.exists():
         raise FileExistsError("Choose a new catalog report")
-    if args.all_rows:
-        from .gears import beam, speed
+    if args.part in ("S8", "H16"):
+        # S8 uses the same masks as in the earlier beam assembly. Both
+        # drawings ship with the base wheel and need no local reference file.
+        from .gears import joint
 
-        mesh = beam.recover().mesh
-        variants, mapping, _ = speed.catalog(mesh.driver if args.part == "S8" else mesh.follower)
+        rotor = joint.parts_bank()[joint.KEYS.index(args.part)][0].part
+    elif args.all_rows:
+        from .gears import beam
+
+        rotor = beam.recover().mesh.follower
+    else:
+        rotor = parts.cad(args.part)
+    if args.all_rows:
+        from .gears import speed
+
+        variants, mapping, _ = speed.catalog(rotor)
         reverse = {v: k for k, v in mapping.items()}
         rows = [
             dict(mask=i, original_edit=reverse.get(i), **item.manifest())
@@ -564,7 +582,7 @@ def cuts(args):
         if args.report:
             atomic_json(args.report, dict(part=args.part, bits=list(carve.TYPES), variants=rows))
         return
-    variants, _ = carve.catalog(parts.cad(args.part))
+    variants, _ = carve.catalog(rotor)
     rows = []
     print("Driver  Follower   Atoms   Removed C   New H   Rows removed on each tooth")
     for code, variant in sorted(variants.items()):
@@ -954,6 +972,12 @@ def bevel(args):
     command.run(args)
 
 
+def drives(args):
+    from .workshop import drive_replay
+
+    drive_replay.run(args)
+
+
 def steady(args):
     from .rival import steady as motor
 
@@ -1067,6 +1091,7 @@ def run(args):
         "cycles": cycles,
         "turns": turns,
         "repair": repair,
+        "drives": drives,
         "steady": steady,
         "joint": joint,
         "bevel": bevel,

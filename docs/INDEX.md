@@ -25,7 +25,7 @@
 | [Mounting changes](mounting-changes.md) | When the teeth stay the same, how much of the change comes from shaft spacing, axial offset and starting register? |
 | [Designer updates](controls.md#did-updating-gpt-oss-improve-the-machine) | Updating GPT-OSS passed all four starts on 144 installations, frozen GPT-OSS on 137. The score difference was inconclusive. [Repeat the comparison](controls.md#compare-the-designs-from-the-public-tables). |
 | [A steady torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | Only 10 of 192 self-play installations passed all four starts. [Rebuild positions and velocities in ASE](fixed-torque.md#replay-a-launch-as-atoms). |
-| [One transmission for two drives](two-drives.md) | Can one additional tooth cut help the same gear pair work with both drive systems? |
+| [One transmission for two drives](two-drives.md) · [Inspect eight starts](../examples/assembly/drives.html) · [Run your own](two-drives.md#change-the-teeth-or-mounting) | Can one additional tooth cut help the same gear pair work with both drive systems? |
 | [Motor League](motor-league.md) · [Play one training round](motor-league.md#play-one-training-round) | Can the model find a more reliable machine if both shafts accelerate freely during training? Does the learned editor make better first repairs? |
 | [A permanent machine](permanent.md) | Can we take a single transmission from the last round of GPT-OSS self-play and use it unchanged on new installations? |
 | [Training a six-token repair policy](repair-training.md) | Does live self-play improve the 120B designer beyond imitation? |

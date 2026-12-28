@@ -4,6 +4,43 @@ An S8–H16 transmission [selected at fixed speed](permanent.md#which-machine-wo
 
 The [plan](../configs/two-drives.json) starts from the twelve final GPT-OSS-120B designs from each of two self-play runs. One run used [a prescribed speed](../reports/repair-league.json), the other [a steady torque](../reports/motor-online.json). The additional optimization described here is a mechanical search. GPT-OSS never saw the additional cuts, and the search does not update the model.
 
+## Run one transmission on CPU
+
+[Open the replay](../examples/assembly/drives.html) from a local checkout. It compares the two drives on **the same 15,792 atoms and 23,880 bonds**. The machine is the fixed-speed self-play winner from [Fixed Gears](permanent.md#which-machine-worked-on-new-installations) on the first [Fixed Torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) installation. Its intact driver turns a follower with mask 963. This example predates the new search.
+
+Choose **Reverse from rest** and then **Closest atoms**. Even though the steady motor reaches 92.0% of the target speed in the second half, it misses two limits. The closest pair reaches 0.6763 contact diameters, below the required 0.68. The reaction reaches 8.039 nN, above the allowed 8 nN. Each panel shows its own closest approach. Return to **Both gears** to compare at a common elapsed time.
+
+| Start | Prescribed speed | Steady torque | Late output speed under torque, % of target |
+| --- | --- | --- | ---: |
+| Forward at speed | Pass | Too slow in the second half | 87.7 |
+| Reverse at speed | Pass | Slow, excessive force and insufficient clearance | 88.1 |
+| Forward from rest | Pass | Pass | 90.03 |
+| Reverse from rest | Pass | Excessive force and insufficient clearance | 92.0 |
+
+Forward from rest just clears the 90% lower limit. These eight starts give a combined score of 0.3125. The sample illustrates how the failure changes with the drive. Use the complete panels to compare designs.
+
+### Change the teeth or mounting
+
+With a C11 compiler and the [base package](../README.md#run-the-gears-on-your-cpu), use a new output directory for each run. No model download or training dependencies are needed. The command runs one start at a time unless you pass `--workers 2` through `--workers 4`.
+
+```sh
+nanollm drives artifacts/my-drives
+nanollm cuts S8 --all-rows
+nanollm cuts H16 --all-rows --report artifacts/h16-rows.json
+nanollm drives artifacts/changed --request artifacts/my-drives/request.json \
+    --rows 64 963 --span 82.1 --axial 1 --clock 8
+```
+
+The first command recreates the example. The last keeps the installation, changes the driver and chooses a mounting. On the Spark this reduced the size to 15,736 atoms. The counts stayed at four and one, but now the successful steady-torque start was **reverse at speed**. Comparing totals alone hides that change.
+
+Use row masks in driver, follower order. Specify shaft spacing and axial displacement in Å and follower registration in whole teeth. You can also give `--request` a [repair brief](repairs.md#make-two-edits-on-a-cpu). To edit the physical installation in a saved two-drive request, remove `normalized` first. Leave it in place for exact repeat inputs. Use `--panel refine` to halve the maximum timestep to 2.5 fs or `--panel endurance` to run 48 nominal pitches at up to 5 fs.
+
+- Open `drives.html` offline. Playback interpolates sampled angles. The two rotors are rigid.
+- Read `result.json` for the full assessments, step counts, closest sites and file checksums. Each seated run has a NumPy archive with `steps` and `motion`. The report names the columns. The samples include the true minimum clearance, maximum reaction and largest absolute phase error from the integration.
+- Read `rotors.npz` for atomic numbers, local coordinates in Å, bonds and the number of driver sites. The starting teeth are already selected. Rotate each rotor about z by its saved angle. Translate the follower by the installed shaft spacing along x and the installed axial offset along z. Indices start at zero.
+
+The Spark ran the example from an isolated wheel without Torch. Against the original measurements for `test.0000` in [Fixed Gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-gears) and [Fixed Torque](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-torque), step counts, all pass decisions and all failure reasons agreed. The largest absolute difference in brake work was 1.24 × 10⁻⁹ eV under prescribed speed and 2.49 × 10⁻⁴ eV under steady torque. Fresh integration on another build can change a trajectory. The archived measurements remain the reference for scoring.
+
 ## How much can the teeth change?
 
 An [earlier search](motion.md#the-complete-surface-row-library) used all combinations on the S8–S16 pair. Here the follower is H16. We use the same mask convention and compare changes with the 44 choices the repair model could make on each rotor.
