@@ -1421,6 +1421,129 @@ def fixed_torque_dataset(folder, reports, record, receipt):
         raise ValueError("Changed settings, endpoints or torque measurements")
 
 
+def designer_dataset(folder, reports, record, receipt):
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("designer-control", "repair-training", "rivals")
+        },
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        "repair-league.json": reports / "repair-league.json",
+        "repair-supervised.json": reports / "repair-supervised.json",
+        **{
+            k + ".json": reports / ("designer-" + k + ".json") for k in ("local", "known", "frozen")
+        },
+        "selection.json": reports / "designer-selection.json",
+        "results.json": reports / "designer-control.json",
+    }
+    inputs = {k: digest(p) for k, p in paths.items()}
+    stats = read(paths["results.json"])
+    plans = read(paths["selection.json"])["winners"]
+    files = [
+        "workshop." + s
+        for s in ("designer_control", "control_panels", "experience", "evidence", "fixed_gears")
+    ] + ["rival.archive", "rival.package"]
+    scripts = {
+        "nanollm." + name: digest(Path("src/nanollm") / (name.replace(".", "/") + ".py"))
+        for name in files
+    }
+    version = digest(Path("src/nanollm/workshop/control_archive.py"))
+    counts = read(folder / "manifest.json")["counts"]
+    audit = read(reports / "designer-control-audit.json")
+    previous = read(reports / "repairs-dataset.json")["dataset"]["sha256"]
+    takes = dict(validation=stats["selection_launches"], test=stats["test_launches"])
+    expected = {
+        k: dict(train=n)
+        for k, n in dict(
+            decisions=852, replies=3408, offers=27264, launches=17040, receipts=294
+        ).items()
+    }
+    expected.update(
+        evaluations=dict(validation=24, test=248),
+        measurements=takes,
+        panels={k: v // 4 for k, v in takes.items()},
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            counts=counts,
+            selection=inputs["selection.json"],
+            scripts=scripts,
+            package=version,
+            card=digest(Path("cards/designer-control.md")),
+            sources=inputs,
+            original=previous,
+        )
+        or read(paths["designer-control.json"])["parents"] != previous
+        or any(digest(folder / "provenance" / k) != v for k, v in inputs.items())
+        or audit
+        != dict(
+            dataset=receipt["sha256"],
+            selection=inputs["selection.json"],
+            counts=counts,
+            package=version,
+            reports=inputs,
+        )
+        or counts != expected
+        or stats["search_launches"] != 17040
+        or len(plans) != 6
+        or stats["primary"]["installations"] != 192
+        or stats["selection"] != inputs["selection.json"]
+        or stats["deployments"] != plans
+    ):
+        raise ValueError("Inconsistent controls or missing designer measurements")
+
+
+def open_dataset(folder, reports, record, receipt):
+    origin = folder / "provenance"
+    audit = read(reports / "bevel-open-loop-audit.json")
+    replay = read(reports / "bevel-open-loop-replay.json")
+    comparison = read(reports / "bevel-open-loop.json")
+    source = digest(reports / "bevel-open-loop-runs.json.gz")
+    counts = read(folder / "manifest.json")["counts"]
+    stats = replay["summary"]
+    facts = dict(
+        frames=870,
+        force_vectors=870 * 10092,
+        samples=1620006,
+        trajectories=6,
+        intervals=432,
+        archive=source,
+    )
+    required = dict(
+        sites=10092, bonds=14810, relaxations=1, runs=6, steps=1620006, frames=870, intervals=432
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            **facts,
+            counts=counts,
+            script=digest(Path("scripts/open_package.py")),
+            reader=digest(Path("src/nanollm/bevel/launch_data.py")),
+        )
+        or audit != record
+        or stats["states"] != 870
+        or not all(0 <= stats[k] <= 2e-6 for k in ("energy_ev", "force_ev_a"))
+        or digest(origin / "bevel-open-loop-runs.json.gz") != source
+        or digest(origin / "bevel-pitch-runs.json.gz")
+        != digest(reports / "bevel-pitch-runs.json.gz")
+        or digest(origin / "bevel-launch-runs.json.gz")
+        != digest(reports / "bevel-launch-runs.json.gz")
+        or replay != read(origin / "bevel-open-loop-replay.json")
+        or replay["observations"] != comparison["trajectories"]
+        or comparison["extra_steps"] != 1256250
+        or comparison != read(origin / "outcomes.json")
+        or digest(Path("configs/bevel-open-loop.json")) != digest(origin / "plan.json")
+        or comparison["inherited_samples"] != 363756
+        or counts != {k: dict(train=v) for k, v in required.items()}
+    ):
+        raise ValueError("Different prescribed drive data or verification")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -1436,6 +1559,8 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "bevel-open-loop": read(reports / "bevel-open-loop-dataset.json"),
+        "designer-control": read(reports / "designer-control-dataset.json"),
         "repair-episodes": read(reports / "repair-episodes-dataset.json")["dataset"],
         "fixed-torque": read(reports / "fixed-torque-dataset.json"),
         "gear-balance": read(reports / "gear-balance-dataset.json"),
@@ -1481,6 +1606,12 @@ def index(root, reports):
     balance_dataset(root / "gear-balance", reports, records["gear-balance"], out["gear-balance"])
     fixed_torque_dataset(
         root / "fixed-torque", reports, records["fixed-torque"], out["fixed-torque"]
+    )
+    designer_dataset(
+        root / "designer-control", reports, records["designer-control"], out["designer-control"]
+    )
+    open_dataset(
+        root / "bevel-open-loop", reports, records["bevel-open-loop"], out["bevel-open-loop"]
     )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (

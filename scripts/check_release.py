@@ -5,7 +5,6 @@ import gc
 import hashlib
 import json
 import os
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -79,37 +78,31 @@ def verify_files(root, expected_sha256=None):
 
 
 def read_example(view):
-    if sys.platform == "darwin":
-        # Finish one physical fragment before releasing the iterator. Closing a
-        # partially read Parquet fragment can block Arrow at process shutdown.
-        first = view.shard(num_shards=view.num_shards, index=0).with_format("arrow")
-        reader = first.iter(batch_size=512)
-        example = None
-        try:
-            for batch in reader:
-                if example is None and len(batch):
-                    example = batch.slice(0, 1).to_pylist()[0]
-        finally:
-            reader.close()
-        return example
-    reader = iter(view)
+    """Consume the first physical fragment, retaining only one decoded row.
+
+    Abandoning a stream after its first record can leave Arrow reads running
+    as Python shuts down, including on Linux with large trajectory shards.
+    """
+    first = view.shard(num_shards=view.num_shards, index=0).with_format("arrow")
+    reader = first.iter(batch_size=32)
+    example = None
     try:
-        return next(reader, None)
+        for batch in reader:
+            if example is None and len(batch):
+                example = batch.slice(0, 1).to_pylist()[0]
     finally:
         reader.close()
+    return example
 
 
 def validate(root, expected_sha256=None):
     os.environ.update(HF_HUB_OFFLINE="1", HF_DATASETS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
-    options = {}
-    if sys.platform == "darwin":
-        # Keep the memory footprint bounded while draining the first shard.
-        import pyarrow as pa
-        import pyarrow.dataset as ds
+    import pyarrow as pa
+    import pyarrow.dataset as ds
 
-        pa.set_io_thread_count(1)
-        pa.set_cpu_count(1)
-        options["fragment_scan_options"] = ds.ParquetFragmentScanOptions(pre_buffer=False)
+    pa.set_io_thread_count(1)
+    pa.set_cpu_count(1)
+    options = {"fragment_scan_options": ds.ParquetFragmentScanOptions(pre_buffer=False)}
     import datasets
 
     data = verify_files(root, expected_sha256)

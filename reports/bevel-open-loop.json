@@ -1,0 +1,784 @@
+{
+  "plan": "a38c45664b71123e9f5f2045f0c42f658fd9298aba1fe9162764f421d5db3296",
+  "origin": "f8197c2002b6bd346c28df727dcee133dbbed6e8129aebd250b3fda78a34ffb3",
+  "trajectories": "ff18d94ad569b49b20d929ebb9dc751102cb94751a32962b70843c0282e257c5",
+  "extra_steps": 1256250,
+  "inherited_samples": 363756,
+  "frames": 870,
+  "results": {
+    "p59-refined-forward-constant": {
+      "full": {
+        "readings": 72,
+        "mae": {
+          "drive": 0.8903319944101129,
+          "output": 0.25454430149556884,
+          "drive_rim": 0.2975719184729033,
+          "output_rim": 0.2535539617647185
+        },
+        "signed_progress": {
+          "drive": 1.196936163177535,
+          "output": 1.0431444565240722,
+          "drive_rim": 1.1782621325632512,
+          "output_rim": 1.0445113226922687
+        },
+        "drive_end_rim_gap": 0.8739102494897985,
+        "instant_end_rim_gap": 1.0083667972952826,
+        "clipped": 0,
+        "peak_nn": 1.3471787897376322,
+        "positive_ev": 6.317233347340993,
+        "input_ev": 5.9408078820287695,
+        "load_ev": 4.701457884825273
+      },
+      "before": {
+        "readings": 49,
+        "mae": {
+          "drive": 0.8791582350658768,
+          "output": 0.2718271652749706,
+          "drive_rim": 0.3211438048820122,
+          "output_rim": 0.2725993519945196
+        },
+        "signed_progress": {
+          "drive": 1.272320361107309,
+          "output": 1.0921574563474212,
+          "drive_rim": 1.247592099938185,
+          "output_rim": 1.094782238785244
+        },
+        "drive_end_rim_gap": 0.8569857465826423,
+        "instant_end_rim_gap": 0.946245460655778,
+        "clipped": 0,
+        "peak_nn": 1.3471787897376322,
+        "positive_ev": 4.49522029755526,
+        "input_ev": 4.297684998337932,
+        "load_ev": 3.507918741087573
+      },
+      "after": {
+        "readings": 23,
+        "mae": {
+          "drive": 0.9141369599695729,
+          "output": 0.2177242873568433,
+          "drive_rim": 0.24735355177523657,
+          "output_rim": 0.2129789999707945
+        },
+        "signed_progress": {
+          "drive": 1.036335045848886,
+          "output": 0.938725456900415,
+          "drive_rim": 1.0305591585905662,
+          "output_rim": 0.9374124144941913
+        },
+        "drive_end_rim_gap": 0.9099667991615658,
+        "instant_end_rim_gap": 1.1407122536142273,
+        "clipped": 0,
+        "peak_nn": 1.3119332498246608,
+        "positive_ev": 1.822013049785733,
+        "input_ev": 1.6431228836908378,
+        "load_ev": 1.1935391437376999
+      },
+      "worst_drift_teeth": 0.18771555944981524,
+      "max_balance_error_ev": 3.706895517652242e-05,
+      "final_balance_error_ev": 1.0352648494027505e-05,
+      "ideal_load_ev": 3.9706765087670925,
+      "peak_imbalance_nn": 3.9182184833341686e-13,
+      "parent": "p59-refined-forward-instant",
+      "donor": null,
+      "switch_ps": 0.5,
+      "contacts": {
+        "warnings": [],
+        "lost": 0,
+        "cross": 0,
+        "inner": 0,
+        "gap": 0.7732697066360865,
+        "largest_discrepancy_nn": 1.9307044939297165e-13
+      }
+    },
+    "p59-refined-reverse-constant": {
+      "full": {
+        "readings": 72,
+        "mae": {
+          "drive": 1.389004051961606,
+          "output": 0.27080027788326605,
+          "drive_rim": 0.33351253537354036,
+          "output_rim": 0.24048483183924554
+        },
+        "signed_progress": {
+          "drive": 0.9865104108860488,
+          "output": 0.8895159258545517,
+          "drive_rim": 0.946235157057359,
+          "output_rim": 0.9198492258015949
+        },
+        "drive_end_rim_gap": 1.4347466878023998,
+        "instant_end_rim_gap": 1.6185373086512045,
+        "clipped": 0,
+        "peak_nn": 1.2619772394086246,
+        "positive_ev": 6.684069232121255,
+        "input_ev": 4.896392142699338,
+        "load_ev": 3.587604954609673
+      },
+      "before": {
+        "readings": 49,
+        "mae": {
+          "drive": 1.3675237870359942,
+          "output": 0.3240394366586113,
+          "drive_rim": 0.3945984458328115,
+          "output_rim": 0.2851428655828245
+        },
+        "signed_progress": {
+          "drive": 1.0227961973375999,
+          "output": 0.8613104927499138,
+          "drive_rim": 0.9642338396474595,
+          "output_rim": 0.902859816738064
+        },
+        "drive_end_rim_gap": 1.4103278414751856,
+        "instant_end_rim_gap": 1.5528527301218742,
+        "clipped": 0,
+        "peak_nn": 1.2619772394086246,
+        "positive_ev": 4.576491927419522,
+        "input_ev": 3.4548341817224095,
+        "load_ev": 2.389828195161997
+      },
+      "after": {
+        "readings": 23,
+        "mae": {
+          "drive": 1.434766355498779,
+          "output": 0.15737772223144364,
+          "drive_rim": 0.20337298700378878,
+          "output_rim": 0.14534380342901218
+        },
+        "signed_progress": {
+          "drive": 0.9092059093153534,
+          "output": 0.9496057615992153,
+          "drive_rim": 0.907890137626276,
+          "output_rim": 0.9560440538065088
+        },
+        "drive_end_rim_gap": 1.4867694473690738,
+        "instant_end_rim_gap": 1.7584740194310817,
+        "clipped": 0,
+        "peak_nn": 1.090160683533273,
+        "positive_ev": 2.1075773047017323,
+        "input_ev": 1.4415579609769287,
+        "load_ev": 1.197776759447676
+      },
+      "worst_drift_teeth": 0.199622534121856,
+      "max_balance_error_ev": 2.8460400619323423e-05,
+      "final_balance_error_ev": 7.283376218580884e-06,
+      "ideal_load_ev": 3.9706765087670925,
+      "peak_imbalance_nn": 3.957400803117927e-13,
+      "parent": "p59-refined-reverse-instant",
+      "donor": null,
+      "switch_ps": 0.5,
+      "contacts": {
+        "warnings": [],
+        "lost": 0,
+        "cross": 0,
+        "inner": 0,
+        "gap": 0.7804562468690499,
+        "largest_discrepancy_nn": 1.8565495604029493e-13
+      }
+    },
+    "p59-refined-reverse-crossed": {
+      "full": {
+        "readings": 72,
+        "mae": {
+          "drive": 0.7725118728421355,
+          "output": 0.329405932052451,
+          "drive_rim": 0.37692186195068317,
+          "output_rim": 0.30247570441730176
+        },
+        "signed_progress": {
+          "drive": 0.8481682351010194,
+          "output": 0.7536352299832388,
+          "drive_rim": 0.8265556845750616,
+          "output_rim": 0.7856627507684002
+        },
+        "drive_end_rim_gap": 0.6955361847463275,
+        "instant_end_rim_gap": 1.5960927900607464,
+        "clipped": 68,
+        "peak_nn": 1.4863934550128155,
+        "positive_ev": 4.60286175570837,
+        "input_ev": 3.7011801910467326,
+        "load_ev": 2.653401573882153
+      },
+      "before": {
+        "readings": 49,
+        "mae": {
+          "drive": 0.8188294436132701,
+          "output": 0.3433264509834145,
+          "drive_rim": 0.3333404154525695,
+          "output_rim": 0.3068781921016796
+        },
+        "signed_progress": {
+          "drive": 0.9927575770032593,
+          "output": 0.775128118540556,
+          "drive_rim": 0.9495000163330025,
+          "output_rim": 0.8169609980965851
+        },
+        "drive_end_rim_gap": 0.7825882492898955,
+        "instant_end_rim_gap": 1.527019352657977,
+        "clipped": 46,
+        "peak_nn": 1.2233989105704715,
+        "positive_ev": 3.5092545785060585,
+        "input_ev": 2.986182591413554,
+        "load_ev": 1.979507195912432
+      },
+      "after": {
+        "readings": 23,
+        "mae": {
+          "drive": 0.6738353090253704,
+          "output": 0.2997491743299635,
+          "drive_rim": 0.4697692914466645,
+          "output_rim": 0.2930964915244968
+        },
+        "signed_progress": {
+          "drive": 0.5401300719179868,
+          "output": 0.7078460326219982,
+          "drive_rim": 0.5646308038733612,
+          "output_rim": 0.7189838760257454
+        },
+        "drive_end_rim_gap": 0.5100774385448129,
+        "instant_end_rim_gap": 1.743249243657951,
+        "clipped": 22,
+        "peak_nn": 1.4863934550128155,
+        "positive_ev": 1.093607177202312,
+        "input_ev": 0.7149975996331785,
+        "load_ev": 0.6738943779697211
+      },
+      "worst_drift_teeth": 0.18386029857882405,
+      "max_balance_error_ev": 4.597857721422294e-05,
+      "final_balance_error_ev": 7.354221009503448e-06,
+      "ideal_load_ev": 3.9706765087670925,
+      "peak_imbalance_nn": 3.807771885557677e-13,
+      "parent": "p59-refined-reverse-instant",
+      "donor": "p59-coarse-reverse-instant",
+      "switch_ps": 24.5,
+      "contacts": {
+        "warnings": [],
+        "lost": 0,
+        "cross": 0,
+        "inner": 0,
+        "gap": 0.7796194346026687,
+        "largest_discrepancy_nn": 1.8474129686290467e-13
+      }
+    },
+    "p59-coarse-forward-constant": {
+      "full": {
+        "readings": 72,
+        "mae": {
+          "drive": 0.8914481135230662,
+          "output": 0.25426068145695324,
+          "drive_rim": 0.2978291493115073,
+          "output_rim": 0.2532718433191852
+        },
+        "signed_progress": {
+          "drive": 1.1970079165865946,
+          "output": 1.0433330157822327,
+          "drive_rim": 1.178465034041807,
+          "output_rim": 1.0451048270641852
+        },
+        "drive_end_rim_gap": 0.8756023839895226,
+        "instant_end_rim_gap": 1.0105125171868063,
+        "clipped": 0,
+        "peak_nn": 1.3461106638226523,
+        "positive_ev": 6.321279740865772,
+        "input_ev": 5.941164018998281,
+        "load_ev": 4.70469760074372
+      },
+      "before": {
+        "readings": 49,
+        "mae": {
+          "drive": 0.8790639694444352,
+          "output": 0.2718510841507857,
+          "drive_rim": 0.3212208034506981,
+          "output_rim": 0.2726333453684959
+        },
+        "signed_progress": {
+          "drive": 1.272435460791189,
+          "output": 1.0921921422103826,
+          "drive_rim": 1.2477292972685898,
+          "output_rim": 1.0948440169221654
+        },
+        "drive_end_rim_gap": 0.8568925986991489,
+        "instant_end_rim_gap": 0.9461251976668702,
+        "clipped": 0,
+        "peak_nn": 1.3461106638226523,
+        "positive_ev": 4.495325426800888,
+        "input_ev": 4.29807378578484,
+        "load_ev": 3.508346119920541
+      },
+      "after": {
+        "readings": 23,
+        "mae": {
+          "drive": 0.9178317248210187,
+          "output": 0.21678547571791884,
+          "drive_rim": 0.24799475571062252,
+          "output_rim": 0.2120234259097839
+        },
+        "signed_progress": {
+          "drive": 1.036314452846371,
+          "output": 0.9392418333918264,
+          "drive_rim": 1.0309020384717045,
+          "output_rim": 0.939138726931966
+        },
+        "drive_end_rim_gap": 0.9154623613472752,
+        "instant_end_rim_gap": 1.147685502251018,
+        "clipped": 0,
+        "peak_nn": 1.2985137447267217,
+        "positive_ev": 1.8259543140648837,
+        "input_ev": 1.6430902332134405,
+        "load_ev": 1.196351480823179
+      },
+      "worst_drift_teeth": 0.18767166060215143,
+      "max_balance_error_ev": 0.0002341711037767702,
+      "final_balance_error_ev": -8.622417823733741e-05,
+      "ideal_load_ev": 3.9706765087670925,
+      "peak_imbalance_nn": 3.8987399757961654e-13,
+      "parent": "p59-coarse-forward-instant",
+      "donor": null,
+      "switch_ps": 0.5,
+      "contacts": {
+        "warnings": [],
+        "lost": 0,
+        "cross": 0,
+        "inner": 0,
+        "gap": 0.7733070672853825,
+        "largest_discrepancy_nn": 2.2655031878544844e-13
+      }
+    },
+    "p59-coarse-reverse-constant": {
+      "full": {
+        "readings": 72,
+        "mae": {
+          "drive": 1.392057491156037,
+          "output": 0.2708465183321419,
+          "drive_rim": 0.33421792122407273,
+          "output_rim": 0.24110543237810203
+        },
+        "signed_progress": {
+          "drive": 0.9860154849444961,
+          "output": 0.8890719765466853,
+          "drive_rim": 0.9458994455802746,
+          "output_rim": 0.9194433431263059
+        },
+        "drive_end_rim_gap": 1.438117890359003,
+        "instant_end_rim_gap": 1.6239562379440102,
+        "clipped": 0,
+        "peak_nn": 1.2620741944920237,
+        "positive_ev": 6.691741230575861,
+        "input_ev": 4.893935654187142,
+        "load_ev": 3.581864004415961
+      },
+      "before": {
+        "readings": 49,
+        "mae": {
+          "drive": 1.369959163278679,
+          "output": 0.324414084986472,
+          "drive_rim": 0.3951183472137634,
+          "output_rim": 0.28564848614020927
+        },
+        "signed_progress": {
+          "drive": 1.0223562570822118,
+          "output": 0.8609718761697243,
+          "drive_rim": 0.9637341330072083,
+          "output_rim": 0.9023833012603968
+        },
+        "drive_end_rim_gap": 1.413027978872257,
+        "instant_end_rim_gap": 1.5562333121386887,
+        "clipped": 0,
+        "peak_nn": 1.2620741944920237,
+        "positive_ev": 4.578552284738581,
+        "input_ev": 3.4533481372531196,
+        "load_ev": 2.3888254096330788
+      },
+      "after": {
+        "readings": 23,
+        "mae": {
+          "drive": 1.4391365375034524,
+          "output": 0.1567243111120473,
+          "drive_rim": 0.2044735354199492,
+          "output_rim": 0.1462093613196997
+        },
+        "signed_progress": {
+          "drive": 0.9085938399554495,
+          "output": 0.9489374077845589,
+          "drive_rim": 0.9079038071489809,
+          "output_rim": 0.9557886497101995
+        },
+        "drive_end_rim_gap": 1.49157031048294,
+        "instant_end_rim_gap": 1.7682355146596962,
+        "clipped": 0,
+        "peak_nn": 1.088550103309007,
+        "positive_ev": 2.1131889458372797,
+        "input_ev": 1.440587516934022,
+        "load_ev": 1.193038594782882
+      },
+      "worst_drift_teeth": 0.1996193367426276,
+      "max_balance_error_ev": 0.00023231910473331396,
+      "final_balance_error_ev": 0.00011666677042088125,
+      "ideal_load_ev": 3.9706765087670925,
+      "peak_imbalance_nn": 4.174735667087188e-13,
+      "parent": "p59-coarse-reverse-instant",
+      "donor": null,
+      "switch_ps": 0.5,
+      "contacts": {
+        "warnings": [],
+        "lost": 0,
+        "cross": 0,
+        "inner": 0,
+        "gap": 0.7802689843459026,
+        "largest_discrepancy_nn": 1.9200740295492903e-13
+      }
+    },
+    "p59-coarse-reverse-crossed": {
+      "full": {
+        "readings": 72,
+        "mae": {
+          "drive": 0.6744677558537489,
+          "output": 0.27071120010050476,
+          "drive_rim": 0.33031340698385403,
+          "output_rim": 0.24521598968348263
+        },
+        "signed_progress": {
+          "drive": 0.886629524594436,
+          "output": 0.8153902806920942,
+          "drive_rim": 0.864285956412464,
+          "output_rim": 0.8431273220814519
+        },
+        "drive_end_rim_gap": 0.584983243464612,
+        "instant_end_rim_gap": 1.3927172150312739,
+        "clipped": 66,
+        "peak_nn": 1.2232093477638986,
+        "positive_ev": 4.7261883598979315,
+        "input_ev": 4.084041710333537,
+        "load_ev": 3.0278436975874987
+      },
+      "before": {
+        "readings": 49,
+        "mae": {
+          "drive": 0.8155306691314399,
+          "output": 0.3434331581473285,
+          "drive_rim": 0.3336598354892076,
+          "output_rim": 0.3070956840126947
+        },
+        "signed_progress": {
+          "drive": 0.9921209798131827,
+          "output": 0.7750924132298607,
+          "drive_rim": 0.9489943961076281,
+          "output_rim": 0.8168206879628859
+        },
+        "drive_end_rim_gap": 0.7766246172280216,
+        "instant_end_rim_gap": 1.5282990706047503,
+        "clipped": 46,
+        "peak_nn": 1.2232093477638986,
+        "positive_ev": 3.504648037645902,
+        "input_ev": 2.9828585811812505,
+        "load_ev": 1.979453936254336
+      },
+      "after": {
+        "readings": 23,
+        "mae": {
+          "drive": 0.3739424188708416,
+          "output": 0.11578181121814116,
+          "drive_rim": 0.3231840592985355,
+          "output_rim": 0.11338533654733517
+        },
+        "signed_progress": {
+          "drive": 0.66188685912841,
+          "output": 0.9012422591985916,
+          "drive_rim": 0.6838201501053751,
+          "output_rim": 0.8991718904210058
+        },
+        "drive_end_rim_gap": 0.17670379501213065,
+        "instant_end_rim_gap": 1.1038689140269111,
+        "clipped": 20,
+        "peak_nn": 1.0276521443428128,
+        "positive_ev": 1.2215403222520296,
+        "input_ev": 1.1011831291522864,
+        "load_ev": 1.0483897613331628
+      },
+      "worst_drift_teeth": 0.18385926723152343,
+      "max_balance_error_ev": 0.00017422420197976685,
+      "final_balance_error_ev": 2.0935593213700088e-05,
+      "ideal_load_ev": 3.9706765087670925,
+      "peak_imbalance_nn": 3.7079734607195614e-13,
+      "parent": "p59-coarse-reverse-instant",
+      "donor": "p59-refined-reverse-instant",
+      "switch_ps": 24.5,
+      "contacts": {
+        "warnings": [],
+        "lost": 0,
+        "cross": 0,
+        "inner": 0,
+        "gap": 0.7793510193012886,
+        "largest_discrepancy_nn": 1.964303481967864e-13
+      }
+    }
+  },
+  "comparison": {
+    "constant": {
+      "coarse": {
+        "forward": {
+          "instant": {
+            "output_mae": 0.02386450241767407,
+            "rim_mae": 0.020150412158414982,
+            "travel": 0.1394216930006984,
+            "positive_ev": 1.7952143427590332,
+            "input_ev": 1.8626966610566713,
+            "load_ev": 1.142481866040919,
+            "peak_nn": 0.11832143274598317
+          },
+          "average": {
+            "output_mae": 0.060259238631956175,
+            "rim_mae": 0.05842304179632643,
+            "travel": 0.1104498066229822,
+            "positive_ev": -19.005402822703093,
+            "input_ev": -5.362917218383872,
+            "load_ev": 0.9871833366832878,
+            "peak_nn": -0.22239777726273324
+          }
+        },
+        "reverse": {
+          "instant": {
+            "output_mae": -0.06440270033695117,
+            "rim_mae": -0.06525911696182421,
+            "travel": 0.13960022343955214,
+            "positive_ev": 2.0843901825055964,
+            "input_ev": 1.188067136507493,
+            "load_ev": 0.9499087145079685,
+            "peak_nn": -0.15433200370098987
+          },
+          "average": {
+            "output_mae": -0.08385834265785735,
+            "rim_mae": -0.09318351933834981,
+            "travel": 0.18382267525190887,
+            "positive_ev": -16.631459928368923,
+            "input_ev": -4.185138012057027,
+            "load_ev": 1.2418560754239532,
+            "peak_nn": -0.039605479607607075
+          }
+        },
+        "mean_output_mae": {
+          "instant": -0.02026909895963855,
+          "average": -0.01179955201295059
+        }
+      },
+      "refined": {
+        "forward": {
+          "instant": {
+            "output_mae": 0.024388181575839607,
+            "rim_mae": 0.020699461728365953,
+            "travel": 0.13843790112906507,
+            "positive_ev": 1.7897544033879003,
+            "input_ev": 1.8602816665800743,
+            "load_ev": 1.1346873998224813,
+            "peak_nn": 0.11467828770495836
+          },
+          "average": {
+            "output_mae": 0.06045841043754499,
+            "rim_mae": 0.05849418264963818,
+            "travel": 0.11097980055982137,
+            "positive_ev": -19.084863649159303,
+            "input_ev": -5.500982361807004,
+            "load_ev": 0.9883895053238549,
+            "peak_nn": -0.2390355238580275
+          }
+        },
+        "reverse": {
+          "instant": {
+            "output_mae": -0.0029862112781112726,
+            "rim_mae": -0.009594081194103404,
+            "travel": 0.08059301340264269,
+            "positive_ev": 1.9259003130678423,
+            "input_ev": 0.7656896447797852,
+            "load_ev": 0.6068571706176016,
+            "peak_nn": 0.03857832883815315
+          },
+          "average": {
+            "output_mae": -0.08259165184251327,
+            "rim_mae": -0.09253113513057473,
+            "travel": 0.1829447753013802,
+            "positive_ev": -16.650428033171032,
+            "input_ev": -4.157448966388965,
+            "load_ev": 1.239863686506847,
+            "peak_nn": -0.03473458300825527
+          }
+        },
+        "mean_output_mae": {
+          "instant": 0.010700985148864167,
+          "average": -0.01106662070248414
+        }
+      }
+    },
+    "crossover": {
+      "intervals": 23,
+      "order": [
+        "coarse",
+        "refined"
+      ],
+      "output_mae": {
+        "cells": [
+          [
+            0.31781386934589595,
+            0.11578181121814116
+          ],
+          [
+            0.2997491743299635,
+            0.12563613571442864
+          ]
+        ],
+        "history_and_step": -0.00410518525982248,
+        "commands": -0.18807254837164483,
+        "within_history": [
+          -0.2020320581277548,
+          -0.17411303861553487
+        ],
+        "within_commands": [
+          -0.01806469501593244,
+          0.009854324496287481
+        ],
+        "total": -0.1921777336314673
+      },
+      "rim_mae": {
+        "cells": [
+          [
+            0.3048069146022891,
+            0.11338533654733517
+          ],
+          [
+            0.2930964915244968,
+            0.12907175327907924
+          ]
+        ],
+        "history_and_step": 0.0019879968269758894,
+        "commands": -0.17772315815018574,
+        "within_history": [
+          -0.1914215780549539,
+          -0.16402473824541755
+        ],
+        "within_commands": [
+          -0.011710423077792298,
+          0.015686416731744077
+        ],
+        "total": -0.17573516132320985
+      },
+      "speed": {
+        "cells": [
+          [
+            0.6948886076282791,
+            0.9012422591985916
+          ],
+          [
+            0.7078460326219982,
+            0.8809205168717481
+          ]
+        ],
+        "history_and_step": -0.0036821586665621853,
+        "commands": 0.1897140679100312,
+        "within_history": [
+          0.2063536515703125,
+          0.17307448424974992
+        ],
+        "within_commands": [
+          0.012957424993719102,
+          -0.020321742326843473
+        ],
+        "total": 0.18603190924346902
+      },
+      "positive_ev": {
+        "cells": [
+          [
+            1.1027030104243627,
+            1.2215403222520296
+          ],
+          [
+            1.093607177202312,
+            1.248914340547354
+          ]
+        ],
+        "history_and_step": 0.009139092536636806,
+        "commands": 0.13707223758635445,
+        "within_history": [
+          0.11883731182766688,
+          0.15530716334504202
+        ],
+        "within_commands": [
+          -0.009095833222050764,
+          0.027374018295324376
+        ],
+        "total": 0.14621133012299126
+      },
+      "input_ev": {
+        "cells": [
+          [
+            0.7230099364983982,
+            1.1011831291522864
+          ],
+          [
+            0.7149975996331785,
+            1.144519906505999
+          ]
+        ],
+        "history_and_step": 0.017662220244246463,
+        "commands": 0.40384774976335436,
+        "within_history": [
+          0.37817319265388827,
+          0.42952230687282045
+        ],
+        "within_commands": [
+          -0.008012336865219627,
+          0.04333677735371255
+        ],
+        "total": 0.4215099700076008
+      },
+      "load_ev": {
+        "cells": [
+          [
+            0.6525013536536564,
+            1.0483897613331628
+          ],
+          [
+            0.6738943779697211,
+            1.0012405880796393
+          ]
+        ],
+        "history_and_step": -0.01287807446872935,
+        "commands": 0.36161730889471233,
+        "within_history": [
+          0.3958884076795064,
+          0.32734621010991827
+        ],
+        "within_commands": [
+          0.021393024316064713,
+          -0.04714917325352341
+        ],
+        "total": 0.348739234425983
+      },
+      "peak_nn": {
+        "cells": [
+          [
+            1.4164061981930136,
+            1.0276521443428128
+          ],
+          [
+            1.4863934550128155,
+            1.177371144604134
+          ]
+        ],
+        "history_and_step": 0.1098531285405615,
+        "commands": -0.34888818212944117,
+        "within_history": [
+          -0.3887540538502008,
+          -0.30902231040868156
+        ],
+        "within_commands": [
+          0.06998725681980189,
+          0.14971900026132112
+        ],
+        "total": -0.23903505358887966
+      }
+    }
+  },
+  "sources": {
+    "open_results.py": "c51f1a1fd864e70d54263e86151a552ff4ee66e86d9cfa6bbf8a73969d388e17",
+    "drive_response.py": "3d6676102770affccb6b62b387779a6ca7049e5b0e447d2b63188c91f98b0c07",
+    "launch_checks.py": "588d99d76868a0eb08d8bd94d0d12b5eb4b15455d0cf1e6183433e173a84a27f",
+    "pitch.py": "1ab27d6848e86d0b669b5987146bf2bed607229063ae1985e43f3ea66f7ecb94"
+  }
+}

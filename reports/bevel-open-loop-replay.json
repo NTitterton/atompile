@@ -1,0 +1,19 @@
+{
+  "summary": {
+    "build": {
+      "machine": "aarch64",
+      "system": "Linux",
+      "version": "3.12.3",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95"
+    },
+    "states": 870,
+    "digest": "ace1f12d17093ec73cd4b40335300e00bda74ff376912677ce8b16ae241e7057",
+    "energy_ev": 2.1827872842550278e-11,
+    "energy_frame": "p59-coarse-forward-constant-128",
+    "force_ev_a": 1.8596235662471372e-14,
+    "force_frame": "p59-coarse-forward-constant-032"
+  },
+  "observations": "ff18d94ad569b49b20d929ebb9dc751102cb94751a32962b70843c0282e257c5"
+}

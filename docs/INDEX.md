@@ -23,7 +23,7 @@
 | Study | What the new experiment checks |
 | --- | --- |
 | [Mounting changes](mounting-changes.md) | When the teeth stay the same, how much of the change comes from shaft spacing, axial offset and starting register? |
-| [Designer updates](controls.md) | Would the same supervised model find as good a machine if it could keep winning edits but never update its weights? |
+| [Designer updates](controls.md#did-updating-gpt-oss-improve-the-machine) | Updating GPT-OSS passed all four starts on 144 installations, frozen GPT-OSS on 137. The score difference was inconclusive. [Repeat the comparison](controls.md#compare-the-designs-from-the-public-tables). |
 | [A steady torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | Only 10 of 192 self-play installations passed all four starts. [Rebuild positions and velocities in ASE](fixed-torque.md#replay-a-launch-as-atoms). |
 | [Motor League](motor-league.md) · [Play one training round](motor-league.md#play-one-training-round) | Can the model find a more reliable machine if both shafts accelerate freely during training? Does the learned editor make better first repairs? |
 | [A permanent machine](permanent.md) | Can we take a single transmission from the last round of GPT-OSS self-play and use it unchanged on new installations? |
@@ -32,7 +32,7 @@
 | [Two-step repairs](repairs.md) | Can a 95B language model use four real simulation results to select better edits under fresh installation errors? |
 | [Loaded teeth](static-load.md) | Do the teeth and shaft balance the same torque after local deformation? |
 | [Continuous disturbances](rivals.md) | Does a learning tester lead to a more robust permanent build than random stress tests on the same budget? |
-| [Measuring speed](bevel-launch.md#what-happened-after-36-ps) | Does averaging the input speed help the output track its target? What if a motor [repeats recorded commands](bevel-open-loop.md)? |
+| [Measuring speed](bevel-launch.md#what-happened-after-36-ps) | The timestep changed the ranking. [Exchanging recorded commands](bevel-open-loop.md#what-happened-when-we-exchanged-commands) explains most of the change in reverse tracking. |
 | [Flexible shafts](bevel-launch.md) | Do the motor and teeth report the same speed during a 9 ps launch? What if a [second model takes over](bevel-launch.md#what-if-a-second-model-takes-over-during-the-reversal)? |
 | [Forces on the same atoms](bevel-forces.md) | Does a second force model agree at [fixed and relaxed poses](bevel-flex.md)? What do electronic calculations on smaller pieces say? |
 

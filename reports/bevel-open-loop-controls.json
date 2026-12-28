@@ -1,0 +1,58 @@
+{
+  "feedback": "339a53be4188ab32a9e9e44818e5c634ba7574624fcbe7ae61d412487e185f67",
+  "intervention": "8ae96289b161f3c58bd67d63678af7a5b05bd5bcbf84f1b7749f415cf5b18b76",
+  "script": "ef3dbfb78a11045d36d87ae1738d03781a1a2b159db02f03983f3da58341d985",
+  "reader": "2e66a70c39f9d61f2f78e1bfb58c4b6579ed9b3cb72c10590772fe20487e150e",
+  "reference": "a741cbf6723e53919e5173cdcc3d79dcc5eb31f58d9a48dee4a9a44a7ba45e2c",
+  "runs": {
+    "p59-refined-forward-constant": {
+      "changed_commands": 71,
+      "full": 0.25454430149556884,
+      "after": 0.2177242873568433
+    },
+    "p59-refined-reverse-constant": {
+      "changed_commands": 71,
+      "full": 0.27080027788326605,
+      "after": 0.15737772223144364
+    },
+    "p59-refined-reverse-crossed": {
+      "changed_commands": 20,
+      "full": 0.329405932052451,
+      "after": 0.2997491743299635
+    },
+    "p59-coarse-forward-constant": {
+      "changed_commands": 71,
+      "full": 0.25426068145695324,
+      "after": 0.21678547571791884
+    },
+    "p59-coarse-reverse-constant": {
+      "changed_commands": 71,
+      "full": 0.2708465183321419,
+      "after": 0.1567243111120473
+    },
+    "p59-coarse-reverse-crossed": {
+      "changed_commands": 20,
+      "full": 0.27071120010050476,
+      "after": 0.11578181121814116
+    }
+  },
+  "comparison": {
+    "constant_minus_instant": {
+      "coarse": -0.02026909895963855,
+      "refined": 0.010700985148864167
+    },
+    "cells": [
+      [
+        0.31781386934589595,
+        0.11578181121814116
+      ],
+      [
+        0.2997491743299635,
+        0.12563613571442864
+      ]
+    ],
+    "commands": -0.18807254837164483,
+    "history_and_step": -0.00410518525982248,
+    "total": -0.1921777336314673
+  }
+}

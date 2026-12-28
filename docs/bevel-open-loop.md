@@ -25,6 +25,55 @@ For each of the four cells, compute the output error over the last 23 intervals.
 
 Recompute the quarter picosecond immediately before the exchange. Check positions, velocities, forces and every scalar sample against the original before using any new command. The two interventions need 176,250 new force steps. The four constant drives need 1,080,000. This one design, starting at speed without heating, cannot establish numerical convergence or performance over a full turn.
 
+## Which drive tracked the target?
+
+**At 0.1 fs, instantaneous feedback had the lowest average error. At 0.2 fs, constant torque did.** Almost all of the reversal in ranking came from instantaneous feedback on the reverse launch. The error of the constant motor changed by just 0.00012 across timesteps when averaged over directions.
+
+The [six histories](../reports/bevel-open-loop.json) and [original feedback runs](../reports/bevel-pitch.json) give the following mean absolute output errors. An error of 0.25 means the output's travel in half-picosecond intervals missed its target by an average of 25% of the target magnitude.
+
+| Maximum step | Control | Forward | Reverse | Mean |
+| --- | --- | ---: | ---: | ---: |
+| 0.1 fs | Constant | 0.25454 | 0.27080 | 0.26267 |
+| 0.1 fs | Instantaneous | 0.23016 | 0.27379 | 0.25197 |
+| 0.1 fs | Averaged | 0.19409 | 0.35339 | 0.27374 |
+| 0.2 fs | Constant | 0.25426 | 0.27085 | 0.26255 |
+| 0.2 fs | Instantaneous | 0.23040 | 0.33525 | 0.28282 |
+| 0.2 fs | Averaged | 0.19400 | 0.35470 | 0.27435 |
+
+The planned constant minus instantaneous comparison was **+0.01070** at 0.1 fs and **−0.02027** at 0.2 fs. Compared with averaged feedback, constant torque reduced error by 0.01107 and 0.01180, respectively. One start in each direction gives no estimate of variation over installations.
+
+### Work and alignment over 36 ps
+
+At 0.1 fs the constant drive turned the output further and did more brake work than instantaneous control in both directions. It also supplied more energy. Travel is signed output travel divided by target travel. Positive input counts only the motor's positive work. Net input allows the drive to recover work. Drift is the largest absolute difference in angular progress between the two shafts in tooth pitches. Reaction is the peak mesh reaction.
+
+| Control | Direction | Travel | Positive input (eV) | Net input (eV) | Brake (eV) | Drift | Reaction (nN) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Constant | Forward | 1.043 | 6.317 | 5.941 | 4.701 | 0.188 | 1.347 |
+| Instantaneous | Forward | 0.905 | 4.527 | 4.081 | 3.567 | 0.160 | 1.233 |
+| Averaged | Forward | 0.932 | 25.402 | 11.442 | 3.713 | 0.311 | 1.586 |
+| Constant | Reverse | 0.890 | 6.684 | 4.896 | 3.588 | 0.200 | 1.262 |
+| Instantaneous | Reverse | 0.809 | 4.758 | 4.131 | 2.981 | 0.184 | 1.223 |
+| Averaged | Reverse | 0.707 | 23.335 | 9.054 | 2.348 | 0.295 | 1.297 |
+
+The averaged sensor had the best forward tracking but required 25.4 eV of positive input to deliver 3.71 eV. The brake dissipates more energy when the output fluctuates. A larger brake reading alone is weak evidence for better tracking. Starting kinetic energy also contributes to these short drives.
+
+### What happened when we exchanged commands?
+
+**The commands recorded at 0.1 fs lowered the error after the switch for both simulated histories.** The comparison below covers only 24.5–36 ps. The diagonal holds the original measurements, and the other two cells use the exchanged commands.
+
+| State at the switch and subsequent timestep | Commands recorded at 0.2 fs | Commands recorded at 0.1 fs | Change |
+| --- | ---: | ---: | ---: |
+| 0.2 fs | 0.31781 | 0.11578 | −0.20203 |
+| 0.1 fs | 0.29975 | 0.12564 | −0.17411 |
+
+The original diagonal changed by −0.19218. The mean effect of exchanging commands was −0.18807. The remaining −0.00411 came from changing the integration step together with the history up to the switch. That small average combines shifts of −0.01806 with coarse commands and +0.00985 with refined commands.
+
+The same exchange increased mean signed output speed by 0.190 of target, increased brake work by 0.362 eV, required 0.137 eV more positive input and reduced peak reaction by 0.349 nN over the final 23 intervals. It shows how much the recorded control sequence mattered here. A live controller still has to choose the sequence from measurements.
+
+### How were the trajectories checked?
+
+The six histories contain 1,620,006 step samples, including 363,756 inherited samples. The Spark integrated 1,256,250 new steps. None of the 870 saved frames triggered a contact warning. The largest absolute work balance residual was 0.000235 eV or less. [Recomputing potential energy and every force component](../reports/bevel-open-loop-replay.json) on the same Spark in a separate process gave maximum absolute differences of 2.19 × 10⁻¹¹ eV and 1.86 × 10⁻¹⁴ eV/Å or less. The check uses the same force model and numerical build. The [interval reader](../reports/bevel-open-loop-controls.json) separately recovered both error comparisons using just the commands and interval measurements.
+
 ## Reproduce the switch
 
 The [runner](../scripts/bevel_open.py) reads the original Bevel Launch and Bevel Pitch folders on their simulation host. It checks their plans against the recorded trajectories, reads all 72 torque ratios and makes a separate restart chain. As with the previous simulations, use the [pinned LAMMPS build](bevel-flex.md#reproduce-the-comparison). The first two commands below advance a single reverse experiment from 24.25 to 24.50 ps and verify the overlap. Resume with the next command. Give simultaneous processes distinct `--name` values.
@@ -47,7 +96,7 @@ In a [2 × 2 comparison](../src/nanollm/bevel/drive_response.py), a large effect
 
 The [prescribed drive table](../cards/bevel-open-loop.md) distinguishes the sequence the controller sees from the mechanical response. For example, take the first command after the exchange in the refined reverse history. The drive and output columns next to that command describe the following half picosecond. Compare the input reading with the original refined history. The applied command comes from the coarse history.
 
-Once the six histories and [independent checks](#reproduce-the-switch) are complete, use the [exporter](../scripts/open_package.py). Set `OPEN` to the digest printed by `build`. The audit uses only the snapshot and this checkout. Supply the same digest on a second computer to replay the measurements there.
+To build the dataset from original runs, first [check the histories](#reproduce-the-switch), then use the [exporter](../scripts/open_package.py). To replay the [published data](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-open-loop), download the snapshot and use the [pinned digest](../reports/bevel-open-loop-dataset.json) as `OPEN`. The audit uses only the snapshot and this checkout. Supply the same digest on a second computer to replay the measurements there.
 
 ```sh
 python scripts/open_package.py build
@@ -55,17 +104,19 @@ python scripts/open_package.py audit --sha256 "$OPEN"
 python scripts/open_package.py audit --sha256 "$OPEN" --verify
 ```
 
-With both datasets in `artifacts/experiments`, set `PITCH` to the [feedback release digest](../reports/bevel-pitch-dataset.json). The short version [reads only the two small tables in each dataset](../scripts/open_intervals.py). It verifies the crossover time, earlier outcomes, sensor history and every torque ratio. It then computes the four mean absolute errors and the two contributions to the difference without using the raw force calculations.
+Set `PITCH` to the [feedback release digest](../reports/bevel-pitch-dataset.json). The two small selections below total 1,513,283 bytes. The short version [reads only the two small tables in each dataset](../scripts/open_intervals.py). It verifies the crossover time, earlier outcomes, sensor history and every torque ratio. It then computes the four mean absolute errors and the two contributions to the difference without using the raw force calculations.
 
 ```sh
-python scripts/open_intervals.py --pitch-sha256 "$PITCH" --sha256 "$OPEN"
+atompile download bevel-pitch --table runs train --table intervals train --limit-mb 1
+atompile download bevel-open-loop --table runs train --table intervals train --limit-mb 1
+python scripts/open_intervals.py --root artifacts/tables --pitch-sha256 "$PITCH" --sha256 "$OPEN" --verify
 ```
 
 ```python
 from atompile.snapshot import Snapshot
 
 def command(edition, run, time):
-    db = Snapshot("artifacts/experiments/" + edition)
+    db = Snapshot("artifacts/tables/" + edition)
     rows = (r for b in db.batches("intervals", "train") for r in b.to_pylist())
     return next(r for r in rows if r["run"] == run and r["time_ps"] == time)
 

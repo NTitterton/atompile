@@ -2701,3 +2701,19 @@ The previous tree passed 2,084 tests with all optional fixtures present on the S
 The supervised designer with [fixed weights](controls.md#how-far-did-the-searches-move) finished all 24 rounds. Its four replies all repeated the parent on two decisions, compared with 133 for the updating model. The Spark replay verified the shared first round and reconstructed all 17,040 new launches across the controls.
 
 On the [24 validation installations](controls.md#which-machines-won-validation), the known-cut search had the strongest average lane at 0.50510. Updating GPT-OSS supplied the best single machine at 0.64328, ahead of frozen GPT-OSS at 0.61369. Recorded all six selections before running any of the 192 test installations. The primary comparison remains updating minus frozen.
+
+## 2026-12-28 · Did updating GPT-OSS improve the hardware?
+
+The [fixed-speed test](controls.md#did-updating-gpt-oss-improve-the-machine) gave 144 complete installations with updates and 137 without. A simple search using known cuts reached 144. The primary mean difference of +0.02004 [−0.01091, +0.05121] was inconclusive. The finer and longer tests each gave the updating designer one more complete installation than frozen GPT-OSS. The Spark reconstructed the controls, all validation choices and all test results with the [public tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/designer-control).
+
+## 2026-12-28 · Exchange the motor commands
+
+The [six flexible trajectories](bevel-open-loop.md#which-drive-tracked-the-target) added 1,256,250 force steps. Constant torque had an error 0.01070 higher than instantaneous feedback at 0.1 fs and 0.02027 lower at 0.2 fs. In reverse after 24.5 ps, exchanging the commands accounted for −0.18807 of the −0.19218 error difference. The Spark repeated the force calculations with the same build, verified all 870 states with ASE and recovered the comparison from the interval tables. [Bevel Open Loop](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-open-loop) shares early frames with Bevel Pitch.
+
+One local read on the Spark aborted during interpreter shutdown after opening all seven tables. The release checker now finishes the first physical shard in bounded Arrow batches on Linux as well as macOS. Two subsequent reads and the public staging checks passed. The supplement index now reads the original Repairs digest from its nested dataset receipt.
+
+## 2026-12-28 · Train with steady torque
+
+[GPT-OSS-120B](motor-league.md#what-changed-during-training) completed 24 further live rounds and 5,760 new starts. The 184 accepted moves included 129 increases in the unshaped physical score. The last six rounds changed 269 of 288 proposals. The Spark rechecked the saved prompts, sampler, contact measurements, tester and retained builds with the GPU hidden. The frozen search uses the same first 240 launches.
+
+The [new public releases](../RELEASE.md#download-the-follow-up-experiments) bring the supplement index to 31 datasets and eight model releases. Verified 1,522 files and 11,416,595,259 bytes anonymously on the Spark. The standalone wheel reproduced all three hardware comparisons. The directory covers 502 splits in 36 dataset editions with 1,109 size checks.

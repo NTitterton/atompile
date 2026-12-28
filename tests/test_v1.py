@@ -136,9 +136,8 @@ def test_audit_checks_every_internal_row_split(tmp_path, config, split, row_spli
                 verify_files(target)
 
 
-def test_finish_first_fragment_on_macos(monkeypatch):
+def test_finish_first_fragment_before_exit():
     reader = runpy.run_path("scripts/check_release.py")["read_example"]
-    monkeypatch.setattr(reader.__globals__["sys"], "platform", "darwin")
     trace = []
 
     class View:
@@ -155,6 +154,7 @@ def test_finish_first_fragment_on_macos(monkeypatch):
         def iter(self, batch_size):
             assert 0 < batch_size <= 1024
             try:
+                yield pa.table({"i": []})
                 yield pa.table({"i": [12, 13]})
                 yield pa.table({"i": [17, 18]})
                 trace.append("finished")

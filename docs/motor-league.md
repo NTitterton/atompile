@@ -35,6 +35,19 @@ The primary result is the **Motor winner's mean score minus the Speed winner's**
 
 These comparisons cover the sampled installations at fixed checkpoints. One seed does not tell us how stable a learning algorithm is across retraining. Giving the designer another motor changes its inputs, rewards and eventually the installations chosen by its opponent. The search test covers that whole intervention. No result establishes long-term stability, manufacturability or efficiency under material losses.
 
+## What changed during training?
+
+**The [updating motor designer](../reports/motor-online.json) kept proposing different machines.** At each of its 288 decisions, at least two of the four replies produced different builds. Across the last six rounds it changed the current machine on 269 of 288 proposals. GPT-OSS trained with a fixed drive speed changed just [24 of the last 288](controls.md#how-far-did-the-searches-move). The motor, measurements and resulting histories differ across runs.
+
+The updating designer ended with twelve distinct machines. All used cut 059 for the follower. Nine kept the driver intact and the other three used cuts 007, 008 and 010. The Spark ran the 24 rounds in 167 minutes alongside the inference service. Its measured peak tensor allocation was 2.95 GB. This implementation streams layers of the frozen base through memory, with repeated reads during decoding and gradient calculation.
+
+| Steady motor search | Physical changes / 1,152 proposals | Accepted / 288 | Raised the physical score | Passing starts before / after retention |
+| --- | ---: | ---: | ---: | ---: |
+| [Updating GPT-OSS](../reports/motor-online.json) | 1,021 | 184 | 129 | 317 / 464 |
+| [Known cuts](../reports/motor-known.json) | 1,080 | 204 | 149 | 351 / 511 |
+
+Each side of the last column has 1,152 starts. The accepted proposal maximizes the score **including** the proximity bonus. Only the fourth column counts how often the unmodified score improved. Each opponent learned to choose difficult installations for its own population. Compare the winners on the same installations to evaluate generalization.
+
 ## Play one training round
 
 [MotorDuel and MotorRound](../src/nanollm/workshop/motor_env.py) run one lane of the 120B training game on a CPU in a source checkout. Install the `rl` and `train` extras, [build the native kernels](../AGENTS.md#checks) and run from the project root. The environment uses the training code for observations and rewards. It does not open a checkpoint or train the players.

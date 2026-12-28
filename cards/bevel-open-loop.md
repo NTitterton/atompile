@@ -2,6 +2,8 @@
 
 What happens to a pair of flexible gears if the motor keeps applying the same torque? What if it replays commands from another simulation? These six histories of a 10,092-site hydrocarbon gear assembly use the same starting configuration and speed as [Bevel Pitch](https://huggingface.co/datasets/nicktitterton/atompile/tree/bevel-pitch). The system evolves under AIREBO with a viscous output brake and no heat bath.
 
+**The choice of timestep changed which motor tracked its target better.** At 0.1 fs, mean absolute output error over both directions was 0.26267 for constant torque and 0.25197 for instantaneous feedback. At 0.2 fs the errors were 0.26255 and 0.28282. Replaying the two reverse command histories from 24.5 ps lowered error under both integration settings when using the commands recorded at 0.1 fs. This is a test of one initial condition. [Detailed results](https://github.com/NTitterton/atompile/blob/main/docs/bevel-open-loop.md#which-drive-tracked-the-target)
+
 {{COUNTS}}
 
 ## Read the signed output travel

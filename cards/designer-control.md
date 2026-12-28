@@ -2,6 +2,8 @@
 
 Does the designer need to learn during the search? Start two copies of the same supervised GPT-OSS-120B model. Both copies can retain a better machine after seeing the simulator results. Only one can change its weights. Two additional searches use random mutations. Each search gets the same 5,760 simulated launches and trains its own tester to select difficult installations. See the [protocol](https://github.com/NTitterton/atompile/blob/main/docs/controls.md), [selection](provenance/selection.json) and [measurements](provenance/results.json).
 
+On 192 new installations at prescribed speed, the winner from updating GPT-OSS passed all four starts on 144, compared with 137 for the frozen winner. The paired score difference of +0.02004 had a 90% interval of −0.01091 to +0.05121. The local search with known cuts also reached 144. These measurements cover one run per designer. [Results and limitations](https://github.com/NTitterton/atompile/blob/main/docs/controls.md#did-updating-gpt-oss-improve-the-machine)
+
 ## Find the four searches
 
 | Search | Source of proposals | Where to find its training records |

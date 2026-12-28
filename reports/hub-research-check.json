@@ -1,5 +1,5 @@
 {
-  "registry": "437ad2d42fe523cda28777d66453975829cfa2f1428273e6942a10700b1af312",
+  "registry": "04c43705a63716e41f59febe74f6d45c242e65779457fdc4933ac61b915087c0",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -90,6 +90,26 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "bevel-open-loop": {
+      "archive": "02d25e69cde1a43fc3246c5ca1ba1b157d937b9b",
+      "public": "b02ac52c4720593a8c2215ef24bfbaea143c7fdc",
+      "files": 36,
+      "bytes": 813972213,
+      "git": 16,
+      "lfs": 20,
+      "manifest": "8ae96289b161f3c58bd67d63678af7a5b05bd5bcbf84f1b7749f415cf5b18b76",
+      "license_file": "LICENSE.md"
+    },
+    "designer-control": {
+      "archive": "d09e98636ebf5fbbc684a13ca9c2e6f0a27d429d",
+      "public": "7ebb26aed5a2e619bb5b69b68ba09963baa57521",
+      "files": 26,
+      "bytes": 14626704,
+      "git": 15,
+      "lfs": 11,
+      "manifest": "a0e83a0077d7719bf880cb15ba1db1013d0f6129117775594fa6c7eaeb055c72",
       "license_file": "LICENSE.md"
     },
     "repair-episodes": {

@@ -27,6 +27,8 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "bevel-open-loop",
+    "designer-control",
     "repair-episodes",
     "fixed-torque",
     "gear-balance",

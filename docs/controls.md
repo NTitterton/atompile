@@ -92,6 +92,82 @@ Indices start at zero within each group. The opening group has six machines, and
 
 We recorded all six [choices and per-lane scores](../reports/designer-selection.json) before running the three test panels. The SHA-256 of the selection file is `6da11142238f0998f13b5572e13819ae0f33195070cbdb237ca8242aafc8686a`.
 
+## Did updating GPT-OSS improve the machine?
+
+**The updating model found a more reliable transmission than the best opening. The comparison with frozen GPT-OSS was inconclusive.** On 192 installations, the updating model's winner gained 0.02004 over the frozen winner. The middle 90% of paired bootstrap differences ran from −0.01091 to +0.05121. Local mutations that kept a known pair of tooth cuts matched the updating model's all-four count and had a slightly higher mean score.
+
+| Designer | All four starts passed / 192 | Passing starts / 768 | Score |
+| --- | ---: | ---: | ---: |
+| Updating GPT-OSS | 144 | 687 | 0.56921 |
+| Frozen GPT-OSS | 137 | 669 | 0.54917 |
+| Local mutations | 126 | 642 | 0.51414 |
+| Known cuts | 144 | 689 | 0.57111 |
+| Best opening | 105 | 586 | 0.46214 |
+| Fixed rule | 98 | 596 | 0.42165 |
+
+The two model searches produced machines with different strengths. The updating model won 86 installations by score and lost 106. Its wins were larger on average. Of 768 starts, the two designs passed 607 together. The updating model alone passed 80 and the frozen model alone passed 62. That leaves 19 starts both failed.
+
+**Work on the same 607 passes.** The updating model's design delivered 26,222 eV from 37,579 eV of input. The frozen model's design delivered 26,329 eV from 37,569 eV. Their respective fractions were 69.78% and 70.08%. The updating model's higher mean score includes the extra passes. It does not indicate a higher work fraction on common successes.
+
+The comparison with the known-cut search gave −0.00190 [−0.02703, +0.02261]. Against the selected opening the gain was +0.10707 [+0.07669, +0.13724]. On the 544 starts that both the opening and the updating model's winner passed, the work fractions were 70.66% and 70.31%. This opening has different teeth from the baseline in [Fixed Gears](permanent.md#which-machine-worked-on-new-installations), where the change in work fraction was larger. Keep the two comparisons separate.
+
+### What changed over smaller steps or more turns?
+
+We [repeated the first installations](../reports/designer-control.json) with the same six machines. No new installation enters either comparison.
+
+| Check | All four passed, updating | All four passed, frozen | All four passed, known cuts | Updating minus frozen score, middle 90% interval |
+| --- | ---: | ---: | ---: | ---: |
+| 5 fs, one output turn | 144/192 | 137/192 | 144/192 | +0.02004 [−0.01091, +0.05121] |
+| 2.5 fs, one turn | 18/24 | 17/24 | 18/24 | +0.02804 [−0.05054, +0.10511] |
+| 5 fs, three turns | 23/32 | 22/32 | 21/32 | +0.02630 [−0.06409, +0.11573] |
+
+Halving the timestep changed 16 of 576 pass labels across all six machines. None changed for the updating model. The frozen model gained two passes and lost two. Extending the simulation to three turns cost 76 of 768 passes and recovered none. The updating model lost six, the frozen model nine, and the known-cut search fifteen. These checks used 5,952 launches and 1,088,509,128 integration steps including the main test.
+
+The close counts and the intervals spanning zero leave open how much value the weight updates added to this search. On the earlier test, a different initial design provided the reference. Here mutations with a known cut pair were already competitive. Generalizing beyond this mesh or estimating reliability over retraining would require new comparisons.
+
+## Compare the designs from the public tables
+
+[Install the reader](data.md#install-just-the-reader) with the Hub extra. The following commands recover the scores and paired intervals on a CPU. The first downloads 1,656,090 bytes for two test tables, manifests and attribution files. The rest use those files offline. Choose any two of `online`, `frozen`, `known`, `local`, `original` and `rule`.
+
+```sh
+atompile compare designer-control --download
+atompile compare designer-control --right known
+atompile compare designer-control --panel refine
+atompile compare designer-control --panel endurance --json
+```
+
+The [training tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/designer-control) also let you count repeated proposals on a CPU. The two downloads below total 3,493,815 bytes. The original updating model uses the name `league` in [Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/repairs). Append its shared first round to the 23 frozen rounds. Within each method, count how often all four proposals repeated the parent machine and how often all four proposed machines differed.
+
+```python
+from collections import defaultdict
+from pathlib import Path
+from atompile import tables
+from atompile.snapshot import Snapshot
+
+parents, replies = {}, defaultdict(list)
+for name in ("repairs", "designer-control"):
+    keys = [("decisions", "train"), ("replies", "train")]
+    info = tables.obtain(name, tables=keys, limit_mb=32)
+    db = Snapshot(Path("artifacts/tables") / name, sha256=info["manifest"])
+    for batch in db.batches("decisions", "train", columns=["id", "parent"]):
+        for row in batch.to_pylist():
+            assert row["id"] not in parents
+            parents[row["id"]] = row["parent"]
+    for batch in db.batches("replies", "train", columns=["id", "build"]):
+        for row in batch.to_pylist():
+            replies[row["id"]].append(row["build"])
+
+assert parents.keys() == replies.keys()
+for arm in ("league", "frozen", "local", "known"):
+    ids = [k for k in parents if k.startswith(arm + ".")]
+    if arm == "frozen":
+        ids += [k for k in parents if k.startswith("league.000.")]
+    assert len(ids) == 288 and all(len(replies[k]) == 4 for k in ids)
+    same = sum(all(b == parents[k] for b in replies[k]) for k in ids)
+    four = sum(len({tuple(b.values()) for b in replies[k]}) == 4 for k in ids)
+    print(arm, same, four)
+```
+
 ## Reproduce the search
 
 Install the [training dependencies and native kernels](../AGENTS.md#checks). Keep CPU math single-threaded inside each worker. The local and known controls need the [reference tokenizer](repair-training.md#check-the-peft-layout-on-cpu) for the prompt lengths. Frozen inference also needs the [supervised checkpoint and initial league round](repair-training.md#run-live-self-play), the pinned GPT-OSS weights and CUDA. Start with `--rounds 1` for a CPU-only replay of the shared round. Use the same output directory without that limit to resume.

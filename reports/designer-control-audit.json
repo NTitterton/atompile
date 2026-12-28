@@ -1,0 +1,49 @@
+{
+  "dataset": "a0e83a0077d7719bf880cb15ba1db1013d0f6129117775594fa6c7eaeb055c72",
+  "selection": "6da11142238f0998f13b5572e13819ae0f33195070cbdb237ca8242aafc8686a",
+  "counts": {
+    "decisions": {
+      "train": 852
+    },
+    "replies": {
+      "train": 3408
+    },
+    "offers": {
+      "train": 27264
+    },
+    "launches": {
+      "train": 17040
+    },
+    "receipts": {
+      "train": 294
+    },
+    "panels": {
+      "validation": 1296,
+      "test": 1488
+    },
+    "measurements": {
+      "validation": 5184,
+      "test": 5952
+    },
+    "evaluations": {
+      "validation": 24,
+      "test": 248
+    }
+  },
+  "package": "805789bc2a8baef698bd3ea4a391d46e2891cd630154f27623cf0646dfbcb18b",
+  "reports": {
+    "designer-control.json": "fd1a4d5842e0c2ff2ef83a36a53bebbca3aaf3ac3423fb083b8e581228b50300",
+    "repair-training.json": "f63e3a32334204941a621d43a8301f2630e972d04e2749ca2d06e6a5d07fc193",
+    "rivals.json": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "selection.json": "6da11142238f0998f13b5572e13819ae0f33195070cbdb237ca8242aafc8686a",
+    "results.json": "ce20e44a5aecdecac051d1d7a92b91446e83192043dc6c67bddae9ec82aec2a6",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "repair-league.json": "a01493ee0ac8345e2f85f4894def76855e93914d4c2bd5ae201a6281f37d9149",
+    "repair-supervised.json": "18cfe67046b7976e764e56260c52ebfcb297fe90f80871d9d2bfc99b6d14e61e",
+    "local.json": "a1a462029e31196b70525caaa1e7ce99f19ea31636857acd3c5e549e86460fad",
+    "known.json": "a6ee4d9c8145304fb18e9c37e2edc922c0108cf032d8f3a6660f610d512bf4db",
+    "frozen.json": "8d37f7212ebd6f8d73f30e0f66c5e5cf224f3f0584006cef8ce73f561932d34f"
+  }
+}

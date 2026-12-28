@@ -89,6 +89,13 @@ atompile compare fixed-torque --panel endurance
 
 The last lines report total brake work divided by total input energy on exactly the starts that both passed. Input includes positive drive work and any net draw on stored energy. For example, the fixed-speed self-play design delivered 68.90% on the 626 shared starts. Its absolute brake work was 2.1% lower. This conditional fraction can be high even if most installations fail. The intervals describe installation variation for fixed designs and leave retraining variability open.
 
+The [designer comparison](controls.md#compare-the-designs-from-the-public-tables) uses the same command. It compares the self-play winner with a search that kept the supervised weights fixed while retaining successful edits. Both saw measurements from the simulator. `--right known` compares against local mutations using a promising pair of tooth cuts. The experiment used new installations and selected a different opening from the one in Fixed Gears.
+
+```sh
+atompile compare designer-control --download
+atompile compare designer-control --right known
+```
+
 ## Which sources supplied the training examples?
 
 The [guide](../examples/data/breakdown.html) uses the same figures. Switch the sort order between verified size, physical frame count, corrected questions and science prompts used by the model. Under **Science**, pick a task to see the sample sizes and test scores for its sources. Rebuild it from this checkout with `python scripts/breakdown.py reports --out artifacts/breakdown.html`.
@@ -455,7 +462,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 29 additional datasets and 8 experimental model releases. Both hosts verified all 1,460 files, 10,587,996,342 bytes. These folders live under `artifacts/experiments`. The datasets occupy 10,045,101,173 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 31 additional datasets and 8 experimental model releases. The Spark verified all 1,522 files, 11,416,595,259 bytes. These folders live under `artifacts/experiments`. The datasets occupy 10,873,700,090 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -478,9 +485,11 @@ The [research index](../reports/experiments.json) covers 29 additional datasets 
 | [joint-design](joint-design.md#play-the-joint-design-game) | 320 gear briefs, 21,932 direct launches, two eight-way choices with four measured stresses | Train a designer and a tester, or reconstruct each seated assembly |
 | [static-load](static-load.md#what-passed-both-tests) | 280 fixed and 82 repair trials with 11,601,088 force vectors, plus one pilot | Compare rigid motion with signed torque under flexible teeth |
 | [fixed-gears](permanent.md#which-machine-worked-on-new-installations) | Nine deployments, 4,320 validation launches and 9,472 test launches | Use a machine from GPT-OSS self-play unchanged or separate the effects of reliability and delivered energy |
+| [designer-control](controls.md#compare-the-designs-from-the-public-tables) | 852 training decisions, 17,040 launches and six validation winners evaluated on 192 common installations | Pair by installation and account for shared training with Repairs |
 | [bevel-pitch](bevel-launch.md#what-happened-after-36-ps) | Eight 36 ps runs, 576 motor decisions and 1,160 full atomic frames | Reconstruct two feedback laws from the readings before each command |
 | [mounting-changes](mounting-changes.md#when-did-each-change-help) | Six mixed mountings on 192 installations, 4,608 starts | Hold tooth cuts fixed, then separate shaft spacing, axial position and starting tooth using the two Fixed Gears endpoints |
 | [gear-balance](static-load.md#restart-data-and-verified-lineage) | 128 flexible stationary tests of fixed designs, plus 49 continuations with the same forces and restraints | Link each restart to the exact parent state and rebuild the sensitivity tests |
+| [bevel-open-loop](bevel-open-loop.md#which-drive-tracked-the-target) | Six flexible drive histories with 1,620,006 samples and 870 full atomic frames | Compare constant torque with feedback or exchange the last 23 recorded commands. Shares early states with Bevel Pitch |
 | [fixed-torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | 2,976 steady-torque starts on three hardware designs from Fixed Gears. Includes 253,518 samples | Compare motor regimes and [rebuild atomic velocities](fixed-torque.md#replay-a-launch-as-atoms) |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
