@@ -2753,3 +2753,9 @@ The [supervised motor designer with frozen weights](motor-league.md#what-changed
 ## 2026-12-28 · Lock six machines before the motor test
 
 After [5,184 validation starts](motor-league.md#which-designs-reached-the-steady-motor-test), Motor chose driver cut 007 and follower cut 059. All other winners kept the intact driver with that follower. Speed and Openings chose exactly the earlier Trained and Original machines, so eight labels refer to six builds. The Spark verified 355,704 sampled states and reproduced the selection. The [published choices](../reports/motor-selection.json) precede the 192-installation test and both repeats. No test result entered the selection.
+
+## 2026-12-28 · Commit the 288 torque edits
+
+On [96 common requests](motor-league.md#what-did-the-three-adapters-propose) the greedy Motor adapter changed 48 mountings. The supervised adapter changed six and Speed changed none. Every Motor diagnosis was a clearance fault, matching only the majority label. The [saved programs](../reports/motor-edits.json) imply 840 fine launches including the openings. The Spark verified the prompts, distributions and choices before any of these fine measurements. The vLLM service still passed its health check after generation.
+
+The CPU [environment replay](motor-league.md#build-offline-examples-for-the-same-game) recovered all 864 training decisions counting both copies of the shared round. Every retained machine and every per-reply advantage agreed. The largest discrepancy from a zero sum of the two players' rewards was below 1.12 × 10⁻¹⁶.

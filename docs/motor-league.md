@@ -72,6 +72,22 @@ The Spark evaluated 54 physically distinct machines on 24 validation installatio
 
 The [selection file](../reports/motor-selection.json) fixes the machines before any fine tests. Its SHA-256 is `ab1b32eb0c11c8d817c9b9e8407651a6282aee18bda27b69afe561c408fa24ca`. Selection favors machines that fit these 24 installations. The primary test uses another 192 and keeps the chosen machines fixed.
 
+## What did the three adapters propose?
+
+The [published answers](../reports/motor-edits.json) fix all 288 edits before their 5 fs tests. All three adapters saw the same 96 measured openings, with 16 installations for each of the six starting machines. Each proposed exactly one change, which could leave the design unchanged. The commitment SHA-256 is `d80a3253aa4ad982deb14bef6320030ce8e63f8479753c3b00625218ed2efaac`.
+
+| Greedy editor | Changed the machine | Moved a shaft | Chose cuts 000 / 059 | Different final machines | Matched the diagnosis |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Supervised | 50 | 6 | 80 | 11 | 58 |
+| Speed | 62 | 0 | 93 | 9 | 62 |
+| Motor | 67 | 48 | 95 | 16 | 62 |
+
+**Motor often moved a shaft and almost always chose the same cuts.** Its most frequent adjustment shifted the axial position by −0.25 Å and left the spacing alone, on 37 requests. Eight more applied the same shift and widened the spacing by 0.125 Å. No editor changed the register. All three produced the same physical machine on 38 requests. Including the unchanged openings and sharing duplicate measurements within each request leaves 210 machine and installation pairs for the four starts.
+
+The fault label is a separate prediction. Motor answered 005, insufficient clearance, on **all 96 requests**. The measured label was 005 on 62, excess support force on 21, speed or ratio on ten and no fault on three. An editor can therefore get 62 diagnoses right without distinguishing any cases. This behavior limits the value of its explanation even if a proposed machine works.
+
+The Spark produced the proposals in 75 minutes alongside vLLM. A CPU pass checked the stored probabilities and the greedy choice of each of 1,728 fields, retokenized the prompts and reconstructed every edited machine. This check uses the saved distributions.
+
 ## Play one training round
 
 [MotorDuel and MotorRound](../src/nanollm/workshop/motor_env.py) run one lane of the 120B training game on a CPU in a source checkout. Install the `rl` and `train` extras, [build the native kernels](../AGENTS.md#checks) and run from the project root. The environment uses the training code for observations and rewards. It does not open a checkpoint or train the players.
@@ -321,7 +337,7 @@ print(totals)
 
 Each example has the tester's `menu` and chosen `offer`, the designer's `observation` and prompt, a 4 × 6 integer `action`, a 4 × 6 × 61 table of conditional field probabilities and four per-reply advantages. Use the six raw numbers in each entry of `codes` to index the probabilities. The action indices refer to positions in each field's allowed list. They can differ from the literal code numbers. The mean training payoff is `reward`. `physical` contains the five scores without shaping, beginning with the parent. `next_observation` is the retained machine under the current installation, at the end of the game. A new round changes the installation.
 
-Expect 288 Motor decisions, 276 Frozen and 288 Known. The first twelve decisions are shared between Motor and Frozen. The Known control uses the measured diagnosis as its first field. Exclude it from estimates of learned diagnostic accuracy. The iterator rebuilds the offers, proposals, rewards, training prompts and survival decisions. It keeps the original floating-point labels after checking consistency. For the Known control, the largest change in a reconstructed per-proposal reward on the second host was 5.56 × 10⁻¹⁷. Every selected machine agreed.
+Expect 288 Motor decisions, 276 Frozen and 288 Known. The first twelve decisions are shared between Motor and Frozen. The Known control uses the measured diagnosis as its first field. Exclude it from estimates of learned diagnostic accuracy. The iterator rebuilds the offers, proposals, rewards, training prompts and survival decisions. It keeps the original floating-point labels after checking consistency. The Spark checked the 288 decisions in each run, including both copies of the first twelve. The per-proposal rewards agreed exactly for Motor and Frozen. For Known, which originally ran on the Mac, the maximum discrepancy was 5.56 × 10⁻¹⁷. Every retained machine, prompt, chosen offer and vector of four advantages agreed. The tester and designer payoffs summed to zero within 1.12 × 10⁻¹⁶.
 
 ### Compare a hardware result
 
