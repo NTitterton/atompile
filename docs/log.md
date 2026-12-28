@@ -2647,3 +2647,9 @@ The [stationary](static-load.md#restart-data-and-verified-lineage), [steady moto
 Added [nanollm steady](motor-league.md#test-a-repair-with-a-constant-motor). The base wheel reproduced all eight 5 fs outcomes from the earlier hand-written command on the Mac. The edit passed all four starts again at 2.5 fs. Warm reverse missed the support and speed tests in the longer drive. Two independent methods found the same [minimum reduced distance](motor-league.md#inspect-the-closest-atom-pair) in each seated launch. Both hosts passed 45 tests of the commands, actions and replay. The Spark also verified the motion of every reconstructed atom from Fixed Torque. On the Mac, all 5,952 Extended XYZ endpoints survived serialization and reloading.
 
 The four constant-command bevel runs and both reverse crossover runs matched the earlier feedback trajectories up to their respective command switches. Full motion measurements are pending.
+
+## 2026-12-28 · Commit the 96 reset repair choices
+
+The Spark decoded 576 greedy replies in about 150 minutes with vLLM still available. Peak Torch allocation was 2.64 GB. Both computers verified [the 96 choices for each of three policies](repair-training.md#what-did-the-three-policies-select-on-requests-96-through-191). Among the twelve differences between reset and uninterrupted, each used the same alternate cut pair. The selection digest is `0f532ce5d16bc85ce9312d4b3da58244c76e4461fceac43c8102f38f4f204f84`. No fine result entered the decision.
+
+Completed [all 5,760 training starts](../reports/motor-known.json) for the known-cut torque control. Of 288 turns, 204 replaced the parent and 149 of those improved the physical score. The twelve final machines all had different mountings. This control receives the diagnosis directly and does not use the language model. It still needs the same selection and test installations as the other searches.

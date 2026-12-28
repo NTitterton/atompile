@@ -574,6 +574,19 @@ python scripts/workshop/reset.py measure --sha256 "$RESET" --control-sha256 "$CO
 python scripts/workshop/reset.py measure --sha256 "$RESET" --control-sha256 "$CONTROLS" --verify
 ```
 
+### What did the three policies select on requests 96 through 191?
+
+[The selection](../reports/repair-reset-selection.json) commits the following choices after the 20 fs trials. Its SHA-256 is `0f532ce5d16bc85ce9312d4b3da58244c76e4461fceac43c8102f38f4f204f84`. The evaluation uses two 5 fs panels, one on the original installations and one after the installation changes.
+
+| Source | Different from the opening, of 96 | Distinct machines | Intact S8 with cut 059 on H16 |
+| --- | ---: | ---: | ---: |
+| Opening | 0 | 6 | 32 |
+| Supervised | 26 | 10 | 58 |
+| Uninterrupted | 28 | 10 | 60 |
+| Reset | 40 | 9 | 72 |
+
+The reset and uninterrupted models selected identical machines on 84 requests. In all 12 remaining cases, the uninterrupted policy kept the opening and the reset policy chose 059 on the follower. Eleven were intact pairs and one had cut 060 on the follower. The supervised and reset choices coincided on 82 requests. **None of the selected machines changed shaft spacing, axial offset or tooth register.** Although resets produced a wider variety of proposals in training, only these twelve decisions can affect the primary paired result.
+
 ### Use the model trained with resets
 
 The [reset package](../cards/repair-reset.md) stores only the reset adapter, along with its training report, selection and one session. It requires no other adapter for inference. For the CPU replay use the recorded actions from the first session in this comparison, indexed 96. Use the same [live decoder](#export-and-load-the-adapter) or [Transformers interface](#use-an-existing-transformers-model) with `policy="reset"`.
