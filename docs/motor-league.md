@@ -135,3 +135,27 @@ print(trace["prediction"]["code"], results)
 ```
 
 The [export check](../scripts/workshop/export_motor.py) tests the five PEFT projections against the compact adapter. Its Transformers probe loads the actual module layout without full base weights. Quantization and arithmetic can change the greedy choice. The held-out experiment uses the streamed native checkpoint throughout.
+
+## Read Motor League
+
+[The table guide](../cards/motor-league.md) separates decisions during development from two kinds of held-out measurements. For each of the 852 distinct parent decisions the training records preserve the four 18-digit answers, probability of each allowed number given the preceding fields, assignment of credit and survival of each child. The 384 opening measurements for the separate first-edit test live in the `editor` split. Keep the entire split out of training. The item called `installation` in a structured row uses normalized errors. Use the physical quantities in `measurements` when comparing the actual applied torques.
+
+For a training prompt `motor.000.00`, read its four initial launches in `measurements` at candidate 0 and compare them with the sixteen child launches at candidates 1 through 4. The same ID and candidate numbers join them to `decisions` and `replies`. A candidate with better early speed can still lose for approaching too closely late in a run. Frozen begins from the same physical choices and uses this first round only once.
+
+To check a hardware result, join `members` to `panels` on **both ID and candidate**. The former maps each method to the exact machine the simulator evaluated. This also works when two methods find the same machine. Use the 192 IDs beginning with `test.` for the primary comparison. The remaining two prefixes correspond to repeats of test installations.
+
+With both commitments published, the [builder](../scripts/workshop/pack_motor.py) takes the two selection digests above. The second command reconstructs the measurements, model responses, tester updates, promotions, validation decision and fine scores in a new temporary directory. It reads the deposited model responses in place of loading a checkpoint. Use the manifest digest printed by the builder as `LEAGUE`.
+
+```sh
+python scripts/workshop/pack_motor.py build --selection-sha256 "$CHOICES" --edits-sha256 "$EDITS"
+python scripts/workshop/pack_motor.py audit --sha256 "$LEAGUE"
+python scripts/workshop/pack_motor.py audit --sha256 "$LEAGUE" --verify
+```
+
+Export the final policy using the commitment to first edits. Set `MODEL` to the SHA-256 from the first command. The projection and tokenizer checks use local files.
+
+```sh
+python scripts/workshop/export_motor.py build --selection-sha256 "$EDITS"
+python scripts/workshop/export_motor.py audit --model-sha256 "$MODEL"
+python scripts/workshop/export_motor.py transformers --model-sha256 "$MODEL"
+```

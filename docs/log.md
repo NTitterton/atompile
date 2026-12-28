@@ -2619,3 +2619,7 @@ Added a [single-edit CPU command](motor-league.md#ask-for-a-repair-under-steady-
 ## 2026-12-28 · Test the permanent gear designs under stationary load
 
 The [128 measurements](permanent.md#what-held-at-rest-and-turned-under-load) covered the self-play winner, original winner, fixed rule and intact controls. On the same 16 installations, 13 trained machines passed all three rigid motion panels and six held both signs with flexible teeth. Five did both. The original had 11, 13 and nine respectively. Checked all positions with a second AIREBO build and recovered the 11 [eligible force-only restarts](../reports/fixed-relax-plan.json) for a separate sensitivity test. No model selection uses these results.
+
+## 2026-12-28 · Record the motor inputs for 96 direct edits
+
+Completed 384 launches on new installations and checked all saved contacts on a second processor. Both hosts verified the same input records. The [Motor League reader](motor-league.md#read-motor-league) recovered these 96 sets of four measurements and the separate 240 training starts in the first mutation round. All 57 tests passed on both hosts with the recorded data. Model proposals and held-out fine simulations are pending.
