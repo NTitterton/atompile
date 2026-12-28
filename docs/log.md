@@ -2615,3 +2615,7 @@ The first [known-cut control](motor-league.md#reproduce-the-steady-motor-search)
 ## 2026-12-28 · Exercise a steady torque edit without an adapter
 
 Added a [single-edit CPU command](motor-league.md#ask-for-a-repair-under-steady-torque), saved decision replay, a guarded native model path, and PEFT export checks. The hand-written edit `006000059005007000` on the example brief raised the score from 0 to 0.89863 on the Mac. The saved contacts and scores checked on both hosts. This is an illustration with the prior cut pair, separate from the reserved model tests. The CPU replay rejects a manual record presented as a model answer.
+
+## 2026-12-28 · Test the permanent gear designs under stationary load
+
+The [128 measurements](permanent.md#what-held-at-rest-and-turned-under-load) covered the self-play winner, original winner, fixed rule and intact controls. On the same 16 installations, 13 trained machines passed all three rigid motion panels and six held both signs with flexible teeth. Five did both. The original had 11, 13 and nine respectively. Checked all positions with a second AIREBO build and recovered the 11 [eligible force-only restarts](../reports/fixed-relax-plan.json) for a separate sensitivity test. No model selection uses these results.

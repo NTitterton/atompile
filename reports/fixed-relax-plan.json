@@ -1,0 +1,350 @@
+{
+  "protocol": "97aaa21aae2335ab1dcc1751c04e430286409dd73bcfa533364129bdaabef73c",
+  "schema": {
+    "settings": "9320099b54d53a581d90a3f94569e8a0cb13f64a59347d78c897bec69651c495",
+    "source": {
+      "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+      "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+      "transfer.py": "bca317122e4a3b915239806fca921b2f2aa5b88a8563e158b9bd0c2d2b93a46c",
+      "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+      "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+      "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+      "surface.py": "60b2cf9503fe3bc8b268690013c098e357173c8145020918d1f91008d1168bd0",
+      "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+      "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+      "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+      "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+      "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+      "loading.py": "739ac7ea073b227c39b89ab215780b3ee9975f141c9e8dd664e6b1411552fa87",
+      "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+      "seating.py": "fff5d92199a677c37daf345ef1b386e417f06d696fa5188bc99cb9f47179a5bc",
+      "seat_checks.py": "688ea8e04ac913f9608d7ab6fb83e9daef7c648e895c3e535ac5ac36b4da167b",
+      "stationary.py": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+      "lammps.py": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346",
+      "mechanics.py": "b1f545ad4940f39dad5a312ea46db8950f4884b28796919ab7a28fbb275505e5",
+      "elastic.py": "668da6fb9739beab224fb2e59dd887709a41118c2905a95bfc6d62c2ea0ab18e",
+      "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4"
+    }
+  },
+  "source": "a313bccf8667e548743ad1e6f10c918c6d615c994fd926f402daa8f129587f22",
+  "driver": "ce48a3124174583ba4cb97693d61873d1b47f97273ee4c6cdd226f15bb0002ee",
+  "parents": "9222cede8f58c13df71664fc11bd27692b078a4ba97eeb20fc785822cf3a9160",
+  "group": "fixed",
+  "study": {
+    "jobs": [
+      {
+        "installation": 0,
+        "candidate": 0,
+        "sign": 1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 1,
+        "record": "f14e94d04c47542f197510b9160fed6b62706be1d1dfe064b53a947749483fb1",
+        "arrays": "8aa385b89c00e9de96fdaf902f9366ffae6a0ef350977594c27619eff2657563",
+        "labels": [
+          "000/original"
+        ]
+      },
+      {
+        "installation": 1,
+        "candidate": 1,
+        "sign": -1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 14,
+        "record": "91a3908dadfbe56bb526b730f59a83d27be53aac92098c56b5c7c2be01259894",
+        "arrays": "81a9839f486a8252975b6d668ab0589d0cf246cf63469421705dee4736ec6276",
+        "labels": [
+          "001/rule"
+        ]
+      },
+      {
+        "installation": 2,
+        "candidate": 2,
+        "sign": 1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 24,
+        "record": "29cb5b1125dc4e4cadd5c3dc416d11e4e663f526dfd5291b46d287edca74efab",
+        "arrays": "0f22c4c030f9209571f9564ce14b1e3d1fb0f5869db02c42af430f9bf4a55584",
+        "labels": [
+          "003/trained"
+        ]
+      },
+      {
+        "installation": 3,
+        "candidate": 3,
+        "sign": -1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 44,
+        "record": "fa691525ab17f83ac2099c991f70f3e22edd1942066464199e90460e4b8750cb",
+        "arrays": "184caf0220e559c38f6729ec57298ca8977351ed4419a2f21b4a2a7db7171fbf",
+        "labels": [
+          "005/trained"
+        ]
+      },
+      {
+        "installation": 4,
+        "candidate": 4,
+        "sign": -1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 47,
+        "record": "a89b7f34b313fd395423a85a59dcfa295a9efb74fc80a90c8a898d0209d13731",
+        "arrays": "00a1c0f989893599198d9cd2294bdf550e511f94609e0bcea2e0a1d9f299554c",
+        "labels": [
+          "005/trained_intact"
+        ]
+      },
+      {
+        "installation": 5,
+        "candidate": 5,
+        "sign": -1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 84,
+        "record": "d2d5535ab4c5f9faf08eaa675869e10abc1ccc80604105c3081df446d4d0188f",
+        "arrays": "d96190c9acf6d36eba76e37534b06d05d9faf2d03db5fa874d8ac75c564f4cbc",
+        "labels": [
+          "010/trained"
+        ]
+      },
+      {
+        "installation": 6,
+        "candidate": 6,
+        "sign": 1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 91,
+        "record": "38681bee4896ef4587cf46c91221c3c1b7d73f0f2c23f5a6a943cce4d9959739",
+        "arrays": "86b9999a1305d8a38279d9f97b52fc619fab89b670a20f67f737b86b5648baca",
+        "labels": [
+          "011/trained_intact"
+        ]
+      },
+      {
+        "installation": 7,
+        "candidate": 7,
+        "sign": 1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 96,
+        "record": "6ae5b938f43c2ccd57e6e09eb3ff4838d59c549fe460450dffb665b1b9de3c41",
+        "arrays": "a75f4bd8aa6edb299f8cc4c32b9004a8c1aec59003b772ffbe3afd41c7d55e68",
+        "labels": [
+          "012/trained"
+        ]
+      },
+      {
+        "installation": 8,
+        "candidate": 8,
+        "sign": 1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 107,
+        "record": "21c18a87ba22b89836605ee54dd3654872906617ddfb4870728e44c695bd9dbe",
+        "arrays": "f647f6561450e9cb88670440f54ae735b57c538d522d29e506d12d8af08531a4",
+        "labels": [
+          "013/trained_intact"
+        ]
+      },
+      {
+        "installation": 9,
+        "candidate": 9,
+        "sign": 1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 113,
+        "record": "6825b6dc5212cb0972494b2edd773fab39c7b6425bc41956ad05eb97dfee5f0b",
+        "arrays": "6c77ae2449c1af484d7c733a4dcac6cce0c3c7c9a1bed86721d69b69965d20cd",
+        "labels": [
+          "014/original"
+        ]
+      },
+      {
+        "installation": 10,
+        "candidate": 10,
+        "sign": 1,
+        "core": 10,
+        "split": "fixed",
+        "trial": 121,
+        "record": "58651684a54269c16cf48cae0c2b745d598bd4d412542a3cf2d21e4910d5ac8d",
+        "arrays": "5f830e381823fac0438cd605e55b3a49d252189a71b6d533d6b29cf13e772ccc",
+        "labels": [
+          "015/original"
+        ]
+      }
+    ],
+    "designs": [
+      [
+        0,
+        59,
+        82.1,
+        -2.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.6,
+        -4.0,
+        0
+      ],
+      [
+        0,
+        59,
+        81.5,
+        -5.75,
+        5
+      ],
+      [
+        0,
+        59,
+        81.5,
+        -5.75,
+        5
+      ],
+      [
+        0,
+        0,
+        81.5,
+        -5.75,
+        5
+      ],
+      [
+        0,
+        59,
+        81.5,
+        -5.75,
+        5
+      ],
+      [
+        0,
+        0,
+        81.5,
+        -5.75,
+        5
+      ],
+      [
+        0,
+        59,
+        81.5,
+        -5.75,
+        5
+      ],
+      [
+        0,
+        0,
+        81.5,
+        -5.75,
+        5
+      ],
+      [
+        0,
+        59,
+        82.1,
+        -2.0,
+        0
+      ],
+      [
+        0,
+        59,
+        82.1,
+        -2.0,
+        0
+      ]
+    ],
+    "challenges": [
+      {
+        "axial": -0.7159082474271483,
+        "diameter": 0.0,
+        "load": -0.6546241361655483,
+        "pitch": 0.0,
+        "span": 0.026318219942270904,
+        "start": 4
+      },
+      {
+        "axial": -0.536568689192696,
+        "diameter": 0.0,
+        "load": 0.502546265333395,
+        "pitch": 0.0,
+        "span": -0.10456221248283093,
+        "start": 5
+      },
+      {
+        "axial": -0.218778449115566,
+        "diameter": 0.0,
+        "load": 0.2792636016880643,
+        "pitch": 0.0,
+        "span": 0.24020591110213685,
+        "start": 3
+      },
+      {
+        "axial": -0.061060878875866864,
+        "diameter": 0.0,
+        "load": -0.89428254643436,
+        "pitch": 0.0,
+        "span": 0.551586775776586,
+        "start": 3
+      },
+      {
+        "axial": -0.061060878875866864,
+        "diameter": 0.0,
+        "load": -0.89428254643436,
+        "pitch": 0.0,
+        "span": 0.551586775776586,
+        "start": 3
+      },
+      {
+        "axial": 0.13319910893402254,
+        "diameter": 0.0,
+        "load": 0.2724490361999854,
+        "pitch": 0.0,
+        "span": -0.5301588084264721,
+        "start": 4
+      },
+      {
+        "axial": -0.7375161757808197,
+        "diameter": 0.0,
+        "load": 0.023946133701947536,
+        "pitch": 0.0,
+        "span": 0.10180470026699462,
+        "start": 6
+      },
+      {
+        "axial": 0.4207385179737755,
+        "diameter": 0.0,
+        "load": -0.3579633277304757,
+        "pitch": 0.0,
+        "span": -0.9807772461314894,
+        "start": 0
+      },
+      {
+        "axial": 0.6439592849280016,
+        "diameter": 0.0,
+        "load": 0.8358804690933401,
+        "pitch": 0.0,
+        "span": -0.7457236147075246,
+        "start": 0
+      },
+      {
+        "axial": -0.11327284914655311,
+        "diameter": 0.0,
+        "load": -0.7149616979640052,
+        "pitch": 0.0,
+        "span": -0.37289151185049607,
+        "start": 3
+      },
+      {
+        "axial": -0.2679785032874855,
+        "diameter": 0.0,
+        "load": -0.6086552214945364,
+        "pitch": 0.0,
+        "span": 0.6334031217713838,
+        "start": 3
+      }
+    ]
+  }
+}

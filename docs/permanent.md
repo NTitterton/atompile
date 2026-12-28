@@ -325,3 +325,27 @@ python scripts/rival/fixed_loads.py run --sha256 "$SEAL"
 python scripts/rival/fixed_loads.py replay --sha256 "$SEAL"
 python scripts/rival/fixed_loads.py verify --sha256 "$SEAL"
 ```
+
+### What held at rest and turned under load?
+
+The [unadjusted self-play design](../reports/fixed-load.json) held both signs on **6 of 16** installations, compared with **13 of 16** for the original. Three held with both, three only with self-play and ten only with the original. All 128 signed positions produced measurements. This small subset favors the trained design in the rigid motion tests and the original in the flexible stationary test.
+
+| Design | Stationary signs / 32 | Held both / 16 | Main motion / 16 | Finer step / 16 | Longer run / 16 | All motion / 16 | Held and passed all motion / 16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Self-play | 20 | 6 | 15 | 15 | 13 | 13 | **5** |
+| Original | 29 | 13 | 11 | 11 | 11 | 11 | **9** |
+| Fixed rule | 27 | 11 | 12 | 12 | 11 | 11 | 7 |
+| Self-play mounting with teeth restored | 26 | 10 | 0 | 0 | 0 | 0 | 0 |
+
+Each moving pass requires all four starts under prescribed speed at that setting. All motion requires all twelve starts across the three settings. These counts reuse 16 installations. The separate [steady motor](fixed-torque.md) does not enter this table.
+
+Eight signed positions missed the torque tolerance on the self-play machine, seven reached the angle stop and five missed the free-force threshold. A position can miss several checks. Only the free-force test failed on the original's three misses. The second LAMMPS build [checked the energies and slopes](../reports/fixed-load-replay.json). The largest component difference in force was $1.82\times10^{-10}$ eV/Å. The primary simulations used 103,891 field evaluations and retained 4,081,664 site vectors in the starting and final states.
+
+The [restart plan](../reports/fixed-relax-plan.json) includes all eleven positions missing only the residual force criterion. Four belong to self-play, three to the original, one to the rule and three to restored teeth. Even resolving all four self-play cases would leave at most ten installations holding both signs. Keep the original result above when reporting the numerical sensitivity.
+
+With [Fixed Gears](#use-the-machine-in-another-study) under `artifacts/experiments/fixed-gears`, recompute the paired counts and recover the restart list after checking the stationary trials. The script uses the Fixed Gears digest from the public experiment index.
+
+```sh
+python scripts/rival/fixed_balance.py --verify
+python scripts/rival/relax.py fixed check
+```
