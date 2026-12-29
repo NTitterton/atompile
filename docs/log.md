@@ -3801,3 +3801,7 @@ The [Opposed Loads receipt](../reports/opposed-loads-plan.json) reproduced twice
 ## 2026-12-29 · Check whether another split of the load could succeed
 
 [Exact arithmetic on the fitted response](shared-load.md#can-any-distribution-satisfy-the-brief) rules out reaching the 20–40 millidegree band at 1,000 pN nm by redistributing nonnegative shares, even allowing a lateral force. Both response matrices give predicted balanced upper limits of 388, 409 and 458 pN nm on the parent, reinforced and earlier lightweight gears. The same four sectors were active in all twelve calculations. The Spark reproduced the fractions twice. There were 26 passing checks and one pending combined-load result. This motivates testing the boundary at actual loads.
+
+## 2026-12-29 · Test the predicted limit to one pN nm
+
+[Rim Thresholds](rim-thresholds.md) fixes four consecutive loads per body in both directions. Both signs must pass at the predicted load. At the next setting we need at least one overshoot with both directions numerically resolved and fully recovered. All 30 available tests passed on the Spark including independent support, work, torque and recovery calculations. Two result checks await the measurements.

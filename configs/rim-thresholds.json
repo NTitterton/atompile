@@ -1,0 +1,41 @@
+{
+  "version": "rim-thresholds-1",
+  "question": "How closely do measured upper deflection limits agree with the fitted response of a free rim?",
+  "plan": "eb8e2019bef4780cac8a7c78d81fe942179080fdfd345e606d6aac237c0ac987",
+  "bounds": "b991d37038989910d939cdf0063da89b2b6e879adc9c76e5b1789810621e0faa",
+  "source": {
+    "src/atompile/rim_bounds.py": "0019d3f02817aff5908cfc538365a1caf2526101a8bd832d1e45994d151ad232",
+    "scripts/workshop/rim_bounds.py": "a7b4b6c47130262f0e32ee6ef4444076f03db019bb82465fd067947c7d11b1a0",
+    "scripts/workshop/shared_cycles.py": "a7eb752c692ed54f3709f8f7228468d39792d146e9ded184ca30102743f7e9b0",
+    "scripts/workshop/opposed_loads.py": "6577156e752d2aa57ee8d73232b5f21732d4ca0392d37c6f911e494364852b2d",
+    "src/atompile/shared_states.py": "da5c8fca62f81709112575c73c983d3536f640acbd3b2dcfa5d297f30ecc1e0f",
+    "src/atompile/shared_load.py": "1e064e2475d6d99a3580586c4611fb97ec4a042132d12478b4924267e302a15d",
+    "src/atompile/rim_arcs.py": "a3600b2b5983313e3423b1e4c91a4757d91dc5b6322ce778c644b2555e942165",
+    "src/atompile/rim_recovery.py": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084"
+  },
+  "predicted": {
+    "parent": 388,
+    "reinforced": 409,
+    "previous": 458
+  },
+  "offsets": [
+    -1,
+    0,
+    1,
+    2
+  ],
+  "directions": [
+    1,
+    -1
+  ],
+  "band_mdeg": [
+    20,
+    40
+  ],
+  "position_A": 0.01,
+  "energy_eV": 0.00001,
+  "shares": "Use the previously frozen integer billionths for the eight-sector force-balanced optimum. They activate sectors 1, 2, 5, 6. Keep the same unloaded state and all solver checks.",
+  "selection": "Use the highest whole number of pN nm predicted to obey the upper bound by the positive definite linear matrix at half amplitude. Explicitly confirm the rounded shares predict the same crossing. Test each signed offset independently including its return.",
+  "primary": "Both signs must satisfy the angle band and return rules at the predicted load. Immediately above, both must pass the numerical and return checks and at least one must exceed 40 millidegrees. Also give the entire list of passing settings.",
+  "scope": "Four new load settings per body in a static comparison. No inference that higher or lower unmeasured loads fail or pass, and no claim about other force distributions."
+}

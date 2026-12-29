@@ -39,6 +39,7 @@
 | [Seven practice events](machine-practice.md) | Choose designs under mass and size budgets, judge load cycles, forecast a failure and repair a draft. [Open the questions](../examples/benchmark/README.md). |
 | [Local bending and recovery](rim-arcs.md#what-changed-when-we-released-the-rim) | All three bodies returned after every load. None passed the prescribed deflection at any of eight locations. |
 | [Sharing a torque](shared-load.md) | Can several pushes on a free rim give enough resistance? Moving from four available contacts to eight left all three predicted optima unchanged. |
+| [Rim thresholds](rim-thresholds.md) | Test the predicted torque limits at consecutive settings. The balanced linear estimates are 388, 409 and 458 pN nm. |
 | [Opposed loads](opposed-loads.md) | Require the same gear to bend by the specified amount and recover on four axes, turning both ways. Compare repeated holes with a body cut site by site. |
 | [Load paths](load-paths.md) | Let regular openings and freely evolving cuts compete under five mass limits. Include changes in the springs that relied on a removed carbon as their only bridge. |
 | [Reading the direction of a load](warm-rim.md) | Can a moving rim distinguish positive from negative torque after heating? Compare the reference with two lighter gears under the same supports. [Score a single trace](rim-signals.md#guess-the-sign). |
