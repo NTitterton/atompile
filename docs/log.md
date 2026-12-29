@@ -3675,3 +3675,7 @@ Three [warm-rim controls](warm-rim.md#how-big-is-the-signal) have identical hub 
 ## 2026-12-29 · Check thermal decisions before measuring them
 
 The [thermal scorer](warm-rim.md#check-the-readings) keeps a stopped attempt in the denominator, separates a single reading from a comparison with an unloaded twin and tests the work imbalance in each branch. The Spark passed 29 tests, including synthetic restarts and an audit of 42 small endpoints. The recorded-trace test awaits integration.
+
+## 2026-12-29 · Let the designer combine source and destination
+
+The [Open Exchange plan](open-exchange.md) gives a designer all legal chain trades on each body. The three training pilots passed construction on 807, 647 and 134 trades before historical checks. The solver agreed with full spring calculations on 39 comparisons. Fourteen checks passed on the Spark, including a cross spring requiring a removed site. The full inventory, fits and evaluation are pending.

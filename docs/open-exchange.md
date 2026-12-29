@@ -1,0 +1,31 @@
+# Where should the material go?
+
+A designer gets one gear and a fixed inventory of carbon and hydrogen. It can move material from any eligible patch of the exposed interior to another. Strengthen the response to a local load, including the direction where the change helps least. The eight directions matter because a small gain on average can hide one much weaker spot.
+
+In [Sectors](sectors.md) the designer saw six assembled trades. Here it sees separate lists mixed together. One entry might say “take an eight-carbon chain here” and another “there is room for eight there”. The designer scores each endpoint. The decoder adds scores and compares **all legal pairs**. A high score for the best chain in each list helps only if the two can coexist. The designer sees rounded locations and a rough estimate from a whole-rim calculation. It gets no equilibrium result for a changed gear before choosing.
+
+## Which edits count?
+
+Use the [same atom and bond rules](material-swaps.md). One path comes out, a path of the same length goes in and the boundary gets new hydrogen caps. Check geometry, connectivity, mass, carbon bonds, balance and the inverse exchange. Keep the mount and the teeth. There is no preference for symmetry or for breaking it. This tests one class of surface rearrangements on a diamond lattice.
+
+Start with the same 996 training drawings and 440 evaluation drawings used in Sectors. Exclude every possible training exchange in either direction from evaluation, including unused pairs. Exclude earlier Sectors test and Edit Ranking trades, previously offered children, training bodies and legal training children. Reject moves from training onto a reserved evaluation parent. Keep and count repeats within a split. Report drawings with no remaining move. These are **known parent designs**. The transfer question concerns fresh trades on two other kinds of search history. A prospective machine benchmark needs new families too.
+
+## Can we afford to test every trade?
+
+On training drawing `opening.0004`, a construction check accepted 807 of 848 pairs before historical exclusions. Applying sixteen local loads to each changed drawing from scratch would repeat much of the same calculation. The [response code](../src/nanollm/workshop/chain_response.py) instead does the following.
+
+1. Hold the hub. Factor the parent spring matrix once. Solve for the displacement under eight unit torques and eight more rotated by half a sector. Record the response to point forces on just those coordinates touched by the candidate chains.
+2. For each path, eliminate its own displacements by minimizing its spring energy with the surrounding sites fixed. Write the remaining energy as a sum of squares in the shared coordinates. For a removal, subtract this contribution. For a restoration, add the new one. A spring across two bonds needs its intermediate site. Omit restored terms that would require a removed site.
+3. Apply the positive change first, then the negative one. Both use the same parent response. The calculation includes the displacement at the cut caused by a force at the fill. Ignoring this coupling can change the result. The cut on its own may even be unstable.
+
+This solves the linear spring equations. The estimate shown to a player leaves the parent displacements fixed and uses the full rim. The grade allows the whole free network to relax under a local load. Neither calculation establishes that a carbon structure will survive an atomistic test. See the [free-rim comparison](sector-flex.md).
+
+On three training drawings, 39 comparisons with full solves across all sixteen load positions gave maximum relative stiffness error below 4 × 10⁻¹⁵. This includes three parent results, eighteen earlier choices and eighteen further checks spaced through the available moves. The [protocol](../configs/open-exchange.json) sets the tolerance, direct checks near rounding boundaries, repeat rules and treatment of failed solves for the complete experiment.
+
+## What will the players learn?
+
+Start three runs of GPT-OSS-120B at the original weights. Teach the designer to choose moves with the best worst-direction improvement. Then give one copy an opponent choosing a direction uniformly and another copy a trainable opponent. Compute the expected reward over the full legal action set during training. Each side gets half its signal from the worst direction and half from the direction the opponent selects. Train only the four attention projections in the final layer with rank-16 adapters.
+
+The main comparison is self-play against supervision on the weakest gain. Average the paired seed differences for each nonempty drawing, then average over drawings. Also compare the unmodified model, a uniform legal move, the first legal move, two engineering estimates and a linear fit. Repeat the decisions in reverse presentation order and test every choice under the shifted loads. Retain all seeds and both search histories. Ask separately whether **all eight** stiffness gains reach 0.2%. A gain is relative to each starting drawing. The task rewards stiffness and does not target a particular compliant range.
+
+Publish the legal moves before fitting. Commit predictions and controls before grading the evaluation games. Keep each numerical failure in view.

@@ -1,0 +1,72 @@
+{
+  "version": "open-exchange-1",
+  "question": "Can model players score every source and destination on the exposed surface and combine them into one feasible chain exchange that strengthens the weakest improvement on a flexible gear?",
+  "sources": {
+    "configs/shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "configs/sectors.json": "15f8040d7d5b95cde1384436198d25b71f91bd3de29600f441889b555554221c",
+    "reports/sector-menus.json": "1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c",
+    "reports/sector-menus.json.gz": "cd43982fdcc658136c4d1d1ba55ce82c21c861da9e63be4bbcc25b69acebd4f4",
+    "reports/ranking-menus.json": "ef1e0df6078103f825e2bdfe67c899c30eabc8f181391ec66589b145aeb17a45",
+    "reports/ranking-menus.json.gz": "b416bbb0c8fd09ba64bda7a85e9fda3f40380426e2bd785edde2660e7e2519f2",
+    "reports/sector-train.json": "addc48d4f1348952e5fd9d8615c7487636ac0f1f7dfcfada42f7e52cb4252d9e",
+    "reports/sector-train.json.gz": "4622c8d356caea39d7366fc0465b534061c9589575dd307dcc21e03d18deb999"
+  },
+  "timing": "A follow-up to Sectors and Edit Ranking, using known parents. Before freezing we counted eligible path lengths and possible exchanges by origin, tried geometry construction and timed one spring solve on each of three old train and three old test parents without reading the latter scores. Three training parents and an overlapping two-hop pair were used for solver checks. No generated test result is an input to any choice.",
+  "population": {
+    "train": 996,
+    "test": 440,
+    "order": "Reuse the original Sectors parents in file order. Report the count of every exclusion and any parent with no legal action. Each remaining parent contributes one request."
+  },
+  "moves": "Enumerate the chordless source and destination paths from Material Swaps. Use every legal same-length exchange, including pairs omitted by Sectors. Require the original cap, connectivity and 0.05 angstrom balance checks, exact carbon and hydrogen counts, equal carbon bond count, and inverse admissibility. Retain every candidate rejection by reason.",
+  "separation": "Reserve all 440 test parents before enumeration. Training may not reach one. For test, exclude all potential exchange pairs from the 996 training parents in either direction before any geometry screen, and any pair from Sectors test or Edit Ranking in either direction. Exclude known training parents, legal training children and previously offered Sectors and Edit Ranking children as test children. Within a split, retain repeated edges and child drawings and count them. This is a transfer between search histories on one lattice, not a new-family test.",
+  "seed": 2762017,
+  "features": "One shuffled list of individual removable and fillable chains. Each chain gives sign, length, azimuth, mean radius and z of its center, and a log bin of estimated change in whole-rim stiffness with the parent field fixed. No child score, move pairs or previous player answers in the prompt. A separate eligibility mask used by the decoder binds the two chains. Repeat with the reverse chain order as an order check, keeping eligibility fixed.",
+  "network": "Use the carbon network and eight independent unit torque loads from Sectors. Hold only the hub. Repeat at a half-sector angular shift. Use local elimination, then the two coupled changes in compliance. Verify the original parent responses. Independently solve one legal child per training parent plus earlier eligible training controls, then every deployed deterministic evaluation choice and both hindsight best responses. Repeat the physical measurements on the Spark.",
+  "accuracy": "Require relative agreement within 0.00000002 on each checked stiffness. For gain estimates within 0.0001 ppm of half-integer rounding, use a full rebuilt solve for the rounded values. Use the full solver if a reduction cannot be used. If even a direct solve fails, keep the choice with the lowest possible bounded reward and report it as unresolved. A missing parent response, disagreement outside tolerance or failed independent repeat invalidates grading.",
+  "game": "Round the stiffness change relative to the parent in parts per million, ties to even. Use g/(2000+abs(g)) per sector. Reward the designer equally for the worst of eight and the sector chosen by the opponent. Opponent reward is the negative. Use the expected reward over the complete legal joint support. Keep the deployment comparison on the actual worst sector.",
+  "teacher": "Supervise equally on all moves tied for highest worst-sector gain using the original sector orientation. Exclude a parent from the supervised phase only if every action ties. Use every nonempty row in the two branches.",
+  "model": "Use the original GPT-OSS-120B base and the Shims optimizer, KL penalties, three initializations and branch schedule. Each chain reads A minus B at its own causal query. Score a legal pair by the sum of its two scores. Apply softmax after the legality mask. Choose the maximum, breaking ties by physical order of the removal then the addition. The tester reads eight digits after the inventory, subtracting base logits in the same batch. Use the last step of each branch.",
+  "adapter": {
+    "layer": 35,
+    "targets": [
+      "q",
+      "k",
+      "v",
+      "o"
+    ],
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0
+  },
+  "fit": {
+    "seeds": [
+      2731503,
+      2731504,
+      2731505
+    ],
+    "batch": 16,
+    "clip": 1,
+    "supervised_epochs": 4,
+    "game_epochs": 6,
+    "supervised_lr": 0.00015,
+    "game_lr": 0.00005,
+    "tester_lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "designer_kl": 0.025,
+    "tester_kl": 0.05
+  },
+  "width": 1280,
+  "queries": 192,
+  "prefill_batch": 1,
+  "controls": "Compare the unchanged model, supervised, uniform-opponent reinforcement, self-play, uniform legal move, first physical move, best fixed-field gain minus loss (using the estimates before logarithm bins), best binned difference after inverting the text bins, and a fitted linear control with both endpoint features. Report the parent, hindsight best, unrounded eligibility counts, all-eight rates at 2000 ppm, numerical failures, order changes, rotated loads and tester choices. All controllers see the same legal action set.",
+  "primary": "Difference in bounded worst-sector score, self-play minus supervision. Use all nonempty test parents, the original list and original eight loads. Average over three paired training seeds then equally over parents. Show each seed and search arm, their seed groups and the arm-balanced contrast. Report skipped parents and zero contribution to an additional all-parent comparison. Do not bootstrap individual moves or treat related drawings as independent.",
+  "lock": "Publish the parent and eligibility ledger before training. Freeze complete decisions, including unmodified base, both presentations, static controls and all fitted and adversarial players before evaluating any test game. No opening the remaining evaluation responses before repeated scoring. Preserve all earlier Sectors and Edit Ranking results.",
+  "encoding": "Order signed chains by SHA-256 of canonical JSON [seed,parent carbon hash,sign,path]. For each chain write its sign, then four groups of three digits. Use 100*(length-2) plus the azimuth rounded first to an integer degree then to units of 5 degrees modulo 72, transverse radius and axial position in tenths of an angstrom (add 500 to z), and min(999,round(32*log2(1+ppm))). Ppm is magnitude of gain or loss relative to the fixed whole-rim parent, rounded to integers first. Use ties to even. Prompt contains only these values, a common instruction and query marks.",
+  "regression": "Give each move the same endpoint information as the players. For each endpoint use length, sine and cosine of rounded angle, radius, z, the log bin and 2**(bin/32)-1. Add sine and cosine of relative angle and the absolute radius and axial differences. Fit worst bounded score by weighted linear ridge with unit total weight per training parent. Center and scale columns by weighted training mean and population standard deviation, dropping constant columns. Minimize sum of weighted squared errors plus sum of squared slopes, intercept free. Use the maximum predicted score, first physical order on ties.",
+  "accounting": "Define physical order by the two sorted lists of site indices, removal first. Compare deterministic decisions and the exact expectation of the uniform control. Use the first maximum for hindsight and first minimum for the sector. A failed child has bounded response -1 at all positions. Report zero all-eight passes there. Also check any tied best score used as a deployed comparison. Keep static controls unchanged when reversing inventory order."
+}
