@@ -3741,3 +3741,7 @@ Both [lineup checks](force-choices.md#reproduce-the-comparison) recovered the se
 ## 2026-12-29 · Compare 9,120 whole-gear submissions
 
 The [paired comparison](whole-pattern.md#did-self-play-improve-the-complete-gear) covers 480 requests across four new offset pairs. After averaging seeds, self-play had lower worst-load cost than supervision on 401 requests. It lost all 480 to training against uniform loads. In hindsight all 480 mean optima used a full sixteen-tooth period. Their mean error cost was 2.60% lower than the best repeated tooth. All 65,536 matched readings of 32 directly measured assemblies agreed exactly with the local calculation. The Spark verified the optimizer in both directions and passed 100 focused tests.
+
+## 2026-12-29 · Reserve the angles between measurements
+
+The 480 hindsight winners at period sixteen beat both shorter-repeat optima strictly in mean cost on their search grids. Against the best single repeated cut, 427 also won on worst-load cost and 53 lost. The [follow-up](angle-transfer.md) keeps all those choices fixed for the primary test. A second comparison lets the optimizer see denser angular samples and scores it on a common set of intermediate positions.

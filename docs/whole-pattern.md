@@ -269,4 +269,4 @@ The [direct check](../reports/pattern-checks.json) reproduced all 65,536 origina
 | Nominal repeated | 33,309.16 | 32,218.69 |
 | Nominal irregular | 39,820.17 | 36,217.58 |
 
-This check covers four specified policies. The 60 hindsight patterns were outside its remit. The advantage of irregular patterns on the sampled grid needs a direct test between those angles, especially given the [earlier reversal](mixed-teeth.md#what-happened-between-the-sampled-angles). The next training test gives each player [measurements of individual edits](tooth-combinations.md).
+This check covers four specified policies. The 60 hindsight patterns were outside its remit. The advantage of irregular patterns on the sampled grid needs a [direct test between those angles](angle-transfer.md), especially given the [earlier reversal](mixed-teeth.md#what-happened-between-the-sampled-angles). The next training test gives each player [measurements of individual edits](tooth-combinations.md).

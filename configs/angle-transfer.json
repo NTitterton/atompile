@@ -1,0 +1,76 @@
+{
+  "version": "angle-transfer-1",
+  "question": "If free choice at sixteen teeth beats one repeated tooth on 256 angles, does that irregularity generalize to the angles between them?",
+  "files": {
+    "configs/whole-pattern.json": "621d019812a355fef35300e38a8edcfa1a5aa7b4ff3afb262933d44ca709dcda",
+    "reports/whole-pattern.json": "51ddc3da763766e2cad803352bbf95eaaa03d1230a6ea6af60c701fb6bf87887",
+    "reports/pattern-grades.json.gz": "66e0fb764c7453276d26fbbb89d8994f91df4908cac72a2ee0098568a2a4aac4",
+    "reports/pattern-inputs.json": "879b616b35d4786737635a6bbb2a2178b6fa9a36147ffd9d6da0c87d803b5f17",
+    "reports/pattern-test.json": "9d0715c0bb26a7053fe17cca33f8b52317bd4093f3eba2bdceeca4351010ce17",
+    "reports/pattern-checks.json": "7a69d8811654a56dcda484002035c53b0d05a51cb032a97050dfb61fa71c7756",
+    "reports/pattern-checks.json.gz": "7c288d02523d2959481392806fae0a02eb681c25a2e8c9b97d275ffdee86c0a5",
+    "src/atompile/pattern_costs.py": "00497db8ae577f9d13e6c927907fec2d2eac574ac0c7949ad3a25177fb7425ca",
+    "src/atompile/whole_pattern.py": "a7d01b349d143cbdb91318aa0f440d2793ff3e98c561d421b6e15842609ed41c",
+    "src/atompile/pattern_results.py": "76f054d25622e7598db48d10901d280e25c4f547a30179dd6216b755e54982c0",
+    "src/atompile/pattern_teacher.py": "a24a063ffb22a58f693e90e86bdf7bc5c2b9115258fed33a938e9a17e3fad082",
+    "src/nanollm/workshop/pattern_sweeps.py": "0166b527bbdd53a030a0fb43fe5e8cc7ebf86a7786f0ab93703df37c56b0c561",
+    "src/nanollm/workshop/pattern_forces.py": "2719dec36f69582ae60ff303e154839aa4349fd0d8624c0f298c25e6ea7c76b1",
+    "src/nanollm/workshop/pattern_inputs.py": "21f2a6b3b5c57ad103028e07a209688a0e206b15a414b97c61e1a7eddfa6fd74",
+    "src/nanollm/workshop/pattern_report.py": "e3db44e51b6fb34046000beba47a4386b0f631ac3c382909d56b917d43ddfce0"
+  },
+  "original": 4,
+  "new_phases": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+  ],
+  "angle_denominator": 128,
+  "angles_per_phase": 256,
+  "sites": 32,
+  "requests": 480,
+  "lag_samples": 701,
+  "design": {
+    "coarse": [
+      4
+    ],
+    "double": [
+      0,
+      4
+    ],
+    "quadruple": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "all": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "validation": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "periods": [
+    1,
+    4,
+    16
+  ],
+  "primary": "Pair the archived 16-site mean optimum with the archived best single repeated tooth on each Whole Pattern test request. Change neither drawing. Evaluate each on all seven added phases. Compare mean of squared torque error costs over the 1792 additional angles, eight signed loads and 480 requests. Report difference (free minus repeated), relative aggregate change and counts below, equal and above. Use integer totals before division. A lower mean on the added angles is the primary criterion. Do not admit a submission selected with new measurements into that comparison.",
+  "secondary": "Retain the 19 original methods and the worst-load endpoint. In the original angle grid and each denser union reoptimize the same balanced 1, 4 and 16 period classes on eight-load mean using exact cyclic elimination and the same tie rule. Require recovery of the original winners and all original costs first. Measure the three nested design resolutions with 16, 32 and 64 angles per pitch on the same untouched 64 odd positions per pitch. Compare each full pattern with its corresponding optimized repeated and short-repeat controls. Report distinct winners, shorter repeats, failures, clipping, changes by placement and all-angle costs. The 128-per-pitch fit uses every angle and is only a hindsight comparison.",
+  "implementation": "At angle index j and phase p evaluate the assembly at (8j+p)/128 driver pitches. Use the 701-point lag scan and interpolation everywhere to isolate angular sampling. Retain phase four from the published test grid and verify its complete input and output digests before use. Reproduce each new phase in a separate process scanning the angles in reverse. Recompute all decisions with the elimination direction reversed. Verify the fixed driver clearance and locality bound over all 2048 angles. Cross-check the 32 previously refined full assemblies against phases zero and four at the same angles, retaining every difference in final torque and stop decisions. Their lag grids differ.",
+  "scope": "Diagnostic on public results. The original wins, the smaller direct checks for four methods including phase zero and a sampling reversal at another mounting were known. No test of a new gear family, independent installations, flexible motion or measured efficiency. Related placements and overlapping loads are descriptive comparisons."
+}
