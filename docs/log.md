@@ -3609,3 +3609,7 @@ Three of 18 [measured reinforcements](reinforce.md#how-much-material-did-the-lig
 ## 2026-12-29 · Commit the sixteen-tooth proposals
 
 Before measuring any Whole Pattern test contacts, freeze all [4,800 GPT-OSS drawings](whole-pattern.md#what-did-the-models-submit-before-measurement), 1,440 tester moves and six controls for each request. Two of the 940 distinct model drawings also appeared among the controls. The Spark recovered the actions from the same archived scores a second time. A separate replay from the exported adapters will check generation.
+
+## 2026-12-29 · Transfer interactions from a neighboring gear
+
+When the starting drawing and neighbor both omitted the current displacement, the [corrected rule](tooth-combinations.md#what-did-the-training-controls-find) recovered 300 exact mean-cost winners in the 1,024 training cases. Independent edits recovered 68. The greedy worst-load rule recovered none and had the best worst-load cost. The two repetitions of the control experiment on the Spark matched. Lock the separate two-phase measurement and feedback procedure before recording any new combinations.

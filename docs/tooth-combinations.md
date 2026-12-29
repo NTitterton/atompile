@@ -57,3 +57,36 @@ python scripts/workshop/combination_controls.py train --verify \
 ```
 
 Use `--record` for a new experiment in a directory without its outputs. Keep test measurements separate.
+
+## What did the training controls find?
+
+Taking the best cut separately at every tooth changed 4,333 digits from the drafts across the 1,024 training requests. The actual cost differed from adding the individual effects on at least one load in **808 of 1,024**. The Separate rule changed 2,278 digits and reproduced every predicted cost exactly. Independent made the exact mean-cost winner 173 times, Separate 102. This comparison used a draft fitted on those same installations.
+
+The stronger test within training omits **all 128 requests at the same displacement** while choosing the register draft and finding a neighbor. The controls may still see the same 49 measurements on the current request. Compute each rule’s combined costs using the complete angular table only after it chooses a pattern. The [record](../reports/combination-controls.json) and [compressed training observations](../reports/combination-probes.json.gz) reproduced on the Spark when solving in reverse around the ring.
+
+| Rule | Mean cost | Worst-load cost | Exact mean-optimal drawings out of 1,024 |
+| --- | ---: | ---: | ---: |
+| Draft | 30,295.51 | 33,021.69 | 0 |
+| Single | 29,973.10 | 32,526.69 | 0 |
+| Separate | 29,854.69 | 32,391.91 | 45 |
+| Independent | 29,884.27 | 32,441.01 | 68 |
+| Greedy | 30,194.31 | 32,305.90 | 0 |
+| Nearest | 30,011.85 | 32,820.69 | 31 |
+| Corrected | 29,751.38 | 32,409.73 | 300 |
+
+Costs in (pN nm)² use equal weight per request. The corrected neighbor found **300** exact drawings and the lowest mean cost. Greedy gave the best worst-load score despite missing every mean optimum. No rule produced an unbalanced drawing in either training comparison. These results leave the test comparison unchanged.
+
+## Check the private table construction
+
+The [measurement code](../src/nanollm/workshop/combination_forces.py) repeats each of 64 combinations of placement and angular phase. On the second pass it processes them in the opposite order. Keep the signed integer data private through the submission stage. The receipt contains the file hashes and byte counts. Only after both training runs have been recorded, construct the probes from the original individual angle readings. Check against the four-tooth windows, then check the four possible tooth-0 choices on the first drawing directly with all atoms present.
+
+```sh
+PLAN=$(shasum -a 256 reports/combination-inputs.json | cut -d' ' -f1)
+for action in record verify
+do
+  python scripts/workshop/combination_forces.py tables --plan "$PLAN" \
+    --root runs/combination-tables --workers 2 --"$action"
+done
+```
+
+The signed values have the same [layout and units](whole-pattern.md#how-do-we-know-the-torque-tables-agree) as Whole Pattern. Use the new load list for every table. Interleave the phases to reconstruct 512 angles, then select the eight requested torques from the 36 available at each placement.
