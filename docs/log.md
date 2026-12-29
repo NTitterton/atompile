@@ -3195,3 +3195,7 @@ For each of five mass budgets the [new bound](body-limit.md) limits how much spr
 ## 2026-12-29 · Define a reversible exchange of carbon chains
 
 Choose two paths of the same length and swap material without changing the element counts or number of carbon bonds. The [comparison](material-swaps.md) gives random ordering and a local energy estimate up to 192 full trial solves each on each of three starting gears. The first-round replays and all nine focused tests passed. This follows a small pilot of the edits and their spring response. No new atomistic results entered the plan.
+
+## 2026-12-29 · Keep the atoms and change their arrangement
+
+One [equal-mass design](material-swaps.md#did-either-ordering-reach-80-in-the-spring-model) reached 80.11% of the original spring stiffness at the 90% mass budget. It restored 68 carbon sites, removed 68 others and kept the original hydrogen count of the starting cut gear. All 1,152 trial solves repeated on the Spark. The fifteen focused tests passed. The six distinct finalists are fixed before their atomistic twist tests.

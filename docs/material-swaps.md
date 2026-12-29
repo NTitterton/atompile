@@ -44,3 +44,25 @@ python scripts/workshop/swap_body.py --verify
 ```
 
 Once recorded, `--check` rebuilds all choices, recomputes parent and final responses, verifies the legal exchanges and checks each recorded decision against the saved trial scores. `--verify` also recomputes every trial score. To make a fresh log use `--record --decisions choices.json --history attempts.json.gz`.
+
+## Did either ordering reach 80% in the spring model?
+
+**One of six did.** With random ordering at seed 240317 we restored 68 carbon sites and removed 68 others. Its spring score rose from 384.816 to 391.829 Å². That is 80.11% of the original reference at 90% of the original mass. We can now put the best attainable spring score for this budget between [80.10% and 88.26%](body-limit.md). The lower end rounds down and the upper end rounds up. Reaching the same target with the atomistic force field is a separate question.
+
+Each line shows one starting body and the two [drawings chosen for measurement](../reports/swap-choices.json). We count sites restored in the final design relative to the starting one. An equal number of sites disappeared elsewhere.
+
+| Seed | Pair, Da | Start | Random | Local | Moves accepted, random / local | Sites restored, random / local |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 240317 | 122,698.396 | 78.68% | 80.11% | 79.87% | 13 / 7 | 68 / 42 |
+| 240318 | 122,668.411 | 79.09% | 79.70% | 79.71% | 9 / 5 | 40 / 40 |
+| 240319 | 122,662.363 | 78.52% | 79.82% | 79.89% | 19 / 13 | 78 / 78 |
+
+The local order won by small amounts on two seeds. The random order had the larger win on the other one. Each used all 576 trial solves. The [full record](../reports/material-swaps.json.gz) also includes 42 parent solves and 2,258 chain fits for random ordering, and 27 parent solves and 1,464 chain fits for local ordering. We repeated the full search and replayed the decisions from the saved trials on the Spark. None of these results uses a new atomistic calculation.
+
+### Check each finalist with the original twist
+
+The [measurement script](../scripts/workshop/swap_twist.py) requires the exact selection file. It rebuilds the pairs, checks the clamps and applies the earlier refinement rules. Check a saved report with `--check`. Use `--verify` instead to repeat the force calculations with the same LAMMPS build.
+
+```sh
+python scripts/workshop/swap_twist.py --check reports/swap-twist.json
+```
