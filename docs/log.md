@@ -3211,3 +3211,7 @@ The [lightest passing pair](compliance.md#which-designs-passed-both-cycles) weig
 ## 2026-12-29 · Offer atom exchanges to a language model
 
 The [Sectors game](sectors.md) tests localized stiffness on legal trades of carbon paths at equal mass. We piloted the new response on 25 training drawings and checked the inventory on both sides. From 5,632 earlier proposals the [archive code](../src/nanollm/workshop/body_archive.py) identified 1,446 distinct eligible designs. Removing ten earlier finalists leaves pools of 996 for training and 440 for testing. The nine geometry and menu tests passed on the Spark. All 1,436 menus repeated. The full archive also needs the outstanding drive measurements. No evaluation sector responses have been measured.
+
+## 2026-12-29 · Start the Sectors measurements and check the energy identity
+
+The [first attempt](sectors.md#how-do-we-check-a-highly-flexible-drawing) stopped at the 92nd training parent. One residual correction fixed the work check on that case. We restarted the measurements with the correction on every solution. The 18 focused tests passed on the Spark. We verified the boundaries of all 1,876 prompts, including reordered evaluation menus, before computing the training activations. The questions contain no sector measurements.

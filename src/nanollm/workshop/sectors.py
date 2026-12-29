@@ -93,6 +93,16 @@ def equilibrium(x, first, second, targets):
         u[free] = solver.solve(rhs[free])
     except RuntimeError as exc:
         raise ValueError("Unrestrained mode") from exc
+    # Correct the solve in extension space. Assembling the normal matrix can
+    # lose precision on extremely compliant drawings (e.g. opening.0476).
+    # Use the same single refinement for every drawing and load.
+    before = d @ u
+    work0 = rhs.T @ u
+    initial_error = float(np.max(np.abs(before.T @ before - work0)))
+    if not np.isfinite(initial_error):
+        raise ValueError("Nonfinite initial solution")
+    correction = solver.solve(rhs[free] - (d.T @ before)[free])
+    u[free] += correction
     extension = d @ u
     grad = d.T @ extension
     work = rhs.T @ u
@@ -116,7 +126,7 @@ def equilibrium(x, first, second, targets):
         or any(not np.isfinite(v) or v > 1e-9 for v in check.values())
     ):
         raise ValueError("Unbalanced sector solution")
-    return 1 / compliance, dict(min_pivot=pivot, **check)
+    return 1 / compliance, dict(min_pivot=pivot, initial_work=initial_error, **check)
 
 
 def measure(part, shifted=True):

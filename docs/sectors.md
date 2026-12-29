@@ -75,3 +75,36 @@ Every candidate supplied a full menu. The [inventory](../reports/sector-menus.js
 The generator stopped as soon as it had six options. Among the proposals it actually checked, 6,178 failed balance, 215 failed cap clearance, 12 disconnected the remaining structure and two produced familiar drawings. On the evaluation side it also skipped 32 exchanges already used for training. Of the 8,616 offers, 5,902 exchange chains of eight carbons.
 
 The six evaluation groups are highly unequal. In seed order 240317 to 240319 the fixed maps contribute 98, 87 and 53 parents. The updated maps contribute 5, 75 and 122. We will show those counts with the group results.
+
+## What does the model actually see?
+
+The [observation](../src/atompile/sectors.py) gives the total pair mass rounded to Da and the whole-rim spring score times 1,000 rounded to an integer. Each of six rows then describes an edit.
+
+| Field | Meaning |
+| --- | --- |
+| First | Number of carbons traded in each direction |
+| Next three | Azimuth in degrees, cylindrical radius and height of the center of sites to remove |
+| Next three | The same quantities for sites to restore |
+| Final three | Estimated loss, gain and difference in parts per million of the starting whole-rim score |
+
+Radius and height use tenths of an Å. Each center is the average of the corresponding three-dimensional site coordinates. Round gain and loss separately before taking the difference. The observations omit the search method, menu generation order, carbon indices, test scores and which proposals were highly ranked.
+
+The numerical controls use the same observations. Besides the first letter, largest gain, smallest loss and largest difference, we fit a ridge regression. The features include both chains' locations, the angular separation, lengths, losses and gains, their logs and interactions. Center the features and target scores within each menu, divide each feature by its training standard deviation where nonzero and penalize the sum of squared coefficients with weight one. Choose the maximum fitted value after rounding to ten decimal places.
+
+All 996 training questions and both sets of 440 evaluation questions were distinct after formatting. We checked that each of the 14 legal continuations is one token at the assistant boundary. With the pinned GPT-OSS tokenizer, training uses 338,945 tokens with a maximum of 349 per question.
+
+## How do we check a highly flexible drawing?
+
+On the first training run, a drawing in the `opening.0476` training case failed the work identity. Its uncorrected force residual was below $6\times10^{-12}$ but the maximum absolute work discrepancy was $1.77\times10^{-8}$, above the $10^{-9}$ limit.
+
+We stopped and added one residual correction for **every** solution. If $D$ maps free displacements to weighted extensions and $u$ is the first solution, solve $H\,\delta=f-D^T(Du)$ and add $\delta$ to $u$. This uses the original sparse factors. On the problem drawing the work discrepancy dropped below $3\times10^{-13}$. We restarted the training measurements using the original menus. The record retains both work discrepancies, the final checks and all sector stiffnesses. No limits or scoring thresholds changed.
+
+The [measurement script](../scripts/workshop/sectors.py) accepts a separate commitment per split. The training seal is the SHA-256 of `reports/sector-menus.json`. The evaluation seal will instead be the published hash of the complete choices. Use a clean worktree for `--record`. An existing record can be checked with `--check` or fully recomputed with `--verify`. The [prefix](../scripts/workshop/sector_prefix.py) requires the pinned GPT-OSS checkpoint. It can be computed before the training measurements finish.
+
+```sh
+SEAL=1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c
+python scripts/workshop/sectors.py train --workers 2 --seal "$SEAL" --verify
+python scripts/workshop/sector_prefix.py --tokens
+python scripts/workshop/sector_prefix.py --cache runs/sector-features --record
+python scripts/workshop/sector_prefix.py --cache runs/sector-features --verify
+```
