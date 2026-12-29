@@ -3187,3 +3187,7 @@ The [Rebuild fit](rebuild.md#what-did-the-designers-learn-on-the-training-games)
 ## 2026-12-29 · Resolve the inconsistent wide-angle estimate
 
 On the [one design with a large disagreement](two-twists.md), we followed two of the original solutions through all five angles. Both sequences repeated on the Spark. At imposed 0° the solutions differ by 0.119 eV and one hydrogen differs in position by 0.523 Å. Following each sequence separately brought the force and energy estimates within 0.06%. All seven focused checks passed. The original score and design selection stand.
+
+## 2026-12-29 · Bound the spring score of any permitted H16 cut
+
+For each of five mass budgets the [new bound](body-limit.md) limits how much spring stiffness can remain. Reaching 80% of the reference spring score requires a pair of at least 118,081.240 Da under the original deletion rules. At 90% of the starting mass the upper limit is 88.26% of reference stiffness. These limits apply to the carbon network only. We repeated the search on the Spark and checked the integer evidence separately. All 28 focused tests passed.

@@ -1,0 +1,92 @@
+{
+  "version": "body-limit-v1",
+  "geometry": "4b40d977a48e9fe26a1ce6355ef9b8e068301358ca222158656a1386d42ecde4",
+  "sources": {
+    "body_limit.py": "69401874cc7cf3ab7c6c4d1b41ea14cb89fa9047e999ab1d126ac5ecf106cf5c",
+    "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+    "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042"
+  },
+  "mass_mDa": 136335168,
+  "scale": 2000000,
+  "grid": 4194304,
+  "unit": 16043,
+  "hydrogen": 1008,
+  "editable": 3100,
+  "first": 13823,
+  "second": 36598,
+  "multiple": 36,
+  "iterations": 64,
+  "reference_A2": 489.1174024,
+  "target_A2": 391.29392192,
+  "proof": "7deef8dbcac55df59a26c8b79376bdaf9f57e109791b3dc52e3a498c71361c5e",
+  "chosen_iterations": {
+    "90": 51,
+    "87": 58,
+    "86": 60,
+    "85": 57,
+    "80": 63
+  },
+  "bounds": [
+    {
+      "percent": 90,
+      "required_mDa": 13633517,
+      "full_charge": 1063482626,
+      "edges": 58322,
+      "price": 239556,
+      "flow": 739206712,
+      "numerator": 13850278104650,
+      "denominator": 32086000000,
+      "upper_A2": 431.66110155987036,
+      "minimum_mDa_at_target": 117294893
+    },
+    {
+      "percent": 87,
+      "required_mDa": 17723572,
+      "full_charge": 1138062216,
+      "edges": 58322,
+      "price": 318099,
+      "flow": 979644210,
+      "numerator": 12723762537330,
+      "denominator": 32086000000,
+      "upper_A2": 396.5518462048869,
+      "minimum_mDa_at_target": 118081240
+    },
+    {
+      "percent": 86,
+      "required_mDa": 19086924,
+      "full_charge": 1170595167,
+      "edges": 58322,
+      "price": 345968,
+      "flow": 1066602110,
+      "numerator": 12271026025419,
+      "denominator": 32086000000,
+      "upper_A2": 382.441751088294,
+      "minimum_mDa_at_target": 118069219
+    },
+    {
+      "percent": 85,
+      "required_mDa": 20450276,
+      "full_charge": 1204240489,
+      "edges": 58322,
+      "price": 374593,
+      "flow": 1153162491,
+      "numerator": 11788660131146,
+      "denominator": 32086000000,
+      "upper_A2": 367.4082195083837,
+      "minimum_mDa_at_target": 117930837
+    },
+    {
+      "percent": 80,
+      "required_mDa": 27267034,
+      "full_charge": 1438953763,
+      "edges": 58322,
+      "price": 530963,
+      "flow": 1638844025,
+      "numerator": 8721916520892,
+      "denominator": 32086000000,
+      "upper_A2": 271.8293499000187,
+      "minimum_mDa_at_target": 116287357
+    }
+  ],
+  "minimum_mDa_at_target": 118081240
+}

@@ -130,3 +130,7 @@ python scripts/workshop/body_paths_view.py --verify
 ```
 
 The first command reconstructs the comparisons from the saved measurements. To repeat all the relaxations use `--verify` with the [same LAMMPS installation](body-cuts.md#why-there-are-two-twist-reports). The second command rebuilds every displayed step and checks the offline file. See also the [test under load](compliance.md) and the [search for lighter gears](lighter-gears.md).
+
+### Could a different search do better?
+
+The [mass and stiffness bound](body-limit.md) places the best achievable spring prediction at 90% mass between 79.08% and 88.26% of the reference. It rules out an 80% spring prediction below 86.61% of the starting mass. The bound does not apply to the atomistic force field.
