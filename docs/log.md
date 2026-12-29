@@ -3279,3 +3279,7 @@ We chose [the two lighter gears that bent too far](regrow.md) for a transfer exe
 ## 2026-12-29 · Fix the Sectors choices and test for letter bias
 
 The [same six physical options](sectors.md#do-the-letters-change-the-design) in two orders led the self-play designers to make the same edit in only 206 of 1,320 comparisons. The base model changed every choice. The Spark recorded 11,440 model decisions across both orders. We preserved all seeds and both orders before using the spring solver for evaluation.
+
+## 2026-12-29 · Measure the effect of two unloaded states
+
+After [finishing the stalled reference](sector-flex.md#can-the-same-gear-settle-into-two-states), both zero-load states met the force target and remained 0.24208 eV apart. At ±1,000 pN nm, the resumed path gave 2.421% higher stiffness on the same arc of the same gear. We repeated the branches on the Spark, audited the states in original atom order and ran four focused tests. The 42-drawing panel retains its original initialization.

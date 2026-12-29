@@ -93,3 +93,26 @@ done
 ```
 
 The [grader](../scripts/workshop/flex_report.py) uses the recorded measurements, audit and original Sectors decisions. It needs no simulator or model. Use `--record` with new reports and `--verify` for existing ones.
+
+## Can the same gear settle into two states?
+
+Yes, under these numerical conditions. We [resumed the stalled reference](../scripts/workshop/flex_minima.py) at **zero** load with the projected bond metric. Finishing relaxation moved no atom more than 0.000009 Å and lowered the energy by only $1.7 \times 10^{-9}$ eV. Both sequences now meet the same force target. They still finish **0.24208 eV apart** at zero load. The higher-energy state has the stiffer response in sector 0.
+
+| Start for the projected metric | Secant at ±500 | Secant at ±1,000 |
+| --- | ---: | ---: |
+| Original drawing | 1,362,704 | 1,362,641 |
+| Previously stalled zero | 1,396,516 | 1,395,628 |
+| Difference relative to the first | +2.481% | +2.421% |
+
+The [new measurements](../reports/sector-minima.json) use pN nm. Each of the four loaded calculations starts from its own path’s finished zero. We checked both branches twice on the Spark, matching stored positions and forces, with a fresh force calculation in the original atom order. We did not continue any of the four stalled **loaded** results.
+
+The same drawing has **40 carbons and 81 hydrogens** more than 0.5 Å apart between relaxed states, with the hub fixed. The largest carbon displacement is 0.6965 Å. The two states each satisfy local force balance, which does not establish a global minimum. No time evolution or thermal sampling connects them here.
+
+The difference in measured stiffness exceeds twelve times the threshold for a successful edit. This one control does not tell us whether a paired comparison cancels the effect. It does make a second starting state worth checking before attributing a small change to an edit. We keep the original 42-drawing comparison tied to the direct path.
+
+Use a fresh directory to regenerate the states, then repeat against the committed report.
+
+```sh
+python scripts/workshop/flex_minima.py --library "$LIBRARY" --root runs/flex-minima --record --out runs/flex-minima-new.json
+python scripts/workshop/flex_minima.py --library "$LIBRARY" --root runs/flex-minima --verify
+```
