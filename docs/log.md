@@ -3539,3 +3539,7 @@ On two fresh runs of Inkling 2 Mini Base on the Spark all 4,032 scores matched e
 ## 2026-12-29 · Compare both interpolation methods
 
 At seven previously studied input angles on the older irregular gear, the two solvers for the [finer angular survey](angular-resolution.md#run-the-search) recovered identical local data. The local table matched a direct simulation at every selected angle for both signs. The new search, its earlier ring solver and the related force checks passed 27 tests on the Spark. These checks did not evaluate the new midpoint grid.
+
+## 2026-12-29 · Fix the full gear checks before selecting drawings
+
+The [full-turn comparison](angular-resolution.md#check-complete-gears-between-search-angles) measures the union of selected drawings and the two earlier references. It checks agreement with the local solver and with previous measurements. On the Spark, 18 analysis tests and nine validation tests passed before choosing any new winner.

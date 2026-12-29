@@ -51,3 +51,26 @@ done
 ```
 
 For an existing checkout use only the verification steps on the matching records. The `choose` command needs the compact library and solver but no saved block files.
+
+## Check complete gears between search angles
+
+The [direct solver](../src/nanollm/workshop/angle_validation.py) measures the 8,192 angles in blocks of 256. Even indices are search positions and odd indices are their midpoints. Repeat the calculation in reverse order within each block, changing the batch size from 16 to eight. Use all six signed loads in both runs. Compare the full records before grading.
+
+```sh
+PICKS=$(shasum -a 256 reports/angle-designs.json | cut -d' ' -f1)
+for phase in measure pack
+do
+  for step in record verify
+  do
+    python scripts/workshop/angle_validation.py "$phase" --root "$WORK/both" \
+      --choices "$PICKS" --workers 2 --"$step"
+  done
+done
+PROOF=$(shasum -a 256 reports/angle-validation.json | cut -d' ' -f1)
+for step in record verify
+do
+  python scripts/workshop/angle_validation.py grade --choices "$PICKS" --proof "$PROOF" --"$step"
+done
+```
+
+At the search positions the local and full interpolated errors must agree to 0.001 pN nm and match on failure reasons. The two old designs must reproduce the earlier refined measurements at all 1,024 shared angles in both directions. The [analysis](../src/atompile/angle_results.py) also reports the change due to refining the equilibrium at each search resolution. This separates errors from interpolation and errors from sparse angular sampling.
