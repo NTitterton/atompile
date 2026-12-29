@@ -146,3 +146,7 @@ done
 The last command can [regrade](../src/atompile/exchange_results.py) the public responses without a GPU or new spring solves. It compares exact physical trades and also checks separately whether the **removed** and **added** chains agree when the prompt is reversed. Holding each decision fixed, shift every load by 22.5° to test sensitivity to the measurement directions.
 
 Count each starting gear once in the main score, even if it has hundreds of legal trades. A failed solve counts against the chosen trade. List drawings with no legal choice separately and assign zero difference on those drawings in the additional all-parent score. Keep the two search histories, their individual starting seeds, and the three model seeds visible. For the random baseline use the exact mean over legal trades on that drawing. The hindsight result shows what the best feasible trade could have achieved with access to all the measurements.
+
+## Play a round without training
+
+[Rebuild a gear or play an exchange](exchange-tables.md) from the portable tables. The guide explains how to reverse the prompt, retain the same physical move and check both directions of reward.

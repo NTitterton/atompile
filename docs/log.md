@@ -3707,3 +3707,7 @@ On a [synthetic exercise](../tests/test_exchange_audit.py) with a short final ba
 ## 2026-12-29 · Check both ways of presenting an exchange
 
 The [submission and grading tests](open-exchange.md#submit-first-measure-second) recover exact choices and attacks, check the physical tie rule and catch altered scores. In a synthetic example the mean matched advantage was 1/6 with equal weight per active drawing, zero with equal weight per search history and 1/8 across all parents. Sixty checks passed on the Spark. Six await the full run.
+
+## 2026-12-29 · Play an exchange from a saved response table
+
+Three training drawings offered 296, 725 and 2,415 legal exchanges. The [Parquet round trip](exchange-tables.md) preserved all 54,976 new spring readings on the Spark. The reconstructed gears and rewards matched at the first, middle and last legal moves in both orientations. Sixty tests passed, including a skipped drawing with no available move and attempts to change the original scores. Three tests await the complete export and evaluation.
