@@ -1,0 +1,634 @@
+{
+  "runs": "317b46ead886cc386ed31c60e2684a9aeda36e73183fb843d92ed056e77ecf9f",
+  "data": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787",
+  "panels": {
+    "published": {
+      "policies": {
+        "base": {
+          "changes": [
+            0
+          ],
+          "sites": 0,
+          "physical_changes": [
+            0
+          ],
+          "score": 0.377685546875,
+          "complete": [
+            18
+          ],
+          "lost": [
+            0
+          ],
+          "gained": [
+            0
+          ],
+          "shift": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "challenged": 0.328125
+        },
+        "supervised": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "physical_changes": [
+            0,
+            0,
+            0
+          ],
+          "score": 0.4228515625,
+          "complete": [
+            23,
+            23,
+            23
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "shift": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "challenged": 0.25
+        },
+        "direct": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "physical_changes": [
+            0,
+            0,
+            0
+          ],
+          "score": 0.4228515625,
+          "complete": [
+            23,
+            23,
+            23
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "shift": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "challenged": 0.25
+        },
+        "league": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "physical_changes": [
+            0,
+            0,
+            0
+          ],
+          "score": 0.410888671875,
+          "complete": [
+            21,
+            22,
+            20
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "shift": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "challenged": 0.25390625
+        },
+        "tester": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "frequencies": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            768
+          ]
+        }
+      },
+      "primary": {
+        "mean": -0.011962890625,
+        "low": -0.021240234375,
+        "high": -0.003255208333333334
+      }
+    },
+    "last": {
+      "policies": {
+        "base": {
+          "changes": [
+            0
+          ],
+          "sites": 0,
+          "physical_changes": [
+            0
+          ],
+          "score": 0.377685546875,
+          "complete": [
+            18
+          ],
+          "lost": [
+            0
+          ],
+          "gained": [
+            0
+          ],
+          "shift": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "challenged": 0.328125
+        },
+        "supervised": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "physical_changes": [
+            0,
+            0,
+            0
+          ],
+          "score": 0.4228515625,
+          "complete": [
+            23,
+            23,
+            23
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "shift": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "challenged": 0.25
+        },
+        "direct": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "physical_changes": [
+            0,
+            0,
+            0
+          ],
+          "score": 0.4228515625,
+          "complete": [
+            23,
+            23,
+            23
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "shift": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "challenged": 0.25
+        },
+        "league": {
+          "changes": [
+            0,
+            1,
+            3
+          ],
+          "sites": 4,
+          "physical_changes": [
+            0,
+            1,
+            3
+          ],
+          "score": 0.41072591145833337,
+          "complete": [
+            21,
+            22,
+            20
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "shift": {
+            "mean": -0.00016276041666666666,
+            "low": -0.00048828125,
+            "high": 0.0
+          },
+          "challenged": 0.25390625
+        },
+        "tester": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "frequencies": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            768
+          ]
+        }
+      },
+      "primary": {
+        "mean": -0.012125651041666666,
+        "low": -0.021484375,
+        "high": -0.003417968750000001
+      }
+    },
+    "prefix": {
+      "policies": {
+        "base": {
+          "changes": [
+            5
+          ],
+          "sites": 5,
+          "physical_changes": [
+            5
+          ],
+          "score": 0.376953125,
+          "complete": [
+            18
+          ],
+          "lost": [
+            0
+          ],
+          "gained": [
+            0
+          ],
+          "shift": {
+            "mean": -0.000732421875,
+            "low": -0.001708984375,
+            "high": 0.0
+          },
+          "challenged": 0.328125
+        },
+        "supervised": {
+          "changes": [
+            1,
+            0,
+            0
+          ],
+          "sites": 1,
+          "physical_changes": [
+            1,
+            0,
+            0
+          ],
+          "score": 0.42203776041666663,
+          "complete": [
+            22,
+            23,
+            23
+          ],
+          "lost": [
+            1,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "shift": {
+            "mean": -0.0008138020833333334,
+            "low": -0.00244140625,
+            "high": 0.0
+          },
+          "challenged": 0.24869791666666666
+        },
+        "direct": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "physical_changes": [
+            0,
+            0,
+            0
+          ],
+          "score": 0.4228515625,
+          "complete": [
+            23,
+            23,
+            23
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "shift": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "challenged": 0.25
+        },
+        "league": {
+          "changes": [
+            58,
+            52,
+            43
+          ],
+          "sites": 101,
+          "physical_changes": [
+            58,
+            52,
+            43
+          ],
+          "score": 0.414306640625,
+          "complete": [
+            22,
+            22,
+            21
+          ],
+          "lost": [
+            3,
+            2,
+            2
+          ],
+          "gained": [
+            4,
+            2,
+            3
+          ],
+          "shift": {
+            "mean": 0.00341796875,
+            "low": -0.0036621093749999996,
+            "high": 0.010498046875
+          },
+          "challenged": 0.2552083333333333
+        },
+        "tester": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "frequencies": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            768
+          ]
+        }
+      },
+      "primary": {
+        "mean": -0.007731119791666666,
+        "low": -0.014567057291666666,
+        "high": -0.00146484375
+      }
+    },
+    "single": {
+      "policies": {
+        "base": {
+          "changes": [
+            5
+          ],
+          "sites": 5,
+          "physical_changes": [
+            5
+          ],
+          "score": 0.376953125,
+          "complete": [
+            18
+          ],
+          "lost": [
+            0
+          ],
+          "gained": [
+            0
+          ],
+          "shift": {
+            "mean": -0.000732421875,
+            "low": -0.001708984375,
+            "high": 0.0
+          },
+          "challenged": 0.328125
+        },
+        "supervised": {
+          "changes": [
+            1,
+            0,
+            0
+          ],
+          "sites": 1,
+          "physical_changes": [
+            1,
+            0,
+            0
+          ],
+          "score": 0.42203776041666663,
+          "complete": [
+            22,
+            23,
+            23
+          ],
+          "lost": [
+            1,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "shift": {
+            "mean": -0.0008138020833333334,
+            "low": -0.00244140625,
+            "high": 0.0
+          },
+          "challenged": 0.24869791666666666
+        },
+        "direct": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "physical_changes": [
+            0,
+            0,
+            0
+          ],
+          "score": 0.4228515625,
+          "complete": [
+            23,
+            23,
+            23
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            0,
+            0,
+            0
+          ],
+          "shift": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "challenged": 0.25
+        },
+        "league": {
+          "changes": [
+            60,
+            53,
+            45
+          ],
+          "sites": 101,
+          "physical_changes": [
+            60,
+            53,
+            45
+          ],
+          "score": 0.41389973958333337,
+          "complete": [
+            22,
+            21,
+            21
+          ],
+          "lost": [
+            3,
+            3,
+            2
+          ],
+          "gained": [
+            4,
+            2,
+            3
+          ],
+          "shift": {
+            "mean": 0.003011067708333334,
+            "low": -0.004638671875,
+            "high": 0.010498046875
+          },
+          "challenged": 0.2552083333333333
+        },
+        "tester": {
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "frequencies": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            768
+          ]
+        }
+      },
+      "primary": {
+        "mean": -0.008138020833333332,
+        "low": -0.014811197916666666,
+        "high": -0.002034505208333333
+      }
+    }
+  }
+}

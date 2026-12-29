@@ -3031,3 +3031,9 @@ The Spark verified 1,408 eligible training sites, 384 fresh installations and th
 The [game](rebuild.md#try-an-observation-without-measuring-alternatives) uses only the draft outcomes to construct a prompt. The [training join](../src/nanollm/workshop/rebuild_inputs.py) matched the three original machines to their positions on all 1,408 eligible Shims sites. Swapping direction within the four pairs would change the feedback on 1,041 sites. The original draft prompts took 379 or 380 tokens with the pinned GPT-OSS tokenizer. We used artificial feedback for the input-length check on the new sites.
 
 We tested ties, duplicate actions, the difference between an offered and an installed machine and the refusal to select from evaluation results. All 43 checks passed on Spark CPU, including the 48 PettingZoo action pairs on a synthetic failure and an already complete draft. No training or new physical outcomes entered these tests.
+
+## 2026-12-29 · Compare one request with batched inference
+
+The Spark twice reproduced the four paths in the [batch check](shims.md#what-changed-in-single-request-serving). Processing one request at a time changed 158 of the 768 self-play choices, including 60, 53 and 45 per seed. They touched 101 sites. Processing only the final block one prompt at a time changed four choices. The complete one-prompt route matched the earlier stand-alone example on the first site.
+
+On the same physical measurements the self-play score increased from 0.41089 to 0.41390 in single-request serving. The difference from supervision was still negative at −0.00814 (paired 90% interval −0.01481 to −0.00203). Eight site and seed pairs lost an all-eight success, nine gained one. The [choices](../reports/shim-batches.json) and [score comparisons](../reports/shim-batch-scores.json) leave the primary deployment fixed. No extra simulations, training or cloud charges.

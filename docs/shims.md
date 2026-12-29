@@ -212,6 +212,29 @@ python scripts/workshop/check_shim_batches.py score --download \
 
 This is a deployment check after evaluation. None of these alternative choices replace the committed decisions, enter training or determine which model to publish.
 
+### What changed in single-request serving?
+
+**The original run reproduced exactly at its original batch sizes.** We ran all four paths twice on the Spark and verified the [prediction record](../reports/shim-batches.json). The end-to-end single-request path also matched the separate call on site 0, including the base model's eight digit scores and every score from the first self-play pair.
+
+| Path | Self-play changes / 768 | Affected sites / 256 | Self-play score | Supervision score | Difference (paired 90% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `published` | 0 | 0 | 0.41089 | 0.42285 | −0.01196 (−0.02124 to −0.00326) |
+| `last` | 4 | 4 | 0.41073 | 0.42285 | −0.01213 (−0.02148 to −0.00342) |
+| `prefix` | 153 | 101 | 0.41431 | 0.42204 | −0.00773 (−0.01457 to −0.00146) |
+| `single` | **158** | **101** | 0.41390 | 0.42204 | −0.00814 (−0.01481 to −0.00203) |
+
+The [scores](../reports/shim-batch-scores.json) reuse the same physical tests for every calculation. A change counts one different action at one installation in one seed. All 158 changes in single-request self-play were different physical machines. Of the 768 site and seed pairs, eight lost an all-eight pass and nine gained one. The self-play score shifted by +0.00301 (90% interval −0.00464 to +0.01050). The three self-play seeds passed every start at 22, 21 and 21 installations in single-request serving.
+
+The unmodified model changed five answers out of 256. Supervision changed one in 768, losing one all-eight pass. Uniform-tester training and the learned tester kept every choice. Self-play scored below supervision in all four calculations. The intervals resample installations, holding the batch calculation and the fitted players fixed.
+
+Most sensitivity appeared when changing how many prompts went through the **first 35 blocks** at once. The crossing alone cannot identify the arithmetic operation responsible. To reproduce a particular decision use the recorded batch sizes or the saved scores. For [Rebuild](rebuild.md#how-will-we-tell-whether-learning-helped) the deployment plan uses one prompt at a time in all 36 blocks.
+
+To reproduce the four score comparisons on CPU with the release files from this checkout, run
+
+```sh
+python scripts/workshop/check_shim_batches.py score --download --verify
+```
+
 ## Run the mechanical panels
 
 The [schedule](../src/nanollm/workshop/shims.py) checks both independent draws against each other and the [earlier installation lists](../src/nanollm/workshop/two_drives.py). The repeats keep their original decisions and use the first 32 and 48 test installations. Each design at each site requires eight launches. When the rounded correction is zero in both directions the two corresponding action letters share the same measurements.

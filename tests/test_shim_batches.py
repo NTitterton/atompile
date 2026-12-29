@@ -122,3 +122,32 @@ def test_original_only(batches):
     assert out["published"]["primary"] == pytest.approx(primary)
     assert out["single"]["policies"]["league"]["complete"] == [21, 22, 20]
     assert out["last"]["policies"]["tester"]["frequencies"] == [0] * 7 + [768]
+
+
+def test_measured_shapes_and_scores(batches):
+    raw = json.loads(batches.REPORT.read_bytes())
+    recorded = json.loads(batches.SCORES.read_bytes())
+    ref = json.loads(batches.CHOICES.read_bytes())["scores"]
+    paths = batches.validate_routes(raw, ref, 256)
+    assert recorded["runs"] == batches.digest(batches.REPORT)
+    assert raw["script"] == batches.digest(Path(batches.__file__))
+    assert raw["decisions"] == batches.digest(batches.CHOICES)
+    assert raw["activations"]["1"] != raw["activations"]["8"]
+    assert recorded["data"] == guide.read()["editions"]["shims"]["manifest"]
+    assert set(paths) == set(recorded["panels"])
+    for group, actions in paths.items():
+        panel = recorded["panels"][group]
+        assert panel["primary"]["high"] < 0
+        for role in ("base", *pairs.ROLES):
+            info = panel["policies"][role]
+            keys = ["base"] if role == "base" else [f"{seed}-{role}" for seed in pairs.SEEDS]
+            changed = np.array([actions[k] != paths["published"][k] for k in keys])
+            assert info["changes"] == changed.sum(1).tolist()
+            assert info["sites"] == int(changed.any(0).sum())
+    s = recorded["panels"]["single"]["policies"]["league"]
+    assert s["changes"] == s["physical_changes"] == [60, 53, 45]
+    assert s["sites"] == 101
+    assert sum(s["lost"]) == 8 and sum(s["gained"]) == 9
+    keys = [f"{i}-league" for i in pairs.SEEDS]
+    for k in keys:
+        assert paths["single"][k][0] == np.argmax(raw["first"][k])
