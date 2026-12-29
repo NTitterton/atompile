@@ -3299,3 +3299,7 @@ The [49,280 repeated spring measurements](sectors.md#what-worked-on-the-new-gear
 ## 2026-12-29 · Check decision replay before allowing repeated edits
 
 The [Regrow scheduler and reader](regrow.md#how-can-anyone-replay-a-search) passed 26 focused tests on the Spark. We checked both real first menus with the Sectors tokenizer (675 tokens together), forced a simulated rejection to exercise the next menu, and used synthetic logits to test the resume and replay code. The original Sectors adapters and dataset passed their CPU recovery checks twice. Fresh GPT-OSS replay is still running on the Spark. No Regrow candidate scores entered these checks.
+
+## 2026-12-29 · Check the paired relaxation procedure
+
+We [checked the alternate path](sector-restarts.md#how-to-repeat-the-comparison) on the published unthinned control readings and artificial states. Eleven focused Spark tests passed. They include the reference switch, loss of a load probe, wrong forces, cancellation of a common change and transitions crossing the threshold in just one direction. The procedure preserves each unfinished zero separately and never uses it to calculate a slope.
