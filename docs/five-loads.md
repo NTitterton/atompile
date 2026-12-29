@@ -97,6 +97,8 @@ Intersect the passing speed designs with the [original isolated compliance grade
 
 Neither the isolated follower nor the rigid drive run models actual motion while the teeth flex. The [loaded contact study](loaded-mesh.md) allows the teeth to deform at individual angles. [Reconstruct any of these twelve pairs](gear-bodies.md#reconstruct-a-shape) or [recover the starts](gear-bodies.md#recover-a-launch-and-both-scores).
 
+On the hardest reverse start, [changing the setting by just 0.1%](brake-margin.md#what-changed-when-we-eased-the-brake) changed the result for spring-ring. Holding geometry fixed and swapping follower inertia reproduced the donor’s clearance margin in all 12 cases.
+
 ## Verify the published scores
 
 The 7,680 [stored launches](../reports/five-loads.json.gz) took 2,576,220,685 steps including 130,032,000 from the earlier study. Two separate passes recomputed the 240 specified starts on the Spark, 79,862,294 steps per pass. Both agreed exactly with the original launch records. They do not increase the number of observations.

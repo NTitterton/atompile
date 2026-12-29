@@ -3617,3 +3617,7 @@ When the starting drawing and neighbor both omitted the current displacement, th
 ## 2026-12-29 · Match eight local load sites on the reinforced gear
 
 Before applying a local force, the [three drawing inventories](rim-arcs.md) matched the load coordinates, hub and force vectors at every sector. Give each candidate both signs at 500 and 1,000 pN nm. Include its release after every signed probe. Use a separate, local compliance criterion based on displacement along the imposed load.
+
+## 2026-12-29 · Find how close a reverse start came to failing
+
+On one prescribed-speed reverse start, [spring-ring passed seven of nine brake settings](brake-margin.md#what-changed-when-we-eased-the-brake) at both timesteps. It missed at 924.075 pN nm after passing at 925. Spring-varied passed five settings and the reference all nine. Every inertia substitution reproduced the donor’s minimum frame and grade. Reversing the order of the 69 launches on the Spark reproduced the measurements. Retain the original Five Loads scores.

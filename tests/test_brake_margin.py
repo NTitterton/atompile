@@ -96,3 +96,28 @@ def test_published():
         assert row["physical"] == (row["key"][0] == row["key"][1])
         if row["closest"]:
             assert row["margin"] == pytest.approx(row["closest"]["r_over_sigma"] - 0.68, abs=1e-10)
+
+
+def test_repeated_substitutions():
+    if not m.OUTPUT.exists():
+        pytest.skip("Awaiting physical and substituted launches")
+    data = json.loads(m.OUTPUT.read_bytes())
+    rows = {tuple(row["key"]): row for row in data["records"]}
+    counts = data["summary"]["count_by_drawing"]
+    assert counts == {"reference": 9, "spring-ring": 7, "spring-varied": 5}
+    assert all(row["agree"] for row in data["summary"]["physical"])
+    assert sum(row["different_controls"] for row in data["summary"]["substitutions"]) == 8
+    for (name, donor, off, panel), row in rows.items():
+        closest = row["closest"]
+        assert (closest["driver_z"], closest["follower_z"]) == (1, 1)
+        assert row["result"]["failed"] == ([] if row["margin"] >= 0 else ["clearance"])
+        if name != donor:
+            control = rows[donor, donor, off, panel]
+            assert row["minimum"] == control["minimum"]
+            assert row["grade"] == control["grade"]
+            assert row["moment_Da_A2"] == control["moment_Da_A2"]
+            assert closest["delta_angstrom"] == control["closest"]["delta_angstrom"]
+    for key in counts:
+        a, b, c = (rows[key, key, 0, step] for step in ("5fs", "1.25fs", "0.625fs"))
+        assert a["grade"]["ok"] == b["grade"]["ok"] == c["grade"]["ok"]
+        assert abs(b["margin"] - c["margin"]) < 2e-8
