@@ -70,3 +70,20 @@ def test_mass_and_stiffness(study):
     s[-1]["valid"] = True
     s[0]["torque_eV_per_rad2"] *= 0.799
     assert run(s)["status"] == "below"
+
+
+def test_spring_selected_measurements(study):
+    import json
+
+    d = json.loads(Path("reports/body-endpoints.json").read_bytes())
+    assert study.run(None, d) == d
+    assert d["designs"] == study.PIN
+    for k in study.NAMES:
+        r = d["results"][k]
+        assert len(r["trials"]) == 5
+        if r["verdict"]["status"] != "unresolved":
+            assert all(p["refined"]["valid"] for p in r["trials"])
+            assert all(p["valid"] for p in r["stiffness"]["final"])
+    d["results"]["ring"]["verdict"] = {"status": "edited"}
+    with pytest.raises(ValueError, match="Changed measurements"):
+        study.run(None, d)

@@ -48,7 +48,33 @@ Changing the parent selection led to different openings. The regular search move
 | Regular | 125 | 2492 | 122,643.563 | 10.04% | 422 | 60.02% |
 | Varied | 265 | 2020 | 122,318.586 | 10.28% | 384 | 66.05% |
 
-Both scores fall short of 80%. Changing the longer spring weight to 0.1 or 0.5 keeps the same ordering and moves each by less than 0.3 percentage point. All 1,000 eligible proposals across the five blocks gave a balanced spring solution. The [recorded choices](../reports/body-screen.json) fix both new geometries before evaluating the [atomistic stiffness](../scripts/workshop/check_bodies.py). A larger spring score is a prediction. We need the new measurements to judge it.
+Both scores fall short of 80%. Changing the longer spring weight to 0.1 or 0.5 keeps the same ordering and moves each by less than 0.3 percentage point. All 1,000 eligible proposals across the five blocks gave a balanced spring solution. The [recorded choices](../reports/body-screen.json) fix both new geometries before evaluating the [atomistic stiffness](../scripts/workshop/check_bodies.py). The following comparison uses both choices.
+
+## Did the better spring score predict the stiffer gear?
+
+**It picked a better design in each family and got the order between families wrong.** In the [new atomistic measurements](../reports/body-endpoints.json) the regular design kept 61.53% of the original stiffness. The varied one kept 58.07%. The latter was 325 Da lighter but 5.61% less stiff than the new regular design. Neither met the 80% target.
+
+| Shape | Pair mass, Da | Spring prediction | Measured at ±0.1° | Measured at ±0.2° | Change from first design in family |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Regular, first | 122,569.712 | 56.27% | 58.78% | 58.77% | — |
+| Regular, new | 122,643.563 | 60.02% | **61.53%** | 61.49% | +4.67% |
+| Varied, first | 122,686.300 | 45.62% | 45.19% | 45.17% | — |
+| Varied, new | 122,318.586 | 66.05% | **58.07%** | 58.08% | +28.51% |
+
+The last column measures the relative change in stiffness at ±0.1°. The new varied design saves a further 367.714 Da and gains 12.88 percentage points of the original stiffness. The regular design gains 2.74 points but adds 73.851 Da. These are paired searches with one common seed.
+
+The spring score is especially optimistic about the new varied design, overestimating it by 7.97 percentage points. Those springs were applied at the drawing positions. The atomistic solver allows relaxation and includes the hydrogen caps, changes of bond angle and additional interactions. We have not isolated the source of the error. The [next experiment](body-topology.md) allows direct edits to the carbon sites and again checks every selected design.
+
+### How the measurements were checked
+
+[Both new designs were public](https://github.com/NTitterton/atompile/commit/14b184037287612092439dfc3ed76cb40a042590) before the atomistic runs. Two of the ten initial solves missed the first force target. Every endpoint met the stricter 0.000025 eV/Å threshold after refinement. The largest additional site displacement was under 0.000194 Å. No original bond was lost by the contact check. The count of extra close pairs remained three C–C, 28 C–H, and 22 or 23 H–H per endpoint. The energy and torque estimates of stiffness differed by at most 0.24%. A full repeat on the same Spark matched the recorded results.
+
+```sh
+python scripts/workshop/check_bodies.py --check reports/body-endpoints.json
+python scripts/workshop/check_bodies.py --verify reports/body-endpoints.json
+```
+
+The first command checks the stored forces, angles, choices and summaries without a new simulation. The second repeats the [same LAMMPS build and procedure](body-cuts.md#why-there-are-two-twist-reports), including the initial attempts.
 
 ## Reproduce the choices
 

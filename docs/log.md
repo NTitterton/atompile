@@ -3137,3 +3137,7 @@ While both new ellipse designs undergo the static checks, we set up a [site-by-s
 ## 2026-12-29 · Fix six sets of atom edits before measuring stiffness
 
 All [six searches](body-topology.md#six-designs-selected-for-the-twist-test) repeated exactly on the Spark. Of 3,072 attempts, 465 met the geometry and mass requirements and 767 were intermediate steps. After 9 to 13 edits the selected bodies retained 54.13% to 54.84% of the original spring score with a fixed map and 78.52% to 79.09% with an updated map. These are predictions. All six are below the mass limit and will receive the full five-angle check. All 24 focused tests passed including the original body fixtures.
+
+## 2026-12-29 · Measure the new regular and varied openings
+
+The [full atomistic test](body-response.md#did-the-better-spring-score-predict-the-stiffer-gear) retained 61.53% and 58.07% of the original stiffness for the two new drawings. Both improved on their predecessors. Expecting the varied drawing to beat the regular one was wrong. The regular version was stiffer at both amplitudes. Neither met 80%. Two initial endpoints missed the first force criterion, all ten reached the stricter target after refinement and all records matched a new calculation on the same Spark. The 25 focused checks passed.
