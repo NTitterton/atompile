@@ -86,3 +86,50 @@ The prompt shows the cuts, coordinates and register of every permitted machine. 
 - The `candidate` field numbers physically distinct machines from zero in order of first occurrence. When A and B coincide, both have physical index 1. Then C has physical index 2 and installed index 3.
 
 A game row stores seven sets of eight measurements. For a screening or training row, `game.matrix(row)` gives the 6 by 8 table of **rewards after selection**. It rejects all three evaluation panels. The draft can have a different verdict at 5 fs. Its original feedback remains in the prompt even then.
+
+## Prepare the players
+
+The [batch check](shims.md#where-do-the-batches-first-differ) motivated an implementation choice before this fit. Process one request at a time through the frozen first 35 blocks, including on the training set. Right-pad every prompt to 384 with token 199999. Keep the optimizer batch at 16 in the trainable block. Score each fresh request in isolation through **all** blocks. The [player code](../src/nanollm/workshop/rebuild_fit.py) records the exact prompt bytes through hashes of the text and token arrays. After scoring, two requests that report identical feedback before and after the direction swap must have identical logits.
+
+The 1,408 training drafts already exist in [Shims](shims.md#use-the-training-games). They take 534,152 tokens and the longest takes 380. Of these drafts, 1,301 would receive another attempt. The training input to block 36 occupies 3,114,270,720 bytes in bfloat16. A temporary cache allows the GPU to compute it while the CPU measures the four new alternatives. The cache contains no target labels. The fit verifies its hash, code, vocabulary, Torch and CUDA versions and matches its inputs to all seven measurements per site. Omit `--cache` on `fit` to build the inputs in memory instead.
+
+### Run the three stages
+
+Use the [checkout and native build](../AGENTS.md#checks) and the [Spark model environment](training.md#run-one-design-on-the-spark) with the pinned GPT-OSS-120B checkpoint. Use the project root as the working directory. These are the commands for a new run, starting before the training measurements. A checkout containing existing measured reports will verify their contents instead of overwriting them. A new machine or a new fit can produce different files. Use a separate working copy and retain all original commitments.
+
+```sh
+atompile download shims --table games train --limit-mb 10
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/workshop/rebuild.py train --workers 4
+python scripts/workshop/rebuild.py train --verify
+
+cache=runs/rebuild-prefix
+python scripts/workshop/rebuild_players.py prefix --cache "$cache"
+python scripts/workshop/rebuild_players.py prefix --cache "$cache" --verify
+python scripts/workshop/rebuild_players.py fit --cache "$cache"
+python scripts/workshop/rebuild_players.py fit --verify
+```
+
+Use `--reserve-gb` for the filesystem receiving each output and `--checkpoints` for a nondefault checkpoint root. With an active inference service on the Spark, use `--guard-service` for GPU work. The two `--verify` calls after the cache and fit read files and run on CPU. The training check reconstructs the example order, supervision targets, simultaneous losses, regularization, reward and per-epoch counts from the logged scores. It does not rerun backpropagation.
+
+1. Publish the training and fit reports. Set `FIT` to the SHA-256 of `reports/rebuild-fit.json`.
+2. Measure the draft and compute all proposals. Publish the opening report and `reports/rebuild-choices.json`. Set `PROPOSALS` to the SHA-256 of that choices file.
+3. Measure the screen and retain each policy’s better machine. Publish the screen report and `reports/rebuild-final.json`. Set `FINAL` to the SHA-256 of that final file. Only then measure the evaluation panels.
+
+```sh
+python scripts/workshop/rebuild.py opening --seal "$FIT" --workers 4
+python scripts/workshop/rebuild_players.py propose
+python scripts/workshop/rebuild_players.py propose --verify
+
+python scripts/workshop/rebuild.py screen --seal "$PROPOSALS" --workers 4
+python scripts/workshop/rebuild_players.py retain
+python scripts/workshop/rebuild_players.py retain --verify
+
+for panel in test refine endurance
+do
+  python scripts/workshop/rebuild.py "$panel" --seal "$FINAL" --workers 4
+  python scripts/workshop/rebuild.py "$panel" --seal "$FINAL" --verify
+done
+```
+
+The proposal and retention checks recover each action from the saved raw scores. The tester uses the difference between its own eight digit scores and those of the frozen model in float32. `retain` needs no GPU. The code checks file contents by digest. Publication times are separate evidence of the order in which the three choices became public.

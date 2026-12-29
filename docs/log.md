@@ -3043,3 +3043,9 @@ On the same physical measurements the self-play score increased from 0.41089 to 
 The [prefix trace](shims.md#where-do-the-batches-first-differ) tested the first eight Shims prompts on the Spark. Reversing row order left every measured real position identical. Replacing the right padding changed 316 of 2,771 real positions after the first block, with no change in their attention outputs or expert assignments there. Processing them one prompt at a time also changed the first attention output.
 
 A [first-block intervention](../scripts/workshop/shim_dispatch.py) exchanged just the expert assignments at 301 padding positions and reproduced the full padding change on real tokens. Changing just their values and weights with fixed assignments changed none of those outputs. These tests isolate an effect of grouping in this stack. They do not generalize to every cause of numerical drift. Both GPU reports matched second runs on the same Spark, and all 28 focused CPU checks passed.
+
+## 2026-12-29 · Match training prompts to deployment conditions
+
+The [new training path](rebuild.md#prepare-the-players) uses a fixed width of 384 and one input per call through the frozen blocks. The 16-example optimizer batch stays the same as in Shims. We checked every next-token boundary on 1,408 eligible Shims drafts, totaling 534,152 tokens. The same check used synthetic observations at the 384 fresh sites.
+
+All 52 focused tests passed on the Spark CPU, including synthetic optimizer forks, a stopped and resumed fit, damaged files and direction swaps. These are code checks. The numerical comparison on the training repeats will determine whether to use the fit.
