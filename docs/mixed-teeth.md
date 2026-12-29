@@ -201,3 +201,24 @@ python scripts/workshop/tooth_counts.py --verify
 ```
 
 The counts use no data from finer angular grids, motion or flexible contact. They concern designs at one specified mounting and the same two signed loads used to select the pattern.
+
+## What changes when a cut changes?
+
+Changing two carbon sites and their caps can change the forces on the driver. It can also rotate the entire follower to a new equilibrium. To separate these effects we can measure one gear at the other's position.
+
+This [diagnostic](../src/nanollm/workshop/tooth_change.py) deliberately starts where earlier results were extreme. For each of the two sensitive substitutions above and each load sign, take the largest increase in squared error on the original grid. That fixes four windows around indices 234, 214, 250 and 231 respectively. In each window, check the center and four positions on each side at intervals of 1/128 driver pitch. Rebuild all four tooth variants, holding the other fifteen cuts fixed. These 144 profiles give a local explanation. They are not an independent evaluation of the selected pattern.
+
+At each of these angles, evaluate the full drawing at 5,601 candidate lags. Examine the connected range containing zero. Search for sign changes in net torque, check which ones restore the follower and refine each bracket separately. Compare the seated poses selected at 1,401, 2,801 and 5,601 lags. Retain all brackets and failed seats. Very narrow wells could still fall between sampled positions.
+
+Call cut 3 the original and cut 2 the replacement. Let A and B be their respective seated output angles. Evaluate both gears at both A and B while keeping the driver fixed.
+
+1. Replace the cut at A. Then move the replacement to B.
+2. Move the original to B first. Then replace the cut there.
+
+Both paths must give the same total change in input reaction. The [analysis](../src/atompile/tooth_change.py) averages the two fixed-angle changes to estimate the local contribution. Average the two moves in angle to obtain the contribution of reseating. The difference between the local changes reports how much the answer depends on the order of these operations. Also sum the torque from each isolated group of twelve atoms. At a fixed pose its change must explain the entire difference. A fixed pose off equilibrium is a diagnostic calculation, with no assumption that the tooth could operate there.
+
+```sh
+python scripts/workshop/tooth_change.py --check
+```
+
+The check uses only the stored data. To measure again in a new location, pass fresh paths to `--out` and `--readings` with `--record`, then replay with `--verify`. Finite differences of bare contact energy check both holding torques, including those away from equilibrium.

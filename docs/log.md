@@ -3443,3 +3443,7 @@ We [counted patterns](mixed-teeth.md#how-common-is-a-better-pattern) at several 
 ## 2026-12-29 · Try all four cuts at a tooth
 
 The [pattern editor](../examples/assembly/patterns.html) combines the common core with any of four tip groups at each site. The Spark rebuilt it twice and checked positions, bonds, scores and center shifts for the 20 named assignments. The two editor checks and 13 census tests passed. An offline check of the controls in light and dark themes covered switching tooth 8, changing direction, restoring the original pixels, rejecting a malformed string, flagging the largest imbalance and exporting a [comparison image](../examples/assembly/patterns.png). The page computes scores on the original stationary search grid.
+
+## 2026-12-29 · Separate the changed tip from the new seated angle
+
+We fixed [four exploratory windows](mixed-teeth.md#what-changes-when-a-cut-changes) from the original stationary search before running the finer local diagnostics. They isolate two interventions at two load signs. Measure the moment at the shaft from the entire gear and from the twelve affected sites, then compare each cut at each of the four seated lags. All 33 implementation, contact and census checks passed on the Spark.
