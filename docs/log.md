@@ -3179,3 +3179,7 @@ Both full searches repeated on the Spark. Of 3,072 further attempts, 385 changed
 ## 2026-12-29 · Apply the original load cycle to the new nominations
 
 The [measurement code](lighter-gears.md#measure-the-nominees) uses the same rim, shaft, solver, nine loads and recovery checks on the twelve new bodies. All 27 focused tests passed on the Spark, including duplicate nominations, a missing candidate, a numerically unresolved result and a group without any qualifying design.
+
+## 2026-12-29 · Fix the Rebuild players
+
+The [Rebuild fit](rebuild.md#what-did-the-designers-learn-on-the-training-games) used 45,056 new launches for 1,408 training sites. Which retry the designer chose mattered for the score on 644 of them. We fitted three seeds on the Spark and verified the objectives and hashes of all twelve adapters on its CPU. Every tester preferred reverse from rest under steady torque. The mean training score was 0.45891 after supervision and 0.46012 after self-play. We fixed the players before measuring any fresh opening draft.

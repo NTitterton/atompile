@@ -299,3 +299,29 @@ python scripts/workshop/rebuild_view.py --archive artifacts/experiments/rebuild 
 Open `examples/assembly/rebuild.html` locally. Choose a site, a rule and a grade. The first screen fixes which machine to install. Changing the grade leaves that choice in place. Trying a letter shows what the same screen would do with that offer. A draft that passes all eight never uses a retry. The last table always shows the original aggregate results, including when you swap the directions in a single model input.
 
 Under **Measurement**, select the kept or rejected build, then a start. A failed launch shows the recorded reasons. A passing one shows the work at the brake and the supply. The drawing uses the measured seating phase. Coordinates round to the nearest 0.0025 Å and phase to 0.0000125 tooth for display. An unseated run has no drawing. The downloadable request keeps the original settings for `nanollm drives`. Its default rerun uses 5 fs over 16 pitches even if you select another grade in the viewer.
+
+## What did the designers learn on the training games?
+
+**The largest change was in the proposals.** On the training questions the base GPT-OSS model chose A 1,393 times out of 1,408. Every trained designer favored the two options near a shaft spacing of 81.12 Å. Every trained tester gave its highest probability to reverse from rest under steady torque on every training question.
+
+The [training run](../reports/rebuild-train.json) added 45,056 physical launches for C through F and 1,516,129,960 steps. The draft, A and B reused Shims measurements. The draft passed all eight starts on 107 installations, leaving 1,301 eligible for a retry. On 646 installations some retry improved on the draft. On **644** the choice among A through F changed the score after the retention rule. Those are the informative examples for supervision.
+
+| Policy or rule | Mean training score | Installations passing all eight |
+| --- | ---: | ---: |
+| Draft alone | 0.40736 | 107 |
+| Base GPT-OSS | 0.45543 | 204 |
+| Best fixed retry, D | 0.45783 | 200 |
+| Supervised | 0.45891 | 200 / 203 / 203 |
+| Uniform tester | 0.45956 | 206 / 203 / 203 |
+| Self-play | 0.46012 | 200 / 211 / 205 |
+| Best retry with hindsight | 0.53809 | 365 |
+
+The three trained rows use mean scores across seeds 2731503, 2731504 and 2731505. Counts in each row use that order. All of these scores include the draft when it was kept. The training scores differ little across the learning methods. They say nothing yet about the primary comparison on new installations.
+
+### Training cost and checks
+
+- The Spark processed 1,408 distinct prompts containing 534,152 tokens, with a maximum of 380. Computing the frozen inputs took 3,201 seconds.
+- Each seed used 164 supervised updates. Two branches then used 528 updates each, one with a uniform tester and one with a learned tester. The latter updates both players each time. The twelve adapters had 331,776 trainable parameters apiece.
+- Fitting and scoring with the cached inputs took 298 seconds with 9.77 GB peak PyTorch GPU allocations. This excludes input preparation, simulation and verification. The [fit report](../reports/rebuild-fit.json) gives every adapter digest, objective and training trace check. The CPU audit repeated successfully on the Spark.
+
+These reports fix the policies before testing the first draft on any of the 384 new installations.
