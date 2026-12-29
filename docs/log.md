@@ -3167,3 +3167,7 @@ In the [new exercise](compliance.md) a follower must move 0.020° to 0.040° in 
 ## 2026-12-29 · Continue cutting below the original mass limit
 
 The [lighter gear search](lighter-gears.md) lets each method continue from the same three bodies that already meet the 90% mass budget. It will use 3,072 attempts and three stiffness ranges for selecting candidates. Only the existing two-cycle test will determine whether a nominated design bends and returns as required. Short prefixes checked the geometry and rejection behavior. All 17 focused checks passed. The full static tests on the original six choices and the first compliance runs are still in progress.
+
+## 2026-12-29 · Compare six shapes atom by atom
+
+We measured five twist angles on each of the [six chosen designs](body-topology.md#did-updating-the-map-help) and repeated all thirty on the Spark. Each updated design retained over 23 percentage points more stiffness than its fixed counterpart. The best retained 72.87%. At twice the angle the torque and energy checks disagreed on that same drawing. The [cut sequences](../examples/assembly/evolution.html) now show the measured results, all intermediate atom edits and the spring field. All 29 focused tests passed. We checked each sequence, view and export in light and dark themes.

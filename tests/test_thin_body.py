@@ -75,3 +75,35 @@ def test_paired_by_seed(check):
     assert diff["measured"] == pytest.approx([0.15, 0.15])
     d["fixed"]["3"] = {"status": "missing"}
     assert check.paired(d, 3) is None
+
+
+def test_thirty_relaxations(check):
+    import json
+
+    source = Path("reports/body-paths-twist.json")
+    assert (
+        check.test.initial.digest(source)
+        == "2753040467789900a21529e5bf43b0a55f8e5cee23be3852cd0440dd5ef26180"
+    )
+    doc = json.loads(source.read_bytes())
+    assert check.run(None, doc) == doc
+    measurements = doc["measurements"]
+    assert len(measurements) == 6
+    assert all(len(q["trials"]) == 5 for q in measurements.values())
+    assert all(r["refined"]["valid"] for q in measurements.values() for r in q["trials"])
+    assert all(r["status"] == "below" for a in doc["decisions"].values() for r in a.values())
+    for score in doc["updated_minus_fixed"].values():
+        assert 0 < score["mass"] < 0.002
+        assert min(score["measured"]) > 0.23
+    # Force slope and energy curvature disagree at the wider angle on one drawing.
+    mismatch = [
+        (name, seed, r["half_width_deg"])
+        for name, searches in check.selection()["searches"].items()
+        for seed, search in searches.items()
+        for r in measurements[search["choice"]["carbon_sha256"]]["stiffness"]["final"]
+        if r["relative_difference"] > 0.002
+    ]
+    assert mismatch == [("updated", "240318", 0.2)]
+    doc["updated_minus_fixed"]["240318"]["measured"][0] += 0.01
+    with pytest.raises(ValueError, match="Different report"):
+        check.run(None, doc)

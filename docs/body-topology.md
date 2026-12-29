@@ -1,5 +1,7 @@
 # Can a gear body evolve without a template?
 
+[Compare the six designs](#did-updating-the-map-help) · [Open the cut sequences offline](../examples/assembly/evolution.html) · [Recover the atoms](#reproduce-the-selected-atom-sets)
+
 The [previous search](body-response.md) let a designer move and stretch a small number of ellipses. The next experiment starts from the same stock and no proposed openings. It can remove any of the 3,100 allowed carbon atoms in three dimensions. It can make a hole, widen an existing gap or thin a surface. Nothing specifies a rib count, symmetry or a preferred appearance.
 
 **When deciding which atoms to remove next, does it help to recalculate how deformation travels through the remaining body?** Compare two searches that use the same number of proposals, same starting drawing, same stiffness objective and same acceptance checks.
@@ -95,3 +97,34 @@ print(len(follower.atoms), len(follower.bonds), follower.inertia)
 ```
 
 The arrays include hydrogens. Each bond joins two zero-based site indices on its own finished rotor. Keep [the original CAD license](../third_party/Diamond_Machine_Parts.LICENSE) with exports.
+
+## Did updating the map help?
+
+**Yes on all three seeds.** At almost the same mass, the updated designs kept 23.2 to 26.3 percentage points more of the original stiffness. Each also beat the best of the four [ellipse designs](body-response.md#did-the-better-spring-score-predict-the-stiffer-gear), which kept 61.53%. The fixed maps did worse than three of those four. None of the ten lighter gears kept 80%.
+
+[![An uncut H16 body and two choices for seed 240317. The middle gear lost two direct spokes. The right one kept six and has two new openings.](../examples/assembly/evolution.png)](../examples/assembly/evolution.html)
+
+*The teeth are outside this crop. Orange marks the new cut edges. The masses include the unchanged driver. [Follow the cuts in order](../examples/assembly/evolution.html) in a local checkout. Try the spring energy view on the last few cuts. The map shows the calculated spring energy on the displayed shape, including when the search used the initial map to choose the next cut.*
+
+The [six choices and test code](https://github.com/NTitterton/atompile/commit/9e781b02bd865ff237fcb0975628fcb26cd51d34) were public before measurement. Each entry compares the change in holding torque between the two opposite angles with the same change on the reference body. The first angle range determines the result.
+
+| Seed | Fixed ±0.1° | Updated ±0.1° | Gain in points | Fixed ±0.2° | Updated ±0.2° |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 240317 | 46.38% | 69.81% | +23.43 | 46.40% | 69.86% |
+| 240318 | 46.54% | 72.87% | +26.33 | 46.52% | 70.70% |
+| 240319 | 45.92% | 69.16% | +23.23 | 45.93% | 69.17% |
+
+The spring model was optimistic for **every** design. It also underestimated how much the updated results would vary. The three spring predictions spanned 0.57 percentage point. The measured values spanned 3.71 points. The visible pattern of six connected spokes and curved cut edges emerged under these constraints. The starting carbon lattice, protected rim and hub already restricted what the search could produce.
+
+### Where did the two stiffness estimates disagree?
+
+The [thirty endpoints](../reports/body-paths-twist.json) all met the force and contact criteria after refinement, including six that missed the first stop target. No original bond left the distance limits. Extra close contacts remained, including 2 to 3 C–C, 28 to 29 C–H and 22 to 36 H–H pairs. The largest additional displacement during refinement was 0.000482 Å or less. Repeating the full calculation on the same Spark gave the same results.
+
+For 11 of the 12 angle pairs there was less than 0.13% relative difference between the torque slope and the energy curvature. The exception was **updated 240318 at ±0.2°**. There the torque slope was 13,440 eV/rad² and the energy estimate was 22,800 eV/rad², a 69.6% difference. Both methods gave about 13,850 eV/rad² at ±0.1°. The larger range needs a closer look because each angle started independently from the drawing. Converged forces alone cannot show that the five solutions follow the same deformation path.
+
+```sh
+python scripts/workshop/check_topology.py --check reports/body-paths-twist.json
+python scripts/workshop/body_paths_view.py --verify
+```
+
+The first command reconstructs the comparisons from the saved measurements. To repeat all the relaxations use `--verify` with the [same LAMMPS installation](body-cuts.md#why-there-are-two-twist-reports). The second command rebuilds every displayed step and checks the offline file. See also the [test under load](compliance.md) and the [search for lighter gears](lighter-gears.md).

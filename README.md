@@ -13,7 +13,7 @@ nanoLLM trains **GPT-OSS-120B** to design hydrocarbon gears and nanotube bearing
 <details>
 <summary>More offline examples</summary>
 
-[Compare three gear bodies](examples/assembly/body.html) · [Read the 10% mass challenge](docs/body-cuts.md) · [Inspect six designs for one motor](examples/assembly/learned.html) · [Turn 73,560 atoms](examples/large/assembly.html) · [Estimate a turn](docs/fast-turns.md#try-an-estimate) · [Watch the shaft reverse](examples/bevel/shaft.html) · [Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
+[Watch the cuts change a gear](examples/assembly/evolution.html) · [Compare three gear bodies](examples/assembly/body.html) · [Read the 10% mass challenge](docs/body-cuts.md) · [Inspect six designs for one motor](examples/assembly/learned.html) · [Turn 73,560 atoms](examples/large/assembly.html) · [Estimate a turn](docs/fast-turns.md#try-an-estimate) · [Watch the shaft reverse](examples/bevel/shaft.html) · [Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
 
 </details>
 
@@ -26,6 +26,8 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 | **Environment** | Play against frozen policies, revise a mounting after a failed test or design both rotors | [Repair a machine](docs/repairs.md#make-two-edits-on-a-cpu) · [Test a motor on CPU](docs/motor-league.md#test-a-repair-with-a-constant-motor) · [Inspect closest contact](examples/assembly/contact.html) · [Live assembly game](examples/drive/README.md#simulate-your-own-assemblies-during-play) · [Gymnasium and PettingZoo](examples/drive/README.md#gymnasium-and-pettingzoo) · [Designer vs tester](docs/stress-play.md#play-the-training-game-from-machines-v1) · [Right-angle bearings](docs/bevel.md#play-the-bearing-game) · [Geometry programs](docs/synthesis.md) · [Motion tests](docs/motion.md) |
 
 ## What worked
+
+**Can we cut 10% of the mass and keep 80% of the stiffness?** The best of ten lighter gears [kept 72.87% in a static twist test](docs/body-topology.md#did-updating-the-map-help). Recomputing which parts of the gear carry load after each cut kept all six spokes connected and consistently beat using a fixed map. This search used a spring model. [See the shapes](examples/assembly/evolution.png).
 
 **With prescribed speed, one design from GPT-OSS self-play improved reliability and the fraction of input work reaching the brake.** The [fixed S8–H16 transmission](docs/permanent.md#which-machine-worked-on-new-installations) passed every start on **149 of 192 new installations**, compared with **124** for the best starting machine. The two used the same teeth. On the 626 starts that both passed, the self-play mounting used 11.8% less input and delivered 2.1% less load work. The fraction reaching the load rose from 62.08% to 68.90%. [Smoother motion](docs/permanent.md#does-this-account-for-the-other-installations) explains most of the small drop in load work.
 

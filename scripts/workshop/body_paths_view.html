@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Cut by cut · H16 · nanoLLM</title>
+<style>
+:root{--ink:#182e35;--muted:#4c6168;--paper:#f8f8f5;--line:#c8d3d1;--active:#006561;--surface:#edf1ed;--shade:#247c83;--light:#bed8d8;--orange:#db692b;--cool:#3877b7;--mid:#47aca3;--heat:#ffa33d}
+@media(prefers-color-scheme:dark){:root{--ink:#eaf2f1;--muted:#acc0c1;--paper:#10191d;--line:#34494e;--active:#7bdacf;--surface:#192a30;--shade:#4db0b6;--light:#cfe7ee;--orange:#ff9e53;--cool:#70a5e7;--mid:#69c3b3;--heat:#ffb458}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{max-width:1440px;padding:clamp(16px,3vw,46px);margin:auto}
+p,h1,h2,dl,dd{margin:0}
+h1{font-size:clamp(29px,3.2vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1.12}
+h2{font-size:clamp(18px,1.5vw,23px);font-weight:570;letter-spacing:-.025em}
+.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:650;color:var(--active);margin-bottom:10px}
+header p:last-child{max-width:78ch;margin-top:10px}
+.tools,.terms,footer,.split,.track,.control{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.tools{border-block:1px solid var(--line);padding:14px 0;margin-top:22px}
+label,select,button{font:inherit;font-size:14px;font-weight:540}
+select,button{color:var(--ink);background:var(--paper);border:1px solid var(--line);min-height:42px;padding:6px 10px;border-radius:6px;max-width:100%}
+button:enabled:hover,select:hover{background:var(--surface)}
+button:disabled{opacity:.5}
+.tools>button{margin-left:auto;color:var(--active)}
+label{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;min-width:0}
+.terms,footer,.track,details,dt,.brief,.meta{font-size:14px;color:var(--muted)}
+.terms{margin:14px 0 23px;gap:8px 18px}
+.terms>span{display:inline-flex;align-items:center;gap:7px}
+.terms .swatch{height:11px;width:11px;border-radius:50%;background:var(--shade)}
+.terms .bar{width:min(145px,25vw);height:10px;background:linear-gradient(90deg,var(--cool),var(--mid) 56%,var(--heat))}
+#scale{margin-left:auto}
+#group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,46px)}
+article{min-width:0}
+.split{justify-content:space-between;gap:4px 10px;align-items:baseline}
+.meta,output,dd{font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1;margin:6px auto 12px;max-width:670px}
+.track{gap:5px 12px;min-height:44px;margin-bottom:8px}
+.track input{flex:1;min-width:48px;max-width:100%;accent-color:var(--active);height:32px;margin:0}
+.track output{font-size:14px;white-space:nowrap}
+.track button{min-height:38px;padding:5px 8px}
+dl .split{padding:7px 0;border-bottom:1px solid var(--line)}
+dd{font-size:15px;font-weight:550}
+dd strong{color:var(--active);font-weight:650}
+.brief{padding-top:12px}
+#note{font-size:15px;max-width:85ch;margin:26px 0}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+a{color:var(--active);text-underline-offset:3px}
+details{margin-top:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:95ch}
+[hidden]{display:none!important}
+@media(max-width:880px){
+#group{grid-template-columns:minmax(0,1fr);max-width:552px;margin:auto;gap:38px}
+.tools{gap:10px 12px}
+.tools>button,#scale{margin-left:0}
+#scale{width:100%}
+.terms{gap:7px 16px}
+h2{font-size:21px}
+canvas{max-width:520px}
+}
+@media(max-width:480px){.tools label{width:100%;justify-content:space-between}.tools select{flex:1}.tools label span{min-width:47px}.terms{font-size:13px}}
+@media(pointer:coarse){select,button,.track button,.track input{min-height:44px}}
+@media print{.tools,.track button,.track input,footer,details{display:none}#group{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">nanoLLM &nbsp; / &nbsp; AtomPile &nbsp; / &nbsp; H16</p>
+<h1>Where can a gear lose weight?</h1>
+<p>Same teeth, same shaft, 10% less mass to work with. Follow the cuts in the sixteen-tooth gear and compare what the springs predicted with the stiffness measured in an atomistic simulation.</p>
+</header>
+<div class="tools">
+<label><span>Study</span><select id="study"></select></label>
+<label><span>View</span><select id="view">
+<option value="body">Body and rim</option><option value="openings">Opening detail</option><option value="gear">Whole gear</option><option value="tilt">Tilted</option><option value="back">Reverse face</option>
+</select></label>
+<label><span>Show</span><select id="layer"><option value="edges">Cut edges</option><option value="atoms">Elements</option><option value="energy">Spring energy</option></select></label>
+<button type="button" id="save">Save comparison ↓</button>
+</div>
+<div class="terms" aria-live="polite">
+<span id="elements"><i class="swatch"></i>Carbon</span>
+<span id="hydrogen"><i class="swatch" style="background:var(--light)"></i>Hydrogen</span>
+<span id="fresh"><i class="swatch" style="background:var(--orange)"></i>New hydrogen and its carbon</span>
+<span id="energy" hidden>Low <i class="bar"></i> High · editable carbon sites</span>
+<output id="scale"></output>
+</div>
+<section id="group" aria-label="Three gear bodies"></section>
+<p id="note" aria-live="polite"></p>
+<details>
+<summary>What the measurements mean</summary>
+<p>The finished mass includes the unchanged S8 driver. Both stiffness rows compare the H16 follower with the same starting drawing. The original already has modified teeth. Both tests hold the hub fixed within 1 nm and twist the rim beyond 4 nm. The spring calculation uses only carbon. The atomistic result comes from the change in holding torque between −0.1° and +0.1° in LAMMPS with AIREBO. Only the original and the selected drawings have atomistic tests. This static comparison cannot establish a working load, fatigue life or efficiency.</p>
+<p>Direct spokes count the six original supports between radii of 3.2 and 3.6 nm that still connect to the shaft through carbon bonds without the outer ring. A gear with fewer direct spokes is still connected through its rim.</p>
+<p>The energy view displays the carbon springs on the current drawing, even if the search kept its original map. Each link shares its weighted squared extension equally between both endpoints. The color scale is logarithmic, from 0.002 to 0.2 Å² per site, clipped at the ends. Gray carbons are outside the region open to edits. Hydrogen is hidden in this view. The colors describe the approximate spring network and have no absolute energy calibration.</p>
+<p>Atoms appear at their design coordinates before relaxation, rounded to the nearest 0.002 Å. Sphere radii are illustrative. Each slider follows actual accepted parents of the chosen design. Steps need not remove the same amount of material. Cut 0 is the reference drawing. Opening detail hides the rim and can make attached material appear disconnected. Use Body and rim or Whole gear to follow those paths.</p>
+</details>
+<footer>
+<a href="../../docs/body-topology.md">Site cuts</a>
+<a href="../../docs/body-response.md">Spring-guided openings</a>
+<a href="../../docs/body-cuts.md">First openings</a>
+<a href="../../reports/body-topology.json">Selected carbon IDs</a>
+<span>Derived from Tom Moore’s Diamond Machine Parts</span>
+</footer>
+<details><summary>Source license</summary><pre>{{CREDIT}}</pre></details>
+</main>
+<script id="data" type="application/json">{{BODIES}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),raw=JSON.parse(el("data").textContent);
+const dark=matchMedia("(prefers-color-scheme: dark)");
+const choice=el("study"),view=el("view"),layer=el("layer");
+const pct=value=>(value*100).toFixed(2)+"%";
+const mass=q=>(q.mass/1e6).toFixed(3)+" kDa";
+const n=value=>value.toLocaleString("en-US");
+const shade=()=>dark.matches;
+const paper=()=>shade()?"#10191d":"#f8f8f5";
+const ink=()=>shade()?"#eaf2f1":"#182e35";
+const dim=()=>shade()?"#b1c5c6":"#4c6168";
+function bytes(code){return Uint8Array.from(atob(code),s=>s.charCodeAt(0))}
+function words(code){
+  const v=bytes(code),p=new DataView(v.buffer),a=new Int16Array(v.length/2);
+  for(let i=0;i<a.length;i++)a[i]=p.getInt16(i*2,true);
+  return a;
+}
+const xyz=words(raw.atoms),indices=words(raw.editable);
+function palette(){
+  const stops=shade()?[[100,158,227],[96,197,183],[255,167,66]]:[[51,115,186],[63,174,162],[245,133,30]];
+  const m=[shade()?[111,128,136]:[174,184,187]];
+  for(let i=1;i<=255;i++){
+    const f=(i-1)/127,j=Math.min(1,Math.floor(f));
+    m.push(stops[j].map((c,k)=>c+(f-j)*(stops[j+1][k]-c)));
+  }
+  return m;
+}
+function projection(){
+  const mode=view.value;
+  return {span:mode==="gear"?118:mode==="openings"?70:88,angle:mode==="tilt"?0.77:mode==="back"?Math.PI:0};
+}
+function draw(canvas,q){
+  const ctx=canvas.getContext("2d"),W=canvas.width;
+  const {span,angle}=projection(),S=W/span,cs=Math.cos(angle),sn=Math.sin(angle);
+  const pixels=ctx.createImageData(W,W),image=pixels.data,zbuf=new Float32Array(W*W);
+  zbuf.fill(-1e6);
+  const field=layer.value==="energy",edge=layer.value==="edges";
+  const colors=shade()?[[52,174,179],[200,230,236],[242,142,57]]:[[39,130,140],[184,213,219],[219,99,34]];
+  const pal=palette(),temp=new Uint8Array(xyz.length/4);
+  const hidden=new Uint8Array(temp.length),mark=new Uint8Array(temp.length);
+  for(const j of words(q.removed))hidden[j]=1;
+  const caps=words(q.caps);
+  for(let j=0;j<caps.length;j+=4)mark[caps[j]]=1;
+  if(field){
+    const local=bytes(q.field);
+    let i=0;
+    for(const j of indices)if(!hidden[j])temp[j]=local[i++];
+    if(i!==local.length)throw new Error("Inconsistent field length");
+  }
+  function ball(x,y,z,isH,fresh,level){
+    if((span<118&&x*x+y*y>(span/2-2)**2)||(field&&isH))return;
+    const tone=field?pal[level]:colors[edge&&fresh?2:isH?1:0];
+    const r=(isH?0.79:1.09)*S,X=W/2+x*S,Y=W/2-(y*cs-z*sn)*S,Z=(y*sn+z*cs)*S;
+    const left=Math.max(0,Math.ceil(X-r)),right=Math.min(W-1,Math.floor(X+r));
+    const top=Math.max(0,Math.ceil(Y-r)),bottom=Math.min(W-1,Math.floor(Y+r));
+    for(let v=top;v<=bottom;v++){
+      const dy=(v-Y)/r;
+      for(let u=left;u<=right;u++){
+        const dx=(u-X)/r,t=1-dx*dx-dy*dy;
+        if(t<=0)continue;
+        const dz=Math.sqrt(t),i=u+v*W,front=Z+r*dz;
+        if(zbuf[i]>=front)continue;
+        zbuf[i]=front;
+        const diffuse=.39+.69*Math.max(0,-.38*dx-.55*dy+.74*dz);
+        let spec=Math.max(0,-.25*dx-.32*dy+.913*dz);
+        spec*=spec;spec*=spec;spec*=spec;spec*=spec;spec*=spec;
+        for(let k=0;k<3;k++)image[4*i+k]=tone[k]*diffuse+55*spec;
+        image[4*i+3]=255;
+      }
+    }
+  }
+  for(let j=0;j<xyz.length;j+=4){
+    const i=j/4;
+    if(!hidden[i])ball(xyz[j+1]/500,xyz[j+2]/500,xyz[j+3]/500,xyz[j]===1,mark[i],temp[i]);
+  }
+  if(!field)for(let j=0;j<caps.length;j+=4)ball(caps[j+1]/500,caps[j+2]/500,caps[j+3]/500,true,true,0);
+  const a=Math.round(.88*S),b=Math.round(2*S),steps=[a,-a,a*W,-a*W,b,-b,b*W,-b*W,a*(W+1),-a*(W+1),a*(W-1),-a*(W-1)];
+  for(let i=0;i<zbuf.length;i++){
+    if(image[i*4+3]===0)continue;
+    let count=0;for(const d of steps)if(zbuf[i+d]>zbuf[i]+.44*S)count++;
+    const f=1-.043*count;for(let k=0;k<3;k++)image[i*4+k]*=f;
+  }
+  ctx.putImageData(pixels,0,0);
+}
+function node(tag,parent,klass,txt){
+  const s=document.createElement(tag);parent.append(s);
+  if(klass)s.className=klass;
+  if(txt!==undefined)s.textContent=txt;
+  return s;
+}
+let panels=[];
+function panel(title,steps,reference=false){
+  const article=node("article",el("group")),caption=node("div",article,"split");
+  node("h2",caption,"",title);
+  const total=node("span",caption,"meta");
+  const canvas=node("canvas",article);
+  canvas.width=canvas.height=690;
+  const track=node("div",article,"track");
+  const stage=node("output",track);
+  const slider=node("input",track);slider.type="range";slider.min=0;slider.max=steps.length;slider.value=steps.length;
+  slider.setAttribute("aria-label",title+" edit number");
+  const last=node("button",track,"","Final");last.type="button";last.setAttribute("aria-label","Show final "+title);
+  const manual=!reference&&steps.length>1;
+  last.hidden=slider.hidden=!manual;
+  const table=node("dl",article);
+  function stat(name){
+    const line=node("div",table,"split");
+    node("dt",line,"",name);return node("dd",line);
+  }
+  const weight=stat("Pair mass"),loss=stat("Mass saved"),estimate=stat("Spring prediction"),observed=stat("Measured stiffness"),removed=stat("Carbons removed"),spokes=stat("Direct spokes");
+  const info=node("p",article,"brief");
+  const box={title,canvas,current:null};
+  function refresh(){
+    const index=Number(slider.value),noResult=!reference&&steps.length===0;
+    const q=index===0?raw.original:steps[index-1];
+    box.current=noResult?null:q;
+    last.disabled=index===steps.length;
+    stage.textContent=noResult?"No eligible design":reference?"Starting drawing":manual?"Cut "+index+" / "+steps.length:"Selected drawing";
+    total.textContent=noResult?"":n(q.atoms)+" atoms";
+    weight.textContent=mass(q);
+    loss.textContent=pct(1-q.mass/raw.original.mass);
+    estimate.textContent=pct(q.predicted);
+    observed.textContent=q.measured===null?(index===steps.length?"Unresolved":"Untested"):pct(q.measured);
+    removed.textContent=n(q.carbon);
+    spokes.textContent=q.spokes.length+" of 6";
+    table.hidden=canvas.hidden=noResult;
+    info.textContent=noResult?"No drawing was selected for this search.":q.proposal===null?"Reference stiffness "+n(Math.round(raw.reference))+" eV/rad²":"Proposal "+q.proposal+" · "+n(words(q.caps).length/4)+" new H";
+    if(noResult)return;
+    canvas.setAttribute("aria-label",title+", "+stage.textContent+", "+view.selectedOptions[0].textContent+", "+layer.selectedOptions[0].textContent+", "+n(q.carbon)+" carbon atoms removed.");
+    draw(canvas,q);
+  }
+  slider.oninput=refresh;
+  last.onclick=()=>{slider.value=slider.max;refresh()};
+  box.refresh=refresh;return box;
+}
+function redraw(){
+  const heat=layer.value==="energy";
+  el("elements").hidden=el("hydrogen").hidden=heat;
+  el("energy").hidden=!heat;
+  el("fresh").hidden=layer.value!=="edges";
+  el("scale").textContent=projection().span===118?"11.8 nm field · entire drawing":projection().span===70?"7.0 nm field · rim hidden":"8.8 nm field · sites within 4.2 nm of axis";
+  for(const box of panels)box.refresh();
+}
+for(const q of raw.options)choice.add(new Option(q.label));
+function load(){
+  const index=choice.selectedIndex,q=raw.options[index];
+  el("group").replaceChildren();
+  panels=[panel("Original body",[],true),...q.items.map(r=>panel(r.title,r.steps))];
+  el("note").textContent=index<3?"Move either slider to inspect earlier cuts. The fixed map uses the original distribution of spring energy to choose material for removal. The updated map accounts for how each cut redistributes the deformation. Both can remove individual sites.":"These searches carve openings through the body. One uses equally spaced circles, the other can vary the angle, size and position of each opening. The chosen designs use the same tooth and shaft geometry.";
+  redraw();
+}
+function graphic(){
+  const c=document.createElement("canvas");c.width=1800;c.height=846;
+  const k=c.getContext("2d");
+  k.fillStyle=paper();k.fillRect(0,0,c.width,c.height);
+  function text(x,y,content,size,color,bold=false){k.font=(bold?"600 ":"")+size+"px sans-serif";k.fillStyle=color;k.fillText(content,x,y)}
+  k.textAlign="center";
+  for(const [i,b] of panels.entries()){
+    const x=i*600+300,m=b.current;
+    text(x,59,b.title,34,ink(),true);
+    if(!m){text(x,160,"No eligible design",25,dim());continue}
+    const kind=m.proposal===null?"Reference":"Proposal "+m.proposal;
+    text(x,99,kind+"   /   "+mass(m),25,dim());
+    k.drawImage(b.canvas,x-284,111,568,568);
+    text(x,709,"Measured stiffness   "+(m.measured===null?"—":pct(m.measured)),25,ink(),true);
+  }
+  const span=projection().span;
+  k.strokeStyle=ink();k.lineWidth=4;k.beginPath();k.moveTo(42,763);k.lineTo(42+568*10/span,763);k.stroke();
+  k.textAlign="left";text(42,800,"1 nm",22,dim());
+  k.textAlign="center";
+  const hint=layer.value==="energy"?"Energy in carbon springs · blue low, orange high":layer.value==="edges"?"New cut edges in orange":"Carbon and hydrogen";
+  text(916,764,"H16   /   "+view.selectedOptions[0].textContent+"   /   "+choice.selectedOptions[0].textContent+"   /   "+hint,23,ink());
+  text(915,808,"Pair mass includes S8   ·   Static twist at ±0.1°   ·   nanoLLM   ·   Derived from Tom Moore’s Diamond Machine Parts",21,dim());
+  return c;
+}
+el("save").onclick=()=>graphic().toBlob(blob=>{
+  const link=document.createElement("a");link.href=URL.createObjectURL(blob);
+  link.download="H16-"+choice.selectedIndex+"-"+view.value+"-"+layer.value+".png";link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+});
+choice.onchange=load;view.onchange=redraw;layer.onchange=redraw;dark.addEventListener("change",redraw);
+load();
+</script>
+</body>
+</html>

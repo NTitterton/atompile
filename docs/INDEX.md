@@ -22,13 +22,13 @@
 
 | Study | What the new experiment checks |
 | --- | --- |
-| [Shaping the body without a template](body-topology.md) | Which material can we remove if the search can choose carbon sites directly? |
+| [Shaping the body without a template](body-topology.md#did-updating-the-map-help) | Updating the map retained 69–73% of the stiffness after cutting 10% of pair mass. [Follow each cut](../examples/assembly/evolution.html). |
 | [Resistance to twist](body-response.md#did-the-better-spring-score-predict-the-stiffer-gear) | The spring model found stiffer designs in both families but predicted the wrong winner. |
 | [Three gear bodies](body-cuts.md) | Two shapes reduce total mass by 10% with the same teeth. [See the openings](../examples/assembly/body.html) or [check the limits of tooth edits](shape-budget.md). |
 | [Mounting changes](mounting-changes.md) | When the teeth stay the same, how much of the change comes from shaft spacing, axial offset and starting register? |
 | [Designer updates](controls.md#did-updating-gpt-oss-improve-the-machine) | Updating GPT-OSS passed all four starts on 144 installations, frozen GPT-OSS on 137. The score difference was inconclusive. [Repeat the comparison](controls.md#compare-the-designs-from-the-public-tables). |
 | [A steady torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | Only 10 of 192 self-play installations passed all four starts. [Rebuild positions and velocities in ASE](fixed-torque.md#replay-a-launch-as-atoms). |
-| [A compliant gear](compliance.md) | Can the rim turn far enough in each direction and come back when the load is released? Rank the passing machines by mass. |
+| [A compliant gear](compliance.md) | Can the rim turn far enough in each direction and come back when the load is released? Rank the passing machines by mass and [continue cutting](lighter-gears.md). |
 | [Five Loads](five-loads.md) | Which of twelve pairs can deliver the most torque within a common mass, space and energy budget? |
 | [Brake torque and power](brake.md) | Recover the mean resisting torque and the share of brake work due to changes in output speed. |
 | [Mounting Repeats](mounting-repeats.md#what-changed-at-a-smaller-step) | The change from 5 to 1.25 fs reversed 315 of 3,048 torque decisions and left 12 of 128 sites with no common winner. [Try the training labels](mounting-repeats.md#check-the-labels-without-a-model) or [combine training editions](installation-groups.md). |
