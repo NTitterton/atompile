@@ -76,3 +76,14 @@ done
 For a new plan use `--record` before `--verify`. To divide the [work](../src/nanollm/workshop/mesh_trials.py) across processes, use nonoverlapping intervals of input angle indices from `--start` inclusive to `--end` exclusive at every stage. Each angle includes both signs and both drawings. Run `pack` and `verify` on the full inventory. After publication, `check` will read the scalar measurements without rerunning LAMMPS.
 
 All designs on this page derive from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). Preserve the [original license](../third_party/Diamond_Machine_Parts.LICENSE).
+
+### Read a score
+
+The [grader](../src/atompile/mesh_results.py) retains five kinds of result. `no seat` means the direct rigid check supplied no admissible starting point. `unresolved` marks numerical stops or failures of a consistency check. `excluded` marks a geometric violation. `failed` is a resolved pose outside the allowed phase or support limit. Only `usable` poses can enter an RMS comparison. We report every applicable reason even if more than one limit is exceeded.
+
+* `full` is empty unless the entire group passed on both drawings. It reports the relaxed result.
+* `matched` keeps exactly the same angle and load combinations on both gears for both the rigid and relaxed calculations. A difference based on incomplete coverage describes that subset alone.
+* `no_extra_carbon` applies the extra geometric screen motivated by the calibration. Both drawings drop out of a match if either gained a close carbon neighbor at either endpoint.
+* `pitch` groups the results by which of the sixteen pitch intervals is being traversed. `driver_phase` groups them by the fractional progress through a pitch. Each grouping counts the same observations.
+
+When the measurements are available, check the [receipts](../scripts/workshop/check_mesh.py) before [grading](../scripts/workshop/grade_mesh.py). For each new output run `--record` first. Both programs take `--plan` and `--measurements`, the SHA-256 values of `reports/mesh-plan.json` and `reports/mesh-contact.json`. Grading also requires `--audit`, the SHA-256 of `reports/mesh-audit.json`.

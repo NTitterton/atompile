@@ -3423,3 +3423,7 @@ Recovered every position and bare force from the 36 control states of [Gear Rims
 ## 2026-12-29 · Load two flexible gears in contact
 
 The first [Loaded Mesh calibration](loaded-mesh.md#does-the-calibration-agree) left the driver original and used an unthinned follower with mask 963. We adapted the numerical metric to the driver’s 864 three-coordinate tube carbons without changing the physical force model. At one input angle, relaxing the pair together changed the input moment from 521.933 to 341.295 pN nm at a 925 pN nm output load. The two full runs on the Spark agreed exactly. Independent derivatives of energy agreed with the shaft moments within 0.00189 pN nm. The test suite passed 27 checks. We will retain the two selected tooth patterns, their common mass and all 256 angles. A second comparison excludes extra carbon neighbors inside 2 Å because the reference gained six such pairs.
+
+## 2026-12-29 · Hold both sides to the same coverage
+
+The [contact grader](loaded-mesh.md#read-a-score) requires complete coverage for a full result. An input angle where either design fails contributes to neither member of a paired comparison. Cases remain in the coverage counts and retain reasons. All 45 focused tests passed on the Spark, including an intentionally empty set of matched angles, a full synthetic grid with no valid seats and both independent torque checks on the recorded calibration.
