@@ -3495,3 +3495,7 @@ All 42 rigid scans of 21 [Mixed Teeth](mixed-teeth.md#what-happened-between-the-
 ## 2026-12-29 · Keep large snapshots on separate disks
 
 [Multi-directory verification](data.md#store-experiments-on-more-than-one-drive) accepts complete snapshots across storage roots. No single snapshot can span roots. Tests split a complete fixture across two paths, compare it with a single copy and reject missing or duplicated directories. On the Spark, the 1,718 files of the 46 research packages then registered summed to 11,908,425,233 bytes. Supplying a second, initially empty directory reproduced the current index, public branch checks, table directory and offline page. The anonymous [Hub check](../reports/hub-research-check.json) changed only its program digest. The two focused test runs passed 91 and 44 checks, including overlapping cases.
+
+## 2026-12-29 · Commit all reinforcement nominations
+
+The [reinforcement search](reinforce.md#which-shapes-reached-the-force-test) reproduced every candidate score from both parents. Neither exchange stage gained stiffness among its first 18 feasible candidates. The 40 slots collapsed to 18 drawings, two old controls and 16 new proposals. The 27 procedure checks passed, including a comparison to the saved parent trials. We froze all nominees before measuring their signed deflections and recovery.

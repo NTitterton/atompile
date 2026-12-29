@@ -51,3 +51,14 @@ set -- "$@" --loads "$(study_digest reports/reinforce-loads.json)"
 python scripts/workshop/reinforce_response.py audit "$@" --verify --library "$LIBRARY" --root "$STATES"
 python scripts/workshop/reinforce_response.py grade "$@" --verify --audit "$(study_digest reports/reinforce-audit.json)"
 ```
+
+## Which shapes reached the force test?
+
+The search repeated on the Spark. The 40 [nominations](../reports/reinforce.json) describe **18 distinct drawings**, including two known misses. The two strategies became identical within each parent. All 18 exchange candidates tested per parent failed to improve the spring score. We kept both branches in the [decision history](../reports/reinforce.json.gz). These are repeat observations, so there are only two distinct growth paths.
+
+| Source of the parent | Accepted growth steps | Steps adding two chains | First addition, Da | Last addition total, Da | First and final scores, Å² |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Supervised player | 12 | 6 | 148.164 | 1,489.619 | 276.882 → 295.385 |
+| Estimated gain rule | 13 | 6 | 74.082 | 1,491.635 | 276.992 → 295.915 |
+
+The two paths took different first steps. The first design still occupies its 100 Da slot unchanged. The second design's first edit occupies both its 100 and 200 Da slots. Both paths nominated drawings with exactly 222.246 Da restored under the 300 Da allowance. They have different site sets. Including both branches, the four searches and two exchange attempts used 606 candidate solves. All returned scores. The cheap model suggests improvement. It gives no guarantee on the original angle test.
