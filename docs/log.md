@@ -3335,3 +3335,7 @@ Twenty-five Spark tests passed for [Small Rim and the shared cycle code](small-r
 ## 2026-12-29 · Check the two mounting conditions
 
 [Small Rim motion](small-rim.md#verify-the-motion-comparisons) uses 1,216 distinct launch groups and two separate passes. The Spark checked the three kernel hashes against the existing 256 control starts. All 53 focused tests passed. They include a changed start, a replay disagreement, a 63-out-of-64 near miss and an unresolved load cycle on the lightest simulated entry. The last two are artificial cases for the scorer.
+
+## 2026-12-29 · Connect the cuts to the individual forces
+
+The [Elastic Gears reader](elastic-gears.md) recovered 108 equilibrium points on the twelve lightweight finalists and eleven calibration states from the two relaxation paths. Each point includes the three positions and three internal force components in the finished drawing order. The search reader restored all 3,072 thinning proposals and 8,543 attempts to exchange material. The 47 focused Spark tests also cover a partial calculation and synthetic actions on the real repair openings. The full release still needs the measured repair and sector comparisons.

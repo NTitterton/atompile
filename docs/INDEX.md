@@ -33,6 +33,7 @@
 | [Designer updates](controls.md#did-updating-gpt-oss-improve-the-machine) | Updating GPT-OSS passed all four starts on 144 installations, frozen GPT-OSS on 137. The score difference was inconclusive. [Repeat the comparison](controls.md#compare-the-designs-from-the-public-tables). |
 | [A steady torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | Only 10 of 192 self-play installations passed all four starts. [Rebuild positions and velocities in ASE](fixed-torque.md#replay-a-launch-as-atoms). |
 | [A compliant gear](compliance.md) | [Five of eleven](compliance.md#which-designs-passed-both-cycles) passed two load and release cycles. The lightest weighs 10.28% less than the reference pair. [Continuing the cuts](lighter-gears.md#how-light-was-the-best-passing-pair) saved 15.54% at the same required load. |
+| [From an edit to a force measurement](elastic-gears.md) | Follow the carbon IDs through each change, check the stored force on each atom and distinguish the two definitions of applied torque. |
 | [Minimum follower diameter](small-rim.md) | Can any of nine smaller tooth shapes meet the same deflection and recovery requirements? Do the gears engage when they return to the drive? |
 | [Five Loads](five-loads.md) | Which of twelve pairs can deliver the most torque within a common mass, space and energy budget? |
 | [Brake torque and power](brake.md) | Recover the mean resisting torque and the share of brake work due to changes in output speed. |
