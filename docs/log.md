@@ -3479,3 +3479,7 @@ After seeing the earlier energy discrepancies, we [specified a release test](rim
 ## 2026-12-29 · Grade the fixed-mass repairs
 
 All 225 [Regrow measurements](regrow.md#how-close-did-the-repairs-come) repeated on the Spark. All 25 distinct finalists missed only on deflection, with no unresolved cases. Supervision produced the two closest results by worst loaded angle. All thirty paths earned zero passes. The 39 focused tests checked the recovery readings, deflection grades and decision ledger. Any search from these finalists is a new experiment on known failures.
+
+## 2026-12-29 · Replay the Elastic Gears tables
+
+The first check of the [Elastic Gears candidate](elastic-gears.md) detected two simultaneous calibration faults listed in different orders. Sorted JSON had changed the order in which limits were checked. The reader now uses the original protocol order for those limits. Its regression test and 24 related checks passed on the Spark. Repacking produced the same data digest. Two full audits replayed 94 trials, 834 states including the five partial records and 30 repair trajectories. This verifies the candidate ahead of publication.

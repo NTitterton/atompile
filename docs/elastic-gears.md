@@ -1,6 +1,8 @@
 # From a carbon edit to a force measurement
 
-How did an optimizer arrive at the hollow interior? Which edits were rejected, what happened under load, and can we recover the force on each site? **Elastic Gears** connects the answers by carbon identity. This page describes the reader and release format under development. The individual studies have their own status, including measurements still in progress.
+How did an optimizer arrive at the hollow interior? Which edits were rejected, what happened under load, and can we recover the force on each site? **Elastic Gears** connects the answers by carbon identity. The [checked release candidate](../reports/elastic-gears-dataset.json) includes 94 trials of 80 distinct drawings. We preserved 834 sets of positions and forces for 8,152,732 atom records. Five of the saved states belong to an incomplete trial without all scalar readings. We verified their force and position digests and kept them out of the completed-point statistics.
+
+The [archive audit](../reports/elastic-gears-audit.json) reproduced each judgment from the saved readings and all 30 repair histories from the search tables. The manifest SHA-256 is `773249a4316838db7829c3118aea154d2a6e540a6505f30b3bb6672c6e7826a0`. Two separate checks on the same Spark used only the generated tables, provenance and public source records after packing. Download availability is tracked in the [release guide](../RELEASE.md).
 
 ## Choose a question
 

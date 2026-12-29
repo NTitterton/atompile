@@ -41,6 +41,20 @@ def test_opposites(kind, length):
             a.schedule(dict(q, arcs=bad))
 
 
+def test_serialize_multiple_faults():
+    q = next(b.runs("control"))
+    obs = a.inspect_readings(q.trial, q.scalar)
+    expected = json.loads(q.trial["result_json"])
+    assert tuple(b.settings()["sector-flex"]["limits"]) == a.ARC_LIMITS
+    faults = [item for load, item in expected["0"]["invalid"] if load == 1000]
+    assert faults == ["free_norm_eV_A", "balance_eV_A", "solver"]
+    recovered = json.loads(b.encoded(b.settings()))
+    assert a.grade(q.trial, obs, recovered) == expected
+    recovered["sector-flex"]["limits"]["other"] = 1
+    with pytest.raises(ValueError, match="residual"):
+        a.grade(q.trial, obs, recovered)
+
+
 def test_stock_mapping():
     stock = a.sector_tables.Stock.restore(b.archive.rotors().slice(0, 3).to_pylist())
     for study, size in (("control", 11274), ("lighter", None)):

@@ -1,0 +1,159 @@
+{
+  "dataset": "773249a4316838db7829c3118aea154d2a6e540a6505f30b3bb6672c6e7826a0",
+  "counts": {
+    "paths": {
+      "practice": 1020
+    },
+    "probes": {
+      "lighter": 108,
+      "original": 99
+    },
+    "queries": {
+      "practice": 542
+    },
+    "readings": {
+      "control": 16,
+      "direct": 365,
+      "lighter": 108,
+      "regrow": 225,
+      "restart": 120
+    },
+    "rotors": {
+      "geometry": 3
+    },
+    "rules": {
+      "arc": 1,
+      "cycle": 1,
+      "regrow": 1
+    },
+    "states": {
+      "control": 16,
+      "direct": 365,
+      "lighter": 108,
+      "regrow": 225,
+      "restart": 120
+    },
+    "swaps": {
+      "practice": 144
+    },
+    "thinning": {
+      "practice": 3072
+    },
+    "trials": {
+      "control": 3,
+      "direct": 42,
+      "lighter": 12,
+      "regrow": 25,
+      "restart": 12
+    },
+    "twists": {
+      "practice": 30
+    },
+    "wide": {
+      "lighter": 27,
+      "original": 18
+    }
+  },
+  "package": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+  "sources": {
+    "rules-compliance.json": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1",
+    "rules-lighter-gears.json": "eac88cebd74d53ca83a4a4b34d78c7bd423c698d66c44241671d00f5f0213e88",
+    "rules-material-swaps.json": "dbe9e0a010b7a057968a7841618d5b75b10f1cb94c1f35b9e86b2acbe343b1a7",
+    "rules-regrow.json": "ec5feab0ad921f4f41e6ecc15bfc8f99104a0925a02902182d05fa94de32cb5c",
+    "rules-sector-flex.json": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+    "rules-sector-restarts.json": "81d7c193801e10d2b749516d87faf970290e32ec4248ff0094fcb3e9df3f7ebd",
+    "lighter-response.json": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9",
+    "lighter-response-audit.json": "756ac2af67242c9ff41ce1c6adca19506758a55259cf9bd7d2b2a8263fcf59a1",
+    "lighter-gears.json": "64a8edc477fca5fd7cd0343e05bb72962a725efbddf2c15c57dd4229ac6776af",
+    "swap-choices.json": "7e65ad235560ffd9cb1b75d3014a32ab8d1f08cf9ea0659646e8ba9fa5aafa21",
+    "swap-twist.json": "ff33bfd4796ceaaa0dbf370889cef4dd4d582ef3fb29d935df139aaa8169b39c",
+    "regrow-start.json": "2dd9d4ce00d908315213bfa68920a52892784b17d1ae52c5872e1a7cefc34b56",
+    "regrow-choices.json": "a5814006601afd9d5703bfbcaef02c760b9925aba233bcb5c767435a6ed78852",
+    "regrow-replay.json": "a3d425398689e1ab45dcbdbb99e9b86d262fc199758c8667a55ab459c438bc06",
+    "regrow.json": "9941a11fd81bae1cb58e835369198421d0fc6dce114b9b60896bf6767bb9104f",
+    "regrow-audit.json": "ecec76098e088ce23f01258fc7d78646133424edf7471e2241d577b6cdf114ff",
+    "regrow-results.json": "60b4353f8081e9fd77e9980ab7ac7b6ad28d76272576d7356c9e67975ebbf0e0",
+    "sector-flex-plan.json": "4b560f9a50917ba5bf7c6ad920ea9302f02dac3fefa392edb1145e6a21957277",
+    "sector-reference.json": "ec3b25cdc957f021e8201c5819dc77b2a3f2086cb4d693f61d152ddcd5fc91ed",
+    "sector-refined.json": "f68315ca5d94a6bd3f23af8a144fcffe4834c3c92d2220e97a1c090dfe33aa04",
+    "sector-minima.json": "b232966860685aabe338b339f4d1b2db71e892bd9b56f1b7d2db8f1ac865792c",
+    "sector-flex.json": "f9638d8cb43910901c4454626226731fdfee63012b693903e45b460b018855f3",
+    "sector-flex-audit.json": "f2e16ea870a486c23c23b0a2379046764d368f04cd1ffb14950fcf375828d031",
+    "sector-flex-repeat.json": "29484383f4a0210c2d8b036e2de9e3a401823533768dc2c9c5cabc72d963864d",
+    "sector-restarts-audit.json": "d877194a0dee74d7e165a6f358f2cd2b920c072873c555c8a82e87fb94a92ac3",
+    "sector-restarts.json": "3a5af426c337ed790d680da3c5b8316b8fc097b796195faf6bb3ef2cb246fa2e",
+    "angle-guard.json": "127fb167621043ec6646309a64947cee3fd6e7748fd3d6e222e3da7388b41a23",
+    "lighter-guard.json": "8b4a8d78a6c2ef891de1a2efd11cd6bdc6d205804c2db824659453ffdf974642",
+    "torque-probes.json": "acd715a7791fac7b5b55df6e102ebe85d86c85fae1b21c35858d4afd8699b700",
+    "lighter-probes.json": "6127d289ab0a40fc31e8cd6ae0d1b7c77c91502caa3219ee595e0ff617feaab7",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.elastic_gears": "4bebdc884cb1b83268f9b1ea6dbc0541a31677dde82e0e6c70f2fd7778ab599f",
+    "atompile.elastic_search": "e61ec41cf31a83e68b6636631b1d21f5ce6d4d0d9b0b4f6a1c0ef807d59dc49d",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.workshop.elastic_points": "cb71b4daf58f528a183b50935e57466d8f09943d8e8b5929847b55d4f26d5177",
+    "nanollm.workshop.elastic_paths": "f74133440c69602f4ad70477da79eaff6397d871491b0db449f43513cbeb8c4f",
+    "nanollm.workshop.elastic_diagnostics": "0f473f041035ed204ca2d323cbf00d448453025c8f567176eef9001d10c9dfd8",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.free_states": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "atompile.gear_bodies": "af88a563c3f50c42f78fbb4ad6a282d37c9d19cbd15e8eb58d5d60935b4de470",
+    "atompile.sector_tables": "5200eafb8c1d4d404417fe42c46d05a278dcec4c05df5e7d39677742296ff697",
+    "atompile.compliance": "a2f77a779a96d28ef2aa7ae42d44665109042ee5368a08c6a60d17e915621d1c",
+    "atompile.sector_flex": "342ae6d9bc719fdeb9035614569dd8425d4cc59a6dc702dcb4b34cd81eccf998",
+    "atompile.regrow": "3f90eca88906c2e1d6ddf75c7eaa987bcd13ddcaf031124a590bfbf95f2ecedb",
+    "atompile.regrow_paths": "52b9c2e37a296b0bf6aeb8e5b83245fdc25d2de4b27f733029545cf4e7521110",
+    "nanollm.workshop.regrow_sim": "2e4ee8d1b432da77a7190e2cb74a23b2f4215976f77c382ffc03e549308a339f",
+    "nanollm.workshop.regrow": "a4a7df569638ebea6ff905e1f5fcd25d2f3d4eea03e8a580d7eb2c25410b2dbe",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.flex_panel": "b0c85fced61e7a310b4226ea22ad916e1941086b820c685e13c4340e09c000a6",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "lighter-paths.json.gz": "abe1b13cd646ec5fecfcf33a16181b31ab49a02aecee75ebdb7a74d6de98395e",
+    "material-swaps.json.gz": "043e1e2ac1fb11347eded90b4bd51331d19ab4ce15a56b507b08abe96729acac",
+    "regrow-paths.json.gz": "a03f5b35abf82e0cc7c3443290f75437f2a1bd24e93a4f333e309aa6e6f7bbee",
+    "sector-menus.json.gz": "cd43982fdcc658136c4d1d1ba55ce82c21c861da9e63be4bbcc25b69acebd4f4",
+    "body-topology.json": "5b56c7df907c54c11a102dfdaeda36338bd2751bc624a31aa75db50a4dfa5f96",
+    "compliance.json": "2eb72ec81d4d9db54ed1f4368c2e11d45c62b25ac667d3b1bc9baab4a24d2786"
+  },
+  "findings": {
+    "lighter": {
+      "gears": 12,
+      "states": 108,
+      "sites": 1046205,
+      "checked": 108
+    },
+    "regrow": {
+      "gears": 25,
+      "states": 225,
+      "sites": 2060568,
+      "checked": 225
+    },
+    "direct": {
+      "gears": 42,
+      "states": 365,
+      "sites": 3661635,
+      "checked": 360
+    },
+    "restart": {
+      "gears": 12,
+      "states": 120,
+      "sites": 1203940,
+      "checked": 120
+    },
+    "control": {
+      "gears": 3,
+      "states": 16,
+      "sites": 180384,
+      "checked": 16
+    }
+  },
+  "states": 834,
+  "atom_records": 8152732,
+  "unique_endpoints": 80,
+  "repairs": 30
+}

@@ -219,6 +219,19 @@ def inspect_readings(trial, records):
     return result
 
 
+# sector-flex-1 reports simultaneous residual violations in protocol order.
+# The snapshot stores canonical JSON, which sorts object keys alphabetically.
+ARC_LIMITS = (
+    "free_norm_eV_A",
+    "internal_net_eV_A",
+    "internal_moment_eV",
+    "balance_eV_A",
+    "moment_error_pN_nm",
+    "fresh_eV",
+    "fresh_force_eV_A",
+)
+
+
 def grade(trial, scalar, limits):
     """Re-evaluate the two-cycle design brief or both signed secants for each arc."""
     if trial["failure"] is not None:
@@ -227,13 +240,15 @@ def grade(trial, scalar, limits):
         raise ValueError("Missing final measurements")
     if trial["fixture"] == "rigid":
         return compliance.assess(limits["compliance"], scalar)
+    arc = limits["sector-flex"]
+    if arc["version"] != "sector-flex-1" or set(arc["limits"]) != set(ARC_LIMITS):
+        raise ValueError("Different sector residual checks")
+    ordered = {name: arc["limits"][name] for name in ARC_LIMITS}
     start = int(trial["fixture"] == "restart")
     zero = scalar[start]
     points = scalar[start + 1 :]
     return {
-        str(arc): sector_flex.stiffness(
-            [zero, *points[i * 4 : i * 4 + 4]], limits["sector-flex"]["limits"]
-        )
+        str(arc): sector_flex.stiffness([zero, *points[i * 4 : i * 4 + 4]], ordered)
         for i, arc in enumerate(trial["arcs"])
     }
 
