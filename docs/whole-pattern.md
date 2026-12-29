@@ -123,3 +123,28 @@ done
 ```
 
 The inference and subsequent measurements need a fresh output path for each new study. Use the archived scores for comparisons to the original proposals.
+
+## How will we check the finer angles?
+
+The [full-gear check](../src/nanollm/workshop/pattern_recheck.py) fixes requests 7, 82, 157, 232, 247, 322, 397 and 472, counting from zero. They cover the eight registers at four test displacements. Each uses the signed loads at 887, 912, 937 and 962 pN nm. Keep the first seed’s supervised and self-play answers for each, plus both nominal solutions. These are 32 submissions, including any repeated patterns.
+
+For each submission, rebuild all atoms and compare all 2,048 original readings with the assembled local table. Require matching failures and differences no larger than 0.001 pN nm elsewhere. Next measure all 512 driver angles, starting at zero, and both signs of all four loads. Use 1,401 lags instead of 701. Refine each valid torque bracket by 32 bisections, requiring the final residual to be within 0.00001 pN nm. Repeat with the fine angles in reverse order in smaller batches.
+
+The [comparison](../src/atompile/pattern_grids.py) first takes only the odd fine indices. These recover all 256 original angles, so only the lag solver changes. The even indices add the intervening positions. Compare the original and combined scores without choosing new designs. Only one training seed and one load band enter this check.
+
+```sh
+CHOICES=$(shasum -a 256 reports/pattern-choices.json | cut -d' ' -f1)
+for step in record verify check
+do
+  python scripts/workshop/pattern_forces.py test --choices "$CHOICES" --pilot "$PILOT" \
+    --root "$ROOT" --workers 2 --"$step"
+done
+TEST=$(shasum -a 256 reports/pattern-test.json | cut -d' ' -f1)
+for step in record verify check
+do
+  python scripts/workshop/pattern_recheck.py --choices "$CHOICES" --test "$TEST" \
+    --root "$ROOT" --workers 2 --"$step"
+done
+```
+
+Use the actual hashes of the locally committed reports. As for training, run `--pack` before `--check` to create a missing report. The check on the second command uses archived compact readings and the original test contact tables.

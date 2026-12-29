@@ -3515,3 +3515,7 @@ The [blind comparison](edit-ranking.md#what-did-the-players-propose) gathered 13
 ## 2026-12-29 · Fix the Whole Pattern submission format
 
 The [inference code](whole-pattern.md#what-is-fixed-before-the-test) collects all the active scores and decodes the tester using the unchanged checkpoint at the same query. The portable reader checked 322,560 synthetic scores. The Spark passed 59 tests covering the inputs, training, two losses, readout and commitments. These are preparation checks before the GPT-OSS submissions.
+
+## 2026-12-29 · Prepare matched checks on additional angles
+
+For [eight fixed test requests](whole-pattern.md#how-will-we-check-the-finer-angles), the refined grid has 512 angles, half overlapping the original set. We verified signs and failure codes in an analytic torsion example, and matched bisection with the previous solver at five angles on a known nominal design. Changes to simulated full-drawing readings and invalid controls failed as intended. All 22 focused checks passed on the Spark.
