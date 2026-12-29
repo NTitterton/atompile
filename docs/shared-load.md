@@ -68,3 +68,19 @@ python scripts/workshop/shared_load.py --root "$(dirname "$STATES")" --verify
 ```
 
 Use `--record` on a fresh path to generate the report. The first command above only needs the published files and checks the diagonal responses, assignments and predictions. The detailed [response calculation](../src/nanollm/workshop/shared_load.py) uses all the atomic measurements.
+
+## Test a selected layout
+
+Use the [original projected bond method](sector-flex.md#how-does-the-reference-respond) and both directories of starting positions from the local test. Each job loads its own verified copy of the common initial zero. Recompute its forces and energy before using it. Then push and release separately in each direction. The second pass uses the other copy of the starting state and reverses the job list and force signs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+job=scripts/workshop/shared_cycles.py
+set -- --plan "$plan" --root "$SHARED" --starts "$STATES" --library "$LIBRARY"
+python "$job" measure "$@"
+python "$job" repeat "$@"
+python "$job" pack "$@" --verify
+python "$job" check --plan "$plan"
+```
+
+Supply a new directory under `SHARED`. Use `pack --record` before verification to generate new result files in a checkout without them. Use only the last command to check published figures from the scalar records. The [state check](../src/atompile/shared_states.py) recovers the net force, moment and work from the full arrays. After release, compare each site with the common zero in the same order. A stopped calculation cannot pass.

@@ -3769,3 +3769,7 @@ The [portable comparison](balanced-gears.md) reconstructed all 5,741 candidate d
 ## 2026-12-29 · Optimize an eight-sector force distribution
 
 Two passes from the 195 original states produced the same projections. Eighteen tests passed. The [optimizer](shared-load.md#which-sectors-did-the-calculation-pick) chose the same four locations on all three drawings even with eight allowed. It predicted 97.80 millidegrees for the reinforced gear under the selected layout, versus 108.05 for equal sharing and a 40 millidegree limit. All 15 assignments and predictions are fixed before the first simultaneous-load simulation.
+
+## 2026-12-29 · Check the measurement before the combined pushes
+
+The [simultaneous-load code](shared-load.md#test-a-selected-layout) reproduced the displacement, recovery and energy comparisons in all 96 archived load and release pairs, including both torque magnitudes. This checks the one-sector limit of the new calculation. On the Spark 21 tests passed. One more requires new combined-load results.
