@@ -3403,3 +3403,7 @@ Eight initial driver orientations cover only half the indexed follower. The [mot
 ## 2026-12-29 · Keep partial state records in Elastic Gears
 
 The release audit now reconstructs the ordered record of files from both [free-rim repeats](sector-flex.md#repeat-the-measurements). A partial trial may contain states without energies or no states at all. The [reader](elastic-gears.md#read-one-complete-trial) preserves both possibilities and the failure status. All 48 focused tests passed with the extra comparisons.
+
+## 2026-12-29 · Freeze all 25 Regrow drawings
+
+All 30 searches used 36 attempts each and accepted 285 moves. Gain and net predicted a 4.687% spring improvement on the first body, and ridge found 1.646% on the second. Supervision averaged higher spring gains than self-play on both. The [verification](regrow.md#what-was-repeated) reproduced the searches on CPU and the restricted scores of all 13 players on GPU. The [submissions](../reports/regrow-choices.json) are fixed before any of their new load and release measurements.

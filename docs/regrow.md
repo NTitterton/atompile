@@ -104,3 +104,27 @@ done
 python scripts/workshop/regrow_report.py "$@" --verify \
   --audit "$(report_digest reports/regrow-audit.json)"
 ```
+
+## How far could the search move the material?
+
+All thirty paths used their 36 trials. They accepted **285 of 1,080 attempted edits**. Each acceptance restored a chain and removed a chain of equal length elsewhere. The accepted steps restored 1,718 carbon sites in total, counting a site each time it was filled. A total of 25 different drawings remained. The [complete ledger](../reports/regrow-choices.json) and [ordered histories](../reports/regrow-paths.json.gz) include the failed attempts and all ten model players on both starting shapes.
+
+The table gives the percentage increase in the **whole-rim spring estimate** relative to each starting point. For a learned method we show the mean across its three frozen seeds. The other methods have one entry for each gear.
+
+| Method | Gear 434 | Gear 411 |
+| --- | ---: | ---: |
+| GPT-OSS base | 3.790% | 0.453% |
+| Supervision | 3.930% | 0.732% |
+| Uniform tester | 3.694% | 0.719% |
+| Self-play | 3.434% | 0.602% |
+| First letter | 3.593% | 0.530% |
+| Estimated gain | 4.687% | 1.353% |
+| Estimated gain minus loss | 4.687% | 0.961% |
+| Ridge regression | 3.790% | 1.646% |
+| Six trials at a time | 3.329% | 0.436% |
+
+The top two estimates on gear 434 led to the same drawing. On gear 411, whose opening estimates were small, the ridge policy found the largest increase. On this proxy self-play trailed supervision on both gears. The test of recovery and actual deflection at the submitted mass remains separate.
+
+### What was repeated?
+
+The players were charged for 1,020 menus and 1,080 candidate solves. The simulator needed only 868 distinct menu calculations and 718 candidate solves. All 720 model decisions cost 245,092 prompt tokens before exact reuse. Inference required 542 unique questions and 184,582 tokens. Each question went through base GPT-OSS-120B and every Sectors adapter even when only one answer controlled the search. The CPU replay reproduced the menus, decisions and stiffness estimates from the starting gears. A [second GPU run](../reports/regrow-replay.json) on the same Spark used the 542 questions in a single list and reproduced all 49,864 restricted logits across 7,046 player and question pairs. The base and learned designers scored six actions each. Each tester scored eight sectors. Only the designated designer controlled an edit. The replay covered the other responses as well.

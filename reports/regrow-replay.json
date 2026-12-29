@@ -1,0 +1,47 @@
+{
+  "version": "regrow-replay-1",
+  "model": "45312ba2e0afb58a03e8ab9f45c0047a570bba70dd5fa7b1160cae2debaaa93a",
+  "history": "53256d1ae81477da7c62f9bb34d1929a2e0499936fb26d7b0dfc8c189e55c26d",
+  "source": {
+    "nanollm.workshop.sector_fit": "d7c5b2c5d94ba527a299d1ec71709d46e8b2a72ee257726552fbbe2b255bf2b2",
+    "nanollm.workshop.sector_player": "1ce92d227284b20a97a77788514cea7964ff101cf37aff6660616f8eb8c48987",
+    "nanollm.workshop.role_io": "2d6a6e57a3980b887ddd3afd4d68e0845515afa5807b66c404eccee5dd95c639",
+    "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+    "atompile.regrow_paths": "52b9c2e37a296b0bf6aeb8e5b83245fdc25d2de4b27f733029545cf4e7521110",
+    "nanollm.rival.league": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+    "nanollm.workshop.blocks": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+    "nanollm.workshop.cache": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+    "nanollm.workshop.regrow_players": "2151c5f1a615edf690fabc0d9e3c3782b1025fb0a54afa7f0bc306c49d765cf9"
+  },
+  "chain": "85b68de6f57097f843e942d14baca7a1a05f06082428ce88243f2f8f79194a78",
+  "inputs": {
+    "prompts": "5cf4641d501190fb10cd27154c62bcaa601ec1b75a39689512e65947442a5beb",
+    "inputs": "b5321acf6c590b90a39a7162acc309323284e9bd697a617579189a643c13bcd9",
+    "tokens": 184582,
+    "longest": 349,
+    "width": 384,
+    "rows": 542,
+    "vocabulary": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "unique": 542,
+    "bytes": 1198817280
+  },
+  "activations": "3cf6356b9e96427fd484d71bb775e106dc0be6dd9e8ecddcca26c6f7bc3926d0",
+  "logits": 49864,
+  "restricted_choices": 7046,
+  "choices": "a5814006601afd9d5703bfbcaef02c760b9925aba233bcb5c767435a6ed78852"
+}
