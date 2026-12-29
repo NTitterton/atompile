@@ -3303,3 +3303,7 @@ The [Regrow scheduler and reader](regrow.md#how-can-anyone-replay-a-search) pass
 ## 2026-12-29 · Check the paired relaxation procedure
 
 We [checked the alternate path](sector-restarts.md#how-to-repeat-the-comparison) on the published unthinned control readings and artificial states. Eleven focused Spark tests passed. They include the reference switch, loss of a load probe, wrong forces, cancellation of a common change and transitions crossing the threshold in just one direction. The procedure preserves each unfinished zero separately and never uses it to calculate a slope.
+
+## 2026-12-29 · Reconstruct both Regrow failures before the search
+
+The [load and audit code](regrow.md#how-does-the-final-test-work) recovered the original judgments on eighteen measurements. Ten focused Spark tests covered the saved audit summaries for 164,799 atom records, continuation from the preceding state, mid-cycle failure, joint outcomes and a shared finalist. An identical submitted gear must repeat its measurements. We still have only the original load cycles and first menus on these starting gears.

@@ -78,3 +78,29 @@ SEAL=$(shasum -a 256 runs/regrow-choices.json | cut -d' ' -f1)
 python scripts/workshop/regrow_players.py verify "$@" --seal "$SEAL"
 python scripts/workshop/regrow_players.py replay "$@" --seal "$SEAL" --proof runs/regrow-replay.json
 ```
+
+## How does the final test work?
+
+The [load experiment](../scripts/workshop/regrow_response.py) requires a matching decision ledger and full model replay. Each distinct submitted gear has one directory of positions and internal forces. The two signed cycles start at zero and continue from the immediately preceding state, including during unloading. There is no opportunity to switch gears after the first cycle.
+
+The [check](../scripts/workshop/check_regrow.py) reconstructs the rim angle, both torques, potential changes and return displacements in the finished drawing’s site order. It calls the force engine again and estimates holding torque from energy differences at angular increments of 0.00001 and 0.000005 radians. A numerical failure keeps its partial record. If an unchanged gear is submitted, its readings must reproduce the original nine.
+
+The [scorer](../src/atompile/regrow_results.py) assigns a shared finalist's result to every player that submitted it. For learned methods, count three seeds on each of the two starting drawings. Keep an unresolved test in the denominator with no credit. Report all outcomes on the distinct drawings too. The mass ranking includes only passes.
+
+For fresh results provide the SHA-256 of the choices and replay reports as `CHOICES` and `REPLAY`. Point `LIBRARY` at the same [serial LAMMPS build](bevel-flex.md#reproduce-the-comparison). The script takes its drawing list from the public decisions. For an existing result with saved states, use `--verify` alone. When creating a new grade, first run the last command with `--record`. The final grading command works without the states or the force engine.
+
+```sh
+report_digest() { shasum -a 256 "$1" | cut -d' ' -f1; }
+set -- --choices "$CHOICES" --replay "$REPLAY"
+for op in --record --verify
+do
+    python scripts/workshop/regrow_response.py "$@" --library "$LIBRARY" "$op"
+done
+set -- "$@" --loads "$(report_digest reports/regrow.json)"
+for op in --record --verify
+do
+    python scripts/workshop/check_regrow.py "$@" --library "$LIBRARY" "$op"
+done
+python scripts/workshop/regrow_report.py "$@" --verify \
+  --audit "$(report_digest reports/regrow-audit.json)"
+```
