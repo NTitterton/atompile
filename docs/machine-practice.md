@@ -88,3 +88,28 @@ We added a separate [Inkling 2 Mini Base comparison](../configs/inkling-practice
 The [direct completion](../src/nanollm/workshop/inkling_practice.py) uses the original Problem and Answer headings with the unchanged prompt in between. All 4,032 possible question and letter combinations append exactly one token to the prompt. The 672 prompts use 183,514 Inkling tokens in total. The longest uses 333. Run one at a time with no padding, since the earlier Inkling execution showed [batch sensitivity](../reports/inkling-mask.json).
 
 Retain each of the six final logits after the checkpoint’s normal soft cap. Use the same letter, tie and probability rules as the other entrants. Run the whole study twice on the Spark, recording both passes. The [comparison](../src/atompile/inkling_practice.py) requires agreement before grading. Show each event and both orders separately. This is a comparison of constrained decisions under each model’s own input format. It cannot separate effects of the checkpoint, training method or tokenizer.
+
+## Did Inkling follow an option when it moved?
+
+The [first run](../reports/inkling-practice.json) and [second run](../reports/inkling-practice-replay.json) on the Spark agreed on all 4,032 letter scores. The 672 forward passes took 448.4 and 423.6 seconds respectively, excluding model loading. Identical scores on a single host allow an exact check of what was submitted.
+
+With the last three alternatives moved to the front, a player has to switch A and D, B and E, or C and F to preserve its original row. Here is how Inkling answered before grading.
+
+| Event | Asked in both orders | Same letter | Same original row |
+| --- | ---: | ---: | ---: |
+| Output | 48 | 19 | 11 |
+| Light | 48 | 10 | 21 |
+| Diameter | 48 | 6 | 21 |
+| Mount | 48 | 48 | 0 |
+| Repair | 48 | 48 | 0 |
+| Exchange | 48 | 48 | 0 |
+| Total | 288 | 179 | 53 |
+
+In Mount, Repair and Exchange the model answered **A on every prompt in both orders**. Some alternative rows can represent the same mounting or leave the same draft installed. The [row check](../tests/test_inkling_record.py) only asks whether it selected the same listed option. The separate Forecast event had one order. Inkling predicted a pass in all 96 cases. The six scores can still express different levels of confidence.
+
+```sh
+python scripts/workshop/inkling_practice.py check \
+  --seal bc77c448c5f2c1158c72e6ccbeb3dee5cd75bccd8e2fb0d387723d1637390e84
+```
+
+This command compares the two records without loading the model or the answers. For new measurements in a checkout without these files use `record` with the [configuration](../configs/inkling-practice.json) hash, then `replay` with the new first-run hash. Supply the directory containing the pinned weights with `--checkpoints`.
