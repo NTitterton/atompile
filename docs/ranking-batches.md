@@ -31,3 +31,26 @@ done
 ```
 
 The [measurement driver](../scripts/workshop/ranking_batches.py) checks the model bundle and original choices before comparing actions. Count changed decisions separately from changes to scores. Compare the new physical choices on the same original measurements. No new spring simulation enters this check.
+
+## What changed when we grouped the same prompts differently?
+
+**Changing the other five requests changed which edit the designer chose.** With counts, the three self-play designers changed 34 of their 96 decisions when we regrouped the inputs to the first 35 blocks and left the last block alone. Eight changes earned a better spring score and twelve earned a worse one. The remaining fourteen scored the same as the original choice.
+
+The rows below use the same 32 parents, including the three selected for repeated questions. The first two columns name the computation used for the frozen blocks and for the adapted readout. Each cell pair reports changed decisions across all ten designers out of 320, then just the three self-play designers out of 96. All comparisons are against the first row.
+
+| First 35 blocks | Final block | Plain, all | Plain, self-play | With counts, all | With counts, self-play |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Menu | Menu | 0 | 0 | 0 | 0 |
+| Menu | One | 5 | 0 | 4 | 0 |
+| Mixed | Menu | 90 | 18 | 125 | 34 |
+| Mixed | One | 89 | 17 | 124 | 33 |
+| One | Menu | 93 | 17 | 127 | 30 |
+| One | One | 97 | 18 | 127 | 30 |
+
+The effect extends beyond repeated questions. Among the 29 other parents with counts, changing only the first 35 blocks to Mixed changed **29 of 87** self-play decisions. This uses the same sequence length, group size and slot in the batch. All three testers retained their original sector throughout, including when every request ran alone.
+
+The aggregate score changed less than the actions. With counts, self-play earned **0.67383** under the original grouping, **0.66211** with Mixed followed by Menu and **0.62826** with both stages isolated. Across the same 96 decisions, 58, 57 and 53 edits passed all eight spring checks. In plain form the respective scores were 0.60091, 0.59375 and 0.58268. These are sample diagnostics. Keep the original [335-parent result](edit-ranking.md#did-the-gears-improve).
+
+A second process on the Spark reproduced the [saved ratings](../reports/ranking-batches.json.gz) in all six conditions. The [report](../reports/ranking-batches.json) gives every changed parent and score. Identical prompts in different menus had different hidden states under the original batching in all five groups. Running each row alone gave equal states and equal ratings for every identical input. Neither measurement identifies the operation responsible for the difference.
+
+**For future comparisons**, record the batch layout of every model call, including the frozen blocks. Keep question order, padding, compilation and hardware fixed during a replay. Report any sensitivity to regrouping alongside sensitivity to answer order. A reproducible choice in one layout can still be unstable across layouts.

@@ -197,4 +197,4 @@ REPORT=$(shasum -a 256 reports/edit-ranking.json | cut -d' ' -f1)
 python scripts/workshop/ranking_aliases.py --report "$REPORT" --verify
 ```
 
-A [separate batching check](ranking-batches.md) varies the number of simultaneous requests and their neighbors at inference time. It retains the published scores.
+A [separate batching check](ranking-batches.md#what-changed-when-we-grouped-the-same-prompts-differently) kept every prompt fixed and changed the surrounding requests. With counts, self-play changed 34 of 96 choices in that sample. The original layout reproduced every recorded value. Use the published grouping to replay the original grades.

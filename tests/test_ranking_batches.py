@@ -94,3 +94,29 @@ def test_repeated_tensor_check(driver):
     a = driver.torch.arange(18).reshape(3, 6)
     a[2] = a[1]
     assert driver.equal_rows(a, [[0, 2], [1, 2]]) == [False, True]
+
+
+def test_actual_ratings(driver):
+    import json
+
+    if not driver.OUT.exists():
+        pytest.skip("Awaiting batch measurements")
+    raw = driver.k.q.read(driver.TABLE)
+    report = json.loads(driver.OUT.read_bytes())
+    assert report == driver.grade(report["model"], raw)
+    for items in report["views"].values():
+        actors = items["actions"]
+        assert all(items["prefix"]["one"]["equal"])
+        for key in b.c.PLAYERS:
+            original = actors["menu.menu"][key]["choices"]
+            assert len(original) == 32
+            for readings in actors.values():
+                row = readings[key]
+                assert row["changed"] == [
+                    i
+                    for i, (x, y) in enumerate(zip(original, row["choices"], strict=True))
+                    if x != y
+                ]
+                if key in b.c.DESIGNERS:
+                    assert row["improved"] + row["worse"] <= len(row["changed"])
+    assert len(b.c.DESIGNERS) == 10

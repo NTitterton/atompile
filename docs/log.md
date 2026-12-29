@@ -3597,3 +3597,7 @@ The [69 prescribed starts](brake-margin.md) vary the brake and substitute the po
 ## 2026-12-29 · Design a comparison with feedback on one tooth at a time
 
 A check on training data found that the combined cost differed from the sum of individual effects in 808 of 1,024 requests when taking every best single edit. Keeping edited positions four or more teeth apart gave exact sums in all 1,024. Freeze [a new comparison](tooth-combinations.md) at four fresh displacement pairs. Use the same observations for two answer formats and for seven simple rules. The test measures the worst of eight signed load costs over a full turn.
+
+## 2026-12-29 · Compare repeated inference with a change of neighbors
+
+The [six batch arrangements](ranking-batches.md#what-changed-when-we-grouped-the-same-prompts-differently) repeated exactly on the Spark. With the original final block, changing the neighbors of each request during the first 35 blocks changed 18 of 96 self-play decisions in plain form and 34 of 96 with counts. With the original first 35 blocks, issuing the final calls one by one changed no self-play decisions. Keep the original study scores and record the inference layout for future model comparisons.
