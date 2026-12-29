@@ -3331,3 +3331,7 @@ All nine H16 tooth profiles that reach the [minimum diameter](small-rim.md) of 1
 ## 2026-12-29 · Check the diameter test fixture
 
 Twenty-five Spark tests passed for [Small Rim and the shared cycle code](small-rim.md#repeat-the-elastic-test). We checked the clamps of all 36 new gears. A previous load sequence with a synthetic diameter tested the state summary and its rejection checks. The new measurements will have to reproduce the minimum diameter at every saved point.
+
+## 2026-12-29 · Check the two mounting conditions
+
+[Small Rim motion](small-rim.md#verify-the-motion-comparisons) uses 1,216 distinct launch groups and two separate passes. The Spark checked the three kernel hashes against the existing 256 control starts. All 53 focused tests passed. They include a changed start, a replay disagreement, a 63-out-of-64 near miss and an unresolved load cycle on the lightest simulated entry. The last two are artificial cases for the scorer.

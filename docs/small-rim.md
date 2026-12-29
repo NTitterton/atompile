@@ -68,3 +68,28 @@ do
     --library "$LIBRARY" --root "$STATES" --"$step"
 done
 ```
+
+## Verify the motion comparisons
+
+Build the [native kernels](../AGENTS.md#which-native-code-do-i-need). Set `STARTS` to a new working directory. Each group of eight launches has an identity containing the drawing plan, source and kernel digests, mounting, initial tooth, solver step and pass through the grid. A restarted run checks its completed files and runs the remaining groups.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+PLAN=dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3
+for phase in measure repeat pack verify check
+do
+  python scripts/workshop/small_rim_drive.py "$phase" --plan "$PLAN" \
+    --root "$STARTS" --workers 4
+done
+```
+
+The [first pass](../src/nanollm/workshop/small_rim_drive.py) takes the existing rows for the full-size reference and regular openings. The second runs every launch, including those two controls. Check the two complete passes for exact equality on the same machine. The `check` command alone verifies the final archive using the scalar readings, with no new launch. It checks the operating conditions, time grid, acceptance rules, energy and brake calculation.
+
+The [scorer](../src/atompile/small_rim.py) matches on drive, starting tooth, direction and startup mode. It reports the worse of the two step sizes on a common success. The lower bounds for torque, brake work and power can come from different starts. Mean work with zeros assigns zero to any start that fails either step size. Moving the shafts closer can add passes and lose others, so keep both counts.
+
+Use the hashes of the two-cycle record, independent audit and motion receipt for the [final comparison](../scripts/workshop/small_rim_report.py). The filenames and exact settings are pinned.
+
+```sh
+python scripts/workshop/small_rim_report.py --plan "$PLAN" \
+  --cycles "$CYCLES" --audit "$AUDIT" --drives "$DRIVES" --verify
+```
