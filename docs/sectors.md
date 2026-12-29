@@ -108,3 +108,14 @@ python scripts/workshop/sector_prefix.py --tokens
 python scripts/workshop/sector_prefix.py --cache runs/sector-features --record
 python scripts/workshop/sector_prefix.py --cache runs/sector-features --verify
 ```
+
+## Repeat the fitting and assessment
+
+Use the [Spark training environment](training.md#run-one-design-on-the-spark) for the [players](../src/nanollm/workshop/sector_fit.py). Only the 996 training prompts and unrotated pass matrices enter the optimizer. The [control and assessment code](../src/atompile/sector_results.py) needs neither a GPU nor the model weights. The training inputs and recorded choices have separate checksums.
+
+- `python scripts/workshop/sector_players.py fit --cache runs/sector-features` fits all three seeds from the verified training features. The final block can be fitted without the cache by leaving that option out. Add `--verify` for CPU verification of the saved runs including the training losses and matching supervised starting points.
+- After publishing the fit, `python scripts/workshop/sector_players.py propose` writes every control, prediction and tester action before measuring any evaluation drawing. Add `--verify` to compare the saved scores with the decision file. It stores the actual vocabulary scores. Subtract frozen digit scores in float32 before selecting a tester digit. Relabelled choices are in the order shown to the model. The grader converts them back to the original drawing order.
+- Set `CHOICES` to the published digest of `reports/sector-choices.json` before running `python scripts/workshop/sectors.py test --workers 2 --seal "$CHOICES" --record` and again with `--verify`.
+- Once the two calculations match, use `python scripts/workshop/sector_report.py --seal "$CHOICES" --record` to write a new summary or `--verify` to compare against the recorded one. Results are grouped by parent. A random choice uses the expectation over six trials, including in every comparison with a trained policy.
+
+For each diagnostic threshold and orientation only the hindsight rule can change its choice using new answers. It takes the first maximum of the deployment score for that panel. The other designers keep their original choices. The three fitting seeds and six possible random actions count as repeated choices on the same parent. The minimum across sectors for a chosen action gives its worst change. We average that quantity over parents and choices separately from the mean change over all sectors.

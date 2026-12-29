@@ -3215,3 +3215,7 @@ The [Sectors game](sectors.md) tests localized stiffness on legal trades of carb
 ## 2026-12-29 · Start the Sectors measurements and check the energy identity
 
 The [first attempt](sectors.md#how-do-we-check-a-highly-flexible-drawing) stopped at the 92nd training parent. One residual correction fixed the work check on that case. We restarted the measurements with the correction on every solution. The 18 focused tests passed on the Spark. We verified the boundaries of all 1,876 prompts, including reordered evaluation menus, before computing the training activations. The questions contain no sector measurements.
+
+## 2026-12-29 · Fix the Sectors learning and scoring code
+
+The [player runner and grader](sectors.md#repeat-the-fitting-and-assessment) now check observations, action order, policy losses, control choices and the relabelled menus. A synthetic case caught an incorrect pairing of six random actions with three training seeds. The control now uses the exact expected value at each parent. All 24 focused player checks and all 14 focused scoring checks passed on the Spark. Some tests are shared. The frozen prefix and training measurements are still running.
