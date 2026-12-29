@@ -1,0 +1,40 @@
+{
+  "version": "rim-arcs-1",
+  "question": "Can the lightest reinforced gear move by the required amount and return after a local load, with the teeth free to bend?",
+  "nomination": "273ec4a3d4f8fe92e617d0abeb22af4bb902c662e673b5fb5f9db4701d059ba7",
+  "results": "5727845227812d20965688a116898e37ea0f196034a471a13c7cab92dc6e3b44",
+  "earlier": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9",
+  "flex": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+  "recovery": "c5608c76f0d9e9eb5e9f6a81e1260d74a0dd385db3a40ab4cd6b58543ac8453c",
+  "bodies": {
+    "parent": "2b3338d099176d21aa674f0c2650be2542871cc25ac0d29011aca03a7f7d92da",
+    "reinforced": "b1f63622730f25242206e077e1668879c110ca47f40906ec164795a284f50e5f",
+    "previous": "be3885d9b28c2e0d49efdeaa14aa652a95f0b1ae94f023da09b9838f54e0773d"
+  },
+  "arcs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "loads_pN_nm": [
+    500,
+    -500,
+    1000,
+    -1000
+  ],
+  "band_mdeg": [
+    20,
+    40
+  ],
+  "site_A": 0.01,
+  "energy_eV": 0.00001,
+  "fixture": "Keep only the shared carbon hub fixed. For each drawing separately minimize from the original coordinates using the direct bond metric. Start each signed loading from its own relaxed zero. Hold Cartesian forces on carbon in one 45 degree wedge at a time. After each load, remove the applied field and relax from the loaded configuration. Record failures and retry none within either measurement pass.",
+  "primary": "Within each sector require both signs at 1000 pN nm. Require both loaded and released states and the common zero to meet the original numerical and structural limits. The signed work-conjugate displacement in the direction of the load must correspond to 20 through 40 millidegrees. Every atom must return within 0.01 angstrom of its zero-load location and the final energy within 0.00001 eV of the initial energy. Count passing sectors out of eight. Require all sectors to pass for a complete pass.",
+  "secondary": "Report validity, return alone, angular shifts and actual axial moments separately at each amplitude. Check the measured secant stiffness and energy relation at 500 and 1000. Compare with the immediate parent and preceding lightest pair at the same sector. The isolated localized fixture differs from a whole-rim twist and from a gear pair in motion.",
+  "verification": "Repeat in a fresh process and directory. Recompute the atomistic force on each stored state in finished site order, check the reaction of the hub and verify the conjugate shift directly. Demand equal measurements and file digests on both runs. No substitution or averaging of repeated measurements."
+}

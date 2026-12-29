@@ -3613,3 +3613,7 @@ Before measuring any Whole Pattern test contacts, freeze all [4,800 GPT-OSS draw
 ## 2026-12-29 · Transfer interactions from a neighboring gear
 
 When the starting drawing and neighbor both omitted the current displacement, the [corrected rule](tooth-combinations.md#what-did-the-training-controls-find) recovered 300 exact mean-cost winners in the 1,024 training cases. Independent edits recovered 68. The greedy worst-load rule recovered none and had the best worst-load cost. The two repetitions of the control experiment on the Spark matched. Lock the separate two-phase measurement and feedback procedure before recording any new combinations.
+
+## 2026-12-29 · Match eight local load sites on the reinforced gear
+
+Before applying a local force, the [three drawing inventories](rim-arcs.md) matched the load coordinates, hub and force vectors at every sector. Give each candidate both signs at 500 and 1,000 pN nm. Include its release after every signed probe. Use a separate, local compliance criterion based on displacement along the imposed load.

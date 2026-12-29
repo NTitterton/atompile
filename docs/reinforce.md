@@ -93,3 +93,5 @@ do
   python scripts/workshop/reinforce_guard.py --"$stage" --library "$LIBRARY" --root "$WIDE"
 done
 ```
+
+The [free-rim check](rim-arcs.md) uses the lightest pass, its parent and the previous lightest passing pair. It releases the outer constraint and applies load separately to all eight sectors.
