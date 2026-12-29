@@ -4,6 +4,8 @@ Give the designer a complete gear. Let it try each of three alternative cuts on 
 
 This follows [Whole Pattern](whole-pattern.md), where a model had to draw all sixteen teeth from the operating conditions alone. The cost, balance check and equal-mass parts stay fixed. Here the model and the simple rules both have access to measurements before committing.
 
+[Play the game from AtomPile tables](combination-tables.md) with all 49 observed designs, or [score a population on a CPU](combination-tables.md#score-a-population-on-a-cpu). The table reader is ready for the final measurements.
+
 ## What can the players see?
 
 Start with the balanced drawing that minimized the total training cost for the request’s register. One measurement gives eight costs for one drawing. Hold the indicated output torque fixed through a turn. At each angle, square the difference between the input torque and half the signed load. Average over angles. Cap large errors and retain failed poses under the [original rules](whole-pattern.md#what-can-change). The shape’s balance penalty is separate and known from its sixteen digits.

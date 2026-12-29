@@ -3645,3 +3645,7 @@ Drew the [five chains](five-chains.md) from the H16 stock lattice. The full repa
 ## 2026-12-29 · Divide the finer Small Rim measurements
 
 Extended the [range helper](small-rim.md) to measure disjoint parts of the 1.25 fs grid. The full inventory, original control launches and independent repeat are still required. Seven tests passed on the Spark, including an out-of-order measurement, an early repeat and the final complete passes.
+
+## 2026-12-29 · Separate feedback from combined-edit payoffs
+
+The [Tooth Combinations reader](combination-tables.md) reconstructed the 49 observations for each of 1,024 training games. All 38,016,416 underlying training readings and their original targets checked on the Spark. Synthetic tests covered the two interleaved phases, cut ranking, interaction costs across the tooth seam and population rewards. Forty-two checks passed. The real test tables, submissions, grades and archive await measurement.
