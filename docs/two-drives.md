@@ -80,6 +80,8 @@ The [cutting program](../src/nanollm/gears/carve.py) identifies ten rows of carb
 | Already available to the model | 44 |
 | Additional shapes | **143** |
 
+Across all 34,969 pairs the [greatest possible mass saving](shape-budget.md) is 6.83% relative to the two intact gears. This bound uses only atom counts, before any tests under load.
+
 All candidates have to pass the same checks on connectivity, bond counts, cap clearance and lateral balance. Passing these checks does not establish that a structure can be made or remains stable when the atoms can move.
 
 **Mask numbers differ from model cut IDs.** Bit zero denotes the first row, `flank-`, and bit nine the last, `lower+`. Use the smallest mask for each set of removed atoms. For instance, model cut 059 removes both flanks and both upper and lower rows. Its mask is 963, the sum of 1, 2, 64, 128, 256 and 512. The intact rotor has mask zero.

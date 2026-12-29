@@ -3091,3 +3091,7 @@ We also fixed the rule for showing individual machines. Take the first held-out 
 Recorded the [site and benchmark roadmap](../project-design.md#a-public-site-for-atompile-and-the-machines). The intended site brings together AtomPile, the GPT-OSS fine-tune, images and replays of optimized machines, and a comparison with current LLMs. Public gallery examples can become practice cases. Use fresh sites for scoring. The current Mounting Repeats and Rebuild protocols remain unchanged.
 
 The [design hypothesis](../project-design.md#would-an-optimized-machine-still-look-like-a-familiar-gear) asks whether relaxing repeated shapes leads to better machines at atomic scale. The [benchmark plan](../project-design.md#what-belongs-in-the-benchmark) now covers sustained output at a mass or size budget, minimum mass and size at a required performance, elastic response, pass prediction, pass/fail design and a repair. These are future events. No benchmark scores or changes to the current simulations follow from this plan.
+
+## 2026-12-29 · Measure how far the current cuts can change size and mass
+
+The [mass and dimension check](shape-budget.md) rebuilt 374 rotors on the Spark. The 34,969 pairs have 438 different masses. The lightest weighs 131,865.376 Da, 6.83% below the two intact parts. Only 91 pairs fit within 94% of the original mass and none fits within 93%. The axial thicknesses never change. These are bounds on the current choices before any performance requirement. The second calculation matched the first and all nine tests passed.

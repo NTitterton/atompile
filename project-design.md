@@ -229,7 +229,7 @@ For the gallery, render the actual atomic coordinates from a named run. Start wi
 
 ### What belongs in the benchmark?
 
-Give each model a scorecard across different kinds of tasks. An example brief might say, “Use the same two shafts. You have 80% of the reference mass and must fit inside its swept envelope. What is the largest load you can drive through a full repeat in either direction?” The 80% figure illustrates the format. Establish feasible ranges on practice machines before freezing the scored briefs.
+Give each model a scorecard across different kinds of tasks. An example brief might say, “Use the same two shafts. You have 80% of the reference mass and must fit inside its swept envelope. What is the largest load you can drive through a full repeat in either direction?” The 80% figure illustrates a task that would require new geometry. [All 34,969 current tooth combinations](docs/shape-budget.md) exceed even 93% of the intact mass. Establish feasible ranges on working practice machines before freezing the scored briefs.
 
 | Event | Fixed by the brief | What to measure |
 | --- | --- | --- |
