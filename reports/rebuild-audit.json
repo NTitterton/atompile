@@ -1,0 +1,64 @@
+{
+  "dataset": "4fa8691689d428691438f10204df78dccbd956d598c20e1934986cbdd0e6bf38",
+  "starts": {
+    "train": {
+      "games": 1408,
+      "measurements": 78680,
+      "unseated": 0,
+      "torque": 39340,
+      "phase_disagreements": 0
+    },
+    "test": {
+      "games": 848,
+      "measurements": 47296,
+      "unseated": 0,
+      "torque": 23648,
+      "phase_disagreements": 0
+    }
+  },
+  "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+  "package": "63dd0e8fc278d677d9c7db911dd052b0d06c9ffbed51f737412632d00b15e521",
+  "counts": {
+    "rotors": {
+      "geometry": 5
+    },
+    "games": {
+      "train": 1408,
+      "test": 848
+    },
+    "decisions": {
+      "test": 11520
+    },
+    "measurements": {
+      "train": 78680,
+      "test": 47296
+    },
+    "receipts": {
+      "train": 1408,
+      "test": 1232
+    }
+  },
+  "reused": 33624,
+  "shims": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787",
+  "sources": {
+    "two-drives.json": "b6f88c38d6000ee8326b33255d1870889729720b69895f976eb5210ef261fda6",
+    "two-drive-verifier.json": "be1466797608a35b1559c2f4d229973f5cd76d1edeb0aa312adcfab6c728439e",
+    "selection.json": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+    "rivals.json": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "robust.json": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+    "joint-design.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "plan.json": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+    "training.json": "c89ab2de395772a1dbb91c777a86ff04676f89d77510eaf20ff00e1caffaea23",
+    "fit.json": "858e72b243031a01e1ecc44d82d329f6736fc4a473816fbedd1d56514bbbd218",
+    "opening.json": "1db8e9d3b24172604a4e087582b249a5cc8384043567925de202e1762b483e12",
+    "choices.json": "9b36a66205466f8f5c3ff5e8436fd8bc764b77747dcf10666951bbb77d1db899",
+    "screen.json": "742c4f63f52ea191f51ea52d423016f9ba28059b9ed22710060967bf0fc2c2f6",
+    "final.json": "df6c1d55a0208df5894b6f679c7487a5eda6e0aeded64a9bebfb0328ee0a231f",
+    "results.json": "abceb420690d74817f401694b561a9350cc8f315a04e9fe0337df3399c6cd379"
+  },
+  "retention": "df6c1d55a0208df5894b6f679c7487a5eda6e0aeded64a9bebfb0328ee0a231f"
+}

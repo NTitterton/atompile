@@ -1,0 +1,25 @@
+{
+  "model": "724fb52861bdaa9eeeb10255be52a9dfaa9c34314c538e827668fe1d5cbe4c28",
+  "choices": "9b36a66205466f8f5c3ff5e8436fd8bc764b77747dcf10666951bbb77d1db899",
+  "script": "6a8569f3e368c51a6a5959a6bd5444ec9752992f4578f2e3cad638c9e875d5d7",
+  "loader": "ff2a41ecb9c978a20be908e2a2cde27dd378340762a9be42491601064e29f259",
+  "inference": "9a70a64a490642e081e023ee62b62fec625c6c46951966ccd2bf89d35815abc1",
+  "rows": 384,
+  "checks": {
+    "observed": {
+      "decisions": 4992,
+      "logits": 35328,
+      "policies": 13,
+      "inputs": "706f22de5ecb6d39f7b3583ac65d2390c79eba377584ad6156a2f39e5f5011da",
+      "activations": "f554bd333e2f223dc8896bdc8b3903207c6b164d06fefa2dd8db742e105fdc9f"
+    },
+    "swapped": {
+      "decisions": 4992,
+      "logits": 35328,
+      "policies": 13,
+      "inputs": "0c8fdeebe603c0cce5c4712d20393a96073cd81df9b271f40be28cfb0770feb1",
+      "activations": "f51fc739b17018734bbf40c39c102845c71eb45d74592814d6ffffd23dc87c76"
+    }
+  },
+  "example": "da9fb81d2af6414c1073d515ac6aa78a7389f3ee069118334f2e2b2c7055ec6e"
+}

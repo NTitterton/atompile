@@ -159,6 +159,8 @@ python scripts/workshop/replay_rebuild.py --model-sha256 "$MODEL"
 
 Here `FINAL` identifies the [precommitted machines](#run-the-three-stages) and `DATA` the [built dataset](#how-to-verify-the-archive). The model audit reads the training and test games and the test decisions. It recovers each loss trace and every recorded action without loading the base weights. The last command uses the GPU to recompute all scores from the original checkpoint. Small differences in the hardware or software stack can change the answer.
 
+Two independent GPU runs on the Spark [reproduced all 70,656 logits](../reports/rebuild-players-replay.json) from the exported bundle. That covers 4,992 decisions on 384 original observations and the same number after swapping the two directions of the feedback. The first eligible example also matched the separate one-request path. The [CPU audit](../reports/rebuild-players-audit.json) checked the training histories, 11,520 recorded test decisions and the paired changes in score. Both runs used the same base revision, prompt width and machine.
+
 ## Prepare the players
 
 The [batch check](shims.md#where-do-the-batches-first-differ) motivated an implementation choice before this fit. Process one request at a time through the frozen first 35 blocks, including on the training set. Right-pad every prompt to 384 with token 199999. Keep the optimizer batch at 16 in the trainable block. Score each fresh request in isolation through **all** blocks. The [player code](../src/nanollm/workshop/rebuild_fit.py) records the exact prompt bytes through hashes of the text and token arrays. After scoring, two requests that report identical feedback before and after the direction swap must have identical logits.
@@ -236,6 +238,8 @@ python scripts/workshop/rebuild_report.py --seal "$FINAL" --verify
 ```
 
 ## Restore a measured start as atoms
+
+The [data archive](../reports/rebuild-dataset.json) holds 78,680 training and 47,296 test starts. Of these, 33,624 starts already appeared in Shims. The [reconstruction](../reports/rebuild-audit.json) checked all 125,976 measurements, five rotor graphs and the choice to retain or replace each installation. The 848 test games include different measurements of the same 384 installations.
 
 The [archive builder](../scripts/workshop/pack_rebuild.py) stores the two intact rotors and three cut versions. There is one record per local graph in `rotors/geometry`. A different installation, rotation or seating phase uses the same local graph. The [reader](../src/atompile/rebuild_geometry.py) identifies the recurring rows on both intact graphs, applies each cut, adds the missing hydrogens and compares the result to every stored bond, coordinate and original atom index.
 

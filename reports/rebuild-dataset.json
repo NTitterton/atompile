@@ -1,0 +1,72 @@
+{
+  "kind": "dataset",
+  "sha256": "4fa8691689d428691438f10204df78dccbd956d598c20e1934986cbdd0e6bf38",
+  "files": 28,
+  "bytes": 51859220,
+  "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+  "package": "63dd0e8fc278d677d9c7db911dd052b0d06c9ffbed51f737412632d00b15e521",
+  "counts": {
+    "rotors": {
+      "geometry": 5
+    },
+    "games": {
+      "train": 1408,
+      "test": 848
+    },
+    "decisions": {
+      "test": 11520
+    },
+    "measurements": {
+      "train": 78680,
+      "test": 47296
+    },
+    "receipts": {
+      "train": 1408,
+      "test": 1232
+    }
+  },
+  "reused": 33624,
+  "shims": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787",
+  "sources": {
+    "two-drives.json": "b6f88c38d6000ee8326b33255d1870889729720b69895f976eb5210ef261fda6",
+    "two-drive-verifier.json": "be1466797608a35b1559c2f4d229973f5cd76d1edeb0aa312adcfab6c728439e",
+    "selection.json": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+    "rivals.json": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "robust.json": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+    "joint-design.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "plan.json": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+    "training.json": "c89ab2de395772a1dbb91c777a86ff04676f89d77510eaf20ff00e1caffaea23",
+    "fit.json": "858e72b243031a01e1ecc44d82d329f6736fc4a473816fbedd1d56514bbbd218",
+    "opening.json": "1db8e9d3b24172604a4e087582b249a5cc8384043567925de202e1762b483e12",
+    "choices.json": "9b36a66205466f8f5c3ff5e8436fd8bc764b77747dcf10666951bbb77d1db899",
+    "screen.json": "742c4f63f52ea191f51ea52d423016f9ba28059b9ed22710060967bf0fc2c2f6",
+    "final.json": "df6c1d55a0208df5894b6f679c7487a5eda6e0aeded64a9bebfb0328ee0a231f",
+    "results.json": "abceb420690d74817f401694b561a9350cc8f315a04e9fe0337df3399c6cd379"
+  },
+  "retention": "df6c1d55a0208df5894b6f679c7487a5eda6e0aeded64a9bebfb0328ee0a231f",
+  "card": "c1bcc430fabbffdaf1ceb857705e51638bac3142aec35ff75c3a3a3a96d0da9f",
+  "scripts": {
+    "nanollm.workshop.rebuild": "602e18fc141cbb58cb24fc441ec56fd2d023ec371290f911b8fdb29285064a87",
+    "nanollm.workshop.rebuild_inputs": "4a727bd7d4f0588555ea6f766740179cf9ea324648f65d55408dc23d993b85d0",
+    "atompile.rebuild_game": "6e06de33133ee6bd1605d66445c54d5f6d38179a3bb795de4c370926ff0d1743",
+    "atompile.rebuild_results": "e1d47d433415691d998122b7842eb3333dc3a0c0f0dfc9c672f59914c8bd3f5d",
+    "atompile.shim_game": "0d8f43729450784dd7f9e884c59fc90e8c14b5f2dcbd2caf16cd4b0401e00883",
+    "atompile.shim_results": "a0979dc93e9a39a97493cdcae136f062509bf5212f72196a2dd461020f08e5bf",
+    "nanollm.workshop.rebuild_report": "be0b1f4fff3aba9681f25db379e13d6f610c13cbe95afb54a56fd442ebb79262",
+    "nanollm.rival.archive": "94d6fe09e86866554e6d28ff550af556ed9717b1e982f4f732f2bf32e8169271",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.workshop.evidence": "3dbcac0995d8187a7de60632f773f57ada5936303f828d3d60771f9f856951ae",
+    "nanollm.workshop.two_archive": "360ff98c65a7bde3a4b5308b6171f88cecbdf459934aeb0926c00235e817df59",
+    "nanollm.workshop.shim_archive": "5f9d4d78937dfada269c88602dda8006b921598641e1f5f76508e5fd6a97c739",
+    "nanollm.workshop.tooth_rows": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "nanollm.gears.carve": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+    "nanollm.workshop.two_drives": "4f660629c2f86cf3e931e6ed597afb6f1d793f9d2bf4e56c91a4ba00a27993e4",
+    "nanollm.workshop.shims": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+    "atompile.rebuild_geometry": "c7a980dbdbcbde6c95f2209a89579d92fc5e4a1952d7e9b60d46e45a2357a0c1",
+    "atompile.shim_lookup": "a44154b26a13e09b28117bf20f81f39d82a440b483dd7b1b8c1bf5ea9a7c5756"
+  }
+}

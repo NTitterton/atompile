@@ -3649,3 +3649,7 @@ Extended the [range helper](small-rim.md) to measure disjoint parts of the 1.25 
 ## 2026-12-29 · Separate feedback from combined-edit payoffs
 
 The [Tooth Combinations reader](combination-tables.md) reconstructed the 49 observations for each of 1,024 training games. All 38,016,416 underlying training readings and their original targets checked on the Spark. Synthetic tests covered the two interleaved phases, cut ranking, interaction costs across the tooth seam and population rewards. Forty-two checks passed. The real test tables, submissions, grades and archive await measurement.
+
+## 2026-12-29 · Recover the Rebuild games and exported designers
+
+Two fresh GPU passes reproduced 70,656 readouts and 9,984 choices on the same Spark. The [archive checks](rebuild.md#how-to-run-the-trained-player) covered all 12 adapters, both directions of feedback, the individual request path and 125,976 training and test starts. The 11 Rebuild test files gave 156 passes. The live public-table test will follow the upload.
