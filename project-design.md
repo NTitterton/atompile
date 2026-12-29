@@ -236,6 +236,7 @@ Give each model a scorecard across different kinds of tasks. An example brief mi
 | Event | Fixed by the brief | What to measure |
 | --- | --- | --- |
 | Most output | Mass limit, space limit or both, input limits, speed band, ratio and minimum duration | Largest sustained opposing torque on a common load schedule. Also report useful work and power. A momentary torque spike earns no credit. |
+| Smoothest drive | Operating load range, shaft offsets, mass, size and ratio | Minimize RMS input torque error over a full repeat. Test the worst load and previously unseen angles. Include both a repeated tooth and the best shorter pattern selected during development. |
 | Lightest working gear | Required torque, speed, ratio, fit and passing starts | Minimum total moving mass among machines meeting every requirement. Count caps and attachments. |
 | Smallest working gear | Same service requirements and specified mounting interfaces | Minimum swept diameter, thickness or occupied envelope, as named in the brief. Check clearance over the whole motion. |
 | Elastic response | Required load range, angular deflection band, return tolerance and number of cycles | Does the gear deflect and recover as specified? Compare mass among passing designs using a flexible solver. |
@@ -244,6 +245,8 @@ Give each model a scorecard across different kinds of tasks. An example brief mi
 | Repair a failure | A measured draft and one edit opportunity | Change in pass rate and useful work after repair, including any new failures on starts the draft passed. |
 
 Publish **mass, size, load and reliability together** for each machine, with units and conditions. Define the moving assembly and any exempt fixture before scoring. Use the union of occupied space through the full motion, including clearance, for size. Keep the input source, startup energy, load and measurement window explicit. Score all submissions on feasibility first, then compare performance at matched budgets. Report how often each method produced any passing design. A model with one light success and many failures should be easy to spot.
+
+For the smoothness event, freeze a conventional reference on the same development cases as the learned designer. In [Whole Pattern](docs/whole-pattern.md#did-self-play-improve-the-complete-gear), repeating a single tooth picked at one nominal setting beat all three training methods on average. The best pattern computed with the test measurements is a separate upper bound on performance. A score based on stationary contact cannot substitute for driving a load through a turn.
 
 For a compliant machine, separate the static range and recovery requirements from [the ability to read a small applied torque through thermal motion](docs/warm-rim.md). Compare isolated starts with a fixed heating and observation time. Use paired unloaded trajectories to diagnose what caused the signal. Only give the observer the single measured run in a prediction event.
 

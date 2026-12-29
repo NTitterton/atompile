@@ -2,6 +2,7 @@
 
 import importlib
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -58,15 +59,20 @@ def test_reject_branch_substitution(supplements, tmp_path, monkeypatch):
 
 
 def test_verify_downloads_when_available(supplements):
-    if not all((supplements.DEFAULT / k / "manifest.json").exists() for k in integrity.SUPPLEMENTS):
-        pytest.skip("Optional local experiment data")
     options, original = supplements.inventory()
+    extra = [
+        Path(d) for d in os.environ.get("ATOMPILE_EXPERIMENTS_EXTRA", "").split(os.pathsep) if d
+    ]
+    folders = supplements.storage.folders(supplements.DEFAULT, extra)
+    if not extra and not all((folders / k / "manifest.json").exists() for k in options):
+        pytest.skip("Optional local experiment data")
+    # Explicitly supplying more directories requests a full, strictly offline check.
+    # Fail on missing or duplicated scientific snapshots before attempting restoration.
+    local = {name: folders / name for name in options}
+    assert all((f / "manifest.json").is_file() for f in local.values())
     for name, r in options.items():
-        folder = supplements.DEFAULT / name
-        if not folder.exists():
-            pytest.skip("Optional experimental adapters")
         assert (
-            supplements.hub.restore(name, supplements.DEFAULT, r, original[name], workers=1)
+            supplements.hub.restore(name, local[name].parent, r, original[name], workers=1)
             == original[name]
         )
 

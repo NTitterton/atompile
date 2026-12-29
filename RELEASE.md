@@ -165,6 +165,8 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [gear-bodies](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-bodies) | [Rebuild a hollow gear](docs/gear-bodies.md#reconstruct-a-shape) and compare mass, stiffness and two drives at five loads |
 | [sectors](https://huggingface.co/datasets/nicktitterton/atompile/tree/sectors) | [Choose an exchange of carbon chains](docs/sectors.md#play-one-training-game) and look for the weakest of eight sectors |
 | [elastic-gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/elastic-gears) | [Recover an atom’s force](docs/elastic-gears.md#read-one-complete-trial) in an isolated gear under load, including incomplete trials |
+| [edit-ranking](https://huggingface.co/datasets/nicktitterton/atompile/tree/edit-ranking) | [Compare three ways to choose an edit](docs/ranking-tables.md) under two sets of angular loads |
+| [whole-pattern](https://huggingface.co/datasets/nicktitterton/atompile/tree/whole-pattern) | [Score a pattern](docs/pattern-tables.md#try-a-round) against eight signed loads on the stationary search grid |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |
@@ -177,6 +179,10 @@ The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/ri
 [Rebuild Players](https://huggingface.co/nicktitterton/nanollm/tree/rebuild-players) contains 12 GPT-OSS-120B adapters for a [second try at an installation](docs/rebuild.md#how-to-run-the-trained-player). The designer sees eight measured starts on a draft and can change both the mounting and the tooth cuts. The opponent chooses a difficult start. The first self-play designer is at the root.
 
 [Sector Players](https://huggingface.co/nicktitterton/nanollm/tree/sector-players) contains 12 GPT-OSS-120B adapters for [moving material at fixed mass](docs/sectors.md#what-goes-in-a-checkpoint). The designer chooses an exchange of carbon chains. The tester chooses a sector to load. Use each with the prompts from its own branch.
+
+[Ranking Players](https://huggingface.co/nicktitterton/nanollm/tree/ranking-players) contains 24 GPT-OSS-120B adapters to [score six individual edits](docs/edit-ranking.md#what-will-a-model-release-contain). Half of them see two counts of better alternatives. To reproduce all three presentations also use the original Sector Players.
+
+[Pattern Players](https://huggingface.co/nicktitterton/nanollm/tree/pattern-players) contains 12 GPT-OSS-120B adapters to [choose sixteen teeth or test a design](docs/pattern-tables.md#run-a-designer). The test uses four shaft offsets. Each player sees the placement and load range before answering.
 
 [Shim Players](https://huggingface.co/nicktitterton/nanollm/tree/shim-players) contains 12 GPT-OSS-120B adapters, about 22 MB including training records. Three seeds have four policies each. The default chooses a mounting after self-play. The tester selects one of eight starts. [Use a recorded choice, run a new prediction](docs/shims.md#pick-a-mounting-with-a-trained-adapter) or [check the fixed training rule](docs/shims.md#choose-a-mounting-for-a-new-installation).
 
@@ -212,6 +218,8 @@ python scripts/download_experiments.py shims shim-players
 python scripts/download_experiments.py rebuild rebuild-players
 python scripts/download_experiments.py gear-bodies elastic-gears
 python scripts/download_experiments.py sectors sector-players
+python scripts/download_experiments.py edit-ranking ranking-players
+python scripts/download_experiments.py whole-pattern pattern-players
 atompile verify artifacts/experiments/robust --index reports/experiments.json
 python scripts/download_experiments.py --all --check-hub artifacts/checked-supplements.json
 ```

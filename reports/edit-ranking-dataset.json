@@ -1,0 +1,71 @@
+{
+  "kind": "dataset",
+  "sha256": "2ebaf0fdbe42c85c1699ca1e1fe93c1b503caaf86bca73758979df4fca94c6f1",
+  "files": 25,
+  "bytes": 8777106,
+  "protocol": "2e470d0f07fd365dfe218a05fe1a97618a186c7bc897c742b5f096bb1b79e1d8",
+  "menus": "ef1e0df6078103f825e2bdfe67c899c30eabc8f181391ec66589b145aeb17a45",
+  "counts": {
+    "rotors": {
+      "geometry": 3
+    },
+    "games": {
+      "train": 996,
+      "test": 335
+    },
+    "measurements": {
+      "train": 6972,
+      "test": 2345
+    },
+    "decisions": {
+      "test": 15075
+    },
+    "coefficients": {
+      "train": 2
+    }
+  },
+  "package": "c7f5948879b1fa5934dfc911b88e6ed5600d56ac697a30466b7d5680f687d1e5",
+  "scripts": {
+    "atompile.ranking_archive": "785b00b766bfc855a6ac6ee007df63934fc292a5f4b99fbe1bb951ac4270966c",
+    "atompile.ranking_results": "341e9edce3b287ecff598456b089168c82afe30d004ec4069311a374ab06c16e",
+    "atompile.sector_tables": "5200eafb8c1d4d404417fe42c46d05a278dcec4c05df5e7d39677742296ff697",
+    "atompile.ranking_choices": "df21f0d7c1eb26f76e802bb1aab03d9c2106e8d6f228b7924bb51d8231349169",
+    "atompile.sectors": "c74ea40da66fa4c287635d174b10d9a3874940e5282c1477d8566be310798b7d",
+    "atompile.edit_ranking": "17c8a37ab7b1ee1a0dec4f29e83ad7c9fff75d3a91695d3996b023d2281da54e",
+    "nanollm.workshop.sector_answers": "ec5e5d3e604a558131b5c350e24d8ff8f605a392cefafea79dde2802782906bc",
+    "nanollm.workshop.ranking_menus": "ad62f4b84490c0f42a5928a9bd414e7d88ed08a862e1a0e4523fe1f16e41ea7e",
+    "nanollm.workshop.ranking_loads": "85b9945c24cb0df659bca9374157242112bf752c0cdbecba8a6416908aec62e0",
+    "nanollm.workshop.sector_inputs": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "nanollm.workshop.sector_archive": "a8ead6f36659b0e7ca795f36a5afb3cc118bffc9907a7a1e64fb48f9cece52ff",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834"
+  },
+  "sources": {
+    "sectors.json": "15f8040d7d5b95cde1384436198d25b71f91bd3de29600f441889b555554221c",
+    "material-swaps.json": "dbe9e0a010b7a057968a7841618d5b75b10f1cb94c1f35b9e86b2acbe343b1a7",
+    "shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "sector-menus.json": "1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c",
+    "sector-train.json": "addc48d4f1348952e5fd9d8615c7487636ac0f1f7dfcfada42f7e52cb4252d9e",
+    "sector-fit.json": "7e0d6d906ecc6320d54b9b35aff9f866989195e26d1ce2626e956b0fe7d1e969",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "edit-ranking.json": "2e470d0f07fd365dfe218a05fe1a97618a186c7bc897c742b5f096bb1b79e1d8",
+    "lighter-gears.json": "64a8edc477fca5fd7cd0343e05bb72962a725efbddf2c15c57dd4229ac6776af",
+    "ranking-menus.json": "ef1e0df6078103f825e2bdfe67c899c30eabc8f181391ec66589b145aeb17a45",
+    "ranking-fit.json": "6727b5c5bd597baf4efc19720bbe0ca7a48c099f8c65dccc6424879137c29424",
+    "ranking-choices.json": "0d1c65f80cc16fc548d65f434e069f5faa44025b8a64dcae60a67e024ec808a6",
+    "ranking-test.json": "c959eb259b482051cb1d20cacfec5e4438389ed6f02fa8d9ee47b5e36709f72b",
+    "results.json": "0ec5a8b13d80bf1efb91040372963571397339c72d121939212eab1106d2c472"
+  },
+  "raw": {
+    "sector-menus.json.gz": "cd43982fdcc658136c4d1d1ba55ce82c21c861da9e63be4bbcc25b69acebd4f4",
+    "sector-train.json.gz": "4622c8d356caea39d7366fc0465b534061c9589575dd307dcc21e03d18deb999",
+    "lighter-paths.json.gz": "abe1b13cd646ec5fecfcf33a16181b31ab49a02aecee75ebdb7a74d6de98395e",
+    "ranking-menus.json.gz": "b416bbb0c8fd09ba64bda7a85e9fda3f40380426e2bd785edde2660e7e2519f2",
+    "ranking-test.json.gz": "b6b978449761e5286b0287b512a0ea6f311c382ab1fc2ea55fd95e0e44806dc6",
+    "ranking-logits.json.gz": "ff875d69145841e8e729fe2966095e265e631ed8804a6a6b9ce0975a0c4c5403"
+  },
+  "card": "791c831c5de5726b4c68610cb297885d06fc0e993c56146d4606256aa980c96b"
+}

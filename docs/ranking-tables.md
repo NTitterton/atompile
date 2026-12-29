@@ -1,6 +1,16 @@
 # From a prompt to an edit
 
-[Edit Ranking](edit-ranking.md) uses three presentations of the same carbon exchanges. The original six-way question displays letters. Each of the other players reads a sequence of six individual requests, with or without a pair of counts. This guide describes the table layout. The new players and evaluation are still in progress.
+[Edit Ranking](edit-ranking.md) uses three presentations of the same carbon exchanges. The original six-way question displays letters. Each of the other players reads a sequence of six individual requests, with or without a pair of counts. Get the [tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/edit-ranking) and [adapters](https://huggingface.co/nicktitterton/nanollm/tree/ranking-players) from the public research branches. The [original comparison](edit-ranking.md#did-the-gears-improve) includes all 335 test bodies.
+
+```sh
+python scripts/download_experiments.py edit-ranking ranking-players
+export PLAYERS=artifacts/experiments/ranking-players
+export MODEL_SHA=8b51d6bb95cba5f35d692442bcfab0d226dfaa18fccb5f2113bf6000236d1bfe
+export ROOT=artifacts/experiments/edit-ranking
+export DATA=2ebaf0fdbe42c85c1699ca1e1fe93c1b503caaf86bca73758979df4fca94c6f1
+```
+
+For an [original six-way model](sectors.md#what-goes-in-a-checkpoint), also get `sector-players`. Replaying the archived actions from the dataset needs no model files. The [Spark replay](../reports/ranking-players-replay.json) checked all 13,065 decisions and 239,860 raw model scores across the three presentations. Six additional rules per body bring the total to 15,075 decisions.
 
 ## Which index refers to which edit?
 
@@ -9,6 +19,9 @@ Every game lists six `options` in the original order A through F. Entry `j` in `
 The [reader](../src/atompile/ranking_archive.py) pairs each prompt with its original index. This example uses only a local manifest, the small stock table and training games. Use the matching manifest SHA-256 from the release receipt.
 
 ```python
+import os
+from pathlib import Path
+
 from atompile import ranking_archive as rank
 
 def inspect_one(directory, sha256):
@@ -21,6 +34,9 @@ def inspect_one(directory, sha256):
     print(letter, row["passed"][option], row["score"][option])
     print(row["options"][option]["carbon_sha256"])
     return stock.rebuild(row, letter).part
+
+part = inspect_one(Path(os.environ["ROOT"]), os.environ["DATA"])
+print(len(part.atoms), len(part.bonds))
 ```
 
 Each parent is a sorted set of missing carbon sites in the tooth-edited reference. A proposed cut adds indices to that set, a fill removes them. After applying both changes, reconstruct terminal hydrogens, bonds and the cap map in the drawing’s own order. The stock reader checks the carbon identity, carbon and hydrogen counts, carbon bond count and pair mass.

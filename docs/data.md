@@ -498,7 +498,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 39 additional datasets and 13 experimental model releases. The Spark verified all 2,050 files, 12,433,309,492 bytes. These folders live under `artifacts/experiments`. The datasets occupy 11,759,080,320 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 41 additional datasets and 15 experimental model releases. The Spark verified all 2,324 files, 12,674,141,185 bytes. These folders live under `artifacts/experiments`. The datasets occupy 11,925,952,655 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -535,6 +535,8 @@ The [research index](../reports/experiments.json) covers 39 additional datasets 
 | [gear-bodies](gear-bodies.md#reconstruct-a-shape) | 5,632 proposed changes, 12 pairs, 99 atomic states and 7,680 launches | [Compare brake torque under two mass limits](five-loads.md#how-much-torque-did-the-lighter-gears-deliver). All tables are for practice. |
 | [sectors](sectors.md#play-one-training-game) | 996 training and 440 test games, 10,052 spring measurements and 13,640 decisions | [Move carbon at fixed mass](sectors.md#what-worked-on-the-new-gear-bodies). Keep edits from the same search together. The spring response omits contact and motion. |
 | [elastic-gears](elastic-gears.md#read-one-complete-trial) | 94 trials, 834 whole-gear states with positions and forces and 30 repair histories | [Follow a site](elastic-gears.md#follow-a-carbon-site) through load and release in two fixtures. These practice trials include interrupted runs. |
+| [edit-ranking](ranking-tables.md#which-index-refers-to-which-edit) | 996 training menus from Sectors, 335 new test menus, 15,075 decisions | [Rate one exchange at a time](edit-ranking.md#did-the-gears-improve) with or without counts of better offers |
+| [whole-pattern](pattern-tables.md#try-a-round) | 1,024 training and 480 test requests, 24,576 contact panels, 9,120 outcomes | [Choose all 16 teeth](whole-pattern.md#did-the-teeth-need-to-repeat) at a specified installation |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |
@@ -560,6 +562,12 @@ python scripts/table_guide.py --experiments artifacts/experiments --also "$EXTRA
 ```
 
 The first command checks a full collection. To check the public versions too, use `python scripts/download_experiments.py --all --out artifacts/experiments --also "$EXTRA" --check-hub runs/public-check.json`. With `--also`, this tool checks existing packages and will stop on a missing snapshot. It still retrieves public metadata. The next two commands above are maintainer checks in the checkout. The last needs the [v1 datasets and public manifests](#find-a-table-before-downloading) as well. The [directory lookup](../src/atompile/storage.py) rejects duplicate, missing and linked snapshot directories. It never merges partial copies. Choose just one copy of an edition when keeping a separate backup. For one-off questions, [download only the required tables](../RELEASE.md#download-selected-tables) into a separate directory.
+
+To run the optional offline restoration test across disks, set `ATOMPILE_EXPERIMENTS_EXTRA` to the extra roots, separated like entries on `PATH`. With this setting a missing edition fails the test.
+
+```sh
+ATOMPILE_EXPERIMENTS_EXTRA="$EXTRA" python -m pytest -q tests/test_research_hub.py
+```
 
 ### Which repair examples can be combined?
 

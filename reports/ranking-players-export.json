@@ -1,0 +1,53 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "8b51d6bb95cba5f35d692442bcfab0d226dfaa18fccb5f2113bf6000236d1bfe",
+    "files": 79,
+    "bytes": 39280948,
+    "experiment": "gpt-oss-ranking-players-v1"
+  },
+  "dataset": "2ebaf0fdbe42c85c1699ca1e1fe93c1b503caaf86bca73758979df4fca94c6f1",
+  "sources": {
+    "README.md": "1f9f2c06a55928858f26319f41bc3fefe8f9c0ba61ed3c8f1a7afc113b19190a",
+    "settings.json": "2e470d0f07fd365dfe218a05fe1a97618a186c7bc897c742b5f096bb1b79e1d8",
+    "shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "hardware.json": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+    "menus.json": "ef1e0df6078103f825e2bdfe67c899c30eabc8f181391ec66589b145aeb17a45",
+    "measurements.json": "addc48d4f1348952e5fd9d8615c7487636ac0f1f7dfcfada42f7e52cb4252d9e",
+    "training.json": "6727b5c5bd597baf4efc19720bbe0ca7a48c099f8c65dccc6424879137c29424",
+    "choices.json": "0d1c65f80cc16fc548d65f434e069f5faa44025b8a64dcae60a67e024ec808a6",
+    "evaluation.json": "c959eb259b482051cb1d20cacfec5e4438389ed6f02fa8d9ee47b5e36709f72b",
+    "results.json": "0ec5a8b13d80bf1efb91040372963571397339c72d121939212eab1106d2c472"
+  },
+  "adapters": {
+    "plain.2731503-supervised": "dfd11e7685e4fbbec594dafaca424afd8390bc84793c5664d5130327e99a686e",
+    "plain.2731503-direct": "bbef7ef2d3fc69d0ae1aef8f79c5ed0a71385eb641c752fd261cc3e67f116051",
+    "plain.2731503-league": "4ec2359d6f7161fca397a0a274ff3486e710183f1c2b99f5913fe944180ae1bd",
+    "plain.2731503-tester": "4c0a073cdbb700674aed809f1b1d81334de1fa2d545cff7627e605140e4f8bcd",
+    "plain.2731504-supervised": "b9d76c38304dd7dd6b904325fc2d6680d1d9a83c21e4ce6a41ecd8616245f404",
+    "plain.2731504-direct": "094d5b446725f2b7ccf414adfc1592ffdbee45e85fb67fe5f4b8f8d242d9685b",
+    "plain.2731504-league": "c5be7ae8ba00dc5e868bcc741113e1bf23a5a856f39406152cac348024900522",
+    "plain.2731504-tester": "340bb7a0b8f2fbfbe7bc2c088432bd87fa486bbad7e5dc0a7ec698dd9789c4e3",
+    "plain.2731505-supervised": "58f9a4338c232c208951b4ef73d869e585c5ed071fa46f40c47606a025701cc7",
+    "plain.2731505-direct": "af93b7c5817f076d696bc55d5663ea2dbc25d313fa54d0717da67156216d2b99",
+    "plain.2731505-league": "db198e490988f6131002d386f45df247922605e6fd5bdcb1d9951770895ad804",
+    "plain.2731505-tester": "c0da3133b51040f75fd010eb866495133d1b01571facaa8fca6b58dc0a99bbf0",
+    "ranked.2731503-supervised": "180dd6f2b7072b63f47fdf67235f5f618581c84f76e8aa74058189d3daac84da",
+    "ranked.2731503-direct": "cdeb0512ab34e524510a5822dff491f22a7455b4eae671ffc8a35140120d990d",
+    "ranked.2731503-league": "50f156be5e521eb46aa7348635cd9d3a83a3f90ddecd0e1a50d06aad5f5aa6b5",
+    "ranked.2731503-tester": "82659103ca764a7d04dbf4175ae4eca1e58ed4fda3465944cb557544f457fa5b",
+    "ranked.2731504-supervised": "89ce720138e641a509058495c6862745cf7f8158071137c28c4a404d6ab4ba88",
+    "ranked.2731504-direct": "d1246a3aa16c85070cf636f26b9c319ea2e2f37bf7abc2d0813df7bec1792312",
+    "ranked.2731504-league": "07620ba96aaa39a116433f7f8d711a04f3e93514af242b795864d5bd83b14787",
+    "ranked.2731504-tester": "9847783b015146e31a593b323abe06c2a92e66fa7c0bf48470602964ec98f44e",
+    "ranked.2731505-supervised": "f11df1bbaf827a74fd2d477b10b4b5ddaed5ac746d1aad4b6f795c4c3bc0152c",
+    "ranked.2731505-direct": "cf136d525e89f8d434b461b7e61208dcba7f9f150eb4ffc9f1928bf058fa773d",
+    "ranked.2731505-league": "7d113a84ce8ffebfa1697969a12b5e9bc77c85a9880b5409b4eafe5ae13f0fe8",
+    "ranked.2731505-tester": "efcbe853aa18ef0996e841990a2e938fd800bd75a82fb05ac73fff3949c908d9"
+  },
+  "package": "e1987bc6c2e3d4b523f4f93e658a92c531f94440c26839223c383c60abacdf09",
+  "reader": "d1be36d569486cabf5601f2c548b4aff1cd6022a23700c57d639c28037c25e6a",
+  "shared": "0dce929974b521886fa2ac1f0358b9b98e1f23edd2994e62a622e66625077805",
+  "fit": "36fe6df84467a499ad3906e03c5b868b4cc306ecd47267e20d36a528c5725ed8",
+  "analysis": "341e9edce3b287ecff598456b089168c82afe30d004ec4069311a374ab06c16e"
+}

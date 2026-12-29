@@ -3773,3 +3773,11 @@ Two passes from the 195 original states produced the same projections. Eighteen 
 ## 2026-12-29 · Check the measurement before the combined pushes
 
 The [simultaneous-load code](shared-load.md#test-a-selected-layout) reproduced the displacement, recovery and energy comparisons in all 96 archived load and release pairs, including both torque magnitudes. This checks the one-sector limit of the new calculation. On the Spark 21 tests passed. One more requires new combined-load results.
+
+## 2026-12-29 · Publish Edit Ranking and Whole Pattern
+
+The two [public data branches](data.md#what-came-after-v1) and the 36 new GPT-OSS-120B adapters are available as work in progress. The exported [ranking models](ranking-tables.md) and [pattern models](pattern-tables.md) reproduced 19,305 decisions and 562,420 raw scores in two independent passes on the same Spark. The ranking comparison includes the original Sectors presentation. The public practice answers stay separate from a prospective benchmark.
+
+Anonymous downloads recovered all 335 ranking comparisons and all 480 pattern comparisons on CPU. The torque audit checked the 38,016,416 training and 17,967,168 test readings in the downloaded tables and used them to recompute the training targets and test scores. The new snapshot checks leave v1 unchanged. The Spark verified 2,324 files across 41 additional datasets and 15 model releases. The guide now covers 625 splits from 46 data editions. All 1,363 transfer estimates agreed in the command line and both page layouts. The two-volume restoration and release suite passed 108 tests. A separate set of 66 model, data and integrity tests passed.
+
+The [benchmark plan](../project-design.md#what-belongs-in-the-benchmark) adds a smoothness task with a conventional repeating tooth and held-out angles. A simple repeated tooth beat the trained policies on the original grid.

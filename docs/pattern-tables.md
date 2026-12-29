@@ -6,7 +6,18 @@ The [game](whole-pattern.md) and [reader](../src/atompile/pattern_tables.py) use
 
 ## Try a round
 
-For a completed local snapshot, set `ROOT` to the directory containing the manifest. Set `DATA` to the trusted SHA-256 of that manifest, obtained separately from the files. The build instructions below use a different variable for raw simulation inputs.
+Download the [data](https://huggingface.co/datasets/nicktitterton/atompile/tree/whole-pattern) for recorded actions and new scores on the existing grid. Add the [players](https://huggingface.co/nicktitterton/nanollm/tree/pattern-players) for deployment. The [GPU replay](../reports/pattern-players-replay.json) matched all 6,240 choices and 322,560 raw scores on the training host.
+
+```sh
+python scripts/download_experiments.py whole-pattern
+export ROOT=artifacts/experiments/whole-pattern
+export DATA=f00924115e71042aed150114bd7463eac547cb6d6ebd72e83fdf2299b4cbedaf
+# Optional for the player examples below
+python scripts/download_experiments.py pattern-players
+export MODEL=a2ccc14d085bd6b5ccdbdaf787f09d8324e15aa1fe668e79cf5bc224979e6534
+```
+
+The build instructions below use a different variable for raw simulation inputs.
 
 ```python
 from pathlib import Path

@@ -1091,7 +1091,183 @@ def sector_adapter(folder, reports):
     return receipt
 
 
+def ranking_adapter(folder, reports):
+    release = read(reports / "ranking-players-export.json")
+    proof = read(reports / "ranking-players-audit.json")
+    sources = {
+        "README.md": Path("cards/ranking-players.md"),
+        "settings.json": Path("configs/edit-ranking.json"),
+        "shims.json": Path("configs/shims.json"),
+        "hardware.json": reports / "two-drives-selection.json",
+        "measurements.json": reports / "sector-train.json",
+        "training.json": reports / "ranking-fit.json",
+        "menus.json": reports / "ranking-menus.json",
+        "choices.json": reports / "ranking-choices.json",
+        "evaluation.json": reports / "ranking-test.json",
+        "results.json": reports / "edit-ranking.json",
+    }
+    pins = {name: digest(path) for name, path in sources.items()}
+    code = Path("src/nanollm/workshop")
+    catalog = read(reports / "edit-ranking-dataset.json")
+    plan = read(sources["settings.json"])
+    cfg = read(sources["shims.json"])
+    fit, answers, results = [read(sources[k + ".json"]) for k in ("training", "choices", "results")]
+    layout = read(folder / "architecture.json")
+    receipt = integrity.verify(folder, sha256=release["model"]["sha256"])
+    seeds = cfg["fit"]["seeds"]
+    roles = ("supervised", "direct", "league", "tester")
+    views = ("plain", "ranked")
+    paths = {
+        f"{view}.{s}-{k}": str(
+            Path("." if view == "plain" else view)
+            / (("." if k == "league" else k) if i == 0 else f"{s}/{k}")
+        )
+        for view in views
+        for i, s in enumerate(seeds)
+        for k in roles
+    }
+    n = plan["parents"]
+    recovered = dict(
+        dataset=catalog["sha256"],
+        examples=plan["train"],
+        menus=n,
+        predictions=39 * n,
+        decisions=45 * n,
+        active_logits=716 * n,
+        choices=pins["choices.json"],
+        primary=results["primary"],
+    )
+    if (
+        receipt != release["model"]
+        or proof["model"] != receipt
+        or receipt["experiment"] != integrity.RANKING_PLAYERS
+        or pins != release["sources"]
+        or len(seeds) != 3
+        or any(digest(folder / k) != v for k, v in pins.items())
+        or release["dataset"] != catalog["sha256"]
+        or proof["recovery"] != recovered
+        or proof["tokenizer"] != fit["views"]["plain"]["run"]["prefix_plan"]["tokenizer"]
+        or release["package"] != digest(code / "ranking_package.py")
+        or release["package"] != proof["package"]
+        or proof["targets"] != digest(code / "peft_check.py")
+        or proof["loader"] != digest(code / "drive_package.py")
+        or release["shared"] != digest(code / "shim_package.py")
+        or release["analysis"] != digest(Path("src/atompile/ranking_results.py"))
+        or release["reader"] != digest(code / "ranking_player.py")
+        or release["fit"] != digest(code / "ranking_fit.py")
+        or proof["script"] != digest(Path("scripts/workshop/export_ranking.py"))
+        or proof["probe"] != digest(Path("scripts/workshop/hf_probe.py"))
+        or pins["menus.json"] != catalog["menus"]
+        or layout["menus"] != catalog["menus"]
+        or release["adapters"].keys() != paths.keys()
+        or proof["operators"].keys() != paths.keys()
+        or len(set(release["adapters"].values())) != 24
+        or layout["paths"] != paths
+        or layout["parameters"] != 331776
+        or layout["adapter"] != cfg["adapter"]
+        or layout["dataset"] != release["dataset"]
+        or layout["revision"] != cfg["revision"]
+        or layout["prompt_module"] != digest(Path("src/atompile/edit_ranking.py"))
+        or layout["inference"] != release["reader"]
+        or layout["inference_batch"] != 1
+        or layout["width"] != 208
+        or layout["training_batch"] != cfg["fit"]["batch"]
+        or layout["requests_per_menu"] != 6
+        or layout["baseline"] != plan["original_model"]
+        or layout["primary"] != "plain.2731503-league"
+        or any(
+            len(ops) != 4 or any(m["rows"] != 6 for m in ops.values())
+            for ops in proof["operators"].values()
+        )
+    ):
+        raise ValueError("Changed ranking players, export sources or operator checks")
+    features = rebuild_digests("""
+    atompile.drive_choices atompile.sectors atompile.edit_ranking nanollm.posttrain.backbone nanollm.posttrain.decoder
+    nanollm.posttrain.packed nanollm.posttrain.text nanollm.rival.league nanollm.workshop.blocks nanollm.workshop.cache
+    nanollm.workshop.drive_fit nanollm.workshop.drive_selection nanollm.workshop.head nanollm.workshop.rebuild_fit
+    nanollm.workshop.sector_answers nanollm.workshop.sector_fit nanollm.workshop.sector_inputs nanollm.workshop.sector_prefix
+    nanollm.workshop.shim_audit nanollm.workshop.shim_fit nanollm.workshop.shim_prefix nanollm.workshop.stream
+    nanollm.workshop.ranking_fit nanollm.workshop.ranking_menus nanollm.workshop.ranking_prefix
+    """)
+    for stem in ("shims", "blocks", "cache", "stream", "shim_prefix", "text", "backbone", "packed"):
+        area = "posttrain" if stem in ("text", "backbone", "packed") else "workshop"
+        features[stem + ".py"] = digest(Path("src/nanollm") / area / (stem + ".py"))
+    inference = features | rebuild_digests("""
+        atompile.ranking_choices atompile.sector_results nanollm.workshop.regrow_players
+        nanollm.workshop.ranking_players nanollm.workshop.role_io
+    """)
+    if answers["source"] != inference or fit["source"] != features:
+        raise ValueError("Changed ranking prefix code")
+    checks = {}
+    for view in ("original", *views):
+        run = answers["runs"][view]
+        prefix = run["prefix"]
+        q = prefix["plan"]
+        if (
+            run["source"] != inference
+            or run["fit"] != pins["training.json"]
+            or run["scores"] != digest(folder / "logits" / (view + ".safetensors"))
+            or q["microbatch"] != (1 if view == "original" else 6)
+            or q["final_batch"] != 1
+            or q.get("view", q.get("mode")) != view
+            or len(answers["views"][view]["choices"]) != 13
+            or any(len(v) != n for v in answers["views"][view]["choices"].values())
+        ):
+            raise ValueError("Different ranking deployment scores")
+        checks[view] = dict(
+            policies=13,
+            decisions=13 * n,
+            logits=(92 if view == "original" else 312) * n,
+            orders_verified=(0 if view == "original" else 720 * n),
+            activations=prefix["sha256"],
+            inputs=q["tokens"]["inputs"],
+        )
+    for view in views:
+        logits = (folder if view == "plain" else folder / view) / "logits"
+        job = fit["views"][view]["run"]
+        if (
+            job["source"] != features
+            or job["prefix_plan"]["view"] != view
+            or job["base"] != digest(logits / "base.safetensors")
+            or fit["views"][view]["rows"] != plan["train"]
+        ):
+            raise ValueError("Different ranking training run")
+        for s in seeds:
+            files = job["seeds"][str(s)]["files"]
+            for k in ("scores", "trace"):
+                if digest(logits / f"{s}-{k}.safetensors") != files[k + ".safetensors"]:
+                    raise ValueError("Changed ranking training trace")
+            for k in roles:
+                name = f"{view}.{s}-{k}"
+                pin = release["adapters"][name]
+                if pin != files[k + ".safetensors"] or pin != digest(
+                    folder / paths[name] / "adapter_model.safetensors"
+                ):
+                    raise ValueError("Changed ranker weights")
+    replay = read(reports / "ranking-players-replay.json")
+    if replay != dict(
+        model=receipt["sha256"],
+        reference=plan["original_model"],
+        choices=pins["choices.json"],
+        script=digest(Path("scripts/workshop/ranking_replay.py")),
+        source=digest(code / "ranking_replay.py"),
+        loader=release["package"],
+        inference=release["reader"],
+        rows=n,
+        checks=checks,
+        example=digest(folder / "example.json"),
+    ):
+        raise ValueError("Different ranking prediction replay")
+    return receipt
+
+
 def adapter(folder, name, reports, machines, robust):
+    if name == "pattern-players":
+        from atompile import pattern_releases
+
+        return pattern_releases.adapter(folder, reports, combined=False)
+    if name == "ranking-players":
+        return ranking_adapter(folder, reports)
     if name == "sector-players":
         return sector_adapter(folder, reports)
     if name == "rebuild-players":
@@ -3039,6 +3215,123 @@ def elastic_gears(folder, reports, record, receipt):
         raise ValueError("Inconsistent elastic responses and search records")
 
 
+def ranking_games(folder, reports, record, receipt):
+    import hashlib
+
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("sectors", "shims", "material-swaps", "edit-ranking")
+        },
+        **{
+            k + ".json": reports / (k + ".json")
+            for k in (
+                "sector-menus",
+                "sector-train",
+                "sector-fit",
+                "lighter-gears",
+                "ranking-menus",
+                "ranking-fit",
+                "ranking-choices",
+                "ranking-test",
+            )
+        },
+        "results.json": reports / "edit-ranking.json",
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    pins = {k: digest(path) for k, path in paths.items()}
+    scripts = rebuild_digests("""
+    atompile.ranking_archive atompile.ranking_results atompile.sector_tables atompile.ranking_choices
+    atompile.sectors atompile.edit_ranking nanollm.workshop.sector_answers nanollm.workshop.ranking_menus
+    nanollm.workshop.ranking_loads nanollm.workshop.sector_inputs nanollm.workshop.sector_archive
+    nanollm.workshop.body_archive nanollm.gears.turn_live nanollm.rival.package
+    """)
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in (
+            "sector-menus",
+            "sector-train",
+            "lighter-paths",
+            "ranking-menus",
+            "ranking-test",
+            "ranking-logits",
+        )
+    }
+    cfg = read(paths["edit-ranking.json"])
+    n, m = cfg["parents"], cfg["train"]
+    counts = dict(
+        rotors=dict(geometry=3),
+        games=dict(train=m, test=n),
+        measurements=dict(train=7 * m, test=7 * n),
+        decisions=dict(test=45 * n),
+        coefficients=dict(train=2),
+    )
+    info = dict(
+        protocol=pins["edit-ranking.json"],
+        menus=pins["ranking-menus.json"],
+        counts=counts,
+        package=digest(Path("src/nanollm/workshop/ranking_archive.py")),
+        scripts=scripts,
+        sources=pins,
+        raw=raw,
+    )
+    proof = read(reports / "edit-ranking-audit.json")
+    scores = read(paths["results.json"])
+    actual = {k: scores[k] for k in ("count", "groups", "panels", "primary")}
+    signature = hashlib.sha256(
+        json.dumps(actual, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ).hexdigest()
+    menus = read(paths["ranking-menus.json"])["summary"]
+    test = read(paths["ranking-test.json"])
+    source = {
+        k: scripts[k]
+        for k in (
+            "atompile.ranking_results",
+            "atompile.sectors",
+            "atompile.ranking_choices",
+            "nanollm.workshop.ranking_loads",
+        )
+    }
+    source["script"] = digest(Path("scripts/workshop/ranking_report.py"))
+    source["atompile.sector_results"] = digest(Path("src/atompile/sector_results.py"))
+    if (
+        any(record[k] != v or proof[k] != v for k, v in info.items())
+        or any(record[k] != v for k, v in receipt.items())
+        or any(digest(Path(k)) != v for k, v in cfg["sources"].items())
+        or record["card"] != digest(Path("cards/edit-ranking.md"))
+        or any(digest(folder / "provenance" / k) != v for k, v in pins.items())
+        or read(folder / "manifest.json")["counts"] != counts
+        or scores["source"] != source
+        or scores["protocol"] != pins["edit-ranking.json"]
+        or scores["menus"] != pins["ranking-menus.json"]
+        or scores["fit"] != pins["ranking-fit.json"]
+        or scores["original"] != pins["sector-fit.json"]
+        or scores["choices"] != pins["ranking-choices.json"]
+        or scores["test"] != pins["ranking-test.json"]
+        or scores["primary"]
+        != actual["panels"]["main.2000"]["contrasts"]["plain.league minus original.league"]
+        or test["choices"] != scores["choices"]
+        or test["rows"] != n
+        or test["drawings"] != 7 * n
+        or test["loads"] != 112 * n
+        or menus["distinct_children"] != 6 * n
+        or menus["groups"] != actual["groups"]
+        or proof["result"] != signature
+        or proof["dataset"] != receipt["sha256"]
+        or proof["drawings"] != 7 * (n + m)
+        or proof["unique"] != read(paths["sector-train.json"])["distinct"] + 7 * n
+    ):
+        raise ValueError("Changed ranking decisions, measurements, source code or transfer data")
+
+
+def whole_pattern_games(folder, reports, record, receipt):
+    from atompile import pattern_releases
+
+    pattern_releases.dataset(folder, reports, record, receipt, combined=False)
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -3054,6 +3347,8 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "whole-pattern": read(reports / "whole-pattern-dataset.json"),
+        "edit-ranking": read(reports / "edit-ranking-dataset.json"),
         "elastic-gears": read(reports / "elastic-gears-dataset.json"),
         "sectors": read(reports / "sectors-dataset.json"),
         "gear-bodies": read(reports / "gear-bodies-dataset.json"),
@@ -3126,6 +3421,10 @@ def index(root, reports):
     gear_bodies(root / "gear-bodies", reports, records["gear-bodies"], out["gear-bodies"])
     sector_games(root / "sectors", reports, records["sectors"], out["sectors"])
     elastic_gears(root / "elastic-gears", reports, records["elastic-gears"], out["elastic-gears"])
+    ranking_games(root / "edit-ranking", reports, records["edit-ranking"], out["edit-ranking"])
+    whole_pattern_games(
+        root / "whole-pattern", reports, records["whole-pattern"], out["whole-pattern"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

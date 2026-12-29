@@ -1,5 +1,5 @@
 {
-  "registry": "23d35fdb9f026511a228c543b1d7ac293d000e79d10bea19c88b567defe6e0ea",
+  "registry": "1e072999e21e260844b04c5c6d0b5d6c446492224e1bfb4552c318f91faafaaa",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,26 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "whole-pattern": {
+      "archive": "21f5e6153d086e80434bf859ed33279bae22c0b6",
+      "public": "f6f45bdda8ba1cd114c098c205ef5025856b7ad0",
+      "files": 124,
+      "bytes": 158095229,
+      "git": 17,
+      "lfs": 107,
+      "manifest": "f00924115e71042aed150114bd7463eac547cb6d6ebd72e83fdf2299b4cbedaf",
+      "license_file": "LICENSE.md"
+    },
+    "edit-ranking": {
+      "archive": "b8f33a3f738b734798bf908568aa8b8e4f830dcc",
+      "public": "a2c33ab123a396662511a4c49fbdceeab6e5bef3",
+      "files": 25,
+      "bytes": 8777106,
+      "git": 18,
+      "lfs": 7,
+      "manifest": "2ebaf0fdbe42c85c1699ca1e1fe93c1b503caaf86bca73758979df4fca94c6f1",
       "license_file": "LICENSE.md"
     },
     "elastic-gears": {
@@ -420,6 +440,26 @@
       "git": 14,
       "lfs": 3,
       "manifest": "3a3427b852a7fdd028d98cc2d8e8e627ade4e886eca0b03186fd07ba8fc35a0c",
+      "license_file": "LICENSE"
+    },
+    "pattern-players": {
+      "archive": "cf5539ae3f19d0a1b8b3267fd1baec24691a94fe",
+      "public": "95a7df0646380d5a6021ddc197215ec0354cfc5e",
+      "files": 46,
+      "bytes": 34678410,
+      "git": 26,
+      "lfs": 20,
+      "manifest": "a2ccc14d085bd6b5ccdbdaf787f09d8324e15aa1fe668e79cf5bc224979e6534",
+      "license_file": "LICENSE"
+    },
+    "ranking-players": {
+      "archive": "6ae3cf66d060b4110305f1dbb204a78da3b05364",
+      "public": "51ad32bc77142eb1f649226ba37fea1c3f89b3d2",
+      "files": 79,
+      "bytes": 39280948,
+      "git": 38,
+      "lfs": 41,
+      "manifest": "8b51d6bb95cba5f35d692442bcfab0d226dfaa18fccb5f2113bf6000236d1bfe",
       "license_file": "LICENSE"
     },
     "sector-players": {

@@ -56,6 +56,18 @@
       "files": 15,
       "bytes": 117635911
     },
+    "whole-pattern": {
+      "kind": "dataset",
+      "sha256": "f00924115e71042aed150114bd7463eac547cb6d6ebd72e83fdf2299b4cbedaf",
+      "files": 124,
+      "bytes": 158095229
+    },
+    "edit-ranking": {
+      "kind": "dataset",
+      "sha256": "2ebaf0fdbe42c85c1699ca1e1fe93c1b503caaf86bca73758979df4fca94c6f1",
+      "files": 25,
+      "bytes": 8777106
+    },
     "elastic-gears": {
       "kind": "dataset",
       "sha256": "773249a4316838db7829c3118aea154d2a6e540a6505f30b3bb6672c6e7826a0",
@@ -257,6 +269,20 @@
       "bytes": 5164176,
       "experiment": "gpt-oss-drive-selector-v1"
     },
+    "pattern-players": {
+      "kind": "adapter",
+      "sha256": "a2ccc14d085bd6b5ccdbdaf787f09d8324e15aa1fe668e79cf5bc224979e6534",
+      "files": 46,
+      "bytes": 34678410,
+      "experiment": "gpt-oss-pattern-players-v1"
+    },
+    "ranking-players": {
+      "kind": "adapter",
+      "sha256": "8b51d6bb95cba5f35d692442bcfab0d226dfaa18fccb5f2113bf6000236d1bfe",
+      "files": 79,
+      "bytes": 39280948,
+      "experiment": "gpt-oss-ranking-players-v1"
+    },
     "sector-players": {
       "kind": "adapter",
       "sha256": "45312ba2e0afb58a03e8ab9f45c0047a570bba70dd5fa7b1160cae2debaaa93a",
@@ -328,6 +354,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 2050,
-  "bytes": 12433309492
+  "files": 2324,
+  "bytes": 12674141185
 }
