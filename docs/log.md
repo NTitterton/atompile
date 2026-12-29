@@ -3307,3 +3307,7 @@ We [checked the alternate path](sector-restarts.md#how-to-repeat-the-comparison)
 ## 2026-12-29 · Reconstruct both Regrow failures before the search
 
 The [load and audit code](regrow.md#how-does-the-final-test-work) recovered the original judgments on eighteen measurements. Ten focused Spark tests covered the saved audit summaries for 164,799 atom records, continuation from the preceding state, mid-cycle failure, joint outcomes and a shared finalist. An identical submitted gear must repeat its measurements. We still have only the original load cycles and first menus on these starting gears.
+
+## 2026-12-29 · Test a different way to show the options
+
+[Rating edits individually](edit-ranking.md) gives the same sorted queries after any relabelling. We counted 335 candidate parents outside the previous two panels and twelve lighter nominations, inspected the training token lengths and fixed the new comparison before drawing the evaluation menus. Both training runs use fresh GPT-OSS-120B LoRA weights and the same 996 training games. The primary contrast is plain self-play against the original model on the new questions.

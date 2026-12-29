@@ -1,0 +1,57 @@
+{
+  "version": "edit-ranking-v1",
+  "question": "Can the GPT-OSS-120B designer transfer better to thinner gear bodies when it scores each option separately?",
+  "sources": {
+    "reports/lighter-gears.json": "64a8edc477fca5fd7cd0343e05bb72962a725efbddf2c15c57dd4229ac6776af",
+    "configs/lighter-gears.json": "eac88cebd74d53ca83a4a4b34d78c7bd423c698d66c44241671d00f5f0213e88",
+    "configs/shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "configs/sectors.json": "15f8040d7d5b95cde1384436198d25b71f91bd3de29600f441889b555554221c",
+    "reports/sector-menus.json": "1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c",
+    "reports/sector-train.json": "addc48d4f1348952e5fd9d8615c7487636ac0f1f7dfcfada42f7e52cb4252d9e",
+    "reports/sector-fit.json": "7e0d6d906ecc6320d54b9b35aff9f866989195e26d1ce2626e956b0fe7d1e969",
+    "reports/sector-choices.json": "e3b56e091ba9e3a47c5ef79ebff17f564213b0711eb6f1a4bee99102e8cf4d62",
+    "reports/sectors.json": "1039a9f6f5468f24487b34d0bb4c44c50516b0e50a1166ad74b953b6b39b17a0"
+  },
+  "original_model": "45312ba2e0afb58a03e8ab9f45c0047a570bba70dd5fa7b1160cae2debaaa93a",
+  "train": 996,
+  "parents": 335,
+  "views": [
+    "plain",
+    "ranked"
+  ],
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "load_ppm": [
+    2000,
+    500,
+    5000
+  ],
+  "angle_deg": [
+    0,
+    22.5
+  ],
+  "microbatch": 6,
+  "width": 208,
+  "controls": [
+    "first",
+    "gain",
+    "net",
+    "ridge",
+    "ordinal",
+    "random",
+    "oracle"
+  ],
+  "training": "Reuse the complete 996 Sectors training menus, all six edits and all eight original load verdicts. No Sectors evaluation examples or previous weights enter either new training run. Use the same 120B base, final block LoRA, seeds, warm start from supervision, direct and self-play branches, optimizer, game and epoch counts as Sectors. Keep each final seed in each branch. Fit on complete groups. One example is one menu of six candidate prompts. Record every gradient step's pre-update policy scores.",
+  "testing": "Resolve all scored proposals in the lighter gear searches in seed, guide (once then refresh), proposal order. Omit any parent already in either Sectors split as a parent or child, the twelve lighter nominees and any parent with one of those twelve exact masses, and duplicate drawings after the first occurrence. Generate six choices by the Sectors rule, excluding all lighter scored drawings as children, all original Sectors parents and children and all complete exchanges of the two original splits in either direction. Report and skip any menu with fewer than six legal edits or with identical displayed feature vectors. Shared new children within the test panel are allowed and counted.",
+  "plain": "Use the same integer mass and whole-rim score and the ten integer edit features for just one candidate at a time. No letters for positions. Use logit(A) minus logit(B) for every option. Select the maximum. For the tester, average digit logits over all six candidate prompts and subtract the corresponding frozen mean in float32. Keep predictions and payoffs simultaneous.",
+  "ranked": "As in plain, adding the number of alternatives with strictly higher displayed gain and the number with strictly higher displayed net gain. Both numbers are derived without simulator access. Do not include candidate origin or rank under the hidden proposal calculation.",
+  "ordering": "For both new views sort by numeric tuple of displayed values before tensor construction. Ties in predicted scores go to the first tuple. Translate back to physical actions. Test every permutation on each eligible evaluation menu. Verify the mapping of the actual model logits and both choices. Reordering invariance follows from the representation. It does not demonstrate mechanical understanding.",
+  "controls_definition": "Use the published Sectors numerical controls in original order, including the ridge coefficients. Compare a second ridge with the same construction and eight extra features from the two counts: each count, its square, equality to zero and equality to one. Apply ridge rounding to ten decimal places before choosing. Include the uniform expectation over edits, first physical letter and hindsight score. Replay the original all-at-once Sectors language players in the original menu order on the very same unmeasured panel.",
+  "primary": "Mean paired change in Sectors score between plain edit ranking after self-play and original Sectors after self-play. Uniform over the eight nominal sectors at 2000 ppm. Average all three matched seeds within each parent, then weight each parent equally. Report six search groups separately. This measures a change of representation and training cost, not just removal of letter bias.",
+  "secondary": "Report both views' base, supervised, direct, self-play and tester outcomes. Compare to the engineering rules, the all-eight pass rate, chance of weakening any sector, the worst sector and the mean change. Check the same decisions with sector boundaries rotated by 22.5 degrees and at 500 and 5000 ppm. Report training and inference prompts and tokens, including all six ratings per menu.",
+  "commitment": "Publish frozen eligible evaluation menus before fitting the new models. Publish fitted parameter hashes before gathering test decisions. Freeze the two views, the original reference players and all practical control choices before measuring any new evaluation sector stiffness. Measure every offered edit and parent twice. Keep repeated failures. Never select a seed, view or task after measurement.",
+  "scope": "Prior Sectors label sensitivity, solved panel, lighter gear searches, and compliance outcomes on twelve excluded nominees are known. We counted 335 potentially available parents from 351 distinct scored drawings before generating menus. These are public practice examples on the same tooth-edited H16 lattice and share long deletion histories with previous evaluations. No independent-family, atomistic elasticity, general benchmark or physical performance claim."
+}
