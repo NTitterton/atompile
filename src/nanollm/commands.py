@@ -33,6 +33,7 @@ COMMANDS = {
     "match": "Compare two complete programs under the same randomized disturbances",
     "cycles": "Pick from five GPT-OSS placements on 96 held-out drive requests",
     "turns": "Choose among all 75 mounting positions on 960 drive requests",
+    "rebuild": "Test a draft on both drives and offer one replacement after a failure",
     "drives": "Test one S8–H16 assembly under both prescribed speed and steady torque",
     "pose": "Export the atoms and bonds at one saved step of a two-drive simulation",
     "steady": "Measure a mounting and optional edit under constant torque in both directions",
@@ -385,6 +386,10 @@ def configure(parser, mode):
         from .bevel import command
 
         command.configure(p)
+    elif mode == "rebuild":
+        from .workshop import rebuild_live
+
+        rebuild_live.configure(p)
     elif mode == "drives":
         from .workshop import drive_replay
 
@@ -977,6 +982,12 @@ def bevel(args):
     command.run(args)
 
 
+def rebuild(args):
+    from .workshop import rebuild_live
+
+    rebuild_live.run(args)
+
+
 def drives(args):
     from .workshop import drive_replay
 
@@ -1103,6 +1114,7 @@ def run(args):
         "turns": turns,
         "repair": repair,
         "drives": drives,
+        "rebuild": rebuild,
         "pose": pose,
         "steady": steady,
         "joint": joint,

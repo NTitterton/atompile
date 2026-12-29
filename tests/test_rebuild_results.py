@@ -6,6 +6,7 @@ from itertools import permutations
 import numpy as np
 import pytest
 
+from atompile import rebuild_choices as choices
 from atompile import rebuild_results as q
 from nanollm.gears.tournament import fingerprint
 from nanollm.workshop import rebuild as r
@@ -247,3 +248,90 @@ def test_read_public_tables(monkeypatch):
     assert d.tester["observed"].shape == (3, 6, 8)
     assert np.allclose(d.tester["observed"].sum(2), 1.0)
     assert d.tester["observed"][0, 0, 7] > 0.99
+
+
+@pytest.mark.parametrize("role", q.PLAYERS)
+def test_single_machine_replay(role, capsys):
+    groups, _, _, ledger = tables()
+    decisions = q.read_decisions(groups["screen"], ledger)
+    seed = q.SEEDS[0] if role in q.LEARNED else None
+    replay = choices.example(groups, decisions, 0, role, seed)
+    assert replay["installed"] == "start" and replay["launches"] == 8
+    assert replay["offer"] is None
+    replay = choices.example(groups, decisions, 1, role, seed)
+    assert replay["launches"] == 16
+    assert (
+        replay["measurements"]["test"]["installed"]["score"]
+        == q.chosen_values(groups["test"], decisions)[role][0, 1]
+    )
+    choices.show_site(replay)
+    out = capsys.readouterr().out
+    assert "screen.0001" in out and "H16 mask 963" in out
+    if role == "league":
+        assert replay["installed"] == "A" and replay["tester"] == dict(
+            action=7, drive="torque", case="cold_reverse"
+        )
+        assert replay["measurements"]["test"]["installed"]["passed"] == [0] * 8
+        assert replay["measurements"]["test"]["changed_starts"] == list(range(8))
+        swap = choices.example(groups, decisions, 1, role, seed, "swapped")
+        assert swap["visible_feedback"] != swap["draft"]["passed"]
+        assert swap["installed"] == "F"
+        assert swap["measurements"]["screen"]["installed"]["score"] == 7 / 16
+    elif role in q.game.METHODS:
+        with pytest.raises(ValueError, match="variant"):
+            choices.example(groups, decisions, 1, role, None, "swapped")
+
+
+def test_rule_with_two_observations():
+    x = tables(2)[0]["screen"][0]["installation"]
+    a, b = outcome(3)["passed"], outcome(4)["passed"]
+    assert choices.resolve(x, b, "F", a)["installed"] == "start"
+    assert choices.resolve(x, a, "D", a[::-1])["installed"] == "start"
+    assert choices.resolve(x, a, "F", b)["installed"] == "F"
+    with pytest.raises(ValueError, match="Skip"):
+        choices.resolve(x, [1] * 8, "A", b)
+    with pytest.raises(ValueError, match="failed draft"):
+        choices.resolve(x, b)
+    with pytest.raises(ValueError, match="binary"):
+        choices.resolve(x, [1] * 7, "D", b)
+
+
+def test_public_cli_reads_and_exports(monkeypatch, tmp_path, capsys):
+    import json
+
+    from atompile import cli
+
+    groups, _, _, ledger = tables()
+    players = q.read_decisions(groups["screen"], ledger)
+
+    class DB:
+        sha256 = "a" * 64
+
+    monkeypatch.setattr(
+        choices.guide, "read", lambda: dict(editions=dict(rebuild=dict(manifest=DB.sha256)))
+    )
+    monkeypatch.setattr(choices, "Snapshot", lambda p, sha256: DB())
+    monkeypatch.setattr(q, "read", lambda db: (groups, players))
+    (tmp_path / "rebuild").mkdir()
+    (tmp_path / "rebuild/manifest.json").write_text("{}")
+    p = cli.parser()
+
+    def run(*args):
+        choices.run(p.parse_args(["rebuild", "--root", str(tmp_path), *args]))
+
+    run()
+    assert "paired 90%" in capsys.readouterr().out
+    dest = tmp_path / "req.json"
+    flags = ("--site", "1", "--policy", "league", "--request", str(dest), "--json")
+    run(*flags)
+    out = json.loads(capsys.readouterr().out)
+    assert out["request"] == json.loads(dest.read_text())
+    assert out["request"]["machine"] == groups["screen"][1]["machines"][1]
+    with pytest.raises(FileExistsError):
+        run(*flags)
+    with pytest.raises(ValueError, match="--site"):
+        run("--request", str(dest))
+    with pytest.raises(ValueError, match="seed"):
+        run("--policy", "fixed", "--site", "2", "--seed", str(q.SEEDS[2]))
+    with pytest.raises(ValueError, match="model"):
+        run("--policy", "neighbors", "--site", "0", "--swapped")

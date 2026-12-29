@@ -56,6 +56,7 @@ RESET = "gpt-oss-repair-reset-v1"
 MOTOR_EDIT = "gpt-oss-motor-repair-v1"
 DRIVE_SELECTOR = "gpt-oss-drive-selector-v1"
 SHIM_PLAYERS = "gpt-oss-shim-players-v1"
+REBUILD_PLAYERS = "gpt-oss-rebuild-players-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
     SHIM_PLAYERS: {
@@ -175,6 +176,18 @@ MODEL_LAYOUTS = {
         "selection.json",
         "results.json",
     },
+}
+# An explicit manifest can be verified before the release enters the public index.
+MODEL_LAYOUTS[REBUILD_PLAYERS] = (
+    MODEL_LAYOUTS[SHIM_PLAYERS] - {"logits/scores.safetensors", "logits/alternate.safetensors"}
+) | {
+    "shims.json",
+    "opening.json",
+    "screen.json",
+    "final.json",
+    "drafts.json",
+    "logits/observed.safetensors",
+    "logits/swapped.safetensors",
 }
 HEADS = {
     "joint-head": JOINT_HEAD,

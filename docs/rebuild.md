@@ -87,6 +87,52 @@ The prompt shows the cuts, coordinates and register of every permitted machine. 
 
 A game row stores seven sets of eight measurements. For a screening or training row, `game.matrix(row)` gives the 6 by 8 table of **rewards after selection**. It rejects all three evaluation panels. The draft can have a different verdict at 5 fs. Its original feedback remains in the prompt even then.
 
+## Try the repair on another installation
+
+Use a Python install of this checkout and a C11 compiler. The following local experiment measures a fixed proposal, D. It needs no training files, model, GPU or network. The example intentionally gives each machine one set of eight measurements.
+
+```sh
+nanollm rebuild runs/try-d --demo --letter D
+nanollm drives runs/try-d-finer --request runs/try-d/request.json
+```
+
+The first command measures the corrected draft at 20 fs. If it passes all eight starts, the experiment stops there. Otherwise the simulator measures D at 20 fs and keeps it only if it improves the score. In the output directory, `draft.json` holds the initial machine, `alternative.json` holds a retry if attempted, and `request.json` holds the installed machine. The full inputs, verdicts, scores, failures and measurements at 20 fs are in `session.json`. The second command runs only the installed machine, now at 5 fs, and writes the atoms, bonds and traces alongside a local replay in `drives.html`. Those eight additional starts are for grading.
+
+Use `--input installation.json` in place of `--demo` to specify your own [conditions](shims.md#choose-a-mounting-for-a-new-installation). An exported drives request is also valid. The command uses its operating conditions and constructs the same starting assembly for every policy. An existing machine in the input cannot change the starting design. Both commands use one simulator worker by default.
+
+Once Rebuild is available, the following commands use different parts of the release. The installed machine in the last command was selected at 20 fs. Its later verdicts can change. The recorded choice stays fixed.
+
+```sh
+nanollm rebuild runs/try-rule --demo --policy feedback --download
+atompile rebuild --download
+atompile rebuild --site 0 --policy league --seed 2731503 --request installed.json
+```
+
+The first command uses only `games/train`. The other two read `games/test` and `decisions/test`, with no simulator or trained model. Use `--json` to get every recorded comparison or the draft, offer, deployment and results of one site. Add `--swapped` to a model query to see what happens after exchanging forward and reverse observations. This corrupts only the input to the model. The rule deciding whether to install the proposal still uses the real measurements.
+
+### How to run the trained player
+
+The GPU path requires the [training environment](training.md#run-one-design-on-the-spark), a full pinned base checkpoint and unpacked adapter files. Use it in the project checkout containing those reports. A CUDA run reads one prompt at a time and scores only the legal vocabulary in the last block.
+
+```sh
+nanollm rebuild runs/try-policy --demo --policy league --seed 2731503 \
+  --weights artifacts/experiments/rebuild-players --checkpoints .local/checkpoints
+```
+
+Use `--model-sha256` with the model manifest hash for a local build outside the release index. A self-play proposal includes the tester digit, its eight raw values, the corresponding frozen-model values and the differences used in the decision. A fully successful draft needs no model call in a live session. The benchmark records every proposal for comparison, including the ones it would skip.
+
+The [export](../scripts/workshop/export_rebuild.py) contains all four roles for each of three seeds. The root adapter is the first self-play designer, chosen by seed order. Other policies have separate directories. The [independent replay](../scripts/workshop/replay_rebuild.py) checks both the actual and direction-swapped inputs and runs the first eligible example through the single-observation API. A mismatch in logits fails the replay even when the selected letter is the same.
+
+```sh
+python scripts/workshop/export_rebuild.py build --seal "$FINAL" --manifest "$DATA"
+MODEL=$(python -c 'import json; print(json.load(open("reports/rebuild-players-export.json"))["model"]["sha256"])')
+python scripts/workshop/export_rebuild.py audit --model-sha256 "$MODEL"
+python scripts/workshop/export_rebuild.py audit --model-sha256 "$MODEL" --verify
+python scripts/workshop/replay_rebuild.py --model-sha256 "$MODEL"
+```
+
+Here `FINAL` identifies the [precommitted machines](#run-the-three-stages) and `DATA` the [built dataset](#how-to-verify-the-archive). The model audit reads the training and test games and the test decisions. It recovers each loss trace and every recorded action without loading the base weights. The last command uses the GPU to recompute all scores from the original checkpoint. Small differences in the hardware or software stack can change the answer.
+
 ## Prepare the players
 
 The [batch check](shims.md#where-do-the-batches-first-differ) motivated an implementation choice before this fit. Process one request at a time through the frozen first 35 blocks, including on the training set. Right-pad every prompt to 384 with token 199999. Keep the optimizer batch at 16 in the trainable block. Score each fresh request in isolation through **all** blocks. The [player code](../src/nanollm/workshop/rebuild_fit.py) records the exact prompt bytes through hashes of the text and token arrays. After scoring, two requests that report identical feedback before and after the direction swap must have identical logits.
