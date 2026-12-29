@@ -1,0 +1,23 @@
+{
+  "version": "rim-recovery-1",
+  "question": "After a tangential force has been removed from an energy-minimized free rim, does the structure return to the same unloaded state?",
+  "sources": {
+    "reports/sector-flex-audit.json": "f2e16ea870a486c23c23b0a2379046764d368f04cd1ffb14950fcf375828d031",
+    "reports/sector-flex.json": "f9638d8cb43910901c4454626226731fdfee63012b693903e45b460b018855f3",
+    "reports/sector-restarts-audit.json": "d877194a0dee74d7e165a6f358f2cd2b920c072873c555c8a82e87fb94a92ac3",
+    "reports/sector-restarts.json": "3a5af426c337ed790d680da3c5b8316b8fc097b796195faf6bb3ef2cb246fa2e",
+    "reports/sector-flex-repeat.json": "29484383f4a0210c2d8b036e2de9e3a401823533768dc2c9c5cabc72d963864d"
+  },
+  "selection": "Use every signed endpoint of each complete drawing from both previous free-rim experiments. Preserve both original solver failures. Report direct and restarted series separately. Include all 320 direct and 96 restarted endpoints. Do not change prior grades.",
+  "protocol": "Start from the exact stored atomic positions under a signed nominal torque, drop the external force in one step, minimize the original AIREBO potential with the same projected metric and anchored hub. Prevent drift of site identities. Repeat each calculation from the saved loaded state. Retain the resulting coordinates, forces and any stops. Recheck using unpermuted site order and match the input, applied moment, shift, original loaded and returned states.",
+  "validity": "Use all free-rim convergence, residual, balance and contact checks from the direct path, with unloaded external moment. Mark unresolved or damaged states unavailable. Do not infer anything about one arm from another.",
+  "thresholds_A": [
+    0.001,
+    0.01,
+    0.1
+  ],
+  "energy_limit_eV": 0.00001,
+  "decision": "For each threshold compare maximum displacement of either species from the original relaxed zero without alignment or relabeling. Also require absolute internal energy change below or equal to 0.00001 eV. The central threshold is 0.01 angstrom. Retain all raw values. An unavailable result cannot pass. Require both signs for a torque pair, both torques for an arc and both arcs for a drawing.",
+  "subsets": "For direct and restarted separately, compare recovery by sign and amplitude and by whether the original harmonic energy discrepancy exceeded 10 percent in absolute value. Report cases with negative signed-pair energy sum. Compare drawings that pass both original arc stiffness requirements with recovery on all eight releases for both that edit and its parent. Include each unmeasured edit in the original denominator.",
+  "scope": "Exploratory check motivated by prior large energy discrepancies and the two unloaded reference states. This is an unload and minimize calculation. It cannot establish irreversibility, permanent damage, energy dissipated by any machine, a thermal transition or a recovery time."
+}

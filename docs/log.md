@@ -3471,3 +3471,7 @@ Both [individual rating runs](edit-ranking.md#what-did-the-two-fits-learn-on-the
 ## 2026-12-29 · Check the optimal pattern teacher
 
 The [teacher and six fixed policies](whole-pattern.md#how-to-reproduce-the-training-labels) use only the training tables. All 30 focused checks passed on the Spark. They include a rejected unconstrained solution, missing poses, tied cuts, wraparound terms and an aggregate that needs more than a signed 64-bit integer. Training measurements are in progress.
+
+## 2026-12-29 · Test whether local deflection is recoverable
+
+After seeing the earlier energy discrepancies, we [specified a release test](rim-recovery.md) on all signed endpoints from all complete drawings. Two reconstructions agreed on 320 loaded states from the original experiment and 96 from the second path. Preserve the two earlier stops. The new test compares final positions against each path's own original zero. On the Spark all 73 focused checks passed before measuring the new endpoint positions.
