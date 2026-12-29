@@ -3251,3 +3251,7 @@ All [three seeds](sectors.md#what-did-the-players-learn-on-the-ellipse-drawings)
 ## 2026-12-29 · Twist six gears after exchanging carbon chains
 
 Five [equal-mass changes](material-swaps.md#did-the-spring-winner-pass-the-atomistic-test) improved the original torque slope, but the best retained only 73.06% of the reference. The spring winner kept 70.96%. We repeated all 30 force calculations on the Spark and checked the saved results. Four focused tests passed including direct reconstruction of each slope and curvature.
+
+## 2026-12-29 · Fix the Rebuild machines after the coarse checks
+
+We [retained the draft or a strict improvement](rebuild.md#which-machines-stayed-installed) at all 384 installations. The self-play policies changed 88, 86 and 88 machines. Always trying D changed 100. All used 5,896 starts per policy. The Spark evaluated all retry options in 618,655,498 steps. We fixed these choices for the finer and longer panels before grading them.

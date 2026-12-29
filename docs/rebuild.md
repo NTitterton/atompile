@@ -340,3 +340,31 @@ We measured the [opening draft](../reports/rebuild-opening.json) at 384 new inst
 The base has a single answer per site. Trained policies show the sum over all three seeds. Of 384 reports, 97 were unchanged by swapping directions. Every model returned identical logits on those identical inputs. On the other 287, swapping directions changed 265 of 861 self-play proposals. This shows sensitivity to feedback. Whether that sensitivity helps requires the later measurements.
 
 The self-play proposals concentrated on C and D, which differ only in the driver teeth. All three testers picked the stationary reverse start under steady torque at all 384 installations under both input conditions. Across two passes the Spark processed 291,360 prompt tokens. Each pass took about 16½ minutes for computing frozen states and player scores.
+
+## Which machines stayed installed?
+
+At 20 fs the draft passed all eight starts at 31 sites. That left 353 opportunities to try an edit. On 186 of these sites at least one of the six alternatives improved the coarse score. Each individual retry policy used the same allowance of 5,896 launches, including the drafts. Measuring the full set of options took 21,440 distinct launches, of which [18,368 were alternatives](../reports/rebuild-screen.json).
+
+Here are the numbers of replacements among all 384 [final installations](../reports/rebuild-final.json). Trained policies list all three seeds in the same order as above. The last column counts sites where changing the feedback changed which machine was kept, with the same real scores for deciding whether to keep the draft.
+
+| Policy | Replaced the draft | Different after swapping directions |
+| --- | ---: | ---: |
+| Always A | 64 | — |
+| Always D | 100 | — |
+| Nearest installations | 100 | — |
+| Nearest including feedback | 96 | — |
+| Base | 65 | 1 |
+| Supervised | 92 / 92 / 92 | 32 / 35 / 35 |
+| Uniform tester | 96 / 92 / 85 | 26 / 40 / 45 |
+| Self-play | 88 / 86 / 88 | 30 / 33 / 35 |
+
+Across the three self-play seeds, the direction swap changed 265 proposals but only 98 installed choices. None of the counts tells us how much a repair helped, or whether the replacement survives a smaller integration step. The [final choices](../reports/rebuild-final.json) are fixed for all three evaluation panels.
+
+```sh
+FINAL=df6c1d55a0208df5894b6f679c7487a5eda6e0aeded64a9bebfb0328ee0a231f
+for panel in test refine endurance
+do
+    python scripts/workshop/rebuild.py "$panel" --seal "$FINAL" --workers 4
+    python scripts/workshop/rebuild.py "$panel" --seal "$FINAL" --verify
+done
+```

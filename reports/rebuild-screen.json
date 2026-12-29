@@ -1,0 +1,78 @@
+{
+  "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+  "schedule": {
+    "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+    "module": "602e18fc141cbb58cb24fc441ec56fd2d023ec371290f911b8fdb29285064a87",
+    "shims": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+    "panel": "screen",
+    "mode": {
+      "dt": 0.02,
+      "pitches": 16
+    },
+    "count": 384,
+    "installations": "4754fa67d3031bbac0b3ced3eb45716c14a142efb0bd0c08837d86a1b6103765",
+    "menus": "ab853cbff2b6898952ffbe04d9317962ba64f8372f201ee8c6ac2943ea6fa4a9",
+    "assignments": 2304,
+    "physical": 2296,
+    "launches": 18368
+  },
+  "seal": "9b36a66205466f8f5c3ff5e8436fd8bc764b77747dcf10666951bbb77d1db899",
+  "host": {
+    "league": {
+      "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+      "source": {
+        "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+        "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+        "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+        "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+        "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+        "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+        "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+        "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+        "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+      },
+      "mechanics": {
+        "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+        "source": {
+          "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+          "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+          "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+          "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+          "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+          "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+          "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+          "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+          "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+          "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+          "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+          "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+        },
+        "numpy": "2.4.6"
+      },
+      "machine": "aarch64",
+      "system": "Linux",
+      "torch": "2.12.1+cu130",
+      "python": "3.12.3"
+    },
+    "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+    "code": {
+      "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+      "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+      "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+      "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+      "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+      "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+      "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+      "workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+      "workshop/two_drives.py": "4f660629c2f86cf3e931e6ed597afb6f1d793f9d2bf4e56c91a4ba00a27993e4",
+      "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+    },
+    "numpy": "2.4.6",
+    "host": "aarch64"
+  },
+  "count": 384,
+  "receipts": "ab4c4e72d607f0c2904adf3a0661d1a99eabfbaf95f445815bc50e7f230cf6b9",
+  "launches": 18368,
+  "steps": 618655498,
+  "labels": "99ddaf7dbe7fb02997b6cce9be70a869b0763651db12e9e33731347cc1fc4ccb"
+}
