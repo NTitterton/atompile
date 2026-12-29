@@ -4,6 +4,10 @@ A gear bent by [39.61–39.69 millidegrees](reinforce.md#how-much-material-did-t
 
 Keep the three earlier drawings. Hold the same hub carbons. Give each drawing the same **nominal torque of 1,000 pN nm** in each direction. Now vary how we apply the force. The [main test](../configs/shared-load.json) is equal sharing over all eight sectors of the reinforced follower. We will also measure the parent before reinforcement and the earlier, slightly heavier design.
 
+[![Top views of the reinforced H16 with one sector, all sectors, or the four selected sectors loaded. Their projected responses are 165.23, 108.05 and 97.80 millidegrees.](../examples/assembly/sharing.png)](../examples/assembly/sharing.png)
+
+*The same 9,170 atoms in all three views. Orange carbons receive the load, the central gray carbons stay fixed, and the arrows indicate the sense of the applied torque. These are predictions from separate pushes at ±500 pN nm. The drawing shows the original coordinates.*
+
 ## Read the whole rim after pushing on one part
 
 Earlier we recorded every atom at both signs of 500 and 1,000 pN nm. The first score used each sector's own response. We can also read the movement of the other seven sectors during the same push. For each pair of sectors, multiply the measured displacement of each carbon on the receiving sector by its unit load vector and add those dot products. This measures the displacement along a hypothetical push on that sector. A tangential translation can contribute to it even if the rim hardly turns. We will fit an overall translation and rotation and report what remains.

@@ -3805,3 +3805,7 @@ The [Opposed Loads receipt](../reports/opposed-loads-plan.json) reproduced twice
 ## 2026-12-29 · Test the predicted limit to one pN nm
 
 [Rim Thresholds](rim-thresholds.md) fixes four consecutive loads per body in both directions. Both signs must pass at the predicted load. At the next setting we need at least one overshoot with both directions numerically resolved and fully recovered. All 30 available tests passed on the Spark including independent support, work, torque and recovery calculations. Two result checks await the measurements.
+
+## 2026-12-29 · Look at the same rim with different loads
+
+[The three-way illustration](../examples/assembly/sharing.png) uses the original 9,170 sites of the reinforced gear. It shows projected readings at 1,000 pN nm. The drawing checks on the Spark included every site and unit load, together with the measurements behind the 48 individual-sector comparisons. The preview controls reproduced all 48 settings, including both signs. There were 33 passing tests. Three checks are waiting for the combined pushes and the integer boundary trials.

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Share a load around a gear · nanoLLM</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f9f8f4,#10191e);--ink:light-dark(#172f37,#f1f4ee);--faint:light-dark(#46616c,#b5ced3);--rule:light-dark(#bfcecc,#46616a);--accent:light-dark(#005954,#64dbcb);--wash:light-dark(#d5ebe2,#153e3b);--force:light-dark(#ac4109,#ffa467);--ring:light-dark(#097c7d,#47bcc0);--foot:light-dark(#e8edeb,#203139);--warn:light-dark(#943517,#ffb289);--carbon:light-dark(#208892,#42b8bd);--cap:light-dark(#e7f1f0,#dbe4e7);--hub:light-dark(#6f8389,#8496ac);--press:light-dark(#ee722f,#ff9346);--shadow:light-dark(#162c34,#071a20);--glint:light-dark(#ffffff,#f4fffc)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:26px clamp(14px,4vw,44px) 36px}
+nav,.row,.controls,.keys{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+nav,.row{justify-content:space-between}
+nav,footer,figcaption,.keys{font-size:.87rem;color:var(--faint)}
+a{color:var(--accent);text-underline-offset:3px}
+p,h1,h2,figure{margin:0}
+nav strong,.kicker{color:var(--accent);font-size:.74rem;text-transform:uppercase;font-weight:730;letter-spacing:.12em}
+h1{font:normal clamp(2.25rem,5.4vw,4.3rem)/1.07 Georgia,serif;letter-spacing:-.043em;margin:24px 0 13px}
+h2{font-size:1.04rem;letter-spacing:-.02em;line-height:1.4}
+header p{max-width:73ch}
+.controls{border-block:1px solid var(--rule);margin:23px 0 10px;padding:13px 0;gap:12px;justify-content:space-between}
+.choose,.presets{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.89rem}
+button,select,input{font:inherit;color:inherit}
+input{margin:0;accent-color:var(--accent)}
+button,select,input[type=number]{background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:7px 10px;min-height:39px;max-width:100%}
+button:hover,select:hover{background:var(--foot)}
+button[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(345px,.85fr);gap:clamp(18px,4vw,54px);align-items:start}
+#view{display:block;width:100%;height:auto;aspect-ratio:1;max-width:660px;margin:auto}
+.keys{color:var(--ink);justify-content:center;column-gap:16px;margin:5px 0 10px}
+.keys span{display:flex;gap:6px;align-items:center}
+.keys span:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--carbon)}
+.keys .fixed:before{background:var(--hub)}
+.keys .pushed:before{background:var(--press)}
+.keys .hydrogen:before{background:var(--cap);box-shadow:0 0 0 1px var(--faint)}
+figcaption{text-align:center}
+aside{padding:14px 0 2px;min-width:0}
+#metrics{padding-top:13px}
+#amount{width:5.5em;text-align:end}
+#torque{margin-top:11px;width:100%}
+#answer{font-size:clamp(1.85rem,3.35vw,2.8rem);font-weight:560;line-height:1.18;letter-spacing:-.045em}
+#reading{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin:2px 0}
+#state{font-size:.93rem;color:var(--warn);font-weight:650}
+#state[data-ok=yes]{color:var(--accent)}
+.meter{margin:11px 0 0;height:17px;position:relative;background:var(--foot)}
+#target{position:absolute;top:0;bottom:0;background:var(--wash)}
+#needle{position:absolute;width:4px;height:23px;background:var(--ink);top:-3px;margin-left:-2px}
+.scale{position:relative;height:26px;color:var(--faint);font-size:.75rem;margin:4px 0}
+.scale span{position:absolute;transform:translateX(-50%)}
+.scale span:first-child{transform:none;left:0}.scale span:last-child{transform:none;right:0}
+#zone{color:var(--accent);font-weight:650}
+#observation{border-block:1px solid var(--rule);padding:12px 0;margin:13px 0 16px;min-height:93px}
+#observed{margin:3px 0;font-weight:590}
+.small,.readings{font-size:.875rem}
+.muted{color:var(--faint)}
+#parts{display:grid;gap:2px;margin:8px 0}
+.weight,.headings{display:grid;grid-template-columns:46px minmax(40px,1fr) 67px 72px;align-items:center;gap:10px;font-size:.885rem}
+.headings{font-size:.765rem;color:var(--faint)}
+.headings span:nth-last-child(-n+2),.weight output{text-align:right}
+.weight button{min-height:28px;border-color:transparent;font-weight:650;padding:3px 6px;background:var(--foot)}
+.weight button[data-on=yes]{color:var(--force)}.weight button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.weight input{width:100%;min-height:27px}
+h2+.muted{margin:6px 0 9px}
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border-top:1px solid var(--rule);margin:28px 0 20px;padding-top:20px}
+.about p{font-size:.935rem;margin-top:8px}
+#limit{max-width:58ch;margin:16px auto 0}
+details{border-top:1px solid var(--rule);padding-top:14px}
+summary{font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.73rem}
+@media(max-width:825px){.grid,.about{grid-template-columns:1fr}.grid{gap:4px}#view{max-width:530px}.controls{gap:9px}.about{gap:12px}.presets button{flex:1 0 auto}}
+@media(max-width:450px){.weight,.headings{grid-template-columns:43px minmax(45px,1fr) 57px 61px;gap:6px}.weight{font-size:.835rem}nav,figcaption{font-size:.8rem}.keys{font-size:.8rem;gap:5px 11px}input[type=number]{font-size:16px}}
+@media(pointer:coarse){.weight button,.weight input,button,select{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<nav><strong>nanoLLM · H16</strong><a href="../../docs/shared-load.md">Shared Load study</a></nav>
+<header>
+<h1>Share a load around a gear</h1>
+<p>How much will the rim bend if two teeth carry the whole load? Try spreading it over the gear. The target is <b>20–40 millidegrees</b> in the direction of the push.</p>
+</header>
+<div class="controls">
+<label class="choose">Gear <select id="gear"></select></label>
+<div role="group" aria-label="Distribute the torque" class="presets">
+<button type="button" data-key="one">One sector</button>
+<button type="button" data-key="opposite">Opposite</button>
+<button type="button" data-key="cross">Cross</button>
+<button type="button" data-key="uniform">All eight</button>
+<button type="button" data-key="eight">Balanced</button>
+<button type="button" data-key="free">Least bending</button>
+</div>
+</div>
+<div class="grid">
+<figure>
+<canvas id="view" width="1152" height="1152" role="img" aria-describedby="drawing">H16 drawing and torque assignment</canvas>
+<div class="keys"><span>Carbon</span><span class="hydrogen">Hydrogen</span><span class="fixed">Fixed hub</span><span class="pushed">Loaded carbon</span></div>
+<figcaption id="drawing"></figcaption>
+<div style="text-align:center;margin-top:14px"><button type="button" id="save">Save a three-way comparison</button></div>
+<p id="limit" class="small"></p>
+</figure>
+<aside>
+<div class="row"><label for="torque"><b>Nominal torque</b></label><label class="small"><input type="number" id="amount" min="1" max="1000" step="1" value="1000" aria-label="Nominal torque in piconewton nanometres"> pN nm</label></div>
+<input type="range" id="torque" min="1" max="1000" step="1" value="1000">
+<section id="metrics" aria-live="polite" aria-atomic="true">
+<div class="kicker">Estimated deflection</div>
+<div id="reading"><output id="answer"></output><span id="state"></span></div>
+<div class="meter" aria-hidden="true"><div id="target"></div><div id="needle"></div></div>
+<div class="scale" aria-hidden="true"><span>0</span><span id="zone">20–40</span><span id="high"></span></div>
+<p class="small muted" id="reaction"></p>
+<div id="observation"><h2>Atomistic test</h2><p id="observed"></p><p id="return" class="small muted"></p></div>
+</section>
+<h2>Move the load</h2>
+<p class="small muted">Choose a number to put the entire torque on that sector. Move a slider to change one share and scale the others together.</p>
+<div class="headings"><span>Sector</span><span></span><span>Share</span><span>mdeg</span></div>
+<div id="parts"></div>
+<p class="small muted">Each row estimates how far that sector moves, even if the push is somewhere else.</p>
+</aside>
+</div>
+<section class="about">
+<div><h2>What the arrows mean</h2><p>The arrows show where the positive torque acts. Each numbered sector spans two teeth. Color identifies loaded sites. The percentages beside the sliders give their share of the applied torque. The view shows the original drawing, looking down the shaft.</p><p>“Balanced” minimizes the estimated response while canceling lateral force. “Least bending” allows a sideways force on the shaft. The former uses shares rounded to billionths.</p></div>
+<div><h2>Which numbers were measured?</h2><p>We estimated a response matrix by pushing on one sector at a time at ±500 pN nm. A weighted sum predicts what happens when the pushes act together. The deflection is the displacement along the applied forces, expressed as an angle.</p><p>At tested settings, compare the estimate with <a href="../../docs/rim-thresholds.md">separate static simulations</a> in both directions. Every atom must return within 0.01 Å and the energy within 0.00001 eV. Performance under a moving contact remains open.</p></div>
+</section>
+<footer><details><summary>Sources, units and credits</summary>
+<p>Torque is in piconewton nanometres. A millidegree is 0.001°. Positions are rounded to 0.002 Å for display. The marker sizes are illustrative. The gear mass includes both the S8 driver and the H16 follower, including hydrogen. Only H16 is shown. The site labels and forces come from the original unrounded coordinates.</p>
+<p><a href="../../docs/rim-arcs.md">Local test</a> · <a href="../../docs/shared-load.md">Simultaneous loads</a> · <a href="../../docs/rim-thresholds.md">Thresholds</a> · <a href="../../reports/shared-load-bounds.json">Bounds</a></p>
+<pre id="sources"></pre><pre>{{NOTICE}}</pre></details></footer>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const book=JSON.parse(el("data").textContent);
+const sectors=Array.from({length:8},(_,k)=>k);
+const TAU=Math.PI*2;
+let index=0,preset="eight",weights=[],level=1000;
+const drawing=()=>book.bodies[index];
+const values=xs=>xs.reduce((s,x)=>s+x,0);
+const average=(v,w)=>values(v.map((x,i)=>x*w[i]));
+const unit=k=>sectors.map(i=>+(k===i));
+const same=(a,b)=>a.every((x,i)=>Math.abs(x-b[i])<1e-10);
+const nz=x=>x>1e-10;
+const past=new WeakMap();
+const integer=x=>x.toLocaleString("en-US");
+function model(g,w,t){
+ const readings=g.matrix.map(row=>average(row,w)*t/1000);
+ const force=[0,1].map(k=>average(g.forces.map(f=>f[k]),w)*t/1000);
+ return {value:average(readings,w),readings,net:Math.hypot(...force),trial:g.tests.find(row=>row.torque===t&&same(row.w,w))};
+}
+function decode(g){
+ if(!past.has(g)){
+  const raw=Uint8Array.from(atob(g.xyzt),c=>c.charCodeAt(0));
+  const arr=new DataView(raw.buffer),data=[];
+  for(let i=0;i<raw.length;i+=8)data.push([arr.getInt16(i,true)/book.scale,arr.getInt16(i+2,true)/book.scale,arr.getInt16(i+4,true)/book.scale,arr.getInt16(i+6,true)]);
+  if(data.length!==g.atomCount)throw Error("Atom count changed");
+  past.set(g,data.sort((a,b)=>a[2]-b[2]));
+ }
+ return past.get(g);
+}
+function colors(){
+ const s=getComputedStyle(document.documentElement);
+ const keys="ink faint rule force ring paper accent wash foot carbon cap hub press shadow glint".split(" ");
+ return Object.fromEntries(keys.map(k=>{
+   const span=document.createElement("span");
+   span.style.color="var(--"+k+")"; document.body.append(span);
+   const rgb=getComputedStyle(span).color||s.getPropertyValue("--"+k).trim();
+   span.remove();
+   return [k,rgb];
+ }));
+}
+function bead(fill,p){
+ const off=document.createElement("canvas");off.width=off.height=32;
+ const c=off.getContext("2d"),gradient=c.createRadialGradient(10,9,1,16,16,16);
+ gradient.addColorStop(0,p.glint);gradient.addColorStop(.4,fill);gradient.addColorStop(.79,fill);gradient.addColorStop(1,p.shadow);
+ c.fillStyle=gradient;c.beginPath();c.arc(16,16,15.95,0,TAU);c.fill();
+ return off;
+}
+function ring(c,g,w,size,p,width=620){
+ const type=Math.max(size/620,11*size/(16*width));
+ const xy=decode(g),s=size/2,unit=s/74,factor=size/620;
+ const beads=Object.fromEntries(["carbon","cap","hub","press"].map(k=>[k,bead(p[k],p)]));
+ c.save();c.translate(s,s);
+ c.lineWidth=Math.max(1,factor); c.strokeStyle=p.rule;
+ for(const i of sectors){
+  const angle=-i*TAU/8;
+  c.beginPath();c.moveTo(54*unit*Math.cos(angle),54*unit*Math.sin(angle));
+  c.lineTo(63*unit*Math.cos(angle),63*unit*Math.sin(angle));c.stroke();
+ }
+ for(const [x,y,z,tag] of xy){
+  const k=tag===-1?"cap":tag===9?"hub":tag>0&&nz(w[tag-1])?"press":"carbon";
+  const d=unit*(k==="cap"?1.17:1.88);
+  c.drawImage(beads[k],x*unit-d/2,-y*unit-d/2,d,d);
+ }
+ for(const i of sectors){
+  const mid=-(i+.5)*TAU/8,active=nz(w[i]);
+  c.save();c.rotate(mid);
+  const r=58*unit;
+  c.lineCap="round"; c.strokeStyle=p.rule;c.lineWidth=1.2*factor;
+  c.beginPath();c.arc(0,0,r,-.345,.345);c.stroke();
+  if(active){
+   c.strokeStyle=p.force;c.fillStyle=p.force;c.lineWidth=(2+6*Math.sqrt(w[i]))*factor;
+   c.beginPath();c.arc(0,0,r,.32,-.245,true);c.stroke();
+   c.rotate(-.245);c.beginPath();c.moveTo(r,-15*factor);c.lineTo(r+8*factor,1*factor);
+   c.lineTo(r-8*factor,1*factor);c.closePath();c.fill();
+  }
+  c.restore();
+  const compact=width<445,radius=67*unit;
+  const x=radius*Math.cos(mid),y=radius*Math.sin(mid);
+  c.textAlign="center";c.fillStyle=active?p.force:p.faint;
+  c.font="bold "+(18*type)+"px system-ui,sans-serif";c.fillText(String(i),x,y+(compact?6:-2)*type);
+  if(compact)continue;
+  c.font=(16*type)+"px system-ui,sans-serif";
+  c.fillText(active?((100*w[i])<.1?"<0.1":(100*w[i]).toFixed(1))+"%":"0%",x,y+17*type);
+ }
+ c.restore();
+}
+function figure(){
+ const g=drawing(),p=colors(),page=document.createElement("canvas");
+ page.width=1800;page.height=988;
+ const c=page.getContext("2d");
+ c.fillStyle=p.paper;c.fillRect(0,0,page.width,page.height);
+ const write=(str,x,y,font,color=p.ink,align="left")=>{
+  c.fillStyle=color;c.textAlign=align;c.font=font;c.fillText(str,x,y);
+ };
+ write("ATOMPILE    /    FREE RIM    /    H16",58,65,"bold 23px system-ui,sans-serif",p.accent);
+ write("Where should the torque go?",55,146,"66px Georgia,serif");
+ write(g.label+"   ·   "+integer(g.atomCount)+" atoms",1740,72,"26px system-ui,sans-serif",p.faint,"right");
+ write(integer(level)+" pN nm   ·   20–40 mdeg target",1740,131,"bold 28px system-ui,sans-serif",p.ink,"right");
+ const comparisons=[["One sector",unit(0)],["All eight sectors",g.layouts.uniform],["Balanced choice",g.layouts.eight]];
+ comparisons.forEach(([title,w],j)=>{
+  const x=327+j*573,side=566;
+  c.save();c.translate(x-side/2,185);
+  ring(c,g,w,side,p,460);
+  c.restore();
+  const v=model(g,w,level);
+  write(title,x,787,"600 28px system-ui,sans-serif",p.ink,"center");
+  write(v.value.toFixed(2)+" mdeg",x,849,"46px Georgia,serif",p.accent,"center");
+ });
+ c.strokeStyle=p.rule;c.lineWidth=2;c.beginPath();c.moveTo(55,898);c.lineTo(1745,898);c.stroke();
+ write("Estimated deflection from single-sector loads at ±500 pN nm.",57,950,"25px system-ui,sans-serif",p.faint);
+ write("Tom Moore’s H16   ·   nanoLLM",1742,950,"25px system-ui,sans-serif",p.faint,"right");
+ return page;
+}
+el("save").addEventListener("click",()=>{
+ figure().toBlob(blob=>{
+  if(!blob)return;
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="rim-"+drawing().id+"-"+level+".png";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+ });
+});
+let palette=colors(),latest=null;
+const controls=sectors.map(i=>{
+ const row=document.createElement("div");
+ row.className="weight";
+ const b=document.createElement("button");b.type="button";b.textContent=i;b.setAttribute("aria-label","Put all torque on sector "+i);
+ const slider=document.createElement("input");slider.type="range";slider.min=0;slider.max=1000;slider.step=1;
+ slider.setAttribute("aria-label","Torque share at sector "+i);
+ const share=document.createElement("output"),value=document.createElement("output");
+ b.addEventListener("click",()=>{weights=unit(i);preset=i===0?"one":"manual";display()});
+ slider.addEventListener("input",()=>{change(i,slider.valueAsNumber/1000);display()});
+ row.append(b,slider,share,value);el("parts").append(row);
+ return {b,slider,share,value};
+});
+function change(i,x){
+ const sum=values(weights.filter((_,j)=>j!==i));
+ weights=weights.map((p,j)=>j===i?x:(1-x)*(sum>1e-12?p/sum:1/7));
+ preset="manual";
+}
+const buttons=Array.from(document.querySelectorAll("[data-key]"));
+function choose(name){
+ const g=drawing();
+ preset=name;
+ if(name!=="manual")weights=name==="one"?unit(0):g.layouts[name].slice();
+ display();
+}
+function paint(){
+ const canvas=el("view"),cs=canvas.getContext("2d"),g=drawing();
+ const width=canvas.getBoundingClientRect().width||586;
+ const signature=[index,width,...weights.map(v=>v.toFixed(10))].join(",");
+ if(signature===latest)return;
+ latest=signature;
+ cs.clearRect(0,0,canvas.width,canvas.height);
+ ring(cs,g,weights,canvas.width,palette,width);
+ canvas.setAttribute("aria-label",g.label+". "+weights.map((w,i)=>nz(w)?"Sector "+i+", "+(100*w).toFixed(2)+"%":"").filter(Boolean).join(". "));
+}
+const extent=10*Math.ceil(Math.max(...book.bodies.flatMap(g=>g.matrix.flat()))/10);
+el("target").style.left=2000/extent+"%";el("target").style.width=2000/extent+"%";
+el("zone").style.left=3000/extent+"%";el("high").textContent=extent+" mdeg";
+const reading=x=>x===null?"unresolved":x.toFixed(3)+" mdeg";
+function display(){
+ const g=drawing(),{value,readings,net,trial}=model(g,weights,level);
+ const inside=value>=20&&value<=40;
+ buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===preset)));
+ for(const [i,{b,slider,share,value:angle}] of controls.entries()){
+  const w=weights[i],fraction=(100*w).toFixed(2)+"%";
+  b.dataset.on=nz(w)?"yes":"no";b.setAttribute("aria-pressed",String(w===1));
+  slider.value=Math.round(w*1000);slider.setAttribute("aria-valuetext",fraction);
+  share.textContent=fraction;angle.textContent=readings[i].toFixed(2);
+ }
+ el("drawing").textContent=integer(g.atomCount)+" atoms shown · Pair mass "+integer(g.mass)+" Da";
+ el("limit").textContent="At 1,000 pN nm the smallest predicted deflection for this drawing is "+g.best.toFixed(2)+" mdeg. With lateral force balanced, the model puts the upper limit at "+g.balanced+" pN nm.";
+ el("answer").textContent=value.toFixed(3)+" mdeg";
+ el("state").textContent=inside?"Within target":value<20?"Too little":"Too far";
+ el("state").dataset.ok=inside?"yes":"no";
+ el("needle").style.left=value*100/extent+"%";
+ el("reaction").textContent=(net<.005?"Under 0.005":net.toFixed(2))+" pN of lateral force at the rim";
+ el("observed").textContent=trial?"Positive "+reading(trial.angle[0])+" · Negative "+reading(trial.angle[1]):"No matching trial in this study";
+ el("return").textContent=trial?trial.trial+" · "+trial.returned.filter(Boolean).length+"/2 recovered · "+trial.passed.filter(Boolean).length+"/2 passed":"Try one sector at 1,000 pN nm, or the balanced choice at "+g.balanced+" pN nm.";
+ paint();
+}
+function torque(v){
+ if(!Number.isInteger(v)||v<1||v>1000)return;
+ level=v;el("amount").value=v;el("torque").value=v;display();
+}
+book.bodies.forEach((g,i)=>{const option=document.createElement("option");option.value=i;option.textContent=g.label;el("gear").append(option)});
+el("gear").addEventListener("change",event=>{index=Number(event.currentTarget.value);choose(preset)});
+buttons.forEach(b=>b.addEventListener("click",()=>choose(b.dataset.key)));
+el("torque").addEventListener("input",event=>torque(event.currentTarget.valueAsNumber));
+el("amount").addEventListener("input",event=>{
+ const n=event.currentTarget.valueAsNumber;
+ if(Number.isInteger(n)&&n>=1&&n<=1000){level=n;el("torque").value=n;display()}
+});
+el("amount").addEventListener("change",()=>torque(level));
+el("sources").textContent=Object.entries(book.sources).map(([k,v])=>k+"\n"+v).join("\n\n");
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{palette=colors();latest=null;paint()});
+window.addEventListener("resize",paint);
+choose(preset);
+</script>
+</body>
+</html>
