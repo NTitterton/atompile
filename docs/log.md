@@ -3419,3 +3419,7 @@ Checked the earlier reference and ring launches after exporting to Parquet. All 
 ## 2026-12-29 · Recheck the four original-diameter controls
 
 Recovered every position and bare force from the 36 control states of [Gear Rims](gear-rims.md#planned-package-and-verification). The 357,516 atom records reproduced signed twist, force balance and the energy change between successive loads. Checked 32 reconstructed poses at the two steps and the brake measurements on all completed earlier launches. The Spark suite passed 65 tests, including a synthetic example where 36 interrupted trials contribute no states and all following offsets must still work.
+
+## 2026-12-29 · Load two flexible gears in contact
+
+The first [Loaded Mesh calibration](loaded-mesh.md#does-the-calibration-agree) left the driver original and used an unthinned follower with mask 963. We adapted the numerical metric to the driver’s 864 three-coordinate tube carbons without changing the physical force model. At one input angle, relaxing the pair together changed the input moment from 521.933 to 341.295 pN nm at a 925 pN nm output load. The two full runs on the Spark agreed exactly. Independent derivatives of energy agreed with the shaft moments within 0.00189 pN nm. The test suite passed 27 checks. We will retain the two selected tooth patterns, their common mass and all 256 angles. A second comparison excludes extra carbon neighbors inside 2 Å because the reference gained six such pairs.

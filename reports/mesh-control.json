@@ -1,0 +1,231 @@
+{
+  "source": {
+    "lammps": 20250722,
+    "binary": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+    "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+    "implementation": "846c1843e7a8c4ce65f25dd1a8ee6ec00a49994891cd05b0804a7b19b5ae71a9",
+    "sources": {
+      "nanollm.workshop.loaded_mesh": "63b6f16f0bed36857b44f5daead366590f0c739a2eb7d6f12603ce16bf8622f4",
+      "nanollm.workshop.sector_metric": "5ab043e3db6dc35624f378755c8294b74da844dd1c9d01750c1940e7ba7b21db",
+      "nanollm.gears.stationary": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+      "nanollm.workshop.tooth_scan": "b5ab755eb3bd3b4e1c18adbbe9aa01066db85ed6f603be98ee6719c477f0d8ba",
+      "nanollm.workshop.tooth_loading": "1d0b94b81947e01231ebc7c01783518967e151617485f79533b26379bc2f5a06",
+      "nanollm.workshop.tooth_patterns": "c42f353c0e5d2d3381f613b9dcaa9fc5ea1e1f90be998edc3ccceb6229aa1b2f",
+      "nanollm.workshop.mixed_teeth": "e2759e24c25d5284fdda31a53a14c17d22be26dc1acbd917309ca06263b24f39",
+      "nanollm.workshop.small_rim": "cf9ca766aac7baf020be08b637a15e72f431afddfd2fc6529315e902ff23be31",
+      "atompile.mesh_state": "5715c199d16743f7cc30147d17792e2555cf9d2ba415bcbc52804307f07c236c"
+    }
+  },
+  "row": {
+    "drawing": "963.reference",
+    "turn": 0.125,
+    "sign": 1,
+    "rigid": {
+      "reason": null,
+      "lag": 0.17204163096199046,
+      "input_pN_nm": 521.9334803755013,
+      "ticks": 59433,
+      "gap": 0.8604043497302974,
+      "support_nN": 0.21781671521696658,
+      "imbalance_pN_nm": -8.443407750746701e-09
+    },
+    "load_pN_nm": 925,
+    "stop": null,
+    "state": "ebf30d63db899473e4d88e6720c7c2244189285e9b042837d7f4ebd99392f1a6",
+    "solver": {
+      "coarse": {
+        "steps": 288,
+        "evaluations": 506,
+        "finish": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "mobile_eV_A": 0.0006762304600687418,
+        "torque_error_pN_nm": 0.02141820371334155,
+        "drop_eV": 319.8928079198231
+      },
+      "refine": {
+        "evaluations": 151,
+        "steps": 75,
+        "finish": "tolerance",
+        "mobile_eV_A": 9.947456978061349e-07,
+        "torque_error_pN_nm": 0.0002478401550970111
+      },
+      "initial_eV": -92037.01611226682,
+      "drop_eV": 319.89280791436613,
+      "turn_rad": 0.007243438432416408,
+      "evaluations": 659,
+      "solved": true
+    },
+    "start": {
+      "driver": {
+        "sites": 4518,
+        "anchors": 997,
+        "angle_rad": 0.0,
+        "total_pN_nm": 521.9334803754091,
+        "hub_pN_nm": 6286.024842915761,
+        "remaining_pN_nm": 5764.091362540352,
+        "mobile_eV_A": 48.57627863833135,
+        "support_nN": 56.11478883875242,
+        "force_eV_A": [
+          0.055002402322283844,
+          -0.11081041040440243,
+          0.056376655275050425
+        ],
+        "deformation_A": 0.0,
+        "connectivity": {
+          "lost": 0,
+          "longest_A": 1.6856936962370694,
+          "extra_cc": 0,
+          "extra_ch": 0,
+          "extra_hh": 8,
+          "inner": 0
+        }
+      },
+      "follower": {
+        "sites": 11274,
+        "anchors": 1587,
+        "angle_rad": 0.0,
+        "total_pN_nm": 925.0000000080265,
+        "hub_pN_nm": 9103.71964987603,
+        "remaining_pN_nm": 8178.719649868003,
+        "mobile_eV_A": 160.80081416924588,
+        "support_nN": 28.284773113150077,
+        "force_eV_A": [
+          -0.05500240232219089,
+          0.1108104104043629,
+          -0.05637665527514912
+        ],
+        "deformation_A": 0.0,
+        "connectivity": {
+          "lost": 0,
+          "longest_A": 1.683960461116321,
+          "extra_cc": 0,
+          "extra_ch": 0,
+          "extra_hh": 22,
+          "inner": 0
+        }
+      },
+      "contact": {
+        "energy_eV": -0.2346633106887873,
+        "nearest_A": 2.2800715267852882,
+        "gap": 0.8604043497302974,
+        "pair": [
+          2471,
+          11253
+        ],
+        "reactive": 0,
+        "force_eV_A": [
+          -0.05500240232222879,
+          0.11081041040438463,
+          -0.05637665527511415
+        ],
+        "support_nN": 0.21781671521696455,
+        "input_pN_nm": 521.9334803754934,
+        "output_pN_nm": 925.000000008431
+      },
+      "net_eV_A": 1.280555512273958e-13,
+      "moment_eV": 2.3963381379936732e-11,
+      "mobile_eV_A": 167.97784581259862,
+      "contact_error_nN": 8.966146360181732e-14,
+      "contact_error_pN_nm": 4.0449776861350983e-10
+    },
+    "final": {
+      "driver": {
+        "sites": 4518,
+        "anchors": 997,
+        "angle_rad": 0.0,
+        "total_pN_nm": 341.2951948444218,
+        "hub_pN_nm": 341.29522808578133,
+        "remaining_pN_nm": 3.324135951743301e-05,
+        "mobile_eV_A": 2.293512362567594e-07,
+        "support_nN": 0.2654524924659525,
+        "force_eV_A": [
+          -0.08055463469601476,
+          -0.0969766195885264,
+          0.1075041620121527
+        ],
+        "deformation_A": 1.3695753902424832,
+        "connectivity": {
+          "lost": 0,
+          "longest_A": 1.700952265451915,
+          "extra_cc": 0,
+          "extra_ch": 0,
+          "extra_hh": 18,
+          "inner": 0
+        }
+      },
+      "follower": {
+        "sites": 11274,
+        "anchors": 1587,
+        "angle_rad": 0.0072434384324163974,
+        "total_pN_nm": 925.0002478402286,
+        "hub_pN_nm": 925.0002754267218,
+        "remaining_pN_nm": 2.7586493274611712e-05,
+        "mobile_eV_A": 9.679447359503858e-07,
+        "support_nN": 0.26545258002145666,
+        "force_eV_A": [
+          0.08055463469597948,
+          0.09697661958849253,
+          -0.10750416201209358
+        ],
+        "deformation_A": 2.8800324146202487,
+        "connectivity": {
+          "lost": 0,
+          "longest_A": 1.6803825862434343,
+          "extra_cc": 6,
+          "extra_ch": 92,
+          "extra_hh": 105,
+          "inner": 0
+        }
+      },
+      "contact": {
+        "energy_eV": -0.23263294566558373,
+        "nearest_A": 2.2087366970942366,
+        "gap": 0.8334855460732968,
+        "pair": [
+          2471,
+          11253
+        ],
+        "reactive": 0,
+        "force_eV_A": [
+          0.08055463469595839,
+          0.0969766195885079,
+          -0.10750416201216882
+        ],
+        "support_nN": 0.2654524752539256,
+        "input_pN_nm": 341.2951948443777,
+        "output_pN_nm": 925.0002478400875
+      },
+      "net_eV_A": 6.785974057876263e-14,
+      "moment_eV": 6.820825573548756e-12,
+      "mobile_eV_A": 9.947456968625529e-07,
+      "contact_error_nN": 1.2760051739752254e-13,
+      "contact_error_pN_nm": 1.410853656125255e-10
+    },
+    "energy_eV": -92356.8671009435,
+    "lag": 0.19048689546600453,
+    "fresh_energy_eV": 1.4551915228366852e-11,
+    "fresh_force_eV_A": 1.2365108936762681e-14
+  },
+  "audit": {
+    "sites": 15792,
+    "error_pN_nm": 0.0018872167165682185,
+    "derivatives": [
+      {
+        "differences_pN_nm": [
+          341.31737412799316,
+          341.30105381100196
+        ],
+        "extrapolated_pN_nm": 341.2956137053382
+      },
+      {
+        "differences_pN_nm": [
+          925.1773090135306,
+          925.0430977210167
+        ],
+        "extrapolated_pN_nm": 924.998360623512
+      }
+    ],
+    "stop": null,
+    "energy_error_eV": 0.0,
+    "force_error_eV_A": 0.0
+  }
+}

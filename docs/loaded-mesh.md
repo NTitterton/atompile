@@ -1,0 +1,78 @@
+# What if the teeth bend while they touch?
+
+[Mixed Teeth](mixed-teeth.md#did-a-repeating-pattern-win) found an irregular rim with lower error on a rigid contact grid than the best single repeated tooth. The difference was only 3.09%. The test on [an isolated flexible gear](compliance.md) carried its moment through the entire outer rim. A real contact can concentrate the load on just a few hydrogen sites. We want to know if the comparison survives when each tooth can bend.
+
+Here we allow both rotors to deform together. The driver is held at a specified input angle and an external torque acts on the follower. No speed is imposed. We solve for a nearby stationary state at **each** angle independently. This measures reactions under load. It leaves rotation through a complete cycle, heating and wear open.
+
+## Which atoms can move?
+
+Keep the [original shaft placement](mixed-teeth.md#do-independent-teeth-smooth-the-input-torque). Clamp only carbon atoms within 10 Å of each shaft. Fix the 997 input carbons in place. The 1,587 output carbons can turn as a rigid group about their own axis. All remaining atoms, including every hydrogen, move independently. The teeth can press together or move apart.
+
+Use the same serial LAMMPS build and AIREBO potential as the [free rim study](sector-flex.md). Both rotors are in one simulation with open boundaries. The original S8 shaft includes 864 three-coordinate carbon atoms. The original H16 has only four-coordinate carbons. The optimizer [checks the two bond graphs separately](../src/nanollm/workshop/loaded_mesh.py). Its bond metric changes how it takes steps. It contributes no energy or force.
+
+### How the output torque enters
+
+Let $u$ be all free displacements and $a$ the angle of the output hub relative to its seated pose. Add each displacement to the appropriate starting position. Rotate every output atom about the output axis by $a$, including the free atoms. This representation permits arbitrary tooth motion. Let $U$ be the energy of the complete pair and $T$ the signed external load in eV per radian.
+
+$$
+V(u,a)=U(x(u,a))-Ta
+$$
+
+The derivative with respect to $a$ is minus the sum of the internal moments on the entire output gear, minus $T$. At equilibrium each mobile atom also feels zero net force. The moment applied to the output hub then balances the contact reaction. We measure the input torque required to hold the driver by the same moment sum about its shaft. A smooth, lossless 2:1 reduction at the requested ±925 pN nm would require ±462.5 pN nm.
+
+The [solver tests](../tests/test_loaded_mesh.py) check every transformed gradient on a small artificial pair, both signs of a load with an analytic solution, and a constrained minimum that stops at the angle bound. The last case must remain unresolved.
+
+### An independent check
+
+The [state reader](../src/atompile/mesh_state.py) recovers angle from the actual output anchor coordinates and calculates each holder moment two ways, from all atomic forces on that gear and just the anchor forces. A separate neighbor search evaluates the switched pair forces between the gears and reconstructs their torques. Record lost drawing edges, new neighbors inside the inner cutoff, cross-component reactive contacts and normalized separation. Close neighboring atoms alone do not establish a chemical bond.
+
+The [energy check](../src/nanollm/workshop/loaded_pair.py) independently rotates each **entire** component by ±0.0001 and ±0.00005 radians about its shaft with the other component fixed. Extrapolate the two centered differences to estimate the derivative of the internal energy. Use fresh atomistic forces and no externally applied energy in these checks.
+
+## What is compared?
+
+Take the two selections on the original grid. `0000000000000000` is the best repeated tooth and `3010100233132320` the best indexed choice. Both use the same lightweight interior and weigh 115,570.736 Da together with the same S8 driver. The unthinned reference described below is a different assembly.
+
+Use all 256 original input angles over a full turn of the slower gear. At each angle and for each signed load, start each drawing from its own rigid equilibrium. Use the direct torque bisection result from every fourth position on the [finer grid](mixed-teeth.md#how-to-check-all-21-drawings). This preserves the angle list while reducing interpolation error at the start. It gives **1,024 independent minimizations** across the two drawings. Neighboring angles are closely related. We do not count them as independent samples of new gears.
+
+Score the root mean square of input torque minus the ideal signed input torque. Calculate it on the rigid seats again before comparing it with the relaxed result. Keep each torque in pN nm without rounding. A negative change from the repeated to the independently indexed teeth favors the indexed design for this objective. It does not measure a reduction in input work.
+
+Treat every failed seat, numerical stop or invalid measurement as unavailable. Check contacts, separation, final phase and support separately. If either design lacks a usable result on any request, leave the complete comparison open. Report both directions and the subset where both designs have usable measurements. Retain the failure counts alongside every comparison.
+
+## Does the calibration agree?
+
+Use [mask 963 on the unthinned H16](../reports/mesh-control.json), 0.125 of a driver pitch from the start with a positive output load. The original pair has 15,792 atoms.
+
+| Observable | Rigid seat | Relaxed pair |
+| --- | ---: | ---: |
+| Required input torque, pN nm | 521.933 | 341.295 |
+| Input error relative to 462.5 pN nm | +59.433 | −121.205 |
+| Follower holding torque, pN nm | 925.000 | 925.000 |
+| Follower lag, teeth | 0.17204 | 0.19049 |
+| Support force, nN | 0.21782 | 0.26545 |
+| Minimum distance divided by contact diameter | 0.86040 | 0.83349 |
+
+The required torque dropped, yet the absolute deviation from the ideal increased. This is one angle, one load and a separate reference machine. There is no measurement of efficiency here.
+
+The hub and whole-component moment sums differed by less than 0.00004 pN nm. The independent energy differences gave 341.29561 at the input and 924.99836 at the output, within 0.00189 pN nm of the force calculation. Two separate Spark processes produced identical reports, coordinates and forces. The calculation used 506 coarse optimization calls, 151 refinement calls and two endpoint checks. The norm of free forces reached 0.000000995 eV/Å.
+
+The largest displacements after removing the rotation of each shaft were 1.37 Å on the driver and 2.88 Å on the follower. Relaxation also relieves strain already present in the drawing. We cannot attribute all of this change to the external torque. No original edge was lost and no inter-gear pair reached the reactive cutoff. **Six additional carbon pairs** inside the follower were closer than 2 Å at the end. None were closer than 1.7 Å. To see whether this distinction affects the comparison, separately remove matched poses with any extra carbon pair inside the outer cutoff on either machine.
+
+## Repeat the experiment
+
+The [registered conditions](../configs/loaded-mesh.json) specify the balance, force, geometric and angular tolerances. The ordinary fixture checks for each case use both starting and final coordinates. Retain any solver stop or endpoint discrepancy, and count how many results are usable. Re-evaluation of the potential at the endpoint and the separate moment derivative check use fresh force engines. These endpoint tests cannot exclude transient contacts on the numerical path or prove that a local equilibrium is the unique minimum.
+
+Use the [serial LAMMPS build](bevel-flex.md#reproduce-the-comparison) and [rigid scan](mixed-teeth.md#how-to-check-all-21-drawings). For a new calibration use `mesh_control.py --record` with new paths for `--out` and `--states`, then `--verify` on those paths. The calibration report fixes both the force library and the solver.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/workshop/mesh_plan.py --verify --scan "$(shasum -a 256 reports/tooth-scan.json | cut -d' ' -f1)"
+plan="$(shasum -a 256 reports/mesh-plan.json | cut -d' ' -f1)"
+for stage in record repeat audit recheck
+do
+    python scripts/workshop/mesh_contact.py "$stage" --plan "$plan" --workers 2
+done
+```
+
+For a new plan use `--record` before `--verify`. To divide the [work](../src/nanollm/workshop/mesh_trials.py) across processes, use nonoverlapping intervals of input angle indices from `--start` inclusive to `--end` exclusive at every stage. Each angle includes both signs and both drawings. Run `pack` and `verify` on the full inventory. After publication, `check` will read the scalar measurements without rerunning LAMMPS.
+
+All designs on this page derive from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). Preserve the [original license](../third_party/Diamond_Machine_Parts.LICENSE).

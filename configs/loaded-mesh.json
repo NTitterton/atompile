@@ -1,0 +1,41 @@
+{
+  "version": "loaded-mesh-v1",
+  "question": "Does the best indexed tooth pattern retain its advantage over the best repeated tooth when both bodies deform under load?",
+  "patterns": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+  "control": "2a2153955de04d55748c4d1cf4126bad585bd602e9fe9764167e42541ea8c96a",
+  "entrants": [
+    "0000000000000000",
+    "3010100233132320"
+  ],
+  "load_pN_nm": 925,
+  "starts": 256,
+  "signs": [
+    1,
+    -1
+  ],
+  "angle_limit_rad": 0.08,
+  "force_target_eV_A": 0.000001,
+  "torque_target_pN_nm": 0.01,
+  "limits": {
+    "fresh_eV": 0.000002,
+    "fresh_eV_A": 0.000002,
+    "mobile_eV_A": 0.0000011,
+    "net_eV_A": 0.000001,
+    "moment_eV": 0.00001,
+    "holding_pN_nm": 0.025,
+    "hub_error_pN_nm": 0.1,
+    "contact_nN": 0.00001,
+    "contact_pN_nm": 0.1,
+    "difference_pN_nm": 0.15,
+    "lag": 0.3,
+    "support_nN": 8,
+    "gap": 0.62
+  },
+  "selection": "Use the two patterns chosen in Mixed Teeth for permitted periods 1 and 16. Do not revise, rotate or reverse them. Keep the same lightweight core, total mass, S8 driver, installation and signed nominal load. The unthinned 963 reference at 0.125 pitch with positive load is a separate calibration.",
+  "start": "Evaluate at index i divided by 16 for i from 0 to 255, in driver pitches. Use the lag measured for the sign and design at entry 4i on the 64-point-per-pitch rigid grid. It uses the same full CAD pair with the 1401-lag bracket and direct bisection. A missing or rejected seat remains in the denominator.",
+  "solver": "Every pose starts from its own seated drawing. Fix all carbons within 10 angstrom of the input axis. Give the corresponding carbons at the output one angular degree of freedom. Let all other atoms relax. Optimize full AIREBO energy minus the work of the signed output moment. The numerical angle bound measures a change from the initial seat. Reject boundary solutions. Use the calibration solver and the pinned potential.",
+  "checks": "Require exact replay of every recorded pose in a fresh process, including all available positions and internal forces. Check torque and support from the full components, anchored carbons and a direct switched pair sum. Use centered energy differences of rotations by 0.0001 and 0.00005 radians in a new engine and extrapolate. Check both initial and final interfaces for reactive contact, gap and lost or extra inner neighbors. Only the final support magnitude is scored, using each hub and the full contact. Keep unresolved, excluded, and out-of-service poses distinct.",
+  "measurement": "For a resolved, eligible pose use minus the internal axial torque summed over the complete driver, about its own shaft. Subtract half the signed nominal load. Use unrounded torques for both rigid and relaxed errors. Report the RMS errors in pN nm for the complete comparison if all 512 signed poses pass for both designs. A negative change for indexed minus uniform favors the indexed design. Report matched subsets, both directions, changes by phase, holding torques and counts of all stops whether complete or not. The corresponding rigid baseline uses the same starting seats, with no new optimization of the two pattern codes.",
+  "limits_of_inference": "This is a paired test of local stationary responses at zero temperature. Multiple minima, motion through contact, service life, thermal changes, a compliant mounting and other gear families remain outside the claim. No scores are added to the earlier search or language model evaluations.",
+  "sensitivity": "In a separate stricter comparison exclude both drawings at a signed pose if either contains any extra carbon-carbon pair within the outer neighbor cutoff at either endpoint. Report that coverage explicitly. Near neighbors are a geometric flag, not evidence of a new bond."
+}
