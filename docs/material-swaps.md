@@ -1,0 +1,46 @@
+# Can the same atoms make a stiffer gear?
+
+The [best three site-by-site drawings](body-topology.md#did-updating-the-map-help) kept about 69% to 73% of their starting stiffness after cutting the moving mass by 10%. They can no longer grow material where an earlier cut removed too much. Here we allow the search to **put material back if it removes exactly as much somewhere else**. Keep the total number of carbons, hydrogens and carbon bonds fixed at every step.
+
+The [spring bound](body-limit.md) leaves room above the 80% target at this mass. To see whether we can use that room, compare a random order of moves with an order based on a local estimate of each move’s effect. Use the same number of full spring calculations. Give both methods the same starting gear at each seed and send the resulting designs to the same atomistic test.
+
+## What can move?
+
+The stock is the original tooth-edited H16. The [rules](../configs/material-swaps.json) protect the rim, teeth and hub, including all hydrogen caps on the retained material outside the editing region. A move trades **two paths of equal length** in the original graph.
+
+- Choose 2 to 10 connected carbon sites that still exist. The only bonds among these sites run along a single chain, with no shortcuts. Each site must have exactly one carbon neighbor in the material that will remain. No other carbon may fall below two carbon neighbors.
+- Pick a chain of previously removed sites with the same requirements on length, internal connections and neighbors in the remaining material. Adding it must leave no missing carbon facing two caps. The two chains cannot touch by a bond.
+- Exchange the two sets of sites, restore the original hydrogens where appropriate, rebuild all caps, then check connectivity, clearance and lateral balance. Require that the move works in reverse. No algorithm attempts to carry atoms one by one along a physical route. These are design changes.
+
+A chain of $n$ carbons has $n-1$ internal bonds and $n$ connections to retained carbon. Removing the chain eliminates $2n-1$ carbon bonds. The hydrogen count drops by $4n - 2(2n - 1)=2$ after capping the new surface. The added chain exactly replaces both totals. The new rotor can have a different moment of inertia.
+
+The [path generator](../src/nanollm/workshop/patches.py) finds 437 possible trades on the first starting gear, 389 on the second and 358 on the third. This counts proposals before checking the resulting designs. The set changes as the rotor evolves.
+
+## Which moves go first?
+
+**Random** puts all proposals in a pseudorandom order. **Local** estimates what would happen if the remaining carbons kept their original response to a small twist. For each chain that could leave, subtract the contributions of every spring that would be lost, counted once. For a chain that could return, calculate the energy of the new springs after allowing only the restored sites to move. Subtract the loss from that gain and try the largest difference first. Break ties with the same random order.
+
+This is deliberately optimistic. A spring that requires sites from both chains might not exist after the exchange. And relaxing the rest of the network can lower the energy further. The estimate proposes an order. Both methods use a [full spring calculation](body-response.md#what-the-score-means) to decide which edits to retain. We record both sets of estimates to check how well they predicted the changes.
+
+### Budget and selection
+
+1. Start at the updated result from the [earlier selection](../reports/body-topology.json) at each of seeds 240317, 240318 and 240319.
+2. For 24 rounds, consider moves in the specified order from the current drawing. Skip repeats and reject invalid drawings. Test up to eight new legal designs by solving the whole carbon network. Count failed solves against this allowance. If the list runs out, leave unused tests in that round.
+3. Keep the stiffest option including the current drawing. Prefer the current drawing on a tie, then the first attempt. Never test a drawing twice within a search. Both methods perform the local estimates for each new parent. Count those parent solves and the small local fits separately.
+4. Publish all six final choices before measuring new atomistic results. Repeat the [original twist test](body-topology.md#did-updating-the-map-help) on each distinct new shape. Use the torque slope at ±0.1° for the decision. Also report the ±0.2° slope and compare the energy estimates. Keep earlier results if an identical drawing wins again.
+
+Compare each outcome with the exact starting gear and with the other method at the same seed. The goal is still 80% of the **original reference** stiffness. Three seeds on one rotor remain a practice problem. A positive result would not establish that a machine can run under load or that a model learned to make these edits.
+
+### What we tried before the comparison
+
+We had seen all the earlier shapes and static twists. We tested replacing whole patches chosen by distance. Only 6 of 1,152 proposals both satisfied the drawing checks and stayed under the mass limit. That motivated the reversible chains. We counted available moves, checked representative inverse moves and sampled spring scores, including high-ranked proposals. Tests also replayed the first round of each method on seed 240318. These pilots informed the design. They used no new atomistic measurements.
+
+## Reproduce the search
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/workshop/swap_body.py --check
+python scripts/workshop/swap_body.py --verify
+```
+
+Once recorded, `--check` rebuilds all choices, recomputes parent and final responses, verifies the legal exchanges and checks each recorded decision against the saved trial scores. `--verify` also recomputes every trial score. To make a fresh log use `--record --decisions choices.json --history attempts.json.gz`.

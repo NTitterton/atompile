@@ -1,0 +1,28 @@
+{
+  "version": "material-swaps-v1",
+  "question": "With exactly the same number of C and H atoms, does using a local estimate of torsion to order material exchanges yield stiffer H16 gears than a random ordering?",
+  "origins": "reports/body-topology.json",
+  "original_sha256": "5b56c7df907c54c11a102dfdaeda36338bd2751bc624a31aa75db50a4dfa5f96",
+  "measurements": "reports/body-paths-twist.json",
+  "measured_sha256": "2753040467789900a21529e5bf43b0a55f8e5cee23be3852cd0440dd5ef26180",
+  "arm": "updated",
+  "seeds": [
+    240317,
+    240318,
+    240319
+  ],
+  "ordering": [
+    "random",
+    "local"
+  ],
+  "rounds": 24,
+  "batch": 8,
+  "chain_max": 10,
+  "action": "Return one exposed chain of deleted sites to the carbon drawing and remove another chain of the same length in a different location. Use induced paths with 2 to 10 atoms and exactly one carbon neighbor per site outside the chain on the retained side. Require no bond between the chains and the reverse move to be legal. The stock, clamps, cap geometry and balance checks remain unchanged.",
+  "cost": "For each round test up to eight previously untried legal and geometrically accepted moves from the incumbent. Check connectedness, atom counts, caps and balance before spending a new spring solve. Charge a solver failure. Count all rejected, exhausted and repeated opportunities separately. Do not carry unused solves forward. Record search cost and ranking cost separately.",
+  "estimate": "Keep old displacements at the current spring optimum. For the loss, count every existing spring removed at least once. For the gain, minimize the new spring terms over just the restored sites as if no other carbon were removed. Take the gain minus the loss. Both methods record the estimate on every tested move but the random method orders independently of the estimate.",
+  "priority": "Random uses pseudorandom keys based on seed, zero-based round and the two sorted atom lists. Local orders by highest estimated change, rounded to seven decimal places in squared angstrom, then the same pseudorandom order. Deduplicate by resulting carbon set across all rounds within one search.",
+  "decision": "Choose the highest spring score rounded to seven decimal places, favor the incumbent and then the earlier attempt on a tie. Test the final incumbent of every run. Reuse identical drawings once. Include a missing or unresolved measurement as such.",
+  "comparison": "Report the change from the starting design and the paired difference between the two ordering methods at each seed. Use the original five-angle AIREBO check with the torque slope at plus and minus 0.1 degree as the primary stiffness result. Compare with the 80% retention target and show energy curvature and plus and minus 0.2 degree results. No change to mass or chemistry after selection.",
+  "scope": "This is a public practice search on one gear family. It uses the earlier shapes and results, patch counts, and a pilot sample of spring scores. No learned policy. The force field is static on a single isolated rotor."
+}

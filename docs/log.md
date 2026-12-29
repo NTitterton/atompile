@@ -3191,3 +3191,7 @@ On the [one design with a large disagreement](two-twists.md), we followed two of
 ## 2026-12-29 · Bound the spring score of any permitted H16 cut
 
 For each of five mass budgets the [new bound](body-limit.md) limits how much spring stiffness can remain. Reaching 80% of the reference spring score requires a pair of at least 118,081.240 Da under the original deletion rules. At 90% of the starting mass the upper limit is 88.26% of reference stiffness. These limits apply to the carbon network only. We repeated the search on the Spark and checked the integer evidence separately. All 28 focused tests passed.
+
+## 2026-12-29 · Define a reversible exchange of carbon chains
+
+Choose two paths of the same length and swap material without changing the element counts or number of carbon bonds. The [comparison](material-swaps.md) gives random ordering and a local energy estimate up to 192 full trial solves each on each of three starting gears. The first-round replays and all nine focused tests passed. This follows a small pilot of the edits and their spring response. No new atomistic results entered the plan.
