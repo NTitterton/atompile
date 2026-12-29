@@ -103,7 +103,7 @@ The optimizer used 27,155 energy and force evaluations in one pass, excluding fr
 
 [![Three atomistic drawings at +1,000 pN nm. The starting gear turned 26.970 millidegrees, the lightest pass turned 37.537 and the lighter variant turned 41.650.](../examples/assembly/flex.png)](../examples/assembly/flex.html)
 
-The two variants in the middle and on the right came from the **same** gear on the left. Both still have [direct carbon paths](body-topology.md#where-did-the-spokes-go) from all six spoke sections to the hub. In proposal 434 the lower opening extends farther into the central body. Other sites changed too. This comparison alone cannot assign the extra 4.11 millidegrees to one feature.
+The two variants in the middle and on the right came from the **same** gear on the left. Both still have [direct carbon paths](body-topology.md#where-did-the-spokes-go) from all six spoke sections to the hub. In proposal 434 the lower opening extends farther into the central body. The [maximum number of paths with no shared bonds](bond-routes.md) drops from 48 on the parent to 40 on proposal 296 and 37 on proposal 434. This comparison alone cannot assign the extra 4.11 millidegrees to one feature.
 
 In the [interactive comparison](../examples/assembly/flex.html), try the first reverse load and then the next release. Both variants return close to zero, including the one that went too far under load. Color gives the displacement of each atom from its initial unloaded position in picometers. The scale is common to all three. The optional 80× view multiplies displacement vectors for visibility. No intermediate states were simulated for the display.
 

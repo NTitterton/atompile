@@ -3267,3 +3267,7 @@ The [reference test](sector-flex.md#how-does-the-reference-respond) initially ex
 ## 2026-12-29 · Compare the shapes under load
 
 The [comparison of three drawings](lighter-gears.md#where-does-the-extra-motion-come-from) shows why testing recovery alone would miss a failure. Proposal 434 recovered after each release but bent past 40 millidegrees under load. The Spark rebuilt the 27 poses twice from 256,806 atom records and ran sixteen focused tests. We checked the nine load settings, both color modes, camera changes and image export separately.
+
+## 2026-12-29 · Count independent routes in each gear
+
+The [bond graph check](bond-routes.md) gives 48, 40 and 37 bond-disjoint paths on the three displayed gears, even though all six spokes still connect to the hub on each. Gears with 48 paths include both kinds of deflection failure. We solved both flow problems twice and checked all 46 certificates against the carbon bonds. Four focused tests passed on the Spark. The descriptor was chosen after the load results.
