@@ -1,0 +1,70 @@
+{
+  "version": "tooth-combinations-1",
+  "question": "Given 49 measured drawings per installation, can two GPT-OSS-120B players combine single-tooth edits to beat an independent choice at every tooth on the worst signed load?",
+  "lineage": {
+    "calibration": "a127d2bb11362473c3a83edf3e5207b0e93703b7f659a0f4f281af870ee807e3",
+    "training": "7090e12a26cca2ef09bec6ae3c4a0e888b1999feb360f80321c8961b15b615ad",
+    "targets": "1a5165285e2e77221acd2ad34ef4ffadf22611f9166fc7fc25557d8438b887e5",
+    "game_sha256": "621d019812a355fef35300e38a8edcfa1a5aa7b4ff3afb262933d44ca709dcda"
+  },
+  "training": "Use the 1,024 Whole Pattern training requests, force tables, mean-optimal balanced words and register-specific optimal drafts as published. Report a training-only diagnostic with the entire displacement pair left out when choosing a draft or neighbor. The full-data training controls were explored before fixing this test.",
+  "observations": "Use the register draft and its 48 different single substitutions. Each gets a sum of squared torque errors at each of the eight loads before the global balance penalty. No other measured costs are available at submission. Reuse adjacent load bands. Record all 49 readings before composing the policy input.",
+  "test": {
+    "offsets_milliangstrom": [
+      [
+        38,
+        277
+      ],
+      [
+        -92,
+        115
+      ],
+      [
+        -38,
+        -277
+      ],
+      [
+        92,
+        -115
+      ]
+    ],
+    "registers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "first_pN_nm": 713,
+    "bands": 15,
+    "step_pN_nm": 25,
+    "orders": [
+      "physical",
+      "ranked"
+    ],
+    "grids": [
+      0,
+      1
+    ],
+    "angles": 512
+  },
+  "physics": "Use the same four-tooth windows, stationary seating and integer ticks as Whole Pattern. Use both phases, interleaving angular samples every 1/32 input pitch. Charge the same penalty per failed angle and for overall imbalance. Check the first draft and its three edits at tooth 0 for all angles and loads at the first site independently against direct complete drawings. Retain unbalanced outcomes.",
+  "exposure": "Freeze all model weights and non-model rules before exposing new probe measurements. A private response table may be measured and independently repeated in advance. Publish the table digests and expose only the 49-probe feedback and before-test control words for each installation. Neither prediction script has a table argument. Freeze both model submissions before opening full responses for grading.",
+  "training_objective": "Fit both encodings separately from the same initial GPT-OSS-120B checkpoint. Keep the Whole Pattern optimizer, last block adapters, exact factor expectation, order, three seeds, four supervised epochs and six direct and simultaneous game epochs per seed. Gather scores into physical order before supervision, the game, the audit and first-maximum decoding. Keep each seed. Do not filter or revise any answer.",
+  "cue": "Display the three lowest cost digits in order at each tooth then three floor(log2(1+gap)) bins capped at 9 for ranks 1, 2, 3 relative to the mean cost of the first. Include the independent minimum of worst probe cost at each tooth, plus the original eight draft costs rounded down and capped at 999999. The two prompts differ only in whether the response digit means a physical index or rank among the four cuts. All ties go to the lower physical digit.",
+  "rules": [
+    "draft",
+    "single",
+    "separate",
+    "independent",
+    "greedy",
+    "nearest",
+    "corrected"
+  ],
+  "controls": "Keep the draft, take the best single change including no change, take the best compatible subset of per-tooth winners, or take all per-tooth winners. Compatibility means at least four teeth of cyclic separation. Also perform 16 steepest single changes or stop at a fixed point from the independent drawing on additive estimates ordered by worst, mean, word. Compare the nearest train target and a nearest-train interaction model with every single-effect replaced. Use the Whole Pattern scaled distance within register. Enforce balance when choosing the corrected word. Other controls retain the published imbalance penalty.",
+  "primary": "Mean over the three seeds of the paired difference in worst-load cost between the ranked self-play policy and independent single-edit winners. Lower is better. Compare the three ranked policies with their physical-index variants and the simple rules. Show each held-out displacement separately. Use all 480 requests with equal weight. Include failure counts, average-load scores, matched digits, complete matches to the balanced minimum mean-cost word, worst-load regret of each tester and distinct words. Treat the four displacements as the limited units of transfer.",
+  "checks": "Recompute training labels and reward traces from the archived training tables. Repeat the new measurements, then verify the control proposals and the compressed observations against the original signed rows. Repeat all submissions before grading. Compute full hindsight optima in both elimination orders. Recover scored responses directly from signed angular errors, compare the fixed windows and require compatible changes to agree exactly with their additive estimate. No new trajectory, flexibility or lifetime claim."
+}

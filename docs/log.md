@@ -3593,3 +3593,7 @@ The [Gear Bodies archive](gear-bodies.md) includes those starts and the original
 ## 2026-12-29 · Freeze a follow-up at the reverse clearance limit
 
 The [69 prescribed starts](brake-margin.md) vary the brake and substitute the polar moment across three drawings. The original center measurements are public. A one-case check on the Spark reproduced the known 5 fs spring-ring launch and located the two hydrogen atoms at its recorded minimum. Keep the original score and evaluate new settings separately.
+
+## 2026-12-29 · Design a comparison with feedback on one tooth at a time
+
+A check on training data found that the combined cost differed from the sum of individual effects in 808 of 1,024 requests when taking every best single edit. Keeping edited positions four or more teeth apart gave exact sums in all 1,024. Freeze [a new comparison](tooth-combinations.md) at four fresh displacement pairs. Use the same observations for two answer formats and for seven simple rules. The test measures the worst of eight signed load costs over a full turn.
