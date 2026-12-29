@@ -4,6 +4,10 @@ All our [earlier tooth cuts](shape-budget.md) repeated one instruction around a 
 
 **4,294,949,677 patterns meet the geometric and balance checks** with the selected interior. We counted them by decomposing the drawing. This number says nothing about how many of the patterns will turn, or whether an irregular surface will be useful.
 
+[![The hollow follower, with four equal-mass options for tooth eight. The input torque error is lowest for cut 3.](../examples/assembly/patterns.png)](../examples/assembly/patterns.html)
+
+[**Change a tooth yourself**](../examples/assembly/patterns.html). Open the file locally, choose tooth 8 and switch from cut 3 to 2. At 14.625 driver pitches the error changes sign and grows. The mass stays exactly the same. The angle plot shows the two signs of the applied load separately. Changing the cut updates all 512 stationary responses. The [editor](../scripts/workshop/pattern_view.py) needs no network or simulation program.
+
 ## What is allowed to change?
 
 Use [Tom Moore’s original S8 and H16](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3), with the same shaft frame, driver, ratio, mounting and caps as the [Five Loads](five-loads.md) study. Hollow the follower exactly as in [lightweight design 296](lighter-gears.md). We chose this body after its original load and recovery test. Its new teeth still need to be assessed.

@@ -4,6 +4,12 @@
 
 The two studies share one physical control. `963.240317-refresh-296` in the size study and `mask963` in the mixed study have exactly the same atoms and bonds. The mixed study adds an extra half-turn of starting pairs. Take care with the **128 shared starts** when joining the motion tables. Neither repeated launches nor alternate labels for a drawing supply independent test examples.
 
+## Edit a gear in the browser
+
+Open [Which teeth matter?](../examples/assembly/patterns.html) from a local copy. Enter a string of sixteen digits between 0 and 3 or choose any tooth around the rim. On the original grid, switching tooth 8 from cut 3 to 2 makes the selected design worse than the repeated control. Try the same change on a different tooth. Each substitution uses two variable carbons and ten hydrogens in the same slice of the rigid drawing.
+
+The editor reconstructs 9,362 atoms and their bonds from one fixed core and sixteen interchangeable groups. The zoom panels look radially inward at the four tips. Only the rendering rounds coordinates. Each integer squared error sum agrees with the published control drawings. Check the center of mass limit alongside the score. For the exact drawing and original site indices, use the Python reader below.
+
 ## Try a pattern from the checkout
 
 The program is a 16-character string with one digit for each original H16 tooth. Leading zeros matter. [Each digit](mixed-teeth.md#what-is-allowed-to-change) specifies a set of carbon removals to make before editing the interior. A pattern with excessive center-of-mass displacement is rejected at construction.

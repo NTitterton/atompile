@@ -3439,3 +3439,7 @@ The [Loaded Mesh reader](loaded-mesh.md#read-an-atomic-state) recovered both set
 ## 2026-12-29 · How many irregular rims help?
 
 We [counted patterns](mixed-teeth.md#how-common-is-a-better-pattern) at several improvement thresholds after choosing the rigid stationary winner. The two partitions agreed. Of 4,294,949,677 balanced choices, 37,414,164 beat the best repeated cut and 256 lowered RMS error by more than 3%. Those 256 share eight fixed cuts. Each remained ahead of the repeated control in 46 of 48 single-cut substitutions. All 38 focused checks passed on the Spark. This uses the original grid, with no credit for the shape being irregular.
+
+## 2026-12-29 · Try all four cuts at a tooth
+
+The [pattern editor](../examples/assembly/patterns.html) combines the common core with any of four tip groups at each site. The Spark rebuilt it twice and checked positions, bonds, scores and center shifts for the 20 named assignments. The two editor checks and 13 census tests passed. An offline check of the controls in light and dark themes covered switching tooth 8, changing direction, restoring the original pixels, rejecting a malformed string, flagging the largest imbalance and exporting a [comparison image](../examples/assembly/patterns.png). The page computes scores on the original stationary search grid.

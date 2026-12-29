@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Which teeth matter? · H16 · nanoLLM</title>
+<style>
+:root{color-scheme:light dark;--paper:#f8f9f5;--ink:#192f33;--quiet:#485e62;--rule:#bfceca;--light:#e9efea;--accent:#006660;--mark:#be4c17;--active:#fbebdd;--worse:#98451f;--ghost:#a6b5b2}
+@media(prefers-color-scheme:dark){:root{--paper:#0f1b20;--ink:#e3f2f1;--quiet:#afc4c6;--rule:#344e53;--light:#192e34;--accent:#74d6cc;--mark:#ffac72;--active:#3f2c21;--worse:#ffac72;--ghost:#7a9294}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1320px;margin:auto;padding:clamp(14px,3vw,44px)}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1{font-size:clamp(30px,4vw,54px);font-weight:590;letter-spacing:-.045em;line-height:1.1}
+h2{font-size:clamp(19px,2.1vw,26px);font-weight:590;letter-spacing:-.03em;line-height:1.2}
+h3{font-size:17px;font-weight:590}
+.strap{font-size:12px;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+header p:last-child{max-width:76ch;margin:10px 0 18px}
+a{color:var(--accent);text-underline-offset:.2em}
+button,select,input{color:inherit;font:inherit;min-height:44px;max-width:100%;background-color:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:6px 10px}
+button:hover,select:hover{background:var(--light)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+label,button,select{font-size:14px;font-weight:530}
+button{cursor:pointer}
+code,#pattern{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.035em}
+#pattern{font-size:16px;width:20ch;padding-inline:8px}
+#pattern[aria-invalid=true]{border-color:var(--worse)}
+#alert{color:var(--worse);font-size:14px}
+#alert:not(:empty){padding-top:8px}
+.row,.toolbar,.summary,.switches,.pair,.legend,form,footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.toolbar{gap:10px 20px;padding:13px 0;border-block:1px solid var(--rule)}
+.toolbar label{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;min-width:0}
+#save{color:var(--accent);margin-left:auto}
+.pair{justify-content:space-between}
+.pair>span,.small,figcaption,details,footer{color:var(--quiet);font-size:14px}
+#layout{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(26px,5vw,76px);margin:24px 0 28px}
+#layout>*{min-width:0}
+#rotor{position:relative;max-width:610px;margin:4px auto;aspect-ratio:1}
+canvas{display:block;max-width:100%;height:auto}
+#rotor canvas{width:100%}
+#teeth button{position:absolute;width:clamp(34px,4.4vw,54px);aspect-ratio:1;transform:translate(-50%,-50%);min-height:0;padding:0;border-radius:50%;background:transparent;border-color:transparent;display:grid;place-content:center;text-align:center;line-height:1.1;font-size:clamp(13px,1.4vw,17px)}
+#teeth button span{font-weight:500;font-size:11px;color:var(--quiet)}
+#teeth button b{font-weight:650}
+#teeth button:hover{background:var(--light)}
+#teeth button[aria-pressed=true]{background:var(--active);border-color:var(--mark);color:var(--mark)}
+#teeth button[aria-pressed=true] b{text-decoration:underline;text-underline-offset:.14em}
+.row>span{display:inline-flex;align-items:center;gap:6px}
+legend{padding:0}
+.legend{color:var(--quiet);font-size:14px;gap:8px 18px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend span::before{content:"";height:11px;width:11px;display:block;border-radius:50%;background:var(--accent)}
+.legend .pick::before{background:var(--mark)}
+.legend .hydrogen::before{height:8px;width:8px;background:var(--light);border:1px solid var(--quiet)}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+#cards button{padding:8px 5px;text-align:center;font-size:14px;min-width:0}
+#cards canvas{width:100%;margin:2px auto 6px}
+#cards b{font-weight:600}
+#cards button[aria-pressed=true]{background:var(--active);border-color:var(--mark)}
+#cards button[aria-pressed=true] b{color:var(--mark);text-decoration:underline;text-underline-offset:4px}
+#cards output{display:block;font-size:clamp(15px,1.45vw,19px);font-weight:580}
+#cards small{font-size:13px;font-weight:480}
+#change{margin:14px 0 20px}
+#note{color:var(--quiet);font-size:14px;margin:10px 0}
+#balance[data-ok=no],.loss{color:var(--worse)}
+#balance[data-ok=yes],.gain{color:var(--accent)}
+.summary{align-items:baseline;gap:0 13px;margin:18px 0 6px}
+#rms{font-size:clamp(35px,4vw,51px);font-weight:550;line-height:1.18;letter-spacing:-.035em}
+#difference{font-weight:620}
+#summary dt{color:var(--quiet)}
+#summary div{display:flex;justify-content:space-between;gap:12px 18px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px}
+#summary dd{text-align:right;font-weight:570}
+.switches{gap:8px}
+#tooth{font-size:16px}
+#angle{padding-top:22px;border-top:1px solid var(--rule)}
+#angle label{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#angle .legend{margin:12px 0}
+#angle .legend span::before{height:0;width:24px;border-top:3px solid var(--accent);background:none;border-radius:0}
+#angle .legend .base::before{border-top:2px dashed var(--quiet)}
+#plot{width:100%;height:240px;touch-action:pan-y}
+#meter{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:14px;align-items:center}
+#meter input{flex:1;min-width:120px;accent-color:var(--accent);padding:0}
+#phase{font-size:15px;line-height:1.58;margin:2px 0}
+#axis{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:14px}
+#axis strong{color:var(--accent);font-weight:630}
+details{margin-top:20px}
+details p{margin:8px 0;max-width:88ch}
+summary{cursor:pointer;font-weight:560}
+footer{border-top:1px solid var(--rule);padding:15px 0 5px;gap:7px 16px;margin-top:18px}
+pre{font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#layout h2+.small{margin-top:8px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:1020px){#layout{gap:24px}#cards{gap:5px}#save{margin-left:0}}
+@media(max-width:850px){#layout{grid-template-columns:minmax(0,1fr)}#rotor{max-width:540px}#cards canvas{max-width:136px}#teeth button{width:clamp(33px,9vw,54px)}}
+@media(max-width:500px){#cards{grid-template-columns:1fr 1fr;gap:9px}#cards button{padding:5px}#cards canvas{max-width:115px}#cards output{font-size:17px}.toolbar{align-items:flex-start;gap:10px}#summary div{flex-wrap:wrap;gap:2px 10px}.toolbar label{gap:4px 7px}#teeth button{width:37px;font-size:14px}#teeth button span{font-size:10px}#teeth button b{font-size:16px}}
+@media(max-width:400px){#teeth button{width:33px}#teeth button span{font-size:10px}#cards canvas{max-width:90px}#plot{height:224px}form{gap:7px}}
+@media(pointer:coarse){#teeth button{min-width:44px;min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="strap">AtomPile &nbsp; / &nbsp; Mixed Teeth &nbsp; / &nbsp; H16</p>
+<h1>Which teeth matter?</h1>
+<p>Change one tooth at a time on a hollow diamond gear. Every pattern has the same mass and size. See how the required input torque changes as different teeth share the load.</p>
+</header>
+<section aria-label="Current pattern">
+<div class="toolbar">
+<label>Start with <select id="preset" aria-label="Starting pattern"></select></label>
+<form id="entry">
+<label for="pattern">Cuts</label>
+<input id="pattern" type="text" maxlength="16" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Sixteen cuts, digits from zero through three">
+<button type="submit">Apply</button>
+</form>
+<button type="button" id="save">Save image</button>
+</div>
+<div id="alert" role="alert"></div>
+</section>
+<div id="layout">
+<figure>
+<div class="pair"><h2>Each tooth has a code</h2><span>9,362 atoms · 10.8515 nm</span></div>
+<div id="rotor">
+<canvas id="wheel" width="1140" height="1140" role="img" aria-label="Follower viewed along its shaft"></canvas>
+<div id="teeth" role="group" aria-label="Select a tooth"></div>
+</div>
+<figcaption>Choose a tooth around the rim. The small number gives the position and the larger digit gives the cut. Tooth 0 is on the right.</figcaption>
+</figure>
+<section>
+<div class="pair">
+<h2 id="heading" aria-live="polite">Tooth 8</h2>
+<div class="switches">
+<button id="prev" type="button" aria-label="Previous tooth">Previous</button>
+<button id="next" type="button" aria-label="Next tooth">Next</button>
+</div>
+</div>
+<p class="small">Look inward from the tip. Choose a cut to try it. The values give RMS torque error and change from the current pattern, in pN nm.</p>
+<div id="cards" role="group" aria-label="Choose a replacement cut"></div>
+<div class="legend"><span>Shared carbon</span><span class="pick">Variable carbon</span><span class="hydrogen">Hydrogen</span></div>
+<p id="change"></p>
+<section aria-label="Stationary result" aria-live="polite" aria-atomic="true">
+<h2>Input torque error</h2>
+<div class="summary"><strong id="rms"></strong><span>pN nm RMS</span><span id="difference"></span></div>
+<p id="note"></p>
+<dl id="summary">
+<div><dt>Best repeated cut</dt><dd id="baseline"></dd></div>
+<div><dt>Center of mass shift</dt><dd id="mass"></dd></div>
+<div><dt>Balance limit of 0.05 Å</dt><dd id="balance"></dd></div>
+<div><dt>Shortest repeat</dt><dd id="repeat"></dd></div>
+</dl>
+</section>
+</section>
+</div>
+<section id="angle">
+<div class="pair"><h2>Where the error appears</h2>
+<label>Output load <select id="sign"><option value="0">+925 pN nm</option><option value="1">−925 pN nm</option></select></label></div>
+<div class="legend"><span>Current pattern</span><span class="base">Best repeated cut</span></div>
+<canvas id="plot" width="2200" height="480" role="img" aria-label="Input torque error over a full follower turn"></canvas>
+<label id="meter">Angle index <input id="index" type="range" min="0" max="255" step="1"><output id="idx" for="index"></output></label>
+<div id="axis" aria-live="polite"><strong id="phase"></strong><span id="here"></span><span id="there"></span></div>
+<p id="scope" class="small"></p>
+</section>
+<details open>
+<summary>What is measured?</summary>
+<p>The driver is held at 256 angles over two nominal turns, one turn of the follower. Each angle has two stationary poses under opposite output loads. The target input torque is half the applied output torque. The score takes the square root of the mean of all 512 squared errors, each rounded to 0.001 pN nm. Lower is better. The lines join neighboring samples to show variation. They do not depict a continuous trajectory.</p>
+<p>These lookups use the original rigid search grid. They do not estimate energy efficiency, reliability, wear or performance under motion. Only the follower is drawn. The pair including the eight-tooth driver weighs 115,570.736 Da. The center of mass check compares lateral drift relative to the intact follower. The tiny differences within the best family can depend on the grid.</p>
+<p>Each close view shows the outer portion of a tooth across a 12 Å field. The short scale bars span 2 Å. Positions are rounded to 0.002 Å for display. Atom radii are illustrative. Each cut changes the variable group of two carbons and ten hydrogens. The contact errors and balance calculation use the original precision.</p>
+</details>
+<footer><a href="../../docs/mixed-teeth.md">Study and limits</a><a href="../../docs/gear-rims.md">Build your own</a><a href="../../reports/tooth-counts.json">Exact counts</a><span>Based on Tom Moore’s <a href="https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3">Diamond Machine Parts</a></span></footer>
+<details><summary>Source license and checksums</summary><pre id="hashes"></pre><pre>{{CREDIT}}</pre></details>
+<noscript>JavaScript is required to edit the pattern. The study and results are available in the links above.</noscript>
+</main>
+<script id="sample" type="application/json">{{TEETH}}</script>
+<script>
+"use strict";
+(()=>{
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("sample").textContent);
+const media=matchMedia("(prefers-color-scheme: dark)");
+const names=["0","1","2","3"];
+const step=Math.PI/8;
+const fmt=(v,n=3)=>v.toFixed(n),signed=(v,n=3)=>(v>0?"+":v<0?"−":"")+fmt(Math.abs(v),n);
+const bytes=x=>Uint8Array.from(atob(x),s=>s.charCodeAt(0));
+function unpack(encoded,method,step){
+  const raw=bytes(encoded), view=new DataView(raw.buffer);
+  return Array.from({length:raw.length/step},(_,i)=>view[method](i*step,true));
+}
+function atoms(x){
+  const packed=unpack(x,"getInt16",2),out=[];
+  for(let i=0;i<packed.length;i+=4) out.push([packed[i],...packed.slice(i+1,i+4).map(n=>n/data.scale)]);
+  return out;
+}
+const fixed=atoms(data.fixed),bonds=[],edges=unpack(data.bonds,"getUint16",2);
+for(let i=0;i<edges.length;i+=2) bonds.push([edges[i],edges[i+1]]);
+const tips=data.options.map(row=>row.map(part=>({atoms:atoms(part.x),edges:part.edges})));
+const ticks=unpack(data.ticks,"getInt32",4);
+let at=0;
+const tables=data.teeth.map(teeth=>{
+  const n=4**teeth.length,start=at;
+  at+=2*n;
+  return {teeth,start,n};
+});
+if(at!==ticks.length||fixed.length!==9170||bonds.length!==13581)throw Error("Incorrect stationary tables");
+function evaluate(pattern){
+  const seq=Array.from(pattern,Number),errors=[[],[]];
+  let loss=0;
+  const shift=data.shift.slice();
+  seq.forEach((n,i)=>{for(let j=0;j<2;j++)shift[j]+=data.delta[i][n][j]});
+  for(const {teeth,start,n} of tables){
+    let k=0;
+    for(const i of teeth)k=k*4+seq[i];
+    for(let s=0;s<2;s++){
+      const value=ticks[start+n*s+k];
+      errors[s].push(value/data.divisor);
+      loss+=value*value;
+    }
+  }
+  if(!Number.isSafeInteger(loss))throw Error("Wrong loss");
+  const period=[1,2,4,8,16].find(k=>pattern.slice(0,k).repeat(16/k)===pattern);
+  const rms=Math.sqrt(loss/512)/data.divisor,dist=Math.hypot(...shift);
+  return {rms,loss,dist,errors,period,ok:dist<=data.limit};
+}
+for(const [pattern,actual] of Object.entries(data.cases)){
+  const q=evaluate(pattern);
+  if(q.loss!==actual.loss||Math.abs(q.dist-actual.shift)>2e-11)throw Error("Drawing changed");
+}
+const base=evaluate(data.control);
+let tooth=8,code=data.winner,score=evaluate(code),variants=[];
+const shades=new Map();
+function color(){
+  return media.matches?
+   {paper:"#0f1b20",ink:"#e3f2f1",quiet:"#b8cccc",line:"#365257",strong:"#73ded3",hot:"#ffb879",zone:"#422e23",fade:"#7a969b",
+   bead:[["#b9efee","#4aaeb1","#215565"],["#ffffff","#c6dede","#526776"],["#fff1cc","#f48d31","#923311"],["#fff9e4","#ffd6a8","#ad6a47"]]}:
+   {paper:"#f8f9f5",ink:"#192f33",quiet:"#485e62",line:"#c5d2cf",strong:"#006660",hot:"#b14c14",zone:"#fee9d7",fade:"#98adaa",
+   bead:[["#b9ebea","#287e81","#0c3945"],["#ffffff","#d2e0e0","#69858c"],["#ffdf8e","#ed771c","#992608"],["#fffdf3","#ffedd5","#946047"]]};
+}
+function bead(category){
+  const key=category+":"+media.matches;
+  if(shades.has(key))return shades.get(key);
+  const spr=document.createElement("canvas");
+  spr.width=96;spr.height=96;
+  const g=spr.getContext("2d"),grad=g.createRadialGradient(30,23,3,42,44,55);
+  const c=color().bead[category];
+  grad.addColorStop(0,c[0]);grad.addColorStop(.48,c[1]);grad.addColorStop(1,c[2]);
+  g.fillStyle=grad;g.strokeStyle=c[2];g.lineWidth=1.5;g.beginPath();g.arc(48,48,46,0,Math.PI*2);g.fill();g.stroke();
+  shades.set(key,spr);return spr;
+}
+function project(gear){
+  const local=fixed.slice(),links=bonds.slice();
+  Array.from(gear,Number).forEach((k,i)=>{
+    const part=tips[i][k];local.push(...part.atoms);links.push(...part.edges);
+  });
+  return {local,links};
+}
+const cutoff=fixed.length;
+const wheelBuffer=document.createElement("canvas"),patch=document.createElement("canvas");
+let cached=null,lastLens=null;
+function drawWheel(pattern){
+  const canvas=$("wheel"),g=canvas.getContext("2d"),colors=color();
+  const w=canvas.width,h=canvas.height,a=tooth*step;
+  g.clearRect(0,0,w,h);g.lineCap="round";
+  if(!cached||cached.dark!==media.matches){
+    wheelBuffer.width=w;wheelBuffer.height=h;
+    patch.width=w;patch.height=h;
+    render(wheelBuffer,pattern,false);
+  } else if(cached.pattern!==pattern){
+    const boxes=[];
+    for(let i=0;i<16;i++)if(cached.pattern[i]!==pattern[i]){
+      const d=w*.35*51/54.2575;
+      boxes.push([Math.round(w/2+d*Math.cos(i*step)),Math.round(h/2-d*Math.sin(i*step))]);
+    }
+    render(patch,pattern,false,boxes);
+    const cachedPixels=wheelBuffer.getContext("2d");
+    const radius=Math.ceil(w*.35*6/54.2575),size=2*radius;
+    cachedPixels.imageSmoothingEnabled=false;
+    for(const [x,y] of boxes){
+      cachedPixels.clearRect(x-radius,y-radius,size,size);
+      cachedPixels.drawImage(patch,x-radius,y-radius,size,size,x-radius,y-radius,size,size);
+    }
+  }
+  cached={dark:media.matches,pattern};
+    g.beginPath();g.moveTo(w/2,h/2);g.arc(w/2,h/2,w*.372,-a-step*.46,-a+step*.46);g.closePath();
+    g.fillStyle=colors.zone;g.fill();
+    g.beginPath();g.arc(w/2,h/2,w*.37,-a-step*.43,-a+step*.43);g.lineWidth=5;g.strokeStyle=colors.hot;g.stroke();
+  g.drawImage(wheelBuffer,0,0);
+}
+function render(canvas,pattern,zoom,boxes=null){
+  const g=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+  const {local,links}=project(pattern),a=step*tooth,c=Math.cos(a),s=Math.sin(a);
+  const scale=zoom?w/12:w*.35/54.2575;
+  const colors=color(),xy=new Array(local.length);
+  g.save();
+  const box=Math.ceil(scale*6);
+  g.clearRect(0,0,w,h);
+  const scene=[];
+  for(let i=0;i<local.length;i++){
+    const [z,x,y,d]=local[i], depth=zoom?x*c+y*s:d;
+    if(zoom && (depth<45.5||Math.abs(-s*x+c*y)>7.5||Math.abs(d)>7.5))continue;
+    const xx=w/2+scale*(zoom?-s*x+c*y:x), yy=h/2-scale*(zoom?d:y);
+    if(boxes && !boxes.some(([x,y])=>Math.abs(xx-x)<box+scale*4&&Math.abs(yy-y)<box+scale*4))continue;
+    const movable=i>=cutoff;
+    const highlight=movable;
+    const cat=(z===1?1:0)+(movable?2:0);
+    const radius=scale*(z===1?(zoom ? .395 : .54):(zoom ? .65 : .84));
+    xy[i]={xx,yy,depth};
+    scene.push({xx,yy,depth,cat,radius,highlight,atom:true});
+  }
+  for(const [i,j] of links){
+    const one=xy[i],two=xy[j];if(!one||!two)continue;
+    scene.push({one,two,depth:(one.depth+two.depth)/2-.05,variable:i>=cutoff||j>=cutoff});
+  }
+  scene.sort((one,two)=>one.depth-two.depth);
+  g.lineCap="round";
+  for(const item of scene){
+    const t=zoom?(item.depth-45.5)/9:(item.depth+17)/34;
+    g.globalAlpha=Math.max(.35,Math.min(1,.58+.54*t));
+    if(item.atom){
+      const {xx,yy,cat,radius}=item;
+      if(item.highlight)g.globalAlpha=1;
+      g.drawImage(bead(cat),xx-radius,yy-radius,2*radius,2*radius);
+    }else{
+      g.lineWidth=scale*(zoom ? .24 : .35);g.strokeStyle=item.variable?colors.hot:colors.quiet;
+      g.beginPath();g.moveTo(item.one.xx,item.one.yy);g.lineTo(item.two.xx,item.two.yy);g.stroke();
+    }
+  }
+  g.globalAlpha=1;
+  if(zoom){
+    g.lineWidth=Math.max(2,w*.009);g.strokeStyle=colors.ink;
+    g.beginPath();g.moveTo(w*.06,h*.95);g.lineTo(w*.06+2*scale,h*.95);g.stroke();
+  }
+  g.restore();
+}
+function graph(){
+  const c=$("plot"),r=c.getBoundingClientRect(),w=Math.round(r.width||980),h=Math.round(r.height||240);
+  const ratio=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+  const W=Math.round(w*ratio),H=Math.round(h*ratio);
+  if(c.width!==W)c.width=W;if(c.height!==H)c.height=H;
+  const g=c.getContext("2d"),q=color(),s=Number($("sign").value);
+  g.setTransform(W/w,0,0,H/h,0,0);g.clearRect(0,0,w,h);g.font="12px system-ui, sans-serif";
+  const x0=57,y0=26,x1=w-15,y1=h-29,mid=(y0+y1)/2;
+  const px=i=>x0+(x1-x0)*i/256, py=v=>mid-v*(y1-y0)/4600;
+  const line=(x,y,X,Y)=>{g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()};
+  g.fillStyle=q.quiet;g.textAlign="left";g.fillText("Error, pN nm",4,14);
+  for(const value of [2000,1000,0,-1000,-2000]){
+    g.lineWidth=1;g.strokeStyle=value?q.line:q.fade;
+    line(x0,py(value),x1,py(value));
+    g.textAlign="right";g.fillText(signed(value,0),x0-9,py(value)+4);
+  }
+  g.textAlign="center";
+  for(let i=0;i<=16;i+=w<520?4:2){
+    const x=px(i*16);g.fillText(i,x,h-11);
+    g.strokeStyle=q.line;line(x,y0,x,y1);
+  }
+  g.textAlign="right";g.fillText("Driver pitches",x1,14);
+  function trace(values,stroke,dash,weight){
+    g.beginPath();g.setLineDash(dash);g.lineJoin="round";g.lineWidth=weight;g.strokeStyle=stroke;
+    values.forEach((v,i)=>g.lineTo(px(i),py(v)));g.stroke();g.setLineDash([]);
+  }
+  trace(base.errors[s],q.quiet,[4,4],1.45);trace(score.errors[s],q.strong,[],1.9);
+  const i=Number($("index").value),x=px(i),value=score.errors[s][i],ref=base.errors[s][i];
+  g.strokeStyle=q.hot;g.lineWidth=1.4;line(x,y0,x,y1);
+  for(const [v,col,rad] of [[ref,q.quiet,4],[value,q.hot,5]]){
+    g.fillStyle=col;g.lineWidth=1;g.strokeStyle=q.paper;g.beginPath();g.arc(x,py(v),rad,0,2*Math.PI);g.fill();g.stroke();
+  }
+  $("idx").textContent=i+" / 255";
+  $("phase").textContent=(i/16)+" pitches";
+  $("here").textContent="Current "+signed(value)+" pN nm";
+  $("there").textContent="Repeated "+signed(ref)+" pN nm";
+  const teeth=data.teeth[i];
+  $("scope").textContent="The contact calculation can depend on cuts at "+teeth.length+" positions here ("+teeth.join(", ")+"). The rest of the contact comes from the shared surface.";
+  c.setAttribute("aria-label","Signed input torque error at "+(s?"negative":"positive")+" load. "+$("phase").textContent+", "+$("here").textContent+", "+$("there").textContent+".");
+}
+const change=(key,index,n)=>key.slice(0,index)+n+key.slice(index+1);
+function refresh(){
+  score=evaluate(code);
+  $("pattern").value=code;
+  $("pattern").removeAttribute("aria-invalid");$("alert").textContent="";
+  const option=Array.from($("preset").options).find(o=>o.value===code);
+  $("preset").value=option?code:"";
+  $("heading").textContent="Tooth "+tooth;
+  $("wheel").setAttribute("aria-label","Follower with pattern "+code+", selected tooth "+tooth+", cut "+code[tooth]);
+  drawWheel(code);
+  variants=names.map(n=>{
+    const test=change(code,tooth,n);
+    return {test,...evaluate(test)};
+  });
+  for(let j=0;j<16;j++){
+    const b=$("t"+j);
+    b.querySelector("b").textContent=code[j];
+    b.setAttribute("aria-pressed",j===tooth);
+    b.setAttribute("aria-label","Tooth "+j+", cut "+code[j]);
+  }
+  const lens=tooth+":"+media.matches;
+  variants.forEach((v,j)=>{
+    const b=$("c"+j),active=(v.test===code);
+    b.setAttribute("aria-pressed",active);
+    b.querySelector("output").textContent=fmt(v.rms);
+    b.querySelector("small").textContent=!v.ok?"Excluded":active?"Current":signed(v.rms-score.rms);
+    b.querySelector("small").className=!v.ok?"loss":active?"":v.rms<score.rms?"gain":"loss";
+    b.setAttribute("aria-label","Cut "+j+", mask "+data.masks[j]+", RMS "+fmt(v.rms)+(v.ok?" pN nm":", fails balance"));
+    if(lens!==lastLens)render($("v"+j),v.test,true);
+  });
+  lastLens=lens;
+  const legal=variants.filter(q=>q.ok).sort((a,b)=>a.loss-b.loss);
+  const first=legal[0],now=code[tooth];
+  $("change").textContent=!first?"No cut at this position can restore balance by itself.":
+    first.test===code?"Cut "+now+" is best at tooth "+tooth+" with the other 15 held fixed.":
+    "At this tooth, cut "+first.test[tooth]+" gives the lowest error among balanced choices. Its change is "+signed(first.rms-score.rms)+" pN nm.";
+  $("rms").textContent=fmt(score.rms);
+  $("baseline").textContent=fmt(base.rms)+" pN nm";
+  const pct=100*(score.rms/base.rms-1);
+  $("difference").textContent=!score.ok?"Excluded":score.loss===base.loss?"Repeated control":fmt(Math.abs(pct),2)+"% "+(pct<0?"lower":"higher")+" than repeated";
+  $("difference").className=!score.ok||pct>0?"loss":pct<0?"gain":"";
+  $("mass").textContent=fmt(score.dist,7)+" Å";
+  $("balance").textContent=score.ok?"Pass":"Fail";
+  $("balance").dataset.ok=score.ok?"yes":"no";
+  $("repeat").textContent=score.period===1?"One tooth":score.period===16?"All 16 teeth":score.period+" teeth";
+  $("note").textContent=!score.ok?"This pattern exceeds the allowed change in the center of mass. The displayed error does not qualify.":
+    code===data.winner?"Best on this grid. Only 256 of the 4.29 billion balanced assignments lower the error by more than 3%.":
+    score.loss<data.family?"One of the 256 assignments more than 3% below the repeated control.":
+    "Of all balanced assignments, 0.8711% beat the best repeated tooth on this grid.";
+  graph();
+}
+function plate(){
+  const canvas=document.createElement("canvas"),q=color();
+  canvas.width=1800;canvas.height=1040;
+  const g=canvas.getContext("2d");
+  g.fillStyle=q.paper;g.fillRect(0,0,1800,1040);
+  function text(word,x,y,v,weight=500,col=q.ink,anchor="left",font="sans-serif"){
+    g.textAlign=anchor;
+    g.font=weight+" "+v+"px "+font;g.fillStyle=col;g.fillText(word,x,y);
+  }
+  function rule(y){g.fillStyle=q.line;g.fillRect(60,y,1680,2)}
+  text("ATOMPILE    /    MIXED TEETH",60,67,24,650,q.strong);
+  text("Which teeth matter?",60,143,61,580);
+  text(code,1740,88,40,560,q.ink,"right","monospace");
+  text("H16 follower     ·     9,362 atoms     ·     10.8515 nm",1740,138,26,450,q.quiet,"right");
+  rule(177);
+  const width=750,l=30,t=192;
+  g.drawImage($("wheel"),l,t,width,width);
+  for(let i=0;i<16;i++){
+    const x=l+width*.5+width*.417*Math.cos(step*i),y=t+width*.5-width*.417*Math.sin(step*i);
+    if(i===tooth){
+      g.fillStyle=q.zone;g.strokeStyle=q.hot;g.lineWidth=2;g.beginPath();g.arc(x,y,30,0,2*Math.PI);g.fill();g.stroke();
+    }
+    text(i,x,y-5,16,530,i===tooth?q.hot:q.quiet,"center");
+    text(code[i],x,y+20,25,650,i===tooth?q.hot:q.ink,"center");
+  }
+  text("Tooth "+tooth+"   /   four equal-mass cuts",799,278,40,570);
+  text("View from the tip toward the shaft. Orange marks the variable carbon.",799,329,26,420,q.quiet);
+  variants.forEach((v,i)=>{
+    const x=909+i*232;
+    if(code===v.test){g.fillStyle=q.zone;g.fillRect(x-109,376,218,349)}
+    text("Cut "+i,x,423,30,600,code===v.test?q.hot:q.ink,"center");
+    g.drawImage($("v"+i),x-97,432,194,194);
+    text(fmt(v.rms),x,660,34,560,q.ink,"center");
+    text(!v.ok?"Excluded":code===v.test?"Current":signed(v.rms-score.rms),x,706,25,500,code===v.test?q.hot:q.quiet,"center");
+  });
+  text("RMS input torque error in pN nm   ·   lower is better",799,788,30,550);
+  text("Each cut changes this tooth alone. The bars on the tips span 2 Å.",799,841,26,420,q.quiet);
+  const verdict=score.ok?signed(100*(score.rms/base.rms-1),2)+"%":"Balance failed";
+  text("Current   "+fmt(score.rms)+"     /     Repeated   "+fmt(base.rms)+"     /     "+verdict,799,896,26,560,q.strong);
+  rule(949);
+  text("Rigid stationary model     /     256 angles     /     ±925 pN nm on the output",60,1004,24,470,q.quiet);
+  text("CAD by Tom Moore   ·   Diamond Machine Parts",1740,1004,23,470,q.quiet,"right");
+  canvas.toBlob(b=>{
+    if(!b){$("alert").textContent="Image creation failed.";return}
+    const url=URL.createObjectURL(b),link=document.createElement("a");
+    link.href=url;link.download="H16-"+code+"-tooth-"+tooth+".png";
+    link.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+  });
+}
+function pick(i){
+  tooth=(i+16)%16;
+  focusAngle();
+  refresh();
+}
+function focusAngle(){
+  const sign=Number($("sign").value);
+  const actual=evaluate(code).errors[sign];
+  const alternatives=names.map(k=>evaluate(change(code,tooth,k)).errors[sign]);
+  let best=-1,key=-1;
+  for(let j=0;j<256;j++){
+    const spread=Math.max(...alternatives.map(q=>Math.abs(q[j]-actual[j])));
+    if(spread>best){key=j;best=spread}
+  }
+  $("index").value=key;
+}
+function variant(key){
+  if(!/^[0123]{16}$/.test(key)){
+    $("alert").textContent="Enter 16 digits, each from 0 to 3. The current drawing is unchanged.";
+    $("pattern").setAttribute("aria-invalid","true");return;
+  }
+  code=key;focusAngle();refresh();
+}
+const presets=[
+  [data.winner,"Best indexed"],[data.control,"Best repeated"],[data.presets["period-4"],"Best four-tooth repeat"],
+  [data.presets["period-8"],"Best eight-tooth repeat"],[data.presets.left,"Shifted by one tooth"],
+  [data.presets.reversed,"Reversed"],["1".repeat(16),"All cut 1"],["2".repeat(16),"All cut 2"],
+  ["3".repeat(16),"All cut 3"],[data.worst,"Largest imbalance"],["","Custom"]
+];
+for(const [value,label] of presets){
+  const opt=document.createElement("option");opt.textContent=label;opt.value=value;opt.disabled=!value;$("preset").append(opt)
+}
+for(let i=0;i<16;i++){
+  const b=document.createElement("button");b.id="t"+i;b.type="button";
+  const label=document.createElement("span");label.textContent=i;
+  b.append(label,document.createElement("b"));b.style.left=50+42.4*Math.cos(step*i)+"%";b.style.top=50-42.4*Math.sin(step*i)+"%";
+  b.addEventListener("click",()=>pick(i));$("teeth").append(b);
+}
+for(let i=0;i<4;i++){
+  const b=document.createElement("button");b.id="c"+i;b.type="button";
+  const canvas=document.createElement("canvas");canvas.width=canvas.height=420;canvas.id="v"+i;canvas.setAttribute("aria-hidden","true");
+  const head=document.createElement("b");head.textContent="Cut "+i;
+  b.append(head,canvas,document.createElement("output"),document.createElement("small"));
+  b.addEventListener("click",()=>{code=variants[i].test;refresh()});$("cards").append(b);
+}
+$("hashes").textContent=Object.entries(data.sources).map(([name,digest])=>name+"  "+digest).join("\n");
+$("entry").addEventListener("submit",e=>{e.preventDefault();variant($("pattern").value)});
+$("preset").addEventListener("change",e=>variant(e.target.value));
+$("prev").addEventListener("click",()=>pick(tooth-1));$("next").addEventListener("click",()=>pick(tooth+1));
+$("save").addEventListener("click",plate);
+$("sign").addEventListener("change",()=>{focusAngle();graph()});
+$("index").addEventListener("input",graph);
+$("plot").addEventListener("click",e=>{
+  const r=$("plot").getBoundingClientRect();
+  if(r.width<=72)return;
+  $("index").value=Math.round(Math.min(255,Math.max(0,256*(e.clientX-r.left-57)/(r.width-72))));graph();
+});
+window.addEventListener("resize",graph);
+media.addEventListener("change",refresh);
+variant(code);
+})();
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ nanoLLM trains **GPT-OSS-120B** to design hydrocarbon gears and nanotube bearing
 <details>
 <summary>More offline examples</summary>
 
-[Watch the cuts change a gear](examples/assembly/evolution.html) · [Compare three gear bodies](examples/assembly/body.html) · [Read the 10% mass challenge](docs/body-cuts.md) · [Inspect six designs for one motor](examples/assembly/learned.html) · [Turn 73,560 atoms](examples/large/assembly.html) · [Estimate a turn](docs/fast-turns.md#try-an-estimate) · [Watch the shaft reverse](examples/bevel/shaft.html) · [Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
+[Edit individual teeth](examples/assembly/patterns.html) · [Watch the cuts change a gear](examples/assembly/evolution.html) · [Compare three gear bodies](examples/assembly/body.html) · [Read the 10% mass challenge](docs/body-cuts.md) · [Inspect six designs for one motor](examples/assembly/learned.html) · [Turn 73,560 atoms](examples/large/assembly.html) · [Estimate a turn](docs/fast-turns.md#try-an-estimate) · [Watch the shaft reverse](examples/bevel/shaft.html) · [Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
 
 </details>
 
@@ -26,6 +26,8 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 | **Environment** | Play against frozen policies, revise a mounting after a failed test or design both rotors | [Repair a machine](docs/repairs.md#make-two-edits-on-a-cpu) · [Test a motor on CPU](docs/motor-league.md#test-a-repair-with-a-constant-motor) · [Inspect closest contact](examples/assembly/contact.html) · [Live assembly game](examples/drive/README.md#simulate-your-own-assemblies-during-play) · [Gymnasium and PettingZoo](examples/drive/README.md#gymnasium-and-pettingzoo) · [Designer vs tester](docs/stress-play.md#play-the-training-game-from-machines-v1) · [Right-angle bearings](docs/bevel.md#play-the-bearing-game) · [Geometry programs](docs/synthesis.md) · [Motion tests](docs/motion.md) |
 
 ## What worked
+
+**Does a gear need identical teeth?** [Letting all sixteen teeth differ](docs/mixed-teeth.md#did-a-repeating-pattern-win) cut the RMS input torque error by 3.09% at the same mass and size on a rigid, stationary search grid. Only [256 of 4.29 billion balanced patterns](docs/mixed-teeth.md#how-common-is-a-better-pattern) improved by more than 3%. They all use the same cuts in eight positions. [Inspect tooth 8](examples/assembly/patterns.png) or [change any of the teeth](examples/assembly/patterns.html). Motion and bending require separate tests.
 
 **A lighter gear can flex and return.** The [lightest pair to pass two simulated load and release cycles](docs/lighter-gears.md#how-light-was-the-best-passing-pair) cut mass by 15.54% compared with the reference pair. Its follower deflected 37.54–37.55 millidegrees at ±1,000 pN nm inside a target band of 20–40. The two lighter candidates bent too far. [Compare the atoms under load](examples/assembly/flex.png) or [step through both cycles](examples/assembly/flex.html). The test applies a static load to the isolated follower.
 
