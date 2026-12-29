@@ -114,3 +114,5 @@ python scripts/workshop/ranking_report.py --seal "$CHOICES_SHA" --test "$TEST_SH
 ```
 
 [The scoring code](../src/atompile/ranking_results.py) reports group and paired differences, tester success, threshold changes, and whether identical prompts concealed different responses. As in the earlier experiment, one of the six search groups can be as small as one drawing. The primary result gives each parent equal weight. The equally weighted group average gives that single drawing a sixth of the total weight and is only a sensitivity check.
+
+The [table guide](ranking-tables.md) shows how to apply the chosen edit to its original gear, including how to translate a row in a batch of six individual requests to a carbon drawing.

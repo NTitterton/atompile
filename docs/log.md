@@ -3359,3 +3359,7 @@ Before the model run, we checked the 27 distinct designer weight digests and rep
 ## 2026-12-29 · Fix the paired practice comparison
 
 [The runner](machine-practice.md#compare-on-the-same-problems) reports all seeds and the change on each event separately. The Spark passed 32 focused checks. In a fresh directory with installed Python packages disabled, the actual scripts reproduced a synthetic set of 28 players, 19 paired comparisons, two example files and the four controls. The existing mount and exchange measurements supplied those parts of the rehearsal key. All unfinished study labels and the submitted scores were synthetic.
+
+## 2026-12-29 · Recover an edit from a batch of six
+
+The Spark passed 45 checks of the [Edit Ranking reader](ranking-tables.md), decision mapping and scoring. A rehearsal round-tripped all 25,728 planned rows through Parquet using actual training labels, fixed menus, synthetic model scores and synthetic test reactions. No new test drawing was measured. Each individual request identifies a specific carbon edit, even when a different parent gives the same prompt.
