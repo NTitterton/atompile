@@ -1,0 +1,47 @@
+{
+  "version": "ranking-menus-v1",
+  "specification": "2e470d0f07fd365dfe218a05fe1a97618a186c7bc897c742b5f096bb1b79e1d8",
+  "inputs": "abe1b13cd646ec5fecfcf33a16181b31ab49a02aecee75ebdb7a74d6de98395e",
+  "source": {
+    "nanollm.workshop.sector_inputs": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.patches": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "nanollm.workshop.body_response": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+    "nanollm.workshop.body_limit": "69401874cc7cf3ab7c6c4d1b41ea14cb89fa9047e999ab1d126ac5ecf106cf5c",
+    "nanollm.workshop.lighter": "34701fb4d4b63ea976fb15e18f8bc0197dad8298016039db843a21606e6685c3",
+    "atompile.edit_ranking": "17c8a37ab7b1ee1a0dec4f29e83ad7c9fff75d3a91695d3996b023d2281da54e",
+    "atompile.sectors": "c74ea40da66fa4c287635d174b10d9a3874940e5282c1477d8566be310798b7d",
+    "nanollm.workshop.ranking_menus": "ad62f4b84490c0f42a5928a9bd414e7d88ed08a862e1a0e4523fe1f16e41ea7e"
+  },
+  "summary": {
+    "inputs": {
+      "duplicate": 30,
+      "eligible": 335,
+      "nominated": 12,
+      "previous": 8
+    },
+    "parents": 335,
+    "rows": 335,
+    "omitted": {},
+    "available": 182333,
+    "blocked_drawings": 10396,
+    "blocked_trades": 5977,
+    "rejections": {
+      "disconnected": 53,
+      "imbalance": 2469,
+      "training exchange": 497
+    },
+    "choices": 2010,
+    "distinct_children": 2010,
+    "distinct_trades": 1244,
+    "groups": {
+      "once.240317": 20,
+      "once.240318": 195,
+      "once.240319": 7,
+      "refresh.240317": 82,
+      "refresh.240318": 30,
+      "refresh.240319": 1
+    }
+  },
+  "payload": "a1586b25446bc349f93470a999f77a0edfa3d81484af8596af9f22374b8f0557"
+}

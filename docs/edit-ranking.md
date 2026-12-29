@@ -44,3 +44,11 @@ The [plan](../configs/edit-ranking.json) fixes the primary contrast as **plain s
 Compare supervision, training against a uniform opponent and self-play under both views. Use all three seeds, the original LoRA and learning schedule and a fresh copy of the same base parameters for each training run. Both new versions cost six separate requests per menu. The original players see the six offers in one question. Several changes go together here, including the amount of text processed. Any gain cannot be attributed to the removal of letters alone.
 
 Keep all controls. The most important are the [original ridge regression](sectors.md#what-worked-on-the-new-gear-bodies), the largest estimated net gain and a second regression that also sees the two counts. Test the selected edits under shifted sector boundaries and other thresholds. Report weakening of any sector and all-eight pass rates alongside the average score. Publish the decisions and fitted parameters' digests before measuring any new sector response.
+
+## What was fixed before fitting?
+
+[All 335 parents](../reports/ranking-menus.json) yielded six unambiguous options each. We built the [full menus](../reports/ranking-menus.json.gz) twice. Each of the 2,010 offered edits gives a distinct final drawing. They use 1,244 distinct exchanges of material if we ignore the rest of the body and count a swap in either direction just once. That overlap is one reason to compare paired outcomes within each search history.
+
+The generator excluded 10,396 previous drawings and 5,977 previous exchanges. For every retained offer we checked the proposed carbon sites and reconstructed the parent spring score from the full drawing. Reindexing the displayed tuples restored the expected six physical actions for all 241,200 possible menu orders across this panel. These are checks on the inputs. We have yet to compare stiffness after making the edits.
+
+To verify the archive against a fresh set of proposals, run `python scripts/workshop/ranking_menus.py --verify`. Use `--check` for the shorter inventory and source checks.

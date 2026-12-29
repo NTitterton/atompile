@@ -3311,3 +3311,7 @@ The [load and audit code](regrow.md#how-does-the-final-test-work) recovered the 
 ## 2026-12-29 · Test a different way to show the options
 
 [Rating edits individually](edit-ranking.md) gives the same sorted queries after any relabelling. We counted 335 candidate parents outside the previous two panels and twelve lighter nominations, inspected the training token lengths and fixed the new comparison before drawing the evaluation menus. Both training runs use fresh GPT-OSS-120B LoRA weights and the same 996 training games. The primary contrast is plain self-play against the original model on the new questions.
+
+## 2026-12-29 · Fix the new equal-mass questions
+
+Both Spark runs produced the same [335 menus](edit-ranking.md#what-was-fixed-before-fitting), covering 2,010 distinct child shapes from 1,244 distinct swaps. All 15 focused checks passed, including the mapping to physical actions under each of 720 permutations per menu. We have no sector verdicts on these children. The next stage uses only the previous training split to fit the players.
