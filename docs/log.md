@@ -3729,3 +3729,7 @@ The first loader check stopped on a locale warning mixed into the source list. R
 ## 2026-12-29 · Change the force model on seven drawings
 
 The [comparison](force-choices.md) fixes two primary force models and three diagnostic settings. The original load cycles are known. Every setting starts from the drawing. The Spark build lists AIREBO, AIREBO-M and REBO. The parameter files from the matching LAMMPS distribution have the same digests before and after transfer to private temporary storage. No new relaxation entered the plan.
+
+## 2026-12-29 · Choose cuts by stiffness and by balance
+
+Two separate geometric and spring screens on the Spark gave the [same 68 nominations and controls](balanced-rim.md#how-many-drawings-reach-the-load-test). All 1,284 eligible edits had a resolved spring score. In 20 of 24 compositions the selection rules chose different designs. Fifty-seven entrants fit the pair mass budget and 36 of those also meet the shaft offset limit. The Spark passed 21 focused tests. Two checks await the complete load cycles in the two studies.

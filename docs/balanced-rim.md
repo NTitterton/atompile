@@ -30,3 +30,36 @@ For every distinct composition choose two designs, which can coincide.
 Use the [published rules](../configs/balanced-rim.json) for ties and unresolved solves. Each chosen drawing gets the same [two static cycles](compliance.md#the-design-brief) in both directions at 1,000 pN nm magnitude. Repeat every state and independently check the forces and energy derivative. A passing follower has to deflect by 20–40 millidegrees at each load and return within tolerance. Keep incomplete trials visible.
 
 The diameter is approximately 10.4155 nm, measured over atom centers. This fixture clamps the rim as one piece and holds the hub fixed. Separate motion tests are needed to tell whether a pair can drive a brake. A pass here cannot establish how long a device would operate or whether it could be built.
+
+## How many drawings reach the load test?
+
+Of 5,709 candidate edits, 1,284 met the geometric rules. All of those had a resolved spring coefficient. Alongside them we considered all 32 earlier controls. Four controls were excluded on geometry and 23 were reachable as edits. That left **1,289 distinct admissible drawings** in the [inventory](../reports/balanced-rim-cuts.json.gz).
+
+| Edit to the repaired interior | Considered | Admitted |
+| --- | ---: | ---: |
+| Move a chain at fixed mass | 488 | 47 |
+| Remove one path | 32 | 10 |
+| Remove two paths | 487 | 120 |
+| Remove three paths | 4,702 | 1,107 |
+
+Of 24 compositions, four have the same choice under both selection rules. The 44 distinct picks include four controls. After adding the remaining controls the [list for measurement](../reports/balanced-rim-plan.json) contains **68 gears**. Two runs on the Spark produced the same scores and nominations. In this group 57 meet the mass limit and 36 also have their mass centers within 0.05 Å of the shaft.
+
+The smallest mass among the new nominations is 112,304.655 Da. At that mass, choosing the highest spring coefficient gives a 0.07255 Å shaft offset. Choosing the most centered design gives 0.04440 Å and a spring coefficient 1.53% lower. The spring values rank designs for a separate force-field test. They do not determine the pass.
+
+## Reproduce the study
+
+Use the [serial LAMMPS build](bevel-flex.md#reproduce-the-comparison) and keep its shared library path in `LIBRARY`. Point `STATES` at the original states when verifying, or use a fresh location for a new run. On a fresh run use `--record` first with the corresponding report destinations empty. The plan and final grade checks work without state files.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+balance_digest() { shasum -a 256 "$1" | cut -d' ' -f1; }
+file=scripts/workshop/balanced_rim.py
+python "$file" plan --workers 2 --verify
+set -- --plan "$(balance_digest reports/balanced-rim-plan.json)"
+python "$file" measure "$@" --library "$LIBRARY" --root "$STATES" --verify
+set -- "$@" --loads "$(balance_digest reports/balanced-rim-loads.json)"
+python "$file" audit "$@" --library "$LIBRARY" --root "$STATES" --verify
+python "$file" grade "$@" --audit "$(balance_digest reports/balanced-rim-audit.json)" --verify
+```
+
+Each proposed edit starts from the same full repair. The [reconstruction code](../src/nanollm/workshop/balanced_rim.py) applies cuts in the profile 963 numbering, maps the sites through the intact gear and rebuilds the profile 975 follower. Use `restore` with the plan digest to obtain all nominated parts in finished atom order. This protects the link between each measured state and its specific drawing.
