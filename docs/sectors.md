@@ -148,3 +148,21 @@ The [exporter](../scripts/workshop/export_sectors.py) keeps the unmodified base 
 - The [GPU replay](../scripts/workshop/replay_sectors.py) starts from fresh activations for every question in both orders. It requires exact equality of all 80,960 restricted logits and all 11,440 decisions. One more check repeats the first request through the [single-question interface](../src/nanollm/workshop/sector_player.py). The model gets no labels or edit indices.
 
 After relabelling the six options, the displayed letter B means physical edit E. The example records both `letter` and `physical`. Always use `physical` to rebuild the edited structure from the original data. The sectors keep their numbers in both orders.
+
+## How hard are the training menus?
+
+The [two passes](../reports/sector-train.json) agreed on 6,972 systems with 16 loads each. The [measurements](../reports/sector-train.json.gz) include all 111,552 individual responses. One child appeared twice. Five systems, all from `opening.0476`, would have exceeded the original work discrepancy limit on the first solve. After the same correction everywhere, the largest discrepancy was below $4 \times 10^{-13}$.
+
+Of 996 menus, **958** had choices with different scores. One or more edits passed all eight sectors on 711 menus. On 36 menus none of the six edits passed even one sector. The remaining 249 had some partial success but no perfect edit.
+
+| Selection rule | Mean training score |
+| --- | ---: |
+| First letter | 0.37989 |
+| Uniform over letters | 0.38836 |
+| Lowest estimated loss | 0.11609 |
+| Largest estimated gain | 0.71662 |
+| Largest estimated gain minus loss | 0.72214 |
+| Ridge regression, scored on its own training set | 0.74868 |
+| Best edit after seeing the answers | 0.78903 |
+
+The regression only has 0.04035 points of headroom on its own training cases. Performance on the site-by-site drawings can be different. All the choices and scores in this section refer to the ellipse training set.

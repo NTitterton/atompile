@@ -1,0 +1,29 @@
+{
+  "version": "sector-elastic-1",
+  "protocol": "15f8040d7d5b95cde1384436198d25b71f91bd3de29600f441889b555554221c",
+  "menus": "1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c",
+  "stage": "train",
+  "seal": "1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c",
+  "payload": "e54c5a52352961a4ecc4eb97320acce8d612cf5a986e46a8b8f3b5e32da61ff2",
+  "rows": 996,
+  "solves": 6972,
+  "loads": 111552,
+  "distinct": 6971,
+  "sources": {
+    "sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "sectors.py": "ec5d854a89fcb3165621a4487c324faa7c43f3dc0c0284ea460a1a1fae208b14",
+    "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+    "sector_answers.py": "ec5e5d3e604a558131b5c350e24d8ff8f605a392cefafea79dde2802782906bc"
+  },
+  "extremes": {
+    "min_pivot": 4.160216771926021e-06,
+    "initial_work": 6.743039904222314e-08,
+    "equilibrium": 1.6826729083447428e-12,
+    "force": 7.677923665290603e-16,
+    "moment": 1.0281618268325376e-14,
+    "reciprocity": 3.694822225952521e-13,
+    "work": 3.836930773104541e-13
+  }
+}

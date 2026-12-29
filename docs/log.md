@@ -3235,3 +3235,7 @@ The [adapter exporter](sectors.md#what-goes-in-a-checkpoint) records both the le
 ## 2026-12-29 · Select two opposing arcs on 42 flexible gears
 
 The [local load comparison](sector-flex.md) fixes one parent from each of six related searches and all six exchanges on each parent. We selected on the menu IDs before running the evaluation responses. The geometry checks confirmed identical support and load vectors. We also verified the force solver on an anisotropic quadratic with a known response. All 23 focused tests passed on the Spark. No new evaluation labels went into the selection.
+
+## 2026-12-29 · Repeat all Sectors training measurements
+
+The 996 training menus gave [111,552 repeated load cases](sectors.md#how-hard-are-the-training-menus) on 6,971 distinct structures. Five initial work discrepancies needed a correction and all passed afterwards. The largest estimated net gain scored 0.72214, compared to 0.78903 with hindsight. The first 35 frozen GPT-OSS blocks took 2,324 seconds to encode 338,945 tokens on the Spark. A CPU check matched the saved features before fitting.
