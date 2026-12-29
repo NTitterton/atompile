@@ -87,3 +87,27 @@ The [grader](../src/atompile/mesh_results.py) retains five kinds of result. `no 
 * `pitch` groups the results by which of the sixteen pitch intervals is being traversed. `driver_phase` groups them by the fractional progress through a pitch. Each grouping counts the same observations.
 
 When the measurements are available, check the [receipts](../scripts/workshop/check_mesh.py) before [grading](../scripts/workshop/grade_mesh.py). For each new output run `--record` first. Both programs take `--plan` and `--measurements`, the SHA-256 values of `reports/mesh-plan.json` and `reports/mesh-contact.json`. Grading also requires `--audit`, the SHA-256 of `reports/mesh-audit.json`.
+
+## Read an atomic state
+
+The [portable reader](../src/atompile/loaded_gears.py) only needs the Parquet tables and the corresponding manifest. It uses no optimizer or trained weights. A calibration fixture on the Spark reconstructed all 15,792 sites and their forces and reproduced the 341.29519 pN nm input reaction. The full practice snapshot will follow the measurements.
+
+Each `measurements` row represents one request. Use its `offset` in the `states` table **of the same split**. A null offset means there is no final pose. A stored pose still needs its status checked. A measurement can have a complete set of coordinates and fall outside the geometric or numerical limits.
+
+```python
+from atompile import loaded_gears as gears
+
+# Use the directory and trusted manifest digest of a local snapshot.
+db = gears.evidence(folder, sha256=manifest_digest)
+row, detail = next(gears.sequence(db, "calibration"))
+state = gears.endpoint(db, row)
+print(row["initial_input_pN_nm"], state.analysis["driver"]["total_pN_nm"])
+print(detail["check"]["error_pN_nm"])
+print(state.analysis["contact"]["pair"])
+atoms = state.ase()  # optional ASE extra
+print(atoms.get_potential_energy(), atoms.get_forces().shape)
+```
+
+`state.values` has one row per atom with three final coordinates in Å and three internal force components in eV/Å. The driver’s 4,518 sites come first. The pair has 13,880 sites for either practice drawing. `state.assembly.initial` contains the original coordinates at the rigid seat. To measure deformation in the follower, remove the rotation of its hub around its own axis at (81.5, 0, −5.75) Å. The initial and final states also differ in how much strain remains from the drawing. The separate `site` indices in the ASE arrays and the two nearest contact indices are local to each rotor, starting at zero.
+
+`gears.grade(db)` only needs the task and practice measurements. It rebuilds the matched, signed comparisons without fetching any of the atom arrays. To check the moments and geometry themselves, load the rotors and the corresponding states as well. The [package audit](../scripts/workshop/pack_mesh.py) checks every endpoint against the original calculations.
