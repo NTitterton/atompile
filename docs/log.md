@@ -3049,3 +3049,9 @@ A [first-block intervention](../scripts/workshop/shim_dispatch.py) exchanged jus
 The [new training path](rebuild.md#prepare-the-players) uses a fixed width of 384 and one input per call through the frozen blocks. The 16-example optimizer batch stays the same as in Shims. We checked every next-token boundary on 1,408 eligible Shims drafts, totaling 534,152 tokens. The same check used synthetic observations at the 384 fresh sites.
 
 All 52 focused tests passed on the Spark CPU, including synthetic optimizer forks, a stopped and resumed fit, damaged files and direction swaps. These are code checks. The numerical comparison on the training repeats will determine whether to use the fit.
+
+## 2026-12-29 · Check Rebuild scoring on artificial outcomes
+
+We tested the [paired analysis](rebuild.md#read-the-comparison) with artificial outcomes on all 384 fresh menus, including 11,520 rows of predictions, control decisions and tester actions. The test covered 384 draft screens, 384 grades, 32 refinements and 48 longer trials. A separate test makes the coarse winner lose on the finer grade. The retained choice stays in place and the measured loss enters the result.
+
+The CPU suite passed all 93 focused checks on the Spark. These include the two matched comparisons of S8 cuts, an exhaustive small permutation check of reassigned proposals, both energy denominators and the number of launches covered by each policy. These tests were in preparation for the conditional experiment. No performance measurement for Rebuild is available yet.

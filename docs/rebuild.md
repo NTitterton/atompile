@@ -133,3 +133,32 @@ done
 ```
 
 The proposal and retention checks recover each action from the saved raw scores. The tester uses the difference between its own eight digit scores and those of the frozen model in float32. `retain` needs no GPU. The code checks file contents by digest. Publication times are separate evidence of the order in which the three choices became public.
+
+## Read the comparison
+
+The [score reader](../src/atompile/rebuild_results.py) treats each installation as one unit. A fixed rule has one prediction per installation. A trained method has three predictions, one from each seed. Within a paired comparison to a fixed rule, each of the three predictions faces the same rule. We average those differences at the installation before calculating the interval.
+
+| Quantity | What it means |
+| --- | --- |
+| `proposed` | Counts by A through F, only on installations where the original draft failed |
+| `installed` | Counts for the draft and A through F, including installations that needed no retry |
+| `gained` and `lost` | All-eight passes gained or lost after replacing the draft, using that panel’s measurements of both machines |
+| `uniform` | Exact expectation under one uniformly chosen retry. Both letters count if A and B coincide. |
+| `raw_machines` | Seven machines run as built, without the retention rule |
+| `offer_by_letter` | Six ways to offer the same letter whenever the draft fails, then apply the rule |
+| `best_allowed_score` | Hindsight best among the six results that the screen could retain. Even with hindsight the screen may prevent a useful replacement. |
+| `best_score` | Hindsight best among all seven machines using the independent grade |
+| `matched` | A pairwise comparison on the same sites at each setting, and a paired interval on the change in that difference |
+
+For the last two rows involving hindsight, each site gets to pick a new best machine using the grading outcomes. These are limits on potential score, unavailable to the players. The uniform and reassignment calculations hold the **offer** rule fixed. A proposal that loses the coarse screen still leads to the draft in both calculations.
+
+For energy, [match the same starting conditions](../scripts/workshop/rebuild_work.py) by drive, installation and seed. Compare only the starts that both policies pass. Report their number and the total passes of each policy across all starts. The energy fraction divides total brake work by total supply on those shared starts. Supply includes positive input work plus any decrease in stored mechanical energy. Separately report the paired change in brake work and supply per shared start, in eV. Count empty bootstrap samples and leave their ratios undefined. For D versus C and F versus E use a single copy of each physical pair, regardless of how many policies chose it.
+
+### Reconstruct a report
+
+After all three evaluation panels finish, the first command verifies the physical receipts, recovers every player action from the two sets of logits, refits the four controls from the training games and compares the frozen decisions. The second runs the same checks in read-only mode.
+
+```sh
+python scripts/workshop/rebuild_report.py --seal "$FINAL"
+python scripts/workshop/rebuild_report.py --seal "$FINAL" --verify
+```
