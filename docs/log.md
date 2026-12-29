@@ -3013,3 +3013,9 @@ The [game viewer](../examples/assembly/shims.html) replays 592 menus. The contro
 ## 2026-12-29 · Check deployment one prompt at a time
 
 The complete Spark suite for [the Shims release](https://github.com/NTitterton/atompile/commit/9c0077ce9f7304cfb22eb27530f8f9562515524e) passed 2,442 checks with ten PettingZoo warnings. A same-input, single-prompt run on the first installation gave different scores than its published batch despite agreeing on both choices. The new [batch comparison](shims.md#will-a-single-request-get-the-same-answer-as-a-batch) crosses two batch sizes in the first 35 blocks with two in the last block. We started a fresh prediction run while verifying the original training repeats. A separate 13 checks of synthetic changes and the original data passed on the Spark CPU. All published choices stay fixed.
+
+## 2026-12-29 · Price a second attempt on the training games
+
+We fitted a [two-try control](mounting-repeats.md#is-a-second-try-still-useful-after-a-finer-check) on the 1,408 training sites outside the repeat panel. E, followed by A if E failed, gave 0.45583 with the better score retained. E alone gave 0.40736. On the other 128 training sites a selection made at 20 fs switched 24 installations to A. With that choice held fixed at 5 fs, the gain over E averaged 0.02734. All nine checks passed on the Spark.
+
+The 1.25 fs short panel finished 6,096 starts and 3,252,385,842 steps. The 48-pitch panels continue on the Spark. We have used only the previously published 20 and 5 fs measurements for the retry calculation so far. No changes to the planned comparison, measurements or training outcomes.

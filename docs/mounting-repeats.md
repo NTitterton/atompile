@@ -83,6 +83,29 @@ done
 
 Each new installation has an atomic, checksummed receipt in `runs/mounting-repeats`. Repeating a command reuses verified installations. The read-only check reconstructs the physical inputs and grades, checks that every new measurement references the same pair of earlier receipts, and compares the long-run measurements to the solver summary. It does not recover the transient trajectory or independently prove the first crossing time.
 
+## Is a second try still useful after a finer check?
+
+The [two-attempt comparison](../scripts/workshop/mounting_retry.py) asks what an installer could achieve with a simple rule. We added it after seeing the original 20 and 5 fs training panels and the Shims test results, while the longer training repeats were still running. This is an exploratory diagnostic on training data. It leaves the primary loss estimate unchanged.
+
+1. Exclude training sites 4–131, including every repeat. On the other 1,408 training sites, choose the letter with the highest mean joint score. Then find the second letter that would maximize the mean of the better score at each site. Break ties in alphabetical order.
+2. On a repeated installation, test the first mounting under all eight starts. Stop if all pass or the second mounting is physically identical. Otherwise test the second under all eight starts. Keep it only if it scores strictly higher. Retain the original on a tie. Neither machine changes between starts.
+3. Freeze that choice. At a finer step or longer duration, compare the chosen machine with the first machine at the **same** installation. A negative gain is possible. Keep lost passes and newly successful ones. Each record gives the number of launches this rule would request from scratch. The analysis reuses observations and makes no new calls to the solver.
+
+**The rule picked E, then A.** In the 1,408-site fit, E alone averaged 0.40736 and the two attempts averaged 0.45583. D on a second attempt would have given 0.45095. The rule always knows the measured errors for E. A has a fixed mounting.
+
+| Choose on the 128 sites at | Retries | Switched to A | Gain at selection | Gain at 5 fs (90% interval) | Passed all eight at 5 fs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20 fs | 121 | 24 | +0.03613 | +0.02734 (+0.01172 to +0.04492) | 14 |
+| 5 fs | 119 | 24 | +0.04102 | +0.04102 (+0.02295 to +0.06104) | 16 |
+
+At 5 fs, E alone passed every start on nine sites. Among the 24 switches made at 20 fs, 15 were better, three worse and six tied at 5 fs. The 5 fs row uses the same scores to choose and evaluate the switch. To see how much of its apparent gain survives an independent calculation, focus on **choosing at 5 fs and checking at 1.25 fs**, over the same 16 pitches, followed by the 48-pitch comparison on the common 64 sites. Resample whole installations, with both machines and all repeat conditions together. A small step is still an approximation.
+
+```sh
+python scripts/workshop/mounting_retry.py --original --download
+```
+
+The command above reads only `games/train` and `games/resolution` from Shims. The full comparison also needs `games/train` from Mounting Repeats. `apparent` is the gain at selection, `gain` the gain after remeasurement and `shift` their paired difference. `left_on_table` is the loss relative to choosing the winner of the same pair in hindsight. `ceiling` gives the remaining average gap to the best of all six letters in hindsight.
+
 ## Build training targets from agreement
 
 The [reader](../src/atompile/mounting_labels.py) matches on the installation, six machines, candidate indices and prompt. It produces a `short` target for all 128 sites and an `extended` target for the first 64. The short target uses 5, 2.5 and 1.25 fs over 16 pitches. The extended target adds both 48-pitch panels. The original 20 fs measurement remains available for comparison. Neither target uses it.
