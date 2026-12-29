@@ -133,3 +133,25 @@ done
 ```
 
 Use `--check` on its own for a published archive. For a fresh calculation use a new `--root`, `--summary` and `--readings`. The two measurements must agree at every recorded point before collecting.
+
+## How to measure an actual turn
+
+The stationary search uses a constant applied torque and holds the input at each angle. The launch tests use a viscous brake and integrate the motion. We keep each gear rigid and attach the same motor and brake as in Five Loads. No feedback from these launches enters the search.
+
+The starts are indexed by $j$, the number of nominal pitches advanced, from 0 through 15. After eight pitches the driver returns to its original position. The follower still has half a turn left. Request driver index $j$ modulo 8 and follower register $5-j$ modulo 16. We checked each shifted start against the coordinates obtained by directly advancing the original full pair. Register codes 5 and 13 in the raw inputs describe the two halves of this single installation. Neither is a choice for the optimizer.
+
+- [Measure all starts](../src/nanollm/workshop/tooth_motion.py) twice in separate processes. Verify request, timestep, duration, motor, work, supply and every failure flag against the registered [Five Loads rules](five-loads.md#which-starts-must-pass).
+- [Count](../src/atompile/tooth_motion.py) a start if it passes at **both** steps. The main comparison covers 128 starts per drawing with a separate breakdown by motor. A change in the total can hide the loss of a previously good start. Keep gains and losses separately, indexed by start number, motor, direction and initial speed.
+- On starts that both designs passed at both steps, report mean delivered torque for each step and the mean of their within-start lower values. Leave this empty when no starts match. A torque floor over the entire service requires every start to pass.
+
+```sh
+for part in measure repeat pack verify check
+do
+    python scripts/workshop/tooth_motion.py "$part" --workers 2
+done
+python scripts/workshop/grade_teeth.py --verify \
+    --stationary "$(shasum -a 256 reports/tooth-scan.json | cut -d' ' -f1)" \
+    --motion "$(shasum -a 256 reports/tooth-motion.json | cut -d' ' -f1)"
+```
+
+Use the first four stages in a fresh workspace with new output paths. With published results use just `check` and the grading command. When producing new grades, run that command with `--record` first.

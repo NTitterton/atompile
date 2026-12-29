@@ -3395,3 +3395,7 @@ The [winning sixteen instructions](mixed-teeth.md#did-a-repeating-pattern-win) u
 ## 2026-12-29 · Check the contact decomposition
 
 The full-grid reader keeps both signed reactions and reports any change at the rounding threshold. On five test angles with 23 lags and a four-tooth repeat we compared all eight contact quantities, including actual regenerated caps, with the sum and minimum of the local contributions. All 22 targeted checks passed. The registered refinement will use the submitted gears and direct torque bisection.
+
+## 2026-12-29 · Cover the complete repeat in motion
+
+Eight initial driver orientations cover only half the indexed follower. The [motion check](mixed-teeth.md#how-to-measure-an-actual-turn) compared both full sets of atomic coordinates against the analytic poses at all sixteen starts. Ten distinct pairs give 2,560 requested launches across both motor types and both integration steps. All 70 focused tests passed on the Spark before measuring that panel.
