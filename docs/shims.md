@@ -191,6 +191,27 @@ nanollm pose runs/short-e runs/closest-e --drive torque --case warm_reverse --at
 
 Open `drives.html` in each run directory. The [pose command](two-drives.md#inspect-a-passing-and-a-failing-start) exports the closest pair and surrounding structure in `pair.mol`, with a separate list of original atom indices. We repeated the six above deployments at 16 pitches and both site 8 choices at 48 pitches on the Spark. All 64 verdicts, failure lists, peak reaction values and brake work values matched their stored measurements exactly.
 
+## Will a single request get the same answer as a batch?
+
+The [last-layer check](#why-did-site-31-change-by-so-much) kept the prompt representation fixed. We also observed different logits when scoring site 0 end to end in a single request. To measure this in the released system, run the [batch comparison](../scripts/workshop/check_shim_batches.py). It keeps the same words, padding, weights, test order, decoder settings and last-token query.
+
+| Name | Prompts at a time in blocks 1–35 | Prompts at a time in block 36 |
+| --- | ---: | ---: |
+| `published` | 8 | 16 |
+| `last` | 8 | 1 |
+| `prefix` | 1 | 16 |
+| `single` | 1 | 1 |
+
+`predict` recomputes the prefixes and crosses them with both batch sizes in the final block. It checks every original logit before reporting changes. The long run reuses a block's weights across inputs. Each call in `single` processes one fixed-width prompt. The GPU step needs the original inference stack, source checkout, release bundle and pinned GPT-OSS base. Only `score` needs the two public game and decision tables.
+
+```sh
+python scripts/workshop/check_shim_batches.py predict --out batches.json
+python scripts/workshop/check_shim_batches.py score --download \
+  --predictions batches.json --out batch-scores.json
+```
+
+This is a deployment check after evaluation. None of these alternative choices replace the committed decisions, enter training or determine which model to publish.
+
 ## Run the mechanical panels
 
 The [schedule](../src/nanollm/workshop/shims.py) checks both independent draws against each other and the [earlier installation lists](../src/nanollm/workshop/two_drives.py). The repeats keep their original decisions and use the first 32 and 48 test installations. Each design at each site requires eight launches. When the rounded correction is zero in both directions the two corresponding action letters share the same measurements.

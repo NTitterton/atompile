@@ -3009,3 +3009,7 @@ The [training-only CLI](shims.md#choose-a-mounting-for-a-new-installation) recov
 The [table guide](../examples/data/tables.html) now lists 549 splits. Both mobile and desktop command checks matched 1,203 transfer plans. We fixed the integrity test fixture to create nested seed directories and checked that a same-size change to one nested adapter fails verification. All 95 guide and release checks and 19 policy and lookup tests passed.
 
 The [game viewer](../examples/assembly/shims.html) replays 592 menus. The control test checked 480 cells and 54 policy selections and verified 534 exported requests. The in-app browser was unavailable for a visual check.
+
+## 2026-12-29 · Check deployment one prompt at a time
+
+The complete Spark suite for [the Shims release](https://github.com/NTitterton/atompile/commit/9c0077ce9f7304cfb22eb27530f8f9562515524e) passed 2,442 checks with ten PettingZoo warnings. A same-input, single-prompt run on the first installation gave different scores than its published batch despite agreeing on both choices. The new [batch comparison](shims.md#will-a-single-request-get-the-same-answer-as-a-batch) crosses two batch sizes in the first 35 blocks with two in the last block. We started a fresh prediction run while verifying the original training repeats. A separate 13 checks of synthetic changes and the original data passed on the Spark CPU. All published choices stay fixed.
