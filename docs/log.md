@@ -3719,3 +3719,7 @@ The [export tests](open-exchange.md#export-and-verify) cover the twelve adapter 
 ## 2026-12-29 · Match each exchange submission to the data inventory
 
 The [release checks](../src/atompile/exchange_release.py) compare the geometry sources, prompt positions, force rows, skipped drawings, raw role scores, grade and replay. Tests caught substitutions in both training and evaluation counts. Eighteen checks passed on the Spark. Three await exported weights or tables.
+
+## 2026-12-29 · Check both edits against the starting drawing
+
+The [smaller rim and five-chain repair](balanced-rim.md) together shift the lateral mass center by 0.06176 Å despite staying within 0.05 Å in each step. The new combined rule admits 28 of 32 subsets on profile 975. A geometry pilot found 32 removable paths, 60 openings and 488 candidate exchanges on the complete repair. The next comparison fixes both the selection rule and the mass target before evaluating new candidates under load.
