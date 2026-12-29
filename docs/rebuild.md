@@ -62,3 +62,27 @@ Also check all-eight successes, unchanged designs, reversals on second measureme
 - For the learned tester, compare its probability of finding a failed start to equal weights and always choosing reverse from rest under steady torque. Count failures on the assembly actually installed.
 
 All measurements use the same rigid-rotor simulator. Refining the step and tripling the time are separate checks. Neither validates the force law or demonstrates that the machine could be manufactured.
+
+## Try an observation without measuring alternatives
+
+The [game code](../src/atompile/rebuild_game.py) can build an input from the exact installation and eight draft bits. Positions use the error coordinates in [Rivals](../configs/rivals.json), each in the range −1 to 1. Use a zero-based starting tooth. Here the reported draft is an illustration.
+
+```python
+from atompile import rebuild_game as game
+
+site = dict(start=2, span=0.5, axial=-0.25, load=0.0, pitch=0.1, diameter=0.0)
+bits = [1, 1, 1, 1, 1, 1, 0, 1]
+print(game.prompt(site, bits))
+print(game.swap(bits))
+print(game.request(site, "D"))
+```
+
+The prompt shows the cuts, coordinates and register of every permitted machine. It discloses only the draft results. The last line produces an input for [`nanollm drives`](two-drives.md#change-the-teeth-or-mounting). The example chooses D manually.
+
+### Three different indices
+
+- A designer proposal from 0 through 5 means A through F. A tester action from 0 through 7 means a start. These are also the actions in the [PettingZoo environment](../src/nanollm/workshop/rebuild_env.py).
+- An installed index of 0 means keep the draft. Indices 1 through 6 mean install A through F. For example, when A ties the draft the designer action is 0 and the installed index is also 0.
+- The `candidate` field numbers physically distinct machines from zero in order of first occurrence. When A and B coincide, both have physical index 1. Then C has physical index 2 and installed index 3.
+
+A game row stores seven sets of eight measurements. For a screening or training row, `game.matrix(row)` gives the 6 by 8 table of **rewards after selection**. It rejects all three evaluation panels. The draft can have a different verdict at 5 fs. Its original feedback remains in the prompt even then.

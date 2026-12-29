@@ -3025,3 +3025,9 @@ The 1.25 fs short panel finished 6,096 starts and 3,252,385,842 steps. The 48-pi
 The [plan](rebuild.md) ties the next training decision to the 1.25 fs check of the two-attempt rule. The opening is Shims E. A single retry can change both the axes and the driver. We will seal the fit, then the proposed moves, then the assemblies to be tested, in three separate steps. A feedback check exchanges the reported failure directions and preserves the pass counts. We will keep the same actual draft when judging that proposal.
 
 The Spark verified 1,408 eligible training sites, 384 fresh installations and the [planned panels](../configs/rebuild.json). The six panels would require 92,352 new starts. All 15 protocol and recovery checks passed. We have run no new Rebuild measurements or training. The long Mounting Repeats panels are in progress.
+
+## 2026-12-29 · Check the information available to both Rebuild players
+
+The [game](rebuild.md#try-an-observation-without-measuring-alternatives) uses only the draft outcomes to construct a prompt. The [training join](../src/nanollm/workshop/rebuild_inputs.py) matched the three original machines to their positions on all 1,408 eligible Shims sites. Swapping direction within the four pairs would change the feedback on 1,041 sites. The original draft prompts took 379 or 380 tokens with the pinned GPT-OSS tokenizer. We used artificial feedback for the input-length check on the new sites.
+
+We tested ties, duplicate actions, the difference between an offered and an installed machine and the refusal to select from evaluation results. All 43 checks passed on Spark CPU, including the 48 PettingZoo action pairs on a synthetic failure and an already complete draft. No training or new physical outcomes entered these tests.
