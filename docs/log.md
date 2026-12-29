@@ -3327,3 +3327,7 @@ All 48 focused Spark tests passed. A separate rehearsal on the [335 frozen quest
 ## 2026-12-29 · Fix the smallest-diameter lineup
 
 All nine H16 tooth profiles that reach the [minimum diameter](small-rim.md) of 10.4155 nm accept all four selected interiors. The first check exposed that the tooth cut changes site indices. Mapping through the intact H16 drawing restored the exact carbon identities and common mass savings. Two fresh inventory runs agreed on 40 finished pairs and 76 mountings. Four Spark tests passed. We knew the four original compliance outcomes and 256 motion trials before specifying this practice comparison. We have yet to test the new teeth with these interiors.
+
+## 2026-12-29 · Check the diameter test fixture
+
+Twenty-five Spark tests passed for [Small Rim and the shared cycle code](small-rim.md#repeat-the-elastic-test). We checked the clamps of all 36 new gears. A previous load sequence with a synthetic diameter tested the state summary and its rejection checks. The new measurements will have to reproduce the minimum diameter at every saved point.

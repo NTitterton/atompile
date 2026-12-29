@@ -44,3 +44,27 @@ python scripts/workshop/small_rim.py --verify
 ```
 
 The plan lists the removed carbon indices in three coordinate systems, the atom and bond digests, moments, masses, spans and swept dimensions. Keep the [CAD license](../third_party/Diamond_Machine_Parts.LICENSE) with any derived structures.
+
+## Repeat the elastic test
+
+For each of the 36 new drawings, [solve the two cycles](../scripts/workshop/small_rim_cycles.py) starting from the actual capped part. Carry each equilibrium into the next calculation at the new torque. Keep an interrupted sequence and mark it unresolved. Save the positions and internal forces in the order of the finished part. Reuse the published cycles on the four reference rims.
+
+[Check every saved state](../scripts/workshop/check_small_rim.py) by reconstructing the angle, reaction and displacements from the atomic arrays, then calculate forces and energy again in the original atom order. Rotate the rim slightly to each side and estimate the torque from energy differences at two step sizes. Verify the swept diameter from the displaced atoms as well. This separate calculation still uses the same force field.
+
+With the [pinned LAMMPS build](bevel-flex.md#reproduce-the-comparison) and a fresh output directory, run both passes. Set `LIBRARY` to its shared library path and `STATES` to a writable directory. If the results are already present, verify them in place with the matching atom arrays.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+PLAN=dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3
+for step in record verify
+do
+  python scripts/workshop/small_rim_cycles.py --plan "$PLAN" --root "$STATES" \
+    --library "$LIBRARY" --workers 2 --"$step"
+done
+CYCLES=$(sha256sum reports/small-rim-elastic.json | cut -d' ' -f1)
+for step in record verify
+do
+  python scripts/workshop/check_small_rim.py --plan "$PLAN" --cycles "$CYCLES" \
+    --library "$LIBRARY" --root "$STATES" --"$step"
+done
+```
