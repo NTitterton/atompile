@@ -3507,3 +3507,7 @@ All 108,288 legal continuations of the 1,504 [Whole Pattern prompts](whole-patte
 ## 2026-12-29 · Rehearse both training branches
 
 A synthetic [Whole Pattern fit](whole-pattern.md#fit-and-verify-the-players) ran all sixteen epochs on the Spark CPU. Both game branches started from the same scores and then diverged. The independent calculation reproduced their reported losses and rejected modified scores, a changed initial tester and a bad token count. All 22 focused checks passed. This test used a small linear fixture to exercise the code. The GPT-OSS run is separate.
+
+## 2026-12-29 · Seal all three sets of edit choices
+
+The [blind comparison](edit-ranking.md#what-did-the-players-propose) gathered 13,065 actions from the three presentations of the same held-out menus. We checked the 239,860 raw scores on CPU. The self-play designers chose option F 636 of 1,005 times when reading all six edits together, 153 times when reading individual edits and 149 times with ordinal counts added. Both individual versions chose every physical slot and passed the permutation checks. We froze the choices before any new sector test.

@@ -146,3 +146,15 @@ These scores average the eight tester sectors, with equal weight to each trainin
 | With counts | 0.20764 | 0.74713 | 0.76868 | 0.76843 |
 
 The CPU check recovered every reported mean objective within 0.000000062. The joint check also confirmed the original regression weights. These values measure fit on the training tasks only. Both versions and all three seeds go into the same held-out comparison.
+
+## What did the players propose?
+
+We recorded the [proposals](../reports/ranking-choices.json) and [239,860 active logits](../reports/ranking-logits.json.gz) on the Spark before running the stiffness tests. A and F below refer to the **original positions in each menu**, even when the model only saw a single edit. Each row combines the 335 requests and three self-play seeds.
+
+| Presentation | A | B | C | D | E | F | Same edit as original | Same as ridge |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Together | 48 | 0 | 107 | 0 | 214 | 636 | 1,005 | 221 |
+| Individually | 163 | 175 | 203 | 154 | 157 | 153 | 233 | 430 |
+| Individually with counts | 180 | 169 | 204 | 150 | 153 | 149 | 211 | 437 |
+
+We found no ties for the top designer score in any version. The two individual presentations passed 241,200 relabelling checks apiece. They agreed with the original regression more often than the earlier self-play policies did, but each still chose a different edit from that regression on more than half of the requests. The distribution alone cannot establish an improvement in stiffness.
