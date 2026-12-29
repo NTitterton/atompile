@@ -3199,3 +3199,7 @@ Choose two paths of the same length and swap material without changing the eleme
 ## 2026-12-29 · Keep the atoms and change their arrangement
 
 One [equal-mass design](material-swaps.md#did-either-ordering-reach-80-in-the-spring-model) reached 80.11% of the original spring stiffness at the 90% mass budget. It restored 68 carbon sites, removed 68 others and kept the original hydrogen count of the starting cut gear. All 1,152 trial solves repeated on the Spark. The fifteen focused tests passed. The six distinct finalists are fixed before their atomistic twist tests.
+
+## 2026-12-29 · Fix every Rebuild proposal before the first repair
+
+After 3,072 opening launches the [Rebuild designers](rebuild.md#what-did-the-designers-propose) chose repairs from the observed reports and from reports with directions swapped. Of the 861 changed inputs across three seeds, 265 changed the self-play choice. Every tester picked action 7. The predictions and control choices are fixed before measuring the alternative machines.

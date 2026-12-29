@@ -325,3 +325,18 @@ The three trained rows use mean scores across seeds 2731503, 2731504 and 2731505
 - Fitting and scoring with the cached inputs took 298 seconds with 9.77 GB peak PyTorch GPU allocations. This excludes input preparation, simulation and verification. The [fit report](../reports/rebuild-fit.json) gives every adapter digest, objective and training trace check. The CPU audit repeated successfully on the Spark.
 
 These reports fix the policies before testing the first draft on any of the 384 new installations.
+
+## What did the designers propose?
+
+We measured the [opening draft](../reports/rebuild-opening.json) at 384 new installations, then fixed every [designer and tester choice](../reports/rebuild-choices.json) before measuring A to F. This table includes the proposals at sites where the draft would already pass. All players saw the same six letters.
+
+| Policy | A | B | C | D | E | F | Changed when directions were swapped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base | 377 | 0 | 7 | 0 | 0 | 0 | 6 |
+| Supervised | 1 | 0 | 557 | 584 | 0 | 10 | 319 |
+| Uniform tester | 24 | 0 | 439 | 664 | 0 | 25 | 293 |
+| Self-play | 32 | 0 | 583 | 534 | 0 | 3 | 265 |
+
+The base has a single answer per site. Trained policies show the sum over all three seeds. Of 384 reports, 97 were unchanged by swapping directions. Every model returned identical logits on those identical inputs. On the other 287, swapping directions changed 265 of 861 self-play proposals. This shows sensitivity to feedback. Whether that sensitivity helps requires the later measurements.
+
+The self-play proposals concentrated on C and D, which differ only in the driver teeth. All three testers picked the stationary reverse start under steady torque at all 384 installations under both input conditions. Across two passes the Spark processed 291,360 prompt tokens. Each pass took about 16½ minutes for computing frozen states and player scores.
