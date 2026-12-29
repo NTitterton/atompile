@@ -1,0 +1,56 @@
+{
+  "version": "regrow-v1",
+  "question": "Can repeated, reversible material exchanges let either of two H16 followers meet its original deflection and recovery requirements without adding mass?",
+  "parents": [
+    {
+      "id": "240317-refresh-434",
+      "seed": 240317,
+      "guide": "refresh",
+      "floor": 50,
+      "pair_mDa": 113514414
+    },
+    {
+      "id": "240318-once-411",
+      "seed": 240318,
+      "guide": "once",
+      "floor": 50,
+      "pair_mDa": 113986875
+    }
+  ],
+  "sources": {
+    "reports/lighter-gears.json": "64a8edc477fca5fd7cd0343e05bb72962a725efbddf2c15c57dd4229ac6776af",
+    "reports/lighter-response.json": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9",
+    "reports/sector-fit.json": "7e0d6d906ecc6320d54b9b35aff9f866989195e26d1ce2626e956b0fe7d1e969",
+    "reports/sector-menus.json": "1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c",
+    "reports/sector-train.json": "addc48d4f1348952e5fd9d8615c7487636ac0f1f7dfcfada42f7e52cb4252d9e",
+    "configs/compliance.json": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1"
+  },
+  "rounds": 36,
+  "learned": [
+    "supervised",
+    "direct",
+    "league"
+  ],
+  "training_seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "rules": [
+    "first",
+    "gain",
+    "net",
+    "ridge",
+    "batch"
+  ],
+  "modes": [
+    "ordered"
+  ],
+  "target": "Pass both signed load cycles using the original rigid-rim AIREBO fixture with its original angle guard. Use the same loads, convergence checks and mass accounting as the prior compliance task. Resolve at least one previously failing 50% nomination with no change in total mass. Record all unconfirmed attempts. Do not use an alternative measurement to replace any original outcome.",
+  "baseline": "All policies get one final measurement per parent, including the base GPT-OSS-120B model and three Sectors seeds per trained method. A repeated drawing shares one measurement, including if the starting shape wins. The primary learning comparison is the fraction of passed trials under league minus supervised with equal weight per parent and training seed. Compare with the direct reward policy and engineering rules. These are two public known failures, with no unseen-family claim.",
+  "edits": "Use original Sectors parent features and its ordered six-option menu on the current parent. Exclude training parents and children and the exact pairs of training chains in either direction. Also exclude all drawings already measured in this trajectory. Derive new appearances and reject invalid drawings using the frozen Sectors rules. Words have no fixed physical meaning across menus. Do not change trained weights. All policies see the same information. Only the submitted letter is scored. The learned tester is recorded separately for self-play and has no influence on this task.",
+  "screen": "Each policy has 36 new full-rim carbon spring evaluations per parent. Accept an action only if its new whole-rim spring score, rounded to seven places as for the menu, strictly improves the current one. Count failed solves and reject them. The identity of the current parent is the only history shown through the next prompt. Stop if fewer than six options remain. Charge the remaining allowance as unused. Count all selection attempts, parent solves, proposed letters, prompt tokens, candidate solves and duplicate work saved by caching separately.",
+  "batch": "The batch rule gets six menus and evaluates all six edits at once on each menu. Take the best strict improvement, breaking ties by the first letter. Other rules use a single proposal per menu, including the first shuffled letter as a deterministic control.",
+  "commitments": "Fix the protocol before the original Sectors evaluation grades. Then generate all trajectories without using atomistic grades or the original Sectors evaluation responses to steer any decisions. Publish the complete proposals and final drawings before testing the load and release responses. Never switch designs after seeing a result.",
+  "scope": "Exploratory transfer to two previously known failure cases, both on a tooth-edited H16. No new geometry or motor claims. The menus, initial rankings, change-of-state rule and cut legality all supply engineering information. The model selects edits from the menu. A comparison of these policies is conditional on that assistance."
+}

@@ -3271,3 +3271,7 @@ The [comparison of three drawings](lighter-gears.md#where-does-the-extra-motion-
 ## 2026-12-29 · Count independent routes in each gear
 
 The [bond graph check](bond-routes.md) gives 48, 40 and 37 bond-disjoint paths on the three displayed gears, even though all six spokes still connect to the hub on each. Gears with 48 paths include both kinds of deflection failure. We solved both flow problems twice and checked all 46 certificates against the carbon bonds. Four focused tests passed on the Spark. The descriptor was chosen after the load results.
+
+## 2026-12-29 · Ask for repeated repairs without extra mass
+
+We chose [the two lighter gears that bent too far](regrow.md) for a transfer exercise. Each Sectors designer or engineering rule can try 36 equal-composition edits. The spring calculation decides which drawing to keep. The original load and release test will decide the final result. We tried the menu generator on six starting shapes before fixing the rules. The original Sectors evaluation remains ungraded.
