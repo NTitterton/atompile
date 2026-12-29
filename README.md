@@ -27,7 +27,7 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 
 ## What worked
 
-**A lighter gear can flex and return.** The [lightest pair to pass two simulated load and release cycles](docs/lighter-gears.md#how-light-was-the-best-passing-pair) cut mass by 15.54% compared with the reference pair. Its follower deflected 37.54–37.55 millidegrees at ±1,000 pN nm inside a target band of 20–40. The two lighter candidates bent too far. The test applies a static load to the isolated follower.
+**A lighter gear can flex and return.** The [lightest pair to pass two simulated load and release cycles](docs/lighter-gears.md#how-light-was-the-best-passing-pair) cut mass by 15.54% compared with the reference pair. Its follower deflected 37.54–37.55 millidegrees at ±1,000 pN nm inside a target band of 20–40. The two lighter candidates bent too far. [Compare the atoms under load](examples/assembly/flex.png) or [step through both cycles](examples/assembly/flex.html). The test applies a static load to the isolated follower.
 
 **Can we cut 10% of the mass and keep 80% of the stiffness?** The best of the first ten [kept 72.87% in a static twist test](docs/body-topology.md#did-updating-the-map-help). Moving carbon chains at fixed mass raised that to [73.06%](docs/material-swaps.md#did-the-spring-winner-pass-the-atomistic-test). A different design reached 80.11% in the spring model used for search, then fell to 70.96% in the atomistic calculation. [See the shapes](examples/assembly/evolution.png).
 

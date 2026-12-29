@@ -3263,3 +3263,7 @@ The [wider travel check](compliance.md#what-changed-at-15) resolved all four blo
 ## 2026-12-29 · Calibrate the free rim on the unthinned gear
 
 The [reference test](sector-flex.md#how-does-the-reference-respond) initially exhausted the refinement limit at all five loads. Changing the numerical metric brought every residual below the target without loosening it. The unloaded energies differed by 0.242 eV, so we will also check the sensitivity to the initial relaxation. Both calibrations repeated on the Spark. The 38 focused checks included the displacement field, work, retention of failed probes and both comparison denominators. The 42-drawing panel remains conditional on finishing the Sectors evaluation first.
+
+## 2026-12-29 · Compare the shapes under load
+
+The [comparison of three drawings](lighter-gears.md#where-does-the-extra-motion-come-from) shows why testing recovery alone would miss a failure. Proposal 434 recovered after each release but bent past 40 millidegrees under load. The Spark rebuilt the 27 poses twice from 256,806 atom records and ran sixteen focused tests. We checked the nine load settings, both color modes, camera changes and image export separately.

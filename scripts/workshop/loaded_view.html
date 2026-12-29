@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Where a lighter gear bends · H16 · nanoLLM</title>
+<style>
+:root{--paper:#fafaf7;--ink:#142930;--muted:#485f68;--line:#b8c9c7;--subtle:#eaf0ee;--ok:#006657;--over:#a1391d;--track:#d6eae2;--cold:#376281;--mid:#33ae9a;--hot:#ffc354;--h:#dde7e1;--atom:#408783;--note:#34505d}
+@media(prefers-color-scheme:dark){:root{--paper:#0d181c;--ink:#f2f6f5;--muted:#aec1c6;--line:#43575b;--subtle:#192d31;--ok:#89e2c0;--over:#ffad91;--track:#27544b;--cold:#6d94c7;--mid:#53c8b5;--hot:#ffd476;--atom:#66c5b8;--h:#e4eff2;--note:#bacfd2}}
+*{box-sizing:border-box}
+body{font:16px/1.46 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);margin:0}
+main{max-width:1296px;margin:auto;padding:28px clamp(14px,3.2vw,44px)}
+a{color:var(--ok);text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.05rem,4.5vw,3.75rem)/1.09 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:clamp(1rem,1.76vw,1.34rem);font-weight:600;letter-spacing:-.03em}
+header>p{max-width:77ch;color:var(--muted);margin-top:.6rem}
+.kicker{font:600 .76rem/1.4 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--ok)}
+.folio{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:18px}
+button,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;cursor:pointer;min-height:38px;padding:6px 10px}
+button:hover,select:hover{background:var(--subtle)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button:disabled{opacity:.42;cursor:default}
+label{display:inline-flex;align-items:center;gap:5px}
+input{accent-color:var(--ok)}
+input[type=checkbox]{width:17px;height:17px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+.controls,.panel,.scale,.note,.folio,footer{font-size:.88rem;font-variant-numeric:tabular-nums}
+.controls{padding:13px 0;border-block:1px solid var(--line);margin:21px 0 16px}
+.controls,.scale,.panel,.parts,.meter,.bar,.step,.turn{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.step{flex:1;justify-content:flex-start}
+#load{font-weight:650;min-width:7.5rem}
+#label{color:var(--muted);margin-left:.25em}
+#pos{min-width:8rem;width:clamp(10rem,22vw,17rem)}
+.turn,.parts{gap:5px}
+.turn button{min-width:36px}
+#views{display:flex;gap:5px;flex-wrap:wrap}
+.panel{justify-content:space-between;margin:10px 0}
+.scale{gap:6px;color:var(--muted)}
+.scale i{width:90px;height:9px;display:inline-block;background:linear-gradient(90deg,var(--cold),var(--mid),var(--hot))}
+.scale b{font-weight:500;color:var(--ink)}
+#key{flex-wrap:wrap;display:flex;gap:9px;align-items:center}
+#key span::before{content:"";display:inline-block;width:10px;height:10px;background:var(--atom);border:1px solid var(--muted);border-radius:50%;margin-right:6px}
+#key span+span::before{background:var(--h)}
+[hidden]{display:none!important}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.8vw,38px)}
+article{min-width:0;padding:12px 0 16px;display:flex;flex-direction:column;gap:4px}
+article canvas{width:100%;height:auto;display:block;aspect-ratio:1;margin:.42rem 0}
+.volume,.annotate,.caption,.hint{color:var(--muted)}
+.volume,.annotate,.meter,.caption{font-variant-numeric:tabular-nums}
+.volume{font-size:.89rem}
+.annotate{font-size:.82rem;letter-spacing:.01em}
+.meter,.bar{justify-content:space-between}
+.meter{align-items:baseline;gap:2px 7px}
+.value{font-size:clamp(1.16rem,2.14vw,1.62rem);font-weight:520;letter-spacing:-.02em}
+.unit{font-size:.87rem;color:var(--muted);margin-left:.2em}
+.result{font-size:.91rem;font-weight:600;color:var(--ok)}
+.result.over{color:var(--over)}
+.range{margin-top:3px;position:relative;--value:0%;height:10px;background:var(--subtle)}
+.range:before{position:absolute;content:"";left:40%;width:40%;height:100%;background:var(--track)}
+.range:after{content:"";position:absolute;left:var(--value);width:4px;top:-3px;height:16px;transform:translateX(-50%);background:var(--ink);border-radius:2px}
+.range[data-over=true]:after{background:var(--over)}
+.ticks{height:20px;position:relative;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;top:0}
+.ticks span:nth-child(1){left:0}
+.ticks span:nth-child(2){left:40%;transform:translateX(-50%)}
+.ticks span:nth-child(3){left:80%;transform:translateX(-50%)}
+.ticks span:nth-child(4){right:0}
+.caption{font-size:.85rem}
+.note{color:var(--note);max-width:92ch;padding-block:.5rem}
+.hint{font-size:.82rem}
+footer{margin-top:14px;border-top:1px solid var(--line);padding-top:15px;color:var(--muted)}
+footer p{margin:0 0 .6rem}
+summary{cursor:pointer;color:var(--ok)}
+pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere;max-width:87ch}
+details{margin-top:.65rem}
+@media(max-width:740px){main{padding-top:20px}#grid{grid-template-columns:1fr;gap:0}article{border-bottom:1px solid var(--line);max-width:435px;width:100%;margin:auto;padding:18px 0 23px}article canvas{max-width:365px;align-self:center}.controls{gap:14px}.step{flex-basis:100%}.turn{flex-wrap:nowrap;flex-basis:100%;max-width:460px}#pos{flex:1;width:auto;min-width:5rem}.folio{margin-bottom:16px}article h2{font-size:1.25rem}.value{font-size:1.35rem}#label{margin-left:0}.panel{align-items:flex-start;flex-direction:column}.scale{font-size:.8rem}.scale i{width:77px}}
+@media(pointer:coarse){button,select,label{min-height:44px}.turn button{min-width:44px}}
+@media print{button,.controls,.parts,details{display:none}#grid{grid-template-columns:repeat(3,1fr)}article{break-inside:avoid}body{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<div class="folio"><span class="kicker">nanoLLM &nbsp;/&nbsp; H16 gear bodies</span><button id="export" type="button">Save figure</button></div>
+<header><h1>Where a lighter gear bends</h1>
+<p>The hub stays fixed. The rim must turn by 20–40 millidegrees under load and spring back when released. Both lighter gears came from the same starting design. How much material can go?</p></header>
+<div class="controls">
+<div class="step">
+<div class="turn">
+<button id="back" type="button" aria-label="Previous load">←</button>
+<input id="pos" type="range" min="0" max="8" value="1" aria-label="Load step">
+<button id="next" type="button" aria-label="Next load">→</button>
+</div>
+<div aria-live="polite" aria-atomic="true"><span id="load"></span><span id="label"></span></div>
+</div>
+<div id="views" role="group" aria-label="Camera">
+<button type="button" data-mode="core" aria-pressed="true">Spokes</button>
+<button type="button" data-mode="all" aria-pressed="false">Whole gear</button>
+<button type="button" data-mode="tilt" aria-pressed="false">Tilted</button>
+</div>
+</div>
+<div class="panel">
+<div class="scale" id="legend"><b>Atom displacement</b> 0 <i aria-hidden="true"></i> 4 pm</div>
+<div id="key" hidden><span>Carbon</span><span>Hydrogen</span></div>
+<div class="parts">
+<label>Color by <select id="field"><option value="motion">Displacement</option><option value="element">Element</option></select></label>
+<label><input id="showH" type="checkbox" checked> Hydrogen</label>
+<label><input id="gain" type="checkbox"> Enlarge displacement 80×</label>
+</div>
+</div>
+<div id="grid"></div>
+<p class="note" id="reading"></p>
+<p class="hint" id="hint"></p>
+<noscript>The static comparison is in <a href="flex.png">the figure</a>. The 115,154 Da pair passed. The 113,514 Da pair bent too far.</noscript>
+<footer>
+<p><a href="../../docs/lighter-gears.md#how-light-was-the-best-passing-pair">Test conditions</a> · <a href="../../reports/lighter-response.json">Measurements</a> · <a href="evolution.html">Earlier cuts</a></p>
+<p>Each mass includes the unchanged S8 driver, which is absent from these simulations. The 136,335.168 Da reference already has edited teeth. “Lightest pass” is relative to the tested pairs. Static AIREBO calculations at zero temperature do not measure how the gears mesh in motion.</p>
+<details><summary>How the readings relate to the atoms</summary>
+<p>Each image uses a separate measured state. The free interior and rotating rim start from the previous step. Absolute deflection uses the initial unloaded angle of each gear. We measure the return of the rim and the largest remaining displacement of any atom at each release. The starting design is named updated 240317. Its descendants are 240317-refresh-296 and 240317-refresh-434. The latter two are independent branches.</p>
+<p>Colors measure distance from each atom’s first unloaded position. A picometer is 0.01 Å. For visibility the display can multiply the displacements by 80. It keeps the original sizes of the atoms and the measured numbers. The atom symbols are drawn to show the structure, with smaller circles for hydrogen. Original coordinates for the display are rounded to 0.001 Å, displacements to 0.000001 Å or finer. The readings use full precision.</p>
+</details>
+<details><summary>Source and reuse</summary>
+<p>Derived from Tom Moore’s Diamond Machine Parts. New measurement data © nanoLLM contributors under CC BY 4.0. The original parts retain the following notice.</p>
+<pre>{{NOTICE}}</pre></details>
+</footer>
+</main>
+<template id="column"><article>
+<h2></h2><p class="volume"></p>
+<canvas width="780" height="780" role="img"></canvas>
+<div class="meter"><span><span class="value"></span><span class="unit">mdeg</span></span><span class="result"></span></div>
+<div class="range" aria-hidden="true"></div><div class="ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>50</span></div>
+<p class="caption"></p><p class="annotate"></p>
+</article></template>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const info = JSON.parse($("data").textContent);
+const names = ["Starting gear", "Lightest pass", "Lighter variant"];
+const tags = ["Updated 240317", "Proposal 296", "Proposal 434"];
+const colors = window.matchMedia("(prefers-color-scheme: dark)");
+const words = ["Initial equilibrium","First forward load","First release","First reverse load","Second release","Second forward load","Third release","Second reverse load","Final release"];
+let camera = "core";
+const fmt = new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+const signed = (v,d=0)=>(v>0?"+":v<0?"−":"")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+let paint;
+const textColor = name => paint.getPropertyValue("--"+name).trim();
+function decode(raw,scale) {
+  const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(raw) : Uint8Array.from(atob(raw),s=>s.charCodeAt(0));
+  if (!scale) return bytes;
+  const d = new DataView(bytes.buffer);
+  return Float64Array.from({length:bytes.length/2},(_,i)=>d.getInt16(2*i,true)/scale);
+}
+function rgb(key) {
+  const hex = textColor(key).slice(1);
+  return [0,2,4].map(i=>parseInt(hex.slice(i,i+2),16));
+}
+function ramps(){
+  const cold=rgb("cold"), mid=rgb("mid"), hot=rgb("hot");
+  const palette = Array.from({length:201},(_,i)=>{
+    const first=i<100, a=first?cold:mid, b=first?mid:hot, t=first?i/100:(i-100)/100;
+    return a.map((v,c)=>v+(b[c]-v)*t);
+  });
+  palette.push(rgb("atom"),rgb("h"));
+  return palette;
+}
+const series = info.shapes.map((q,i)=>{
+  const card=$("column").content.firstElementChild.cloneNode(true);
+  $("grid").appendChild(card);
+  const find=selector=>card.querySelector(selector), mass=fmt.format(q.mass/1000)+" Da";
+  const saving=(100*(1-q.mass/info.reference)).toFixed(2)+"%";
+  find("h2").textContent=names[i];
+  find(".volume").textContent=mass+" per pair  ·  "+saving+" lighter";
+  find(".annotate").textContent=tags[i]+"  ·  "+fmt.format(q.n)+" sites";
+  const z=decode(q.species);
+  const base=decode(q.frames[0].xyz,q.frames[0].scale);
+  if (base.length!==q.n*3 || z.length!==q.n) throw Error("Bad atom count");
+  return {find,q,canvas:find("canvas"),base,z,mass,saving,i};
+});
+function pose(){
+  const index=Number($("pos").value);
+  const load=series[0].q.frames[index].load;
+  return {index,load,full:camera!=="core",tilt:camera==="tilt",gain:$("gain").checked?80:1,
+          h:$("showH").checked,field:$("field").value==="motion"};
+}
+// Orthographic sphere rendering. The z-buffer resolves overlap of individual atoms.
+// The rim clamp and the hub are part of the input geometry, with no fitted rotation here.
+function render(item,s,palette){
+  const Math=window.Math;
+  const {q,canvas,z,base}=item,W=canvas.width;
+  const ctx=canvas.getContext("2d"), img=ctx.createImageData(W,W), pix=img.data;
+  const depth=new Float32Array(W*W).fill(-1e6);
+  const f=q.frames[s.index],delta=f.cache??=(s.index?decode(f.xyz,f.scale):new Float64Array(base.length));
+  const unit=W/(s.full?119:85);
+  const tilt=s.tilt?0.84:0, cos=Math.cos(tilt),sin=Math.sin(tilt);
+  const radius=(W/2-3)**2;
+  for(let i=0;i<q.n;i++){
+    if(!s.h&&z[i]===1)continue;
+    const k=i*3,dx=delta[k],dy=delta[k+1],dz=delta[k+2];
+    const x=base[k]+s.gain*dx,y=base[k+1]+s.gain*dy,h=base[k+2]+s.gain*dz;
+    const X=W/2+x*unit,Y=W/2-(y*cos-h*sin)*unit,Z=(h*cos+y*sin)*unit;
+    const r=(z[i]===1 ? .51 : .91)*unit, r2=r*r;
+    if(X+r<0||Y+r<0||X-r>=W||Y-r>=W)continue;
+    const level=s.field?Math.min(200,Math.round(5000*Math.hypot(dx,dy,dz))):z[i]===1?202:201;
+    const [a,b,c]=palette[level];
+    const left=Math.max(0,Math.floor(X-r)),right=Math.min(W-1,Math.ceil(X+r));
+    const top=Math.max(0,Math.floor(Y-r)),bottom=Math.min(W-1,Math.ceil(Y+r));
+    for(let j=top;j<=bottom;j++) {
+      const v=j+.5-Y, span=r2-v*v;
+      if(span<=0)continue;
+      for(let l=left;l<=right;l++) {
+        const u=l+.5-X,t=span-u*u;
+        if(t<=0||(!s.full&&(l-W/2)**2+(j-W/2)**2>radius))continue;
+        const w=Math.sqrt(t),id=j*W+l;
+        if(depth[id]>=Z+w)continue;
+        depth[id]=Z+w;
+        const diffuse=Math.max(0,(-.39*u-.46*v+.79*w)/r);
+        const spec=Math.max(0,(-.22*u-.25*v+.943*w)/r);
+        const specular=62*spec**18;
+        const light=(.52+.64*diffuse)*(.98+Math.min(.03,Math.max(-.1,Z/unit*.005)));
+        pix[id*4]=a*light+specular;
+        pix[id*4+1]=b*light+specular;
+        pix[id*4+2]=c*light+specular;
+        pix[id*4+3]=255;
+      }
+    }
+  }
+  // Local depth contrast makes the near and far walls of openings legible.
+  const step=Math.round(unit*1.1);
+  for(let y=step;y<W-step;y++)for(let x=step;x<W-step;x++){
+    const i=y*W+x,h=depth[i]+step*.45;
+    if(h< -1e4)continue;
+    const shade=1-.085*((depth[i-step]>h)+(depth[i-step*W]>h)+(depth[i+step]>h)+(depth[i+step*W]>h));
+    for(let c=0;c<3;c++)pix[i*4+c]*=shade;
+  }
+  ctx.putImageData(img,0,0);
+  canvas.setAttribute("aria-label",names[item.i]+", "+q.name+", "+fmt.format(q.n)+" atoms. "+words[s.index]+", "+signed(f.angle,4)+" millidegrees. "+(s.h?"Carbon and hydrogen. ":"Carbon only. ")+(s.field?"Color shows displacement from zero load. ":"Color shows element. ")+"Displacements at "+s.gain+" times actual size.");
+}
+function note(s){
+  if(!s.index)return "Unloaded equilibrium. Each gear sets its own zero. This includes relaxation of the interior after cutting.";
+  if(!s.load)return "All three rims return to within 0.2 millidegrees of zero. Each atom must also return to within 0.001 Å of its initial position.";
+  return "Proposal 296 is 7,544 Da lighter than its parent. Proposal 434 saves another 1,640 Da but bends past the 40 millidegree limit in both directions.";
+}
+function outcome(f,s){
+  if(!s.index)return "Unloaded";
+  if(!s.load)return Math.abs(f.angle)<=info.recovery&&f.shift<=info.travel?"Returned":"Return failed";
+  const travel=Math.sign(s.load)*f.angle;
+  return travel>info.band[1]?"Too flexible":travel<info.band[0]?"Too stiff":"In range";
+}
+function dataLabel(f,s){
+  if(!s.index)return "Zero for this gear";
+  return s.load?"Farthest atom moved "+(100*f.shift).toFixed(3)+" pm":"Residual motion "+f.shift.toFixed(7)+" Å";
+}
+function refresh(){
+  paint=getComputedStyle(document.documentElement);
+  const s=pose(), palette=ramps();
+  $("back").disabled=s.index===0; $("next").disabled=s.index===8;
+  $("pos").setAttribute("aria-valuetext",words[s.index]);
+  $("label").textContent=words[s.index]+" · "+(s.index+1)+"/9";
+  $("load").textContent=signed(s.load)+" pN nm";
+  $("reading").textContent=note(s);
+  $("hint").textContent=(s.full?"Complete follower in an 11.9 nm field. ":"The circular crop spans 8.5 nm. It excludes the tooth tips. ")+(s.gain===1?"True displacements. ":"Displacements enlarged 80×. ")+(s.load?"The shaded band is the target for absolute rotation. ":"Check the return after each load. ")+"One millidegree (mdeg) is 0.001°. All three views use the same scale.";
+  $("legend").hidden=!s.field;$("key").hidden=s.field;
+  $("key").lastElementChild.hidden=!s.h;
+  for(const btn of document.querySelectorAll("[data-mode]"))btn.setAttribute("aria-pressed",String(btn.dataset.mode===camera));
+  for(const item of series){
+    const {find,q}=item,f=q.frames[s.index],result=outcome(f,s);
+    find(".value").textContent=signed(f.angle,s.load?3:6);
+    find(".result").textContent=result;
+    const over=["Too flexible","Too stiff","Return failed"].includes(result);
+    find(".result").classList.toggle("over",over);
+    find(".caption").textContent=dataLabel(f,s);
+    find(".range").style.setProperty("--value",Math.min(100,Math.abs(f.angle)*2)+"%");
+    find(".range").dataset.over=String(over);
+    find(".range").hidden=find(".ticks").hidden=!s.load;
+    render(item,s,palette);
+  }
+}
+function change(delta){
+  $("pos").value=String(Math.min(8,Math.max(0,Number($("pos").value)+delta)));
+  refresh();
+}
+$("back").onclick=()=>change(-1);
+$("next").onclick=()=>change(1);
+$("pos").oninput=refresh;
+for(const id of ["gain","showH","field"])$(id).onchange=refresh;
+for(const btn of document.querySelectorAll("[data-mode]"))btn.onclick=()=>{camera=btn.dataset.mode;refresh()};
+if(colors.addEventListener)colors.addEventListener("change",refresh);
+function saveFigure(){
+  const out=document.createElement("canvas"),s=pose();
+  out.width=1800;out.height=954;
+  const g=out.getContext("2d"),ink=textColor("ink"),muted=textColor("muted"),ok=textColor("ok");
+  function text(x,y,value,size,color=ink,weight=400,align="left"){
+    g.font=weight+" "+size+"px sans-serif";g.fillStyle=color;g.textAlign=align;g.fillText(value,x,y);
+  }
+  function line(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+  line(0,0,out.width,out.height,textColor("paper"));
+  text(50,56,"Where a lighter gear bends",42,ink,600);
+  text(50,101,signed(s.load)+" pN nm   /   "+words[s.index]+"   /   "+(s.load?"Target 20–40 millidegrees":"Relative to the first unloaded position"),26,muted);
+  text(1748,54,"nanoLLM    /    H16",25,ok,600,"right");
+  if(s.field){
+    text(1470,100,"Atom displacement    0",22,muted,400,"right");
+    const gradient=g.createLinearGradient(1488,0,1670,0);
+    for(const [loc,k] of [[0,"cold"],[.5,"mid"],[1,"hot"]])gradient.addColorStop(loc,textColor(k));
+    line(1488,86,182,13,gradient);
+    text(1748,100,"4 pm",22,muted,400,"right");
+  }else text(1748,100,s.h?"Teal carbon    /    Pale hydrogen":"Carbon only",22,muted,400,"right");
+  line(50,125,1700,2,textColor("line"));
+  for(const item of series){
+    const {q,i}=item,center=320+580*i,f=q.frames[s.index];
+    const result=outcome(f,s),warn=["Too flexible","Too stiff","Return failed"].includes(result);
+    text(center,174,names[i],31,ink,600,"center");
+    text(center,211,item.mass+"   ·   "+item.saving+" lighter",23,muted,400,"center");
+    g.drawImage(item.canvas,center-258,233,516,516);
+    text(center,795,signed(f.angle,s.load?3:6)+" mdeg   /   "+result,29,warn?textColor("over"):ok,600,"center");
+    text(center,832,tags[i]+"   ·   "+fmt.format(q.n)+" sites",23,muted,400,"center");
+  }
+  line(50,858,1700,2,textColor("line"));
+  const length=5160/(s.full?119:85);
+  line(50,889,length,3,ink);line(50,883,3,14,ink);line(50+length-3,883,3,14,ink);
+  text(63+length,898,"1 nm",21);
+  text(221,898,(s.full?(s.tilt?"Tilted view":"Whole gear"):"Spokes, cropped")+"   /   "+(s.h?"C and H":"C only")+"   /   "+(s.gain===1?"True displacements":"80× displacement")+"   /   Pair mass vs 136,335 Da. Only the follower is loaded.",22,muted);
+  text(50,932,"AIREBO static simulation    ·    Derived from Tom Moore’s Diamond Machine Parts    ·    github.com/NTitterton/atompile",21,muted);
+  out.toBlob(blob=>{
+    if(!blob)return;
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="H16-flex-"+s.index+"-"+camera+".png";a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),0);
+  },"image/png");
+}
+$("export").onclick=saveFigure;
+refresh();
+</script>
+</body>
+</html>

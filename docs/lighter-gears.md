@@ -99,6 +99,20 @@ On seed 240317 the refreshed map found a passing design 4,623.409 Da lighter tha
 
 The optimizer used 27,155 energy and force evaluations in one pass, excluding fresh verification calls. None of the 108 points lost an original bond or showed an additional contact inside the inner distance limit. The largest torque discrepancy on the nine resolved drawings was 0.067 pN nm. The largest on a blocked drawing exceeded 5,950 pN nm. These are static checks of an isolated follower. We have not measured how much torque this lightweight pair delivers in motion.
 
+## Where does the extra motion come from?
+
+[![Three atomistic drawings at +1,000 pN nm. The starting gear turned 26.970 millidegrees, the lightest pass turned 37.537 and the lighter variant turned 41.650.](../examples/assembly/flex.png)](../examples/assembly/flex.html)
+
+The two variants in the middle and on the right came from the **same** gear on the left. Both still have [direct carbon paths](body-topology.md#where-did-the-spokes-go) from all six spoke sections to the hub. In proposal 434 the lower opening extends farther into the central body. Other sites changed too. This comparison alone cannot assign the extra 4.11 millidegrees to one feature.
+
+In the [interactive comparison](../examples/assembly/flex.html), try the first reverse load and then the next release. Both variants return close to zero, including the one that went too far under load. Color gives the displacement of each atom from its initial unloaded position in picometers. The scale is common to all three. The optional 80× view multiplies displacement vectors for visibility. No intermediate states were simulated for the display.
+
+Open the file in a local checkout. The [builder](../scripts/workshop/loaded_view.py) checks the three load sequences against the force reports and regenerates the image data from 27 stored equilibria. Positions are rounded to the nearest 0.002 Å for display. Loaded displacements have a rounding error of at most 0.000001 Å per component and released ones at most 0.000000005 Å. The angles and scores use the unrounded data.
+
+```sh
+python scripts/workshop/loaded_view.py --original runs/cycle --lighter runs/lighter --verify
+```
+
 ## How did we check the load?
 
 A [second calculation](../reports/lighter-response-audit.json) put all 1,046,205 position and force records back in the follower’s local order. The largest change in potential energy was below $6 \times 10^{-10}$ eV and the largest change in a force component was below $5 \times 10^{-14}$ eV/Å. Both calculations used the same force field and host. Agreement verifies the bookkeeping even when a solver has reached its travel limit.
