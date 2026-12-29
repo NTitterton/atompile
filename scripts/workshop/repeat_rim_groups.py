@@ -1,7 +1,8 @@
-"""Recheck a completed range of Small Rim groups while the other groups run.
+"""Measure or recheck one range of Small Rim groups.
 
-This helper only populates the same repeat cache as small_rim_drive.py.
-The full repeat, two inventories and archive comparisons remain mandatory.
+Supply disjoint ranges for simultaneous runs of the same phase. All
+results go through small_rim_drive.visit. A final complete pass through
+both phases must still check the inventories and compare every launch.
 """
 
 import argparse
@@ -11,7 +12,9 @@ from pathlib import Path
 from nanollm.workshop import small_rim_drive as m
 
 
-def repeat(plan_hash, root, start, end, reserve, workers):
+def segment(plan_hash, root, start, end, reserve, workers, phase):
+    if phase not in m.STAGES:
+        raise ValueError("Invalid phase")
     if root.is_symlink() or any((root / k).is_symlink() for k in m.STAGES):
         raise ValueError("Invalid launch storage")
     plan, stamp = m.identity(plan_hash, simulate=True)
@@ -29,24 +32,38 @@ def repeat(plan_hash, root, start, end, reserve, workers):
     ):
         raise ValueError("Invalid group range or worker count")
     selected = jobs[start:end]
-    for key in selected:
-        if key not in old:
-            path = root / "measure" / m.name(key)
-            if path.is_symlink() or not path.is_file():
-                raise ValueError("Incomplete first run in the selected range")
-    (root / "repeat").mkdir(exist_ok=True)
+    if phase == "repeat":
+        for key in selected:
+            if key not in old:
+                path = root / "measure" / m.name(key)
+                if path.is_symlink() or not path.is_file():
+                    raise ValueError("Incomplete first run in the selected range")
+    (root / phase).mkdir(exist_ok=True, parents=True)
     m.f.budget(root, reserve, 90_000_000)
 
     def check(key):
-        return m.visit(root, "repeat", key, stamp, reserve, old)
+        return m.visit(root, phase, key, stamp, reserve, old)
 
     count = 0
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for i, steps in enumerate(pool.map(check, selected), 1):
             count += steps
             if not i % 8 or i == len(selected):
-                print("rechecked", i, "of", len(selected), "groups", count, "steps", flush=True)
+                print(
+                    "rechecked" if phase == "repeat" else "measured",
+                    i,
+                    "of",
+                    len(selected),
+                    "groups",
+                    count,
+                    "steps",
+                    flush=True,
+                )
     return count
+
+
+def repeat(plan_hash, root, start, end, reserve, workers):
+    return segment(plan_hash, root, start, end, reserve, workers, "repeat")
 
 
 def main():
@@ -57,8 +74,9 @@ def main():
     parser.add_argument("--end", type=int, required=True, help="First group to leave out")
     parser.add_argument("--reserve-gb", type=float, default=10)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--phase", choices=m.STAGES, default="repeat")
     a = parser.parse_args()
-    repeat(a.plan, a.root, a.start, a.end, a.reserve_gb, a.workers)
+    segment(a.plan, a.root, a.start, a.end, a.reserve_gb, a.workers, a.phase)
 
 
 if __name__ == "__main__":

@@ -3641,3 +3641,7 @@ Rebuilt all [32 subsets of the winning repair](five-chains.md) on the Spark. Onl
 ## 2026-12-29 · Trace the winning repair to individual sites
 
 Drew the [five chains](five-chains.md) from the H16 stock lattice. The full repair removed 26 hydrogen caps and added 26 carbons and 36 hydrogens. Shared atoms, cut bonds and restored atoms reproduce the 30 accepted graphs exactly. Three Spark tests checked the subset drawings, positions and cap counts. Also exercised all 32 selections in the offline preview. The figure shows the previously measured full repair.
+
+## 2026-12-29 · Divide the finer Small Rim measurements
+
+Extended the [range helper](small-rim.md) to measure disjoint parts of the 1.25 fs grid. The full inventory, original control launches and independent repeat are still required. Seven tests passed on the Spark, including an out-of-order measurement, an early repeat and the final complete passes.

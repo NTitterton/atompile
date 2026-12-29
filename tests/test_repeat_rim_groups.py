@@ -65,3 +65,23 @@ def test_preflight(helper, tmp_path):
     with pytest.raises(ValueError, match="storage"):
         mod.repeat(m.SEAL, tmp_path, 0, 1, 1, 1)
     assert simulated == []
+
+
+def test_two_separate_first_passes(helper, tmp_path):
+    mod, keys, stamp, simulated = helper
+    m = mod.m
+    with pytest.raises(ValueError, match="Invalid phase"):
+        mod.segment(m.SEAL, tmp_path, 0, 3, 1, 1, "extra")
+    tail = mod.segment(m.SEAL, tmp_path, 2, 3, 1, 1, "measure")
+    assert tail > 0 and simulated == [keys[2]]
+    with pytest.raises(ValueError, match="Incomplete"):
+        mod.repeat(m.SEAL, tmp_path, 1, 3, 1, 1)
+    assert mod.repeat(m.SEAL, tmp_path, 2, 3, 1, 1) == tail
+    assert mod.segment(m.SEAL, tmp_path, 0, 2, 1, 1, "measure") > 0
+    assert simulated == [keys[2], keys[2], keys[1]]
+    m.run(m.SEAL, tmp_path, "measure", 1, 2)
+    assert len(simulated) == 3
+    m.run(m.SEAL, tmp_path, "repeat", 1, 1)
+    assert simulated[3:] == keys[:2]
+    for phase in m.STAGES:
+        m.inventory(tmp_path, phase, keys, m.previous())
