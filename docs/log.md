@@ -3605,3 +3605,7 @@ The [six batch arrangements](ranking-batches.md#what-changed-when-we-grouped-the
 ## 2026-12-29 · Reinforce a light gear that bent too far
 
 Three of 18 [measured reinforcements](reinforce.md#how-much-material-did-the-lightest-pass-need) passed two cycles under the rigid rim. The lightest pair weighed 113,836.780 Da, a 16.50% saving. It came from an engineering search that restored 26 carbon sites to the result of the gain rule. Five drawings failed. Eight reached a numerical angle limit and two stopped after three points. Both passes through the force audit covered 1,380,408 atomic records across 150 states on the Spark. Fix a separate travel check for all ten unresolved drawings and the lightest pass.
+
+## 2026-12-29 · Commit the sixteen-tooth proposals
+
+Before measuring any Whole Pattern test contacts, freeze all [4,800 GPT-OSS drawings](whole-pattern.md#what-did-the-models-submit-before-measurement), 1,440 tester moves and six controls for each request. Two of the 940 distinct model drawings also appeared among the controls. The Spark recovered the actions from the same archived scores a second time. A separate replay from the exported adapters will check generation.

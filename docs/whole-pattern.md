@@ -212,3 +212,15 @@ The table covers the 1,024 **training** requests. A digit match means the same c
 All model proposals met the balance requirement, but **none reproduced a complete training target**. Supervision increased the fraction of correct digits while making the gears worse on both costs. The reward-based branches reduced both costs below the base model. Neither reached the simple register control. Both stopped using cut 2 in every seed. The tester chose load 7, the negative load with the largest magnitude, on 3,065 of 3,072 requests.
 
 The 480 test requests are separate. Retain all policies, including the ones that struggled on training. The main comparison remains self-play against supervision on the maximum cost over all eight signed loads.
+
+## What did the models submit before measurement?
+
+The [sealed proposals](../reports/pattern-choices.json) contain 4,800 full drawings from ten designers and 1,440 load selections from three testers. The ten designers used **940 distinct patterns**. Each supervised player used 171–198 different words across its 480 prompts. The uniform-opponent players used 103–144, self-play used 86–98 and the unchanged checkpoint used 82. The six fixed and lookup rules together used 77 words, including two also proposed by models.
+
+No decision tied for first place in the [322,560 saved logits](../reports/pattern-logits.json.gz) after applicable subtractions. Both reward-based branches avoided cut 2 at every tooth in every seed. The testers chose the negative load of largest magnitude 1,435 times and the next smaller negative load five times. A check in a second process recovered all choices from the recorded readouts. The test measurements do not enter these choices.
+
+```sh
+FIT=$(shasum -a 256 reports/pattern-fit.json | cut -d' ' -f1)
+python scripts/workshop/pattern_players.py --fit "$FIT" --models "$WORK/whole-models" \
+  --output "$WORK/whole-choices" --checkpoints "$CHECKPOINTS" --verify
+```
