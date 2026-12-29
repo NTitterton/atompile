@@ -162,3 +162,55 @@ After all three evaluation panels finish, the first command verifies the physica
 python scripts/workshop/rebuild_report.py --seal "$FINAL"
 python scripts/workshop/rebuild_report.py --seal "$FINAL" --verify
 ```
+
+## Restore a measured start as atoms
+
+The [archive builder](../scripts/workshop/pack_rebuild.py) stores the two intact rotors and three cut versions. There is one record per local graph in `rotors/geometry`. A different installation, rotation or seating phase uses the same local graph. The [reader](../src/atompile/rebuild_geometry.py) identifies the recurring rows on both intact graphs, applies each cut, adds the missing hydrogens and compares the result to every stored bond, coordinate and original atom index.
+
+| Rotor | Mask | Atoms removed | Hydrogen caps added | Atoms left |
+| --- | ---: | ---: | ---: | ---: |
+| S8 | 0 | 0 | 0 | 4,518 |
+| S8 | 128 | 96 | 40 | 4,462 |
+| S8 | 832 | 264 | 104 | 4,358 |
+| H16 | 0 | 0 | 0 | 11,882 |
+| H16 | 963 | 928 | 320 | 11,274 |
+
+The draft has 15,792 atoms. With the same follower, D has 15,736 and F has 15,632. A cap sits 1.095 Å along the broken bond from the surviving carbon toward its deleted neighbor. Both endpoints refer to the **intact rotor's local site numbers**. The combined bond list indexes positions in the finished driver followed by the finished follower.
+
+For a completed archive use `rotors/geometry`, `games/train` and `measurements/train` to reconstruct a training launch. The following example uses the archive and digest from a local build. It needs no Torch, external CAD files, compiler or checkpoint.
+
+```python
+import json
+from pathlib import Path
+
+from atompile import rebuild_geometry as geometry
+from atompile.snapshot import Snapshot
+
+pin = json.loads(Path("reports/rebuild-dataset.json").read_bytes())["sha256"]
+db = Snapshot("artifacts/experiments/rebuild", sha256=pin)
+drawings = geometry.Drawings.from_tables(db)
+site, trial = geometry.read(db, "train", 0, "D", "torque", "cold_reverse")
+if trial["status"] != "unseated":
+    state = drawings.launch(site, trial)
+    print(state["positions_angstrom"].shape, state["bond_index"].shape)
+    # With the optional ase dependency
+    atoms, bonds = drawings.ase(site, trial)
+```
+
+Each atom has a `component`, `site` on that finished component and `source_site` on the intact graph. New caps have `source_site = -1`. Every other atom has `cap_from = cap_toward = -1`. Velocities are in Å/ps before conversion to ASE units. Cold starts have zero angular velocity on both shafts. A moving driver starts at one pitch per specified pitch time, with sign set by the load. The follower starts at half its speed in the opposite direction. Each spins about its own axis.
+
+The seating phase comes from the measurement. An unseated machine has no measured starting pose. The reader refuses to invent one. The two drives can share the same launch geometry and still have different dynamics and different outcomes. These are rigid rotor initial conditions. The trajectories do not simulate covalent bond motion.
+
+### How to verify the archive
+
+A full build also needs the original Shims `measurements/train` table and the raw Rebuild receipts. After scoring, use a new output directory. The two audits each restore the compressed records into a separate temporary directory. They check the stored decisions against the fit and score reports, reconstruct the caps and verify the moments of inertia in the torque measurements.
+
+```sh
+atompile download shims --table games train --table measurements train --limit-mb 40
+python scripts/workshop/pack_rebuild.py build
+DATA=$(python -c 'import json; print(json.load(open("reports/rebuild-dataset.json"))["sha256"])')
+python scripts/workshop/pack_rebuild.py audit --sha256 "$DATA"
+python scripts/workshop/pack_rebuild.py audit --sha256 "$DATA" --verify
+```
+
+Join on `id` and `candidate`, then specify a `drive` and `case` to recover one start. A and B collapse into one physical candidate if both corrections vanish. Later candidates then shift down by one position. Always look up the index in the game row. Training measurements reused from Shims keep their original `source_id` and `source_candidate`. Their raw measurements are in that release. The new receipt table contains only measurements made for Rebuild.

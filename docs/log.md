@@ -3055,3 +3055,9 @@ All 52 focused tests passed on the Spark CPU, including synthetic optimizer fork
 We tested the [paired analysis](rebuild.md#read-the-comparison) with artificial outcomes on all 384 fresh menus, including 11,520 rows of predictions, control decisions and tester actions. The test covered 384 draft screens, 384 grades, 32 refinements and 48 longer trials. A separate test makes the coarse winner lose on the finer grade. The retained choice stays in place and the measured loss enters the result.
 
 The CPU suite passed all 93 focused checks on the Spark. These include the two matched comparisons of S8 cuts, an exhaustive small permutation check of reassigned proposals, both energy denominators and the number of launches covered by each policy. These tests were in preparation for the conditional experiment. No performance measurement for Rebuild is available yet.
+
+## 2026-12-29 · Recover the installed machine from its graph and trial
+
+The [Rebuild geometry reader](rebuild.md#restore-a-measured-start-as-atoms) can reconstruct the two intact rotors and three variants from five local graphs, including every added hydrogen and the two endpoints of its original bond. The Spark matched 33,624 original Shims starts to the selected training games. The 16,812 pairs had identical seating phases across drives. Both moments of inertia in each torque record agreed with the atomic masses and distances to the axis.
+
+All 104 focused Rebuild checks passed, including the synthetic archive, shifted candidate indices when two actions coincide, cap identities, velocities, optional ASE conversion and rejection of damaged evidence. The comparison on the earlier records covers the draft and the first two actions. The remaining four physical alternatives and new evaluation sites have no measurements yet.
