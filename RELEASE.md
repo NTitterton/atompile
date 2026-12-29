@@ -159,6 +159,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [fixed-torque](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-torque) | 2,976 constant-torque starts, drive and brake work, both shaft angles and speeds, contact forces and timing checks |
 | [motor-league](https://huggingface.co/datasets/nicktitterton/atompile/tree/motor-league) | [Replay training](docs/motor-league.md#build-offline-examples-for-the-same-game) and check 288 single-edit predictions, their measured outcomes and [reassigned repairs](docs/motor-league.md#did-the-editor-match-repairs-to-installations) |
 | [two-drives](https://huggingface.co/datasets/nicktitterton/atompile/tree/two-drives) | [Compare the two drives](docs/two-drives.md#did-the-additional-tooth-choices-help), inspect 111,104 launches or [play a simultaneous game](docs/two-drives.md#play-against-an-installation-tester) |
+| [shims](https://huggingface.co/datasets/nicktitterton/atompile/tree/shims) | [Compare six mountings](docs/shims.md#did-self-play-improve-the-mounting) on 95,376 starts or [challenge a designer](docs/shims.md#play-a-simultaneous-game) without a GPU |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |
@@ -167,6 +168,8 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [matched](https://huggingface.co/datasets/nicktitterton/atompile/tree/matched) | Compare questions with the same element patterns and different correct answers |
 
 The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/rival-policies) contains the CPU designers and testers. Use a [fixed load and speed](docs/rivals.md#stress-a-transmission-at-a-fixed-duty) to challenge your own installation. To train a language model on the game, [export just the worked repairs and preferences](docs/rivals.md#train-on-changes-that-worked-as-written) from Rivals.
+
+[Shim Players](https://huggingface.co/nicktitterton/nanollm/tree/shim-players) contains 12 GPT-OSS-120B adapters, about 22 MB including training records. Three seeds have four policies each. The default chooses a mounting after self-play. The tester selects one of eight starts. [Use a recorded choice, run a new prediction](docs/shims.md#pick-a-mounting-with-a-trained-adapter) or [check the fixed training rule](docs/shims.md#choose-a-mounting-for-a-new-installation).
 
 [Drive Selector](https://huggingface.co/nicktitterton/nanollm/tree/drive-selector) includes three GPT-OSS-120B adapters and their training records, about 5.16 MB in all. The default is self-play. Load the supervised or uniform-tester weights separately for comparisons. [Replay the predictions on CPU](docs/drive-selector.md#replay-the-selector-without-a-model) or [run a new menu on a GPU](docs/drive-selector.md#try-the-selector).
 
@@ -196,6 +199,7 @@ python scripts/download_experiments.py joint-design joint-head
 python scripts/download_experiments.py repairs repair
 python scripts/download_experiments.py motor-league motor-repair
 python scripts/download_experiments.py two-drives drive-selector
+python scripts/download_experiments.py shims shim-players
 atompile verify artifacts/experiments/robust --index reports/experiments.json
 python scripts/download_experiments.py --all --check-hub artifacts/checked-supplements.json
 ```

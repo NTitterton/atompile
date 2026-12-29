@@ -144,6 +144,12 @@ def bootstrap(n, seed):
     return np.random.default_rng(seed).integers(n, size=(8192, n))
 
 
+def selections(items, role):
+    return np.asarray(
+        [[a[role, s if role in ROLES else None]["action"] for _, a in items] for s in SEEDS]
+    )
+
+
 def summarize(items):
     """Average the three seeds at each installation before resampling installations."""
     n = len(items)
@@ -157,9 +163,7 @@ def summarize(items):
         elif role in game.CODES:
             picks = np.full((3, n), game.CODES.index(role))
         else:
-            picks = np.asarray(
-                [[a[role, s if role in ROLES else None]["action"] for _, a in items] for s in SEEDS]
-            )
+            picks = selections(items, role)
         hits = verdicts[np.arange(n), picks]
         joint = unit[np.arange(n), picks]
         scores[role] = joint.mean(0)
@@ -188,6 +192,82 @@ def summarize(items):
         uniform=float(scores["uniform"].mean()),
         paired=paired,
     )
+
+
+def repeats(panels):
+    """Pair each deployment with its original result, holding the set of sites fixed."""
+    # read() already checks both the installation and the selected action on every repeat.
+    masks = {}
+    values = {}
+    limits = {}
+    for name, items in panels.items():
+        verdicts = np.array([row["passed"] for row, _ in items], dtype=bool)
+        possible = verdicts.any(axis=1)
+        any_complete = verdicts.all(axis=2).any(axis=1)
+        limits[name] = dict(
+            complete_possible=int(any_complete.sum()),
+            incompatible=int((possible.all(axis=1) & ~any_complete).sum()),
+            impossible=int((~possible.all(axis=1)).sum()),
+            unavoidable=(~possible).sum(axis=0).tolist(),
+        )
+        masks[name] = {}
+        values[name] = {}
+        for role in DESIGNERS:
+            k = selections(items, role)
+            hits = verdicts[np.arange(len(items)), k]
+            masks[name][role] = hits.all(axis=2)
+            # Sum integer payoffs over the fitted seeds before comparing policies.
+            values[name][role] = (8 * hits.all(2) + hits.sum(2)).sum(0)
+
+    n_common = min(map(len, panels.values()))
+    survivors = {}
+    for role in DESIGNERS:
+        valid = np.logical_and.reduce([group[role][:, :n_common] for group in masks.values()])
+        survivors[role] = [np.flatnonzero(seed).tolist() for seed in valid]
+
+    pairs = (("league", "supervised"), ("league", "neighbors"), ("neighbors", "supervised"))
+    comparison = {}
+    for name, outcomes in values.items():
+        n = len(panels[name])
+        draws = bootstrap(n, 2731506)
+        comparison[name] = group = {}
+        for a, b in pairs:
+            observed = outcomes[a] - outcomes[b]
+            old = values["test"][a][:n] - values["test"][b][:n]
+            unit = 16 * len(SEEDS)
+            answer = group[f"{a}-{b}"] = dict(
+                gap=interval(observed / unit, draws),
+                better=int((observed > 0).sum()),
+                worse=int((observed < 0).sum()),
+                tied=int((observed == 0).sum()),
+            )
+            if name != "test":
+                answer.update(
+                    original=interval(old / unit, draws),
+                    shift=interval((observed - old) / unit, draws),
+                )
+    return dict(
+        matched_sites=n_common,
+        seeds=SEEDS,
+        survivors=survivors,
+        limits=limits,
+        comparisons=comparison,
+    )
+
+
+def show_repeats(out):
+    print(out["matched_sites"], "sites in every panel. All eight starts passed on every run at")
+    for role, groups in out["survivors"].items():
+        print(role, "  ".join(str(ids) for ids in (groups if role in ROLES else groups[:1])))
+    print("Fitted policies show separate lists in seed order", *out["seeds"])
+    print("Paired score difference and 90% interval. Shift uses the same original sites.")
+    for panel, group in out["comparisons"].items():
+        for key, item in group.items():
+            print(panel, key, "better/worse/tied", item["better"], item["worse"], item["tied"])
+            for field in ("original", "gap", "shift"):
+                if field in item:
+                    v = item[field]
+                    print(f"    {field:8} {v['mean']:+.5f}   [{v['low']:+.5f}, {v['high']:+.5f}]")
 
 
 def resolution(db):
@@ -250,6 +330,8 @@ def example(item, policy, seed):
 
 
 def show(out):
+    if "comparisons" in out:
+        return show_repeats(out)
     if "id" in out:
         print(out["id"], out["policy"], out["seed"], "chose", out["mounting"])
         print("Tester chose", out["tester"], out["drive"], out["case"])
@@ -291,6 +373,9 @@ def configure(sub):
     p.add_argument("--panel", choices=tuple(SIZES), default="test")
     scope = p.add_mutually_exclusive_group()
     scope.add_argument(
+        "--repeats", action="store_true", help="Match finer and longer runs to the original sites"
+    )
+    scope.add_argument(
         "--resolution", action="store_true", help="Compare 128 training games at 20 and 5 fs"
     )
     scope.add_argument(
@@ -309,6 +394,8 @@ def configure(sub):
 def run(args):
     if args.site is None and (args.policy or args.seed or args.request):
         raise ValueError("Choose a --site to set the designer, seed or output path")
+    if args.repeats and args.panel != "test":
+        raise ValueError("--repeats uses every test panel")
     if args.resolution and args.panel != "test":
         raise ValueError("--resolution only uses the training panel")
     if args.site is not None and args.site not in range(SIZES[args.panel]):
@@ -325,6 +412,8 @@ def run(args):
     db = Snapshot(folder, sha256=registry["shims"]["manifest"])
     if args.resolution:
         out = resolution(db)
+    elif args.repeats:
+        out = repeats(read(db))
     else:
         panel = read(db)[args.panel]
         if args.site is None:

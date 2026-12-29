@@ -4,7 +4,9 @@ The [first selector](drive-selector.md) had to pick one machine for **four** ins
 
 In [Shims](../configs/shims.json) the designer knows the starting tooth, mounting errors, pitch time, load and contact scale before assembly. It picks the adjustment once. The same build must then survive eight starts. A second GPT-OSS-120B policy tries to predict a start that will fail. Neither sees the other's move in advance.
 
-This changes what the designer knows and what the installer can do. Compare policies within this study. A better score here would not establish an improvement to an unadjustable machine.
+On 256 unseen installations, [self-play scored below supervision](#did-self-play-improve-the-mounting). Correcting the mounting using measured errors helped one design. The correction requires information that the earlier selector lacked.
+
+[Inspect the games](../examples/assembly/shims.html) · [Try a mounting on CPU](#choose-a-mounting-for-a-new-installation) · [AtomPile Shims](https://huggingface.co/datasets/nicktitterton/atompile/tree/shims) · [GPT-OSS players](https://huggingface.co/nicktitterton/nanollm/tree/shim-players)
 
 ## What the installer can change
 
@@ -124,11 +126,76 @@ python scripts/workshop/check_shim_precision.py --cache "$PREFIX/test" \
     --release artifacts/experiments/shim-players --verify
 ```
 
+## Did self-play improve the mounting?
+
+**No.** On 256 held-out installations, self-play scored **0.41089** and supervision scored **0.42285**. The difference was **−0.01196**, with a paired 90% interval of −0.02124 to −0.00326. Relative to supervision the mean score across seeds rose on 12 installations, fell on 40 and tied on 204. The result includes all predictions [committed before the simulations](https://github.com/NTitterton/atompile/commit/6ebec764f04e1f30d4a1d56952169ac629a43827).
+
+| Decision | Mean score | Passed all eight starts out of 256 |
+| --- | ---: | ---: |
+| 32 nearest training installations | 0.42969 | 27 |
+| Supervision, training against a uniform tester, or always E | 0.42285 | 23 |
+| Self-play | 0.41089 | 21, 22, 20 |
+| Unmodified GPT-OSS | 0.37769 | 18 |
+| Best fixed mounting in training, A | 0.37744 | 18 |
+| Choose with knowledge of every outcome | 0.51733 | 58 |
+
+**What helped mechanically?** E keeps B's register and corrects the two shaft errors. It raised the score from 0.37280 to 0.42285, a gain of 0.05005 (0.03003 to 0.07031). Ten installations passed every start with B, compared with 23 with E. The same correction changed A's score by −0.00220 and C's by −0.01538, both intervals spanning zero. The improvement depends on the underlying mounting. A fixed rule for selecting E still **uses the two measured errors**.
+
+**What did the players learn?** Reverse from rest under torque was the tester's first choice on every installation in every seed. With self-play designs, that start passed 25.39% of the time. A uniformly drawn start passed 73.97% of the time. The tester found a difficult start that an installer could also specify directly. Self-play's score relative to randomly reassigning its own letters across sites was −0.00210 (−0.00956 to +0.00499). These data give little evidence that the designer matched those letters to their installations.
+
+**How much room is there for a better policy?** Only 58 sites have a mounting that passes all eight starts. At 89 more, each start can pass with some mounting but none passes all eight. On the remaining 109, at least one start defeats all six choices. Reverse from rest under torque does so on 95 sites. Beating this limit requires changing what the designer can build or how the gear starts.
+
+The 32-neighbor rule scored 0.00684 above E (−0.01172 to +0.02588). It won on 24 sites, lost on 26 and tied on 206. Its apparent advantage over E is uncertain. Self-play scored 0.01880 below this rule (−0.03678 to −0.00098). The [complete results](../reports/shims.json) include all six letters, seed counts, both drive types, the second attention calculation and the expected score of uniform action selection. Intervals hold the three fits fixed and resample the 256 installations 8,192 times. Comparisons beyond self-play against supervision are secondary.
+
+### What survives a second run?
+
+Compare the same deployments before and after each change. The [repeat analysis](../src/atompile/shim_results.py) below uses only the two public test tables. It measures the self-play score minus supervision, with the difference across seeds averaged within each installation.
+
+| Change | Sites | Original gap on these sites | Gap after change | Shift in gap (90% interval) |
+| --- | ---: | ---: | ---: | ---: |
+| 5 to 2.5 fs maximum step | 32 | +0.01302 | +0.01367 | +0.00065 (−0.00195 to +0.00391) |
+| 16 to 48 pitches | 48 | −0.01259 | −0.02821 | −0.01563 (−0.03863 to +0.00087) |
+
+The 32-site subset already favored self-play at the original step. Comparing its finer result with the main 256-site result would confuse a change of sites with a change of solver settings. The longer run widens the gap in favor of E, although the interval on that change includes zero. Five installations passed all eight starts in each self-play seed on that run. E passed six and the lookup rule passed eight.
+
+On the **same 32 sites** with all three measurements, self-play passed every start in every panel at site 8 for every seed, plus site 25 for the last seed. E never did. The lookup rule did at sites 21 and 25, and A at sites 8, 21 and 25. These examples were identified after evaluation.
+
+Across all physical starts in the 32-site comparison, [21 of 768 speed decisions and 62 of 768 torque decisions changed](../reports/shim-sensitivity.json) at the finer step. The torque count fell by only two as 32 passes were lost and 30 gained. The late speed check failed in 48 of the 62 reversals and was the sole failed check in 23. The median absolute change in late speed among those 62 was 3.91 percentage points of target. A small change in a policy comparison can coexist with uncertain labels on individual machines.
+
+```sh
+atompile shims --download --repeats
+atompile shims --site 8 --policy league
+atompile shims --site 8 --panel endurance --policy supervised
+```
+
+`--repeats --json` adds the number of sites in each feasibility group, unavoidable failures by start and the paired change in each comparison. All site numbers are zero-based.
+
+### Three installations you can replay
+
+All examples use the same 15,792 atoms and 23,880 bonds. At a given site only the shaft positions and register change. The first site illustrates a tie. The other two show why different policies chose the same letter for different reasons. We picked the latter two after inspecting the results. These examples illustrate the test, and the full sample determines the comparison.
+
+- **Site 0.** Self-play chose E. Reverse from rest under torque exceeded the 8 nN limit (9.64 nN) and the minimum spacing fell to 0.67694 contact diameters. The lookup rule chose D, which passed this challenge but reached 10.14 nN going forward from rest. Both passed seven starts.
+- **Site 8.** All self-play seeds chose A, which passed all eight starts in all three panels. Supervision and lookup chose E. In reverse under torque with the gears already moving, E averaged 87.42% of requested speed over pitches 8–16, below the 90% cutoff. On the 48-pitch repeat it averaged 91.73% over pitches 24–48 and passed. These are separate trajectories with separately rounded step counts.
+- **Site 21.** The same three self-play policies chose E. Its peak reaction of 7.88 nN in forward motion from rest met the limit, but minimum spacing of 0.67461 contact diameters fell below 0.68. Lookup chose A, which passed all eight starts on all three panels.
+
+To compare the two choices at site 8, use a checkout with the Hub extra and a C11 compiler. The same `request.json` can be used at several durations. Use a new directory or file for each output.
+
+```sh
+atompile shims --download --site 8 --policy league --request a.json
+atompile shims --site 8 --policy supervised --request e.json
+nanollm drives runs/short-a --request a.json
+nanollm drives runs/short-e --request e.json
+nanollm drives runs/long-e --request e.json --panel endurance
+nanollm pose runs/short-e runs/closest-e --drive torque --case warm_reverse --at closest
+```
+
+Open `drives.html` in each run directory. The [pose command](two-drives.md#inspect-a-passing-and-a-failing-start) exports the closest pair and surrounding structure in `pair.mol`, with a separate list of original atom indices. We repeated the six above deployments at 16 pitches and both site 8 choices at 48 pitches on the Spark. All 64 verdicts, failure lists, peak reaction values and brake work values matched their stored measurements exactly.
+
 ## Run the mechanical panels
 
 The [schedule](../src/nanollm/workshop/shims.py) checks both independent draws against each other and the [earlier installation lists](../src/nanollm/workshop/two_drives.py). The repeats keep their original decisions and use the first 32 and 48 test installations. Each design at each site requires eight launches. When the rounded correction is zero in both directions the two corresponding action letters share the same measurements.
 
-| Panel | Installations | Pitches | Maximum step, fs | Distinct builds across panel | Launches planned |
+| Panel | Installations | Pitches | Maximum step, fs | Distinct builds across panel | Launches verified |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Train | 1,536 | 16 | 20 | 342 | 73,176 |
 | Test | 256 | 16 | 5 | 255 | 12,264 |
@@ -326,6 +393,36 @@ A designer who knew the results in advance could guarantee a positive payoff aga
 
 The [longer and finer training repeats](mounting-repeats.md) use the same training IDs. They compare 5 fs with 2.5 and 1.25 fs and measure two speed windows on each longer torque trajectory. These measurements remain separate from the supervised and self-play fits.
 
+## Choose a mounting for a new installation
+
+The [CPU lookup](../src/atompile/shim_lookup.py) uses the same training rule as the 32-neighbor comparison. It can suggest a mounting from your measurements without the base model or any test results. Install the package with the `hub` extra. Run in a fresh directory.
+
+```sh
+atompile suggest-shim --download --demo --request local.json
+atompile suggest-shim --input local.json --method best --request global.json
+nanollm drives runs/local --request local.json
+nanollm drives runs/global --request global.json
+```
+
+The demo uses a starting tooth of 0, a spacing error of +0.13 Å, an axial error of −0.34 Å, a 925 pN nm load and 42 ps per pitch. The nearest 32 installations recommend D. The best letter across all training installations is E. `--method fixed` considers only A–C and `--method adjusted` only D–F. `--json` gives the six historical mean scores, the selected request and, for the local rule, the 32 training IDs and squared distances. These means describe the training cases. Test the actual installation before relying on the choice.
+
+For your own case pass `--input` with this JSON shape. You can also give a complete `nanollm drives` request. The lookup ignores its choice of machine, preserves its installation and checks that any normalized fields agree. Use just the six physical inputs when editing.
+
+```json
+{
+  "start": 0,
+  "span_error_angstrom": 0.13,
+  "axial_error_angstrom": -0.34,
+  "load_pn_nm": 925,
+  "pitch_ps": 42,
+  "sigma_multiplier": 1.0
+}
+```
+
+The [installation range](../configs/rivals.json) covers teeth 0–7, spacing error ±0.23 Å, axial error ±0.92 Å, load 650–1,200 pN nm, pitch time 32–52 ps and contact scale 0.99–1.01. The rule compares the five continuous coordinates after normalizing by their respective half-ranges. It preserves the starting tooth for simulation. An exact tie goes to the first letter.
+
+On the demo, D and E each passed seven starts in fresh 5 fs simulations. D exceeded the reaction limit going forward from rest under torque (8.35 nN). E exceeded it in reverse from rest (11.17 nN) and violated clearance on the same start. The first self-play designer chose E, and its tester selected reverse from rest under torque. For this exact comparison use `--request local.json` with the adapter command below. Its own `--demo` flag draws a different installation.
+
 ## Check the policy results without a model
 
 The [standalone reader](../src/atompile/shim_results.py) uses two tables per comparison from the Shims release. Install the [base package](../README.md#run-the-gears-on-your-cpu) and the `hub` extra for downloads. A local copy also works offline without that extra. For a checkout without a Shims entry in `atompile find`, first build or download the release with an updated guide.
@@ -347,16 +444,16 @@ The final command reads only `games/train` and `games/resolution`. It reports ho
 
 ### Inspect individual starts
 
-The [game viewer](../scripts/workshop/shim_view.py) combines all 336 evaluation games and the 128 paired training games at both resolutions. Each row gives one mounting. Each cell gives the pass decision for a single start. Select a cell to see the failed checks, the coordinates and the original outcome for a repeat. On evaluation games the three designer buttons show the chosen mounting against the same tester. The tester always acts without seeing the designer's move.
+[Open the game viewer](../examples/assembly/shims.html) from a local checkout. It combines all 336 evaluation games and the 128 paired training games at both resolutions. Each row gives one mounting. Each cell gives the pass decision for a single start. Select a cell to see the failed checks, the coordinates and the original outcome for a repeat. On evaluation games the three designer buttons show the chosen mounting against the same tester. The tester always acts without seeing the designer's move.
 
 The [sensitivity script](../scripts/workshop/shim_sensitivity.py) asks which checks were violated when changing the step limit changed a verdict. This is a descriptive follow-up. It counts each distinct machine at each installation once. `any_failure` counts every failed check, so one changed start can appear several times. `only_failure` counts starts with exactly one failed check. Differences in physical readings cover changed verdicts where both runs completed. A failure category describes the recorded symptom. It does not identify the cause of the divergence.
 
-Once the Shims release appears in the installed guide, these commands retrieve the four small game and decision tables and three measurement tables, then build the inspection page locally. Run inside the source checkout.
+These commands retrieve the four small game and decision tables and three measurement tables, then build the inspection page locally. Run inside the source checkout.
 
 ```sh
 atompile shims --download
 atompile shims --resolution --download
-python scripts/workshop/shim_sensitivity.py --download
+python scripts/workshop/shim_sensitivity.py --download --verify reports/shim-sensitivity.json
 python scripts/workshop/shim_view.py
 python scripts/workshop/shim_view.py --verify
 ```
@@ -374,9 +471,21 @@ For each drive, match the installation, direction, starting speed and training s
 Each comparison has its own subset. A high delivered fraction on an easy subset can coexist with many failures elsewhere. Read the pass counts and work totals together. The code below uses only the test split of `games`, `decisions` and `measurements` after the public release.
 
 ```sh
-python scripts/workshop/shim_work.py --download --out energy.json
-python scripts/workshop/shim_work.py --verify energy.json
+python scripts/workshop/shim_work.py --download --verify reports/shim-work.json
 ```
+
+### Did it deliver more work per unit supplied?
+
+The [matched energy report](../reports/shim-work.json) compares self-play with E, the choice shared by supervision and uniform-tester training. Fractions divide total work delivered to the brake by total energy supplied on the same passing seed and start combinations.
+
+| Drive | Common passes / 3,072 | Sites | Self-play | E | Difference in percentage points (90% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prescribed speed | 2,912 | 256 | 68.683% | 70.155% | −1.471 (−1.766 to −1.193) |
+| Steady torque | 1,544 | 210 | 99.088% | 99.101% | −0.013 (−0.024 to −0.001) |
+
+At prescribed speed self-play delivered 0.33% more brake work but required 2.48% more supply. The torque difference was very small. When comparing self-play to the 32-neighbor rule, self-play delivered a larger fraction at prescribed speed (+1.350 points across 2,892 common passes) and a smaller fraction under torque (−0.036 points across 1,388). The lookup rule had more installations pass all eight starts. Selecting for passes alone can miss costs in the drive system.
+
+All values describe a rigid simulation. In particular, the high torque fractions cover starts that both machines completed successfully. A real motor, bearings, material losses and control electronics would require additional measurements.
 
 ## Pick a mounting with a trained adapter
 
@@ -390,6 +499,7 @@ nanollm drives artifacts/retry-shim --request artifacts/recorded-shim/request.js
 A new prediction requires the pinned checkpoint and the [verified adapter bundle](../src/nanollm/workshop/shim_package.py). The first seed, 2731503, always supplies the default self-play weights at the root of the bundle. This choice precedes the training results. All reported comparisons include **all three** seeds.
 
 ```sh
+python scripts/download_experiments.py shim-players
 python scripts/workshop/select_shim.py artifacts/shim-demo --demo
 python scripts/workshop/select_shim.py artifacts/shim-control \
   --request artifacts/shim-demo/request.json --policy supervised --seed 2731504
@@ -416,5 +526,7 @@ python scripts/workshop/export_shims.py audit --model-sha256 "$PLAYERS" --verify
 ```sh
 python scripts/workshop/replay_shim_players.py --model-sha256 "$PLAYERS"
 ```
+
+A [fresh GPU replay](../reports/shim-replay.json) on the Spark matched the hidden-state digest and all 23,552 logits and 3,328 decisions in **each** calculation. An independent run on the same host verified the report. In a one-prompt call on test site 0 the predictions still selected E and 7, but their logits differed from the recorded batch. The output for a single input can be sensitive even when the batch replay is exact.
 
 This check targets the recorded numerical stack, batch sizes and GPU. A different stack can change one score without changing the chosen letter. The check reports a mismatch in that case too. You do not need cached activations, training logs or the original simulation directories for this step.

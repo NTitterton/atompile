@@ -1,5 +1,5 @@
 {
-  "registry": "18571b00d8903667bc32a9b8dea4c954e6c56f0f361d271c7040ee9f44313f9a",
+  "registry": "36e9caeb6183d4c90453a749ee75512bd25279838e66a424bb1fa8fd718c281b",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "shims": {
+      "archive": "d65f5e6e44f5d00dd1857e1e759d73484ac5b8b6",
+      "public": "276baccdb3e964aa858c4935f5ada238bf95265b",
+      "files": 28,
+      "bytes": 44819991,
+      "git": 17,
+      "lfs": 11,
+      "manifest": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787",
       "license_file": "LICENSE.md"
     },
     "two-drives": {
@@ -360,6 +370,16 @@
       "git": 14,
       "lfs": 3,
       "manifest": "3a3427b852a7fdd028d98cc2d8e8e627ade4e886eca0b03186fd07ba8fc35a0c",
+      "license_file": "LICENSE"
+    },
+    "shim-players": {
+      "archive": "18d22a8e516a4a74026ceab4e2b61478fed0b382",
+      "public": "d14233bb717b7ed3950909cbb9db55599f304182",
+      "files": 43,
+      "bytes": 22044112,
+      "git": 22,
+      "lfs": 21,
+      "manifest": "ea39ee8cc8cbf2edd6bdaca160625976801647085544325a2fca78ef7b547b43",
       "license_file": "LICENSE"
     },
     "repair-reset": {

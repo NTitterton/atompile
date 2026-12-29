@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "shims": {
+      "kind": "dataset",
+      "sha256": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787",
+      "files": 28,
+      "bytes": 44819991
+    },
     "two-drives": {
       "kind": "dataset",
       "sha256": "ab62ead6c4ba0f931a4a6a4e511cec2693c1607e838eff516c01e6d31e18047f",
@@ -221,6 +227,13 @@
       "bytes": 5164176,
       "experiment": "gpt-oss-drive-selector-v1"
     },
+    "shim-players": {
+      "kind": "adapter",
+      "sha256": "ea39ee8cc8cbf2edd6bdaca160625976801647085544325a2fca78ef7b547b43",
+      "files": 43,
+      "bytes": 22044112,
+      "experiment": "gpt-oss-shim-players-v1"
+    },
     "repair-reset": {
       "kind": "adapter",
       "sha256": "ff2b0440fb27c29c50493ae9e488ae47bfdb79ae280cfdb43dd65ccfdcead793",
@@ -271,6 +284,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 1625,
-  "bytes": 11826606406
+  "files": 1696,
+  "bytes": 11893470509
 }

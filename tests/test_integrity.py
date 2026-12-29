@@ -212,7 +212,7 @@ def test_separate_experiment_index(tmp_path, capsys):
         files = {}
         for k in integrity.head_files(study):
             f = d / k
-            f.parent.mkdir(exist_ok=True)
+            f.parent.mkdir(parents=True, exist_ok=True)
             f.write_bytes(name.encode())
             files[k] = dict(bytes=f.stat().st_size, sha256=digest(f))
         manifest = d / "manifest.json"
@@ -244,6 +244,12 @@ def test_separate_experiment_index(tmp_path, capsys):
     with pytest.raises(ValueError, match=expected):
         integrity.verify_all(root, index=index)
     atomic_json(index, reference)
+    player = root / "shim-players/2731504/league/adapter_model.safetensors"
+    contents = player.read_bytes()
+    player.write_bytes(b"x" * len(contents))
+    with pytest.raises(ValueError, match="2731504/league"):
+        integrity.verify_all(root, index=index)
+    player.write_bytes(contents)
     (root / "cycle-head/selection.json").write_text("other")
     with pytest.raises(ValueError, match="selection"):
         integrity.verify_all(root, index=index)

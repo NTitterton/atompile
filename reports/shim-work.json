@@ -1,0 +1,1537 @@
+{
+  "script": "8ecf8094e6d4a321bd86c67301e53a17f3055fe62d5357eb7a8842d7ca1ce4af",
+  "dataset": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787",
+  "measurements": 16104,
+  "panels": {
+    "test": {
+      "speed": {
+        "supervised": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              972,
+              970,
+              974
+            ],
+            [
+              1002,
+              1002,
+              1002
+            ]
+          ],
+          "common_by_seed": [
+            971,
+            968,
+            973
+          ],
+          "shared": 2912,
+          "sites": 256,
+          "energy": {
+            "league": {
+              "load_ev": 128349.85035815812,
+              "supply_ev": 186872.18472652207,
+              "fraction": 0.6868322888502192
+            },
+            "reference": {
+              "load_ev": 127924.89484988339,
+              "supply_ev": 182347.50719426997,
+              "fraction": 0.7015445224243968
+            },
+            "fraction_delta": -0.014712233574177613,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.017659255604789714,
+              -0.011925224145759389
+            ]
+          }
+        },
+        "direct": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              972,
+              970,
+              974
+            ],
+            [
+              1002,
+              1002,
+              1002
+            ]
+          ],
+          "common_by_seed": [
+            971,
+            968,
+            973
+          ],
+          "shared": 2912,
+          "sites": 256,
+          "energy": {
+            "league": {
+              "load_ev": 128349.85035815812,
+              "supply_ev": 186872.18472652207,
+              "fraction": 0.6868322888502192
+            },
+            "reference": {
+              "load_ev": 127924.89484988339,
+              "supply_ev": 182347.50719426997,
+              "fraction": 0.7015445224243968
+            },
+            "fraction_delta": -0.014712233574177613,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.017659255604789714,
+              -0.011925224145759389
+            ]
+          }
+        },
+        "best": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              972,
+              970,
+              974
+            ],
+            [
+              1002,
+              1002,
+              1002
+            ]
+          ],
+          "common_by_seed": [
+            971,
+            968,
+            973
+          ],
+          "shared": 2912,
+          "sites": 256,
+          "energy": {
+            "league": {
+              "load_ev": 128349.85035815812,
+              "supply_ev": 186872.18472652207,
+              "fraction": 0.6868322888502192
+            },
+            "reference": {
+              "load_ev": 127924.89484988339,
+              "supply_ev": 182347.50719426997,
+              "fraction": 0.7015445224243968
+            },
+            "fraction_delta": -0.014712233574177613,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.017659255604789714,
+              -0.011925224145759389
+            ]
+          }
+        },
+        "neighbors": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              972,
+              970,
+              974
+            ],
+            [
+              995,
+              995,
+              995
+            ]
+          ],
+          "common_by_seed": [
+            964,
+            960,
+            968
+          ],
+          "shared": 2892,
+          "sites": 256,
+          "energy": {
+            "league": {
+              "load_ev": 127453.72141237778,
+              "supply_ev": 185535.71311088325,
+              "fraction": 0.686949802145135
+            },
+            "reference": {
+              "load_ev": 128264.02118420995,
+              "supply_ev": 190456.78802077717,
+              "fraction": 0.6734547112608948
+            },
+            "fraction_delta": 0.013495090884240168,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              0.00871280234002857,
+              0.018118407504391355
+            ]
+          }
+        },
+        "fixed": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              972,
+              970,
+              974
+            ],
+            [
+              877,
+              877,
+              877
+            ]
+          ],
+          "common_by_seed": [
+            865,
+            873,
+            872
+          ],
+          "shared": 2610,
+          "sites": 251,
+          "energy": {
+            "league": {
+              "load_ev": 116011.71470185019,
+              "supply_ev": 168804.45568366657,
+              "fraction": 0.6872550504191188
+            },
+            "reference": {
+              "load_ev": 117946.94288908703,
+              "supply_ev": 186111.09996788876,
+              "fraction": 0.6337448057071146
+            },
+            "fraction_delta": 0.05351024471200427,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              0.04976467847373768,
+              0.05711091668986291
+            ]
+          }
+        },
+        "base": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              972,
+              970,
+              974
+            ],
+            [
+              878,
+              878,
+              878
+            ]
+          ],
+          "common_by_seed": [
+            866,
+            874,
+            873
+          ],
+          "shared": 2613,
+          "sites": 251,
+          "energy": {
+            "league": {
+              "load_ev": 116186.85868939046,
+              "supply_ev": 169065.82352454436,
+              "fraction": 0.6872285377802739
+            },
+            "reference": {
+              "load_ev": 118132.58815746903,
+              "supply_ev": 186525.89890337244,
+              "fraction": 0.6333307538095084
+            },
+            "fraction_delta": 0.0538977839707655,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              0.050243435325879805,
+              0.057444296155493825
+            ]
+          }
+        }
+      },
+      "torque": {
+        "supervised": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              539,
+              547,
+              543
+            ],
+            [
+              546,
+              546,
+              546
+            ]
+          ],
+          "common_by_seed": [
+            512,
+            517,
+            515
+          ],
+          "shared": 1544,
+          "sites": 210,
+          "energy": {
+            "league": {
+              "load_ev": 53330.87775171507,
+              "supply_ev": 53821.55973509114,
+              "fraction": 0.9908831705028394
+            },
+            "reference": {
+              "load_ev": 53336.36108155423,
+              "supply_ev": 53820.24533993706,
+              "fraction": 0.9910092520885674
+            },
+            "fraction_delta": -0.00012608158572802175,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.00023928973230900042,
+              -1.4306607343633769e-05
+            ]
+          }
+        },
+        "direct": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              539,
+              547,
+              543
+            ],
+            [
+              546,
+              546,
+              546
+            ]
+          ],
+          "common_by_seed": [
+            512,
+            517,
+            515
+          ],
+          "shared": 1544,
+          "sites": 210,
+          "energy": {
+            "league": {
+              "load_ev": 53330.87775171507,
+              "supply_ev": 53821.55973509114,
+              "fraction": 0.9908831705028394
+            },
+            "reference": {
+              "load_ev": 53336.36108155423,
+              "supply_ev": 53820.24533993706,
+              "fraction": 0.9910092520885674
+            },
+            "fraction_delta": -0.00012608158572802175,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.00023928973230900042,
+              -1.4306607343633769e-05
+            ]
+          }
+        },
+        "best": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              539,
+              547,
+              543
+            ],
+            [
+              546,
+              546,
+              546
+            ]
+          ],
+          "common_by_seed": [
+            512,
+            517,
+            515
+          ],
+          "shared": 1544,
+          "sites": 210,
+          "energy": {
+            "league": {
+              "load_ev": 53330.87775171507,
+              "supply_ev": 53821.55973509114,
+              "fraction": 0.9908831705028394
+            },
+            "reference": {
+              "load_ev": 53336.36108155423,
+              "supply_ev": 53820.24533993706,
+              "fraction": 0.9910092520885674
+            },
+            "fraction_delta": -0.00012608158572802175,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.00023928973230900042,
+              -1.4306607343633769e-05
+            ]
+          }
+        },
+        "neighbors": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              539,
+              547,
+              543
+            ],
+            [
+              549,
+              549,
+              549
+            ]
+          ],
+          "common_by_seed": [
+            463,
+            458,
+            467
+          ],
+          "shared": 1388,
+          "sites": 203,
+          "energy": {
+            "league": {
+              "load_ev": 48300.573351493586,
+              "supply_ev": 48712.71600450029,
+              "fraction": 0.9915393210066827
+            },
+            "reference": {
+              "load_ev": 48446.613416061875,
+              "supply_ev": 48842.38398959239,
+              "fraction": 0.9918969849298338
+            },
+            "fraction_delta": -0.00035766392315106366,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.0005564136567682565,
+              -0.0001693969684543662
+            ]
+          }
+        },
+        "fixed": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              539,
+              547,
+              543
+            ],
+            [
+              525,
+              525,
+              525
+            ]
+          ],
+          "common_by_seed": [
+            410,
+            418,
+            416
+          ],
+          "shared": 1244,
+          "sites": 180,
+          "energy": {
+            "league": {
+              "load_ev": 44133.01904437898,
+              "supply_ev": 44443.01935156708,
+              "fraction": 0.9930247694303612
+            },
+            "reference": {
+              "load_ev": 44166.20335603553,
+              "supply_ev": 44477.86603119686,
+              "fraction": 0.9929928590786542
+            },
+            "fraction_delta": 3.191035170702072e-05,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.00023062854124832887,
+              0.0002891768699521346
+            ]
+          }
+        },
+        "base": {
+          "installations": 256,
+          "trials": 3072,
+          "passed_by_seed": [
+            [
+              539,
+              547,
+              543
+            ],
+            [
+              525,
+              525,
+              525
+            ]
+          ],
+          "common_by_seed": [
+            410,
+            418,
+            416
+          ],
+          "shared": 1244,
+          "sites": 180,
+          "energy": {
+            "league": {
+              "load_ev": 44133.01904437898,
+              "supply_ev": 44443.01935156708,
+              "fraction": 0.9930247694303612
+            },
+            "reference": {
+              "load_ev": 44166.238695303364,
+              "supply_ev": 44478.554454381505,
+              "fraction": 0.9929782844134816
+            },
+            "fraction_delta": 4.6485016879649343e-05,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.0002143217573763345,
+              0.00029990783474060365
+            ]
+          }
+        }
+      }
+    },
+    "refine": {
+      "speed": {
+        "supervised": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              119,
+              115,
+              122
+            ],
+            [
+              123,
+              123,
+              123
+            ]
+          ],
+          "common_by_seed": [
+            119,
+            114,
+            121
+          ],
+          "shared": 354,
+          "sites": 32,
+          "energy": {
+            "league": {
+              "load_ev": 15497.043847110377,
+              "supply_ev": 22578.108230999725,
+              "fraction": 0.6863747701338834
+            },
+            "reference": {
+              "load_ev": 15450.550832928919,
+              "supply_ev": 22110.88324732321,
+              "fraction": 0.6987758317976462
+            },
+            "fraction_delta": -0.012401061663762869,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.019913280437780116,
+              -0.005801287044853344
+            ]
+          }
+        },
+        "direct": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              119,
+              115,
+              122
+            ],
+            [
+              123,
+              123,
+              123
+            ]
+          ],
+          "common_by_seed": [
+            119,
+            114,
+            121
+          ],
+          "shared": 354,
+          "sites": 32,
+          "energy": {
+            "league": {
+              "load_ev": 15497.043847110377,
+              "supply_ev": 22578.108230999725,
+              "fraction": 0.6863747701338834
+            },
+            "reference": {
+              "load_ev": 15450.550832928919,
+              "supply_ev": 22110.88324732321,
+              "fraction": 0.6987758317976462
+            },
+            "fraction_delta": -0.012401061663762869,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.019913280437780116,
+              -0.005801287044853344
+            ]
+          }
+        },
+        "best": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              119,
+              115,
+              122
+            ],
+            [
+              123,
+              123,
+              123
+            ]
+          ],
+          "common_by_seed": [
+            119,
+            114,
+            121
+          ],
+          "shared": 354,
+          "sites": 32,
+          "energy": {
+            "league": {
+              "load_ev": 15497.043847110377,
+              "supply_ev": 22578.108230999725,
+              "fraction": 0.6863747701338834
+            },
+            "reference": {
+              "load_ev": 15450.550832928919,
+              "supply_ev": 22110.88324732321,
+              "fraction": 0.6987758317976462
+            },
+            "fraction_delta": -0.012401061663762869,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.019913280437780116,
+              -0.005801287044853344
+            ]
+          }
+        },
+        "neighbors": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              119,
+              115,
+              122
+            ],
+            [
+              122,
+              122,
+              122
+            ]
+          ],
+          "common_by_seed": [
+            118,
+            113,
+            120
+          ],
+          "shared": 351,
+          "sites": 32,
+          "energy": {
+            "league": {
+              "load_ev": 15352.905063412541,
+              "supply_ev": 22370.786879778872,
+              "fraction": 0.686292580851957
+            },
+            "reference": {
+              "load_ev": 15426.78333622124,
+              "supply_ev": 22849.792629422,
+              "fraction": 0.6751388770310897
+            },
+            "fraction_delta": 0.011153703820867333,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.0011467654103844039,
+              0.023418390851945466
+            ]
+          }
+        },
+        "fixed": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              119,
+              115,
+              122
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "common_by_seed": [
+            94,
+            97,
+            97
+          ],
+          "shared": 288,
+          "sites": 30,
+          "energy": {
+            "league": {
+              "load_ev": 12793.005956482626,
+              "supply_ev": 18643.198483554934,
+              "fraction": 0.6862023148960876
+            },
+            "reference": {
+              "load_ev": 12939.594416227468,
+              "supply_ev": 20224.120137266887,
+              "fraction": 0.6398100054985206
+            },
+            "fraction_delta": 0.046392309397567,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              0.03356552632207619,
+              0.058694272962322436
+            ]
+          }
+        },
+        "base": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              119,
+              115,
+              122
+            ],
+            [
+              100,
+              100,
+              100
+            ]
+          ],
+          "common_by_seed": [
+            94,
+            97,
+            97
+          ],
+          "shared": 288,
+          "sites": 30,
+          "energy": {
+            "league": {
+              "load_ev": 12793.005956482626,
+              "supply_ev": 18643.198483554934,
+              "fraction": 0.6862023148960876
+            },
+            "reference": {
+              "load_ev": 12954.389845150406,
+              "supply_ev": 20308.940469212568,
+              "fraction": 0.6378663556963335
+            },
+            "fraction_delta": 0.048335959199754086,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              0.03739989679561832,
+              0.05937688246641338
+            ]
+          }
+        }
+      },
+      "torque": {
+        "supervised": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              61,
+              58,
+              60
+            ],
+            [
+              59,
+              59,
+              59
+            ]
+          ],
+          "common_by_seed": [
+            55,
+            54,
+            53
+          ],
+          "shared": 162,
+          "sites": 27,
+          "energy": {
+            "league": {
+              "load_ev": 5605.7218715978925,
+              "supply_ev": 5660.176763441658,
+              "fraction": 0.9903792948313058
+            },
+            "reference": {
+              "load_ev": 5604.024987635201,
+              "supply_ev": 5659.280601896711,
+              "fraction": 0.990236282992755
+            },
+            "fraction_delta": 0.00014301183855081057,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -3.2941370502453934e-05,
+              0.0003356718850851481
+            ]
+          }
+        },
+        "direct": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              61,
+              58,
+              60
+            ],
+            [
+              59,
+              59,
+              59
+            ]
+          ],
+          "common_by_seed": [
+            55,
+            54,
+            53
+          ],
+          "shared": 162,
+          "sites": 27,
+          "energy": {
+            "league": {
+              "load_ev": 5605.7218715978925,
+              "supply_ev": 5660.176763441658,
+              "fraction": 0.9903792948313058
+            },
+            "reference": {
+              "load_ev": 5604.024987635201,
+              "supply_ev": 5659.280601896711,
+              "fraction": 0.990236282992755
+            },
+            "fraction_delta": 0.00014301183855081057,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -3.2941370502453934e-05,
+              0.0003356718850851481
+            ]
+          }
+        },
+        "best": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              61,
+              58,
+              60
+            ],
+            [
+              59,
+              59,
+              59
+            ]
+          ],
+          "common_by_seed": [
+            55,
+            54,
+            53
+          ],
+          "shared": 162,
+          "sites": 27,
+          "energy": {
+            "league": {
+              "load_ev": 5605.7218715978925,
+              "supply_ev": 5660.176763441658,
+              "fraction": 0.9903792948313058
+            },
+            "reference": {
+              "load_ev": 5604.024987635201,
+              "supply_ev": 5659.280601896711,
+              "fraction": 0.990236282992755
+            },
+            "fraction_delta": 0.00014301183855081057,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -3.2941370502453934e-05,
+              0.0003356718850851481
+            ]
+          }
+        },
+        "neighbors": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              61,
+              58,
+              60
+            ],
+            [
+              60,
+              60,
+              60
+            ]
+          ],
+          "common_by_seed": [
+            49,
+            46,
+            53
+          ],
+          "shared": 148,
+          "sites": 27,
+          "energy": {
+            "league": {
+              "load_ev": 5172.6074013498755,
+              "supply_ev": 5220.137757899296,
+              "fraction": 0.9908948080005177
+            },
+            "reference": {
+              "load_ev": 5180.054134426116,
+              "supply_ev": 5226.226722298034,
+              "fraction": 0.9911652153024822
+            },
+            "fraction_delta": -0.0002704073019645925,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.0008221058610261844,
+              0.0002616854018837045
+            ]
+          }
+        },
+        "fixed": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              61,
+              58,
+              60
+            ],
+            [
+              59,
+              59,
+              59
+            ]
+          ],
+          "common_by_seed": [
+            41,
+            41,
+            44
+          ],
+          "shared": 126,
+          "sites": 20,
+          "energy": {
+            "league": {
+              "load_ev": 4487.265522411273,
+              "supply_ev": 4522.511334558044,
+              "fraction": 0.9922065840106479
+            },
+            "reference": {
+              "load_ev": 4483.406595295716,
+              "supply_ev": 4518.895470245164,
+              "fraction": 0.9921465598876704
+            },
+            "fraction_delta": 6.002412297745341e-05,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.0007266671872967478,
+              0.0008200875261353545
+            ]
+          }
+        },
+        "base": {
+          "installations": 32,
+          "trials": 384,
+          "passed_by_seed": [
+            [
+              61,
+              58,
+              60
+            ],
+            [
+              59,
+              59,
+              59
+            ]
+          ],
+          "common_by_seed": [
+            41,
+            41,
+            44
+          ],
+          "shared": 126,
+          "sites": 20,
+          "energy": {
+            "league": {
+              "load_ev": 4487.265522411273,
+              "supply_ev": 4522.511334558044,
+              "fraction": 0.9922065840106479
+            },
+            "reference": {
+              "load_ev": 4481.74682882966,
+              "supply_ev": 4516.981638217144,
+              "fraction": 0.9921994791633931
+            },
+            "fraction_delta": 7.10484725474636e-06,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.0007777560239959624,
+              0.0007617370929141165
+            ]
+          }
+        }
+      }
+    },
+    "endurance": {
+      "speed": {
+        "supervised": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              172,
+              170,
+              173
+            ],
+            [
+              185,
+              185,
+              185
+            ]
+          ],
+          "common_by_seed": [
+            172,
+            169,
+            172
+          ],
+          "shared": 513,
+          "sites": 48,
+          "energy": {
+            "league": {
+              "load_ev": 68290.5882291832,
+              "supply_ev": 98975.62902151293,
+              "fraction": 0.6899737733855659
+            },
+            "reference": {
+              "load_ev": 68191.48571090051,
+              "supply_ev": 97392.47997318213,
+              "fraction": 0.7001719817554459
+            },
+            "fraction_delta": -0.010198208369880057,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.016171415804563632,
+              -0.0045895612757950515
+            ]
+          }
+        },
+        "direct": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              172,
+              170,
+              173
+            ],
+            [
+              185,
+              185,
+              185
+            ]
+          ],
+          "common_by_seed": [
+            172,
+            169,
+            172
+          ],
+          "shared": 513,
+          "sites": 48,
+          "energy": {
+            "league": {
+              "load_ev": 68290.5882291832,
+              "supply_ev": 98975.62902151293,
+              "fraction": 0.6899737733855659
+            },
+            "reference": {
+              "load_ev": 68191.48571090051,
+              "supply_ev": 97392.47997318213,
+              "fraction": 0.7001719817554459
+            },
+            "fraction_delta": -0.010198208369880057,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.016171415804563632,
+              -0.0045895612757950515
+            ]
+          }
+        },
+        "best": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              172,
+              170,
+              173
+            ],
+            [
+              185,
+              185,
+              185
+            ]
+          ],
+          "common_by_seed": [
+            172,
+            169,
+            172
+          ],
+          "shared": 513,
+          "sites": 48,
+          "energy": {
+            "league": {
+              "load_ev": 68290.5882291832,
+              "supply_ev": 98975.62902151293,
+              "fraction": 0.6899737733855659
+            },
+            "reference": {
+              "load_ev": 68191.48571090051,
+              "supply_ev": 97392.47997318213,
+              "fraction": 0.7001719817554459
+            },
+            "fraction_delta": -0.010198208369880057,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.016171415804563632,
+              -0.0045895612757950515
+            ]
+          }
+        },
+        "neighbors": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              172,
+              170,
+              173
+            ],
+            [
+              184,
+              184,
+              184
+            ]
+          ],
+          "common_by_seed": [
+            171,
+            168,
+            171
+          ],
+          "shared": 510,
+          "sites": 48,
+          "energy": {
+            "league": {
+              "load_ev": 67847.94867802251,
+              "supply_ev": 98344.59358054661,
+              "fraction": 0.6899001379516952
+            },
+            "reference": {
+              "load_ev": 68452.30050095027,
+              "supply_ev": 101993.25661738121,
+              "fraction": 0.6711453557929138
+            },
+            "fraction_delta": 0.018754782158781458,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              0.007879112003819943,
+              0.02920464560851574
+            ]
+          }
+        },
+        "fixed": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              172,
+              170,
+              173
+            ],
+            [
+              133,
+              133,
+              133
+            ]
+          ],
+          "common_by_seed": [
+            126,
+            131,
+            131
+          ],
+          "shared": 388,
+          "sites": 42,
+          "energy": {
+            "league": {
+              "load_ev": 53181.79837126336,
+              "supply_ev": 76842.53119403214,
+              "fraction": 0.6920880604124822
+            },
+            "reference": {
+              "load_ev": 53892.76301107449,
+              "supply_ev": 83715.08003687135,
+              "fraction": 0.6437640982644708
+            },
+            "fraction_delta": 0.04832396214801138,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              0.03797643310826211,
+              0.0580546935660942
+            ]
+          }
+        },
+        "base": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              172,
+              170,
+              173
+            ],
+            [
+              133,
+              133,
+              133
+            ]
+          ],
+          "common_by_seed": [
+            126,
+            131,
+            131
+          ],
+          "shared": 388,
+          "sites": 42,
+          "energy": {
+            "league": {
+              "load_ev": 53181.79837126336,
+              "supply_ev": 76842.53119403214,
+              "fraction": 0.6920880604124822
+            },
+            "reference": {
+              "load_ev": 53919.38809955607,
+              "supply_ev": 83908.69436553094,
+              "fraction": 0.6425959610891734
+            },
+            "fraction_delta": 0.04949209932330878,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              0.04014847878922726,
+              0.05846535872237717
+            ]
+          }
+        }
+      },
+      "torque": {
+        "supervised": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              82,
+              82,
+              84
+            ],
+            [
+              83,
+              83,
+              83
+            ]
+          ],
+          "common_by_seed": [
+            80,
+            80,
+            79
+          ],
+          "shared": 239,
+          "sites": 29,
+          "energy": {
+            "league": {
+              "load_ev": 25328.42764600066,
+              "supply_ev": 25427.476575868695,
+              "fraction": 0.9961046496465152
+            },
+            "reference": {
+              "load_ev": 25319.625370830137,
+              "supply_ev": 25418.450036707414,
+              "fraction": 0.9961120892212325
+            },
+            "fraction_delta": -7.439574717271746e-06,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.00018746710977702308,
+              0.00016761380861831092
+            ]
+          }
+        },
+        "direct": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              82,
+              82,
+              84
+            ],
+            [
+              83,
+              83,
+              83
+            ]
+          ],
+          "common_by_seed": [
+            80,
+            80,
+            79
+          ],
+          "shared": 239,
+          "sites": 29,
+          "energy": {
+            "league": {
+              "load_ev": 25328.42764600066,
+              "supply_ev": 25427.476575868695,
+              "fraction": 0.9961046496465152
+            },
+            "reference": {
+              "load_ev": 25319.625370830137,
+              "supply_ev": 25418.450036707414,
+              "fraction": 0.9961120892212325
+            },
+            "fraction_delta": -7.439574717271746e-06,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.00018746710977702308,
+              0.00016761380861831092
+            ]
+          }
+        },
+        "best": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              82,
+              82,
+              84
+            ],
+            [
+              83,
+              83,
+              83
+            ]
+          ],
+          "common_by_seed": [
+            80,
+            80,
+            79
+          ],
+          "shared": 239,
+          "sites": 29,
+          "energy": {
+            "league": {
+              "load_ev": 25328.42764600066,
+              "supply_ev": 25427.476575868695,
+              "fraction": 0.9961046496465152
+            },
+            "reference": {
+              "load_ev": 25319.625370830137,
+              "supply_ev": 25418.450036707414,
+              "fraction": 0.9961120892212325
+            },
+            "fraction_delta": -7.439574717271746e-06,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.00018746710977702308,
+              0.00016761380861831092
+            ]
+          }
+        },
+        "neighbors": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              82,
+              82,
+              84
+            ],
+            [
+              86,
+              86,
+              86
+            ]
+          ],
+          "common_by_seed": [
+            73,
+            71,
+            76
+          ],
+          "shared": 220,
+          "sites": 28,
+          "energy": {
+            "league": {
+              "load_ev": 23547.359601190932,
+              "supply_ev": 23630.623490614413,
+              "fraction": 0.9964764412815197
+            },
+            "reference": {
+              "load_ev": 23681.12867891594,
+              "supply_ev": 23749.461765963206,
+              "fraction": 0.9971227521818957
+            },
+            "fraction_delta": -0.0006463109003760348,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.001115959837646563,
+              -0.0002411982866880602
+            ]
+          }
+        },
+        "fixed": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              82,
+              82,
+              84
+            ],
+            [
+              80,
+              80,
+              80
+            ]
+          ],
+          "common_by_seed": [
+            67,
+            67,
+            70
+          ],
+          "shared": 204,
+          "sites": 26,
+          "energy": {
+            "league": {
+              "load_ev": 21924.694817508378,
+              "supply_ev": 21995.956589665395,
+              "fraction": 0.9967602330970912
+            },
+            "reference": {
+              "load_ev": 21986.126754257373,
+              "supply_ev": 22047.606709834294,
+              "fraction": 0.9972114907352054
+            },
+            "fraction_delta": -0.00045125763811426634,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.0010282684979065592,
+              3.354558453546038e-05
+            ]
+          }
+        },
+        "base": {
+          "installations": 48,
+          "trials": 576,
+          "passed_by_seed": [
+            [
+              82,
+              82,
+              84
+            ],
+            [
+              80,
+              80,
+              80
+            ]
+          ],
+          "common_by_seed": [
+            67,
+            67,
+            70
+          ],
+          "shared": 204,
+          "sites": 26,
+          "energy": {
+            "league": {
+              "load_ev": 21924.694817508378,
+              "supply_ev": 21995.956589665395,
+              "fraction": 0.9967602330970912
+            },
+            "reference": {
+              "load_ev": 21985.915114497566,
+              "supply_ev": 22047.540754651855,
+              "fraction": 0.9972048746461083
+            },
+            "fraction_delta": -0.00044464154901713293,
+            "draws": 8192,
+            "empty": 0,
+            "interval": [
+              -0.001023756026349032,
+              4.0606798522041517e-05
+            ]
+          }
+        }
+      }
+    }
+  }
+}

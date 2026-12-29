@@ -137,6 +137,10 @@ def test_cli(fake, tmp_path, monkeypatch, capsys):
 
     run("--panel", "refine", "--json")
     assert json.loads(capsys.readouterr().out)["installations"] == 32
+    run("--repeats", "--json")
+    assert json.loads(capsys.readouterr().out)["matched_sites"] == 32
+    run("--repeats")
+    assert "neighbors-supervised" in capsys.readouterr().out
     run("--site", "0", "--request", str(path), "--json")
     assert json.loads(capsys.readouterr().out)["request"] == json.loads(path.read_bytes())
     with pytest.raises(FileExistsError):
@@ -145,6 +149,8 @@ def test_cli(fake, tmp_path, monkeypatch, capsys):
         ["--seed", "2731503"],
         ["--site", "32", "--panel", "refine"],
         ["--resolution", "--panel", "refine"],
+        ["--repeats", "--panel", "endurance"],
+        ["--repeats", "--policy", "fixed"],
     ):
         with pytest.raises(ValueError):
             run(*args)
@@ -161,6 +167,22 @@ def test_published_games():
     expected = json.loads(Path("reports/shims.json").read_bytes())
     for panel, items in reader.read(db).items():
         check(reader.summarize(items), expected["panels"][panel])
+    checked = reader.repeats(reader.read(db))
+    assert checked["limits"]["test"] == dict(
+        complete_possible=58,
+        incompatible=89,
+        impossible=109,
+        unavoidable=[0, 0, 0, 4, 45, 44, 44, 95],
+    )
+    assert checked["survivors"]["league"] == [[8], [8], [8, 25]]
+    assert checked["survivors"]["supervised"] == [[], [], []]
+    assert checked["survivors"]["neighbors"] == [[21, 25]] * 3
+    assert checked["survivors"]["fixed"] == [[8, 21, 25]] * 3
+    for panel, comp in checked["comparisons"].items():
+        for pair in ("league-supervised", "league-neighbors"):
+            assert comp[pair]["gap"] == pytest.approx(
+                expected["panels"][panel]["paired"][pair]["score"]
+            )
     results = reader.resolution(db)
     reference = json.loads(Path("reports/shim-resolution.json").read_bytes())
     for kind in ("speed", "torque"):
@@ -201,3 +223,30 @@ def test_resolution_tables(monkeypatch):
     fine[0]["id"] = "resolution.0003"
     with pytest.raises(ValueError, match="Unmatched"):
         reader.resolution(db)
+
+
+def test_same_installation_difference_in_differences():
+    # The extra site in the main panel reverses the ranking across all three seeds.
+    all_pass = [1] * 8
+    never = [0] * 8
+    one_failure = [0] + [1] * 7
+
+    def game(a, b):
+        acts = {key: dict(action=int(key[0] != "league")) for key in reader.KEYS}
+        return dict(passed=[a, b] + [never] * 4), acts
+
+    x = game(all_pass, one_failure)
+    y = game(never, all_pass)
+    z = game(one_failure, all_pass)
+    data = reader.repeats(dict(test=[x, y], refine=[x], endurance=[z, y]))
+    assert data["matched_sites"] == 1
+    assert data["survivors"]["league"] == [[]] * 3
+    assert data["survivors"]["supervised"] == [[]] * 3
+    main, fine, long = [group["league-supervised"] for group in data["comparisons"].values()]
+    assert main["gap"]["mean"] == (9 / 16 - 1) / 2
+    assert fine["gap"]["mean"] == fine["original"]["mean"] == 9 / 16
+    assert fine["shift"] == dict(mean=0, low=0, high=0)
+    assert long["shift"]["mean"] == -9 / 16
+    assert (long["better"], long["worse"], long["tied"]) == (0, 2, 0)
+    data = reader.repeats(dict(test=[x, y], refine=[x], endurance=[x, y]))
+    assert data["survivors"]["league"] == [[0]] * 3

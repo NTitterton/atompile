@@ -591,6 +591,19 @@
       {"config":"revisions","split":"train","schema":105,"parts":[[19200,1388066]]},
       {"config":"science","split":"train","schema":105,"parts":[[25000,2726113],[25000,2879288],[25000,2876820],[25000,2875934],[25000,2879971],[25000,2877997],[25000,2877381],[25000,2879974],[25000,2880195],[25000,2878232],[25000,2878788],[25000,2876502],[25000,2875792],[25000,2874691],[25000,2875444],[25000,2876264],[25000,2876797],[25000,2878790],[25000,2880023],[25000,2876002],[25000,2876456],[25000,2877074],[25000,2879840],[25000,2878098],[25000,2876323],[25000,2861533],[25000,2858311],[25000,2857609],[25000,2857043],[25000,2742001],[25000,2666335],[25000,2676008],[25000,2545768],[25000,2656747],[25000,1852992],[25000,1970900],[25000,2903032],[25000,2905128],[25000,3209763],[25000,3191494],[25000,2944997],[25000,2968694],[25000,2996592],[25000,2908100],[25000,2811667],[25000,2745988],[25000,2907741],[25000,3074658],[25000,3079654],[25000,3097817],[25000,3130932],[25000,3130977],[25000,3153058],[25000,3085415],[25000,3082781],[25000,3085211],[25000,3151016],[25000,3226310],[25000,3233109],[25000,3238812],[25000,3234031],[25000,3215719],[25000,3209113],[25000,3258070],[25000,3256753],[25000,2947202],[25000,2899395],[25000,2901891],[25000,2699447],[25000,1692000],[25000,1695210],[25000,1695864],[25000,1697797],[25000,1695073],[25000,1699067],[25000,1691740],[25000,1697187],[25000,1696452],[25000,1694704],[25000,1693775],[25000,1691277],[25000,1692870],[25000,1559256],[25000,1467399],[25000,1426416],[25000,1451087],[25000,1455269],[25000,1444810],[25000,1446433],[25000,2768384],[25000,4391203],[25000,4556874],[25000,4564584],[25000,4626530],[25000,4401681],[25000,4637160],[25000,4694612],[25000,2964852],[25000,2279634],[6800,756709]]}
     ]},
+    "shims": {"revision":"276baccdb3e964aa858c4935f5ada238bf95265b","archive":"d65f5e6e44f5d00dd1857e1e759d73484ac5b8b6","branch":"shims","manifest":"9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787","public_manifest":"0329b0523cb3280863875fcb55a3b95fdcec873e7d4aabd0e4fc38935200a950","manifest_bytes":10837,"other_bytes":691733,"other_files":5, "tables":[
+      {"config":"decisions","split":"test","schema":176,"parts":[[5712,130429]]},
+      {"config":"games","split":"resolution","schema":177,"parts":[[128,27662]]},
+      {"config":"games","split":"test","schema":177,"parts":[[336,47443]]},
+      {"config":"games","split":"train","schema":177,"parts":[[1536,206332]]},
+      {"config":"measurements","split":"resolution","schema":178,"parts":[[6096,1021412]]},
+      {"config":"measurements","split":"test","schema":178,"parts":[[16104,2695264]]},
+      {"config":"measurements","split":"train","schema":178,"parts":[[73176,12388400]]},
+      {"config":"receipts","split":"resolution","schema":115,"parts":[[128,1632027]]},
+      {"config":"receipts","split":"test","schema":115,"parts":[[336,4252544]]},
+      {"config":"receipts","split":"train","schema":115,"parts":[[1536,19383041]]},
+      {"config":"rotors","split":"geometry","schema":179,"parts":[[2,504111]]}
+    ]},
     "static-load": {"revision":"1312801ba92042b769ae0b9ca0b5aac0adde5110","archive":"1d7909c807ebbb4c76c858e4822a15c6455d2738","branch":"static-load","manifest":"bd042106d73bf500d7ba3f207c5d9c9ed99ed2d343cd6bff9c1b91c2d3670b19","public_manifest":"97aef91e5f5093ee08d73452042b72a61ec110f7f407783d72733c8cabea58e1","manifest_bytes":28995,"other_bytes":691751,"other_files":5, "tables":[
       {"config":"atoms","split":"diagnostic","schema":135,"parts":[[1,1515633]]},
       {"config":"atoms","split":"repair","schema":135,"parts":[[16,22981667],[16,22770252],[16,23105786],[16,23035209],[16,23398040],[2,2785989]]},
@@ -600,20 +613,20 @@
       {"config":"trials","split":"test","schema":137,"parts":[[16,88007],[16,88322],[16,88048],[16,88028],[16,87650],[16,88700],[16,88332],[16,88103],[16,88032],[16,88647],[16,88226],[16,88732],[16,88041],[16,87964],[16,87658],[16,88387],[16,88042],[8,45281]]}
     ]},
     "two-drives": {"revision":"d2c0c794f0ee8b26f4a1c5f747dd48ebffdaca2d","archive":"42c7435109f381972d21d159f9de6a0df081d4fc","branch":"two-drives","manifest":"ab62ead6c4ba0f931a4a6a4e511cec2693c1607e838eff516c01e6d31e18047f","public_manifest":"e1b6e66d9281ba4a84d8bc28f56e03a88b1113bec9408542e0e7fdc020836546","manifest_bytes":12467,"other_bytes":691748,"other_files":5, "tables":[
-      {"config":"masks","split":"geometry","schema":176,"parts":[[2048,146280]]},
-      {"config":"measurements","split":"test","schema":177,"parts":[[17856,2979472]]},
-      {"config":"measurements","split":"train","schema":177,"parts":[[73280,12129294]]},
-      {"config":"measurements","split":"validation","schema":177,"parts":[[19968,3284494]]},
-      {"config":"members","split":"test","schema":178,"parts":[[27,2078]]},
-      {"config":"members","split":"train","schema":178,"parts":[[1530,6726]]},
-      {"config":"members","split":"validation","schema":178,"parts":[[78,2364]]},
-      {"config":"panels","split":"test","schema":179,"parts":[[2232,33766]]},
-      {"config":"panels","split":"train","schema":179,"parts":[[9160,96479]]},
-      {"config":"panels","split":"validation","schema":179,"parts":[[2496,25166]]},
+      {"config":"masks","split":"geometry","schema":180,"parts":[[2048,146280]]},
+      {"config":"measurements","split":"test","schema":178,"parts":[[17856,2979472]]},
+      {"config":"measurements","split":"train","schema":178,"parts":[[73280,12129294]]},
+      {"config":"measurements","split":"validation","schema":178,"parts":[[19968,3284494]]},
+      {"config":"members","split":"test","schema":181,"parts":[[27,2078]]},
+      {"config":"members","split":"train","schema":181,"parts":[[1530,6726]]},
+      {"config":"members","split":"validation","schema":181,"parts":[[78,2364]]},
+      {"config":"panels","split":"test","schema":182,"parts":[[2232,33766]]},
+      {"config":"panels","split":"train","schema":182,"parts":[[9160,96479]]},
+      {"config":"panels","split":"validation","schema":182,"parts":[[2496,25166]]},
       {"config":"receipts","split":"test","schema":115,"parts":[[248,4583484]]},
       {"config":"receipts","split":"train","schema":115,"parts":[[768,18237058]]},
       {"config":"receipts","split":"validation","schema":115,"parts":[[224,5015906]]},
-      {"config":"rotors","split":"geometry","schema":180,"parts":[[2,520587]]}
+      {"config":"rotors","split":"geometry","schema":183,"parts":[[2,520587]]}
     ]}
   },
   "schemas": [
@@ -793,8 +806,11 @@
     [["mesh","string"],["span_angstrom","double"],["axial_angstrom","double"],["clock","int16"],["millionths","fixed_size_list<element: int32>[60]"]],
     [["mesh","string"],["span_angstrom","double"],["axial_angstrom","double"],["clock","int16"],["nominal_load_pn_nm","int16"],["setting","string"],["status","string"],["completion","double"],["initial_phase_teeth","double"],["peak_phase_teeth","double"],["ratio_fraction","double"],["peak_reaction_nn","double"],["min_r_over_sigma","double"],["energy_error_fraction","double"],["delivery_fraction","double"]],
     [["mesh","string"],["partition","string"],["driver","string"],["follower","string"],["driver_teeth","int64"],["follower_teeth","int64"],["repeat_pitches","int64"],["follower_inertia_ev_ps2","double"]],
-    [["rotor","string"],["mask","int16"],["rows","list<element: string>"],["canonical","int16"],["legacy_id","int16"],["rejected","string"],["removed","list<element: int32>"],["caps","list<element: fixed_size_list<element: int32>[2]>"],["cap_length_angstrom","double"],["atoms","int32"],["carbons","int32"],["hydrogens","int32"],["bonds","int32"],["inertia_amu_a2","double"],["radius_angstrom","double"],["center_change_angstrom","double"]],
+    [["id","string"],["role","string"],["policy","string"],["seed","int32"],["action","int16"],["symbol","string"],["candidate","int16"],["score","double"],["logits","list<element: double>"],["alternate","int16"]],
+    [["id","string"],["stage","string"],["installation","struct<start: int8, span: double, axial: double, load: double, pitch: double, diameter: double>"],["prompt","string"],["machines","fixed_size_list<element: struct<s8_mask: int16, h16_mask: int16, span: double, axial: double, clock: int16>>[6]"],["candidate","fixed_size_list<element: int16>[6]"],["passed","fixed_size_list<element: fixed_size_list<element: int8>[8]>[6]"],["score","fixed_size_list<element: double>[6]"],["work","fixed_size_list<element: double>[6]"]],
     [["id","string"],["candidate","int16"],["drive","string"],["case","string"],["driver_start","int16"],["clock","int16"],["cold","bool"],["span_angstrom","double"],["axial_angstrom","double"],["scale","double"],["pitch_ps","double"],["load_pn_nm","double"],["pitches","int16"],["requested_steps","int32"],["steps","int32"],["dt_ps","double"],["initial_phase_teeth","double"],["elapsed_ps","double"],["driver_turns","double"],["follower_turns","double"],["ratio_fraction","double"],["throughput","double"],["late_throughput","double"],["peak_speed_ratio","double"],["peak_phase_teeth","double"],["min_r_over_sigma","double"],["peak_reaction_nn","double"],["peak_motor_torque_pn_nm","double"],["rms_motor_torque_pn_nm","double"],["net_work_ev","double"],["positive_work_ev","double"],["load_work_ev","double"],["delta_driver_ev","double"],["delta_follower_ev","double"],["delta_contact_ev","double"],["delta_energy_ev","double"],["energy_error_ev","double"],["energy_error_fraction","double"],["delivery_fraction","double"],["work_vs_ideal","double"],["phase_std_teeth","double"],["ideal_work_ev","double"],["target_driver_rad_ps","double"],["torque_pn_nm","double"],["driver_inertia_ev_ps2","double"],["follower_inertia_ev_ps2","double"],["drag_ev_ps","double"],["status","string"],["reason","string"],["admissible","bool"],["credit","double"],["failures","list<element: string>"]],
+    [["rotor","string"],["teeth","int16"],["source","string"],["origin","string"],["atomic_numbers","list<element: int8>"],["positions_angstrom","list<element: fixed_size_list<element: double>[3]>"],["bond_index","list<element: fixed_size_list<element: int32>[2]>"],["mask","int16"]],
+    [["rotor","string"],["mask","int16"],["rows","list<element: string>"],["canonical","int16"],["legacy_id","int16"],["rejected","string"],["removed","list<element: int32>"],["caps","list<element: fixed_size_list<element: int32>[2]>"],["cap_length_angstrom","double"],["atoms","int32"],["carbons","int32"],["hydrogens","int32"],["bonds","int32"],["inertia_amu_a2","double"],["radius_angstrom","double"],["center_change_angstrom","double"]],
     [["stage","string"],["arm","string"],["slot","int16"],["candidate","int16"],["source","string"],["lane","int16"]],
     [["id","string"],["stage","string"],["candidate","int16"],["build","struct<s8_mask: int16, h16_mask: int16, span: double, axial: double, clock: int16>"],["installation","struct<start: int8, span: double, axial: double, load: double, pitch: double, diameter: double>"],["labels","list<element: string>"],["speed_passed","int16"],["torque_passed","int16"],["passed","int16"],["score","double"],["work_tiebreak","double"]],
     [["rotor","string"],["teeth","int16"],["source","string"],["origin","string"],["atomic_numbers","list<element: int8>"],["positions_angstrom","list<element: fixed_size_list<element: double>[3]>"],["bond_index","list<element: fixed_size_list<element: int32>[2]>"]]

@@ -20,10 +20,11 @@ def parser():
     p = argparse.ArgumentParser(prog="atompile", description=__doc__)
     p.add_argument("--sources", type=Path, default=SOURCES, help="Override the bundled source lock")
     sub = p.add_subparsers(required=True, dest="command")
-    from . import comparison, guide, mounting_check, shim_results, tables
+    from . import comparison, guide, mounting_check, shim_lookup, shim_results, tables
 
     comparison.configure(sub)
     shim_results.configure(sub)
+    shim_lookup.configure(sub)
     mounting_check.configure(sub)
     guide.configure(sub)
     tables.configure(
@@ -410,6 +411,10 @@ def run(args):
         from . import mounting_check
 
         return mounting_check.run(args)
+    if args.command == "suggest-shim":
+        from . import shim_lookup
+
+        return shim_lookup.run(args)
     if args.command == "shims":
         from . import shim_results
 

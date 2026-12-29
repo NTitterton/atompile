@@ -648,7 +648,147 @@ def selection_adapter(folder, reports):
     return receipt
 
 
+def shim_adapter(folder, reports):
+    release = read(reports / "shim-players-export.json")
+    verified = read(reports / "shim-players-audit.json")
+    inputs = {
+        "README.md": Path("cards/shim-players.md"),
+        "settings.json": Path("configs/shims.json"),
+        "hardware.json": reports / "two-drives-selection.json",
+        "measurements.json": reports / "shims-train.json",
+        "training.json": reports / "shims-fit.json",
+        "choices.json": reports / "shims-choices.json",
+        "results.json": reports / "shims.json",
+    }
+    pins = {k: digest(p) for k, p in inputs.items()}
+    code = Path("src/nanollm/workshop")
+    catalog = read(reports / "shims-dataset.json")
+    fit = read(inputs["training.json"])
+    plan = read(inputs["choices.json"])
+    cfg = read(inputs["settings.json"])
+    results = read(inputs["results.json"])
+    layout = read(folder / "architecture.json")
+    receipt = integrity.verify(folder, sha256=release["model"]["sha256"])
+    roles = ("supervised", "direct", "league", "tester")
+    seeds = cfg["fit"]["seeds"]
+    paths = {
+        f"{s}-{k}": (("." if k == "league" else k) if i == 0 else f"{s}/{k}")
+        for i, s in enumerate(seeds)
+        for k in roles
+    }
+    panels = {k: v["count"] for k, v in cfg["panels"].items() if k != "train"}
+    recovery = dict(
+        dataset=catalog["sha256"],
+        examples=fit["rows"],
+        games=fit["checks"],
+        panels=panels,
+        predictions=panels["test"] * (1 + len(paths)),
+        choices=pins["choices.json"],
+        primary=results["primary"],
+    )
+    if (
+        receipt != release["model"]
+        or verified["model"] != receipt
+        or receipt["experiment"] != integrity.SHIM_PLAYERS
+        or pins != release["sources"]
+        or len(seeds) != 3
+        or any(digest(folder / k) != v for k, v in pins.items())
+        or release["dataset"] != catalog["sha256"]
+        or verified["recovery"] != recovery
+        or len(plan["scores"]["choices"]) != 13
+        or not all(len(v) == panels["test"] for v in plan["scores"]["choices"].values())
+        or verified["tokenizer"] != fit["run"]["prefix"]["plan"]["tokenizer"]
+        or release["package"] != digest(code / "shim_package.py")
+        or release["package"] != verified["package"]
+        or verified["targets"] != digest(code / "peft_check.py")
+        or verified["loader"] != digest(code / "drive_package.py")
+        or release["analysis"] != digest(code / "shim_match.py")
+        or release["reader"] != digest(code / "shim_player.py")
+        or release["audit"] != digest(code / "shim_audit.py")
+        or verified["script"] != digest(Path("scripts/workshop/export_shims.py"))
+        or verified["probe"] != digest(Path("scripts/workshop/hf_probe.py"))
+        or fit["audit"] != release["audit"]
+        or fit["rows"] != cfg["panels"]["train"]["count"]
+        or any(
+            d["protocol"] != pins["settings.json"] or d["training"] != pins["measurements.json"]
+            for d in (plan, fit, results)
+        )
+        or pins["choices.json"] != results["choices"]
+        or pins["hardware.json"] != cfg["selection"]
+        or pins["training.json"] != plan["run"]["fit"]
+        or results["fit"] != pins["training.json"]
+        or release["adapters"].keys() != paths.keys()
+        or verified["operators"].keys() != paths.keys()
+        or len(set(release["adapters"].values())) != 12
+        or layout["paths"] != paths
+        or layout["parameters"] != 331776
+        or layout["adapter"] != cfg["adapter"]
+        or layout["dataset"] != release["dataset"]
+        or layout["revision"] != cfg["revision"]
+        or layout["prompt_module"] != digest(code / "shim_prefix.py")
+        or any(
+            len(ops) != 4 or any(m["rows"] != 6 for m in ops.values())
+            for ops in verified["operators"].values()
+        )
+    ):
+        raise ValueError("Changed Shims weights, training records, choices or loader")
+    logits = folder / "logits"
+    for k in ("scores", "alternate"):
+        if digest(logits / (k + ".safetensors")) != plan["run"][k]:
+            raise ValueError("Changed held-out scores")
+    if digest(logits / "base.safetensors") != fit["run"]["base"]:
+        raise ValueError("Different base scores")
+    for seed in seeds:
+        batch = fit["run"]["seeds"][str(seed)]
+        for k in ("scores", "trace"):
+            if digest(logits / f"{seed}-{k}.safetensors") != batch["files"][k + ".safetensors"]:
+                raise ValueError("Changed training records")
+        for k in roles:
+            name = f"{seed}-{k}"
+            pin = release["adapters"][name]
+            if pin != batch["files"][k + ".safetensors"] or pin != digest(
+                folder / paths[name] / "adapter_model.safetensors"
+            ):
+                raise ValueError("Changed Shims adapter")
+    modules = {
+        name: digest(Path("src") / Path(*name.split(".")).with_suffix(".py"))
+        for name in (
+            "nanollm.workshop.drive_fit",
+            "nanollm.workshop.drive_selection",
+            "nanollm.workshop.blocks",
+            "nanollm.workshop.head",
+            "nanollm.workshop.stream",
+            "nanollm.workshop.cache",
+            "nanollm.posttrain.decoder",
+            "nanollm.posttrain.packed",
+            "nanollm.posttrain.text",
+            "atompile.drive_choices",
+            "nanollm.workshop.shim_fit",
+            "nanollm.workshop.shim_prefix",
+        )
+    }
+    for run in (fit["run"], plan["run"]):
+        if run["source"] != modules or run["protocol"] != pins["settings.json"]:
+            raise ValueError("Different Shims implementation or training protocol")
+    replay = read(reports / "shim-replay.json")
+    proof = dict(policies=13, decisions=13 * panels["test"], logits=92 * panels["test"])
+    if replay != dict(
+        model=receipt["sha256"],
+        choices=pins["choices.json"],
+        script=digest(Path("scripts/workshop/replay_shim_players.py")),
+        loader=release["package"],
+        activations=plan["run"]["prefix"]["sha256"],
+        inputs=plan["run"]["prefix"]["plan"]["tokens"]["inputs"],
+        rows=panels["test"],
+        checks=dict(scores=proof, alternate=proof),
+    ):
+        raise ValueError("Different prediction replay")
+    return receipt
+
+
 def adapter(folder, name, reports, machines, robust):
+    if name == "shim-players":
+        return shim_adapter(folder, reports)
     if name == "drive-selector":
         return selection_adapter(folder, reports)
     if name == "motor-repair":
@@ -1923,6 +2063,118 @@ def two_drives(folder, reports, record, receipt):
         raise ValueError("Incomplete sets of two-drive measurements")
 
 
+def shims_games(folder, reports, record, receipt):
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("rivals", "two-drives", "two-drive-verifier", "robust", "joint-design")
+        },
+        "plan.json": Path("configs/shims.json"),
+        "selection.json": reports / "two-drives-selection.json",
+        "training.json": reports / "shims-train.json",
+        "resolution-plan.json": Path("configs/shim-resolution.json"),
+        "resolution.json": reports / "shim-resolution.json",
+        "choices.json": reports / "shims-choices.json",
+        "results.json": reports / "shims.json",
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    pins = {k: digest(v) for k, v in paths.items()}
+    plan = read(paths["plan.json"])
+    training = read(paths["training.json"])
+    repeats = read(paths["resolution.json"])
+    decisions = read(paths["choices.json"])
+    result = read(paths["results.json"])
+    code = Path("src/nanollm/workshop")
+    modules = repair_sources(
+        [
+            "workshop.shims",
+            "workshop.shim_fit",
+            "workshop.shim_audit",
+            "workshop.shim_match",
+            "workshop.shim_prefix",
+            "workshop.two_drives",
+            "workshop.tooth_rows",
+            "workshop.two_archive",
+            "workshop.motor_archive",
+            "rival.package",
+            "workshop.shim_resolution",
+        ]
+    )["modules"]
+    modules["atompile.shim_game"] = digest(Path("src/atompile/shim_game.py"))
+    proof = read(reports / "shims-audit.json")
+    counts = read(folder / "manifest.json")["counts"]
+    details = dict(
+        protocol=pins["plan.json"],
+        choices=pins["choices.json"],
+        package=digest(code / "shim_archive.py"),
+        counts=counts,
+        sources=pins,
+    )
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/shims.md")), scripts=modules)
+        or proof != dict(dataset=receipt["sha256"], **details)
+        or any(digest(folder / "provenance" / k) != v for k, v in pins.items())
+        or any(item["protocol"] != pins["plan.json"] for item in (training, decisions, result))
+        or plan["study"] != pins["two-drives.json"]
+        or plan["selection"] != pins["selection.json"]
+        or result["choices"] != pins["choices.json"]
+        or result["training"] != pins["training.json"]
+        or decisions["training"] != pins["training.json"]
+        or result["analysis"] != modules["nanollm.workshop.shim_match"]
+        or result["primary"] != result["panels"]["test"]["paired"]["league-supervised"]["score"]
+        or repeats["protocol"] != pins["resolution-plan.json"]
+        or repeats["host"] != training["host"]
+        or repeats["reader"] != modules["atompile.shim_game"]
+        or repeats["plan"]["module"] != modules["nanollm.workshop.shim_resolution"]
+        or decisions["schedule"] != result["panels"]["test"]["stamp"]["schedule"]
+        or set(result["panels"]) != {"test", "refine", "endurance"}
+    ):
+        raise ValueError("Inconsistent Shims plans, simulator code, choices or results")
+    stages = {"train": training, **{k: v["stamp"] for k, v in result["panels"].items()}}
+    for panel, stamp in stages.items():
+        schedule = stamp["schedule"]
+        spec = plan["panels"][panel]
+        if (
+            stamp["count"] != spec["count"]
+            or schedule["count"] != stamp["count"]
+            or stamp["launches"] != schedule["launches"]
+            or stamp["launches"] != 8 * schedule["integrations"]
+            or schedule["mode"] != {k: spec[k] for k in ("pitches", "dt")}
+            or stamp["choices"] != (None if panel == "train" else pins["choices.json"])
+            or schedule["selection"] != plan["selection"]
+            or schedule["module"] != modules["nanollm.workshop.shims"]
+            or not 0 < schedule["integrations"] <= 6 * stamp["count"]
+        ):
+            raise ValueError("Different Shims panel or count")
+    plan_check = read(paths["resolution-plan.json"])
+    repeated = repeats["plan"]
+    if (
+        repeated["count"] != plan_check["sample"]["count"]
+        or repeated["launches"] != 6096
+        or plan_check["shims"] != pins["plan.json"]
+        or repeated["mode"] != stages["test"]["schedule"]["mode"]
+    ):
+        raise ValueError("Missing training repeats")
+    n = sum(s["count"] for k, s in stages.items() if k != "train")
+    sites = dict(train=training["count"], test=n, resolution=repeated["count"])
+    measured = dict(
+        train=training["launches"],
+        test=sum(s["launches"] for k, s in stages.items() if k != "train"),
+        resolution=repeated["launches"],
+    )
+    expected = dict(
+        rotors={"geometry": 2},
+        games=sites,
+        receipts=sites,
+        measurements=measured,
+        decisions={"test": 17 * n},
+    )
+    if counts != expected:
+        raise ValueError("Incomplete Shims tables")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -1938,6 +2190,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "shims": read(reports / "shims-dataset.json"),
         "two-drives": read(reports / "two-drives-dataset.json"),
         "motor-league": read(reports / "motor-league-dataset.json"),
         "bevel-open-loop": read(reports / "bevel-open-loop-dataset.json"),
@@ -1996,6 +2249,7 @@ def index(root, reports):
     )
     motor_dataset(root / "motor-league", reports, records["motor-league"], out["motor-league"])
     two_drives(root / "two-drives", reports, records["two-drives"], out["two-drives"])
+    shims_games(root / "shims", reports, records["shims"], out["shims"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

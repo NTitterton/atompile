@@ -1,0 +1,201 @@
+{
+  "dataset": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787",
+  "script": "3f941f0413404388d0ccae46184addadb76f81030d85b47ccf8a7034c6bcee07",
+  "training": {
+    "speed": {
+      "starts": 3048,
+      "both": 2602,
+      "neither": 332,
+      "lost": 59,
+      "gained": 55,
+      "changed": 114,
+      "by_start": {
+        "warm_reverse": 36,
+        "cold_reverse": 26,
+        "warm_forward": 27,
+        "cold_forward": 25
+      },
+      "failed_status": {
+        "completed": 114
+      },
+      "any_failure": {
+        "clearance": 67,
+        "support": 73
+      },
+      "only_failure": {
+        "clearance": 41,
+        "support": 47
+      },
+      "completed_abs_change": {
+        "min_r_over_sigma": {
+          "median": 0.014416548375324967,
+          "p90": 0.028382256194002226
+        },
+        "peak_phase_teeth": {
+          "median": 0.002218334182440884,
+          "p90": 0.012402249599795658
+        },
+        "peak_reaction_nn": {
+          "median": 1.7698779981607733,
+          "p90": 6.464230100100338
+        },
+        "load_work_ev": {
+          "median": 0.6408768706843446,
+          "p90": 1.8444857611782755
+        }
+      }
+    },
+    "torque": {
+      "starts": 3048,
+      "both": 1070,
+      "neither": 1562,
+      "lost": 205,
+      "gained": 211,
+      "changed": 416,
+      "by_start": {
+        "warm_reverse": 128,
+        "warm_forward": 125,
+        "cold_forward": 95,
+        "cold_reverse": 68
+      },
+      "failed_status": {
+        "completed": 416
+      },
+      "any_failure": {
+        "settled": 321,
+        "support": 194,
+        "clearance": 184,
+        "throughput": 5
+      },
+      "only_failure": {
+        "settled": 147,
+        "clearance": 34,
+        "support": 29
+      },
+      "completed_abs_change": {
+        "min_r_over_sigma": {
+          "median": 0.01443508554685552,
+          "p90": 0.030315996085555352
+        },
+        "peak_phase_teeth": {
+          "median": 0.003302227198705765,
+          "p90": 0.01404831667934836
+        },
+        "peak_reaction_nn": {
+          "median": 1.8102668312596548,
+          "p90": 3.999074753897346
+        },
+        "load_work_ev": {
+          "median": 0.8412912717637742,
+          "p90": 1.7779630999838645
+        },
+        "throughput": {
+          "median": 0.021632955338258153,
+          "p90": 0.044383968404516694
+        },
+        "late_throughput": {
+          "median": 0.041026882571927936,
+          "p90": 0.08151036231913955
+        }
+      }
+    }
+  },
+  "deployment": {
+    "speed": {
+      "starts": 768,
+      "both": 647,
+      "neither": 100,
+      "lost": 9,
+      "gained": 12,
+      "changed": 21,
+      "by_start": {
+        "cold_reverse": 6,
+        "cold_forward": 6,
+        "warm_reverse": 6,
+        "warm_forward": 3
+      },
+      "failed_status": {
+        "completed": 21
+      },
+      "any_failure": {
+        "support": 15,
+        "clearance": 10
+      },
+      "only_failure": {
+        "support": 11,
+        "clearance": 6
+      },
+      "completed_abs_change": {
+        "min_r_over_sigma": {
+          "median": 0.010473790679178085,
+          "p90": 0.023820242371850653
+        },
+        "peak_phase_teeth": {
+          "median": 0.00052117097589921,
+          "p90": 0.008128909283536156
+        },
+        "peak_reaction_nn": {
+          "median": 1.3045142633146467,
+          "p90": 4.093606619064265
+        },
+        "load_work_ev": {
+          "median": 0.5049962728420283,
+          "p90": 1.6584162282007995
+        }
+      }
+    },
+    "torque": {
+      "starts": 768,
+      "both": 292,
+      "neither": 414,
+      "lost": 32,
+      "gained": 30,
+      "changed": 62,
+      "by_start": {
+        "cold_forward": 20,
+        "warm_reverse": 23,
+        "warm_forward": 13,
+        "cold_reverse": 6
+      },
+      "failed_status": {
+        "completed": 62
+      },
+      "any_failure": {
+        "support": 31,
+        "clearance": 26,
+        "settled": 48
+      },
+      "only_failure": {
+        "support": 7,
+        "settled": 23,
+        "clearance": 2
+      },
+      "completed_abs_change": {
+        "min_r_over_sigma": {
+          "median": 0.009633891556739493,
+          "p90": 0.028142810053969337
+        },
+        "peak_phase_teeth": {
+          "median": 0.00019897343330876893,
+          "p90": 0.008887808586251466
+        },
+        "peak_reaction_nn": {
+          "median": 1.5615679180011068,
+          "p90": 3.824915288309348
+        },
+        "load_work_ev": {
+          "median": 0.8231182280334313,
+          "p90": 1.3775520023951908
+        },
+        "throughput": {
+          "median": 0.019928154380532526,
+          "p90": 0.03641796306348625
+        },
+        "late_throughput": {
+          "median": 0.039070446304370676,
+          "p90": 0.07305898046571181
+        }
+      }
+    }
+  }
+}

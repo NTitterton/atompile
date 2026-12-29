@@ -1,0 +1,46 @@
+{
+  "dataset": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787",
+  "choices": "d1fa6a83e51dc2879bcf77bc44e13cb1e81fddceb7ca991e8009507dc38d6f60",
+  "protocol": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+  "package": "5f9d4d78937dfada269c88602dda8006b921598641e1f5f76508e5fd6a97c739",
+  "sources": {
+    "plan.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "two-drives.json": "b6f88c38d6000ee8326b33255d1870889729720b69895f976eb5210ef261fda6",
+    "two-drive-verifier.json": "be1466797608a35b1559c2f4d229973f5cd76d1edeb0aa312adcfab6c728439e",
+    "selection.json": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+    "training.json": "958eec64ff0f81e27f121b215515caa08e7ecea036dc3b9c41942ccd95532104",
+    "resolution-plan.json": "15f366a7b5f494e04d9483dd991532a973f7f1238138a0ab7eb5ffb3c0c8bad0",
+    "resolution.json": "c28f534ab6d23258a6eb19b3402a1e3f738c8ea8595c380feb8ecbda76dd93da",
+    "choices.json": "d1fa6a83e51dc2879bcf77bc44e13cb1e81fddceb7ca991e8009507dc38d6f60",
+    "results.json": "9f2320819650e8ffdd062c0130c80f00c39943482117683beb2c34f1dbd0641a",
+    "rivals.json": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "robust.json": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+    "joint-design.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "counts": {
+    "rotors": {
+      "geometry": 2
+    },
+    "games": {
+      "train": 1536,
+      "test": 336,
+      "resolution": 128
+    },
+    "measurements": {
+      "train": 73176,
+      "test": 16104,
+      "resolution": 6096
+    },
+    "receipts": {
+      "train": 1536,
+      "test": 336,
+      "resolution": 128
+    },
+    "decisions": {
+      "test": 5712
+    }
+  }
+}

@@ -494,7 +494,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 33 additional datasets and 10 experimental model releases. The Spark verified all 1,625 files, 11,826,606,406 bytes. These folders live under `artifacts/experiments`. The datasets occupy 11,219,616,819 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 34 additional datasets and 11 experimental model releases. The Spark verified all 1,696 files, 11,893,470,509 bytes. These folders live under `artifacts/experiments`. The datasets occupy 11,264,436,810 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -525,6 +525,7 @@ The [research index](../reports/experiments.json) covers 33 additional datasets 
 | [fixed-torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | 2,976 steady-torque starts on three hardware designs from Fixed Gears. Includes 253,518 samples | Compare motor regimes and [rebuild atomic velocities](fixed-torque.md#replay-a-launch-as-atoms) |
 | [motor-league](motor-league.md#read-motor-league) | 852 decisions with 3,408 proposals and 29,852 simulated starts over all splits | Play the [two-player game](motor-league.md#play-one-training-round), replay proposals from the recorded distributions or [compare repairs](motor-league.md#compare-the-released-machines-and-editors) |
 | [two-drives](two-drives.md#did-the-additional-tooth-choices-help) | 111,104 launches, both rotor graphs, 2,048 candidate masks and all nine fixed machines | [Compare the machines](two-drives.md#compare-the-recorded-machines) and the [GPT-OSS selector](drive-selector.md#replay-the-selector-without-a-model). Train only on the search stages |
+| [shims](shims.md#did-self-play-improve-the-mounting) | 2,000 games, 95,376 simulated starts, 12 adapter policies and two rotor graphs | [Choose a mounting on CPU](shims.md#choose-a-mounting-for-a-new-installation) or [play the two-player game](shims.md#play-a-simultaneous-game). Use only games/train for learning. Keep repeated sites together |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

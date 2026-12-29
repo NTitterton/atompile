@@ -1,0 +1,21 @@
+{
+  "model": "ea39ee8cc8cbf2edd6bdaca160625976801647085544325a2fca78ef7b547b43",
+  "choices": "d1fa6a83e51dc2879bcf77bc44e13cb1e81fddceb7ca991e8009507dc38d6f60",
+  "script": "85f55b5ec89eec1684f7500f926559a9f454b478edb3d7169c1e0b5ac57d79ca",
+  "loader": "0dce929974b521886fa2ac1f0358b9b98e1f23edd2994e62a622e66625077805",
+  "activations": "4b43488d426520def1beebe16e83934c63f0aa19633389d7d060c39d9b0204f1",
+  "inputs": "fd0c7eeee5c335148d296f49faf21d9c50ef63225a26d83be85910082f340ea6",
+  "rows": 256,
+  "checks": {
+    "scores": {
+      "decisions": 3328,
+      "logits": 23552,
+      "policies": 13
+    },
+    "alternate": {
+      "decisions": 3328,
+      "logits": 23552,
+      "policies": 13
+    }
+  }
+}
