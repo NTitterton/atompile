@@ -3067,3 +3067,9 @@ All 104 focused Rebuild checks passed, including the synthetic archive, shifted 
 The [local session](rebuild.md#try-the-repair-on-another-installation) gives a policy copies of the installation and the first eight verdicts. Only a failed draft can trigger a second simulation. The [table reader](../src/atompile/rebuild_choices.py) applies the same rule and reconstructs the installed machine across the independent grades. The PEFT export includes all twelve adapters and the two sets of prediction scores. A second inference path reads a single draft with no candidate outcomes.
 
 All 144 focused CPU checks passed on the Spark. A new wheel built the private simulator, parsed the seven candidate requests and saved a synthetic two-attempt session in an environment without Torch, Hugging Face or Gymnasium. The adapter archive test used artificial tensors. This preflight used no new Rebuild trajectories or training.
+
+## 2026-12-29 · Test the full archive shape before measurement
+
+The Spark passed all 2,596 tests on the previous revision. A temporary Rebuild fixture then exercised packaging, independent reading, work accounting and the [offline decision viewer](rebuild.md#inspect-a-decision-offline). It used the 33,624 original Shims starts and **synthetic outcomes for all 92,352 new starts**, with artificial player scores. No new Rebuild measurements entered the check.
+
+The viewer recovered 47,296 distinct evaluation starts across 848 games in the fixture. Twenty focused checks passed and the test requiring public Rebuild data awaits release. A separate offline test compared 58 score tables and 104 exported requests with the fixture. All four projections rendered. These checks cover the reader and the atom drawings. A full browser preview was unavailable.

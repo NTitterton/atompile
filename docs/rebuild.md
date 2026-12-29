@@ -260,3 +260,16 @@ python scripts/workshop/pack_rebuild.py audit --sha256 "$DATA" --verify
 ```
 
 Join on `id` and `candidate`, then specify a `drive` and `case` to recover one start. A and B collapse into one physical candidate if both corrections vanish. Later candidates then shift down by one position. Always look up the index in the game row. Training measurements reused from Shims keep their original `source_id` and `source_candidate`. Their raw measurements are in that release. The new receipt table contains only measurements made for Rebuild.
+
+### Inspect a decision offline
+
+The [viewer builder](../scripts/workshop/rebuild_view.py) uses only the four evaluation tables and the two reports on frozen choices and grades. With a completed local archive, pass its manifest digest to the builder. The second command compares every byte with a fresh build.
+
+```sh
+python scripts/workshop/rebuild_view.py --archive artifacts/experiments/rebuild --sha256 "$DATA"
+python scripts/workshop/rebuild_view.py --archive artifacts/experiments/rebuild --sha256 "$DATA" --verify
+```
+
+Open `examples/assembly/rebuild.html` locally. Choose a site, a rule and a grade. The first screen fixes which machine to install. Changing the grade leaves that choice in place. Trying a letter shows what the same screen would do with that offer. A draft that passes all eight never uses a retry. The last table always shows the original aggregate results, including when you swap the directions in a single model input.
+
+Under **Measurement**, select the kept or rejected build, then a start. A failed launch shows the recorded reasons. A passing one shows the work at the brake and the supply. The drawing uses the measured seating phase. Coordinates round to the nearest 0.0025 Å and phase to 0.0000125 tooth for display. An unseated run has no drawing. The downloadable request keeps the original settings for `nanollm drives`. Its default rerun uses 5 fs over 16 pitches even if you select another grade in the viewer.

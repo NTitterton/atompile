@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One retry under load · AtomPile</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f7f6f1,#101c20); --ink:light-dark(#162c31,#eef4ed);
+  --surface:light-dark(#fffefa,#192b30); --muted:light-dark(#4c6368,#bdcbcb);
+  --rule:light-dark(#c3d0cd,#4c6267); --accent:light-dark(#16557f,#a6d4ff);
+  --pass:light-dark(#00654c,#8aebc6); --fail:light-dark(#99381b,#ffb491);
+  --wash:color-mix(in srgb,var(--accent) 9%,var(--surface));
+  --carbon-a:light-dark(#077f91,#3ac2d2); --carbon-b:light-dark(#ca6225,#ee985b);
+  --hydrogen:light-dark(#aabcbe,#bacdda); --cap:light-dark(#7348a4,#c398ff);
+  --atom-shadow:light-dark(#18303a,#07171b); --atom-highlight:light-dark(#fcfff9,#ffffff);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:clamp(12px,3.3vw,40px)}
+nav,footer,.legend,.line,.pair,.view,.toggle,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px}
+nav,footer,.line{justify-content:space-between}
+nav,footer{font-size:14px}
+.brand{gap:10px;font-weight:650}
+.brand svg{width:31px;height:24px;color:var(--pass)}
+nav{margin-bottom:20px}
+a{color:var(--accent);text-underline-offset:.2em}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(32px,4.3vw,48px);line-height:1.1;letter-spacing:-.047em;text-wrap:balance}
+h2{font-size:clamp(19px,2.1vw,23px);letter-spacing:-.026em;line-height:1.25}
+h3{font-size:16px}
+h1,h2,h3,b,strong,summary{font-weight:640}
+header p{margin-top:8px;max-width:86ch;font-size:16px}
+label,.note,.legend,dt,figcaption,.view a{font-size:13px}
+.note,.legend,figcaption,dt{color:var(--muted)}
+select{display:block;color:var(--ink);background:var(--surface);font:inherit;font-size:15px;font-variant-numeric:tabular-nums;border:1px solid var(--rule);border-radius:6px;width:100%;min-height:40px;margin-top:4px;padding:5px 8px}
+label{min-width:0;font-weight:540}
+.controls{display:grid;grid-template-columns:1fr 1.49fr .86fr 1.3fr;gap:10px 16px;margin:20px 0 5px}
+.toggle{gap:8px;font-size:14px;min-height:38px;width:fit-content}
+.toggle input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.strip{margin:10px 0 16px;padding:13px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.strip h2{margin-bottom:5px}
+.columns{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:clamp(18px,2.6vw,32px)}
+.columns section,.columns figure,.pair>*{min-width:0}
+.step{display:block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:650}
+.case{margin-top:8px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th,td{padding:8px 3px;border-bottom:1px solid var(--rule)}
+td,th[scope=col]{text-align:center}
+td:last-child,th:last-child{text-align:right}
+th[scope=col]{color:var(--muted);font-size:12px;font-weight:540}
+th[scope=col]:first-child{text-align:left}
+th[scope=row]{font-weight:520}
+.chosen{background:var(--wash)}
+.chosen th{font-weight:680}
+.flag{display:block;color:var(--accent);font-size:12px;font-weight:560}
+.blocks{display:flex;gap:3px;justify-content:center}
+.blocks span{display:inline-flex;align-items:center;justify-content:center;width:21px;height:26px;font-weight:700;font-size:16px;border-radius:4px}
+.yes{background:color-mix(in srgb,var(--pass) 9%,var(--surface));color:var(--pass)}
+.no{background:color-mix(in srgb,var(--fail) 10%,var(--surface));color:var(--fail)}
+.grade{margin-top:20px}
+.legend{margin-top:9px;gap:4px 12px}
+.legend i{display:inline-block;background:var(--swatch);width:10px;height:10px;border-radius:50%;margin-right:4px}
+.legend strong{font-size:15px}
+.pair{margin:12px 0 10px;gap:8px}
+.pair label{flex:1 1 163px}
+.pair label:last-child{flex-grow:1.3}
+.view{margin:10px 0;align-items:flex-end}
+.view label{flex:1 1 145px}
+.view select{margin-top:2px}
+.scene{background:var(--surface);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:1.66;min-height:188px}
+#empty{padding:40px 22px;color:var(--muted)}
+figcaption{padding:8px 14px 12px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;margin:12px 0}
+dd{font-weight:560}
+#trial{margin-top:12px}
+#verdict{font-size:16px}
+#verdict.good{color:var(--pass)}
+#verdict.bad{color:var(--fail)}
+#verdict,#details,code{overflow-wrap:anywhere}
+#details{margin-top:4px}
+#download{display:inline-block;margin:8px 0}
+.score-note{margin:8px 0}
+#conditions{margin-top:10px}
+details{border-top:1px solid var(--rule);padding:13px 0}
+details p{max-width:84ch;margin-top:7px}
+details p+table{margin-top:8px}
+details summary{font-size:16px}
+.details{margin-top:20px}
+#comparison{max-width:600px}
+#comparison th:first-child{max-width:130px}
+code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:13px;white-space:pre-wrap}
+footer{padding:17px 0;border-top:1px solid var(--rule);color:var(--muted)}
+@media(max-width:875px){
+ main{max-width:720px}
+ .columns{grid-template-columns:minmax(0,1fr)}
+ .controls{grid-template-columns:1fr 1fr}
+}
+@media(max-width:460px){
+ body{font-size:14px}
+ .controls{gap:8px}
+ .controls select{font-size:14px}
+ .blocks{gap:2px}
+ .blocks span{width:16px;height:24px;font-size:14px}
+ td,th{padding:7px 2px;font-size:13px}
+ th[scope=col],.flag{font-size:11px}
+ .pair{gap:6px}
+}
+@media(max-width:469px){
+ .controls{grid-template-columns:minmax(0,1fr)}
+ .blocks span{width:14px}
+}
+@media(pointer:coarse){
+ select,.controls select{font-size:16px;min-height:44px}
+ .toggle,#download,summary{min-height:44px}
+ #download,summary{padding:10px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Study">
+  <span class="brand"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M6 7 16 2 27 8 25 19 13 21 6 7M16 2 13 21M6 7 27 8" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor"><circle cx="6" cy="7" r="4"/><circle cx="16" cy="3" r="3"/><circle cx="27" cy="8" r="4.5"/><circle cx="25" cy="19" r="3.5"/></g></svg>AtomPile &nbsp; / &nbsp; Rebuild</span>
+  <a href="https://github.com/NTitterton/atompile/blob/main/docs/rebuild.md">Study and methods</a>
+</nav>
+<header>
+  <h1>One retry under load</h1>
+  <p>Two gears face eight starts. If the draft fails any of them, the designer gets one more try. Keep the replacement only if it wins at 20 fs. Then check the decision with smaller steps.</p>
+</header>
+<noscript>This offline replay requires JavaScript.</noscript>
+<div class="controls">
+  <label>Installation<select id="site"></select></label>
+  <label>Design rule<select id="policy"></select></label>
+  <label id="seed-label">Training seed<select id="seed"></select></label>
+  <label>Grade<select id="panel">
+    <option value="test">5 fs · 16 pitches</option>
+    <option value="refine">1.25 fs · 16 pitches</option>
+    <option value="endurance">5 fs · 48 pitches</option>
+  </select></label>
+</div>
+<div class="line">
+  <label class="toggle" id="swap-label"><input type="checkbox" id="swap">Swap forward and reverse feedback</label>
+  <span class="note" id="availability"></span>
+</div>
+<div class="strip" aria-live="polite" aria-atomic="true">
+  <h2 id="choice"></h2>
+  <p id="why"></p>
+</div>
+<div class="columns">
+  <section aria-labelledby="score">
+    <span class="step">01 &nbsp; Choose</span>
+    <h2 id="score">Screen at 20 fs</h2>
+    <p class="note case">Keep the draft on a tie. Only these scores decide.</p>
+    <table aria-labelledby="score">
+      <thead><tr><th scope="col">Build</th><th scope="col">Speed</th><th scope="col">Torque</th><th scope="col">Pass</th><th scope="col">Score</th></tr></thead>
+      <tbody id="screen"></tbody>
+    </table>
+    <div class="grade">
+      <span class="step">02 &nbsp; Check</span>
+      <h2 id="grading"></h2>
+      <p class="note case" id="difference"></p>
+      <table aria-labelledby="grading">
+        <thead><tr><th scope="col">Build</th><th scope="col">Speed</th><th scope="col">Torque</th><th scope="col">Pass</th><th scope="col">Score</th></tr></thead>
+        <tbody id="grade"></tbody>
+      </table>
+    </div>
+    <div class="legend"><span><strong style="color:var(--pass)">✓</strong> Pass</span><span><strong style="color:var(--fail)">×</strong> Fail</span><span>Shaded row is installed</span></div>
+    <p class="note score-note">Each group starts forward and in reverse, first moving and then from rest. Score equals half the pass rate plus 0.5 for passing all eight.</p>
+    <p id="challenge"></p>
+    <p class="note" id="conditions"></p>
+  </section>
+  <figure aria-labelledby="machine">
+    <span class="step">03 &nbsp; Inspect</span>
+    <h2 id="machine">Measured starting pose</h2>
+    <div class="pair">
+      <label>Measurement<select id="inspect"></select></label>
+      <label>Start<select id="start"></select></label>
+    </div>
+    <div class="scene">
+      <canvas id="pose" role="img" aria-label="S8 and H16 starting configuration"></canvas>
+      <p id="empty" hidden></p>
+      <figcaption id="geometry"></figcaption>
+    </div>
+    <div class="legend">
+      <span><i style="--swatch:var(--carbon-a)"></i>S8 driver</span>
+      <span><i style="--swatch:var(--carbon-b)"></i>H16 follower</span>
+      <span><i style="--swatch:var(--hydrogen)"></i>Hydrogen</span>
+      <span><i style="--swatch:var(--cap)"></i>Added cap</span>
+    </div>
+    <div class="view">
+      <label id="projection-label">Projection<select id="projection">
+        <option value="angle">Both rotors · tilted</option>
+        <option value="face">Both rotors · face on</option>
+        <option value="mesh">Teeth · face on</option>
+        <option value="edge">Teeth · side on</option>
+      </select></label>
+    </div>
+    <div id="trial" aria-live="polite">
+      <strong id="verdict"></strong>
+      <p id="details"></p>
+    </div>
+    <dl>
+      <div><dt>Shaft spacing</dt><dd id="spacing"></dd></div>
+      <div><dt>Axial offset</dt><dd id="offset"></dd></div>
+      <div><dt>Driver cut</dt><dd id="mask"></dd></div>
+      <div><dt>Register</dt><dd id="clock"></dd></div>
+    </dl>
+    <a id="download" download>Download selected machine</a>
+  </figure>
+</div>
+<div class="details">
+<details open>
+  <summary>Across installations</summary>
+  <p id="paired"></p>
+  <table id="comparison">
+    <thead><tr><th scope="col">Rule</th><th scope="col">Mean score</th><th scope="col">All eight pass</th></tr></thead>
+    <tbody id="totals"></tbody>
+  </table>
+  <p class="note" id="budget"></p>
+</details>
+<details>
+  <summary>Replay and measurement notes</summary>
+  <p>Save the selected machine above. With nanoLLM installed and a C11 compiler, run a fresh check at 5 fs over 16 pitches from the download directory. Use a new output folder each time.</p>
+  <p><code id="command"></code></p>
+  <p>The views show the initial positions of the rigid rotors. Graph coordinates round to 0.0025 Å and seating phases to 0.0000125 tooth. Sphere sizes are illustrative. The download retains the original settings and nominal geometry. The simulator adds the installation errors once.</p>
+  <p>Each launch runs with a prescribed speed or a steady torque. Brake work is delivered to the load. The supply includes positive drive work plus any drop in stored mechanical energy. Work values are rounded to 0.01 eV and shown only for passing starts.</p>
+  <p>Direction swapping exchanges the forward and reverse results in the draft given to the model. The screen always uses the actual measurements. The grade shows both machines for comparison even when one was rejected. Every displayed outcome comes from a rigid simulation.</p>
+  <p class="note">Archive SHA-256<br><code id="digest"></code></p>
+  <p class="note">Frozen decisions SHA-256<br><code id="seal"></code></p>
+</details>
+</div>
+<footer><span>Simulated S8–H16 transmission · Work in progress</span><a href="https://huggingface.co/datasets/nicktitterton/atompile/tree/rebuild">AtomPile data</a></footer>
+</main>
+<script id="measurements" type="application/json">__REBUILD_JSON__</script>
+<script>
+"use strict"
+const book=JSON.parse(document.getElementById("measurements").textContent)
+const el=id=>document.getElementById(id)
+const put=(id,s)=>{el(id).textContent=s}
+const node=(tag,s,cls)=>{
+  const e=document.createElement(tag)
+  e.textContent=s
+  if(cls)e.className=cls
+  return e
+}
+const option=(id,value,text)=>el(id).add(new Option(text,value))
+const bytes=encoded=>new DataView(Uint8Array.from(atob(encoded),x=>x.charCodeAt(0)).buffer)
+const ledger=bytes(book.outcomes)
+const labels=["Draft","A","B","C","D","E","F"]
+const grades={screen:"20 fs · 16 pitches",test:"5 fs · 16 pitches",refine:"1.25 fs · 16 pitches",endurance:"5 fs · 48 pitches"}
+const starts=["Moving forward","Moving in reverse","Forward from rest","Reverse from rest"]
+const describe=k=>(k<4?"Speed":"Torque")+" · "+starts[k%4].toLowerCase()
+const policies={league:"Self-play",supervised:"Supervised",direct:"Uniform tester",base:"Base GPT-OSS",
+  always_a:"Always A",fixed:"Fixed from training",neighbors:"Nearest sites",feedback:"Sites and feedback"}
+const pad=x=>String(x).padStart(4,"0")
+const signed=(x,n=4)=>(x<0?"−":x>0?"+":"")+Math.abs(x).toFixed(n)
+function read(panel,i,move){
+  const offset=book.offsets[panel][i]+8*move
+  return Array.from({length:8},(_,j)=>{
+    const at=book.stride*(offset+j)
+    const phase=ledger.getInt16(at+1,true)
+    return {fail:ledger.getUint8(at),phase:phase===book.absent?null:phase/book.phase,
+      work:ledger.getUint16(at+3,true)/100,supply:ledger.getUint16(at+5,true)/100}
+  })
+}
+function grade(panel,i,m){
+  const values=read(panel,i,m)
+  const passed=values.filter(x=>!x.fail).length
+  return {m,values,passed,score:passed===8?1:passed/16}
+}
+function scoreTable(id,rows,kept){
+  const body=el(id)
+  body.replaceChildren()
+  for(const r of rows){
+    const a=document.createElement("tr"),head=node("th",labels[r.m])
+    head.scope="row"
+    if(r.m===kept){
+      a.className="chosen"
+      head.append(node("span","Kept","flag"))
+    }
+    a.append(head)
+    for(const shift of [0,4]){
+      const cell=document.createElement("td"),bits=node("div","","blocks")
+      for(let j=shift;j<shift+4;j++){
+        const ok=!r.values[j].fail,mark=node("span",ok?"✓":"×",ok?"yes":"no")
+        mark.setAttribute("role","img")
+        mark.setAttribute("aria-label",describe(j)+(ok?" passed":" failed"))
+        bits.append(mark)
+      }
+      cell.append(bits)
+      a.append(cell)
+    }
+    a.append(node("td",r.passed+"/8"),node("td",r.score.toFixed(4)))
+    body.append(a)
+  }
+}
+function totals(panel){
+  const t=book.summary[panel],p=t.paired
+  put("paired","Across "+t.n+" installations at "+grades[panel]+", self-play minus supervision is "+
+    signed(p.mean)+" in mean score. The paired 90% interval runs from "+signed(p.low)+" to "+signed(p.high)+".")
+  const table=el("totals")
+  table.replaceChildren()
+  for(const [name,label] of Object.entries({draft:"Draft alone",...policies})){
+    const a=document.createElement("tr"),head=node("th",label),values=t.policies[name]
+    head.scope="row"
+    a.append(head,node("td",values[0].toFixed(4)),node("td",(100*values[1]).toFixed(1)+"%"))
+    table.append(a)
+  }
+  put("budget",t.retries+" of "+t.n+" drafts needed a retry. Each rule with a retry used "+
+    t.starts.toLocaleString("en-US")+" screening starts for these sites. This excludes training and grading. "+
+    "These averages use the true feedback and all three trained seeds. Intervals resample installations.")
+}
+function deployment(){
+  const i=Number(el("site").value),site=book.sites[i]
+  for(const item of el("panel").options)item.disabled=i>=book.summary[item.value].n
+  if(i>=book.summary[el("panel").value].n)el("panel").value="test"
+  const panel=el("panel").value,policy=el("policy").value
+  const seed=Number(el("seed").value),rule=book.controls.indexOf(policy)
+  const model=rule<0&&policy.length>1,trained=model&&policy!=="base"
+  el("seed-label").hidden=!trained
+  el("swap-label").hidden=!model
+  const flipped=model&&el("swap").checked
+  const input=site[flipped?"swapped":"observed"]
+  function answer(role){
+    const pos=book.keys.findIndex(([p,s])=>p===role&&s===(trained?seed:null))
+    if(pos<0)throw Error("Unknown Rebuild player")
+    return Number(input[pos])
+  }
+  const draft=grade("screen",i,0)
+  const retry=draft.passed<8
+  const move=retry?(model?1+answer(policy):rule<0?labels.indexOf(policy):1+site.c[rule]):0
+  const screen=retry?[draft,grade("screen",i,move)]:[draft]
+  const kept=retry&&screen[1].score>draft.score?move:0
+  const results=screen.map(x=>grade(panel,i,x.m))
+  const outcome=results.find(x=>x.m===kept)
+  const name=kept?"Offer "+labels[kept]:"Draft"
+  const changed=outcome.score-results[0].score
+  const action=kept?"Install "+labels[move]:"Keep the draft"
+  put("choice",action+" · "+outcome.passed+" of 8 starts passed on the grade")
+  const description=retry?"Draft "+draft.passed+"/8 and offer "+labels[move]+" "+screen[1].passed+"/8 on the screen. "+
+    (kept?"The offer wins.":screen[1].passed===draft.passed?"The tie keeps the draft.":"The offer loses."):
+    "The draft passed every screening start. No retry was available."
+  put("why",description+(flipped&&retry?" The model saw reversed directions.":""))
+  put("availability","Fine step on sites 0–31 · Long run on 0–47")
+  scoreTable("screen",screen,kept)
+  scoreTable("grade",results,kept)
+  put("grading","Grade at "+grades[panel])
+  put("difference",kept?name+" changes the score by "+signed(changed)+" versus the draft.":
+    retry?"The rejected offer cannot replace the draft here.":"This grade uses the original draft.")
+  const challenge=policy==="league"&&retry?answer("tester"):null
+  const challengeLabel=challenge===null?"":"Tester targeted start "+challenge+" ("+
+    describe(challenge).toLowerCase()+"). The installed machine "+(outcome.values[challenge].fail?"failed":"passed")+" there on this grade."
+  put("challenge",challengeLabel)
+  el("challenge").hidden=challenge===null
+  const s=site.s
+  put("conditions","Tooth "+s.start+" · "+s.pitch_ps.toFixed(2)+" ps per pitch · "+
+    s.load_pn_nm.toFixed(2)+" pN nm load · contact scale "+s.sigma_multiplier.toFixed(4)+
+    ". Spacing error "+signed(s.span_error_angstrom,4)+" Å, axial error "+signed(s.axial_error_angstrom,4)+" Å.")
+  const menu=el("inspect")
+  const selected=menu.value
+  menu.replaceChildren()
+  for(const [stage,title] of [["grade","Grade"],["screen","Screen"]]){
+    option("inspect",stage+"-kept",title+" · "+labels[kept]+" (kept)")
+    if(retry)option("inspect",stage+"-other",title+" · "+labels[kept?0:move])
+  }
+  if(Array.from(menu.options).some(o=>o.value===selected))menu.value=selected
+  totals(panel)
+  return {i,site,panel,kept,move,challenge}
+}
+const parts=new Map()
+function rotor(key){
+  if(parts.has(key))return parts.get(key)
+  const item=book.rotors[key],p=bytes(item.points),points=[]
+  for(let i=0;i<p.byteLength;i+=7){
+    points.push([p.getUint8(i),p.getInt16(i+1,true)/book.xyz,
+      p.getInt16(i+3,true)/book.xyz,p.getInt16(i+5,true)/book.xyz])
+  }
+  parts.set(key,{...item,points})
+  return parts.get(key)
+}
+function placed(part,angle,dx,dz,carbon,out){
+  const co=Math.cos(angle),si=Math.sin(angle)
+  for(const [z,x,y,h] of part.points){
+    out.push([x*co-y*si+dx,x*si+y*co,h+dz,z===6?carbon:z===1?2:3])
+  }
+}
+function pose(site,m,phase){
+  const [mask,span,axial,clock]=site.m[m],s=site.s
+  const x=span+s.span_error_angstrom,z=axial+s.axial_error_angstrom
+  const points=[],driver=rotor("S8-"+mask),follower=rotor("H16-963")
+  if(phase!==null){
+    const a=2*Math.PI*s.start/8
+    const b=Math.PI+2*Math.PI/16*((clock-s.start+16)%16+0.5+phase)
+    placed(driver,a,0,0,0,points)
+    placed(follower,b,x,z,1,points)
+  }
+  return {x,z,mask,span,axial,clock,points,driver,follower}
+}
+function color(v){
+  const probe=document.createElement("i")
+  probe.style.color="var(--"+v+")"
+  document.body.append(probe)
+  const css=getComputedStyle(probe).color
+  probe.remove()
+  return css
+}
+function sphere(base,shine,shade){
+  const dot=document.createElement("canvas")
+  dot.width=dot.height=44
+  const ctx=dot.getContext("2d"),g=ctx.createRadialGradient(14,13,0,22,22,22)
+  g.addColorStop(0,shine)
+  g.addColorStop(.46,base)
+  g.addColorStop(.73,base)
+  g.addColorStop(1,shade)
+  ctx.fillStyle=g
+  ctx.beginPath()
+  ctx.arc(22,22,21.5,0,2*Math.PI)
+  ctx.fill()
+  return dot
+}
+let frame=null,last=""
+function draw(){
+  if(!frame)return
+  const canvas=el("pose")
+  if(!frame.points.length){
+    canvas.hidden=true
+    el("empty").hidden=false
+    put("empty","This pair did not seat. There is no measured starting pose.")
+    last=""
+    return
+  }
+  el("empty").hidden=true
+  canvas.hidden=false
+  const width=canvas.clientWidth,height=canvas.clientHeight
+  if(!width||!height)return
+  const ratio=Math.max(1,Math.min(window.devicePixelRatio||1,2))
+  const projection=el("projection").value
+  const ink=color("ink")
+  const tag=[frame.key,width,height,ratio,projection,ink].join(";")
+  if(tag===last)return
+  const ctx=canvas.getContext("2d")
+  if(!ctx){
+    el("empty").hidden=false
+    put("empty","This browser cannot display the atoms. The measurements and machine file are available below.")
+    canvas.hidden=true
+    return
+  }
+  last=tag
+  canvas.width=Math.round(width*ratio)
+  canvas.height=Math.round(height*ratio)
+  ctx.setTransform(ratio,0,0,ratio,0,0)
+  const shade=color("atom-shadow"),shine=color("atom-highlight")
+  const sprites=["carbon-a","carbon-b","hydrogen","cap"].map(k=>sphere(color(k),shine,shade))
+  const zoom=projection==="mesh"||projection==="edge"
+  const theta=projection==="edge"?Math.PI/2:projection==="angle"?0.48:0
+  const c=Math.cos(theta),s=Math.sin(theta)
+  const locations=[]
+  let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity
+  for(const [x,y,z,k] of frame.points){
+    const h=y*c+z*s,depth=z*c-y*s
+    locations.push([x,h,depth,k])
+    if(x<left)left=x
+    if(x>right)right=x
+    if(h<bottom)bottom=h
+    if(h>top)top=h
+  }
+  const cx=zoom?frame.x*8/24+3:(left+right)/2
+  const cy=zoom?0:(top+bottom)/2
+  const scale=zoom?Math.min(width/39,height/26):Math.min((width-16)/(right-left+3),(height-27)/(top-bottom+3))
+  const middle=zoom?height/2:(height-15)/2
+  const visible=[]
+  for(const [x,y,z,k] of locations){
+    const px=(x-cx)*scale+width/2,py=middle-(y-cy)*scale
+    const r=Math.max(.8,scale*[.91,.91,.57,.65][k])
+    if(px+r>=0&&px-r<=width&&py+r>=0&&py-r<=height)visible.push([px,py,z,k,r])
+  }
+  visible.sort((a,b)=>a[2]-b[2])
+  for(const [px,py,z,k,r] of visible)ctx.drawImage(sprites[k],px-r,py-r,2*r,2*r)
+  const bar=scale*10
+  ctx.fillStyle=color("surface")
+  ctx.fillRect(0,height-25,bar+59,25)
+  ctx.fillStyle=ink
+  ctx.fillRect(12,height-13,bar,2)
+  ctx.font="12px system-ui"
+  ctx.fillText("1 nm",19+bar,height-8)
+}
+function inspect(){
+  const {site,i,panel,kept,move}=current
+  const [step,which]=el("inspect").value.split("-")
+  const stage=step==="grade"?panel:"screen",m=which==="kept"?kept:kept?0:move
+  const k=Number(el("start").value)
+  const trial=read(stage,i,m)[k]
+  const {phase}=trial
+  el("projection-label").hidden=phase===null
+  const key=[i,m,phase].join("-")
+  if(!frame||frame.key!==key)frame={...pose(site,m,phase),key}
+  const {x,z,mask,span,axial,clock,driver,follower}=frame
+  const atoms=driver.points.length+follower.points.length
+  const whichBuild=labels[m]+" · "+grades[stage]
+  const summary=whichBuild+" · "+atoms.toLocaleString("en-US")+" atoms"
+  put("geometry",summary+(phase===null?"":" · phase "+signed(phase,5)+" tooth"))
+  el("pose").setAttribute("aria-label",summary+". Left, S8 driver with mask "+mask+
+    ". Right, H16 follower with mask 963. Shaft spacing "+x.toFixed(4)+" angstroms.")
+  put("spacing",x.toFixed(4)+" Å")
+  put("offset",signed(z,4)+" Å")
+  put("mask",mask?mask+" · "+driver.removed+" removed, "+driver.caps+" caps":"None · intact")
+  put("clock",clock+(clock===1?" tooth":" teeth"))
+  put("verdict","Start "+k+" · "+(trial.fail?"Failed":"Passed"))
+  el("verdict").className=trial.fail?"bad":"good"
+  put("details",trial.fail?book.reasons[trial.fail].map(k=>k.replaceAll("_"," ")).join(", "):
+    trial.work.toFixed(2)+" eV at the brake · "+trial.supply.toFixed(2)+" eV supplied")
+  const request={machine:{s8_mask:mask,h16_mask:963,span,axial,clock},installation:site.s,normalized:site.x}
+  const link=el("download")
+  link.download="rebuild-"+pad(i)+"-"+labels[m].toLowerCase()+".json"
+  link.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(request,null,2))
+  link.textContent="Download "+(m?"machine "+labels[m]:"the draft")+" for site "+i
+  put("command","nanollm drives runs/rebuild-"+pad(i)+"-"+labels[m].toLowerCase()+" --request "+link.download)
+  draw()
+}
+const options=document.createDocumentFragment()
+for(let i=0;i<book.sites.length;i++)options.append(new Option("Site "+i,i))
+el("site").append(options)
+for(const [id,label] of Object.entries(policies))option("policy",id,label)
+for(const k of labels.slice(1))option("policy",k,"Try "+k)
+for(const seed of book.seeds)option("seed",seed,seed)
+for(let i=0;i<8;i++)option("start",i,i+" · "+describe(i))
+el("site").value=book.initial
+put("digest",book.manifest)
+put("seal",book.commit)
+let current=deployment()
+el("start").value=current.challenge??0
+inspect()
+for(const k of ["site","panel","policy","seed","swap"]){
+  el(k).addEventListener("change",()=>{
+    current=deployment()
+    inspect()
+  })
+}
+for(const k of ["inspect","start"])el(k).addEventListener("change",inspect)
+el("projection").addEventListener("change",draw)
+if(typeof ResizeObserver==="function")new ResizeObserver(draw).observe(el("pose"))
+else window.addEventListener("resize",draw)
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw)
+</script>
+</body>
+</html>
