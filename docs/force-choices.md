@@ -27,3 +27,24 @@ Three diagnostic runs help locate sensitivity. Starting from AIREBO, disable the
 For each saved position, inspect the original carbon graph. Two carbons that approach within 2 Å may already be joined through a common neighbor. Others may belong to distant parts of the gear. Record their identities, distance in space and shortest route in the drawing. Proximity does not establish that a bond has formed.
 
 These tests use an isolated gear with constrained supports at zero temperature. They can expose a ranking that depends on the force field. Physical validation would require independent evidence.
+
+## Reproduce the comparison
+
+[The lineup](../reports/force-choices-plan.json) gives the atom order by digest, the starting measurements and all 35 assignments. To check these first, run the plan stage. A complete new calculation needs the [serial MANYBODY build](bevel-flex.md#reproduce-the-comparison) and the original parameters for all three potential files in the LAMMPS distribution. Define `LIBRARY` as its shared library and `STATES` as a fresh work directory. Plain `check` reads the public reports without reoptimizing the structures.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export NANOLLM_COMPARE=lammps-stable_22Jul2025_update3/potentials
+script=scripts/workshop/force_choices.py
+python "$script" plan --verify
+plan=083be7cb0334a718ecdf297d53cc47fbac1d6f33ab120a2b8108105fb1e13f7f
+set -- --plan "$plan" --library "$LIBRARY" --root "$STATES" --parameters "$NANOLLM_COMPARE"
+python "$script" measure "$@"
+python "$script" repeat "$@"
+python "$script" pack "$@" --verify
+python "$script" check --plan "$plan"
+```
+
+When starting with empty output paths, use `--record` before `--verify` at plan and pack. The measurement rounds can be split with `--start` and `--end`, counting the assignments from zero and excluding the end index. Require identical repeated coordinates and forces in each folder before combining results.
+
+The [force test](../tests/test_force_choices_measure.py) uses two separate ethane molecules. On a single molecule all the sites lie within three bonds of one another, so several force settings returned the same energy. With two molecules, all five settings returned distinct energies on the Spark. Each agreed with its energy derivative to within 0.000001 eV/Å along the tested coordinate.

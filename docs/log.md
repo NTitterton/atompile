@@ -3733,3 +3733,7 @@ The [comparison](force-choices.md) fixes two primary force models and three diag
 ## 2026-12-29 · Choose cuts by stiffness and by balance
 
 Two separate geometric and spring screens on the Spark gave the [same 68 nominations and controls](balanced-rim.md#how-many-drawings-reach-the-load-test). All 1,284 eligible edits had a resolved spring score. In 20 of 24 compositions the selection rules chose different designs. Fifty-seven entrants fit the pair mass budget and 36 of those also meet the shaft offset limit. The Spark passed 21 focused tests. Two checks await the complete load cycles in the two studies.
+
+## 2026-12-29 · Check the force comparison before running it
+
+Both [lineup checks](force-choices.md#reproduce-the-comparison) recovered the seven known AIREBO results, four passes and three failures. A one-molecule test left three settings indistinguishable. A two-molecule test exercises both the interatomic term and torsions. All five energies differed, the resultant force norms were below 10⁻⁸ eV/Å and the numerical energy differences matched the forces along the selected direction. Seven tests passed on the Spark. The eighth needs the new measurements.

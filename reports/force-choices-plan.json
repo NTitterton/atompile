@@ -1,0 +1,497 @@
+{
+  "version": "force-choices-plan-1",
+  "protocol": "6a8c4a8e186f51a5f450d074046a7ac7926f58284e0f265e5e09e5df27fcf4c9",
+  "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+  "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+  "parameters": {
+    "CH.airebo": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+    "CH.airebo-m": "fd5bda23807ad3e342def4bd2c80049a9f3bf6dde36fcbed0b5c91d2d4fd86b4",
+    "CH.rebo": "70b77656397c0468631af41883d3b781f30432189f749eb0c3d724141055cbd4"
+  },
+  "force_fields": {
+    "original": [
+      "airebo 3.0 1 1",
+      "CH.airebo"
+    ],
+    "morse": [
+      "airebo/morse 3.0 1 1",
+      "CH.airebo-m"
+    ],
+    "without_lj": [
+      "airebo 3.0 0 1",
+      "CH.airebo"
+    ],
+    "without_torsion": [
+      "airebo 3.0 1 0",
+      "CH.airebo"
+    ],
+    "rebo": [
+      "rebo",
+      "CH.rebo"
+    ]
+  },
+  "commands": "ac8354b0e1ad03bf7b0bb6423d3537af145c97a3d2e7eb36712a64cca906856a",
+  "interactions": "bc9085f32e592f5ad152e13fe780be69deaa02de11a0de542fcf126559d31497",
+  "decisions": "8862e457ea52854c646bcc2579b9d076af234d761b8865a0d14572320f0f0afd",
+  "drawings": {
+    "reference": {
+      "follower": "211b30f74c990ecaeb6a47c961b22bbf40f8d80e40a893c986c9d84e7bb3d910",
+      "sites": 11274,
+      "mass_mDa": 136335168,
+      "diameter_A": 108.51502522599829,
+      "control": "8b3db15966bfaf2a0916d9855e6f099e270a8e5ffecf934cc9a93bb38c3874f9",
+      "previous": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            18.815132239121816,
+            18.816129434414965,
+            18.815206097512807,
+            18.816302750326955
+          ],
+          "return_mdeg": [
+            0.0004466137646232937,
+            6.714158130449732e-05,
+            0.000443484663698257,
+            0.00016454817063760174
+          ],
+          "return_site_A": [
+            4.06647652893298e-06,
+            1.6714904453143976e-06,
+            3.852071498506359e-06,
+            1.728535640240374e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 38.803613039317696,
+        "peak_mdeg": 18.816302750326955,
+        "return_A": 4.06647652893298e-06,
+        "return_mdeg": 0.0004466137646232937
+      }
+    },
+    "ring": {
+      "follower": "6b59b139ed90005515c40672c56dad3cbdd7b2dc74ce8a7fe3ab499c8aaa96f2",
+      "sites": 10018,
+      "mass_mDa": 122569712,
+      "diameter_A": 108.51502522599829,
+      "control": "4794fbbbc995b443518d588d39c1f6d3eea3bc4ae6c3d10d84c7fe8dd0f41ad1",
+      "previous": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            32.00748401797817,
+            32.00515054296996,
+            32.00723978786659,
+            32.004755276589975
+          ],
+          "return_mdeg": [
+            0.000593623421252687,
+            0.0004068650053170586,
+            0.0006029822433930576,
+            0.0004815501238226716
+          ],
+          "return_site_A": [
+            2.1892297531871104e-06,
+            3.529025828215897e-06,
+            2.2396066950488136e-06,
+            2.97952113973928e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": -78.10586101054076,
+        "peak_mdeg": 32.00748401797817,
+        "return_A": 3.529025828215897e-06,
+        "return_mdeg": 0.0006029822433930576
+      }
+    },
+    "lighter": {
+      "follower": "3dd6b876d3d0b95432c3700e8b2469673d43d348e6d24442fd74c22dad69c74a",
+      "sites": 9298,
+      "mass_mDa": 115154128,
+      "diameter_A": 108.51502522599829,
+      "control": "eaddb746a8ad25475d0424ff7f0fb3222f55cc439fbe1cc0dd016b5bcd24aa48",
+      "previous": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            37.53651661844782,
+            37.55038776975513,
+            37.536943047468355,
+            37.55017739859554
+          ],
+          "return_mdeg": [
+            0.0008080507445242802,
+            0.00014775928036669939,
+            0.00037883814442807306,
+            0.0004544309744574093
+          ],
+          "return_site_A": [
+            2.0703000559231174e-05,
+            9.30538249572101e-06,
+            2.101390102409712e-05,
+            9.241843026554221e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 174.42683742342825,
+        "peak_mdeg": 37.55038776975513,
+        "return_A": 2.101390102409712e-05,
+        "return_mdeg": 0.0008080507445242802
+      }
+    },
+    "thinner": {
+      "follower": "caed06272badc859d4b3b6792b830f11363320eee5e2dea49d93a3ae948a5d57",
+      "sites": 9134,
+      "mass_mDa": 113514414,
+      "diameter_A": 108.51502522599829,
+      "control": "d4d2a108437815f97ee4f3ec9f46674c4fbe22bb080ae9ad649827dcc84f24f5",
+      "previous": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            41.64977430786067,
+            41.68650379504237,
+            41.649834586248545,
+            41.68657941113895
+          ],
+          "return_mdeg": [
+            2.3001494653840382e-05,
+            0.00010121302919685604,
+            6.126409788009823e-05,
+            0.0001974385389900135
+          ],
+          "return_site_A": [
+            2.6564160794883883e-06,
+            9.111544374406155e-06,
+            2.9216115197579717e-06,
+            9.09425983133556e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 109.15362745601888,
+        "peak_mdeg": 41.68657941113895,
+        "return_A": 9.111544374406155e-06,
+        "return_mdeg": 0.0001974385389900135
+      }
+    },
+    "traded": {
+      "follower": "f6eff0501aff9a90bdf96015cb983156cd56b615eb8dae7f9a1e6d7098d03fca",
+      "sites": 9134,
+      "mass_mDa": 113514414,
+      "diameter_A": 108.51502522599829,
+      "control": "6339b2812cc17381c5d100947d91d18258218302fb63b89c69068dffda9d7828",
+      "previous": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.32393516946115,
+            40.43798249400976,
+            40.32398797305393,
+            40.437909055399075
+          ],
+          "return_mdeg": [
+            0.00013826072654410382,
+            0.00013185742773202946,
+            0.0002819137750975642,
+            0.00022276900875795036
+          ],
+          "return_site_A": [
+            2.538952135190045e-06,
+            1.1407056078143537e-05,
+            2.511771102512536e-06,
+            1.1159849366750946e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 307.42002691679795,
+        "peak_mdeg": 40.43798249400976,
+        "return_A": 1.1407056078143537e-05,
+        "return_mdeg": 0.0002819137750975642
+      }
+    },
+    "reinforced": {
+      "follower": "f7e818360ef28f413f52d96cd9a3ec0eecbb5a38944248cefba39f041adc2c1e",
+      "sites": 9170,
+      "mass_mDa": 113836780,
+      "diameter_A": 108.51502522599829,
+      "control": "a1474031e2d2d5f06bf284edf0298a2ad3599b64b491254b8cda71f78773f085",
+      "previous": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            39.60904675406897,
+            39.68501418348899,
+            39.610229901529635,
+            39.68508719443929
+          ],
+          "return_mdeg": [
+            0.00013063956987480196,
+            0.006813699767576509,
+            0.00024444479311114264,
+            0.007113036941518658
+          ],
+          "return_site_A": [
+            1.7274730804520578e-05,
+            0.00026096823277243857,
+            1.442462313669799e-05,
+            0.00026080269162562914
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 402.026484323311,
+        "peak_mdeg": 39.68508719443929,
+        "return_A": 0.00026096823277243857,
+        "return_mdeg": 0.007113036941518658
+      }
+    },
+    "small": {
+      "follower": "f7630a064572b588323ae2345573ec1e02b407866bab1cfc7d901e00928c6f2e",
+      "sites": 9106,
+      "mass_mDa": 113904304,
+      "diameter_A": 104.15504691515855,
+      "control": "a73b9b56629bba4a9403a014ed17ee295128df178b26bcc0f0b1ab6fd636ac89",
+      "previous": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            37.5366561988663,
+            37.548915852288616,
+            37.53705784038337,
+            37.549202740131705
+          ],
+          "return_mdeg": [
+            0.0005102339375753218,
+            0.0007070962023192351,
+            0.0005164633160461563,
+            0.000766792857746168
+          ],
+          "return_site_A": [
+            2.100185404488813e-05,
+            3.7254149564770727e-06,
+            2.088794466337923e-05,
+            6.427355323587016e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 174.38331064157367,
+        "peak_mdeg": 37.549202740131705,
+        "return_A": 2.100185404488813e-05,
+        "return_mdeg": 0.000766792857746168
+      }
+    }
+  },
+  "order": [
+    [
+      "original",
+      "reference"
+    ],
+    [
+      "original",
+      "ring"
+    ],
+    [
+      "original",
+      "lighter"
+    ],
+    [
+      "original",
+      "thinner"
+    ],
+    [
+      "original",
+      "traded"
+    ],
+    [
+      "original",
+      "reinforced"
+    ],
+    [
+      "original",
+      "small"
+    ],
+    [
+      "morse",
+      "reference"
+    ],
+    [
+      "morse",
+      "ring"
+    ],
+    [
+      "morse",
+      "lighter"
+    ],
+    [
+      "morse",
+      "thinner"
+    ],
+    [
+      "morse",
+      "traded"
+    ],
+    [
+      "morse",
+      "reinforced"
+    ],
+    [
+      "morse",
+      "small"
+    ],
+    [
+      "without_lj",
+      "reference"
+    ],
+    [
+      "without_lj",
+      "ring"
+    ],
+    [
+      "without_lj",
+      "lighter"
+    ],
+    [
+      "without_lj",
+      "thinner"
+    ],
+    [
+      "without_lj",
+      "traded"
+    ],
+    [
+      "without_lj",
+      "reinforced"
+    ],
+    [
+      "without_lj",
+      "small"
+    ],
+    [
+      "without_torsion",
+      "reference"
+    ],
+    [
+      "without_torsion",
+      "ring"
+    ],
+    [
+      "without_torsion",
+      "lighter"
+    ],
+    [
+      "without_torsion",
+      "thinner"
+    ],
+    [
+      "without_torsion",
+      "traded"
+    ],
+    [
+      "without_torsion",
+      "reinforced"
+    ],
+    [
+      "without_torsion",
+      "small"
+    ],
+    [
+      "rebo",
+      "reference"
+    ],
+    [
+      "rebo",
+      "ring"
+    ],
+    [
+      "rebo",
+      "lighter"
+    ],
+    [
+      "rebo",
+      "thinner"
+    ],
+    [
+      "rebo",
+      "traded"
+    ],
+    [
+      "rebo",
+      "reinforced"
+    ],
+    [
+      "rebo",
+      "small"
+    ]
+  ]
+}
