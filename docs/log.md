@@ -3725,3 +3725,7 @@ The [release checks](../src/atompile/exchange_release.py) compare the geometry s
 The [smaller rim and five-chain repair](balanced-rim.md) together shift the lateral mass center by 0.06176 Å despite staying within 0.05 Å in each step. The new combined rule admits 28 of 32 subsets on profile 975. A geometry pilot found 32 removable paths, 60 openings and 488 candidate exchanges on the complete repair. The next comparison fixes both the selection rule and the mass target before evaluating new candidates under load.
 
 The first loader check stopped on a locale warning mixed into the source list. Removed the six stray entries and verified all twelve original file digests before running selection. The study rules and real inputs are unchanged.
+
+## 2026-12-29 · Change the force model on seven drawings
+
+The [comparison](force-choices.md) fixes two primary force models and three diagnostic settings. The original load cycles are known. Every setting starts from the drawing. The Spark build lists AIREBO, AIREBO-M and REBO. The parameter files from the matching LAMMPS distribution have the same digests before and after transfer to private temporary storage. No new relaxation entered the plan.

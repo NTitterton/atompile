@@ -1,0 +1,67 @@
+{
+  "version": "force-choices-1",
+  "question": "Which passing isolated gears still meet the original load and release band when the prescription for atomic interactions changes?",
+  "files": {
+    "configs/compliance.json": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1",
+    "configs/small-rim.json": "dcfc87a8e792172150839413464c05bd3286d50950a5ba6e3614ed0162f42648",
+    "reports/compliance.json": "2eb72ec81d4d9db54ed1f4368c2e11d45c62b25ac667d3b1bc9baab4a24d2786",
+    "reports/lighter-response.json": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9",
+    "reports/five-chains.json": "e34800c0d16cab024756bb52f6f1958a49d6e9dd7411c6027094708ee051ae99",
+    "reports/reinforce-loads.json": "f90d4fc03590504e2f3f97ff10a9af963e1f314a7091a23736d0636d8ee4ea71",
+    "reports/small-rim-plan.json": "dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3",
+    "reports/small-rim-elastic.json": "c32fdab527e31014746f12522b739744248c4246b7e9f1e8e2975c718ed4d1c2",
+    "reports/small-rim-elastic.json.gz": "04265904b9a7879a34c3fee6d02b8643676610824e3e5f430db99bcaa6b8d873",
+    "scripts/workshop/compliance.py": "1e06195ff32624f64cf2c4b82a4ece98f6a79c30615faa052fc839757959a489",
+    "scripts/workshop/check_compliance.py": "6f229eff67e9c91c5b610582545c84b7d668a1c49c522828612c793631f49f1a",
+    "scripts/workshop/regrow_response.py": "f3862872b09f0aab6699b0547bb73c2930b915f92ffed942896794524e4b60c4",
+    "scripts/workshop/body_twist.py": "03b7aa88955513af80c5f97b01b3b6193cffe47ed9ed28176b7415fe4b43cbd7",
+    "src/nanollm/gears/stationary.py": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+    "src/nanollm/workshop/compliance.py": "b486a267ef1acc1bee5cd980dd43cb6b7b132148022944c170b74690bb60ecac",
+    "src/nanollm/lammps.py": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346",
+    "src/atompile/gear_states.py": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "src/atompile/regrow_results.py": "222bea75fe314deaaf49c2d7ddd9f5ac0de91ed7797e998fdbf50b5ed8b38279",
+    "src/atompile/compliance.py": "a2f77a779a96d28ef2aa7ae42d44665109042ee5368a08c6a60d17e915621d1c"
+  },
+  "parameters": {
+    "CH.airebo": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+    "CH.airebo-m": "fd5bda23807ad3e342def4bd2c80049a9f3bf6dde36fcbed0b5c91d2d4fd86b4",
+    "CH.rebo": "70b77656397c0468631af41883d3b781f30432189f749eb0c3d724141055cbd4"
+  },
+  "force_fields": {
+    "original": [
+      "airebo 3.0 1 1",
+      "CH.airebo"
+    ],
+    "morse": [
+      "airebo/morse 3.0 1 1",
+      "CH.airebo-m"
+    ],
+    "without_lj": [
+      "airebo 3.0 0 1",
+      "CH.airebo"
+    ],
+    "without_torsion": [
+      "airebo 3.0 1 0",
+      "CH.airebo"
+    ],
+    "rebo": [
+      "rebo",
+      "CH.rebo"
+    ]
+  },
+  "gears": [
+    "reference",
+    "ring",
+    "lighter",
+    "thinner",
+    "traded",
+    "reinforced",
+    "small"
+  ],
+  "reference_mDa": 136335168,
+  "known": "The original AIREBO scores on all seven drawings are public. Include a reference with a full body, regular holes, search steps 296 and 434, the exchanged 434 before and after five additions, and step 296 on the smallest and lightest rim. No result from the new five-chain, balance, motion or warm trials is an input.",
+  "primary": "With the same nominal drawings, compare the original AIREBO to AIREBO-M at the recommended 3.0 cutoff. Count passes under both and list all lightest passing gear pairs under each and under both. For each resolved pair show the change in maximum signed travel along the applied loads, the zero-load angle, return displacement and state decisions. Require original control measurements to agree with the archives. Include all unresolved attempts as nonpasses and report them separately.",
+  "diagnostics": "Repeat with only the Lennard-Jones term switched off, only explicit torsion switched off, and the supplied second-generation REBO style. Use AIREBO for the two ablations. These configurations are sensitivity checks. Use the same distance flags for all. Retain every additional C-C pair closer than 2 angstrom including its graph distance on the original drawing. Separate original edges from extra neighbors. Do not label a new bond from distance alone.",
+  "measurement": "Start every energy model from the capped drawing with free boundaries. Use the original rigid hub and rotating rim at zero temperature and the same state continuation, angle guard, recovery and 20 to 40 millidegree load bands. Keep every sign and cycle. Require two runs from the drawing with matching state bytes in distinct processes. Independently recover reactions, energies, distances and gradients from the finished site order. Check centered energy differences at two angular step sizes. These estimates diagnose rounding without changing pass rules.",
+  "scope": "Same local build, related empirical potentials, one loading fixture, seven familiar drawings. Report this comparison separately from the earlier leaderboards. Agreement does not validate real devices. Disagreement does not identify the more accurate force model."
+}
