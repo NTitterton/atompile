@@ -1,0 +1,3910 @@
+{
+  "version": "five-loads-comparison-1",
+  "script": "49577c9d911a8c1a1e3cf0d1d3bb5cad943974ee645fcabea3eda26570e75330",
+  "scorer": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+  "study": "204ba5cc305f884ff573e53f3779cace91581c2ef21e74c4e1cd124db2ff5f68",
+  "cycles": "2eb72ec81d4d9db54ed1f4368c2e11d45c62b25ac667d3b1bc9baab4a24d2786",
+  "panels": [
+    "5fs",
+    "1.25fs"
+  ],
+  "budgets": {
+    "90": {
+      "speed": {
+        "starts": {
+          "starts": 1600,
+          "both": 1591,
+          "coarse_only": 0,
+          "fine_only": 0,
+          "neither": 9,
+          "median_absolute_change_pN_nm": 2.2132430558485794e-05,
+          "max_absolute_change_pN_nm": 2.7204145821444854
+        },
+        "by_start": {
+          "moving_forward": {
+            "starts": 400,
+            "both": 400,
+            "coarse_only": 0,
+            "fine_only": 0,
+            "neither": 0,
+            "median_absolute_change_pN_nm": 2.2378093888164585e-05,
+            "max_absolute_change_pN_nm": 2.0951984592011286
+          },
+          "moving_reverse": {
+            "starts": 400,
+            "both": 400,
+            "coarse_only": 0,
+            "fine_only": 0,
+            "neither": 0,
+            "median_absolute_change_pN_nm": 2.221751128672622e-05,
+            "max_absolute_change_pN_nm": 2.481562534517252
+          },
+          "cold_forward": {
+            "starts": 400,
+            "both": 400,
+            "coarse_only": 0,
+            "fine_only": 0,
+            "neither": 0,
+            "median_absolute_change_pN_nm": 2.252229239729786e-05,
+            "max_absolute_change_pN_nm": 2.7204145821444854
+          },
+          "cold_reverse": {
+            "starts": 400,
+            "both": 391,
+            "coarse_only": 0,
+            "fine_only": 0,
+            "neither": 9,
+            "median_absolute_change_pN_nm": 2.1338796614145394e-05,
+            "max_absolute_change_pN_nm": 1.6813474478615262
+          }
+        },
+        "by_load": [
+          {
+            "load_pN_nm": 650,
+            "starts": {
+              "starts": 320,
+              "both": 320,
+              "coarse_only": 0,
+              "fine_only": 0,
+              "neither": 0,
+              "median_absolute_change_pN_nm": 0.0010880471367613609,
+              "max_absolute_change_pN_nm": 2.7204145821444854
+            },
+            "qualified": [
+              "ring",
+              "selected",
+              "spring-ring",
+              "spring-varied",
+              "fixed-240317",
+              "fixed-240318",
+              "fixed-240319",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "stiffness_pass": [],
+            "compliance_pass": [
+              "ring",
+              "spring-varied",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "range_pN_nm": [
+              616.9618719496227,
+              618.2041156139619
+            ],
+            "bodies": {
+              "ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.0978332114364,
+                    "supply_eV": 49.48551901818952,
+                    "power_nW": 6.659929471147506
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.0983577725392,
+                    "supply_eV": 49.48586717957299,
+                    "power_nW": 6.659939613440232
+                  },
+                  "both": 617.0978332114364
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.8990899699578,
+                    "supply_eV": 48.3628895597451,
+                    "power_nW": 6.729598091979186
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.8990789785454,
+                    "supply_eV": 48.36309830011265,
+                    "power_nW": 6.729600922601228
+                  },
+                  "both": 617.8990789785454
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.5611161941805,
+                    "supply_eV": 47.763955852208014,
+                    "power_nW": 6.670140870108711
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.561027076838,
+                    "supply_eV": 47.76393122291567,
+                    "power_nW": 6.670135969108949
+                  },
+                  "both": 617.561027076838
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.1022177905461,
+                    "supply_eV": 48.712838584083094,
+                    "power_nW": 6.6498289929636805
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.100827291762,
+                    "supply_eV": 48.71281660191549,
+                    "power_nW": 6.649826506668518
+                  },
+                  "both": 617.100827291762
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 3,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 618.2041156139619,
+                    "supply_eV": 48.68140343379011,
+                    "power_nW": 6.9046045415787125
+                  },
+                  "fine": {
+                    "tooth": 3,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 618.2043936756689,
+                    "supply_eV": 48.68133495647626,
+                    "power_nW": 6.904611971230634
+                  },
+                  "both": 618.2041156139619
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 618.1589708519207,
+                    "supply_eV": 47.22516495536664,
+                    "power_nW": 6.642099382136033
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 618.1589801581505,
+                    "supply_eV": 47.2251756620269,
+                    "power_nW": 6.642098931759082
+                  },
+                  "both": 618.1589708519207
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 618.0799496823188,
+                    "supply_eV": 48.132546609463326,
+                    "power_nW": 6.7102956536831355
+                  },
+                  "fine": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 618.0801764389175,
+                    "supply_eV": 48.13253142074404,
+                    "power_nW": 6.710297535834449
+                  },
+                  "both": 618.0799496823188
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 616.9618719496227,
+                    "supply_eV": 48.76216428534344,
+                    "power_nW": 6.661874987958286
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 616.961909008098,
+                    "supply_eV": 48.76142474928914,
+                    "power_nW": 6.661849157104653
+                  },
+                  "both": 616.9618719496227
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 618.0606575199716,
+                    "supply_eV": 47.539072632627644,
+                    "power_nW": 6.677980841330622
+                  },
+                  "fine": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 618.0615959191317,
+                    "supply_eV": 47.538556393377704,
+                    "power_nW": 6.677978229058073
+                  },
+                  "both": 618.0606575199716
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.3721687568094,
+                    "supply_eV": 48.77091126317129,
+                    "power_nW": 6.652255075998958
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.3721338493735,
+                    "supply_eV": 48.77077654307362,
+                    "power_nW": 6.652251719577545
+                  },
+                  "both": 617.3721338493735
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 787.5,
+            "starts": {
+              "starts": 320,
+              "both": 320,
+              "coarse_only": 0,
+              "fine_only": 0,
+              "neither": 0,
+              "median_absolute_change_pN_nm": 0.00011609077199636886,
+              "max_absolute_change_pN_nm": 0.9260869245124468
+            },
+            "qualified": [
+              "ring",
+              "selected",
+              "spring-ring",
+              "spring-varied",
+              "fixed-240317",
+              "fixed-240318",
+              "fixed-240319",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "stiffness_pass": [],
+            "compliance_pass": [
+              "ring",
+              "spring-varied",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "range_pN_nm": [
+              747.482141526285,
+              748.7460094753733
+            ],
+            "bodies": {
+              "ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.7460094753733,
+                    "supply_eV": 55.50448294687876,
+                    "power_nW": 8.201245707688024
+                  },
+                  "fine": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.7461352676206,
+                    "supply_eV": 55.504407137617115,
+                    "power_nW": 8.201246287262213
+                  },
+                  "both": 748.7460094753733
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 747.8347931860817,
+                    "supply_eV": 54.70163233362845,
+                    "power_nW": 8.162617655522906
+                  },
+                  "fine": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 747.8350486154844,
+                    "supply_eV": 54.70145747677936,
+                    "power_nW": 8.162634307052805
+                  },
+                  "both": 747.8347931860817
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 747.482141526285,
+                    "supply_eV": 55.02097795821437,
+                    "power_nW": 8.20129262930257
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 747.4821554472053,
+                    "supply_eV": 55.020956430288,
+                    "power_nW": 8.201290742364126
+                  },
+                  "both": 747.482141526285
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 747.5243623295007,
+                    "supply_eV": 56.15167088059327,
+                    "power_nW": 8.23143687134521
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 747.5240533088343,
+                    "supply_eV": 56.151310282078214,
+                    "power_nW": 8.231428600407753
+                  },
+                  "both": 747.5240533088343
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.1651397499563,
+                    "supply_eV": 56.322704960896445,
+                    "power_nW": 8.271084946728523
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.1652149696625,
+                    "supply_eV": 56.322625923337014,
+                    "power_nW": 8.271091308268106
+                  },
+                  "both": 748.1651397499563
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 3,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.5612217152689,
+                    "supply_eV": 55.29098664888494,
+                    "power_nW": 8.280934655319689
+                  },
+                  "fine": {
+                    "tooth": 3,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.5612192116838,
+                    "supply_eV": 55.290984595673535,
+                    "power_nW": 8.280931269571969
+                  },
+                  "both": 748.5612192116838
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 2,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.438038053579,
+                    "supply_eV": 56.600686130120835,
+                    "power_nW": 8.314029034426948
+                  },
+                  "fine": {
+                    "tooth": 2,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.439786051594,
+                    "supply_eV": 56.6010192809846,
+                    "power_nW": 8.314040583686392
+                  },
+                  "both": 748.438038053579
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 1,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.4014171487217,
+                    "supply_eV": 55.88507566458863,
+                    "power_nW": 8.408667192254107
+                  },
+                  "fine": {
+                    "tooth": 2,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.6972699696696,
+                    "supply_eV": 55.49488717786944,
+                    "power_nW": 8.275606180530392
+                  },
+                  "both": 748.4014171487217
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 2,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.2517584897591,
+                    "supply_eV": 55.726140072589345,
+                    "power_nW": 8.269062688885214
+                  },
+                  "fine": {
+                    "tooth": 2,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.2519435940284,
+                    "supply_eV": 55.72571139229633,
+                    "power_nW": 8.269063820682234
+                  },
+                  "both": 748.2517584897591
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 1,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.3097476455893,
+                    "supply_eV": 55.894654344308435,
+                    "power_nW": 8.26714271988078
+                  },
+                  "fine": {
+                    "tooth": 1,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.3096106581968,
+                    "supply_eV": 55.89448566833142,
+                    "power_nW": 8.2671373655086
+                  },
+                  "both": 748.3096106581968
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 925,
+            "starts": {
+              "starts": 320,
+              "both": 311,
+              "coarse_only": 0,
+              "fine_only": 0,
+              "neither": 9,
+              "median_absolute_change_pN_nm": 1.9963328782068857e-05,
+              "max_absolute_change_pN_nm": 0.021493722627837997
+            },
+            "qualified": [
+              "spring-ring"
+            ],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": [
+              879.2027200442994,
+              879.2027200442994
+            ],
+            "bodies": {
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 879.2027200442994,
+                    "supply_eV": 62.39990433256478,
+                    "power_nW": 9.891454127906677
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 879.2034945929307,
+                    "supply_eV": 62.40003212631186,
+                    "power_nW": 9.891467930235583
+                  },
+                  "both": 879.2027200442994
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 1062.5,
+            "starts": {
+              "starts": 320,
+              "both": 320,
+              "coarse_only": 0,
+              "fine_only": 0,
+              "neither": 0,
+              "median_absolute_change_pN_nm": 1.6873234642389434e-05,
+              "max_absolute_change_pN_nm": 0.0007157560553423536
+            },
+            "qualified": [
+              "ring",
+              "selected",
+              "spring-ring",
+              "spring-varied",
+              "fixed-240317",
+              "fixed-240318",
+              "fixed-240319",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "stiffness_pass": [],
+            "compliance_pass": [
+              "ring",
+              "spring-varied",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "range_pN_nm": [
+              1009.3517287176504,
+              1009.4258298106894
+            ],
+            "bodies": {
+              "ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3517287176504,
+                    "supply_eV": 68.81575394051974,
+                    "power_nW": 11.411024458264167
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3517462141104,
+                    "supply_eV": 68.81574329017693,
+                    "power_nW": 11.411022069100017
+                  },
+                  "both": 1009.3517287176504
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3953074980997,
+                    "supply_eV": 68.70638430060764,
+                    "power_nW": 11.392075355757566
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3953260829854,
+                    "supply_eV": 68.70637154512616,
+                    "power_nW": 11.392073154945013
+                  },
+                  "both": 1009.3953074980997
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.4258298106894,
+                    "supply_eV": 68.69396194563717,
+                    "power_nW": 11.386526133935874
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.4258482376961,
+                    "supply_eV": 68.69395244568199,
+                    "power_nW": 11.386524029410173
+                  },
+                  "both": 1009.4258298106894
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.369533416955,
+                    "supply_eV": 68.73945960626189,
+                    "power_nW": 11.398878586938018
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.369551876364,
+                    "supply_eV": 68.73944683253998,
+                    "power_nW": 11.39887630674154
+                  },
+                  "both": 1009.369533416955
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3541903828184,
+                    "supply_eV": 68.84360650269439,
+                    "power_nW": 11.415199696114755
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3542072896437,
+                    "supply_eV": 68.8435921799842,
+                    "power_nW": 11.415197281290002
+                  },
+                  "both": 1009.3541903828184
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.363713533378,
+                    "supply_eV": 68.87713320199764,
+                    "power_nW": 11.420207818720936
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3637295107553,
+                    "supply_eV": 68.87711944634461,
+                    "power_nW": 11.420205364144309
+                  },
+                  "both": 1009.363713533378
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.354718429069,
+                    "supply_eV": 68.84647867112028,
+                    "power_nW": 11.415629615295622
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3547352657049,
+                    "supply_eV": 68.84646324882723,
+                    "power_nW": 11.415627197985042
+                  },
+                  "both": 1009.354718429069
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3594917572746,
+                    "supply_eV": 68.76383561742776,
+                    "power_nW": 11.40300051488595
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3595099985549,
+                    "supply_eV": 68.76382473833887,
+                    "power_nW": 11.402998191888221
+                  },
+                  "both": 1009.3594917572746
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3553991416226,
+                    "supply_eV": 68.77953869807527,
+                    "power_nW": 11.405495126881172
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3554171989189,
+                    "supply_eV": 68.77952458512951,
+                    "power_nW": 11.405492779472116
+                  },
+                  "both": 1009.3553991416226
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3625185185072,
+                    "supply_eV": 68.75510544887443,
+                    "power_nW": 11.401567172747026
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3625368461533,
+                    "supply_eV": 68.75509158141493,
+                    "power_nW": 11.401564864515219
+                  },
+                  "both": 1009.3625185185072
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 1200,
+            "starts": {
+              "starts": 320,
+              "both": 320,
+              "coarse_only": 0,
+              "fine_only": 0,
+              "neither": 0,
+              "median_absolute_change_pN_nm": 1.9457624830465647e-05,
+              "max_absolute_change_pN_nm": 3.064950487896567e-05
+            },
+            "qualified": [
+              "ring",
+              "selected",
+              "spring-ring",
+              "spring-varied",
+              "fixed-240317",
+              "fixed-240318",
+              "fixed-240319",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "stiffness_pass": [],
+            "compliance_pass": [
+              "ring",
+              "spring-varied",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "range_pN_nm": [
+              1141.3851370779355,
+              1141.391925407729
+            ],
+            "bodies": {
+              "ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3859820314435,
+                    "supply_eV": 72.2128358349499,
+                    "power_nW": 12.700196091830405
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3860024693752,
+                    "supply_eV": 72.21290286536124,
+                    "power_nW": 12.700199691525269
+                  },
+                  "both": 1141.3859820314435
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3899795466536,
+                    "supply_eV": 73.04078390340345,
+                    "power_nW": 12.751216292322951
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3899993426485,
+                    "supply_eV": 73.04076725867178,
+                    "power_nW": 12.751213754200304
+                  },
+                  "both": 1141.3899795466536
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.391925407729,
+                    "supply_eV": 72.99131398193629,
+                    "power_nW": 12.74638790325785
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3919451308484,
+                    "supply_eV": 72.99128425449726,
+                    "power_nW": 12.746385041978792
+                  },
+                  "both": 1141.391925407729
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3887758537019,
+                    "supply_eV": 72.94523607715374,
+                    "power_nW": 12.749286428905313
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3887958366186,
+                    "supply_eV": 72.94523917616306,
+                    "power_nW": 12.749285187130027
+                  },
+                  "both": 1141.3887758537019
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3854175650602,
+                    "supply_eV": 71.85025648367525,
+                    "power_nW": 12.67702024495526
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.385438003155,
+                    "supply_eV": 71.85031873219435,
+                    "power_nW": 12.677023046907514
+                  },
+                  "both": 1141.3854175650602
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3851370779355,
+                    "supply_eV": 71.54751816315476,
+                    "power_nW": 12.658464639197796
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.385157622909,
+                    "supply_eV": 71.54754777027694,
+                    "power_nW": 12.658465444999631
+                  },
+                  "both": 1141.3851370779355
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3853853474075,
+                    "supply_eV": 71.81677103866093,
+                    "power_nW": 12.67497459574377
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3854057910005,
+                    "supply_eV": 71.81683074689424,
+                    "power_nW": 12.67497723383959
+                  },
+                  "both": 1141.3853853474075
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3880559637232,
+                    "supply_eV": 72.79971770285225,
+                    "power_nW": 12.740611356084935
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.38807611283,
+                    "supply_eV": 72.7997397518246,
+                    "power_nW": 12.740611799867688
+                  },
+                  "both": 1141.3880559637232
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.387478280264,
+                    "supply_eV": 72.66178131853138,
+                    "power_nW": 12.73106617014376
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3874985664688,
+                    "supply_eV": 72.66182316280191,
+                    "power_nW": 12.731068028327583
+                  },
+                  "both": 1141.387478280264
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.388327483698,
+                    "supply_eV": 72.86006983624513,
+                    "power_nW": 12.744518099289278
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3883475659566,
+                    "supply_eV": 72.86008498710228,
+                    "power_nW": 12.744517851315782
+                  },
+                  "both": 1141.388327483698
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          }
+        ]
+      },
+      "torque": {
+        "starts": {
+          "starts": 1600,
+          "both": 934,
+          "coarse_only": 75,
+          "fine_only": 83,
+          "neither": 508,
+          "median_absolute_change_pN_nm": 0.2854346252622122,
+          "max_absolute_change_pN_nm": 23.521581394293662
+        },
+        "by_start": {
+          "moving_forward": {
+            "starts": 400,
+            "both": 307,
+            "coarse_only": 13,
+            "fine_only": 23,
+            "neither": 57,
+            "median_absolute_change_pN_nm": 0.3252052677312349,
+            "max_absolute_change_pN_nm": 22.16835903356423
+          },
+          "moving_reverse": {
+            "starts": 400,
+            "both": 274,
+            "coarse_only": 25,
+            "fine_only": 25,
+            "neither": 76,
+            "median_absolute_change_pN_nm": 0.20894840491729383,
+            "max_absolute_change_pN_nm": 23.521581394293662
+          },
+          "cold_forward": {
+            "starts": 400,
+            "both": 250,
+            "coarse_only": 16,
+            "fine_only": 12,
+            "neither": 122,
+            "median_absolute_change_pN_nm": 0.28276258853367153,
+            "max_absolute_change_pN_nm": 12.396030234183627
+          },
+          "cold_reverse": {
+            "starts": 400,
+            "both": 103,
+            "coarse_only": 21,
+            "fine_only": 23,
+            "neither": 253,
+            "median_absolute_change_pN_nm": 0.16814099167027052,
+            "max_absolute_change_pN_nm": 14.203693221727576
+          }
+        },
+        "by_load": [
+          {
+            "load_pN_nm": 650,
+            "starts": {
+              "starts": 320,
+              "both": 71,
+              "coarse_only": 38,
+              "fine_only": 62,
+              "neither": 149,
+              "median_absolute_change_pN_nm": 2.9742317954450073,
+              "max_absolute_change_pN_nm": 14.203693221727576
+            },
+            "qualified": [],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": null,
+            "bodies": {
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 7,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 8,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 7,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 5,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 9,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 5,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 8,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 9,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 7,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 6,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 787.5,
+            "starts": {
+              "starts": 320,
+              "both": 160,
+              "coarse_only": 34,
+              "fine_only": 21,
+              "neither": 105,
+              "median_absolute_change_pN_nm": 1.2082048666796368,
+              "max_absolute_change_pN_nm": 22.16835903356423
+            },
+            "qualified": [],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": null,
+            "bodies": {
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 18,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 13,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 17,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 19,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 16,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 17,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 19,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 16,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 10,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 15,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 925,
+            "starts": {
+              "starts": 320,
+              "both": 216,
+              "coarse_only": 1,
+              "fine_only": 0,
+              "neither": 103,
+              "median_absolute_change_pN_nm": 0.3614565143745949,
+              "max_absolute_change_pN_nm": 18.001531196676183
+            },
+            "qualified": [],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": null,
+            "bodies": {
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 23,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 22,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 19,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 19,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 22,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 23,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 23,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 21,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 22,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 22,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 1062.5,
+            "starts": {
+              "starts": 320,
+              "both": 239,
+              "coarse_only": 1,
+              "fine_only": 0,
+              "neither": 80,
+              "median_absolute_change_pN_nm": 0.20737274554221585,
+              "max_absolute_change_pN_nm": 23.521581394293662
+            },
+            "qualified": [],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": null,
+            "bodies": {
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 23,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 1200,
+            "starts": {
+              "starts": 320,
+              "both": 248,
+              "coarse_only": 1,
+              "fine_only": 0,
+              "neither": 71,
+              "median_absolute_change_pN_nm": 0.054403146165441285,
+              "max_absolute_change_pN_nm": 14.54988069686874
+            },
+            "qualified": [],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": null,
+            "bodies": {
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "100": {
+      "speed": {
+        "starts": {
+          "starts": 1760,
+          "both": 1751,
+          "coarse_only": 0,
+          "fine_only": 0,
+          "neither": 9,
+          "median_absolute_change_pN_nm": 2.2541569933309802e-05,
+          "max_absolute_change_pN_nm": 2.7204145821444854
+        },
+        "by_start": {
+          "moving_forward": {
+            "starts": 440,
+            "both": 440,
+            "coarse_only": 0,
+            "fine_only": 0,
+            "neither": 0,
+            "median_absolute_change_pN_nm": 2.269732414106329e-05,
+            "max_absolute_change_pN_nm": 2.0951984592011286
+          },
+          "moving_reverse": {
+            "starts": 440,
+            "both": 440,
+            "coarse_only": 0,
+            "fine_only": 0,
+            "neither": 0,
+            "median_absolute_change_pN_nm": 2.221751128672622e-05,
+            "max_absolute_change_pN_nm": 2.481562534517252
+          },
+          "cold_forward": {
+            "starts": 440,
+            "both": 440,
+            "coarse_only": 0,
+            "fine_only": 0,
+            "neither": 0,
+            "median_absolute_change_pN_nm": 2.2926402607481577e-05,
+            "max_absolute_change_pN_nm": 2.7204145821444854
+          },
+          "cold_reverse": {
+            "starts": 440,
+            "both": 431,
+            "coarse_only": 0,
+            "fine_only": 0,
+            "neither": 9,
+            "median_absolute_change_pN_nm": 2.141504091923707e-05,
+            "max_absolute_change_pN_nm": 1.6813474478615262
+          }
+        },
+        "by_load": [
+          {
+            "load_pN_nm": 650,
+            "starts": {
+              "starts": 352,
+              "both": 352,
+              "coarse_only": 0,
+              "fine_only": 0,
+              "neither": 0,
+              "median_absolute_change_pN_nm": 0.0010880471367613609,
+              "max_absolute_change_pN_nm": 2.7204145821444854
+            },
+            "qualified": [
+              "reference",
+              "ring",
+              "selected",
+              "spring-ring",
+              "spring-varied",
+              "fixed-240317",
+              "fixed-240318",
+              "fixed-240319",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "stiffness_pass": [
+              "reference"
+            ],
+            "compliance_pass": [
+              "ring",
+              "spring-varied",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "range_pN_nm": [
+              616.9618719496227,
+              618.2041156139619
+            ],
+            "bodies": {
+              "reference": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 1,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.7817152667017,
+                    "supply_eV": 46.41612148677357,
+                    "power_nW": 6.56231201001055
+                  },
+                  "fine": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 617.5392913026021,
+                    "supply_eV": 48.360674794070356,
+                    "power_nW": 6.606987715352572
+                  },
+                  "both": 617.5392913026021
+                },
+                "passing": 32,
+                "stiffness": "met",
+                "compliance": "failed"
+              },
+              "ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.0978332114364,
+                    "supply_eV": 49.48551901818952,
+                    "power_nW": 6.659929471147506
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.0983577725392,
+                    "supply_eV": 49.48586717957299,
+                    "power_nW": 6.659939613440232
+                  },
+                  "both": 617.0978332114364
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.8990899699578,
+                    "supply_eV": 48.3628895597451,
+                    "power_nW": 6.729598091979186
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.8990789785454,
+                    "supply_eV": 48.36309830011265,
+                    "power_nW": 6.729600922601228
+                  },
+                  "both": 617.8990789785454
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.5611161941805,
+                    "supply_eV": 47.763955852208014,
+                    "power_nW": 6.670140870108711
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.561027076838,
+                    "supply_eV": 47.76393122291567,
+                    "power_nW": 6.670135969108949
+                  },
+                  "both": 617.561027076838
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.1022177905461,
+                    "supply_eV": 48.712838584083094,
+                    "power_nW": 6.6498289929636805
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.100827291762,
+                    "supply_eV": 48.71281660191549,
+                    "power_nW": 6.649826506668518
+                  },
+                  "both": 617.100827291762
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 3,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 618.2041156139619,
+                    "supply_eV": 48.68140343379011,
+                    "power_nW": 6.9046045415787125
+                  },
+                  "fine": {
+                    "tooth": 3,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 618.2043936756689,
+                    "supply_eV": 48.68133495647626,
+                    "power_nW": 6.904611971230634
+                  },
+                  "both": 618.2041156139619
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 618.1589708519207,
+                    "supply_eV": 47.22516495536664,
+                    "power_nW": 6.642099382136033
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 618.1589801581505,
+                    "supply_eV": 47.2251756620269,
+                    "power_nW": 6.642098931759082
+                  },
+                  "both": 618.1589708519207
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 618.0799496823188,
+                    "supply_eV": 48.132546609463326,
+                    "power_nW": 6.7102956536831355
+                  },
+                  "fine": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 618.0801764389175,
+                    "supply_eV": 48.13253142074404,
+                    "power_nW": 6.710297535834449
+                  },
+                  "both": 618.0799496823188
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 616.9618719496227,
+                    "supply_eV": 48.76216428534344,
+                    "power_nW": 6.661874987958286
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 616.961909008098,
+                    "supply_eV": 48.76142474928914,
+                    "power_nW": 6.661849157104653
+                  },
+                  "both": 616.9618719496227
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 618.0606575199716,
+                    "supply_eV": 47.539072632627644,
+                    "power_nW": 6.677980841330622
+                  },
+                  "fine": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 618.0615959191317,
+                    "supply_eV": 47.538556393377704,
+                    "power_nW": 6.677978229058073
+                  },
+                  "both": 618.0606575199716
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.3721687568094,
+                    "supply_eV": 48.77091126317129,
+                    "power_nW": 6.652255075998958
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 617.3721338493735,
+                    "supply_eV": 48.77077654307362,
+                    "power_nW": 6.652251719577545
+                  },
+                  "both": 617.3721338493735
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 787.5,
+            "starts": {
+              "starts": 352,
+              "both": 352,
+              "coarse_only": 0,
+              "fine_only": 0,
+              "neither": 0,
+              "median_absolute_change_pN_nm": 0.00012703134672165106,
+              "max_absolute_change_pN_nm": 0.9260869245124468
+            },
+            "qualified": [
+              "reference",
+              "ring",
+              "selected",
+              "spring-ring",
+              "spring-varied",
+              "fixed-240317",
+              "fixed-240318",
+              "fixed-240319",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "stiffness_pass": [
+              "reference"
+            ],
+            "compliance_pass": [
+              "ring",
+              "spring-varied",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "range_pN_nm": [
+              747.482141526285,
+              748.7460094753733
+            ],
+            "bodies": {
+              "reference": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 1,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.467369317771,
+                    "supply_eV": 53.124683294701846,
+                    "power_nW": 8.020435870712168
+                  },
+                  "fine": {
+                    "tooth": 1,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.4688605684104,
+                    "supply_eV": 53.12446660511028,
+                    "power_nW": 8.02047517937783
+                  },
+                  "both": 748.467369317771
+                },
+                "passing": 32,
+                "stiffness": "met",
+                "compliance": "failed"
+              },
+              "ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.7460094753733,
+                    "supply_eV": 55.50448294687876,
+                    "power_nW": 8.201245707688024
+                  },
+                  "fine": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.7461352676206,
+                    "supply_eV": 55.504407137617115,
+                    "power_nW": 8.201246287262213
+                  },
+                  "both": 748.7460094753733
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 747.8347931860817,
+                    "supply_eV": 54.70163233362845,
+                    "power_nW": 8.162617655522906
+                  },
+                  "fine": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 747.8350486154844,
+                    "supply_eV": 54.70145747677936,
+                    "power_nW": 8.162634307052805
+                  },
+                  "both": 747.8347931860817
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 747.482141526285,
+                    "supply_eV": 55.02097795821437,
+                    "power_nW": 8.20129262930257
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 747.4821554472053,
+                    "supply_eV": 55.020956430288,
+                    "power_nW": 8.201290742364126
+                  },
+                  "both": 747.482141526285
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 747.5243623295007,
+                    "supply_eV": 56.15167088059327,
+                    "power_nW": 8.23143687134521
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 747.5240533088343,
+                    "supply_eV": 56.151310282078214,
+                    "power_nW": 8.231428600407753
+                  },
+                  "both": 747.5240533088343
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.1651397499563,
+                    "supply_eV": 56.322704960896445,
+                    "power_nW": 8.271084946728523
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.1652149696625,
+                    "supply_eV": 56.322625923337014,
+                    "power_nW": 8.271091308268106
+                  },
+                  "both": 748.1651397499563
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 3,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.5612217152689,
+                    "supply_eV": 55.29098664888494,
+                    "power_nW": 8.280934655319689
+                  },
+                  "fine": {
+                    "tooth": 3,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.5612192116838,
+                    "supply_eV": 55.290984595673535,
+                    "power_nW": 8.280931269571969
+                  },
+                  "both": 748.5612192116838
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 2,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.438038053579,
+                    "supply_eV": 56.600686130120835,
+                    "power_nW": 8.314029034426948
+                  },
+                  "fine": {
+                    "tooth": 2,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.439786051594,
+                    "supply_eV": 56.6010192809846,
+                    "power_nW": 8.314040583686392
+                  },
+                  "both": 748.438038053579
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 1,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.4014171487217,
+                    "supply_eV": 55.88507566458863,
+                    "power_nW": 8.408667192254107
+                  },
+                  "fine": {
+                    "tooth": 2,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.6972699696696,
+                    "supply_eV": 55.49488717786944,
+                    "power_nW": 8.275606180530392
+                  },
+                  "both": 748.4014171487217
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 2,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.2517584897591,
+                    "supply_eV": 55.726140072589345,
+                    "power_nW": 8.269062688885214
+                  },
+                  "fine": {
+                    "tooth": 2,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 748.2519435940284,
+                    "supply_eV": 55.72571139229633,
+                    "power_nW": 8.269063820682234
+                  },
+                  "both": 748.2517584897591
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 1,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.3097476455893,
+                    "supply_eV": 55.894654344308435,
+                    "power_nW": 8.26714271988078
+                  },
+                  "fine": {
+                    "tooth": 1,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 748.3096106581968,
+                    "supply_eV": 55.89448566833142,
+                    "power_nW": 8.2671373655086
+                  },
+                  "both": 748.3096106581968
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 925,
+            "starts": {
+              "starts": 352,
+              "both": 343,
+              "coarse_only": 0,
+              "fine_only": 0,
+              "neither": 9,
+              "median_absolute_change_pN_nm": 2.0577936084009707e-05,
+              "max_absolute_change_pN_nm": 0.021493722627837997
+            },
+            "qualified": [
+              "reference",
+              "spring-ring"
+            ],
+            "stiffness_pass": [
+              "reference"
+            ],
+            "compliance_pass": [],
+            "range_pN_nm": [
+              878.4082202594337,
+              879.2027200442994
+            ],
+            "bodies": {
+              "reference": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 878.408343221061,
+                    "supply_eV": 62.90969878114596,
+                    "power_nW": 9.6946801562985
+                  },
+                  "fine": {
+                    "tooth": 5,
+                    "start": "cold_forward",
+                    "torque_pN_nm": 878.4082202594337,
+                    "supply_eV": 62.90986140255028,
+                    "power_nW": 9.694673084245478
+                  },
+                  "both": 878.4082202594337
+                },
+                "passing": 32,
+                "stiffness": "met",
+                "compliance": "failed"
+              },
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 879.2027200442994,
+                    "supply_eV": 62.39990433256478,
+                    "power_nW": 9.891454127906677
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 879.2034945929307,
+                    "supply_eV": 62.40003212631186,
+                    "power_nW": 9.891467930235583
+                  },
+                  "both": 879.2027200442994
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 31,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 1062.5,
+            "starts": {
+              "starts": 352,
+              "both": 352,
+              "coarse_only": 0,
+              "fine_only": 0,
+              "neither": 0,
+              "median_absolute_change_pN_nm": 1.682075753706158e-05,
+              "max_absolute_change_pN_nm": 0.0013561158193624578
+            },
+            "qualified": [
+              "reference",
+              "ring",
+              "selected",
+              "spring-ring",
+              "spring-varied",
+              "fixed-240317",
+              "fixed-240318",
+              "fixed-240319",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "stiffness_pass": [
+              "reference"
+            ],
+            "compliance_pass": [
+              "ring",
+              "spring-varied",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "range_pN_nm": [
+              1009.3517287176504,
+              1009.487259066322
+            ],
+            "bodies": {
+              "reference": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.487261276587,
+                    "supply_eV": 69.52460517322586,
+                    "power_nW": 11.300708568943154
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.487259066322,
+                    "supply_eV": 69.5245802979571,
+                    "power_nW": 11.300706192396264
+                  },
+                  "both": 1009.487259066322
+                },
+                "passing": 32,
+                "stiffness": "met",
+                "compliance": "failed"
+              },
+              "ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3517287176504,
+                    "supply_eV": 68.81575394051974,
+                    "power_nW": 11.411024458264167
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3517462141104,
+                    "supply_eV": 68.81574329017693,
+                    "power_nW": 11.411022069100017
+                  },
+                  "both": 1009.3517287176504
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3953074980997,
+                    "supply_eV": 68.70638430060764,
+                    "power_nW": 11.392075355757566
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3953260829854,
+                    "supply_eV": 68.70637154512616,
+                    "power_nW": 11.392073154945013
+                  },
+                  "both": 1009.3953074980997
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.4258298106894,
+                    "supply_eV": 68.69396194563717,
+                    "power_nW": 11.386526133935874
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.4258482376961,
+                    "supply_eV": 68.69395244568199,
+                    "power_nW": 11.386524029410173
+                  },
+                  "both": 1009.4258298106894
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.369533416955,
+                    "supply_eV": 68.73945960626189,
+                    "power_nW": 11.398878586938018
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.369551876364,
+                    "supply_eV": 68.73944683253998,
+                    "power_nW": 11.39887630674154
+                  },
+                  "both": 1009.369533416955
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3541903828184,
+                    "supply_eV": 68.84360650269439,
+                    "power_nW": 11.415199696114755
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3542072896437,
+                    "supply_eV": 68.8435921799842,
+                    "power_nW": 11.415197281290002
+                  },
+                  "both": 1009.3541903828184
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.363713533378,
+                    "supply_eV": 68.87713320199764,
+                    "power_nW": 11.420207818720936
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3637295107553,
+                    "supply_eV": 68.87711944634461,
+                    "power_nW": 11.420205364144309
+                  },
+                  "both": 1009.363713533378
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.354718429069,
+                    "supply_eV": 68.84647867112028,
+                    "power_nW": 11.415629615295622
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3547352657049,
+                    "supply_eV": 68.84646324882723,
+                    "power_nW": 11.415627197985042
+                  },
+                  "both": 1009.354718429069
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3594917572746,
+                    "supply_eV": 68.76383561742776,
+                    "power_nW": 11.40300051488595
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3595099985549,
+                    "supply_eV": 68.76382473833887,
+                    "power_nW": 11.402998191888221
+                  },
+                  "both": 1009.3594917572746
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3553991416226,
+                    "supply_eV": 68.77953869807527,
+                    "power_nW": 11.405495126881172
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3554171989189,
+                    "supply_eV": 68.77952458512951,
+                    "power_nW": 11.405492779472116
+                  },
+                  "both": 1009.3553991416226
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3625185185072,
+                    "supply_eV": 68.75510544887443,
+                    "power_nW": 11.401567172747026
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1009.3625368461533,
+                    "supply_eV": 68.75509158141493,
+                    "power_nW": 11.401564864515219
+                  },
+                  "both": 1009.3625185185072
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 1200,
+            "starts": {
+              "starts": 352,
+              "both": 352,
+              "coarse_only": 0,
+              "fine_only": 0,
+              "neither": 0,
+              "median_absolute_change_pN_nm": 1.9351484525031992e-05,
+              "max_absolute_change_pN_nm": 3.064950487896567e-05
+            },
+            "qualified": [
+              "reference",
+              "ring",
+              "selected",
+              "spring-ring",
+              "spring-varied",
+              "fixed-240317",
+              "fixed-240318",
+              "fixed-240319",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "stiffness_pass": [
+              "reference"
+            ],
+            "compliance_pass": [
+              "ring",
+              "spring-varied",
+              "updated-240317",
+              "updated-240318",
+              "updated-240319"
+            ],
+            "range_pN_nm": [
+              1139.9505720733528,
+              1141.391925407729
+            ],
+            "bodies": {
+              "reference": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1139.9505720733528,
+                    "supply_eV": 73.38363459528793,
+                    "power_nW": 12.604563584947128
+                  },
+                  "fine": {
+                    "tooth": 4,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1139.950592279282,
+                    "supply_eV": 73.38366684079566,
+                    "power_nW": 12.604564444802248
+                  },
+                  "both": 1139.9505720733528
+                },
+                "passing": 32,
+                "stiffness": "met",
+                "compliance": "failed"
+              },
+              "ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3859820314435,
+                    "supply_eV": 72.2128358349499,
+                    "power_nW": 12.700196091830405
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3860024693752,
+                    "supply_eV": 72.21290286536124,
+                    "power_nW": 12.700199691525269
+                  },
+                  "both": 1141.3859820314435
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3899795466536,
+                    "supply_eV": 73.04078390340345,
+                    "power_nW": 12.751216292322951
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3899993426485,
+                    "supply_eV": 73.04076725867178,
+                    "power_nW": 12.751213754200304
+                  },
+                  "both": 1141.3899795466536
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.391925407729,
+                    "supply_eV": 72.99131398193629,
+                    "power_nW": 12.74638790325785
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3919451308484,
+                    "supply_eV": 72.99128425449726,
+                    "power_nW": 12.746385041978792
+                  },
+                  "both": 1141.391925407729
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3887758537019,
+                    "supply_eV": 72.94523607715374,
+                    "power_nW": 12.749286428905313
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3887958366186,
+                    "supply_eV": 72.94523917616306,
+                    "power_nW": 12.749285187130027
+                  },
+                  "both": 1141.3887758537019
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3854175650602,
+                    "supply_eV": 71.85025648367525,
+                    "power_nW": 12.67702024495526
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.385438003155,
+                    "supply_eV": 71.85031873219435,
+                    "power_nW": 12.677023046907514
+                  },
+                  "both": 1141.3854175650602
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3851370779355,
+                    "supply_eV": 71.54751816315476,
+                    "power_nW": 12.658464639197796
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.385157622909,
+                    "supply_eV": 71.54754777027694,
+                    "power_nW": 12.658465444999631
+                  },
+                  "both": 1141.3851370779355
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3853853474075,
+                    "supply_eV": 71.81677103866093,
+                    "power_nW": 12.67497459574377
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3854057910005,
+                    "supply_eV": 71.81683074689424,
+                    "power_nW": 12.67497723383959
+                  },
+                  "both": 1141.3853853474075
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3880559637232,
+                    "supply_eV": 72.79971770285225,
+                    "power_nW": 12.740611356084935
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.38807611283,
+                    "supply_eV": 72.7997397518246,
+                    "power_nW": 12.740611799867688
+                  },
+                  "both": 1141.3880559637232
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.387478280264,
+                    "supply_eV": 72.66178131853138,
+                    "power_nW": 12.73106617014376
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3874985664688,
+                    "supply_eV": 72.66182316280191,
+                    "power_nW": 12.731068028327583
+                  },
+                  "both": 1141.387478280264
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.388327483698,
+                    "supply_eV": 72.86006983624513,
+                    "power_nW": 12.744518099289278
+                  },
+                  "fine": {
+                    "tooth": 0,
+                    "start": "cold_reverse",
+                    "torque_pN_nm": 1141.3883475659566,
+                    "supply_eV": 72.86008498710228,
+                    "power_nW": 12.744517851315782
+                  },
+                  "both": 1141.388327483698
+                },
+                "passing": 32,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          }
+        ]
+      },
+      "torque": {
+        "starts": {
+          "starts": 1760,
+          "both": 1025,
+          "coarse_only": 83,
+          "fine_only": 93,
+          "neither": 559,
+          "median_absolute_change_pN_nm": 0.3115605013505274,
+          "max_absolute_change_pN_nm": 23.521581394293662
+        },
+        "by_start": {
+          "moving_forward": {
+            "starts": 440,
+            "both": 337,
+            "coarse_only": 15,
+            "fine_only": 26,
+            "neither": 62,
+            "median_absolute_change_pN_nm": 0.37568370594590306,
+            "max_absolute_change_pN_nm": 22.16835903356423
+          },
+          "moving_reverse": {
+            "starts": 440,
+            "both": 302,
+            "coarse_only": 26,
+            "fine_only": 27,
+            "neither": 85,
+            "median_absolute_change_pN_nm": 0.25282068844245487,
+            "max_absolute_change_pN_nm": 23.521581394293662
+          },
+          "cold_forward": {
+            "starts": 440,
+            "both": 275,
+            "coarse_only": 19,
+            "fine_only": 13,
+            "neither": 133,
+            "median_absolute_change_pN_nm": 0.3328307385404514,
+            "max_absolute_change_pN_nm": 15.305851294272202
+          },
+          "cold_reverse": {
+            "starts": 440,
+            "both": 111,
+            "coarse_only": 23,
+            "fine_only": 27,
+            "neither": 279,
+            "median_absolute_change_pN_nm": 0.16814099167027052,
+            "max_absolute_change_pN_nm": 22.15794048568864
+          }
+        },
+        "by_load": [
+          {
+            "load_pN_nm": 650,
+            "starts": {
+              "starts": 352,
+              "both": 84,
+              "coarse_only": 42,
+              "fine_only": 66,
+              "neither": 160,
+              "median_absolute_change_pN_nm": 2.6796068625077396,
+              "max_absolute_change_pN_nm": 15.305851294272202
+            },
+            "qualified": [],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": null,
+            "bodies": {
+              "reference": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 13,
+                "stiffness": "met",
+                "compliance": "failed"
+              },
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 7,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 8,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 7,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 5,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 9,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 5,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 8,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 9,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 7,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 6,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 787.5,
+            "starts": {
+              "starts": 352,
+              "both": 170,
+              "coarse_only": 38,
+              "fine_only": 27,
+              "neither": 117,
+              "median_absolute_change_pN_nm": 1.2522889922381069,
+              "max_absolute_change_pN_nm": 22.16835903356423
+            },
+            "qualified": [],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": null,
+            "bodies": {
+              "reference": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 10,
+                "stiffness": "met",
+                "compliance": "failed"
+              },
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 18,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 13,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 17,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 19,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 16,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 17,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 19,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 16,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 10,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 15,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 925,
+            "starts": {
+              "starts": 352,
+              "both": 235,
+              "coarse_only": 1,
+              "fine_only": 0,
+              "neither": 116,
+              "median_absolute_change_pN_nm": 0.3648901964269271,
+              "max_absolute_change_pN_nm": 18.001531196676183
+            },
+            "qualified": [],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": null,
+            "bodies": {
+              "reference": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 19,
+                "stiffness": "met",
+                "compliance": "failed"
+              },
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 23,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 22,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 19,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 19,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 22,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 23,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 23,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 21,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 22,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 22,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 1062.5,
+            "starts": {
+              "starts": 352,
+              "both": 262,
+              "coarse_only": 1,
+              "fine_only": 0,
+              "neither": 89,
+              "median_absolute_change_pN_nm": 0.23126064756121423,
+              "max_absolute_change_pN_nm": 23.521581394293662
+            },
+            "qualified": [],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": null,
+            "bodies": {
+              "reference": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 23,
+                "stiffness": "met",
+                "compliance": "failed"
+              },
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 23,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          },
+          {
+            "load_pN_nm": 1200,
+            "starts": {
+              "starts": 352,
+              "both": 274,
+              "coarse_only": 1,
+              "fine_only": 0,
+              "neither": 77,
+              "median_absolute_change_pN_nm": 0.06502929466637397,
+              "max_absolute_change_pN_nm": 14.54988069686874
+            },
+            "qualified": [],
+            "stiffness_pass": [],
+            "compliance_pass": [],
+            "range_pN_nm": null,
+            "bodies": {
+              "reference": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 26,
+                "stiffness": "met",
+                "compliance": "failed"
+              },
+              "ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "selected": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "spring-ring": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "unresolved"
+              },
+              "spring-varied": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "fixed-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 24,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "fixed-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "failed"
+              },
+              "updated-240317": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240318": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "passed"
+              },
+              "updated-240319": {
+                "floors": {
+                  "coarse": null,
+                  "fine": null,
+                  "both": null
+                },
+                "passing": 25,
+                "stiffness": "below",
+                "compliance": "passed"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

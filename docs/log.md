@@ -3583,3 +3583,9 @@ The [CPU reader](pattern-tables.md) can score any new sixteen-digit word on a st
 ## 2026-12-29 · Verify the Whole Pattern training archive before evaluation
 
 On the Spark a temporary [adapter package](pattern-tables.md#check-the-adapters) carried all 12 trained factor sets, real optimizer traces and dummy test readouts. Recovering the rewards from the 64 training placements reproduced the training report, including all 3,072 optimizer steps. All 17 marker positions passed tokenizer checks. The 32 focused tests passed. The deployed model still needs a separate check with its actual proposals.
+
+## 2026-12-29 · Test twelve drawings against five brakes
+
+Both checks repeated the 240 fixed launches exactly. Across all [7,680 starts](five-loads.md#how-much-torque-did-the-lighter-gears-deliver), spring-ring had the highest speed-controlled floor at 1,141.392 pN nm. No shape met the all-start rule with steady torque. All ten under the 90% mass cap passed at the highest setting with prescribed speed. Only one of the ten passed at 925 pN nm. The follow-up traced all nine failures to clearance in reverse from rest on the same starting tooth.
+
+The [Gear Bodies archive](gear-bodies.md) includes those starts and the original elastic study. The two audits on the Spark recovered both grades, 1,010,187 equilibrium atom records, all 2,929 constructed proposals and 960 distinct starting configurations. The guide examples reconstructed a proposal, a loaded follower and a seated pair. The archive has 38 files totaling 51,929,514 bytes before public card and licensing changes.

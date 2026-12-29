@@ -1,0 +1,78 @@
+{
+  "kind": "dataset",
+  "sha256": "eef14ab2e5d222513c8cf432e29f8e03088832f3804bb226f878c719fea435c3",
+  "files": 38,
+  "bytes": 51929514,
+  "protocol": "e0e188b217c456f534359af284c4f7939e6f73307d3a6f669fb3ba3eb56ade42",
+  "counts": {
+    "rotors": {
+      "geometry": 13
+    },
+    "pairs": {
+      "practice": 12
+    },
+    "proposals": {
+      "practice": 5632
+    },
+    "twists": {
+      "practice": 55
+    },
+    "cycles": {
+      "practice": 99
+    },
+    "states": {
+      "practice": 99
+    },
+    "measurements": {
+      "practice": 7680
+    },
+    "tasks": {
+      "practice": 2
+    }
+  },
+  "package": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+  "reused": 384,
+  "sources": {
+    "five-loads-rules.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "compliance-rules.json": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1",
+    "five-loads-plan.json": "e0e188b217c456f534359af284c4f7939e6f73307d3a6f669fb3ba3eb56ade42",
+    "compliance.json": "2eb72ec81d4d9db54ed1f4368c2e11d45c62b25ac667d3b1bc9baab4a24d2786",
+    "compliance-audit.json": "445560ce2f6edd846e5d53f08c7611e18b5f4a16622f7e7dfad36b281dc1f351",
+    "five-loads.json": "204ba5cc305f884ff573e53f3779cace91581c2ef21e74c4e1cd124db2ff5f68",
+    "body-search.json": "050e72ed3d8c20e2fa64ad77db7eec32d9c5752c01a9659b5300807b2693f1bc",
+    "body-screen.json": "da65e909ef211090f22b3068f6712ed096b6df3a279049b3342e4d2cfd8b1d23",
+    "body-topology.json": "5b56c7df907c54c11a102dfdaeda36338bd2751bc624a31aa75db50a4dfa5f96",
+    "body-drives.json": "b9e09cdcd47b5ceb42ce84f4f6296b08015164b6d101bbf028f493f4ae93107b",
+    "body-routes.json": "2dc655be79b1ed226e7ab5866eda46439d45cb077c33896100c3787c5edaa1dd",
+    "body-twist.json": "de6f936b29c292edce5a9d9ee75f7c2e996252a975db85dbb54e5459c0180947",
+    "body-settled.json": "cdc9c56a5f5e1901291b1fbfad492d976cc8542845c987b0e7417b4e9b24202a",
+    "body-endpoints.json": "51f7d859ed5ff7aa0e29849deab05c079928f2b3d83d773085584455894c24f8",
+    "body-paths-twist.json": "2753040467789900a21529e5bf43b0a55f8e5cee23be3852cd0440dd5ef26180",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "raw": {
+    "five-loads.json.gz": "98a4c163b9fb15adca095e0dee4b78ac2339c64dcd18d524758a87cf4bc4455b",
+    "body-paths.json.gz": "6d2aa95c28c4326769e797662d07163b9946f208667e8ae2b291614ac8f517e6",
+    "body-programs.json.gz": "42bc65ba4969296fc7b9f905e130833b1f4681cc28351f056e86e2f91798cea3"
+  },
+  "scripts": {
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.gear_bodies": "af88a563c3f50c42f78fbb4ad6a282d37c9d19cbd15e8eb58d5d60935b4de470",
+    "atompile.rebuild_geometry": "c7a980dbdbcbde6c95f2209a89579d92fc5e4a1952d7e9b60d46e45a2357a0c1",
+    "atompile.compliance": "a2f77a779a96d28ef2aa7ae42d44665109042ee5368a08c6a60d17e915621d1c",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.body_topology": "caab60ab5d8dd838b635d58af372fb697e31acc2d96276e3662ccf5d80f5b132",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.tooth_rows": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "nanollm.workshop.two_archive": "360ff98c65a7bde3a4b5308b6171f88cecbdf459934aeb0926c00235e817df59",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.carve": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+    "nanollm.gears.tandem": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717"
+  },
+  "card": "e474c1165d4ffddf3ab90123314c429383cdc64eb1eb0da0e1de5c69d1f939c1"
+}

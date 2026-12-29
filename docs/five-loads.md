@@ -58,3 +58,52 @@ python scripts/workshop/five_loads.py 1.25fs --workers 2 --seal "$seal"
 ```
 
 The lineup pins the atom numbers, coordinates, bonds and source files. It uses exact comparisons for these launches on one build. If a different platform gives a different plan, preserve that difference and use a new run directory. See the [license for the original drawings](../third_party/Diamond_Machine_Parts.LICENSE).
+
+## How much torque did the lighter gears deliver?
+
+**At prescribed speed, the best minimum mean brake torque was 1,141.392 pN nm under either mass limit.** At steady input torque no design passed every required start, so the combined service also had no qualifier. The [scores](../reports/five-loads.json) preserve the same requirement at each of the five settings. The top setting is the largest we tested. It is not a measured load limit.
+
+The first row below gives the original score. The other rows show what happened in the unqualified events. The last column averages the lower of the two measured torques on a shared pass and counts a failure as zero. This diagnostic favors different machines.
+
+| Drive | Mass limit | Pair and brake setting, pN nm | Passing both steps | Minimum mean, pN nm | Average including zeros, pN nm |
+| --- | --- | --- | ---: | ---: | ---: |
+| Speed | Either | Spring-ring at 1,200 | 32 / 32 | 1,141.392 | 1,176.930 |
+| Torque | 100% | Reference at 1,200 | 26 / 32 | No qualifier | 907.024 |
+| Torque | 90% | Updated 240319 at 1,200 | 25 / 32 | No qualifier | 873.949 |
+| Both | 100% | Reference at 1,200 | 58 / 64 | No qualifier | 1,041.571 |
+| Both | 90% | Updated 240319 at 1,200 | 57 / 64 | No qualifier | 1,025.494 |
+
+All ten lighter pairs met the speed requirement at the highest setting. Their worst-start means span only **0.00679 pN nm**. For each pair, reversing from rest at tooth 0 gave the lowest value at both timesteps. The slightly higher number for spring-ring is a numerical ranking within this fixture. The 122,643.563 Da pair had a minimum shared power of 12.604 nW and needed at most 75.145 eV. The reference, 136,335.168 Da, reached 1,139.951 pN nm on the same score. Fixed 240318 achieved the largest average including zeros at 1,177.087 pN nm, also at the 1,200 setting.
+
+## Does passing a heavier load imply passing the lighter ones?
+
+**No.** For nine of the ten lightweight bodies, a single clearance failure at 925 pN nm cost the entire setting. It happened on the same cold reverse start at tooth 0 and repeated at the finer step. Only spring-ring passed all 32 at that setting. These ten designs have the same teeth. Differences in their interior can change the output inertia even when the contacting surfaces are identical.
+
+| Nominal setting, pN nm | Pairs qualifying at speed, out of 10 | Speed passes, out of 320 | Torque passes, out of 320 | Best torque count on a single pair, out of 32 |
+| ---: | ---: | ---: | ---: | ---: |
+| 650 | 10 | 320 | 71 | 9 |
+| 787.5 | 10 | 320 | 160 | 19 |
+| 925 | 1 | 311 | 216 | 23 |
+| 1,062.5 | 10 | 320 | 239 | 24 |
+| 1,200 | 10 | 320 | 248 | 25 |
+
+The torque motor changes with the selected brake. Its magnitude is half the nominal brake setting in each case. This matters when interpreting the increase in passes. Under steady torque the two panels agreed on only 103 passes in 400 cold reverse starts, compared with 250 cold forward, 274 moving reverse and 307 moving forward.
+
+The [comparison by initial condition](../reports/five-loads-comparison.json) is a follow-up to the original score. Among the 1,600 lightweight torque cases there were 75 passes only at 5 fs and 83 only at 1.25 fs. The corresponding speed panels agreed on every pass decision. Among common passes the largest change in mean torque was 23.52 pN nm for steady torque and 2.72 pN nm at prescribed speed. No mechanically passing launch in either service exceeded the 80 eV cap.
+
+## Which pairs also flexed and returned?
+
+Intersect the passing speed designs with the [original isolated compliance grades](compliance.md#which-designs-passed-both-cycles). At 1,200 pN nm five lightweight pairs passed both tests separately. Spring-varied was lightest at 122,318.586 Da and reached 1,141.389 pN nm. At 925 none passed both under the original criteria. Spring-ring ran out of travel in the first elastic calculation and passed a [wider solver check](compliance.md#what-changed-at-15). None of the ten reached the separate 80% stiffness target.
+
+Neither the isolated follower nor the rigid drive run models actual motion while the teeth flex. The [loaded contact study](loaded-mesh.md) allows the teeth to deform at individual angles. [Reconstruct any of these twelve pairs](gear-bodies.md#reconstruct-a-shape) or [recover the starts](gear-bodies.md#recover-a-launch-and-both-scores).
+
+## Verify the published scores
+
+The 7,680 [stored launches](../reports/five-loads.json.gz) took 2,576,220,685 steps including 130,032,000 from the earlier study. Two separate passes recomputed the 240 specified starts on the Spark, 79,862,294 steps per pass. Both agreed exactly with the original launch records. They do not increase the number of observations.
+
+```sh
+python scripts/workshop/grade_loads.py --check
+python scripts/workshop/compare_loads.py --verify
+```
+
+Neither command reruns the motion. To check against a full set of private launch groups and repeat the 240 starts on a compatible build, use `python scripts/workshop/grade_loads.py --verify --workers 2`. Use `--record` only in a checkout without those outputs. The [diagnostic tests](../tests/test_load_diagnostics.py) verify agreement between the individual trajectories, direction breakdowns and aggregate tables.
