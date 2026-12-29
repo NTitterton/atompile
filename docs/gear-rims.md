@@ -57,3 +57,11 @@ def inspect(root, manifest):
 ```
 
 The drawings derive from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). Preserve the [original license](../third_party/Diamond_Machine_Parts.LICENSE) when distributing them.
+
+## What is a distinct start?
+
+One start fixes the drawing, shaft spacing, initial tooth pair, motor, direction, initial speed and integration step. The two steps are repeats at different resolutions. Pair them before counting accepted starts. The size study includes 256 launches of the original reference and ring from [earlier work](body-cuts.md). The `reused` field marks those. The `shared` field separately marks the same 128 starts in both studies. Keep only one of the two copies of each shared launch if pooling.
+
+In the mixed study, `opening` advances through the full sixteen pitches of the follower. The driver returns to the same angle at openings 0 and 8 but the follower presents a different tooth. The size study uses all eight driver positions at one mounting register. Its teeth repeat, though its interior cuts need not. Both tables distinguish requests that never seated, completed launches that violated a physical condition, and passing launches exceeding the 80 eV supply limit.
+
+The [motion reader](../src/atompile/rim_results.py) checks these labels, signed nominal loads, the rotor positions and step counts in each request, the energy budget and every physical value against the complete recorded result. The stationary reader reconstructs the two signs of torque individually and counts a failed search for equilibrium as a miss. The intermediate 32-angle estimate consists of the even-indexed 64-angle poses. There are no independent 32-angle trials.

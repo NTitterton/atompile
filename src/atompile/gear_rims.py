@@ -43,12 +43,17 @@ def evidence(root=DIRECTORY, *, sha256=None):
         ("layouts", {"size": 40, "mixed": 21}),
         ("parts", {"geometry": 60}),
         ("costs", {"mixed": 256}),
+        ("trials", {"size": 40}),
+        ("tasks", {"size": 1, "mixed": 1}),
         ("launches", {"size": 9728, "mixed": 2560}),
         ("equilibria", {"mixed": 53760}),
     ):
         if db.counts.get(k) != counts:
             raise ValueError("Different task inventory")
-    if db.counts["cycles"] != db.counts["states"]:
+    if (
+        db.counts["cycles"] != db.counts["states"]
+        or not 36 <= db.counts["states"].get("size", 0) <= 360
+    ):
         raise ValueError("Missing force frames")
     return db
 

@@ -3411,3 +3411,7 @@ All 30 searches used 36 attempts each and accepted 285 moves. Gain and net predi
 ## 2026-12-29 · Trace each finished atom to the intact gear
 
 The [Gear Rims reader](gear-rims.md) reproduced all 60 distinct followers from 61 named entries. The extra name is a shared control between the diameter and independent-tooth studies. A cap added during either operation now has the original retained and removed carbon IDs. Rebuilding all five search optima requires only the small local cost table. The Spark tests covered 28 cases, including partial or invalid codes, a rejected lateral imbalance, the shared control and starting coordinates beyond the first eight driver pitches.
+
+## 2026-12-29 · Identify the shared starts in Gear Rims
+
+Checked the earlier reference and ring launches after exporting to Parquet. All 256 results and their original motor requests were recovered. All 36 saved states of the four original-diameter followers still matched their position and force digests. The 45 [reader checks](gear-rims.md#what-is-a-distinct-start) included exact subsampling and signed error calculations, missing seats and deliberate duplicate launches. The final overlap test requires equality on all 128 shared measurements after completing both runs.
