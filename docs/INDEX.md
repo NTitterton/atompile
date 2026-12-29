@@ -22,6 +22,7 @@
 
 | Study | What the new experiment checks |
 | --- | --- |
+| [Shaping the body without a template](body-topology.md) | Which material can we remove if the search can choose carbon sites directly? |
 | [Resistance to twist](body-response.md) | Can a directional spring model pick stiffer cuts at the same 10% mass saving? |
 | [Three gear bodies](body-cuts.md) | Two shapes reduce total mass by 10% with the same teeth. [See the openings](../examples/assembly/body.html) or [check the limits of tooth edits](shape-budget.md). |
 | [Mounting changes](mounting-changes.md) | When the teeth stay the same, how much of the change comes from shaft spacing, axial offset and starting register? |

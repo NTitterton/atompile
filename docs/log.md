@@ -3129,3 +3129,7 @@ After two checks of the archived records, we started measuring the remaining fou
 The full release checks passed on the Spark with 2,681 tests and one conditional skip for the Rebuild viewer. We then [checked a spring model](body-response.md) on the three known shapes. It placed the two previously measured cuts much closer to their relative stiffness than the count of paths or the conductance score had.
 
 Of 2,560 recorded proposals, 1,000 met the original geometry and mass conditions. All 1,000 scored successfully. Both complete searches repeated on the Spark and all 35 focused checks passed. We fixed shapes 2492 and 2020 and the same five-angle protocol before measuring these two designs in LAMMPS. Their predicted stiffness ratios were 60.02% and 66.05%. Neither prediction reaches the 80% target. The Rebuild study uses separate parts.
+
+## 2026-12-29 · Plan cuts without pre-shaped openings
+
+While both new ellipse designs undergo the static checks, we set up a [site-by-site search](body-topology.md). A pilot on the original drawing identified weakly loaded regions. Removing many at once could disrupt neighboring paths. The two searches will compare keeping that initial ranking with recomputing it as the shape changes. Each gets 512 attempts on each of three seeds. Both use the same 90% limit on pair mass and the same mechanical tests on all successful selections. The shortened replay and 18 focused tests passed on the Spark.
