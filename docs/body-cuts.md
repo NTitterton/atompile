@@ -78,6 +78,40 @@ python scripts/workshop/body_settle.py --verify reports/body-settled.json
 
 The first command can use `--record local.json` on a different build. The continuation checks the recorded original library and forces exactly. A different build needs a fresh baseline and its own comparison.
 
+### What changed under load?
+
+The two light bodies passed **more steady-motor starts** but lost one prescribed-speed start. No machine passed all eight conditions on any starting tooth. A lighter body can change which starts work even when every tooth is the same.
+
+| H16 body | Speed, 5 fs | Speed, 1.25 fs | Torque, 5 fs | Torque, 1.25 fs | Gained / lost against reference at 1.25 fs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Shims reference | 32/32 | 32/32 | 19/32 | 19/32 | — |
+| Regular openings | 31/32 | 31/32 | 23/32 | 23/32 | 5 / 2 |
+| Varied openings | 31/32 | 31/32 | 23/32 | 22/32 | 5 / 3 |
+
+The rightmost column pairs all 64 starts by drive, tooth, direction and initial speed. At 1.25 fs, **all five gains** for each cut came on reverse starts under steady torque. Four began in motion. The fifth began from rest on tooth 2.
+
+Both cut gears failed on tooth 0 from rest in reverse with prescribed speed. The closest pair of atoms across the gap reached 0.6770 and 0.6786 times the contact length scale. The limit was 0.68 and the original reached 0.7040. The opposing surfaces are unchanged. A different moment of inertia affects how the follower moves through that gap.
+
+Only one of 192 pass decisions changed under refinement. The varied gear, running backward in motion at tooth 0 under steady torque, dropped from 91.68% to 88.87% of target speed over the second half. That crossed the 90% requirement. All 384 launches ran to the end. The [records](../reports/body-drives.json) keep each failed requirement.
+
+### Work on the same successful starts
+
+At 1.25 fs, restrict each comparison to starts that **all three designs passed**. Each cell gives total work at the brake, total supplied energy and their ratio. Supply counts positive motor work and any net depletion of stored mechanical energy.
+
+| Motor | Common starts | Shims reference | Regular openings | Varied openings |
+| --- | ---: | ---: | ---: | ---: |
+| Prescribed speed | 31 | 1,344.01 / 1,994.44 eV · 67.39% | 1,368.15 / 2,016.39 eV · 67.85% | 1,366.26 / 2,018.23 eV · 67.70% |
+| Steady torque | 16 | 537.47 / 542.31 eV · 99.11% | 533.35 / 537.99 eV · 99.14% | 534.04 / 538.32 eV · 99.20% |
+
+With steady torque, the cuts delivered **slightly less work** on these shared passes, even though they passed more starts overall. The rigid model omits losses within a gear. The brake dissipates energy from [speed changes as well as steady motion](brake.md). Neither a high fraction nor a high total alone answers whether the assembly reliably delivers a required torque.
+
+Both panels repeated exactly on the same Spark build, with 130,032,000 integration steps per complete run. Use `--check` to check the stored measurements and comparisons. Use `--verify` with the matching native build to repeat them. [Five Loads](five-loads.md) includes these same 384 measurements as part of the larger public exercise.
+
+```sh
+python scripts/workshop/body_drives.py --check reports/body-drives.json
+python scripts/workshop/body_drives.py --verify reports/body-drives.json
+```
+
 ## Reproduce the geometry
 
 From a checkout with the base package, the following command regenerates the entire search on one CPU. Omit `--history` to skip the per-proposal export.

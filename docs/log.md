@@ -3155,3 +3155,7 @@ The [trajectory check](../reports/brake-trace.json) independently summed brake i
 ## 2026-12-29 · Fix the Five Loads practice task
 
 The [lineup and rules](five-loads.md) fix twelve pairs, including ten that keep the Shims teeth while removing at least 10% of total moving mass. At each load a pair must pass all required starts at two integration steps and stay under the input energy limit. Rank by the lowest measured mean brake torque. Keep any empty results. The 7,680 planned measurements include 384 from the existing body test. The plan, signed drive requests and synthetic scoring tests passed all 48 focused checks on the Spark before starting the 7,296 additional launches.
+
+## 2026-12-29 · Drive the original and two lighter bodies
+
+All 384 [body measurements](body-cuts.md#what-changed-under-load) repeated on the Spark. At 1.25 fs the original passed 19 of 32 steady-motor starts, compared with 23 for regular openings and 22 for varied openings. Both cuts gained five reverse starts and lost a prescribed-speed start to clearance. The original delivered more work on the 16 steady-motor starts shared by all three. One of 192 pass decisions changed with step size. No drawing passed all eight conditions on a single tooth. The same records enter the Five Loads practice task. The 28 focused tests passed.
