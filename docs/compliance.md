@@ -107,3 +107,9 @@ All four pairs used the same static states. This is a numerical check within one
 python scripts/workshop/check_compliance.py --states runs/cycle --verify reports/compliance-audit.json
 python scripts/workshop/torque_probes.py --states runs/cycle --verify reports/torque-probes.json
 ```
+
+## Would more solver travel resolve the remaining case?
+
+The reverse loads on spring-ring stopped at exactly −0.5°. In a [separate diagnostic](../scripts/workshop/angle_guard.py) allow ±1.5° relative to the drawing. Use the same original coordinates, nine loads and settings. Repeat on ring, a passing design with regular openings. Compare the absolute unloaded angles, each deflection and the largest return error. Preserve both versions of the scores. A wider search can lead to a different equilibrium.
+
+Apply the same diagnostic to any of the [twelve lighter nominees](lighter-gears.md) that reach the original angle limit. These outcomes were still unknown when we chose this check. For each drawing, evaluate all loads twice and independently check each resulting atom state before discarding the temporary arrays. The original ranking remains fixed.

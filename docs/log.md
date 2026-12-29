@@ -3219,3 +3219,7 @@ The [first attempt](sectors.md#how-do-we-check-a-highly-flexible-drawing) stoppe
 ## 2026-12-29 · Fix the Sectors learning and scoring code
 
 The [player runner and grader](sectors.md#repeat-the-fitting-and-assessment) now check observations, action order, policy losses, control choices and the relabelled menus. A synthetic case caught an incorrect pairing of six random actions with three training seeds. The control now uses the exact expected value at each parent. All 24 focused player checks and all 14 focused scoring checks passed on the Spark. Some tests are shared. The frozen prefix and training measurements are still running.
+
+## 2026-12-29 · Check whether the angular limit affected recovery
+
+We specified a [separate solver check](compliance.md#would-more-solver-travel-resolve-the-remaining-case) of the unresolved spring-ring result. Widen the absolute limit from 0.5° to 1.5° in both directions. Repeat on the earlier passing ring control and on any new lightweight nominee that reaches the original limit. All sixteen focused tests passed. This diagnostic cannot change any of the original rankings.
