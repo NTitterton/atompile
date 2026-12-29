@@ -3355,3 +3355,7 @@ The [practice scorer](machine-practice.md#check-the-scoring-rules) passed 19 Spa
 ## 2026-12-29 · Check all 28 practice players
 
 Before the model run, we checked the 27 distinct designer weight digests and replayed the mapping of 1,920 earlier decisions onto these questions. The Spark passed 29 practice checks. A synthetic set of six-way scores tested the complete submission, receipt and replay path. The new practice predictions and measurements are still outstanding.
+
+## 2026-12-29 · Fix the paired practice comparison
+
+[The runner](machine-practice.md#compare-on-the-same-problems) reports all seeds and the change on each event separately. The Spark passed 32 focused checks. In a fresh directory with installed Python packages disabled, the actual scripts reproduced a synthetic set of 28 players, 19 paired comparisons, two example files and the four controls. The existing mount and exchange measurements supplied those parts of the rehearsal key. All unfinished study labels and the submitted scores were synthetic.

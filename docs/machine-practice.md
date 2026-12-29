@@ -71,3 +71,12 @@ The registered checks cover 18,816 decisions and 112,896 scores. Of these decisi
 | Sectors | 96 | 10 | Require exact agreement in both orders. |
 
 Each overlap includes the untouched model and all nine designers from the corresponding study. Stored scores enter only after prediction. The [reader](../src/atompile/practice_scores.py) can recover the letters, the pass probabilities for Forecast and the two files for the standalone scorer without Torch. As a worked example we will use `sectors.2731503-league`, the first Sectors self-play seed, regardless of its results.
+
+## Compare on the same problems
+
+The [comparison](../src/atompile/practice_compare.py) reads the exact scores from each submission in both orders. Use one primary measurement per event when describing gains, ties and losses between two players. Use the exact choice for Output, Light, Diameter and Forecast, passing every start for Mount, the change from the draft for Repair, and the game score for Exchange. Compute each difference on the same problem, in the same order, at the same seed. A positive difference favors the first method in a label such as `league-direct`.
+
+- Keep the scores of all 28 players. Also show each training method with three seeds pooled. The 144 answers for a 48-question event are 48 questions seen three times. The comparison with the frozen model repeats the same base answer for each seed.
+- For physical averages, pool qualifying submissions before dividing. For example, if one seed found ten working gears and another found just one, each working gear contributes equally to mean mass. Include failed attempts in the qualification count.
+- Displayed letters reveal position preferences. For Forecast, show the six-by-six count matrix with true classes in rows, predictions in columns and both in A–F order. Group the predicted chance of passing into five equal intervals, each including its lower edge. The last interval includes one.
+- These differences describe the fixed problems. The machines, answer choices and training seeds overlap. Treating each answer as a fresh independent experiment would overstate the evidence.
