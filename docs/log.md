@@ -3511,3 +3511,7 @@ A synthetic [Whole Pattern fit](whole-pattern.md#fit-and-verify-the-players) ran
 ## 2026-12-29 · Seal all three sets of edit choices
 
 The [blind comparison](edit-ranking.md#what-did-the-players-propose) gathered 13,065 actions from the three presentations of the same held-out menus. We checked the 239,860 raw scores on CPU. The self-play designers chose option F 636 of 1,005 times when reading all six edits together, 153 times when reading individual edits and 149 times with ordinal counts added. Both individual versions chose every physical slot and passed the permutation checks. We froze the choices before any new sector test.
+
+## 2026-12-29 · Fix the Whole Pattern submission format
+
+The [inference code](whole-pattern.md#what-is-fixed-before-the-test) collects all the active scores and decodes the tester using the unchanged checkpoint at the same query. The portable reader checked 322,560 synthetic scores. The Spark passed 59 tests covering the inputs, training, two losses, readout and commitments. These are preparation checks before the GPT-OSS submissions.

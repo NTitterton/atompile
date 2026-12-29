@@ -106,3 +106,20 @@ fit_patterns --verify
 ```
 
 Use fresh output locations and a checkout without an existing fit report to record an experiment. The training cache holds 2,264,924,160 bytes of BF16 activations before file metadata. A new run has its own timing and hardware records. Follow the [Spark setup](../AGENTS.md#checks) for the checkpoint and CUDA environment.
+
+## What is fixed before the test?
+
+The [proposal script](../scripts/workshop/pattern_players.py) checks the published training report and all twelve adapters on disk. The unmodified model uses 72 scores per request. Nine designers use 64 each and three testers use eight each, for **322,560 scores** across the 480 requests. Use groups of four requests during prefill and groups of sixteen in the last block in the order in the ledger. We need the original eight load logits as well as the tester's own scores to recover an attack.
+
+The [portable reader](../src/atompile/pattern_choices.py) verifies the scores as finite float32 values, decodes the designs and load requests, counts ties and reconstructs the six controls from training. The first largest score wins. The protocol keeps even unbalanced designs just as proposed. Store the digits, complete scores and file digests together before evaluating any new test condition.
+
+```sh
+FIT_SHA=$(shasum -a 256 reports/pattern-fit.json | cut -d' ' -f1)
+for stage in record verify
+do
+  python scripts/workshop/pattern_players.py --models "$MODELS" --output runs/whole-choices \
+    --checkpoints "$CHECKPOINTS" --fit "$FIT_SHA" --"$stage"
+done
+```
+
+The inference and subsequent measurements need a fresh output path for each new study. Use the archived scores for comparisons to the original proposals.
