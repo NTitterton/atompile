@@ -1,0 +1,30 @@
+{
+  "version": "ranking-measurements-v1",
+  "protocol": "2e470d0f07fd365dfe218a05fe1a97618a186c7bc897c742b5f096bb1b79e1d8",
+  "menus": "ef1e0df6078103f825e2bdfe67c899c30eabc8f181391ec66589b145aeb17a45",
+  "choices": "0d1c65f80cc16fc548d65f434e069f5faa44025b8a64dcae60a67e024ec808a6",
+  "payload": "2fb383edd265024683633d46f2c2ffff37fe49e4b97c43cf4e35846f96b64e9c",
+  "rows": 335,
+  "drawings": 2345,
+  "loads": 37520,
+  "extremes": {
+    "min_pivot": 1.1760882109561312e-07,
+    "initial_work": 3.884731078485082e-12,
+    "equilibrium": 1.2299799134138861e-14,
+    "force": 7.17571372804769e-17,
+    "moment": 2.339028544283547e-15,
+    "reciprocity": 5.0306980803327406e-17,
+    "work": 7.632783294297951e-17
+  },
+  "source": {
+    "sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "sectors.py": "ec5d854a89fcb3165621a4487c324faa7c43f3dc0c0284ea460a1a1fae208b14",
+    "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+    "sector_answers.py": "ec5e5d3e604a558131b5c350e24d8ff8f605a392cefafea79dde2802782906bc",
+    "nanollm.workshop.ranking_menus": "ad62f4b84490c0f42a5928a9bd414e7d88ed08a862e1a0e4523fe1f16e41ea7e",
+    "atompile.ranking_choices": "df21f0d7c1eb26f76e802bb1aab03d9c2106e8d6f228b7924bb51d8231349169",
+    "nanollm.workshop.ranking_loads": "85b9945c24cb0df659bca9374157242112bf752c0cdbecba8a6416908aec62e0"
+  }
+}

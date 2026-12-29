@@ -3543,3 +3543,7 @@ At seven previously studied input angles on the older irregular gear, the two so
 ## 2026-12-29 · Fix the full gear checks before selecting drawings
 
 The [full-turn comparison](angular-resolution.md#check-complete-gears-between-search-angles) measures the union of selected drawings and the two earlier references. It checks agreement with the local solver and with previous measurements. On the Spark, 18 analysis tests and nine validation tests passed before choosing any new winner.
+
+## 2026-12-29 · Score all six edits on 335 new bodies
+
+The Spark repeated all 37,520 spring measurements after we published the scores and decisions. [Individual ratings](edit-ranking.md#did-the-gears-improve) improved plain self-play by 0.05833 on the main score. The highest estimated net gain still won among available controls at all six settings. Every new sector tester chose sector 1 on every body. Copying each recorded answer across [identical prompts](edit-ranking.md#did-repeated-questions-affect-the-result) sometimes changed the edit, but left every self-play score unchanged. All 34 focused checks passed.

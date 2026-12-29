@@ -49,7 +49,7 @@ Keep all controls. The most important are the [original ridge regression](sector
 
 [All 335 parents](../reports/ranking-menus.json) yielded six unambiguous options each. We built the [full menus](../reports/ranking-menus.json.gz) twice. Each of the 2,010 offered edits gives a distinct final drawing. They use 1,244 distinct exchanges of material if we ignore the rest of the body and count a swap in either direction just once. That overlap is one reason to compare paired outcomes within each search history.
 
-The generator excluded 10,396 previous drawings and 5,977 previous exchanges. For every retained offer we checked the proposed carbon sites and reconstructed the parent spring score from the full drawing. Reindexing the displayed tuples restored the expected six physical actions for all 241,200 possible menu orders across this panel. These are checks on the inputs. We have yet to compare stiffness after making the edits.
+The generator excluded 10,396 previous drawings and 5,977 previous exchanges. For every retained offer we checked the proposed carbon sites and reconstructed the parent spring score from the full drawing. Reindexing the displayed tuples restored the expected six physical actions for all 241,200 possible menu orders across this panel. These checks on the inputs preceded the [measurements](#did-the-gears-improve).
 
 To verify the archive against a fresh set of proposals, run `python scripts/workshop/ranking_menus.py --verify`. Use `--check` for the shorter inventory and source checks.
 
@@ -158,3 +158,41 @@ We recorded the [proposals](../reports/ranking-choices.json) and [239,860 active
 | Individually with counts | 180 | 169 | 204 | 150 | 153 | 149 | 211 | 437 |
 
 We found no ties for the top designer score in any version. The two individual presentations passed 241,200 relabelling checks apiece. They agreed with the original regression more often than the earlier self-play policies did, but each still chose a different edit from that regression on more than half of the requests. The distribution alone cannot establish an improvement in stiffness.
+
+## Did the gears improve?
+
+**Reading edits separately helped the designer. A simple estimate did better.** On the 335 new bodies, plain self-play improved the score by 0.05833 over the original self-play designer. A rule that chooses the largest displayed estimate of net stiffness gain beat every learned method at both sector orientations and all three thresholds.
+
+The [measurements](../reports/ranking-test.json) cover 2,345 drawings, each with 16 load probes. A second process on the Spark reproduced the [37,520 responses](../reports/ranking-test.json.gz). The [grades](../reports/edit-ranking.json) use a 2,000 ppm improvement over the original body at each sector. “Weakened” means stiffness went down in at least one sector. The last column averages the worst of the eight changes for each choice. Seeds for a trained model share the same parents, so its 1,005 decisions cover 335 distinct menus.
+
+| Choice | Score | Passed all eight | Weakened | Mean worst change (ppm) |
+| --- | ---: | ---: | ---: | ---: |
+| Original self-play | 0.50299 | 434 / 1,005 | 298 / 1,005 | −1,253 |
+| Plain supervised | 0.53097 | 440 / 1,005 | 196 / 1,005 | +1,260 |
+| Plain uniform opponent | 0.54975 | 453 / 1,005 | 165 / 1,005 | +2,470 |
+| Plain self-play | 0.56132 | 470 / 1,005 | 162 / 1,005 | +2,733 |
+| Counts, supervised | 0.60124 | 512 / 1,005 | 160 / 1,005 | +3,742 |
+| Counts, uniform opponent | 0.60852 | 523 / 1,005 | 161 / 1,005 | +3,723 |
+| Counts, self-play | 0.60205 | 518 / 1,005 | 160 / 1,005 | +3,636 |
+| Ridge | 0.57127 | 156 / 335 | 40 / 335 | +5,242 |
+| Regression with counts | 0.59104 | 162 / 335 | 37 / 335 | +5,424 |
+| Largest estimated gain | 0.72612 | 217 / 335 | 57 / 335 | +3,748 |
+| Largest estimated net gain | 0.75802 | 229 / 335 | 40 / 335 | +5,504 |
+| Best of six after measurement | 0.88526 | 284 / 335 | 17 / 335 | +6,185 |
+
+The plain self-play gains for the three matched seeds were +0.00466, +0.06735 and +0.10299. Averaging seeds within each parent, **142 improved, 97 got worse and 96 tied**. The largest history, 195 parents from the first search with seed 240318, went down 0.00748. Four smaller groups improved. The single remaining parent tied. Weighting the histories equally gives +0.07961.
+
+The new testers gave the designer little useful opposition at decision time. Every tester in both single-edit versions picked sector 1 on all 335 menus. With counts, a designer trained against the uniform opponent narrowly outscored self-play. Compare the results with a [flexible test on earlier Sectors edits](sector-flex.md). These new results concern a linear spring approximation and give no assurance that the edited gears would survive operation.
+
+## Did repeated questions affect the result?
+
+Three groups of three plain prompts and two pairs with counts had identical text across different menus. Every repeated offer passed all eight original probes. Yet for a given designer the A-minus-B readout could differ by up to 1.4193 for plain or 1.6311 with counts. Each request ran alongside the other five options from its menu.
+
+We ran a [diagnostic](../scripts/workshop/ranking_aliases.py) after scoring. For each distinct repeated question, pick one recorded answer for that designer and copy it to all copies of that text. Preserve the six-option order and the original tie rule. Try every combination, 27 per plain designer and four per designer with counts.
+
+In [all such assignments](../reports/ranking-aliases.json) all six self-play scores stayed unchanged. For seed 2731503, up to three choices changed in plain form. The only score changes across all 20 designers were at most one win in 335 for the plain base model and the plain uniform-opponent model at seed 2731504. Other inputs could also be sensitive to the batch. This check covers only the observed repeats.
+
+```sh
+REPORT=$(shasum -a 256 reports/edit-ranking.json | cut -d' ' -f1)
+python scripts/workshop/ranking_aliases.py --report "$REPORT" --verify
+```

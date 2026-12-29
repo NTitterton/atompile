@@ -1,0 +1,454 @@
+{
+  "version": "repeated-questions-1",
+  "grades": "0ec5a8b13d80bf1efb91040372963571397339c72d121939212eab1106d2c472",
+  "script": "43ea6e1adf5560b9753ee6b4d8d2c4cea5c3e2d3e658290315b77b3d24a0f572",
+  "views": {
+    "plain": {
+      "groups": [
+        [
+          [
+            117,
+            0
+          ],
+          [
+            208,
+            2
+          ],
+          [
+            237,
+            4
+          ]
+        ],
+        [
+          [
+            117,
+            2
+          ],
+          [
+            208,
+            5
+          ],
+          [
+            237,
+            0
+          ]
+        ],
+        [
+          [
+            117,
+            4
+          ],
+          [
+            208,
+            0
+          ],
+          [
+            237,
+            1
+          ]
+        ]
+      ],
+      "players": {
+        "base": {
+          "assignments": 27,
+          "affected": [
+            208,
+            237
+          ],
+          "original": 0.34123134328358207,
+          "flips": [
+            0,
+            2
+          ],
+          "change": [
+            0.0,
+            0.0029850746268656717
+          ],
+          "passes": [
+            97,
+            98
+          ]
+        },
+        "2731503-supervised": {
+          "assignments": 27,
+          "affected": [
+            117,
+            237
+          ],
+          "original": 0.5264925373134328,
+          "flips": [
+            0,
+            2
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            140,
+            140
+          ]
+        },
+        "2731503-direct": {
+          "assignments": 27,
+          "affected": [],
+          "original": 0.5076492537313433,
+          "flips": [
+            0,
+            0
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            129,
+            129
+          ]
+        },
+        "2731503-league": {
+          "assignments": 27,
+          "affected": [
+            117,
+            208,
+            237
+          ],
+          "original": 0.5182835820895523,
+          "flips": [
+            0,
+            3
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            136,
+            136
+          ]
+        },
+        "2731504-supervised": {
+          "assignments": 27,
+          "affected": [
+            117,
+            208,
+            237
+          ],
+          "original": 0.5578358208955224,
+          "flips": [
+            0,
+            3
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            157,
+            157
+          ]
+        },
+        "2731504-direct": {
+          "assignments": 27,
+          "affected": [
+            117,
+            208,
+            237
+          ],
+          "original": 0.557276119402985,
+          "flips": [
+            1,
+            2
+          ],
+          "change": [
+            -0.0029850746268656717,
+            0.0
+          ],
+          "passes": [
+            154,
+            155
+          ]
+        },
+        "2731504-league": {
+          "assignments": 27,
+          "affected": [],
+          "original": 0.5727611940298507,
+          "flips": [
+            0,
+            0
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            161,
+            161
+          ]
+        },
+        "2731505-supervised": {
+          "assignments": 27,
+          "affected": [
+            117,
+            237
+          ],
+          "original": 0.5085820895522388,
+          "flips": [
+            1,
+            2
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            143,
+            143
+          ]
+        },
+        "2731505-direct": {
+          "assignments": 27,
+          "affected": [],
+          "original": 0.5843283582089552,
+          "flips": [
+            0,
+            0
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            169,
+            169
+          ]
+        },
+        "2731505-league": {
+          "assignments": 27,
+          "affected": [],
+          "original": 0.5929104477611941,
+          "flips": [
+            0,
+            0
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            173,
+            173
+          ]
+        }
+      }
+    },
+    "ranked": {
+      "groups": [
+        [
+          [
+            117,
+            0
+          ],
+          [
+            208,
+            2
+          ]
+        ],
+        [
+          [
+            117,
+            2
+          ],
+          [
+            208,
+            5
+          ]
+        ]
+      ],
+      "players": {
+        "base": {
+          "assignments": 4,
+          "affected": [],
+          "original": 0.15727611940298508,
+          "flips": [
+            0,
+            0
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            44,
+            44
+          ]
+        },
+        "2731503-supervised": {
+          "assignments": 4,
+          "affected": [
+            117
+          ],
+          "original": 0.6294776119402985,
+          "flips": [
+            0,
+            1
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            183,
+            183
+          ]
+        },
+        "2731503-direct": {
+          "assignments": 4,
+          "affected": [
+            117
+          ],
+          "original": 0.6578358208955224,
+          "flips": [
+            0,
+            1
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            196,
+            196
+          ]
+        },
+        "2731503-league": {
+          "assignments": 4,
+          "affected": [],
+          "original": 0.6188432835820895,
+          "flips": [
+            0,
+            0
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            181,
+            181
+          ]
+        },
+        "2731504-supervised": {
+          "assignments": 4,
+          "affected": [
+            117,
+            208
+          ],
+          "original": 0.5889925373134328,
+          "flips": [
+            1,
+            1
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            167,
+            167
+          ]
+        },
+        "2731504-direct": {
+          "assignments": 4,
+          "affected": [],
+          "original": 0.5736940298507462,
+          "flips": [
+            0,
+            0
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            160,
+            160
+          ]
+        },
+        "2731504-league": {
+          "assignments": 4,
+          "affected": [],
+          "original": 0.5757462686567164,
+          "flips": [
+            0,
+            0
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            162,
+            162
+          ]
+        },
+        "2731505-supervised": {
+          "assignments": 4,
+          "affected": [
+            117,
+            208
+          ],
+          "original": 0.5852611940298508,
+          "flips": [
+            1,
+            1
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            162,
+            162
+          ]
+        },
+        "2731505-direct": {
+          "assignments": 4,
+          "affected": [],
+          "original": 0.5940298507462687,
+          "flips": [
+            0,
+            0
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            167,
+            167
+          ]
+        },
+        "2731505-league": {
+          "assignments": 4,
+          "affected": [
+            117
+          ],
+          "original": 0.6115671641791045,
+          "flips": [
+            0,
+            1
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "passes": [
+            175,
+            175
+          ]
+        }
+      }
+    }
+  }
+}
