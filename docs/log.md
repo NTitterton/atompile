@@ -3151,3 +3151,7 @@ The [six protected sections](body-topology.md#where-did-the-spokes-go) each cont
 The [brake calculation](brake.md) recovered all 30,432 training launches from three public tables. On the 501 steady-torque starts from rest that passed over 16 pitches at 1.25 fs, the median mean output torque was 90.35% of the setting. Among the 1,386 moving starts that passed with prescribed speed, variations in speed accounted for 16.42% of total brake energy. No pass criteria changed.
 
 The [trajectory check](../reports/brake-trace.json) independently summed brake impulses on 24 starts and repeated all 5,706,940 steps on the Spark. It matched the net-angle calculation to within 0.00000000009 pN nm on average torque. The 21 focused tests passed. The GPT-OSS prefix calculation also completed and verified 534,152 prompt tokens. Training simulations are still in progress.
+
+## 2026-12-29 · Fix the Five Loads practice task
+
+The [lineup and rules](five-loads.md) fix twelve pairs, including ten that keep the Shims teeth while removing at least 10% of total moving mass. At each load a pair must pass all required starts at two integration steps and stay under the input energy limit. Rank by the lowest measured mean brake torque. Keep any empty results. The 7,680 planned measurements include 384 from the existing body test. The plan, signed drive requests and synthetic scoring tests passed all 48 focused checks on the Spark before starting the 7,296 additional launches.

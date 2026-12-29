@@ -1,0 +1,82 @@
+{
+  "version": "five-loads-v1",
+  "question": "What is the largest mean resisting torque a light pair can sustain across specified starts at this mounting?",
+  "scope": "Public practice cases only. The original three central-load measurements were planned earlier. Keep their trajectories, all prior search choices and the Rebuild game unchanged.",
+  "shapes": {
+    "body-search.json": "050e72ed3d8c20e2fa64ad77db7eec32d9c5752c01a9659b5300807b2693f1bc",
+    "body-screen.json": "da65e909ef211090f22b3068f6712ed096b6df3a279049b3342e4d2cfd8b1d23",
+    "body-topology.json": "5b56c7df907c54c11a102dfdaeda36338bd2751bc624a31aa75db50a4dfa5f96"
+  },
+  "bodies": [
+    "intact",
+    "reference",
+    "ring",
+    "selected",
+    "spring-ring",
+    "spring-varied",
+    "fixed-240317",
+    "fixed-240318",
+    "fixed-240319",
+    "updated-240317",
+    "updated-240318",
+    "updated-240319"
+  ],
+  "reference": "reference",
+  "previous": [
+    "reference",
+    "ring",
+    "selected"
+  ],
+  "previous_load_pN_nm": 925,
+  "panels": {
+    "5fs": 0.005,
+    "1.25fs": 0.00125
+  },
+  "loads_pN_nm": [
+    650,
+    787.5,
+    925,
+    1062.5,
+    1200
+  ],
+  "pitches": 16,
+  "pitch_ps": 42,
+  "support_nN": 8,
+  "gear_ratio": 0.5,
+  "drivers": [
+    "speed",
+    "torque"
+  ],
+  "conditions": [
+    "moving_forward",
+    "moving_reverse",
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "tooth_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "span_A": 81.5,
+  "axial_A": -5.75,
+  "register": 5,
+  "mass_percent": [
+    90,
+    100
+  ],
+  "supply_cap_eV": 80,
+  "supply": "Positive motor work plus any net decrease in stored mechanical energy. The prescribed drive has no peak motor limit. The steady motor applies half of the signed nominal output torque and runs for 672 ps. Input is fixed by the brief for all machines at a particular load.",
+  "envelope": "Spans and diameters of the swept atom centers on fixed axes. Exclude fixtures and atomic radii. Enforce the reference pair dimensions for the two scored mass budgets. Show intact parts separately.",
+  "qualification": "At a given load and drive require all 32 starts to pass the original checks and stay within the energy limit at both timesteps. Joint service requires both drives at that same load.",
+  "score": "The minimum mean opposing torque over all required starts at both step sizes. For each service select the highest such score among qualifying loads. Ties prefer the lighter design, then the earlier entry, then the lower nominal load. No interpolation. Missing means no qualifying level.",
+  "diagnostic": "For each paired start take the lower mean torque if both pass including energy, zero otherwise. Average over all required starts. Compare load levels independently. Report counts and scores with no static stiffness requirement, and the status of the 80 percent stiffness target separately. No pass credit from the stiffness test.",
+  "labels": "One stored row per physical launch. Reuse 384 complete or failed launches across both steps. Never drop failed levels. Check every record against the original grading rules. Repeat a prespecified sample from fresh processes.",
+  "audit": "For every drawing, step size and load, repeat the moving-forward speed launch at tooth 0 and the cold-reverse torque launch at tooth 7. Require equality on this build. Do not use replays to choose outcomes.",
+  "limits": "The bodies rotate rigidly. Tests demonstrate neither flexible motion at load nor useful life. An edit inside the protected annulus can change motion through inertia but cannot affect the opposite gear by direct contact."
+}

@@ -1,0 +1,300 @@
+{
+  "version": "five-loads-plan-v1",
+  "plans": {
+    "configs/five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "reports/body-search.json": "050e72ed3d8c20e2fa64ad77db7eec32d9c5752c01a9659b5300807b2693f1bc",
+    "reports/body-screen.json": "da65e909ef211090f22b3068f6712ed096b6df3a279049b3342e4d2cfd8b1d23",
+    "reports/body-topology.json": "5b56c7df907c54c11a102dfdaeda36338bd2751bc624a31aa75db50a4dfa5f96",
+    "scripts/workshop/body_drives.py": "9f87601373889ea736daab2fa7546775cf77f89485172f2a3d803d35ffb2e99e"
+  },
+  "drawings": {
+    "intact": {
+      "name": "intact",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "77809178b14bb9579765533a94529e09a2e508d1d0582a2674f52418671badb5",
+      "driver_atoms": 4518,
+      "follower_atoms": 11882,
+      "mass_mDa": 141525280,
+      "moment_Da_A2": 97580868.6886345,
+      "envelope_A": [
+        169.76082486608607,
+        108.62940174652974,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.62940174652974
+      ],
+      "within_envelope": false,
+      "budgets": []
+    },
+    "reference": {
+      "name": "reference",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "211b30f74c990ecaeb6a47c961b22bbf40f8d80e40a893c986c9d84e7bb3d910",
+      "driver_atoms": 4518,
+      "follower_atoms": 11274,
+      "mass_mDa": 136335168,
+      "moment_Da_A2": 84611429.861578,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        100
+      ]
+    },
+    "ring": {
+      "name": "ring",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "6b59b139ed90005515c40672c56dad3cbdd7b2dc74ce8a7fe3ab499c8aaa96f2",
+      "driver_atoms": 4518,
+      "follower_atoms": 10018,
+      "mass_mDa": 122569712,
+      "moment_Da_A2": 76708765.90885822,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        90,
+        100
+      ]
+    },
+    "selected": {
+      "name": "selected",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "0b784225eabd0f5c4414ab4dbd3a9863163a894bf3b77f1cd01f58ebddc8c300",
+      "driver_atoms": 4518,
+      "follower_atoms": 10090,
+      "mass_mDa": 122686300,
+      "moment_Da_A2": 77649193.45972945,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        90,
+        100
+      ]
+    },
+    "spring-ring": {
+      "name": "spring-ring",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "1d367925cfdc9cc6237a0a87b4cb3022eab45afac4b0dd7b49d936c66eb7d6b7",
+      "driver_atoms": 4518,
+      "follower_atoms": 10255,
+      "mass_mDa": 122643563,
+      "moment_Da_A2": 77998461.71621484,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        90,
+        100
+      ]
+    },
+    "spring-varied": {
+      "name": "spring-varied",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "629d642ab2802425dabc89b984fea0ac48509431b39cab0d5340af70e9ae2f7c",
+      "driver_atoms": 4518,
+      "follower_atoms": 10140,
+      "mass_mDa": 122318586,
+      "moment_Da_A2": 77279445.50646868,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        90,
+        100
+      ]
+    },
+    "fixed-240317": {
+      "name": "fixed-240317",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "29dcd8268f7c0b1c8b779838d39285c0c7da71827af047af27f82132ee634a58",
+      "driver_atoms": 4518,
+      "follower_atoms": 10062,
+      "mass_mDa": 122636070,
+      "moment_Da_A2": 76528521.73718011,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        90,
+        100
+      ]
+    },
+    "fixed-240318": {
+      "name": "fixed-240318",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "2e9a4dd4966ec35ad18338a50d77b09a5ad88e6f36016610c9502d4d87d5687e",
+      "driver_atoms": 4518,
+      "follower_atoms": 10032,
+      "mass_mDa": 122451788,
+      "moment_Da_A2": 76320612.53229791,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        90,
+        100
+      ]
+    },
+    "fixed-240319": {
+      "name": "fixed-240319",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "a7d643d9b13c4f7be957a5fb78fb2b746549c3d41ff7bfad7e94033ce1dcf218",
+      "driver_atoms": 4518,
+      "follower_atoms": 10066,
+      "mass_mDa": 122640102,
+      "moment_Da_A2": 76510296.09339175,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        90,
+        100
+      ]
+    },
+    "updated-240317": {
+      "name": "updated-240317",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "79ec99224702981b294bc271735e07be273f07380c390fae4e6a5a9fb4d1dfd4",
+      "driver_atoms": 4518,
+      "follower_atoms": 10102,
+      "mass_mDa": 122698396,
+      "moment_Da_A2": 77075640.46863663,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        90,
+        100
+      ]
+    },
+    "updated-240318": {
+      "name": "updated-240318",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "cb6459ddc8a29b95ecdd6b3725221169e792a7ec009735627c729485067319e1",
+      "driver_atoms": 4518,
+      "follower_atoms": 10105,
+      "mass_mDa": 122668411,
+      "moment_Da_A2": 76957986.87961905,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        90,
+        100
+      ]
+    },
+    "updated-240319": {
+      "name": "updated-240319",
+      "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+      "follower": "6c50b8424556e59d25655f335e2a09a4ec50e95e0802bc71a520310d22db1b95",
+      "driver_atoms": 4518,
+      "follower_atoms": 10099,
+      "mass_mDa": 122662363,
+      "moment_Da_A2": 77145073.07697165,
+      "envelope_A": [
+        169.70363660582032,
+        108.51502522599829,
+        48.44362113066202
+      ],
+      "diameters_A": [
+        67.89224798564238,
+        108.51502522599829
+      ],
+      "within_envelope": true,
+      "budgets": [
+        90,
+        100
+      ]
+    }
+  },
+  "launches": 7680,
+  "new": 7296,
+  "reused": 384,
+  "replays": 240,
+  "modules": {
+    "nanollm.workshop.tooth_rows": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.body_topology": "caab60ab5d8dd838b635d58af372fb697e31acc2d96276e3662ccf5d80f5b132",
+    "nanollm.gears.dynamics": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "nanollm.gears.parts": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+    "nanollm.gears.tandem": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+    "nanollm.transmission.torque": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+    "nanollm.rival.game": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2"
+  },
+  "runner": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8"
+}
