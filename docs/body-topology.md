@@ -133,4 +133,4 @@ The first command reconstructs the comparisons from the saved measurements. To r
 
 ### Could a different search do better?
 
-The [mass and stiffness bound](body-limit.md) places the best achievable spring prediction at 90% mass between 79.08% and 88.26% of the reference. It rules out an 80% spring prediction below 86.61% of the starting mass. The bound does not apply to the atomistic force field.
+The [mass and stiffness bound](body-limit.md) places the best achievable spring prediction at 90% mass between 80.10% and 88.26% of the reference after [trading equal amounts of material](material-swaps.md#did-the-spring-winner-pass-the-atomistic-test). It rules out an 80% spring prediction below 86.61% of the starting mass. The bound does not apply to the atomistic force field.

@@ -66,3 +66,24 @@ The [measurement script](../scripts/workshop/swap_twist.py) requires the exact s
 ```sh
 python scripts/workshop/swap_twist.py --check reports/swap-twist.json
 ```
+
+## Did the spring winner pass the atomistic test?
+
+**No.** The one shape above 80% in the spring model kept **70.96%** of the reference stiffness in AIREBO. Another shape kept the most, **73.06%**, at 89.98% of the reference mass. The spring model ranked this one fifth of six. The [six finalists](https://github.com/NTitterton/atompile/commit/183430e43f1ada22289d1183824b9277ef201732) were public before the atomistic measurements.
+
+| Seed | Ordering | Stiffness at ±0.1° | Change from start, points | Stiffness at ±0.2° |
+| --- | --- | ---: | ---: | ---: |
+| 240317 | Random | 70.96% | +1.15 | 70.98% |
+| 240317 | Local | 71.01% | +1.20 | 71.05% |
+| 240318 | Random | 72.82% | −0.05 | 72.81% |
+| 240318 | Local | **73.06%** | +0.19 | **73.04%** |
+| 240319 | Random | 70.42% | +1.26 | 70.47% |
+| 240319 | Local | 70.33% | +1.17 | 70.33% |
+
+Five of the six improved on their own starting drawings under the primary ±0.1° test. Choosing between the two orderings by the spring result alone would have picked the better one on only 240318. The pairwise differences were small, between 0.046 and 0.234 percentage point in absolute value. The three searches share a starting lattice and the same constraints. They give little reason to prefer one ordering generally.
+
+### How well did the angles agree?
+
+Across the [30 endpoints](../reports/swap-twist.json), 14 satisfied the initial criteria. All 30 passed after refinement. The largest extra motion was below 0.000265 Å. No original bond left the distance limits. There were 3 extra close C–C pairs, 28 C–H and 22–28 H–H per endpoint. Repeating all the force calculations gave the same readings on the same Spark.
+
+The two torque measurements differed by at most 0.052 percentage point of the reference on each new shape. The torque and energy estimates differed by up to 0.76% relative within an angle pair. The [original 240318 starting shape](two-twists.md) had two relaxed states, so its apparent improvement at ±0.2° deserves particular caution. These tests describe a clamped, static twist. The teeth have yet to transmit power on a flexible pair.

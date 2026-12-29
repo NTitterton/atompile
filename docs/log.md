@@ -3247,3 +3247,7 @@ The [best of twelve nominees](lighter-gears.md#how-light-was-the-best-passing-pa
 ## 2026-12-29 · Keep all twelve Sectors adapters
 
 All [three seeds](sectors.md#what-did-the-players-learn-on-the-ellipse-drawings) cleared the training checks on the Spark. The designers averaged 0.53702 after supervision, 0.59233 against a uniform opponent and 0.59095 in self-play. The net estimate and ridge regression both scored higher on the same training cases. We fixed the fit before collecting the 440 evaluation decisions in both letter orders.
+
+## 2026-12-29 · Twist six gears after exchanging carbon chains
+
+Five [equal-mass changes](material-swaps.md#did-the-spring-winner-pass-the-atomistic-test) improved the original torque slope, but the best retained only 73.06% of the reference. The spring winner kept 70.96%. We repeated all 30 force calculations on the Spark and checked the saved results. Four focused tests passed including direct reconstruction of each slope and curvature.

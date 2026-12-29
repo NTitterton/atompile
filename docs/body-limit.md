@@ -12,7 +12,7 @@ This is a bound on a **carbon spring model**. It says nothing definitive about t
 | 85% | 367.409 | 75.12% | Yes |
 | 80% | 271.830 | 55.58% | Yes |
 
-We rounded the upper bounds **up**. At 90% mass the [best of the first six site searches](body-topology.md#six-designs-selected-for-the-twist-test) reached just over 79.08% in the spring model. The best attainable fraction therefore lies between 79.08% and 88.26%. A gap is an opportunity to test better designs or find a tighter bound.
+We rounded the upper bounds **up**. At 90% mass the [first six site searches](body-topology.md#six-designs-selected-for-the-twist-test) reached just over 79.08% in the spring model. A [later exchange of carbon chains](material-swaps.md#did-either-ordering-reach-80-in-the-spring-model) produced a legal cut with over 80.10%. That places the best attainable spring fraction **between 80.10% and 88.26%**. The lower end comes from one actual construction, rounded down.
 
 We first tested the method at 80% and 90% of the initial mass, then added three intermediate budgets and repeated the calculations. For a given budget the proof covers every permitted set of missing carbons, including those that a particular search algorithm would never propose. The 87% calculation gives the strongest lower limit on the mass needed for 80% stiffness.
 
