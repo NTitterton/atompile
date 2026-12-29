@@ -148,3 +148,28 @@ done
 ```
 
 Use the actual hashes of the locally committed reports. As for training, run `--pack` before `--check` to create a missing report. The check on the second command uses archived compact readings and the original test contact tables.
+
+## What does the training grid favor?
+
+The [64 training placements](../reports/pattern-train.json) produced **38,016,416 signed local readings**. A second run on the Spark reproduced all 152,098,432 bytes. Across 16,384 angle and mounting pairs, exactly two variable groups were within contact range at 1,003, and three at the remaining 15,381. Each case uses 38 signed loads and all combinations of the relevant cuts. Every local pose passed the stationary checks. Only 32 readings reached the scoring cap. The count refers to local combinations shared by many designs.
+
+Both elimination orders gave the same [1,024 target patterns](../reports/pattern-teacher.json). All were balanced. They include 134 distinct patterns, each with a full sixteen-tooth period. No winning pattern occurs at two different registers. At a fixed register and displacement the sixteen load bands can have several winners.
+
+| Distinct winners over sixteen load bands | Placements |
+| ---: | ---: |
+| 1 | 17 |
+| 2 | 24 |
+| 3 | 17 |
+| 4 | 6 |
+
+Of 960 moves between adjacent bands, 76 changed the optimal pattern. Adjacent bands share six signed loads. Choosing the same pattern for all bands and displacements at a given register can still be competitive. Here are three ways to answer these **training** questions. Both costs are means across requests, in (pN nm)². For the last column take the costliest signed load on each request before averaging.
+
+| Policy | Exact matches to training targets | Mean cost | Worst-load cost |
+| --- | ---: | ---: | ---: |
+| Cut 0 everywhere | 0 | 31,214.64 | 34,832.96 |
+| One optimized pattern per register | 0 | 30,125.17 | 32,772.29 |
+| Optimize the mean for each question | 1,024 | 29,579.31 | 32,329.10 |
+
+The single optimized pattern per register matches 10,929 of 16,384 requested tooth digits. Although it never matches the entire target, its mean cost is only 1.85% higher. That is why the experiment measures torque error separately from imitation. The per-request targets have a combined RMS error of 171.986 pN nm. No pose on those target designs was missing or clipped. [Check the counts](../tests/test_pattern_labels.py) against the submitted records.
+
+These targets depend on the sampling angles. Earlier [Mixed Teeth checks](mixed-teeth.md#what-happened-between-the-sampled-angles) found that choosing an irregular pattern on one grid could make performance worse between those angles. The test measurements use disjoint angles and displacements. A gain here is a training result only.
