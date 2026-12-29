@@ -3683,3 +3683,7 @@ The [Open Exchange plan](open-exchange.md) gives a designer all legal chain trad
 ## 2026-12-29 · Distinguish the unloaded angle from the load response
 
 [Eight reinforced drawings](reinforce.md#what-did-a-wider-travel-limit-change) passed with more numerical travel. All eight were heavier than the lightest pass. Two lighter drawings stopped both times. Both integrations and force checks matched across 87 endpoints and 803,364 atom records. The offline check initially compared sorted JSON keys with ascending mass. Restoring the planned order fixed it. All twelve tests passed with the original measurement bytes.
+
+## 2026-12-29 · Record the 28 GPT-OSS submissions
+
+Two independent processes on the same Spark produced identical [predictions](machine-practice.md#did-gpt-oss-follow-the-same-option) for all 112,896 letter scores on the 672 prompts. The ordering test showed large changes. For example, Sectors self-play followed the same listed exchange just 10 times out of 144. All 36 checks passed. The physics results for these decisions remain separate.

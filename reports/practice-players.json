@@ -1,0 +1,140 @@
+{
+  "version": "practice-designers-1",
+  "packet": "0cae5470beff5c361b679e22690029a0821515550eeaf90b87eb4cc10cff2985",
+  "models": {
+    "shims": "ea39ee8cc8cbf2edd6bdaca160625976801647085544325a2fca78ef7b547b43",
+    "rebuild": "724fb52861bdaa9eeeb10255be52a9dfaa9c34314c538e827668fe1d5cbe4c28",
+    "sectors": "45312ba2e0afb58a03e8ab9f45c0047a570bba70dd5fa7b1160cae2debaaa93a"
+  },
+  "weights": {
+    "shims.2731503-supervised": "c3890615d196ca355c7137088c672c9c0fffc471f5980dbc7484f80eb0cac993",
+    "shims.2731503-direct": "219467a021e53f1c8902232e4a4733d8668073a6953b13d01aa9e2342771810e",
+    "shims.2731503-league": "a977480e07cc320492a812224897e8988fb3f5838fd6d69d78f9876944a509c9",
+    "shims.2731504-supervised": "78972a4344193e1a648bf856ed8d9202acc0f351436192d2a349769ddf308d7a",
+    "shims.2731504-direct": "e48c451e05bad5345afea60c8cf1dbebb2c9a67a95fdeca4c45d64baacf51eda",
+    "shims.2731504-league": "691bbf7c8e4ed4ab043a9b538bb8760b4eeb74487e4f0c46578abbfa9d3da18a",
+    "shims.2731505-supervised": "25f19c253b68d8311319d8d1bd3d6ae3ae989f2a3970a30dcd00d8cae56a5f1f",
+    "shims.2731505-direct": "c27c72aa1e837970a5794f6612aff70be92874cbdad3b1cfab1eb8e7061c1a51",
+    "shims.2731505-league": "7d0a857a0505ce69637ee3b040633ffe582edc5ae2de8117ddb9309fc5433b85",
+    "rebuild.2731503-supervised": "5d6247cc355447892ded09ca36b3464286beb130b276cd76ef2143bd1bf3b785",
+    "rebuild.2731503-direct": "858915a83648d74380132729e87dfe632a629821fce122068691405d9e21db9d",
+    "rebuild.2731503-league": "bc70582a9a150a5856acb953b725f235777715ad7689c128bc961a5b9f6488b6",
+    "rebuild.2731504-supervised": "819bcb5ceb00c62f988fd7995b8f6afedfb5148877b31a988a7ba9632f338327",
+    "rebuild.2731504-direct": "2d72e8b9bd74316267b1282e69a6e07f17e2eaa8d2ef657a0bfcf2bc14d5989f",
+    "rebuild.2731504-league": "be4ced358cdfba9ef4a443dec1a4d66a2d078cf4921548924f47a0de606027e5",
+    "rebuild.2731505-supervised": "029d48b660e2c4c160f9a5430636405bfa311bc3c0f26b29faebca4a2e47b57d",
+    "rebuild.2731505-direct": "7974565918048e592cb85d5c3d78214132ecc1c557b3cb90894baa3ad331a05b",
+    "rebuild.2731505-league": "a95f7145dfcb8e3a732079ab92f1267e1d7e1f4a47c0c2d6e576b871e823f10a",
+    "sectors.2731503-supervised": "25894fdc4cd88efd8ff70d5e2c51166c2c15dcc75c01209b28a2e805bb9c8dc7",
+    "sectors.2731503-direct": "4170d47fcf425b991d422a9ffa125767c7eabf03d86da1ccccc70f4b6f720dc8",
+    "sectors.2731503-league": "e8201f736ee89c5a4868dd9e450915994b12a278a46411e8f9e6b3fbcb1e82e8",
+    "sectors.2731504-supervised": "ad971f1a678fab8fe309950ef90a963c54fe0903bc1314697190fe6eb1e81343",
+    "sectors.2731504-direct": "b3d0ce7add393dd11f22dba42958cb93fd26d84ed86c1bf729a9ed4ed9d0ee2c",
+    "sectors.2731504-league": "1e51fb16ab5441c7ac090fea2ef6e99b8421be12458f88b2b3f7d19f114f0252",
+    "sectors.2731505-supervised": "1cd02113948cde28be53eba1c773834a5931ea661238b1045225ba4d2e9edeef",
+    "sectors.2731505-direct": "81da5e17fa2f4299509a2bcfeed9252423783a42ab31d9cf60e1ebc1462590dc",
+    "sectors.2731505-league": "68dc1ee9682225689a7dd2d69b32ede498664434d71af59c2ea0875449af44c8"
+  },
+  "prefix": {
+    "torch": "2.12.1+cu130",
+    "cuda": "13.0",
+    "sha256": "e73b7b693fda669f8587f735445163c12551c8c0406b667d5f17d39a3646fa4e"
+  },
+  "inputs": {
+    "mode": "practice",
+    "packet": "0cae5470beff5c361b679e22690029a0821515550eeaf90b87eb4cc10cff2985",
+    "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+    "tokens": {
+      "prompts": "7951ff7d54bec3c61d06ac71acc0beab4e90799c98abbf61982329dace726468",
+      "inputs": "71792ea4bd2da0c9f3db33f46bb54ec3e640e2e050052781e9a9417f3e1f879c",
+      "tokens": 217962,
+      "longest": 380,
+      "width": 384,
+      "rows": 672,
+      "vocabulary": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "unique": 672,
+      "bytes": 1486356480
+    },
+    "microbatch": 1,
+    "final_batch": 1,
+    "alphabet": "ABCDEF"
+  },
+  "source": {
+    "shims.py": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+    "blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+    "cache.py": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+    "stream.py": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+    "text.py": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+    "backbone.py": "6bb791bb06ba2880eaeb5543a7b4a08d9093f344e8595bf73c3a5ec66d0394f6",
+    "packed.py": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+    "shim_prefix.py": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+    "atompile.sectors": "c74ea40da66fa4c287635d174b10d9a3874940e5282c1477d8566be310798b7d",
+    "nanollm.workshop.rebuild_fit": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef",
+    "nanollm.workshop.sector_inputs": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "nanollm.posttrain.backbone": "6bb791bb06ba2880eaeb5543a7b4a08d9093f344e8595bf73c3a5ec66d0394f6",
+    "nanollm.workshop.sector_prefix": "73007f6061a006d0a292c5826cba31b1fef2d2b29a0be0b9551d2aab77d538b9",
+    "atompile.practice_scores": "0c6dcb5290046e1ecf7ab74a2c5d5bab5a4f3370db4f11e03c5d239fb44ff37e",
+    "atompile.practice": "909b6f02353315ee1e1fb46e26107edf67b0896f0bcf7d10a7c4e1e10d5939a4",
+    "nanollm.workshop.practice_briefs": "dd2b11cc3503b3b866b0031b64b9ed44c7fe730d58e97e25f26c827ddf744842",
+    "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+    "nanollm.workshop.drive_fit": "d0911ca80e169e2e7490c5b6f67d294956609fe6be3dfc9e9163523d74f9db03",
+    "nanollm.workshop.shim_package": "0dce929974b521886fa2ac1f0358b9b98e1f23edd2994e62a622e66625077805",
+    "nanollm.workshop.rebuild_package": "ff2a41ecb9c978a20be908e2a2cde27dd378340762a9be42491601064e29f259",
+    "nanollm.workshop.sector_package": "4b1fb0d114537e68037cc3a5667dbea2c1a73102b9a4a55727bf420ca3fea611",
+    "nanollm.workshop.blocks": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+    "nanollm.workshop.cache": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+    "nanollm.workshop.practice_model": "e38cf1f08272dcd14b798a0b92bde6fda3d2914b67794dc7a184c318a3a5de48"
+  },
+  "questions": 672,
+  "policies": 28,
+  "count": 18816,
+  "logits": 112896,
+  "history": "2bbd3da7d06042dcc7cd09cd660dd5ad38012350423e56ad9eb56e8b4cd831ce",
+  "decisions": "f5d4b95ae32729e549ad6177b63b641a89191e7ef4cd91aff0930753d31af869",
+  "previous": {
+    "mount.original": {
+      "decisions": 480,
+      "different_scores": 480,
+      "different_letters": 28,
+      "max_change": 3.033365249633789,
+      "exact_required": false
+    },
+    "repair.original": {
+      "decisions": 480,
+      "different_scores": 0,
+      "different_letters": 0,
+      "max_change": 0.0,
+      "exact_required": true
+    },
+    "exchange.original": {
+      "decisions": 480,
+      "different_scores": 0,
+      "different_letters": 0,
+      "max_change": 0.0,
+      "exact_required": true
+    },
+    "exchange.rotated": {
+      "decisions": 480,
+      "different_scores": 0,
+      "different_letters": 0,
+      "max_change": 0.0,
+      "exact_required": true
+    }
+  }
+}

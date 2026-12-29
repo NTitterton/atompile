@@ -113,3 +113,45 @@ python scripts/workshop/inkling_practice.py check \
 ```
 
 This command compares the two records without loading the model or the answers. For new measurements in a checkout without these files use `record` with the [configuration](../configs/inkling-practice.json) hash, then `replay` with the new first-run hash. Supply the directory containing the pinned weights with `--checkpoints`.
+
+## Did GPT-OSS follow the same option?
+
+All 28 GPT-OSS players have submitted answers. The [first run](../reports/practice-players.json) took 1,960 seconds and the [second](../reports/practice-replay.json) 1,941 seconds on the same Spark, including preparation and validation. The two runs produced identical [letter scores](../reports/practice-predictions.json.gz) on all 18,816 decisions. This measures repeatability with a fixed prompt. Reordering the options is a different test.
+
+For the six events with two presentations, the table counts how often a player chose **the same listed option** after it moved three places. The base saw 48 pairs per event. Each fitted row combines three seeds on those same 48 pairs, for 144 decisions per event. A player choosing random letters independently would average 8 and 24 matches respectively.
+
+| Training set and method | Pairs per event | Output | Light | Diameter | Mount | Repair | Exchange |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Untouched GPT-OSS | 48 | 9 | 21 | 35 | 0 | 0 | 0 |
+| Shims supervised | 144 | 106 | 66 | 98 | 0 | 13 | 0 |
+| Shims uniform opponent | 144 | 96 | 50 | 70 | 0 | 0 | 0 |
+| Shims self-play | 144 | 58 | 39 | 57 | 3 | 3 | 0 |
+| Rebuild supervised | 144 | 39 | 57 | 77 | 11 | 1 | 0 |
+| Rebuild uniform opponent | 144 | 25 | 55 | 85 | 16 | 4 | 0 |
+| Rebuild self-play | 144 | 25 | 50 | 88 | 22 | 1 | 0 |
+| Sectors supervised | 144 | 6 | 40 | 71 | 11 | 54 | 2 |
+| Sectors uniform opponent | 144 | 18 | 30 | 91 | 31 | 2 | 11 |
+| Sectors self-play | 144 | 17 | 32 | 91 | 27 | 2 | 10 |
+
+Even on its home event, the Sectors self-play designer followed just **10 of 144** exchanges when the label changed. In contrast, it followed 91 of 144 options in the diameter event. A listed option may be wrong in both orders. Distinct options can lead to the same physical installation. [These counts](../tests/test_practice_submissions.py) need no answers or simulations.
+
+Forecast has one order. **No GPT-OSS player chose “pass” as its most likely class**, across all 2,688 forecasts. Inkling chose it all 96 times. This is a six-class decision with several ways to fail. A probability for the pass class carries more information than the winning letter. Actual success rates, failure classes and probability errors await grading.
+
+On the 1,920 comparisons with recorded training-study predictions, all six logits matched for all 1,440 decisions from Rebuild and Sectors. The old Shims runs used batches. At least one letter score changed in each of those 480 comparisons. The winning letter changed in 28 (5.83%). Compare the [batch experiment](ranking-batches.md).
+
+### Read a submitted decision before grading
+
+Use a checkout to reconstruct any submission without the model or an answer file. The first byte string below contains a question ID and letter.
+
+```sh
+PYTHONPATH=src python - <<'PY'
+from atompile import practice_scores as scores
+record = "de27942e578a821d3607458b1af3d784008f0e74ce215edbd869fbae06bbbd20"
+replay = "ca7891ca35b747fd91120c6a319c7e7a7fbeb5e2fec7b7b1368dbdd4bfcf72a1"
+note, data = scores.load(record)
+scores.verify_replay(note, record, replay)
+rows = scores.questions()
+answers = scores.submission(rows, data, "sectors.2731503-league", "original")
+print(answers[0])
+PY
+```
