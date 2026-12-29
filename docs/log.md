@@ -3671,3 +3671,7 @@ The [three training sets with common installations](installation-groups.md#add-t
 ## 2026-12-29 · Set up a short thermal load test
 
 Three [warm-rim controls](warm-rim.md#how-big-is-the-signal) have identical hub and rim sites in the drawings. The largest error in the finite-difference holding torque was 0.086 pN nm or less. Both initial checks matched on the Spark. For the reinforced design an ideal spring gives an equilibrium width of 97 millidegrees at 300 K versus 39.65 under the static load. Fourteen checks passed, including velocity reversal, bath coupling and restart tests. The short-time thermal response remains to be measured.
+
+## 2026-12-29 · Check thermal decisions before measuring them
+
+The [thermal scorer](warm-rim.md#check-the-readings) keeps a stopped attempt in the denominator, separates a single reading from a comparison with an unloaded twin and tests the work imbalance in each branch. The Spark passed 29 tests, including synthetic restarts and an audit of 42 small endpoints. The recorded-trace test awaits integration.

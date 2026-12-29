@@ -55,3 +55,15 @@ python scripts/workshop/warm_rim.py repeat --starts "$STARTS" --sha256 "$PLAN"
 ```
 
 Pass `--root` to specify output storage and `--library` for a different library location. Run a subset with `--start 0 --end 1` on both passes. The end is exclusive. For a new inventory pass `--inventory` at each step and supply the corresponding SHA-256. A full pass schedules 33 triplets including 27 preparations and 882,000 integration steps. The second pass doubles that cost. The [runner](../src/nanollm/workshop/warm_steps.py) saves every completed branch before continuing.
+
+### Check the readings
+
+The [audit](../scripts/workshop/check_warm.py) reconstructs all initial velocities from the seed schedule and checks each branch against the second integration. It recomputes endpoint forces and energies with a new force engine per gear. Check the Cartesian velocity of every constrained atom against the internal coordinates. Recalculate the kinetic energy from the full array of atomic velocities, and count distant bonds and close nonbonded pairs at the endpoints. These checks cover only the saved snapshots.
+
+```sh
+python scripts/workshop/check_warm.py record --starts "$STARTS" --sha256 "$PLAN" --out runs/check
+python scripts/workshop/check_warm.py verify --starts "$STARTS" --sha256 "$PLAN" --out runs/check
+python scripts/workshop/check_warm.py score --sha256 "$PLAN" --out runs/check
+```
+
+The last command uses the saved traces and audit without running LAMMPS. The [portable scorer](../src/atompile/warm_rim.py) checks the time grid, energy bookkeeping, shared initial conditions, refinement pairs and denominator. For each loaded branch, compare its energy imbalance with that of the matching zero-load branch at the same sample. Flag cases where the largest absolute difference reaches the magnitude of the mean torque work during the reading window. This diagnostic keeps those readings visible even if many signs agree. A small net error alone cannot certify a trajectory.
