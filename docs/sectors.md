@@ -119,3 +119,22 @@ Use the [Spark training environment](training.md#run-one-design-on-the-spark) fo
 - Once the two calculations match, use `python scripts/workshop/sector_report.py --seal "$CHOICES" --record` to write a new summary or `--verify` to compare against the recorded one. Results are grouped by parent. A random choice uses the expectation over six trials, including in every comparison with a trained policy.
 
 For each diagnostic threshold and orientation only the hindsight rule can change its choice using new answers. It takes the first maximum of the deployment score for that panel. The other designers keep their original choices. The three fitting seeds and six possible random actions count as repeated choices on the same parent. The minimum across sectors for a chosen action gives its worst change. We average that quantity over parents and choices separately from the mean change over all sectors.
+
+## Play one training game
+
+The [PettingZoo environment](../src/nanollm/workshop/sector_env.py) reads only the training games. Each player sees the same pair mass, initial spring score and six candidate rows. The players choose simultaneously. The info returned by `step` includes the chosen carbon paths, the edited body and the change at the chosen load. Repeated `reset` calls with the same ID let you try every move on one shape. No LAMMPS, model or GPU is needed.
+
+Use `uv sync --frozen --extra rl` and an unpacked copy of the [Sectors archive](../src/nanollm/workshop/sector_archive.py). Supply its directory and trusted manifest hash. The following example chooses edit C and a load between 225° and 270°.
+
+```python
+from nanollm.workshop.sector_env import SectorDuel, DESIGNER, TESTER
+
+game = SectorDuel(folder, sha256=manifest)
+view, info = game.reset(seed=5)
+print(info[DESIGNER]["prompt"])
+_, rewards, ended, truncated, report = game.step({DESIGNER: 2, TESTER: 5})
+print(rewards, report[DESIGNER]["change_ppm"])
+print(report[DESIGNER]["remove"], report[DESIGNER]["fill"])
+```
+
+The [table reader](../src/atompile/sector_tables.py) also works without the RL extras. It rebuilds parent and child atoms, bonds and hydrogen caps from three stock records and the carbon indices. The larger `games` table contains action labels, so use `sectors.observe` before handing an example to a player. The `measurements` table keeps the checks and all sixteen readings per drawing. The separate `decisions` table distinguishes the position shown to the model from the physical edit. These public examples are for practice.

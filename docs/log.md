@@ -3223,3 +3223,7 @@ The [player runner and grader](sectors.md#repeat-the-fitting-and-assessment) now
 ## 2026-12-29 · Check whether the angular limit affected recovery
 
 We specified a [separate solver check](compliance.md#would-more-solver-travel-resolve-the-remaining-case) of the unresolved spring-ring result. Widen the absolute limit from 0.5° to 1.5° in both directions. Repeat on the earlier passing ring control and on any new lightweight nominee that reaches the original limit. All sixteen focused tests passed. This diagnostic cannot change any of the original rankings.
+
+## 2026-12-29 · Let two agents try the carbon exchanges
+
+The [training environment](sectors.md#play-one-training-game) and table reader now support a single menu from the Sectors study. On one training example we checked all 48 action pairs and recovered coordinates, bonds and cap assignments for all seven drawings. The focused suite of 26 checks passed on the Spark. The complete data release depends on the fitted choices and later measurements.
