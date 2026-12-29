@@ -24,3 +24,22 @@ At each resolution optimize a single repeated tooth, a repeated group of four, a
 Use the [same interpolation](../src/nanollm/workshop/pattern_forces.py) over 701 lag samples at every resolution. This isolates the effect of angular spacing. For 32 earlier full assemblies compare those interpolated values with the available bisections at the same angles. The [plan](../configs/angle-transfer.json) records that we already knew those checks and an earlier [sampling reversal](mixed-teeth.md#what-happened-between-the-sampled-angles) on a different mounting.
 
 Adjacent torque bands share six of eight loads. All requests share a hollow body and the same four possible cuts at each tooth. This study measures smoothness on a rigid stationary calculation. Launch reliability, useful work and response under a flexible load have separate tests.
+
+## How many teeth can affect an angle?
+
+We bounded the region of possible contact with a solid disk enclosing the entire driver and the closest allowed test or training mounting. For each variable atom we took its closest possible approach over the continuous lag interval. At 948 angular positions only three consecutive teeth at most can matter. At the other 1,100 the bound allows four. The core stays more than 15.45 Å away against a 10.2 Å contact cutoff.
+
+The [new lineup](../reports/angle-transfer-plan.json) includes all 32 installations on each of the seven added phases. Across each 256-angle phase, [the calculation](../src/nanollm/workshop/angle_tables.py) stores the error at every assignment of cuts that can matter, at all 36 signed test torques. Adjacent requests can share the same torque reading. To check that the order of evaluation has no effect, repeat the entire calculation in a new process, visiting angles in the opposite direction. Keep the original phase-four table files unchanged.
+
+Use the same [compiled contact kernel](whole-pattern.md#how-do-we-know-the-torque-tables-agree) as for the original table files under `ORIGINAL`. Give the new tables their own directory under `ANGLES`. Use `--record` before `--verify` for plan and pack on a fresh run.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+script=scripts/workshop/angle_tables.py
+python "$script" plan --verify
+plan=b9864bd97c5df31415e3d979ffd52209be87fcb190129889d1c1379a0af5a338
+set -- --plan "$plan" --prior "$ORIGINAL" --root "$ANGLES" --workers 2
+python "$script" measure "$@"
+python "$script" repeat "$@"
+python "$script" pack "$@" --verify
+```

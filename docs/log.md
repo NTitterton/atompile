@@ -3745,3 +3745,7 @@ The [paired comparison](whole-pattern.md#did-self-play-improve-the-complete-gear
 ## 2026-12-29 · Reserve the angles between measurements
 
 The 480 hindsight winners at period sixteen beat both shorter-repeat optima strictly in mean cost on their search grids. Against the best single repeated cut, 427 also won on worst-load cost and 53 lost. The [follow-up](angle-transfer.md) keeps all those choices fixed for the primary test. A second comparison lets the optimizer see denser angular samples and scores it on a common set of intermediate positions.
+
+## 2026-12-29 · Bound the reach of an edit at 2,048 angles
+
+The [geometric calculation](angle-transfer.md#how-many-teeth-can-affect-an-angle) preserves the earlier bound of four consecutive variable groups. The closest possible approach permits at most three groups at 948 angles and four at 1,100. The restored original sample and the seven additions partition the new drawing positions exactly. Eleven focused tests passed. One waits for both complete measurement passes.
