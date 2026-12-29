@@ -1,0 +1,39 @@
+{
+  "version": "brake-margin-v1",
+  "source": "Five Loads selected the diagnostic. The 925 setting at 5 fs and 1.25 fs is already known. These new measurements do not replace a grade.",
+  "source_plan": "e0e188b217c456f534359af284c4f7939e6f73307d3a6f669fb3ba3eb56ade42",
+  "source_result": "204ba5cc305f884ff573e53f3779cace91581c2ef21e74c4e1cd124db2ff5f68",
+  "question": "Does the reverse clearance result persist under small changes in brake setting? Do the outcomes follow the inertia when transferred to the other interiors?",
+  "drawings": [
+    "reference",
+    "spring-ring",
+    "spring-varied"
+  ],
+  "drive": "speed",
+  "start": "cold_reverse",
+  "tooth": 0,
+  "index": 2,
+  "brake_pN_nm": 925,
+  "offsets_per_thousand": [
+    -50,
+    -10,
+    -5,
+    -1,
+    0,
+    1,
+    5,
+    10,
+    50
+  ],
+  "ordinary": [
+    "5fs",
+    "1.25fs"
+  ],
+  "center_only": {
+    "0.625fs": 0.000625
+  },
+  "clearance_floor": 0.68,
+  "schedule": "Use all nine settings with the physical drawings at both ordinary steps. At the center also halve the finer step. At each ordinary step substitute the polar moment of each other drawing without changing coordinates. Treat these six ordered substitutions as diagnostics only.",
+  "outcomes": "Apply all original launch rules including the supply cap. Show the worst clearance minus its floor, the first sampled minimum for each launch and the number of sampled settings passing both steps. Compare the change in pass decisions and margins under timestep refinement, load offsets and changes of inertia. No interpolation or extrapolation.",
+  "checks": "Recover the original six central results exactly. Reconstruct the closest pair independently for every seated trajectory and repeat all 69 launches in reverse order in a second process on the same build."
+}
