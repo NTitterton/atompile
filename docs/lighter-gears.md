@@ -109,3 +109,19 @@ The [energy derivative check](../reports/lighter-probes.json) compared holding t
 python scripts/workshop/check_compliance.py --lighter --states runs/lighter --verify reports/lighter-response-audit.json
 python scripts/workshop/torque_probes.py --lighter --states runs/lighter --verify reports/lighter-probes.json
 ```
+
+## What happened to the three unresolved gears?
+
+Each passed the [wider travel check](compliance.md#what-changed-at-15). The solver ran out of travel before the original gears could reach equilibrium. With more room, all three gears relaxed past the original +500 millidegree limit. All deflections and return errors below are relative to the new equilibrium. The original scores remain unresolved.
+
+| 240318 variant | Unloaded, mdeg | Four deflections, mdeg | Worst return, mdeg | Worst site return, Å |
+| --- | ---: | ---: | ---: | ---: |
+| Once 456 | +512.517 | 31.893–31.900 | 0.000996 | 0.00000707 |
+| Refresh 129 | +656.345 | 31.545–31.556 | 0.000333 | 0.00000874 |
+| Refresh 490 | +579.479 | 29.182–29.188 | 0.000710 | 0.00001489 |
+
+The [27 states](../reports/lighter-guard.json) repeated on the Spark. The greatest discrepancy from an applied torque was 0.053 pN nm, rounded up. The energy derivative check agreed with the holding torque to within 0.062 pN nm. Even the lightest of these three pairs weighed 3,597.932 Da more than proposal 296.
+
+```sh
+python scripts/workshop/angle_guard.py --lighter --seal 78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9 --check reports/lighter-guard.json
+```

@@ -117,3 +117,22 @@ In a [second search on the updated designs](lighter-gears.md#how-light-was-the-b
 The reverse loads on spring-ring stopped at exactly −0.5°. In a [separate diagnostic](../scripts/workshop/angle_guard.py) allow ±1.5° relative to the drawing. Use the same original coordinates, nine loads and settings. Repeat on ring, a passing design with regular openings. Compare the absolute unloaded angles, each deflection and the largest return error. Preserve both versions of the scores. A wider search can lead to a different equilibrium.
 
 Apply the same diagnostic to any of the [twelve lighter nominees](lighter-gears.md) that reach the original angle limit. These outcomes were still unknown when we chose this check. For each drawing, evaluate all loads twice and independently check each resulting atom state before discarding the temporary arrays. The original ranking remains fixed.
+
+### What changed at ±1.5°?
+
+**All four previously unresolved designs passed this diagnostic.** The original guard limited motion relative to the drawing. The design requirement limits motion relative to the **unloaded equilibrium**. Spring-ring relaxed to −0.48223°. The reverse load took the rim to −0.51290°, so it needed another 0.01290° of travel. With the wider guard every measured torque was within 0.062 pN nm of its request on that gear.
+
+| Design | Unloaded, mdeg | Four deflections, mdeg | Worst return, mdeg | Worst site return, Å |
+| --- | ---: | ---: | ---: | ---: |
+| Ring control | −78.106 | 32.005–32.007 | 0.000603 | 0.00000353 |
+| Spring-ring | −482.230 | 30.630–30.667 | 0.000406 | 0.00000218 |
+
+For the ring control, all nine state files had the same SHA-256 as before. For spring-ring, the two reverse endpoints shifted by about 12.896 millidegrees. The other seven angles moved less than 0.0005 millidegrees. See the [repeated readings and state checks](../reports/angle-guard.json). Each of the [three later variants](lighter-gears.md#what-happened-to-the-three-unresolved-gears) already needed more than 0.5° to relax **before** loading.
+
+We [fixed this diagnostic](https://github.com/NTitterton/atompile/commit/56d28cda7974b4176aed0fef4e7401dce5cde79b) after the first group and before seeing the lighter results. Neither group's lightest confirmed pass changes. Future tests should allow ample travel for the initial relaxation and set separate bounds on the load response.
+
+```sh
+python scripts/workshop/angle_guard.py --seal 2eb72ec81d4d9db54ed1f4368c2e11d45c62b25ac667d3b1bc9baab4a24d2786 --check reports/angle-guard.json
+```
+
+Substitute `--verify` to repeat the force calculations.

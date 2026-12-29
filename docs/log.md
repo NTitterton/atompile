@@ -3255,3 +3255,7 @@ Five [equal-mass changes](material-swaps.md#did-the-spring-winner-pass-the-atomi
 ## 2026-12-29 · Fix the Rebuild machines after the coarse checks
 
 We [retained the draft or a strict improvement](rebuild.md#which-machines-stayed-installed) at all 384 installations. The self-play policies changed 88, 86 and 88 machines. Always trying D changed 100. All used 5,896 starts per policy. The Spark evaluated all retry options in 618,655,498 steps. We fixed these choices for the finer and longer panels before grading them.
+
+## 2026-12-29 · Separate the unloaded angle from the gear’s deflection
+
+The [wider travel check](compliance.md#what-changed-at-15) resolved all four blocked cases. Three of those gears needed more than half a degree to relax before loading. Spring-ring crossed the old limit on reverse loading. All four passed this diagnostic. On the control all nine states matched the original, byte for byte. We repeated all 45 states with state and torque audits and ran four focused tests. Both original rankings stand.

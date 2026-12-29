@@ -1,0 +1,1645 @@
+{
+  "version": "angle-guard-1",
+  "original": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9",
+  "limit_mdeg": 1500,
+  "script": "085c875f37da0f1e87cb3340e8329ef90856d23af452ae12983b927a06b551cf",
+  "audit": "6f229eff67e9c91c5b610582545c84b7d668a1c49c522828612c793631f49f1a",
+  "lighter": true,
+  "solver": {
+    "version": "compliance-v1",
+    "config_sha256": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1",
+    "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+    "engine": 20250722,
+    "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+    "script": "1e06195ff32624f64cf2c4b82a4ece98f6a79c30615faa052fc839757959a489",
+    "sources": {
+      "compliance.task": "b486a267ef1acc1bee5cd980dd43cb6b7b132148022944c170b74690bb60ecac",
+      "compliance.grade": "a2f77a779a96d28ef2aa7ae42d44665109042ee5368a08c6a60d17e915621d1c",
+      "body_twist": "03b7aa88955513af80c5f97b01b3b6193cffe47ed9ed28176b7415fe4b43cbd7",
+      "stationary": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+      "body_response": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+      "parts": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+      "five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8"
+    },
+    "state": "Float64 little-endian rows x, y, z in angstrom, then fx, fy, fz in eV/angstrom, in finished follower order. Forces include the internal interactions only."
+  },
+  "cycles": {
+    "240318-once-456": {
+      "readings": [
+        {
+          "index": 0,
+          "load_pN_nm": 0,
+          "angle_mdeg": 512.5172436015528,
+          "energy_eV": -56107.94668606636,
+          "holding_pN_nm": -0.0035898661959812717,
+          "hub_pN_nm": 0.0027112249880565866,
+          "max_departure_A": 0.0,
+          "max_increment_A": 1.1049638191470805,
+          "mobile_norm_eV_A": 1.7755095932031818e-05,
+          "net_torque_eV_rad": 5.293543381412746e-13,
+          "net_force_eV_A": 7.244660568560909e-14,
+          "repeat_force_eV_A": 5.800915303666443e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 31,
+            "inner": 0,
+            "longest_bond_A": 1.7073306193852604
+          },
+          "state_sha256": "0c014f941ede648a58aac2510d7217625df8875dc40c10afb22053c0c9da9ce3",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 173,
+            "evaluations": 349,
+            "finish": "tolerance",
+            "refinements": 77,
+            "initial_potential_eV": -55962.434547443416,
+            "drop_eV": 145.5121386229439,
+            "coarse_norm_eV_A": 0.0004837149083084632,
+            "coarse_imbalance_pN_nm": 0.33982826689000023
+          }
+        },
+        {
+          "index": 1,
+          "load_pN_nm": 1000,
+          "angle_mdeg": 544.409938564559,
+          "energy_eV": -56107.94494898319,
+          "holding_pN_nm": 1000.0331953478508,
+          "hub_pN_nm": -1000.0335142163865,
+          "max_departure_A": 0.030201496368210932,
+          "max_increment_A": 0.030201496368210932,
+          "mobile_norm_eV_A": 1.8550407444951036e-05,
+          "net_torque_eV_rad": 1.5241141682054149e-12,
+          "net_force_eV_A": 1.0736383661644825e-13,
+          "repeat_force_eV_A": 8.881784197001252e-16,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 31,
+            "inner": 0,
+            "longest_bond_A": 1.707475141214299
+          },
+          "state_sha256": "67a2bcbf90377b972c61e873577ec9c415017f19d1d2c6392c0545259ec6d17c",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 63,
+            "evaluations": 202,
+            "finish": "tolerance",
+            "refinements": 67,
+            "initial_potential_eV": -56108.00251707266,
+            "drop_eV": 0.0017371438443660736,
+            "coarse_norm_eV_A": 0.00046957126544261435,
+            "coarse_imbalance_pN_nm": 1.676572799795631
+          }
+        },
+        {
+          "index": 2,
+          "load_pN_nm": 0,
+          "angle_mdeg": 512.5168887831461,
+          "energy_eV": -56107.946686068324,
+          "holding_pN_nm": -0.031023316105471377,
+          "hub_pN_nm": 0.017321090595743386,
+          "max_departure_A": 7.0188387462870546e-06,
+          "max_increment_A": 0.030201832371378724,
+          "mobile_norm_eV_A": 1.4446944820870623e-05,
+          "net_torque_eV_rad": 1.2754242106893798e-12,
+          "net_force_eV_A": 1.4714348406511232e-13,
+          "repeat_force_eV_A": 9.020562075079397e-16,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 31,
+            "inner": 0,
+            "longest_bond_A": 1.7073306456203212
+          },
+          "state_sha256": "20e0b7bcb730c858e54bf9514fd69c9393f1a0cb0fe35361d91f938734a04db5",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 64,
+            "evaluations": 274,
+            "finish": "tolerance",
+            "refinements": 72,
+            "initial_potential_eV": -56107.94494898319,
+            "drop_eV": 0.0017370851346640848,
+            "coarse_norm_eV_A": 0.0005384037113987692,
+            "coarse_imbalance_pN_nm": -1.190650839090388
+          }
+        },
+        {
+          "index": 3,
+          "load_pN_nm": -1000,
+          "angle_mdeg": 480.61798728796174,
+          "energy_eV": -56107.94494850749,
+          "holding_pN_nm": -1000.0000901232111,
+          "hub_pN_nm": 1000.0131114779407,
+          "max_departure_A": 0.0302077097848243,
+          "max_increment_A": 0.030207373781656513,
+          "mobile_norm_eV_A": 1.6432339838908233e-05,
+          "net_torque_eV_rad": 9.343636975245317e-13,
+          "net_force_eV_A": 5.552176638329913e-14,
+          "repeat_force_eV_A": 5.7870375158586285e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 31,
+            "inner": 0,
+            "longest_bond_A": 1.7071855839232797
+          },
+          "state_sha256": "9cf289afe86d729fae4e90045afa92d24f8ea576efd6eb7d633c7a1c4fc322fe",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 63,
+            "evaluations": 212,
+            "finish": "tolerance",
+            "refinements": 71,
+            "initial_potential_eV": -56107.89085510068,
+            "drop_eV": 0.0017373422815580852,
+            "coarse_norm_eV_A": 0.0003925679840619443,
+            "coarse_imbalance_pN_nm": -0.8685391829238753
+          }
+        },
+        {
+          "index": 4,
+          "load_pN_nm": 0,
+          "angle_mdeg": 512.5182391189688,
+          "energy_eV": -56107.946686063544,
+          "holding_pN_nm": 0.026527240886804897,
+          "hub_pN_nm": -0.041361535096805686,
+          "max_departure_A": 6.942191663908689e-06,
+          "max_increment_A": 0.030208652512144468,
+          "mobile_norm_eV_A": 1.7834155668849504e-05,
+          "net_torque_eV_rad": 2.842170943040401e-14,
+          "net_force_eV_A": 6.9388059705678e-14,
+          "repeat_force_eV_A": 1.5543122344752192e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 31,
+            "inner": 0,
+            "longest_bond_A": 1.7073306221016664
+          },
+          "state_sha256": "77cbd00ffea513db44fc7aa1181d611c4de4b23cedd2aaa7bb96f443d11e8d8d",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 63,
+            "evaluations": 222,
+            "finish": "tolerance",
+            "refinements": 67,
+            "initial_potential_eV": -56107.94494850749,
+            "drop_eV": 0.0017375560564687476,
+            "coarse_norm_eV_A": 0.0005331254909470352,
+            "coarse_imbalance_pN_nm": 1.7181489017230678
+          }
+        },
+        {
+          "index": 5,
+          "load_pN_nm": 1000,
+          "angle_mdeg": 544.4099263303899,
+          "energy_eV": -56107.944948982884,
+          "holding_pN_nm": 1000.004357348358,
+          "hub_pN_nm": -1000.031946084812,
+          "max_departure_A": 0.030201484782792814,
+          "max_increment_A": 0.030200542055472627,
+          "mobile_norm_eV_A": 1.592178776274031e-05,
+          "net_torque_eV_rad": 1.5987211554602254e-12,
+          "net_force_eV_A": 1.2279703523197408e-13,
+          "repeat_force_eV_A": 4.884981308350689e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 31,
+            "inner": 0,
+            "longest_bond_A": 1.707475138997173
+          },
+          "state_sha256": "5ca69583af602835efd1f9028ae0a1af7d0cb772e74f64bce79cabc24e1f54e9",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 65,
+            "evaluations": 221,
+            "finish": "tolerance",
+            "refinements": 66,
+            "initial_potential_eV": -56108.00251717828,
+            "drop_eV": 0.0017370365821989253,
+            "coarse_norm_eV_A": 0.0006577788356149205,
+            "coarse_imbalance_pN_nm": 1.5427360122003695
+          }
+        },
+        {
+          "index": 6,
+          "load_pN_nm": 0,
+          "angle_mdeg": 512.5169440465212,
+          "energy_eV": -56107.9466860671,
+          "holding_pN_nm": -0.017274278362040294,
+          "hub_pN_nm": 0.019649794888369404,
+          "max_departure_A": 6.954428034898252e-06,
+          "max_increment_A": 0.030201768453080816,
+          "mobile_norm_eV_A": 1.7947457262433683e-05,
+          "net_torque_eV_rad": 7.567280135845067e-13,
+          "net_force_eV_A": 1.0451541757361615e-13,
+          "repeat_force_eV_A": 4.884981308350689e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 31,
+            "inner": 0,
+            "longest_bond_A": 1.7073306591661217
+          },
+          "state_sha256": "fcd08bb5bea3b0656a427e3d07276bbc67b31a66de6e7c1abedf076730b21a51",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 62,
+            "evaluations": 210,
+            "finish": "tolerance",
+            "refinements": 71,
+            "initial_potential_eV": -56107.944948982884,
+            "drop_eV": 0.0017370842178934254,
+            "coarse_norm_eV_A": 0.0004313279553915222,
+            "coarse_imbalance_pN_nm": -1.6620752208155924
+          }
+        },
+        {
+          "index": 7,
+          "load_pN_nm": -1000,
+          "angle_mdeg": 480.61761184865594,
+          "energy_eV": -56107.94494846616,
+          "holding_pN_nm": -1000.0229177665475,
+          "hub_pN_nm": 1000.0317556940455,
+          "max_departure_A": 0.03020806531541047,
+          "max_increment_A": 0.03020778164512247,
+          "mobile_norm_eV_A": 1.7470723494533296e-05,
+          "net_torque_eV_rad": 1.8403056856186595e-12,
+          "net_force_eV_A": 2.0468747631536567e-13,
+          "repeat_force_eV_A": 1.3322676295501878e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 31,
+            "inner": 0,
+            "longest_bond_A": 1.7071855854544793
+          },
+          "state_sha256": "9b567b1232d91844ca4707db9d2f7f345ca6a9c3337884c2dfb9a8dfc2703259",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 62,
+            "evaluations": 208,
+            "finish": "tolerance",
+            "refinements": 69,
+            "initial_potential_eV": -56107.890855093436,
+            "drop_eV": 0.0017373490991303697,
+            "coarse_norm_eV_A": 0.0004898851784572878,
+            "coarse_imbalance_pN_nm": -1.3316449298988235
+          }
+        },
+        {
+          "index": 8,
+          "load_pN_nm": 0,
+          "angle_mdeg": 512.5169596252608,
+          "energy_eV": -56107.94668606541,
+          "holding_pN_nm": 0.006067927317615975,
+          "hub_pN_nm": 0.0066939119814703255,
+          "max_departure_A": 7.071032850101308e-06,
+          "max_increment_A": 0.030207796397756077,
+          "mobile_norm_eV_A": 1.8015026967895764e-05,
+          "net_torque_eV_rad": 3.211653165635653e-12,
+          "net_force_eV_A": 8.154836986688012e-14,
+          "repeat_force_eV_A": 1.1102230246251565e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 31,
+            "inner": 0,
+            "longest_bond_A": 1.707330626568183
+          },
+          "state_sha256": "9201fa086fb6ac82aec58d1736dcedf086915c32c8d5ce8b6c4f8232dd2b5e0a",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 58,
+            "evaluations": 215,
+            "finish": "tolerance",
+            "refinements": 76,
+            "initial_potential_eV": -56107.94494846616,
+            "drop_eV": 0.0017375992465531453,
+            "coarse_norm_eV_A": 0.000603407731830797,
+            "coarse_imbalance_pN_nm": 0.9504567090117425
+          }
+        }
+      ],
+      "audit": [
+        {
+          "sites": 9928,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4956,
+          "angle_mdeg": 512.5172436015527,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": -0.003589866200678345,
+          "hub_pN_nm": 0.002711224985886344,
+          "energy_error_eV": 3.637978807091713e-11,
+          "force_error_eV_A": 3.375077994860476e-14,
+          "difference_pN_nm": [
+            0.001690318545515765,
+            0.02797768627060577
+          ],
+          "extrapolated_pN_nm": 0.0367401421789691,
+          "absolute_error_pN_nm": 0.04033000837495037,
+          "potential_drop_eV": null
+        },
+        {
+          "sites": 9928,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4956,
+          "angle_mdeg": 544.409938564559,
+          "applied_pN_nm": 1000,
+          "holding_pN_nm": 1000.033195347827,
+          "hub_pN_nm": -1000.033514216389,
+          "energy_error_eV": 2.4010660126805305e-10,
+          "force_error_eV_A": 1.7763568394002505e-14,
+          "difference_pN_nm": [
+            1000.0266076191153,
+            1000.0367495303884
+          ],
+          "extrapolated_pN_nm": 1000.0401301674796,
+          "absolute_error_pN_nm": 0.006934819628781952,
+          "potential_drop_eV": 0.0017371438443660736
+        },
+        {
+          "sites": 9928,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4956,
+          "angle_mdeg": 512.5168887831461,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": -0.031023316175958607,
+          "hub_pN_nm": 0.017321090590988988,
+          "energy_error_eV": 1.2369127944111824e-10,
+          "force_error_eV_A": 2.1316282072803006e-14,
+          "difference_pN_nm": [
+            -0.033514936678329825,
+            0.0009325895423535255
+          ],
+          "extrapolated_pN_nm": 0.01241509828258131,
+          "absolute_error_pN_nm": 0.04343841438805269,
+          "potential_drop_eV": 0.0017370851346640848
+        },
+        {
+          "sites": 9928,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4956,
+          "angle_mdeg": 480.6179872879618,
+          "applied_pN_nm": -1000,
+          "holding_pN_nm": -1000.000090123203,
+          "hub_pN_nm": 1000.0131114779458,
+          "energy_error_eV": 8.731149137020111e-11,
+          "force_error_eV_A": 2.1316282072803006e-14,
+          "difference_pN_nm": [
+            -1000.0199629186261,
+            -1000.0034094542493
+          ],
+          "extrapolated_pN_nm": -999.9978916327904,
+          "absolute_error_pN_nm": 0.0021984904207101863,
+          "potential_drop_eV": 0.0017373422815580852
+        },
+        {
+          "sites": 9928,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4956,
+          "angle_mdeg": 512.5182391189688,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": 0.026527240861277276,
+          "hub_pN_nm": -0.04136153510203973,
+          "energy_error_eV": 8.731149137020111e-11,
+          "force_error_eV_A": 2.4868995751603507e-14,
+          "difference_pN_nm": [
+            0.030017725894504105,
+            0.04721234558164724
+          ],
+          "extrapolated_pN_nm": 0.05294388547736162,
+          "absolute_error_pN_nm": 0.02641664459055672,
+          "potential_drop_eV": 0.0017375560564687476
+        },
+        {
+          "sites": 9928,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4956,
+          "angle_mdeg": 544.4099263303898,
+          "applied_pN_nm": 1000,
+          "holding_pN_nm": 1000.0043573483141,
+          "hub_pN_nm": -1000.0319460848098,
+          "energy_error_eV": 3.2741809263825417e-10,
+          "force_error_eV_A": 2.1316282072803006e-14,
+          "difference_pN_nm": [
+            1000.0076061071899,
+            999.9924515271266
+          ],
+          "extrapolated_pN_nm": 999.9874000004388,
+          "absolute_error_pN_nm": 0.016957347919174026,
+          "potential_drop_eV": 0.0017370365821989253
+        },
+        {
+          "sites": 9928,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4956,
+          "angle_mdeg": 512.5169440465212,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": -0.017274278371851342,
+          "hub_pN_nm": 0.01964979489032814,
+          "energy_error_eV": 1.8917489796876907e-10,
+          "force_error_eV_A": 1.5987211554602254e-14,
+          "difference_pN_nm": [
+            -0.028910275812959293,
+            -0.005129242482944391
+          ],
+          "extrapolated_pN_nm": 0.002797768627060576,
+          "absolute_error_pN_nm": 0.02007204698910087,
+          "potential_drop_eV": 0.0017370842178934254
+        },
+        {
+          "sites": 9928,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4956,
+          "angle_mdeg": 480.61761184865594,
+          "applied_pN_nm": -1000,
+          "holding_pN_nm": -1000.022917766543,
+          "hub_pN_nm": 1000.0317556940486,
+          "energy_error_eV": 1.4551915228366852e-11,
+          "force_error_eV_A": 1.4210854715202004e-14,
+          "difference_pN_nm": [
+            -1000.0360500882317,
+            -1000.0142508076791
+          ],
+          "extrapolated_pN_nm": -1000.0069843808283,
+          "absolute_error_pN_nm": 0.015933385719222315,
+          "potential_drop_eV": 0.0017373490991303697
+        },
+        {
+          "sites": 9928,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4956,
+          "angle_mdeg": 512.5169596252608,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": 0.006067927318477568,
+          "hub_pN_nm": 0.006693911979305017,
+          "energy_error_eV": 2.1827872842550278e-10,
+          "force_error_eV_A": 3.197442310920451e-14,
+          "difference_pN_nm": [
+            0.019992388314203708,
+            0.026229080878692912
+          ],
+          "extrapolated_pN_nm": 0.028307978400189313,
+          "absolute_error_pN_nm": 0.022240051082573337,
+          "potential_drop_eV": 0.0017375992465531453
+        }
+      ],
+      "original": "unresolved",
+      "rescored": {
+        "status": "passed",
+        "invalid": [],
+        "failed": [],
+        "loaded_mdeg": [
+          31.892694963006193,
+          31.899256313591025,
+          31.892682728837144,
+          31.899631752896823
+        ],
+        "return_mdeg": [
+          0.0003548184066630711,
+          0.000995517416072289,
+          0.0002995550315745277,
+          0.00028397629193932517
+        ],
+        "return_site_A": [
+          7.0188387462870546e-06,
+          6.942191663908689e-06,
+          6.954428034898252e-06,
+          7.071032850101308e-06
+        ]
+      },
+      "original_guard": "unresolved",
+      "shift_mdeg": [
+        12.517243601552764,
+        44.409938564558956,
+        12.5168887831461,
+        -0.00015229170912789414,
+        12.518239118968836,
+        44.40992633038991,
+        12.51694404652119,
+        -0.0009491105315646564,
+        12.516959625260824
+      ],
+      "matching_states": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "240318-refresh-129": {
+      "readings": [
+        {
+          "index": 0,
+          "load_pN_nm": 0,
+          "angle_mdeg": 656.3446623382093,
+          "energy_eV": -54601.89651920128,
+          "holding_pN_nm": -0.0010554146542482406,
+          "hub_pN_nm": 0.0009746782162858779,
+          "max_departure_A": 0.0,
+          "max_increment_A": 0.8466226646054086,
+          "mobile_norm_eV_A": 1.6951154207043216e-05,
+          "net_torque_eV_rad": 1.8474111129762605e-13,
+          "net_force_eV_A": 1.4234189969268644e-13,
+          "repeat_force_eV_A": 4.3298697960381105e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 30,
+            "inner": 0,
+            "longest_bond_A": 1.706767604484982
+          },
+          "state_sha256": "a8c25224480541dccb165b1ce152d1fdb98c52c6ebea97634777f0bb4ac6dc4f",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 216,
+            "evaluations": 411,
+            "finish": "tolerance",
+            "refinements": 80,
+            "initial_potential_eV": -54459.502537610184,
+            "drop_eV": 142.3939815910926,
+            "coarse_norm_eV_A": 0.0004261150809141748,
+            "coarse_imbalance_pN_nm": -0.04778984613899072
+          }
+        },
+        {
+          "index": 1,
+          "load_pN_nm": 1000,
+          "angle_mdeg": 687.8895373598127,
+          "energy_eV": -54601.894801159964,
+          "holding_pN_nm": 999.9848200803226,
+          "hub_pN_nm": -999.9794593399611,
+          "max_departure_A": 0.02987212055213638,
+          "max_increment_A": 0.02987212055213638,
+          "mobile_norm_eV_A": 1.7070981007347046e-05,
+          "net_torque_eV_rad": 1.0231815394945443e-12,
+          "net_force_eV_A": 1.8209593909120104e-13,
+          "repeat_force_eV_A": 9.43689570931383e-16,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 30,
+            "inner": 0,
+            "longest_bond_A": 1.7069281068208075
+          },
+          "state_sha256": "a9c977fa0148b2577cb0ec2647760202e4a52518c7bd9a49bac2172eb38d9f17",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 66,
+            "evaluations": 280,
+            "finish": "tolerance",
+            "refinements": 88,
+            "initial_potential_eV": -54601.9680180307,
+            "drop_eV": 0.0017182959782076068,
+            "coarse_norm_eV_A": 0.0006025639926411979,
+            "coarse_imbalance_pN_nm": 1.5951487537118478
+          }
+        },
+        {
+          "index": 2,
+          "load_pN_nm": 0,
+          "angle_mdeg": 656.3446666095005,
+          "energy_eV": -54601.8965192,
+          "holding_pN_nm": 0.02075122892493896,
+          "hub_pN_nm": -0.002072335662515725,
+          "max_departure_A": 8.741483498987491e-06,
+          "max_increment_A": 0.029872116507342165,
+          "mobile_norm_eV_A": 1.620429449607616e-05,
+          "net_torque_eV_rad": 1.8616219676914625e-12,
+          "net_force_eV_A": 8.9609715354417e-14,
+          "repeat_force_eV_A": 9.992007221626409e-16,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 30,
+            "inner": 0,
+            "longest_bond_A": 1.706767617620826
+          },
+          "state_sha256": "64057dffae1c52f6bd213a0791e4b1ea0e2971ce35682e3e2d39595195d6db1a",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 72,
+            "evaluations": 261,
+            "finish": "tolerance",
+            "refinements": 81,
+            "initial_potential_eV": -54601.894801159964,
+            "drop_eV": 0.0017180400391225703,
+            "coarse_norm_eV_A": 0.0007093906508817677,
+            "coarse_imbalance_pN_nm": -0.42852878215266554
+          }
+        },
+        {
+          "index": 3,
+          "load_pN_nm": -1000,
+          "angle_mdeg": 624.7888774438519,
+          "energy_eV": -54601.894800356415,
+          "holding_pN_nm": -1000.0287721044624,
+          "hub_pN_nm": 999.9797900132372,
+          "max_departure_A": 0.029882451898373942,
+          "max_increment_A": 0.029882455943168157,
+          "mobile_norm_eV_A": 1.6364464590038513e-05,
+          "net_torque_eV_rad": 2.5579538487363607e-13,
+          "net_force_eV_A": 9.976082846271498e-14,
+          "repeat_force_eV_A": 6.647460359943125e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 30,
+            "inner": 0,
+            "longest_bond_A": 1.7066064676448276
+          },
+          "state_sha256": "b9bfb28f57fbd4e23b6cce1c4e472f7fbcab9856813a73eab9c99d84e043717c",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 64,
+            "evaluations": 263,
+            "finish": "tolerance",
+            "refinements": 86,
+            "initial_potential_eV": -54601.82502037012,
+            "drop_eV": 0.0017186826298711821,
+            "coarse_norm_eV_A": 0.0005867552200327486,
+            "coarse_imbalance_pN_nm": -1.0169893773362078
+          }
+        },
+        {
+          "index": 4,
+          "load_pN_nm": 0,
+          "angle_mdeg": 656.344506399283,
+          "energy_eV": -54601.89651920222,
+          "holding_pN_nm": -0.000752762421963682,
+          "hub_pN_nm": 0.010043701566182407,
+          "max_departure_A": 4.081905623894189e-06,
+          "max_increment_A": 0.029882304228545525,
+          "mobile_norm_eV_A": 1.8271040291092387e-05,
+          "net_torque_eV_rad": 5.684341886080801e-13,
+          "net_force_eV_A": 1.5743298685915578e-13,
+          "repeat_force_eV_A": 5.440092820663267e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 30,
+            "inner": 0,
+            "longest_bond_A": 1.706767617347399
+          },
+          "state_sha256": "abcb98f0a1fa604f30d2c72757a4d70095bcf1cef12a76f48804df570b9ecf39",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 58,
+            "evaluations": 241,
+            "finish": "tolerance",
+            "refinements": 88,
+            "initial_potential_eV": -54601.894800356415,
+            "drop_eV": 0.0017188458077725954,
+            "coarse_norm_eV_A": 0.0004984073517734458,
+            "coarse_imbalance_pN_nm": -1.3479530028176583
+          }
+        },
+        {
+          "index": 5,
+          "load_pN_nm": 1000,
+          "angle_mdeg": 687.889501544394,
+          "energy_eV": -54601.894801163675,
+          "holding_pN_nm": 1000.0467504188317,
+          "hub_pN_nm": -999.9721287329518,
+          "max_departure_A": 0.029872086635930307,
+          "max_increment_A": 0.02987223430575872,
+          "mobile_norm_eV_A": 1.7349777005736522e-05,
+          "net_torque_eV_rad": 3.836930773104541e-13,
+          "net_force_eV_A": 5.907816634038261e-14,
+          "repeat_force_eV_A": 4.3298697960381105e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 30,
+            "inner": 0,
+            "longest_bond_A": 1.7069280931976138
+          },
+          "state_sha256": "7dc1ade2a286fa5e621e1f89e4cad9d44b9d2ad66ff1e15827df31dfdd25176d",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 64,
+            "evaluations": 253,
+            "finish": "tolerance",
+            "refinements": 84,
+            "initial_potential_eV": -54601.96801801465,
+            "drop_eV": 0.0017183118325192481,
+            "coarse_norm_eV_A": 0.001281261542841038,
+            "coarse_imbalance_pN_nm": 1.1419508142169457
+          }
+        },
+        {
+          "index": 6,
+          "load_pN_nm": 0,
+          "angle_mdeg": 656.3449955386444,
+          "energy_eV": -54601.89651920096,
+          "holding_pN_nm": 0.05253054983579759,
+          "hub_pN_nm": -0.001051045801813448,
+          "max_departure_A": 6.970211824267741e-06,
+          "max_increment_A": 0.029871771104380038,
+          "mobile_norm_eV_A": 1.666710904864947e-05,
+          "net_torque_eV_rad": 2.984279490192421e-13,
+          "net_force_eV_A": 9.438672309505135e-14,
+          "repeat_force_eV_A": 1.1102230246251565e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 30,
+            "inner": 0,
+            "longest_bond_A": 1.706767614751408
+          },
+          "state_sha256": "c60d28425756ec4c32e824d2e7a2039952c17a11b2b73842f941ccc250e71196",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 65,
+            "evaluations": 256,
+            "finish": "tolerance",
+            "refinements": 92,
+            "initial_potential_eV": -54601.894801163675,
+            "drop_eV": 0.0017180372815346345,
+            "coarse_norm_eV_A": 0.0006962098079395474,
+            "coarse_imbalance_pN_nm": -1.3948557651005231
+          }
+        },
+        {
+          "index": 7,
+          "load_pN_nm": -1000,
+          "angle_mdeg": 624.78878637445,
+          "energy_eV": -54601.894800344046,
+          "holding_pN_nm": -1000.0145257560824,
+          "hub_pN_nm": 999.9882496444934,
+          "max_departure_A": 0.02988253813856623,
+          "max_increment_A": 0.02988285367011649,
+          "mobile_norm_eV_A": 1.866519640756128e-05,
+          "net_torque_eV_rad": 2.3163693185779266e-12,
+          "net_force_eV_A": 8.717364097751294e-14,
+          "repeat_force_eV_A": 1.1102230246251565e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 30,
+            "inner": 0,
+            "longest_bond_A": 1.7066064779421448
+          },
+          "state_sha256": "82f0353dce38438b6dfed4a3ac9e916cbf39e20d6e4ae86c263fe2c07c4f4548",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 69,
+            "evaluations": 306,
+            "finish": "tolerance",
+            "refinements": 85,
+            "initial_potential_eV": -54601.825020335236,
+            "drop_eV": 0.0017187150660902262,
+            "coarse_norm_eV_A": 0.0008756701295957701,
+            "coarse_imbalance_pN_nm": -1.5646254167946216
+          }
+        },
+        {
+          "index": 8,
+          "load_pN_nm": 0,
+          "angle_mdeg": 656.3447554916,
+          "energy_eV": -54601.89651919987,
+          "holding_pN_nm": -0.0022649694430010845,
+          "hub_pN_nm": -0.0012778189361722205,
+          "max_departure_A": 4.404391688138412e-06,
+          "max_increment_A": 0.0298826263522382,
+          "mobile_norm_eV_A": 1.6456829093798142e-05,
+          "net_torque_eV_rad": 1.2789769243681803e-13,
+          "net_force_eV_A": 1.234569616268759e-13,
+          "repeat_force_eV_A": 6.314393452555578e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 30,
+            "inner": 0,
+            "longest_bond_A": 1.7067676167884636
+          },
+          "state_sha256": "020c2fd0aed4ba8ff4d3256c6c2061f49a6e6505f4b4dec71e2458a876ab958c",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 71,
+            "evaluations": 245,
+            "finish": "tolerance",
+            "refinements": 84,
+            "initial_potential_eV": -54601.894800344046,
+            "drop_eV": 0.0017188558267662302,
+            "coarse_norm_eV_A": 0.0004923302255296437,
+            "coarse_imbalance_pN_nm": 1.2300725407939193
+          }
+        }
+      ],
+      "audit": [
+        {
+          "sites": 9680,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4708,
+          "angle_mdeg": 656.3446623382094,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": -0.0010554146309418623,
+          "hub_pN_nm": 0.0009746782157140301,
+          "energy_error_eV": 3.41970007866621e-10,
+          "force_error_eV_A": 2.4868995751603507e-14,
+          "difference_pN_nm": [
+            0.021041551549351424,
+            -0.017602627611922796
+          ],
+          "extrapolated_pN_nm": -0.030484020665680872,
+          "absolute_error_pN_nm": 0.029428606011432632,
+          "potential_drop_eV": null
+        },
+        {
+          "sites": 9680,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4708,
+          "angle_mdeg": 687.8895373598126,
+          "applied_pN_nm": 1000,
+          "holding_pN_nm": 999.9848200803,
+          "hub_pN_nm": -999.9794593399564,
+          "energy_error_eV": 1.8189894035458565e-10,
+          "force_error_eV_A": 2.4868995751603507e-14,
+          "difference_pN_nm": [
+            999.9986882196911,
+            999.9722842782733
+          ],
+          "extrapolated_pN_nm": 999.9634829644674,
+          "absolute_error_pN_nm": 0.021337115855203592,
+          "potential_drop_eV": 0.0017182959782076068
+        },
+        {
+          "sites": 9680,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4708,
+          "angle_mdeg": 656.3446666095006,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": 0.020751228953194773,
+          "hub_pN_nm": -0.0020723356639966925,
+          "energy_error_eV": 1.8189894035458565e-10,
+          "force_error_eV_A": 2.3092638912203256e-14,
+          "difference_pN_nm": [
+            0.02931828373773896,
+            -0.00034972107838257213
+          ],
+          "extrapolated_pN_nm": -0.01023905601708975,
+          "absolute_error_pN_nm": 0.03099028494202871,
+          "potential_drop_eV": 0.0017180400391225703
+        },
+        {
+          "sites": 9680,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4708,
+          "angle_mdeg": 624.788877443852,
+          "applied_pN_nm": -1000,
+          "holding_pN_nm": -1000.0287721044937,
+          "hub_pN_nm": 999.9797900132329,
+          "energy_error_eV": 1.4551915228366852e-10,
+          "force_error_eV_A": 2.1316282072803006e-14,
+          "difference_pN_nm": [
+            -1000.0008448330078,
+            -1000.0196131975476
+          ],
+          "extrapolated_pN_nm": -1000.0258693190609,
+          "absolute_error_pN_nm": 0.0029027854014884724,
+          "potential_drop_eV": 0.0017186826298711821
+        },
+        {
+          "sites": 9680,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4708,
+          "angle_mdeg": 656.3445063992832,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": -0.0007527624518937678,
+          "hub_pN_nm": 0.010043701562022162,
+          "energy_error_eV": 2.6193447411060333e-10,
+          "force_error_eV_A": 1.5987211554602254e-14,
+          "difference_pN_nm": [
+            0.010957927122653928,
+            -0.0006994421567651443
+          ],
+          "extrapolated_pN_nm": -0.004585231916571501,
+          "absolute_error_pN_nm": 0.0038324694946078194,
+          "potential_drop_eV": 0.0017188458077725954
+        },
+        {
+          "sites": 9680,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4708,
+          "angle_mdeg": 687.889501544394,
+          "applied_pN_nm": 1000,
+          "holding_pN_nm": 1000.0467504188166,
+          "hub_pN_nm": -999.9721287329481,
+          "energy_error_eV": 1.2369127944111824e-10,
+          "force_error_eV_A": 1.7763568394002505e-14,
+          "difference_pN_nm": [
+            1000.0580242293233,
+            1000.0226441135603
+          ],
+          "extrapolated_pN_nm": 1000.0108507416393,
+          "absolute_error_pN_nm": 0.03589967719244669,
+          "potential_drop_eV": 0.0017183118325192481
+        },
+        {
+          "sites": 9680,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4708,
+          "angle_mdeg": 656.3449955386444,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": 0.0525305497472836,
+          "hub_pN_nm": -0.0010510457971953074,
+          "energy_error_eV": 2.9831426218152046e-10,
+          "force_error_eV_A": 3.019806626980426e-14,
+          "difference_pN_nm": [
+            0.061317762409744306,
+            0.027511391499429005
+          ],
+          "extrapolated_pN_nm": 0.01624260119599057,
+          "absolute_error_pN_nm": 0.03628794863980701,
+          "potential_drop_eV": 0.0017180372815346345
+        },
+        {
+          "sites": 9680,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4708,
+          "angle_mdeg": 624.7887863744498,
+          "applied_pN_nm": -1000,
+          "holding_pN_nm": -1000.0145257560667,
+          "hub_pN_nm": 999.9882496445016,
+          "energy_error_eV": 8.003553375601768e-11,
+          "force_error_eV_A": 2.842170943040401e-14,
+          "difference_pN_nm": [
+            -1000.0021854304749,
+            -999.9823096158535
+          ],
+          "extrapolated_pN_nm": -999.975684344313,
+          "absolute_error_pN_nm": 0.03884141176945377,
+          "potential_drop_eV": 0.0017187150660902262
+        },
+        {
+          "sites": 9680,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4708,
+          "angle_mdeg": 656.3447554916,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": -0.002264969462002831,
+          "hub_pN_nm": -0.0012778189426759302,
+          "energy_error_eV": 1.0913936421275139e-10,
+          "force_error_eV_A": 2.4868995751603507e-14,
+          "difference_pN_nm": [
+            0.015212866909641886,
+            -0.008160158495593348
+          ],
+          "extrapolated_pN_nm": -0.015951166964005094,
+          "absolute_error_pN_nm": 0.01368619752100401,
+          "potential_drop_eV": 0.0017188558267662302
+        }
+      ],
+      "original": "unresolved",
+      "rescored": {
+        "status": "passed",
+        "invalid": [],
+        "failed": [],
+        "loaded_mdeg": [
+          31.54487502160339,
+          31.55578489435743,
+          31.544839206184633,
+          31.555875963759377
+        ],
+        "return_mdeg": [
+          4.271291118129739e-06,
+          0.00015593892635479278,
+          0.00033320043507956143,
+          9.315339070781192e-05
+        ],
+        "return_site_A": [
+          8.741483498987491e-06,
+          4.081905623894189e-06,
+          6.970211824267741e-06,
+          4.404391688138412e-06
+        ]
+      },
+      "original_guard": "unresolved",
+      "shift_mdeg": [
+        156.34466233820933,
+        187.88953735981272,
+        156.34466660950045,
+        124.7888774438519,
+        156.34450639928298,
+        187.88950154439397,
+        156.3449955386444,
+        124.78878637444996,
+        156.34475549160004
+      ],
+      "matching_states": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "240318-refresh-490": {
+      "readings": [
+        {
+          "index": 0,
+          "load_pN_nm": 0,
+          "angle_mdeg": 579.4785302989636,
+          "energy_eV": -55607.07654673661,
+          "holding_pN_nm": -0.00896610513761315,
+          "hub_pN_nm": 0.00716015034418539,
+          "max_departure_A": 0.0,
+          "max_increment_A": 0.8441260493906124,
+          "mobile_norm_eV_A": 1.7253912102843532e-05,
+          "net_torque_eV_rad": 1.9042545318370685e-12,
+          "net_force_eV_A": 2.046041576108902e-13,
+          "repeat_force_eV_A": 8.881784197001252e-16,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 29,
+            "inner": 0,
+            "longest_bond_A": 1.7061224547073277
+          },
+          "state_sha256": "d3020d4abb7522ce71c7283171ffeb827cccfcfc4af153d759305b5167281e9f",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 196,
+            "evaluations": 320,
+            "finish": "tolerance",
+            "refinements": 52,
+            "initial_potential_eV": -55459.97152869443,
+            "drop_eV": 147.10501804218075,
+            "coarse_norm_eV_A": 0.00043570359792778076,
+            "coarse_imbalance_pN_nm": -0.04424429007039066
+          }
+        },
+        {
+          "index": 1,
+          "load_pN_nm": 1000,
+          "angle_mdeg": 608.6600949723357,
+          "energy_eV": -55607.07495738879,
+          "holding_pN_nm": 999.9547075161144,
+          "hub_pN_nm": -999.9829321024473,
+          "max_departure_A": 0.02763413133873,
+          "max_increment_A": 0.02763413133873,
+          "mobile_norm_eV_A": 1.8059513200972978e-05,
+          "net_torque_eV_rad": 1.7053025658242404e-13,
+          "net_force_eV_A": 8.185623818952308e-14,
+          "repeat_force_eV_A": 9.686695889854491e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 29,
+            "inner": 0,
+            "longest_bond_A": 1.7062724333235761
+          },
+          "state_sha256": "e5940fbffc9eed0982b3a608833ae70514e919e33dff318d75e2b526195db115",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 58,
+            "evaluations": 229,
+            "finish": "tolerance",
+            "refinements": 83,
+            "initial_potential_eV": -55607.13967216288,
+            "drop_eV": 0.0015895425312919542,
+            "coarse_norm_eV_A": 0.0008804291735252989,
+            "coarse_imbalance_pN_nm": -0.7301156449356235
+          }
+        },
+        {
+          "index": 2,
+          "load_pN_nm": 0,
+          "angle_mdeg": 579.4792401088602,
+          "energy_eV": -55607.07654673465,
+          "holding_pN_nm": 0.03781771059949436,
+          "hub_pN_nm": -0.019816637965966177,
+          "max_departure_A": 1.488918259389518e-05,
+          "max_increment_A": 0.027633459168484635,
+          "mobile_norm_eV_A": 1.6698921772098278e-05,
+          "net_torque_eV_rad": 7.673861546209082e-13,
+          "net_force_eV_A": 2.0419241915837614e-13,
+          "repeat_force_eV_A": 1.021405182655144e-14,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 29,
+            "inner": 0,
+            "longest_bond_A": 1.706122446035528
+          },
+          "state_sha256": "62a1b2e9f43842ca3b51314303f63730f1b8121764dc8f39c651e206c4899b1d",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 59,
+            "evaluations": 231,
+            "finish": "tolerance",
+            "refinements": 83,
+            "initial_potential_eV": -55607.07495738879,
+            "drop_eV": 0.0015893458621576428,
+            "coarse_norm_eV_A": 0.0004893406785903269,
+            "coarse_imbalance_pN_nm": 0.7508488050251259
+          }
+        },
+        {
+          "index": 3,
+          "load_pN_nm": -1000,
+          "angle_mdeg": 550.2905159188846,
+          "energy_eV": -55607.07495688058,
+          "holding_pN_nm": -1000.0086586724873,
+          "hub_pN_nm": 999.9890636275653,
+          "max_departure_A": 0.02764023903173286,
+          "max_increment_A": 0.027640911201978213,
+          "mobile_norm_eV_A": 1.7296862560128356e-05,
+          "net_torque_eV_rad": 3.055333763768431e-12,
+          "net_force_eV_A": 1.7702608604351575e-13,
+          "repeat_force_eV_A": 5.440092820663267e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 29,
+            "inner": 0,
+            "longest_bond_A": 1.7059719462378593
+          },
+          "state_sha256": "53aa561db2410f8f13c7526954987eb74c2c1310a340b644fd047d8985d22371",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 60,
+            "evaluations": 227,
+            "finish": "tolerance",
+            "refinements": 81,
+            "initial_potential_eV": -55607.01342123106,
+            "drop_eV": 0.0015898161946097389,
+            "coarse_norm_eV_A": 0.00048343025661711246,
+            "coarse_imbalance_pN_nm": -0.18235160745408754
+          }
+        },
+        {
+          "index": 4,
+          "load_pN_nm": 0,
+          "angle_mdeg": 579.4784498354356,
+          "energy_eV": -55607.076546734825,
+          "holding_pN_nm": 0.014221348486724543,
+          "hub_pN_nm": 0.013581598302599298,
+          "max_departure_A": 6.020467190177673e-06,
+          "max_increment_A": 0.027640162835008156,
+          "mobile_norm_eV_A": 1.816472980114042e-05,
+          "net_torque_eV_rad": 1.1368683772161603e-12,
+          "net_force_eV_A": 7.817150331378755e-14,
+          "repeat_force_eV_A": 6.356026815979021e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 29,
+            "inner": 0,
+            "longest_bond_A": 1.7061224389909644
+          },
+          "state_sha256": "82569b92f2a48b920e34f618a219f077766e4b2d47102a914032a0551af53508",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 61,
+            "evaluations": 225,
+            "finish": "tolerance",
+            "refinements": 80,
+            "initial_potential_eV": -55607.07495688058,
+            "drop_eV": 0.001589854247868061,
+            "coarse_norm_eV_A": 0.0004799631145855077,
+            "coarse_imbalance_pN_nm": 0.447058597573452
+          }
+        },
+        {
+          "index": 5,
+          "load_pN_nm": 1000,
+          "angle_mdeg": 608.6601891947561,
+          "energy_eV": -55607.07495737978,
+          "holding_pN_nm": 1000.006066534144,
+          "hub_pN_nm": -999.9871696028417,
+          "max_departure_A": 0.0276342205647436,
+          "max_increment_A": 0.027634296761468304,
+          "mobile_norm_eV_A": 1.4506624281067651e-05,
+          "net_torque_eV_rad": 2.5579538487363607e-13,
+          "net_force_eV_A": 6.042287932008315e-14,
+          "repeat_force_eV_A": 1.1102230246251565e-14,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 29,
+            "inner": 0,
+            "longest_bond_A": 1.7062724195352608
+          },
+          "state_sha256": "e4aefba73d4d686e37b30b987720edf69a811f05152f78e443201a015c3d12c5",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 62,
+            "evaluations": 233,
+            "finish": "tolerance",
+            "refinements": 81,
+            "initial_potential_eV": -55607.139672152334,
+            "drop_eV": 0.0015895543328952044,
+            "coarse_norm_eV_A": 0.00047685587320800264,
+            "coarse_imbalance_pN_nm": 0.2608813670319817
+          }
+        },
+        {
+          "index": 6,
+          "load_pN_nm": 0,
+          "angle_mdeg": 579.4791061516748,
+          "energy_eV": -55607.076546732824,
+          "holding_pN_nm": -0.029225740696248143,
+          "hub_pN_nm": -0.015388063345000176,
+          "max_departure_A": 1.4522855061463517e-05,
+          "max_increment_A": 0.02763367524822989,
+          "mobile_norm_eV_A": 1.7891084580467733e-05,
+          "net_torque_eV_rad": 3.836930773104541e-13,
+          "net_force_eV_A": 6.471426261963169e-14,
+          "repeat_force_eV_A": 9.992007221626409e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 29,
+            "inner": 0,
+            "longest_bond_A": 1.7061224533477077
+          },
+          "state_sha256": "36cd9c7f34d2ff8b2ccd2fded95ce2d4933a41e6a7d5445972504fbe0e85c657",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 60,
+            "evaluations": 233,
+            "finish": "tolerance",
+            "refinements": 83,
+            "initial_potential_eV": -55607.07495737978,
+            "drop_eV": 0.001589353043527808,
+            "coarse_norm_eV_A": 0.0004990610825763892,
+            "coarse_imbalance_pN_nm": -0.004899981359178557
+          }
+        },
+        {
+          "index": 7,
+          "load_pN_nm": -1000,
+          "angle_mdeg": 550.2901909337681,
+          "energy_eV": -55607.07495684332,
+          "holding_pN_nm": -999.9573668271247,
+          "hub_pN_nm": 999.993212481189,
+          "max_departure_A": 0.02764054678360635,
+          "max_increment_A": 0.027641092100120043,
+          "mobile_norm_eV_A": 1.7961930188321706e-05,
+          "net_torque_eV_rad": 1.8474111129762605e-13,
+          "net_force_eV_A": 9.920325980792364e-14,
+          "repeat_force_eV_A": 3.219646771412954e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 29,
+            "inner": 0,
+            "longest_bond_A": 1.7059719373515791
+          },
+          "state_sha256": "e00fd0c834de4b00b3f505a741a1ee45a109c617b408af21ff8d70dd372ad42e",
+          "solver": {
+            "criterion": "`callback` raised `StopIteration`.",
+            "iterations": 57,
+            "evaluations": 230,
+            "finish": "tolerance",
+            "refinements": 84,
+            "initial_potential_eV": -55607.01342124382,
+            "drop_eV": 0.001589801577210892,
+            "coarse_norm_eV_A": 0.0004911564240849385,
+            "coarse_imbalance_pN_nm": 1.2598177975796405
+          }
+        },
+        {
+          "index": 8,
+          "load_pN_nm": 0,
+          "angle_mdeg": 579.4783802860655,
+          "energy_eV": -55607.07654673638,
+          "holding_pN_nm": -0.0012598216565199306,
+          "hub_pN_nm": 0.019707837743978333,
+          "max_departure_A": 5.365529286790196e-06,
+          "max_increment_A": 0.027640404725560994,
+          "mobile_norm_eV_A": 1.6013277295373414e-05,
+          "net_torque_eV_rad": 1.5631940186722204e-13,
+          "net_force_eV_A": 1.1800407843094692e-13,
+          "repeat_force_eV_A": 4.884981308350689e-15,
+          "repeat_energy_eV": 0.0,
+          "contacts": {
+            "lost_bonds": 0,
+            "extra_cc": 3,
+            "extra_ch": 28,
+            "extra_hh": 29,
+            "inner": 0,
+            "longest_bond_A": 1.70612245596885
+          },
+          "state_sha256": "f6d64246056bf90fbc1ef8e437a842f945536cb7bb375783a3c026cff35e5cf9",
+          "solver": {
+            "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "iterations": 61,
+            "evaluations": 247,
+            "finish": "tolerance",
+            "refinements": 84,
+            "initial_potential_eV": -55607.07495684332,
+            "drop_eV": 0.0015898930651019327,
+            "coarse_norm_eV_A": 0.0006298705424011667,
+            "coarse_imbalance_pN_nm": -0.040361545408211685
+          }
+        }
+      ],
+      "audit": [
+        {
+          "sites": 9852,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4880,
+          "angle_mdeg": 579.4785302989636,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": -0.008966105111336222,
+          "hub_pN_nm": 0.007160150345391551,
+          "energy_error_eV": 1.8917489796876907e-10,
+          "force_error_eV_A": 2.842170943040401e-14,
+          "difference_pN_nm": [
+            -0.003730358169414102,
+            -0.0150380063704506
+          ],
+          "extrapolated_pN_nm": -0.018807222437462766,
+          "absolute_error_pN_nm": 0.009841117299849616,
+          "potential_drop_eV": null
+        },
+        {
+          "sites": 9852,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4880,
+          "angle_mdeg": 608.6600949723357,
+          "applied_pN_nm": 1000,
+          "holding_pN_nm": 999.9547075161449,
+          "hub_pN_nm": -999.9829321024426,
+          "energy_error_eV": 2.6193447411060333e-10,
+          "force_error_eV_A": 2.1316282072803006e-14,
+          "difference_pN_nm": [
+            999.9744408915899,
+            999.9444231656954
+          ],
+          "extrapolated_pN_nm": 999.934417257064,
+          "absolute_error_pN_nm": 0.020290259050398163,
+          "potential_drop_eV": 0.0015895425312919542
+        },
+        {
+          "sites": 9852,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4880,
+          "angle_mdeg": 579.4792401088602,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": 0.037817710554642586,
+          "hub_pN_nm": -0.019816637951587224,
+          "energy_error_eV": 2.1827872842550278e-11,
+          "force_error_eV_A": 2.4868995751603507e-14,
+          "difference_pN_nm": [
+            0.05070955636547296,
+            0.03835274492928874
+          ],
+          "extrapolated_pN_nm": 0.034233807783893996,
+          "absolute_error_pN_nm": 0.003583902815600365,
+          "potential_drop_eV": 0.0015893458621576428
+        },
+        {
+          "sites": 9852,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4880,
+          "angle_mdeg": 550.2905159188845,
+          "applied_pN_nm": -1000,
+          "holding_pN_nm": -1000.0086586725146,
+          "hub_pN_nm": 999.9890636275636,
+          "energy_error_eV": 2.9103830456733704e-11,
+          "force_error_eV_A": 2.4868995751603507e-14,
+          "difference_pN_nm": [
+            -1000.0020105699358,
+            -1000.043277657185
+          ],
+          "extrapolated_pN_nm": -1000.0570333529346,
+          "absolute_error_pN_nm": 0.04837468044729576,
+          "potential_drop_eV": 0.0015898161946097389
+        },
+        {
+          "sites": 9852,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4880,
+          "angle_mdeg": 579.4784498354355,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": 0.014221348498804638,
+          "hub_pN_nm": 0.013581598302123268,
+          "energy_error_eV": 5.020410753786564e-10,
+          "force_error_eV_A": 2.4868995751603507e-14,
+          "difference_pN_nm": [
+            0.023547885944426524,
+            0.00338063709103153
+          ],
+          "extrapolated_pN_nm": -0.003341779193433468,
+          "absolute_error_pN_nm": 0.01756312768015801,
+          "potential_drop_eV": 0.001589854247868061
+        },
+        {
+          "sites": 9852,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4880,
+          "angle_mdeg": 608.6601891947562,
+          "applied_pN_nm": 1000,
+          "holding_pN_nm": 1000.0060665341476,
+          "hub_pN_nm": -999.9871696028437,
+          "energy_error_eV": 3.8562575355172157e-10,
+          "force_error_eV_A": 1.7763568394002505e-14,
+          "difference_pN_nm": [
+            1000.0234601294098,
+            1000.0087718441179
+          ],
+          "extrapolated_pN_nm": 1000.0038757490205,
+          "absolute_error_pN_nm": 0.002190785123502792,
+          "potential_drop_eV": 0.0015895543328952044
+        },
+        {
+          "sites": 9852,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4880,
+          "angle_mdeg": 579.4791061516747,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": -0.02922574069051827,
+          "hub_pN_nm": -0.015388063347495949,
+          "energy_error_eV": 1.8917489796876907e-10,
+          "force_error_eV_A": 3.552713678800501e-14,
+          "difference_pN_nm": [
+            -0.004313226633385056,
+            -0.04569688757532276
+          ],
+          "extrapolated_pN_nm": -0.05949144122263533,
+          "absolute_error_pN_nm": 0.03026570052638719,
+          "potential_drop_eV": 0.001589353043527808
+        },
+        {
+          "sites": 9852,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4880,
+          "angle_mdeg": 550.2901909337681,
+          "applied_pN_nm": -1000,
+          "holding_pN_nm": -999.9573668271502,
+          "hub_pN_nm": 999.9932124811833,
+          "energy_error_eV": 2.4010660126805305e-10,
+          "force_error_eV_A": 2.1316282072803006e-14,
+          "difference_pN_nm": [
+            -999.9546233638149,
+            -1000.0027100120925
+          ],
+          "extrapolated_pN_nm": -1000.0187388948517,
+          "absolute_error_pN_nm": 0.06137206772700665,
+          "potential_drop_eV": 0.001589801577210892
+        },
+        {
+          "sites": 9852,
+          "hub": 1866,
+          "rim": 3106,
+          "free": 4880,
+          "angle_mdeg": 579.4783802860654,
+          "applied_pN_nm": 0,
+          "holding_pN_nm": -0.0012598215933156652,
+          "hub_pN_nm": 0.019707837750705916,
+          "energy_error_eV": 3.346940502524376e-10,
+          "force_error_eV_A": 1.5987211554602254e-14,
+          "difference_pN_nm": [
+            0.020283822546189184,
+            -0.004080079247796674
+          ],
+          "extrapolated_pN_nm": -0.01220137984579196,
+          "absolute_error_pN_nm": 0.010941558189272031,
+          "potential_drop_eV": 0.0015898930651019327
+        }
+      ],
+      "original": "unresolved",
+      "rescored": {
+        "status": "passed",
+        "invalid": [],
+        "failed": [],
+        "loaded_mdeg": [
+          29.181564673372122,
+          29.18801438007904,
+          29.181658895792452,
+          29.188339365195475
+        ],
+        "return_mdeg": [
+          0.0007098098965343524,
+          8.046352797919099e-05,
+          0.000575852711222069,
+          0.00015001289807514695
+        ],
+        "return_site_A": [
+          1.488918259389518e-05,
+          6.020467190177673e-06,
+          1.4522855061463517e-05,
+          5.365529286790196e-06
+        ]
+      },
+      "original_guard": "unresolved",
+      "shift_mdeg": [
+        79.47853029896362,
+        108.66009497233574,
+        79.47924010886015,
+        50.29051591888458,
+        79.47844983543564,
+        108.66018919475607,
+        79.47910615167484,
+        50.290190933768145,
+        79.47838028606554
+      ],
+      "matching_states": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  }
+}
