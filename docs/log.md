@@ -3547,3 +3547,7 @@ The [full-turn comparison](angular-resolution.md#check-complete-gears-between-se
 ## 2026-12-29 · Score all six edits on 335 new bodies
 
 The Spark repeated all 37,520 spring measurements after we published the scores and decisions. [Individual ratings](edit-ranking.md#did-the-gears-improve) improved plain self-play by 0.05833 on the main score. The highest estimated net gain still won among available controls at all six settings. Every new sector tester chose sector 1 on every body. Copying each recorded answer across [identical prompts](edit-ranking.md#did-repeated-questions-affect-the-result) sometimes changed the edit, but left every self-play score unchanged. All 34 focused checks passed.
+
+## 2026-12-29 · Separate the effects of grouping requests in the model
+
+The [batch comparison](ranking-batches.md) holds the token IDs and width constant while changing which questions run together. Work on the three menus with repeated requests and 29 additional menus. The Spark passed four checks on the schedules, original decisions, altered inputs and comparison code. These use synthetic alternatives for the new predictions.

@@ -196,3 +196,5 @@ In [all such assignments](../reports/ranking-aliases.json) all six self-play sco
 REPORT=$(shasum -a 256 reports/edit-ranking.json | cut -d' ' -f1)
 python scripts/workshop/ranking_aliases.py --report "$REPORT" --verify
 ```
+
+A [separate batching check](ranking-batches.md) varies the number of simultaneous requests and their neighbors at inference time. It retains the published scores.
