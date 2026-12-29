@@ -1,0 +1,51 @@
+{
+  "version": "compliance-v1",
+  "question": "Which is the lightest gear pair with a follower that deflects by a specified angle under load in both directions and recovers when unloaded?",
+  "source": "reports/five-loads-plan.json",
+  "sha256": "e0e188b217c456f534359af284c4f7939e6f73307d3a6f669fb3ba3eb56ade42",
+  "bodies": [
+    "reference",
+    "ring",
+    "selected",
+    "spring-ring",
+    "spring-varied",
+    "fixed-240317",
+    "fixed-240318",
+    "fixed-240319",
+    "updated-240317",
+    "updated-240318",
+    "updated-240319"
+  ],
+  "limit_percent": [
+    90,
+    100
+  ],
+  "hub_A": 10,
+  "rim_A": 40,
+  "load_pN_nm": [
+    0,
+    1000,
+    0,
+    -1000,
+    0,
+    1000,
+    0,
+    -1000,
+    0
+  ],
+  "band_mdeg": [
+    20,
+    40
+  ],
+  "return_mdeg": 0.2,
+  "return_site_A": 0.001,
+  "force_eV_A": 0.000025,
+  "torque_error_pN_nm": 0.1,
+  "net_force_eV_A": 0.000001,
+  "net_torque_eV_rad": 0.00001,
+  "fresh_max_change": 0.000002,
+  "definition": "Measure every signed deflection from the initial zero load equilibrium, including returns. On unloading require both rotation and the largest displacement of any site from this equilibrium to be within tolerance. Apply all limits inclusively. Keep failures and unresolved measurements distinct.",
+  "order": "Report every eligible machine at each mass limit. Among those passing all checks rank by the total moving mass, then by order in this list. Include the S8 driver and hydrogen caps in the budget. Only the isolated H16 follower is torqued.",
+  "method": "Use AIREBO, hold a cylindrical hub and rotate the outer rim as a rigid body. Minimize the potential minus signed external torque times rim angle with freely moving interior atoms. Follow the previous state across loads. Repeat all nine points in another process on this same build. No scoring changes after measurement.",
+  "scope": "Public practice, two quasistatic cycles in one isolated fixture at zero temperature. The band brackets estimates from the three previously measured stiffnesses. It is a chosen design requirement, not a material standard. The experiment does not simulate meshing under deformation, fatigue or motion at working speed."
+}

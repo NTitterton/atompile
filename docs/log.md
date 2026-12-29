@@ -3159,3 +3159,7 @@ The [lineup and rules](five-loads.md) fix twelve pairs, including ten that keep 
 ## 2026-12-29 · Drive the original and two lighter bodies
 
 All 384 [body measurements](body-cuts.md#what-changed-under-load) repeated on the Spark. At 1.25 fs the original passed 19 of 32 steady-motor starts, compared with 23 for regular openings and 22 for varied openings. Both cuts gained five reverse starts and lost a prescribed-speed start to clearance. The original delivered more work on the 16 steady-motor starts shared by all three. One of 192 pass decisions changed with step size. No drawing passed all eight conditions on a single tooth. The same records enter the Five Loads practice task. The 28 focused tests passed.
+
+## 2026-12-29 · Define a light compliant gear
+
+In the [new exercise](compliance.md) a follower must move 0.020° to 0.040° in the requested direction under 1,000 pN nm and return to its own unloaded position. We fixed the eleven candidates and the limits before running all nine points. We used prior fixed-angle tests to choose this practice range. A three-point solver pilot met the force and torque tolerances on the reference. All 21 focused checks passed, including a known spring response, derivatives and both prior drive panels.
