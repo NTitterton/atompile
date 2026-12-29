@@ -30,3 +30,34 @@ For each method and each seed, nominate the lightest drawing in each range using
 Apply all nine points of the [load and release test](compliance.md#the-design-brief) to every distinct nomination. Within each seed and method, report the lightest passing pair among the three nominations. If none qualifies, report that fact. A release failure, stiffness outside the permitted range or unresolved numerical result cannot be counted as a pass. Show the shared starting gear separately.
 
 Report the outcome for all three seeds. Do not assume the lightest design found is a global minimum. This test asks whether the **isolated follower** deflects by the intended amount and recovers under a static load. It cannot establish the torque available from a moving transmission, service life or generalization to new machines.
+
+## Which designs get the load test?
+
+The [rules fixed before this search](https://github.com/NTitterton/atompile/commit/578fc3432de9670c286da77b3d8b2300b447bd90) yielded **12 distinct drawings in 18 slots**. Each method gets six new mechanical tests. The [nominations](../reports/lighter-gears.json) below are fixed before the load tests of these twelve designs.
+
+| Seed | Map | Minimum prediction, % | Proposal | New cuts | Total C removed | Pair mass, Da | Mass saved | Spring prediction |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 240317 | Once | 50, 60 | 310 | 7 | 1,373 | 119,777.537 | 12.14% | 63.61% |
+| 240317 | Once | 70 | 74 | 4 | 1,326 | 120,350.118 | 11.72% | 70.13% |
+| 240317 | Refresh | 50 | 434 | 11 | 1,878 | 113,514.414 | 16.74% | 54.10% |
+| 240317 | Refresh | 60 | 296 | 8 | 1,744 | 115,154.128 | 15.54% | 60.26% |
+| 240317 | Refresh | 70 | 506 | 10 | 1,456 | 118,758.448 | 12.89% | 70.06% |
+| 240318 | Once | 50 | 411 | 14 | 1,839 | 113,986.875 | 16.39% | 50.76% |
+| 240318 | Once | 60 | 471 | 9 | 1,519 | 117,921.115 | 13.51% | 63.94% |
+| 240318 | Once | 70 | 456 | 2 | 1,270 | 121,004.590 | 11.24% | 70.05% |
+| 240318 | Refresh | 50, 60 | 129 | 5 | 1,452 | 118,752.060 | 12.90% | 68.31% |
+| 240318 | Refresh | 70 | 490 | 4 | 1,334 | 120,223.790 | 11.82% | 71.51% |
+| 240319 | Once | 50, 60, 70 | 279 | 3 | 1,167 | 122,273.979 | 10.31% | 77.77% |
+| 240319 | Refresh | 50, 60, 70 | 160 | 2 | 1,161 | 122,348.061 | 10.26% | 78.22% |
+
+Count new cuts from each of the three starting drawings. Count removed carbon and mass saved from the original 136,335.168 Da reference. The last column estimates the fraction of original **stiffness**. The [earlier twist test](body-topology.md#did-updating-the-map-help) showed that all six predictions there were optimistic. Only the load measurements can tell us which gears move far enough and which move too far.
+
+The fixed map produced 232 scored proposals, 666 rejections for imbalance, 476 duplicates and 162 edits that left the parent unchanged. Updating produced 153 scored proposals, 831 rejections for imbalance, 462 duplicates and 90 unchanged drawings. The third starting gear resisted further thinning. Across both sets of 512 attempts on it, just 17 proposals earned a score. Every attempt is in the [recorded history](../reports/lighter-paths.json.gz).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/workshop/lighter_gears.py --check reports/lighter-gears.json --history reports/lighter-paths.json.gz
+python scripts/workshop/lighter_gears.py --verify reports/lighter-gears.json --history reports/lighter-paths.json.gz
+```
+
+The first command follows the saved edits, rebuilds the site sets, checks masses and recalculates the spring score of each nominee. The second repeats the entire search including the rankings that guided those edits.

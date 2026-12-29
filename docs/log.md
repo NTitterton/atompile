@@ -3171,3 +3171,7 @@ The [lighter gear search](lighter-gears.md) lets each method continue from the s
 ## 2026-12-29 · Compare six shapes atom by atom
 
 We measured five twist angles on each of the [six chosen designs](body-topology.md#did-updating-the-map-help) and repeated all thirty on the Spark. Each updated design retained over 23 percentage points more stiffness than its fixed counterpart. The best retained 72.87%. At twice the angle the torque and energy checks disagreed on that same drawing. The [cut sequences](../examples/assembly/evolution.html) now show the measured results, all intermediate atom edits and the spring field. All 29 focused tests passed. We checked each sequence, view and export in light and dark themes.
+
+## 2026-12-29 · Fix twelve lighter designs for testing
+
+Both full searches repeated on the Spark. Of 3,072 further attempts, 385 changed the design, met the constraints and received a spring score. The [twelve nominations](lighter-gears.md#which-designs-get-the-load-test) reduce total mass by 10.26% to 16.74%. No claim of compliance yet. All nine focused checks passed, including recovery of every parent and choice.
