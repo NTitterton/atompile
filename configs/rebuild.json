@@ -1,0 +1,175 @@
+{
+  "version": "rebuild-1",
+  "question": "Can GPT-OSS use one measured draft to select a second gear assembly that survives a higher-resolution deployment with the same load?",
+  "timing": "Designed after the 20 and 5 fs Shims comparison, including the Shims test. Only the 1,408 training installations outside Mounting Repeats supply examples. No new evaluation site comes from a previous stage. Single attempt after the observed draft. The higher-resolution tests use the original deployment decision even if they reverse the original verdict.",
+  "shims": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+  "manifest": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787",
+  "selection": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+  "designs": [
+    {
+      "move": "start",
+      "source": "model",
+      "correct": true,
+      "mask": 0,
+      "note": "Shims E"
+    },
+    {
+      "move": "A",
+      "source": "opening",
+      "correct": false,
+      "mask": 0,
+      "note": "Shims A"
+    },
+    {
+      "move": "B",
+      "source": "opening",
+      "correct": true,
+      "mask": 0,
+      "note": "Shims D"
+    },
+    {
+      "move": "C",
+      "source": "catalog",
+      "correct": true,
+      "mask": 0,
+      "note": "Catalog axes with intact driver"
+    },
+    {
+      "move": "D",
+      "source": "catalog",
+      "correct": true,
+      "mask": 128,
+      "note": "Catalog axes and driver"
+    },
+    {
+      "move": "E",
+      "source": "new",
+      "correct": true,
+      "mask": 0,
+      "note": "New axes with intact driver"
+    },
+    {
+      "move": "F",
+      "source": "new",
+      "correct": true,
+      "mask": 832,
+      "note": "New axes and driver"
+    }
+  ],
+  "cut": "Apply each specified cut to every tooth on S8 and cap broken bonds. Keep H16 mask 963 and the source register. For corrected mountings subtract the same quantized corrections as Shims from the full-precision source placement, then round the resulting nominal coordinates to six decimal places in angstrom. Add full measured errors at installation. Every mounting is permanent across all eight starts.",
+  "reuse": "Train on Shims sites 0 to 3 and 132 to 1535. Reuse the opening and first two options at their original settings. Compute C through F. Keep any physically identical options but integrate each distinct assembly only once per installation, including on every new panel.",
+  "drawing": {
+    "seed": 2731601,
+    "count": 384
+  },
+  "panels": {
+    "train": {
+      "count": 1408,
+      "pitches": 16,
+      "dt": 0.02,
+      "builds": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "opening": {
+      "count": 384,
+      "pitches": 16,
+      "dt": 0.02,
+      "builds": [
+        0
+      ]
+    },
+    "screen": {
+      "count": 384,
+      "pitches": 16,
+      "dt": 0.02,
+      "builds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "test": {
+      "count": 384,
+      "pitches": 16,
+      "dt": 0.005,
+      "builds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "refine": {
+      "count": 32,
+      "pitches": 16,
+      "dt": 0.00125,
+      "builds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "endurance": {
+      "count": 48,
+      "pitches": 48,
+      "dt": 0.005,
+      "builds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "ordering": "Publish the fit before opening the first draft at each new site. Publish all alternative decisions before simulating any of those alternatives. Then publish the final choice made from the two 20 fs observations before running any test, refine or endurance measurement. Grade all alternatives for analysis. Never select on test, refine or endurance.",
+  "inputs": "Same observed installation and menus for all players. Supply the eight draft verdicts before a repair, along with load, pitch, starting tooth, errors and contact scale. No outcomes for the six possible repairs in the observation. All designers and their testers submit simultaneously.",
+  "budget": "One full eight-start draft, followed by at most one eight-start candidate if the draft fails any start. Install the second only when it strictly improves the 20 fs joint score. Keep the draft on all ties. The experiment simulates the whole menu, including unused actions. Report those costs separately.",
+  "training": "Train from the same GPT-OSS-120B revision, rank, target modules, seed list, optimizer and four plus six passes as Shims. Start from the base for every seed. Reward table at each installation contains the eight pass bits of the machine retained after each possible retry. Supervision maximizes the joint score with uniform credit over ties on informative examples. Fork each supervised policy, then optimize the exact reward against a uniform tester or a learned opponent, including unchanged trials and their original failures.",
+  "deployment": "Use the last-query scores and the final epochs. Score each new request with one input at a time throughout the model. The starting assembly stays if all eight starts pass. Score the six legal next tokens A to F with stable first-maximum ties. Tester digits are residuals above the frozen model. Every decision, including those that would be skipped, stays in the record.",
+  "controls": [
+    "original draft alone",
+    "always offer retry A",
+    "best fallback by final training score",
+    "32 nearest installations",
+    "32 nearest installations and draft verdicts",
+    "uniform random repair in expectation",
+    "unmodified GPT-OSS",
+    "supervision",
+    "uniform-tester reward training",
+    "self-play",
+    "all outcomes in hindsight"
+  ],
+  "neighbors": "Squared Euclidean distance over the five normalized continuous inputs, plus one per differing draft pass bit for the feedback rule. Ignore tooth index. Ties by training order. Select the highest average final score at 20 fs, ties in code order.",
+  "primary": "Self-play minus supervised score on 384 fresh installations, both final machines frozen at 20 fs and independently measured at 5 fs. A site's score is half the minimum pass bit plus half the mean pass bit over all eight starts. Average the three fitted-seed differences per site before resampling.",
+  "secondary": "Compare all-start success and average score to always trying A, the strongest fixed alternative in training, both neighbor rules and direct reward learning. Count separately the effect of removing driver atoms at fixed placement on each of the two matched pairs. Compare the paired change in the score difference on common sites under step refinement and longer duration. Report supply and brake work on common successful starts by drive, keeping failures separate. Analyze a uniform random retry as an exact expectation, with one retry in each possible draw.",
+  "bootstrap": {
+    "seed": 2731602,
+    "draws": 8192,
+    "percentiles": [
+      5,
+      95
+    ],
+    "unit": "installation with every policy, direction, seed and repeat"
+  },
+  "numerical_check": "Before fitting, compare the original E-then-A control against E alone over the 128 Mounting Repeats training sites with 16 pitches. Freeze each choice at its own step. For selections at both 20 and 5 fs the mean gain at 1.25 fs must remain positive and its absolute change must be less than the mean gain at selection. Otherwise investigate the numerical sensitivity before fitting. Report whole-site uncertainty and the separate long-run comparison. This is a check of the control, not a convergence test of all designs.",
+  "feedback_check": "At prediction only, repeat the same model requests after swapping the draft's two directions independently within each drive and initial-speed pair. Keep the real opening and screen scores for deciding whether to install the resulting proposal. Record which draft strings, proposals, tester choices and deployments changed. Measure the difference in deployment score on the fresh panel. Treat the intervention as a response to corrupted feedback. It cannot identify the effect of training an independent model without feedback.",
+  "reassignment": "Additional diagnostic. Within each seed, randomly reassign the retry proposals among sites eligible for a retry, using the destination menu and the real opening and screen. Report the exact expectation from the aggregate proposal mix. Exclude sites with eight opening passes from the mix and retain their opening.",
+  "tester_check": "For each self-play pair measure the probability that the tester selects a failing start of the retained machine under its eight-way softmax and argmax, compared to the uniform tester and always choosing 7."
+}

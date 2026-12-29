@@ -3019,3 +3019,9 @@ The complete Spark suite for [the Shims release](https://github.com/NTitterton/a
 We fitted a [two-try control](mounting-repeats.md#is-a-second-try-still-useful-after-a-finer-check) on the 1,408 training sites outside the repeat panel. E, followed by A if E failed, gave 0.45583 with the better score retained. E alone gave 0.40736. On the other 128 training sites a selection made at 20 fs switched 24 installations to A. With that choice held fixed at 5 fs, the gain over E averaged 0.02734. All nine checks passed on the Spark.
 
 The 1.25 fs short panel finished 6,096 starts and 3,252,385,842 steps. The 48-pitch panels continue on the Spark. We have used only the previously published 20 and 5 fs measurements for the retry calculation so far. No changes to the planned comparison, measurements or training outcomes.
+
+## 2026-12-29 · Define the Rebuild test before collecting new games
+
+The [plan](rebuild.md) ties the next training decision to the 1.25 fs check of the two-attempt rule. The opening is Shims E. A single retry can change both the axes and the driver. We will seal the fit, then the proposed moves, then the assemblies to be tested, in three separate steps. A feedback check exchanges the reported failure directions and preserves the pass counts. We will keep the same actual draft when judging that proposal.
+
+The Spark verified 1,408 eligible training sites, 384 fresh installations and the [planned panels](../configs/rebuild.json). The six panels would require 92,352 new starts. All 15 protocol and recovery checks passed. We have run no new Rebuild measurements or training. The long Mounting Repeats panels are in progress.
