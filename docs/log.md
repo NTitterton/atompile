@@ -3183,3 +3183,7 @@ The [measurement code](lighter-gears.md#measure-the-nominees) uses the same rim,
 ## 2026-12-29 · Fix the Rebuild players
 
 The [Rebuild fit](rebuild.md#what-did-the-designers-learn-on-the-training-games) used 45,056 new launches for 1,408 training sites. Which retry the designer chose mattered for the score on 644 of them. We fitted three seeds on the Spark and verified the objectives and hashes of all twelve adapters on its CPU. Every tester preferred reverse from rest under steady torque. The mean training score was 0.45891 after supervision and 0.46012 after self-play. We fixed the players before measuring any fresh opening draft.
+
+## 2026-12-29 · Resolve the inconsistent wide-angle estimate
+
+On the [one design with a large disagreement](two-twists.md), we followed two of the original solutions through all five angles. Both sequences repeated on the Spark. At imposed 0° the solutions differ by 0.119 eV and one hydrogen differs in position by 0.523 Å. Following each sequence separately brought the force and energy estimates within 0.06%. All seven focused checks passed. The original score and design selection stand.

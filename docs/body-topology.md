@@ -120,7 +120,9 @@ The spring model was optimistic for **every** design. It also underestimated how
 
 The [thirty endpoints](../reports/body-paths-twist.json) all met the force and contact criteria after refinement, including six that missed the first stop target. No original bond left the distance limits. Extra close contacts remained, including 2 to 3 C–C, 28 to 29 C–H and 22 to 36 H–H pairs. The largest additional displacement during refinement was 0.000482 Å or less. Repeating the full calculation on the same Spark gave the same results.
 
-For 11 of the 12 angle pairs there was less than 0.13% relative difference between the torque slope and the energy curvature. The exception was **updated 240318 at ±0.2°**. There the torque slope was 13,440 eV/rad² and the energy estimate was 22,800 eV/rad², a 69.6% difference. Both methods gave about 13,850 eV/rad² at ±0.1°. The larger range needs a closer look because each angle started independently from the drawing. Converged forces alone cannot show that the five solutions follow the same deformation path.
+For 11 of the 12 angle pairs there was less than 0.13% relative difference between the torque slope and the energy curvature. The exception was **updated 240318 at ±0.2°**. There the torque slope was 13,440 eV/rad² and the energy estimate was 22,800 eV/rad², a 69.6% difference. Both methods gave about 13,850 eV/rad² at ±0.1°. Each angle started independently from the drawing. Converged forces alone cannot show that the five solutions follow the same deformation path.
+
+**[Repeating the twists in sequence](two-twists.md) found two arrangements near the hub.** At the same imposed angle, one of the original hydrogens sat more than 0.52 Å away from its position in the other arrangement. Along either sequence the two stiffness estimates agreed within 0.06%. Neither sequence changed the outcome against the 80% goal.
 
 ```sh
 python scripts/workshop/check_topology.py --check reports/body-paths-twist.json
