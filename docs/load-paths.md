@@ -59,3 +59,20 @@ python "$script" check
 ```
 
 The last command recovers the selection and solves for the nominated bodies from the published histories. It skips the evolutionary search.
+
+## Score the load and release trials
+
+For each method, count a physical body once even if several mass limits selected the same design. If several passing gears tie for the lowest mass, retain them all. Record an empty category when none passes. Keep the two entries for each cap side by side. The table of differences uses free cuts minus repeated openings. A positive value for stiffness favors free cuts. A smaller deflection helps only if the gear still reaches the bottom of the prescribed band.
+
+After the nominations are fixed, set `LIBRARY` to the same serial build as [Opposed Loads](opposed-loads.md#reproduce-the-test) and `STATES` to a different, fresh directory. Use `pack --record` only for a fresh result. The last command can also score released observations directly.
+
+```sh
+script=scripts/workshop/path_trials.py
+plan=$(sha256sum reports/load-paths-plan.json | cut -d' ' -f1)
+for pass in measure repeat
+do
+  python "$script" "$pass" --plan "$plan" --root "$STATES" --library "$LIBRARY" --workers 2
+done
+python "$script" pack --verify --root "$STATES" --plan "$plan"
+python "$script" check --plan "$plan"
+```

@@ -3795,3 +3795,5 @@ The [Opposed Loads receipt](../reports/opposed-loads-plan.json) reproduced twice
 ## 2026-12-29 · Shape the interior around four load directions
 
 [Load Paths](load-paths.md) sets the same 1,152-attempt budget per method. Keep the best designs at five mass limits. The free search can grow back earlier deletions. Its new guide considers the loss of a spring when the sole bridging site disappears. The Spark checks counted 36 second-neighbor pairs with two possible bridges in the original drawing, all outside the editable region. A perturbation test checked the derivative. Short prefixes reached 19 and eight distinct measured bodies for free cuts and circular openings respectively. The focused checks passed 21 tests, with two more waiting for results. The Opposed Loads calibration on earlier designs remains in progress.
+
+[The Load Paths scorer](../src/atompile/path_results.py) counts one test per distinct body, preserves empty slots, and keeps the uniform-load diagnostic separate from the four paired axes. On the Spark 26 tests passed, with four waiting for completed histories or atomistic observations. Both searches began on the Spark with two CPU workers.
