@@ -3323,3 +3323,7 @@ Both Spark runs produced the same [335 menus](edit-ranking.md#what-was-fixed-bef
 ## 2026-12-29 · Check the three prediction formats together
 
 All 48 focused Spark tests passed. A separate rehearsal on the [335 frozen questions](edit-ranking.md#what-must-be-locked-before-measuring-the-edits) used the real tokenizer and synthetic logits and responses. The portable reader handled 239,860 scores, six control policies and all six grading settings. The test never ran the sector solver on the new designs. The first GPU replay of the earlier Sectors adapters reproduced both original and reordered answers. The second replay is in progress.
+
+## 2026-12-29 · Fix the smallest-diameter lineup
+
+All nine H16 tooth profiles that reach the [minimum diameter](small-rim.md) of 10.4155 nm accept all four selected interiors. The first check exposed that the tooth cut changes site indices. Mapping through the intact H16 drawing restored the exact carbon identities and common mass savings. Two fresh inventory runs agreed on 40 finished pairs and 76 mountings. Four Spark tests passed. We knew the four original compliance outcomes and 256 motion trials before specifying this practice comparison. We have yet to test the new teeth with these interiors.

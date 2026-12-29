@@ -1,0 +1,46 @@
+# How small can a compliant H16 gear be?
+
+Shrinking the interior saves mass. Shrinking the outside can change whether the teeth engage. **Nine of the 187 H16 tooth shapes have the same smallest swept diameter, 10.4155 nm.** That is about 4.02% below the 10.8515 nm [Shims](shims.md) follower. Which of those nine can use a lightweight center and still recover after loading? What happens when we put the smaller gears back in the drive?
+
+## Cross nine rims with four interiors
+
+We recomputed the diameter of [every tooth shape](shape-budget.md#what-changed-besides-mass) from the farthest atom center, including hydrogen. All nine ties hold before rounding. Use the same uncut S8 driver throughout. Keep four reference gears with the original Shims teeth, mask 963. The other 36 combinations use masks 204, 460, 461, 716, 718, 972, 973, 974 and 975.
+
+| Interior | Known result with mask 963 | Mass removed by the interior | Range of pair masses at minimum diameter |
+| --- | --- | ---: | ---: |
+| Reference | Too stiff | 0 | 135,085.344–137,904.832 Da |
+| [Six regular openings](body-cuts.md) | Pass | 13,765.456 Da | 121,319.888–124,139.376 Da |
+| [Site search 296](lighter-gears.md) | Pass | 21,181.040 Da | 113,904.304–116,723.792 Da |
+| [Site search 434](lighter-gears.md) | Too flexible | 22,820.754 Da | 112,264.590–115,084.078 Da |
+
+The last two bodies both come from seed 240317 with a refreshed map. We chose these examples after measuring them with mask 963. There are 21 new pairs at or below 90% of the reference mass, and 30 at or below 100%. The 100% limit counts both rotors and all caps, 136,335.168 Da.
+
+Each tooth cut renumbers the surviving sites. We mapped each deleted carbon back to [Tom Moore’s intact drawing](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) before applying the cut in the new gear. The [geometry check](../src/nanollm/workshop/small_rim.py) verifies the same 3,100 editable sites and bonds inside 4 nm. The hydrogen caps on the new interior are confined to the central region. Each interior saves exactly the same total mass on all ten rims.
+
+This diameter is a lower bound **within the catalog of tooth cuts and protected rims**. Body edits cannot remove any site beyond 3.2 nm. In particular, they cannot remove the outermost site. Finding one passing gear at this bound would settle the diameter question for this family. If none passes, other interiors might still work. The dimensions describe atom centers, excluding atomic radii, housing clearance, shafts and motor.
+
+## Two separate requirements
+
+**Deflect and return.** Repeat the [nine-point static cycle](compliance.md#the-design-brief) on each new follower. Hold the hub fixed out to 1 nm and rotate the rim from 4 nm outward as a unit. Test ±1,000 pN nm twice, unloading after each step. Require 20–40 millidegrees in the applied direction and return to within 0.2 millidegree and 0.001 Å at every site. Repeat each calculation on the same host. Check the full forces, recovery and energy derivatives at the saved coordinates. A numerical failure remains unresolved. Among passing minimum-diameter gears, rank by pair mass under each budget.
+
+**Transmit motion.** Run all 40 drawings in the rigid [Five Loads](five-loads.md#which-starts-must-pass) simulator at a nominal brake setting of 925 pN nm. Keep the original shaft separation of 8.15 nm. The smaller gears also get a second mounting that brings the shafts closer by the exact radius reduction. This restores the original overlap of the two swept circles. Keep the axial offset and register unchanged.
+
+| Mounting | Axis separation | Swept box for the pair |
+| --- | ---: | --- |
+| Reference | 8.1500 nm | 16.9704 × 10.8515 × 4.8444 nm |
+| Smaller, same axes | 8.1500 nm | 16.7524 × 10.4155 × 4.8444 nm |
+| Smaller, closer axes | 7.9320 nm | 16.5344 × 10.4155 × 4.8444 nm |
+
+The [lineup](../reports/small-rim-plan.json) fixes 76 mountings. Test eight starting teeth, in motion and from rest, forward and reverse, at both 5 and 1.25 fs, using each of the two drives. That gives 9,728 launches, including 256 from the [first body comparison](body-cuts.md#what-changed-under-load). Check those 256 against new runs. Run the other 9,472 twice. Require **all** starts at both step sizes and respect the 80 eV input limit. Count failures and step disagreements even if no machine meets the requirement.
+
+Report the lightest qualifying entry for each mounting and service. The static and rigid studies can both pass on the same drawing without establishing that the teeth can mesh while bending. Durability remains open. The [rules](../configs/small-rim.json) keep both outcomes separate.
+
+## Verify the lineup
+
+From a checkout with the [base environment](../AGENTS.md#checks), run the following before measuring the machines.
+
+```sh
+python scripts/workshop/small_rim.py --verify
+```
+
+The plan lists the removed carbon indices in three coordinate systems, the atom and bond digests, moments, masses, spans and swept dimensions. Keep the [CAD license](../third_party/Diamond_Machine_Parts.LICENSE) with any derived structures.
