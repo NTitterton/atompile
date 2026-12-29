@@ -70,3 +70,15 @@ python scripts/workshop/pattern_teacher.py --root runs/whole-pattern --training 
 ```
 
 The verification step uses the reverse elimination order. To create a new set of labels, first run with `--record` in a checkout without an existing teacher file.
+
+## How do the two players answer?
+
+The [token check](../src/nanollm/workshop/pattern_prefix.py) ran on the Spark before fitting. Each of 1,504 distinct requests uses 324 to 332 tokens with its seventeen markers. That gives 334,592 tokens in training and 156,672 on test before padding. For each tooth and load marker, append each allowed digit to the text up to that marker, tokenize the result, and compare the entire prefix and the new token. All **108,288 continuations** kept the original prefix and added exactly the requested digit. Earlier answers never enter this sequence.
+
+The [two losses](../src/nanollm/workshop/pattern_payoff.py) use the same distribution over drawings. For tooth i, multiply the four probabilities of each choice at i through i + 3, wrapping around to the first tooth when needed. Multiply these 256 probabilities by the matching squared torque errors and sum across all 16 windows. Each angle contributes once. To charge for imbalance, add the probabilities of the 17,619 complete patterns outside the limit and multiply by 900. This last step uses all sixteen teeth. The cost unit for both calculations is (200 pN nm)².
+
+A [separate NumPy calculation](../src/atompile/pattern_strategy.py) gathers and adds log probabilities. The [tests](../tests/test_pattern_payoff.py) compare the answers, check each gradient by finite differences and enumerate an example with five binary cuts spanning both ends of the ring. This checks the calculation even when the probability of a forbidden pattern is large.
+
+```sh
+python scripts/workshop/pattern_prefix.py --checkpoints "$CHECKPOINTS" --tokens
+```

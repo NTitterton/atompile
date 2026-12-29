@@ -3499,3 +3499,7 @@ All 42 rigid scans of 21 [Mixed Teeth](mixed-teeth.md#what-happened-between-the-
 ## 2026-12-29 · Commit all reinforcement nominations
 
 The [reinforcement search](reinforce.md#which-shapes-reached-the-force-test) reproduced every candidate score from both parents. Neither exchange stage gained stiffness among its first 18 feasible candidates. The 40 slots collapsed to 18 drawings, two old controls and 16 new proposals. The 27 procedure checks passed, including a comparison to the saved parent trials. We froze all nominees before measuring their signed deflections and recovery.
+
+## 2026-12-29 · Check every digit of a complete gear
+
+All 108,288 legal continuations of the 1,504 [Whole Pattern prompts](whole-pattern.md#how-do-the-two-players-answer) passed a token check with the pinned GPT-OSS tokenizer on the Spark. We also checked the expected torque cost and imbalance probability against enumeration on a reduced ring of choices and compared gradients against finite differences. Two focused runs passed 20 and 16 checks, with overlap. These checks used no new test contact calculations.
