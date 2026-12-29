@@ -116,3 +116,20 @@ python scripts/workshop/ranking_report.py --seal "$CHOICES_SHA" --test "$TEST_SH
 [The scoring code](../src/atompile/ranking_results.py) reports group and paired differences, tester success, threshold changes, and whether identical prompts concealed different responses. As in the earlier experiment, one of the six search groups can be as small as one drawing. The primary result gives each parent equal weight. The equally weighted group average gives that single drawing a sixth of the total weight and is only a sensitivity check.
 
 The [table guide](ranking-tables.md) shows how to apply the chosen edit to its original gear, including how to translate a row in a batch of six individual requests to a carbon drawing.
+
+## What will a model release contain?
+
+The [exporter](../src/nanollm/workshop/ranking_package.py) keeps both versions together. Each has three seeds, with one supervised designer, a designer trained against a uniform tester, a self-play designer and its tester. That gives **24 separate adapters**. The plain self-play designer from seed 2731503 goes at the root. The equivalent designer with counts goes under `ranked/`. These paths are fixed before training. `architecture.json` maps every player to a folder. The original bundled-prompt models stay in the [separate Sectors export](sectors.md#what-goes-in-a-checkpoint).
+
+Use the GPT-OSS tokenizer from the pinned revision. Run the six requests in canonical order with right padding to 208 tokens. Read the final nonpadding position. Apply just one adapter at a time. Each adapter changes only four attention projections in the final block. The designer chooses a physical edit using six A-minus-B scores. The tester gets a fresh pass over the same six options with no observation of that choice.
+
+The [inference script](../scripts/workshop/rate_edit.py) accepts either a recorded test index or a new observation. A recorded decision uses the exported logits on CPU. A new observation needs the checkpoint and GPU. The input JSON should have exactly `mass_Da`, `score_milli` and `options`, as defined by [the public game](../src/atompile/sectors.py). Use the observation under `plain` in `example.json` for a first check. The six numbers in `decision.scores` correspond to the original physical options, while `decision.ratings` follows the model’s canonical order.
+
+```sh
+python scripts/workshop/rate_edit.py --folder "$PLAYERS" --model-sha256 "$MODEL_SHA" \
+  --view ranked --policy league --index 0
+python scripts/workshop/rate_edit.py --folder "$PLAYERS" --model-sha256 "$MODEL_SHA" \
+  --view ranked --policy league --input observation.json --checkpoints "$CHECKPOINTS"
+```
+
+The CPU audit reconstructs both training schedules and the measurements behind every comparison. The [GPU replay](../scripts/workshop/ranking_replay.py) reads both model packages, re-encodes all three presentations, checks each hidden-state digest and reproduces every raw score and action. A last call for each individual presentation runs the new-observation route on a single menu. All neural runs use the pinned Spark stack. Transferring a player to a different inference stack can change scores and should be checked separately.

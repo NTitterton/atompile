@@ -3363,3 +3363,7 @@ Before the model run, we checked the 27 distinct designer weight digests and rep
 ## 2026-12-29 · Recover an edit from a batch of six
 
 The Spark passed 45 checks of the [Edit Ranking reader](ranking-tables.md), decision mapping and scoring. A rehearsal round-tripped all 25,728 planned rows through Parquet using actual training labels, fixed menus, synthetic model scores and synthetic test reactions. No new test drawing was measured. Each individual request identifies a specific carbon edit, even when a different parent gives the same prompt.
+
+## 2026-12-29 · Fix the ranking export before training
+
+We fixed the root adapter and per-role paths for the [two ranking versions](edit-ranking.md#what-will-a-model-release-contain). The Spark tested the entire 79-file model layout with artificial weight tensors. Eighteen focused tests passed, including reload of both versions, nontrivial ties in canonical order, a tester whose largest raw logit is misleading and a changed logit that leaves the chosen action unchanged. Actual fitting and replay remain outstanding.

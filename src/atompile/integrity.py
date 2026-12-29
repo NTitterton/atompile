@@ -59,6 +59,7 @@ DRIVE_SELECTOR = "gpt-oss-drive-selector-v1"
 SHIM_PLAYERS = "gpt-oss-shim-players-v1"
 REBUILD_PLAYERS = "gpt-oss-rebuild-players-v1"
 SECTOR_PLAYERS = "gpt-oss-sector-players-v1"
+RANKING_PLAYERS = "gpt-oss-ranking-players-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
     SHIM_PLAYERS: {
@@ -200,6 +201,32 @@ MODEL_LAYOUTS[SECTOR_PLAYERS] = (
     "evaluation.json",
     "logits/ordered.safetensors",
     "logits/relabelled.safetensors",
+}
+MODEL_LAYOUTS[RANKING_PLAYERS] = {
+    "README.md",
+    "settings.json",
+    "shims.json",
+    "hardware.json",
+    "menus.json",
+    "measurements.json",
+    "training.json",
+    "choices.json",
+    "results.json",
+    "observations.json",
+    "evaluation.json",
+    "architecture.json",
+    "example.json",
+    *(f"logits/{view}.safetensors" for view in ("original", "plain", "ranked")),
+    *(
+        view + file
+        for view in ("", "ranked/")
+        for file in MODEL_LAYOUTS[SHIM_PLAYERS]
+        if (
+            file.startswith("logits/")
+            and file not in {"logits/scores.safetensors", "logits/alternate.safetensors"}
+        )
+        or file.endswith(("adapter_config.json", "adapter_model.safetensors"))
+    ),
 }
 HEADS = {
     "joint-head": JOINT_HEAD,
