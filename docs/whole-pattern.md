@@ -40,3 +40,20 @@ The [verification plan](../configs/whole-pattern.json) calls for a separate nomi
 ```sh
 python scripts/workshop/pattern_inputs.py --verify
 ```
+
+## How do we know the torque tables agree?
+
+First return to the earlier mounting at 81.5 Å, axial offset −5.75 Å and register 5, under ±925 pN nm. This placement belongs to neither split. On the Spark the [multi-load calculation](../src/nanollm/workshop/pattern_forces.py) recovered all 31,232 local combinations of angle, sign and cut assignment from the [original survey](../reports/tooth-loading.json). The [pilot](../reports/pattern-pilot.json) also checked every one of the 512 angular readings on the intact nominal winner `3010100233132320`. There was no change to any rounded torque. Separate runs reproduced both checks. They share the same contact kernel.
+
+At each training mounting, sweep all 38 distinct signed loads in one pass. An angle record starts with a bit mask of active teeth, ordered by increasing index. A table of signed integer errors follows, with a distinct code for each reason a pose could fail. See the [portable reader](../src/atompile/pattern_costs.py) for the exact byte order and the mapping into four-tooth windows. A second process must recalculate the whole table and reproduce every byte before [aggregation](../src/nanollm/workshop/pattern_sweeps.py).
+
+```sh
+python scripts/workshop/pattern_forces.py pilot --verify
+PILOT=$(shasum -a 256 reports/pattern-pilot.json | cut -d' ' -f1)
+for action in record verify check
+do
+  python scripts/workshop/pattern_forces.py train --pilot "$PILOT" --root runs/whole-pattern --workers 2 --"$action"
+done
+```
+
+The commands assume an existing summary and fresh raw storage. In a new experiment use `--pack` before `--check` to write a missing summary. Build the [native contact kernel](../AGENTS.md#checks) first. A different compiler or binary can change file hashes.

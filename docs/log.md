@@ -3455,3 +3455,7 @@ The two Spark runs of the [single-cut diagnostic](mixed-teeth.md#the-rest-of-the
 ## 2026-12-29 · Freeze the sixteen-tooth design game
 
 Two independent runs produced the same [ledger](../reports/pattern-inputs.json) of 1,024 training and 480 held-out requests. The [Whole Pattern](whole-pattern.md) designer will choose all sixteen cuts in one round. The tester can select a demanding output torque. This requires no candidate patterns from a search at evaluation. The radial bound keeps each angular calculation within four consecutive variable teeth. The balance test recovers 17,619 excluded assignments. All 21 checks passed on the Spark, including the crossed-pose analysis and its synthetic cases. No training or new test torques were needed to fix the request list.
+
+## 2026-12-29 · Calibrate the signed torque sweep
+
+The [Whole Pattern pilot](whole-pattern.md#how-do-we-know-the-torque-tables-agree) matched all 31,232 previously published local responses and all 512 rounded torque errors for an intact gear on the Spark. The checks repeated byte for byte. All 25 tests of the game, inputs, cost evaluation, bracket selection, interpolation and raw payloads passed. The next step is measuring only the training placements.
