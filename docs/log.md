@@ -3415,3 +3415,7 @@ The [Gear Rims reader](gear-rims.md) reproduced all 60 distinct followers from 6
 ## 2026-12-29 · Identify the shared starts in Gear Rims
 
 Checked the earlier reference and ring launches after exporting to Parquet. All 256 results and their original motor requests were recovered. All 36 saved states of the four original-diameter followers still matched their position and force digests. The 45 [reader checks](gear-rims.md#what-is-a-distinct-start) included exact subsampling and signed error calculations, missing seats and deliberate duplicate launches. The final overlap test requires equality on all 128 shared measurements after completing both runs.
+
+## 2026-12-29 · Recheck the four original-diameter controls
+
+Recovered every position and bare force from the 36 control states of [Gear Rims](gear-rims.md#planned-package-and-verification). The 357,516 atom records reproduced signed twist, force balance and the energy change between successive loads. Checked 32 reconstructed poses at the two steps and the brake measurements on all completed earlier launches. The Spark suite passed 65 tests, including a synthetic example where 36 interrupted trials contribute no states and all following offsets must still work.

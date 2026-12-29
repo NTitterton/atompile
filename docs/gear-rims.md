@@ -65,3 +65,19 @@ One start fixes the drawing, shaft spacing, initial tooth pair, motor, direction
 In the mixed study, `opening` advances through the full sixteen pitches of the follower. The driver returns to the same angle at openings 0 and 8 but the follower presents a different tooth. The size study uses all eight driver positions at one mounting register. Its teeth repeat, though its interior cuts need not. Both tables distinguish requests that never seated, completed launches that violated a physical condition, and passing launches exceeding the 80 eV supply limit.
 
 The [motion reader](../src/atompile/rim_results.py) checks these labels, signed nominal loads, the rotor positions and step counts in each request, the energy budget and every physical value against the complete recorded result. The stationary reader reconstructs the two signs of torque individually and counts a failed search for equilibrium as a miss. The intermediate 32-angle estimate consists of the even-indexed 64-angle poses. There are no independent 32-angle trials.
+
+### Planned package and verification
+
+The [builder](../src/nanollm/workshop/rim_archive.py) joins two experiments. Its tests cover partial records alongside completed ones. In particular a stopped first measurement occupies a trial row and contributes zero atomic frames. Subsequent offsets must still point to the correct gear.
+
+| Table | How to interpret a row |
+| --- | --- |
+| `layouts` | A fixed submission with its mass, dimensions, original site numbers, named mounts and eligibility for motion testing. |
+| `trials` | A follower in the isolated static fixture. Use `offset` and `saved` to read the corresponding interval in `cycles` and `states`. |
+| `cycles` | One point in a load history. The recorded rotation is in millidegrees. Calculate deflection from the first relaxed state. |
+| `states` | Each site's coordinates in Å and internal forces in eV/Å. The external moment acts through a constrained rim. |
+| `equilibria` | One sign and angle on one of two stationary grids. The tooth pitch is 45° on the driver. Use `index / per_pitch` to get the number of pitches. `lag` is in follower teeth. |
+| `launches` | A rigid pair started with a specified motor and follower load. Keep the status, admissibility and input budget test separate. |
+| `tasks` | The original settings, plan and measured answers for each public exercise. Hold these answers back when making prompts. |
+
+The [packaging command](../scripts/workshop/pack_rims.py) writes the practice tables from the original arrays. The audit compares those tables with the published measurements and reports, rechecks the cap directions and bonds, recovers each measured state and recomputes the grades. The four control trials contribute 357,516 atom records at 36 equilibria. They reuse measurements from [Compliance](compliance.md) and [Lighter Gears](lighter-gears.md). The main motion and stationary measurements treat the entire gear as rigid. An individual gear can do well under one set of assumptions and fail under another.
