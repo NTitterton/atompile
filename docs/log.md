@@ -3625,3 +3625,7 @@ On one prescribed-speed reverse start, [spring-ring passed seven of nine brake s
 ## 2026-12-29 · Match both views of the single-edit feedback
 
 Both sets of [1,024 training prompts](tooth-combinations.md#can-the-two-encodings-use-the-same-training-run) fit the context and placed all 17 answer markers at the same positions. Token hashes reproduced on the Spark. The training targets and payoffs matched Whole Pattern. Synthetic tests exercised gradients, tied choices, shuffled batches and all three training branches in physical cut order. Freeze the training procedure before fitting either version.
+
+## 2026-12-29 · Verify a paired comparison before opening responses
+
+The [combination scorer](tooth-combinations.md#compare-all-27-proposals) now checks both answer layouts, saved predictions and repeated inference. Synthetic table tests include a seam interaction, tied optima, a rejected optimum and failed angles. Both elimination orders produced identical solutions. Thirty-four tests passed on the Spark. Three checks of the real tables, submissions and grades await those stages.

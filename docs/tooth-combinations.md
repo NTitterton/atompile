@@ -118,3 +118,53 @@ done
 ```
 
 Use `--record` for a fresh set of fit reports. Preserve previously published reports for comparison. The last two commands check the factors and replay the losses on CPU from the saved training scores, physical teacher and integer payoffs. Independent forward passes of the held-out questions are a separate test.
+
+## Submit both encodings
+
+The [submission command](../scripts/workshop/combination_players.py) takes the 49 observations and the frozen models. It has no option to supply a force table. In each of two fresh GPU processes it rebuilds the test activations from the checkpoint and scores the 480 prompts. The recording step checks the activation digests and every byte of the 322,560 output logits per encoding. It converts each ranked column back to the corresponding cut by two independent indexing methods. For example, if two output columns tie for first, the order of the **physical cuts** breaks the tie.
+
+The observations file records both model digests. Keep the two-phase tables private until publishing all proposals. Use the following once both model sets have been frozen. The short helper reads a local file’s SHA-256 digest.
+
+```sh
+file_sha256() {
+  shasum -a 256 "$1" | cut -d' ' -f1
+}
+set -- --plan "$(file_sha256 reports/combination-inputs.json)" \
+  --tables "$(file_sha256 reports/combination-equilibria.json)" \
+  --fits "$(file_sha256 reports/combination-fit-physical.json)" \
+  "$(file_sha256 reports/combination-fit-ranked.json)" \
+  --training runs/whole-pattern --root runs/combination-tables
+python scripts/workshop/combination_forces.py probes "$@" --verify
+OBS=$(file_sha256 reports/combination-observations.json)
+for order in physical ranked
+do
+  path=runs/combination-play-$order
+  set -- --order "$order" --observations "$OBS"
+  for trial in 1 2
+  do
+    python scripts/workshop/combination_players.py "$@" --predict \
+      --models "runs/combination-models-$order" --output "$path$trial"
+  done
+  python scripts/workshop/combination_players.py "$@" --record \
+    --output "${path}1" --repeat "${path}2"
+done
+```
+
+Use `--record` first for probes on a new experiment. An independent run should keep its own submission receipts. Timing and allocator statistics can change even when all scores match.
+
+## Compare all 27 proposals
+
+Keep the seven controls, the two unadapted prompt layouts, and three seeds for each encoding and training method. Each tester plays the self-play designer with the same layout and seed. Tester regret is the extra cost the strongest of the eight available loads would have imposed, averaged over requests. A tester gets credit for any tie for the highest cost on an informative request.
+
+After the second submission, find the minimum mean-cost balanced drawing on every table. For each design and the hindsight drawing, recover all 4,096 signed angle readings per request, including failure codes. The [reader](../src/atompile/combination_results.py) checks their cost against the four-tooth sums. An edit’s interaction is the observed cost before the balance penalty minus the additive prediction. It must vanish at every load for changes separated by at least four positions around the ring. Overlapping changes can still have zero interaction.
+
+```sh
+set -- --root runs/combination-tables --observations "$OBS" \
+  --choices "$(file_sha256 reports/combination-choices-physical.json)" \
+  "$(file_sha256 reports/combination-choices-ranked.json)"
+python scripts/workshop/grade_combinations.py "$@" --verify
+python scripts/workshop/check_combinations.py \
+  --result "$(file_sha256 reports/tooth-combinations.json)"
+```
+
+Use `--record` before `--verify` in a new experiment. Verification reverses the order of installations, phases and tooth elimination. The last command rechecks decisions, penalties, interaction terms and aggregate scores from the smaller archive without reading the angular tables. It cannot independently establish the minimum.
