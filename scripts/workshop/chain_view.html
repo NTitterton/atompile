@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Five carbon chains · H16 · nanoLLM</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fafaf7,#101a20);--ink:light-dark(#102b33,#eaf5f0);--faint:light-dark(#49616a,#b0c8ce);--rule:light-dark(#bfd0cc,#405b63);--field:light-dark(#eaf1f0,#1b3038);--yes:light-dark(#006657,#85e2bd);--no:light-dark(#a03b1e,#ffaf88);--spot:light-dark(#ac4005,#ffaf55);--orange:light-dark(#f47621,#ff9038);--carbon:light-dark(#34828b,#4d9ba9);--hydrogen:light-dark(#c2d9db,#c4dddf);--wire:light-dark(#527278,#9fb7b9);--recess:light-dark(#b8cacb,#53767e)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1270px;margin:auto;padding:25px clamp(14px,4vw,48px)}
+header>p{max-width:69ch}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(2.15rem,4.8vw,3.85rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:18px 0 13px}
+h2{font-size:1.03rem;letter-spacing:-.015em}
+a{color:var(--yes);text-underline-offset:3px}
+button,select{font:inherit;min-height:38px;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:6px 10px}
+button:hover,select:hover{background:var(--field)}
+button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yes);outline-offset:3px}
+#switches button{font-weight:650;min-width:44px}
+#switches button::after{content:" −";font-weight:400}
+#switches button[aria-pressed=true]::after{content:" +"}
+.wrap,.line,.actions,.line label,.heading,.top,.keys{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top,.line,.heading{justify-content:space-between}
+.top,.keys,.controls,.heading,details,footer{font-size:.885rem}
+.top b,.upper{color:var(--yes);font-weight:700;font-size:.73rem;letter-spacing:.12em;text-transform:uppercase}
+.controls{border-block:1px solid var(--rule);padding:13px 0;margin:22px 0 16px}
+.actions{gap:12px}
+input{width:17px;height:17px;margin:0;accent-color:var(--yes)}
+.keys{gap:16px;margin:7px 0}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys span::before{content:"";width:.7rem;height:.7rem;background:var(--carbon);border-radius:50%}
+.keys span:nth-child(2)::before{background:var(--orange)}
+.keys span:nth-child(3)::before{background:var(--hydrogen);width:.55rem;height:.55rem;border:1px solid var(--wire)}
+.heading{margin:.45rem 0;color:var(--faint)}
+.heading h2{color:var(--ink)}
+#pair,#label{font-weight:650;color:var(--ink)}
+#label{font-family:ui-monospace,monospace;letter-spacing:.055em}
+.view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3.4%}
+.close{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.close figure:first-child{grid-column:1/3}
+.close figure{min-width:0}
+canvas{display:block;width:100%;aspect-ratio:1}
+#triple{aspect-ratio:2.18}
+#lowerA,#lowerE{aspect-ratio:1.13}
+.status{padding-block:14px;border-block:1px solid var(--rule);display:grid;grid-template-columns:minmax(150px,1.25fr) minmax(0,2.5fr);gap:10px 22px;margin:7px 0 12px}
+#result{font-size:1.45rem;font-weight:600;line-height:1.16}
+#result[data-grade=passed]{color:var(--yes)}
+#result[data-grade=failed]{color:var(--no)}
+#why{align-self:center}
+#drift,#copy,footer,details,.muted,.keys{color:var(--faint)}
+#drift,#copy{font-size:.88rem;margin-top:5px}
+#copy{max-width:85ch}
+table{border-collapse:collapse;font-size:.9rem;width:100%;margin:12px 0}
+th,td{text-align:right;padding:7px;border-bottom:1px solid var(--rule)}
+th{font-size:.93em}
+th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;color:var(--ink);font-weight:550}
+details{margin-top:14px}
+details p,footer p{max-width:85ch;margin:.65em 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding-top:8px;margin-top:22px}
+[hidden]{display:none!important}
+@media(max-width:820px){.view{grid-template-columns:1fr;gap:0}.overview canvas{max-width:580px;margin:auto}.close{border-top:1px solid var(--rule);margin-top:10px}.status{grid-template-columns:1fr}.controls .line{gap:12px}.close figure:not(:first-child) .heading{display:block}.top,th,td{font-size:.82rem}th,td{padding:7px 3px}.wrap{gap:5px}}
+@media(pointer:coarse){button,select,summary,label{min-height:44px}summary{padding-block:10px}}
+@media print{.controls,.top button,footer{display:none}.view{grid-template-columns:1fr 1fr}.status,.view{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><b>nanoLLM · H16 follower</b><button type="button" id="save">Save figure</button></div>
+<h1>Which carbon chains can we spare?</h1>
+<p>The hollow gear turns a little too far under load. Five short chains bring it back into range. Try taking them away, one at a time or together.</p>
+</header>
+<noscript>Enable JavaScript to inspect the saved measurements and rebuild the drawing.</noscript>
+<section class="controls" aria-label="Select a repair">
+<div class="line">
+<div class="actions">
+<div class="wrap" id="switches" role="group" aria-label="Carbon chains included in this drawing">
+<button type="button" aria-pressed="true">A</button><button type="button" aria-pressed="true">B</button><button type="button" aria-pressed="true">C</button><button type="button" aria-pressed="true">D</button><button type="button" aria-pressed="true">E</button>
+</div>
+<div class="wrap"><button id="none" type="button">Parent</button><button id="all" type="button">All five</button><button id="best" type="button" hidden>Lightest pass</button></div>
+</div>
+<div class="wrap">
+<label><select id="view" aria-label="Follower view"><option value="wheel">With teeth</option><option value="core">Body</option><option value="tilt">Oblique</option></select></label>
+<label><input id="showH" type="checkbox" checked>Hydrogen</label>
+</div></div>
+</section>
+<div class="line"><div class="keys"><span>Existing carbon</span><span>Restored carbon</span><span id="hKey">Hydrogen</span></div><span id="pair"></span></div>
+<div class="view">
+<figure class="overview">
+<figcaption class="heading"><h2 id="viewName">Body and rim</h2><span id="label"></span></figcaption>
+<canvas id="main" role="img" aria-label="Positions of the five edits on the hollow gear body"></canvas>
+</figure>
+<div class="close">
+<figure><figcaption class="heading"><h2>Three neighboring chains</h2><span id="bcd"></span></figcaption>
+<canvas id="triple" role="img" aria-label="Chains B, C and D from the side"></canvas></figure>
+<figure><figcaption class="heading"><h2>Chain A</h2><span id="ac"></span></figcaption>
+<canvas id="lowerA" role="img" aria-label="Detail of chain A and its direct neighbors"></canvas></figure>
+<figure><figcaption class="heading"><h2>Chain E</h2><span id="ec"></span></figcaption>
+<canvas id="lowerE" role="img" aria-label="Detail of the two-carbon chain E"></canvas></figure>
+</div>
+</div>
+<section class="status" aria-live="polite" aria-atomic="true">
+<div><div id="result"></div><p id="drift"></p></div><p id="why"></p>
+</section>
+<p id="copy"></p>
+<details id="cycle"><summary>Load and release measurements</summary>
+<table><thead><tr><th>Load<br>pN nm</th><th>Travel<br>mdeg</th><th>Return<br>mdeg</th><th>Max. shift on<br>return, Å</th></tr></thead><tbody id="points"></tbody></table>
+<p>Each row gives the magnitude of the angular travel from the relaxed zero and the residuals after that load. A pass needs 20–40 millidegrees at each load, return within 0.2 millidegrees and every site back within 0.001 Å. The full test also checks numerical convergence and structural integrity.</p>
+</details>
+<details><summary>How to read the drawings</summary>
+<p>The large view marks the five positions even where a chain is absent. Each enlargement shows only that edit, its immediate carbon neighbors and the hydrogens that change. When the chain is absent, the small caps point into the opening. The drawings use the initial coordinates rounded to 0.002 Å. Sphere sizes are illustrative. Each side view looks toward the edge of a hole. The scale bar on E also applies to A in the exported figure.</p>
+<p>The masses include the unchanged driver, which is outside the drawing. The static calculation holds the central hub fixed and turns the outer rim as a unit. The balance test limits the shift of the follower’s center of mass relative to the original body. Passing here does not establish that the gear can transmit power in motion.</p>
+<p>Switch off E with all four longer chains present. The shift goes from 0.04854 Å to 0.05871 Å, outside the limit. Now try E alone. Its shift of 0.05374 Å also exceeds the limit. In the complete repair the contributions partly cancel.</p>
+<p id="identity"></p>
+</details>
+<footer>
+<p>Engineering follow-up · Zero-temperature AIREBO · Adapted from Tom Moore’s Diamond Machine Parts</p>
+<p><a href="../../docs/five-chains.md">Study and limitations</a> · <a href="flex.html">See how a gear bends</a> · <a href="evolution.html">Earlier designs</a></p>
+<details><summary>Source and license</summary><pre>{{NOTICE}}</pre></details>
+</footer>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+"use strict"
+const el=id=>document.getElementById(id)
+const data=JSON.parse(el("data").textContent)
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+function words(s,signed){
+ const buf=new DataView(bytes(s).buffer)
+ return Array.from({length:buf.byteLength/2},(_,i)=>signed?buf.getInt16(2*i,true):buf.getUint16(2*i,true))
+}
+const bond=words(data.bonds,false),num=bytes(data.numbers),group=new Int8Array(bytes(data.tags).buffer)
+const coords=words(data.xyz,true).map(x=>x/data.scale)
+const xyz=i=>coords.slice(3*i,3*i+3)
+const names="ABCDE", controls=Array.from(el("switches").querySelectorAll("button"))
+const ids=Array.from(num.keys())
+const center=sites=>[0,1,2].map(axis=>sites.reduce((t,i)=>t+coords[3*i+axis],0)/sites.length)
+const middle=data.groups.map(g=>center(g.indices))
+const close=[[],[],[],[],[]]
+for(let j=0;j<bond.length;j+=2){
+ const a=bond[j],b=bond[j+1]
+ for(const [i,k] of [[a,b],[b,a]])if(group[i]>0&&num[i]===6&&group[k]===0)close[group[i]-1].push(k)
+}
+const mass=m=>(m/1000).toLocaleString("en-US",{minimumFractionDigits:3,maximumFractionDigits:3})+" Da"
+const decimal=x=>x.toLocaleString("en-US")
+const edit=i=>!!(mask&(1<<i))
+const present=i=>!group[i]||(edit(Math.abs(group[i])-1)===(group[i]>0))
+const show=i=>present(i)&&(num[i]===6||el("showH").checked)
+function colors(){
+ const style=getComputedStyle(document.documentElement)
+ const palette={}
+ for(const k of ["paper","ink","faint","rule","yes","no","spot","carbon","orange","wire","hydrogen","recess"]){
+  const item=document.createElement("span")
+  item.style.color="var(--"+k+")"
+  document.body.append(item)
+  const value=getComputedStyle(item).color
+  item.remove()
+  palette[k]=value||style.getPropertyValue("--"+k)
+ }
+ return palette
+}
+function rgb(s){
+ if(s.startsWith("#"))return [1,3,5].map(i=>parseInt(s.slice(i,i+2),16))
+ const channels=s.match(/[\d.]+/g).map(Number)
+ const norm=s.startsWith("color(")?255:1
+ return channels.slice(0,3).map(x=>x*norm)
+}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+function sub(a,b){return a.map((v,i)=>v-b[i])}
+function unit(a){const q=Math.hypot(...a);return a.map(v=>v/q)}
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function painter(g,w,h,pal){
+ const image=g.createImageData(w,h),z=new Float32Array(w*h).fill(-1e9),px=image.data
+ const tones=Object.fromEntries(Object.entries(pal).map(([k,s])=>[k,rgb(s)]))
+ function ball([x,y,d],r,key){
+  const tone=tones[key],r2=r*r
+  const x0=Math.max(0,Math.ceil(x-r)),x1=Math.min(w-1,Math.floor(x+r))
+  const y0=Math.max(0,Math.ceil(y-r)),y1=Math.min(h-1,Math.floor(y+r))
+  for(let v=y0;v<=y1;v++){
+   const dy=v-y
+   for(let u=x0;u<=x1;u++){
+    const dx=u-x,front=r2-dx*dx-dy*dy
+    if(front<=0)continue
+    const dz=Math.sqrt(front),k=u+v*w
+    if(z[k]>=d+dz)continue
+    z[k]=d+dz
+    const t=Math.max(0,(-.37*dx-.53*dy+.763*dz)/r)
+    const diffuse=.42+.72*t,light=Math.max(0,(-.22*dx-.32*dy+.921*dz)/r)
+    const gloss=61*Math.pow(light,14),p=4*k
+    px[p]=tone[0]*diffuse+gloss
+    px[p+1]=tone[1]*diffuse+gloss
+    px[p+2]=tone[2]*diffuse+gloss
+    px[p+3]=255
+   }
+  }
+ }
+ // Close samples along each axis form a short cylindrical bond with rounded ends.
+ function link(a,b,r){
+  const diff=sub(b,a),n=Math.ceil(Math.hypot(...diff)/Math.max(.95,.23*r))
+  for(let i=1;i<n;i++)ball(a.map((v,j)=>v+diff[j]*i/n),r,"wire")
+ }
+ return {ball,link,apply(){g.putImageData(image,0,0)}}
+}
+function write(g,s,x,y,px,ink,weight=500,align="center"){
+ g.font=weight+" "+px+"px system-ui, sans-serif"
+ g.textAlign=align;g.fillStyle=ink;g.textBaseline="middle";g.fillText(s,x,y)
+}
+function scaleBar(g,x,y,L,text,f,p){
+ g.fillStyle=p.ink;g.fillRect(x,y,L,Math.max(2,f*.13))
+ write(g,text,x+L/2,y-.93*f,f,p.faint,500)
+}
+function anchor(g,p,spot,label,text,f,present){
+ const [a,b]=spot,[u,v]=label
+ const ink=present?p.spot:p.faint
+ g.save()
+ g.lineJoin="round";g.lineCap="round"
+ for(const [stroke,width] of [[p.paper,f*.25],[ink,f*.095]]){
+  g.strokeStyle=stroke;g.lineWidth=width
+  const pad=(text.length>1?1.38:.72)*f
+  g.beginPath();g.moveTo(u+(a>u?pad:-pad),v);g.lineTo(a,b);g.stroke()
+  g.beginPath();g.arc(a,b,f*.31,0,Math.PI*2);g.fillStyle=stroke;g.fill()
+ }
+ g.fillStyle=p.paper;g.beginPath();g.arc(a,b,f*.14,0,Math.PI*2);g.fill()
+ write(g,text,u,v,f*1.11,ink,650)
+ g.restore()
+}
+function overview(g,w,h,p,f){
+ const angle=el("view").value==="tilt"?.76:0,s=Math.sin(angle),c=Math.cos(angle)
+ const core=el("view").value==="core",span=core?91:121,ratio=w/span
+ const plot=([x,y,z])=>[w/2+x*ratio,h/2-(c*y-s*z)*ratio,(s*y+c*z)*ratio]
+ const pen=painter(g,w,h,p)
+ for(const i of ids){
+  if(!show(i))continue
+  const q=xyz(i)
+  if(core&&Math.hypot(q[0],q[1])>42)continue
+  const hydrogen=num[i]===1
+  pen.ball(plot(q),ratio*(hydrogen?.73:1.06),hydrogen?"hydrogen":group[i]?"orange":"carbon")
+ }
+ pen.apply()
+ const first=plot(middle[0]),last=plot(middle[4])
+ const unit=plot(middle[2])
+ const cluster=[1,2,3].filter(edit).length
+ anchor(g,p,first,[.12*w,.075*h],"A",f,edit(0))
+ anchor(g,p,unit,[.878*w,.075*h],"B–D",f,cluster>0)
+ anchor(g,p,last,[.877*w,.925*h],"E",f,edit(4))
+ scaleBar(g,.044*w,h*.948,10*ratio,"1 nm",f*.84,p)
+}
+function magnify(g,w,h,p,f,which){
+ const marks=which.flatMap(k=>data.groups[k].indices),neighbors=which.flatMap(k=>close[k])
+ const mid=center(marks),face=sub(mid,center(neighbors))
+ const alpha=Math.atan2(face[1],face[0])+.29
+ const toward=unit([Math.cos(alpha),Math.sin(alpha),.24])
+ const right=unit(cross([0,0,1],toward))
+ const up=cross(toward,right)
+ const axes=[right,up,toward]
+ const local=q=>axes.map(v=>dot(sub(q,mid),v))
+ const many=which.length===3
+ const length=Math.min(w/(many?15.4:8.65),h/8.65)
+ const project=q=>{const [x,y,z]=local(q);return [w*.5+x*length,h*(many?.555:.5)-y*length,z*length]}
+ const namesOfSites=new Set(neighbors)
+ for(const i of ids)if(which.includes(Math.abs(group[i])-1))namesOfSites.add(i)
+ const loc=new Map()
+ for(const i of namesOfSites)if(show(i))loc.set(i,project(xyz(i)))
+ const pen=painter(g,w,h,p)
+ for(let j=0;j<bond.length;j+=2){
+  const a=loc.get(bond[j]),b=loc.get(bond[j+1])
+  if(a&&b)pen.link(a,b,length*.115)
+ }
+ for(const [i,at] of loc){
+  const hydrogen=num[i]===1
+  pen.ball(at,length*(hydrogen?.29:.48),hydrogen?"hydrogen":group[i]?"orange":"carbon")
+ }
+ pen.apply()
+ if(many)for(const j of which){
+  const x=project(middle[j])[0]
+  write(g,names[j],x,.075*h,f,edit(j)?p.spot:p.faint,650)
+ }
+ if(which.length===1&&which[0]===4)scaleBar(g,.085*w,.93*h,2*length,"2 Å",f*.83,p)
+}
+function panel(canvas,w,h,p,f,groupIds){
+ canvas.width=w;canvas.height=h
+ const g=canvas.getContext("2d")
+ if(groupIds)magnify(g,w,h,p,f,groupIds)
+ else overview(g,w,h,p,f)
+}
+const sections={main:null,triple:[1,2,3],lowerA:[0],lowerE:[4]}
+function draw(){
+ const p=colors()
+ for(const [key,set] of Object.entries(sections)){
+  const canvas=el(key),box=canvas.getBoundingClientRect()
+  if(!box.width||!box.height)continue
+  const d=Math.min(3,Math.max(1.65,window.devicePixelRatio||1))
+  panel(canvas,Math.round(box.width*d),Math.round(box.height*d),p,Math.max(13,Math.min(17,box.width*.03))*d,set)
+ }
+}
+let mask=31
+const choice=data.rows.filter(q=>q.status==="passed").sort((a,b)=>a.pair_mDa-b.pair_mDa)[0]
+const topChoice=data.rows.indexOf(choice)
+const grades={passed:"Passed",failed:"Failed",unresolved:"Unresolved",excluded:"Out of balance",pending:"Awaiting test"}
+function grade(row){
+ if(row.status==="excluded")return "The center of mass moved past the 0.05 Å limit. This drawing was excluded before loading."
+ if(row.status==="unresolved")return "The solver could not establish a valid result for both cycles. This drawing earns no pass."
+ if(row.status==="pending")return "This balanced drawing has no result in the preview."
+ const mags=row.angles.map(Math.abs),lo=Math.min(...mags),hi=Math.max(...mags)
+ const span=lo.toFixed(3)+"–"+hi.toFixed(3)+" millidegrees"
+ const ok=lo>=20&&hi<=40
+ const limit=ok?"inside the target range":hi>40?"above the 40 millidegree ceiling at peak":"below the 20 millidegree minimum at one or more loads"
+ const returned=Math.max(...row.returns.map(Math.abs))<=.2&&Math.max(...row.sites)<=.001
+ return "Travel was "+span+", "+limit+". "+(returned?"All four releases met the return limits.":"At least one release missed a return limit.")
+}
+function showReadings(row){
+ const target=el("points");target.replaceChildren()
+ el("cycle").hidden=!row.angles
+ if(!row.angles)return
+ for(let i=0;i<4;i++){
+  const tr=document.createElement("tr")
+  for(const x of [i%2?"−1,000":"+1,000",Math.abs(row.angles[i]).toFixed(4),Math.abs(row.returns[i]).toFixed(5),row.sites[i].toFixed(7)]){
+   const td=document.createElement("td");td.textContent=x;tr.append(td)
+  }
+  target.append(tr)
+ }
+}
+function change(bits){
+ mask=bits
+ const row=data.rows[mask],start=data.rows[0]
+ controls.forEach((b,i)=>{
+  b.setAttribute("aria-pressed",String(edit(i)))
+  b.setAttribute("aria-label","Chain "+names[i]+", "+data.groups[i].sites.length+" carbons")
+ })
+ el("pair").textContent=mass(row.pair_mDa)+" per pair"
+ el("viewName").textContent={core:"Body and rim",wheel:"Full follower",tilt:"Oblique view"}[el("view").value]
+ el("label").textContent=row.tag
+ el("hKey").hidden=!el("showH").checked
+ for(const [key,which] of [["bcd",[1,2,3]],["ac",[0]],["ec",[4]]]){
+  const n=which.filter(edit).reduce((t,i)=>t+data.groups[i].indices.length,0)
+  el(key).textContent=n?"+"+n+" carbon"+(n===1?"":"s"):"Unfilled"
+ }
+ el("result").textContent=grades[row.status]
+ el("result").dataset.grade=row.status
+ el("drift").textContent="Center shift "+row.shift_A.toFixed(5)+" Å  /  0.05000 Å"
+ el("why").textContent=grade(row)
+ el("copy").textContent=decimal(row.carbons)+" carbons and "+decimal(row.hydrogens)+" hydrogens in the follower. "+(mask?"The additions cost "+mass(row.pair_mDa-start.pair_mDa)+" in total. ":"")+"The pair weighs "+(100*(1-row.pair_mDa/data.reference_mDa)).toFixed(2)+"% less than the "+mass(data.reference_mDa)+" reference."
+ el("identity").textContent=row.uid?"Drawing "+row.uid.slice(0,16)+"… · Full carbon list in the Five Chains report.":"Excluded drawing · No load measurement."
+ showReadings(row)
+ draw()
+}
+function figure(){
+ const w=1800,h=1112
+ const out=document.createElement("canvas"),p=colors(),q=data.rows[mask]
+ out.width=w;out.height=h
+ const g=out.getContext("2d")
+ g.fillStyle=p.paper;g.fillRect(0,0,w,h)
+ const box=(x,y,W,H,idx)=>{const c=document.createElement("canvas");panel(c,W,H,p,29,idx);g.drawImage(c,x,y)}
+ const included=Array.from(q.tag).filter(t=>t!=="-").join("")
+ const title=mask===31?"Five carbon chains":!mask?"Before reinforcement":(included.length===1?"Chain ":"Chains ")+included
+ write(g,title,46,52,48,p.ink,630,"left")
+ const travel=q.angles?"   ·   "+Math.min(...q.angles.map(Math.abs)).toFixed(2)+"–"+Math.max(...q.angles.map(Math.abs)).toFixed(2)+" mdeg":""
+ write(g,grades[q.status]+travel,w-46,51,34,q.status==="passed"?p.yes:q.status==="failed"?p.no:p.faint,630,"right")
+ write(g,"H16 follower   /   "+mass(q.pair_mDa)+" including the driver",47,103,28,p.faint,500,"left")
+ write(g,"Center shift "+q.shift_A.toFixed(5)+" Å   /   0.05000 Å",w-46,103,27,p.faint,500,"right")
+ g.fillStyle=p.rule;g.fillRect(46,137,w-92,2)
+ box(35,150,838,838,null)
+ write(g,"Three neighboring chains",1338,184,29,p.ink,640)
+ box(918,208,840,353,[1,2,3])
+ g.fillStyle=p.rule;g.fillRect(945,581,798,2)
+ write(g,"Chain A",1122,629,29,p.ink,640)
+ write(g,"Chain E",1554,629,29,p.ink,640)
+ box(918,643,408,348,[0]);box(1350,643,408,348,[4])
+ g.fillStyle=p.rule;g.fillRect(46,1005,w-92,2)
+ write(g,"Existing carbon in teal   ·   Restored carbon in orange"+(el("showH").checked?"   ·   Hydrogen in pale blue":"   ·   Hydrogen hidden")+"   ·   Detail shows immediate neighbors",w/2,1040,25,p.ink,500)
+ write(g,"nanoLLM    /    "+(q.status==="excluded"||q.status==="pending"?"Unloaded drawing":"Static twist at ±1,000 pN nm")+"    /    Isolated follower    /    Derived from Tom Moore’s Diamond Machine Parts",w/2,1080,23,p.faint,500)
+ return out
+}
+controls.forEach((button,i)=>button.addEventListener("click",()=>change(mask^(1<<i))))
+el("none").addEventListener("click",()=>change(0))
+el("all").addEventListener("click",()=>change(31))
+el("best").hidden=topChoice===31||topChoice<0||data.rows.some(q=>q.status==="pending")
+el("best").addEventListener("click",()=>change(topChoice))
+for(const k of ["view","showH"])el(k).addEventListener("change",()=>change(mask))
+el("save").addEventListener("click",()=>{
+ const link=document.createElement("a")
+ link.download="h16-"+data.rows[mask].tag+".png"
+ link.href=figure().toDataURL("image/png")
+ link.click()
+})
+let pending=0
+function repaint(){
+ cancelAnimationFrame(pending)
+ pending=requestAnimationFrame(draw)
+}
+window.addEventListener("resize",repaint)
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",repaint)
+change(mask)
+</script>
+</body>
+</html>

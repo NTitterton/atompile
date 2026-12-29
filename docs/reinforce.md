@@ -67,6 +67,8 @@ The two paths took different first steps. The first design still occupies its 10
 
 **26 carbon atoms and 10 extra hydrogens** took the second starting drawing from too flexible to a pass. The restored chains added 322.366 Da. Including the original driver, this pair weighs **113,836.780 Da**. That saves 16.50% against the 136,335.168 Da reference pair and 1,317.348 Da against the previous lightest pass. It is the lightest measured pass in this search. Smaller intermediate or alternative additions remain possible.
 
+[See the five additions on the gear](five-chains.md) and how the two-carbon chain changes the balance of the other four.
+
 [Three of the 18 drawings passed](../reports/reinforce-results.json). All four loads had to move the rim by 20–40 millidegrees in the applied direction. After each load, the rotation had to come back to within 0.2 millidegrees of the unloaded state and every site to within 0.001 Å. These were tests of the follower alone with the outer rim held together, using AIREBO at zero temperature.
 
 | Parent | Added, Da | Pair, Da | Loaded range, millidegrees | Largest return angle, millidegrees | Largest site shift on return, Å |

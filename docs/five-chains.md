@@ -2,6 +2,10 @@
 
 A 322.366 Da repair brought a hollow gear [inside the deflection limit](reinforce.md#how-much-material-did-the-lightest-pass-need). That repair includes four six-carbon chains and one two-carbon chain. The shortest addition is on the opposite side of the axle. Can we remove it? Could a different combination weigh even less and still pass both signed cycles?
 
+[![A hollow gear with three restored carbon chains across an upper spoke, one on an upper stub and two carbons on a lower stub. The enlargements show the bonds to existing carbon.](../examples/assembly/chains.png)](../examples/assembly/chains.png)
+
+*The 16 teeth have kept their regular spacing. Inside the rim the remaining material takes a much less regular route. The enlarged side views show the additions in orange, their immediate carbon neighbors and the hydrogens that change. The illustration uses the original drawing coordinates. The caption gives the measured result of the [first full repair](reinforce.md#how-much-material-did-the-lightest-pass-need).*
+
 ## The 32 possible drawings
 
 Start from the 113,514.414 Da pair in the estimated-gain branch. Name the additions in the order of the [three accepted growth steps](../reports/reinforce.json.gz) that took it to 113,836.780 Da. Names in the same step follow the carbon indices in the saved drawing. Each chain costs its own carbons plus a net gain of two hydrogens after we rebuild the caps.
@@ -14,7 +18,9 @@ Start from the 113,514.414 Da pair in the estimated-gain branch. Name the additi
 | D | 3 | 640, 641, 648, 660, 663, 667 | 74.082 |
 | E | 3 | 2557, 2558 | 26.038 |
 
-The [enumeration](../reports/five-chains.json) starts with 32 subsets. Build each one directly from the starting carbon list and finish it with hydrogen. The lateral center of mass must stay within 0.05 Å of the reference. **E alone and ABCD both exceed this allowance.** Every other subset clears this and the remaining geometry checks. In the full ABCDE repair the center shifts 0.04854 Å. This means E makes the four longer chains feasible together. Its effect on compliance is a separate question.
+The [enumeration](../reports/five-chains.json) starts with 32 subsets. Build each one directly from the starting carbon list and finish it with hydrogen. The lateral center of mass must stay within 0.05 Å of the reference. **E alone and ABCD both exceed this allowance.** Every other subset clears this and the remaining geometry checks. In the full ABCDE repair the center shifts 0.04854 Å. This means E makes the four longer chains feasible together. The shift is 0.05871 Å without E and 0.05374 Å with E alone. Its effect on compliance is a separate question.
+
+The [drawing code](../scripts/workshop/chain_view.py) locates the 26 original hydrogen caps removed by these changes and the 36 hydrogens present in their place. Each carbon uses its original site index. Each new cap uses the two ends of the cut bond as its identifier. Switching these sites on and off reproduced every element, position and bond of all 30 admitted drawings before any rounding for display. The two excluded drawings are geometric reconstructions using the same rule. They have no force measurements.
 
 The geometry screen and four previous measurements were available before we fixed this [comparison](../configs/five-chains.json). The controls are the parent, A, ABC and ABCDE. Require identical readings and grades for the controls. For the remaining 26, submit every admissible subset without using a spring estimate to select the designs.
 

@@ -3637,3 +3637,7 @@ The [Rim Responses reader](rim-responses.md) reproduced 606 scored proposals in 
 ## 2026-12-29 · Isolate five additions to the hollow gear
 
 Rebuilt all [32 subsets of the winning repair](five-chains.md) on the Spark. Only E alone and ABCD exceed the lateral balance allowance. The remaining 30 include four previous controls. The twice-built inventory and the rules for comparing each insertion are fixed before the new measurements. Twenty-four focused tests passed, with the final grade check pending.
+
+## 2026-12-29 · Trace the winning repair to individual sites
+
+Drew the [five chains](five-chains.md) from the H16 stock lattice. The full repair removed 26 hydrogen caps and added 26 carbons and 36 hydrogens. Shared atoms, cut bonds and restored atoms reproduce the 30 accepted graphs exactly. Three Spark tests checked the subset drawings, positions and cap counts. Also exercised all 32 selections in the offline preview. The figure shows the previously measured full repair.
