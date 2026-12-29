@@ -3175,3 +3175,7 @@ We measured five twist angles on each of the [six chosen designs](body-topology.
 ## 2026-12-29 · Fix twelve lighter designs for testing
 
 Both full searches repeated on the Spark. Of 3,072 further attempts, 385 changed the design, met the constraints and received a spring score. The [twelve nominations](lighter-gears.md#which-designs-get-the-load-test) reduce total mass by 10.26% to 16.74%. No claim of compliance yet. All nine focused checks passed, including recovery of every parent and choice.
+
+## 2026-12-29 · Apply the original load cycle to the new nominations
+
+The [measurement code](lighter-gears.md#measure-the-nominees) uses the same rim, shaft, solver, nine loads and recovery checks on the twelve new bodies. All 27 focused tests passed on the Spark, including duplicate nominations, a missing candidate, a numerically unresolved result and a group without any qualifying design.

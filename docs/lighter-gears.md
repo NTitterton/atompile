@@ -61,3 +61,15 @@ python scripts/workshop/lighter_gears.py --verify reports/lighter-gears.json --h
 ```
 
 The first command follows the saved edits, rebuilds the site sets, checks masses and recalculates the spring score of each nominee. The second repeats the entire search including the rankings that guided those edits.
+
+### Measure the nominees
+
+Use the [same LAMMPS setup and loading path](compliance.md#reproduce-the-exercise). The [runner](../scripts/workshop/lighter_response.py) verifies that all twelve have identical shaft and rim atoms and that the finished mass with caps matches each nomination. It calls the original cycle function. The solver checks its readings with a fresh engine after each point. Keep failed or unresolved results. Ignore any second or third nomination of the same drawing when measuring and ranking.
+
+```sh
+python scripts/workshop/lighter_response.py --record lighter.json --states runs/lighter
+python scripts/workshop/lighter_response.py --verify lighter.json --states runs/lighter
+python scripts/workshop/lighter_response.py --check lighter.json
+```
+
+The state directory has one subdirectory for each new drawing. For example, `240317-refresh-434/updated-240317.0.bin` holds the unloaded coordinates and forces for proposal 434. The folder identifies the new drawing and the filename identifies its parent from the earlier study and the load index. State files are optional. Their digests always appear in the measurements.
