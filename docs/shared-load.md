@@ -84,3 +84,34 @@ python "$job" check --plan "$plan"
 ```
 
 Supply a new directory under `SHARED`. Use `pack --record` before verification to generate new result files in a checkout without them. Use only the last command to check published figures from the scalar records. The [state check](../src/atompile/shared_states.py) recovers the net force, moment and work from the full arrays. After release, compare each site with the common zero in the same order. A stopped calculation cannot pass.
+
+## Can any distribution satisfy the brief?
+
+**In this linear model, none can.** Even if the shaft can carry a lateral force and all eight contacts are available, the best predicted response on the stiffest of the three drawings is 87.13 millidegrees at 1,000 pN nm. The maximum allowed is 40. The calculation assumes each sector pushes in the driving direction or contributes nothing.
+
+How far could the load increase before crossing that ceiling? Scale each reading in proportion to the nominal torque. The table gives the lowest deflection at 1,000 pN nm and the largest whole number of pN nm predicted to put the response inside the 20–40 millidegree band. The force-balanced result requires zero lateral resultant on the original drawing.
+
+| Follower | Minimum, mdeg | Limit, pN nm | Force-balanced minimum, mdeg | Force-balanced limit, pN nm |
+| --- | ---: | ---: | ---: | ---: |
+| Parent | 102.66 | 389 | 102.97 | 388 |
+| Reinforced | 97.53 | 410 | 97.80 | 409 |
+| Earlier lightweight | 87.13 | 459 | 87.25 | 458 |
+
+These estimates use the signed 500 pN nm measurements. Replacing them with the single-sector responses at 1,000 pN nm gives the same six integer limits. Allowing an unbalanced force buys one extra pN nm on each gear. The reinforced follower would need the shaft to take about 25.5 pN of lateral force at the original 1,000 pN nm to reach the unconstrained minimum.
+
+<details>
+<summary>How can we rule out a better choice among infinitely many splits?</summary>
+
+For a load distribution $w$ the response is $w^T Cw$. Replacing $C$ by its symmetric part $S=(C+C^T)/2$ preserves that number. Use the decimals in the released matrices as exact fractions. The [independent calculation](../src/atompile/rim_bounds.py) checks positive pivots throughout symmetric elimination, so $S$ is positive definite.
+
+Write the constraints as $Bw=b$. The first row adds the shares to one. Two optional rows cancel the net x and y force. Take the four selected sectors as a guess. Solve for the shares on those sectors along with multipliers $u$ that make $q=Sw-B^Tu$ zero there. Check that the shares are positive on the four sectors, the constraints hold and every other entry of $q$ is nonnegative. For any other permitted split $v$, the excess response is
+
+$$
+v^TSv-w^TSw=(v-w)^TS(v-w)+2q^Tv.
+$$
+
+Both terms are nonnegative. The first is positive for every different split. This certifies the unique minimum for each fitted matrix. The [twelve calculations](../reports/shared-load-bounds.json) include the exact shares, multipliers, unused-sector residuals and values at both consecutive loads. Run `python scripts/workshop/rim_bounds.py --verify` to check the arithmetic.
+
+The guarantee concerns the stored response matrix. It cannot rule out nonlinear behavior in the full atomistic model. At a boundary a fraction of a millidegree can change the answer. The new trial will measure the selected distribution again at nearby loads, including the predicted limit and the next increment.
+
+</details>
