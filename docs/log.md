@@ -3391,3 +3391,7 @@ Each of the 256 fixed driver angles depended on two or three of the editable too
 ## 2026-12-29 · Fix the mixed-tooth submissions
 
 The [winning sixteen instructions](mixed-teeth.md#did-a-repeating-pattern-win) use all four cuts. RMS input torque error fell from 177.685 to 172.199 pN nm on the search grid under the same mass and size limits. Rotation by one tooth or reversal erased the gain. Both elimination orders agreed on the optimum for every allowed period. For each shorter repeat the result also matched enumeration. We reproduced the selection in another process on the Spark and retained all 28 names across 21 distinct drawings for follow-up.
+
+## 2026-12-29 · Check the contact decomposition
+
+The full-grid reader keeps both signed reactions and reports any change at the rounding threshold. On five test angles with 23 lags and a four-tooth repeat we compared all eight contact quantities, including actual regenerated caps, with the sum and minimum of the local contributions. All 22 targeted checks passed. The registered refinement will use the submitted gears and direct torque bisection.

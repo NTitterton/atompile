@@ -116,3 +116,20 @@ Allowing all sixteen instructions reduces the error by **5.486 pN nm, or 3.09%**
 Resetting just tooth 9 to code 0 raises the RMS error by 2.473 pN nm. Resetting tooth 4 raises it by only 0.009 pN nm. These are separate interventions, each starting from the same full pattern. A pose can involve several editable teeth, so their effects need not add.
 
 We fixed 28 named entries. They correspond to 21 different drawings including the lighter mask 963 control. Ten drawings are scheduled for launch tests. The remaining eleven are single-site changes. All submissions meet their geometric requirements. Direct full-contact calculations and motion will reuse the submitted codes without re-optimizing.
+
+## How to check all 21 drawings
+
+Rebuild each finished pair from its carbon and hydrogen sites and use the full contact solver. At 16 driver positions per pitch, compare the actual rounded torque error or failure reason at each pose and load against the corresponding local table entry. Record discrepancies. Keep the selected design even if results differ.
+
+For the finer grids, sample 1,401 lags. Starting with the same minimum and stable local bracket rule, bisect the adjacent interval 32 times. Each midpoint requires a fresh contact calculation with the whole drawing. Evaluate forces and torques once more at the final lag. The 32 positions per pitch are the even-indexed points of the 64-position grid. The two grids share measurements. We count their results separately to show sensitivity to the angular resolution.
+
+The [full scan](../src/nanollm/workshop/tooth_scan.py) stores the failure reason, angular lag, input torque in pN nm, integer error, minimum normalized separation, support force in nN and residual follower torque in pN nm. Each angle gives positive then negative output load. The compressed records skip the intermediate grid, which can be recovered without rounding.
+
+```sh
+for stage in --record --verify --collect --check
+do
+    python scripts/workshop/verify_teeth.py --workers 2 "$stage"
+done
+```
+
+Use `--check` on its own for a published archive. For a fresh calculation use a new `--root`, `--summary` and `--readings`. The two measurements must agree at every recorded point before collecting.
