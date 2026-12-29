@@ -3133,3 +3133,7 @@ Of 2,560 recorded proposals, 1,000 met the original geometry and mass conditions
 ## 2026-12-29 · Plan cuts without pre-shaped openings
 
 While both new ellipse designs undergo the static checks, we set up a [site-by-site search](body-topology.md). A pilot on the original drawing identified weakly loaded regions. Removing many at once could disrupt neighboring paths. The two searches will compare keeping that initial ranking with recomputing it as the shape changes. Each gets 512 attempts on each of three seeds. Both use the same 90% limit on pair mass and the same mechanical tests on all successful selections. The shortened replay and 18 focused tests passed on the Spark.
+
+## 2026-12-29 · Fix six sets of atom edits before measuring stiffness
+
+All [six searches](body-topology.md#six-designs-selected-for-the-twist-test) repeated exactly on the Spark. Of 3,072 attempts, 465 met the geometry and mass requirements and 767 were intermediate steps. After 9 to 13 edits the selected bodies retained 54.13% to 54.84% of the original spring score with a fixed map and 78.52% to 79.09% with an updated map. These are predictions. All six are below the mass limit and will receive the full five-angle check. All 24 focused tests passed including the original body fixtures.
