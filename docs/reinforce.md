@@ -36,3 +36,18 @@ python scripts/workshop/reinforce.py --workers 2 --verify
 ```
 
 The [search](../src/nanollm/workshop/reinforce.py) checks chemistry and carbon site identities. The separate [replay code](../src/atompile/reinforce.py) can check the accepted moves, gain ranking among solved candidates, mass increments and nominations without a solver.
+
+## Test the submitted drawings
+
+The [force procedure](../scripts/workshop/reinforce_response.py) uses the same solver, load schedule and [independent torque checks](regrow.md#how-does-the-final-test-work) as the original repairs. Both known misses are controls. A repeated gear must reproduce every original reading. Reconstruct each fixed support and rim from the final site list and require identical positions and elements on the clamps. Give a new drawing a directory named for its carbon digest.
+
+For the original experiment, use the [serial build](bevel-flex.md#reproduce-the-comparison) for the first two phases. Run `--record` before `--verify` when making new measurements. Set `LIBRARY` to the matching LAMMPS shared library and `STATES` to the directory containing the saved-state directories. One can rerun `grade` with the archived reports alone.
+
+```sh
+study_digest() { shasum -a 256 "$1" | cut -d' ' -f1; }
+set -- --choices "$(study_digest reports/reinforce.json)"
+python scripts/workshop/reinforce_response.py measure "$@" --verify --library "$LIBRARY" --root "$STATES"
+set -- "$@" --loads "$(study_digest reports/reinforce-loads.json)"
+python scripts/workshop/reinforce_response.py audit "$@" --verify --library "$LIBRARY" --root "$STATES"
+python scripts/workshop/reinforce_response.py grade "$@" --verify --audit "$(study_digest reports/reinforce-audit.json)"
+```
