@@ -67,3 +67,20 @@ Find the minimum of the sum of those local costs around the closed ring. Keep li
 An equilibrium may jump between two positions as we turn the driver. At speed the gears have inertia and the brake acts in proportion to speed. To test whether the same designs transmit motion, we will use the [Five Loads launch requirements](five-loads.md#which-starts-must-pass) at 925 pN nm and all **sixteen** starting pairs of teeth. One installed configuration must handle both directions, from motion and from rest. Test both motor types and two integration steps. Score the change in the number of starts passing at both steps relative to the best uniform pattern chosen by the stationary test.
 
 The light core comes from a previously passing static test with different teeth. Passing the new contact or motion checks would leave elastic performance under simultaneous contact and load open.
+
+## How to repeat the stationary search
+
+The [table builder](../src/nanollm/workshop/tooth_loading.py) retains the measured signed error as an integer or records why that angle failed. At an input angle it samples both signs on the same contacts. The zero-lag grid point is exactly zero. The first energy minimum and both immediate neighbours must be in the connected seat. The two neighbouring torques must bracket zero with the restoring sign. Use the interval between the minimum and its neighbour on the side of the torque zero. Require strictly decreasing net torque across that interval. Interpolate lag and all eight contact readings, including the force components, then compute the support norm. The two angular signs share this rule.
+
+The [ring solver](../src/atompile/tooth_patterns.py) represents one input angle by a table. `teeth` gives its ordered tooth indices. `ticks` contains two lists in positive then negative load order. Each list is in base-four assignment order, last index varying fastest. To select an allowed period, identify sites with the same index modulo that period, retaining repeated uses of a site within the same table. Include an integer contribution to the pattern ID for each independent choice.
+
+For each digit, add the terms that use it and minimize over that digit for every assignment of the remaining neighbours. Keep the resulting table. It contributes exactly the best possible sum on the eliminated part for each fixed boundary. Terms joining both ends of the ring remain in that sum. With the last digit gone, the constant gives the minimum number of misses, loss and pattern ID. All three sums use arbitrary-precision integers.
+
+If the minimum fails the balance check, divide the remaining possibilities by the first code that differs from it. Solve each of those disjoint problems with its required prefix and take the lowest remaining score. Repeat as needed. Small exhaustive examples exercise wraparound, rejection, equal scores and periods up to eight.
+
+Build [the checked contact library](../AGENTS.md#which-native-code-do-i-need) before running the survey. Allow space for the compressed table and report. For a new measurement, give two new paths to `--terms` and `--summary` and use `--record` before `--verify`.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/workshop/tooth_loading.py --verify
+```

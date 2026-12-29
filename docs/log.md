@@ -3379,3 +3379,7 @@ The [independent tooth test](mixed-teeth.md#do-independent-teeth-smooth-the-inpu
 ## 2026-12-29 · Repeat incomplete free-rim trajectories
 
 Two of 42 first-pass free-rim measurements ended at the invalid-coordinate or displacement guard. Repeating in place required a file for the failed step and stopped before recomputing it. Started a full second measurement in a different, empty folder. The new [comparison](sector-flex.md#repeat-the-measurements) requires identical stops and bytes before accepting a repeat. All 25 focused checks passed, including altered positions, linked state files, partial sequences and changed error records. The original physics, scoring and study plans are unchanged.
+
+## 2026-12-29 · Search across tooth boundaries
+
+The [stationary solver](mixed-teeth.md#how-to-repeat-the-stationary-search) accumulates signed torque errors at each sampled angle, including contacts involving both ends of the code string. Its optimizer keeps all three comparisons exact and handles the balance restriction by splitting the remaining search if necessary. With synthetic torque curves the floating point midpoint initially missed exact zero by a rounding error. We set it explicitly before using the solver. All 35 checks passed on the Spark, including comparison with enumeration on 65,536 assignments and two elimination orders.
