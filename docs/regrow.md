@@ -48,3 +48,33 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/workshop/regrow_start.py
 ```
 
 The [referee](../src/atompile/regrow.py) checks that the original drawing never returns, a rejected drawing cannot be tried twice, all six choices in a batch count against its allowance and the tester cannot override the designer. Each outcome keeps the whole menu, selected letters, measured stiffnesses or numerical errors and the letter retained, if any.
+
+## How can anyone replay a search?
+
+The [scheduler](../src/nanollm/workshop/regrow_sim.py) collects the current choices of every active player before measuring the new candidates. A drawing that fails a numerical spring check costs one trial. An infrastructure error stops the process. Questions, menu calculations and measured candidates each have a separate counter.
+
+| Calculation | What must match to reuse it? | What is charged? |
+| --- | --- | --- |
+| Parent spring solve and offered edits | Same drawing and same set of tried drawings | One per menu, including the last if it has fewer than six options |
+| GPT-OSS prefix and all restricted scores | Exactly the same question text | One prompt per model decision, including repeated prompts and their tokens |
+| Candidate spring solve | Same edited carbon sites | One per submitted letter, six at a time for batch search |
+
+The [prediction code](../src/nanollm/workshop/regrow_players.py) runs GPT-OSS-120B with the original tokenizer and the original Sectors adapters. At every new prompt it computes the base and all twelve adapter outputs independently at batch size one. Only the designated designer's choice controls that path. The log includes the other outputs for verification. Packing questions from different turns into the same operation for replay does not let those questions attend to each other.
+
+The [CPU reader](../src/atompile/regrow_paths.py) needs the checkout's reports, with no checkpoint or hidden states. It checks the selected letters, exclusions, carbon site updates, retained edits and budgets. Rerunning the spring solver additionally checks whether the menus and numerical scores themselves are correct. A separate GPU pass tests the recorded activations and all logits on the concatenated list of distinct questions.
+
+### Run the players
+
+Use a separate [Spark training environment](../AGENTS.md#checks), the pinned GPT-OSS-120B checkpoint and the original exported Sectors package with manifest `45312ba2e0afb58a03e8ab9f45c0047a570bba70dd5fa7b1160cae2debaaa93a`. Provide its folder to `--players` and the checkpoint root to `--checkpoints`. Use a fresh path for each report. The cache can resume an interrupted run with identical inputs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+set -- --players "$PLAYERS" --checkpoints "$CHECKPOINTS" \
+  --paths runs/regrow-paths.json.gz --report runs/regrow-choices.json
+mkdir -p runs
+python scripts/workshop/regrow_players.py play "$@" \
+  --seal 2dd9d4ce00d908315213bfa68920a52892784b17d1ae52c5872e1a7cefc34b56
+SEAL=$(shasum -a 256 runs/regrow-choices.json | cut -d' ' -f1)
+python scripts/workshop/regrow_players.py verify "$@" --seal "$SEAL"
+python scripts/workshop/regrow_players.py replay "$@" --seal "$SEAL" --proof runs/regrow-replay.json
+```

@@ -3295,3 +3295,7 @@ The [sensitivity check](sector-restarts.md) takes A on every selected menu and m
 ## 2026-12-29 · Grade all 440 Sectors menus
 
 The [49,280 repeated spring measurements](sectors.md#what-worked-on-the-new-gear-bodies) put self-play 0.01681 above supervision and just 0.00014 above reward training against a uniform tester. Ridge regression chose an all-sector pass on 306 of 440 menus. Self-play reached 40.0% across the three seeds. The engineering controls led across both sector orientations and all three thresholds. This result covers a shared lattice under a harmonic approximation. We will check the fixed subset with flexible AIREBO probes.
+
+## 2026-12-29 · Check decision replay before allowing repeated edits
+
+The [Regrow scheduler and reader](regrow.md#how-can-anyone-replay-a-search) passed 26 focused tests on the Spark. We checked both real first menus with the Sectors tokenizer (675 tokens together), forced a simulated rejection to exercise the next menu, and used synthetic logits to test the resume and replay code. The original Sectors adapters and dataset passed their CPU recovery checks twice. Fresh GPT-OSS replay is still running on the Spark. No Regrow candidate scores entered these checks.
