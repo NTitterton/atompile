@@ -3101,3 +3101,7 @@ The [mass and dimension check](shape-budget.md) rebuilt 374 rotors on the Spark.
 A [geometry search](body-cuts.md) proposed 512 sets of round openings and made two independent continuations of 512 proposals each. Both final H16 drawings kept the original Shims contact surfaces and reduced the mass of the whole pair by at least 10%. The equally spaced circular design slightly outscored the varied design on a carbon network. The latter moved the center of mass less. A second search matched the recorded answers, and all 16 geometry and budget tests passed on the Spark.
 
 The search used no language model and no mechanical grades. We recorded both body designs, a twist test and a nominal drive comparison before attempting those measurements. The Mounting Repeats and Rebuild experiments use their original parts and protocols.
+
+## 2026-12-29 · Time selective updates without changing study binaries
+
+Two [private simulator builds](rotation-cost.md) matched every output word across 64 public Shims training starts and repeated the match with fresh builds. On one Spark CPU, selective coordinate updates reduced integration time from 140.94 to 130.29 seconds in the recorded comparison. The 41 focused tests passed. This is a timing diagnostic on two sites. All production measurements continue using unmodified kernels.
