@@ -3629,3 +3629,7 @@ Both sets of [1,024 training prompts](tooth-combinations.md#can-the-two-encoding
 ## 2026-12-29 · Verify a paired comparison before opening responses
 
 The [combination scorer](tooth-combinations.md#compare-all-27-proposals) now checks both answer layouts, saved predictions and repeated inference. Synthetic table tests include a seam interaction, tied optima, a rejected optimum and failed angles. Both elimination orders produced identical solutions. Thirty-four tests passed on the Spark. Three checks of the real tables, submissions and grades await those stages.
+
+## 2026-12-29 · Connect the reinforcement decisions to the atoms
+
+The [Rim Responses reader](rim-responses.md) reproduced 606 scored proposals in 56 menus, all 18 selected drawings and their original grades. With the Spark’s raw files it also reconstructed positions, forces and ASE snapshots for all 150 saved whole-rim points. Synthetic tests exercise the separate starts of signed loads and the link from each release to its immediate predecessor. The release of the full archive awaits the remaining measurements.
