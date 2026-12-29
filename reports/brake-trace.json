@@ -1,0 +1,713 @@
+{
+  "version": "brake-trace-v1",
+  "dataset": "56798bb3d20317897c8b071003dec20313e74e6c87ba6fb7d194e1b42e7aa367",
+  "script": "4d566e296f7976ef76e6fc756a3a05e0d84b81b874965e3fea67e6413e4b8e41",
+  "reader": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+  "kernels": {
+    "speed": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1",
+    "contacts": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+    "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3"
+  },
+  "site": 4,
+  "letter": "E",
+  "installation": [
+    1,
+    0.12148328234803096,
+    -0.3544785814704481,
+    -0.6294443550690039,
+    0.013305144308810801,
+    -0.9465910261515955
+  ],
+  "design": [
+    0,
+    963,
+    81.45,
+    -5.35,
+    5
+  ],
+  "launches": 24,
+  "steps": 5706940,
+  "max_absolute_errors": {
+    "mean_speed_rad_ps": 1.0911410663894117e-15,
+    "mean_torque_pN_nm": 8.878942026058212e-11,
+    "power_nW": 2.4087398742267396e-12,
+    "uniform_eV": 6.838973831690964e-12,
+    "variable_eV": 6.888711823194171e-12,
+    "variable_share": 1.5248913243226525e-13,
+    "rms_deviation_rad_ps": 2.4615726124110893e-15
+  },
+  "comparisons": [
+    {
+      "id": "train.0004",
+      "drive": "speed",
+      "case": "warm_forward",
+      "steps": 33707,
+      "admissible": true,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.02,
+      "measured": {
+        "mean_speed_rad_ps": 0.009329785622150463,
+        "mean_torque_pN_nm": 752.655688538853,
+        "power_nW": 8.167679041536834,
+        "uniform_eV": 29.546123963147036,
+        "variable_eV": 4.820048547413148,
+        "variable_share": 0.14025561170456274,
+        "rms_deviation_rad_ps": 0.003768314254581754
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 5.377642775528102e-17,
+        "mean_torque_pN_nm": 4.092726157978177e-12,
+        "power_nW": 8.704148513061227e-14,
+        "uniform_eV": 3.375077994860476e-13,
+        "variable_eV": 3.197442310920451e-14,
+        "variable_share": 5.828670879282072e-16,
+        "rms_deviation_rad_ps": 3.903127820947816e-18
+      },
+      "max_drift_mismatch_rad": 8.777158687356401e-16
+    },
+    {
+      "id": "train.0004",
+      "drive": "speed",
+      "case": "warm_reverse",
+      "steps": 33707,
+      "admissible": true,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.02,
+      "measured": {
+        "mean_speed_rad_ps": 0.00932281281376006,
+        "mean_torque_pN_nm": 752.0931757317347,
+        "power_nW": 8.1603768570235,
+        "uniform_eV": 29.50197665195245,
+        "variable_eV": 4.833471324573889,
+        "variable_share": 0.14077204782294742,
+        "rms_deviation_rad_ps": 0.003773557570758592
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 4.85722573273506e-17,
+        "mean_torque_pN_nm": 4.092726157978177e-12,
+        "power_nW": 8.526512829121202e-14,
+        "uniform_eV": 3.126388037344441e-13,
+        "variable_eV": 4.263256414560601e-14,
+        "variable_share": 2.220446049250313e-16,
+        "rms_deviation_rad_ps": 1.431146867680866e-17
+      },
+      "max_drift_mismatch_rad": 1.7670327007168751e-15
+    },
+    {
+      "id": "train.0004",
+      "drive": "speed",
+      "case": "cold_forward",
+      "steps": 34760,
+      "admissible": true,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.02,
+      "measured": {
+        "mean_speed_rad_ps": 0.009050098663506026,
+        "mean_torque_pN_nm": 730.092685596017,
+        "power_nW": 7.9143482703450045,
+        "uniform_eV": 28.670005446875102,
+        "variable_eV": 5.670890492154456,
+        "variable_share": 0.1651351933922406,
+        "rms_deviation_rad_ps": 0.004024992325280532
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 8.847089727481716e-17,
+        "mean_torque_pN_nm": 7.389644451905042e-12,
+        "power_nW": 7.993605777301127e-15,
+        "uniform_eV": 5.719869022868806e-13,
+        "variable_eV": 5.364597654988756e-13,
+        "variable_share": 1.5792922525292852e-14,
+        "rms_deviation_rad_ps": 1.9255430583342559e-16
+      },
+      "max_drift_mismatch_rad": 8.763470634928772e-16
+    },
+    {
+      "id": "train.0004",
+      "drive": "speed",
+      "case": "cold_reverse",
+      "steps": 34760,
+      "admissible": true,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.02,
+      "measured": {
+        "mean_speed_rad_ps": 0.008889344960352291,
+        "mean_torque_pN_nm": 717.1243073253709,
+        "power_nW": 7.870912464636883,
+        "uniform_eV": 27.660540823881426,
+        "variable_eV": 6.4918841971523165,
+        "variable_share": 0.1900855998704076,
+        "rms_deviation_rad_ps": 0.004306503537223315
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 6.938893903907228e-17,
+        "mean_torque_pN_nm": 5.9117155615240335e-12,
+        "power_nW": 7.105427357601002e-14,
+        "uniform_eV": 4.405364961712621e-13,
+        "variable_eV": 7.460698725481052e-13,
+        "variable_share": 2.0122792321330962e-14,
+        "rms_deviation_rad_ps": 2.3418766925686896e-16
+      },
+      "max_drift_mismatch_rad": 1.7739444895664702e-15
+    },
+    {
+      "id": "train.0004",
+      "drive": "torque",
+      "case": "warm_forward",
+      "steps": 33708,
+      "admissible": false,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.02,
+      "measured": {
+        "mean_speed_rad_ps": 0.008402497439883081,
+        "mean_torque_pN_nm": 677.8491759861495,
+        "power_nW": 6.276953070223657,
+        "uniform_eV": 23.9648085462983,
+        "variable_eV": 2.445980976034299,
+        "variable_share": 0.09261294418957114,
+        "rms_deviation_rad_ps": 0.0026844044147960626
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 1.0408340855860843e-16,
+        "mean_torque_pN_nm": 8.29913915367797e-12,
+        "power_nW": 1.9539925233402755e-14,
+        "uniform_eV": 5.861977570020827e-13,
+        "variable_eV": 5.009326287108706e-13,
+        "variable_share": 1.9262369477246466e-14,
+        "rms_deviation_rad_ps": 2.96637714392034e-16
+      },
+      "max_drift_mismatch_rad": 8.789627012339984e-16
+    },
+    {
+      "id": "train.0004",
+      "drive": "torque",
+      "case": "warm_reverse",
+      "steps": 33708,
+      "admissible": false,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.02,
+      "measured": {
+        "mean_speed_rad_ps": 0.008257493596728987,
+        "mean_torque_pN_nm": 666.1513758618336,
+        "power_nW": 6.147623692132214,
+        "uniform_eV": 23.14481305885258,
+        "variable_eV": 2.721812607925564,
+        "variable_share": 0.10522488101033332,
+        "rms_deviation_rad_ps": 0.002831721365927014
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 1.0581813203458523e-16,
+        "mean_torque_pN_nm": 8.86757334228605e-12,
+        "power_nW": 8.79296635503124e-14,
+        "uniform_eV": 6.039613253960852e-13,
+        "variable_eV": 2.3447910280083306e-13,
+        "variable_share": 1.0574874309554616e-14,
+        "rms_deviation_rad_ps": 1.240327285323417e-16
+      },
+      "max_drift_mismatch_rad": 1.7724808166336148e-15
+    },
+    {
+      "id": "train.0004",
+      "drive": "torque",
+      "case": "cold_forward",
+      "steps": 33708,
+      "admissible": true,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.02,
+      "measured": {
+        "mean_speed_rad_ps": 0.008391542938296165,
+        "mean_torque_pN_nm": 676.9654506500625,
+        "power_nW": 6.132955675772297,
+        "uniform_eV": 23.90236249208021,
+        "variable_eV": 1.902546305309567,
+        "variable_share": 0.07372807709756422,
+        "rms_deviation_rad_ps": 0.002367494750860397
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 8.673617379884035e-18,
+        "mean_torque_pN_nm": 1.0231815394945443e-12,
+        "power_nW": 7.72715225139109e-14,
+        "uniform_eV": 5.684341886080802e-14,
+        "variable_eV": 2.6290081223123707e-13,
+        "variable_share": 9.284240043427872e-15,
+        "rms_deviation_rad_ps": 1.5569143196891844e-16
+      },
+      "max_drift_mismatch_rad": 8.836654281571543e-16
+    },
+    {
+      "id": "train.0004",
+      "drive": "torque",
+      "case": "cold_reverse",
+      "steps": 33708,
+      "admissible": false,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.02,
+      "measured": {
+        "mean_speed_rad_ps": 0.007987391760165016,
+        "mean_torque_pN_nm": 644.3616271999427,
+        "power_nW": 5.931056537885076,
+        "uniform_eV": 21.6554472686946,
+        "variable_eV": 3.299954518554376,
+        "variable_share": 0.13223407688192365,
+        "rms_deviation_rad_ps": 0.0031179947820660628
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 1.7694179454963432e-16,
+        "mean_torque_pN_nm": 1.4665602066088468e-11,
+        "power_nW": 1.7763568394002505e-15,
+        "uniform_eV": 9.734435479913373e-13,
+        "variable_eV": 9.627854069549358e-13,
+        "variable_share": 3.863576125695545e-14,
+        "rms_deviation_rad_ps": 4.211041237933699e-16
+      },
+      "max_drift_mismatch_rad": 1.761503269637199e-15
+    },
+    {
+      "id": "resolution.0004",
+      "drive": "speed",
+      "case": "warm_forward",
+      "steps": 134826,
+      "admissible": true,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.005,
+      "measured": {
+        "mean_speed_rad_ps": 0.009329773591651805,
+        "mean_torque_pN_nm": 752.6547955499509,
+        "power_nW": 8.167913308085295,
+        "uniform_eV": 29.54605080926768,
+        "variable_eV": 4.82110739680979,
+        "variable_share": 0.14028239890830507,
+        "rms_deviation_rad_ps": 0.0037687279419851
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 1.734723475976807e-17,
+        "mean_torque_pN_nm": 1.2505552149377763e-12,
+        "power_nW": 3.1441516057384433e-13,
+        "uniform_eV": 1.0658141036401503e-13,
+        "variable_eV": 1.2221335055073723e-12,
+        "variable_share": 3.0142555118573e-14,
+        "rms_deviation_rad_ps": 4.518954654919582e-16
+      },
+      "max_drift_mismatch_rad": 8.846581507713364e-16
+    },
+    {
+      "id": "resolution.0004",
+      "drive": "speed",
+      "case": "warm_reverse",
+      "steps": 134826,
+      "admissible": true,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.005,
+      "measured": {
+        "mean_speed_rad_ps": 0.00932285443379989,
+        "mean_torque_pN_nm": 752.0966108001011,
+        "power_nW": 8.15992494889702,
+        "uniform_eV": 29.502243104562574,
+        "variable_eV": 4.831303431841725,
+        "variable_share": 0.14071670186239083,
+        "rms_deviation_rad_ps": 0.003772711029669652
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 2.0643209364124004e-16,
+        "mean_torque_pN_nm": 1.7053025658242404e-11,
+        "power_nW": 3.3217872896784684e-13,
+        "uniform_eV": 1.3216094885137863e-12,
+        "variable_eV": 7.105427357601002e-14,
+        "variable_share": 3.635980405647388e-15,
+        "rms_deviation_rad_ps": 9.540979117872439e-18
+      },
+      "max_drift_mismatch_rad": 1.7728535111304067e-15
+    },
+    {
+      "id": "resolution.0004",
+      "drive": "speed",
+      "case": "cold_forward",
+      "steps": 139040,
+      "admissible": true,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.005,
+      "measured": {
+        "mean_speed_rad_ps": 0.009048550358649557,
+        "mean_torque_pN_nm": 729.9678554159364,
+        "power_nW": 7.911338908225489,
+        "uniform_eV": 28.660199421079568,
+        "variable_eV": 5.667638690841677,
+        "variable_share": 0.16510328067742316,
+        "rms_deviation_rad_ps": 0.004023837947228461
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 1.734723475976807e-18,
+        "mean_torque_pN_nm": 1.1368683772161603e-13,
+        "power_nW": 1.092459456231154e-13,
+        "uniform_eV": 1.4210854715202004e-14,
+        "variable_eV": 4.547473508864641e-13,
+        "variable_share": 1.099120794378905e-14,
+        "rms_deviation_rad_ps": 1.6046192152785466e-16
+      },
+      "max_drift_mismatch_rad": 8.858202799749693e-16
+    },
+    {
+      "id": "resolution.0004",
+      "drive": "speed",
+      "case": "cold_reverse",
+      "steps": 139040,
+      "admissible": true,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.005,
+      "measured": {
+        "mean_speed_rad_ps": 0.008863439125043327,
+        "mean_torque_pN_nm": 715.0344964962094,
+        "power_nW": 7.730752680484158,
+        "uniform_eV": 27.49955872848992,
+        "variable_eV": 6.044703447289631,
+        "variable_share": 0.18020081692702056,
+        "rms_deviation_rad_ps": 0.004155534606756194
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 2.0816681711721685e-17,
+        "mean_torque_pN_nm": 1.5916157281026244e-12,
+        "power_nW": 5.5067062021407764e-14,
+        "uniform_eV": 1.2434497875801753e-13,
+        "variable_eV": 1.1723955140041653e-13,
+        "variable_share": 2.192690473634684e-15,
+        "rms_deviation_rad_ps": 1.0321604682062002e-16
+      },
+      "max_drift_mismatch_rad": 1.760014185715926e-15
+    },
+    {
+      "id": "resolution.0004",
+      "drive": "torque",
+      "case": "warm_forward",
+      "steps": 134826,
+      "admissible": false,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.005,
+      "measured": {
+        "mean_speed_rad_ps": 0.008562349028479788,
+        "mean_torque_pN_nm": 690.7448497168515,
+        "power_nW": 6.379355087883735,
+        "uniform_eV": 24.885311710898375,
+        "variable_eV": 1.9563426123695855,
+        "variable_share": 0.07288457666611517,
+        "rms_deviation_rad_ps": 0.002400732887583875
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 3.122502256758253e-17,
+        "mean_torque_pN_nm": 2.6147972675971687e-12,
+        "power_nW": 1.8030021919912542e-13,
+        "uniform_eV": 1.8118839761882555e-13,
+        "variable_eV": 9.414691248821327e-13,
+        "variable_share": 3.300137940698278e-14,
+        "rms_deviation_rad_ps": 5.707240235963695e-16
+      },
+      "max_drift_mismatch_rad": 8.832385235517382e-16
+    },
+    {
+      "id": "resolution.0004",
+      "drive": "torque",
+      "case": "warm_reverse",
+      "steps": 134826,
+      "admissible": false,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.005,
+      "measured": {
+        "mean_speed_rad_ps": 0.008305120232693189,
+        "mean_torque_pN_nm": 669.9935973096592,
+        "power_nW": 6.1435017501449645,
+        "uniform_eV": 23.412569471651658,
+        "variable_eV": 2.436712789650837,
+        "variable_share": 0.09426616820609765,
+        "rms_deviation_rad_ps": 0.0026793136457649064
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 1.2836953722228372e-16,
+        "mean_torque_pN_nm": 1.0459189070388675e-11,
+        "power_nW": 3.5349501104064984e-13,
+        "uniform_eV": 7.283063041541027e-13,
+        "variable_eV": 7.567280135845067e-13,
+        "variable_share": 2.385591724163305e-14,
+        "rms_deviation_rad_ps": 3.638582490861353e-16
+      },
+      "max_drift_mismatch_rad": 1.7710510250186495e-15
+    },
+    {
+      "id": "resolution.0004",
+      "drive": "torque",
+      "case": "cold_forward",
+      "steps": 134826,
+      "admissible": true,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.005,
+      "measured": {
+        "mean_speed_rad_ps": 0.008444881377624941,
+        "mean_torque_pN_nm": 681.2684578334515,
+        "power_nW": 6.177986506782904,
+        "uniform_eV": 24.20718771889,
+        "variable_eV": 1.78719195497942,
+        "variable_share": 0.06875301420545057,
+        "rms_deviation_rad_ps": 0.0022945999773382095
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 5.898059818321144e-17,
+        "mean_torque_pN_nm": 4.320099833421409e-12,
+        "power_nW": 1.7674750552032492e-13,
+        "uniform_eV": 3.161915174132446e-13,
+        "variable_eV": 4.263256414560601e-13,
+        "variable_share": 1.4432899320127035e-14,
+        "rms_deviation_rad_ps": 3.226585665316861e-16
+      },
+      "max_drift_mismatch_rad": 8.849190369190907e-16
+    },
+    {
+      "id": "resolution.0004",
+      "drive": "torque",
+      "case": "cold_reverse",
+      "steps": 134826,
+      "admissible": false,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.005,
+      "measured": {
+        "mean_speed_rad_ps": 0.007969389544600207,
+        "mean_torque_pN_nm": 642.9094124766455,
+        "power_nW": 5.920593390030357,
+        "uniform_eV": 21.557944141452925,
+        "variable_eV": 3.3534331019384744,
+        "variable_share": 0.13461452047289307,
+        "rms_deviation_rad_ps": 0.003143157966680737
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 2.220446049250313e-16,
+        "mean_torque_pN_nm": 1.7848833522293717e-11,
+        "power_nW": 2.7000623958883807e-13,
+        "uniform_eV": 1.2008172234345693e-12,
+        "variable_eV": 6.394884621840902e-14,
+        "variable_share": 8.715250743307479e-15,
+        "rms_deviation_rad_ps": 4.380176776841438e-17
+      },
+      "max_drift_mismatch_rad": 1.773504032433898e-15
+    },
+    {
+      "id": "quarter.0004",
+      "drive": "speed",
+      "case": "warm_forward",
+      "steps": 539304,
+      "admissible": true,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.00125,
+      "measured": {
+        "mean_speed_rad_ps": 0.009329772833442199,
+        "mean_torque_pN_nm": 752.6547392292737,
+        "power_nW": 8.167927733457466,
+        "uniform_eV": 29.546046197215016,
+        "variable_eV": 4.821172704786722,
+        "variable_share": 0.14028405145421616,
+        "rms_deviation_rad_ps": 0.0037687534558516434
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 2.7582103268031233e-16,
+        "mean_torque_pN_nm": 2.205524651799351e-11,
+        "power_nW": 5.027089855502709e-13,
+        "uniform_eV": 1.7408297026122455e-12,
+        "variable_eV": 3.694822225952521e-13,
+        "variable_share": 2.1371793224034263e-15,
+        "rms_deviation_rad_ps": 1.452830911130576e-16
+      },
+      "max_drift_mismatch_rad": 8.863564518305812e-16
+    },
+    {
+      "id": "quarter.0004",
+      "drive": "speed",
+      "case": "warm_reverse",
+      "steps": 539304,
+      "admissible": true,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.00125,
+      "measured": {
+        "mean_speed_rad_ps": 0.009322857278940251,
+        "mean_torque_pN_nm": 752.0968451665553,
+        "power_nW": 8.159898447192786,
+        "uniform_eV": 29.502261301448286,
+        "variable_eV": 4.831173726884394,
+        "variable_share": 0.1407133810787533,
+        "rms_deviation_rad_ps": 0.0037726603746067017
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 1.0772632785815972e-15,
+        "mean_torque_pN_nm": 8.742517820792273e-11,
+        "power_nW": 5.737632591262809e-13,
+        "uniform_eV": 6.838973831690964e-12,
+        "variable_eV": 4.423128530106624e-12,
+        "variable_share": 1.387223669269133e-13,
+        "rms_deviation_rad_ps": 1.7464328594396505e-15
+      },
+      "max_drift_mismatch_rad": 1.7748016869090916e-15
+    },
+    {
+      "id": "quarter.0004",
+      "drive": "speed",
+      "case": "cold_forward",
+      "steps": 556157,
+      "admissible": true,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.00125,
+      "measured": {
+        "mean_speed_rad_ps": 0.009048466721369178,
+        "mean_torque_pN_nm": 729.9611129001745,
+        "power_nW": 7.9111834720301655,
+        "uniform_eV": 28.659669785944125,
+        "variable_eV": 5.6674938777438015,
+        "variable_share": 0.16510230595424955,
+        "rms_deviation_rad_ps": 0.00402378652766511
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 5.0133508455729725e-16,
+        "mean_torque_pN_nm": 3.944933268940076e-11,
+        "power_nW": 2.3074875343809254e-12,
+        "uniform_eV": 3.1299407510232413e-12,
+        "variable_eV": 6.888711823194171e-12,
+        "variable_share": 1.5248913243226525e-13,
+        "rms_deviation_rad_ps": 2.4615726124110893e-15
+      },
+      "max_drift_mismatch_rad": 8.848743462226182e-16
+    },
+    {
+      "id": "quarter.0004",
+      "drive": "speed",
+      "case": "cold_reverse",
+      "steps": 556157,
+      "admissible": true,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.00125,
+      "measured": {
+        "mean_speed_rad_ps": 0.008864041933334121,
+        "mean_torque_pN_nm": 715.0831310645868,
+        "power_nW": 7.730563594676793,
+        "uniform_eV": 27.50329955873508,
+        "variable_eV": 6.040142160853712,
+        "variable_share": 0.18006924308325742,
+        "rms_deviation_rad_ps": 0.004153966430369517
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 1.0911410663894117e-15,
+        "mean_torque_pN_nm": 8.878942026058212e-11,
+        "power_nW": 2.4087398742267396e-12,
+        "uniform_eV": 6.803446694902959e-12,
+        "variable_eV": 3.6486369481281145e-12,
+        "variable_share": 5.265232694284805e-14,
+        "rms_deviation_rad_ps": 1.2620113287731272e-15
+      },
+      "max_drift_mismatch_rad": 1.7749914222892765e-15
+    },
+    {
+      "id": "quarter.0004",
+      "drive": "torque",
+      "case": "warm_forward",
+      "steps": 539304,
+      "admissible": true,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.00125,
+      "measured": {
+        "mean_speed_rad_ps": 0.008673240656211521,
+        "mean_torque_pN_nm": 699.6907428415,
+        "power_nW": 6.48837940139049,
+        "uniform_eV": 25.53406899327217,
+        "variable_eV": 1.7663139782157273,
+        "variable_share": 0.06469923810447782,
+        "rms_deviation_rad_ps": 0.002281157838231895
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 3.122502256758253e-17,
+        "mean_torque_pN_nm": 2.9558577807620168e-12,
+        "power_nW": 4.147793219999585e-13,
+        "uniform_eV": 2.0250467969162855e-13,
+        "variable_eV": 1.538325022920617e-12,
+        "variable_share": 5.22221155208058e-14,
+        "rms_deviation_rad_ps": 1.0417014473240727e-15
+      },
+      "max_drift_mismatch_rad": 8.850088224114996e-16
+    },
+    {
+      "id": "quarter.0004",
+      "drive": "torque",
+      "case": "warm_reverse",
+      "steps": 539304,
+      "admissible": false,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.00125,
+      "measured": {
+        "mean_speed_rad_ps": 0.008331854733593087,
+        "mean_torque_pN_nm": 672.1503367510203,
+        "power_nW": 6.236193603815337,
+        "uniform_eV": 23.563544149367534,
+        "variable_eV": 2.675746609741978,
+        "variable_share": 0.10197480695292944,
+        "rms_deviation_rad_ps": 0.002807655864525697
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 1.0928757898653885e-16,
+        "mean_torque_pN_nm": 8.981260180007666e-12,
+        "power_nW": 3.810285420513537e-13,
+        "uniform_eV": 6.181721801112872e-13,
+        "variable_eV": 2.220446049250313e-12,
+        "variable_share": 7.839562332634387e-14,
+        "rms_deviation_rad_ps": 1.1986939218999737e-15
+      },
+      "max_drift_mismatch_rad": 1.7727738900333648e-15
+    },
+    {
+      "id": "quarter.0004",
+      "drive": "torque",
+      "case": "cold_forward",
+      "steps": 539304,
+      "admissible": true,
+      "load_pn_nm": 751.9028023560239,
+      "step_limit_ps": 0.00125,
+      "measured": {
+        "mean_speed_rad_ps": 0.008238482072394096,
+        "mean_torque_pN_nm": 664.6177443481309,
+        "power_nW": 6.0213706905759325,
+        "uniform_eV": 23.038363995210837,
+        "variable_eV": 2.2970419199837764,
+        "variable_share": 0.09066528981902565,
+        "rms_deviation_rad_ps": 0.0026013922593485215
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 8.326672684688674e-17,
+        "mean_torque_pN_nm": 7.16227077646181e-12,
+        "power_nW": 2.913225216616411e-13,
+        "uniform_eV": 4.831690603168681e-13,
+        "variable_eV": 7.425171588693047e-13,
+        "variable_share": 2.4924506902834764e-14,
+        "rms_deviation_rad_ps": 5.169475958410885e-16
+      },
+      "max_drift_mismatch_rad": 8.863877920496296e-16
+    },
+    {
+      "id": "quarter.0004",
+      "drive": "torque",
+      "case": "cold_reverse",
+      "steps": 539304,
+      "admissible": false,
+      "load_pn_nm": -751.9028023560239,
+      "step_limit_ps": 0.00125,
+      "measured": {
+        "mean_speed_rad_ps": 0.007968639207199374,
+        "mean_torque_pN_nm": 642.8488851313219,
+        "power_nW": 5.919279538225173,
+        "uniform_eV": 21.55388500562395,
+        "variable_eV": 3.351964099656165,
+        "variable_share": 0.13458541748514563,
+        "rms_deviation_rad_ps": 0.0031424694364926365
+      },
+      "absolute_errors": {
+        "mean_speed_rad_ps": 1.2663481374630692e-16,
+        "mean_torque_pN_nm": 1.000444171950221e-11,
+        "power_nW": 4.742872761198669e-13,
+        "uniform_eV": 6.785683126508957e-13,
+        "variable_eV": 1.3180567748349858e-12,
+        "variable_share": 4.213296378452469e-14,
+        "rms_deviation_rad_ps": 5.668208957754217e-16
+      },
+      "max_drift_mismatch_rad": 1.7712949705074588e-15
+    }
+  ]
+}

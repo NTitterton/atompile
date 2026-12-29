@@ -3145,3 +3145,9 @@ The [full atomistic test](body-response.md#did-the-better-spring-score-predict-t
 ## 2026-12-29 · Trace the six original spoke connections
 
 The [six protected sections](body-topology.md#where-did-the-spokes-go) each contain 24 carbon atoms. All 241 unique qualifying shapes from the fixed map retained direct paths from four of these sections to the hub. Of the 205 from the updated maps, 204 retained all six and one retained five. The outside rim kept all shapes connected. The calculation repeated from the six public proposal histories and all nine checks passed. This analysis followed selection and did not change any choice.
+
+## 2026-12-29 · Measure actual brake torque and power
+
+The [brake calculation](brake.md) recovered all 30,432 training launches from three public tables. On the 501 steady-torque starts from rest that passed over 16 pitches at 1.25 fs, the median mean output torque was 90.35% of the setting. Among the 1,386 moving starts that passed with prescribed speed, variations in speed accounted for 16.42% of total brake energy. No pass criteria changed.
+
+The [trajectory check](../reports/brake-trace.json) independently summed brake impulses on 24 starts and repeated all 5,706,940 steps on the Spark. It matched the net-angle calculation to within 0.00000000009 pN nm on average torque. The 21 focused tests passed. The GPT-OSS prefix calculation also completed and verified 534,152 prompt tokens. Training simulations are still in progress.

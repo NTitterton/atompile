@@ -107,6 +107,8 @@ The [continuous measurements](../reports/step-response.json) link each pair of p
 | Peak reaction, nN | 0.028 | 1.452 |
 | Brake work, eV | 0.225 | 0.832 |
 
+The [brake calculation](brake.md) also separates work at uniform output speed from the contribution of speed variation. Its torque values come from actual shaft travel.
+
 ### Did a longer run just give the motor time to settle?
 
 Both slow starts and new failures appeared. In the same 48-pitch run at 1.25 fs, 207 of 1,512 torque starts missed the speed band over pitches 8–16 but met it over pitches 24–48. Another 177 moved out of the band. At 5 fs the counts were 231 and 183. At the finer step, 198 starts first crossed the 8 nN reaction limit after pitch 16, 202 first crossed the clearance limit late and seven first crossed the phase limit late. One launch may cross several limits.
