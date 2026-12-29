@@ -235,6 +235,37 @@ To reproduce the four score comparisons on CPU with the release files from this 
 python scripts/workshop/check_shim_batches.py score --download --verify
 ```
 
+### Where do the batches first differ?
+
+A [follow-up trace](../reports/shim-prefix.json) compared the first eight Shims requests through the first 35 blocks. It counts a position as changed if **any** component of its vector differs. These counts detect numerical differences well before deciding which letter to emit.
+
+| Change to the original batch | Real positions checked | After attention in block 1 | Different sets of experts in block 1 | After block 1 |
+| --- | ---: | ---: | ---: | ---: |
+| Reverse the eight rows, then align them again | 2,771 | 0 | 0 | 0 |
+| Replace the padding after each prompt with the token A | 2,771 | 0 | 0 | 316 |
+| Keep the first prompt, replace the other seven with later prompts | 346 | 0 | 0 | 32 |
+| Keep the first prompt, repeat it in all seven other slots | 346 | 0 | 0 | 48 |
+| Process each prompt individually | 2,771 | 2,771 | 48 | 2,771 |
+
+Reversing the batch left real positions identical at all 35 blocks. Replacing the padding changed every real position by the eighth block. Processing a single prompt already gave a different result at the first attention calculation. By block 35, 849 positions had different expert sets between the single and original batches. Feeding each isolated block the original batched inputs reduced that last count to 35. Earlier differences propagate through subsequent blocks.
+
+**Why can a masked token matter?** In this implementation, attention masks out future positions. The feed-forward step still routes the padding through experts. An expert is a small neural network applied to a subset of tokens. The implementation processes tokens for each expert together. Changing the assignment of other tokens changes the work grouped into those matrix products.
+
+We ran a [separate intervention on the first block](../reports/shim-dispatch.json). The expert inputs, assignments and mixture weights of the 2,771 real positions were identical in both versions immediately before the experts ran. We exchanged the assignments at the 301 padding positions while holding their hidden values and mixture weights fixed.
+
+- Changing **only the padding assignments** reproduced the other version's expert output exactly on every real position. It accounted for all 316 changed positions and all 58,582 changed components after the residual connection. The norm of that change was 0.0246% of the original block output norm.
+- Changing **only values and mixture weights** at those positions while holding all expert assignments fixed changed no real output.
+- Omitting the padding from that expert calculation made the two versions agree. This produced another numerical result, differing at 174 positions from the original padded calculation.
+
+The result localizes one effect to expert grouping on this hardware. It does not explain the difference in attention when batch size changes or establish that another implementation behaves the same way. A fixed prompt width, padding token and batch size all matter for replay. No true answer was used as padding. We did not change the published Shims implementation.
+
+Both scripts require the same GPU stack and model revision as the batch check. Both reports reproduced on a second run on the Spark.
+
+```sh
+python scripts/workshop/probe_shim_prefix.py --verify
+python scripts/workshop/shim_dispatch.py --verify
+```
+
 ## Run the mechanical panels
 
 The [schedule](../src/nanollm/workshop/shims.py) checks both independent draws against each other and the [earlier installation lists](../src/nanollm/workshop/two_drives.py). The repeats keep their original decisions and use the first 32 and 48 test installations. Each design at each site requires eight launches. When the rounded correction is zero in both directions the two corresponding action letters share the same measurements.

@@ -1,0 +1,63 @@
+{
+  "source": "c792be07ddc067b43f19d42e11261629ca6ce5f6cddc7e11f839f53da5e38ced",
+  "reference": "98c77ba8360acd979e4c60c1d44cd0635f712876c3815f86f7395bf97dcf0174",
+  "kept": 2771,
+  "outside": 301,
+  "outside_ids_changed": 301,
+  "outside_values_changed": 301,
+  "raw": {
+    "alternate": {
+      "rows": 316,
+      "entries": 133287,
+      "max": 0.125,
+      "relative": 0.0005466830517649756
+    },
+    "values_only": {
+      "rows": 0,
+      "entries": 0,
+      "max": 0.0,
+      "relative": 0.0
+    },
+    "ids_only": {
+      "rows": 316,
+      "entries": 133287,
+      "max": 0.125,
+      "relative": 0.0005466830517649756
+    },
+    "unpad": {
+      "rows": 174,
+      "entries": 75621,
+      "max": 0.125,
+      "relative": 0.00039865824784481393
+    }
+  },
+  "block": {
+    "alternate": {
+      "rows": 316,
+      "entries": 58582,
+      "max": 0.25,
+      "relative": 0.000246206489370563
+    },
+    "values_only": {
+      "rows": 0,
+      "entries": 0,
+      "max": 0.0,
+      "relative": 0.0
+    },
+    "ids_only": {
+      "rows": 316,
+      "entries": 58582,
+      "max": 0.25,
+      "relative": 0.000246206489370563
+    },
+    "unpad": {
+      "rows": 174,
+      "entries": 33032,
+      "max": 0.125,
+      "relative": 0.0001391598415375939
+    }
+  },
+  "routing_matches_alternate": true,
+  "values_match_original": true,
+  "unpadded_equal": true
+}

@@ -3037,3 +3037,9 @@ We tested ties, duplicate actions, the difference between an offered and an inst
 The Spark twice reproduced the four paths in the [batch check](shims.md#what-changed-in-single-request-serving). Processing one request at a time changed 158 of the 768 self-play choices, including 60, 53 and 45 per seed. They touched 101 sites. Processing only the final block one prompt at a time changed four choices. The complete one-prompt route matched the earlier stand-alone example on the first site.
 
 On the same physical measurements the self-play score increased from 0.41089 to 0.41390 in single-request serving. The difference from supervision was still negative at −0.00814 (paired 90% interval −0.01481 to −0.00203). Eight site and seed pairs lost an all-eight success, nine gained one. The [choices](../reports/shim-batches.json) and [score comparisons](../reports/shim-batch-scores.json) leave the primary deployment fixed. No extra simulations, training or cloud charges.
+
+## 2026-12-29 · Separate batch width from padding in the frozen model
+
+The [prefix trace](shims.md#where-do-the-batches-first-differ) tested the first eight Shims prompts on the Spark. Reversing row order left every measured real position identical. Replacing the right padding changed 316 of 2,771 real positions after the first block, with no change in their attention outputs or expert assignments there. Processing them one prompt at a time also changed the first attention output.
+
+A [first-block intervention](../scripts/workshop/shim_dispatch.py) exchanged just the expert assignments at 301 padding positions and reproduced the full padding change on real tokens. Changing just their values and weights with fixed assignments changed none of those outputs. These tests isolate an effect of grouping in this stack. They do not generalize to every cause of numerical drift. Both GPU reports matched second runs on the same Spark, and all 28 focused CPU checks passed.
