@@ -3339,3 +3339,7 @@ Twenty-five Spark tests passed for [Small Rim and the shared cycle code](small-r
 ## 2026-12-29 · Connect the cuts to the individual forces
 
 The [Elastic Gears reader](elastic-gears.md) recovered 108 equilibrium points on the twelve lightweight finalists and eleven calibration states from the two relaxation paths. Each point includes the three positions and three internal force components in the finished drawing order. The search reader restored all 3,072 thinning proposals and 8,543 attempts to exchange material. The 47 focused Spark tests also cover a partial calculation and synthetic actions on the real repair openings. The full release still needs the measured repair and sector comparisons.
+
+## 2026-12-29 · Reproduce the exported Sectors players
+
+[Both full GPU replays](sectors.md#what-survived-export) on the same Spark reproduced every recorded model score and action in both menu orders. The package contains all twelve adapters. The CPU reader reconstructed 10,049 different carbon drawings. With that check complete, we started [Regrow](regrow.md) on the Spark. Each of the 30 paths begins with one of the two known deflection failures.

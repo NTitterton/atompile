@@ -1,0 +1,25 @@
+{
+  "model": "45312ba2e0afb58a03e8ab9f45c0047a570bba70dd5fa7b1160cae2debaaa93a",
+  "choices": "e3b56e091ba9e3a47c5ef79ebff17f564213b0711eb6f1a4bee99102e8cf4d62",
+  "script": "49420a479e5ba8710e2ca96cb2e0adc4a93051be3f2289d40bf5b79285409162",
+  "loader": "4b1fb0d114537e68037cc3a5667dbea2c1a73102b9a4a55727bf420ca3fea611",
+  "inference": "1ce92d227284b20a97a77788514cea7964ff101cf37aff6660616f8eb8c48987",
+  "rows": 440,
+  "checks": {
+    "ordered": {
+      "decisions": 5720,
+      "logits": 40480,
+      "policies": 13,
+      "inputs": "89f86f4410e801954b3debc1fe7323f4494e22ac55eb3c3fd2a6317a8689d64e",
+      "activations": "1324ec9ad9f63636cea589062e06d3f7fce84bcf1eef363cc76ee82a69730a5e"
+    },
+    "relabelled": {
+      "decisions": 5720,
+      "logits": 40480,
+      "policies": 13,
+      "inputs": "9f87ee2de78c37d466b0c6618f2e4907402490a3b1d2f68f21b53e5a7dcd34fb",
+      "activations": "755dc089f76e428650ac1fa1d6d43c4cc36582bd800cfd29384fca455c3bd499"
+    }
+  },
+  "example": "eeca87778e5899925606595824b403d330fecbcab2a3811f518e32fe662659a0"
+}

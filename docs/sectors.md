@@ -263,3 +263,21 @@ To check this report from the public decisions and measurements, run the followi
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/workshop/sector_report.py \
   --seal e3b56e091ba9e3a47c5ef79ebff17f564213b0711eb6f1a4bee99102e8cf4d62 --verify
 ```
+
+## What survived export?
+
+Two processes on the original DGX Spark rebuilt the prefix from the GPT-OSS-120B checkpoint and loaded the exported weights. [Both orders](../reports/sector-players-replay.json) reproduced all 80,960 restricted logits and 11,440 model decisions exactly. The one-request example also matched. These are repeats on the same hardware and software. Reproducing a choice does not establish that it was a good edit.
+
+The [dataset check](../reports/sectors-audit.json) recovered 10,049 distinct geometries in 10,052 measured positions across the training and test games. Its 13,640 decision records also include the five controls in the original order. The [CPU check](../reports/sector-players-audit.json) recovered all three training histories, checked each projection and rebuilt the grades. The [data](../reports/sectors-dataset.json) and [adapter](../reports/sector-players-export.json) receipts identify the exact files.
+
+With both archives in `artifacts/experiments` and the original base checkpoint in the configured checkpoint directory, run the following commands. Use the original CUDA stack for the final command.
+
+```sh
+python scripts/workshop/pack_sectors.py audit --verify \
+  --sha256 2a215ebe99446458a2c0132cacb6a00b7a3c861aa8e57d7396d7c87987c6aeac
+python scripts/workshop/export_sectors.py audit --verify \
+  --model-sha256 45312ba2e0afb58a03e8ab9f45c0047a570bba70dd5fa7b1160cae2debaaa93a
+python scripts/workshop/replay_sectors.py \
+  --model-sha256 45312ba2e0afb58a03e8ab9f45c0047a570bba70dd5fa7b1160cae2debaaa93a \
+  --verify reports/sector-players-replay.json
+```
