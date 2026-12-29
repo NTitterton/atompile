@@ -84,3 +84,15 @@ Build [the checked contact library](../AGENTS.md#which-native-code-do-i-need) be
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python scripts/workshop/tooth_loading.py --verify
 ```
+
+### How many local loads were needed?
+
+At 240 angles exactly three teeth had a variable region within interaction range for some code and lag. At the remaining 16 angles two teeth did. This counts only the **variable atoms**. The shared material on the entire drawing contributes at each angle. The broader initial estimate counted teeth that might enter range based solely on their distances to the driver axis.
+
+There are $2(240 × 4^3 + 16 × 4^2) = 31,232$ local readings. All had a valid stationary solution at this resolution. Every assignment to the sixteen teeth uses two entries per angle. The whole [library](../reports/tooth-loading.json.gz) fits in 37,569 compressed bytes, plus the [report](../reports/tooth-loading.json). Both builds on the Spark agreed.
+
+The [selection](../src/nanollm/workshop/tooth_patterns.py) uses both elimination orders on that same library. For periods 1 through 8 it also sums every entry for every repeated pattern, sorts the results and checks the minimum directly. The finished drawings must pass the carbon and cap checks and retain the expected inertia and identity in later tests. Use the SHA-256 of the table report to repeat that calculation.
+
+```sh
+python scripts/workshop/tooth_patterns.py --seal 9b45119b519bde5d5bafa5d504ec525f0c99d7f1466c44b1a554177a90dad151 --verify
+```

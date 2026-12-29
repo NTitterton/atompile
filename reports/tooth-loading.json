@@ -1,0 +1,30 @@
+{
+  "version": "tooth-loading-1",
+  "specification": "6ac8b30fbd6c4d8190efb0eb3b3724a3ef0d0f1e9ae9118074dd8d82c70fb9f6",
+  "inventory": "a9fca97a940e2d83ed0a004a065e94daed23bebb1626ab7893a46c787da5e777",
+  "sources": {
+    "nanollm.workshop.mixed_teeth": "e2759e24c25d5284fdda31a53a14c17d22be26dc1acbd917309ca06263b24f39",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.mechanics": "b1f545ad4940f39dad5a312ea46db8950f4884b28796919ab7a28fbb275505e5",
+    "nanollm.gears.parts": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+    "atompile.tooth_patterns": "ee5f9d61f04e5ad07b9c6d07e6831b06b1027e222e58a78018c4a7ee7c5bc4de",
+    "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+    "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866",
+    "loading": "1d0b94b81947e01231ebc7c01783518967e151617485f79533b26379bc2f5a06"
+  },
+  "signs": [
+    1,
+    -1
+  ],
+  "ticks_per_pN_nm": 1000,
+  "angles": 256,
+  "sizes": {
+    "2": 16,
+    "3": 240
+  },
+  "local_readings": 31232,
+  "stops": {},
+  "tables_sha256": "617edc7dfdb7ff100c06c8182f97783215c17494e6935e2f34076ce4a36df4ac",
+  "archive": "f17d9d5f0396a4b344bff3b608fee7a0f0b9413e9cfbcca6b4427a8f891218dd"
+}

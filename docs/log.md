@@ -3383,3 +3383,7 @@ Two of 42 first-pass free-rim measurements ended at the invalid-coordinate or di
 ## 2026-12-29 · Search across tooth boundaries
 
 The [stationary solver](mixed-teeth.md#how-to-repeat-the-stationary-search) accumulates signed torque errors at each sampled angle, including contacts involving both ends of the code string. Its optimizer keeps all three comparisons exact and handles the balance restriction by splitting the remaining search if necessary. With synthetic torque curves the floating point midpoint initially missed exact zero by a rounding error. We set it explicitly before using the solver. All 35 checks passed on the Spark, including comparison with enumeration on 65,536 assignments and two elimination orders.
+
+## 2026-12-29 · Resolve all local contacts before choosing a tooth pattern
+
+Each of the 256 fixed driver angles depended on two or three of the editable tooth regions. The shared geometry is included throughout. Both independent builds returned identical [integer torque errors](mixed-teeth.md#how-many-local-loads-were-needed) for all 31,232 signed local assignments. This covers the stationary objective only. The choice of teeth, the whole-assembly refinement and the launch tests remain separate. The selection and search tests passed on 25 cases.
