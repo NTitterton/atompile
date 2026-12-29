@@ -96,7 +96,7 @@ do
 done
 ```
 
-The [free-rim check](rim-arcs.md) uses the lightest pass, its parent and the previous lightest passing pair. It releases the outer constraint and applies load separately to all eight sectors.
+The [free-rim check](rim-arcs.md#what-changed-when-we-released-the-rim) changed the result. The five chains increased local stiffness by 2.04–9.09% over the parent. Even so, all eight sectors exceeded the deflection limit on both the reinforced design and the previous lightest pass. All recovered when the load came off.
 
 ## What did a wider travel limit change?
 

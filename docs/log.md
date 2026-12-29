@@ -3753,3 +3753,7 @@ The [geometric calculation](angle-transfer.md#how-many-teeth-can-affect-an-angle
 ## 2026-12-29 · Recover the whole-gear scores before changing the angle spacing
 
 The [new reader and grader](angle-transfer.md#how-to-read-the-comparison) recover all 480 published assignments and summaries under a synthetic copy of the original grid. Both directions of optimization on the first original test mounting also recovered all 15 answers. On the Spark 23 tests passed and two await complete files. The primary comparison excludes every original angle.
+
+## 2026-12-29 · Test the flexible rim one sector at a time
+
+On [three bodies](rim-arcs.md#what-changed-when-we-released-the-rim) the first measurement and reverse-order repeat agreed on all 195 saved states. All 96 releases recovered. None of the 24 sectors met the deflection range. The five added chains increased stiffness against the parent in every sector. The reinforced follower still reached 118.02–165.23 millidegrees under the local force test. The benchmark plan now separates deflection and recovery. On the Spark 26 tests passed, with two additional checks waiting on a different recovery panel.
