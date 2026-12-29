@@ -3527,3 +3527,7 @@ The Spark reproduced 38,016,416 signed local measurements at 64 training placeme
 ## 2026-12-29 · Freeze the complete gear comparisons
 
 The [Whole Pattern scoring code](whole-pattern.md#score-every-proposal) uses the maximum tested cost for the main comparison, then measures how well a trained opponent identifies that load. Summing the paired integer losses by register, displacement or seed must give the same result. On the Spark, 71 focused tests passed before training or collecting new submissions.
+
+## 2026-12-29 · Plan a new search at finer angles
+
+After the earlier [reversal](mixed-teeth.md#what-happened-between-the-sampled-angles), [Angular resolution](angular-resolution.md) fixes five nested search grids and a separate 4,096-angle comparison on the midpoints of the finest grid. No drawing will be changed after the midpoint run. Reuse the original balance exclusions, signs, mass and envelope. Use a finer lag solver consistently. Compare the two primary winners on both signed loads and test the same gears at two other loads.

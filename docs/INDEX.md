@@ -39,6 +39,7 @@
 | [Flexible teeth in contact](loaded-mesh.md) | Check whether a pattern that reduces torque variation on rigid bodies keeps the advantage after both gears deform together. |
 | [Minimum follower diameter](small-rim.md) | Can any of nine smaller tooth shapes meet the same deflection and recovery requirements? Do the gears engage when they return to the drive? |
 | [Designing all sixteen teeth](whole-pattern.md) | Can a model choose an entire pattern at once and withstand a second model's choice of load? |
+| [Angular resolution](angular-resolution.md) | Can an irregular gear still win on unseen angles if we choose the teeth using a finer grid? |
 | [Individual tooth shapes](mixed-teeth.md) | An [irregular pattern](mixed-teeth.md#did-a-repeating-pattern-win) reduced stationary torque error by 3.09% against a uniform tooth on the search grid. [Quadrupling the angles](mixed-teeth.md#what-happened-between-the-sampled-angles) reversed that result to 5.24% more error. |
 | [Five Loads](five-loads.md) | Which of twelve pairs can deliver the most torque within a common mass, space and energy budget? |
 | [Brake torque and power](brake.md) | Recover the mean resisting torque and the share of brake work due to changes in output speed. |

@@ -1,0 +1,41 @@
+{
+  "version": "angular-resolution-1",
+  "mixed": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+  "earlier_check": "1d2294cb159239f713c4e0c97d2f15c9711f2a1bed4225428d032bb76ef4b671",
+  "inventory": "879b616b35d4786737635a6bbb2a2178b6fa9a36147ffd9d6da0c87d803b5f17",
+  "note": "Follow-up after the 16-angle selection failed at finer resolution. Equal mass and identical support conditions, four cuts per tooth and the same cap, axial, drift and equilibrium rules as Mixed Teeth. Earlier results on 16, 32 and 64 angles per pitch are public.",
+  "driver_pitches": 16,
+  "per_pitch": [
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "periods": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "lag_samples": 1401,
+  "torques_pN_nm": [
+    925,
+    -925
+  ],
+  "transfer_pN_nm": [
+    750,
+    -750,
+    1100,
+    -1100
+  ],
+  "phase_denominator": 512,
+  "holdout_numerators": "All odd integers from 1 through 8191",
+  "bisections": 32,
+  "search": "Sample 4096 evenly spaced input angles starting at zero. At each angle sample 1401 lags, solve both signed loads by linear interpolation and store all local responses. Use nested subsets at each resolution and optimize separately for each allowed repeat. Count misses first, then sum squared input torque errors in ticks over supported poses. Resolve ties by the integer reading with tooth zero most significant. Reject the combined center violations. Check elimination in both directions and exhaustively solve all shorter periods.",
+  "submit": "Keep the best repeated and unrestricted at all five resolutions and the best for every permitted repeat at 256. Include the original Mixed Teeth pair, even if no longer selected. Publish these identities before new full-gear measurements. Score identical gear codes once and show every assigned role.",
+  "validate": "Rebuild every nominated gear. At all 8192 driver angles compute full contacts at 1401 lags. For even indices at both signed 925 loads, verify agreement with the search table using the same interpolation to one tick and with identical misses. At every index find torque zeros with 32 bisections. Repeat with reverse angle order. Include the four secondary load settings. Check the two original gears against their existing 64-angle bisection scans.",
+  "primary": "Compare the unrestricted winner at 256 against the best uniform tooth chosen at 256 on odd angles alone at the two primary loads. Lower miss count wins first. Compare squared errors only with equal nonzero coverage and describe a smoothness gain only on full coverage. Report both signs and every load separately, unrounded sums of squared ticks, RMS torque error, biggest error and failed poses. If all choices coincide, call a tie.",
+  "secondary": "Report the effect of finer angular quadrature with the submitted choices held fixed. Report each prior resolution on the same odd angles. Separate interpolation error at the original sampled positions. Include the secondary loads as checks without selecting different gear codes. Count unique shapes as well as repeated roles. Position samples are coupled. Do not infer uncertainty from treating them as independent trials."
+}
