@@ -133,3 +133,16 @@ python scripts/workshop/rate_edit.py --folder "$PLAYERS" --model-sha256 "$MODEL_
 ```
 
 The CPU audit reconstructs both training schedules and the measurements behind every comparison. The [GPU replay](../scripts/workshop/ranking_replay.py) reads both model packages, re-encodes all three presentations, checks each hidden-state digest and reproduces every raw score and action. A last call for each individual presentation runs the new-observation route on a single menu. All neural runs use the pinned Spark stack. Transferring a player to a different inference stack can change scores and should be checked separately.
+
+## What did the two fits learn on their own training examples?
+
+We fixed [24 distinct sets of weights](../reports/ranking-fit.json) on the Spark. Each uses 331,776 trainable parameters. Both versions saw all 996 training menus. Training used 5,976 separate questions per view, with 1,102,877 tokens in plain form and 1,174,589 with counts. The 958 menus on which the uniform score distinguishes options supplied the supervised updates. Both reward-based branches trained on every menu.
+
+These scores average the eight tester sectors, with equal weight to each training menu and each seed. A random choice of edit scores 0.38836.
+
+| Training presentation | Unchanged | Supervised | Uniform tester | Self-play |
+| --- | ---: | ---: | ---: | ---: |
+| Plain | 0.29179 | 0.73954 | 0.76293 | 0.76531 |
+| With counts | 0.20764 | 0.74713 | 0.76868 | 0.76843 |
+
+The CPU check recovered every reported mean objective within 0.000000062. The joint check also confirmed the original regression weights. These values measure fit on the training tasks only. Both versions and all three seeds go into the same held-out comparison.

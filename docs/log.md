@@ -3463,3 +3463,7 @@ The [Whole Pattern pilot](whole-pattern.md#how-do-we-know-the-torque-tables-agre
 ## 2026-12-29 · Compare spring predictions with measured rim bending
 
 Two Spark runs of the [42-drawing comparison](sector-flex.md#did-the-spring-winners-also-pass-with-a-free-rim) agreed on all 365 stored states, including five points before one stop and no points at a second. Seven of 36 edits improved both arcs at both load magnitudes. The fifteen predicted two-arc successes include only three of those seven. The same ten comparable arc outcomes held through a [second relaxation](sector-restarts.md#what-changed-with-the-initial-state). One of the six edits tested both ways, `updated.240317.0412.A`, cleared the target under both paths on both arcs. These are static AIREBO results on related geometries. All 64 focused checks passed.
+
+## 2026-12-29 · Lock the two GPT-OSS edit scorers
+
+Both [individual rating runs](edit-ranking.md#what-did-the-two-fits-learn-on-their-own-training-examples) finished on the Spark. All 24 parameter hashes are distinct. The joint CPU verification repeated the training checks, including 15,784 examples per view and seed. The two self-play means on the training tasks were 0.76531 and 0.76843. We will publish decisions on the 335 new menus before measuring those edits. No external service or paid compute was used.
