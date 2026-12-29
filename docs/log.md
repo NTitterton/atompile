@@ -3475,3 +3475,7 @@ The [teacher and six fixed policies](whole-pattern.md#how-to-reproduce-the-train
 ## 2026-12-29 · Test whether local deflection is recoverable
 
 After seeing the earlier energy discrepancies, we [specified a release test](rim-recovery.md) on all signed endpoints from all complete drawings. Two reconstructions agreed on 320 loaded states from the original experiment and 96 from the second path. Preserve the two earlier stops. The new test compares final positions against each path's own original zero. On the Spark all 73 focused checks passed before measuring the new endpoint positions.
+
+## 2026-12-29 · Grade the fixed-mass repairs
+
+All 225 [Regrow measurements](regrow.md#how-close-did-the-repairs-come) repeated on the Spark. All 25 distinct finalists missed only on deflection, with no unresolved cases. Supervision produced the two closest results by worst loaded angle. All thirty paths earned zero passes. The 39 focused tests checked the recovery readings, deflection grades and decision ledger. Any search from these finalists is a new experiment on known failures.

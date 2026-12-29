@@ -128,3 +128,20 @@ The top two estimates on gear 434 led to the same drawing. On gear 411, whose op
 ### What was repeated?
 
 The players were charged for 1,020 menus and 1,080 candidate solves. The simulator needed only 868 distinct menu calculations and 718 candidate solves. All 720 model decisions cost 245,092 prompt tokens before exact reuse. Inference required 542 unique questions and 184,582 tokens. Each question went through base GPT-OSS-120B and every Sectors adapter even when only one answer controlled the search. The CPU replay reproduced the menus, decisions and stiffness estimates from the starting gears. A [second GPU run](../reports/regrow-replay.json) on the same Spark used the 542 questions in a single list and reproduced all 49,864 restricted logits across 7,046 player and question pairs. The base and learned designers scored six actions each. Each tester scored eight sectors. Only the designated designer controlled an edit. The replay covered the other responses as well.
+
+## How close did the repairs come?
+
+**All 25 distinct finalists recovered. All 25 bent too far.** The four loaded points on every drawing exceeded the 40 millidegree limit. No calculation was unresolved. Each trained method tried six paths, three for each starting point. Neither self-play nor either training control earned a pass. The paired difference in pass rate was zero for all seeds.
+
+Compare drawings using the largest of their four measured deflections. The nearest miss on both gears came from the supervised player with seed 2731504. This comparison after measurement describes the results. We did not select a model for the original evaluation from those outcomes.
+
+| Parent | Distinct repairs | Initial maximum, mdeg | Best repaired maximum, mdeg | Amount over limit, mdeg |
+| --- | ---: | ---: | ---: | ---: |
+| 434 | 11 | 41.687 | 40.407 | 0.407 |
+| 411 | 14 | 45.410 | 44.587 | 4.587 |
+
+At the same 113,514.414 Da, the closest repair of 434 accepted eleven exchanges. The deflections were 40.3959, 40.4063, 40.3963 and 40.4067 millidegrees. The engineering rule with the highest spring estimate gave 40.4380 at its worst load. The margin between them is small next to the remaining gap. On gear 411 even the nearest miss would need to reduce its maximum by more than 10%.
+
+All 100 unloaded returns were within 0.00132 millidegrees and the largest movement from the reference zero was below 0.000017 Å. The 225 [measurements](../reports/regrow.json) include one initial zero for each drawing. Independent runs on the same Spark matched their arrays. The [audit](../reports/regrow-audit.json) covers 2,060,568 atom records. The largest difference between holding moment and energy derivative was 0.071 pN nm or less. The [grades](../reports/regrow-results.json) retain all thirty paths, including those reaching identical final drawings. The [checks](../tests/test_regrow_measured.py) recover the pass counts from the individual judgments.
+
+These results leave the [lightest measured passing pair](lighter-gears.md#how-light-was-the-best-passing-pair) unchanged in this experiment. Improving the spring estimate and recovering after unloading were insufficient. The loaded angle itself needs to enter a further search.

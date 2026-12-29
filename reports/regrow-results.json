@@ -1,0 +1,690 @@
+{
+  "version": "regrow-grades-v1",
+  "choices": "a5814006601afd9d5703bfbcaef02c760b9925aba233bcb5c767435a6ed78852",
+  "replay": "a3d425398689e1ab45dcbdbb99e9b86d262fc199758c8667a55ab459c438bc06",
+  "loads": "9941a11fd81bae1cb58e835369198421d0fc6dce114b9b60896bf6767bb9104f",
+  "audit": "ecec76098e088ce23f01258fc7d78646133424edf7471e2241d577b6cdf114ff",
+  "script": "c330312f77b6d2dd2793be54f6b46722123f68c75dd51156512f85c60f516dfe",
+  "distinct": 25,
+  "status": {
+    "failed": 25
+  },
+  "lightest_mDa": null,
+  "lightest": [],
+  "paths": {
+    "240317-refresh-434.base": {
+      "carbon_sha256": "9b5696ef9aae45ac14e80742065474c06a1d105637a1e8aac5519664233be109",
+      "source": "240317-refresh-434",
+      "policy": "base",
+      "pair_mDa": 113514414,
+      "change_ppm": 37904.6874447837,
+      "status": "failed",
+      "accepted": 12,
+      "minimum_mdeg": 41.03961357505136,
+      "maximum_mdeg": 41.05332976386512
+    },
+    "240317-refresh-434.2731503-direct": {
+      "carbon_sha256": "9b5696ef9aae45ac14e80742065474c06a1d105637a1e8aac5519664233be109",
+      "source": "240317-refresh-434",
+      "policy": "2731503-direct",
+      "pair_mDa": 113514414,
+      "change_ppm": 37904.6874447837,
+      "status": "failed",
+      "accepted": 12,
+      "minimum_mdeg": 41.03961357505136,
+      "maximum_mdeg": 41.05332976386512
+    },
+    "240317-refresh-434.2731505-direct": {
+      "carbon_sha256": "9b5696ef9aae45ac14e80742065474c06a1d105637a1e8aac5519664233be109",
+      "source": "240317-refresh-434",
+      "policy": "2731505-direct",
+      "pair_mDa": 113514414,
+      "change_ppm": 37904.6874447837,
+      "status": "failed",
+      "accepted": 10,
+      "minimum_mdeg": 41.03961357505136,
+      "maximum_mdeg": 41.05332976386512
+    },
+    "240317-refresh-434.ridge": {
+      "carbon_sha256": "9b5696ef9aae45ac14e80742065474c06a1d105637a1e8aac5519664233be109",
+      "source": "240317-refresh-434",
+      "policy": "ridge",
+      "pair_mDa": 113514414,
+      "change_ppm": 37904.6874447837,
+      "status": "failed",
+      "accepted": 10,
+      "minimum_mdeg": 41.03961357505136,
+      "maximum_mdeg": 41.05332976386512
+    },
+    "240317-refresh-434.2731503-supervised": {
+      "carbon_sha256": "f23731dc8104cd22890542f1140498f1edf60b74d779221b13292fb91ab772e5",
+      "source": "240317-refresh-434",
+      "policy": "2731503-supervised",
+      "pair_mDa": 113514414,
+      "change_ppm": 33865.358725859274,
+      "status": "failed",
+      "accepted": 9,
+      "minimum_mdeg": 41.06237672602168,
+      "maximum_mdeg": 41.12853348374702
+    },
+    "240317-refresh-434.2731503-league": {
+      "carbon_sha256": "f3d3f4ae843d5392df74a7cf3d32c274d25bc3f5b4b299682d7e527375e3dc7b",
+      "source": "240317-refresh-434",
+      "policy": "2731503-league",
+      "pair_mDa": 113514414,
+      "change_ppm": 34998.71339468652,
+      "status": "failed",
+      "accepted": 9,
+      "minimum_mdeg": 41.13369311125959,
+      "maximum_mdeg": 41.14746538418781
+    },
+    "240317-refresh-434.2731504-supervised": {
+      "carbon_sha256": "802a820769a5bb8c0a2e3a5ca43b1ed71bf1d443b360c80cdb43519a67f584b7",
+      "source": "240317-refresh-434",
+      "policy": "2731504-supervised",
+      "pair_mDa": 113514414,
+      "change_ppm": 46455.95859906426,
+      "status": "failed",
+      "accepted": 11,
+      "minimum_mdeg": 40.395891578911744,
+      "maximum_mdeg": 40.406689334199996
+    },
+    "240317-refresh-434.2731504-direct": {
+      "carbon_sha256": "01792026076a0b4bc5373999e5f6aec3615622ddbac7964ca7a4e7b144ee45bc",
+      "source": "240317-refresh-434",
+      "policy": "2731504-direct",
+      "pair_mDa": 113514414,
+      "change_ppm": 34997.745860294584,
+      "status": "failed",
+      "accepted": 9,
+      "minimum_mdeg": 41.096895902768864,
+      "maximum_mdeg": 41.11124184807106
+    },
+    "240317-refresh-434.2731504-league": {
+      "carbon_sha256": "ed4477352107ae5cc6fc29e66f90667bb10ca45cfad9c850e63a5b2e9d862aac",
+      "source": "240317-refresh-434",
+      "policy": "2731504-league",
+      "pair_mDa": 113514414,
+      "change_ppm": 36987.72826771512,
+      "status": "failed",
+      "accepted": 10,
+      "minimum_mdeg": 41.06905613936246,
+      "maximum_mdeg": 41.08291020360139
+    },
+    "240317-refresh-434.2731505-supervised": {
+      "carbon_sha256": "c3d6cbd8aa4940b89ae1e2dcc2238c026a3db81de4eb271d51ea5391a052275e",
+      "source": "240317-refresh-434",
+      "policy": "2731505-supervised",
+      "pair_mDa": 113514414,
+      "change_ppm": 37577.876247935295,
+      "status": "failed",
+      "accepted": 10,
+      "minimum_mdeg": 41.26460231677919,
+      "maximum_mdeg": 41.277100692527256
+    },
+    "240317-refresh-434.2731505-league": {
+      "carbon_sha256": "aa46ca143414a753bc0bf3facaa59a32c03266da8e2acd24f6dd2012ea19588b",
+      "source": "240317-refresh-434",
+      "policy": "2731505-league",
+      "pair_mDa": 113514414,
+      "change_ppm": 31046.61357032934,
+      "status": "failed",
+      "accepted": 11,
+      "minimum_mdeg": 41.40702259585001,
+      "maximum_mdeg": 41.41874306405656
+    },
+    "240317-refresh-434.first": {
+      "carbon_sha256": "dd609a8751eb9532c45975bb15c32e11b4e7c6c579aa54c11f1579bbbc96b28e",
+      "source": "240317-refresh-434",
+      "policy": "first",
+      "pair_mDa": 113514414,
+      "change_ppm": 35931.064683333294,
+      "status": "failed",
+      "accepted": 13,
+      "minimum_mdeg": 40.90103071676282,
+      "maximum_mdeg": 40.908470463327944
+    },
+    "240317-refresh-434.gain": {
+      "carbon_sha256": "2b3338d099176d21aa674f0c2650be2542871cc25ac0d29011aca03a7f7d92da",
+      "source": "240317-refresh-434",
+      "policy": "gain",
+      "pair_mDa": 113514414,
+      "change_ppm": 46870.97945288099,
+      "status": "failed",
+      "accepted": 16,
+      "minimum_mdeg": 40.32393516946115,
+      "maximum_mdeg": 40.43798249400976
+    },
+    "240317-refresh-434.net": {
+      "carbon_sha256": "2b3338d099176d21aa674f0c2650be2542871cc25ac0d29011aca03a7f7d92da",
+      "source": "240317-refresh-434",
+      "policy": "net",
+      "pair_mDa": 113514414,
+      "change_ppm": 46870.97945288099,
+      "status": "failed",
+      "accepted": 16,
+      "minimum_mdeg": 40.32393516946115,
+      "maximum_mdeg": 40.43798249400976
+    },
+    "240317-refresh-434.batch": {
+      "carbon_sha256": "f2b9e1eb8b2409aad890e8c8a18a42dca89ca39c3034ae90876cb3e23ed9de14",
+      "source": "240317-refresh-434",
+      "policy": "batch",
+      "pair_mDa": 113514414,
+      "change_ppm": 33288.161722593526,
+      "status": "failed",
+      "accepted": 6,
+      "minimum_mdeg": 41.13313395846902,
+      "maximum_mdeg": 41.210242693013626
+    },
+    "240318-once-411.base": {
+      "carbon_sha256": "a0000b74b39312e902c8fe5bc7be4afa45f414b6884dd0ad2893bcb16171139b",
+      "source": "240318-once-411",
+      "policy": "base",
+      "pair_mDa": 113986875,
+      "change_ppm": 4529.682409099456,
+      "status": "failed",
+      "accepted": 9,
+      "minimum_mdeg": 45.40225446960102,
+      "maximum_mdeg": 45.42147480688624
+    },
+    "240318-once-411.2731503-supervised": {
+      "carbon_sha256": "2b111081e289f17f9545755166db24d9b169b844e9eded3d85a08fd81a5d8c8b",
+      "source": "240318-once-411",
+      "policy": "2731503-supervised",
+      "pair_mDa": 113986875,
+      "change_ppm": 7389.145408542852,
+      "status": "failed",
+      "accepted": 9,
+      "minimum_mdeg": 44.60407199441818,
+      "maximum_mdeg": 44.618600443801824
+    },
+    "240318-once-411.2731503-direct": {
+      "carbon_sha256": "3fa06127cdd688bcb248e1c70f4db535567a553bc0bbc650a67b93c7b9fbf87a",
+      "source": "240318-once-411",
+      "policy": "2731503-direct",
+      "pair_mDa": 113986875,
+      "change_ppm": 8640.490168392967,
+      "status": "failed",
+      "accepted": 8,
+      "minimum_mdeg": 44.52781829212938,
+      "maximum_mdeg": 44.59372255862735
+    },
+    "240318-once-411.2731503-league": {
+      "carbon_sha256": "1168c4332d062381db1619971137a1fd1f7999aebb28fef86df0851d18fc5662",
+      "source": "240318-once-411",
+      "policy": "2731503-league",
+      "pair_mDa": 113986875,
+      "change_ppm": 8966.211250473143,
+      "status": "failed",
+      "accepted": 10,
+      "minimum_mdeg": 44.49857438402961,
+      "maximum_mdeg": 44.592896655769266
+    },
+    "240318-once-411.2731504-supervised": {
+      "carbon_sha256": "65f697f5f06b7626d4ea54a5efedbbdd812fb1cb3f59cfb3752fe3d03dd7fe7c",
+      "source": "240318-once-411",
+      "policy": "2731504-supervised",
+      "pair_mDa": 113986875,
+      "change_ppm": 8939.01613339132,
+      "status": "failed",
+      "accepted": 9,
+      "minimum_mdeg": 44.500632824050285,
+      "maximum_mdeg": 44.587454963912535
+    },
+    "240318-once-411.2731504-direct": {
+      "carbon_sha256": "ac0dbc2a47326a12aca5e9c1bcc0e415f2587fe96805e777a7926dd3b8a1cdd1",
+      "source": "240318-once-411",
+      "policy": "2731504-direct",
+      "pair_mDa": 113986875,
+      "change_ppm": 4998.634840488902,
+      "status": "failed",
+      "accepted": 8,
+      "minimum_mdeg": 44.89408320936195,
+      "maximum_mdeg": 45.000752448445894
+    },
+    "240318-once-411.2731504-league": {
+      "carbon_sha256": "ac0dbc2a47326a12aca5e9c1bcc0e415f2587fe96805e777a7926dd3b8a1cdd1",
+      "source": "240318-once-411",
+      "policy": "2731504-league",
+      "pair_mDa": 113986875,
+      "change_ppm": 4998.634840488902,
+      "status": "failed",
+      "accepted": 8,
+      "minimum_mdeg": 44.89408320936195,
+      "maximum_mdeg": 45.000752448445894
+    },
+    "240318-once-411.2731505-supervised": {
+      "carbon_sha256": "bd7a6b2938844ccc4ddb485ce061b45b2390b480b75b7ac1e7aabc68a8326449",
+      "source": "240318-once-411",
+      "policy": "2731505-supervised",
+      "pair_mDa": 113986875,
+      "change_ppm": 5629.245030982944,
+      "status": "failed",
+      "accepted": 10,
+      "minimum_mdeg": 45.02577481280099,
+      "maximum_mdeg": 45.124753398793416
+    },
+    "240318-once-411.2731505-direct": {
+      "carbon_sha256": "6c2dba355782002513b6f0a570c7eaf571c1f73b42351a3c0f669204367de62c",
+      "source": "240318-once-411",
+      "policy": "2731505-direct",
+      "pair_mDa": 113986875,
+      "change_ppm": 7938.35110816965,
+      "status": "failed",
+      "accepted": 5,
+      "minimum_mdeg": 44.53654699685336,
+      "maximum_mdeg": 44.6265857038382
+    },
+    "240318-once-411.2731505-league": {
+      "carbon_sha256": "e6dd42ca1c698ac92c39db7d11d103e49ace21689b7f50f89ae3fa780e156c02",
+      "source": "240318-once-411",
+      "policy": "2731505-league",
+      "pair_mDa": 113986875,
+      "change_ppm": 4097.415632362545,
+      "status": "failed",
+      "accepted": 4,
+      "minimum_mdeg": 44.90802183341469,
+      "maximum_mdeg": 44.94075843126484
+    },
+    "240318-once-411.first": {
+      "carbon_sha256": "2e0c3ea9853907a81bbf38dab239e52121a6ed68bc5a1ffa7269fb8ede49ec4d",
+      "source": "240318-once-411",
+      "policy": "first",
+      "pair_mDa": 113986875,
+      "change_ppm": 5297.06171494615,
+      "status": "failed",
+      "accepted": 8,
+      "minimum_mdeg": 44.827797980092896,
+      "maximum_mdeg": 44.96064383548065
+    },
+    "240318-once-411.gain": {
+      "carbon_sha256": "9791f67770f68e124bbaebeca07462bdec89c7e31b080dceb53a121ab4d9e2c1",
+      "source": "240318-once-411",
+      "policy": "gain",
+      "pair_mDa": 113986875,
+      "change_ppm": 13531.941267813208,
+      "status": "failed",
+      "accepted": 9,
+      "minimum_mdeg": 44.651310003169556,
+      "maximum_mdeg": 44.74599542384033
+    },
+    "240318-once-411.net": {
+      "carbon_sha256": "7d0c23fd62e9cd201f61a65bfc7c9b2ce96a378763d03725a12a48e4b7c44c9f",
+      "source": "240318-once-411",
+      "policy": "net",
+      "pair_mDa": 113986875,
+      "change_ppm": 9605.669501248081,
+      "status": "failed",
+      "accepted": 8,
+      "minimum_mdeg": 44.58224798545484,
+      "maximum_mdeg": 44.66966118608059
+    },
+    "240318-once-411.ridge": {
+      "carbon_sha256": "f9ac354d21c9d7c084650eebf1ff803d30924344c9a599a853c7c58fb57ed1ad",
+      "source": "240318-once-411",
+      "policy": "ridge",
+      "pair_mDa": 113986875,
+      "change_ppm": 16461.555536778193,
+      "status": "failed",
+      "accepted": 11,
+      "minimum_mdeg": 44.65381661402313,
+      "maximum_mdeg": 44.68000456700179
+    },
+    "240318-once-411.batch": {
+      "carbon_sha256": "2c958583e0386153a8fbdcce50d02ef29be68e9d56c1923cbc6bdc055689ae22",
+      "source": "240318-once-411",
+      "policy": "batch",
+      "pair_mDa": 113986875,
+      "change_ppm": 4361.615586572887,
+      "status": "failed",
+      "accepted": 5,
+      "minimum_mdeg": 44.93542818186563,
+      "maximum_mdeg": 45.02771318937823
+    }
+  },
+  "scores": {
+    "base": {
+      "trials": 2,
+      "distinct": 2,
+      "passed": 0,
+      "failed": 2,
+      "unresolved": 0,
+      "fraction": 0.0,
+      "mean_accepted": 10.5,
+      "mean_spring_change_ppm": 21217.18492694158
+    },
+    "supervised": {
+      "trials": 6,
+      "distinct": 6,
+      "passed": 0,
+      "failed": 6,
+      "unresolved": 0,
+      "fraction": 0.0,
+      "mean_accepted": 9.666666666666666,
+      "mean_spring_change_ppm": 23309.433357629325
+    },
+    "direct": {
+      "trials": 6,
+      "distinct": 5,
+      "passed": 0,
+      "failed": 6,
+      "unresolved": 0,
+      "fraction": 0.0,
+      "mean_accepted": 8.666666666666666,
+      "mean_spring_change_ppm": 22064.09947781892
+    },
+    "league": {
+      "trials": 6,
+      "distinct": 6,
+      "passed": 0,
+      "failed": 6,
+      "unresolved": 0,
+      "fraction": 0.0,
+      "mean_accepted": 8.666666666666666,
+      "mean_spring_change_ppm": 20182.55282600926
+    },
+    "first": {
+      "trials": 2,
+      "distinct": 2,
+      "passed": 0,
+      "failed": 2,
+      "unresolved": 0,
+      "fraction": 0.0,
+      "mean_accepted": 10.5,
+      "mean_spring_change_ppm": 20614.06319913972
+    },
+    "gain": {
+      "trials": 2,
+      "distinct": 2,
+      "passed": 0,
+      "failed": 2,
+      "unresolved": 0,
+      "fraction": 0.0,
+      "mean_accepted": 12.5,
+      "mean_spring_change_ppm": 30201.460360347097
+    },
+    "net": {
+      "trials": 2,
+      "distinct": 2,
+      "passed": 0,
+      "failed": 2,
+      "unresolved": 0,
+      "fraction": 0.0,
+      "mean_accepted": 12.0,
+      "mean_spring_change_ppm": 28238.324477064532
+    },
+    "ridge": {
+      "trials": 2,
+      "distinct": 2,
+      "passed": 0,
+      "failed": 2,
+      "unresolved": 0,
+      "fraction": 0.0,
+      "mean_accepted": 10.5,
+      "mean_spring_change_ppm": 27183.121490780948
+    },
+    "batch": {
+      "trials": 2,
+      "distinct": 2,
+      "passed": 0,
+      "failed": 2,
+      "unresolved": 0,
+      "fraction": 0.0,
+      "mean_accepted": 5.5,
+      "mean_spring_change_ppm": 18824.888654583207
+    }
+  },
+  "by_parent": {
+    "240317-refresh-434": {
+      "base": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 12.0,
+        "mean_spring_change_ppm": 37904.6874447837
+      },
+      "supervised": {
+        "trials": 3,
+        "distinct": 3,
+        "passed": 0,
+        "failed": 3,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 10.0,
+        "mean_spring_change_ppm": 39299.731190952945
+      },
+      "direct": {
+        "trials": 3,
+        "distinct": 2,
+        "passed": 0,
+        "failed": 3,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 10.333333333333334,
+        "mean_spring_change_ppm": 36935.706916620664
+      },
+      "league": {
+        "trials": 3,
+        "distinct": 3,
+        "passed": 0,
+        "failed": 3,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 10.0,
+        "mean_spring_change_ppm": 34344.351744243664
+      },
+      "first": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 13.0,
+        "mean_spring_change_ppm": 35931.064683333294
+      },
+      "gain": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 16.0,
+        "mean_spring_change_ppm": 46870.97945288099
+      },
+      "net": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 16.0,
+        "mean_spring_change_ppm": 46870.97945288099
+      },
+      "ridge": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 10.0,
+        "mean_spring_change_ppm": 37904.6874447837
+      },
+      "batch": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 6.0,
+        "mean_spring_change_ppm": 33288.161722593526
+      }
+    },
+    "240318-once-411": {
+      "base": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 9.0,
+        "mean_spring_change_ppm": 4529.682409099456
+      },
+      "supervised": {
+        "trials": 3,
+        "distinct": 3,
+        "passed": 0,
+        "failed": 3,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 9.333333333333334,
+        "mean_spring_change_ppm": 7319.135524305705
+      },
+      "direct": {
+        "trials": 3,
+        "distinct": 3,
+        "passed": 0,
+        "failed": 3,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 7.0,
+        "mean_spring_change_ppm": 7192.492039017173
+      },
+      "league": {
+        "trials": 3,
+        "distinct": 3,
+        "passed": 0,
+        "failed": 3,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 7.333333333333333,
+        "mean_spring_change_ppm": 6020.753907774863
+      },
+      "first": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 8.0,
+        "mean_spring_change_ppm": 5297.06171494615
+      },
+      "gain": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 9.0,
+        "mean_spring_change_ppm": 13531.941267813208
+      },
+      "net": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 8.0,
+        "mean_spring_change_ppm": 9605.669501248081
+      },
+      "ridge": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 11.0,
+        "mean_spring_change_ppm": 16461.555536778193
+      },
+      "batch": {
+        "trials": 1,
+        "distinct": 1,
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 0,
+        "fraction": 0.0,
+        "mean_accepted": 5.0,
+        "mean_spring_change_ppm": 4361.615586572887
+      }
+    }
+  },
+  "primary": {
+    "control": "supervised",
+    "difference": 0.0,
+    "by_seed": {
+      "2731503": 0.0,
+      "2731504": 0.0,
+      "2731505": 0.0
+    },
+    "by_parent": {
+      "240317-refresh-434": {
+        "differences": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0.0
+      },
+      "240318-once-411": {
+        "differences": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0.0
+      }
+    },
+    "joint": {
+      "both": 0,
+      "league_only": 0,
+      "control_only": 0,
+      "neither": 6
+    }
+  },
+  "reward": {
+    "control": "direct",
+    "difference": 0.0,
+    "by_seed": {
+      "2731503": 0.0,
+      "2731504": 0.0,
+      "2731505": 0.0
+    },
+    "by_parent": {
+      "240317-refresh-434": {
+        "differences": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0.0
+      },
+      "240318-once-411": {
+        "differences": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0.0
+      }
+    },
+    "joint": {
+      "both": 0,
+      "league_only": 0,
+      "control_only": 0,
+      "neither": 6
+    }
+  }
+}
