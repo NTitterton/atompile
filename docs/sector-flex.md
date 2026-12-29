@@ -124,3 +124,40 @@ python scripts/workshop/flex_minima.py --library "$LIBRARY" --root runs/flex-min
 ```
 
 We [fixed a second relaxation](sector-restarts.md) for the six original parents and the first letter of each shuffled menu. It asks whether absolute stiffness changes cancel when we compare an edit to its own parent. Both arcs count.
+
+## Did the spring winners also pass with a free rim?
+
+Of 36 edits, **seven** reached the 0.2% improvement target on both opposite arcs at both amplitudes. The spring calculation predicted fifteen two-arc passes. Just **three** of those passed in AIREBO. Four of the seven successful edits missed the spring target on both arcs. Two predicted successes could not be resolved at all. Six related parents are too few to treat this as a general transfer rate.
+
+With each arc counted separately, the [paired comparisons](../reports/sector-flex.json) were as follows.
+
+| Spring prediction at that arc | Passed both loads | Missed both | Passed one load | Unavailable | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Improvement ≥0.2% | 14 | 14 | 1 | 4 | 33 |
+| Below target | 12 | 24 | 3 | 0 | 39 |
+| Total | 26 | 38 | 4 | 4 | 72 |
+
+Two independent Spark runs [matched](../reports/sector-flex-repeat.json) all 365 stored states byte for byte. The [force audit](../reports/sector-flex-audit.json) includes the incomplete sequences. The solver stopped at zero on `fixed.240318.0348.A` and after five saved points on `fixed.240317.0420.F`. Neither earns credit at either arc. In the other 68 comparisons, the sign of the spring change agreed with the measured sign 40 times at 500 pN nm and 36 at 1,000. The mean absolute differences in the predicted and measured **changes** were 7.16 and 7.29 percentage points respectively.
+
+### Did the player choices transfer?
+
+In the original option order, six parents give six decisions per seed. The learned branches have three seeds each. We count how many times the chosen edit passes on **both** arcs. The uniform comparison averages all six actions for each parent.
+
+| Designer | Spring | Free rim |
+| --- | ---: | ---: |
+| Unchanged GPT-OSS | 1/6 | 1/6 |
+| Supervised | 10/18 | 4/18 |
+| Uniform tester training | 9/18 | 3/18 |
+| Self-play | 9/18 | 3/18 |
+| Ridge | 5/6 | 1/6 |
+| Uniform over edits | 15/36 | 7/36 |
+
+The two game-trained branches chose the same six letters under all three seeds. Their three successes are repeated selections of the **same edit** on one parent. The [reordered prompts](sectors.md) changed the spring count for self-play to 15/18 and left the free-rim count at 3/18. This small panel supplies no evidence for a practical advantage from self-play. Its two opposite arcs do not replace the eight-sector spring score.
+
+### Where is the response least like a spring?
+
+Of 80 usable pairs of drawing and arc, 13 changed their secant by more than 2% between amplitudes. Of the 160 signed pairs of endpoints, twelve differed by over 10% from the harmonic energy relation. Eight had a **negative** sum of internal energy changes relative to the unloaded state. This can happen if relaxation under force takes the atoms into another region of the energy landscape. The endpoints alone cannot establish the path.
+
+Each of the twelve large energy discrepancies occurred in the first or third fixed search. We kept all resolved cases in the original comparison. These diagnostics point to a concrete follow-up. Remove the load at each endpoint and test whether the same atoms return to their initial relaxed positions.
+
+The [new tests](../tests/test_flex_panel_results.py) recompute both-arc counts, all measured comparisons and the separate [second relaxation](sector-restarts.md#what-changed-with-the-initial-state) from the corresponding response files.

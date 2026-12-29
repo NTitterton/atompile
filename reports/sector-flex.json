@@ -1,0 +1,3069 @@
+{
+  "version": "sector-flex-grades-v1",
+  "inputs": {
+    "version": "sector-flex-v1",
+    "specification": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+    "selection": "4b560f9a50917ba5bf7c6ad920ea9302f02dac3fefa392edb1145e6a21957277",
+    "choices": "e3b56e091ba9e3a47c5ef79ebff17f564213b0711eb6f1a4bee99102e8cf4d62",
+    "springs": "1039a9f6f5468f24487b34d0bb4c44c50516b0e50a1166ad74b953b6b39b17a0",
+    "solver": {
+      "version": "flex-reference-v1",
+      "engine": 20250722,
+      "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+      "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+      "target_eV_A": 1e-06,
+      "solver": "7147368c61277630f3c6aa63cfdc4d801a2f55b9230785bd3c3a48f7ed417262",
+      "probe": "0fe7442441884b7d496e67c783ab71fb49b0473966c9ef10c250d02600b179c6",
+      "sources": {
+        "nanollm.gears.stationary": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+        "nanollm.workshop.sectors": "ec5d854a89fcb3165621a4487c324faa7c43f3dc0c0284ea460a1a1fae208b14",
+        "atompile.sector_flex": "342ae6d9bc719fdeb9035614569dd8425d4cc59a6dc702dcb4b34cd81eccf998",
+        "nanollm.workshop.flex_panel": "b0c85fced61e7a310b4226ea22ad916e1941086b820c685e13c4340e09c000a6"
+      },
+      "helpers": {
+        "compliance.py": "1e06195ff32624f64cf2c4b82a4ece98f6a79c30615faa052fc839757959a489",
+        "body_twist.py": "03b7aa88955513af80c5f97b01b3b6193cffe47ed9ed28176b7415fe4b43cbd7"
+      },
+      "preconditioner": "5ab043e3db6dc35624f378755c8294b74da844dd1c9d01750c1940e7ba7b21db",
+      "runner": "ac60a395dc6f632c6cc0a835bf1e32ae74d2e7adeff2016ee15bbd2343f18675",
+      "reader": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d"
+    },
+    "script": "1dfe391af8fce891f1b3f11e7a52518d6bf8ec74c8fb7cf20c7f725a215f15e7"
+  },
+  "audit": "f2e16ea870a486c23c23b0a2379046764d368f04cd1ffb14950fcf375828d031",
+  "grader": "005e39bd20e9f02e4799520b09e90d5361853c5784ff5cf61996e829e4cf644c",
+  "policies": "fd8a836440a37019cd4d23dc92cee17771880678c5c9b1532444eaf2b12f7947",
+  "status": {
+    "incomplete": 4,
+    "resolved": 80
+  },
+  "summary": {
+    "count": 72,
+    "resolved": 68,
+    "grades": {
+      "miss.missed": 24,
+      "miss.mixed": 3,
+      "miss.passed": 12,
+      "pass.missed": 14,
+      "pass.mixed": 1,
+      "pass.passed": 14,
+      "pass.unavailable": 4
+    },
+    "observed": {
+      "mean_ppm": [
+        4951.1441149940365,
+        -50081.32601962157,
+        -53524.74691662087
+      ],
+      "median_ppm": [
+        357.4968119318678,
+        681.7015838201935,
+        722.5633773924045
+      ],
+      "same_sign": [
+        40,
+        36
+      ],
+      "mean_abs_error_ppm": [
+        71553.22120309829,
+        72910.49391420114
+      ],
+      "max_gap_ppm": 356581.29758963676
+    }
+  },
+  "players": {
+    "ordered": {
+      "base": {
+        "letters": [
+          "CCECEC"
+        ],
+        "attempts": 6,
+        "arcs": 12,
+        "spring_both": 1,
+        "passed_both": 1,
+        "fraction_both": 0.16666666666666666,
+        "grades": {
+          "missed": 7,
+          "mixed": 1,
+          "passed": 4
+        },
+        "pass_fraction": 0.3333333333333333
+      },
+      "supervised": {
+        "letters": [
+          "FFFCFF",
+          "FFFCFF",
+          "FFFCEF"
+        ],
+        "attempts": 18,
+        "arcs": 36,
+        "spring_both": 10,
+        "passed_both": 4,
+        "fraction_both": 0.2222222222222222,
+        "grades": {
+          "missed": 10,
+          "mixed": 3,
+          "passed": 17,
+          "unavailable": 6
+        },
+        "pass_fraction": 0.4722222222222222
+      },
+      "direct": {
+        "letters": [
+          "FFFCFF",
+          "FFFCFF",
+          "FFFCFF"
+        ],
+        "attempts": 18,
+        "arcs": 36,
+        "spring_both": 9,
+        "passed_both": 3,
+        "fraction_both": 0.16666666666666666,
+        "grades": {
+          "missed": 12,
+          "mixed": 3,
+          "passed": 15,
+          "unavailable": 6
+        },
+        "pass_fraction": 0.4166666666666667
+      },
+      "league": {
+        "letters": [
+          "FFFCFF",
+          "FFFCFF",
+          "FFFCFF"
+        ],
+        "attempts": 18,
+        "arcs": 36,
+        "spring_both": 9,
+        "passed_both": 3,
+        "fraction_both": 0.16666666666666666,
+        "grades": {
+          "missed": 12,
+          "mixed": 3,
+          "passed": 15,
+          "unavailable": 6
+        },
+        "pass_fraction": 0.4166666666666667
+      },
+      "first": {
+        "letters": [
+          "AAAAAA"
+        ],
+        "attempts": 6,
+        "arcs": 12,
+        "spring_both": 4,
+        "passed_both": 1,
+        "fraction_both": 0.16666666666666666,
+        "grades": {
+          "missed": 6,
+          "passed": 4,
+          "unavailable": 2
+        },
+        "pass_fraction": 0.3333333333333333
+      },
+      "loss": {
+        "letters": [
+          "AACACA"
+        ],
+        "attempts": 6,
+        "arcs": 12,
+        "spring_both": 5,
+        "passed_both": 2,
+        "fraction_both": 0.3333333333333333,
+        "grades": {
+          "missed": 6,
+          "passed": 4,
+          "unavailable": 2
+        },
+        "pass_fraction": 0.3333333333333333
+      },
+      "gain": {
+        "letters": [
+          "FEACCF"
+        ],
+        "attempts": 6,
+        "arcs": 12,
+        "spring_both": 5,
+        "passed_both": 1,
+        "fraction_both": 0.16666666666666666,
+        "grades": {
+          "missed": 3,
+          "mixed": 1,
+          "passed": 6,
+          "unavailable": 2
+        },
+        "pass_fraction": 0.5
+      },
+      "net": {
+        "letters": [
+          "FECCCF"
+        ],
+        "attempts": 6,
+        "arcs": 12,
+        "spring_both": 5,
+        "passed_both": 1,
+        "fraction_both": 0.16666666666666666,
+        "grades": {
+          "missed": 4,
+          "mixed": 1,
+          "passed": 5,
+          "unavailable": 2
+        },
+        "pass_fraction": 0.4166666666666667
+      },
+      "ridge": {
+        "letters": [
+          "EECCCF"
+        ],
+        "attempts": 6,
+        "arcs": 12,
+        "spring_both": 5,
+        "passed_both": 1,
+        "fraction_both": 0.16666666666666666,
+        "grades": {
+          "missed": 4,
+          "mixed": 2,
+          "passed": 6
+        },
+        "pass_fraction": 0.5
+      },
+      "random": {
+        "letters": [
+          "AAAAAA",
+          "BBBBBB",
+          "CCCCCC",
+          "DDDDDD",
+          "EEEEEE",
+          "FFFFFF"
+        ],
+        "attempts": 36,
+        "arcs": 72,
+        "spring_both": 15,
+        "passed_both": 7,
+        "fraction_both": 0.19444444444444445,
+        "grades": {
+          "missed": 38,
+          "mixed": 4,
+          "passed": 26,
+          "unavailable": 4
+        },
+        "pass_fraction": 0.3611111111111111
+      }
+    },
+    "relabelled": {
+      "base": {
+        "letters": [
+          "FBFBDF"
+        ],
+        "attempts": 6,
+        "arcs": 12,
+        "spring_both": 3,
+        "passed_both": 2,
+        "fraction_both": 0.3333333333333333,
+        "grades": {
+          "missed": 5,
+          "passed": 5,
+          "unavailable": 2
+        },
+        "pass_fraction": 0.4166666666666667
+      },
+      "supervised": {
+        "letters": [
+          "ABCCCB",
+          "DBFCCB",
+          "ABFCCF"
+        ],
+        "attempts": 18,
+        "arcs": 36,
+        "spring_both": 12,
+        "passed_both": 5,
+        "fraction_both": 0.2777777777777778,
+        "grades": {
+          "missed": 16,
+          "mixed": 4,
+          "passed": 16
+        },
+        "pass_fraction": 0.4444444444444444
+      },
+      "direct": {
+        "letters": [
+          "FBCCCB",
+          "FBCCCB",
+          "FBCCCB"
+        ],
+        "attempts": 18,
+        "arcs": 36,
+        "spring_both": 15,
+        "passed_both": 3,
+        "fraction_both": 0.16666666666666666,
+        "grades": {
+          "missed": 15,
+          "mixed": 3,
+          "passed": 12,
+          "unavailable": 6
+        },
+        "pass_fraction": 0.3333333333333333
+      },
+      "league": {
+        "letters": [
+          "FBCCCB",
+          "FBCCCB",
+          "FBCCCB"
+        ],
+        "attempts": 18,
+        "arcs": 36,
+        "spring_both": 15,
+        "passed_both": 3,
+        "fraction_both": 0.16666666666666666,
+        "grades": {
+          "missed": 15,
+          "mixed": 3,
+          "passed": 12,
+          "unavailable": 6
+        },
+        "pass_fraction": 0.3333333333333333
+      }
+    }
+  },
+  "comparisons": {
+    "fixed.240317.0420": {
+      "A": {
+        "0": {
+          "spring_ppm": 8541.901777467941,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": -39933.638299965765,
+            "1000": -38697.0437315225
+          }
+        },
+        "4": {
+          "spring_ppm": 12842.376862097104,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": -176688.9180261486,
+            "1000": -156750.0953617481
+          }
+        }
+      },
+      "B": {
+        "0": {
+          "spring_ppm": 13.592147396712662,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 2643.794493609297,
+            "1000": 3212.6691417473376
+          }
+        },
+        "4": {
+          "spring_ppm": 52.89769203598027,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 11427.383126908719,
+            "1000": 13669.700037973076
+          }
+        }
+      },
+      "C": {
+        "0": {
+          "spring_ppm": 9.458871162992821,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 118289.90941670026,
+            "1000": 61579.651636478826
+          }
+        },
+        "4": {
+          "spring_ppm": 14.323495516999074,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -6350.250299550719,
+            "1000": -299.26195016660716
+          }
+        }
+      },
+      "D": {
+        "0": {
+          "spring_ppm": 0.009834233871686138,
+          "spring_pass": false,
+          "grade": "mixed",
+          "ppm": {
+            "500": 42247.15791062561,
+            "1000": -314334.13967901113
+          }
+        },
+        "4": {
+          "spring_ppm": 0.014601495124111352,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -699697.7231444116,
+            "1000": -533796.4625217956
+          }
+        }
+      },
+      "E": {
+        "0": {
+          "spring_ppm": 7011.29283825308,
+          "spring_pass": true,
+          "grade": "mixed",
+          "ppm": {
+            "500": 23339.97437032642,
+            "1000": -25753.18601541532
+          }
+        },
+        "4": {
+          "spring_ppm": 18460.384859003032,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 49451.27922127335,
+            "1000": 68889.77887013392
+          }
+        }
+      },
+      "F": {
+        "0": {
+          "spring_ppm": 25179.828639047,
+          "spring_pass": true,
+          "grade": "unavailable",
+          "ppm": null
+        },
+        "4": {
+          "spring_ppm": 14342.189355653678,
+          "spring_pass": true,
+          "grade": "unavailable",
+          "ppm": null
+        }
+      }
+    },
+    "fixed.240318.0348": {
+      "A": {
+        "1": {
+          "spring_ppm": 4000.6150319615854,
+          "spring_pass": true,
+          "grade": "unavailable",
+          "ppm": null
+        },
+        "5": {
+          "spring_ppm": 27694.843529469937,
+          "spring_pass": true,
+          "grade": "unavailable",
+          "ppm": null
+        }
+      },
+      "B": {
+        "1": {
+          "spring_ppm": 8937.397108644385,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": -452996.360221828,
+            "1000": -410992.0388507393
+          }
+        },
+        "5": {
+          "spring_ppm": 9364.884370816728,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": -32122.340050238396,
+            "1000": -29407.066340219168
+          }
+        }
+      },
+      "C": {
+        "1": {
+          "spring_ppm": 5.35225949205298,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -47111.963086924,
+            "1000": -55055.188745654734
+          }
+        },
+        "5": {
+          "spring_ppm": 10.314667907795894,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -12468.880079596123,
+            "1000": -12248.77563954374
+          }
+        }
+      },
+      "D": {
+        "1": {
+          "spring_ppm": 7.902080576771553,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 79822.84491536218,
+            "1000": 88743.0310571633
+          }
+        },
+        "5": {
+          "spring_ppm": 17.473509578591617,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -15734.115769392098,
+            "1000": -13695.298449523885
+          }
+        }
+      },
+      "E": {
+        "1": {
+          "spring_ppm": 49726.46064689146,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 20716.207087771556,
+            "1000": 24446.07413048594
+          }
+        },
+        "5": {
+          "spring_ppm": 7035.187422258949,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": -455105.33775461314,
+            "1000": -450567.5378182974
+          }
+        }
+      },
+      "F": {
+        "1": {
+          "spring_ppm": 9929.15217035728,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 10903.798348014026,
+            "1000": 17419.852765349962
+          }
+        },
+        "5": {
+          "spring_ppm": 4594.398812059364,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": -530007.5117902792,
+            "1000": -505514.4418148911
+          }
+        }
+      }
+    },
+    "fixed.240319.0488": {
+      "A": {
+        "2": {
+          "spring_ppm": 23685.94001938673,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 10894.086454761087,
+            "1000": 10793.267540948558
+          }
+        },
+        "6": {
+          "spring_ppm": 2503.4632757896525,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": -6724.305580955492,
+            "1000": -6761.642904721477
+          }
+        }
+      },
+      "B": {
+        "2": {
+          "spring_ppm": 32.475231603878996,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -400451.14046385477,
+            "1000": -359200.73169054557
+          }
+        },
+        "6": {
+          "spring_ppm": -19.232680779635025,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -43820.80583638692,
+            "1000": -47392.414237728
+          }
+        }
+      },
+      "C": {
+        "2": {
+          "spring_ppm": 23752.667902612546,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": -125691.99500116435,
+            "1000": -144034.45694167062
+          }
+        },
+        "6": {
+          "spring_ppm": 2508.6210751845692,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": -373648.71540222265,
+            "1000": -446769.0549805114
+          }
+        }
+      },
+      "D": {
+        "2": {
+          "spring_ppm": 73.56670524050202,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -300999.98651288653,
+            "1000": -303319.0613013219
+          }
+        },
+        "6": {
+          "spring_ppm": 4.989457212722925,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -84488.10593942257,
+            "1000": -85613.13365578993
+          }
+        }
+      },
+      "E": {
+        "2": {
+          "spring_ppm": 1639.9525514900758,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -268488.0037676218,
+            "1000": -287410.7160922974
+          }
+        },
+        "6": {
+          "spring_ppm": 29.10892491336803,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -67498.23935303357,
+            "1000": -72572.15544853901
+          }
+        }
+      },
+      "F": {
+        "2": {
+          "spring_ppm": -3760.946704056689,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 81151.61723879894,
+            "1000": 82376.10069531942
+          }
+        },
+        "6": {
+          "spring_ppm": -32944.38022099389,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 60637.91248888961,
+            "1000": 60468.35263571593
+          }
+        }
+      }
+    },
+    "updated.240317.0412": {
+      "A": {
+        "3": {
+          "spring_ppm": 7725.954237366883,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 5834.7023564118135,
+            "1000": 7289.859718017988
+          }
+        },
+        "7": {
+          "spring_ppm": 13367.971958180291,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 21493.070476782617,
+            "1000": 22615.434417474266
+          }
+        }
+      },
+      "B": {
+        "3": {
+          "spring_ppm": 721.7221859945333,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 3811.500380695332,
+            "1000": 4894.775840089238
+          }
+        },
+        "7": {
+          "spring_ppm": 36.856800900375575,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 15435.720970078393,
+            "1000": 15129.945786963583
+          }
+        }
+      },
+      "C": {
+        "3": {
+          "spring_ppm": 44.05252944850169,
+          "spring_pass": false,
+          "grade": "mixed",
+          "ppm": {
+            "500": 1427.1775578473812,
+            "1000": 2307.582463394242
+          }
+        },
+        "7": {
+          "spring_ppm": 4078.3246248257133,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 14343.794967114132,
+            "1000": 14078.586172955544
+          }
+        }
+      },
+      "D": {
+        "3": {
+          "spring_ppm": 4.523317942872751,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": 737.0412190770281,
+            "1000": 988.6744055089824
+          }
+        },
+        "7": {
+          "spring_ppm": 22.847071620590853,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 6424.487916810273,
+            "1000": 6553.16451355592
+          }
+        }
+      },
+      "E": {
+        "3": {
+          "spring_ppm": -4.245423160798012,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 2489.3294596719516,
+            "1000": 2614.628138684738
+          }
+        },
+        "7": {
+          "spring_ppm": -37.39006865965955,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 22454.576706679498,
+            "1000": 22745.14383514581
+          }
+        }
+      },
+      "F": {
+        "3": {
+          "spring_ppm": 14.336437252904233,
+          "spring_pass": false,
+          "grade": "mixed",
+          "ppm": {
+            "500": 203.3203015474605,
+            "1000": 2473.623396019864
+          }
+        },
+        "7": {
+          "spring_ppm": -19.999661518554923,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": 626.3619485633587,
+            "1000": 1051.1476428289868
+          }
+        }
+      }
+    },
+    "updated.240318.0134": {
+      "A": {
+        "0": {
+          "spring_ppm": -2363.045165143629,
+          "spring_pass": false,
+          "grade": "passed",
+          "ppm": {
+            "500": 2352.2305462524428,
+            "1000": 2303.6041069213197
+          }
+        },
+        "4": {
+          "spring_ppm": -4584.246946862547,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -2262.172346093383,
+            "1000": -2264.21674525068
+          }
+        }
+      },
+      "B": {
+        "0": {
+          "spring_ppm": 2507.746259345467,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": 69.21641554091806,
+            "1000": -9.668899075387927
+          }
+        },
+        "4": {
+          "spring_ppm": 383.46737133143625,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": 413.90873346358603,
+            "1000": 363.43141957817517
+          }
+        }
+      },
+      "C": {
+        "0": {
+          "spring_ppm": 57702.54384978424,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 48298.751077714864,
+            "1000": 48222.25773267519
+          }
+        },
+        "4": {
+          "spring_ppm": 13143.84214240527,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 8016.052023960496,
+            "1000": 8015.443041389236
+          }
+        }
+      },
+      "D": {
+        "0": {
+          "spring_ppm": 2500.6623164265384,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": -393.02091531856485,
+            "1000": -407.54183856239746
+          }
+        },
+        "4": {
+          "spring_ppm": 504.09951739371905,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -26.40203565451582,
+            "1000": -27.90769758831413
+          }
+        }
+      },
+      "E": {
+        "0": {
+          "spring_ppm": 42130.26372661433,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 41421.29573230146,
+            "1000": 41203.60461881556
+          }
+        },
+        "4": {
+          "spring_ppm": 9212.074217181953,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 7457.481123331444,
+            "1000": 7461.883296033589
+          }
+        }
+      },
+      "F": {
+        "0": {
+          "spring_ppm": 331.5262525322993,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": 1255.5478320186442,
+            "1000": 1023.6470166382627
+          }
+        },
+        "4": {
+          "spring_ppm": 394.230029445497,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": 1152.10441867597,
+            "1000": 1152.5361019648628
+          }
+        }
+      }
+    },
+    "updated.240319.0164": {
+      "A": {
+        "1": {
+          "spring_ppm": -1.1296588370290905,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -292.115491081768,
+            "1000": -290.83210818448003
+          }
+        },
+        "5": {
+          "spring_ppm": 3.3330956559218805,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": 25.40571394016311,
+            "1000": -204.29870565985553
+          }
+        }
+      },
+      "B": {
+        "1": {
+          "spring_ppm": 10093.573457603978,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 6929.811430718136,
+            "1000": 7061.083768592047
+          }
+        },
+        "5": {
+          "spring_ppm": 2262.3569785085174,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": 1125.30882297035,
+            "1000": 908.0862399668544
+          }
+        }
+      },
+      "C": {
+        "1": {
+          "spring_ppm": 0.6518130053478899,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -210.75585659557916,
+            "1000": -209.3013886627082
+          }
+        },
+        "5": {
+          "spring_ppm": 12.431601382534296,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": 592.5175739167621,
+            "1000": 537.0405148179547
+          }
+        }
+      },
+      "D": {
+        "1": {
+          "spring_ppm": -29.30331493145033,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -540.585779119418,
+            "1000": -544.0106497527353
+          }
+        },
+        "5": {
+          "spring_ppm": -109.25116509796773,
+          "spring_pass": false,
+          "grade": "missed",
+          "ppm": {
+            "500": -493.4987134139757,
+            "1000": -627.3769854545641
+          }
+        }
+      },
+      "E": {
+        "1": {
+          "spring_ppm": 7365.181802637233,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 5373.998234402766,
+            "1000": 5364.308035563426
+          }
+        },
+        "5": {
+          "spring_ppm": 3452.596407456099,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": 438.93597911193183,
+            "1000": 129.31830388285272
+          }
+        }
+      },
+      "F": {
+        "1": {
+          "spring_ppm": 2201.9565150701583,
+          "spring_pass": true,
+          "grade": "missed",
+          "ppm": {
+            "500": 1405.3817173695916,
+            "1000": 1406.7492264704383
+          }
+        },
+        "5": {
+          "spring_ppm": 9526.283141642944,
+          "spring_pass": true,
+          "grade": "passed",
+          "ppm": {
+            "500": 5581.721473497448,
+            "1000": 5592.230594360314
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "fixed.240317.0420.parent": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 312418.3676890269,
+            "work_eV": 0.00998902388587056,
+            "energy_eV": -0.012803530742530711,
+            "energy_error": -3.5635198972026205,
+            "asymmetry": 0.08488566154286313,
+            "moment_fraction": 0.9427361345638452
+          },
+          "1000": {
+            "secant_pN_nm": 328065.24810237717,
+            "work_eV": 0.038050412901478765,
+            "energy_eV": 0.0007583327824249864,
+            "energy_error": -0.9601406279407015,
+            "asymmetry": 0.02645534252523563,
+            "moment_fraction": 0.9427605121195399
+          }
+        },
+        "amplitude_shift": 0.05008310020019291
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 394168.4051091727,
+            "work_eV": 0.007917312744449994,
+            "energy_eV": 0.0039684853836661205,
+            "energy_error": 0.0024829160495178915,
+            "asymmetry": -0.023604183074750908,
+            "moment_fraction": 0.946645040357497
+          },
+          "1000": {
+            "secant_pN_nm": 385892.55536911613,
+            "work_eV": 0.032348429569938705,
+            "energy_eV": -0.00114072447468061,
+            "energy_error": -1.0705273479947033,
+            "asymmetry": -0.0395024727695361,
+            "moment_fraction": 0.9468619153766086
+          }
+        },
+        "amplitude_shift": -0.020995720693961717
+      }
+    },
+    "fixed.240317.0420.A": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 299942.3655954676,
+            "work_eV": 0.010404513983994324,
+            "energy_eV": -0.012211579269205686,
+            "energy_error": -3.3473617870073014,
+            "asymmetry": 0.08926720006135995,
+            "moment_fraction": 0.9417474986466923
+          },
+          "1000": {
+            "secant_pN_nm": 315370.0928497667,
+            "work_eV": 0.039582124088310675,
+            "energy_eV": 0.0018736266138148494,
+            "energy_error": -0.9053296579216088,
+            "asymmetry": 0.03355989491067958,
+            "moment_fraction": 0.9417946964906625
+          }
+        },
+        "amplitude_shift": 0.05143563905575932
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 324523.21609034034,
+            "work_eV": 0.009616429218307852,
+            "energy_eV": 0.004806005919817835,
+            "energy_error": -0.0004593574779058196,
+            "asymmetry": -0.005943055205151971,
+            "moment_fraction": 0.9540833120958473
+          },
+          "1000": {
+            "secant_pN_nm": 325403.8605156185,
+            "work_eV": 0.03836161663583697,
+            "energy_eV": 0.019145907695929054,
+            "energy_error": -0.0018195594998374753,
+            "asymmetry": -0.011078681260045969,
+            "moment_fraction": 0.9539774546444412
+          }
+        },
+        "amplitude_shift": 0.002713656162685929
+      }
+    },
+    "fixed.240317.0420.B": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 313244.33764922555,
+            "work_eV": 0.009962684595196216,
+            "energy_eV": -0.012805473852495197,
+            "energy_error": -3.570687394574292,
+            "asymmetry": 0.08598611332699428,
+            "moment_fraction": 0.9427719710300162
+          },
+          "1000": {
+            "secant_pN_nm": 329119.21320143534,
+            "work_eV": 0.037928560984014544,
+            "energy_eV": 0.0007038733165245503,
+            "energy_error": -0.9628842593410698,
+            "asymmetry": 0.027919110608426626,
+            "moment_fraction": 0.9427980620686203
+          }
+        },
+        "amplitude_shift": 0.05067889070667464
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 398672.71849087777,
+            "work_eV": 0.007827860780249976,
+            "energy_eV": 0.003922910698747728,
+            "energy_error": 0.002294447710515568,
+            "asymmetry": -0.020721614141344984,
+            "moment_fraction": 0.9465522801776975
+          },
+          "1000": {
+            "secant_pN_nm": 391167.59084789886,
+            "work_eV": 0.03191219937690443,
+            "energy_eV": -0.0013744807147304527,
+            "energy_error": -1.086141396805461,
+            "asymmetry": -0.03286231936194956,
+            "moment_fraction": 0.9467398540345269
+          }
+        },
+        "amplitude_shift": -0.018825285239954637
+      }
+    },
+    "fixed.240317.0420.C": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 349374.3081030753,
+            "work_eV": 0.008932409924972703,
+            "energy_eV": 0.004468652499781456,
+            "energy_error": 0.0005480127570638427,
+            "asymmetry": -0.010081760476412543,
+            "moment_fraction": 0.943060603548096
+          },
+          "1000": {
+            "secant_pN_nm": 348267.3917945566,
+            "work_eV": 0.035843201066280916,
+            "energy_eV": 0.01795972875697771,
+            "energy_error": 0.0021275010436008213,
+            "asymmetry": -0.02069813728662267,
+            "moment_fraction": 0.9430748948598093
+          }
+        },
+        "amplitude_shift": -0.003168281933862649
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 391665.3370765547,
+            "work_eV": 0.007967910973496233,
+            "energy_eV": 0.003994662554759998,
+            "energy_error": 0.002687547099232468,
+            "asymmetry": -0.026114567140743773,
+            "moment_fraction": 0.9467949827277901
+          },
+          "1000": {
+            "secant_pN_nm": 385777.0724104416,
+            "work_eV": 0.0323581131219753,
+            "energy_eV": 0.016344985757314134,
+            "energy_error": 0.010255801733618286,
+            "asymmetry": -0.05407672351684994,
+            "moment_fraction": 0.9470316760165649
+          }
+        },
+        "amplitude_shift": -0.015033918268243962
+      }
+    },
+    "fixed.240317.0420.D": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 325617.15580296516,
+            "work_eV": 0.009584121971505663,
+            "energy_eV": 0.004857574713241775,
+            "energy_error": 0.01367130503633418,
+            "asymmetry": 0.029628790146381166,
+            "moment_fraction": 0.9390649663565662
+          },
+          "1000": {
+            "secant_pN_nm": 224943.1405815351,
+            "work_eV": 0.055494104495250475,
+            "energy_eV": -0.014352014790347312,
+            "energy_error": -1.5172446666501536,
+            "asymmetry": 0.32846032576088624,
+            "moment_fraction": 0.9395154610722405
+          }
+        },
+        "amplitude_shift": -0.3091790878560131
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 118369.6695188205,
+            "work_eV": 0.026364477909893873,
+            "energy_eV": -0.027779957228631247,
+            "energy_error": -3.107377762121827,
+            "asymmetry": 0.6229491549175288,
+            "moment_fraction": 0.9632743641588875
+          },
+          "1000": {
+            "secant_pN_nm": 179904.47439958577,
+            "work_eV": 0.06938692431404178,
+            "energy_eV": -0.015313999727368355,
+            "energy_error": -1.4414088065946822,
+            "asymmetry": 0.45474162202372215,
+            "moment_fraction": 0.9631888774005349
+          }
+        },
+        "amplitude_shift": 0.5198528063050929
+      }
+    },
+    "fixed.240317.0420.E": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 319710.204383708,
+            "work_eV": 0.00976119777986483,
+            "energy_eV": 0.004880427855823655,
+            "energy_error": -3.504367242990192e-05,
+            "asymmetry": -0.0016282281192384843,
+            "moment_fraction": 0.9534994194957229
+          },
+          "1000": {
+            "secant_pN_nm": 319616.52274280327,
+            "work_eV": 0.03905623539671215,
+            "energy_eV": 0.019531790880137123,
+            "energy_error": 0.00018809707304034973,
+            "asymmetry": -0.003168996243599653,
+            "moment_fraction": 0.9534704225396645
+          }
+        },
+        "amplitude_shift": -0.00029302049049495515
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 413660.5369704304,
+            "work_eV": 0.007544240405638359,
+            "energy_eV": 0.0037768338806927204,
+            "energy_error": 0.0012496096677985236,
+            "asymmetry": -0.007650469654001377,
+            "moment_fraction": 0.9448073130695708
+          },
+          "1000": {
+            "secant_pN_nm": 412476.60817612545,
+            "work_eV": 0.03026357834961477,
+            "energy_eV": 0.015162385192525107,
+            "energy_error": 0.0020219696008361154,
+            "asymmetry": -0.013563152179115705,
+            "moment_fraction": 0.9448719134517028
+          }
+        },
+        "amplitude_shift": -0.0028620781739921997
+      }
+    },
+    "fixed.240317.0420.F": {
+      "0": {
+        "status": "incomplete"
+      },
+      "4": {
+        "status": "incomplete"
+      }
+    },
+    "fixed.240318.0348.parent": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 391347.42037718906,
+            "work_eV": 0.007974383820449184,
+            "energy_eV": 0.00399538434430724,
+            "energy_error": 0.0020546876767180144,
+            "asymmetry": -0.026892337251508136,
+            "moment_fraction": 0.982517568768239
+          },
+          "1000": {
+            "secant_pN_nm": 385946.69194267824,
+            "work_eV": 0.032343892069880815,
+            "energy_eV": 0.016322877403581515,
+            "energy_error": 0.009332913201355764,
+            "asymmetry": -0.057638593258301035,
+            "moment_fraction": 0.9824683884539165
+          }
+        },
+        "amplitude_shift": -0.013800342491859241
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 466268.051902336,
+            "work_eV": 0.0066930481822590135,
+            "energy_eV": 0.00334917644795496,
+            "energy_error": 0.000792570665331116,
+            "asymmetry": -0.010613048404583348,
+            "moment_fraction": 0.979804318711725
+          },
+          "1000": {
+            "secant_pN_nm": 464389.2469410522,
+            "work_eV": 0.026880506452609726,
+            "energy_eV": 0.013477265943947714,
+            "energy_error": 0.002753870557320459,
+            "asymmetry": -0.020603833945300888,
+            "moment_fraction": 0.979791065414862
+          }
+        },
+        "amplitude_shift": -0.004029452486865481
+      }
+    },
+    "fixed.240318.0348.A": {
+      "1": {
+        "status": "incomplete"
+      },
+      "5": {
+        "status": "incomplete"
+      }
+    },
+    "fixed.240318.0348.B": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 214068.46336412078,
+            "work_eV": 0.01457830120414383,
+            "energy_eV": 0.007171326295065228,
+            "energy_error": -0.016164339775500913,
+            "asymmetry": 0.04204842689656362,
+            "moment_fraction": 0.9801668399158278
+          },
+          "1000": {
+            "secant_pN_nm": 227325.67413345873,
+            "work_eV": 0.05491248710250376,
+            "energy_eV": 0.026319939839595463,
+            "energy_error": -0.04138598601572374,
+            "asymmetry": 0.072856314747388,
+            "moment_fraction": 0.980117318821367
+          }
+        },
+        "amplitude_shift": 0.06192977032206759
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 451290.430984567,
+            "work_eV": 0.006915179943926406,
+            "energy_eV": 0.0034587727568577975,
+            "energy_error": 0.0003420836201473154,
+            "asymmetry": -0.010591278162914835,
+            "moment_fraction": 0.9778689171535109
+          },
+          "1000": {
+            "secant_pN_nm": 450732.92154857225,
+            "work_eV": 0.027694933190222537,
+            "energy_eV": 0.01385843764001038,
+            "energy_error": 0.0007922781271041401,
+            "asymmetry": -0.02145556472406643,
+            "moment_fraction": 0.9778623102958451
+          }
+        },
+        "amplitude_shift": -0.0012353672883743672
+      }
+    },
+    "fixed.240318.0348.C": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 372910.275154216,
+            "work_eV": 0.008368647219333933,
+            "energy_eV": 0.004197559494059533,
+            "energy_error": 0.003163207635754617,
+            "asymmetry": -0.03623966938177597,
+            "moment_fraction": 0.9825005407326345
+          },
+          "1000": {
+            "secant_pN_nm": 364698.323972013,
+            "work_eV": 0.03422833977673962,
+            "energy_eV": 0.017369937937473878,
+            "energy_error": 0.0149448118589659,
+            "asymmetry": -0.07936139209478314,
+            "moment_fraction": 0.9824268389220513
+          }
+        },
+        "amplitude_shift": -0.02202125210630612
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 460454.2114782189,
+            "work_eV": 0.0067775567242868056,
+            "energy_eV": 0.003391470956557896,
+            "energy_error": 0.0007945619709368579,
+            "asymmetry": -0.011785957784837934,
+            "moment_fraction": 0.9797282995754335
+          },
+          "1000": {
+            "secant_pN_nm": 458701.04724585457,
+            "work_eV": 0.0272138427062079,
+            "energy_eV": 0.013642030615301337,
+            "energy_error": 0.002580250248112037,
+            "asymmetry": -0.023502610840482975,
+            "moment_fraction": 0.9797147690394232
+          }
+        },
+        "amplitude_shift": -0.003807467037245771
+      }
+    },
+    "fixed.240318.0348.D": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 422585.88482198445,
+            "work_eV": 0.007384900086156471,
+            "energy_eV": 0.003695745319419075,
+            "energy_error": 0.0008924362692508403,
+            "asymmetry": -0.015248602690930271,
+            "moment_fraction": 0.9823293211455234
+          },
+          "1000": {
+            "secant_pN_nm": 420196.7712121568,
+            "work_eV": 0.029707553708495454,
+            "energy_eV": 0.01491024368442595,
+            "energy_error": 0.0038015132940465435,
+            "asymmetry": -0.03168651940651953,
+            "moment_fraction": 0.9823035748389476
+          }
+        },
+        "amplitude_shift": -0.005653557526735797
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 458931.73639413575,
+            "work_eV": 0.006800040811625723,
+            "energy_eV": 0.0034011230163741857,
+            "energy_error": 0.00032429527759281207,
+            "asymmetry": -0.00725724469688163,
+            "moment_fraction": 0.9815000129099546
+          },
+          "1000": {
+            "secant_pN_nm": 458029.29760744487,
+            "work_eV": 0.02725375475788915,
+            "energy_eV": 0.013644768121594097,
+            "energy_error": 0.0013129011256214351,
+            "asymmetry": -0.014913266855783959,
+            "moment_fraction": 0.981485257126507
+          }
+        },
+        "amplitude_shift": -0.0019663900208370944
+      }
+    },
+    "fixed.240318.0348.E": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 399454.6545809881,
+            "work_eV": 0.007812537672151867,
+            "energy_eV": 0.003912817322998308,
+            "energy_error": 0.0016764045684456441,
+            "asymmetry": -0.022968867573444365,
+            "moment_fraction": 0.9824507154443013
+          },
+          "1000": {
+            "secant_pN_nm": 395381.5733843248,
+            "work_eV": 0.03157207869368154,
+            "energy_eV": 0.015894659096375108,
+            "energy_error": 0.006880747421681654,
+            "asymmetry": -0.04898101428273371,
+            "moment_fraction": 0.982404535281892
+          }
+        },
+        "amplitude_shift": -0.010196604670774989
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 254066.97265713787,
+            "work_eV": 0.012283196452463832,
+            "energy_eV": 0.006153625872684643,
+            "energy_error": 0.001958390309765745,
+            "asymmetry": -0.09889025272901514,
+            "moment_fraction": 0.9797277323546056
+          },
+          "1000": {
+            "secant_pN_nm": 255150.527357529,
+            "work_eV": 0.04892413226890858,
+            "energy_eV": 0.024389201957092155,
+            "energy_error": -0.00297865997751956,
+            "asymmetry": -0.164531659819987,
+            "moment_fraction": 0.9793997471600578
+          }
+        },
+        "amplitude_shift": 0.0042648388692905215
+      }
+    },
+    "fixed.240318.0348.F": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 395614.5937329974,
+            "work_eV": 0.007888370617936801,
+            "energy_eV": 0.003949192883737851,
+            "energy_error": 0.0012696094065520747,
+            "asymmetry": -0.018256035755873083,
+            "moment_fraction": 0.9823201656795196
+          },
+          "1000": {
+            "secant_pN_nm": 392669.8264915936,
+            "work_eV": 0.0317901129823347,
+            "energy_eV": 0.015974461792211514,
+            "energy_error": 0.004995597284494613,
+            "asymmetry": -0.038225902486243926,
+            "moment_fraction": 0.9822894701207177
+          }
+        },
+        "amplitude_shift": -0.007443525309865695
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 219142.48188627814,
+            "work_eV": 0.014240755650699741,
+            "energy_eV": 0.007063302167807706,
+            "energy_error": -0.008015818674532271,
+            "asymmetry": 0.04609546912530636,
+            "moment_fraction": 0.9795045803831529
+          },
+          "1000": {
+            "secant_pN_nm": 229633.77598880857,
+            "work_eV": 0.0543605490750189,
+            "energy_eV": 0.026317265947000124,
+            "energy_error": -0.031751283060748814,
+            "asymmetry": 0.05688295996821193,
+            "moment_fraction": 0.9793950434289703
+          }
+        },
+        "amplitude_shift": 0.04787430539357862
+      }
+    },
+    "fixed.240319.0488.parent": {
+      "2": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 429789.191827134,
+            "work_eV": 0.007261128470828516,
+            "energy_eV": 0.0036315872421255335,
+            "energy_error": 0.00028177623227176873,
+            "asymmetry": -0.0005726516985523239,
+            "moment_fraction": 1.0156492993783675
+          },
+          "1000": {
+            "secant_pN_nm": 429112.06813717226,
+            "work_eV": 0.029090345100551068,
+            "energy_eV": 0.014560590381734073,
+            "energy_error": 0.0010599964631046177,
+            "asymmetry": -0.001397666259627984,
+            "moment_fraction": 1.0156349170163146
+          }
+        },
+        "amplitude_shift": -0.0015754786365919093
+      },
+      "6": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 477862.42758299975,
+            "work_eV": 0.006530654759812307,
+            "energy_eV": 0.0032658877171343192,
+            "energy_error": 0.00017160215897926712,
+            "asymmetry": 0.0025649778811884516,
+            "moment_fraction": 1.0177298418932383
+          },
+          "1000": {
+            "secant_pN_nm": 477756.9894315924,
+            "work_eV": 0.026128384147290233,
+            "energy_eV": 0.013066574705590028,
+            "energy_error": 0.00018237882078597778,
+            "asymmetry": 0.0044604112356738815,
+            "moment_fraction": 1.0177218521246871
+          }
+        },
+        "amplitude_shift": -0.00022064541031330265
+      }
+    },
+    "fixed.240319.0488.A": {
+      "2": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 434471.3524402207,
+            "work_eV": 0.007182877581462102,
+            "energy_eV": 0.003592413995647803,
+            "energy_error": 0.00027153599812668183,
+            "asymmetry": -7.057531134691854e-05,
+            "moment_fraction": 1.0149454951520824
+          },
+          "1000": {
+            "secant_pN_nm": 433743.5894936265,
+            "work_eV": 0.02877971790544458,
+            "energy_eV": 0.014405787638679612,
+            "energy_error": 0.0011069382965918084,
+            "asymmetry": -0.00011647489499696899,
+            "moment_fraction": 1.0149309656930001
+          }
+        },
+        "amplitude_shift": -0.0016750539304990486
+      },
+      "6": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 474649.13459427445,
+            "work_eV": 0.006574866169087135,
+            "energy_eV": 0.00328789341438096,
+            "energy_error": 0.00014002713532224043,
+            "asymmetry": 0.0025088618324904596,
+            "moment_fraction": 1.0177359167892042
+          },
+          "1000": {
+            "secant_pN_nm": 474526.56727382116,
+            "work_eV": 0.026306257667799485,
+            "energy_eV": 0.013157102919649333,
+            "energy_error": 0.00030213995466588095,
+            "asymmetry": 0.00430641725328543,
+            "moment_fraction": 1.017727092075517
+          }
+        },
+        "amplitude_shift": -0.00025822720725710013
+      }
+    },
+    "fixed.240319.0488.B": {
+      "2": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 257679.61980091975,
+            "work_eV": 0.012110987045236405,
+            "energy_eV": 0.005982915055938065,
+            "energy_error": -0.011985557644318412,
+            "asymmetry": 0.0666300503322725,
+            "moment_fraction": 1.0130601621891666
+          },
+          "1000": {
+            "secant_pN_nm": 274974.69928505673,
+            "work_eV": 0.045396969908059845,
+            "energy_eV": 0.021714770366088487,
+            "energy_error": -0.04333833689489419,
+            "asymmetry": 0.08286143474736876,
+            "moment_fraction": 1.0131116941217704
+          }
+        },
+        "amplitude_shift": 0.06711853850723215
+      },
+      "6": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 456922.1109273806,
+            "work_eV": 0.00682994861180261,
+            "energy_eV": 0.0034169036298408173,
+            "energy_error": 0.0005649600162960233,
+            "asymmetry": -0.008831872493115048,
+            "moment_fraction": 1.0153970573867375
+          },
+          "1000": {
+            "secant_pN_nm": 455114.93228348054,
+            "work_eV": 0.027428276383483156,
+            "energy_eV": 0.01375053704396123,
+            "energy_error": 0.0026541115242348923,
+            "asymmetry": -0.018768737134484806,
+            "moment_fraction": 1.015396472744747
+          }
+        },
+        "amplitude_shift": -0.00395511313784358
+      }
+    },
+    "fixed.240319.0488.C": {
+      "2": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 375768.1308764434,
+            "work_eV": 0.008305000559657676,
+            "energy_eV": 0.004164342724834569,
+            "energy_error": 0.002851883012087164,
+            "asymmetry": -0.02696817367020002,
+            "moment_fraction": 1.0135490348576084
+          },
+          "1000": {
+            "secant_pN_nm": 367305.1444359175,
+            "work_eV": 0.03398541604445019,
+            "energy_eV": 0.017254645921639167,
+            "energy_error": 0.015414723719814338,
+            "asymmetry": -0.06469598007917764,
+            "moment_fraction": 1.0136044735067453
+          }
+        },
+        "amplitude_shift": -0.022521831270754133
+      },
+      "6": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 299309.74537762423,
+            "work_eV": 0.0104265049348563,
+            "energy_eV": 0.005260293277387973,
+            "energy_error": 0.009023313229836738,
+            "asymmetry": 0.06436429527774294,
+            "moment_fraction": 1.0161320046800864
+          },
+          "1000": {
+            "secant_pN_nm": 264309.9507529057,
+            "work_eV": 0.047228710509622365,
+            "energy_eV": 0.005585440798313357,
+            "energy_error": -0.7634726530517754,
+            "asymmetry": 0.20072046584745035,
+            "moment_fraction": 1.0162990912851078
+          }
+        },
+        "amplitude_shift": -0.1169350319033583
+      }
+    },
+    "fixed.240319.0488.D": {
+      "2": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 300422.65088378225,
+            "work_eV": 0.010387880301467806,
+            "energy_eV": 0.005198612547246739,
+            "energy_error": 0.0008995861286880125,
+            "asymmetry": 0.021693915681924743,
+            "moment_fraction": 1.0120467103583117
+          },
+          "1000": {
+            "secant_pN_nm": 298954.1984367363,
+            "work_eV": 0.04175562080812569,
+            "energy_eV": 0.02095450479828287,
+            "energy_error": 0.0036734883944102847,
+            "asymmetry": 0.04468340290625228,
+            "moment_fraction": 1.0120773227168365
+          }
+        },
+        "amplitude_shift": -0.0048879551615900185
+      },
+      "6": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 437488.7361768976,
+            "work_eV": 0.007133336882000343,
+            "energy_eV": 0.00356776817352511,
+            "energy_error": 0.00030833606855540374,
+            "asymmetry": -0.006369201581159695,
+            "moment_fraction": 1.014904593106661
+          },
+          "1000": {
+            "secant_pN_nm": 436854.71644039766,
+            "work_eV": 0.02857475879083166,
+            "energy_eV": 0.01430040138802724,
+            "energy_error": 0.0009114332482547116,
+            "asymmetry": -0.012815008949793571,
+            "moment_fraction": 1.0149153947381861
+          }
+        },
+        "amplitude_shift": -0.0014492252807248862
+      }
+    },
+    "fixed.240319.0488.E": {
+      "2": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 314395.9496725673,
+            "work_eV": 0.00992619192607456,
+            "energy_eV": 0.004986395128071308,
+            "energy_error": 0.004694482074807604,
+            "asymmetry": -0.04798984972262366,
+            "moment_fraction": 1.0148866849883382
+          },
+          "1000": {
+            "secant_pN_nm": 305780.66135002085,
+            "work_eV": 0.04082343891143747,
+            "energy_eV": 0.02078085928951623,
+            "energy_error": 0.018084700536782572,
+            "asymmetry": -0.10084474825886199,
+            "moment_fraction": 1.0147253755729868
+          }
+        },
+        "amplitude_shift": -0.02740266956848203
+      },
+      "6": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 445607.5550681808,
+            "work_eV": 0.0070033698974266406,
+            "energy_eV": 0.00350501699722372,
+            "energy_error": 0.0009515557679236064,
+            "asymmetry": 0.012173294476845446,
+            "moment_fraction": 1.0162916264250774
+          },
+          "1000": {
+            "secant_pN_nm": 443085.1349279369,
+            "work_eV": 0.028172956312225994,
+            "energy_eV": 0.014139944556518458,
+            "energy_error": 0.003795583240389977,
+            "asymmetry": 0.025468207801404186,
+            "moment_fraction": 1.0162571309488766
+          }
+        },
+        "amplitude_shift": -0.005660631449253439
+      }
+    },
+    "fixed.240319.0488.F": {
+      "2": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 464667.2798156623,
+            "work_eV": 0.00671610563685141,
+            "energy_eV": 0.0033582897085580043,
+            "energy_error": 7.05438970463046e-05,
+            "asymmetry": -0.0014529025992666748,
+            "moment_fraction": 1.0136186646257033
+          },
+          "1000": {
+            "secant_pN_nm": 464460.6470716167,
+            "work_eV": 0.026876374193649882,
+            "energy_eV": 0.013442171664792113,
+            "energy_error": 0.0002965108268297989,
+            "asymmetry": -0.002950967427253233,
+            "moment_fraction": 1.0136126933010248
+          }
+        },
+        "amplitude_shift": -0.00044468968016764254
+      },
+      "6": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 506839.0076485061,
+            "work_eV": 0.00615728957348648,
+            "energy_eV": 0.0030788236326770857,
+            "energy_error": 5.809242255416791e-05,
+            "asymmetry": 0.00035975762490588555,
+            "moment_fraction": 1.0142322039683689
+          },
+          "1000": {
+            "secant_pN_nm": 506646.16754272,
+            "work_eV": 0.024638532665637834,
+            "energy_eV": 0.012322395115916152,
+            "energy_error": 0.00025397479141253676,
+            "asymmetry": 0.0007180465925898907,
+            "moment_fraction": 1.0142274654539087
+          }
+        },
+        "amplitude_shift": -0.0003804760542815977
+      }
+    },
+    "updated.240317.0412.parent": {
+      "3": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 918516.1431060598,
+            "work_eV": 0.0033976044521952754,
+            "energy_eV": 0.0016988952993415296,
+            "energy_error": 5.4787568830594324e-05,
+            "asymmetry": -0.0006098061115109387,
+            "moment_fraction": 0.975959348830826
+          },
+          "1000": {
+            "secant_pN_nm": 920607.3577369017,
+            "work_eV": 0.013559546362531916,
+            "energy_eV": 0.006768258448573761,
+            "energy_error": -0.0016983949734505899,
+            "asymmetry": -0.003564042498633258,
+            "moment_fraction": 0.9759589580059739
+          }
+        },
+        "amplitude_shift": 0.0022767314940925765
+      },
+      "7": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 559951.2236955339,
+            "work_eV": 0.005573261393437458,
+            "energy_eV": 0.002786632983770687,
+            "energy_error": 8.207230188794767e-07,
+            "asymmetry": -0.0011310908511335076,
+            "moment_fraction": 0.981126212475984
+          },
+          "1000": {
+            "secant_pN_nm": 559246.396098522,
+            "work_eV": 0.02232114187236068,
+            "energy_eV": 0.011172066762810573,
+            "energy_error": 0.001030039296015417,
+            "asymmetry": -0.0035105935875538283,
+            "moment_fraction": 0.9811256765022434
+          }
+        },
+        "amplitude_shift": -0.0012587303450473097
+      }
+    },
+    "updated.240317.0412.A": {
+      "3": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 923875.4114106429,
+            "work_eV": 0.003377895437725068,
+            "energy_eV": 0.0016867311132955365,
+            "energy_error": -0.0013124181063995932,
+            "asymmetry": -0.0022377976266081193,
+            "moment_fraction": 0.9759797750080055
+          },
+          "1000": {
+            "secant_pN_nm": 927318.4562301789,
+            "work_eV": 0.01346141453893698,
+            "energy_eV": 0.006716090043482836,
+            "energy_error": -0.0021717221386167163,
+            "asymmetry": -0.006637432043584578,
+            "moment_fraction": 0.9759792926749767
+          }
+        },
+        "amplitude_shift": 0.003726741481601792
+      },
+      "7": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 571986.2948099828,
+            "work_eV": 0.005455995301892879,
+            "energy_eV": 0.0027279817004455253,
+            "energy_error": -5.846962847777526e-06,
+            "asymmetry": -0.0009489809954481559,
+            "moment_fraction": 0.9807661162136582
+          },
+          "1000": {
+            "secant_pN_nm": 571893.9962926969,
+            "work_eV": 0.021827503400704842,
+            "energy_eV": 0.010915461025433615,
+            "energy_error": 0.00015662121771908843,
+            "asymmetry": -0.0020430649917522006,
+            "moment_fraction": 0.9807654332192656
+          }
+        },
+        "amplitude_shift": -0.00016136491052898272
+      }
+    },
+    "updated.240317.0412.B": {
+      "3": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 922017.0677351833,
+            "work_eV": 0.0033847036529335785,
+            "energy_eV": 0.0016924524752539583,
+            "energy_error": 5.9472732321319555e-05,
+            "asymmetry": -0.00047761168406248013,
+            "moment_fraction": 0.9759643907653432
+          },
+          "1000": {
+            "secant_pN_nm": 925113.5243897608,
+            "work_eV": 0.013493498711042827,
+            "energy_eV": 0.006732595880748704,
+            "energy_error": -0.002097821339861472,
+            "asymmetry": -0.004510803964369591,
+            "moment_fraction": 0.9759640058628754
+          }
+        },
+        "amplitude_shift": 0.0033583506888690273
+      },
+      "7": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 568594.4745413521,
+            "work_eV": 0.0054885417937761164,
+            "energy_eV": 0.002744242381595541,
+            "energy_error": -1.0390844631946727e-05,
+            "asymmetry": -0.000981581892623303,
+            "moment_fraction": 0.9806705916036081
+          },
+          "1000": {
+            "secant_pN_nm": 567707.7637530474,
+            "work_eV": 0.021988457699429368,
+            "energy_eV": 0.011007538923877291,
+            "energy_error": 0.001210641905362353,
+            "asymmetry": -0.003466741368069851,
+            "moment_fraction": 0.9806698620206564
+          }
+        },
+        "amplitude_shift": -0.0015594783769573572
+      }
+    },
+    "updated.240317.0412.C": {
+      "3": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 919827.0287320212,
+            "work_eV": 0.00339276237787047,
+            "energy_eV": 0.001696499988611322,
+            "energy_error": 7.003123876980766e-05,
+            "asymmetry": -0.0004923351478176313,
+            "moment_fraction": 0.9759879626939212
+          },
+          "1000": {
+            "secant_pN_nm": 922731.7351312871,
+            "work_eV": 0.013528328628629457,
+            "energy_eV": 0.006750385509803891,
+            "energy_error": -0.0020370298340739446,
+            "asymmetry": -0.004326155990200221,
+            "moment_fraction": 0.9759875744451437
+          }
+        },
+        "amplitude_shift": 0.003157883285154206
+      },
+      "7": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 567983.0492398073,
+            "work_eV": 0.005494450127353663,
+            "energy_eV": 0.0027472689835121855,
+            "energy_error": 1.5986981166893344e-05,
+            "asymmetry": -0.0009263579808080506,
+            "moment_fraction": 0.9811011017854953
+          },
+          "1000": {
+            "secant_pN_nm": 567119.7946779099,
+            "work_eV": 0.022011254528703464,
+            "energy_eV": 0.011018602446711157,
+            "energy_error": 0.0011789589132691347,
+            "asymmetry": -0.0030591433045961533,
+            "moment_fraction": 0.9811002187167394
+          }
+        },
+        "amplitude_shift": -0.0015198597265406733
+      }
+    },
+    "updated.240317.0412.D": {
+      "3": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 919193.1273639165,
+            "work_eV": 0.0033951021219883943,
+            "energy_eV": 0.0016976684419205412,
+            "energy_error": 6.914721391382272e-05,
+            "asymmetry": -0.0005627041046740454,
+            "moment_fraction": 0.975953668860224
+          },
+          "1000": {
+            "secant_pN_nm": 921517.5386690194,
+            "work_eV": 0.013546153627147664,
+            "energy_eV": 0.006760817050235346,
+            "energy_error": -0.0018100729809997773,
+            "asymmetry": -0.003772158104161304,
+            "moment_fraction": 0.9759532797021768
+          }
+        },
+        "amplitude_shift": 0.0025287518323475755
+      },
+      "7": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 563548.6235661691,
+            "work_eV": 0.005537684605601664,
+            "energy_eV": 0.002768860591459088,
+            "energy_error": 6.605164273087993e-06,
+            "asymmetry": -0.001069740571288056,
+            "moment_fraction": 0.9810167253577754
+          },
+          "1000": {
+            "secant_pN_nm": 562911.2297357689,
+            "work_eV": 0.02217582007518498,
+            "energy_eV": 0.011098432594735641,
+            "energy_error": 0.0009490117711521417,
+            "asymmetry": -0.003244830212885153,
+            "moment_fraction": 0.9810161262162039
+          }
+        },
+        "amplitude_shift": -0.001131036087652415
+      }
+    },
+    "updated.240317.0412.E": {
+      "3": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 920802.632400278,
+            "work_eV": 0.00338916769720286,
+            "energy_eV": 0.0016946750838542357,
+            "energy_error": 5.383932632252453e-05,
+            "asymmetry": -0.0005004989866967479,
+            "moment_fraction": 0.9759475341703068
+          },
+          "1000": {
+            "secant_pN_nm": 923014.4036391209,
+            "work_eV": 0.013524185646188597,
+            "energy_eV": 0.006750214648491237,
+            "energy_error": -0.0017565826015422115,
+            "asymmetry": -0.003479046204460902,
+            "moment_fraction": 0.975947125928822
+          }
+        },
+        "amplitude_shift": 0.0024020036010077295
+      },
+      "7": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 572524.6914000043,
+            "work_eV": 0.005450864537561074,
+            "energy_eV": 0.0027252663785475306,
+            "energy_error": -6.086749427125504e-05,
+            "asymmetry": 0.0019123362130391076,
+            "moment_fraction": 0.9811072500380738
+          },
+          "1000": {
+            "secant_pN_nm": 571966.5358170698,
+            "work_eV": 0.021824735132605605,
+            "energy_eV": 0.010921581590082496,
+            "energy_error": 0.0008443652327243534,
+            "asymmetry": 0.0025043764897430994,
+            "moment_fraction": 0.9811030030235924
+          }
+        },
+        "amplitude_shift": -0.0009749022030292043
+      }
+    },
+    "updated.240317.0412.F": {
+      "3": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 918702.8960852523,
+            "work_eV": 0.003396913790659028,
+            "energy_eV": 0.0016983298119157553,
+            "energy_error": -7.482286663151871e-05,
+            "asymmetry": -0.000549497800190258,
+            "moment_fraction": 0.9759378004328445
+          },
+          "1000": {
+            "secant_pN_nm": 922884.5936355478,
+            "work_eV": 0.01352608791500873,
+            "energy_eV": 0.00674731818435248,
+            "energy_error": -0.002325250767361231,
+            "asymmetry": -0.0056056474076120475,
+            "moment_fraction": 0.9759374177791579
+          }
+        },
+        "amplitude_shift": 0.004551740903522061
+      },
+      "7": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 560301.9558351083,
+            "work_eV": 0.005569772699756183,
+            "energy_eV": 0.0027848304380313493,
+            "energy_error": -2.0076886349307266e-05,
+            "asymmetry": -0.0011311536340075892,
+            "moment_fraction": 0.9807985323207997
+          },
+          "1000": {
+            "secant_pN_nm": 559834.2466295416,
+            "work_eV": 0.022297703693682565,
+            "energy_eV": 0.011157024273416027,
+            "energy_error": 0.0007330285384552493,
+            "asymmetry": -0.0030982627760365944,
+            "moment_fraction": 0.980798000496507
+          }
+        },
+        "amplitude_shift": -0.0008347449097684256
+      }
+    },
+    "updated.240318.0134.parent": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 558497.5196278499,
+            "work_eV": 0.0055877679444482934,
+            "energy_eV": 0.0027936636106460355,
+            "energy_error": -7.887284522256621e-05,
+            "asymmetry": 5.253944824447205e-05,
+            "moment_fraction": 0.9761560461602191
+          },
+          "1000": {
+            "secant_pN_nm": 558548.7207228949,
+            "work_eV": 0.022349022897708067,
+            "energy_eV": 0.011173834478540812,
+            "energy_error": -6.058164746802763e-05,
+            "asymmetry": 9.808445986096953e-05,
+            "moment_fraction": 0.9761545297746314
+          }
+        },
+        "amplitude_shift": 9.167649496300001e-05
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 753208.5863387901,
+            "work_eV": 0.004143280618188119,
+            "energy_eV": 0.0020716535436804406,
+            "energy_error": 6.388457650219337e-06,
+            "asymmetry": 0.00015294129893637714,
+            "moment_fraction": 0.9644659717366723
+          },
+          "1000": {
+            "secant_pN_nm": 753194.7386841378,
+            "work_eV": 0.01657342717333617,
+            "energy_eV": 0.008286822798254434,
+            "energy_error": 1.317911922593673e-05,
+            "asymmetry": 0.0003066304717886937,
+            "moment_fraction": 0.9644652298750227
+          }
+        },
+        "amplitude_shift": -1.838488687389006e-05
+      }
+    },
+    "updated.240318.0134.A": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 559811.2345535248,
+            "work_eV": 0.005574655070506627,
+            "energy_eV": 0.002787089229968842,
+            "energy_error": -8.549597471319004e-05,
+            "asymmetry": 0.00016141619261364126,
+            "moment_fraction": 0.9766727172194547
+          },
+          "1000": {
+            "secant_pN_nm": 559835.3958498678,
+            "work_eV": 0.022297657921345724,
+            "energy_eV": 0.011148391684400849,
+            "energy_error": -3.92217221696356e-05,
+            "asymmetry": 0.0001644216307611787,
+            "moment_fraction": 0.9766712163223872
+          }
+        },
+        "amplitude_shift": 4.315972036961213e-05
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 751504.6987039344,
+            "work_eV": 0.004152674684020632,
+            "energy_eV": 0.0020763348002219573,
+            "energy_error": -1.2241692654013647e-06,
+            "asymmetry": 0.00015195043313460938,
+            "moment_fraction": 0.9643969573009277
+          },
+          "1000": {
+            "secant_pN_nm": 751489.3425443745,
+            "work_eV": 0.01661103816410333,
+            "energy_eV": 0.008305633651616517,
+            "energy_error": 1.3794389456034395e-05,
+            "asymmetry": 0.00030459575468317257,
+            "moment_fraction": 0.9643962133966699
+          }
+        },
+        "amplitude_shift": -2.043388362893417e-05
+      }
+    },
+    "updated.240318.0134.B": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 558536.176824247,
+            "work_eV": 0.005587381205948958,
+            "energy_eV": 0.0027937007835134864,
+            "energy_error": 3.6441182844626496e-06,
+            "asymmetry": -9.469032133103734e-05,
+            "moment_fraction": 0.976073059549575
+          },
+          "1000": {
+            "secant_pN_nm": 558543.3201716855,
+            "work_eV": 0.022349238990244272,
+            "energy_eV": 0.011174400649906602,
+            "energy_error": -1.958413131020187e-05,
+            "asymmetry": -0.0001385500753592374,
+            "moment_fraction": 0.9760716075944657
+          }
+        },
+        "amplitude_shift": 1.2789408698976601e-05
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 753520.3459507956,
+            "work_eV": 0.004141566387690034,
+            "energy_eV": 0.0020708743104478344,
+            "energy_error": 4.400103453039428e-05,
+            "asymmetry": 0.00020085116697042663,
+            "moment_fraction": 0.9638665270963064
+          },
+          "1000": {
+            "secant_pN_nm": 753468.4733172365,
+            "work_eV": 0.01656740605743399,
+            "energy_eV": 0.008284096627903637,
+            "energy_error": 4.7514883775523487e-05,
+            "asymmetry": 0.00036798889529484507,
+            "moment_fraction": 0.9638659290274827
+          }
+        },
+        "amplitude_shift": -6.884038876697751e-05
+      }
+    },
+    "updated.240318.0134.C": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 585472.2523058766,
+            "work_eV": 0.00533032013889526,
+            "energy_eV": 0.002665182459168136,
+            "energy_error": 8.400891474691363e-06,
+            "asymmetry": -0.000132295998752914,
+            "moment_fraction": 0.9755979371246306
+          },
+          "1000": {
+            "secant_pN_nm": 585483.2010898503,
+            "work_eV": 0.02132088183859922,
+            "energy_eV": 0.010660289699444547,
+            "energy_error": -1.4185140765565762e-05,
+            "asymmetry": -0.00020968095853091158,
+            "moment_fraction": 0.9755967519366928
+          }
+        },
+        "amplitude_shift": 1.870077348775645e-05
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 759246.3455517755,
+            "work_eV": 0.004110331983175238,
+            "energy_eV": 0.002055169883533381,
+            "energy_error": 1.8937379158145973e-06,
+            "asymmetry": 0.00014513167349287473,
+            "moment_fraction": 0.9647238169423163
+          },
+          "1000": {
+            "secant_pN_nm": 759231.9282111346,
+            "work_eV": 0.01644164014326084,
+            "energy_eV": 0.008220922529289965,
+            "energy_error": 1.2463192072154072e-05,
+            "asymmetry": 0.0002909491711426521,
+            "moment_fraction": 0.9647230964373523
+          }
+        },
+        "amplitude_shift": -1.8989015522219432e-05
+      }
+    },
+    "updated.240318.0134.D": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 558278.0184214826,
+            "work_eV": 0.005589964917576799,
+            "energy_eV": 0.002794746651488822,
+            "energy_error": -8.436807853151596e-05,
+            "asymmetry": 4.338483315707342e-05,
+            "moment_fraction": 0.9761419371016159
+          },
+          "1000": {
+            "secant_pN_nm": 558321.0887503248,
+            "work_eV": 0.022358134773060305,
+            "energy_eV": 0.011178466993442271,
+            "energy_error": -5.370690301098602e-05,
+            "asymmetry": 5.5909201233507765e-05,
+            "moment_fraction": 0.9761404213153391
+          }
+        },
+        "amplitude_shift": 7.714853069784589e-05
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 753188.7000988383,
+            "work_eV": 0.004143390012118949,
+            "energy_eV": 0.0020716997896670364,
+            "energy_error": 2.3090307925688336e-06,
+            "asymmetry": 0.0001524686239415093,
+            "moment_fraction": 0.9643980650058072
+          },
+          "1000": {
+            "secant_pN_nm": 753173.7187531455,
+            "work_eV": 0.016573889712438127,
+            "energy_eV": 0.008287053191452287,
+            "energy_error": 1.307300037622916e-05,
+            "asymmetry": 0.0003095016218653706,
+            "moment_fraction": 0.9643973222732789
+          }
+        },
+        "amplitude_shift": -1.9890560879143315e-05
+      }
+    },
+    "updated.240318.0134.E": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 581631.210554112,
+            "work_eV": 0.005365521107880854,
+            "energy_eV": 0.0026827550536836497,
+            "energy_error": -2.050222771221577e-06,
+            "asymmetry": -0.00013097945484864698,
+            "moment_fraction": 0.9756816358304369
+          },
+          "1000": {
+            "secant_pN_nm": 581562.9413719063,
+            "work_eV": 0.021464603847477108,
+            "energy_eV": 0.010733166491263546,
+            "energy_error": 8.055751050761728e-05,
+            "asymmetry": -0.00022006040000645914,
+            "moment_fraction": 0.9756802625124913
+          }
+        },
+        "amplitude_shift": -0.00011737537629841199
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 758825.6251533428,
+            "work_eV": 0.004112610900033511,
+            "energy_eV": 0.0020563019934343174,
+            "energy_error": -1.6809674060480617e-06,
+            "asymmetry": 0.00014980837949459753,
+            "moment_fraction": 0.9648372984907204
+          },
+          "1000": {
+            "secant_pN_nm": 758814.9899233854,
+            "work_eV": 0.01645067416259382,
+            "energy_eV": 0.008225410252634902,
+            "energy_error": 8.895846731693524e-06,
+            "asymmetry": 0.0002916549615552214,
+            "moment_fraction": 0.9648365701575103
+          }
+        },
+        "amplitude_shift": -1.4015380615628459e-05
+      }
+    },
+    "updated.240318.0134.F": {
+      "0": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 559198.7399778065,
+            "work_eV": 0.005580761032033509,
+            "energy_eV": 0.002790446007566061,
+            "energy_error": 2.3470472550357613e-05,
+            "asymmetry": -8.393127292339759e-05,
+            "moment_fraction": 0.9760027596039607
+          },
+          "1000": {
+            "secant_pN_nm": 559120.47745451,
+            "work_eV": 0.022326168781641773,
+            "energy_eV": 0.011163860181113705,
+            "energy_error": 6.949605195649688e-05,
+            "asymmetry": 6.308485906222445e-05,
+            "moment_fraction": 0.976001417130249
+          }
+        },
+        "amplitude_shift": -0.0001399547561561354
+      },
+      "4": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 754076.3612792958,
+            "work_eV": 0.004138512619512432,
+            "energy_eV": 0.002069256741378922,
+            "energy_error": 2.0858832416870143e-07,
+            "asymmetry": 0.0001515698404760176,
+            "moment_fraction": 0.9645971530081563
+          },
+          "1000": {
+            "secant_pN_nm": 754062.8228122812,
+            "work_eV": 0.01655434768997899,
+            "energy_eV": 0.008277281420305371,
+            "energy_error": 1.2996623955263686e-05,
+            "asymmetry": 0.00030297553907270903,
+            "moment_fraction": 0.9645964128137825
+          }
+        },
+        "amplitude_shift": -1.795370828439058e-05
+      }
+    },
+    "updated.240319.0164.parent": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 784601.7739396519,
+            "work_eV": 0.003977501250807032,
+            "energy_eV": 0.001988758784136735,
+            "energy_error": 4.10244156046069e-06,
+            "asymmetry": 0.00015877456558443677,
+            "moment_fraction": 0.9796754347257786
+          },
+          "1000": {
+            "secant_pN_nm": 784591.887681902,
+            "work_eV": 0.015910205477401684,
+            "energy_eV": 0.007955178276461083,
+            "energy_error": 9.495510331136714e-06,
+            "asymmetry": 0.0003185498277824129,
+            "moment_fraction": 0.9796755970000486
+          }
+        },
+        "amplitude_shift": -1.260035100381085e-05
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 803108.2901722923,
+            "work_eV": 0.0038858452532732294,
+            "energy_eV": 0.0019429454478085972,
+            "energy_error": 1.174579557083888e-05,
+            "asymmetry": 0.00020725037243524068,
+            "moment_fraction": 0.9764642498271003
+          },
+          "1000": {
+            "secant_pN_nm": 803094.0958618983,
+            "work_eV": 0.015543655735041205,
+            "energy_eV": 0.0077719566252199,
+            "energy_error": 1.6567235082032283e-05,
+            "asymmetry": 0.000404839776699191,
+            "moment_fraction": 0.9764641189686599
+          }
+        },
+        "amplitude_shift": -1.7674217247742874e-05
+      }
+    },
+    "updated.240319.0164.A": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 784372.5796071539,
+            "work_eV": 0.0039786634800433535,
+            "energy_eV": 0.001989339121792,
+            "energy_error": 3.7106784025464634e-06,
+            "asymmetry": 0.00015399865380612748,
+            "moment_fraction": 0.9797655358053653
+          },
+          "1000": {
+            "secant_pN_nm": 784363.7031691431,
+            "work_eV": 0.015914834022131747,
+            "energy_eV": 0.007957470959809143,
+            "energy_error": 6.7796802900588204e-06,
+            "asymmetry": 0.00030802608492709176,
+            "moment_fraction": 0.9797657005908471
+          }
+        },
+        "amplitude_shift": -1.1316609276779133e-05
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 803128.6937117754,
+            "work_eV": 0.0038857465331083654,
+            "energy_eV": 0.001942876035172958,
+            "energy_error": 1.4250125435211203e-06,
+            "asymmetry": 0.0002070409606223051,
+            "moment_fraction": 0.9764119024968902
+          },
+          "1000": {
+            "secant_pN_nm": 802930.0247775906,
+            "work_eV": 0.015546831932682161,
+            "energy_eV": 0.007774772653647233,
+            "energy_error": 0.00017452910175230762,
+            "asymmetry": 0.00017513537473440126,
+            "moment_fraction": 0.9764117516521548
+          }
+        },
+        "amplitude_shift": -0.0002473687414485948
+      }
+    },
+    "updated.240319.0164.B": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 790038.9162812606,
+            "work_eV": 0.00395012761133322,
+            "energy_eV": 0.001975063052668702,
+            "energy_error": -3.812524465018896e-07,
+            "asymmetry": 0.0001443032155480444,
+            "moment_fraction": 0.9800482529281461
+          },
+          "1000": {
+            "secant_pN_nm": 790131.9567249818,
+            "work_eV": 0.015798649887118085,
+            "energy_eV": 0.007898534822743386,
+            "energy_error": -0.00010002384017648858,
+            "asymmetry": 0.0001584579746046149,
+            "moment_fraction": 0.9800483992334987
+          }
+        },
+        "amplitude_shift": 0.00011776691224163471
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 804012.0350170238,
+            "work_eV": 0.00388147739251727,
+            "energy_eV": 0.0019407409417908639,
+            "energy_error": 1.1570502680413597e-06,
+            "asymmetry": 0.0002078662008332816,
+            "moment_fraction": 0.9764394137598791
+          },
+          "1000": {
+            "secant_pN_nm": 803823.374559749,
+            "work_eV": 0.015529553561139506,
+            "energy_eV": 0.007766085982439108,
+            "energy_error": 0.00016860779213012655,
+            "asymmetry": 0.00018928914277826348,
+            "moment_fraction": 0.9764392655937624
+          }
+        },
+        "amplitude_shift": -0.00023464879760259905
+      }
+    },
+    "updated.240319.0164.C": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 784436.4145206988,
+            "work_eV": 0.003978339709200272,
+            "energy_eV": 0.001989167671126779,
+            "energy_error": -1.097680699224668e-06,
+            "asymmetry": 0.00015482782712537843,
+            "moment_fraction": 0.9797633517722528
+          },
+          "1000": {
+            "secant_pN_nm": 784427.6715102767,
+            "work_eV": 0.015913536202627428,
+            "energy_eV": 0.007956825007568114,
+            "energy_error": 7.151930743187762e-06,
+            "asymmetry": 0.00030843054254887036,
+            "moment_fraction": 0.9797635167445972
+          }
+        },
+        "amplitude_shift": -1.1145594799311098e-05
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 803584.1459479777,
+            "work_eV": 0.0038835441850944784,
+            "energy_eV": 0.001941776274179574,
+            "energy_error": 2.1535134586692095e-06,
+            "asymmetry": 0.00020743963437203902,
+            "moment_fraction": 0.9764109048190484
+          },
+          "1000": {
+            "secant_pN_nm": 803525.3899285871,
+            "work_eV": 0.015535312642741689,
+            "energy_eV": 0.0077681535767624155,
+            "energy_error": 6.40161421925356e-05,
+            "asymmetry": 0.00035202271909832934,
+            "moment_fraction": 0.9764107690101411
+          }
+        },
+        "amplitude_shift": -7.31174447464733e-05
+      }
+    },
+    "updated.240319.0164.D": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 784177.6293783883,
+            "work_eV": 0.003979652594405403,
+            "energy_eV": 0.001989838812733069,
+            "energy_error": 6.28976025973671e-06,
+            "asymmetry": 0.00017196699383336092,
+            "moment_fraction": 0.9797252313828417
+          },
+          "1000": {
+            "secant_pN_nm": 784165.0613392935,
+            "work_eV": 0.01591886550977098,
+            "energy_eV": 0.007959521331940778,
+            "energy_error": 1.1128563808027181e-05,
+            "asymmetry": 0.0003435168529579128,
+            "moment_fraction": 0.979725379994338
+          }
+        },
+        "amplitude_shift": -1.602703089698121e-05
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 802711.9572643602,
+            "work_eV": 0.0038877638597360664,
+            "energy_eV": 0.0019438813324086368,
+            "energy_error": -3.0735374778601e-07,
+            "asymmetry": 0.00020129635099131447,
+            "moment_fraction": 0.9764946798912945
+          },
+          "1000": {
+            "secant_pN_nm": 802590.253109,
+            "work_eV": 0.015553413588772056,
+            "energy_eV": 0.007777673294185661,
+            "energy_error": 0.00012428137323250432,
+            "asymmetry": 0.0002593755235716486,
+            "moment_fraction": 0.9764945414916845
+          }
+        },
+        "amplitude_shift": -0.00015161622330239766
+      }
+    },
+    "updated.240319.0164.E": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 788818.2224875129,
+            "work_eV": 0.00395624042176559,
+            "energy_eV": 0.001978124557354022,
+            "energy_error": 2.197273554438439e-06,
+            "asymmetry": 0.00014747504205730452,
+            "moment_fraction": 0.9796491979196364
+          },
+          "1000": {
+            "secant_pN_nm": 788800.6802496319,
+            "work_eV": 0.01582531362038256,
+            "energy_eV": 0.007912798806501087,
+            "energy_error": 1.7945465500934787e-05,
+            "asymmetry": 0.00028554630419808905,
+            "moment_fraction": 0.9796493474061715
+          }
+        },
+        "amplitude_shift": -2.2238631640192352e-05
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 803460.803295972,
+            "work_eV": 0.003884140364319409,
+            "energy_eV": 0.0019420745375100523,
+            "energy_error": 2.242632829441149e-06,
+            "asymmetry": 0.000205260640027632,
+            "moment_fraction": 0.9765055300994925
+          },
+          "1000": {
+            "secant_pN_nm": 803197.9506282335,
+            "work_eV": 0.015541645915751832,
+            "energy_eV": 0.007772390054014977,
+            "energy_error": 0.00020166411557132058,
+            "asymmetry": 9.222118054102555e-05,
+            "moment_fraction": 0.9765053713121051
+          }
+        },
+        "amplitude_shift": -0.000327150579916502
+      }
+    },
+    "updated.240319.0164.F": {
+      "1": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 785704.4389281624,
+            "work_eV": 0.00397191918819707,
+            "energy_eV": 0.0019859678941429593,
+            "energy_error": 4.179362182998858e-06,
+            "asymmetry": 0.0001576544955514836,
+            "moment_fraction": 0.9797766584486222
+          },
+          "1000": {
+            "secant_pN_nm": 785695.6117129935,
+            "work_eV": 0.015887855249319432,
+            "energy_eV": 0.00794398537982488,
+            "energy_error": 7.270353897137483e-06,
+            "asymmetry": 0.0003145195508794819,
+            "moment_fraction": 0.9797768186379128
+          }
+        },
+        "amplitude_shift": -1.1234778285129643e-05
+      },
+      "5": {
+        "status": "resolved",
+        "invalid": [],
+        "defects": [],
+        "pairs": {
+          "500": {
+            "secant_pN_nm": 807591.0169610908,
+            "work_eV": 0.00386427594127231,
+            "energy_eV": 0.00193214734463254,
+            "energy_error": 4.85161853203131e-06,
+            "asymmetry": 0.00019198859822324154,
+            "moment_fraction": 0.9767248577524711
+          },
+          "1000": {
+            "secant_pN_nm": 807585.1832349274,
+            "work_eV": 0.015457215422054372,
+            "energy_eV": 0.007728646021860186,
+            "energy_error": 4.957016118911639e-06,
+            "asymmetry": 0.0003833403804621916,
+            "moment_fraction": 0.9767247230265007
+          }
+        },
+        "amplitude_shift": -7.223614479356932e-06
+      }
+    }
+  }
+}

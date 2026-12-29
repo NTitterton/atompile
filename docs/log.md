@@ -3459,3 +3459,7 @@ Two independent runs produced the same [ledger](../reports/pattern-inputs.json) 
 ## 2026-12-29 · Calibrate the signed torque sweep
 
 The [Whole Pattern pilot](whole-pattern.md#how-do-we-know-the-torque-tables-agree) matched all 31,232 previously published local responses and all 512 rounded torque errors for an intact gear on the Spark. The checks repeated byte for byte. All 25 tests of the game, inputs, cost evaluation, bracket selection, interpolation and raw payloads passed. The next step is measuring only the training placements.
+
+## 2026-12-29 · Compare spring predictions with measured rim bending
+
+Two Spark runs of the [42-drawing comparison](sector-flex.md#did-the-spring-winners-also-pass-with-a-free-rim) agreed on all 365 stored states, including five points before one stop and no points at a second. Seven of 36 edits improved both arcs at both load magnitudes. The fifteen predicted two-arc successes include only three of those seven. The same ten comparable arc outcomes held through a [second relaxation](sector-restarts.md#what-changed-with-the-initial-state). One of the six edits tested both ways, `updated.240317.0412.A`, cleared the target under both paths on both arcs. These are static AIREBO results on related geometries. All 64 focused checks passed.

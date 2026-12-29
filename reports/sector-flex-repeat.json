@@ -1,0 +1,51 @@
+{
+  "version": "sector-flex-repeat-1",
+  "inputs": {
+    "version": "sector-flex-v1",
+    "specification": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+    "selection": "4b560f9a50917ba5bf7c6ad920ea9302f02dac3fefa392edb1145e6a21957277",
+    "choices": "e3b56e091ba9e3a47c5ef79ebff17f564213b0711eb6f1a4bee99102e8cf4d62",
+    "springs": "1039a9f6f5468f24487b34d0bb4c44c50516b0e50a1166ad74b953b6b39b17a0",
+    "solver": {
+      "version": "flex-reference-v1",
+      "engine": 20250722,
+      "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+      "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+      "target_eV_A": 1e-06,
+      "solver": "7147368c61277630f3c6aa63cfdc4d801a2f55b9230785bd3c3a48f7ed417262",
+      "probe": "0fe7442441884b7d496e67c783ab71fb49b0473966c9ef10c250d02600b179c6",
+      "sources": {
+        "nanollm.gears.stationary": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+        "nanollm.workshop.sectors": "ec5d854a89fcb3165621a4487c324faa7c43f3dc0c0284ea460a1a1fae208b14",
+        "atompile.sector_flex": "342ae6d9bc719fdeb9035614569dd8425d4cc59a6dc702dcb4b34cd81eccf998",
+        "nanollm.workshop.flex_panel": "b0c85fced61e7a310b4226ea22ad916e1941086b820c685e13c4340e09c000a6"
+      },
+      "helpers": {
+        "compliance.py": "1e06195ff32624f64cf2c4b82a4ece98f6a79c30615faa052fc839757959a489",
+        "body_twist.py": "03b7aa88955513af80c5f97b01b3b6193cffe47ed9ed28176b7415fe4b43cbd7"
+      },
+      "preconditioner": "5ab043e3db6dc35624f378755c8294b74da844dd1c9d01750c1940e7ba7b21db",
+      "runner": "ac60a395dc6f632c6cc0a835bf1e32ae74d2e7adeff2016ee15bbd2343f18675",
+      "reader": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d"
+    },
+    "script": "1dfe391af8fce891f1b3f11e7a52518d6bf8ec74c8fb7cf20c7f725a215f15e7"
+  },
+  "measurements": {
+    "entries": 42,
+    "digest": "3ae809ca4fdc1e248cfe229a7e38955fc0df27424bec284d0b3d30d58a235f5b"
+  },
+  "comparison": "615c46e3d1939d4a4da714b570ca9602a72b9ca908e74ff7482970bf89316c11",
+  "partial": {
+    "fixed.240317.0420.F": {
+      "failure": "Excessive displacement or invalid coordinates",
+      "partial": 5
+    },
+    "fixed.240318.0348.A": {
+      "failure": "Excessive displacement or invalid coordinates",
+      "partial": 0
+    }
+  },
+  "states": 365,
+  "state_bytes": 175758480,
+  "states_sha256": "eae7d9e7ce0315c61a25008a646b0c7698732e1c12c7c44d61118905ddc0b65c"
+}
