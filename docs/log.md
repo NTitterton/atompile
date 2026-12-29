@@ -3523,3 +3523,7 @@ For [eight fixed test requests](whole-pattern.md#how-will-we-check-the-finer-ang
 ## 2026-12-29 · Freeze the training patterns
 
 The Spark reproduced 38,016,416 signed local measurements at 64 training placements. The two elimination orders found [134 unique targets](whole-pattern.md#what-does-the-training-grid-favor) for 1,024 requests. The per-register compromise never matched a complete target but cost only 1.85% more on average. Every target used an irregular sixteen-tooth period. We checked the action digest, all integer losses and fixed controls against the training inputs. Fifteen focused tests passed. Held-out measurements still await sealed GPT-OSS proposals.
+
+## 2026-12-29 · Freeze the complete gear comparisons
+
+The [Whole Pattern scoring code](whole-pattern.md#score-every-proposal) uses the maximum tested cost for the main comparison, then measures how well a trained opponent identifies that load. Summing the paired integer losses by register, displacement or seed must give the same result. On the Spark, 71 focused tests passed before training or collecting new submissions.

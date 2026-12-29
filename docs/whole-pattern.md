@@ -173,3 +173,22 @@ Of 960 moves between adjacent bands, 76 changed the optimal pattern. Adjacent ba
 The single optimized pattern per register matches 10,929 of 16,384 requested tooth digits. Although it never matches the entire target, its mean cost is only 1.85% higher. That is why the experiment measures torque error separately from imitation. The per-request targets have a combined RMS error of 171.986 pN nm. No pose on those target designs was missing or clipped. [Check the counts](../tests/test_pattern_labels.py) against the submitted records.
 
 These targets depend on the sampling angles. Earlier [Mixed Teeth checks](mixed-teeth.md#what-happened-between-the-sampled-angles) found that choosing an irregular pattern on one grid could make performance worse between those angles. The test measurements use disjoint angles and displacements. A gain here is a training result only.
+
+## Score every proposal
+
+The [scorer](../src/atompile/pattern_results.py) counts every question. For the main contrast, take the maximum of each designer's eight costs and subtract the supervised maximum from the self-play maximum on that same request and seed. Keep the difference as integer sums of squared ticks until the last division. Each seed contributes 480 comparisons. Summing over the eight registers or the four displacement pairs has to reproduce the pooled difference exactly.
+
+On each request, average the three paired differences before counting improvements or regressions. This produces 480 signs. When measuring unpenalized RMS on matched cases, use only those pairs that both balanced and finished all eight loads. Include readings beyond the cap at their measured value for that calculation. A clipped but successful measurement is still a valid pose.
+
+The tester gets a separate report. For each seed, apply its load choices to each of that seed’s designers. Compare the actual cost, the expectation under the tester’s probabilities, the uniform average and the true maximum. A chosen load tied for highest counts as a hit. Exclude flat cases from the hit count and report how many remain.
+
+```sh
+CHECK=$(shasum -a 256 reports/pattern-checks.json | cut -d' ' -f1)
+for stage in record verify
+do
+  python scripts/workshop/grade_patterns.py --root "$ROOT" --test "$TEST" \
+    --choices "$CHOICES" --check-sha "$CHECK" --workers 2 --"$stage"
+done
+```
+
+The verification pass reruns the optimizer for all three hindsight policies in reverse elimination order. The [tests](../tests/test_pattern_results.py) exercise rejected patterns, censored and missing readings, ties, fixed-period optima and totals exceeding the capacity of a signed 64-bit integer.
