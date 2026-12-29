@@ -1,0 +1,26 @@
+{
+  "version": "inkling-practice-1",
+  "questions": "0cae5470beff5c361b679e22690029a0821515550eeaf90b87eb4cc10cff2985",
+  "checkpoint": "thinkingmachines/Inkling-2-Mini-Base",
+  "revision": "b733a3f3232b24bf3f8015d80ca16705d972d40a",
+  "weights": "7a728d33fe4b5f3a385ba147330cbbf57590419eb2c11eab6af85d04656480b0",
+  "tokenizer": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+  "encoding": "4b6476e27aa0886593938315ace0167531e3c39c422cd4ed342ca92b3c7aa099",
+  "prompts": 672,
+  "tokens": 183514,
+  "longest": 333,
+  "batch": 1,
+  "codes": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "seed": 2731503,
+  "scope": "One supplementary starting checkpoint on the existing seven public events. Selected after identifying response order effects in Sectors, before recording practice predictions on either checkpoint. Keep the original 28-player analysis intact. No model selection and no update to either checkpoint.",
+  "input": "Use the pinned Inkling text path and the native direct-completion Problem and Answer headings from the first comparison. Pass the unaltered prompt from each of the two files. Run separately, without batching or padding. Do not include answers, scores or prior turns.",
+  "scoring": "Take the six float32 final-position logits after checkpoint softcapping, one per letter. Use the lowest index on exact ties. Give the softmax probability for A on each forecast. Compare Inkling against the unadapted GPT-OSS checkpoint and the existing simple rule by paired question in each order. Report event outcomes, failure recognition, probability error and physical choice stability separately. No composite score.",
+  "reproduction": "Run a second fresh process from the same pinned checkpoint and keep both sets of six logits. Require agreement for the replay. Keep discrepancies visible. An exact repeat on this Spark does not imply agreement under changes of batch size, device or numerical precision."
+}

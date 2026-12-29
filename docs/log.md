@@ -3427,3 +3427,7 @@ The first [Loaded Mesh calibration](loaded-mesh.md#does-the-calibration-agree) l
 ## 2026-12-29 · Hold both sides to the same coverage
 
 The [contact grader](loaded-mesh.md#read-a-score) requires complete coverage for a full result. An input angle where either design fails contributes to neither member of a paired comparison. Cases remain in the coverage counts and retain reasons. All 45 focused tests passed on the Spark, including an intentionally empty set of matched angles, a full synthetic grid with no valid seats and both independent torque checks on the recorded calibration.
+
+## 2026-12-29 · Include a second unadapted checkpoint
+
+Before measuring model answers to the [practice events](machine-practice.md#how-does-a-base-model-do), we checked the original Inkling tokenizer on all 672 prompts. Each possible letter extends the corresponding token sequence by one. The first 28-player protocol remains frozen. In the supplementary comparison we will also use the Inkling base checkpoint from the original two-model trial. The Spark passed 15 scoring and implementation tests with synthetic decisions. No paid provider is involved.
