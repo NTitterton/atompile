@@ -1,0 +1,44 @@
+# Which machine would you choose?
+
+A designer can pass a mechanical requirement and still leave room for a lighter or smaller machine. A model that reads a test report accurately may still be poor at predicting how an unmeasured gear will move. These seven **public practice events** keep those questions separate. Each answer is a single decision among six alternatives. No participant gets a simulator call at answer time.
+
+Start with the [384 questions](../examples/benchmark/questions.jsonl) or the shorter [instructions for entrants](../examples/benchmark/README.md). Each line is a JSON object. Give a player only the prompt. The role is always the designer. The [second file](../examples/benchmark/rotated.jsonl) asks the same design questions after moving the last three rows to the front and reassigning the letters. It measures how often a participant keeps choosing the same physical option.
+
+## What counts?
+
+| Event | Cases | Goal | Main measurements |
+| --- | ---: | --- | --- |
+| [Output](five-loads.md) | 48 | Choose a body and a brake together, under a mass and space limit | Feasibility and best mean torque guaranteed over all required starts, in pN nm |
+| [Light](compliance.md) | 48 | From **measured** deflections and recovery, select the lightest compliant pair | Exact best, eligibility and achieved mass in Da |
+| [Diameter](small-rim.md) | 48 | Predict which tooth profile and interior will still work at the smallest diameter | Exact best, eligibility and swept follower diameter in Å, then pair mass |
+| [Forecast](five-loads.md#which-starts-must-pass) | 96 | Predict a launch status without seeing a trajectory | Six-way accuracy, pass recall, failure recall and probability error |
+| [Mount](shims.md) | 48 | Correct an installation with one choice of mounting | All eight starts pass at 5 fs |
+| [Repair](rebuild.md) | 48 | Propose one change after a failed draft | Change from the draft at 5 fs, including newly failed starts |
+| [Exchange](sectors.md) | 48 | Make a stiffer gear by moving carbon at constant composition | Improved sectors and all-eight wins in the linear spring network |
+
+The three optimization events have an explicit “none” option. Choose it if **none of the other five** qualifies. A correct “none” counts on the decision metric. Only a qualifying machine contributes a torque, mass or diameter. Always report how many machines contributed. Report separately how often a player found a feasible design when one was available. There is no single number across the seven events.
+
+In the first event, a high nominal brake setting can slow or stall the gear. Use the lowest mean opposing torque at any required start and either timestep. In the third event the old teeth are an example. Changing them can alter deflection. The required angular movement is in the direction of the applied torque, measured relative to the first unloaded state. Both gears including hydrogen contribute to the mass. The follower alone undergoes the static load test. Diameters describe swept atom centers.
+
+The forecast outcome uses the 1.25 fs run. An incomplete run gets its recorded stopping reason. A completed run with a motion failure receives that verdict even if it also used excessive energy. Only a motion pass can fail solely on the 80 eV allowance. For binary probability calibration, use the mean squared error between the chance assigned to A and its actual occurrence. Also show how often the player recognized each side of the pass/fail decision. A constant prediction can look convincing if one outcome is common.
+
+For the last three tasks, a designer chooses a physical move before knowing which of the eight starts or sectors will matter. We evaluate all eight. The matched game score gives half credit for the fraction passing and half for passing everything. For repair the draft stays installed unless the proposal passes more starts on a 20 fs screen. Assess the retained machine on the same eight starts at 5 fs. Measure gains and losses separately. Two letters that describe identical installed machines have the same mechanical consequences.
+
+## What was known?
+
+These are **practice questions**, including familiar machines, public scores and prompts some of our models have already answered. We chose the [rules](../configs/machine-practice.json) after the original compliance, lighter-gear, Shims and Sectors results. We had already measured some control launches, the four original diameter controls and the repair drafts. The new Five Loads and Rebuild evaluations were still running, and the new diameter measurements had yet to begin. No scores from those unfinished panels entered question selection.
+
+The [generator](../src/nanollm/workshop/practice_briefs.py) selects by a stable hash of the inputs. All twelve bodies and all eight teeth appear in the launch forecasts. Each of the six slots hosts “none” exactly eight times in each optimization event. The result includes difficult or impossible questions as drawn. The [receipt](../reports/practice-questions.json) fixes both orders and all physical identities. To check the packet from the checkout, run the following command.
+
+```sh
+python scripts/workshop/make_practice.py --check \
+  --seal 0cae5470beff5c361b679e22690029a0821515550eeaf90b87eb4cc10cff2985
+```
+
+The Spark checked all 672 prompt strings with the frozen GPT-OSS tokenizer. They use 217,962 tokens in total, with a maximum of 380 in a 384-token window. The comparison plan includes the unchanged GPT-OSS-120B checkpoint and all three supervised, uniform-opponent and self-play seeds from each of Shims, Rebuild and Sectors. Compare every method across the same questions. The six final-position scores determine the choice. This probes constrained decisions and transfer, with no unrestricted text generation or tool calls.
+
+## What would a scored benchmark need?
+
+Retire these cases from any independent ranking. Make a new set of installations and geometry families that were never in training, prompts, the gallery or development runs. Lock submissions before exposing the measurements. Benchmark generating a new geometry separately from choosing among a few alternatives. A selector that wins every public practice question has yet to demonstrate that it can invent a better machine.
+
+The [benchmark plan](../project-design.md#how-to-compare-current-llms) includes current external models once the scored tasks, providers and costs are agreed. This practice run uses only local project hardware. The elastic and rigid simulations have different assumptions and do not demonstrate operation under combined bending and contact.

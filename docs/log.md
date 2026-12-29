@@ -3343,3 +3343,7 @@ The [Elastic Gears reader](elastic-gears.md) recovered 108 equilibrium points on
 ## 2026-12-29 · Reproduce the exported Sectors players
 
 [Both full GPU replays](sectors.md#what-survived-export) on the same Spark reproduced every recorded model score and action in both menu orders. The package contains all twelve adapters. The CPU reader reconstructed 10,049 different carbon drawings. With that check complete, we started [Regrow](regrow.md) on the Spark. Each of the 30 paths begins with one of the two known deflection failures.
+
+## 2026-12-29 · Freeze a mixed practice set
+
+We published [384 design and prediction questions](machine-practice.md) across seven events before grading the outstanding physical runs. The Spark reproduced both prompt lists and checked the actual token counts. A separate permutation changes the order of every six-way design question. Five checks passed, including the match between displayed and full-precision deflection verdicts. These questions share sources with earlier experiments. Keep them for practice and reserve unseen drawings for an independent comparison.

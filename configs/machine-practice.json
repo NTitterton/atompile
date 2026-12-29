@@ -1,0 +1,42 @@
+{
+  "version": "machine-practice-1",
+  "seed": 2732901,
+  "alphabet": "ABCDEF",
+  "order_shift": 3,
+  "counts": {
+    "output": 48,
+    "light": 48,
+    "diameter": 48,
+    "forecast": 96,
+    "mount": 48,
+    "repair": 48,
+    "exchange": 48
+  },
+  "inputs": {
+    "configs/compliance.json": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1",
+    "configs/five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "configs/small-rim.json": "dcfc87a8e792172150839413464c05bd3286d50950a5ba6e3614ed0162f42648",
+    "reports/sector-menus.json": "1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c",
+    "reports/sector-menus.json.gz": "cd43982fdcc658136c4d1d1ba55ce82c21c861da9e63be4bbcc25b69acebd4f4",
+    "reports/small-rim-plan.json": "dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3",
+    "reports/five-loads-plan.json": "e0e188b217c456f534359af284c4f7939e6f73307d3a6f669fb3ba3eb56ade42",
+    "reports/lighter-response.json": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9",
+    "reports/compliance.json": "2eb72ec81d4d9db54ed1f4368c2e11d45c62b25ac667d3b1bc9baab4a24d2786",
+    "reports/shims-dataset.json": "35a4a083f331a5142183098fdf831c20a3cd75387b55dbf82a867c226a3a9023",
+    "reports/rebuild-opening.json": "1db8e9d3b24172604a4e087582b249a5cc8384043567925de202e1762b483e12",
+    "reports/rebuild-final.json": "df6c1d55a0208df5894b6f679c7487a5eda6e0aeded64a9bebfb0328ee0a231f"
+  },
+  "shims_manifest": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787",
+  "purpose": "Open practice problems on public H16 machines. Freeze cases by input and stable hash order, never by measured success. Keep all starts, including neutral, failed and numerically unresolved cases, in the denominators. No simulator or training at answer time.",
+  "output": "Eight menus for each combination of drive (speed, torque, both) and moving mass cap (90, 100 percent of the reference). Use five of the eleven in-envelope drawings without replacement and all five nominal brake settings in a shuffled pairing. Add a sixth choice of none. Require a complete Five Loads qualification, maximize guaranteed mean torque, then prefer lower mass, then the original drawing index and lower load.",
+  "light": "Forty-eight five-way menus plus none from 11 original and 12 lighter cycle reports. Show minimum and maximum loaded deflection, largest rotation and atomic displacement on return, a solver and contact indicator, and total moving mass. Choose the lightest pass using the published cycle tolerances. Check that display precision preserves every verdict.",
+  "diameter": "Forty-eight five-way menus plus none with one reference tooth profile and one smaller profile per interior. Use four different small masks. Include the deflection range with the old teeth and a validity flag as a clue. Require the Small Rim static pass. Minimize follower diameter then pair mass, tooth mask and interior order. Half of the menus apply the 90 percent mass cap, half the 100 percent cap.",
+  "forecast": "One start per Five Loads body and tooth at 1.25 fs with a balanced mixture of drives, starting directions and initial speeds. Predict one of qualified, unseated, slipped, collision, completed but failed, or over the energy allowance. The input budget is applied only after the motion checks pass. Report six-way accuracy, binary success recall, failure recall, balanced accuracy and Brier score for A. Only in this event may a submission add a probability for A. Without one use one for A and zero otherwise.",
+  "mount": "Select 48 of the 256 Shims test installations. Choose one of six mountings. Keep measured pass bits for every one of the eight starts. The primary result here is passing all eight.",
+  "repair": "Select 48 of the 353 Rebuild test installations that did not pass all starts on the first screen. Choose one replacement. Keep it only if more starts pass at 20 fs. Grade the retained assembly on the 5 fs test against the draft, with half weight on the average verdict and half on all eight. Also show newly passing and newly failing starts.",
+  "exchange": "Select 48 Sectors evaluation menus from the 440 available. A choice moves material at constant composition. Use the original 2000 ppm goal at the eight fixed sectors. Score half on the average sector and half on all eight.",
+  "order": "Rotate the six displayed choices by three places to check stability under a new lettering. Omit the six fixed forecast categories from this diagnostic. Map each answer back to the original action before grading. Count invalid and missing responses as failures and as inconsistent in the paired comparison. Every six-choice event uses the identical briefing in both views apart from row order and letters.",
+  "model": "Use the same one-request GPT-OSS-120B checkpoint and scoring precision for the unmodified model and all available Shims, Rebuild and Sectors designers. Evaluate supervised, direct reward and self-play for all three seeds of each study. Log all six final-position scores, restrict to A through F, use first index on a tie. Softmax the six logits in double precision for the forecast probability. No separate tester for these exercises. Report each study and stage separately and compare the three seeds without selecting the best.",
+  "scores": "Report each event separately. No combined score. For constrained tasks report feasibility, exact best and uncovered problems separately. Only a correct none earns an exact best when no offered design qualifies. Give no physical credit for none. Report output torque and achieved mass or diameter in physical units on qualifying submissions. Always include the number of submissions behind those summaries. Baselines include always A, uniformly random in expectation, low-cost rules and the best listed choice with all answers known.",
+  "limits": "Shared lattice, source measurements and sometimes the same prompts as earlier runs. Public practice answers are unsuitable for independent model ranking. A fixed menu is a selection task. There is no task of generating an unrestricted three-dimensional structure here. No external provider, billing or private evaluation transfer."
+}
