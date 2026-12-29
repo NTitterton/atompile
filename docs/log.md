@@ -3375,3 +3375,7 @@ We fixed the root adapter and per-role paths for the [two ranking versions](edit
 ## 2026-12-29 · Fix a complete-ring torque test
 
 The [independent tooth test](mixed-teeth.md#do-independent-teeth-smooth-the-input-torque) fixes the pose grid, objective, allowed repeat periods, step refinements, controls and motion comparison before measuring these new contact surfaces. The pilot used atom positions to check which tooth groups could reach the driver. Between three and four groups were within the geometric bound at each sampled input angle. No new contact forces entered this choice.
+
+## 2026-12-29 · Repeat incomplete free-rim trajectories
+
+Two of 42 first-pass free-rim measurements ended at the invalid-coordinate or displacement guard. Repeating in place required a file for the failed step and stopped before recomputing it. Started a full second measurement in a different, empty folder. The new [comparison](sector-flex.md#repeat-the-measurements) requires identical stops and bytes before accepting a repeat. All 25 focused checks passed, including altered positions, linked state files, partial sequences and changed error records. The original physics, scoring and study plans are unchanged.

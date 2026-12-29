@@ -86,11 +86,17 @@ SPEC=3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036
 CHOICES=$(shasum -a 256 reports/sector-choices.json | cut -d' ' -f1)
 SPRINGS=$(shasum -a 256 reports/sectors.json | cut -d' ' -f1)
 set -- --specification "$SPEC" --choices "$CHOICES" --springs "$SPRINGS"
-for op in --record --verify
+for root in runs/sector-flex runs/sector-second
 do
-    python scripts/workshop/sector_flex.py "$@" --library "$LIBRARY" --workers 2 "$op"
+    python scripts/workshop/sector_flex.py "$@" --root "$root" --library "$LIBRARY" --workers 2 --record
 done
+python scripts/workshop/compare_flex.py "$@" --first runs/sector-flex --second runs/sector-second --record --output runs/sector-comparison.json
+python scripts/workshop/check_flex.py "$@" --library "$LIBRARY" --record --audit runs/sector-audit.json
 ```
+
+Use separate, initially empty directories. During the first attempt to repeat in place, two records in the original panel had a solver stop for excessive displacement or invalid coordinates. One stopped at zero load, the other after five stored points. The old in-place verifier required an endpoint file **before** repeating a calculation. It stopped at the first absent file. A failed step has no such file.
+
+We kept the first pass unchanged. The [comparison](../scripts/workshop/compare_flex.py) accepts the original panel only if a fresh second pass gives identical inputs, records and every stored state byte for byte, including any partial sequences. It rejects a link to an earlier result or an extra endpoint. Only then does it record completion for the original audit. A stop in either sequence still counts as an unavailable drawing. No solver or tolerance changed.
 
 The [grader](../scripts/workshop/flex_report.py) uses the recorded measurements, audit and original Sectors decisions. It needs no simulator or model. Use `--record` with new reports and `--verify` for existing ones.
 
