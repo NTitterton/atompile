@@ -194,3 +194,72 @@ A learned tester did little to separate the two reward-trained designers here. I
 A uniform independent choice in each ordering would agree one time in six on average. On the original prompts the self-play designers chose F **782** times and never chose B or D. The estimated net gain rule chose every letter at least 68 times in its 440 decisions. The strong effect of position on the model's decisions limits what any improvement in average score could establish about its understanding of the edits.
 
 The Spark read 149,040 prompt tokens per order. The [decision record](../reports/sector-choices.json) includes both sets of restricted logits, tester decisions and the engineering controls. We locked these choices before computing the sector responses of the evaluation drawings.
+
+## What worked on the new gear bodies?
+
+**The fitted numerical rule won.** Ridge regression picked a trade that raised stiffness by at least 0.2% in every sector on 306 of 440 drawings (69.5%). The self-play designer did so 528 times across its three runs on those same drawings (40.0%). Taking the largest displayed net gain without any fitting succeeded on 300 of 440.
+
+The [measurements](../reports/sector-test.json.gz) and [inventory](../reports/sector-test.json) cover 3,080 solutions on 3,078 distinct drawings. The two Spark passes matched on all 49,280 load responses. Of the 440 menus, 437 gave the designer some control over the score. On 359, at least one edit passed all eight sectors. On three, none passed even one.
+
+| Designer | Mean score | All eight pass | Some sector got weaker | Mean change in worst sector, ppm |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen GPT-OSS-120B | 0.33622 | 27.73% | 34.77% | −857 |
+| Uniform over edits | 0.35099 | 29.20% | 35.53% | −1,092 |
+| First letter | 0.37230 | 31.82% | 35.91% | −1,451 |
+| Lowest estimated loss | 0.37344 | 32.50% | 24.09% | +1,688 |
+| Supervised | 0.46955 | 38.94% | 27.20% | −720 |
+| Uniform opponent | 0.48622 | 39.85% | 23.18% | −512 |
+| Self-play | 0.48636 | 40.00% | 23.26% | −558 |
+| Largest estimated gain | 0.74119 | 66.14% | 15.68% | +2,959 |
+| Largest gain minus loss | 0.75909 | 68.18% | 12.95% | +3,413 |
+| Ridge regression | 0.77884 | 69.55% | 7.50% | +4,591 |
+| Best score after all six measurements | 0.87614 | 81.59% | 5.23% | +4,277 |
+
+The last row optimizes the two-part score and takes the first tied maximum. The worst-sector column takes the minimum relative change for each edit and then averages those minima. Self-play improved mean stiffness across sectors by 9,156 ppm, yet the average change at the most affected weak spot was **negative**. The median worst change was +1,309 ppm. A subset of bad trades matters.
+
+### Did the learned opponent help?
+
+For the [primary comparison](../reports/sectors.json), self-play scored 0.01681 above supervision. It scored **0.00014 above direct reward training**. The latter used the same update budget with a uniform opponent. The difference between these two branches was smaller than the variation across fitted seeds.
+
+| Training seed | Supervised | Uniform opponent | Self-play | Self-play minus supervised |
+| --- | ---: | ---: | ---: | ---: |
+| 2731503 | 0.46889 | 0.49560 | 0.49276 | +0.02386 |
+| 2731504 | 0.47898 | 0.49048 | 0.49716 | +0.01818 |
+| 2731505 | 0.46080 | 0.47259 | 0.46918 | +0.00838 |
+
+Average the three seed differences within each menu. Of 440 menus, 67 improved, 51 got worse and 322 tied. The result depends on which search supplied the drawing. Equal weight per search instead gives +0.01158.
+
+| Parent search | Menus | Self-play minus supervised |
+| --- | ---: | ---: |
+| Fixed map 240317 | 98 | +0.01871 |
+| Fixed map 240318 | 87 | −0.00838 |
+| Fixed map 240319 | 53 | +0.00039 |
+| Updated map 240317 | 5 | 0.00000 |
+| Updated map 240318 | 75 | +0.01917 |
+| Updated map 240319 | 122 | +0.03962 |
+
+The testers chose sector 1 or 2 in 1,313 of 1,320 decisions. Their most likely sector exposed a miss 43.18%, 41.36% and 43.86% of the time, against 41.90%, 41.93% and 44.35% for uniform choice on their partners’ edits. Only the first seed improved on that control.
+
+### What about different labels and loads?
+
+Moving the last three options to the front changed self-play’s mean score from 0.48636 to 0.47907. The [physical edits changed far more often](#do-the-letters-change-the-design) than that small movement in the mean might suggest. The base model scored 0.32230 on that order, supervision 0.45365 and direct reward training 0.47604.
+
+With all choices fixed in the original order, rotate the sector boundaries or adjust the target. The ranking of the two reward-trained players switches with the threshold. Ridge regression leads both throughout.
+
+| First boundary | Target | Supervised | Uniform opponent | Self-play | Net gain | Ridge |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0° | 0.05% | 0.59650 | 0.62467 | 0.62429 | 0.86847 | 0.89986 |
+| 0° | 0.20% | 0.46955 | 0.48622 | 0.48636 | 0.75909 | 0.77884 |
+| 0° | 0.50% | 0.21993 | 0.22618 | 0.22472 | 0.39119 | 0.40781 |
+| 22.5° | 0.05% | 0.59152 | 0.62060 | 0.62036 | 0.86847 | 0.89943 |
+| 22.5° | 0.20% | 0.46695 | 0.48182 | 0.48210 | 0.72401 | 0.75483 |
+| 22.5° | 0.50% | 0.22472 | 0.23182 | 0.22959 | 0.39134 | 0.41406 |
+
+The [two-arc AIREBO study](sector-flex.md) checks how the spring prediction compares to finite forces on 42 of the drawings. A [separate search](regrow.md) lets each designer make repeated exchanges. Neither changes the scores above.
+
+To check this report from the public decisions and measurements, run the following command from the checkout. It recomputes the ridge regression from the training split and does not need a model or a spring solve.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/workshop/sector_report.py \
+  --seal e3b56e091ba9e3a47c5ef79ebff17f564213b0711eb6f1a4bee99102e8cf4d62 --verify
+```

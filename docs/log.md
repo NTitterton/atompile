@@ -3291,3 +3291,7 @@ We reconstructed both [lighter gear drawings](regrow.md#how-much-can-the-first-m
 ## 2026-12-29 · Select twelve arc comparisons for a second relaxation
 
 The [sensitivity check](sector-restarts.md) takes A on every selected menu and measures both the parent and edit along a second path. The main question is how often both paths clear the same threshold on both load magnitudes. The direct comparison remains unchanged. We know the model decisions and reference results. Evaluation scoring has not started.
+
+## 2026-12-29 · Grade all 440 Sectors menus
+
+The [49,280 repeated spring measurements](sectors.md#what-worked-on-the-new-gear-bodies) put self-play 0.01681 above supervision and just 0.00014 above reward training against a uniform tester. Ridge regression chose an all-sector pass on 306 of 440 menus. Self-play reached 40.0% across the three seeds. The engineering controls led across both sector orientations and all three thresholds. This result covers a shared lattice under a harmonic approximation. We will check the fixed subset with flexible AIREBO probes.
