@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -52,6 +53,7 @@ REPORTS = (
     "sector-minima",
     "sector-flex",
     "sector-flex-audit",
+    "sector-flex-repeat",
     "sector-restarts-audit",
     "sector-restarts",
     "angle-guard",
@@ -175,10 +177,42 @@ def same(db, name, split, table):
         raise ValueError("Different table " + name + "/" + split)
 
 
+def repetitions(trials, readings, record, audit):
+    """Match each complete or partial state sequence to the original byte comparison."""
+    entries = {q["id"]: q for q in trials}
+    partial = {
+        k: dict(failure=q["failure"], partial=q["saved"])
+        for k, q in entries.items()
+        if q["failure"] is not None
+    }
+    measured = [
+        (r["id"], r["step"] + ".bin", 48 * entries[r["id"]]["sites"], r["state_sha256"])
+        for r in readings
+    ]
+    if (
+        record["inputs"] != audit["inputs"]
+        or record["measurements"] != audit["measurements"]
+        or len(entries) != len(trials)
+        or set(entries) != set(audit["states"])
+        or record["partial"] != partial
+        or record["states"] != len(measured)
+        or sum(r[2] for r in measured) != record["state_bytes"]
+        or hashlib.sha256(archive.c.encode(measured)).hexdigest() != record["states_sha256"]
+    ):
+        raise ValueError("Different repeated state inventory")
+
+
 def verify_study(db, stock, study, settings):
     trials, scalars = points.measurements(list(points.runs(study)))
     same(db, "trials", study, trials)
     same(db, "readings", study, scalars)
+    if study == "direct":
+        repetitions(
+            trials.to_pylist(),
+            scalars.to_pylist(),
+            points.report("sector-flex-repeat"),
+            points.report("sector-flex-audit"),
+        )
     report = Counter()
     labels = []
     for q in api.trials(db, study):

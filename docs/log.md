@@ -3399,3 +3399,7 @@ The full-grid reader keeps both signed reactions and reports any change at the r
 ## 2026-12-29 · Cover the complete repeat in motion
 
 Eight initial driver orientations cover only half the indexed follower. The [motion check](mixed-teeth.md#how-to-measure-an-actual-turn) compared both full sets of atomic coordinates against the analytic poses at all sixteen starts. Ten distinct pairs give 2,560 requested launches across both motor types and both integration steps. All 70 focused tests passed on the Spark before measuring that panel.
+
+## 2026-12-29 · Keep partial state records in Elastic Gears
+
+The release audit now reconstructs the ordered record of files from both [free-rim repeats](sector-flex.md#repeat-the-measurements). A partial trial may contain states without energies or no states at all. The [reader](elastic-gears.md#read-one-complete-trial) preserves both possibilities and the failure status. All 48 focused tests passed with the extra comparisons.

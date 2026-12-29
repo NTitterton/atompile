@@ -62,3 +62,42 @@ def test_schedule_changed():
         p.api.observation(first.scalar[1], True)
     with pytest.raises(ValueError):
         p.api.observation(dict(first.scalar[0], external_force_pN=None), False)
+
+
+def test_exact_repeats_with_terminal_failure():
+    trials = [
+        dict(id="short", sites=8, saved=1, failure="guard"),
+        dict(id="empty", sites=7, saved=0, failure="guard"),
+        dict(id="ok", sites=9, saved=2, failure=None),
+    ]
+    rows = [
+        dict(id=k, step=n, state_sha256=q * 64)
+        for k, n, q in [("short", "zero", "a"), ("ok", "zero", "b"), ("ok", "2.500", "c")]
+    ]
+    checks = [
+        ["short", "zero.bin", 384, "a" * 64],
+        ["ok", "zero.bin", 432, "b" * 64],
+        ["ok", "2.500.bin", 432, "c" * 64],
+    ]
+    audit = dict(inputs={}, measurements={}, states={k["id"]: {} for k in trials})
+    report = dict(
+        inputs={},
+        measurements={},
+        states=3,
+        state_bytes=1248,
+        states_sha256=p.hashlib.sha256(p.archive.c.encode(checks)).hexdigest(),
+        partial={
+            "short": dict(failure="guard", partial=1),
+            "empty": dict(failure="guard", partial=0),
+        },
+    )
+    p.repetitions(trials, rows, report, audit)
+    for altered in [
+        dict(report, partial={}),
+        dict(report, state_bytes=1247),
+        dict(report, measurements={"wrong": 1}),
+    ]:
+        with pytest.raises(ValueError):
+            p.repetitions(trials, rows, altered, audit)
+    with pytest.raises(ValueError):
+        p.repetitions(trials, rows[::-1], report, audit)

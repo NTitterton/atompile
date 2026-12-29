@@ -45,7 +45,9 @@ def read_trial(directory, manifest_sha256, study="lighter"):
     return list(gears.points(db, q))
 ```
 
-Each point holds a read-only array with x, y and z in Å followed by three **bare AIREBO force components** in eV/Å. The digest protects all six float64 numbers per site. With ASE installed, call `point.ase()` to get a nonperiodic structure with a single-point calculator. A sector probe also has an `external_eV_A` array. Add it to the calculated forces only when checking the loaded equilibrium. A rigid-rim torque is a generalized load and has no such array.
+Each point holds a read-only array with x, y and z in Å followed by three **bare AIREBO force components** in eV/Å. The digest protects all six float64 numbers per site. With ASE installed, call `point.ase()` to get a nonperiodic structure. Completed points have a single-point calculator. A sector probe also has an `external_eV_A` array. Add it to the calculated forces only when checking the loaded equilibrium. A rigid-rim torque is a generalized load and has no such array.
+
+**A solver stop can leave a partial trial.** Use `saved` and `planned` to tell how many steps exist. A stop at the initial zero can give a trial with zero readings. A later stop may leave positions and forces for a prefix without a corresponding energy record. In that case `measured` is false, `point.diagnostics` is absent and ASE holds the force array in `atoms.arrays["forces_eV_A"]`. Do not infer an energy or count a prefix as a completed response. The archive auditor reconstructs the ordered list of state names, sizes and checksums from the tables and compares it with the [independent repeats](sector-flex.md#repeat-the-measurements).
 
 The wider-angle checks and small finite differences are separate diagnostics. They store energies and torque estimates. Do not count those observations as additional submitted gears, or treat an energy difference at a perturbed angle as a newly minimized state.
 
