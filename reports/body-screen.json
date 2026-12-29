@@ -1,0 +1,466 @@
+{
+  "version": "body-screen-v1",
+  "prior": "050e72ed3d8c20e2fa64ad77db7eec32d9c5752c01a9659b5300807b2693f1bc",
+  "sources": {
+    "screen_bodies.py": "2b02b01efdfb25b6046154743282e4047660380a407d0cfc231badc86ecfa3cf",
+    "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e"
+  },
+  "weight": 0.25,
+  "reference": {
+    "atoms": 11274,
+    "bonds": 17313,
+    "mass_mDa": 97011544,
+    "pair_mDa": 136335168,
+    "moment_Da_A2": 84611429.86158,
+    "conductance": 3.887653049,
+    "edge_disjoint_paths": 48
+  },
+  "percentage_cap": 90,
+  "seed": 240317,
+  "starts": 512,
+  "mutations": 512,
+  "parents": 12,
+  "counts": {
+    "grid": {
+      "proposals": 512,
+      "geometry": {
+        "boundary cycle": 29,
+        "disconnected": 17,
+        "eligible": 93,
+        "imbalance": 291,
+        "over mass": 82
+      },
+      "scored": 93,
+      "failed": {}
+    },
+    "old_varied": {
+      "proposals": 512,
+      "geometry": {
+        "boundary cycle": 4,
+        "duplicate": 4,
+        "eligible": 311,
+        "imbalance": 43,
+        "over mass": 150
+      },
+      "scored": 311,
+      "failed": {}
+    },
+    "old_regular": {
+      "proposals": 512,
+      "geometry": {
+        "boundary cycle": 30,
+        "duplicate": 9,
+        "eligible": 206,
+        "imbalance": 120,
+        "over mass": 147
+      },
+      "scored": 206,
+      "failed": {}
+    },
+    "varied": {
+      "proposals": 512,
+      "geometry": {
+        "boundary cycle": 38,
+        "cap clearance": 5,
+        "duplicate": 8,
+        "eligible": 265,
+        "imbalance": 50,
+        "over mass": 146
+      },
+      "scored": 265,
+      "failed": {}
+    },
+    "regular": {
+      "proposals": 512,
+      "geometry": {
+        "boundary cycle": 92,
+        "cap clearance": 11,
+        "duplicate": 6,
+        "eligible": 125,
+        "imbalance": 106,
+        "over mass": 172
+      },
+      "scored": 125,
+      "failed": {}
+    }
+  },
+  "reranked": {
+    "grid": {
+      "id": 68,
+      "parent": null,
+      "slots": [
+        [
+          30000,
+          2100,
+          700,
+          700,
+          0
+        ],
+        [
+          90000,
+          2100,
+          700,
+          700,
+          0
+        ],
+        [
+          150000,
+          2100,
+          700,
+          700,
+          0
+        ],
+        [
+          210000,
+          2100,
+          700,
+          700,
+          0
+        ],
+        [
+          270000,
+          2100,
+          700,
+          700,
+          0
+        ],
+        [
+          330000,
+          2100,
+          700,
+          700,
+          0
+        ]
+      ],
+      "carbon_sha256": "ca8bcb8aa7f6c87bfec0a55895704dab88015b995acd363787b1af38cc6487e0",
+      "pair_mDa": 122483388,
+      "result": "eligible",
+      "conductance": 2.611486873,
+      "proxy": {
+        "score_A2": 277.8177959,
+        "direct": 11431,
+        "second": 29332,
+        "free_carbons": 3239,
+        "first_share": 0.03456761
+      }
+    },
+    "old_varied": {
+      "id": 68,
+      "parent": null,
+      "slots": [
+        [
+          30000,
+          2100,
+          700,
+          700,
+          0
+        ],
+        [
+          90000,
+          2100,
+          700,
+          700,
+          0
+        ],
+        [
+          150000,
+          2100,
+          700,
+          700,
+          0
+        ],
+        [
+          210000,
+          2100,
+          700,
+          700,
+          0
+        ],
+        [
+          270000,
+          2100,
+          700,
+          700,
+          0
+        ],
+        [
+          330000,
+          2100,
+          700,
+          700,
+          0
+        ]
+      ],
+      "carbon_sha256": "ca8bcb8aa7f6c87bfec0a55895704dab88015b995acd363787b1af38cc6487e0",
+      "pair_mDa": 122483388,
+      "result": "eligible",
+      "conductance": 2.611486873,
+      "proxy": {
+        "score_A2": 277.8177959,
+        "direct": 11431,
+        "second": 29332,
+        "free_carbons": 3239,
+        "first_share": 0.03456761
+      }
+    },
+    "old_regular": {
+      "id": 1230,
+      "parent": 1204,
+      "slots": [
+        [
+          53916,
+          2464,
+          780,
+          780,
+          0
+        ],
+        [
+          113916,
+          2464,
+          780,
+          780,
+          0
+        ],
+        [
+          173916,
+          2464,
+          780,
+          780,
+          0
+        ],
+        [
+          233916,
+          2464,
+          780,
+          780,
+          0
+        ],
+        [
+          293916,
+          2464,
+          780,
+          780,
+          0
+        ],
+        [
+          353916,
+          2464,
+          780,
+          780,
+          0
+        ]
+      ],
+      "carbon_sha256": "564530789ad409c4abe3a2e79b5229ba1a7f81543e1cf8f7461992ec690ece03",
+      "pair_mDa": 122027116,
+      "result": "eligible",
+      "conductance": 3.36784101,
+      "proxy": {
+        "score_A2": 279.0029202,
+        "direct": 11530,
+        "second": 29966,
+        "free_carbons": 3223,
+        "first_share": 0.03155459
+      }
+    }
+  },
+  "history_sha256": "01ff95e3ea0a52f805afac1d1fcee00b902b6197a563ff60a8843d55c951f47e",
+  "selected": {
+    "id": 2020,
+    "parent": 2007,
+    "slots": [
+      [
+        21108,
+        2228,
+        766,
+        574,
+        16
+      ],
+      [
+        78443,
+        2327,
+        534,
+        791,
+        1
+      ],
+      [
+        150922,
+        2064,
+        724,
+        687,
+        5
+      ],
+      [
+        201108,
+        2228,
+        766,
+        574,
+        16
+      ],
+      [
+        258443,
+        2327,
+        534,
+        791,
+        1
+      ],
+      [
+        330922,
+        2064,
+        724,
+        687,
+        5
+      ]
+    ],
+    "carbon_sha256": "eb254e9e52be7efad2e46d0bd4c84770c74535cc6ad61b5d1ef5f6888a51c8fe",
+    "pair_mDa": 122318586,
+    "result": "eligible",
+    "conductance": 2.654450111,
+    "proxy": {
+      "score_A2": 323.0563698,
+      "direct": 11465,
+      "second": 29564,
+      "free_carbons": 3233,
+      "first_share": 0.03063062
+    },
+    "atoms": 10140,
+    "bonds": 14991,
+    "mass_mDa": 82994962,
+    "moment_Da_A2": 77279445.50647,
+    "edge_disjoint_paths": 48,
+    "checks": {
+      "min_new_hh": 1.69412409,
+      "min_new_nonbond_hc": 2.12302382,
+      "mass_da": 82994.962,
+      "deleted_carbons": 1170,
+      "center_change_angstrom": 0.01799007,
+      "center_offset_angstrom": 0.05307157,
+      "smallest_edit_radius_A": 14.27176221,
+      "largest_edit_radius_A": 30.71538623
+    },
+    "removed_sites": 1518,
+    "new_caps": 384,
+    "sensitivity": {
+      "0.1": {
+        "score_A2": 132.860083,
+        "direct": 11465,
+        "second": 29564,
+        "free_carbons": 3233,
+        "first_share": 0.02857089
+      },
+      "0.25": {
+        "score_A2": 323.0563698,
+        "direct": 11465,
+        "second": 29564,
+        "free_carbons": 3233,
+        "first_share": 0.03063062
+      },
+      "0.5": {
+        "score_A2": 633.1384471,
+        "direct": 11465,
+        "second": 29564,
+        "free_carbons": 3233,
+        "first_share": 0.02738551
+      }
+    }
+  },
+  "ring": {
+    "id": 2492,
+    "parent": 2291,
+    "slots": [
+      [
+        34697,
+        2149,
+        684,
+        684,
+        0
+      ],
+      [
+        94697,
+        2149,
+        684,
+        684,
+        0
+      ],
+      [
+        154697,
+        2149,
+        684,
+        684,
+        0
+      ],
+      [
+        214697,
+        2149,
+        684,
+        684,
+        0
+      ],
+      [
+        274697,
+        2149,
+        684,
+        684,
+        0
+      ],
+      [
+        334697,
+        2149,
+        684,
+        684,
+        0
+      ]
+    ],
+    "carbon_sha256": "4f70e3d345b22ffb751691995bb807109b92bf81af1864e7029e3a6cce2d6bd1",
+    "pair_mDa": 122643563,
+    "result": "eligible",
+    "conductance": 2.69185836,
+    "proxy": {
+      "score_A2": 293.5590054,
+      "direct": 11455,
+      "second": 29405,
+      "free_carbons": 3252,
+      "first_share": 0.0314001
+    },
+    "atoms": 10255,
+    "bonds": 15077,
+    "mass_mDa": 83319939,
+    "moment_Da_A2": 77998461.71621,
+    "edge_disjoint_paths": 48,
+    "checks": {
+      "min_new_hh": 1.75497604,
+      "min_new_nonbond_hc": 2.12302382,
+      "mass_da": 83319.939,
+      "deleted_carbons": 1151,
+      "center_change_angstrom": 0.0350745,
+      "center_offset_angstrom": 0.07936672,
+      "smallest_edit_radius_A": 14.35762692,
+      "largest_edit_radius_A": 29.91094317
+    },
+    "removed_sites": 1441,
+    "new_caps": 422,
+    "sensitivity": {
+      "0.1": {
+        "score_A2": 120.7674769,
+        "direct": 11455,
+        "second": 29405,
+        "free_carbons": 3252,
+        "first_share": 0.02859498
+      },
+      "0.25": {
+        "score_A2": 293.5590054,
+        "direct": 11455,
+        "second": 29405,
+        "free_carbons": 3252,
+        "first_share": 0.0314001
+      },
+      "0.5": {
+        "score_A2": 574.8643847,
+        "direct": 11455,
+        "second": 29405,
+        "free_carbons": 3252,
+        "first_share": 0.02893938
+      }
+    }
+  }
+}

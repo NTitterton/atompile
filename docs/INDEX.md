@@ -22,6 +22,7 @@
 
 | Study | What the new experiment checks |
 | --- | --- |
+| [Resistance to twist](body-response.md) | Can a directional spring model pick stiffer cuts at the same 10% mass saving? |
 | [Three gear bodies](body-cuts.md) | Two shapes reduce total mass by 10% with the same teeth. [See the openings](../examples/assembly/body.html) or [check the limits of tooth edits](shape-budget.md). |
 | [Mounting changes](mounting-changes.md) | When the teeth stay the same, how much of the change comes from shaft spacing, axial offset and starting register? |
 | [Designer updates](controls.md#did-updating-gpt-oss-improve-the-machine) | Updating GPT-OSS passed all four starts on 144 installations, frozen GPT-OSS on 137. The score difference was inconclusive. [Repeat the comparison](controls.md#compare-the-designs-from-the-public-tables). |

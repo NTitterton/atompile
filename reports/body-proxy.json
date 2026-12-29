@@ -1,0 +1,103 @@
+{
+  "version": "body-proxy-v1",
+  "search": "050e72ed3d8c20e2fa64ad77db7eec32d9c5752c01a9659b5300807b2693f1bc",
+  "refinement": "cdc9c56a5f5e1901291b1fbfad492d976cc8542845c987b0e7417b4e9b24202a",
+  "sources": {
+    "screen_bodies.py": "2b02b01efdfb25b6046154743282e4047660380a407d0cfc231badc86ecfa3cf",
+    "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e"
+  },
+  "weight": 0.25,
+  "results": {
+    "reference": {
+      "conductance": 3.887653049,
+      "measured": [
+        19005.41181543036,
+        19010.62939178053
+      ],
+      "proxy": {
+        "0.1": {
+          "score_A2": 200.402077,
+          "direct": 13823,
+          "second": 36598,
+          "free_carbons": 4403,
+          "first_share": 0.02437363
+        },
+        "0.25": {
+          "score_A2": 489.1174024,
+          "direct": 13823,
+          "second": 36598,
+          "free_carbons": 4403,
+          "first_share": 0.02689924
+        },
+        "0.5": {
+          "score_A2": 960.7485072,
+          "direct": 13823,
+          "second": 36598,
+          "free_carbons": 4403,
+          "first_share": 0.02466071
+        }
+      }
+    },
+    "ring": {
+      "conductance": 3.457367623,
+      "measured": [
+        11172.280232821831,
+        11173.071910729785
+      ],
+      "proxy": {
+        "0.1": {
+          "score_A2": 113.2130429,
+          "direct": 11611,
+          "second": 30191,
+          "free_carbons": 3267,
+          "first_share": 0.02910489
+        },
+        "0.25": {
+          "score_A2": 275.2145912,
+          "direct": 11611,
+          "second": 30191,
+          "free_carbons": 3267,
+          "first_share": 0.03056403
+        },
+        "0.5": {
+          "score_A2": 539.5092331,
+          "direct": 11611,
+          "second": 30191,
+          "free_carbons": 3267,
+          "first_share": 0.02675719
+        }
+      }
+    },
+    "selected": {
+      "conductance": 3.42483756,
+      "measured": [
+        8588.461513788974,
+        8587.948089592315
+      ],
+      "proxy": {
+        "0.1": {
+          "score_A2": 92.1471884,
+          "direct": 11585,
+          "second": 30034,
+          "free_carbons": 3271,
+          "first_share": 0.03370513
+        },
+        "0.25": {
+          "score_A2": 223.1112332,
+          "direct": 11585,
+          "second": 30034,
+          "free_carbons": 3271,
+          "first_share": 0.03445339
+        },
+        "0.5": {
+          "score_A2": 436.3575192,
+          "direct": 11585,
+          "second": 30034,
+          "free_carbons": 3271,
+          "first_share": 0.02953028
+        }
+      }
+    }
+  }
+}

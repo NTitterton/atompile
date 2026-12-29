@@ -48,7 +48,7 @@ We fixed these three geometries before running either comparison. Use all three 
 
 ### What did the lighter body cost in stiffness?
 
-**Removing about 10% of pair mass reduced the follower’s torsional stiffness by 41% with regular openings and 55% with varied openings.** A graph score within 1% of the regular design concealed a much larger difference in how the follower carried twist. The direction of improvement depends on the brief. Extra flexibility might be useful for a part intended to deflect. We have not measured recovery after unloading.
+**Removing about 10% of pair mass reduced the follower’s torsional stiffness by 41% with regular openings and 55% with varied openings.** A graph score within 1% of the regular design concealed a much larger difference in how the follower carried twist. The direction of improvement depends on the brief. Extra flexibility might be useful for a part intended to deflect. We have not measured recovery after unloading. In a [follow-up search](body-response.md) we use the direction of each link to choose new shapes before running the atomistic tests.
 
 Hold 1,866 sites at the hub and 3,106 sites at the rim. The free region has 6,302 sites on the original body, 5,046 on the regular version and 5,118 on the varied version. Each of the five angles starts from its own copy of the drawing. The calculation uses the isolated follower, no motor, no heat bath and no moving contacts. The same AIREBO field acts across every group. No springs enter the energy.
 

@@ -3123,3 +3123,9 @@ The Spark verified 18,240 new launches over 10,968,184,254 integration steps. [M
 The mean loss from choosing a mounting at 5 fs and checking at 1.25 fs was 0.01619 (90% interval 0.01123 to 0.02174). Of 3,048 physical torque starts, 315 changed pass decision. Among the full 128 training installations, E followed by A on failure gave positive gains of 0.03076 and 0.03564 when selected at 20 fs and 5 fs respectively and checked at 1.25 fs. Both met the [criterion for training](rebuild.md#when-is-a-second-try-worth-training-for). The longer results showed less consistent gains.
 
 After two checks of the archived records, we started measuring the remaining four actions on the other 1,408 training sites and computing the frozen GPT-OSS prompt states on the Spark. This starts the [Rebuild experiment](rebuild.md). No opening, repair or final test result was used to make this decision.
+
+## 2026-12-29 · Choose two further bodies using the direction of the links
+
+The full release checks passed on the Spark with 2,681 tests and one conditional skip for the Rebuild viewer. We then [checked a spring model](body-response.md) on the three known shapes. It placed the two previously measured cuts much closer to their relative stiffness than the count of paths or the conductance score had.
+
+Of 2,560 recorded proposals, 1,000 met the original geometry and mass conditions. All 1,000 scored successfully. Both complete searches repeated on the Spark and all 35 focused checks passed. We fixed shapes 2492 and 2020 and the same five-angle protocol before measuring these two designs in LAMMPS. Their predicted stiffness ratios were 60.02% and 66.05%. Neither prediction reaches the 80% target. The Rebuild study uses separate parts.
