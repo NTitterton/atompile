@@ -1,0 +1,34 @@
+{
+  "version": "load-paths-1",
+  "question": "At fixed mass limits, how do repeated circular openings compare with freely edited carbon sites when the rim must resist equal torques on opposite sides?",
+  "parent_plan": "8f48bbe30e7a1acd515cfe9028d7137ff294f4bd4b399d46a6a4482b71917410",
+  "seeds": [
+    240417,
+    240418,
+    240419
+  ],
+  "arms": [
+    "ring",
+    "free"
+  ],
+  "attempts": 384,
+  "savings_percent": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "positions": 4,
+  "parents_per_bin": 4,
+  "exponent": 8,
+  "pair_mDa": 136335168,
+  "stock": "Use every mass and chemistry check on the H16 with tooth cut 963. Do not move the hub, external load sites or teeth. Count both S8 and H16 and all caps.",
+  "budget": "Each arm gets 384 attempts in each of three independent starts. Count rejected, repeated and non-improving requests. A direct solve on each distinct legal body includes all four opposing pairs. Equal proposal counts need not imply equal runtimes.",
+  "search": "Maintain up to four parents in each one-percentage-point band of assembly mass saved. Maximize minimum opposed spring stiffness. Favor lighter bodies at ties, then lower seed, then earlier proposal. Round stiffness to eight decimal places in normalized units. Record failures.",
+  "ring": "Start from a ring of identical circular openings, regenerate or perturb their common radius, count, distance or phase. One proposal covers the entire ring. Impose the same carbon valence and cap clearance checks.",
+  "free": "Use the eight-norm of four compliances to guide mutations. For each carbon, include incident links and every second-neighbor link routed only through that carbon. Smooth using the current drawing. Mix additions to the cut with proposals allowing earlier deletions to be undone. Settle the boundary before scoring.",
+  "selection": "For each arm and target, nominate the strongest legal body at or below the mass cap across all three seeds. Publish the complete histories, choices and spring results before atomistic testing. Also report per-seed spring winners and cross-check the finalists with forces rotated by half a sector. No selection on the rotated angles.",
+  "validation": "Use the identical opposed-loads fixture, four directions times two signs at 1000 pN nm, 20 to 40 millidegrees, every return required. Test the spread diagnostic separately. Relax each unique drawing twice in reversed order. Compare lowest mass of a passing pair among the nominees for each arm. Retain ties, failures, empty slots and missing results.",
+  "scope": "Public practice. This compares two ways of proposing shapes with equal attempt budgets. It does not isolate the effect of symmetry, establish an optimum, or measure a turning mesh."
+}
