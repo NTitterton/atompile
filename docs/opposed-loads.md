@@ -45,3 +45,16 @@ python "$script" check --plan "$plan"
 ```
 
 Only the last command is needed to rescore the archived observations. It does not call the simulator.
+
+## What does the simpler model predict?
+
+Apply the [carbon spring model](sector-flex.md) to these same four loads. Larger values indicate a stiffer path between the hub and the loaded sites. The entries are normalized stiffnesses in Å², with the spring constant for a direct carbon link set to one. Use them to predict an **ordering**. They do not directly give a deflection in millidegrees.
+
+| Follower | 0 and 4 | 1 and 5 | 2 and 6 | 3 and 7 | All eight |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reference | 295.10 | 289.69 | 294.73 | 299.23 | 339.66 |
+| Repeated openings | 188.45 | 188.49 | 194.42 | 195.24 | 212.03 |
+| Varied openings | 129.56 | 143.04 | 155.46 | 140.70 | 153.09 |
+| Free cuts | 182.74 | 196.17 | 206.12 | 187.56 | 213.37 |
+
+On the [frozen drawings](../reports/opposed-loads-plan.json), the regular openings have about 3.1% more stiffness than the free cuts in their weakest directions. Look at all eight sectors together and the free cuts lead by about 0.6%. We will check whether the relative order reverses in the atomistic results as well. Fewer atoms do not necessarily make a lighter part. The free cuts in this set leave 150 fewer atoms than the repeated openings and still weigh 24.848 Da more, counting hydrogen.
