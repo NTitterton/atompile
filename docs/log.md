@@ -3563,3 +3563,7 @@ The Spark finished training [three sets of four players](whole-pattern.md#what-d
 ## 2026-12-29 · Finish the three independent grades for Rebuild
 
 At 384 new installations [self-play with one retry](rebuild.md#did-a-single-retry-improve-the-installed-gear) gained 0.03120 over the draft. Against supervision it gained 0.00304 with a paired 90% interval of −0.00152 to +0.00803. A neighbor rule scored 0.45703 compared with 0.43793 for self-play. Each tester chose steady torque in reverse from rest throughout. The matched step-size and duration checks both reduced the relative self-play score. The independent Spark grade panels comprised 25,856 launches and 4,938,937,906 integration steps.
+
+## 2026-12-29 · Check matched work and retry disagreements
+
+The [four-control comparison](rebuild.md#how-much-better-was-the-best-rule) gives the nearest-installation rule the best observed result on both measures. Both simultaneous intervals against self-play include zero. On the Spark all 32 launches from the two selected disagreements reproduced exactly. The [energy comparison](rebuild.md#compare-work-at-the-brake) checks 47,296 measured starts across four panels. Cutting the driver from E to F gained 4.03 percentage points of brake work as a fraction of supply on shared prescribed-speed successes. It lost 11.72 points of reliability on steady torque in reverse from rest.

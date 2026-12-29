@@ -414,3 +414,31 @@ The Spark checked 21,440 distinct launches on the main grid, 1,760 on the finer 
 ### When did cutting a tooth help?
 
 Comparing the physical pairs before applying the decision rule isolates the driver tooth changes at each mounting. At 5 fs the D cut beat C at 98 sites, lost at 94 and tied at 192. Both gave 29 complete passes. F beat E at 181 sites, lost at 54 and tied at 149. Its score gain was 0.05697 with a paired 90% interval of +0.04053 to +0.07299. It increased complete passes from 21 to 36. But on steady torque from rest, the same cut gained 22.14 percentage points forward and **lost 11.72 points in reverse**. Reporting both directions matters even when the average improves.
+
+## How much better was the best rule?
+
+The [simultaneous comparisons](../reports/rebuild-controls.json) account for checking four rules on two measures. The rule using the nearest training installations led the four on both. The difference in score, self-play minus the best of these rules, was −0.01910 with a simultaneous interval of −0.04061 to +0.00107. The difference in all-eight success was −3.30 percentage points with an interval of −7.03 to +0.26 points. The rule won on the sample. Both adjusted intervals reach zero.
+
+With the first training seed, the two policies installed different machines at 103 sites. They had different pass patterns at 86. For steady torque in reverse from rest, the model alone passed 21 starts and the rule alone passed 13. The rule did better on the other three steady-torque starts. Here are the first disagreements in each direction on that reverse start, selected as [planned](#compare-with-the-strongest-simple-rule).
+
+| Installation | Self-play | Nearby installations | Result on that reverse start |
+| --- | --- | --- | --- |
+| `test.0074` | C, 6 of 8 | Draft, 6 of 8 | C passed. The draft instead passed forward from rest. |
+| `test.0020` | C, 7 of 8 | B, 8 of 8 | Only B passed. This single start made the difference for the all-eight requirement. |
+
+The Spark reproduced all 32 starts for these four machines in separate runs. The frozen measurements, launch settings and [commands for replay](#compare-with-the-strongest-simple-rule) are the same as for the full panel.
+
+## Compare work at the brake
+
+Take the total brake work divided by total supply on starts that **both** methods passed. The [work comparison](../reports/rebuild-work.json) reports this fraction for each drive separately. It accounts for changes in stored energy. It describes the specified rigid model over 16 pitches. Unmodeled material losses could change the fraction.
+
+| Pair at 5 fs | Drive | Shared successes / starts | First | Second |
+| --- | --- | ---: | ---: | ---: |
+| Self-play and supervision | Prescribed speed | 4,506 / 4,608 | 68.899% | 68.913% |
+| Self-play and supervision | Steady torque | 2,356 / 4,608 | 98.939% | 98.934% |
+| Self-play and nearest installations | Prescribed speed | 4,477 / 4,608 | 68.917% | 68.088% |
+| Self-play and nearest installations | Steady torque | 2,261 / 4,608 | 98.983% | 99.002% |
+| Tooth edit F and original E | Prescribed speed | 1,161 / 1,536 | 65.613% | 61.587% |
+| Tooth edit F and original E | Steady torque | 512 / 1,536 | 99.287% | 99.234% |
+
+The first four rows count a start once per paired seed. The physical comparison counts it once. Each row uses a different set of successes. For example, the steady-torque work comparison of F and E covers only one third of their starts, leaving the [reverse-start losses](#when-did-cutting-a-tooth-help) out of the fraction. High work fractions on survivors can coexist with frequent failures.
