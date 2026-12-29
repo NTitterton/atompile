@@ -3407,3 +3407,7 @@ The release audit now reconstructs the ordered record of files from both [free-r
 ## 2026-12-29 · Freeze all 25 Regrow drawings
 
 All 30 searches used 36 attempts each and accepted 285 moves. Gain and net predicted a 4.687% spring improvement on the first body, and ridge found 1.646% on the second. Supervision averaged higher spring gains than self-play on both. The [verification](regrow.md#what-was-repeated) reproduced the searches on CPU and the restricted scores of all 13 players on GPU. The [submissions](../reports/regrow-choices.json) are fixed before any of their new load and release measurements.
+
+## 2026-12-29 · Trace each finished atom to the intact gear
+
+The [Gear Rims reader](gear-rims.md) reproduced all 60 distinct followers from 61 named entries. The extra name is a shared control between the diameter and independent-tooth studies. A cap added during either operation now has the original retained and removed carbon IDs. Rebuilding all five search optima requires only the small local cost table. The Spark tests covered 28 cases, including partial or invalid codes, a rejected lateral imbalance, the shared control and starting coordinates beyond the first eight driver pitches.

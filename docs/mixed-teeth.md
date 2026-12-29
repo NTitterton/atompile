@@ -155,3 +155,5 @@ python scripts/workshop/grade_teeth.py --verify \
 ```
 
 Use the first four stages in a fresh workspace with new output paths. With published results use just `check` and the grading command. When producing new grades, run that command with `--record` first.
+
+[Try another pattern](gear-rims.md#try-a-pattern-from-the-checkout) or inspect which original sites each new hydrogen cap replaces.
