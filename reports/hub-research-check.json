@@ -1,5 +1,5 @@
 {
-  "registry": "36e9caeb6183d4c90453a749ee75512bd25279838e66a424bb1fa8fd718c281b",
+  "registry": "f4c8d56858151172bf956b93bd577d4e04228be4750a20695429fee5fba14c29",
   "script": "6ae8c256cf25f50488aab47f9a983d335a92b7a440028ac9ead67ccf538b7326",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "mounting-repeats": {
+      "archive": "a1f4fae8df58da0b38ee8b126420ebd7076ca27b",
+      "public": "470e197eb64d9dc194f1e338ba9bbee65dd9dd92",
+      "files": 22,
+      "bytes": 14954724,
+      "git": 16,
+      "lfs": 6,
+      "manifest": "56798bb3d20317897c8b071003dec20313e74e6c87ba6fb7d194e1b42e7aa367",
       "license_file": "LICENSE.md"
     },
     "shims": {

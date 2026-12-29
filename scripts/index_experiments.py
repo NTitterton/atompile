@@ -2175,6 +2175,93 @@ def shims_games(folder, reports, record, receipt):
         raise ValueError("Incomplete Shims tables")
 
 
+def mounting_repeats(folder, reports, record, receipt):
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in (
+                "rivals",
+                "two-drives",
+                "two-drive-verifier",
+                "robust",
+                "joint-design",
+                "shims",
+            )
+        },
+        "selection.json": reports / "two-drives-selection.json",
+        "resolution-plan.json": Path("configs/shim-resolution.json"),
+        "resolution.json": reports / "shim-resolution.json",
+        "plan.json": Path("configs/mounting-repeats.json"),
+        "results.json": reports / "mounting-repeats.json",
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    pins = {k: digest(v) for k, v in paths.items()}
+    modules = repair_sources(
+        [
+            "workshop.shims",
+            "workshop.shim_fit",
+            "workshop.shim_audit",
+            "workshop.shim_match",
+            "workshop.shim_prefix",
+            "workshop.two_drives",
+            "workshop.tooth_rows",
+            "workshop.two_archive",
+            "workshop.motor_archive",
+            "rival.package",
+            "workshop.shim_resolution",
+            "workshop.shim_archive",
+            "workshop.evidence",
+            "workshop.mounting_repeats",
+            "workshop.repeat_report",
+        ]
+    )["modules"]
+    for name in ("shim_game", "shim_results", "mounting_labels"):
+        modules["atompile." + name] = digest(Path("src/atompile") / (name + ".py"))
+    proof = read(reports / "mounting-repeats-audit.json")
+    counts = dict(
+        rotors={"geometry": 2},
+        games={"train": 640},
+        labels={"train": 128},
+        windows={"train": 3024},
+        measurements={"train": 30432},
+        receipts={"train": 640},
+    )
+    details = dict(
+        protocol=pins["plan.json"],
+        package=digest(Path("src/nanollm/workshop/repeat_archive.py")),
+        sources=pins,
+        counts=counts,
+    )
+    cfg = read(paths["plan.json"])
+    report = read(paths["results.json"])
+    if (
+        record
+        != dict(
+            **receipt, **details, card=digest(Path("cards/mounting-repeats.md")), scripts=modules
+        )
+        or proof != dict(dataset=receipt["sha256"], **details)
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in pins.items())
+        or cfg["source"] != pins["resolution.json"]
+        or cfg["study"] != pins["shims.json"]
+        or report["source"] != cfg["source"]
+        or report["protocol"] != pins["plan.json"]
+        or report["reader"] != modules["atompile.mounting_labels"]
+        or report["module"] != modules["nanollm.workshop.repeat_report"]
+        or report["primary"] != report["paired"]["resolution-quarter"]["loss"]
+        or {k: v["launches"] for k, v in report["runs"].items()}
+        != {"half": 6096, "quarter": 6096, "long": 3024, "deep": 3024}
+        or {k: v["sites"] for k, v in report["stability"].items()} != {"short": 128, "extended": 64}
+        or any(
+            v["schedule"]["module"] != modules["nanollm.workshop.mounting_repeats"]
+            for v in report["runs"].values()
+        )
+    ):
+        raise ValueError("Inconsistent paired training repeats")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -2190,6 +2277,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "mounting-repeats": read(reports / "mounting-repeats-dataset.json"),
         "shims": read(reports / "shims-dataset.json"),
         "two-drives": read(reports / "two-drives-dataset.json"),
         "motor-league": read(reports / "motor-league-dataset.json"),
@@ -2250,6 +2338,9 @@ def index(root, reports):
     motor_dataset(root / "motor-league", reports, records["motor-league"], out["motor-league"])
     two_drives(root / "two-drives", reports, records["two-drives"], out["two-drives"])
     shims_games(root / "shims", reports, records["shims"], out["shims"])
+    mounting_repeats(
+        root / "mounting-repeats", reports, records["mounting-repeats"], out["mounting-repeats"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

@@ -1,0 +1,1357 @@
+{
+  "protocol": "304fbae8a196328aa37d1b3cbee6f0f0f1f195fa4985f9f75f69eada976cb4ec",
+  "source": "c28f534ab6d23258a6eb19b3402a1e3f738c8ea8595c380feb8ecbda76dd93da",
+  "module": "48f67edf6da540513895a4981f8a39412dc51b473e71fd881e4c95dacc7ed330",
+  "reader": "2634796d8fec23044a8cf019e1a1c6bdf9b229e7088ad9fedf6a97941476a56d",
+  "fingerprints": {
+    "games": "8139fe6de6cd1c288a0bb3de3358cf5bac4d146c6b770df05ebf0c0b6c83af39",
+    "labels": "13900576e40d870a3cd0c67912759fb3f2b636905a989ee51d9cd785778ed00d",
+    "windows": "0228f9a7de77dc4a544ec759115a66bc11e32e517dffd4ca638e6b7f9bf1fd86"
+  },
+  "runs": {
+    "half": {
+      "schedule": {
+        "protocol": "304fbae8a196328aa37d1b3cbee6f0f0f1f195fa4985f9f75f69eada976cb4ec",
+        "module": "427b16a76d43708e2dddd2879433f7c304b1773321a0f72d4f3a3215c1b8b4aa",
+        "source": "c28f534ab6d23258a6eb19b3402a1e3f738c8ea8595c380feb8ecbda76dd93da",
+        "stage": "half",
+        "mode": {
+          "pitches": 16,
+          "dt": 0.0025
+        },
+        "sites": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131
+        ],
+        "inputs": "8d0c27f914baa880233030be6166f6e773eea67e234d50c9688798a630bc262b",
+        "menus": "c6becf39c2a1f2ae66ea94437b03cae0508e1cc468d2dbc3f252d0631ee7fde8",
+        "launches": 6096
+      },
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+          "workshop/two_drives.py": "4f660629c2f86cf3e931e6ed597afb6f1d793f9d2bf4e56c91a4ba00a27993e4",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "launches": 6096,
+      "steps": 1626195048,
+      "records": "c9527819415f1106afaca1c3e10dda3b6158a6952bffbbf6557619082c562e46"
+    },
+    "quarter": {
+      "schedule": {
+        "protocol": "304fbae8a196328aa37d1b3cbee6f0f0f1f195fa4985f9f75f69eada976cb4ec",
+        "module": "427b16a76d43708e2dddd2879433f7c304b1773321a0f72d4f3a3215c1b8b4aa",
+        "source": "c28f534ab6d23258a6eb19b3402a1e3f738c8ea8595c380feb8ecbda76dd93da",
+        "stage": "quarter",
+        "mode": {
+          "pitches": 16,
+          "dt": 0.00125
+        },
+        "sites": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131
+        ],
+        "inputs": "8d0c27f914baa880233030be6166f6e773eea67e234d50c9688798a630bc262b",
+        "menus": "c6becf39c2a1f2ae66ea94437b03cae0508e1cc468d2dbc3f252d0631ee7fde8",
+        "launches": 6096
+      },
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+          "workshop/two_drives.py": "4f660629c2f86cf3e931e6ed597afb6f1d793f9d2bf4e56c91a4ba00a27993e4",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "launches": 6096,
+      "steps": 3252385842,
+      "records": "4f7b293d9b18a4a0b07d9ae813bf62d79fea3a75b12b2efb7bf6b4a069185962"
+    },
+    "long": {
+      "schedule": {
+        "protocol": "304fbae8a196328aa37d1b3cbee6f0f0f1f195fa4985f9f75f69eada976cb4ec",
+        "module": "427b16a76d43708e2dddd2879433f7c304b1773321a0f72d4f3a3215c1b8b4aa",
+        "source": "c28f534ab6d23258a6eb19b3402a1e3f738c8ea8595c380feb8ecbda76dd93da",
+        "stage": "long",
+        "mode": {
+          "pitches": 48,
+          "dt": 0.005
+        },
+        "sites": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67
+        ],
+        "inputs": "4a24a90cbdb803c31ad7c0906e2c4b56ca17fc2b7876d7e0fae758ddb1c7b32f",
+        "menus": "2dbc6a41005e4bc488ff427f502e315a7cd08632080acabbb7016436e25fdfc1",
+        "launches": 3024
+      },
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+          "workshop/two_drives.py": "4f660629c2f86cf3e931e6ed597afb6f1d793f9d2bf4e56c91a4ba00a27993e4",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "launches": 3024,
+      "steps": 1217922060,
+      "records": "cf66c5b4bf1554af1c8822864bc5e195a34355b106d15e20921c87403e04333f"
+    },
+    "deep": {
+      "schedule": {
+        "protocol": "304fbae8a196328aa37d1b3cbee6f0f0f1f195fa4985f9f75f69eada976cb4ec",
+        "module": "427b16a76d43708e2dddd2879433f7c304b1773321a0f72d4f3a3215c1b8b4aa",
+        "source": "c28f534ab6d23258a6eb19b3402a1e3f738c8ea8595c380feb8ecbda76dd93da",
+        "stage": "deep",
+        "mode": {
+          "pitches": 48,
+          "dt": 0.00125
+        },
+        "sites": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67
+        ],
+        "inputs": "4a24a90cbdb803c31ad7c0906e2c4b56ca17fc2b7876d7e0fae758ddb1c7b32f",
+        "menus": "2dbc6a41005e4bc488ff427f502e315a7cd08632080acabbb7016436e25fdfc1",
+        "launches": 3024
+      },
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+          "workshop/two_drives.py": "4f660629c2f86cf3e931e6ed597afb6f1d793f9d2bf4e56c91a4ba00a27993e4",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "launches": 3024,
+      "steps": 4871681304,
+      "records": "8bc10aaab4f6e669b10b69d04534d20e2370a9b56fd313cf5a11b8b85d6d58bf"
+    }
+  },
+  "windows": {
+    "long": {
+      "physical": 1512,
+      "unseated": 0,
+      "first_window": 1512,
+      "both": 1512,
+      "both_in": 933,
+      "both_out": 165,
+      "recovered": 231,
+      "lost": 183,
+      "first_crossings": {
+        "support": {
+          "through_16": 679,
+          "after_16": 198
+        },
+        "clearance": {
+          "through_16": 564,
+          "after_16": 207
+        },
+        "phase": {
+          "through_16": 9,
+          "after_16": 8
+        }
+      }
+    },
+    "deep": {
+      "physical": 1512,
+      "unseated": 0,
+      "first_window": 1512,
+      "both": 1512,
+      "both_in": 946,
+      "both_out": 182,
+      "recovered": 207,
+      "lost": 177,
+      "first_crossings": {
+        "support": {
+          "through_16": 677,
+          "after_16": 198
+        },
+        "clearance": {
+          "through_16": 559,
+          "after_16": 202
+        },
+        "phase": {
+          "through_16": 10,
+          "after_16": 7
+        }
+      }
+    }
+  },
+  "primary": {
+    "mean": 0.0161865234375,
+    "low": 0.01123046875,
+    "high": 0.021739501953124993
+  },
+  "paired": {
+    "resolution-quarter": {
+      "sites": 128,
+      "speed": {
+        "total": 3072,
+        "lost": 30,
+        "gained": 44,
+        "before": 2679,
+        "after": 2693,
+        "distinct": 3048,
+        "distinct_changed": 74,
+        "fraction": {
+          "mean": 0.024088541666666664,
+          "low": 0.0166015625,
+          "high": 0.0322265625
+        }
+      },
+      "torque": {
+        "total": 3072,
+        "lost": 156,
+        "gained": 166,
+        "before": 1290,
+        "after": 1300,
+        "distinct": 3048,
+        "distinct_changed": 315,
+        "fraction": {
+          "mean": 0.10481770833333334,
+          "low": 0.0888671875,
+          "high": 0.12109375
+        }
+      },
+      "complete": {
+        "total": 768,
+        "lost": 3,
+        "gained": 2,
+        "before": 41,
+        "after": 40,
+        "distinct": 762,
+        "distinct_changed": 5,
+        "fraction": {
+          "mean": 0.006510416666666666,
+          "low": 0.0026041666666666665,
+          "high": 0.01171875
+        }
+      },
+      "different": 60,
+      "no_overlap": 12,
+      "best_retained": {
+        "mean": 0.82109375,
+        "low": 0.773046875,
+        "high": 0.8681575520833333
+      },
+      "selected": 0.47307128906250007,
+      "optimum": 0.4892578125,
+      "loss": {
+        "mean": 0.0161865234375,
+        "low": 0.01123046875,
+        "high": 0.021739501953124993
+      }
+    },
+    "train-quarter": {
+      "sites": 128,
+      "speed": {
+        "total": 3072,
+        "lost": 50,
+        "gained": 60,
+        "before": 2683,
+        "after": 2693,
+        "distinct": 3048,
+        "distinct_changed": 110,
+        "fraction": {
+          "mean": 0.035807291666666664,
+          "low": 0.025390625,
+          "high": 0.046875
+        }
+      },
+      "torque": {
+        "total": 3072,
+        "lost": 192,
+        "gained": 207,
+        "before": 1285,
+        "after": 1300,
+        "distinct": 3048,
+        "distinct_changed": 393,
+        "fraction": {
+          "mean": 0.1298828125,
+          "low": 0.1123046875,
+          "high": 0.14778645833333334
+        }
+      },
+      "complete": {
+        "total": 768,
+        "lost": 7,
+        "gained": 8,
+        "before": 39,
+        "after": 40,
+        "distinct": 762,
+        "distinct_changed": 15,
+        "fraction": {
+          "mean": 0.01953125,
+          "low": 0.011718749999999998,
+          "high": 0.028645833333333332
+        }
+      },
+      "different": 71,
+      "no_overlap": 16,
+      "best_retained": {
+        "mean": 0.7760416666666666,
+        "low": 0.7236979166666666,
+        "high": 0.8260416666666667
+      },
+      "selected": 0.45723470052083337,
+      "optimum": 0.4892578125,
+      "loss": {
+        "mean": 0.032023111979166664,
+        "low": 0.0211181640625,
+        "high": 0.044165039062499994
+      }
+    },
+    "resolution-half": {
+      "sites": 128,
+      "speed": {
+        "total": 3072,
+        "lost": 30,
+        "gained": 42,
+        "before": 2679,
+        "after": 2691,
+        "distinct": 3048,
+        "distinct_changed": 72,
+        "fraction": {
+          "mean": 0.0234375,
+          "low": 0.015950520833333332,
+          "high": 0.03157552083333333
+        }
+      },
+      "torque": {
+        "total": 3072,
+        "lost": 156,
+        "gained": 148,
+        "before": 1290,
+        "after": 1282,
+        "distinct": 3048,
+        "distinct_changed": 296,
+        "fraction": {
+          "mean": 0.09895833333333334,
+          "low": 0.083984375,
+          "high": 0.1142578125
+        }
+      },
+      "complete": {
+        "total": 768,
+        "lost": 6,
+        "gained": 5,
+        "before": 41,
+        "after": 40,
+        "distinct": 762,
+        "distinct_changed": 11,
+        "fraction": {
+          "mean": 0.014322916666666668,
+          "low": 0.006510416666666666,
+          "high": 0.0234375
+        }
+      },
+      "different": 60,
+      "no_overlap": 14,
+      "best_retained": {
+        "mean": 0.7927083333333333,
+        "low": 0.7399739583333333,
+        "high": 0.8434895833333333
+      },
+      "selected": 0.46348470052083335,
+      "optimum": 0.49072265625,
+      "loss": {
+        "mean": 0.027237955729166666,
+        "low": 0.016918945312500003,
+        "high": 0.03938802083333333
+      }
+    },
+    "half-quarter": {
+      "sites": 128,
+      "speed": {
+        "total": 3072,
+        "lost": 26,
+        "gained": 28,
+        "before": 2691,
+        "after": 2693,
+        "distinct": 3048,
+        "distinct_changed": 54,
+        "fraction": {
+          "mean": 0.017578125,
+          "low": 0.01171875,
+          "high": 0.024088541666666668
+        }
+      },
+      "torque": {
+        "total": 3072,
+        "lost": 116,
+        "gained": 134,
+        "before": 1282,
+        "after": 1300,
+        "distinct": 3048,
+        "distinct_changed": 249,
+        "fraction": {
+          "mean": 0.08138020833333334,
+          "low": 0.06770833333333333,
+          "high": 0.095703125
+        }
+      },
+      "complete": {
+        "total": 768,
+        "lost": 6,
+        "gained": 6,
+        "before": 40,
+        "after": 40,
+        "distinct": 762,
+        "distinct_changed": 12,
+        "fraction": {
+          "mean": 0.015624999999999998,
+          "low": 0.009114583333333332,
+          "high": 0.0234375
+        }
+      },
+      "different": 53,
+      "no_overlap": 7,
+      "best_retained": {
+        "mean": 0.8595052083333334,
+        "low": 0.8171875,
+        "high": 0.8994075520833333
+      },
+      "selected": 0.4697347005208333,
+      "optimum": 0.4892578125,
+      "loss": {
+        "mean": 0.019523111979166667,
+        "low": 0.012125651041666666,
+        "high": 0.028006591796874994
+      }
+    },
+    "long-deep": {
+      "sites": 64,
+      "speed": {
+        "total": 1536,
+        "lost": 45,
+        "gained": 46,
+        "before": 1233,
+        "after": 1234,
+        "distinct": 1512,
+        "distinct_changed": 90,
+        "fraction": {
+          "mean": 0.059244791666666664,
+          "low": 0.04036458333333333,
+          "high": 0.07942708333333334
+        }
+      },
+      "torque": {
+        "total": 1536,
+        "lost": 42,
+        "gained": 59,
+        "before": 540,
+        "after": 557,
+        "distinct": 1512,
+        "distinct_changed": 98,
+        "fraction": {
+          "mean": 0.06575520833333334,
+          "low": 0.04557291666666667,
+          "high": 0.08658854166666666
+        }
+      },
+      "complete": {
+        "total": 384,
+        "lost": 3,
+        "gained": 2,
+        "before": 24,
+        "after": 23,
+        "distinct": 378,
+        "distinct_changed": 5,
+        "fraction": {
+          "mean": 0.013020833333333332,
+          "low": 0.0026041666666666665,
+          "high": 0.026041666666666664
+        }
+      },
+      "different": 26,
+      "no_overlap": 7,
+      "best_retained": {
+        "mean": 0.8231770833333333,
+        "low": 0.7545703125,
+        "high": 0.8895833333333334
+      },
+      "selected": 0.4352376302083333,
+      "optimum": 0.458984375,
+      "loss": {
+        "mean": 0.02374674479166667,
+        "low": 0.010856119791666667,
+        "high": 0.04076985677083333
+      }
+    },
+    "resolution-long": {
+      "sites": 64,
+      "speed": {
+        "total": 1536,
+        "lost": 111,
+        "gained": 0,
+        "before": 1344,
+        "after": 1233,
+        "distinct": 1512,
+        "distinct_changed": 109,
+        "fraction": {
+          "mean": 0.072265625,
+          "low": 0.051432291666666664,
+          "high": 0.09375
+        }
+      },
+      "torque": {
+        "total": 1536,
+        "lost": 162,
+        "gained": 25,
+        "before": 677,
+        "after": 540,
+        "distinct": 1512,
+        "distinct_changed": 180,
+        "fraction": {
+          "mean": 0.12174479166666666,
+          "low": 0.09765625,
+          "high": 0.146484375
+        }
+      },
+      "complete": {
+        "total": 384,
+        "lost": 4,
+        "gained": 3,
+        "before": 25,
+        "after": 24,
+        "distinct": 378,
+        "distinct_changed": 7,
+        "fraction": {
+          "mean": 0.018229166666666664,
+          "low": 0.0078125,
+          "high": 0.028645833333333332
+        }
+      },
+      "different": 35,
+      "no_overlap": 10,
+      "best_retained": {
+        "mean": 0.7393229166666666,
+        "low": 0.6625,
+        "high": 0.8153645833333334
+      },
+      "selected": 0.42234700520833335,
+      "optimum": 0.4560546875,
+      "loss": {
+        "mean": 0.033707682291666666,
+        "low": 0.018440755208333333,
+        "high": 0.052448730468749996
+      }
+    },
+    "quarter-deep": {
+      "sites": 64,
+      "speed": {
+        "total": 1536,
+        "lost": 120,
+        "gained": 0,
+        "before": 1354,
+        "after": 1234,
+        "distinct": 1512,
+        "distinct_changed": 119,
+        "fraction": {
+          "mean": 0.078125,
+          "low": 0.05533854166666667,
+          "high": 0.10221354166666666
+        }
+      },
+      "torque": {
+        "total": 1536,
+        "lost": 147,
+        "gained": 28,
+        "before": 676,
+        "after": 557,
+        "distinct": 1512,
+        "distinct_changed": 168,
+        "fraction": {
+          "mean": 0.11393229166666667,
+          "low": 0.08984375,
+          "high": 0.13802083333333334
+        }
+      },
+      "complete": {
+        "total": 384,
+        "lost": 4,
+        "gained": 2,
+        "before": 25,
+        "after": 23,
+        "distinct": 378,
+        "distinct_changed": 6,
+        "fraction": {
+          "mean": 0.015625,
+          "low": 0.005208333333333333,
+          "high": 0.02864583333333333
+        }
+      },
+      "different": 40,
+      "no_overlap": 7,
+      "best_retained": {
+        "mean": 0.7229166666666667,
+        "low": 0.6499999999999999,
+        "high": 0.7958333333333334
+      },
+      "selected": 0.427099609375,
+      "optimum": 0.458984375,
+      "loss": {
+        "mean": 0.031884765625000006,
+        "low": 0.019491373697916668,
+        "high": 0.047329101562499996
+      }
+    }
+  },
+  "panels": {
+    "train": {
+      "sites": 128,
+      "by_letter": {
+        "A": 0.34033203125,
+        "B": 0.35302734375,
+        "C": 0.31640625,
+        "D": 0.37451171875,
+        "E": 0.3798828125,
+        "F": 0.32568359375
+      },
+      "adjusted": {
+        "D-A": {
+          "mean": 0.0341796875,
+          "low": 0.0048828125,
+          "high": 0.0654296875
+        },
+        "E-B": {
+          "mean": 0.02685546875,
+          "low": 0.00341796875,
+          "high": 0.05078125
+        },
+        "F-C": {
+          "mean": 0.00927734375,
+          "low": -0.0126953125,
+          "high": 0.03173828125
+        }
+      }
+    },
+    "resolution": {
+      "sites": 128,
+      "by_letter": {
+        "A": 0.35986328125,
+        "B": 0.33984375,
+        "C": 0.3134765625,
+        "D": 0.36865234375,
+        "E": 0.3935546875,
+        "F": 0.32275390625
+      },
+      "adjusted": {
+        "D-A": {
+          "mean": 0.0087890625,
+          "low": -0.02197265625,
+          "high": 0.03955078125
+        },
+        "E-B": {
+          "mean": 0.0537109375,
+          "low": 0.02880859375,
+          "high": 0.0791015625
+        },
+        "F-C": {
+          "mean": 0.00927734375,
+          "low": -0.0126953125,
+          "high": 0.03271484375
+        }
+      }
+    },
+    "half": {
+      "sites": 128,
+      "by_letter": {
+        "A": 0.36083984375,
+        "B": 0.3486328125,
+        "C": 0.3115234375,
+        "D": 0.36328125,
+        "E": 0.38916015625,
+        "F": 0.32275390625
+      },
+      "adjusted": {
+        "D-A": {
+          "mean": 0.00244140625,
+          "low": -0.0263671875,
+          "high": 0.03173828125
+        },
+        "E-B": {
+          "mean": 0.04052734375,
+          "low": 0.0146484375,
+          "high": 0.0673828125
+        },
+        "F-C": {
+          "mean": 0.01123046875,
+          "low": -0.00927734375,
+          "high": 0.03271484375
+        }
+      }
+    },
+    "quarter": {
+      "sites": 128,
+      "by_letter": {
+        "A": 0.36181640625,
+        "B": 0.349609375,
+        "C": 0.3154296875,
+        "D": 0.361328125,
+        "E": 0.3857421875,
+        "F": 0.33203125
+      },
+      "adjusted": {
+        "D-A": {
+          "mean": -0.00048828125,
+          "low": -0.02880859375,
+          "high": 0.02734375
+        },
+        "E-B": {
+          "mean": 0.0361328125,
+          "low": 0.009765625,
+          "high": 0.0634765625
+        },
+        "F-C": {
+          "mean": 0.0166015625,
+          "low": -0.00537109375,
+          "high": 0.03955078125
+        }
+      }
+    },
+    "long": {
+      "sites": 64,
+      "by_letter": {
+        "A": 0.314453125,
+        "B": 0.3330078125,
+        "C": 0.2919921875,
+        "D": 0.318359375,
+        "E": 0.3798828125,
+        "F": 0.28125
+      },
+      "adjusted": {
+        "D-A": {
+          "mean": 0.00390625,
+          "low": -0.03125,
+          "high": 0.0380859375
+        },
+        "E-B": {
+          "mean": 0.046875,
+          "low": 0.0048828125,
+          "high": 0.087890625
+        },
+        "F-C": {
+          "mean": -0.0107421875,
+          "low": -0.04296875,
+          "high": 0.0224609375
+        }
+      }
+    },
+    "deep": {
+      "sites": 64,
+      "by_letter": {
+        "A": 0.3310546875,
+        "B": 0.333984375,
+        "C": 0.294921875,
+        "D": 0.3193359375,
+        "E": 0.3642578125,
+        "F": 0.28515625
+      },
+      "adjusted": {
+        "D-A": {
+          "mean": -0.01171875,
+          "low": -0.0498046875,
+          "high": 0.0244140625
+        },
+        "E-B": {
+          "mean": 0.0302734375,
+          "low": -0.0048828125,
+          "high": 0.064453125
+        },
+        "F-C": {
+          "mean": -0.009765625,
+          "low": -0.041015625,
+          "high": 0.0224609375
+        }
+      }
+    }
+  },
+  "stability": {
+    "short": {
+      "sites": 128,
+      "entries": 6144,
+      "passes": 3708,
+      "failures": 1898,
+      "mixed": 538,
+      "speed_mixed": 100,
+      "torque_mixed": 438,
+      "shared_winner": 107,
+      "any_complete": 23,
+      "always_complete": 33,
+      "best_worst_score": 0.458984375
+    },
+    "extended": {
+      "sites": 64,
+      "entries": 3072,
+      "passes": 1658,
+      "failures": 905,
+      "mixed": 509,
+      "speed_mixed": 185,
+      "torque_mixed": 324,
+      "shared_winner": 47,
+      "any_complete": 11,
+      "always_complete": 18,
+      "best_worst_score": 0.4228515625
+    }
+  }
+}

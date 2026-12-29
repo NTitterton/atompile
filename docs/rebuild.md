@@ -2,13 +2,15 @@
 
 In [Shims](shims.md#did-self-play-improve-the-mounting) a simple correction for two measured errors worked at least as well as the trained designers on the main score. In [Rebuild](../configs/rebuild.json) every player starts with that same correction. If the machine fails, it gets one chance to try a different mounting, possibly with different teeth. Does learning against an opponent make that chance more useful?
 
-**This is a prospective test.** We wrote the plan after seeing Shims, the initial [two-attempt control](mounting-repeats.md#is-a-second-try-still-useful-after-a-finer-check) and the first single-prompt replay. At the time of writing we had no 1.25 fs result for that control. The input to the language model is a description of an installation and a short menu. The six options use existing designs from [Two Drives](two-drives.md). The study tests selection among physical edits. It cannot establish that a model can invent an arbitrary new geometry.
+**We set the design and scoring rules in advance.** We wrote the plan after seeing Shims, the initial [two-attempt control](mounting-repeats.md#is-a-second-try-still-useful-after-a-finer-check) and the first single-prompt replay. The 1.25 fs result for that control was still unknown when we chose the numerical check. The input to the language model is a description of an installation and a short menu. The six options use existing designs from [Two Drives](two-drives.md). The study tests selection among physical edits. It cannot establish that a model can invent an arbitrary new geometry.
 
 ## When is a second try worth training for?
 
 For the simple rule, try Shims E first and then A on failure. On the **same 128 training sites** and over the same 16 pitches, record the gain over E twice. First score the choice at the step used to choose it. Then score the same choice at 1.25 fs. Do this separately for choices made at 20 and at 5 fs.
 
 Before fitting, check that the mean gain stays positive and moves by less than the original gain in each comparison. If either check fails, investigate the numerical sensitivity before continuing. Show the intervals and the longer-run result separately. A positive result would establish a reason to try a second mounting in this experiment. It would still leave individual rankings and simulation fidelity in question.
+
+**Both checks passed on the paired training data.** At 1.25 fs the E-then-A rule gained 0.03076 over E when chosen at 20 fs, and 0.03564 when chosen at 5 fs. Both gains fell by 0.00537 from the selection step. See [the intervals and 48-pitch results](mounting-repeats.md#did-the-benefit-survive-refinement). The smaller long-run panel gave different signs across resolutions for choices made at 20 fs. Keep endurance separate. We began the new training simulations and prompt processing after verifying these checks.
 
 ## What can change?
 

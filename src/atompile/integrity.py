@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "mounting-repeats",
     "shims",
     "two-drives",
     "motor-league",

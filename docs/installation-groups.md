@@ -39,6 +39,16 @@ The reader refuses a disagreement on a shared result. It compares **the full ins
 
 `--limit-mb` bounds the combined selection in decimal megabytes before downloading. Every edition has its own manifest. Keep the notices and original licenses with distributed derivatives. See [the release record](../RELEASE.md).
 
+### Combine Shims and the four new repeat panels
+
+```sh
+atompile installations --download --repeats --limit-mb 2 --parquet runs/gear-repeats.parquet
+```
+
+A fresh anonymous download of these training inputs on the Spark took **1,688,944 bytes** including metadata. The two editions describe 13,824 actions. The reader identified 111 duplicate letters within games and 1,524 settings already present in the earlier edition. This gives **12,189 measured settings and 97,512 physical starts**. The 1,536 installations and 9,147 pairs of site and machine stayed the same. Adding 18,240 new trajectories brought more evidence about the simulator, with no extra independent sites.
+
+The three short repeats each have 762 distinct settings at 5, 2.5 and 1.25 fs. Each longer repeat has 378 at 5 or 1.25 fs. The optional identity check found no shared site with the 256 Shims test installations. The [repeat comparison](mounting-repeats.md#what-changed-at-a-smaller-step) measures changes in specific outcomes and decisions.
+
 ## Split by site
 
 For example, hold out fold 0 and fit on the other four. With Shims alone this holds out 273 sites and 1,725 rows. The other four folds have 318, 326, 301 and 318 sites.

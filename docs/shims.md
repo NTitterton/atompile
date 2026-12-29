@@ -466,7 +466,7 @@ The set of best letters changed at 70 of 128 installations. Ties are frequent, a
 
 A designer who knew the results in advance could guarantee a positive payoff against any tester in 58 games at 20 fs and 61 at 5 fs. Six lost that property and nine gained it. This check measures sensitivity to the solver settings on training cases. Both settings approximate a rigid machine. We kept all original training labels and the separate 5 fs test as planned.
 
-The [longer and finer training repeats](mounting-repeats.md) use the same training IDs. They compare 5 fs with 2.5 and 1.25 fs and measure two speed windows on each longer torque trajectory. These measurements remain separate from the supervised and self-play fits.
+The [longer and finer training repeats](mounting-repeats.md) use the same training IDs. Choosing a winner at 5 fs [cost 0.01619 points at 1.25 fs](mounting-repeats.md#what-changed-at-a-smaller-step) compared with picking the best after seeing that run. A simple [second attempt](mounting-repeats.md#did-the-benefit-survive-refinement) helped over 16 pitches. The longer comparison was sensitive to step size. These measurements remain separate from the supervised and self-play fits.
 
 ## Choose a mounting for a new installation
 

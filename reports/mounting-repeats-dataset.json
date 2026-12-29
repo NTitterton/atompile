@@ -1,0 +1,65 @@
+{
+  "kind": "dataset",
+  "sha256": "56798bb3d20317897c8b071003dec20313e74e6c87ba6fb7d194e1b42e7aa367",
+  "files": 22,
+  "bytes": 14954724,
+  "protocol": "304fbae8a196328aa37d1b3cbee6f0f0f1f195fa4985f9f75f69eada976cb4ec",
+  "package": "3970676f2456069df4a738adfdeb50ac4ccdcde79debec1c2e2e421247750f0b",
+  "sources": {
+    "two-drives.json": "b6f88c38d6000ee8326b33255d1870889729720b69895f976eb5210ef261fda6",
+    "two-drive-verifier.json": "be1466797608a35b1559c2f4d229973f5cd76d1edeb0aa312adcfab6c728439e",
+    "selection.json": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+    "resolution-plan.json": "15f366a7b5f494e04d9483dd991532a973f7f1238138a0ab7eb5ffb3c0c8bad0",
+    "resolution.json": "c28f534ab6d23258a6eb19b3402a1e3f738c8ea8595c380feb8ecbda76dd93da",
+    "rivals.json": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+    "robust.json": "94d2c40356f0b0bb60086b6365bab480ddd4ec2eed3303929104bca6b979463d",
+    "joint-design.json": "b5db6dbca1c6af944752361a5c81ab1ffcf8fde4d0397a9e8bfd15ea9a897e3e",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "plan.json": "304fbae8a196328aa37d1b3cbee6f0f0f1f195fa4985f9f75f69eada976cb4ec",
+    "results.json": "cedaea4c1edd07f05bda82398d518bcbf4370937555b9e5ef418eea7f8eeb81f"
+  },
+  "counts": {
+    "rotors": {
+      "geometry": 2
+    },
+    "games": {
+      "train": 640
+    },
+    "labels": {
+      "train": 128
+    },
+    "windows": {
+      "train": 3024
+    },
+    "measurements": {
+      "train": 30432
+    },
+    "receipts": {
+      "train": 640
+    }
+  },
+  "card": "163ab7715c9f55655fc0fc8201b957704eddf726e3f1c1976f7cb1297ef19696",
+  "scripts": {
+    "nanollm.workshop.shims": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+    "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+    "nanollm.workshop.shim_audit": "1c1c37d49acef6754c178da13457b6d49bb6950c13d9f53232d25b444c751026",
+    "nanollm.workshop.shim_match": "d90faa6da486e341e1139218cde49948b9d74bfc613144616eb0f5a3fd703e4a",
+    "nanollm.workshop.shim_prefix": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+    "nanollm.workshop.two_drives": "4f660629c2f86cf3e931e6ed597afb6f1d793f9d2bf4e56c91a4ba00a27993e4",
+    "nanollm.workshop.tooth_rows": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "nanollm.workshop.two_archive": "360ff98c65a7bde3a4b5308b6171f88cecbdf459934aeb0926c00235e817df59",
+    "nanollm.workshop.motor_archive": "16c13d90e2a6e60bd4b07b6d44c8538a285156b3e35afc4973761d58ba724e1a",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.workshop.shim_resolution": "d5eae3ab726b868e82fb277d07cf9a0f5da11fd3f1b68639cdf72d2c518fbe05",
+    "atompile.shim_game": "0d8f43729450784dd7f9e884c59fc90e8c14b5f2dcbd2caf16cd4b0401e00883",
+    "nanollm.workshop.mounting_repeats": "427b16a76d43708e2dddd2879433f7c304b1773321a0f72d4f3a3215c1b8b4aa",
+    "nanollm.workshop.repeat_report": "48f67edf6da540513895a4981f8a39412dc51b473e71fd881e4c95dacc7ed330",
+    "atompile.mounting_labels": "2634796d8fec23044a8cf019e1a1c6bdf9b229e7088ad9fedf6a97941476a56d",
+    "atompile.shim_results": "a0979dc93e9a39a97493cdcae136f062509bf5212f72196a2dd461020f08e5bf",
+    "nanollm.workshop.shim_archive": "5f9d4d78937dfada269c88602dda8006b921598641e1f5f76508e5fd6a97c739",
+    "nanollm.workshop.evidence": "3dbcac0995d8187a7de60632f773f57ada5936303f828d3d60771f9f856951ae"
+  }
+}

@@ -1,11 +1,39 @@
 # How much does the recommended mounting depend on the simulation?
 
-A [comparison of 20 and 5 fs steps](shims.md#what-changed-when-we-reduced-the-step) changed the set of best mountings on 70 of 128 training installations. In 19 cases none of the original winners was still best. Two questions remain.
+A [comparison of 20 and 5 fs steps](shims.md#what-changed-when-we-reduced-the-step) changed the set of best mountings on 70 of 128 training installations. In 19 cases none of the original winners was still best. We tested two questions.
 
 1. If we choose a mounting with a 5 fs limit, what does that choice cost at 1.25 fs?
 2. If we give the machine three times as long to run, do the same failures appear? A motor may come up to speed late. A tooth that hit a force limit cannot undo that event.
 
 The [follow-up plan](../configs/mounting-repeats.json) was written after the first comparison. It keeps all 128 training installations and reuses the first 64 for the longer test. It excludes the separate Shims test set and all model predictions. The original Shims policies train only on their original labels. Repeated measurements here are for studying the simulator and for future training.
+
+[Download Mounting Repeats](https://huggingface.co/datasets/nicktitterton/atompile/tree/mounting-repeats) · [Read the measurements](../reports/mounting-repeats.json) · [Try the training labels](#check-the-labels-without-a-model) · [Check the two-attempt rule](#did-the-benefit-survive-refinement)
+
+## What changed at a smaller step?
+
+**Picking among the best mountings at 5 fs lost 0.01619 points of joint score at 1.25 fs on a 0–1 scale.** The 90% interval was 0.01123 to 0.02174. This is the score gap to a designer who could see the finer results before choosing. The identity of the best choice changed often. At 60 of 128 installations the set of best letters changed. At 12, **every** earlier winner fell behind.
+
+The Spark measured 18,240 new launches and 10,968,184,254 integration steps. The [paired report](../reports/mounting-repeats.json) preserves seven comparisons. The two rightmost columns count starts whose pass decisions changed. Each counts identical physical starts once. The loss treats tied letters equally as the installer would see them.
+
+| Choose at | Check at | Sites | No common winner | Mean score lost (90% interval) | Speed changes | Torque changes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 20 fs | 1.25 fs | 128 | 16 | 0.03202 (0.02112–0.04417) | 110 / 3,048 | 393 / 3,048 |
+| 5 fs | 2.5 fs | 128 | 14 | 0.02724 (0.01692–0.03939) | 72 / 3,048 | 296 / 3,048 |
+| 5 fs | 1.25 fs | 128 | 12 | 0.01619 (0.01123–0.02174) | 74 / 3,048 | 315 / 3,048 |
+| 2.5 fs | 1.25 fs | 128 | 7 | 0.01952 (0.01213–0.02801) | 54 / 3,048 | 249 / 3,048 |
+| 5 fs over 48 pitches | 1.25 fs over 48 | 64 | 7 | 0.02375 (0.01086–0.04077) | 90 / 1,512 | 98 / 1,512 |
+| 5 fs over 16 pitches | 5 fs over 48 | 64 | 10 | 0.03371 (0.01844–0.05245) | 109 / 1,512 | 180 / 1,512 |
+| 1.25 fs over 16 pitches | 1.25 fs over 48 | 64 | 7 | 0.03188 (0.01949–0.04733) | 119 / 1,512 | 168 / 1,512 |
+
+All comparisons cover 16 pitches unless stated otherwise. The choice made at 2.5 fs actually had a slightly larger mean loss at 1.25 fs than the choice made at 5 fs. These results give no reason to treat the finest panel as ground truth.
+
+The corrected action E had the highest mean score in all six panels. Its gain over the corresponding fixed action B at 1.25 fs was 0.03613 (0.00977 to 0.06348) over 16 pitches. Over 48 pitches it was 0.03027 (−0.00488 to 0.06445) on the smaller panel. This supports looking at the effect of a particular change across installations, even where picking the individual winner is uncertain.
+
+### Which outcomes are safe to reuse?
+
+**538 of 6,144** action and start combinations disagreed at least once between 5, 2.5 and 1.25 fs over 16 pitches. Of these, 438 were torque starts. There was a shared winner on 107 of 128 sites. Only 23 sites had a mounting passing every start at all three steps.
+
+Adding the 48-pitch checks on the 64 eligible sites gave 509 disagreements in 3,072 entries. Of these, 324 were torque starts. There was a common winner on 47 sites and a consistently complete mounting on 11. These counts include duplicate action letters. Use the [label mask](#build-training-targets-from-agreement) and [group all copies](installation-groups.md) before splitting.
 
 ## Which starts repeat?
 
@@ -67,6 +95,24 @@ python scripts/workshop/step_response.py --download --out steps.json
 python scripts/workshop/step_response.py --verify steps.json
 ```
 
+### How often did a pass change twice?
+
+All 3,048 distinct torque launches finished at each of the three finer settings. Of the launches that passed at 5 fs, **59 failed at 2.5 fs and passed again at 1.25 fs**. Another 56 changed from failure to pass and back. At prescribed speed these counts were 16 and 10. This is why a single comparison can undercount uncertainty.
+
+The [continuous measurements](../reports/step-response.json) link each pair of pass decisions to the motion. Between 5 and 1.25 fs, 315 torque starts changed verdict. Of those, 237 missed the late-speed requirement in the failed run, 156 exceeded the support limit and 123 violated clearance. Several can apply to the same start.
+
+| Absolute change from 5 to 1.25 fs, 16 pitches | Median over all 3,048 torque starts | Median on the 315 that changed verdict |
+| --- | ---: | ---: |
+| Late speed, percentage points of target | 0.97 | 3.85 |
+| Peak reaction, nN | 0.028 | 1.452 |
+| Brake work, eV | 0.225 | 0.832 |
+
+### Did a longer run just give the motor time to settle?
+
+Both slow starts and new failures appeared. In the same 48-pitch run at 1.25 fs, 207 of 1,512 torque starts missed the speed band over pitches 8–16 but met it over pitches 24–48. Another 177 moved out of the band. At 5 fs the counts were 231 and 183. At the finer step, 198 starts first crossed the 8 nN reaction limit after pitch 16, 202 first crossed the clearance limit late and seven first crossed the phase limit late. One launch may cross several limits.
+
+Even when examining **only pitches 8–16**, separately rounding the short and long time grids can change the verdict. At 1.25 fs, all 456 torque starts with exactly the same step agreed on the speed band. Among 144 with the same proportional step count but a rounding difference in step size, one changed band. Among 912 with a different proportional count, 87 changed band. This is a reason to compare windows within each long trajectory. Changing a stopping time can change the simulated past if the grid depends on the requested duration.
+
 ## Repeat the measurements
 
 Start with the [build instructions](../AGENTS.md#checks) and the original training and [resolution](shims.md#are-the-training-verdicts-stable-at-5-fs) receipts. The exact comparison checks the earlier ordered digests and the numerical build, including the compiled kernels. For the cold start it allows only [the recorded verifier correction](two-drives.md#why-two-verifier-versions-appear-in-the-receipts).
@@ -105,6 +151,27 @@ python scripts/workshop/mounting_retry.py --original --download
 ```
 
 The command above reads only `games/train` and `games/resolution` from Shims. The full comparison also needs `games/train` from Mounting Repeats. `apparent` is the gain at selection, `gain` the gain after remeasurement and `shift` their paired difference. `left_on_table` is the loss relative to choosing the winner of the same pair in hindsight. `ceiling` gives the remaining average gap to the best of all six letters in hindsight.
+
+### Did the benefit survive refinement?
+
+**Yes over 16 pitches.** On the 128 training installations, choices made at 20 fs and 5 fs both retained a positive average gain at 1.25 fs. In each case the estimated gain decreased by 0.00537. The change was smaller than the original gain, meeting the [rule for starting Rebuild](rebuild.md#when-is-a-second-try-worth-training-for).
+
+| Choose E or A at | Independent check | Sites | Gain when chosen | Gain after checking (90% interval) | Complete with E → with retry |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 20 fs | 16 pitches, 1.25 fs | 128 | +0.03613 | +0.03076 (+0.01465 to +0.04883) | 9 → 14 |
+| 5 fs | 16 pitches, 1.25 fs | 128 | +0.04102 | +0.03564 (+0.01807 to +0.05491) | 9 → 15 |
+| 20 fs | 48 pitches, 5 fs | 64 | +0.02148 | −0.01172 (−0.03125 to +0.00195) | 7 → 6 |
+| 5 fs | 48 pitches, 5 fs | 64 | +0.03418 | +0.00098 (−0.02246 to +0.02539) | 7 → 7 |
+| 20 fs | 48 pitches, 1.25 fs | 64 | +0.02148 | +0.01270 (−0.00195 to +0.03125) | 5 → 6 |
+| 5 fs | 48 pitches, 1.25 fs | 64 | +0.03418 | +0.02148 (+0.00098 to +0.04492) | 5 → 7 |
+
+Over 48 pitches, a choice made at 20 fs produced opposite signs at the two test resolutions, and both intervals included zero. This [training control](../reports/mounting-retry.json) supports trying a second design in the short experiment. It gives limited evidence about endurance. It measures a simple rule. No language model produced the second choice.
+
+To check all twelve comparisons against public training tables, run the following after installing the Hub extra.
+
+```sh
+python scripts/workshop/mounting_retry.py --download --verify reports/mounting-retry.json
+```
 
 ## Build training targets from agreement
 
