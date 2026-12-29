@@ -44,3 +44,26 @@ python scripts/workshop/mixed_teeth.py --verify
 ```
 
 The drawings derive from the [same two CAD files](shape-budget.md#check-the-numbers). Retain the [original license](../third_party/Diamond_Machine_Parts.LICENSE). The spring, equilibrium and motion tests have separate assumptions. A favorable contact geometry alone cannot demonstrate strength or a functioning machine.
+
+## Do independent teeth smooth the input torque?
+
+For this comparison we hold the S8 driver at 256 evenly spaced angles over two turns. The H16 follower makes one nominal turn. At each angle we apply a constant output torque of +925 or −925 pN nm. If this were a perfectly smooth, lossless reduction at the intended 2:1 ratio, we would need +462.5 or −462.5 pN nm at the input. At a single pose the contacts can require a very different torque.
+
+The [plan](../configs/mixed-teeth.json) fixes 512 stationary tests per pattern, covering both load signs. Use the original spacing of 81.5 Å, axial offset −5.75 Å and register 5. Permit a separate small change in the follower angle at each pose.
+
+1. With 701 possible lags from −0.35 to +0.35 tooth, stay in the connected range around zero with acceptable separation and energy. Select the lowest potential energy including the work of the applied torque. Require a stable torque balance near this point. Interpolate the zero of net follower torque between adjacent grid points.
+2. Count a miss if a pose has no acceptable equilibrium, the normalized separation falls below 0.62, the lag exceeds 0.30 tooth or the support force exceeds 8 nN. Minimize misses first. Among designs with the same number, minimize the sum of squared input torque errors at successful poses. Round the signed error in thousandths of a pN nm first. Resolve ties in ascending order of the sixteen codes.
+3. Compare the best repeated tooth with the best repeating pairs, groups of four, groups of eight and unrestricted pattern. An unrestricted pattern can still be regular. Require every submitted design to meet the balance test above. Keep all four uniform controls.
+4. Fix the submissions. Check them on the complete drawing and on two finer angle grids. Also rotate and reverse the winning instructions, and put each of its teeth back to the best repeated cut in turn. This distinguishes gains that depend on the locations of specific teeth from gains that survive reordering.
+
+### How can the search cover that many possibilities?
+
+For fixed angles, [the rigid contact solver](../src/nanollm/gears/contact.c) sums terms between one atom on each gear. Split the follower into the common part and one small group per tooth. Add energies, forces and torques. For separations keep the minimum. Any tooth whose four possible groups are all beyond the cutoff at every sampled lag has no effect on that input angle. A table for a few neighbouring choices can therefore represent that pose for every full pattern.
+
+Find the minimum of the sum of those local costs around the closed ring. Keep links across tooth 15 and tooth 0. This optimization targets the finite contact grid. A finer grid, another material model or a different objective could change its winner.
+
+### Will it run?
+
+An equilibrium may jump between two positions as we turn the driver. At speed the gears have inertia and the brake acts in proportion to speed. To test whether the same designs transmit motion, we will use the [Five Loads launch requirements](five-loads.md#which-starts-must-pass) at 925 pN nm and all **sixteen** starting pairs of teeth. One installed configuration must handle both directions, from motion and from rest. Test both motor types and two integration steps. Score the change in the number of starts passing at both steps relative to the best uniform pattern chosen by the stationary test.
+
+The light core comes from a previously passing static test with different teeth. Passing the new contact or motion checks would leave elastic performance under simultaneous contact and load open.

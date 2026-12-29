@@ -1,0 +1,47 @@
+{
+  "version": "mixed-teeth-1",
+  "inventory": "a9fca97a940e2d83ed0a004a065e94daed23bebb1626ab7893a46c787da5e777",
+  "source": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+  "body": "240317-refresh-296",
+  "masks": [
+    451,
+    707,
+    835,
+    899
+  ],
+  "periods": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "register": 5,
+  "span_A": 81.5,
+  "axial_A": -5.75,
+  "load_pN_nm": 925,
+  "pitch_ps": 42,
+  "max_shift_A": 0.05,
+  "full_turn_pitches": 16,
+  "per_pitch": 16,
+  "lag_points": 701,
+  "lag_max": 0.35,
+  "refinement": [
+    32,
+    64
+  ],
+  "refine_points": 1401,
+  "scale": 1,
+  "seat_gap": 0.6,
+  "seat_energy_eV": 20,
+  "limit_gap": 0.62,
+  "limit_phase": 0.3,
+  "support_nN": 8,
+  "drive_ticks_per_pN_nm": 1000,
+  "objective": "At each input angle hold the driver and seek a stationary follower at +925 and -925 pN nm separately. Use the connected portion of the lag grid containing zero where the ratio of separation to pair diameter exceeds 0.6 and energy is below 20 eV. Select the first minimum of energy minus applied load times follower lag in radians. Require a stabilizing torque bracket one grid step either side of that minimum. Interpolate the nearest two grid points enclosing a torque zero. A bracketing endpoint, no seat, numerical failure, excessive support force, gap below 0.62 or lag above 0.30 earns a miss.",
+  "order": "Minimize the total number of misses over both signs and every sampled angle. Next minimize the sum over successful poses of squared input torque error from half the signed nominal load. Before squaring round the signed error in thousandths of a pN nm to the nearest integer, ties to even. Break ties by lexicographically earliest code string. Compare the best design at allowed periods 1,2,4,8,16 including all shorter periods that divide it. Require the two stage and combined lateral shifts to be at most 0.05 angstrom. The primary comparison is unrestricted minus best uniform at the selected grid.",
+  "checks": "Use disjoint atom sets, add energies, forces and torques, take minima of separations. At each fixed drive angle eliminate a tooth only if none of its alternative atoms can enter the contact cutoff anywhere on the actual lag grid. Recompute tables and checks twice. Recover each chosen assembly in full. Recheck its main grid with all atoms. At 32 and 64 input samples per pitch use a finer lag grid and direct torque bisection for the same physical patterns. Never replace a nominated pattern with a better one after the new load scans.",
+  "controls": "Keep all four uniform patterns and every optimizer in all comparisons, including ties or duplicates. Also test the unrestricted winner with its code sequence rotated one tooth left, with its tooth indices reversed, and with each tooth separately reset to the best uniform code on the original grid. Mark any new invalid pattern without replacing it. Include mask 963 with the same core outside the equal-mass comparison.",
+  "motion": "Keep all four uniform patterns, each period winner, both full-pattern transformations and mask 963 for actual launches. Use all sixteen starting tooth pairs at the same registration, two signs, moving and cold starts, speed and torque drives, 16 pitches of nominal input, 5 and 1.25 fs timesteps and the 80 eV cap as in Five Loads. The primary motion comparison is the change in starts passing at both steps for unrestricted minus best uniform. Report the number of passing starts gained and lost and mean output torque on matched successes. Also report passing every start under each drive. Keep failures and unresolved cases. Record independent static predictions before motion grading.",
+  "interpretation": "This is a search inside an equal-mass family of rigid atomic contact surfaces. Static equilibrium selection can jump from one pose to another. Squared torque error is an input smoothness proxy at stationary poses with a constant opposing torque. It omits inertia and drive losses. The motion test uses viscous braking. Neither test establishes a working compliant transmission or a realizable nanomachine."
+}

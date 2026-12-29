@@ -3371,3 +3371,7 @@ We fixed the root adapter and per-role paths for the [two ranking versions](edit
 ## 2026-12-29 · Count equal-mass patterns with independently editable teeth
 
 [Four distinct cuts](mixed-teeth.md) combine on an H16 follower with the lightweight 296 interior. The Spark verified a shared connected graph and counted 4,294,949,677 assignments meeting the balance conditions. We reproduced all four repeated tooth variations against the original builder and restored the pattern with the greatest shift in lateral center of mass. Twelve focused tests passed. No torque or motion result entered this count.
+
+## 2026-12-29 · Fix a complete-ring torque test
+
+The [independent tooth test](mixed-teeth.md#do-independent-teeth-smooth-the-input-torque) fixes the pose grid, objective, allowed repeat periods, step refinements, controls and motion comparison before measuring these new contact surfaces. The pilot used atom positions to check which tooth groups could reach the driver. Between three and four groups were within the geometric bound at each sampled input angle. No new contact forces entered this choice.
