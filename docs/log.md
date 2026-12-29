@@ -3163,3 +3163,7 @@ All 384 [body measurements](body-cuts.md#what-changed-under-load) repeated on th
 ## 2026-12-29 · Define a light compliant gear
 
 In the [new exercise](compliance.md) a follower must move 0.020° to 0.040° in the requested direction under 1,000 pN nm and return to its own unloaded position. We fixed the eleven candidates and the limits before running all nine points. We used prior fixed-angle tests to choose this practice range. A three-point solver pilot met the force and torque tolerances on the reference. All 21 focused checks passed, including a known spring response, derivatives and both prior drive panels.
+
+## 2026-12-29 · Continue cutting below the original mass limit
+
+The [lighter gear search](lighter-gears.md) lets each method continue from the same three bodies that already meet the 90% mass budget. It will use 3,072 attempts and three stiffness ranges for selecting candidates. Only the existing two-cycle test will determine whether a nominated design bends and returns as required. Short prefixes checked the geometry and rejection behavior. All 17 focused checks passed. The full static tests on the original six choices and the first compliance runs are still in progress.

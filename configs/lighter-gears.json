@@ -1,0 +1,31 @@
+{
+  "version": "lighter-gears-v1",
+  "goal": "Minimize total moving mass subject to the two-cycle H16 response and recovery requirements.",
+  "start": "Start both methods at the same selected updated body for each of the original three seeds. Keep its teeth, hub, outer rim and all previous deletions. Include both rotors and all hydrogen caps in the mass.",
+  "stock": "5b56c7df907c54c11a102dfdaeda36338bd2751bc624a31aa75db50a4dfa5f96",
+  "cycle": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1",
+  "seeds": [
+    240317,
+    240318,
+    240319
+  ],
+  "search_seed_offset": 8000,
+  "guide": [
+    "once",
+    "refresh"
+  ],
+  "proposals_per_search": 512,
+  "maximum_parents": 6,
+  "minimum_retention_percent": [
+    50,
+    60,
+    70
+  ],
+  "maximum_retention_percent": 85,
+  "minimum_cut": 42,
+  "maximum_cut": 184,
+  "methods": "Once keeps the ranking field of the common starting body for each smoothing setting. Refresh recalculates the same field on the proposed parent. Both calculate the stiffness proxy after every new accepted edit.",
+  "ranking": "For each floor, include the original starting body. Among candidates in the allowed proxy range choose the lowest total mass, breaking ties by higher score and then earlier proposal. Never transfer a selection across seeds. A repeated nomination uses the same follow-up measurement.",
+  "score": "Apply the same two-cycle exercise to every distinct nomination. For each method and each seed, keep the lightest passing nomination among the three. Record no solution if all three fail or are missing or unresolved. Report the prior starting design separately. Compare both methods with identical proposal and grading budgets. Do not modify any design after mechanical evaluation.",
+  "scope": "Public exploratory search on a single rotor family. These floors bracket a linear stiffness estimate. Only measurements of the loaded and released body determine a pass. No model, dynamics, durability or manufacturing claims."
+}
