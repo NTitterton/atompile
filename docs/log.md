@@ -3483,3 +3483,7 @@ All 225 [Regrow measurements](regrow.md#how-close-did-the-repairs-come) repeated
 ## 2026-12-29 · Replay the Elastic Gears tables
 
 The first check of the [Elastic Gears candidate](elastic-gears.md) detected two simultaneous calibration faults listed in different orders. Sorted JSON had changed the order in which limits were checked. The reader now uses the original protocol order for those limits. Its regression test and 24 related checks passed on the Spark. Repacking produced the same data digest. Two full audits replayed 94 trials, 834 states including the five partial records and 30 repair trajectories. This verifies the candidate ahead of publication.
+
+## 2026-12-29 · Find where to return material
+
+The two closest [Regrow misses](regrow.md#how-close-did-the-repairs-come) start a separate [reinforcement search](reinforce.md). The [rules](../configs/reinforce.json) specify two paths and ten mass allowances for each starting shape. We counted possible swaps and single and paired restorations on the known gears, verified the first feasible change of each kind and checked composition and reversibility. Thirty focused tests passed on the Spark before the new spring search. The force responses from this exercise will have no effect on the original transfer comparison.

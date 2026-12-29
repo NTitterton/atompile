@@ -1,0 +1,44 @@
+{
+  "version": "reinforce-1",
+  "question": "Can a small number of localized restorations beat the lightest passing pair under the original two signed load cycles?",
+  "parents": {
+    "240317-refresh-434.2731504-supervised": "802a820769a5bb8c0a2e3a5ca43b1ed71bf1d443b360c80cdb43519a67f584b7",
+    "240317-refresh-434.gain": "2b3338d099176d21aa674f0c2650be2542871cc25ac0d29011aca03a7f7d92da"
+  },
+  "pair_mDa": 113514414,
+  "incumbent_mDa": 115154128,
+  "reference_mDa": 136335168,
+  "exchange_steps": 18,
+  "exchange_candidates": 18,
+  "addition_steps": 60,
+  "addition_candidates_per_class": 6,
+  "ceilings_Da": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    550,
+    750,
+    1000,
+    1250,
+    1500
+  ],
+  "bound_guard_A2": 0.00001,
+  "sources": {
+    "reports/regrow-results.json": "60b4353f8081e9fd77e9980ab7ac7b6ad28d76272576d7356c9e67975ebbf0e0",
+    "reports/regrow.json": "9941a11fd81bae1cb58e835369198421d0fc6dce114b9b60896bf6767bb9104f",
+    "reports/regrow-audit.json": "ecec76098e088ce23f01258fc7d78646133424edf7471e2241d577b6cdf114ff",
+    "reports/regrow-choices.json": "a5814006601afd9d5703bfbcaef02c760b9925aba233bcb5c767435a6ed78852",
+    "reports/lighter-response.json": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9",
+    "configs/compliance.json": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1"
+  },
+  "starting_points": "The two nearest distinct misses of Regrow by worst measured deflection. The first came from the supervised player. Estimated gain and net gain led to the second. The earlier results, including recovery, are known. All new force responses stay closed during search.",
+  "methods": "From each parent (1) grow immediately and (2) first try up to 18 composition-preserving exchanges. In each exchange step consider all legal shape grammar swaps in descending estimated net whole-rim gain. Score at most 18 feasible children. Keep the greatest positive increase over the current parent, then break ties lexicographically by the ordered lists of deleted and restored site indices. Stop when no candidate tested improves.",
+  "growth": "Repeat on the current design with only restorations. Fill either one open chain or two open chains with no carbon edge or common neighbor between them. Keep the existing radius, cap, connectivity and balance checks. Require each filled chain to be removable from the final design. Charge 12011 millidaltons per carbon and 2016 per chain, checked by rebuilding all hydrogens. A pair is one simultaneous change. Neither half needs to balance alone.",
+  "order": "Process single and double additions separately in descending estimated gain per extra millidalton, rounding that estimate in square angstroms per millidalton to 14 decimal places. Reject moves exceeding the final ceiling. Up to six feasible children per class. The next body has the greatest positive measured whole-rim gain per millidalton across both classes. Compare gains rounded to seven places before division as exact integers. Ties use the ordered tuples of chains. Stop at 60 steps or no positive gain.",
+  "screen": "All estimates freeze the existing displacements and relax the added chains. Exchange estimates use the gain less the loss. Round estimates for ordering only. Once a candidate's optimistic change plus 0.00001 square angstrom falls below the current winning rate times its cost, it can be skipped. No global optimality claim. Infeasible drawings do not spend a solve. Unresolved solves consume a trial and cannot win. Log every solve, identity and selection, plus counts and hashes of considered menus.",
+  "nomination": "For each branch, at each cumulative added mass ceiling, submit the last accepted design at or below the ceiling with any exchanges already applied. Carry an earlier drawing forward where necessary. Share identical drawings across slots. Reference parents may repeat. Freeze all trajectories and nominees before any force-field calculation on new shapes.",
+  "measurement": "Preserve all original compliance limits and measure each distinct nominee twice with the same AIREBO fixture. Check every available state, signed torque, return and force. Only count resolved passes. Rank by total moving mass of S8 and finished H16 including hydrogen. Tie by carbon digest. Compare with the previous lightest pass on this family and report the change relative to the original 136335.168 Da pair. Keep each earlier result unchanged.",
+  "scope": "Adaptive engineering follow-up on a public pair. No new policy training, new family, independent test of the model, global mass minimum, running gear or experimental claim."
+}

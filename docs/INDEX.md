@@ -34,6 +34,7 @@
 | [A steady torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | Only 10 of 192 self-play installations passed all four starts. [Rebuild positions and velocities in ASE](fixed-torque.md#replay-a-launch-as-atoms). |
 | [Seven practice events](machine-practice.md) | Choose designs under mass and size budgets, judge load cycles, forecast a failure and repair a draft. [Open the questions](../examples/benchmark/README.md). |
 | [A compliant gear](compliance.md) | [Five of eleven](compliance.md#which-designs-passed-both-cycles) passed two load and release cycles. The lightest weighs 10.28% less than the reference pair. [Continuing the cuts](lighter-gears.md#how-light-was-the-best-passing-pair) saved 15.54% at the same required load. |
+| [Adding back material](reinforce.md) | Can local changes save mass against the lightest passing pair by filling one or two short carbon chains per step? |
 | [From an edit to a force measurement](elastic-gears.md) | Follow the carbon IDs through each change, check the stored force on each atom and distinguish the two definitions of applied torque. |
 | [Flexible teeth in contact](loaded-mesh.md) | Check whether a pattern that reduces torque variation on rigid bodies keeps the advantage after both gears deform together. |
 | [Minimum follower diameter](small-rim.md) | Can any of nine smaller tooth shapes meet the same deflection and recovery requirements? Do the gears engage when they return to the drive? |
