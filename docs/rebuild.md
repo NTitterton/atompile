@@ -296,7 +296,7 @@ python scripts/workshop/rebuild_view.py --archive artifacts/experiments/rebuild 
 python scripts/workshop/rebuild_view.py --archive artifacts/experiments/rebuild --sha256 "$DATA" --verify
 ```
 
-Open `examples/assembly/rebuild.html` locally. Choose a site, a rule and a grade. The first screen fixes which machine to install. Changing the grade leaves that choice in place. Trying a letter shows what the same screen would do with that offer. A draft that passes all eight never uses a retry. The last table always shows the original aggregate results, including when you swap the directions in a single model input.
+Save the [offline replay](../examples/assembly/rebuild.html) and open it locally. Choose a site, a rule and a grade. The first screen fixes which machine to install. Changing the grade leaves that choice in place. Trying a letter shows what the same screen would do with that offer. A draft that passes all eight never uses a retry. The last table always shows the original aggregate results, including when you swap the directions in a single model input.
 
 Under **Measurement**, select the kept or rejected build, then a start. A failed launch shows the recorded reasons. A passing one shows the work at the brake and the supply. The drawing uses the measured seating phase. Coordinates round to the nearest 0.0025 Å and phase to 0.0000125 tooth for display. An unseated run has no drawing. The downloadable request keeps the original settings for `nanollm drives`. Its default rerun uses 5 fs over 16 pitches even if you select another grade in the viewer.
 
@@ -425,6 +425,8 @@ With the first training seed, the two policies installed different machines at 1
 | --- | --- | --- | --- |
 | `test.0074` | C, 6 of 8 | Draft, 6 of 8 | C passed. The draft instead passed forward from rest. |
 | `test.0020` | C, 7 of 8 | B, 8 of 8 | Only B passed. This single start made the difference for the all-eight requirement. |
+
+Try this in the [offline replay](../examples/assembly/rebuild.html). Pick **Site 20**, **Self-play**, seed **2731503**, grade **5 fs · 16 pitches** and **start 7**. Leave the feedback unchanged. Switch the design rule to **Nearest sites** to see B clear the last start that C missed. At **Site 74**, watch which starts change even though the total stays at six. Use the kept machine in the grade for both comparisons.
 
 The Spark reproduced all 32 starts for these four machines in separate runs. The frozen measurements, launch settings and [commands for replay](#compare-with-the-strongest-simple-rule) are the same as for the full panel.
 

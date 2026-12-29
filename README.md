@@ -356,6 +356,7 @@ For placement alone, `nanollm design drive configs/beam.json artifacts/mount --o
 
 | Offline viewer or example | What to look for |
 | --- | --- |
+| [One retry under load](examples/assembly/rebuild.html) | Compare each model with a rule based on nearby installations. At [Site 20](docs/rebuild.md#how-much-better-was-the-best-rule), one reverse start decided whether all eight passed. Inspect the atoms or download the machine to run it yourself. |
 | [75 placements over full turns](examples/drive/turns-validation.html) | Compare short-trained policies on 384 validation requests. Inspect the four measured runs for any placement. |
 | [Gear placement lab](examples/drive/lab.html) | Try five placements and compare with five policies on 72 requests. |
 | [Pick one of five](examples/drive/practice.html) | Compare short tests with full cycles. Inspect all 20 practice trials, [play the 96 test requests](examples/drive/cycles.html) or [export the questions](examples/drive/README.md#pick-one-of-five-on-96-unseen-requests). |

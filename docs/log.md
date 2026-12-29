@@ -3571,3 +3571,7 @@ The [four-control comparison](rebuild.md#how-much-better-was-the-best-rule) give
 ## 2026-12-29 · Lock seven designs for the midpoint test
 
 The [nested search](angular-resolution.md#which-drawings-did-the-search-select) on 500,192 signed measurements agreed in both solution orders. At 64, 128 and 256 input angles per pitch the unrestricted winner was `0011100033101000`. At 256 it reduced RMS torque error by 0.1423% compared with the best uniform design. Seven full drawings cover all primary and secondary comparisons. The direct midpoint results are still unknown.
+
+## 2026-12-29 · Replay the installed and rejected machines
+
+The [Rebuild viewer](../examples/assembly/rebuild.html) includes the screen and three grade panels across 384 installations. A second build on the Spark reproduced the file. An offline DOM check compared 58 tables and 110 selections with the encoded launches and requests. The four views of a measured 15,792-atom start also rendered with light and dark palettes. The drawing reconstructs the start. It does not simulate the motion.
