@@ -90,3 +90,47 @@ python scripts/workshop/pack_patterns.py audit --folder "$ROOT" --sha256 "$DATA"
 ```
 
 The [audit](../src/nanollm/workshop/pattern_archive.py) reconstructs the original panel bytes, solves the training labels in reverse order and checks the reward arrays used to train the designers. It decodes the stored logits, scores all proposals again and repeats the hindsight optimization. Checking the direct readings against the compressed tables uses the same contact model. It does not validate the underlying interaction potential.
+
+## Run a designer
+
+Use a checkout with the [training environment](../AGENTS.md#checks). The [reader](../scripts/workshop/design_pattern.py) uses two modes. The first needs only the archived choices and logits. For a new prediction you also need the original GPT-OSS checkpoint, a CUDA host and the adapter directory. The commands below require the completed evaluation files.
+
+```sh
+python scripts/workshop/design_pattern.py --index 0
+python scripts/workshop/design_pattern.py --index 0 --policy supervised --seed 2731504
+python scripts/workshop/design_pattern.py --index 0 --policy base
+```
+
+To make a fresh prediction, set `CHECKPOINTS` to the local checkpoint root and `MODEL` to the trusted model manifest digest. This custom example changes the shaft settings and the lowest positive load. No test table covers this exact request.
+
+```sh
+printf '%s\n' '{"span":81543,"axial":-5800,"register":2,"phase":1,"first":857}' > placement.json
+python scripts/workshop/design_pattern.py --live --request placement.json \
+  --checkpoints "$CHECKPOINTS" --model-sha256 "$MODEL"
+```
+
+Use thousandths of an Å for both absolute shaft settings, an integer register from 0 to 7 and a phase of 0 or 1 in 32nds of a pitch. The smallest load magnitude in pN nm must be an integer from 700 through 1,075. The [request validator](../src/atompile/whole_pattern.py) checks the allowed ranges. The player returns the surface codes, decimal row masks, logits for each cut and, for self-play, a separate tester choice. Check the balance and simulate a new drawing before using it.
+
+The network sees the whole request followed by 17 markers with **no answers** between them. At each of the first sixteen positions the designer reads the four digit logits. At the last one the tester uses eight digit logits after subtracting the corresponding values from the base model in float32. Each selects the first maximum. Never merge the two adapters. The root adapter is the first seed's self-play designer. The other eleven live in the folders named by `architecture.json`.
+
+For a new request, both stages use a batch of one. For `--live --index 0` the reader restores the surrounding group of 16 questions and the original four-row batches through the frozen layers. Floating-point scores can depend on batch layout. Reproduction of the scheduled run uses the original layout throughout.
+
+## Check the adapters
+
+The [exporter](../scripts/workshop/export_patterns.py) takes the completed model, proposal and data folders. Use `SEAL` for the approved choices digest, `DATA` for the dataset manifest and `ROOT` for the verified dataset. Work in a fresh output folder. After building, use the model digest reported by the exporter.
+
+```sh
+python scripts/workshop/export_patterns.py build --models "$MODELS" --predictions "$PROPOSALS" \
+  --seal "$SEAL" --manifest "$DATA" --archive "$ROOT"
+MODEL=$(python -c 'import json; print(json.load(open("reports/pattern-players-export.json"))["model"]["sha256"])')
+python scripts/workshop/export_patterns.py audit --archive "$ROOT" \
+  --model-sha256 "$MODEL" --checkpoints "$CHECKPOINTS"
+python scripts/workshop/export_patterns.py audit --archive "$ROOT" \
+  --model-sha256 "$MODEL" --checkpoints "$CHECKPOINTS" --verify
+python scripts/workshop/pattern_replay.py --model-sha256 "$MODEL" \
+  --checkpoints "$CHECKPOINTS" --record replay.json
+python scripts/workshop/pattern_replay.py --model-sha256 "$MODEL" \
+  --checkpoints "$CHECKPOINTS" --verify replay.json
+```
+
+The CPU audit restores training rewards from the data, checks the saved optimization traces and tests the factors in PEFT. It does not train a second time. The [GPU replay](../scripts/workshop/pattern_replay.py) recalculates the input to the last block, all evaluation logits and the first example. Exact checks apply to one software and hardware configuration.

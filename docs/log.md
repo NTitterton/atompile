@@ -3579,3 +3579,7 @@ The [Rebuild viewer](../examples/assembly/rebuild.html) includes the screen and 
 ## 2026-12-29 · Test the portable Whole Pattern game on training measurements
 
 The [CPU reader](pattern-tables.md) can score any new sixteen-digit word on a stored panel. In a temporary training-only build, the Spark recovered the 38,016,416 signed readings and all 1,024 labels, including ties and penalties. Reversing the optimizer reproduced the training solutions and reward arrays. The example in the guide ran against two training placements. Full packaging and held-out results remain pending.
+
+## 2026-12-29 · Verify the Whole Pattern training archive before evaluation
+
+On the Spark a temporary [adapter package](pattern-tables.md#check-the-adapters) carried all 12 trained factor sets, real optimizer traces and dummy test readouts. Recovering the rewards from the 64 training placements reproduced the training report, including all 3,072 optimizer steps. All 17 marker positions passed tokenizer checks. The 32 focused tests passed. The deployed model still needs a separate check with its actual proposals.
